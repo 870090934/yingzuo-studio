@@ -1,7 +1,7 @@
 {
   "packageType": "s03-d1-replay-fixtures",
   "schemaVersion": 2,
-  "libraryVersion": "d1-647074d-r2",
+  "libraryVersion": "d1-647074d-r3",
   "baseline": "647074df7ad59f1e47136a9b0687ad5beed92222",
   "status": "设计预期，供离线解析器重放",
   "runnerContract": {
@@ -13,9 +13,9 @@
     "fixtureDefinitions": "fixturePresets 仅供 caseId 对应夹具。按 entry.kind、presetId、presetRevision、libraryVersion 查表。fixture 用目标、层、选项完全相等的内联投影。无匹配、额外选项或未知来源均拒绝加载。",
     "binding": "scene.targets 定义对象及叶区。activeTargets 为当前实例，replacementTargets 仅供显式替换。先核有效目标与修订，再解析别名、scope、具名层与格位。缺失对象从当前实例移除但不改写选择。",
     "initialSelections": "initialSelections 是已绑定的完整来源投影。只加载显式列出的候选。正式来源选项须出现在该预设 defaults 或 editableOptionIds，虚拟来源须和定义逐项相等。辅助项均不继承未声明属性。",
-    "authorization": "trustedEvents 由离线驱动依据当前用例、动作类型、事件 ID 与完整绑定注入。operation 中的对象与文案只用于匹配事件，普通字段、选择与归档不能签发批准。任何真实运行时拒绝这些合成 ID。",
+    "authorization": "trustedEvents 由离线驱动依据当前用例、动作类型、事件 ID 与完整绑定注入。operation 中的对象与文案只用于匹配事件，普通字段、选择与归档不能签发批准。任何真实运行时拒绝这些合成 ID。 已撤事件 ID 仍可解析为记录。信任或匹配的执行期拒绝不能清除既有批准或把撤销事件变回有效。",
     "operationTypes": "仅接受 operationContracts 内 type。检查必需、可选、额外字段、引用和适用用例。逐动作捕获预览状态、草稿与权限副作用。预期结果是断言，不作为执行输入。",
-    "stateRecovery": "隔离分支先复制当前预览和可信上下文，用其执行并留证，再无条件恢复。普通失败按该类型规定保留或取消预览变化。全部失败零持久化、零上传、零提交。",
+    "stateRecovery": "隔离分支先复制当前预览和可信上下文，用其执行并留证，再无条件恢复。普通失败按该类型规定保留或取消预览变化。全部失败零持久化、零上传、零提交。 对 T06/T07 按 taskStateFixtures 初始化现有只读任务记录，可信事件前后比对任务快照，不接触队列。",
     "schemaGuide": "REPLAY-CONTRACT.md",
     "mode": "offline-synthetic-only",
     "documentTypes": {
@@ -48,7 +48,8 @@
         "short",
         "expectedDraftWrites",
         "expectedUploads",
-        "expectedSubmissions"
+        "expectedSubmissions",
+        "expectedApplications"
       ],
       "needs-explicit-target-confirmation": [
         "retainedCandidate",
@@ -90,8 +91,42 @@
       "sourceResolution",
       "activeAuthorizations",
       "stateBefore",
-      "stateAfter"
-    ]
+      "stateAfter",
+      "applicationCount",
+      "taskState"
+    ],
+    "validationFailure": {
+      "state": "invalid-fixture-input",
+      "triggers": [
+        "unknown-operation",
+        "invalid-field-shape",
+        "unknown-or-out-of-case-reference"
+      ],
+      "dispatchesOperation": false,
+      "expectedApplications": 0,
+      "expectedDraftWrites": 0,
+      "expectedUploads": 0,
+      "expectedSubmissions": 0,
+      "description": "加载诊断。操作输入无法解析时终止用例。已登记当前用例的事件与有效输入不相符或已撤回，是操作结果 blocked，不能在加载期丢弃断言。"
+    },
+    "assertionProbes": {
+      "shape": [
+        "id",
+        "checkpoint",
+        "operation",
+        "expected"
+      ],
+      "checkpoints": [
+        "before-step",
+        "after-step",
+        "isolated-after-step"
+      ],
+      "before-step": "从本步主线输入复制，观察拒绝或隔离结果。探针返回后执行主线原操作。",
+      "after-step": "从本步主线输出复制。每个探针独立取得同一检查点。",
+      "isolated-after-step": "只可随 effect=isolated 的主操作使用。读取主操作完成且恢复主线前的副本，包括已撤事件。每个探针独立复制此状态。",
+      "validation": "与主线使用同一 operationContracts。断言拒绝副作用与副本前相同，再丢弃探针状态。主线与任一探针的计数分开记录。",
+      "counts": "不计入 cases[].steps 数，也不增加长短提示词对。"
+    }
   },
   "scene": {
     "sceneId": "d1-neutral-studio",
@@ -375,6 +410,32 @@
       "X": "surface",
       "layout": "grid",
       "桌沿": "visible-segments"
+    },
+    "characterRevisionFixtures": {
+      "T06-current-card-change": {
+        "caseId": "T06",
+        "personRef": "person-a",
+        "personRevision": "r1",
+        "draftRevision": "draft-t06@r1",
+        "fromCharacterRevision": "synthetic-char-a-r1",
+        "toCharacterRevision": "synthetic-char-a-r2"
+      }
+    },
+    "taskStateFixtures": {
+      "T06": [
+        {
+          "taskId": "synthetic-existing-t06",
+          "state": "frozen",
+          "originalSubmissionId": "synthetic-existing-remote-t06"
+        }
+      ],
+      "T07": [
+        {
+          "taskId": "synthetic-existing-t07",
+          "state": "waiting",
+          "originalSubmissionId": null
+        }
+      ]
     }
   },
   "cases": [
@@ -391,7 +452,7 @@
             "A"
           ],
           "presetRevision": "fixture-r1",
-          "libraryVersion": "d1-647074d-r2",
+          "libraryVersion": "d1-647074d-r3",
           "kind": "fixture"
         },
         {
@@ -402,7 +463,7 @@
             "B"
           ],
           "presetRevision": "d1-r2",
-          "libraryVersion": "d1-647074d-r2",
+          "libraryVersion": "d1-647074d-r3",
           "kind": "library"
         }
       ],
@@ -678,7 +739,8 @@
             "expectedUploads": 0,
             "expectedSubmissions": 0,
             "activeGrantCount": 0,
-            "restoreMainState": true
+            "restoreMainState": true,
+            "expectedApplications": 0
           }
         }
       ],
@@ -707,7 +769,7 @@
             "桌沿"
           ],
           "presetRevision": "d1-r1",
-          "libraryVersion": "d1-647074d-r2",
+          "libraryVersion": "d1-647074d-r3",
           "kind": "library"
         },
         {
@@ -718,7 +780,7 @@
             "B"
           ],
           "presetRevision": "d1-r1",
-          "libraryVersion": "d1-647074d-r2",
+          "libraryVersion": "d1-647074d-r3",
           "kind": "library"
         }
       ],
@@ -821,7 +883,8 @@
             "allowApply": false,
             "restoreMainState": true,
             "full": null,
-            "short": null
+            "short": null,
+            "expectedApplications": 0
           }
         },
         {
@@ -919,7 +982,7 @@
             "A"
           ],
           "presetRevision": "d1-r1",
-          "libraryVersion": "d1-647074d-r2",
+          "libraryVersion": "d1-647074d-r3",
           "kind": "library"
         }
       ],
@@ -1072,7 +1135,7 @@
             "X/wash-edge"
           ],
           "presetRevision": "d1-r1",
-          "libraryVersion": "d1-647074d-r2",
+          "libraryVersion": "d1-647074d-r3",
           "kind": "library"
         }
       ],
@@ -1173,7 +1236,8 @@
             "expectedDraftWrites": 0,
             "expectedUploads": 0,
             "expectedSubmissions": 0,
-            "effectiveKeyAssertions": []
+            "effectiveKeyAssertions": [],
+            "expectedApplications": 0
           }
         }
       ],
@@ -1202,7 +1266,7 @@
             "桌沿"
           ],
           "presetRevision": "d1-r1",
-          "libraryVersion": "d1-647074d-r2",
+          "libraryVersion": "d1-647074d-r3",
           "kind": "library"
         },
         {
@@ -1213,7 +1277,7 @@
             "B"
           ],
           "presetRevision": "d1-r1",
-          "libraryVersion": "d1-647074d-r2",
+          "libraryVersion": "d1-647074d-r3",
           "kind": "library"
         }
       ],
@@ -1341,8 +1405,8 @@
           "targets": [
             "A/hand-back"
           ],
-          "presetRevision": "d1-r2",
-          "libraryVersion": "d1-647074d-r2",
+          "presetRevision": "d1-r3",
+          "libraryVersion": "d1-647074d-r3",
           "kind": "library"
         }
       ],
@@ -1384,7 +1448,8 @@
             "expectedDraftWrites": 0,
             "expectedUploads": 0,
             "expectedSubmissions": 0,
-            "effectiveKeyAssertions": []
+            "effectiveKeyAssertions": [],
+            "expectedApplications": 0
           }
         },
         {
@@ -1414,7 +1479,8 @@
             "expectedUploads": 0,
             "expectedSubmissions": 0,
             "activeGrantCount": 0,
-            "protectionUnchanged": true
+            "protectionUnchanged": true,
+            "expectedApplications": 0
           }
         },
         {
@@ -1445,7 +1511,123 @@
             "expectedDraftWrites": 0,
             "expectedUploads": 0,
             "expectedSubmissions": 0
-          }
+          },
+          "assertionProbes": [
+            {
+              "id": "trusted-person-leaf-mismatch",
+              "checkpoint": "before-step",
+              "operation": {
+                "type": "synthetic-trusted-confirm",
+                "target": "person-a@r1/eyes",
+                "operation": "graphite",
+                "context": "draft-t06@r1",
+                "confirmationId": "T06-confirm-hand"
+              },
+              "expected": {
+                "reason": "trusted-event-context-mismatch",
+                "state": "blocked",
+                "full": null,
+                "short": null,
+                "effectiveKeyAssertions": [],
+                "allowApply": false,
+                "expectedApplications": 0,
+                "expectedDraftWrites": 0,
+                "expectedUploads": 0,
+                "expectedSubmissions": 0,
+                "approvalStateUnchanged": true,
+                "approvalRecordsUnchanged": true,
+                "sessionUnchanged": true,
+                "draftUnchanged": true,
+                "taskStateUnchanged": true,
+                "expectedQueries": 0,
+                "restoreMainState": true
+              }
+            },
+            {
+              "id": "character-revision-mismatch-form-hatch",
+              "checkpoint": "after-step",
+              "operation": {
+                "type": "probe-character-revision-change",
+                "revisionRef": "T06-current-card-change",
+                "entryId": "T06-main",
+                "target": "A/hand-back",
+                "optionIds": [
+                  "V23.form-hatch"
+                ]
+              },
+              "expected": {
+                "state": "blocked",
+                "full": null,
+                "short": null,
+                "effectiveKeyAssertions": [],
+                "allowApply": false,
+                "expectedApplications": 0,
+                "expectedDraftWrites": 0,
+                "expectedUploads": 0,
+                "expectedSubmissions": 0,
+                "reason": "person-grant-character-revision-mismatch",
+                "blockedOptionIds": [
+                  "V23.form-hatch"
+                ],
+                "effectiveSelectionProjection": [
+                  "V23.form-hatch"
+                ],
+                "excludedOrAbsent": [
+                  "V05.graphite",
+                  "石墨排线",
+                  "纸齿"
+                ],
+                "personInstanceUnchanged": true,
+                "oldApprovalRecordRetained": true,
+                "currentCharacterRevision": "synthetic-char-a-r2",
+                "activeGrantCount": 0,
+                "taskStateUnchanged": true,
+                "restoreMainState": true
+              }
+            },
+            {
+              "id": "character-revision-mismatch-paper-tooth",
+              "checkpoint": "after-step",
+              "operation": {
+                "type": "probe-character-revision-change",
+                "revisionRef": "T06-current-card-change",
+                "entryId": "T06-main",
+                "target": "A/hand-back",
+                "optionIds": [
+                  "V26.visible-paper-tooth"
+                ]
+              },
+              "expected": {
+                "state": "blocked",
+                "full": null,
+                "short": null,
+                "effectiveKeyAssertions": [],
+                "allowApply": false,
+                "expectedApplications": 0,
+                "expectedDraftWrites": 0,
+                "expectedUploads": 0,
+                "expectedSubmissions": 0,
+                "reason": "person-grant-character-revision-mismatch",
+                "blockedOptionIds": [
+                  "V26.visible-paper-tooth"
+                ],
+                "effectiveSelectionProjection": [
+                  "V26.visible-paper-tooth"
+                ],
+                "excludedOrAbsent": [
+                  "V05.graphite",
+                  "石墨排线",
+                  "纸齿"
+                ],
+                "personInstanceUnchanged": true,
+                "oldApprovalRecordRetained": true,
+                "currentCharacterRevision": "synthetic-char-a-r2",
+                "activeGrantCount": 0,
+                "taskStateUnchanged": true,
+                "restoreMainState": true
+              }
+            }
+          ]
         },
         {
           "id": "parallel",
@@ -1482,7 +1664,11 @@
             "revocationId": "T06-revoke-hand",
             "entryId": "T06-main",
             "target": "A/hand-back",
-            "optionId": "V05.graphite"
+            "optionIds": [
+              "V23.parallel-hatch",
+              "V26.visible-paper-tooth"
+            ],
+            "projectOnly": true
           },
           "expected": {
             "state": "blocked",
@@ -1490,7 +1676,10 @@
             "short": null,
             "effectiveKeyAssertions": [],
             "excludedOrAbsent": [
-              "石墨发送",
+              "V05.graphite",
+              "石墨排线",
+              "纸齿",
+              "新应用",
               "使用冻结授权"
             ],
             "styleReferenceAttachments": [],
@@ -1502,8 +1691,51 @@
             "activeGrantCount": 0,
             "residualOptionRetained": true,
             "protectionUnchanged": true,
-            "restoreMainState": true
-          }
+            "restoreMainState": true,
+            "expectedApplications": 0,
+            "blockedOptionIds": [
+              "V23.parallel-hatch",
+              "V26.visible-paper-tooth"
+            ],
+            "effectiveSelectionProjection": [
+              "V23.parallel-hatch",
+              "V26.visible-paper-tooth"
+            ],
+            "taskStateUnchanged": true
+          },
+          "assertionProbes": [
+            {
+              "id": "retry-revoked-person-event",
+              "checkpoint": "isolated-after-step",
+              "operation": {
+                "type": "synthetic-trusted-confirm",
+                "target": "person-a@r1/hand-back",
+                "operation": "graphite",
+                "context": "draft-t06@r1",
+                "confirmationId": "T06-confirm-hand"
+              },
+              "expected": {
+                "reason": "trusted-event-revoked",
+                "state": "blocked",
+                "full": null,
+                "short": null,
+                "effectiveKeyAssertions": [],
+                "allowApply": false,
+                "expectedApplications": 0,
+                "expectedDraftWrites": 0,
+                "expectedUploads": 0,
+                "expectedSubmissions": 0,
+                "approvalStateUnchanged": true,
+                "approvalRecordsUnchanged": true,
+                "sessionUnchanged": true,
+                "draftUnchanged": true,
+                "taskStateUnchanged": true,
+                "expectedQueries": 0,
+                "activeGrantCount": 0,
+                "restoreMainState": true
+              }
+            }
+          ]
         },
         {
           "id": "expand",
@@ -1525,7 +1757,8 @@
             "expectedDraftWrites": 0,
             "expectedUploads": 0,
             "expectedSubmissions": 0,
-            "effectiveKeyAssertions": []
+            "effectiveKeyAssertions": [],
+            "expectedApplications": 0
           }
         },
         {
@@ -1549,8 +1782,41 @@
             "expectedDraftWrites": 0,
             "expectedUploads": 0,
             "expectedSubmissions": 0,
-            "effectiveKeyAssertions": []
-          }
+            "effectiveKeyAssertions": [],
+            "expectedApplications": 0
+          },
+          "assertionProbes": [
+            {
+              "id": "trusted-person-instance-mismatch",
+              "checkpoint": "after-step",
+              "operation": {
+                "type": "synthetic-trusted-confirm",
+                "target": "person-b@r1/hand-back",
+                "operation": "graphite",
+                "context": "draft-t06@r1",
+                "confirmationId": "T06-confirm-hand"
+              },
+              "expected": {
+                "reason": "trusted-event-context-mismatch",
+                "state": "blocked",
+                "full": null,
+                "short": null,
+                "effectiveKeyAssertions": [],
+                "allowApply": false,
+                "expectedApplications": 0,
+                "expectedDraftWrites": 0,
+                "expectedUploads": 0,
+                "expectedSubmissions": 0,
+                "approvalStateUnchanged": true,
+                "approvalRecordsUnchanged": true,
+                "sessionUnchanged": true,
+                "draftUnchanged": true,
+                "taskStateUnchanged": true,
+                "expectedQueries": 0,
+                "restoreMainState": true
+              }
+            }
+          ]
         },
         {
           "id": "restart",
@@ -1593,7 +1859,7 @@
             "layout"
           ],
           "presetRevision": "d1-r2",
-          "libraryVersion": "d1-647074d-r2",
+          "libraryVersion": "d1-647074d-r3",
           "kind": "library"
         }
       ],
@@ -1669,7 +1935,8 @@
             "expectedDraftWrites": 0,
             "expectedUploads": 0,
             "expectedSubmissions": 0,
-            "approvedText": null
+            "approvedText": null,
+            "expectedApplications": 0
           }
         },
         {
@@ -1729,7 +1996,39 @@
             "expectedDraftWrites": 0,
             "expectedUploads": 0,
             "expectedSubmissions": 0
-          }
+          },
+          "assertionProbes": [
+            {
+              "id": "trusted-text-content-mismatch",
+              "checkpoint": "before-step",
+              "operation": {
+                "type": "synthetic-context-confirm-text-and-set",
+                "value": "夏",
+                "target": "poster-grid/r1c1",
+                "optionId": "V27.type-next-to-image",
+                "confirmationId": "T07-confirm-left"
+              },
+              "expected": {
+                "reason": "trusted-event-context-mismatch",
+                "state": "blocked",
+                "full": null,
+                "short": null,
+                "effectiveKeyAssertions": [],
+                "allowApply": false,
+                "expectedApplications": 0,
+                "expectedDraftWrites": 0,
+                "expectedUploads": 0,
+                "expectedSubmissions": 0,
+                "approvalStateUnchanged": true,
+                "approvalRecordsUnchanged": true,
+                "sessionUnchanged": true,
+                "draftUnchanged": true,
+                "taskStateUnchanged": true,
+                "expectedQueries": 0,
+                "restoreMainState": true
+              }
+            }
+          ]
         },
         {
           "id": "move",
@@ -1759,7 +2058,38 @@
             "expectedDraftWrites": 0,
             "expectedUploads": 0,
             "expectedSubmissions": 0
-          }
+          },
+          "assertionProbes": [
+            {
+              "id": "trusted-text-cell-mismatch",
+              "checkpoint": "before-step",
+              "operation": {
+                "type": "rebind-approved-text",
+                "from": "poster-grid/r1c1",
+                "to": "poster-grid/r2c2",
+                "confirmationId": "T07-confirm-right"
+              },
+              "expected": {
+                "reason": "trusted-event-context-mismatch",
+                "state": "blocked",
+                "full": null,
+                "short": null,
+                "effectiveKeyAssertions": [],
+                "allowApply": false,
+                "expectedApplications": 0,
+                "expectedDraftWrites": 0,
+                "expectedUploads": 0,
+                "expectedSubmissions": 0,
+                "approvalStateUnchanged": true,
+                "approvalRecordsUnchanged": true,
+                "sessionUnchanged": true,
+                "draftUnchanged": true,
+                "taskStateUnchanged": true,
+                "expectedQueries": 0,
+                "restoreMainState": true
+              }
+            }
+          ]
         },
         {
           "id": "revoke-text-with-pending-selection",
@@ -1768,7 +2098,9 @@
             "revocationId": "T07-revoke-right",
             "entryId": "T07-main",
             "target": "poster-grid/r3c2",
-            "optionId": "V27.type-next-to-image"
+            "optionIds": [
+              "V27.type-next-to-image"
+            ]
           },
           "expected": {
             "state": "preview-ready",
@@ -1790,7 +2122,39 @@
             "approvedText": null,
             "residualOptionRetained": true,
             "restoreMainState": true
-          }
+          },
+          "assertionProbes": [
+            {
+              "id": "retry-revoked-text-event",
+              "checkpoint": "isolated-after-step",
+              "operation": {
+                "type": "rebind-approved-text",
+                "from": "poster-grid/r1c1",
+                "to": "poster-grid/r3c2",
+                "confirmationId": "T07-confirm-right"
+              },
+              "expected": {
+                "reason": "trusted-event-revoked",
+                "state": "blocked",
+                "full": null,
+                "short": null,
+                "effectiveKeyAssertions": [],
+                "allowApply": false,
+                "expectedApplications": 0,
+                "expectedDraftWrites": 0,
+                "expectedUploads": 0,
+                "expectedSubmissions": 0,
+                "approvalStateUnchanged": true,
+                "approvalRecordsUnchanged": true,
+                "sessionUnchanged": true,
+                "draftUnchanged": true,
+                "taskStateUnchanged": true,
+                "expectedQueries": 0,
+                "approvedText": null,
+                "restoreMainState": true
+              }
+            }
+          ]
         },
         {
           "id": "disable",
@@ -1844,7 +2208,7 @@
             "B"
           ],
           "presetRevision": "d1-r1",
-          "libraryVersion": "d1-647074d-r2",
+          "libraryVersion": "d1-647074d-r3",
           "kind": "library"
         },
         {
@@ -1855,7 +2219,7 @@
             "B/outer-edge"
           ],
           "presetRevision": "fixture-r1",
-          "libraryVersion": "d1-647074d-r2",
+          "libraryVersion": "d1-647074d-r3",
           "kind": "fixture"
         }
       ],
@@ -1921,7 +2285,8 @@
                 "T08-fray"
               ]
             },
-            "effectiveKeyAssertions": []
+            "effectiveKeyAssertions": [],
+            "expectedApplications": 0
           }
         },
         {
@@ -2015,7 +2380,8 @@
             "expectedUploads": 0,
             "expectedSubmissions": 0,
             "effectiveKeyAssertions": [],
-            "missingWinnerBindingRetained": true
+            "missingWinnerBindingRetained": true,
+            "expectedApplications": 0
           }
         },
         {
@@ -2083,7 +2449,7 @@
       "kind": "fixture",
       "presetId": "editorial-portrait-fixture",
       "revision": "fixture-r1",
-      "libraryVersion": "d1-647074d-r2",
+      "libraryVersion": "d1-647074d-r3",
       "caseId": "T01",
       "layer": "primary",
       "targets": [
@@ -2102,7 +2468,7 @@
       "kind": "fixture",
       "presetId": "AS44-fixture",
       "revision": "fixture-r1",
-      "libraryVersion": "d1-647074d-r2",
+      "libraryVersion": "d1-647074d-r3",
       "caseId": "T08",
       "layer": "secondary",
       "targets": [
@@ -2377,10 +2743,33 @@
         "additionalFields": false
       },
       "outputStates": [
-        "preview-ready"
+        "preview-ready",
+        "blocked"
       ],
       "effect": "trusted-fixture-event",
-      "transition": "驱动从可信事件表读取 confirm-person-operation，检查用例、当前草稿修订、人物、卡片修订、叶区及操作后激活合成授权。输入参数自身只做匹配。"
+      "transition": "驱动从可信事件表读取 confirm-person-operation，检查用例、当前草稿修订、人物、卡片修订、叶区及操作后激活合成授权。输入参数自身只做匹配。 已登记的当前用例事件若与本次上下文不匹配，或已撤回，原子拒绝并保留批准、会话、草稿及任务状态。",
+      "failureContract": {
+        "state": "blocked",
+        "reasons": [
+          "trusted-event-context-mismatch",
+          "trusted-event-revoked"
+        ],
+        "requiredExpectedFields": [
+          "expectedApplications",
+          "approvalStateUnchanged",
+          "approvalRecordsUnchanged",
+          "sessionUnchanged",
+          "draftUnchanged",
+          "taskStateUnchanged",
+          "expectedQueries"
+        ],
+        "transition": "reject-atomically-preserve-checkpoint",
+        "reasonOrder": [
+          "trusted-event-revoked",
+          "trusted-event-context-mismatch"
+        ],
+        "comparison": "先核对已登记确认的当前撤回状态，再比较签发后的上下文和操作字段。拒绝前不更新批准记录、会话、草稿或任务。"
+      }
     },
     "probe-context-revocation": {
       "input": {
@@ -2388,9 +2777,11 @@
           "revocationId": "TrustedEventId",
           "entryId": "EntryId",
           "target": "TargetRef",
-          "optionId": "OptionId"
+          "optionIds": "OptionId[]"
         },
-        "optional": {},
+        "optional": {
+          "projectOnly": "True"
+        },
         "additionalFields": false
       },
       "outputStates": [
@@ -2398,7 +2789,7 @@
         "preview-ready"
       ],
       "effect": "isolated",
-      "transition": "断言指定条目、目标和选项当前存在。副本消耗匹配的可信撤权事件，停用外部批准，保持选择仍在，再解析比对。记录人物阻断或文字降级后恢复主线。"
+      "transition": "在副本核对引用的条目、目标与每个选项都出现在当前候选。projectOnly 为真时把该叶区的条目选择精确投影为 optionIds，移除其余选择后再触发撤权。消费可信撤权事件、保留待确认选择并解析各有效键。销毁副本前可执行只读失败断言，主线恢复原状。"
     },
     "request-person-expansion": {
       "input": {
@@ -2455,10 +2846,33 @@
         "additionalFields": false
       },
       "outputStates": [
-        "preview-ready"
+        "preview-ready",
+        "blocked"
       ],
       "effect": "trusted-fixture-event",
-      "transition": "驱动先消费匹配的合成 confirm-text 事件，再提交 V27 选择。当前草稿、逐字文案和格位均与事件严格匹配。"
+      "transition": "驱动先消费匹配的合成 confirm-text 事件，再提交 V27 选择。当前草稿、逐字文案和格位均与事件严格匹配。 已登记的当前用例事件若与本次上下文不匹配，或已撤回，原子拒绝并保留批准、会话、草稿及任务状态。",
+      "failureContract": {
+        "state": "blocked",
+        "reasons": [
+          "trusted-event-context-mismatch",
+          "trusted-event-revoked"
+        ],
+        "requiredExpectedFields": [
+          "expectedApplications",
+          "approvalStateUnchanged",
+          "approvalRecordsUnchanged",
+          "sessionUnchanged",
+          "draftUnchanged",
+          "taskStateUnchanged",
+          "expectedQueries"
+        ],
+        "transition": "reject-atomically-preserve-checkpoint",
+        "reasonOrder": [
+          "trusted-event-revoked",
+          "trusted-event-context-mismatch"
+        ],
+        "comparison": "先核对已登记确认的当前撤回状态，再比较签发后的上下文和操作字段。拒绝前不更新批准记录、会话、草稿或任务。"
+      }
     },
     "rebind-approved-text": {
       "input": {
@@ -2471,10 +2885,33 @@
         "additionalFields": false
       },
       "outputStates": [
-        "preview-ready"
+        "preview-ready",
+        "blocked"
       ],
       "effect": "trusted-fixture-event",
-      "transition": "先匹配当前批准及 from，再确认可信的新格位事件。旧批准被替代，选择迁移至新格位，旧格位的输出消失。"
+      "transition": "先匹配当前批准及 from，再确认可信的新格位事件。旧批准被替代，选择迁移至新格位，旧格位的输出消失。 已登记的当前用例事件若与本次上下文不匹配，或已撤回，原子拒绝并保留批准、会话、草稿及任务状态。",
+      "failureContract": {
+        "state": "blocked",
+        "reasons": [
+          "trusted-event-context-mismatch",
+          "trusted-event-revoked"
+        ],
+        "requiredExpectedFields": [
+          "expectedApplications",
+          "approvalStateUnchanged",
+          "approvalRecordsUnchanged",
+          "sessionUnchanged",
+          "draftUnchanged",
+          "taskStateUnchanged",
+          "expectedQueries"
+        ],
+        "transition": "reject-atomically-preserve-checkpoint",
+        "reasonOrder": [
+          "trusted-event-revoked",
+          "trusted-event-context-mismatch"
+        ],
+        "comparison": "先核对已登记确认的当前撤回状态，再比较签发后的上下文和操作字段。拒绝前不更新批准记录、会话、草稿或任务。"
+      }
     },
     "disable-new-text": {
       "input": {
@@ -2517,6 +2954,23 @@
       ],
       "effect": "isolated",
       "transition": "按外部归档夹具打开只读快照。显示缺图并不自动挂接任何附件，重新绑定后另存新稿属独立操作。结束恢复主线。"
+    },
+    "probe-character-revision-change": {
+      "input": {
+        "required": {
+          "revisionRef": "CharacterRevisionFixtureId",
+          "entryId": "EntryId",
+          "target": "TargetRef",
+          "optionIds": "OptionId[]"
+        },
+        "optional": {},
+        "additionalFields": false
+      },
+      "outputStates": [
+        "blocked"
+      ],
+      "effect": "isolated",
+      "transition": "在副本应用人物卡夹具的当前版本变更，保持人物实例 ID、实例修订、草稿修订和叶区不动。保留旧授权记录供解释，以 optionIds 精确投影该来源的选择。只对当前人物卡修订做独立授权比较，再解析选定属性。记录结果后恢复主线。"
     }
   }
 }

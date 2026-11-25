@@ -3,7 +3,7 @@
   "schemaVersion": 2,
   "schemaScope": "D1 交接文档格式",
   "libraryId": "yingzuo-art-style",
-  "libraryVersion": "d1-647074d-r2",
+  "libraryVersion": "d1-647074d-r3",
   "baseline": {
     "pr": 16,
     "commit": "647074df7ad59f1e47136a9b0687ad5beed92222"
@@ -1007,10 +1007,15 @@
           "draftRevision",
           "personRef",
           "personRevision",
+          "characterRevision",
           "leaf",
           "operation"
         ],
-        "onMissingOrRevoked": "block-person-scope"
+        "requiredValues": {
+          "operation": "graphite"
+        },
+        "onMissingOrRevoked": "block-person-scope",
+        "evaluation": "independent-per-effective-key"
       }
     },
     {
@@ -1033,7 +1038,24 @@
       },
       "full": "{target}以顺体面转向的石墨排线建调",
       "short": "{target}顺形石墨排线",
-      "emitPrompt": true
+      "emitPrompt": true,
+      "requiresContext": {
+        "owner": "CharacterContext",
+        "recordType": "currentSubjectGrant",
+        "match": [
+          "draftRevision",
+          "personRef",
+          "personRevision",
+          "characterRevision",
+          "leaf",
+          "operation"
+        ],
+        "requiredValues": {
+          "operation": "graphite"
+        },
+        "onMissingOrRevoked": "block-person-scope",
+        "evaluation": "independent-per-effective-key"
+      }
     },
     {
       "id": "V23.parallel-hatch",
@@ -1055,7 +1077,24 @@
       },
       "full": "{target}用同向平行石墨排线的疏密塑形",
       "short": "{target}平行石墨排线",
-      "emitPrompt": true
+      "emitPrompt": true,
+      "requiresContext": {
+        "owner": "CharacterContext",
+        "recordType": "currentSubjectGrant",
+        "match": [
+          "draftRevision",
+          "personRef",
+          "personRevision",
+          "characterRevision",
+          "leaf",
+          "operation"
+        ],
+        "requiredValues": {
+          "operation": "graphite"
+        },
+        "onMissingOrRevoked": "block-person-scope",
+        "evaluation": "independent-per-effective-key"
+      }
     },
     {
       "id": "V26.visible-paper-tooth",
@@ -1077,7 +1116,24 @@
       },
       "full": "{target}浅灰层之间保留可见纸齿",
       "short": "{target}浅灰露纸齿",
-      "emitPrompt": true
+      "emitPrompt": true,
+      "requiresContext": {
+        "owner": "CharacterContext",
+        "recordType": "currentSubjectGrant",
+        "match": [
+          "draftRevision",
+          "personRef",
+          "personRevision",
+          "characterRevision",
+          "leaf",
+          "operation"
+        ],
+        "requiredValues": {
+          "operation": "graphite"
+        },
+        "onMissingOrRevoked": "block-person-scope",
+        "evaluation": "independent-per-effective-key"
+      }
     },
     {
       "id": "V19.modular-grid",
@@ -1305,7 +1361,7 @@
     {
       "presetId": "AS01",
       "revision": "d1-r1",
-      "libraryVersion": "d1-647074d-r2",
+      "libraryVersion": "d1-647074d-r3",
       "name": "观察式摄影",
       "catalog": "摄影史与影像语言",
       "outputUnit": "单图",
@@ -1438,7 +1494,7 @@
     {
       "presetId": "AS07",
       "revision": "d1-r2",
-      "libraryVersion": "d1-647074d-r2",
+      "libraryVersion": "d1-647074d-r3",
       "name": "写实人物与背景丝印",
       "catalog": "编辑与时装图像",
       "outputUnit": "单图",
@@ -1589,7 +1645,7 @@
     {
       "presetId": "AS13",
       "revision": "d1-r1",
-      "libraryVersion": "d1-647074d-r2",
+      "libraryVersion": "d1-647074d-r3",
       "name": "新艺术装饰框",
       "catalog": "历史装饰与设计运动",
       "outputUnit": "版面",
@@ -1715,7 +1771,7 @@
     {
       "presetId": "AS19",
       "revision": "d1-r1",
-      "libraryVersion": "d1-647074d-r2",
+      "libraryVersion": "d1-647074d-r3",
       "name": "局部透明水彩",
       "catalog": "绘画与水性媒介",
       "outputUnit": "单图",
@@ -1845,7 +1901,7 @@
     {
       "presetId": "AS25",
       "revision": "d1-r1",
-      "libraryVersion": "d1-647074d-r2",
+      "libraryVersion": "d1-647074d-r3",
       "name": "黑白木刻",
       "catalog": "版画与印刷",
       "outputUnit": "单图",
@@ -1965,8 +2021,8 @@
     },
     {
       "presetId": "AS31",
-      "revision": "d1-r2",
-      "libraryVersion": "d1-647074d-r2",
+      "revision": "d1-r3",
+      "libraryVersion": "d1-647074d-r3",
       "name": "石墨人物转译",
       "catalog": "线绘与插画",
       "outputUnit": "单图",
@@ -2039,7 +2095,8 @@
       "editingNotes": [
         "V23 在获准叶区选顺形或平行排线。V26 仍单独有效。",
         "由授权裁决生成保护句。人物锁如果无法分割表达则停止。",
-        "V10 读取当前人物保护和授权状态。导入值不参与裁决。授权撤回后，残留石墨选择仍需重新确认。"
+        "V10 读取当前人物保护和授权状态。导入值不参与裁决。授权撤回后，残留石墨选择仍需重新确认。",
+        "V05、V23 的两种排线及 V26 露纸各自要求同一已绑定叶区的当前石墨授权。人物卡修订独立于场内人物实例比较。单键借用、导入、恢复与长短渲染都重验规定元组。"
       ],
       "fusionDefaults": {
         "primaryCount": 1,
@@ -2092,7 +2149,7 @@
     {
       "presetId": "AS37",
       "revision": "d1-r2",
-      "libraryVersion": "d1-647074d-r2",
+      "libraryVersion": "d1-647074d-r3",
       "name": "模块化海报",
       "catalog": "平面编排与海报",
       "outputUnit": "版面",
@@ -2223,7 +2280,7 @@
     {
       "presetId": "AS43",
       "revision": "d1-r1",
-      "libraryVersion": "d1-647074d-r2",
+      "libraryVersion": "d1-647074d-r3",
       "name": "摄影剪纸拼贴",
       "catalog": "拼贴与混合媒介",
       "outputUnit": "单图",
@@ -2439,6 +2496,22 @@
     {
       "ruleId": "D1-07",
       "description": "网点选项自身只写网点。由当前解析确认具体印刷叶区与受保护人物轮廓邻接后，可同时给长短模式注入一次交界保护。无人物或无邻接不注入，边界无法安全分离时停止。"
+    },
+    {
+      "ruleId": "D1-08",
+      "appliesToOptionIds": [
+        "V05.graphite",
+        "V23.form-hatch",
+        "V23.parallel-hatch",
+        "V26.visible-paper-tooth"
+      ],
+      "evaluationPoints": [
+        "effective-key-resolution",
+        "imported-or-restored-selection-resolution",
+        "full-and-short-render",
+        "application"
+      ],
+      "description": "同一有效叶区上的每个石墨属性独立核验当前授权。V05 缺席时也执行，授权必须同时匹配当前草稿、人物实例、实例修订、人物卡修订、精确叶区及 graphite 操作。导入只恢复选择意图。撤回、人物卡修订不符或许可失效时保留待确认意图，阻止该范围的渲染与应用。"
     }
   ],
   "compatibilityMappings": [],
