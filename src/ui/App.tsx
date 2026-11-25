@@ -46,8 +46,9 @@ const sameDraft=(a:DraftValue|undefined,b:DraftValue|undefined)=>!!a&&!!b&&draft
 const embedded=new URLSearchParams(location.search).get('embedded')==='1';
 const standalone=new URLSearchParams(location.search).get('standalone')==='1'&&window.top===window;
 const workbenchTarget=standalone?'standalone':new URLSearchParams(location.search).get('token');
-type ColorUndoEntry={before?:ParameterBlock;after:ParameterBlock;source?:string;character:string};
-function colorUndoConflict(entry:ColorUndoEntry,draft:WorkbenchDraft,character:string){
+type ColorUndoEntry={before?:ParameterBlock;after:ParameterBlock;source?:string;character:string;colorRevision:string};
+function colorUndoConflict(entry:ColorUndoEntry,draft:WorkbenchDraft,character:string,colorRevision?:string){
+ if(entry.colorRevision!==colorRevision)return '摄影色彩的撤销记录已过期';
  if((draft.sourceId||undefined)!==entry.source||character!==entry.character)return '创作人物或样片已切换';
  const active=draft.inputs?.parameters?.find(block=>block.id==='photographic_color');
  if(!active)return '当前草稿已移除摄影色彩';
@@ -61,6 +62,8 @@ function Workbench(){
  const [provider,setProvider]=useState<Provider>('codex');const [state,setState]=useState<AppState>();const [loadError,setLoadError]=useState('');const [dialog,setDialog]=useState<DialogState>();const [toasts,setToasts]=useState<Toast[]>([]);const [prompt,setPrompt]=useState('');const [mode,setMode]=useState<Mode>('reference');const [ratio,setRatio]=useState<Ratio>('3:4');const [count,setCount]=useState(1);const [batch,setBatch]=useState<Batch>('variants');const [variables,setVariables]=useState<Record<string,string>>({});const [preserveFrom,setPreserveFrom]=useState<PreserveSelection>(emptyPreserveSelection);const [preserveOptions,setPreserveOptions]=useState<PreserveSelection>(()=>preserveOptionsFor(emptyPreserveSelection()));const [modifications,setModifications]=useState('');const [modificationReferences,setModificationReferences]=useState<ModificationReference[]>([]);const [modificationUploading,setModificationUploading]=useState(false);const [savedRequirements,setSavedRequirements]=useState('');const [busy,setBusy]=useState('');const [dragging,setDragging]=useState(false);const [collapsed,setCollapsed]=useState(false);const [galleryFavorites,setGalleryFavorites]=useState(false);const [queueExpanded,setQueueExpanded]=useState(false);const [queueFilter,setQueueFilter]=useState<'all'|'attention'>('all');const [mobilePanel,setMobilePanel]=useState<'gallery'|'queue'>();
  const requirements={preserveFrom,preserveOptions,modifications:modifications.trim(),modificationReferences:modificationReferences.map(reference=>({...reference,instruction:reference.instruction.trim()}))};const requirementsKey=JSON.stringify(requirements);
  const [photographicUndo,setPhotographicUndo]=useState<ColorUndoEntry>();
+ const undoToken=useRef<symbol|undefined>(undefined),undoWriting=useRef(false);
+ const localEdit=useRef(0),localColorEdit=useRef(0);
  const [colorSession,setColorSession]=useState<{sourceId?:string;extract?:boolean;scheme?:string;page:'配色设计'|'图片分析'|'摄影调色'}>();
  const [savedSelections,setSavedSelections]=useState('');const [draftSaveStatus,setDraftSaveStatus]=useState('草稿已保存');const [draftConflict,setDraftConflict]=useState(false);const [viewActive,setViewActive]=useState(true);const viewEpoch=useRef(0);
  const localDraft=useRef<DraftValue>({prompt:''});const confirmedDraft=useRef<DraftValue|undefined>(undefined);const remoteDraft=useRef<DraftValue|undefined>(undefined);const writingDraft=useRef<DraftValue|undefined>(undefined);const draftDirty=useRef(false);const conflictRef=useRef(false);const suspended=useRef(false);const saveTimer=useRef<number|undefined>(undefined);const saveChain=useRef<Promise<boolean>>(Promise.resolve(true));
@@ -74,6 +77,7 @@ function Workbench(){
   if(saveTimer.current!==undefined){window.clearTimeout(saveTimer.current);saveTimer.current=undefined;}
   const pending=saveChain.current.catch(()=>false).then(async()=>{
    if(!initialized.current||!draftDirty.current)return true;
+   if(undoWriting.current)return false;
    if(conflictRef.current||suspended.current&&!allowSuspended)return false;
    const candidate={...localDraft.current};const expected=confirmedDraft.current&&{...confirmedDraft.current};if(!expected)return false;writingDraft.current=candidate;setDraftSaveStatus('正在保存草稿…');
    try{const result=await rpc<{saved?:boolean;draft?:AppState['draft']}>('draft.save',{...candidate,expectedDraft:expected});const saved=normalizeDraft(result?.draft??candidate);remoteDraft.current=saved;
@@ -83,7 +87,12 @@ function Workbench(){
   });saveChain.current=pending;return pending;
  },[]);
  const changeLocalDraft=useCallback((next:DraftValue,autosave=true)=>{
-  const sourceChanged=next.sourceId!==localDraft.current.sourceId;const draft=normalizeDraft(sourceChanged?{...next,preparationJobs:undefined,outputs:next.outputs??localDraft.current.outputs,inputs:{...inputSelection(next.inputs??localDraft.current.inputs,controlsRef.current.mode,stateRef.current),decompose:false,white:false,sketch:false,extraWhiteIds:undefined,extraDecomposeIds:undefined,decomposeId:undefined,whiteId:undefined,sketchId:undefined}}:next);if(localDraft.current.sourceId!==draft.sourceId||localDraft.current.prompt!==draft.prompt)revision.current++;localDraft.current=draft;promptRef.current=draft.prompt;setPrompt(draft.prompt);
+  localEdit.current++;
+  const sourceChanged=next.sourceId!==localDraft.current.sourceId;
+  if(sourceChanged||draftSignature(next.inputs?.parameters?.find(b=>b.id==='photographic_color'))!==draftSignature(localDraft.current.inputs?.parameters?.find(b=>b.id==='photographic_color'))){
+   localColorEdit.current++;setPhotographicUndo(undefined);
+  }
+  const draft=normalizeDraft(sourceChanged?{...next,preparationJobs:undefined,outputs:next.outputs??localDraft.current.outputs,inputs:{...inputSelection(next.inputs??localDraft.current.inputs,controlsRef.current.mode,stateRef.current),decompose:false,white:false,sketch:false,extraWhiteIds:undefined,extraDecomposeIds:undefined,decomposeId:undefined,whiteId:undefined,sketchId:undefined}}:next);if(localDraft.current.sourceId!==draft.sourceId||localDraft.current.prompt!==draft.prompt)revision.current++;localDraft.current=draft;promptRef.current=draft.prompt;setPrompt(draft.prompt);
   if(stateRef.current){const visible={...stateRef.current,draft:{...draft}};stateRef.current=visible;setState(visible);}
   if(sameDraft(draft,remoteDraft.current)){confirmedDraft.current=remoteDraft.current;conflictRef.current=false;setDraftConflict(false);}
   draftDirty.current=!sameDraft(draft,confirmedDraft.current);setDraftSaveStatus(draftDirty.current?'本地配方待保存':'草稿已保存');
@@ -98,8 +107,10 @@ function Workbench(){
   const request=++requestId.current;try{const next=await getState();if(request!==requestId.current)return;
    const incoming=normalizeDraft(next.draft);remoteDraft.current=incoming;
    const onlyBindingsChanged=sameDraft({...incoming,preparationJobs:localDraft.current.preparationJobs},localDraft.current);
+   if(!undoWriting.current){
    if(!initialized.current||sameDraft(localDraft.current,incoming)||!draftDirty.current&&(syncDraft||editingColor.current||incoming.sourceId!==localDraft.current.sourceId||onlyBindingsChanged||draftSignature(incoming.inputs?.parameters)!==draftSignature(localDraft.current.inputs?.parameters)))adoptDraft(incoming);
    else if(!sameDraft(incoming,confirmedDraft.current)&&!sameDraft(incoming,writingDraft.current)){if(draftDirty.current){conflictRef.current=true;setDraftConflict(true);setDraftSaveStatus('本地配方未覆盖其他网页的新草稿');}else revision.current++;}
+   }
    const selection=normalizePreserveSelection(next.prefs.quick.preserveFrom);const options=preserveOptionsFor(selection,next.prefs.quick.preserveOptions);const text=modificationText(next.prefs.quick.modifications);const references=normalizeModificationReferences(next.prefs.quick.modificationReferences);const incomingRequirements={preserveFrom:selection,preserveOptions:options,modifications:text,modificationReferences:references};const key=JSON.stringify(incomingRequirements);
    requirementsBaseline.current=key;setSavedRequirements(key);setSavedSelections(JSON.stringify({inputs:generationInputMasks(inputSelection(undefined,next.prefs.quick.mode,next)),outputs:normalizeOutputs(next.prefs.quick.outputs)}));if(!initialized.current||!requirementsDirty.current||JSON.stringify(requirementsRef.current)===key){requirementsRef.current=incomingRequirements;requirementsDirty.current=false;setPreserveFrom(selection);setPreserveOptions(options);setModifications(text);setModificationReferences(references);}
    const template=next.templates.find(item=>item.id===next.prefs.quick.reverseTemplateId&&item.kind==='reverse'&&!item.deletedAt);const incomingControls={provider:next.prefs.quick.provider??'codex',mode:next.prefs.quick.mode,ratio:next.prefs.quick.ratio,count:next.prefs.quick.count,batch:next.prefs.quick.batch,variables:variableDefaults(template,next.prefs.quick.variables)};const controlKey=JSON.stringify(incomingControls);controlsBaseline.current=controlKey;
@@ -166,19 +177,22 @@ function Workbench(){
   await refresh();if(isCurrent())setDialog(undefined);notify(slot==='source'?'已保存样片选择':referenceLabels[slot]+'已添加并勾选');
  });}
  function openColor(sourceId?:string,page:'配色设计'|'图片分析'|'摄影调色'='配色设计',extract=false){setColorSession(current=>current??{sourceId,page,extract});}
- function colorVersion(s:AppState,d:DraftValue){return draftSignature([d,s.prefs.quick.characterId,s.cards.filter(c=>c.id===s.prefs.quick.characterId||d.inputs?.additionalCardIds?.includes(c.id)).map(c=>[c.id,c.updatedAt,c.deletedAt]),s.templates.filter(t=>t.id===d.inputs?.generationRecipeId).map(t=>[t.id,t.version,t.deletedAt]),baseReferences({...s,draft:d},controlsRef.current.mode),controlsRef.current.mode])!;}
+ function colorVersion(s:AppState,d:DraftValue){return draftSignature([d,s.colorRevision,s.prefs.quick.characterId,s.cards.filter(c=>c.id===s.prefs.quick.characterId||d.inputs?.additionalCardIds?.includes(c.id)).map(c=>[c.id,c.updatedAt,c.deletedAt]),s.templates.filter(t=>t.id===d.inputs?.generationRecipeId).map(t=>[t.id,t.version,t.deletedAt]),baseReferences({...s,draft:d},controlsRef.current.mode),controlsRef.current.mode])!;}
  const commitColor:CreationHost['commit']=async(block,append,expected)=>{
+  if(undoToken.current)throw Error('摄影色彩正在撤销，请稍后再应用');
   if(!await flushDraft())throw Error('草稿已发生冲突，请先核对工作台草稿');
   const latest=await getState(),old=normalizeDraft(latest.draft);
   if(colorVersion(latest,old)!==expected||colorVersion(stateRef.current!,localDraft.current)!==expected)throw Error('人物或草稿已更新，请重新预览');
   const inputs=currentInputs(),previous=inputs.parameters?.find(b=>b.id===block.id);
   const next=applyCreativeColor(old,inputs,block,append);
   if(block.adoptedPalette)await rpc('studio.colors.checkAdoption',{adoptedPalette:block.adoptedPalette});
-  const saved=await rpc<{saved:boolean;draft:WorkbenchDraft}>('draft.save',{...next,expectedDraft:old,expectedCharacter:latest.prefs.quick.characterId});
+  const saved=await rpc<{saved:boolean;draft:WorkbenchDraft;colorRevision:string}>('draft.save',{...next,expectedDraft:old,expectedCharacter:latest.prefs.quick.characterId,...(block.id==='photographic_color'?{expectedColorRevision:latest.colorRevision??'',colorAction:'apply'}:{})});
   if(!saved.saved)throw Error('草稿版本已变化，请重新预览');
   if(block.id==='photographic_color'){
    const after=saved.draft.inputs?.parameters?.find(b=>b.id===block.id);
-   if(draftSignature(previous)!==draftSignature(after))setPhotographicUndo(after&&!append?{before:previous,after,source:saved.draft.sourceId||undefined,character:latest.prefs.quick.characterId}:undefined);
+   if(!after||append)setPhotographicUndo(undefined);
+   else if(draftSignature(previous)!==draftSignature(after))setPhotographicUndo({before:previous,after,source:saved.draft.sourceId||undefined,character:latest.prefs.quick.characterId,colorRevision:saved.colorRevision});
+   else setPhotographicUndo(entry=>entry&&entry.colorRevision===latest.colorRevision?{...entry,colorRevision:saved.colorRevision}:undefined);
   }
   adoptDraft(normalizeDraft(saved.draft));await refresh();
  };
@@ -187,21 +201,50 @@ function Workbench(){
  }
  async function undoPhotographic(){
   const entry=photographicUndo;
-  if(!entry)return;
-  if(!await flushDraft())throw Error('草稿已变化，请先核对草稿');
-  const latest=await getState(),old=normalizeDraft(latest.draft);
-  const parameters=old.inputs?.parameters??[];
-  const conflict=colorUndoConflict(entry,old,latest.prefs.quick.characterId);
-  if(conflict){
-   setPhotographicUndo(current=>current===entry?undefined:current);
-   await refresh(true);
-   notify(conflict+'，已保留当前草稿');
-   return;
+  if(!entry||undoToken.current)return;
+  const token=Symbol('photographic undo');
+  undoToken.current=token;
+  try{
+   if(!await flushDraft())throw Error('草稿已变化，请先核对草稿');
+   const latest=await getState(),old=normalizeDraft(latest.draft);
+   const conflict=colorUndoConflict(entry,old,latest.prefs.quick.characterId,latest.colorRevision);
+   if(conflict){setPhotographicUndo(undefined);notify(conflict+'，已保留当前草稿');return;}
+   if(!sameDraft(old,confirmedDraft.current)||!sameDraft(old,localDraft.current))throw Error('草稿已更新，请核对后再撤销');
+   const editAtStart=localEdit.current,colorAtStart=localColorEdit.current;
+   const restore=(blocks:ParameterBlock[]=[])=>blocks.flatMap(b=>b.id!=='photographic_color'?[b]:entry.before?[entry.before]:[]);
+   undoWriting.current=true;
+   const result=await rpc<{saved:boolean;draft:WorkbenchDraft;colorRevision:string}>('draft.save',{
+    ...old,inputs:{...old.inputs,parameters:restore(old.inputs?.parameters)},expectedDraft:old,
+    expectedCharacter:entry.character,expectedColorRevision:entry.colorRevision,colorAction:'undo'
+   });
+   if(undoToken.current!==token)return;
+   if(!result.saved){
+    if(result.colorRevision!==entry.colorRevision)setPhotographicUndo(undefined);
+    throw Error('草稿已在其他窗口更新，本次撤销未写入');
+   }
+   setPhotographicUndo(undefined);
+   const saved=normalizeDraft(result.draft);
+   confirmedDraft.current=saved;remoteDraft.current=saved;
+   if(localEdit.current!==editAtStart&&localColorEdit.current!==colorAtStart){
+    draftDirty.current=true;conflictRef.current=true;setDraftConflict(true);
+    setDraftSaveStatus('本地色彩或样片已修改，请选择要保留的草稿');
+    return;
+   }
+   // Rebase only the undone block. The composer and other inputs may have changed while awaiting the reply.
+   const local=localDraft.current;
+   const merged=normalizeDraft({...local,inputs:{...normalizeGenerationInputs(local.inputs),parameters:restore(local.inputs?.parameters)}});
+   localDraft.current=merged;draftDirty.current=!sameDraft(merged,saved);
+   setState(s=>s&&({...s,draft:merged,colorRevision:result.colorRevision}));
+   setDraftSaveStatus(draftDirty.current?'本地配方待保存':'草稿已保存');
+   notify('已撤销摄影色彩应用');
+  }finally{
+   if(undoToken.current===token){
+    undoWriting.current=false;
+    try{await refresh(true);
+     if(draftDirty.current&&!conflictRef.current&&!suspended.current)await flushDraft();
+    }finally{undoToken.current=undefined;}
+   }
   }
-  const blocks=parameters.flatMap(b=>b.id!=='photographic_color'?[b]:entry.before?[entry.before]:[]);
-  const saved=await rpc<{saved:boolean;draft:WorkbenchDraft}>('draft.save',{...old,inputs:{...old.inputs,parameters:blocks},expectedDraft:old,expectedCharacter:entry.character});
-  if(!saved.saved)throw Error('草稿版本已变化，请重新核对');
-  setPhotographicUndo(undefined);adoptDraft(normalizeDraft(saved.draft));await refresh();notify('已撤销摄影色彩应用');
  }
  function currentInputs():GenerationInputs{return inputSelection(localDraft.current.inputs,mode,stateRef.current);}
  async function useSavedRecipe(id:string){
@@ -387,7 +430,7 @@ function Workbench(){
   <button className="button small" disabled={!!busy} onClick={()=>openParameters('skin_surface')}>肤质参数</button>
   <button className="button small" disabled={!!busy} onClick={()=>openParameters('photographic_color')}>摄影色彩</button>
   <button className="button small" disabled={!!busy} onClick={()=>openParameters('image_quality')}>画质参数</button>
-  {photographicUndo&&!colorUndoConflict(photographicUndo,state.draft,state.prefs.quick.characterId)&&<button className="text-button" onClick={()=>void undoPhotographic().catch(e=>notify(e.message,true))}>撤销摄影色彩应用</button>}
+  {photographicUndo&&!colorUndoConflict(photographicUndo,state.draft,state.prefs.quick.characterId,state.colorRevision)&&<button className="text-button" onClick={()=>void undoPhotographic().catch(e=>notify(e.message,true))}>撤销摄影色彩应用</button>}
   {currentInputs().parameters?.map(b=><button key={b.id} className="text-button" aria-label={'移除'+b.name} onClick={()=>changeInputs({parameters:currentInputs().parameters?.filter(x=>x.id!==b.id)})}>{b.name} ×</button>)}
  </div>
  <PreserveEditor compact value={preserveFrom} options={preserveOptions} onChange={value=>changeRequirements({preserveFrom:value})} onOptionsChange={value=>changeRequirements({preserveOptions:value})} disabled={!!busy} mode={mode} identityEnabled={currentInputs().identity}/>

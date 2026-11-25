@@ -124,6 +124,7 @@ export interface AppState {
   assets: AssetMeta[]; cards: CharacterCard[]; templates: Template[]; jobs: Job[];
   creations: Creation[]; prefs: Preferences; connection: Connection;
   draft: WorkbenchDraft;
+  colorRevision?:string;
 }
 export interface CreateRequest {
   evolink?: import('./evolink').EvolinkOptions;

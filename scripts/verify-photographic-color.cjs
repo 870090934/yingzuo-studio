@@ -266,6 +266,7 @@ async function verify() {
     await button(page,'撤销摄影色彩应用').waitFor({state:'hidden'});
     assert.equal(applied(await draft()).length,0);
     assert.equal((await draft()).prompt,hand);
+    await require('./test-photographic-undo-races.cjs')({page,peer,library,hand,checks:evidence.checks});
     await peer.close();
     const emptyDraft=await draft();
     const restore=await page.evaluate(([base,blocks])=>chrome.runtime.sendMessage({portraitStudio:1,op:'draft.save',...base,inputs:{...base.inputs,parameters:[...base.inputs.parameters??[],...blocks]},expectedDraft:base}),[emptyDraft,firstBlocks]);
@@ -282,7 +283,7 @@ async function verify() {
     await editor.blur();
     await otherPage.waitForFunction(async text=>(await chrome.runtime.sendMessage({portraitStudio:1,op:'state'})).data.draft.prompt===text,revised);
     await button(config(),'应用到本次生图').click();
-    await config().getByRole('alert').filter({hasText:/草稿.*(更新|变化|冲突)/}).waitFor();
+    await config().getByRole('alert').filter({hasText:'人物或草稿已更新，请重新预览'}).waitFor();
     assert.equal((await draft()).prompt,revised);
     assert.deepEqual(applied(await draft()),firstBlocks);
     await otherPage.close();

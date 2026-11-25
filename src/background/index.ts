@@ -28,7 +28,14 @@ import type {PreparationPlan} from '../shared/preparation-snapshot';
 import type {OverlayPatch} from '../shared/overlay';
 import type {AppState,AssetMeta,CharacterCard,Preferences,Template,CreateRequest,WorkbenchDraft} from '../shared/types';
 async function prefs():Promise<Preferences>{return preferencesWithDefaults((await chrome.storage.local.get('prefs')).prefs as Partial<Preferences> | undefined);}
-async function savePrefs(p:Preferences){await chrome.storage.local.set({prefs:cleanPrefs(p)});for(const tab of await chrome.tabs.query({}))if(tab.id)void chrome.tabs.sendMessage(tab.id,{portraitStudio:1,event:'settings'}).catch(()=>{});}
+async function savePrefs(p:Preferences){
+ await drafts.serialize(async()=>{
+  const next=cleanPrefs(p),previous=await prefs();
+  const switched=previous.quick.characterId!==next.quick.characterId;
+  await chrome.storage.local.set({prefs:next,...(switched?{colorRevision:crypto.randomUUID()}:{})});
+ });
+ for(const tab of await chrome.tabs.query({}))if(tab.id)void chrome.tabs.sendMessage(tab.id,{portraitStudio:1,event:'settings'}).catch(()=>{});
+}
 function setDefaultTemplate(p:Preferences,t:Template){
  if(t.kind==='body')p.quick.inputs={...generationInputMasks(p.quick.inputs,p.quick.mode),bodyTemplateId:t.id};
  else if(t.kind==='generation')p.quick.inputs={...generationInputMasks(p.quick.inputs,p.quick.mode),recipe:true,generationRecipeId:t.id};
@@ -49,7 +56,11 @@ web.onChange=()=>void broadcast();
 web.onSettled=id=>{void store.all('jobs').then(list=>Promise.allSettled(list.filter(j=>j.snapshot.provider==='chatgpt'&&j.status==='interrupted'&&(j.nativeId===id||j.nativeReverseId===id)).map(j=>jobs.reconcile(j.id))));};
 const recoverStructure=async()=>recoverVisualResults(store,drafts,(await chrome.storage.local.get('draft')).draft as WorkbenchDraft|undefined);
 const ready=(async()=>{await applyRequestedEvolinkDefault(chrome.storage.local);await store.seed();await recoverStructure();await jobs.recover();})();
-async function getState():Promise<AppState>{const [assets,cards,templates,records,creations,p,d]=await Promise.all([store.all('assets'),store.all('cards'),store.all('templates'),store.all('jobs'),store.all('creations'),prefs(),chrome.storage.local.get('draft')]);return {assets,cards,templates,jobs:records,creations,prefs:p,connection:native.connection,draft:d.draft??{}};}
+async function getState():Promise<AppState>{
+ const [assets,cards,templates,records,creations,d]=await Promise.all([store.all('assets'),store.all('cards'),store.all('templates'),store.all('jobs'),store.all('creations'),chrome.storage.local.get(['draft','colorRevision','prefs'])]);
+ return {assets,cards,templates,jobs:records,creations,prefs:preferencesWithDefaults(d.prefs as Partial<Preferences>|undefined),
+  connection:native.connection,draft:d.draft??{},colorRevision:typeof d.colorRevision==='string'?d.colorRevision:''};
+}
 async function add(blob:Blob,name:string,sourceUrl?:string,pageUrl?:string,setDraft=true){
  // Exact bytes from the same source reuse their asset, so repeated hover clicks deduplicate.
  const hash=await sha256(new Uint8Array(await blob.arrayBuffer()));const index=await store.get('meta',`source-${hash}`);
@@ -216,7 +227,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  }
  case 'asset.add':return {id:await add(blobFromDataUrl(m.dataUrl),m.name||'本地样片',undefined,undefined,m.setDraft!==false)};
  case 'asset.get':{const a=await store.get('images',m.id);if(!a)throw new Error('找不到图片');return {url:await dataUrl(m.thumbnail?a.thumb:a.blob)};}
- case 'draft.save':{if(m.expectedCharacter!==undefined&&m.expectedCharacter!==(await prefs()).quick.characterId)throw Error('当前人物已切换，请重新预览');const result=await drafts.save({sourceId:m.sourceId,prompt:m.prompt,promptSourceId:m.promptSourceId,inputs:m.inputs,outputs:m.outputs,preparationJobs:m.preparationJobs},m.expectedDraft);if(result.saved)await broadcast();return result;}
+ case 'draft.save':{if(m.expectedCharacter!==undefined&&m.expectedCharacter!==(await prefs()).quick.characterId)throw Error('当前人物已切换，请重新预览');const result=await drafts.save({sourceId:m.sourceId,prompt:m.prompt,promptSourceId:m.promptSourceId,inputs:m.inputs,outputs:m.outputs,preparationJobs:m.preparationJobs},m.expectedDraft,typeof m.expectedColorRevision==='string'?{expectedRevision:m.expectedColorRevision,apply:m.colorAction==='apply'}:undefined);if(result.saved)await broadcast();return result;}
  case 'asset.update':{
   if(!Array.isArray(m.ids)||m.ids.length>1000)throw new Error('请选择有效图片');for(const id of m.ids){const a=await store.get('assets',id);if(!a)continue;const patch=m.patch??{};if(typeof patch.favorite==='boolean')a.favorite=patch.favorite;if(typeof patch.collection==='string')a.collection=patch.collection.slice(0,100);if(Array.isArray(patch.tags))a.tags=patch.tags.filter((t:unknown)=>typeof t==='string').slice(0,30);if('deletedAt'in patch)a.deletedAt=patch.deletedAt?Date.now():undefined;await store.put('assets',a);}await broadcast();return true;
  }
