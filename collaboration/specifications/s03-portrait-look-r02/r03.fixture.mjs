@@ -9,7 +9,7 @@ export const factKeys=profile.anchors.map(a=>a.key);
 export function scene(shot='S1'){
   const cards=['A','B'].map(id=>({id:'card-'+id,name:'合成角色'+id,description:'',tags:[],sourceIds:['ref-'+id],
     mainSourceId:'ref-'+id,referenceAssetIds:['ref-'+id],versions:[],createdAt:1,updatedAt:2}));
-  const ctx={project:'studio',draft:'draft-1',epoch:1,shot,shotRev:3,channel:'codex',mode:'full',
+  const ctx={project:'studio',draft:'draft-1',draftRevision:1,epoch:1,shot,shotRev:3,channel:'codex',mode:'full',
     look:{id:'offline-case',revision:2},handwritten:'二人同框。',reviewedText:{[hash('二人同框。')]:[]},
     targets:{},layers:{},sources:{},assets:{},grants:[],locks:[],facts:{},requiredFacts:[],
     modules:{},blocks:[],initial:[],selected:[],cards,request:{kind:'generate',mode:'reference',characterId:'card-A',ratio:'1:1',
@@ -44,7 +44,7 @@ export function scene(shot='S1'){
 
 export function permit(ctx){
   const p=ctx.targets.A,n=ctx.targets.CH;
-  return {grantId:'host-grant-A',grantRev:1,status:'active',project:ctx.project,draft:ctx.draft,shot:ctx.shot,shotRev:ctx.shotRev,instance:'A',instanceRev:p.rev,
+  return {grantId:'host-grant-A',grantRev:1,status:'active',draftRevision:ctx.draftRevision,owner:'ArtStyle',project:ctx.project,draft:ctx.draft,shot:ctx.shot,shotRev:ctx.shotRev,instance:'A',instanceRev:p.rev,
     leaf:'CH',leafRev:n.rev,layerId:n.layerId,layerRev:ctx.layers[n.layerId].rev,property:'overlayMedium',
     card:p.card,cardRev:p.cardRev,wardrobeRev:p.wardrobeRev,channel:ctx.channel,epoch:ctx.epoch,
     option:'V05.graphite',operation:'graphite'};

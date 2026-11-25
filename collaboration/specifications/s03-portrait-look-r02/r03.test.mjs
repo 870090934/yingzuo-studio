@@ -125,6 +125,11 @@ test('P1-04 + 06: both shots actually freeze, each gets scoped grants, ordered i
     c.grants=[permit(c)];delete c.grants[0][k];reject('missing grant '+k,()=>tx.ticket('V05.graphite','CH'),/grant/);
   }
   c.grants=[permit(c)];
+  adopt(tx,[['V05.graphite','CH']],'host-grant');
+  c.draftRevision++;
+  reject('superseded host draft revision',()=>tx.freeze(),/grant/);
+  c.grants=[permit(c)];
+  reject('fresh grant cannot replace frozen key',()=>tx.freeze(),/stale-authority/);
   reject('other person',()=>tx.ticket('V05.graphite','CH2'),/grant/);
   reject('whole object expansion',()=>tx.ticket('V05.graphite','A'),/target-or-option/);
   reject('unregistered research option',()=>tx.ticket('V04.ps37-digital-semireal','CH'),/target-or-option/);

@@ -13,7 +13,7 @@
 | [#24 首轮独审 · 055a150](https://github.com/870090934/yingzuo-studio/pull/24#pullrequestreview-6060588258) 和 [内容增补 · 65ac97d](https://github.com/870090934/yingzuo-studio/tree/65ac97dc34253ac4dbd0bff80491c41d7854b12a/collaboration/specifications/s03-art-direction/portrait-first/research-first8/r02) | 原件、增补和独审分别标记。PS13 是相册输出，PS31 是局部技法，PS18 是拍摄。PS25／37／43 的未确认造型、全身衣物和新画法留在建议栏；图例计划及待批复用图无模型发送权。 | 目标映射、首批场景表；重放只使用固定库选项和合成身份 |
 | [S02 · 7e9314b](https://github.com/870090934/yingzuo-studio/tree/7e9314bf03709e67e10840bdcd463c700659fbdc/src/shared)；[D1 · ec6053f](https://github.com/870090934/yingzuo-studio/blob/ec6053fd46be75c6bec06ba4e148fc126cb7bf32/scripts/art-style-e01/preview.mjs) | S02 的库和最终正文构造器从固定 Git 对象直接执行；D1 读取经过审核的 r3 选项与目标类型，本轮没有给 D1 新增选项。 | [运行器](replay.py)、[最终正文与附件证据](replay-evidence.json) |
 
-R03 另核对了 [#24 增量独审 6060866297](https://github.com/870090934/yingzuo-studio/pull/24#pullrequestreview-6060866297) 及 [09076ee 内容勘误](https://github.com/870090934/yingzuo-studio/tree/09076ee39e859c7b19020ca947a12bb837d90efc/collaboration/specifications/s03-art-direction/portrait-first/research-first8/r02/delta-01)。衣装锚点、局部与全人物承诺、F05/F08 精确输入和 F11 互斥分别见 R03 矩阵。
+R03 另核对了 [#24 增量独审 6060866297](https://github.com/870090934/yingzuo-studio/pull/24#pullrequestreview-6060866297) 及 [09076ee 内容勘误](https://github.com/870090934/yingzuo-studio/tree/09076ee39e859c7b19020ca947a12bb837d90efc/collaboration/specifications/s03-art-direction/portrait-first/research-first8/r02/delta-01)。最终研究输入固定为 `3f8535401c8d29a5f4bc64cc6a45514f9aae8c30`。从该提交读取 delta-01 衣装事实和 delta-02 独立批准账本。四阶段逐请求及逐坐标负例见 [重放证据](audit/research-check.json)，审核范围见[PR #24 最终独立复审](https://github.com/870090934/yingzuo-studio/pull/24#pullrequestreview-6061445842)。工程采用与冻结只解析已登记的 D1 技法，研究选项仅用于隔离谓词对照。
 
 ## 权威数据及所有者
 

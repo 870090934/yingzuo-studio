@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {exactGrant,ledgerCoordinates} from './grant-key.mjs';
 import {createHash} from 'node:crypto';
 
 // Only the verification launcher supplies an immutable S02 archive. No injectable compiler callback.
@@ -71,11 +72,13 @@ export function resolve(ctx,option,target){
       const operation=tech.requiresContext?.requiredValues.operation;
       must(ref(operation),'grant-operation');
       authorization={...address,card:parent.card,cardRev:parent.cardRev,wardrobeRev:parent.wardrobeRev,
-        channel:ctx.channel,epoch:ctx.epoch,option,operation};
-      const grants=ctx.grants.filter(({grantId,grantRev,status,...coordinates})=>
-        ref(grantId)&&revision(grantRev)&&status==='active'&&hash(coordinates)===hash(authorization));
-      must(grants.length===1,'grant');
-      authorization=grants[0];
+        channel:ctx.channel,epoch:ctx.epoch,draftRevision:ctx.draftRevision,owner,option,operation};
+      const request=ledgerCoordinates(authorization);
+      const grants=ctx.grants.filter(g=>ref(g.grantId)&&revision(g.grantRev)&&g.status==='active'
+        &&g.project===ctx.project&&g.layerId===node.layerId&&g.layerRev===layer.rev);
+      const decision=exactGrant(request,[request],grants.map(record=>({...ledgerCoordinates(record),record})));
+      must(decision.grant,'grant:'+decision.reason);
+      authorization=decision.grant.record;
     }
   }else{
     const o=lib.variables.find(v=>v.id===variable)?.options.find(x=>x.id===option);
@@ -88,6 +91,7 @@ export function resolve(ctx,option,target){
   // IQ and palette instructions are global even when the host's display selection is narrowed.
   const scope=kind==='frame'||kind==='lamp'?['*']:kind==='leaf'?[target,node.parent]:[target];
   const ticket={owner,variable,option,target,...m,address,grantRef:authorization?[authorization.grantId,authorization.grantRev]:null,
+    ...(authorization?{authorizedKey:ledgerCoordinates(authorization)}:{}),
     subject:subject?{card:parent.card,cardRev:parent.cardRev,wardrobeRev:parent.wardrobeRev}:null};
   return {ticket,key:JSON.stringify(Object.values(address)),claims,scope,authorization};
 }

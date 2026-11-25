@@ -13,7 +13,8 @@ ROOT = HERE.parents[2]
 BASE = "d075f5ebf83e23a1887d1062baecc12f3f3c5cb0"
 S02 = "7e9314bf03709e67e10840bdcd463c700659fbdc"
 D1 = "ec6053fd46be75c6bec06ba4e148fc126cb7bf32"
-RESEARCH = "09076ee39e859c7b19020ca947a12bb837d90efc"
+RESEARCH = "3f8535401c8d29a5f4bc64cc6a45514f9aae8c30"
+RESEARCH_ROOT = "collaboration/specifications/s03-art-direction/portrait-first/research-first8"
 
 
 def git(*args):
@@ -35,7 +36,13 @@ if __name__ == "__main__":
         with tarfile.open(fileobj=BytesIO(git("archive", S02, "src/shared", "package.json"))) as archive:
             archive.extractall(path, filter="data")
         (path / "art.json").write_bytes(git("show", D1 + ":tests/fixtures/art-style-r3/art-style-library-d1.json"))
-        (path / "research.json").write_bytes(git("show", RESEARCH + ":collaboration/specifications/s03-art-direction/portrait-first/research-first8/r02/delta-01/review-delta.proposal.json"))
+        for dest, source in {
+            "research.json": "r02/delta-01/review-delta.proposal.json",
+            "authorization.json": "r02/delta-02/authorization-fixtures.proposal.json",
+            "r01.json": "portrait-look-first8.proposal.json",
+            "r02.json": "r02/portrait-look-r02.proposal.json",
+        }.items():
+            (path / dest).write_bytes(git("show", f"{RESEARCH}:{RESEARCH_ROOT}/{source}"))
         for name in ["contract.mjs", "replay.test.mjs", "replay-evidence.json", "README.md"]:
             (path / name).write_bytes(git("show", BASE + ":" + (HERE / name).relative_to(ROOT).as_posix()))
         with (path / "replay.test.mjs").open("ab") as file:
@@ -43,7 +50,8 @@ if __name__ == "__main__":
         replay(path, path / "replay.test.mjs", path / "legacy.json", {"PORTRAIT_RED": str(path / "red.json")})
         assert (path / "legacy.json").read_bytes() == (path / "replay-evidence.json").read_bytes()
         replay(path, HERE / "r03.test.mjs", path / "green.json", {})
-        for name in ["red", "green"]:
+        replay(path, HERE / "research-baseline.test.mjs", path / "research-check.json", {"PORTRAIT_RESEARCH_SHA": RESEARCH})
+        for name in ["red", "green", "research-check"]:
             data = (path / (name + ".json")).read_bytes()
             target = HERE / "audit" / (name + ".json")
             if args.record:
