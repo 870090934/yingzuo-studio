@@ -1,0 +1,1588 @@
+{
+  "library_id": "visual_effects",
+  "name": "视觉特效",
+  "version": "1.0.0",
+  "parameter_guide": "配置一项静态特效，标明位置与保护边界。示意图用于比较形态。",
+  "template": {
+    "prefix": "静态视觉特效",
+    "suffix": "效果仅限上述区域。延续当前人物身份和脸部结构、身体比例、妆发、服饰、手势与接触关系。保持其余区域、场景布局、镜头成像、已有照明和摄影色彩。效果避开脸、手及关键衣装标志。"
+  },
+  "variables": [
+    {
+      "id": "effect",
+      "name": "效果",
+      "group": "效果与范围",
+      "control_content": "选取一种额外可见元素。空值停止编译。",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": false,
+      "options": [
+        {
+          "id": "window_mist",
+          "name": "窗后薄雾",
+          "prompt": "可透视的空间雾",
+          "short_prompt": "可透视的空间雾",
+          "visual_effect": "远墙对比轻微降低，窗条连续",
+          "technical_notes": "柔焦会同时软化近景边缘",
+          "recommended_usage": "梦幻窗景"
+        },
+        {
+          "id": "ground_mist",
+          "name": "低位雾带",
+          "prompt": "贴近承重面的低雾",
+          "short_prompt": "贴近承重面的低雾",
+          "visual_effect": "雾层贴地，鞋底与接触阴影可辨",
+          "technical_notes": "高位烟雾有抬升轮廓",
+          "recommended_usage": "棚拍与环境写真"
+        },
+        {
+          "id": "smoke_wisp",
+          "name": "局部薄烟",
+          "prompt": "成缕的空间烟气",
+          "short_prompt": "成缕的空间烟气",
+          "visual_effect": "烟纹在一侧聚拢，尾端化入空处",
+          "technical_notes": "普通背景雾缺少成缕轮廓",
+          "recommended_usage": "舞台造型写真"
+        },
+        {
+          "id": "water_veil",
+          "name": "悬浮水幕",
+          "prompt": "一片可透视的浮空水膜",
+          "short_prompt": "一片可透视的浮空水膜",
+          "visual_effect": "水膜边缘连续，隔膜背景只在膜内局部偏移",
+          "technical_notes": "雨是彼此分离的滴线",
+          "recommended_usage": "幻想角色摄影"
+        },
+        {
+          "id": "dust",
+          "name": "空中微尘",
+          "prompt": "稀疏的浮空尘点",
+          "short_prompt": "稀疏的浮空尘点",
+          "visual_effect": "暗处少，近远点径有差别",
+          "technical_notes": "胶片颗粒在整个成像平面",
+          "recommended_usage": "逆光自然写真"
+        },
+        {
+          "id": "fine_rain",
+          "name": "细雨写真",
+          "prompt": "分离的细雨滴线",
+          "short_prompt": "分离的细雨滴线",
+          "visual_effect": "滴线方向一致，人物两侧有不同清晰度",
+          "technical_notes": "镜头水滴沿镜头平面附着",
+          "recommended_usage": "雨巷或外景写真"
+        },
+        {
+          "id": "loose_snow",
+          "name": "稀疏雪花",
+          "prompt": "分离的立体雪片",
+          "short_prompt": "分离的立体雪片",
+          "visual_effect": "近片略大，远片略小，雪片轮廓清楚",
+          "technical_notes": "皮肤冰霜为体表材质",
+          "recommended_usage": "冬日环境写真"
+        },
+        {
+          "id": "stardust",
+          "name": "星屑环绕",
+          "prompt": "细小的独立星屑",
+          "short_prompt": "细小的独立星屑",
+          "visual_effect": "星点沿弧线散开，人物轮廓遮去后侧点",
+          "technical_notes": "连续线条属于光迹",
+          "recommended_usage": "梦幻和 Cosplay"
+        },
+        {
+          "id": "gold_dust",
+          "name": "暖金微粒",
+          "prompt": "细密但彼此分离的漂浮微粒",
+          "short_prompt": "细密但彼此分离的漂浮微粒",
+          "visual_effect": "金色只出现在亮点本身，背景保留原色",
+          "technical_notes": "全幅暖调由摄影色彩处理",
+          "recommended_usage": "仪式感写真"
+        },
+        {
+          "id": "star_sparks",
+          "name": "星辉点缀",
+          "prompt": "独立的星形闪点",
+          "short_prompt": "独立的星形闪点",
+          "visual_effect": "保留少量星形尖端，眼睛处没有新星点",
+          "technical_notes": "镜头星芒跟随高光点与镜片",
+          "recommended_usage": "华服人像"
+        },
+        {
+          "id": "pollen",
+          "name": "逆光花粉",
+          "prompt": "微黄的悬浮花粉颗粒",
+          "short_prompt": "微黄的悬浮花粉颗粒",
+          "visual_effect": "前景一侧若隐若现，远处点径更细",
+          "technical_notes": "胶片噪点覆盖整个画面",
+          "recommended_usage": "春日与婚礼写真"
+        },
+        {
+          "id": "petals",
+          "name": "花瓣漂浮",
+          "prompt": "有正反面的悬浮薄花瓣",
+          "short_prompt": "有正反面的悬浮薄花瓣",
+          "visual_effect": "薄片局部翻转，远端尺度较小",
+          "technical_notes": "铺在地面的花瓣是陈设",
+          "recommended_usage": "婚礼和梦幻写真"
+        },
+        {
+          "id": "droplets",
+          "name": "悬浮水珠",
+          "prompt": "边缘收紧的浮空水珠",
+          "short_prompt": "边缘收紧的浮空水珠",
+          "visual_effect": "可读水珠反射边和明暗核，面部没有附着水珠",
+          "technical_notes": "皮肤上的水珠归肤质",
+          "recommended_usage": "水系 Cosplay"
+        },
+        {
+          "id": "glass_shards",
+          "name": "悬浮玻璃薄片",
+          "prompt": "薄而透光的漂浮玻璃碎片",
+          "short_prompt": "薄而透光的漂浮玻璃碎片",
+          "visual_effect": "局部可见切边和背景折移，碎片不碰身体",
+          "technical_notes": "固定玻璃板和窗为场景实体",
+          "recommended_usage": "超现实编辑写真"
+        },
+        {
+          "id": "floating_object",
+          "name": "不可能物件漂浮",
+          "prompt": "所指未被握持的原有物件略离承托面",
+          "short_prompt": "所指未被握持的原有物件略离承托面",
+          "visual_effect": "单一物件下方留空，其他物体接触关系仍清楚",
+          "technical_notes": "全室失重属于场景重构",
+          "recommended_usage": "叙事 Cosplay"
+        },
+        {
+          "id": "ceramic_shards",
+          "name": "悬浮釉片",
+          "prompt": "外部独立漂浮的釉质薄片",
+          "short_prompt": "外部独立漂浮的釉质薄片",
+          "visual_effect": "釉片有冷亮切边，衣物及肤面无额外贴片",
+          "technical_notes": "皮肤釉化属于肤质或妆造",
+          "recommended_usage": "瓷糖主题人像"
+        },
+        {
+          "id": "back_halo",
+          "name": "角色背后光环",
+          "prompt": "连续完整的幻想光环",
+          "short_prompt": "连续完整的幻想光环",
+          "visual_effect": "头发遮断后景环内侧，环没有穿过脸",
+          "technical_notes": "全图光晕属于画质",
+          "recommended_usage": "神话与角色摄影"
+        },
+        {
+          "id": "prop_edge",
+          "name": "道具外沿光迹",
+          "prompt": "贴着现有物件外缘的细光迹",
+          "short_prompt": "贴着现有物件外缘的细光迹",
+          "visual_effect": "光迹沿真实外轮廓，握点处由手遮挡",
+          "technical_notes": "实际长曝光绘由快门和灯位处理",
+          "recommended_usage": "折扇与道具 Cosplay"
+        },
+        {
+          "id": "orbit_line",
+          "name": "幻想环绕线",
+          "prompt": "一根可连续辨认的弧形亮线",
+          "short_prompt": "一根可连续辨认的弧形亮线",
+          "visual_effect": "人物遮住远半圈，近圈避开脸手",
+          "technical_notes": "星屑是离散点",
+          "recommended_usage": "幻想艺术写真"
+        },
+        {
+          "id": "energy_ribbon",
+          "name": "局部能量飘带",
+          "prompt": "轮廓可读的窄幅能量带",
+          "short_prompt": "轮廓可读的窄幅能量带",
+          "visual_effect": "内芯清楚、外缘透，人物暗部保持原照明",
+          "technical_notes": "真实彩色光影交叠归 Lighting",
+          "recommended_usage": "魔法与角色宣传照"
+        },
+        {
+          "id": "background_echo",
+          "name": "背景独立幻影",
+          "prompt": "一道独立的背景次像",
+          "short_prompt": "一道独立的背景次像",
+          "visual_effect": "原背景结构仍可读，次像不复制人物",
+          "technical_notes": "镜头内部鬼影跟随光源",
+          "recommended_usage": "梦核或记忆主题"
+        },
+        {
+          "id": "bounded_overlay",
+          "name": "局部双重曝光意图",
+          "prompt": "背景纹理在界内重合一次",
+          "short_prompt": "背景纹理在界内重合一次",
+          "visual_effect": "重合在目标区渐止，外部墙地保持清楚",
+          "technical_notes": "真实双重曝光须确认两图层、混合和遮罩",
+          "recommended_usage": "艺术化摄影"
+        },
+        {
+          "id": "window_refraction",
+          "name": "窗面轻微折射错位",
+          "prompt": "窗内一小块波纹折射",
+          "short_prompt": "窗内一小块波纹折射",
+          "visual_effect": "窗内物象轻移，原窗框和墙缝保持",
+          "technical_notes": "桶形畸变跨整张成像",
+          "recommended_usage": "梦境窗景"
+        },
+        {
+          "id": "parallax_break",
+          "name": "局部视差断层",
+          "prompt": "背景一段有界的错层",
+          "short_prompt": "背景一段有界的错层",
+          "visual_effect": "小段边线错位，其余接缝仍连续",
+          "technical_notes": "大规模几何重组由场景管理",
+          "recommended_usage": "超现实空间摄影"
+        },
+        {
+          "id": "reflection_mismatch",
+          "name": "倒影局部错位",
+          "prompt": "仅镜内有一处倒影错位",
+          "short_prompt": "仅镜内有一处倒影错位",
+          "visual_effect": "镜框和镜外人物保持，错位在反射面截止",
+          "technical_notes": "增加第二个人物不是倒影",
+          "recommended_usage": "镜面梦境写真"
+        }
+      ]
+    },
+    {
+      "id": "region",
+      "name": "作用区域",
+      "group": "效果与范围",
+      "control_content": "规定效果出现的范围。窗区、道具及人物相邻部位须写明本次目标。",
+      "selection_type": "single",
+      "required": true,
+      "allow_custom": false,
+      "options": [
+        {
+          "id": "background",
+          "name": "指定为背景",
+          "prompt": "仅在原人物后方的环境背景",
+          "short_prompt": "仅原背景"
+        },
+        {
+          "id": "window",
+          "name": "现有窗区",
+          "prompt": "仅在所指的现有窗区内，保留原窗框和邻接墙面",
+          "short_prompt": "仅原窗区，保窗框墙面"
+        },
+        {
+          "id": "floor",
+          "name": "贴地局部",
+          "prompt": "仅在原地面近地带，保留鞋底与地面真实接触线",
+          "short_prompt": "仅近地带，保接触线"
+        },
+        {
+          "id": "side",
+          "name": "人物相邻空间",
+          "prompt": "仅在人物相邻的独立空间，效果与身体表面保持分离",
+          "short_prompt": "仅人物外侧空间"
+        },
+        {
+          "id": "foreground",
+          "name": "画面边缘",
+          "prompt": "仅在画面边缘，保留画面中心及人物可读",
+          "short_prompt": "仅画面边缘，保人物清楚"
+        },
+        {
+          "id": "object",
+          "name": "现有道具或物件",
+          "prompt": "仅作用于明确确认的已有物件及所指边缘，保留其原材质和握持点",
+          "short_prompt": "仅现有物件所指处，保握点"
+        },
+        {
+          "id": "detail",
+          "name": "人物指定部位外缘",
+          "prompt": "仅在明确获准的部位外缘附近，保持原妆发、肌理、衣物和身体结构",
+          "short_prompt": "仅获准部位外缘，保原结构与妆服"
+        }
+      ]
+    },
+    {
+      "id": "target",
+      "name": "已有对象或获准部位",
+      "group": "效果与范围",
+      "control_content": "写准确位置，例如左侧窗内 W01、原折扇外缘或明确允许的左袖口外缘。",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "options": [],
+      "text_only": true
+    },
+    {
+      "id": "depth",
+      "name": "空间层",
+      "group": "效果与范围",
+      "control_content": "用空间层组织遮挡，与相机的景深设置独立。",
+      "selection_type": "single",
+      "required": true,
+      "allow_custom": false,
+      "options": [
+        {
+          "id": "near",
+          "name": "前景",
+          "prompt": "处于前景，仅从画面边缘可见",
+          "short_prompt": "前景边缘"
+        },
+        {
+          "id": "mid",
+          "name": "中景",
+          "prompt": "处于中景，和人物相近但保留清楚轮廓",
+          "short_prompt": "中景，保人物轮廓"
+        },
+        {
+          "id": "back",
+          "name": "后景",
+          "prompt": "处于后景，人物及前景实体自然挡住后方效果",
+          "short_prompt": "后景被人物自然遮住"
+        },
+        {
+          "id": "layered",
+          "name": "前后分层",
+          "prompt": "分为近远层，近处效果集中在边缘，后层遵循原有遮挡",
+          "short_prompt": "近远分层，保原遮挡"
+        },
+        {
+          "id": "outline",
+          "name": "局部物件平面",
+          "prompt": "贴近目标物件表面或外沿，按已有空间遮挡关系显示",
+          "short_prompt": "跟随物件局部与原遮挡"
+        }
+      ]
+    },
+    {
+      "id": "shape",
+      "name": "形态与分布",
+      "group": "外观与可读性",
+      "control_content": "通过分布与路径控制哪里更密、在哪里结束。",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": false,
+      "options": [
+        {
+          "id": "falloff",
+          "name": "向外围渐散",
+          "prompt": "中心可读，向外围逐渐稀薄",
+          "short_prompt": "由中心渐散"
+        },
+        {
+          "id": "band",
+          "name": "窄带",
+          "prompt": "集中在狭窄条带，边外留空",
+          "short_prompt": "限于窄带"
+        },
+        {
+          "id": "one_side",
+          "name": "单侧集中",
+          "prompt": "只在一侧有明显分布，保留主体与另一侧留白",
+          "short_prompt": "单侧集中"
+        },
+        {
+          "id": "scatter",
+          "name": "疏散排列",
+          "prompt": "散布但不均匀铺满，保留自然空隙",
+          "short_prompt": "疏散留空"
+        },
+        {
+          "id": "slant",
+          "name": "一致斜向",
+          "prompt": "细线统一斜向，方向保持连贯",
+          "short_prompt": "同向斜落"
+        },
+        {
+          "id": "orbit",
+          "name": "绕行弧线",
+          "prompt": "沿一条有连续走向的弧线分布，远侧遵循实际遮挡",
+          "short_prompt": "沿弧绕行，远侧被遮"
+        },
+        {
+          "id": "offset",
+          "name": "单次横向偏移",
+          "prompt": "只在目标范围出现一次轻微横向偏移",
+          "short_prompt": "界内单次横移"
+        },
+        {
+          "id": "edge",
+          "name": "沿目标外沿",
+          "prompt": "走向紧随已有物件外缘，避免掠过握持面",
+          "short_prompt": "顺外沿，避开握面"
+        },
+        {
+          "id": "single",
+          "name": "独立一处",
+          "prompt": "只有一个明确的效果区域，周围空间保持清楚",
+          "short_prompt": "独立一处"
+        }
+      ]
+    },
+    {
+      "id": "scale",
+      "name": "相对尺度",
+      "group": "外观与可读性",
+      "control_content": "估计画面占幅与近远尺寸。",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": false,
+      "options": [
+        {
+          "id": "tiny",
+          "name": "微小",
+          "prompt": "效果单位远小于人物五官尺度，避免成为视觉焦点",
+          "short_prompt": "微小，主体优先"
+        },
+        {
+          "id": "small",
+          "name": "局部小幅",
+          "prompt": "占幅小于邻近物件或人体部位，留出清晰边界",
+          "short_prompt": "局部小幅"
+        },
+        {
+          "id": "medium",
+          "name": "中等占幅",
+          "prompt": "以相邻部分主体或原物件为尺度，保持主要轮廓",
+          "short_prompt": "中等占幅，保轮廓"
+        }
+      ]
+    },
+    {
+      "id": "strength",
+      "name": "可见强度",
+      "group": "外观与可读性",
+      "control_content": "轻、中、强按效果机制表达衰减、密度、光迹亮度或局部偏移。",
+      "selection_type": "single",
+      "required": true,
+      "allow_custom": false,
+      "options": [
+        {
+          "id": "light",
+          "name": "轻",
+          "prompt": "轻",
+          "short_prompt": "轻"
+        },
+        {
+          "id": "medium_strength",
+          "name": "中",
+          "prompt": "中",
+          "short_prompt": "中"
+        },
+        {
+          "id": "strong",
+          "name": "强",
+          "prompt": "强",
+          "short_prompt": "强"
+        }
+      ]
+    },
+    {
+      "id": "edge",
+      "name": "边缘与透度",
+      "group": "外观与可读性",
+      "control_content": "仅描述当前效果元素的边界。",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": false,
+      "options": [
+        {
+          "id": "faded",
+          "name": "半透明渐隐",
+          "prompt": "半透明，向边界逐步退去",
+          "short_prompt": "半透明渐隐"
+        },
+        {
+          "id": "soft",
+          "name": "柔边透光",
+          "prompt": "边缘略软，邻近结构仍可辨",
+          "short_prompt": "轻柔透光"
+        },
+        {
+          "id": "crisp",
+          "name": "界边清楚",
+          "prompt": "轮廓边缘明确，效果在界内结束",
+          "short_prompt": "有界清晰"
+        },
+        {
+          "id": "glow",
+          "name": "元素边缘微亮",
+          "prompt": "发亮只沿元素自身边缘，邻近轮廓保持锐实",
+          "short_prompt": "自身边缘微亮"
+        },
+        {
+          "id": "refracted",
+          "name": "透亮折射边",
+          "prompt": "边缘有局部透亮与背景折移，界外接缝连续",
+          "short_prompt": "界内折射，界外接缝连续"
+        }
+      ]
+    },
+    {
+      "id": "appearance",
+      "name": "元素固有外观",
+      "group": "外观与可读性",
+      "control_content": "选择效果自身的颜色或透明状态。",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "milk",
+          "name": "乳白",
+          "prompt": "元素为半透明乳白",
+          "short_prompt": "元素为半透明乳白"
+        },
+        {
+          "id": "silver",
+          "name": "银白",
+          "prompt": "元素保留银白外观",
+          "short_prompt": "元素保留银白外观"
+        },
+        {
+          "id": "warm_white",
+          "name": "暖白",
+          "prompt": "元素本身呈暖白",
+          "short_prompt": "元素本身呈暖白"
+        },
+        {
+          "id": "gold",
+          "name": "暖金",
+          "prompt": "元素本身呈暖金",
+          "short_prompt": "元素本身呈暖金"
+        },
+        {
+          "id": "pink",
+          "name": "淡粉",
+          "prompt": "元素本身呈浅粉",
+          "short_prompt": "元素本身呈浅粉"
+        },
+        {
+          "id": "clear",
+          "name": "透明",
+          "prompt": "保留透视及透明材质",
+          "short_prompt": "保留透视及透明材质"
+        },
+        {
+          "id": "cyan",
+          "name": "冷青",
+          "prompt": "元素本身为冷青",
+          "short_prompt": "元素本身为冷青"
+        },
+        {
+          "id": "keep",
+          "name": "保留原色",
+          "prompt": "保留原物件固有色及材质",
+          "short_prompt": "保留原物件固有色及材质"
+        }
+      ]
+    },
+    {
+      "id": "interaction",
+      "name": "现有照明关系",
+      "group": "保护与归属",
+      "control_content": "允许元素反射现有光或发出可见亮度。真实补光在「光影方案」设置。",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": false,
+      "options": [
+        {
+          "id": "ambient",
+          "name": "接受原场景光",
+          "prompt": "利用原场景照明呈现局部反射或透光，保留原灯位与曝光",
+          "short_prompt": "接受原照明"
+        },
+        {
+          "id": "emitter",
+          "name": "自身可见微光",
+          "prompt": "元素自身发亮，人物及环境保留原照明和既定阴影",
+          "short_prompt": "自身亮，保原布光"
+        }
+      ]
+    },
+    {
+      "id": "protection",
+      "name": "附加保护",
+      "group": "保护与归属",
+      "control_content": "补充本次要保留的图案、接触线、地面边界或其他未编辑区域。",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "options": [],
+      "text_only": true
+    }
+  ],
+  "presets": [
+    {
+      "id": "VFX01",
+      "name": "窗后薄雾",
+      "category": "空间介质",
+      "selections": {
+        "effect": [
+          "window_mist"
+        ],
+        "region": [
+          "window"
+        ],
+        "depth": [
+          "back"
+        ],
+        "shape": [
+          "falloff"
+        ],
+        "scale": [
+          "small"
+        ],
+        "strength": [
+          "light"
+        ],
+        "edge": [
+          "faded"
+        ],
+        "appearance": [
+          "milk"
+        ],
+        "interaction": [
+          "ambient"
+        ]
+      },
+      "custom_values": {},
+      "visual_effect": "远墙对比轻微降低，窗条连续",
+      "technical_notes": "柔焦会同时软化近景边缘",
+      "recommended_usage": "梦幻窗景",
+      "core_combination": "远墙对比轻微降低，窗条连续"
+    },
+    {
+      "id": "VFX02",
+      "name": "低位雾带",
+      "category": "空间介质",
+      "selections": {
+        "effect": [
+          "ground_mist"
+        ],
+        "region": [
+          "floor"
+        ],
+        "depth": [
+          "mid"
+        ],
+        "shape": [
+          "band"
+        ],
+        "scale": [
+          "small"
+        ],
+        "strength": [
+          "light"
+        ],
+        "edge": [
+          "faded"
+        ],
+        "appearance": [
+          "milk"
+        ],
+        "interaction": [
+          "ambient"
+        ]
+      },
+      "custom_values": {},
+      "visual_effect": "雾层贴地，鞋底与接触阴影可辨",
+      "technical_notes": "高位烟雾有抬升轮廓",
+      "recommended_usage": "棚拍与环境写真",
+      "core_combination": "雾层贴地，鞋底与接触阴影可辨"
+    },
+    {
+      "id": "VFX03",
+      "name": "局部薄烟",
+      "category": "空间介质",
+      "selections": {
+        "effect": [
+          "smoke_wisp"
+        ],
+        "region": [
+          "background"
+        ],
+        "depth": [
+          "back"
+        ],
+        "shape": [
+          "one_side"
+        ],
+        "scale": [
+          "small"
+        ],
+        "strength": [
+          "light"
+        ],
+        "edge": [
+          "faded"
+        ],
+        "appearance": [
+          "silver"
+        ],
+        "interaction": [
+          "ambient"
+        ]
+      },
+      "custom_values": {},
+      "visual_effect": "烟纹在一侧聚拢，尾端化入空处",
+      "technical_notes": "普通背景雾缺少成缕轮廓",
+      "recommended_usage": "舞台造型写真",
+      "core_combination": "烟纹在一侧聚拢，尾端化入空处"
+    },
+    {
+      "id": "VFX04",
+      "name": "悬浮水幕",
+      "category": "空间介质",
+      "selections": {
+        "effect": [
+          "water_veil"
+        ],
+        "region": [
+          "side"
+        ],
+        "depth": [
+          "mid"
+        ],
+        "shape": [
+          "band"
+        ],
+        "scale": [
+          "medium"
+        ],
+        "strength": [
+          "light"
+        ],
+        "edge": [
+          "crisp"
+        ],
+        "appearance": [
+          "clear"
+        ],
+        "interaction": [
+          "ambient"
+        ]
+      },
+      "custom_values": {},
+      "visual_effect": "水膜边缘连续，隔膜背景只在膜内局部偏移",
+      "technical_notes": "雨是彼此分离的滴线",
+      "recommended_usage": "幻想角色摄影",
+      "core_combination": "水膜边缘连续，隔膜背景只在膜内局部偏移"
+    },
+    {
+      "id": "VFX05",
+      "name": "空中微尘",
+      "category": "天气与粒子",
+      "selections": {
+        "effect": [
+          "dust"
+        ],
+        "region": [
+          "background"
+        ],
+        "depth": [
+          "back"
+        ],
+        "shape": [
+          "scatter"
+        ],
+        "scale": [
+          "tiny"
+        ],
+        "strength": [
+          "light"
+        ],
+        "edge": [
+          "soft"
+        ],
+        "appearance": [
+          "warm_white"
+        ],
+        "interaction": [
+          "ambient"
+        ]
+      },
+      "custom_values": {},
+      "visual_effect": "暗处少，近远点径有差别",
+      "technical_notes": "胶片颗粒在整个成像平面",
+      "recommended_usage": "逆光自然写真",
+      "core_combination": "暗处少，近远点径有差别"
+    },
+    {
+      "id": "VFX06",
+      "name": "细雨写真",
+      "category": "天气与粒子",
+      "selections": {
+        "effect": [
+          "fine_rain"
+        ],
+        "region": [
+          "side"
+        ],
+        "depth": [
+          "layered"
+        ],
+        "shape": [
+          "slant"
+        ],
+        "scale": [
+          "tiny"
+        ],
+        "strength": [
+          "light"
+        ],
+        "edge": [
+          "soft"
+        ],
+        "appearance": [
+          "clear"
+        ],
+        "interaction": [
+          "ambient"
+        ]
+      },
+      "custom_values": {},
+      "visual_effect": "滴线方向一致，人物两侧有不同清晰度",
+      "technical_notes": "镜头水滴沿镜头平面附着",
+      "recommended_usage": "雨巷或外景写真",
+      "core_combination": "滴线方向一致，人物两侧有不同清晰度"
+    },
+    {
+      "id": "VFX07",
+      "name": "稀疏雪花",
+      "category": "天气与粒子",
+      "selections": {
+        "effect": [
+          "loose_snow"
+        ],
+        "region": [
+          "side"
+        ],
+        "depth": [
+          "layered"
+        ],
+        "shape": [
+          "scatter"
+        ],
+        "scale": [
+          "small"
+        ],
+        "strength": [
+          "light"
+        ],
+        "edge": [
+          "soft"
+        ],
+        "appearance": [
+          "silver"
+        ],
+        "interaction": [
+          "ambient"
+        ]
+      },
+      "custom_values": {},
+      "visual_effect": "近片略大，远片略小，雪片轮廓清楚",
+      "technical_notes": "皮肤冰霜为体表材质",
+      "recommended_usage": "冬日环境写真",
+      "core_combination": "近片略大，远片略小，雪片轮廓清楚"
+    },
+    {
+      "id": "VFX08",
+      "name": "星屑环绕",
+      "category": "天气与粒子",
+      "selections": {
+        "effect": [
+          "stardust"
+        ],
+        "region": [
+          "side"
+        ],
+        "depth": [
+          "layered"
+        ],
+        "shape": [
+          "orbit"
+        ],
+        "scale": [
+          "tiny"
+        ],
+        "strength": [
+          "light"
+        ],
+        "edge": [
+          "soft"
+        ],
+        "appearance": [
+          "warm_white"
+        ],
+        "interaction": [
+          "emitter"
+        ]
+      },
+      "custom_values": {},
+      "visual_effect": "星点沿弧线散开，人物轮廓遮去后侧点",
+      "technical_notes": "连续线条属于光迹",
+      "recommended_usage": "梦幻和 Cosplay",
+      "core_combination": "星点沿弧线散开，人物轮廓遮去后侧点"
+    },
+    {
+      "id": "VFX09",
+      "name": "暖金微粒",
+      "category": "天气与粒子",
+      "selections": {
+        "effect": [
+          "gold_dust"
+        ],
+        "region": [
+          "background"
+        ],
+        "depth": [
+          "back"
+        ],
+        "shape": [
+          "scatter"
+        ],
+        "scale": [
+          "tiny"
+        ],
+        "strength": [
+          "light"
+        ],
+        "edge": [
+          "soft"
+        ],
+        "appearance": [
+          "gold"
+        ],
+        "interaction": [
+          "emitter"
+        ]
+      },
+      "custom_values": {},
+      "visual_effect": "金色只出现在亮点本身，背景保留原色",
+      "technical_notes": "全幅暖调由摄影色彩处理",
+      "recommended_usage": "仪式感写真",
+      "core_combination": "金色只出现在亮点本身，背景保留原色"
+    },
+    {
+      "id": "VFX10",
+      "name": "星辉点缀",
+      "category": "天气与粒子",
+      "selections": {
+        "effect": [
+          "star_sparks"
+        ],
+        "region": [
+          "side"
+        ],
+        "depth": [
+          "mid"
+        ],
+        "shape": [
+          "one_side"
+        ],
+        "scale": [
+          "tiny"
+        ],
+        "strength": [
+          "light"
+        ],
+        "edge": [
+          "crisp"
+        ],
+        "appearance": [
+          "silver"
+        ],
+        "interaction": [
+          "emitter"
+        ]
+      },
+      "custom_values": {},
+      "visual_effect": "保留少量星形尖端，眼睛处没有新星点",
+      "technical_notes": "镜头星芒跟随高光点与镜片",
+      "recommended_usage": "华服人像",
+      "core_combination": "保留少量星形尖端，眼睛处没有新星点"
+    },
+    {
+      "id": "VFX11",
+      "name": "逆光花粉",
+      "category": "天气与粒子",
+      "selections": {
+        "effect": [
+          "pollen"
+        ],
+        "region": [
+          "foreground"
+        ],
+        "depth": [
+          "near"
+        ],
+        "shape": [
+          "scatter"
+        ],
+        "scale": [
+          "tiny"
+        ],
+        "strength": [
+          "light"
+        ],
+        "edge": [
+          "soft"
+        ],
+        "appearance": [
+          "gold"
+        ],
+        "interaction": [
+          "ambient"
+        ]
+      },
+      "custom_values": {},
+      "visual_effect": "前景一侧若隐若现，远处点径更细",
+      "technical_notes": "胶片噪点覆盖整个画面",
+      "recommended_usage": "春日与婚礼写真",
+      "core_combination": "前景一侧若隐若现，远处点径更细"
+    },
+    {
+      "id": "VFX12",
+      "name": "花瓣漂浮",
+      "category": "悬浮实体",
+      "selections": {
+        "effect": [
+          "petals"
+        ],
+        "region": [
+          "side"
+        ],
+        "depth": [
+          "layered"
+        ],
+        "shape": [
+          "scatter"
+        ],
+        "scale": [
+          "small"
+        ],
+        "strength": [
+          "light"
+        ],
+        "edge": [
+          "crisp"
+        ],
+        "appearance": [
+          "pink"
+        ],
+        "interaction": [
+          "ambient"
+        ]
+      },
+      "custom_values": {},
+      "visual_effect": "薄片局部翻转，远端尺度较小",
+      "technical_notes": "铺在地面的花瓣是陈设",
+      "recommended_usage": "婚礼和梦幻写真",
+      "core_combination": "薄片局部翻转，远端尺度较小"
+    },
+    {
+      "id": "VFX13",
+      "name": "悬浮水珠",
+      "category": "悬浮实体",
+      "selections": {
+        "effect": [
+          "droplets"
+        ],
+        "region": [
+          "side"
+        ],
+        "depth": [
+          "mid"
+        ],
+        "shape": [
+          "scatter"
+        ],
+        "scale": [
+          "small"
+        ],
+        "strength": [
+          "light"
+        ],
+        "edge": [
+          "crisp"
+        ],
+        "appearance": [
+          "clear"
+        ],
+        "interaction": [
+          "ambient"
+        ]
+      },
+      "custom_values": {},
+      "visual_effect": "可读水珠反射边和明暗核，面部没有附着水珠",
+      "technical_notes": "皮肤上的水珠归肤质",
+      "recommended_usage": "水系 Cosplay",
+      "core_combination": "可读水珠反射边和明暗核，面部没有附着水珠"
+    },
+    {
+      "id": "VFX14",
+      "name": "悬浮玻璃薄片",
+      "category": "悬浮实体",
+      "selections": {
+        "effect": [
+          "glass_shards"
+        ],
+        "region": [
+          "foreground"
+        ],
+        "depth": [
+          "near"
+        ],
+        "shape": [
+          "one_side"
+        ],
+        "scale": [
+          "small"
+        ],
+        "strength": [
+          "light"
+        ],
+        "edge": [
+          "refracted"
+        ],
+        "appearance": [
+          "clear"
+        ],
+        "interaction": [
+          "ambient"
+        ]
+      },
+      "custom_values": {},
+      "visual_effect": "局部可见切边和背景折移，碎片不碰身体",
+      "technical_notes": "固定玻璃板和窗为场景实体",
+      "recommended_usage": "超现实编辑写真",
+      "core_combination": "局部可见切边和背景折移，碎片不碰身体"
+    },
+    {
+      "id": "VFX15",
+      "name": "不可能物件漂浮",
+      "category": "悬浮实体",
+      "selections": {
+        "effect": [
+          "floating_object"
+        ],
+        "region": [
+          "object"
+        ],
+        "depth": [
+          "outline"
+        ],
+        "shape": [
+          "single"
+        ],
+        "scale": [
+          "medium"
+        ],
+        "strength": [
+          "light"
+        ],
+        "edge": [
+          "crisp"
+        ],
+        "appearance": [
+          "keep"
+        ],
+        "interaction": [
+          "ambient"
+        ]
+      },
+      "custom_values": {},
+      "visual_effect": "单一物件下方留空，其他物体接触关系仍清楚",
+      "technical_notes": "全室失重属于场景重构",
+      "recommended_usage": "叙事 Cosplay",
+      "core_combination": "单一物件下方留空，其他物体接触关系仍清楚"
+    },
+    {
+      "id": "VFX16",
+      "name": "悬浮釉片",
+      "category": "悬浮实体",
+      "selections": {
+        "effect": [
+          "ceramic_shards"
+        ],
+        "region": [
+          "side"
+        ],
+        "depth": [
+          "mid"
+        ],
+        "shape": [
+          "one_side"
+        ],
+        "scale": [
+          "small"
+        ],
+        "strength": [
+          "light"
+        ],
+        "edge": [
+          "crisp"
+        ],
+        "appearance": [
+          "silver"
+        ],
+        "interaction": [
+          "ambient"
+        ]
+      },
+      "custom_values": {},
+      "visual_effect": "釉片有冷亮切边，衣物及肤面无额外贴片",
+      "technical_notes": "皮肤釉化属于肤质或妆造",
+      "recommended_usage": "瓷糖主题人像",
+      "core_combination": "釉片有冷亮切边，衣物及肤面无额外贴片"
+    },
+    {
+      "id": "VFX17",
+      "name": "角色背后光环",
+      "category": "幻想光迹",
+      "selections": {
+        "effect": [
+          "back_halo"
+        ],
+        "region": [
+          "side"
+        ],
+        "depth": [
+          "back"
+        ],
+        "shape": [
+          "orbit"
+        ],
+        "scale": [
+          "medium"
+        ],
+        "strength": [
+          "light"
+        ],
+        "edge": [
+          "glow"
+        ],
+        "appearance": [
+          "gold"
+        ],
+        "interaction": [
+          "emitter"
+        ]
+      },
+      "custom_values": {},
+      "visual_effect": "头发遮断后景环内侧，环没有穿过脸",
+      "technical_notes": "全图光晕属于画质",
+      "recommended_usage": "神话与角色摄影",
+      "core_combination": "头发遮断后景环内侧，环没有穿过脸"
+    },
+    {
+      "id": "VFX18",
+      "name": "道具外沿光迹",
+      "category": "幻想光迹",
+      "selections": {
+        "effect": [
+          "prop_edge"
+        ],
+        "region": [
+          "object"
+        ],
+        "depth": [
+          "outline"
+        ],
+        "shape": [
+          "edge"
+        ],
+        "scale": [
+          "tiny"
+        ],
+        "strength": [
+          "light"
+        ],
+        "edge": [
+          "glow"
+        ],
+        "appearance": [
+          "warm_white"
+        ],
+        "interaction": [
+          "emitter"
+        ]
+      },
+      "custom_values": {},
+      "visual_effect": "光迹沿真实外轮廓，握点处由手遮挡",
+      "technical_notes": "实际长曝光绘由快门和灯位处理",
+      "recommended_usage": "折扇与道具 Cosplay",
+      "core_combination": "光迹沿真实外轮廓，握点处由手遮挡"
+    },
+    {
+      "id": "VFX19",
+      "name": "幻想环绕线",
+      "category": "幻想光迹",
+      "selections": {
+        "effect": [
+          "orbit_line"
+        ],
+        "region": [
+          "side"
+        ],
+        "depth": [
+          "layered"
+        ],
+        "shape": [
+          "orbit"
+        ],
+        "scale": [
+          "small"
+        ],
+        "strength": [
+          "light"
+        ],
+        "edge": [
+          "glow"
+        ],
+        "appearance": [
+          "cyan"
+        ],
+        "interaction": [
+          "emitter"
+        ]
+      },
+      "custom_values": {},
+      "visual_effect": "人物遮住远半圈，近圈避开脸手",
+      "technical_notes": "星屑是离散点",
+      "recommended_usage": "幻想艺术写真",
+      "core_combination": "人物遮住远半圈，近圈避开脸手"
+    },
+    {
+      "id": "VFX20",
+      "name": "局部能量飘带",
+      "category": "幻想光迹",
+      "selections": {
+        "effect": [
+          "energy_ribbon"
+        ],
+        "region": [
+          "side"
+        ],
+        "depth": [
+          "mid"
+        ],
+        "shape": [
+          "band"
+        ],
+        "scale": [
+          "small"
+        ],
+        "strength": [
+          "light"
+        ],
+        "edge": [
+          "glow"
+        ],
+        "appearance": [
+          "cyan"
+        ],
+        "interaction": [
+          "emitter"
+        ]
+      },
+      "custom_values": {},
+      "visual_effect": "内芯清楚、外缘透，人物暗部保持原照明",
+      "technical_notes": "真实彩色光影交叠归 Lighting",
+      "recommended_usage": "魔法与角色宣传照",
+      "core_combination": "内芯清楚、外缘透，人物暗部保持原照明"
+    },
+    {
+      "id": "VFX21",
+      "name": "背景独立幻影",
+      "category": "重影与空间异变",
+      "selections": {
+        "effect": [
+          "background_echo"
+        ],
+        "region": [
+          "background"
+        ],
+        "depth": [
+          "back"
+        ],
+        "shape": [
+          "offset"
+        ],
+        "scale": [
+          "small"
+        ],
+        "strength": [
+          "light"
+        ],
+        "edge": [
+          "faded"
+        ],
+        "appearance": [
+          "clear"
+        ],
+        "interaction": [
+          "ambient"
+        ]
+      },
+      "custom_values": {},
+      "visual_effect": "原背景结构仍可读，次像不复制人物",
+      "technical_notes": "镜头内部鬼影跟随光源",
+      "recommended_usage": "梦核或记忆主题",
+      "core_combination": "原背景结构仍可读，次像不复制人物"
+    },
+    {
+      "id": "VFX22",
+      "name": "局部双重曝光意图",
+      "category": "重影与空间异变",
+      "selections": {
+        "effect": [
+          "bounded_overlay"
+        ],
+        "region": [
+          "window"
+        ],
+        "depth": [
+          "back"
+        ],
+        "shape": [
+          "offset"
+        ],
+        "scale": [
+          "small"
+        ],
+        "strength": [
+          "light"
+        ],
+        "edge": [
+          "faded"
+        ],
+        "appearance": [
+          "clear"
+        ],
+        "interaction": [
+          "ambient"
+        ]
+      },
+      "custom_values": {},
+      "visual_effect": "重合在目标区渐止，外部墙地保持清楚",
+      "technical_notes": "真实双重曝光须确认两图层、混合和遮罩",
+      "recommended_usage": "艺术化摄影",
+      "core_combination": "重合在目标区渐止，外部墙地保持清楚"
+    },
+    {
+      "id": "VFX23",
+      "name": "窗面轻微折射错位",
+      "category": "重影与空间异变",
+      "selections": {
+        "effect": [
+          "window_refraction"
+        ],
+        "region": [
+          "window"
+        ],
+        "depth": [
+          "back"
+        ],
+        "shape": [
+          "single"
+        ],
+        "scale": [
+          "small"
+        ],
+        "strength": [
+          "light"
+        ],
+        "edge": [
+          "refracted"
+        ],
+        "appearance": [
+          "clear"
+        ],
+        "interaction": [
+          "ambient"
+        ]
+      },
+      "custom_values": {},
+      "visual_effect": "窗内物象轻移，原窗框和墙缝保持",
+      "technical_notes": "桶形畸变跨整张成像",
+      "recommended_usage": "梦境窗景",
+      "core_combination": "窗内物象轻移，原窗框和墙缝保持"
+    },
+    {
+      "id": "VFX24",
+      "name": "局部视差断层",
+      "category": "重影与空间异变",
+      "selections": {
+        "effect": [
+          "parallax_break"
+        ],
+        "region": [
+          "background"
+        ],
+        "depth": [
+          "back"
+        ],
+        "shape": [
+          "offset"
+        ],
+        "scale": [
+          "small"
+        ],
+        "strength": [
+          "light"
+        ],
+        "edge": [
+          "crisp"
+        ],
+        "appearance": [
+          "clear"
+        ],
+        "interaction": [
+          "ambient"
+        ]
+      },
+      "custom_values": {},
+      "visual_effect": "小段边线错位，其余接缝仍连续",
+      "technical_notes": "大规模几何重组由场景管理",
+      "recommended_usage": "超现实空间摄影",
+      "core_combination": "小段边线错位，其余接缝仍连续"
+    },
+    {
+      "id": "VFX25",
+      "name": "倒影局部错位",
+      "category": "重影与空间异变",
+      "selections": {
+        "effect": [
+          "reflection_mismatch"
+        ],
+        "region": [
+          "object"
+        ],
+        "depth": [
+          "outline"
+        ],
+        "shape": [
+          "offset"
+        ],
+        "scale": [
+          "small"
+        ],
+        "strength": [
+          "light"
+        ],
+        "edge": [
+          "refracted"
+        ],
+        "appearance": [
+          "clear"
+        ],
+        "interaction": [
+          "ambient"
+        ]
+      },
+      "custom_values": {},
+      "visual_effect": "镜框和镜外人物保持，错位在反射面截止",
+      "technical_notes": "增加第二个人物不是倒影",
+      "recommended_usage": "镜面梦境写真",
+      "core_combination": "镜框和镜外人物保持，错位在反射面截止"
+    }
+  ],
+  "validation_rules": []
+}
