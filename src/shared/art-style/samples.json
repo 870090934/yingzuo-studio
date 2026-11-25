@@ -1,0 +1,339 @@
+{
+  "schema": 1,
+  "libraryVersion": "d1.1",
+  "variables": [
+    {
+      "id": "V07",
+      "name": "写实度",
+      "kinds": [
+        "person",
+        "object",
+        "background"
+      ],
+      "options": [
+        {
+          "id": "observed",
+          "full": "维持写实摄影表现，保留现场形体的连续轮廓和前后遮挡",
+          "short": "写实摄影，轮廓连续",
+          "observable": "现场前后遮挡可辨"
+        },
+        {
+          "id": "reduced",
+          "full": "以概括面归纳对象的外轮廓",
+          "short": "概括形体",
+          "observable": "同侧小轮廓归为面"
+        }
+      ]
+    },
+    {
+      "id": "V25",
+      "name": "印版痕迹",
+      "kinds": [
+        "background",
+        "object",
+        "person"
+      ],
+      "options": [
+        {
+          "id": "screen",
+          "full": "用丝印半色调网点的疏密表现层次，在边界处收净",
+          "short": "丝印网点疏密分层",
+          "observable": "区域边缘可见网点终止"
+        },
+        {
+          "id": "fine",
+          "full": "以均匀细小的丝印网点铺满限定区域，边缘收净",
+          "short": "均匀细丝印网点",
+          "observable": "点径和间距一致"
+        },
+        {
+          "id": "broad",
+          "full": "粗宽的木刻刀痕切开留版实块，转折处保留刀尖收口",
+          "short": "粗刀痕分割留版",
+          "observable": "宽刀口围出实块"
+        },
+        {
+          "id": "thin",
+          "full": "细窄刀痕在留版间密排，保留木刻刀口转折",
+          "short": "细刀痕间留版",
+          "observable": "细刀线刻入实块"
+        }
+      ]
+    },
+    {
+      "id": "backgroundColor",
+      "name": "外部配色建议",
+      "kinds": [
+        "background"
+      ],
+      "options": [
+        {
+          "id": "warm",
+          "full": "建议暖红底色",
+          "short": "暖红",
+          "observable": "背景色偏暖红"
+        },
+        {
+          "id": "mono",
+          "full": "将版面转为黑白二阶",
+          "short": "黑白二阶",
+          "observable": "仅见黑白对照"
+        }
+      ]
+    },
+    {
+      "id": "V04",
+      "name": "基础媒介",
+      "kinds": [
+        "object"
+      ],
+      "options": [
+        {
+          "id": "wash",
+          "full": "透明水彩薄层透出纸白，沿物件原轮廓叠洗",
+          "short": "透明水彩薄洗留纸白",
+          "observable": "底层穿透叠色"
+        }
+      ]
+    },
+    {
+      "id": "V13",
+      "name": "边缘软硬",
+      "kinds": [
+        "background",
+        "object"
+      ],
+      "options": [
+        {
+          "id": "wet",
+          "full": "边缘水分向纸纹渗开，保留浅色水痕",
+          "short": "湿边渗散",
+          "observable": "纸纤维上见渗散"
+        },
+        {
+          "id": "dry",
+          "full": "沿原轮廓留下干笔断续的边缘",
+          "short": "干边断续",
+          "observable": "边缘有干笔缺口"
+        },
+        {
+          "id": "cut",
+          "full": "纸片外缘显出刀切的平整硬边",
+          "short": "裁片硬边",
+          "observable": "裁口平整"
+        },
+        {
+          "id": "torn",
+          "full": "裁片外缘露出撕开的纤维毛边",
+          "short": "裁片毛边",
+          "observable": "边缘纤维朝外"
+        }
+      ]
+    },
+    {
+      "id": "V17",
+      "name": "装饰母题",
+      "kinds": [
+        "frame",
+        "person"
+      ],
+      "options": [
+        {
+          "id": "vine",
+          "full": "以植物茎叶形的连续鞭状曲线沿边分叉、回接",
+          "short": "植物曲线沿边分叉",
+          "observable": "边框内外由弯线连接"
+        }
+      ]
+    },
+    {
+      "id": "V19",
+      "name": "空间表达",
+      "kinds": [
+        "page"
+      ],
+      "options": [
+        {
+          "id": "grid",
+          "full": "以可换位的网格模块组织图面，模块边缘对齐",
+          "short": "模块网格对齐",
+          "observable": "跨格基线连续"
+        }
+      ]
+    },
+    {
+      "id": "V20",
+      "name": "层间遮挡",
+      "kinds": [
+        "background"
+      ],
+      "options": [
+        {
+          "id": "two",
+          "full": "以前后两层剪纸裁片搭接，前层遮住后层的一段边缘",
+          "short": "两层裁片前遮后",
+          "observable": "T形交叠边可见"
+        }
+      ]
+    },
+    {
+      "id": "V23",
+      "name": "笔触方向",
+      "kinds": [
+        "person"
+      ],
+      "options": [
+        {
+          "id": "graphite",
+          "full": "用顺形石墨排线跟随形体转折，浅层保留纸齿",
+          "short": "顺形石墨排线",
+          "observable": "浅灰中纸纹断续显露"
+        }
+      ]
+    },
+    {
+      "id": "V27",
+      "name": "图文关系",
+      "kinds": [
+        "page"
+      ],
+      "options": [
+        {
+          "id": "none",
+          "full": "保留无字图面和对齐留白",
+          "short": "无字",
+          "observable": "格内无字体"
+        },
+        {
+          "id": "fixed",
+          "full": "仅排入获准文案「{copy}」，字面贴合网格基线",
+          "short": "指定文案「{copy}」",
+          "observable": "仅指定格承载文案"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "id": "AS01",
+      "name": "观察式摄影",
+      "revision": 1,
+      "picks": [
+        {
+          "slot": "subject",
+          "variable": "V07",
+          "value": "observed"
+        }
+      ]
+    },
+    {
+      "id": "AS07",
+      "name": "写实人物与背景丝印",
+      "revision": 1,
+      "picks": [
+        {
+          "slot": "background",
+          "variable": "V25",
+          "value": "screen"
+        },
+        {
+          "slot": "background",
+          "variable": "backgroundColor",
+          "value": "warm"
+        }
+      ]
+    },
+    {
+      "id": "AS13",
+      "name": "新艺术装饰框",
+      "revision": 1,
+      "picks": [
+        {
+          "slot": "rim",
+          "variable": "V17",
+          "value": "vine"
+        }
+      ]
+    },
+    {
+      "id": "AS19",
+      "name": "局部透明水彩",
+      "revision": 1,
+      "picks": [
+        {
+          "slot": "object",
+          "variable": "V04",
+          "value": "wash"
+        },
+        {
+          "slot": "object",
+          "variable": "V13",
+          "value": "wet"
+        }
+      ]
+    },
+    {
+      "id": "AS25",
+      "name": "黑白木刻",
+      "revision": 1,
+      "picks": [
+        {
+          "slot": "background",
+          "variable": "V25",
+          "value": "broad"
+        },
+        {
+          "slot": "background",
+          "variable": "backgroundColor",
+          "value": "mono"
+        }
+      ]
+    },
+    {
+      "id": "AS31",
+      "name": "石墨人物转译",
+      "revision": 1,
+      "picks": [
+        {
+          "slot": "person",
+          "variable": "V23",
+          "value": "graphite"
+        }
+      ]
+    },
+    {
+      "id": "AS37",
+      "name": "模块化海报",
+      "revision": 1,
+      "picks": [
+        {
+          "slot": "page",
+          "variable": "V19",
+          "value": "grid"
+        },
+        {
+          "slot": "copy",
+          "variable": "V27",
+          "value": "none"
+        }
+      ]
+    },
+    {
+      "id": "AS43",
+      "name": "剪纸拼贴",
+      "revision": 1,
+      "picks": [
+        {
+          "slot": "background",
+          "variable": "V20",
+          "value": "two"
+        },
+        {
+          "slot": "background",
+          "variable": "V13",
+          "value": "cut"
+        }
+      ]
+    }
+  ]
+}
