@@ -5,6 +5,7 @@ import body from './parameter-libraries/female-body.json';
 import camera from './parameter-libraries/camera.json';
 import quality from './parameter-libraries/image-quality.json';
 import makeup from './parameter-libraries/makeup-styling.json';
+import poseExpression from './parameter-libraries/pose-expression.json';
 import {readLibrary,validateChoice,type ConfigState,type Library,type Rule} from './configurator';
 
 const cameraRules:Rule[]=[];
@@ -23,7 +24,7 @@ const bodies=categorize(body.presets,{'运动体态':['BODY09','BODY10','BODY15'
 const shots=categorize(camera.presets,{'环境与空间':['CAM01','CAM02','CAM15','CAM18'],'人像与纪实':['CAM03','CAM04','CAM05','CAM06','CAM07','CAM08','CAM13','CAM14'],'机位与构图':['CAM09','CAM10','CAM11','CAM12','CAM16','CAM17']});
 const photographyLibraries=[readLibrary(lighting),readLibrary(skin),readLibrary({...body,presets:bodies,default_preset:'BODY01'}),readLibrary({...camera,presets:shots,validation_rules:cameraRules}),readLibrary(quality),readLibrary(photographicColor)];
 export const photographyConfiguratorIds=new Set(photographyLibraries.map(l=>l.library_id));
-export const builtinLibraries:Record<string,Library>=Object.fromEntries([...photographyLibraries,readLibrary(makeup)].map(l=>[l.library_id,l]));
+export const builtinLibraries:Record<string,Library>=Object.fromEntries([...photographyLibraries,readLibrary(makeup),readLibrary(poseExpression)].map(l=>[l.library_id,l]));
 
 export interface SavedParameters {id:string;version:number;config:ConfigState}
 // Adapter fields implement package rules and keep their saved IDs without adding numbered groups.
