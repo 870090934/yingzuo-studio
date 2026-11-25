@@ -5444,7 +5444,10 @@
             "scope": "protected_objects",
             "priority": 100,
             "concept": "preserve",
-            "phrase": "保留人物身份与基础肤色及原场景，仅改授权对象"
+            "phrase": "保留人物身份与基础肤色及原场景，仅改授权对象",
+            "subsumes": [
+              "PC_H01_SKIN_POLICY_BASE"
+            ]
           }
         }
       ],
@@ -5838,7 +5841,7 @@
           "semantic": {
             "layer": "guard",
             "scope": "base_skin",
-            "priority": 100,
+            "priority": 110,
             "concept": "skin_policy",
             "phrase": "严格保留基础肤色"
           }
@@ -5859,7 +5862,7 @@
           "semantic": {
             "layer": "guard",
             "scope": "base_skin",
-            "priority": 100,
+            "priority": 110,
             "concept": "skin_policy",
             "phrase": "基础肤色允许自然受光"
           }
@@ -5880,7 +5883,7 @@
           "semantic": {
             "layer": "guard",
             "scope": "base_skin",
-            "priority": 100,
+            "priority": 110,
             "concept": "skin_policy",
             "phrase": "艺术肤色需单独确认"
           }

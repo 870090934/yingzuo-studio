@@ -1,10 +1,11 @@
+import {renderPhotographic,validateAdoption,validMeaning,type ColorMeaning,type CandidateSwatch,type AdoptedPalette} from './color/photographic';
 import {gradingText,validateRecipe,type Recipe} from './color/grading';
 import {bindingText,validateBinding,type Binding} from './color/mapping';
 import {validateHelp,type HelpText} from './parameter-help';
 export type Values = Record<string,string[]>;
 export type Fields = {selections:Values; custom_values:Record<string,string>; colors?:Record<string,Binding>};
 export type Layer = Fields & {enabled:boolean;instanceId?:string};
-export type Choice = Fields & {layers?:Layer[]; supplement?:string;gradingRecipe?:Recipe};
+export type Choice = Fields & {adoptedPalette?:AdoptedPalette;layers?:Layer[]; supplement?:string;gradingRecipe?:Recipe};
 export type ReferenceImage = {src:string; generation_prompt?:string; model?:string; seed?:string; notes?:string};
 export type Illustrated = {preview_image?:string; reference_images?:ReferenceImage[]};
 export function referencesOf(item:Illustrated):ReferenceImage[]{
@@ -18,9 +19,9 @@ export function updateCover(item:Illustrated,src:string){
   item.preview_image=item.reference_images[0]?.src;
  }else item.preview_image=src||undefined;
 }
-export type Option = HelpText & Illustrated & {id:string; name:string; prompt:string; short_prompt?:string; description?:string; tags?:string[]; conflicts?:string[]; slot?:string; exclusive_all?:boolean; emit_prompt?:boolean; defaults?:Values};
+export type Option = HelpText & Illustrated & {semantic?:ColorMeaning;id:string; name:string; prompt:string; short_prompt?:string; description?:string; tags?:string[]; conflicts?:string[]; slot?:string; exclusive_all?:boolean; emit_prompt?:boolean; defaults?:Values};
 export type Variable = HelpText & {id:string; name:string; scope?:string; number?:{min:number;max:number;step:number;unit:string};text_only?:boolean; parent_variable?:string;active_options?:string[];group?:string; placeholder?:string; exclusiveSlots?:boolean; selection_type:'single'|'multi'; required:boolean; allow_custom:boolean; options:Option[]};
-export type Preset = Choice & HelpText & Illustrated & {id:string;name:string;category?:string;custom?:boolean};
+export type Preset = Choice & HelpText & Illustrated & {candidate_palette?:CandidateSwatch[];label_zh?:string;label_en?:string;id:string;name:string;category?:string;custom?:boolean};
 export type Rule = {all:string[];message:string};
 export type Library = {source_library_id?:string;metadata_version?:string;documentation_version?:string;parameter_guide?:string;library_id:string; name:string; version:string; template:{prefix:string;suffix:string;layout?:string};variables:Variable[];presets:Preset[];validation_rules:Rule[];repeat?:{label:string;scope:string;anchor:string;kind:'skin'|'lighting'};default_selections?:Values;default_preset?:string};
 export type ConfigState = {lockedVariables?:string[];savedFavoritesInitialized?:boolean; choice:Choice; preset:string; favorites:string[]; compact:boolean; cards:boolean; library?:Library};
@@ -62,12 +63,13 @@ export function readLibrary(raw:any):Library{
   if(v.active_options!==undefined)ensure(!!v.parent_variable&&Array.isArray(v.active_options)&&v.active_options.every(safeId),'附属参数的适用选项无效');
   ensure(v.group===undefined||string(v.group),'变量分类无效');ensure(!v.placeholder||string(v.placeholder),'变量占位符无效');
   ensure(safeId(v.id)&&!keys.has(v.id)&&string(v.name)&&['single','multi'].includes(v.selection_type)&&Array.isArray(v.options),'变量编号重复或定义无效');keys.add(v.id);
-  for(const o of v.options){validateHelp(o);ensure(safeId(o.id)&&!ids.has(o.id)&&string(o.name)&&string(o.prompt),'选项编号重复或名称、提示词无效：'+o.id);ids.add(o.id);
+  for(const o of v.options){validateHelp(o);if(o.semantic!==undefined)ensure(validMeaning(o.semantic),'色彩语义映射无效：'+o.id);ensure(safeId(o.id)&&!ids.has(o.id)&&string(o.name)&&string(o.prompt),'选项编号重复或名称、提示词无效：'+o.id);ids.add(o.id);
    ensure(!o.preview_image||safeImage(o.preview_image),'预览图地址无效');ensure(o.description===undefined||typeof o.description==='string','选项说明无效');ensure(o.tags===undefined||Array.isArray(o.tags)&&o.tags.every(t=>typeof t==='string'),'选项标签无效');ensure(o.short_prompt===undefined||typeof o.short_prompt==='string','精简提示词无效');}
  }
  if(lib.repeat){const r=lib.repeat;ensure(['skin','lighting'].includes(r.kind)&&safeId(r.scope)&&string(r.label)&&lib.variables.some(v=>v.id===r.anchor&&v.scope===r.scope),'分层定义无效');}
  for(const v of vars)if(v.number){const n=v.number;ensure(Number.isFinite(n.min)&&Number.isFinite(n.max)&&n.max>=n.min&&n.step>0&&Number.isFinite(n.step)&&typeof n.unit==='string','数值范围无效');}
- for(const p of lib.presets){validateHelp(p);ensure(safeId(p.id)&&!presetIds.has(p.id)&&string(p.name),'预设编号重复或名称无效');presetIds.add(p.id);ensure(p.category===undefined||string(p.category),'预设分类无效');ensure(!p.preview_image||safeImage(p.preview_image),'预设预览图无效');validateChoice(lib,p);}
+ for(const p of lib.presets){validateHelp(p);
+  if(p.candidate_palette!==undefined)ensure(Array.isArray(p.candidate_palette)&&p.candidate_palette.length>0&&p.candidate_palette.length<=24&&p.candidate_palette.every(c=>c&&/^#[0-9a-f]{6}$/i.test(c.hex)&&string(c.role)&&c.role.length<=60&&(c.weight===undefined||Number.isFinite(c.weight)&&c.weight>=0)),'候选色板无效');ensure(safeId(p.id)&&!presetIds.has(p.id)&&string(p.name),'预设编号重复或名称无效');presetIds.add(p.id);ensure(p.category===undefined||string(p.category),'预设分类无效');ensure(!p.preview_image||safeImage(p.preview_image),'预设预览图无效');validateChoice(lib,p);}
  validateChoice(lib,{selections:lib.default_selections??{},custom_values:{}});
  if(lib.default_preset)ensure(presetIds.has(lib.default_preset),'默认预设不存在');
  for(const v of lib.variables)for(const o of v.options){if(o.defaults){validateChoice(lib,{selections:o.defaults,custom_values:{}});ensure(!(v.id in o.defaults),'基础参数不能填充自身');}ensure(!o.conflicts||o.conflicts.every(i=>ids.has(i)),'冲突规则引用了未知选项');}
@@ -75,7 +77,7 @@ export function readLibrary(raw:any):Library{
  return lib;
 }
 export function safeImage(path:string){return typeof path==='string'&&(/^(https:\/\/|data:image\/(?:png|jpeg|webp);base64,)/i.test(path)||/^[\w./-]+\.(?:png|jpe?g|webp)$/i.test(path)&&!path.includes('..')&&!path.startsWith('/'));}
-export function fromPreset(p:Choice):Choice{return structuredClone({selections:p.selections,...(p.gradingRecipe?{gradingRecipe:p.gradingRecipe}:{}),custom_values:p.custom_values,...(p.colors?{colors:p.colors}:{}),...(p.layers?{layers:p.layers}:{}),...(p.supplement?{supplement:p.supplement}:{})});}
+export function fromPreset(p:Choice):Choice{return structuredClone({selections:p.selections,...(p.adoptedPalette?{adoptedPalette:p.adoptedPalette}:{}),...(p.gradingRecipe?{gradingRecipe:p.gradingRecipe}:{}),custom_values:p.custom_values,...(p.colors?{colors:p.colors}:{}),...(p.layers?{layers:p.layers}:{}),...(p.supplement?{supplement:p.supplement}:{})});}
 export function initialConfig(l:Library):ConfigState{
  const preset=l.presets.find(p=>p.id===l.default_preset)??(!Object.keys(l.default_selections??{}).length?l.presets[0]:undefined);
  return {choice:preset?fromPreset(preset):{selections:structuredClone(l.default_selections??{}),custom_values:{}},preset:preset?.id??'',cards:false,compact:false,savedFavoritesInitialized:true,favorites:l.presets.filter(p=>p.custom).map(p=>p.id)};
@@ -139,7 +141,8 @@ function flatPreview(l:Library,c:Fields,compact:boolean){
 function scoped(lib:Library,layer:boolean):Library{
  return {...lib,variables:lib.variables.filter(v=>(v.scope===lib.repeat!.scope)===layer),repeat:undefined,template:{prefix:'',suffix:''}};
 }
-export function preview(lib:Library,c:Choice,compact=false):ReturnType<typeof flatPreview>{
+export function preview(lib:Library,c:Choice,compact=false,lockedVariables:readonly string[]=[]):ReturnType<typeof flatPreview>{
+ if((lib.source_library_id??lib.library_id)==='photographic_color')return renderPhotographic(lib,c,effective(lib,c),compact,lockedVariables);
  const result=previewParameters(lib,c,compact);
  if((lib.source_library_id??lib.library_id)==='camera_variation'&&result.codes.includes('C14')&&['S12','S13','S14','S15'].some(code=>result.codes.includes(code))){
   result.issues.push('环境主导构图与局部特写同时使用时，请确认画面是否留有足够环境。');
@@ -201,6 +204,7 @@ export function affectedPresets(l:Library,key:string,option?:string){
 
 export function validateChoice(lib:Library,c:Choice){
  ensure(c&& (c.supplement===undefined||typeof c.supplement==='string'),'自定义补充要求无效');
+ if(c.adoptedPalette!==undefined){ensure((lib.source_library_id??lib.library_id)==='photographic_color','此库不支持摄影色板');validateAdoption(c.adoptedPalette);}
  if(c.gradingRecipe){ensure((lib.source_library_id??lib.library_id)==='image_quality','此参数库不支持调色配方');validateRecipe(c.gradingRecipe);}
  if(lib.repeat){
   const {layers,...global}=c;validateChoice(scoped(lib,false),global);
