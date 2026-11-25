@@ -74,21 +74,22 @@ async function run(){
     evidence.cases.push({name:'普通创作 · 现有生成按钮',ratio:ordinaryCapture.ratio,images:ordinaryCapture.images.length,localFixtureSaved:true,screenshot:'ordinary-work-record.png'});
 
     const lookMarker='FE06 LOCAL CAPTURE · 人像风格';
-    const image=await page.evaluate(()=>{
+    const referenceImage=color=>page.evaluate(color=>{
       const canvas=document.createElement('canvas');
       canvas.width=96;
       canvas.height=96;
       const ctx=canvas.getContext('2d');
-      ctx.fillStyle='#a68876';
+      ctx.fillStyle=color;
       ctx.fillRect(0,0,96,96);
       return canvas.toDataURL();
-    });
-    const personAsset=await rpc('asset.add',{name:'隔离测试人物参考',dataUrl:image,setDraft:false});
+    },color);
+    const personAsset=await rpc('asset.add',{name:'隔离测试人物参考',dataUrl:await referenceImage('#a68876'),setDraft:false});
+    const source=await rpc('asset.add',{name:'隔离测试构图样片',dataUrl:await referenceImage('#637f89'),setDraft:false});
     const person=await rpc('card.save',{card:{name:'隔离测试人物',sourceIds:[personAsset.id],mainSourceId:personAsset.id,referenceAssetIds:[personAsset.id]}});
     await rpc('prefs.save',{prefs:{quick:{characterId:person.id}}});
     const before=await rpc('state');
-    const lookSeed=await rpc('draft.save',{expectedDraft:before.draft,prompt:lookMarker,
-      inputs:{identity:true,source:false,recipe:true,decompose:false,white:false}});
+    const lookSeed=await rpc('draft.save',{expectedDraft:before.draft,prompt:lookMarker,sourceId:source.id,
+      inputs:{identity:true,source:true,recipe:true,decompose:false,white:false}});
     assert(lookSeed.saved);
     await page.reload();
     const dir=await rpc('portraitLook.open',{schema:2});
