@@ -12,7 +12,9 @@ test('both prompt lengths retain the defining local color relationships in photo
   ['PHOTO_019',[/原闪光与噪点设置/,/蓝灰暗部.*紫粉明部/]],
   ['ART_001',[/浅粉.*灰薄荷/,/局部轻微异色/]],
   ['ART_012',[/单色配色/,/同系玫瑰色按明度和彩度递进/,/稳定各对象原有色相关系/]],
-  ['ART_019',[/深蓝暗底.*局部高彩/,/基础肤色/]],
+  ['PHOTO_020',[/深蓝暗底.*局部高彩/,/背景色主导/,/基础肤色/]],
+  ['ART_018',[/雾蓝与淡紫/,/保留原材质/,/基础肤色/]],
+  ['ART_019',[/深蓝暗底.*局部高彩/,/小面积.*(?:聚焦|视觉注意力)/,/基础肤色/]],
   ['ART_020',[/保留原反射/,/近乎无彩/]],
  ];
  for(const [suffix,relationships] of examples){
@@ -55,4 +57,14 @@ test('seeded mixed scopes preserve independent directions and warn on genuinely 
   assert.match(rendered.text,value==='HIGH'?/高调明亮/:/低调深暗/);
  }
  assert.ok(combinations.size>150);
+});
+
+test('Mermaid Haze keeps the blue-lilac haze while Sugar Rot keeps its intentional pink haze',()=>{
+ for(const compact of [false,true]){
+  const text=(id:string)=>preview(lib,fromPreset(lib.presets.find(p=>p.id==='PC_PRE_'+id)!),compact).text;
+  assert.doesNotMatch(text('ART_018'),/粉雾/);
+  assert.match(text('ART_002'),/粉雾/);
+  assert.doesNotMatch(text('ART_019'),/背景色主导/);
+  for(const id of ['PHOTO_020','ART_019'])assert.doesNotMatch(text(id),/霓虹灯|改材质|改妆/);
+ }
 });

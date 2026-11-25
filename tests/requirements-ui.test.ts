@@ -439,7 +439,7 @@ test('selecting a saved photography recipe checks the effective palette from the
  const {blank}=await import('../src/shared/configurator');
  const lib=builtinLibraries.photographic_color,adoptedPalette={assetId:'archived',revision:1,palette:palette([swatch('#332211')])};
  const row={id:lib.library_id,libraryVersion:lib.version,preset:'',choice:{...blank(),adoptedPalette},text:'历史色彩'};
- const recipe:Template={...DEFAULT_TEMPLATES[0],id:'archived-recipe',kind:'generation',instruction:'搭配光线',photography:{schema:1,modules:[row]}};
+ const recipe:Template={...DEFAULT_TEMPLATES[0],id:'archived-recipe',kind:'generation',instruction:row.text,photography:{schema:1,modules:[row]}};
  for(const explicit of [false,true]){
   const state=stateFixture();state.templates.push(recipe);
   state.draft.inputs={identity:false,source:false,recipe:true,decompose:false,white:false,...(explicit?{parameters:[{id:'photographic_color',name:'当前摄影色彩',text:'当前冷色',adoptedPalette:{...adoptedPalette,assetId:'current'}}]}:{})};

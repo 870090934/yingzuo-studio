@@ -56,6 +56,37 @@ export function validateTemplate(t:Template,registry?:PhotographyRegistry):void 
   if(t.preserveFrom){validatePreserveSelection(normalizePreserveSelection(t.preserveFrom));if([...t.preserveFrom.identity,...t.preserveFrom.reference].some(p=>t.change.includes(p)))throw new Error('保留内容与允许变化内容冲突');}
   if(new Set(t.variables.map(v=>v.key)).size!==t.variables.length) throw new Error('变量名称重复');
 }
+const colorRecipeConflict='摄影配方的旧色彩段与本次色彩块冲突。请移除本次色彩块，或将手写主体另存为纯文字配方后再应用。';
+
+export function resolvePhotographyColor(plan:Template,replace:boolean){
+ const {instruction,photography}=plan;
+ const modules=photography?.modules;
+ const color=modules?.find(m=>m.id==='photographic_color');
+ if(!replace||!color)return {text:instruction,color};
+ const original=color.text;
+ if(original===''&&!color.choice.adoptedPalette)return {text:instruction,color:undefined};
+ if(!original?.trim())throw Error(colorRecipeConflict);
+
+ const start=instruction.indexOf(original),end=start+original.length;
+ if(start<0||(start>0&&instruction[start-1]!=='\n')||
+    (end<instruction.length&&instruction[end]!=='\n'&&instruction.slice(end,end+2)!=='\r\n')||
+    instruction.indexOf(original,start+1)!==-1)throw Error(colorRecipeConflict);
+
+ // Remove only the known module text. A generated separator is removable when the entire
+ // body is the unedited module join. In an edited recipe keep every surrounding byte.
+ const generated=modules!.every(m=>typeof m.text==='string')&&instruction===modules!.map(m=>m.text).filter(Boolean).join('\n');
+ const text=generated?modules!.filter(m=>m!==color).map(m=>m.text).filter(Boolean).join('\n'):
+  instruction.slice(0,start)+instruction.slice(end);
+ assertNoPreviousPhotographyColor(text,color);
+ return {text,color:undefined};
+}
+
+export function assertNoPreviousPhotographyColor(text:string,color:NonNullable<Template['photography']>['modules'][number]){
+ const hexes=(value:string)=>(value.match(/#[\da-f]{6}(?![\da-f])/gi)??[]).map(hex=>hex.toUpperCase());
+ const old=new Set([...hexes(color.text??''),...(color.choice.adoptedPalette?.palette.colors.map(c=>c.hex.toUpperCase())??[])]);
+ if((color.text?.trim()&&text.includes(color.text))||hexes(text).some(hex=>old.has(hex)))throw Error(colorRecipeConflict);
+}
+
 export function colorOnlyRecipe(t:Template|undefined){
  const modules=t?.photography?.modules;
  if(!t||modules?.length!==1||modules[0].id!=='photographic_color')return false;
@@ -90,7 +121,7 @@ export function makeSnapshot(req:CreateRequest,cards:CharacterCard[],templates:T
   if(editing&&(req.kind!=='generate'||!parent))throw new Error('局部修改需要选择一张已有作品');
   const template=req.templateOverride??(req.templateId?templates.find(t=>t.id===req.templateId&&!t.deletedAt):undefined);
   if(req.templateId&&!template) throw new Error('找不到创作模板');
-  if(template) validateTemplate(template);
+  if(template) validateTemplate(template.photography?{...template,photography:undefined}:template);
   const cardId=req.characterId??prefs.quick.characterId;
   const card=cards.find(c=>c.id===cardId&&!c.deletedAt);
   let identity:IdentitySnapshot|undefined;
@@ -115,19 +146,12 @@ export function makeSnapshot(req:CreateRequest,cards:CharacterCard[],templates:T
    if(analysisOnly||!inputs.source||!inputs.extraSourceIds.length)delete inputs.extraSourceIds;
   }
   const variables=clone(req.variables??((req.kind==='quick'||req.kind==='reverse')?prefs.quick.variables:{}));
-  const recipeColor=recipe?.photography?.modules.find(m=>m.id==='photographic_color');
-  const explicitColor=inputs?.parameters?.some(b=>b.id==='photographic_color');
-  function effectiveInstruction(plan:Template){
-   const modules=plan.photography?.modules;
-   if(!explicitColor||!modules?.some(m=>m.id==='photographic_color')||
-      !modules.every(m=>typeof m.text==='string')||plan.instruction!==modules.map(m=>m.text).filter(Boolean).join('\n'))return plan.instruction;
-   return modules.filter(m=>m.id!=='photographic_color').map(m=>m.text).filter(Boolean).join('\n');
-  }
-  const recipeText=recipe&&effectiveInstruction(recipe);
+  const explicitColor=!!inputs?.parameters?.some(b=>b.id==='photographic_color');
+  const resolved=recipe?resolvePhotographyColor(recipe,explicitColor):undefined;
   // Older callers can supply a photographic recipe through the generic template slot.
-  const templateText=template&&inputs?.recipe!==false?effectiveInstruction(template):'';
+  const templateText=!recipe&&template&&inputs?.recipe!==false?resolvePhotographyColor(template,explicitColor).text:'';
   const additions=template&&templateText?renderTemplate({...template,instruction:templateText},variables):'';
-  const prompt=editing||analysisOnly||inputs?.recipe===false?'':recipe?(recipeText||((inputs?.includePanelPrompt&&req.prompt)||'')):[parent?`前作画面基线（可按本次要求调整）：\n${creationContext(parent)}`:'',additions?`本次创作方案：\n${additions}`:'',req.prompt].filter(Boolean).join('\n\n');
+  const prompt=editing||analysisOnly||inputs?.recipe===false?'':recipe?(resolved?.text.trim()?resolved.text:((inputs?.includePanelPrompt&&req.prompt)||'')):[parent?`前作画面基线（可按本次要求调整）：\n${creationContext(parent)}`:'',additions?`本次创作方案：\n${additions}`:'',req.prompt].filter(Boolean).join('\n\n');
   const count=editing||analysisOnly?1:req.count??template?.count??prefs.quick.count;
   if(!Number.isInteger(count)||count<1||count>6) throw new Error('每次请选择1–6张');
   const mode=editing?'reference':req.mode??template?.mode??parent?.snapshot.mode??prefs.quick.mode;
@@ -163,7 +187,7 @@ export function makeSnapshot(req:CreateRequest,cards:CharacterCard[],templates:T
   if(generationExtraPrompt)snapshot.generationExtraPrompt=generationExtraPrompt;
   if(recipe&&inputs?.includePanelPrompt&&req.prompt?.trim())snapshot.panelPrompt=req.prompt.trim();
   if(body)snapshot.bodyTemplate={id:body.id,name:body.name,version:body.version,instruction:body.instruction};
-  if(recipe)snapshot.generationRecipe={id:recipe.id,name:recipe.name,version:recipe.version,...(recipeColor&&!explicitColor?{photographicColor:clone(recipeColor)}:{})};
+  if(recipe)snapshot.generationRecipe={id:recipe.id,name:recipe.name,version:recipe.version,...(recipe.photography?{photography:true as const}:{}),...(resolved?.color?{photographicColor:clone(resolved.color)}:{})};
   const colorGuidanceOnly=colorOnlyRecipe(recipe??template);
   const hasSceneText=recipe?snapshot.panelPrompt:inputs?.recipe!==false&&(req.prompt?.trim()||parent&&creationContext(parent).trim());
   if(req.kind==='generate'&&colorGuidanceOnly&&!snapshotReferences(snapshot).length&&
@@ -238,5 +262,5 @@ export function cardSnapshot(card:CharacterCard):Snapshot {
   return {mode:'prompt',ratio:'16:9',count:1,batch:'variants',prompt:CHARACTER_RECIPE,identity:{cardId:card.id,name:card.name,referenceIds:[...card.sourceIds],description:card.description},variables:{},preserve:['人物']};
 }
 export function jobFingerprint(kind:string,s:Snapshot):string {
-  return JSON.stringify({kind,reverseModel:s.reverseModel,inputs:s.inputs,additionalIdentities:s.additionalIdentities,palette:s.palette,preparation:s.preparation,provider:s.provider??'codex',evolink:s.provider==='evolink'?s.evolink:undefined,operation:s.operation,source:s.sourceId,identity:s.identity,mode:s.mode,ratio:s.ratio,count:s.count,batch:s.batch,prompt:s.prompt,generationRecipe:s.generationRecipe,bodyTemplate:s.bodyTemplate,panelPrompt:s.panelPrompt,generationExtraPrompt:s.generationExtraPrompt,template:s.template,reverse:s.reverseTemplate,variables:s.variables,parent:s.parentCreationId,preserve:s.preserve,preserveFrom:s.preserveFrom,modifications:s.modifications,modificationReferences:s.modificationReferences});
+  return JSON.stringify({kind,reverseModel:s.reverseModel,inputs:s.inputs,additionalIdentities:s.additionalIdentities,palette:s.palette,preparation:s.preparation,provider:s.provider??'codex',evolink:s.provider==='evolink'?s.evolink:undefined,operation:s.operation,source:s.sourceId,identity:s.identity,mode:s.mode,ratio:s.ratio,count:s.count,batch:s.batch,prompt:s.prompt,generationRecipe:s.generationRecipe&&{...s.generationRecipe,photography:undefined},bodyTemplate:s.bodyTemplate,panelPrompt:s.panelPrompt,generationExtraPrompt:s.generationExtraPrompt,template:s.template,reverse:s.reverseTemplate,variables:s.variables,parent:s.parentCreationId,preserve:s.preserve,preserveFrom:s.preserveFrom,modifications:s.modifications,modificationReferences:s.modificationReferences});
 }

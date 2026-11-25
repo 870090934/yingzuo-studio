@@ -166,3 +166,21 @@ test('regenerate an older resolved reverse group without reactivating the color 
  const stale=await send('job.regenerate',{creationId:creation.id});
  assert.equal(stale.ok,false);assert.match(stale.error,/采用版本/);
 });
+
+test('archived photography with mismatched modules is rejected on the save and set-default RPC paths',async()=>{
+ const {blank}=await import('../src/shared/configurator');
+ const {builtinLibraries}=await import('../src/shared/parameter-catalog');
+ const library=builtinLibraries.camera_variation;
+ const template={...DEFAULT_TEMPLATES[0],id:crypto.randomUUID(),kind:'generation' as const,name:'待复核摄影配方',isDefault:false,
+  photography:{schema:1 as const,modules:[{id:library.library_id,libraryVersion:'retired',preset:'',choice:blank()}]}};
+ await store.put('templates',template);
+ try{
+  const keep=(await send('state')).data.prefs.quick.inputs?.generationRecipeId;
+  for(const result of [await send('template.save',{template}),await send('template.default',{id:template.id})]){
+   assert.equal(result.ok,false);
+   assert.match(result.error,/版本/);
+  }
+  assert.deepEqual(await store.get('templates',template.id),template);
+  assert.equal((await send('state')).data.prefs.quick.inputs?.generationRecipeId,keep);
+ }finally{await store.remove('templates',template.id);}
+});

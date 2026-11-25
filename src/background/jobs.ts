@@ -1,10 +1,11 @@
+import {checkCurrentPhotography} from './parameter-upgrade';
 import {adoptionGuard,requireLocalAdoption} from './color-studio';
 import {evolinkOptions,evolinkPrompt} from '../shared/evolink';
 import {sourcePalette} from './palette';
 import {applyReverseResult} from '../shared/visual-analysis';
 import {Store} from './store';
-import type {CharacterCard,CreateRequest,Creation,Job,NativeImage,NativeJob,Preferences,PreparationKind,Provider,Snapshot} from '../shared/types';
-import {ACTIVE_STATUSES,cardSnapshot,clone,creationContext,generationPrompt,jobFingerprint,makeSnapshot,reversePrompt,snapshotReferences,seriesPrompt,uid} from '../shared/domain';
+import type {CharacterCard,CreateRequest,Creation,Job,NativeImage,NativeJob,Preferences,PreparationKind,Provider,Snapshot,Template} from '../shared/types';
+import {ACTIVE_STATUSES,assertNoPreviousPhotographyColor,cardSnapshot,clone,creationContext,generationPrompt,jobFingerprint,makeSnapshot,reversePrompt,snapshotReferences,seriesPrompt,uid} from '../shared/domain';
 import {buildNativePrompt} from '../shared/native-prompt';
 import type {NativeClient} from './native';
 import {webPrompt} from '../shared/web-task';
@@ -66,9 +67,29 @@ export class JobManager {
  private enqueueRequests(entries:{request:CreateRequest;frozen?:Snapshot}[]):Promise<Job[]>{
   const run=this.submission.then(()=>this.createInner(entries));this.submission=run.catch(()=>{});return run;
  }
+ private async photographyGuards(snapshot?:Snapshot,checkFrozen=false):Promise<Parameters<Store['write']>[0]>{
+  if(!snapshot||snapshot.inputs?.recipe===false)return [];
+  const selected=snapshot.generationRecipe;
+  const template=selected?await this.db.get('templates',selected.id):snapshot.template;
+  if(selected&&(selected.photography||selected.photographicColor||template?.photography)&&
+     (!template||template.deletedAt||template.version!==selected.version||!template.photography)){
+   throw Error('摄影配方版本已变化，请重新选择后再生成');
+  }
+  const guards:Parameters<Store['write']>[0]=await checkCurrentPhotography(this.db,template);
+  // Snapshots created before the resolver can still contain the old color text.
+  if(checkFrozen&&snapshot.inputs?.parameters?.some(block=>block.id==='photographic_color')){
+   const previous=template?.photography?.modules.find(module=>module.id==='photographic_color');
+   if(previous)assertNoPreviousPhotographyColor(snapshot.prompt,previous);
+  }
+  if(selected&&template?.photography)guards.push({table:'templates',id:selected.id,update:(current:Template|undefined)=>{
+   if(!current||current.deletedAt||current.version!==selected.version)throw Error('摄影配方版本已变化，请重新选择后再生成');
+  }});
+  return guards;
+ }
  async freezePreparation(request:CreateRequest,outputs:PreparationKind[],generateAfter:boolean):Promise<PreparationPlan>{
   const [cards,templates,prefs,creations]=await Promise.all([this.db.all('cards'),this.db.all('templates'),this.preferences(),this.db.all('creations')]);
   const plan=preparationPlan(clone(request),outputs,generateAfter,cards,templates,prefs,creations);
+  await this.photographyGuards(plan.generation);
   await requireLocalAdoption(this.db,activeAdoption(plan.generation));
   return plan;
  }
@@ -77,6 +98,7 @@ export class JobManager {
   const work=this.submission.then(async()=>{
    const plan=held??await this.freezePreparation(req,selection,generateAfter);
    const adoption=activeAdoption(plan.generation);
+   const guards=await this.photographyGuards(plan.generation,!!held&&!plan.generation?.generationRecipe?.photography);
    if(held)await requireLocalAdoption(this.db,adoption);
    if(plan.generation)await this.freezePalette(plan.generation);
    const refs=new Set(plan.preparations.flatMap(p=>snapshotReferences(p.snapshot)));
@@ -97,7 +119,7 @@ export class JobManager {
    const groupId=uid(),now=Date.now(),out:Job[]=plan.preparations.map(({kind,snapshot},index)=>({id:uid(),groupId,kind,preparationKey,status:'queued',stage:'等待'+preparationNames[kind],snapshot:clone(snapshot),index,createdAt:now,updatedAt:now,queuedAt:now,resultIds:[]}));
    const dependencies=out.map(j=>({kind:j.kind as PreparationKind,jobId:j.id}));
    if(plan.generation)for(let index=0;index<plan.generation.count;index++)out.push({id:uid(),groupId,kind:'generate',preparationKey,status:'queued',stage:'等待本轮加工结果',snapshot:clone(plan.generation),dependencies:clone(dependencies),dependenciesResolved:false,index,createdAt:now+1,updatedAt:now,queuedAt:now,resultIds:[]});
-   await this.db.write([...(adoption?[adoptionGuard(adoption)]:[]),...out.map(value=>({table:'jobs' as const,value}))]);this.onChange();void this.pump();return out;
+   await this.db.write([...guards,...(adoption?[adoptionGuard(adoption)]:[]),...out.map(value=>({table:'jobs' as const,value}))]);this.onChange();void this.pump();return out;
   });this.submission=work.catch(()=>{});return work;
  }
  private async freezePalette(snapshot:Snapshot){
@@ -106,14 +128,16 @@ export class JobManager {
  private async createInner(entries:{request:CreateRequest;frozen?:Snapshot}[]):Promise<Job[]>{
   const [cards,templates,creations,prefs,jobs]=await Promise.all([this.db.all('cards'),this.db.all('templates'),this.db.all('creations'),this.preferences(),this.db.all('jobs')]);
   const added:Job[]=[],result:Job[]=[];
-  const guards:ReturnType<typeof adoptionGuard>[]=[];
+  const guards:Parameters<Store['write']>[0]=[];
   // Freeze and validate every plan before the single queue transaction.
   for(const {request:req,frozen} of entries){
    let snapshot:Snapshot;let target:CharacterCard|undefined;
    if(req.kind==='character'){target=cards.find(c=>c.id===req.characterId&&!c.deletedAt);if(!target)throw new Error('请先保存人物卡与源照片');snapshot={...cardSnapshot(target),provider:req.provider??prefs.quick.provider??'codex'};if(snapshot.provider==='evolink')snapshot.evolink=evolinkOptions(req.evolink??prefs.evolink);}
    else if(req.kind==='decompose'||req.kind==='white'||req.kind==='sketch')snapshot=frozen??preparationPlan(req,[req.kind],false,cards,templates,prefs,creations).preparations[0].snapshot;
    else snapshot=frozen??makeSnapshot(req,cards,templates,prefs,creations);
-   const adoption=req.kind==='generate'||req.kind==='quick'?activeAdoption(snapshot):undefined;
+   const generation=req.kind==='generate'||req.kind==='quick';
+   if(generation)guards.push(...await this.photographyGuards(snapshot,!!frozen&&!snapshot.generationRecipe?.photography));
+   const adoption=generation?activeAdoption(snapshot):undefined;
    await requireLocalAdoption(this.db,adoption);
    if(adoption)guards.push(adoptionGuard(adoption));
    if(req.kind==='generate'||req.kind==='quick')await this.freezePalette(snapshot);

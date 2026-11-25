@@ -1,4 +1,4 @@
-import {approvedLibraries,checkModule,checkPhotographyBatch,paletteReviewNote,type ModuleSelection,type PhotographyRegistry} from '../shared/photography-registry';
+import {approvedLibraries,checkModule,checkPhotographyBatch,paletteReviewNote,photographyReviewNote,type ModuleSelection,type PhotographyRegistry} from '../shared/photography-registry';
 import {blank,original,type Fields,type Library} from '../shared/configurator';
 import {matchesAdoption,validateAdoption,type AdoptedPalette} from '../shared/color/photographic';
 import {validateRecipe} from '../shared/color/grading';
@@ -13,7 +13,7 @@ import {zipSync,unzipSync,strToU8,strFromU8} from 'fflate';
 import type {AssetMeta,BackupScope,CharacterCard,Creation,Job,Preferences,Template} from '../shared/types';
 import {Store} from './store';
 import {sha256} from './images';
-import {snapshotReferences,uid,validateTemplate} from '../shared/domain';
+import {resolvePhotographyColor,snapshotReferences,uid,validateTemplate} from '../shared/domain';
 import {DEFAULT_PREFS} from '../shared/defaults';
 import {normalizeProjectUrl,normalizeConversationUrl} from '../shared/web-task';
 import {generationExtraPromptText,modificationText,normalizeModificationReferences,normalizePreserveSelection,validatePreserveSelection} from '../shared/requirements';
@@ -46,7 +46,7 @@ function templateDependency(record:SavedParameters):SavedParameters|undefined{
 function sameAdoption(asset:StudioAsset|undefined,a:AdoptedPalette){
  return matchesAdoption(asset,a);
 }
-const staleParameters='部分摄影参数已失效，应用前需复核。';
+const staleParameters=photographyReviewNote;
 const missingPalette=paletteReviewNote;
 function addReviewNote(t:Template,note:string){
  if(!t.description?.includes(note))t.description=[t.description,note].filter(Boolean).join('\n');
@@ -91,10 +91,8 @@ function validReplacedRecipe(entry:Job|Creation,original?:Template){
  // A matching revision can prove which module wording was removed. Later revisions
  // (or a deleted recipe) must not be treated as evidence about the frozen task.
  if(original?.version===recipe.version){
-  const modules=original.photography?.modules;
-  if(original.kind!=='generation'||!modules?.some(m=>m.id==='photographic_color')||!modules.every(m=>typeof m.text==='string')
-   ||original.instruction!==modules.map(m=>m.text).filter(Boolean).join('\n')
-   ||modules.some(m=>m.id!=='photographic_color'&&m.text!.trim()))return false;
+  if(original.kind!=='generation'||!original.photography?.modules.some(m=>m.id==='photographic_color'))return false;
+  try{if(resolvePhotographyColor(original,true).text.trim())return false;}catch{return false;}
  }
  // An unresolved preparation job binds its selected image IDs only after completion.
  const pending='kind' in entry&&entry.status!=='done'&&!entry.dependenciesResolved&&entry.dependencies?.some(d=>

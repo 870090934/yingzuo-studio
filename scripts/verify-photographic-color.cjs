@@ -4,6 +4,7 @@ const fs = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
+const { zipSync, strToU8 } = require('fflate');
 const { chromium } = require(process.env.PLAYWRIGHT_CORE || 'playwright-core');
 
 const root = path.resolve(__dirname, '..');
@@ -315,6 +316,57 @@ async function verify() {
     assert.notEqual(readopted.assetId,adoption.assetId);
     assert.deepEqual(readopted.palette.colors,adoption.palette.colors);
     evidence.checks.push('Single external JSON showed readonly frozen text, no implicit writes; explicit re-adoption created a new local ID and saved a copy');
+    await button(config(),'关闭').click();
+    const retired={...template,id:'s02-retired-module',name:'S02 历史参数版本失配',version:1,instruction:'冻结的旧摄影正文',
+      photography:{schema:1,modules:[{id:library.library_id,libraryVersion:'retired',preset:'',text:'冻结旧模块',
+        choice:{selections:{},custom_values:{}}}]}};
+    const edited={...template,id:'s02-ambiguous-color',name:'S02 旧色彩段手工插入',version:1,
+      instruction:adoptedText.replace('\n','\n手写插入：只保留这个场景描述。\n')};
+    const archiveManifest={format:'portrait-studio',schema:1,createdAt:1,assets:[],images:[],cards:[],
+      templates:[retired,edited],jobs:[],creations:[],prefs:beforeImport.prefs};
+    const backup=zipSync({'manifest.json':strToU8(JSON.stringify(archiveManifest))});
+    const upload=await rpc('backup.uploadBegin',{size:backup.length});
+    assert(upload.ok);
+    const {token}=upload.data;
+    assert((await rpc('backup.uploadChunk',{token,offset:0,data:Buffer.from(backup).toString('base64')})).ok);
+    assert((await rpc('backup.inspect',{token})).ok);
+    assert((await rpc('backup.import',{token,policy:'keep'})).ok);
+
+    const recipeInput=page.getByLabel('本次生图配方',{exact:true});
+    await recipeInput.selectOption(retired.id);
+    await page.locator('.toast').filter({hasText:/版本已变化/}).first().waitFor();
+    assert.notEqual(await recipeInput.inputValue(),retired.id);
+    const defaultResult=await rpc('template.default',{id:retired.id});
+    assert.equal(defaultResult.ok,false);
+    assert.match(defaultResult.error,/版本/);
+    await button(page,'方案库').click();
+    await button(config(),'生图配方').click();
+    const archived=config().locator('article').filter({hasText:retired.name});
+    await button(archived,'查看').click();
+    await history.waitFor();
+    assert.equal(await frozenText.inputValue(),retired.instruction);
+    assert(await frozenText.evaluate(t=>t.readOnly));
+    assert.equal(await button(config(),'保存配方').count(),0);
+    await page.locator('.toast').first().waitFor({state:'hidden'});
+    await shot('06-ZIP旧模块只读');
+    await button(history,'返回方案库').click();
+    await button(config(),'关闭').click();
+
+    for(const [templateId,error,parameters] of [
+      [retired.id,/版本/,undefined],
+      [edited.id,/色彩.*冲突/,[{id:library.library_id,name:'独立色彩',text:'冷蓝与银灰'}]],
+    ]){
+      const request={...frozenRequest,sourceId:'synthetic-source',count:3,inputs:{...frozenRequest.inputs,
+        generationRecipeId:templateId,includePanelPrompt:true,parameters}};
+      for(const [op,args] of [['job.create',{request}],['job.prepare',{request,outputs:['reverse'],generateAfter:true}]]){
+        const result=await rpc(op,args);
+        assert.equal(result.ok,false);
+        assert.match(result.error,error);
+      }
+      assert.equal((await read('state')).jobs.length,0);
+    }
+    evidence.checks.push('ZIP-restored stale modules are readonly and rejected by workbench selection, set-default, ordinary enqueue and one-click preparation');
+    evidence.checks.push('An ambiguous edited color recipe rejects ordinary enqueue and the entire preparation group, with zero queued jobs');
     const state=await read('state');
     assert.equal(state.jobs.length,0);
     assert.equal(state.cards.length,0);

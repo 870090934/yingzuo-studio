@@ -6,9 +6,12 @@ import {Store} from '../src/background/store';
 import {designJSON,makeAsset} from '../src/shared/color/assets';
 import {palette,swatch} from '../src/shared/color/color';
 import {DEFAULT_TEMPLATES} from '../src/shared/defaults';
+import {neutralRecipe} from '../src/shared/color/grading';
 import {blank} from '../src/shared/configurator';
 import {builtinLibraries} from '../src/shared/parameter-catalog';
+import {maxPhotographyBytes} from '../src/shared/photography-registry';
 import type {Template} from '../src/shared/types';
+import type {ModuleSelection} from '../src/shared/photography-registry';
 import {exportTemplateFile,readTemplateFile,readoptHistoricalPalette} from '../src/ui/template-file';
 
 function fixture(){
@@ -61,7 +64,7 @@ test('read-only fallback never bypasses size, file format, module selection or p
  const calls:string[]=[];
  Object.assign(globalThis,{chrome:{runtime:{id:'test',sendMessage:async(m:any)=>{calls.push(m.op);return {ok:true,data:[]};}}}});
  try{
-  await assert.rejects(readTemplateFile(new Blob([' '.repeat(1024*1024+1)])),/超过1MB/);
+  await assert.rejects(readTemplateFile(new Blob([' '.repeat(4*1024*1024+1)])),/超出|超过/);
   for(const raw of ['{}','{','{"format":"portrait-studio-template","schema":2}','{"__proto__":{"x":1}}']){
    await assert.rejects(readTemplateFile(new Blob([raw])));
   }
@@ -75,5 +78,34 @@ test('read-only fallback never bypasses size, file format, module selection or p
    await assert.rejects(readTemplateFile(exportTemplateFile(template)));
   }
   assert.ok(calls.every(op=>op==='parameters.list'));
+ }finally{Object.assign(globalThis,{chrome:originalChrome});}
+});
+
+test('valid 33-cube photography plans round trip with bounded JSON and can still read previous indented exports',async()=>{
+ const originalChrome=globalThis.chrome;
+ Object.assign(globalThis,{chrome:{runtime:{id:'test',sendMessage:async()=>({ok:true,data:[]})}}});
+ try{
+  const size=33,values=[];
+  for(let b=0;b<size;b++)for(let g=0;g<size;g++)for(let r=0;r<size;r++)values.push(r/32,g/32,b/32);
+  const quality=builtinLibraries.image_quality;
+  const row:ModuleSelection={id:quality.library_id,libraryVersion:quality.version,preset:'',text:'轻微暖色温',choice:{...blank(),
+   gradingRecipe:{...neutralRecipe(),temperature:0.2,lut:{name:'identity 33',size,min:[0,0,0] as [number,number,number],max:[1,1,1] as [number,number,number],values}}}};
+  const template:Template={...fixture().template,photography:{schema:1,modules:[row]}};
+  const payload=()=>JSON.stringify({format:'portrait-studio-template',schema:1,template},null,2);
+  const compact=exportTemplateFile(template);
+  assert.ok(compact.size<maxPhotographyBytes);
+  for(const blob of [compact,new Blob([payload()])]){
+   const restored=await readTemplateFile(blob);
+   assert.deepEqual(restored.template.photography,template.photography);
+  }
+  const bytes=()=>new TextEncoder().encode(JSON.stringify(template.photography!.modules)).length;
+  const fill=maxPhotographyBytes-bytes();
+  row.choice.supplement='x'.repeat(fill-16);
+  template.instruction='窗边静物。'.repeat(6000);
+  assert.ok(bytes()<=maxPhotographyBytes&&bytes()>maxPhotographyBytes-30);
+  assert.ok(exportTemplateFile(template).size>maxPhotographyBytes);
+  assert.deepEqual((await readTemplateFile(exportTemplateFile(template))).template.photography,template.photography);
+  row.choice.supplement+='x'.repeat(32);
+  await assert.rejects(readTemplateFile(exportTemplateFile(template)),/组合数据超过/);
  }finally{Object.assign(globalThis,{chrome:originalChrome});}
 });

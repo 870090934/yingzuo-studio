@@ -1,7 +1,7 @@
 import {adoptionGuard,hasLocalAdoption,requireLocalAdoption} from './color-studio';
 import {validateAdoption} from '../shared/color/photographic';
-import {approvedLibraries,checkPhotographyBatch,checkModule,type ModuleSelection} from '../shared/photography-registry';
-import {listParameterLibraries} from './parameter-upgrade';
+import {checkPhotographyBatch,checkModule,type ModuleSelection} from '../shared/photography-registry';
+import {checkCurrentPhotography,listParameterLibraries} from './parameter-upgrade';
 import {validateChoice} from '../shared/configurator';
 import {retainLockedFields} from '../shared/parameter-locks';
 import {builtinLibraries,validateSavedParameters} from '../shared/parameter-catalog';
@@ -236,13 +236,14 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  case 'card.confirm':{const c=await store.mutate('cards',m.id,c=>{if(!c)throw new Error('找不到人物卡');const v=c.versions.find(v=>v.id===m.versionId);if(!v)throw new Error('找不到人物版本');v.confirmed=true;return {...c,activeVersionId:v.id,referenceAssetIds:[v.assetId],updatedAt:Date.now()};});await broadcast();return c;}
  case 'card.trash':{const c=await store.get('cards',m.id);if(c){c.deletedAt=m.restore?undefined:Date.now();await store.put('cards',c);const p=await prefs();if(!m.restore&&p.quick.characterId===c.id){p.quick.characterId='';await savePrefs(p);}}await broadcast();return true;}
  case 'template.save':{
-  const v=m.template as Template;validateTemplate(v,v.photography?approvedLibraries(await listParameterLibraries(store)):undefined);const old=v.id?await store.get('templates',v.id):undefined;
+  const v=m.template as Template;validateTemplate(v.photography?{...v,photography:undefined}:v);
+  const moduleGuards=await checkCurrentPhotography(store,v),old=v.id?await store.get('templates',v.id):undefined;
   const t:Template={id:old?.id??uid(),kind:v.kind,name:v.name.trim().slice(0,80),category:String(v.category??'自定义').slice(0,60),description:String(v.description??'').slice(0,1000),instruction:v.instruction,preserve:v.preserve.map(String).slice(0,30),change:v.change.map(String).slice(0,30),variables:v.variables.map(x=>({key:String(x.key).slice(0,80),required:!!x.required,defaultValue:String(x.defaultValue??'').slice(0,4000)})).slice(0,30),mode:v.mode,count:v.count,ratio:v.ratio,batch:v.batch??'variants',identityStrategy:v.identityStrategy,version:(old?.version??0)+1,sortOrder:old?.sortOrder??Date.now(),isDefault:!!v.isDefault,createdAt:old?.createdAt??Date.now(),updatedAt:Date.now()};
   if(v.photography)t.photography=structuredClone(v.photography);
   if(v.preserveFrom!==undefined){t.preserveFrom=normalizePreserveSelection(v.preserveFrom);t.preserve=[...t.preserveFrom.identity,...t.preserveFrom.reference];}
   if(old&&old.kind!==v.kind)throw new Error('方案类型已变化，请重新打开');
   if(t.kind==='generation'||t.kind==='body'){
-   const guards=paletteGuards(t.photography?.modules);
+   const guards=[...moduleGuards,...paletteGuards(t.photography?.modules)];
    await store.write([...guards,{table:'templates',id:t.id,update:(previous:Template|undefined)=>{
     if(v.id&&(!previous||previous.deletedAt||previous.version!==v.version))throw new Error(`这套${t.kind==='body'?'身材模板':'生图配方'}已在其他窗口更改，请重新打开或另存一套`);
     t.isDefault=previous?.isDefault??false;t.sortOrder=previous?.sortOrder??t.sortOrder;
@@ -255,7 +256,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  }
  case 'template.default':{
   const t=await store.get('templates',m.id);if(!t||t.deletedAt)throw new Error('找不到方案');
-  const guards=paletteGuards(t.photography?.modules);
+  const guards=[...await checkCurrentPhotography(store,t),...paletteGuards(t.photography?.modules)];
   const siblings=[t,...(await store.all('templates')).filter(other=>other.id!==t.id&&other.kind===t.kind)];
   await store.write([...guards,...siblings.map(other=>({table:'templates' as const,id:other.id,update:(current:Template|undefined)=>{
    if(other.id===t.id&&(!current||current.deletedAt||current.version!==t.version))throw Error('方案已变化，请重新选择');

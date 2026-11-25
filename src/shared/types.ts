@@ -58,7 +58,7 @@ export interface Snapshot {
   generationExtraPrompt?: string;
   panelPrompt?: string;
   bodyTemplate?: Pick<Template,'id'|'name'|'version'|'instruction'>;
-  generationRecipe?: Pick<Template,'id'|'name'|'version'>&{photographicColor?:import('./photography-registry').ModuleSelection};
+  generationRecipe?: Pick<Template,'id'|'name'|'version'>&{photography?:true;photographicColor?:import('./photography-registry').ModuleSelection};
   mode: Mode; ratio: Ratio; count: number; batch: Batch; prompt: string;
   sourceId?: string; initialSourceId?: string; identity?: IdentitySnapshot;
   template?: Template; reverseTemplate?: Template; variables: Record<string,string>;

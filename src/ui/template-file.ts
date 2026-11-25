@@ -19,12 +19,21 @@ export async function unmatchedPaletteModules(t:Template){
  return unmatchedModules(t,matches);
 }
 
+// The module budget is enforced separately. Reserve room for the complete recipe
+// and allow older indented exports under the same hard file-size limit.
+const maxTemplateFileBytes=4*1024*1024;
+function checkTemplateFileSize(file:Blob){
+ if(file.size>maxTemplateFileBytes)throw Error('方案文件超过 4 MiB');
+}
+
 export function exportTemplateFile(t:Template){
- return new Blob([JSON.stringify({format:'portrait-studio-template',schema:1,template:t},null,2)],{type:'application/json'});
+ const file=new Blob([JSON.stringify({format:'portrait-studio-template',schema:1,template:t})],{type:'application/json'});
+ checkTemplateFileSize(file);
+ return file;
 }
 
 export async function readTemplateFile(file:Blob){
- if(file.size>1024*1024)throw Error('方案文件超过1MB');
+ checkTemplateFileSize(file);
  const {template,missing}=await previewTemplateImport(await file.text(),registry,matches);
  return {template:{...template,id:'',isDefault:false},missing};
 }
