@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
 import type {Palette} from '../../shared/color/color';
 
-export function PaletteBand({palette,selected,onSelect,onChange}:{palette:Palette;selected:string;onSelect:(id:string)=>void;onChange:(p:Palette)=>void}){
+export function PaletteBand({palette,selected,onSelect,onChange,onMove}:{palette:Palette;selected:string;onMove:(id:string,dest:number)=>void;onSelect:(id:string)=>void;onChange:(p:Palette)=>void}){
  const band=useRef<HTMLDivElement>(null);
  const drag=useRef<{pointer:number;startX:number;initial:number;width:number}|undefined>(undefined);
  const hold=useRef<{id:string;pointer:number;x:number;y:number;timer:number;dragging:boolean}|undefined>(undefined);
@@ -12,11 +12,10 @@ export function PaletteBand({palette,selected,onSelect,onChange}:{palette:Palett
   hold.current=undefined;setMoving('');setOver('');
  }
  useEffect(()=>()=>{if(hold.current)window.clearTimeout(hold.current.timer);},[]);
- function swap(id:string,target:string){
-  const colors=[...palette.colors],a=colors.findIndex(c=>c.id===id),b=colors.findIndex(c=>c.id===target);
-  if(a<0||b<0||a===b)return;
-  [colors[a],colors[b]]=[colors[b],colors[a]];
-  onChange({...palette,colors});onSelect(id);
+ function drop(id:string,target:string){
+  const destination=palette.colors.findIndex(c=>c.id===target);
+  if(destination<0||target===id)return;
+  onMove(id,destination);onSelect(id);
  }
  function targetAt(x:number,y:number){
   const el=document.elementFromPoint(x,y)?.closest<HTMLElement>('[data-band-color]');
@@ -35,7 +34,7 @@ export function PaletteBand({palette,selected,onSelect,onChange}:{palette:Palett
  return <div className="cs-hero-palette" ref={band}>
   <div className="cs-band" role="group" aria-label="选择要编辑的色块">{colors.map((c,i)=>
    <button key={c.id} type="button" data-band-color={c.id} data-moving={moving===c.id||undefined}
-    data-target={over===c.id&&over!==moving||undefined} title={(c.name||c.hex)+' · '+percent(c.weight).toFixed(1)+'% · 单击选色，长按拖动换位'} aria-label={'色块 '+(i+1)+' · '+(c.name||c.hex)} aria-pressed={selected===c.id} style={{background:c.hex,flex:total?String(c.weight)+' 1 0px':1}} onClick={e=>{if(e.detail===0||!suppressClick.current)onSelect(c.id);}}
+    data-target={over===c.id&&over!==moving||undefined} title={(c.name||c.hex)+' · '+percent(c.weight).toFixed(1)+'% · 单击选色，直接拖动排序'} aria-label={'色块 '+(i+1)+' · '+(c.name||c.hex)} aria-pressed={selected===c.id} style={{background:c.hex,flex:total?String(c.weight)+' 1 0px':1}} onClick={e=>{if(e.detail===0||!suppressClick.current)onSelect(c.id);}}
     onPointerDown={e=>{
      if(!e.isPrimary||e.button!==0)return;
      clearHold();suppressClick.current=false;
@@ -46,12 +45,15 @@ export function PaletteBand({palette,selected,onSelect,onChange}:{palette:Palett
     }}
     onPointerMove={e=>{
      const h=hold.current;if(!h||h.pointer!==e.pointerId)return;
-     if(h.dragging)setOver(targetAt(e.clientX,e.clientY));
-     else if(Math.hypot(e.clientX-h.x,e.clientY-h.y)>7){suppressClick.current=true;clearHold();}
+     if(!h.dragging){
+      if(Math.hypot(e.clientX-h.x,e.clientY-h.y)<=5)return;
+      window.clearTimeout(h.timer);h.dragging=true;suppressClick.current=true;setMoving(h.id);
+     }
+     setOver(targetAt(e.clientX,e.clientY));
     }}
     onPointerUp={e=>{
      const h=hold.current;if(!h||h.pointer!==e.pointerId)return;
-     if(h.dragging){const dest=targetAt(e.clientX,e.clientY);if(dest)swap(h.id,dest);}
+     if(h.dragging){const dest=targetAt(e.clientX,e.clientY);if(dest)drop(h.id,dest);}
      clearHold();
     }}
     onLostPointerCapture={clearHold} onPointerCancel={clearHold}
@@ -60,7 +62,7 @@ export function PaletteBand({palette,selected,onSelect,onChange}:{palette:Palett
      if(e.key==='Escape'&&hold.current){e.preventDefault();e.stopPropagation();suppressClick.current=true;clearHold();}
      if(!e.altKey||!['ArrowLeft','ArrowRight'].includes(e.key))return;
      const dest=colors[i+(e.key==='ArrowLeft'?-1:1)];
-     if(dest){e.preventDefault();swap(c.id,dest.id);}
+     if(dest){e.preventDefault();drop(c.id,dest.id);}
     }}><span className="cs-band-share">{Number(percent(c.weight).toFixed(1))}%</span></button>
   )}</div>
   {colors.length>1&&<div className="cs-boundaries">{colors.slice(0,-1).map((left,i)=>{

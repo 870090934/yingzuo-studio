@@ -87,12 +87,22 @@ async function main(){
    await studio.getByRole('button',{name:'撤销配色'}).click();await band.getByRole('button').nth(2).click();assert.equal(await hex.inputValue(),'#204060');
    const order=()=>band.getByRole('button').evaluateAll(nodes=>nodes.map(n=>n.dataset.bandColor));
    const oldOrder=await order(),oldWidths=await band.getByRole('button').evaluateAll(ns=>ns.map(n=>n.getBoundingClientRect().width));
-   const tile=await band.getByRole('button').first().boundingBox(),dest=await band.getByRole('button').nth(2).boundingBox();
-   await page.mouse.move(tile.x+tile.width/2,tile.y+12);await page.mouse.down();
-   await band.locator('[data-moving]').waitFor();await page.mouse.move(dest.x+dest.width/2,dest.y+12,{steps:5});await page.mouse.up();
-   const swapped=oldOrder.slice();[swapped[0],swapped[2]]=[swapped[2],swapped[0]];assert.deepEqual(await order(),swapped);
-   assert(Math.abs((await band.getByRole('button').nth(2).boundingBox()).width-oldWidths[0])<1);
+   const inserted=[oldOrder[1],oldOrder[2],oldOrder[0],...oldOrder.slice(3)];
+   for(const longPress of [false,true]){
+    const tile=await band.getByRole('button').first().boundingBox(),dest=await band.getByRole('button').nth(2).boundingBox();
+    await page.mouse.move(tile.x+tile.width/2,tile.y+12);await page.mouse.down();
+    if(longPress)await band.locator('[data-moving]').waitFor();
+    await page.mouse.move(dest.x+dest.width/2,dest.y+12,{steps:5});await page.mouse.up();
+    assert.deepEqual(await order(),inserted,'顶部移动到第三位后，中间色块应保持相对顺序');
+    assert(Math.abs((await band.getByRole('button').nth(2).boundingBox()).width-oldWidths[0])<1);
+    await studio.getByRole('button',{name:'撤销配色'}).click();assert.deepEqual(await order(),oldOrder);
+   }
+   await studio.getByRole('button',{name:'管理色板',exact:true}).click();
+   const managed=studio.locator('.cs-swatches button');
+   await managed.first().dragTo(managed.nth(2));
+   assert.deepEqual(await order(),inserted);
    await studio.getByRole('button',{name:'撤销配色'}).click();assert.deepEqual(await order(),oldOrder);
+   await studio.getByRole('button',{name:'编辑色块',exact:true}).click();
    const divider=studio.getByRole('slider',{name:'色块 1 与 2 的分界',exact:true});
    const shown=()=>band.getByRole('button').evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().width));
    const before=await shown(), grip=await divider.boundingBox();
@@ -111,15 +121,30 @@ async function main(){
    for(const [w,h] of [[1920,1080],[1366,768],[1201,839],[1000,620]]){const sizes=await layout(w,h);assert(sizes.every(s=>s.overflow<2),'默认界面超高 '+JSON.stringify(sizes));}
    await page.setViewportSize({width:1201,height:839});
    await page.screenshot({path:path.join(output,'配色设计-切换与选色.png')});
-   const solid=await sharp({create:{width:48,height:48,channels:3,background:'#EC473A'}}).png().toBuffer();
+   const sample=await sharp({create:{width:100,height:48,channels:3,background:'#EC473A'}}).composite([
+    {input:{create:{width:30,height:48,channels:3,background:'#669966'}},left:50,top:0},
+    {input:{create:{width:20,height:48,channels:3,background:'#3377AA'}},left:80,top:0},
+   ]).png().toBuffer();
    const paste=async()=>page.evaluate(async encoded=>{
     const b=await (await fetch('data:image/png;base64,'+encoded)).blob();
     const dt=new DataTransfer();dt.items.add(new File([b],'取色测试.png',{type:'image/png'}));
     document.activeElement.dispatchEvent(new ClipboardEvent('paste',{bubbles:true,cancelable:true,clipboardData:dt}));
-   },solid.toString('base64'));
+   },sample.toString('base64'));
    const prevHex=await hex.inputValue();await paste();
    const use=studio.getByRole('button',{name:'采用图片配色'});await use.waitFor();assert.equal(await hex.inputValue(),prevHex);
    await page.screenshot({path:path.join(output,'粘贴图片-候选色.png')});await use.click();assert.equal(await hex.inputValue(),'#EC473A');
+   for(const [index,expectedRole] of ['主色','辅色','点缀色'].entries()){
+    await band.getByRole('button').nth(index).click();
+    assert.equal(await studio.getByLabel('用途',{exact:true}).inputValue(),expectedRole);
+    assert.equal(Number(await studio.getByLabel('设计权重',{exact:true}).inputValue()),[50,30,20][index]);
+   }
+   // Reorder this extracted palette in reverse direction and verify its metadata follows the color.
+   const sampledOrder=await order();
+   const last=band.getByRole('button').last(),first=band.getByRole('button').first();
+   await last.dragTo(first);assert.deepEqual(await order(),[sampledOrder[2],sampledOrder[0],sampledOrder[1]]);
+   assert.equal(await studio.getByLabel('用途',{exact:true}).inputValue(),'点缀色');
+   assert.equal(Number(await studio.getByLabel('设计权重',{exact:true}).inputValue()),20);
+   await studio.getByRole('button',{name:'撤销配色'}).click();assert.deepEqual(await order(),sampledOrder);
    await studio.getByRole('button',{name:'撤销配色'}).click();assert.equal(await hex.inputValue(),prevHex);
    await tab('图片分析');
    const testAssets=await page.evaluate(async()=>{

@@ -2,7 +2,14 @@ export interface PaletteColor {hex:string; percent:number; role:string}
 type Bin={count:number;r:number;g:number;b:number};
 const average=(sum:number,count:number)=>Math.round(sum/count);
 const distance=(a:Bin,b:Bin)=>2*(a.r-b.r)**2+4*(a.g-b.g)**2+3*(a.b-b.b)**2;
-const luminance=(c:Bin)=>0.2126*c.r+0.7152*c.g+0.0722*c.b;
+// Measured colors arrive in descending pixel-share order. Roles remain editable design defaults.
+export function sampledColorRole(rank:number,r:number,g:number,b:number){
+ if(rank===0)return '主色';
+ const luma=0.2126*r+0.7152*g+0.0722*b;
+ if(luma<55)return '暗部色';
+ if(luma>200)return '高光色';
+ return rank===1?'辅色':'点缀色';
+}
 
 /** Quantize the thumbnail, then assign every visible pixel bin to the nearest representative. */
 export function samplePalette(pixels:Uint8ClampedArray):PaletteColor[]{
@@ -39,8 +46,7 @@ export function samplePalette(pixels:Uint8ClampedArray):PaletteColor[]{
  return clusters.map((c,i)=>{
   const rgb={count:c.count,r:average(c.r,c.count),g:average(c.g,c.count),b:average(c.b,c.count)};
   const hex='#'+[rgb.r,rgb.g,rgb.b].map(channel=>channel.toString(16).padStart(2,'0')).join('').toUpperCase();
-  const light=luminance(rgb);
-  return {hex,percent:Math.round(1000*c.count/total)/10,role:i===0?'主色':light<55?'暗部色':light>200?'高光色':i===1?'辅色':'点缀色'};
+  return {hex,percent:Math.round(1000*c.count/total)/10,role:sampledColorRole(i,rgb.r,rgb.g,rgb.b)};
  });
 }
 export function validatePalette(value:unknown):value is PaletteColor[]{
