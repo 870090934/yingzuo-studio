@@ -1,0 +1,32 @@
+/* Confirmation, receipts and operation status carried over from FE03. */
+.pl-op-dialog {
+  width: min(520px, calc(100% - 26px));
+  max-height: calc(100dvh - 26px);
+  margin: auto;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 20px 60px #21131a44;
+  overflow: auto;
+}
+.pl-op-dialog::backdrop { background: #33263261; }
+.pl-op-dialog > p { color: var(--muted); margin: 4px 0 9px; }
+.pl-op-dialog .pl-op-submit:not(:disabled) { color: white; background: var(--accent); border-color: var(--accent); }
+.pl .pl-op-changes { margin-top: 6px; }
+.pl-op-changes li { padding: 6px 0; font-size: 12px; }
+.pl-op-changes li + li { border-top: 1px solid var(--line); }
+.pl-op-changes dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px 12px; }
+.pl-op-changes dt,.pl-op-derived,.pl-op-identifiers { color: var(--muted); font-size: 11px; }
+.pl-op-derived { margin-left: 6px; }
+.pl-op-history { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+.pl-op-receipt { margin-top: 6px; padding: 7px; border: 1px solid var(--line); border-radius: 8px; }
+.pl-op-receipt summary { cursor: pointer; font-size: 12px; font-weight: 650; }
+.pl-op-receipt summary small { display: block; margin-left: 1em; font-weight: 400; color: var(--muted); }
+.pl-op-receipt details > p { color: var(--muted); font-size: 11px; margin-top: 3px; }
+.pl .pl-op-undo { padding: 3px 0; min-height: auto; margin-top: 5px; border-color: transparent; color: var(--accent); }
+.pl-op-notice { margin-top: 8px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); }
+.pl-op-notice p { font-size: 12px; }
+.pl-op-notice button { margin-top: 6px; }
+.pl-op-notice.pl-op-problem { border-color: #f0ddbe; background: #fdf3e4; }
