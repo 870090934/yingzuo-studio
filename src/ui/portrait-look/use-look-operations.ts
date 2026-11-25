@@ -4,6 +4,7 @@ import type {WriteDirectory} from '../../shared/portrait-look-b';
 import type {LookNotice} from './PortraitLookOperations';
 import {belongsToRequest,forgetRecoveryKey,readRecoveryKeys,rememberRecoveryKey,requestKey,type OriginalRequest} from './operation-requests';
 import type {LookWrites} from './write-client';
+import {isExpired} from './read-only';
 
 type Intent = {action:'apply';approval:string} | {action:'undo';receiptId:string};
 type OperationStatus = LookNotice & OriginalRequest;
@@ -69,7 +70,9 @@ export function useLookOperations({directory, writes, refresh, onCommitted}:{
       return;
     }
     if(outcome.state==='blocked'||outcome.state==='expired'){
-      publish({...item,state:outcome.state,message:outcome.reason.message});
+      const expired=isExpired(outcome.reason)||outcome.state==='expired';
+      publish({...item,state:expired?'expired':outcome.state,message:outcome.reason.message});
+      if(expired||outcome.reason.code==='UNDO_SUPERSEDED')refresh();
     }
   }
 

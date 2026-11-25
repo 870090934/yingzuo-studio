@@ -77,11 +77,11 @@ async function run() {
     const choose=()=>page.getByRole('checkbox',{name:'相机变化 画幅比例',exact:true}).check();
     await choose();
     await page.evaluate(()=>window.fe05Controlled.setUnsynced(true));
-    assert(await button('检查并确认').isDisabled());
+    await button('检查并确认').and(page.locator(':disabled')).waitFor();
     await page.evaluate(()=>window.fe05Controlled.setUnsynced(false));
     await button('检查并确认').click();
     await page.evaluate(()=>window.fe05Controlled.expire());
-    assert(await button('确认采用',apply).isDisabled());
+    await button('确认采用',apply).and(page.locator(':disabled')).waitFor();
     await button('返回检查',apply).click();
     assert.deepEqual(await page.evaluate(()=>window.fe05Controlled.calls),[]);
     await button('检查并确认').click();

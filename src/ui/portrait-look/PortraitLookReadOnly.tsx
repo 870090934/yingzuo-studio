@@ -100,7 +100,7 @@ const originLabel=(origin:Origin|null, look:LookSummary)=>{
   const source=look.id===origin.look.id&&look.revision===origin.look.revision?look.title:origin.look.id;
   const revision=origin.look.revision;
   const displayRevision=revision.length>14?revision.slice(0,12)+'…':revision;
-  return source+' · '+displayRevision+(origin.receiptId?' · 回执 '+origin.receiptId:'');
+  return source+' · '+displayRevision+(origin.receiptId?' · 回执 '+origin.receiptId.slice(0,8)+'…':'');
 };
 const valueLabel=(value:Difference['before'])=>value?.display??'未设置';
 const targetLabels: Record<string,string> = {frame:'当前画面', subject:'当前人物'};
@@ -121,7 +121,7 @@ function DifferenceLine({row, checked, look, pick}:{
       <span className={'pl-state '+row.state}>{stateNames[row.state]}</span>
     </div>
     <dl className="pl-comparison">
-      <div><dt>原值</dt><dd>{valueLabel(row.before)}{before&&<small>{before}</small>}</dd></div>
+      <div><dt>原值</dt><dd>{valueLabel(row.before)}{before&&<small title={row.beforeOrigin?.kind==='look'?row.beforeOrigin.receiptId:undefined}>{before}</small>}</dd></div>
       <div><dt>建议</dt><dd>{row.kind==='remove'?'移除该项':valueLabel(row.after)}{after&&<small>{after}</small>}</dd></div>
     </dl>
     <p className="pl-reason" id={id}>{[targetLabels[row.target]??row.target,row.reason?.message].filter(Boolean).join(' · ')}</p>
@@ -194,7 +194,7 @@ export function PortraitLookReadOnly({service, subscribe, writes, onDraftChanged
   }
   function submitReviewed() {
     if (!reviewed||!validConfirmation||!writeDirectory) return;
-    const labels={creationLabel:reviewed.view.context.name,lookTitle:reviewed.action==='undo'?reviewed.receipt.lookTitle:look?.title};
+    const labels={creationLabel:reviewed.view.context.person?.displayName??reviewed.view.context.name,lookTitle:reviewed.action==='undo'?reviewed.receipt.lookTitle:look?.title};
     const creationKey=writeDirectory.creationKey;
     if (reviewed.action==='apply'&&reviewed.view.approval) {
       void operations.submit(creationKey,{action:'apply',approval:reviewed.view.approval},labels,()=>state.clear(state.chosen));
@@ -250,7 +250,7 @@ export function PortraitLookReadOnly({service, subscribe, writes, onDraftChanged
           <summary>当前有效参数</summary>
           <ul>{response.effective.map(item=><li key={item.effectiveKey}>
             {(rows?.find(row=>row.effectiveKey===item.effectiveKey)?.name??'已保存参数')} · {item.value.display}
-            <small>{originLabel(item.origin,look)}</small>
+            <small title={item.origin.kind==='look'?item.origin.receiptId:undefined}>{originLabel(item.origin,look)}</small>
           </li>)}</ul>
         </details>}
         {onOpenOwner&&recoveryOwners.size>0&&<div className="pl-actions">
@@ -284,10 +284,14 @@ export function PortraitLookReadOnly({service, subscribe, writes, onDraftChanged
         </div>
         {copyNotice&&copyNotice.response===response&&<p className="pl-hint" role="status">{copyNotice.text}</p>}
         {hasWriteSession&&<>
-          {visibleNotices.map(item=><LookOperationNotice key={requestKey(item)}
-            notice={{...item,creationLabel:item.creationKey===state.lastDirectory?.creationKey?
-              (item.creationLabel??state.lastDirectory?.context.name):'其他创作'}}
-            onCheck={writeDirectory?()=>void operations.check(item):undefined} onRefresh={state.refresh}/>)}
+          {visibleNotices.map(item=>{
+            const receipt=receipts.find(row=>row.creationKey===item.creationKey&&row.requestId===item.requestId);
+            const creationLabel=receipt?.subject??item.creationLabel??
+              (item.creationKey!==state.lastDirectory?.creationKey?'其他创作':undefined);
+            return <LookOperationNotice key={requestKey(item)}
+              notice={{...item,creationLabel,lookTitle:receipt?.lookTitle??item.lookTitle}}
+              onCheck={writeDirectory?()=>void operations.check(item):undefined} onRefresh={state.refresh}/>;
+          })}
           {response&&<LookReceiptHistory receipts={receipts} pending={!canWrite}
             onUndo={writeDirectory?reviewUndo:undefined}/>}
         </>}
@@ -295,7 +299,7 @@ export function PortraitLookReadOnly({service, subscribe, writes, onDraftChanged
     </div>
     {reviewed&&<LookConfirmationDialog action={reviewed.action} rows={reviewed.rows}
       description={reviewed.action==='apply'?
-        [reviewed.view.context.name,look?.title,modeLabels[reviewed.view.mode]+'正文'].filter(Boolean).join(' · '):
+        [reviewed.view.context.name,reviewed.view.context.person?.displayName,look?.title,modeLabels[reviewed.view.mode]+'正文'].filter(Boolean).join(' · '):
         [reviewed.receipt.subject,reviewed.receipt.lookTitle,'回执 '+reviewed.receipt.id].join(' · ')}
       blockedReason={validConfirmation?undefined:'当前确认依据已失效，请返回检查后重新预览。'}
       fallback={previewHeading} onClose={()=>setReviewed(undefined)} onSubmit={submitReviewed}/>}

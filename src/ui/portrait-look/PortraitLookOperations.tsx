@@ -71,14 +71,18 @@ export function LookReceiptHistory({receipts, pending, onUndo}: {
     <div className="pl-section-title"><h4>操作回执</h4><span>{receipts.length} 份</span></div>
     {receipts.length?<ol>{receipts.map(receipt=><li className="pl-op-receipt" key={receipt.id}>
       <details>
-        <summary><span>{receipt.action==='apply'?'采用':'撤销'} · {receipt.lookTitle}</span><small>回执 {receipt.id}</small></summary>
+        <summary><span>{receipt.action==='apply'?'采用':'撤销'} · {receipt.lookTitle}</span>
+          <small>{receipt.writes.filter(row=>row.difference.source==='selection')
+            .map(({difference})=>ownerLabels[difference.owner]+' / '+difference.name).join('、')}</small>
+        </summary>
+        <p>回执 {receipt.id}</p>
         <p>{receipt.subject} · {modeLabels[receipt.mode]}正文</p>
         {receipt.reverses&&<p>撤销回执 {receipt.reverses}</p>}
         <ChangeList rows={receipt.writes.map(({difference})=>difference)}/>
       </details>
       {receipt.action==='apply'&&receipt.canUndo&&onUndo&&<button type="button" className="pl-op-undo" disabled={pending}
         onClick={()=>onUndo(receipt)} aria-label={'撤销回执 '+receipt.id}>撤销此回执</button>}
-      {receipt.undoReason&&<p className="pl-hint">{receipt.undoReason.message}</p>}
+      {receipt.action==='apply'&&!receipt.canUndo&&<p className="pl-hint">{receipt.undoReason?.message??'此回执当前不可撤销。'}</p>}
     </li>)}</ol>:<p className="pl-empty">当前创作暂无回执。</p>}
   </section>;
 }

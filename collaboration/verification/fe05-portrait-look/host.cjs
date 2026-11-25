@@ -138,7 +138,12 @@ async function run() {
     assert(first&&first.writes.some(row=>row.difference.source==='derived'));
     assert.equal(afterCamera.taskRatio,'3:4');
     assert(afterCamera.effective.some(item=>item.origin.kind==='look'&&item.origin.receiptId===first.id));
-    assert.equal((await rpc('state')).draft.prompt,hand);
+    const adoptedState=await rpc('state');
+    assert.equal(adoptedState.draft.prompt,hand);
+    assert.equal(adoptedState.prefs.quick.ratio,'3:4');
+    const adoptedBlock=adoptedState.draft.inputs.parameters.find(block=>block.id==='camera_variation');
+    assert(adoptedBlock);
+    await page.waitForFunction(name=>[...document.querySelectorAll('.parameter-launch button')].some(button=>button.getAttribute('aria-label')==='移除'+name),adoptedBlock.name);
     assert.equal(await page.evaluate(()=>window.fe05Transport.writes.length),1);
     summary.checks.push('real grouped success, raw draft preserved, one dispatch for a repeated click');
 
@@ -149,7 +154,14 @@ async function run() {
     const second=history.receipts.find(receipt=>receipt.action==='apply'&&receipt.id!==first.id);
     assert(second);
     assert(history.effective.some(item=>item.origin.kind==='look'&&item.origin.receiptId===second.id));
+    const receiptList=panel.getByRole('region',{name:'当前创作的操作回执'});
+    await receiptList.scrollIntoViewIfNeeded();
     await shot('receipts-host');
+    await page.setViewportSize({width:375,height:900});
+    await panel.getByRole('navigation',{name:'窄窗区域导航'}).getByRole('button',{name:'正文预览'}).click();
+    await receiptList.scrollIntoViewIfNeeded();
+    await shot('receipts-narrow-host');
+    await page.setViewportSize({width:1440,height:980});
     await button(panel,'撤销回执 '+second.id).click();
     const undo=page.getByRole('dialog',{name:'确认撤销这份回执',exact:true});
     await button(undo,'撤销指定回执').click();
@@ -169,6 +181,10 @@ async function run() {
     assert(await button(panel,'检查并确认').isDisabled());
     const original=await page.evaluate(()=>window.fe05Transport.writes.at(-1));
     assert.equal(original.creationKey,creationKey);
+    const beforeRestart=await inspect({picked:[camera.id]});
+    assert(beforeRestart.approval);
+    const droppedReceipt=beforeRestart.receipts.find(receipt=>receipt.requestId===original.requestId);
+    assert(droppedReceipt);
     await shot('unknown-host');
     await browser.close();
     browser=undefined;
@@ -176,11 +192,13 @@ async function run() {
     page=await launch();
     const differentHand=await seed('联调人物乙');
     const different=await inspect();
-    assert.notEqual(different.context.creationKey,creationKey);
+    assert.equal(different.context.creationKey,creationKey);
+    assert.equal(different.context.person.displayName,'联调人物乙');
+    assert(different.receipts.some(receipt=>receipt.id===droppedReceipt.id&&receipt.subject==='联调人物甲'&&!receipt.canUndo));
     const current=await openLook();
     await recordTransport();
     const unknown=current.getByRole('region',{name:'操作状态'}).filter({hasText:original.requestId});
-    await unknown.getByText(/其他创作/).waitFor();
+    await unknown.getByText(/联调人物甲/).waitFor();
     await button(unknown,'核对原操作').click();
     await unknown.getByText('已采用',{exact:true}).waitFor();
     assert.deepEqual(await page.evaluate(()=>window.fe05Transport.checks),[{creationKey,requestId:original.requestId}]);
@@ -188,8 +206,66 @@ async function run() {
     assert.equal((await rpc('state')).draft.prompt,differentHand);
     const restored=await rpc('portraitLook.check',{schema:2,creationKey,requestId:original.requestId});
     assert.equal(restored.state,'applied');
-    assert(!!restored.receiptId);
-    summary.checks.push('dropped post-commit acknowledgement restored after restart and context switch; read exact request only');
+    assert.equal(restored.receiptId,droppedReceipt.id);
+    summary.checks.push('dropped post-commit acknowledgement recovered after restart and person switch; original request and subject preserved');
+
+    const staleOperation={creationKey,requestId:'test-expired-after-worker-restart',action:'apply',approval:beforeRestart.approval};
+    const expired=await rpc('portraitLook.dispatch',{schema:2,operation:staleOperation});
+    assert.equal(expired.state,'expired');
+    assert.equal(expired.reason.code,'STALE_PLAN');
+    assert.deepEqual(await rpc('portraitLook.check',{schema:2,creationKey,requestId:staleOperation.requestId}),expired);
+    assert.equal((await inspect()).receipts.length,different.receipts.length);
+
+    const baseDraft=(await rpc('state')).draft;
+    const neutral='保持中性色彩 · 联调人物乙';
+    assert((await rpc('draft.save',{...baseDraft,expectedDraft:baseDraft,prompt:neutral})).saved);
+    const colorBlocked=await inspect({picked:[color.id]});
+    assert.equal(colorBlocked.bodyState,'fallback');
+    assert.equal(colorBlocked.stopReason.code,'CONFLICT');
+    assert.equal(colorBlocked.approval,undefined);
+    const neutralColor=current.getByRole('checkbox',{name:'摄影色彩 '+color.name,exact:true});
+    await neutralColor.check();
+    await current.locator('.pl-body-state').getByText('受阻 · 回退至当前有效正文',{exact:true}).waitFor();
+    assert(await button(current,'检查并确认').isDisabled());
+    await neutralColor.uncheck();
+    summary.checks.push('expired plan can only be checked, and real color conflict exposes fallback without approval');
+
+    const [peer]=await Promise.all([browser.waitForEvent('page'),page.evaluate(url=>chrome.windows.create({url,type:'popup'}),url)]);
+    const peerErrors=[];
+    peer.on('pageerror',error=>peerErrors.push(error.message));
+    await button(peer,'人像风格预览').click();
+    const peerPanel=peer.getByRole('dialog',{name:'人像风格预览',exact:true});
+    await peerPanel.getByText('里程碑 B · 采用与回执',{exact:true}).waitFor();
+    const peerPlan=await peer.evaluate(async cameraId=>{
+      const query=async(op,args)=>{
+        const response=await chrome.runtime.sendMessage({portraitStudio:1,schema:2,op,...args});
+        if(!response.ok)throw new Error(response.error);
+        return response.data;
+      };
+      const directory=await query('portraitLook.open',{});
+      return query('portraitLook.inspect',{choice:{creationKey:directory.creationKey,look:directory.looks[0],picked:[cameraId],mode:'full'}});
+    },camera.id);
+    assert(peerPlan.approval);
+    const currentPlan=await inspect({picked:[camera.id]});
+    assert(currentPlan.approval);
+    const submit=(tab,approval,requestId)=>tab.evaluate(async operation=>{
+      const result=await chrome.runtime.sendMessage({portraitStudio:1,schema:2,op:'portraitLook.dispatch',operation});
+      if(!result.ok)throw new Error(result.error);
+      return result.data;
+    },{creationKey,approval,requestId,action:'apply'});
+    const raced=await Promise.all([
+      submit(page,currentPlan.approval,'test-current-window-race'),
+      submit(peer,peerPlan.approval,'test-other-window-race'),
+    ]);
+    assert.deepEqual(raced.map(result=>result.state).sort(),['applied','blocked']);
+    assert.equal(raced.find(result=>result.state==='blocked').reason.code,'STALE_CONTEXT');
+    await peerPanel.getByText('画幅 3:4',{exact:true}).waitFor();
+    assert.equal((await rpc('state')).draft.prompt,neutral);
+    assert.equal((await inspect()).receipts.length,different.receipts.length+1);
+    assert.equal((await rpc('state')).jobs.length,0);
+    assert.deepEqual(peerErrors,[]);
+    await peer.close();
+    summary.checks.push('competing confirmations across two real windows allow one write, and peer sees new ratio');
     assert.deepEqual(summary.pageErrors,[]);
     for(const file of ['ui.js','background.js']){
       summary[file]=createHash('sha256').update(await fs.readFile(path.join(extension,file))).digest('hex');
