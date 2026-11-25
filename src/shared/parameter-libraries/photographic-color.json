@@ -188,7 +188,7 @@
             "scope": "overall",
             "priority": 100,
             "concept": "hue_bias",
-            "phrase": "低彩蓝灰"
+            "phrase": "环境主色偏低彩蓝灰"
           }
         },
         {
@@ -251,7 +251,7 @@
             "scope": "overall",
             "priority": 100,
             "concept": "hue_bias",
-            "phrase": "冷青灰"
+            "phrase": "环境偏冷青灰"
           }
         },
         {
@@ -293,7 +293,7 @@
             "scope": "overall",
             "priority": 100,
             "concept": "hue_bias",
-            "phrase": "深黑灰与酒红"
+            "phrase": "深黑灰打底，局部酒红强调"
           }
         },
         {
@@ -917,7 +917,7 @@
             "scope": "overall",
             "priority": 48,
             "concept": "intensity",
-            "phrase": "风格适中"
+            "phrase": "风格可辨，保留自然层次"
           }
         },
         {
@@ -1027,7 +1027,7 @@
             "scope": "overall",
             "priority": 47,
             "concept": "naturalism",
-            "phrase": "商业化呈色"
+            "phrase": "适度润色，保留材质辨识度"
           }
         },
         {
@@ -1048,7 +1048,7 @@
             "scope": "overall",
             "priority": 47,
             "concept": "naturalism",
-            "phrase": "艺术化真实"
+            "phrase": "仅指定区域可作艺术化呈色"
           }
         },
         {
@@ -1069,7 +1069,7 @@
             "scope": "overall",
             "priority": 47,
             "concept": "naturalism",
-            "phrase": "超现实呈色"
+            "phrase": "仅指定区域使用超现实色彩"
           }
         }
       ],
@@ -1834,7 +1834,7 @@
             "scope": "across_objects",
             "priority": 51,
             "concept": "hue_rel",
-            "phrase": "保持色相距离"
+            "phrase": "稳定各对象原有色相关系"
           }
         },
         {
@@ -13014,6 +13014,20 @@
         "PC_D03_SEPARATION_THERMAL"
       ],
       "message": "主体环境冷暖中性与依靠冷暖分离同时启用，请检查分离范围。"
+    },
+    {
+      "all": [
+        "PC_C04_CHROMA_HIGH_LOCAL",
+        "PC_C04_DISTRIBUTION_EVEN"
+      ],
+      "message": "低彩底色上的局部高彩需要区域差异，请核对均匀彩度的适用范围。"
+    },
+    {
+      "all": [
+        "PC_B03_HARMONY_MONO",
+        "PC_C01_HUE_REL_SEPARATE"
+      ],
+      "message": "单色系主要靠明度与彩度分层，请核对主体和背景需要多大的色相差。"
     }
   ],
   "default_selections": {},

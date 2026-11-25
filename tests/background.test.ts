@@ -128,16 +128,41 @@ test('fresh use of a foreign or outdated photography palette stops before queuin
  assert.ok((await send('studio.colors.checkAdoption',{adoptedPalette:valid})).ok);
  for(const adopted of [{...valid,assetId:'external-palette'},{...valid,revision:valid.revision+1}]){
   assert.equal((await send('studio.colors.checkAdoption',{adoptedPalette:adopted})).ok,false);
-  const choice={...blank(),adoptedPalette:adopted},row={id:l.library_id,libraryVersion:l.version,preset:'',choice,text:'已采用色板'};
-  const proposed={...DEFAULT_TEMPLATES[0],kind:'generation' as const,id:'',isDefault:false,name:'导入方案',instruction:row.text,photography:{schema:1 as const,modules:[row]}};
   assert.equal((await send('studio.colors.matchesAdoption',{adoptedPalette:adopted})).data,false);
-  const saved=await send('template.save',{template:proposed});
-  assert.equal(saved.ok,false);assert.match(saved.error,/色板|色库/);
-  // A historical backup can retain the stale snapshot even though an editable save is rejected.
-  const historical={...proposed,id:'archive-'+adopted.assetId+'-'+adopted.revision};
-  await store.put('templates',historical);
+  const choice={...blank(),adoptedPalette:adopted},row={id:l.library_id,libraryVersion:l.version,preset:'',choice,text:'已采用色板'};
+  const template={...DEFAULT_TEMPLATES[0],kind:'generation' as const,id:'',isDefault:false,name:'导入方案',instruction:row.text,photography:{schema:1 as const,modules:[row]}};
+  const historical={...template,id:crypto.randomUUID(),version:1};
+  await store.put('templates',historical); // Pre-existing archives retain the frozen content.
+  const beforeTemplates=await store.all('templates');
+  for(const draft of [template,historical]){
+   const saved=await send('template.save',{template:draft});
+   assert.equal(saved.ok,false);assert.match(saved.error,/色板|色库/);
+  }
+  assert.equal((await send('template.default',{id:historical.id})).ok,false);
+  assert.deepEqual(await store.all('templates'),beforeTemplates);
   const before=(await store.all('jobs')).length;
   const result=await send('job.create',{request:{kind:'generate',mode:'prompt',prompt:'桌面上的玻璃杯',inputs:{identity:false,source:false,recipe:true,generationRecipeId:historical.id,includePanelPrompt:true}}});
   assert.equal(result.ok,false);assert.match(result.error,/色板|色库/);assert.equal((await store.all('jobs')).length,before);
  }
+});
+
+test('regenerate an older resolved reverse group without reactivating the color metadata it replaced',async()=>{
+ const {palette,swatch}=await import('../src/shared/color/color');
+ const {blank}=await import('../src/shared/configurator');
+ const {builtinLibraries}=await import('../src/shared/parameter-catalog');
+ const l=builtinLibraries.photographic_color,adoptedPalette={assetId:'deleted-palette',revision:1,palette:palette([swatch('#456789')])};
+ const template={...DEFAULT_TEMPLATES[0],kind:'generation' as const,instruction:'旧色板',photography:{schema:1 as const,
+  modules:[{id:l.library_id,libraryVersion:l.version,preset:'',choice:{...blank(),adoptedPalette},text:'旧色板'}]}};
+ const snapshot:import('../src/shared/types').Snapshot={mode:'prompt',count:1,batch:'variants',ratio:'3:4',prompt:'反推得到的蓝杯子',variables:{},preserve:[],template};
+ const origin:import('../src/shared/types').Job={id:'legacy-reversed',kind:'generate',groupId:'legacy',index:0,createdAt:1,updatedAt:1,
+  status:'done',stage:'完成',snapshot,dependenciesResolved:true,dependencies:[{kind:'reverse',jobId:'legacy-reverse-source'}],resultIds:['legacy-image']};
+ const creation={id:'legacy-creation',assetId:'legacy-image',jobId:origin.id,snapshot,prompt:snapshot.prompt,actualReferenceIds:[],createdAt:1};
+ await store.put('jobs',origin);await store.put('creations',creation);
+ const result=await send('job.regenerate',{creationId:creation.id});
+ assert.ok(result.ok,result.error);assert.equal(result.data[0].snapshot.prompt,creation.prompt);
+ assert.equal(result.data[0].snapshot.template.photography,undefined);
+ assert.deepEqual((await store.get('creations',creation.id))!.snapshot,creation.snapshot);
+ await store.put('jobs',{...origin,dependencies:[{kind:'white',jobId:'white-source'}]});
+ const stale=await send('job.regenerate',{creationId:creation.id});
+ assert.equal(stale.ok,false);assert.match(stale.error,/采用版本/);
 });

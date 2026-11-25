@@ -1,5 +1,6 @@
-import {hasLocalAdoption,requireLocalAdoption} from './color-studio';
-import {approvedLibraries,checkPhotographyBatch,checkModule} from '../shared/photography-registry';
+import {adoptionGuard,hasLocalAdoption,requireLocalAdoption} from './color-studio';
+import {validateAdoption} from '../shared/color/photographic';
+import {approvedLibraries,checkPhotographyBatch,checkModule,type ModuleSelection} from '../shared/photography-registry';
 import {listParameterLibraries} from './parameter-upgrade';
 import {validateChoice} from '../shared/configurator';
 import {retainLockedFields} from '../shared/parameter-locks';
@@ -33,6 +34,9 @@ function setDefaultTemplate(p:Preferences,t:Template){
  else if(t.kind==='generation')p.quick.inputs={...generationInputMasks(p.quick.inputs,p.quick.mode),recipe:true,generationRecipeId:t.id};
  else if(t.kind==='reverse')p.quick.reverseTemplateId=t.id;
  else p.defaultContinueId=t.id;
+}
+function paletteGuards(rows:Pick<ModuleSelection,'choice'>[]=[]){
+ return rows.flatMap(row=>row.choice?.adoptedPalette?[adoptionGuard(row.choice.adoptedPalette)]:[]);
 }
 const web=new ChatGPTBridge(store,chrome,async()=>(await prefs()).chatgptProjectUrl,async()=>(await prefs()).chatgptConversationUrl);
 const jobs=new JobManager(store,native,prefs,web,new EvolinkBridge(native));
@@ -145,8 +149,8 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  case 'studio.colors.open':studioOpening=(studioOpening??Promise.resolve()).catch(()=>{}).then(()=>showColorStudio(typeof m.sourceId==='string'?m.sourceId:undefined));await studioOpening;return true;
  case 'studio.colors.originals':{const originals={...((await store.get('meta','colorStudio:v2:before-migration'))?.value as Record<string,unknown>??{})};for(const row of await store.all('meta'))if(row.id.startsWith('colorStudio:v2:legacy:'))originals[row.id.slice('colorStudio:v2:legacy:'.length)]=(row.value as {original:unknown}).original;return Object.values(originals);}
  case 'studio.colors.sources':{const creations=new Map((await store.all('creations')).map(c=>[c.id,c]));return (await store.all('assets')).filter(a=>!a.deletedAt).map(a=>({id:a.id,name:a.name,createdAt:a.createdAt,collection:a.collection,tags:a.tags,character:creations.get(a.creationId??'')?.snapshot.identity?.name}));}
- case 'studio.colors.matchesAdoption':return hasLocalAdoption(store,m.adoptedPalette);
  case 'studio.colors.checkAdoption':await requireLocalAdoption(store,m.adoptedPalette);return true;
+ case 'studio.colors.matchesAdoption':validateAdoption(m.adoptedPalette);return hasLocalAdoption(store,m.adoptedPalette);
  case 'studio.colors.list':await migrateFavorites(store,(await prefs()).favoritePalettes??[]);return listColors(store);
  case 'studio.colors.save':return saveColor(store,m.asset);
  case 'studio.colors.import':{if(!Array.isArray(m.assets)||m.assets.length>1000)throw Error('色彩资产列表无效');const ops=m.assets.map((raw:StudioAsset)=>{const a=validateAsset({...raw,id:uid(),revision:1});return {table:'meta' as const,value:{id:colorPrefix+a.id,value:encodeAsset(a)}};});await store.write(ops);return true;}
@@ -155,13 +159,14 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  case 'parameters.applyChoices':{
   const changes=m.changes as {id:string;version:number;libraryVersion:string;choice:import('../shared/configurator').Choice;preset:string}[];
   checkPhotographyBatch(changes,builtinLibraries);
-  for(const row of changes)await requireLocalAdoption(store,row.choice?.adoptedPalette);
-  await store.write(changes.map(row=>({table:'meta',id:'parameter-library:'+row.id,update:current=>{
+  const ops:Parameters<typeof store.write>[0]=paletteGuards(changes);
+  for(const row of changes)ops.push({table:'meta',id:'parameter-library:'+row.id,update:current=>{
    const record=current?.value as import('../shared/parameter-catalog').SavedParameters|undefined;
    if(!record||record.version!==row.version)throw Error('配置器已变更，请重新预览');
    const lib=record.config.library??builtinLibraries[row.id];checkModule(row,lib);const choice=retainLockedFields(lib,record.config.choice,row.choice,record.config.lockedVariables);
    const next={...record,version:record.version+1,config:{...record.config,preset:row.preset,choice}};validateSavedParameters(next);return {...current,value:next};
-  }})));return true;
+  }});
+  await store.write(ops);return true;
  }
  case 'parameters.save':{
   if(typeof m.id!=='string'||!/^[-a-zA-Z0-9_]{1,100}$/.test(m.id)||!m.config?.choice)throw Error('参数配置无效');
@@ -232,29 +237,48 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  case 'card.trash':{const c=await store.get('cards',m.id);if(c){c.deletedAt=m.restore?undefined:Date.now();await store.put('cards',c);const p=await prefs();if(!m.restore&&p.quick.characterId===c.id){p.quick.characterId='';await savePrefs(p);}}await broadcast();return true;}
  case 'template.save':{
   const v=m.template as Template;validateTemplate(v,v.photography?approvedLibraries(await listParameterLibraries(store)):undefined);const old=v.id?await store.get('templates',v.id):undefined;
-  for(const module of v.photography?.modules??[])await requireLocalAdoption(store,module.choice.adoptedPalette);
   const t:Template={id:old?.id??uid(),kind:v.kind,name:v.name.trim().slice(0,80),category:String(v.category??'自定义').slice(0,60),description:String(v.description??'').slice(0,1000),instruction:v.instruction,preserve:v.preserve.map(String).slice(0,30),change:v.change.map(String).slice(0,30),variables:v.variables.map(x=>({key:String(x.key).slice(0,80),required:!!x.required,defaultValue:String(x.defaultValue??'').slice(0,4000)})).slice(0,30),mode:v.mode,count:v.count,ratio:v.ratio,batch:v.batch??'variants',identityStrategy:v.identityStrategy,version:(old?.version??0)+1,sortOrder:old?.sortOrder??Date.now(),isDefault:!!v.isDefault,createdAt:old?.createdAt??Date.now(),updatedAt:Date.now()};
   if(v.photography)t.photography=structuredClone(v.photography);
   if(v.preserveFrom!==undefined){t.preserveFrom=normalizePreserveSelection(v.preserveFrom);t.preserve=[...t.preserveFrom.identity,...t.preserveFrom.reference];}
   if(old&&old.kind!==v.kind)throw new Error('方案类型已变化，请重新打开');
   if(t.kind==='generation'||t.kind==='body'){
-   const saved=await store.mutate('templates',t.id,previous=>{
+   const guards=paletteGuards(t.photography?.modules);
+   await store.write([...guards,{table:'templates',id:t.id,update:(previous:Template|undefined)=>{
     if(v.id&&(!previous||previous.deletedAt||previous.version!==v.version))throw new Error(`这套${t.kind==='body'?'身材模板':'生图配方'}已在其他窗口更改，请重新打开或另存一套`);
-    return {...t,isDefault:previous?.isDefault??false,sortOrder:previous?.sortOrder??t.sortOrder};
-   });
-   await broadcast();return saved;
+    t.isDefault=previous?.isDefault??false;t.sortOrder=previous?.sortOrder??t.sortOrder;
+    return t;
+   }}]);
+   await broadcast();return t;
   }
   if(old?.isDefault&&!t.isDefault){const p=await prefs();if(t.kind==='reverse'&&p.quick.reverseTemplateId===t.id){p.quick.reverseTemplateId='';p.quick.variables={};}if(t.kind==='continue'&&p.defaultContinueId===t.id)p.defaultContinueId='';await savePrefs(p);}
   if(t.isDefault){for(const other of await store.all('templates'))if(other.kind===t.kind&&other.isDefault&&other.id!==t.id)await store.put('templates',{...other,isDefault:false});const p=await prefs();setDefaultTemplate(p,t);await savePrefs(p);}await store.put('templates',t);await broadcast();return t;
  }
- case 'template.default':{const t=await store.get('templates',m.id);if(!t||t.deletedAt)throw new Error('找不到方案');for(const other of await store.all('templates'))if(other.kind===t.kind)await store.put('templates',{...other,isDefault:other.id===t.id});const p=await prefs();setDefaultTemplate(p,t);await savePrefs(p);await broadcast();return true;}
+ case 'template.default':{
+  const t=await store.get('templates',m.id);if(!t||t.deletedAt)throw new Error('找不到方案');
+  const guards=paletteGuards(t.photography?.modules);
+  const siblings=[t,...(await store.all('templates')).filter(other=>other.id!==t.id&&other.kind===t.kind)];
+  await store.write([...guards,...siblings.map(other=>({table:'templates' as const,id:other.id,update:(current:Template|undefined)=>{
+   if(other.id===t.id&&(!current||current.deletedAt||current.version!==t.version))throw Error('方案已变化，请重新选择');
+   return current&&{...current,isDefault:current.id===t.id};
+  }}))]);
+  const p=await prefs();setDefaultTemplate(p,t);await savePrefs(p);await broadcast();return true;
+ }
  case 'template.move':{const list=(await store.all('templates')).filter(t=>!t.deletedAt).sort((a,b)=>a.sortOrder-b.sortOrder);const t=list.find(t=>t.id===m.id);if(!t)return false;const own=list.filter(x=>x.kind===t.kind);const i=own.findIndex(x=>x.id===t.id),to=i+(m.direction===-1?-1:1);if(to>=0&&to<own.length){[own[i],own[to]]=[own[to],own[i]];await store.write(own.map((value,sortOrder)=>({table:'templates',value:{...value,sortOrder}})));}await broadcast();return true;}
  case 'template.delete':{const t=await store.get('templates',m.id);if(t){t.deletedAt=Date.now();t.isDefault=false;await store.put('templates',t);const p=await prefs();const next=(await store.all('templates')).find(x=>x.kind===t.kind&&!x.deletedAt);if(p.quick.reverseTemplateId===t.id)p.quick.reverseTemplateId=next?.id??'';if(p.defaultContinueId===t.id)p.defaultContinueId=next?.id??'';if(p.quick.inputs?.bodyTemplateId===t.id)delete p.quick.inputs.bodyTemplateId;if(p.quick.inputs?.generationRecipeId===t.id){delete p.quick.inputs.generationRecipeId;p.quick.inputs.recipe=false;}await savePrefs(p);}await broadcast();return true;}
  case 'prefs.save':{const current=await prefs();const patch=m.prefs??{};const p=cleanPrefs({...current,...patch,quick:{...current.quick,...patch.quick},panels:{...current.panels,...patch.panels}});await savePrefs(p);await broadcast();return p;}
  case 'job.create':return jobs.create(m.request);
  case 'job.continueMany':return jobs.continueMany(m.requests);
  case 'job.prepare':{const expected=(await chrome.storage.local.get('draft')).draft??{};const prepared=await jobs.prepare(m.request,normalizeOutputs(m.outputs),m.generateAfter===true);if(await drafts.bindPreparationJobs(m.request.sourceId,prepared,expected))await broadcast();return prepared;}
- case 'job.regenerate':{const c=await store.get('creations',m.creationId);if(!c)throw new Error('找不到原作品');return jobs.create({kind:c.snapshot.preparation?.kind??'generate',forceNew:true},{...structuredClone(c.snapshot),count:1,batch:'variants',prompt:c.prompt,parentCreationId:c.id});}
+ case 'job.regenerate':{
+  const c=await store.get('creations',m.creationId);if(!c)throw new Error('找不到原作品');
+  const snapshot=structuredClone(c.snapshot);
+  // Older reverse-then-generate jobs retained the unused generic recipe in their metadata.
+  if(snapshot.template?.photography&&!snapshot.generationRecipe){
+   const parent=await store.get('jobs',c.jobId);
+   if(parent?.dependenciesResolved&&parent.dependencies?.some(d=>d.kind==='reverse'))delete snapshot.template.photography;
+  }
+  return jobs.create({kind:snapshot.preparation?.kind??'generate',forceNew:true},{...snapshot,count:1,batch:'variants',prompt:c.prompt,parentCreationId:c.id});
+ }
  case 'job.cancel':await jobs.cancel(m.id);return true;
  case 'job.retry':await jobs.retry(m.id);return true;
  case 'job.switchProvider':{

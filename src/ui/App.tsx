@@ -6,6 +6,7 @@ import {colorOnlyRecipe,ACTIVE_STATUSES,identitySnapshot,renderTemplate,validate
 import {AssetImage,ImageButton,Field,Icon,ImagePicker,Modal} from './common';
 import {dateLabel,extensionVersion,getState,normalizeRuntimeError,rpc,upload} from './api';
 import {Characters} from './Characters';
+import {unmatchedPaletteModules} from './template-file';
 import {Templates,blankTemplate} from './Templates';
 import {Assets,AssetDetail} from './Assets';
 import {Continue} from './Continue';
@@ -192,7 +193,11 @@ function Workbench(){
  function currentInputs():GenerationInputs{return inputSelection(localDraft.current.inputs,mode,stateRef.current);}
  async function useSavedRecipe(id:string){
   await refresh();
-  if(!stateRef.current?.templates.some(t=>t.id===id&&t.kind==='generation'&&!t.deletedAt))throw new Error('生图配方已不可用，请重新选择');
+  const selected=stateRef.current?.templates.find(t=>t.id===id&&t.kind==='generation'&&!t.deletedAt);
+  if(!selected)throw new Error('生图配方已不可用，请重新选择');
+  const override=currentInputs().parameters?.find(b=>b.id==='photographic_color');
+  if(override?.adoptedPalette)await rpc('studio.colors.checkAdoption',{adoptedPalette:override.adoptedPalette});
+  if(!override&&(await unmatchedPaletteModules(selected)).length)throw Error('采用色板待复核，请在配方库查看历史快照并重新采用');
   changeInputs({recipe:true,generationRecipeId:id});setDialog(undefined);
  }
  async function useBodyTemplate(id:string){
@@ -393,7 +398,7 @@ function Workbench(){
  </section></div><footer className="workbench-bar" aria-label="创作操作栏">
  <div className="bar-row bar-recipes">
  <div className="generation-recipe-choice">
-  <label>生图配方<select aria-label="本次生图配方" value={selectedRecipeId??''} disabled={!!busy} onChange={e=>changeInputs({recipe:true,generationRecipeId:e.target.value||undefined})}>
+  <label>生图配方<select aria-label="本次生图配方" value={selectedRecipeId??''} disabled={!!busy} onChange={e=>{const id=e.target.value,recipe=generationRecipes.find(t=>t.id===id);if(recipe?.photography)void perform('select-recipe',()=>useSavedRecipe(id));else changeInputs({recipe:true,generationRecipeId:id||undefined});}}>
    <option value="">当前反推／手写配方</option>
    {selectedRecipeId&&!selectedRecipe&&<option disabled value={selectedRecipeId}>配方已删除，请重新选择</option>}
    {generationRecipes.map(t=><option value={t.id} key={t.id}>{t.name}</option>)}

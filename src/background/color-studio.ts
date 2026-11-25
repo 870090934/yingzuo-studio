@@ -25,11 +25,20 @@ export async function saveColor(db:Store,asset:StudioAsset){
  })).value);
 }
 
-export async function hasLocalAdoption(db:Store,a:AdoptedPalette){
- const row=await db.get('meta',prefix+a.assetId);
+function matchesRow(row:{value:unknown}|undefined,a:AdoptedPalette){
  return matchesAdoption(row?decodeAsset(row.value):undefined,a);
 }
+export async function hasLocalAdoption(db:Store,a:AdoptedPalette){
+ return matchesRow(await db.get('meta',prefix+a.assetId),a);
+}
+function assertLocalAdoption(row:{value:unknown}|undefined,a:AdoptedPalette){
+ if(!matchesRow(row,a))throw Error('本机色库没有匹配的采用版本，请从摄影色彩配置器重新确认色板');
+}
 
+// Store.write runs this read check in the same transaction as the dependent writes.
+export function adoptionGuard(a:AdoptedPalette){
+ return {table:'meta' as const,id:prefix+a.assetId,update:(row:{value:unknown}|undefined)=>{assertLocalAdoption(row,a);}};
+}
 export async function requireLocalAdoption(db:Store,a?:AdoptedPalette){
- if(a&&!(await hasLocalAdoption(db,a)))throw Error('本机色库没有匹配的采用版本，请从摄影色彩配置器重新确认色板');
+ if(a)assertLocalAdoption(await db.get('meta',prefix+a.assetId),a);
 }

@@ -59,7 +59,7 @@ async function verify() {
     const pick = () => config().getByLabel('快捷组合预设',{exact:true});
     const tone = () => config().getByLabel('总体色调',{exact:true});
     const preview = () => config().getByLabel('参数提示词预览');
-    const shot = name => page.screenshot({path:path.join(output,name+'.png')});
+    const shot = name => page.screenshot({path:path.join(output,name+'.png'),animations:'disabled'});
     const read = (op) => page.evaluate(async op => {
       const response = await chrome.runtime.sendMessage({portraitStudio:1,op});
       if (!response.ok) throw Error('读取验收状态失败 ' + op);
@@ -270,6 +270,51 @@ async function verify() {
     assert.deepEqual(applied(await draft()),firstBlocks);
     await otherPage.close();
     evidence.checks.push('A second real workbench window edited the draft; stale color apply rejected, latest text and previous block retained');
+    await button(config(),'关闭').click();
+    const rpc=(op,message)=>page.evaluate(([op,m])=>chrome.runtime.sendMessage({portraitStudio:1,op,...m}),[op,message]);
+    const syntheticAsset=(await read('studio.colors.list')).find(a=>a.id===adoption.assetId);
+    const revisedAsset=await rpc('studio.colors.save',{asset:{...syntheticAsset,name:'合成资产 v2'}});
+    assert(revisedAsset.ok);
+    const frozenRequest={kind:'generate',mode:'prompt',prompt:hand,inputs:{recipe:true,source:false,identity:false,decompose:false,white:false,parameters:firstBlocks}};
+    async function rejectStaleDraft(){
+      const response=await rpc('job.create',{request:frozenRequest});
+      assert.equal(response.ok,false);
+      assert.match(response.error,/没有匹配的采用版本/);
+    }
+    await rejectStaleDraft();
+    assert((await rpc('studio.colors.delete',{id:adoption.assetId,revision:revisedAsset.data.revision})).ok);
+    await rejectStaleDraft();
+    evidence.checks.push('Actual workbench block rejected by the background after revision change and deletion; zero submitted jobs');
+    const beforeImport=await read('state');
+    const template={...beforeImport.templates.find(t=>t.kind==='generation'),id:'external-color-recipe',isDefault:false,
+      name:'S02 历史配色',instruction:adoptedText,photography:{schema:1,modules:[{id:library.library_id,libraryVersion:library.version,
+        preset:first.id,choice:{selections:first.selections,custom_values:{},adoptedPalette:adoption},text:adoptedText}]}};
+    await button(page,'方案库').click();
+    await config().locator('input[type=file]').setInputFiles({name:'历史方案.json',mimeType:'application/json',
+      buffer:Buffer.from(JSON.stringify({format:'portrait-studio-template',schema:1,template}))});
+    const history=config().getByRole('region',{name:'历史方案只读预览'});
+    await history.waitFor();
+    const frozenText=history.getByLabel('冻结方案正文');
+    assert.equal(await frozenText.inputValue(),adoptedText);
+    assert(await frozenText.evaluate(t=>t.readOnly));
+    assert.equal(await history.getByLabel(/冻结模块文字/).inputValue(),adoptedText);
+    assert.equal(await button(config(),'保存配方').count(),0);
+    assert.equal((await read('state')).templates.length,beforeImport.templates.length);
+    assert.equal((await read('studio.colors.list')).length,startPaletteCount);
+    await page.locator('.toast').first().waitFor({state:'hidden'});
+    await shot('05-外部方案只读恢复');
+    await button(history,'确认按历史快照新建并采用色板').click();
+    const save=button(config(),'保存配方');
+    await save.waitFor();
+    assert.equal(await config().getByLabel('生图配方正文',{exact:true}).inputValue(),adoptedText);
+    await save.click();
+    await save.waitFor({state:'hidden'});
+    const savedHistory=(await read('state')).templates.find(t=>t.name===template.name);
+    assert(savedHistory && savedHistory.id!==template.id);
+    const readopted=savedHistory.photography.modules[0].choice.adoptedPalette;
+    assert.notEqual(readopted.assetId,adoption.assetId);
+    assert.deepEqual(readopted.palette.colors,adoption.palette.colors);
+    evidence.checks.push('Single external JSON showed readonly frozen text, no implicit writes; explicit re-adoption created a new local ID and saved a copy');
     const state=await read('state');
     assert.equal(state.jobs.length,0);
     assert.equal(state.cards.length,0);

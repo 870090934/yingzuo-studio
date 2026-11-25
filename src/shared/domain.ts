@@ -115,14 +115,18 @@ export function makeSnapshot(req:CreateRequest,cards:CharacterCard[],templates:T
    if(analysisOnly||!inputs.source||!inputs.extraSourceIds.length)delete inputs.extraSourceIds;
   }
   const variables=clone(req.variables??((req.kind==='quick'||req.kind==='reverse')?prefs.quick.variables:{}));
-  const additions=template&&inputs?.recipe!==false?renderTemplate(template,variables):'';
   const recipeColor=recipe?.photography?.modules.find(m=>m.id==='photographic_color');
-  const modules=recipe?.photography?.modules??[];
-  // Only separate generated module text when its frozen composition is still intact.
-  // A manually edited recipe retains its literal instruction.
-  const composed=!!recipeColor&&modules.every(m=>typeof m.text==='string')&&recipe!.instruction===modules.map(m=>m.text).filter(Boolean).join('\n');
   const explicitColor=inputs?.parameters?.some(b=>b.id==='photographic_color');
-  const recipeText=composed&&explicitColor?modules.filter(m=>m.id!=='photographic_color').map(m=>m.text).filter(Boolean).join('\n'):recipe?.instruction;
+  function effectiveInstruction(plan:Template){
+   const modules=plan.photography?.modules;
+   if(!explicitColor||!modules?.some(m=>m.id==='photographic_color')||
+      !modules.every(m=>typeof m.text==='string')||plan.instruction!==modules.map(m=>m.text).filter(Boolean).join('\n'))return plan.instruction;
+   return modules.filter(m=>m.id!=='photographic_color').map(m=>m.text).filter(Boolean).join('\n');
+  }
+  const recipeText=recipe&&effectiveInstruction(recipe);
+  // Older callers can supply a photographic recipe through the generic template slot.
+  const templateText=template&&inputs?.recipe!==false?effectiveInstruction(template):'';
+  const additions=template&&templateText?renderTemplate({...template,instruction:templateText},variables):'';
   const prompt=editing||analysisOnly||inputs?.recipe===false?'':recipe?(recipeText||((inputs?.includePanelPrompt&&req.prompt)||'')):[parent?`前作画面基线（可按本次要求调整）：\n${creationContext(parent)}`:'',additions?`本次创作方案：\n${additions}`:'',req.prompt].filter(Boolean).join('\n\n');
   const count=editing||analysisOnly?1:req.count??template?.count??prefs.quick.count;
   if(!Number.isInteger(count)||count<1||count>6) throw new Error('每次请选择1–6张');
@@ -160,8 +164,10 @@ export function makeSnapshot(req:CreateRequest,cards:CharacterCard[],templates:T
   if(recipe&&inputs?.includePanelPrompt&&req.prompt?.trim())snapshot.panelPrompt=req.prompt.trim();
   if(body)snapshot.bodyTemplate={id:body.id,name:body.name,version:body.version,instruction:body.instruction};
   if(recipe)snapshot.generationRecipe={id:recipe.id,name:recipe.name,version:recipe.version,...(recipeColor&&!explicitColor?{photographicColor:clone(recipeColor)}:{})};
-  if(req.kind==='generate'&&colorOnlyRecipe(recipe)&&!snapshotReferences(snapshot).length&&
-     !snapshot.panelPrompt&&!modifications&&!body&&!generationExtraPrompt)throw Error('摄影色彩方案需要拍摄主体，请填写并勾选主面板提示词或选择参考图');
+  const colorGuidanceOnly=colorOnlyRecipe(recipe??template);
+  const hasSceneText=recipe?snapshot.panelPrompt:inputs?.recipe!==false&&(req.prompt?.trim()||parent&&creationContext(parent).trim());
+  if(req.kind==='generate'&&colorGuidanceOnly&&!snapshotReferences(snapshot).length&&
+     !hasSceneText&&!modifications&&!body&&!generationExtraPrompt)throw Error('摄影色彩方案需要拍摄主体，请填写并勾选主面板提示词或选择参考图');
   if(req.kind==='generate'&&!editing&&inputs&&!prompt.trim()&&!snapshotReferences(snapshot).length&&!modifications&&!body&&!generationExtraPrompt)throw new Error('请选择至少一项有效生成参考，或填写修改要求');
   if(!analysisOnly&&inputs&&preserveFrom.reference.length&&!inputs.source&&!inputs.decompose&&!inputs.white&&!inputs.sketch&&(!inputs.recipe||!prompt.trim())&&!generationExtraPrompt)throw new Error('保留参考图内容需要勾选样片、加工图片或有效配方');
   if(req.kind!=='reverse'&&snapshot.evolink){

@@ -116,6 +116,11 @@ test('using a saved color-only recipe requires independent subject and freezes t
  const inputs={recipe:true,source:false,identity:false,decompose:false,white:false,generationRecipeId:recipe.id,includePanelPrompt:true};
  const req={kind:'generate' as const,mode:'prompt' as const,inputs,prompt:'窗畔白花'};
  assert.throws(()=>makeSnapshot({...req,prompt:''},[],[recipe],DEFAULT_PREFS,[]),/主体/);
+ for(const legacy of [{templateId:recipe.id},{templateOverride:recipe}]){
+  const generic={...req,...legacy,inputs:{...inputs,generationRecipeId:undefined},prompt:''};
+  assert.throws(()=>makeSnapshot(generic,[],[recipe],DEFAULT_PREFS,[]),/主体/);
+  assert.match(makeSnapshot({...generic,prompt:'窗边的花'},[],[recipe],DEFAULT_PREFS,[]).prompt,/窗边的花/);
+ }
  const written={...recipe,instruction:'海边停放着一辆蓝色汽车'};
  const authored=makeSnapshot({...req,prompt:''},[],[written],DEFAULT_PREFS,[]);
  assert.match(generationPrompt(authored),/海边停放着一辆蓝色汽车/);

@@ -1,4 +1,4 @@
-import {approvedLibraries,checkModule,checkPhotographyBatch,type ModuleSelection,type PhotographyRegistry} from '../shared/photography-registry';
+import {approvedLibraries,checkModule,checkPhotographyBatch,paletteReviewNote,type ModuleSelection,type PhotographyRegistry} from '../shared/photography-registry';
 import {blank,original,type Fields,type Library} from '../shared/configurator';
 import {matchesAdoption,validateAdoption,type AdoptedPalette} from '../shared/color/photographic';
 import {validateRecipe} from '../shared/color/grading';
@@ -13,7 +13,7 @@ import {zipSync,unzipSync,strToU8,strFromU8} from 'fflate';
 import type {AssetMeta,BackupScope,CharacterCard,Creation,Job,Preferences,Template} from '../shared/types';
 import {Store} from './store';
 import {sha256} from './images';
-import {uid,validateTemplate} from '../shared/domain';
+import {snapshotReferences,uid,validateTemplate} from '../shared/domain';
 import {DEFAULT_PREFS} from '../shared/defaults';
 import {normalizeProjectUrl,normalizeConversationUrl} from '../shared/web-task';
 import {generationExtraPromptText,modificationText,normalizeModificationReferences,normalizePreserveSelection,validatePreserveSelection} from '../shared/requirements';
@@ -47,7 +47,7 @@ function sameAdoption(asset:StudioAsset|undefined,a:AdoptedPalette){
  return matchesAdoption(asset,a);
 }
 const staleParameters='部分摄影参数已失效，应用前需复核。';
-const missingPalette='采用色板仅保留历史快照，对应资产版本未随备份恢复。';
+const missingPalette=paletteReviewNote;
 function addReviewNote(t:Template,note:string){
  if(!t.description?.includes(note))t.description=[t.description,note].filter(Boolean).join('\n');
 }
@@ -83,6 +83,23 @@ function checkArchivedTemplate(t:Template,registry:PhotographyRegistry){
   validateArchivedModule(row);
   try{checkModule(row,registry[row.id]);}catch{addReviewNote(t,staleParameters);}
  }
+}
+function validReplacedRecipe(entry:Job|Creation,original?:Template){
+ const s=entry.snapshot,recipe=s.generationRecipe!;
+ if(recipe.photographicColor!==undefined||!s.inputs?.parameters?.some(b=>b.id==='photographic_color')
+  ||'kind' in entry&&!['generate','quick'].includes(entry.kind))return false;
+ // A matching revision can prove which module wording was removed. Later revisions
+ // (or a deleted recipe) must not be treated as evidence about the frozen task.
+ if(original?.version===recipe.version){
+  const modules=original.photography?.modules;
+  if(original.kind!=='generation'||!modules?.some(m=>m.id==='photographic_color')||!modules.every(m=>typeof m.text==='string')
+   ||original.instruction!==modules.map(m=>m.text).filter(Boolean).join('\n')
+   ||modules.some(m=>m.id!=='photographic_color'&&m.text!.trim()))return false;
+ }
+ // An unresolved preparation job binds its selected image IDs only after completion.
+ const pending='kind' in entry&&entry.status!=='done'&&!entry.dependenciesResolved&&entry.dependencies?.some(d=>
+  (d.kind==='white'||d.kind==='sketch'||d.kind==='decompose')&&s.inputs?.[d.kind]);
+ return !!(snapshotReferences(s).length||pending||s.bodyTemplate||modificationText(s.modifications)||generationExtraPromptText(s.generationExtraPrompt));
 }
 export function cleanPrefs(v:Partial<Preferences>|undefined):Preferences {
  const p=structuredClone(DEFAULT_PREFS);if(!v)return p;
@@ -159,14 +176,17 @@ function validateManifest(m:Manifest):void {
  for(const c of m.cards)if(c.referenceAssetIds!==undefined){const allowed=new Set([...c.sourceIds,...c.versions.filter(v=>v.confirmed).map(v=>v.assetId)]);if(!Array.isArray(c.referenceAssetIds)||c.referenceAssetIds.length>5||new Set(c.referenceAssetIds).size!==c.referenceAssetIds.length||c.referenceAssetIds.some(id=>!allowed.has(id)))throw new Error('人物参考选择无效');}
  for(const e of [...m.jobs,...m.creations]){const s=e.snapshot;if(!s||!['prompt','reference'].includes(s.mode)||typeof s.prompt!=='string')throw new Error('创作快照无效');if(s.provider!==undefined&&!['codex','chatgpt','evolink'].includes(s.provider))throw new Error('快照生成通道无效');if(s.evolink!==undefined)evolinkOptions(s.evolink);if(s.sourceId)requireAsset(s.sourceId);if(s.initialSourceId)requireAsset(s.initialSourceId);for(const id of s.identity?.referenceIds??[])requireAsset(id);for(const r of normalizeModificationReferences(s.modificationReferences))requireAsset(r.assetId);if(s.preserveFrom)validatePreserveSelection(normalizePreserveSelection(s.preserveFrom));modificationText(s.modifications);for(const card of s.additionalIdentities??[]){if(!cards.has(card.cardId))throw new Error('备份缺少附加人物卡');card.referenceIds.forEach(requireAsset);}
  if(s.identity&&!cards.has(s.identity.cardId))throw new Error('创作人物引用不完整');}
- for(const {snapshot:s} of [...m.jobs,...m.creations]){
+ const templatesById=new Map(m.templates.map(t=>[t.id,t]));
+ for(const entry of [...m.jobs,...m.creations]){
+  const s=entry.snapshot;
   if(s.bodyTemplate||s.inputs?.bodyTemplateId){
    const body=s.bodyTemplate;
    if(!body||body.id!==s.inputs?.bodyTemplateId||!safeId(body.id)||typeof body.name!=='string'||!body.name.trim()||!Number.isInteger(body.version)||body.version<1||typeof body.instruction!=='string'||!body.instruction.trim()||body.instruction.length>24000||s.preparation||s.operation==='edit')throw new Error('身材模板快照无效');
   }
   if(s.generationRecipe){
    const recipe=s.generationRecipe;
-   if(!s.inputs?.recipe||recipe.id!==s.inputs.generationRecipeId||!safeId(recipe.id)||typeof recipe.name!=='string'||!recipe.name.trim()||!Number.isInteger(recipe.version)||recipe.version<0||!s.prompt.trim()||s.preparation||s.operation==='edit')throw new Error('生图配方快照无效');
+   if(!s.inputs?.recipe||recipe.id!==s.inputs.generationRecipeId||!safeId(recipe.id)||typeof recipe.name!=='string'||!recipe.name.trim()||!Number.isInteger(recipe.version)||recipe.version<0||s.preparation||s.operation==='edit'
+    ||!s.prompt.trim()&&!validReplacedRecipe(entry,templatesById.get(recipe.id)))throw new Error('生图配方快照无效');
   }else if(s.inputs?.generationRecipeId)throw new Error('缺少选中的生图配方快照');
   if(s.panelPrompt!==undefined&&(!s.generationRecipe||s.inputs?.includePanelPrompt!==true||typeof s.panelPrompt!=='string'||s.panelPrompt.length>48000))throw new Error('主面板提示词快照无效');
   if(s.inputs?.useExtraPrompt||s.generationExtraPrompt!==undefined){
@@ -226,7 +246,11 @@ async function prepareParameterRestore(db:Store,m:Manifest,policy:'keep'|'copy',
    return;
   }
   const existing=await observe(colorPrefix+a.assetId);
-  if(existing&&!sameAdoption(decodeAsset(existing.value),a))throw Error('采用色板与目标库同 ID 资产不匹配，备份中缺少可重映射的原资产');
+  if(existing){
+   const local=decodeAsset(existing.value);
+   if(sameAdoption(local,a))return;
+   if(!template||local.revision===a.revision)throw Error('采用色板与目标库同 ID 资产不匹配，备份中缺少可重映射的原资产');
+  }
   if(template)addReviewNote(template,missingPalette);
  }
  // A combination can only target registered module IDs. A copied user library is a standalone configurator.

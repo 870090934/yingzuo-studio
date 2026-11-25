@@ -5,6 +5,7 @@ export type ModuleSelection={id:string;libraryVersion:string;preset:string;choic
 export type PhotographyRegistry=Readonly<Record<string,Library>>;
 // Covers the combined UTF-8 payload (including inline recipe data), independently of module count.
 export const maxPhotographyBytes=1024*1024;
+export const paletteReviewNote='采用色板仅保留历史快照，待复核。';
 export function approvedLibraries(records:SavedParameters[]):PhotographyRegistry{
  const registry={...builtinLibraries};
  for(const record of records){

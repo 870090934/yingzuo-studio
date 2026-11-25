@@ -8,10 +8,11 @@ import {blank,initialConfig} from '../src/shared/configurator';
 import {makeAsset} from '../src/shared/color/assets';
 import {palette,swatch} from '../src/shared/color/color';
 import {DEFAULT_PREFS,DEFAULT_TEMPLATES} from '../src/shared/defaults';
-import {validateTemplate} from '../src/shared/domain';
+import {makeSnapshot,validateTemplate} from '../src/shared/domain';
+import {preparationPlan} from '../src/shared/preparation-snapshot';
 import {builtinLibraries,type SavedParameters} from '../src/shared/parameter-catalog';
 import {approvedLibraries,type ModuleSelection} from '../src/shared/photography-registry';
-import type {Job,Template} from '../src/shared/types';
+import type {CreateRequest,Job,Template} from '../src/shared/types';
 
 const color=builtinLibraries.photographic_color;
 const moduleChoice=(id:string):ModuleSelection=>{
@@ -24,6 +25,53 @@ const store=()=>new Store(crypto.randomUUID());
 const key=(id:string)=>'parameter-library:'+id;
 const saveRecord=(db:Store,r:SavedParameters)=>db.put('meta',{id:key(r.id),value:r});
 const readRecord=async(db:Store,id:string)=>(await db.get('meta',key(id)))?.value as SavedParameters;
+
+test('full backup preserves a replaced color-only recipe with independent subjects and rejects unexplained empty recipe text',async()=>{
+ const a=store(),b=store();
+ try{
+  const row={...moduleChoice(color.library_id),text:'历史色彩'};
+  const t=plan([row]);t.instruction=row.text;
+  const body:Template={...t,id:'body',kind:'body',photography:undefined,instruction:'自然匀称的人物比例'};
+  await a.put('templates',t);await a.put('templates',body);
+  await a.saveAsset({id:'image',kind:'source',name:'合成参考',mime:'image/png',width:1,height:1,size:1,createdAt:1,favorite:false,tags:[],collection:'',blob:new Blob(['x']),thumb:new Blob(['t'])});
+  const inputs={source:false,identity:false,recipe:true,decompose:false,white:false,generationRecipeId:t.id,
+   parameters:[{id:color.library_id,name:color.name,text:'当前色彩'}]};
+  const request:CreateRequest={kind:'generate',inputs};
+  const prefs={...DEFAULT_PREFS,generationExtraPrompt:'桌面的水杯'},templates=[t,body];
+  const snapshot=(patch:Partial<CreateRequest>)=>makeSnapshot({...request,...patch},[],templates,prefs,[]);
+  const makeJob=(id:string,s:Job['snapshot']):Job=>({id,groupId:id,kind:'generate',status:'done',stage:'完成',snapshot:s,index:0,createdAt:1,updatedAt:1,resultIds:[]});
+  const source=snapshot({sourceId:'image',inputs:{...inputs,source:true}});
+  const cases=[source,snapshot({inputs:{...inputs,white:true,whiteId:'image'}}),snapshot({modifications:'拍摄窗台上的水杯'}),
+   snapshot({modificationReferences:[{assetId:'image',instruction:'参考杯子造型'}]}),
+   snapshot({inputs:{...inputs,bodyTemplateId:body.id}}),snapshot({inputs:{...inputs,useExtraPrompt:true}})];
+  for(const [i,s] of cases.entries()){assert.equal(s.prompt,'');await a.put('jobs',makeJob('job-'+i,s));}
+  await a.put('creations',{id:'result',jobId:'job-0',assetId:'image',actualReferenceIds:['image'],prompt:'',snapshot:source,createdAt:1});
+  const pending=preparationPlan({...request,sourceId:'image'},['white'],true,[],templates,prefs,[]);
+  await a.put('jobs',{...makeJob('dependency',pending.preparations[0].snapshot),kind:'white',status:'queued'});
+  await a.put('jobs',{...makeJob('waiting',pending.generation!),status:'queued',dependencies:[{kind:'white',jobId:'dependency'}]});
+  const bytes=await exportBackup(a,prefs);
+  assert.equal((await readBackup(bytes)).manifest.jobs.length,cases.length+2);
+  await importBackup(b,bytes,'keep');
+  for(const job of (await b.all('jobs')).filter(j=>j.kind==='generate')){
+   assert.equal(job.snapshot.prompt,'');assert.deepEqual(job.snapshot.inputs?.parameters,inputs.parameters);
+  }
+  assert.equal((await b.get('creations','result'))?.snapshot.prompt,'');
+  for(const bad of [
+   {...source,inputs:{...source.inputs!,parameters:undefined}},
+   {...source,inputs:{...source.inputs!,source:false}},
+   {...source,generationRecipe:{...source.generationRecipe!,photographicColor:row}},
+   {...source,inputs:{...source.inputs!,parameters:[{...inputs.parameters[0],text:''}]}},
+  ]){
+   await a.put('jobs',makeJob('invalid',bad));
+   await assert.rejects(readBackup(await exportBackup(a,prefs)),/配方快照无效|参数/);
+  }
+  await a.remove('jobs','invalid');
+  await a.put('templates',{...t,instruction:'与色彩独立的明确场景'});
+  await assert.rejects(readBackup(await exportBackup(a,prefs)),/配方快照无效/);
+  await a.put('templates',{...t,version:t.version+1,instruction:'后续版本修改后的场景'});
+  assert.equal((await readBackup(await exportBackup(a,prefs))).manifest.creations[0].snapshot.prompt,'');
+ }finally{await a.close();await b.close();}
+});
 
 test('single template exports only its edited library definition and exact adopted asset',async()=>{
  const a=store(),b=store();
@@ -123,6 +171,12 @@ test('a single template with a missing or changed adopted palette preserves the 
   await saveColor(c,{...makeAsset('冲突',{kind:'palette',palette:palette([swatch('#FFFFFF')])}),id:asset.id});
   for(const policy of ['copy','keep'] as const)await assert.rejects(importBackup(c,bytes,policy),/缺少可重映射/);
   assert.deepEqual(await c.all('templates'),[]);
+  const local=(await listColors(c))[0];
+  await saveColor(c,local); // A newer local revision can coexist with the archived template.
+  await importBackup(c,bytes,'keep');
+  const old=await c.get('templates',t.id);
+  assert.equal(old?.instruction,t.instruction);assert.equal(old?.photography?.modules[0].choice.adoptedPalette?.revision,1);
+  assert.match(old!.description,/待复核/);assert.equal((await listColors(c))[0].revision,2);
  }finally{await a.close();await b.close();await c.close();}
 });
 
