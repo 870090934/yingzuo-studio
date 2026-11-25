@@ -96,6 +96,7 @@ async function run(){
     }
     assert.equal((await rpc('state')).draft.prompt,hand);
     assert((await inspect()).receipts.some(item=>item.id===receiptId));
+    await occupied.locator('.backup-preview').evaluate(node=>node.closest('section').scrollIntoView({block:'center'}));
     await shot('backup-occupied');
     await browser.close();
     browser=undefined;
@@ -112,6 +113,7 @@ async function run(){
     await launch('restore');
     const clean=await stage(zip);
     await clean.getByRole('checkbox',{name:'恢复人像风格草稿及回执',exact:true}).check();
+    await clean.locator('.backup-preview').evaluate(node=>node.closest('section').scrollIntoView({block:'center'}));
     await shot('backup-option');
     await button(clean,'确认导入').click();
     await page.getByText(/人像风格草稿及回执已恢复/).waitFor();
@@ -124,6 +126,65 @@ async function run(){
     assert.equal(historical?.subject,'测试人物');
     assert.equal(historical.canUndo,false);
     evidence.cases.push('real ZIP backup; default ordinary import; explicit empty-workbench restore; occupied draft remains unchanged');
+
+    await button(clean,'关闭').click();
+    await button(page,'人像风格预览').click();
+    const look=page.getByRole('dialog',{name:'人像风格预览'});
+    const color=readBack.differences.find(row=>row.source==='selection'&&row.owner==='photographic_color');
+    await look.getByRole('checkbox',{name:'摄影色彩 '+color.name,exact:true}).check();
+    await button(look,'检查并确认').click();
+    await page.evaluate(()=>{
+      const send=chrome.runtime.sendMessage.bind(chrome.runtime);
+      window.fe05Closeout={settlements:[],checks:[]};
+      chrome.runtime.sendMessage=async (...args)=>{
+        const message=args[0];
+        const state=window.fe05Closeout;
+        if(message?.op==='portraitLook.dispatch'&&!state.original){
+          state.original=message.operation;
+          throw Error('Test dropped the original request before forwarding it');
+        }
+        if(message?.op==='portraitLook.check'){
+          (message.settleMissing?state.settlements:state.checks).push(message.requestId);
+        }
+        return send(...args);
+      };
+    });
+    const confirm=page.getByRole('dialog',{name:'确认采用人像风格'});
+    await button(confirm,'确认采用').click();
+    const status=look.getByRole('region',{name:'操作状态'});
+    await status.getByText('结果待核对',{exact:true}).waitFor();
+    const original=await page.evaluate(()=>window.fe05Closeout.original);
+    await button(status,'核对原操作').click();
+    await button(status,'结束未提交请求').waitFor();
+    const before=await rpc('portraitLook.check',{schema:2,creationKey:original.creationKey,requestId:original.requestId});
+    assert.equal(before.state,'unknown');
+    assert.equal(before.pending,false);
+    await shot('pending-exit');
+    await button(status,'结束未提交请求').click();
+    await status.getByText('原请求已结束',{exact:true}).waitFor();
+    const after=await rpc('portraitLook.check',{schema:2,creationKey:original.creationKey,requestId:original.requestId});
+    assert.equal(after.state,'expired');
+    assert.equal(after.reason.code,'REQUEST_NOT_RECEIVED');
+    const late=await rpc('portraitLook.dispatch',{schema:2,operation:original});
+    assert.equal(late.state,'expired');
+    assert.equal(late.reason.code,'REQUEST_NOT_RECEIVED');
+    assert.equal((await inspect()).receipts.length,readBack.receipts.length);
+    assert.deepEqual(await page.evaluate(()=>window.fe05Closeout.settlements),[original.requestId]);
+    evidence.cases.push('separate read and explicit close of request lost before send; durable terminal and no late write');
+
+    const library={library_id:'camera_variation',name:'联调空目录参数库',version:'fixture-no-catalog',
+      template:{prefix:'',suffix:''},variables:[],presets:[],validation_rules:[]};
+    await rpc('parameters.save',{id:library.library_id,version:0,config:{library,choice:{selections:{},custom_values:{}},
+      preset:'',favorites:[],compact:false,cards:false}});
+    await button(look,'刷新预览').click();
+    await look.getByText('暂无可查看的风格。',{exact:true}).waitFor();
+    const history=look.getByRole('region',{name:'当前创作的操作回执'});
+    await history.getByText(/采用 ·/).first().click();
+    await history.getByText('回执 '+receiptId,{exact:true}).waitFor();
+    await history.getByText(/测试人物/).waitFor();
+    await history.scrollIntoViewIfNeeded();
+    await shot('history-empty-catalog');
+    evidence.cases.push('persisted receipt is independently read and expanded while the actual catalog is empty');
 
     assert.deepEqual(evidence.errors,[]);
     for(const file of ['ui.js','background.js']){

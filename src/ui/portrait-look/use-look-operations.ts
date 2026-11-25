@@ -7,7 +7,7 @@ import type {LookWrites} from './write-client';
 import {isExpired} from './read-only';
 
 type Intent = {action:'apply';approval:string} | {action:'undo';receiptId:string};
-type OperationStatus = LookNotice & OriginalRequest;
+type OperationStatus = LookNotice & OriginalRequest & {mayEndMissing?:boolean};
 
 const awaiting = (item:OperationStatus) => ['submitting','checking','unknown'].includes(item.state);
 
@@ -52,11 +52,11 @@ export function useLookOperations({directory, writes, refresh, onCommitted}:{
     const current=active.current.get(requestKey(item));
     if(current!==item)return;
     if(!belongsToRequest(item,outcome)){
-      publish({...item,state:'unknown',message:'暂时无法确认原操作的结果，请核对原请求。'});
+      publish({...item,state:'unknown',message:'暂时无法确认原操作的结果，请核对原请求。',mayEndMissing:false});
       return;
     }
     if(outcome.state==='unknown'){
-      publish({...item,state:'unknown',message:outcome.reason.message});
+      publish({...item,state:'unknown',message:outcome.reason.message,mayEndMissing:outcome.pending===false});
       return;
     }
     forgetRecoveryKey(item);
@@ -71,7 +71,8 @@ export function useLookOperations({directory, writes, refresh, onCommitted}:{
     }
     if(outcome.state==='blocked'||outcome.state==='expired'){
       const expired=isExpired(outcome.reason)||outcome.state==='expired';
-      publish({...item,state:expired?'expired':outcome.state,message:outcome.reason.message});
+      const state=outcome.reason.code==='REQUEST_NOT_RECEIVED'?'not-received':expired?'expired':outcome.state;
+      publish({...item,state,message:outcome.reason.message,mayEndMissing:false});
       if(expired||outcome.reason.code==='UNDO_SUPERSEDED')refresh();
     }
   }
@@ -91,14 +92,15 @@ export function useLookOperations({directory, writes, refresh, onCommitted}:{
     accept(started,outcome);
   }
 
-  async function check(item:OperationStatus){
+  async function check(item:OperationStatus, settleMissing=false){
     if(!writes||!available.current||item.state!=='unknown')return;
     const existing=active.current.get(requestKey(item));
     if(existing&&existing.state!=='unknown')return;
-    const started:OperationStatus={...item,state:'checking',message:'正在读取后台记录。'};
+    if(settleMissing&&(!available.current.features.settleMissing||!existing?.mayEndMissing))return;
+    const started:OperationStatus={...item,state:'checking',message:settleMissing?'正在确认原请求。':'正在读取后台记录。'};
     publish(started);
     let outcome:Outcome|null=null;
-    try { outcome=await writes.check(item.creationKey,item.requestId); }
+    try { outcome=await writes.check(item.creationKey,item.requestId,settleMissing||undefined); }
     catch { /* The original operation remains eligible for another read. */ }
     accept(started,outcome);
   }
