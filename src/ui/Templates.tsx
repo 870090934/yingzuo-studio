@@ -9,6 +9,7 @@ import type {SavedParameters} from '../shared/parameter-catalog';
 async function checkEditableTemplate(t:Template){
  const registry=t.photography?approvedLibraries(await rpc<SavedParameters[]>('parameters.list')):undefined;
  validateTemplate(t,registry);
+ for(const m of t.photography?.modules??[])if(m.choice.adoptedPalette)await rpc('studio.colors.checkAdoption',{adoptedPalette:m.choice.adoptedPalette});
 }
 import {legacyPreserveSelection,normalizePreserveSelection} from '../shared/requirements';
 import {PreserveEditor,preserveError,preserveOptionsFor} from './PreserveEditor';

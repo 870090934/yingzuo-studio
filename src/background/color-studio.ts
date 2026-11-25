@@ -1,3 +1,4 @@
+import {matchesAdoption,type AdoptedPalette} from '../shared/color/photographic';
 import {type Store} from './store';
 import {migrateAsset,prefix,legacyPrefix,validateAsset,encodeAsset,decodeAsset,type StudioAsset} from '../shared/color/assets';
 import type {PaletteColor} from '../shared/palette';
@@ -22,4 +23,10 @@ export async function saveColor(db:Store,asset:StudioAsset){
   if((old?.revision??0)!==asset.revision)throw Error('资产已被其他窗口更新，请重新载入或另存副本');
   return {id,value:encodeAsset({...asset,createdAt:old?.createdAt??Date.now(),updatedAt:Date.now(),revision:asset.revision+1})};
  })).value);
+}
+
+export async function requireLocalAdoption(db:Store,a?:AdoptedPalette){
+ if(!a)return;
+ const row=await db.get('meta',prefix+a.assetId);
+ if(!matchesAdoption(row?decodeAsset(row.value):undefined,a))throw Error('本机色库没有匹配的采用版本，请从摄影色彩配置器重新确认色板');
 }

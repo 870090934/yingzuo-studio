@@ -1,5 +1,5 @@
 import {draftSignature} from '../draft-comparison';
-import type {StudioAsset} from './assets';
+import {designJSON,type StudioAsset} from './assets';
 import type {Choice,Library,Option,Values} from '../configurator';
 import {readPalette,type Palette} from './color';
 
@@ -19,6 +19,10 @@ export function validateAdoption(a:AdoptedPalette){
  return {assetId:a.assetId,revision:a.revision,palette};
 }
 
+export function matchesAdoption(asset:StudioAsset|undefined,a:AdoptedPalette){
+ return asset?.id===a.assetId&&asset.data.kind==='palette'&&asset.revision===a.revision&&
+  draftSignature(designJSON(asset.data.palette))===draftSignature(designJSON(a.palette));
+}
 // A parameter-library JSON can travel independently of its originating Color Studio.
 export function reconcileImportedPalettes(lib:Library,assets:StudioAsset[]){
  const byId=new Map(assets.map(asset=>[asset.id,asset]));
@@ -26,7 +30,7 @@ export function reconcileImportedPalettes(lib:Library,assets:StudioAsset[]){
  for(const p of lib.presets){
   const a=p.adoptedPalette;if(!a)continue;
   const local=byId.get(a.assetId);
-  if(local?.data.kind==='palette'&&local.revision===a.revision&&draftSignature(local.data.palette)===draftSignature(a.palette))continue;
+  if(matchesAdoption(local,a))continue;
   p.candidate_palette=a.palette.colors.map(c=>({hex:c.hex,role:c.legacyRole||c.role||'辅助色',weight:c.weight}));
   delete p.adoptedPalette;converted++;
  }

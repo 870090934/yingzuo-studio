@@ -1,3 +1,4 @@
+import {requireLocalAdoption} from './color-studio';
 import {evolinkOptions,evolinkPrompt} from '../shared/evolink';
 import {sourcePalette} from './palette';
 import {applyReverseResult} from '../shared/visual-analysis';
@@ -55,7 +56,9 @@ export class JobManager {
  }
  async freezePreparation(request:CreateRequest,outputs:PreparationKind[],generateAfter:boolean):Promise<PreparationPlan>{
   const [cards,templates,prefs,creations]=await Promise.all([this.db.all('cards'),this.db.all('templates'),this.preferences(),this.db.all('creations')]);
-  return preparationPlan(clone(request),outputs,generateAfter,cards,templates,prefs,creations);
+  const plan=preparationPlan(clone(request),outputs,generateAfter,cards,templates,prefs,creations);
+  await requireLocalAdoption(this.db,plan.generation?.generationRecipe?.photographicColor?.choice.adoptedPalette);
+  return plan;
  }
  async prepare(request:CreateRequest,outputs:PreparationKind[],generateAfter:boolean,frozen?:PreparationPlan):Promise<Job[]>{
   const req=clone(request),selection=clone(outputs),held=frozen&&clone(frozen);
@@ -95,6 +98,7 @@ export class JobManager {
    if(req.kind==='character'){target=cards.find(c=>c.id===req.characterId&&!c.deletedAt);if(!target)throw new Error('请先保存人物卡与源照片');snapshot={...cardSnapshot(target),provider:req.provider??prefs.quick.provider??'codex'};if(snapshot.provider==='evolink')snapshot.evolink=evolinkOptions(req.evolink??prefs.evolink);}
    else if(req.kind==='decompose'||req.kind==='white'||req.kind==='sketch')snapshot=frozen??preparationPlan(req,[req.kind],false,cards,templates,prefs,creations).preparations[0].snapshot;
    else snapshot=frozen??makeSnapshot(req,cards,templates,prefs,creations);
+   if(!frozen)await requireLocalAdoption(this.db,snapshot.generationRecipe?.photographicColor?.choice.adoptedPalette);
    if(req.kind==='generate'||req.kind==='quick')await this.freezePalette(snapshot);
    if(!['codex','chatgpt','evolink'].includes(snapshot.provider??'codex'))throw new Error('生成通道无效');
    const refs=new Set((req.kind==='reverse'?[snapshot.sourceId]:snapshot.inputs||snapshot.preparation?snapshotReferences(snapshot):[snapshot.sourceId,snapshot.initialSourceId,...snapshot.identity?.referenceIds??[],...snapshot.modificationReferences?.map(r=>r.assetId)??[]]).filter(Boolean) as string[]);

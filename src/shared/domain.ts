@@ -56,6 +56,12 @@ export function validateTemplate(t:Template,registry?:PhotographyRegistry):void 
   if(t.preserveFrom){validatePreserveSelection(normalizePreserveSelection(t.preserveFrom));if([...t.preserveFrom.identity,...t.preserveFrom.reference].some(p=>t.change.includes(p)))throw new Error('保留内容与允许变化内容冲突');}
   if(new Set(t.variables.map(v=>v.key)).size!==t.variables.length) throw new Error('变量名称重复');
 }
+export function colorOnlyRecipe(t:Template|undefined){
+ const modules=t?.photography?.modules;
+ if(!t||modules?.length!==1||modules[0].id!=='photographic_color')return false;
+ // Legacy modules have no frozen wording. Treat their original color guidance conservatively.
+ return modules[0].text===undefined||modules[0].text.trim()===t.instruction.trim();
+}
 export function makeSnapshot(req:CreateRequest,cards:CharacterCard[],templates:Template[],prefs:Preferences,creations:Creation[]):Snapshot {
   const imageProvider=req.provider??prefs.quick.provider??'codex';
   const provider=req.kind==='reverse'?(prefs.quick.reverseProvider??imageProvider):imageProvider;if(!['codex','chatgpt','evolink'].includes(provider))throw new Error('生成通道无效');
@@ -154,7 +160,7 @@ export function makeSnapshot(req:CreateRequest,cards:CharacterCard[],templates:T
   if(recipe&&inputs?.includePanelPrompt&&req.prompt?.trim())snapshot.panelPrompt=req.prompt.trim();
   if(body)snapshot.bodyTemplate={id:body.id,name:body.name,version:body.version,instruction:body.instruction};
   if(recipe)snapshot.generationRecipe={id:recipe.id,name:recipe.name,version:recipe.version,...(recipeColor&&!explicitColor?{photographicColor:clone(recipeColor)}:{})};
-  if(req.kind==='generate'&&recipeColor&&modules.length===1&&!snapshotReferences(snapshot).length&&
+  if(req.kind==='generate'&&colorOnlyRecipe(recipe)&&!snapshotReferences(snapshot).length&&
      !snapshot.panelPrompt&&!modifications&&!body&&!generationExtraPrompt)throw Error('摄影色彩方案需要拍摄主体，请填写并勾选主面板提示词或选择参考图');
   if(req.kind==='generate'&&!editing&&inputs&&!prompt.trim()&&!snapshotReferences(snapshot).length&&!modifications&&!body&&!generationExtraPrompt)throw new Error('请选择至少一项有效生成参考，或填写修改要求');
   if(!analysisOnly&&inputs&&preserveFrom.reference.length&&!inputs.source&&!inputs.decompose&&!inputs.white&&!inputs.sketch&&(!inputs.recipe||!prompt.trim())&&!generationExtraPrompt)throw new Error('保留参考图内容需要勾选样片、加工图片或有效配方');

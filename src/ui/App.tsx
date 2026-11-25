@@ -2,7 +2,7 @@ import {draftSignature} from '../shared/draft-comparison';
 import type {ParameterBlock} from '../shared/parameter-blocks';
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import type {AppState,Batch,Creation,Job,Mode,ModificationReference,PreserveSelection,Provider,Ratio,Template,GenerationInputs,PreparationKind,WorkbenchDraft} from '../shared/types';
-import {ACTIVE_STATUSES,identitySnapshot,renderTemplate,validateTemplate} from '../shared/domain';
+import {colorOnlyRecipe,ACTIVE_STATUSES,identitySnapshot,renderTemplate,validateTemplate} from '../shared/domain';
 import {AssetImage,ImageButton,Field,Icon,ImagePicker,Modal} from './common';
 import {dateLabel,extensionVersion,getState,normalizeRuntimeError,rpc,upload} from './api';
 import {Characters} from './Characters';
@@ -165,6 +165,7 @@ function Workbench(){
   if(colorVersion(latest,old)!==expected||colorVersion(stateRef.current!,localDraft.current)!==expected)throw Error('人物或草稿已更新，请重新预览');
   const inputs=currentInputs(),previous=inputs.parameters?.find(b=>b.id===block.id);
   const next=applyCreativeColor(old,inputs,block,append);
+  if(block.adoptedPalette)await rpc('studio.colors.checkAdoption',{adoptedPalette:block.adoptedPalette});
   const saved=await rpc<{saved:boolean;draft:WorkbenchDraft}>('draft.save',{...next,expectedDraft:old,expectedCharacter:latest.prefs.quick.characterId});
   if(!saved.saved)throw Error('草稿版本已变化，请重新预览');
   if(block.id==='photographic_color'){
@@ -263,7 +264,7 @@ function Workbench(){
   if(modificationUploading)return '修改参考图上传中；仍可先确认输出';
   const visual=baseReferences(current,mode);
   const upcomingInput=kind==='pipeline'&&outputs.some(output=>output!=='reverse'||!inputs.generationRecipeId);
-  if(!visual.length&&recipe?.photography?.modules.length===1&&recipe.photography.modules[0].id==='photographic_color'&&!(inputs.includePanelPrompt&&promptRef.current.trim())&&!inputs.bodyTemplateId&&!extraPrompt&&!modifications.trim()&&!upcomingInput)return '摄影色彩方案需要勾选主面板主体提示词或参考图';
+  if(!visual.length&&colorOnlyRecipe(recipe)&&!(inputs.includePanelPrompt&&promptRef.current.trim())&&!inputs.bodyTemplateId&&!extraPrompt&&!modifications.trim()&&!upcomingInput)return '摄影色彩方案需要勾选主面板主体提示词或参考图';
   if(!visual.length&&inputs.parameters?.some(b=>b.id==='photographic_color')&&!(inputs.recipe&&sceneText.trim())&&!inputs.bodyTemplateId&&!extraPrompt&&!modifications.trim()&&!upcomingInput)return '请填写拍摄主体或勾选参考图';
   if(!visual.length&&!(inputs.recipe&&sceneText.trim())&&!inputs.bodyTemplateId&&!inputs.parameters?.length&&!extraPrompt&&!modifications.trim()&&!upcomingInput)return '至少选择一项有效参考或填写画面配方';
   return modificationError(modifications,modificationReferences,visual);
