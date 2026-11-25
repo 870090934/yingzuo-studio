@@ -68,6 +68,11 @@ async function run(){
     await rpc('prefs.save',{prefs:{quick:{characterId:card.id,mode:'prompt',count:1,batch:'variants',ratio:'1:1'}}});
     const draft=await rpc('draft.save',{expectedDraft:state.draft,prompt:hand,inputs:{identity:true,source:false,recipe:true,decompose:false,white:false}});
     assert(draft.saved);
+    await button(page,'人像风格预览').click();
+    const panel=page.getByRole('dialog',{name:'人像风格预览',exact:true});
+    await panel.getByText(/普通创作沿用工作台原有流程/).waitFor();
+    await shot('ordinary-capability');
+    await button(panel,'关闭').click();
     const start=await inspect();
     const primary=start.differences.find(row=>row.source==='selection'&&row.owner==='camera_variation');
     const plan=await inspect([primary.id]);
@@ -129,6 +134,17 @@ async function run(){
     const restored=await rpc('state');
     assert.equal(restored.draft.prompt,hand);
     assert.equal(restored.prefs.quick.ratio,'3:4');
+    const guardResult=await page.evaluate(({inputs,prompt})=>chrome.runtime.sendMessage({
+      portraitStudio:1,op:'job.create',request:{kind:'generate',inputs,prompt,mode:'prompt',ratio:'3:4',count:1},
+    }),restored.draft);
+    assert(!guardResult.ok);
+    assert.match(guardResult.error,/本次请求使用已采用的人像风格/);
+    const ordinary=await page.evaluate(()=>chrome.runtime.sendMessage({
+      portraitStudio:1,op:'job.create',request:{kind:'generate',prompt:'',mode:'prompt',ratio:'1:1',count:1,
+        inputs:{identity:false,source:false,recipe:true,decompose:false,white:false}},
+    }));
+    assert(!ordinary.ok);
+    assert.match(ordinary.error,/已勾选画面配方，请先填写配方/);
     const ordinaryContinuation=await page.evaluate(()=>chrome.runtime.sendMessage({portraitStudio:1,op:'job.continueMany',requests:[]}));
     assert(!ordinaryContinuation.ok);
     assert.match(ordinaryContinuation.error,/请选择同一作品的继续创作方案/);
@@ -142,6 +158,9 @@ async function run(){
     await button(clean,'关闭').click();
     await button(page,'人像风格预览').click();
     let look=page.getByRole('dialog',{name:'人像风格预览'});
+    await look.getByText(/当前草稿已采用人像风格/).waitFor();
+    await shot('look-capability');
+    evidence.cases.push('ordinary and adopted-Look hints differ; only Look request is gated; ordinary requests reach their own input validation and queue stays empty');
     const color=readBack.differences.find(row=>row.source==='selection'&&row.owner==='photographic_color');
     await look.getByRole('checkbox',{name:'摄影色彩 '+color.name,exact:true}).check();
     await button(look,'检查并确认').click();
@@ -197,6 +216,8 @@ async function run(){
     assert(['expired','blocked'].includes(late.state));
     assert.equal((await inspect()).receipts.length,readBack.receipts.length);
     assert.deepEqual(await page.evaluate(()=>window.fe05Closeout.settlements),[original.requestId]);
+    await look.getByRole('checkbox',{name:'摄影色彩 '+color.name,exact:true}).check();
+    await button(look,'检查并确认').and(look.locator(':enabled')).waitFor();
     evidence.cases.push('request lost before send recovered across restart; read and explicit close remain separate; no late write');
 
     const library={library_id:'camera_variation',name:'联调空目录参数库',version:'fixture-no-catalog',

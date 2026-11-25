@@ -1,0 +1,13 @@
+{
+  "scope": "real extension; isolated synthetic profiles; no native or models",
+  "cases": [
+    "real ZIP backup; default ordinary import; explicit empty-workbench restore; occupied precheck and commit-time guard",
+    "ordinary and adopted-Look hints differ; only Look request is gated; ordinary requests reach their own input validation and queue stays empty",
+    "request lost before send recovered across restart; read and explicit close remain separate; no late write",
+    "persisted receipt is independently read and expanded while the actual catalog is empty"
+  ],
+  "errors": [],
+  "browser": "148.0.7778.96",
+  "ui.js": "ebc41d99bf9d9d4cb375fd643048fc9c52737ee70ee72e68868eea9e8232962f",
+  "background.js": "c3e52e434e0b235d12d14ebaadc279be5b161c34873cf3343f2bb4e4f7062f73"
+}
