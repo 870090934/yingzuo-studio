@@ -354,7 +354,9 @@
           "原服装结构及饰品锚点",
           "已确认姿态、场景与色彩锁",
           "现有身材比例及当前参考用途"
-        ]
+        ],
+        "syntheticIdentityExample": true,
+        "realBinding": "只读取当前人物和所确认的服装、眼妆、头饰、道具和姿态锚点，不写合成人物事实。"
       },
       "variant": {
         "name": "手势范围加宽",
@@ -1198,7 +1200,17 @@
           "R02-S04",
           "MET-ROBE"
         ],
-        "bundledAssets": [],
+        "bundledAssets": [
+          {
+            "sourceId": "MET-ROBE",
+            "path": "assets/met-dragon-robe.webp",
+            "sha256": "28354d102e778d1d88b2f86179d28a54a2f1728fa9a6d4f32841c2df598682ce",
+            "purpose": "观察袍服织纹、轮廓及不同材料的反射。与用户既定角色服装分开。",
+            "use": "supplemental-research-display",
+            "modelInput": false,
+            "main": false
+          }
+        ],
         "defaultModelAttachments": [],
         "note": "来源页供主动浏览，研究图例不进入生成槽。"
       },
@@ -2438,7 +2450,30 @@
           "D1 仅提供 AS07 研究依据，当前产品目录仅采用开放的摄影底；AS07-r1 图只供旧项目内部审阅。"
         ]
       },
-      "conflicts": []
+      "conflicts": [],
+      "techniqueReference": {
+        "sourceCommit": "c2b2d5a6208a90cf69677a815eef9eeb4389a8a8",
+        "sourceFile": "collaboration/specifications/s03-art-direction/d1-content/art-style-library-d1.json",
+        "presetId": "AS07",
+        "presetRevision": "d1-r2",
+        "libraryVersion": "d1-647074d-r3",
+        "adoption": "reference-only",
+        "bindings": [
+          {
+            "optionId": "V04.photography",
+            "targetSelector": "existing-person",
+            "editability": "fixed-preserve"
+          },
+          {
+            "optionId": "V05.screen-ink",
+            "targetSelector": "background-surface"
+          },
+          {
+            "optionId": "V25.screen-spacing-gradient",
+            "targetSelector": "background-surface"
+          }
+        ]
+      }
     },
     {
       "researchCoordinate": "F08-03",
@@ -3605,7 +3640,54 @@
           "真实逐键权限与可执行 ArtStyle 转译仍需另行对接，整人转绘尚未验证。"
         ]
       },
-      "conflicts": []
+      "conflicts": [],
+      "techniqueReference": {
+        "sourceCommit": "3f8535401c8d29a5f4bc64cc6a45514f9aae8c30",
+        "sourceFile": "collaboration/specifications/s03-art-direction/portrait-first/research-first8/r02/portrait-look-r02.proposal.json",
+        "studyId": "PS37",
+        "adoption": "reference-only",
+        "bindings": [
+          {
+            "sourceCard": "PS37",
+            "options": [
+              "V04.ps37-digital-semireal",
+              "V11.ps37-selective-fine-line",
+              "V13.ps37-cheek-soft-band",
+              "V24.ps37-layered-digital-tone"
+            ],
+            "target": "HA+CH",
+            "bindRule": "按 R01 明确区域使用，保护五官及原妆。"
+          },
+          {
+            "sourceCard": "R02",
+            "options": [
+              "V04.ps37-garment-medium-r02",
+              "V24.ps37-garment-tone-r02"
+            ],
+            "target": "G",
+            "bindRule": "逐项验证独立衣身绘制权限，不由脸区授权推导。"
+          }
+        ],
+        "exactGrantKeyFields": [
+          "draftId",
+          "draftRevision",
+          "draftEpoch",
+          "shotId",
+          "shotRevision",
+          "personInstance",
+          "personInstanceRevision",
+          "characterCardId",
+          "characterRevision",
+          "wardrobeRevision",
+          "leafRegionId",
+          "leafRegionRevision",
+          "operation",
+          "owner",
+          "semanticProperty",
+          "optionId",
+          "channel"
+        ]
+      }
     },
     {
       "researchCoordinate": "F08-06",
@@ -3959,7 +4041,17 @@
           "P18",
           "NGA-REMBRANDT"
         ],
-        "bundledAssets": [],
+        "bundledAssets": [
+          {
+            "sourceId": "NGA-REMBRANDT",
+            "path": "assets/nga-rembrandt-1659.webp",
+            "sha256": "9d04d9f834029f619b82563a5635a69119260982e3c395d26d9af1907f595023",
+            "purpose": "观察颊部到暗侧的体面与衣领亮边，也为媒介转译提供可见笔势参照。",
+            "use": "supplemental-research-display",
+            "modelInput": false,
+            "main": false
+          }
+        ],
         "defaultModelAttachments": [],
         "note": "来源页供主动浏览，研究图例不进入生成槽。"
       },
@@ -3973,7 +4065,54 @@
           "局部媒介与整人转译均需独立适配与许可验证，目前可用内容为摄影底参数和研究视觉说明。"
         ]
       },
-      "conflicts": []
+      "conflicts": [],
+      "techniqueReference": {
+        "sourceCommit": "3f8535401c8d29a5f4bc64cc6a45514f9aae8c30",
+        "sourceFile": "collaboration/specifications/s03-art-direction/portrait-first/research-first8/r02/portrait-look-r02.proposal.json",
+        "studyId": "PS43",
+        "adoption": "reference-only",
+        "bindings": [
+          {
+            "sourceCard": "PS43",
+            "options": [
+              "V04.ps43-oil-paint",
+              "V24.ps43-thin-glaze",
+              "V23.ps43-form-follow",
+              "V06.ps43-fine-canvas"
+            ],
+            "target": "CH+J+CANVAS",
+            "bindRule": "仅各自已绑定。CANVAS 不含人物。"
+          },
+          {
+            "sourceCard": "R02",
+            "options": [
+              "V04.ps43-garment-medium-r02",
+              "V23.ps43-garment-form-r02"
+            ],
+            "target": "G",
+            "bindRule": "只在获准衣身表现叶区沿原褶运笔。"
+          }
+        ],
+        "exactGrantKeyFields": [
+          "draftId",
+          "draftRevision",
+          "draftEpoch",
+          "shotId",
+          "shotRevision",
+          "personInstance",
+          "personInstanceRevision",
+          "characterCardId",
+          "characterRevision",
+          "wardrobeRevision",
+          "leafRegionId",
+          "leafRegionRevision",
+          "operation",
+          "owner",
+          "semanticProperty",
+          "optionId",
+          "channel"
+        ]
+      }
     }
   ]
 }

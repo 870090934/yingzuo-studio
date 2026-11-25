@@ -2589,7 +2589,17 @@
           "P09",
           "P11"
         ],
-        "bundledAssets": [],
+        "bundledAssets": [
+          {
+            "sourceId": "P09",
+            "path": "assets/met-guan-glaze.webp",
+            "sha256": "90a7cd0db5f7d95cc5bbd9ca7d202a8cbdb43a16c2df0be73c4dfb91e4e0a081",
+            "purpose": "观察釉面曲线上的连续亮带与开片。只作非皮肤饰件工艺对照。",
+            "use": "supplemental-research-display",
+            "modelInput": false,
+            "main": false
+          }
+        ],
         "defaultModelAttachments": [],
         "note": "来源页供主动浏览，研究图例不进入生成槽。"
       },
@@ -2603,7 +2613,25 @@
           "XS 薄釉／裂纹／霜粒属后续局部技法，当前独立采用只提供摄影底。"
         ]
       },
-      "conflicts": []
+      "conflicts": [],
+      "techniqueReference": {
+        "sourceCommit": "3f8535401c8d29a5f4bc64cc6a45514f9aae8c30",
+        "sourceFile": "collaboration/specifications/s03-art-direction/portrait-first/research-first8/r02/portrait-look-r02.proposal.json",
+        "studyId": "PS25",
+        "adoption": "reference-only",
+        "bindings": [
+          {
+            "sourceCard": "PS25",
+            "options": [
+              "V05.ps25-clear-glaze",
+              "V15.ps25-fine-craze",
+              "V26.ps25-frost-edge"
+            ],
+            "target": "XS",
+            "bindRule": "非皮肤饰面，不能与原衣料、唇、手或脸合并，无法区分则退回绑定。"
+          }
+        ]
+      }
     },
     {
       "researchCoordinate": "F07-01",
@@ -2953,7 +2981,9 @@
           "原服装结构及饰品锚点",
           "已确认姿态、场景与色彩锁",
           "现有身材比例及当前参考用途"
-        ]
+        ],
+        "syntheticIdentityExample": true,
+        "realBinding": "只读取当前人物和所确认的服装、眼妆、头饰、道具和姿态锚点，不写合成人物事实。"
       },
       "variant": {
         "name": "袖口与扇同清晰",
@@ -3436,7 +3466,17 @@
           "PROFOTO-ART",
           "NGA-REMBRANDT"
         ],
-        "bundledAssets": [],
+        "bundledAssets": [
+          {
+            "sourceId": "NGA-REMBRANDT",
+            "path": "assets/nga-rembrandt-1659.webp",
+            "sha256": "9d04d9f834029f619b82563a5635a69119260982e3c395d26d9af1907f595023",
+            "purpose": "观察颊部到暗侧的体面与衣领亮边，也为媒介转译提供可见笔势参照。",
+            "use": "supplemental-research-display",
+            "modelInput": false,
+            "main": false
+          }
+        ],
         "defaultModelAttachments": [],
         "note": "来源页供主动浏览，研究图例不进入生成槽。"
       },
