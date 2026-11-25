@@ -45,6 +45,23 @@ export function VerticalConfigurator({initialId,activeBlocks=[],notify,onApply}:
  const [name,setName]=useState(''),[cat,setCat]=useState(''),[presetImage,setPresetImage]=useState('');
  const [saveOpen,setSaveOpen]=useState(false),[saving,setSaving]=useState(false);
  const nameInput=useRef<HTMLInputElement>(null);
+ const navigation=useRef<HTMLElement>(null);
+ const presetHeading=useRef<HTMLHeadingElement>(null);
+ const parameterHeading=useRef<HTMLHeadingElement>(null);
+ const previewHeading=useRef<HTMLHeadingElement>(null);
+
+ function jumpTo(heading:HTMLHeadingElement|null){
+  if(!heading||!navigation.current)return;
+  const scroller=heading.closest<HTMLElement>('.modal-body');
+  if(scroller){
+   const offset=heading.getBoundingClientRect().top-scroller.getBoundingClientRect().top;
+   const padding=Number.parseFloat(getComputedStyle(scroller).paddingTop);
+   scroller.scrollTop+=offset-padding-navigation.current.offsetHeight-8;
+  }else{
+   heading.scrollIntoView({block:'start'});
+  }
+  heading.focus({preventScroll:true});
+ }
  useEffect(()=>{if(saveOpen){nameInput.current?.focus();nameInput.current?.select();}},[saveOpen]);
  const [showHelp,setShowHelp]=useState(false);
  const [explain,setExplain]=useState(()=>localStorage.getItem('photography.showParameterNotes')==='on');
@@ -219,7 +236,14 @@ export function VerticalConfigurator({initialId,activeBlocks=[],notify,onApply}:
  <button className="button small" onClick={()=>{setSaveOpen(false);let c=randomChoice(lib);for(let i=0;i<24&&preview(lib,c).issues.length;i++)c=randomChoice(lib);update({choice:retainLockedFields(lib,choice,c,state.lockedVariables),preset:''});setName('');}}>随机组合</button>
  <button className="text-button" onClick={()=>picker.current?.click()}>导入 JSON</button><input ref={picker} type="file" accept=".json,application/json" hidden onChange={e=>{const f=e.target.files?.[0];if(f)void importFile(f);e.target.value='';}}/>
  <button className="text-button" onClick={()=>downloadBlob(new Blob([JSON.stringify(lib,null,2)],{type:'application/json'}),lib.name+'.json')}>导出 JSON</button></div></header>
- <div className="vc-columns"><aside className="vc-sidebar" aria-label="预设管理"><div className="vc-preset"><Field label="快捷组合预设"><select aria-label="快捷组合预设" value={state.preset} onChange={e=>{const p=lib.presets.find(p=>p.id===e.target.value);if(p)pick(p);}}>
+ <nav ref={navigation} className="vc-navigation" aria-label="配置器区域导航">
+  <button className="button small" type="button" onClick={()=>jumpTo(presetHeading.current)}>预设目录</button>
+  <button className="button small" type="button" onClick={()=>jumpTo(parameterHeading.current)}>参数配置</button>
+  <button className="button small" type="button" onClick={()=>jumpTo(previewHeading.current)}>正文预览</button>
+ </nav>
+ <div className="vc-columns"><aside className="vc-sidebar" aria-label="预设管理">
+ <h3 className="vc-preset-heading vc-section-heading" ref={presetHeading} tabIndex={-1}>预设目录</h3>
+ <div className="vc-preset"><Field label="快捷组合预设"><select aria-label="快捷组合预设" value={state.preset} onChange={e=>{const p=lib.presets.find(p=>p.id===e.target.value);if(p)pick(p);}}>
  <option value="" disabled>自定义组合</option>{lib.presets.map(p=><option key={p.id} value={p.id}>{p.id} ｜ {p.name}{p.label_zh&&p.name!==p.label_zh?' · '+p.label_zh:''}</option>)}</select></Field>
  {colorLibrary&&<CandidatePalette key={id+state.preset} name={selected?.name??lib.name} colors={selected?.candidate_palette??[]} adopted={choice.adoptedPalette} busy={saving} onBusy={setSaving} onChange={adoptedPalette=>update({choice:{...choice,adoptedPalette}})} notify={notify}/>}
  {selected?.core_combination&&<p className="pc-control-content">{colorLibrary&&selected.color_intent_zh?selected.color_intent_zh:selected.core_combination}</p>}
@@ -229,7 +253,7 @@ export function VerticalConfigurator({initialId,activeBlocks=[],notify,onApply}:
  <div className={'pc-preset-list '+(state.cards?'cards':'')}>{lib.presets.filter(p=>(!stars||state.favorites.includes(p.id))&&(!category||categories(lib,p)===category)&&(matchesHelp(p,query)||[p.label_zh,p.label_en].some(t=>t?.toLowerCase().includes(query.trim().toLowerCase())))).map(p=><div className={'pc-preset '+(state.preset===p.id?'selected':'')} key={p.id}>
  <button className="pc-preset-pick" onClick={()=>pick(p)}>{p.preview_image&&<img src={p.preview_image} alt=""/>}<small>{p.id}</small><span>{p.name}</span>{p.core_combination&&(state.preset===p.id||state.cards)&&<small className="pc-core" title={p.core_combination}>{p.core_combination}</small>}</button><button className="text-button" aria-label={'收藏 '+p.name} aria-pressed={state.favorites.includes(p.id)} onClick={()=>update({favorites:state.favorites.includes(p.id)?state.favorites.filter(x=>x!==p.id):[...state.favorites,p.id]})}>{state.favorites.includes(p.id)?'★':'☆'}</button></div>)}</div>
  {selected&&<PresetHelp key={selected.id} {...helpProps} id={selected.id}/>}</section></aside>
- <section className="vc-middle" aria-label="参数编辑"><div className="pc-heading"><h3>参数配置</h3></div>
+ <section className="vc-middle" aria-label="参数编辑"><div className="pc-heading"><h3 className="vc-section-heading" ref={parameterHeading} tabIndex={-1}>参数配置</h3></div>
  {showHelp&&<LibraryHelp key={'help:'+id} {...helpProps}/>}
  {lib.repeat&&<section className="vc-layers"><h3>{lib.repeat.kind==='skin'?'体表材质层':'光源列表'}</h3>
  {lockedLighting&&<p>已锁定原图光影。切换照明模式后可调整灯具。</p>}
@@ -249,7 +273,7 @@ export function VerticalConfigurator({initialId,activeBlocks=[],notify,onApply}:
   </section>)}</div>)}</section>
  <ParameterDataEditor key={id} lib={lib} notify={notify} onSave={library=>update({library,choice:cleanChoice(library,choice),lockedVariables:state.lockedVariables?.filter(key=>library.variables.some(v=>v.id===key))})}/>
  </section>
- <section className="pc-preview"><h3>提示词预览</h3><div className="pc-modes">{[false,true].map(short=><button key={String(short)} aria-pressed={state.compact===short} onClick={()=>update({compact:short})}>{short?'精简':'完整'}</button>)}</div>
+ <section className="pc-preview"><h3 className="vc-section-heading" ref={previewHeading} tabIndex={-1}>提示词预览</h3><div className="pc-modes">{[false,true].map(short=><button key={String(short)} aria-pressed={state.compact===short} onClick={()=>update({compact:short})}>{short?'精简':'完整'}</button>)}</div>
  <Field label="自定义补充要求"><textarea rows={2} value={choice.supplement??''} placeholder="填写本次组合的额外要求" onChange={e=>update({choice:{...choice,supplement:e.target.value}})}/></Field>
  {colorUndo?.id===id&&choice===colorUndo.after&&<button className="text-button" onClick={()=>{update({choice:colorUndo.before});setColorUndo(undefined);}}>撤销色彩应用</button>}{colorLibrary?<details><summary>已选参数编号 · {result.codes.length}</summary><small className="pc-codes">{result.codes.join(' · ')}</small></details>:<small className="pc-codes">{result.codes.join(' · ')||'尚未选择参数'}</small>}<textarea aria-label="参数提示词预览" rows={11} readOnly value={result.text}/>
  {result.issues.map(m=><p className="pc-warning" key={m}>{m}</p>)}{result.missing.length>0&&<p className="pc-warning">请填写{result.missing.join('、')}</p>}

@@ -1,5 +1,7 @@
 .modal:has(.vc-workspace){width:min(1540px,97vw)}
 .vc-workspace{--vc-height:34px;--vc-radius:8px;min-width:0}
+.vc-navigation,.vc-workspace .vc-preset-heading{display:none}
+.vc-section-heading:focus-visible{outline:2px solid var(--pink-dark);outline-offset:2px;border-radius:2px}
 .vc-columns{display:grid;grid-template-columns:minmax(170px,20fr) minmax(0,51fr) minmax(230px,29fr);gap:16px;padding-top:12px}
 .vc-columns>aside,.vc-columns>section{min-width:0;max-height:min(76dvh,calc(100dvh - 225px));overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .vc-sidebar,.vc-middle{padding-right:12px;border-right:1px solid var(--line)}
@@ -54,6 +56,9 @@
 .vc-workspace .pc-admin,.vc-workspace .pc-help-expand{margin-top:8px}
 @media(max-width:540px){.vc-workspace .pc-toolbar>.actions{width:100%}.vc-workspace .pc-preset-list{max-height:none}.vc-notes dl div{display:block;margin-top:4px}.vc-notes dt{display:inline}.vc-notes dd{display:inline;margin-left:6px}}
 @media(max-width:970px){
+ .vc-navigation{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px 0;border-bottom:1px solid var(--line);background:var(--paper)}
+ .vc-navigation .button{justify-content:center;min-width:0;min-height:34px;padding-inline:4px;text-align:center;white-space:normal}
+ .vc-workspace .vc-preset-heading{display:block}
  .vc-columns{grid-template-columns:minmax(0,1fr);gap:12px}
  .vc-columns>aside,.vc-columns>section{max-height:none;overflow:visible;border-right:0;padding-right:0}
  .vc-workspace .vc-sidebar .pc-preset-list{max-height:140px;overflow:auto}
