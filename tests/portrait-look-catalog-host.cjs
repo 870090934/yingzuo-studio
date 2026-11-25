@@ -137,12 +137,16 @@ async function run(){
     assert.equal(await changes.getByRole('listitem').count(),check.choice.confirmationIds.length);
     await button(confirmation,'确认采用').click();
     await panel.getByText('已采用',{exact:true}).waitFor();
+    const active=panel.locator('.pl-effective');
+    await active.getByText('当前有效参数',{exact:true}).waitFor();
     const layout=looks.find(look=>look.id==='PS13');
     assert.equal(layout.availability,'reference');
     await choose(layout);
     await modes.getByText('仅供参考，无生成正文',{exact:true}).waitFor();
     await panel.getByText(/当前草稿已采用人像风格/).waitFor();
     await panel.getByRole('region',{name:'当前创作的操作回执',exact:true}).waitFor();
+    await button(panel,'刷新预览').click();
+    await active.getByText('当前有效参数',{exact:true}).waitFor();
     assert.equal((await rpc('state')).jobs.length,0);
     if(out)await page.screenshot({path:path.join(out,'layout-and-receipt.png'),animations:'disabled'});
     evidence.cases.push({case:'局部采用、浏览版式和历史均不入队',owner:check.row.owner,style:check.look.id});
