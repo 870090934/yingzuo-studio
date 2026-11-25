@@ -1,8 +1,14 @@
 import {portraitLookSchema, type Difference, type InspectChoice, type Inspection, type PortraitLookAPI, type Reason, type Ref} from '../../shared/portrait-look';
 import {rpc} from '../api';
+import type {WriteDirectory} from '../../shared/portrait-look-b';
 
 export type ReadOnlyPortraitLook = Pick<PortraitLookAPI, 'open' | 'inspect'>;
 export type Directory = Awaited<ReturnType<ReadOnlyPortraitLook['open']>>;
+export type LookDirectory = Directory | WriteDirectory;
+export interface LookReadService {
+  open():Promise<LookDirectory>;
+  inspect(choice:InspectChoice, schema:LookDirectory['schema']):Promise<Inspection>;
+}
 
 export const portraitLookReads: ReadOnlyPortraitLook = {
   open: () => rpc<Directory>('portraitLook.open', {schema: portraitLookSchema}),
@@ -24,10 +30,18 @@ export function subscribeToPortraitLookChanges(invalidate: () => void) {
   };
 }
 
-export function validateDirectory(directory: Directory) {
-  if (directory.schema !== portraitLookSchema || !directory.readOnly ||
-      !directory.operations.includes('open') || !directory.operations.includes('inspect')) {
-    throw new Error('当前服务未提供里程碑 A 的只读预览接口。');
+export function validateDirectory(directory: LookDirectory) {
+  if (!directory.operations.includes('open') || !directory.operations.includes('inspect')) {
+    throw new Error('当前服务未提供人像风格预览。');
+  }
+  if (directory.schema === 2 &&
+      (directory.readOnly || !directory.features?.persistentReceipts || !directory.features.undo ||
+       directory.features.lookGeneration !== false || !directory.operations.includes('dispatch') ||
+       !directory.operations.includes('check'))) {
+    throw new Error('人像风格采用能力尚未就绪。');
+  }
+  if (directory.schema !== 2 && (directory.schema !== portraitLookSchema || !directory.readOnly)) {
+    throw new Error('当前人像风格接口版本不可用。');
   }
   if (directory.creationKey !== directory.context.creationKey) {
     throw new Error('目录与创作条件已失效，请刷新预览。');
@@ -41,7 +55,7 @@ export function isExpired(reason?: Reason) {
 
 export const sameRef = (left: Ref, right: Ref) => left.id === right.id && left.revision === right.revision;
 
-export function matchesInspection(result: Inspection, request: InspectChoice, directory: Directory) {
+export function matchesInspection(result: Inspection, request: InspectChoice, directory: LookDirectory) {
   return result.context.creationKey === request.creationKey &&
     result.context.workspaceId === directory.context.workspaceId &&
     sameRef(result.context.shot, directory.context.shot) &&

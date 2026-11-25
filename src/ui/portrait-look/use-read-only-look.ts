@@ -1,24 +1,24 @@
 import {useCallback, useEffect, useMemo, useState} from 'react';
 import type {InspectChoice, Inspection, Mode, Reason} from '../../shared/portrait-look';
-import {isExpired, matchesInspection, portraitLookReads, subscribeToPortraitLookChanges, validateDirectory, type Directory, type ReadOnlyPortraitLook} from './read-only';
+import {isExpired, matchesInspection, portraitLookReads, subscribeToPortraitLookChanges, validateDirectory, type LookDirectory, type LookReadService} from './read-only';
 
 const noPicks: readonly string[] = [];
 const messageOf = (error: unknown) => error instanceof Error ? error.message : '暂时无法读取人像风格。';
 
 type InspectionRead = {
   request: InspectChoice;
-  directory: Directory;
+  directory: LookDirectory;
   response?: Inspection;
   error?: string;
   expired?: string;
 };
 
 export function useReadOnlyLook(
-  service: ReadOnlyPortraitLook = portraitLookReads,
+  service: LookReadService = portraitLookReads,
   subscribe = subscribeToPortraitLookChanges,
 ) {
   const [generation, setGeneration] = useState(0);
-  const [directoryRead, setDirectoryRead] = useState<{generation:number; data?:Directory; error?:string}>();
+  const [directoryRead, setDirectoryRead] = useState<{generation:number; data?:LookDirectory; error?:string}>();
   const [read, setRead] = useState<InspectionRead>();
   const [lookId, setLookId] = useState('');
   const [mode, setMode] = useState<Mode>('full');
@@ -55,9 +55,9 @@ export function useReadOnlyLook(
   useEffect(() => {
     if (!directory || !request) return;
     let active = true;
-    async function inspect(current: Directory, choice: InspectChoice) {
+    async function inspect(current: LookDirectory, choice: InspectChoice) {
       try {
-        const response = await service.inspect(choice);
+        const response = await service.inspect(choice,current.schema);
         if (!active) return;
         const reason: Reason | undefined = response.stopReason;
         if (isExpired(reason) || !matchesInspection(response, choice, current)) {
@@ -89,10 +89,10 @@ export function useReadOnlyLook(
   }
 
   return {
-    directory, catalog, look, mode, setMode, setLookId, chosen, pick, refresh,
+    directory, lastDirectory:directoryRead?.data, catalog, look, mode, setMode, setLookId, chosen, pick, refresh,
     rows, response: latest?.response, expired: latest?.expired,
     loading: directoryRead?.generation !== generation || !!request && !latest,
     error: directoryRead?.generation === generation ? directoryRead.error ?? latest?.error : undefined,
-    clear: () => setChoices(previous => ({...previous, [scope]: noPicks})),
+    clear: (expected?:readonly string[])=>setChoices(previous=>!expected||previous[scope]===expected?{...previous,[scope]:noPicks}:previous),
   };
 }

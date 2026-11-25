@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import type {Difference} from '../src/shared/portrait-look';
 import {confirmationRows} from '../src/ui/portrait-look/operation-display';
+import {belongsToRequest,forgetRecoveryKey,readRecoveryKeys,rememberRecoveryKey} from '../src/ui/portrait-look/operation-requests';
 
 const camera:Difference={
   id:'camera',suggestionId:'camera',group:'g-camera',owner:'camera_variation',name:'取景',
@@ -28,4 +29,43 @@ test('the UI cannot confirm partially resolved or repeated rows',()=>{
   }
   assert.equal(confirmationRows({...eligible,differences:[camera,ratio,tone,tone]}),undefined);
   assert.equal(confirmationRows({...eligible,picked:['camera','camera']}),undefined);
+});
+
+test('late operation results only match their original creation, request and action',()=>{
+  const request={creationKey:'original-draft',requestId:'original-request',action:'apply'} as const;
+  const result={creationKey:request.creationKey,requestId:request.requestId,state:'applied',receiptId:'original-receipt',draftRevision:'v2'} as const;
+  assert(belongsToRequest(request,result));
+  assert(!belongsToRequest(request,{...result,creationKey:'different-draft'}));
+  assert(!belongsToRequest(request,{...result,requestId:'newer-request'}));
+  assert(!belongsToRequest(request,{...result,state:'undone'}));
+  assert(!belongsToRequest(request,{...result,receiptId:''}));
+  assert(!belongsToRequest(request,null));
+  assert(belongsToRequest(request,{...request,state:'unknown',reason:{code:'RESULT_UNKNOWN',message:'暂未核对',keys:[]}}));
+});
+
+test('restart recovery stores only original request keys, with independent lookup and cleanup',()=>{
+  const contents=new Map<string,string>();
+  const original=Object.getOwnPropertyDescriptor(globalThis,'localStorage');
+  Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{
+    get length(){return contents.size;},
+    key(index:number){return [...contents.keys()][index]??null;},
+    getItem(key:string){return contents.get(key)??null;},
+    setItem(key:string,value:string){contents.set(key,value);},
+    removeItem(key:string){contents.delete(key);},
+  }});
+  try {
+    const apply={creationKey:'draft-a',requestId:'original-a',action:'apply'} as const;
+    const undo={creationKey:'draft-b',requestId:'original-b',action:'undo'} as const;
+    const intent={...apply,approval:'must-not-persist'};
+    rememberRecoveryKey(intent);
+    rememberRecoveryKey(undo);
+    contents.set('yingzuo.portrait-look.pending-v2:corrupt','{not json');
+    assert.deepEqual(readRecoveryKeys(),[apply,undo]);
+    assert(![...contents.values()].some(value=>value.includes(intent.approval)));
+    forgetRecoveryKey(apply);
+    assert.deepEqual(readRecoveryKeys(),[undo]);
+  } finally {
+    if(original)Object.defineProperty(globalThis,'localStorage',original);
+    else Reflect.deleteProperty(globalThis,'localStorage');
+  }
 });
