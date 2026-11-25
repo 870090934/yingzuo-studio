@@ -84,7 +84,7 @@ function CreationDetails({context, assetNames}: {context:Context; assetNames:Rea
     <div className="pl-context-title"><h4>当前创作</h4><span>{context.name}</span></div>
     <dl>
       <div><dt>人物</dt><dd>{context.person?.displayName??'未选择人物'}</dd></div>
-      <div><dt>镜头</dt><dd>{context.shot.id}</dd></div>
+      <div><dt>镜头</dt><dd>当前镜头</dd></div>
       {context.person&&<div><dt>身份范围</dt><dd>面部结构</dd></div>}
       {context.authority==='sync-pending'&&<div><dt>同步</dt><dd>创作条件待同步</dd></div>}
     </dl>
@@ -96,9 +96,12 @@ const originLabel=(origin:Origin|null, look:LookSummary)=>{
   if (!origin) return null;
   if (origin.kind==='draft') return '当前草稿';
   const source=look.id===origin.look.id&&look.revision===origin.look.revision?look.title:origin.look.id;
-  return source+' · '+origin.look.revision+(origin.receiptId?' · 回执 '+origin.receiptId:'');
+  const revision=origin.look.revision;
+  const displayRevision=revision.length>14?revision.slice(0,12)+'…':revision;
+  return source+' · '+displayRevision+(origin.receiptId?' · 回执 '+origin.receiptId:'');
 };
 const valueLabel=(value:Difference['before'])=>value?.display??'未设置';
+const targetLabels: Record<string,string> = {frame:'当前画面', subject:'当前人物'};
 
 function DifferenceLine({row, checked, look, pick}:{
   row:Difference; checked:boolean; look:LookSummary; pick:(checked:boolean)=>void;
@@ -119,7 +122,7 @@ function DifferenceLine({row, checked, look, pick}:{
       <div><dt>原值</dt><dd>{valueLabel(row.before)}{before&&<small>{before}</small>}</dd></div>
       <div><dt>建议</dt><dd>{row.kind==='remove'?'移除该项':valueLabel(row.after)}{after&&<small>{after}</small>}</dd></div>
     </dl>
-    <p className="pl-reason" id={id}>{[row.target,row.reason?.message].filter(Boolean).join(' · ')}</p>
+    <p className="pl-reason" id={id}>{[targetLabels[row.target]??row.target,row.reason?.message].filter(Boolean).join(' · ')}</p>
   </li>;
 }
 
@@ -208,7 +211,7 @@ export function PortraitLookReadOnly({service, subscribe, onOpenOwner, unsynced,
         {response&&response.effective.length>0&&look&&<details className="pl-effective">
           <summary>当前有效参数</summary>
           <ul>{response.effective.map(item=><li key={item.effectiveKey}>
-            {(rows?.find(row=>row.effectiveKey===item.effectiveKey)?.name??item.effectiveKey)} · {item.value.display}
+            {(rows?.find(row=>row.effectiveKey===item.effectiveKey)?.name??'已保存参数')} · {item.value.display}
             <small>{originLabel(item.origin,look)}</small>
           </li>)}</ul>
         </details>}
