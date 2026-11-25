@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {target,allowed} from './contract.mjs';
+import {target,allowed,sameLeaf,editableAt} from './contract.mjs';
 import {selectCandidate} from '../../src/shared/art-style/arbitrate.ts';
 
 export const blocked=(reason,detail={})=>({state:'blocked',reason,allowApply:false,keys:[],full:null,short:null,...detail});
@@ -17,26 +17,35 @@ export function scopeName(t){
  const obj={person:'人物 ',object:t.label==='X'?'物件 ':'',background:'背景 ',region:'版面',layout:'版面',cell:'版面'}[t.kind]??'';
  return (['layout','cell','region'].includes(t.kind)?obj:obj+t.label)+(region??(t.region==='*'?'':t.region));
 }
-export function currentGrants(s){
+export function currentCell(scene,s,ref){
+ const [t]=target(scene,ref);
+ return t.kind==='cell'&&s.active.includes(t.id)&&s.revisions[t.id]===t.revision;
+}
+export function currentGrants(s,scene){
  return Object.entries(s.grants).filter(([id,g])=>!s.revoked.includes(id)&&g.draftRevision===s.draftRevision&&
+  (g.type!=='confirm-text'||currentCell(scene,s,g.cellRef))&&
   (!g.personRef||(s.active.includes(g.personRef)&&s.revisions[g.personRef]===g.personRevision&&s.cards[g.personRef]===g.characterRevision)));
 }
 export function put(pkg,s,row){
  const o=pkg.opts.get(row.optionId);assert.ok(o,'unknown option '+row.optionId);
- const matches=p=>p.entryId===row.entryId&&pkg.opts.get(p.optionId).typedMeaning.property===o.typedMeaning.property&&(
-  p.target===row.target||o.variableId==='V27'||p.target==='scene-bound-targets'&&target(pkg.scene,p.target).some(t=>t.id===target(pkg.scene,row.target)[0].id));
- // Keep siblings when overriding one leaf of a compound projection.
- s.picks=s.picks.flatMap(p=>!matches(p)?[p]:p.target==='scene-bound-targets'&&p.target!==row.target?
-  target(pkg.scene,p.target).filter(t=>t.id!==target(pkg.scene,row.target)[0].id).map(t=>({...p,target:t.label})):[]);
+ const dest=target(pkg.scene,row.target);
+ s.picks=s.picks.flatMap(p=>{
+  if(p.entryId!==row.entryId||pkg.opts.get(p.optionId).typedMeaning.property!==o.typedMeaning.property)return [p];
+  const previous=target(pkg.scene,p.target);
+  // Layout text has one placement per layout revision. Other properties replace just the matching leaf.
+  const keep=previous.filter(t=>!dest.some(d=>sameLeaf(t,d)||(o.variableId==='V27'&&t.id===d.id&&t.revision===d.revision)));
+  if(keep.length===previous.length)return [p];
+  return keep.map(t=>({...p,target:t.id+'@'+t.revision+(t.region==='*'?'':'/'+t.region)}));
+ });
  s.picks.push(row);
 }
 export function sourceFor(pkg,s,id,scope){
  const o=pkg.opts.get(id),property=o.typedMeaning.property;
- const candidates=s.entries.filter(e=>allowed((e.kind==='fixture'?pkg.virtual:pkg.presets).get(e.presetId)).has(id));
+ const candidates=s.entries.filter(e=>editableAt(pkg,e,id,scope));
  const t=target(pkg.scene,scope)[0];
  const existing=candidates.filter(e=>s.picks.some(p=>p.entryId===e.entryId&&pkg.opts.get(p.optionId).typedMeaning.property===property&&
-  target(pkg.scene,p.target).some(a=>a.id===t.id)));
- const valid=existing.length?existing:candidates;assert.equal(valid.length,1,'ambiguous or unavailable source '+id);return valid[0].entryId;
+  target(pkg.scene,p.target).some(a=>sameLeaf(a,t))));
+ const valid=existing.length?existing:candidates;return valid.length===1?valid[0].entryId:null;
 }
 function scopedText(scene,t){
  if(t.kind==='cell'){
@@ -73,7 +82,7 @@ export function preview(pkg,s){
     }
    }
    if(req?.owner==='CreationContext'){
-    const approval=currentGrants(s).map(([,g])=>g).find(g=>g.type==='confirm-text'&&g.cellRef===pick.target&&!s.textDisabled);
+    const approval=currentGrants(s,scene).map(([,g])=>g).find(g=>g.type==='confirm-text'&&g.cellRef===pick.target&&!s.textDisabled);
     if(!approval){subs.push(o.id);o=opts.get('V27.no-type');t=target(scene,'layout')[0];}
     else approvedText=approval.textExact;
    }
@@ -101,7 +110,7 @@ export function preview(pkg,s){
   row.phrases={};
   for(const mode of ['full','short']){
    const phrase=o[mode].replace(/\{(\w+)\}/g,(_,key)=>{assert.ok(vars[key],'unbound '+key);return vars[key];});
-   const header=o.conditionalPromptRuleIds?.length?'丝印表现，':o.typedMeaning.value?.kind==='relief-cut'?'木刻刀法，':'';
+   const header=o.typedMeaning.value?.kind==='relief-cut'?'木刻刀法，':'';
    row.phrases[mode]=header+(grid&&o.typedMeaning.property==='spatialExpression'?grid.columns+'列'+grid.rows+'行，':'')+phrase;lines[mode].push(row.phrases[mode]);
    if(approvedText&&o.requiresContext?.owner==='CreationContext')lines[mode].push('其余格保持无新增文字');
    if(o.id==='V05.transparent-watercolor')lines[mode].push('保留原器形、接触关系和配色');

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {isDeepStrictEqual as equal} from 'node:util';
 import {target} from './contract.mjs';
-import {currentGrants} from './preview.mjs';
+import {currentGrants,scopeName} from './preview.mjs';
 
 // Semantic features in the research prose. Wording is free; scope and contrary values are checked separately.
 const concepts={
@@ -26,7 +26,7 @@ function containsKey(pkg,rows,wanted){
 }
 export function observations(pkg,before,after,result,restoreMainState){
  const events=after.events.slice(before.events.length),count=k=>events.filter(e=>e.split(':')[0]===k).length;
- const grants=currentGrants(after),activeGrants=grants.filter(([,g])=>g.type==='confirm-person-operation');
+ const grants=currentGrants(after,pkg.scene),activeGrants=grants.filter(([,g])=>g.type==='confirm-person-operation');
  const state=result.state,keys=result.keys??[],plan=result.attachmentPlan??(result.allowApply?pkg.scene.sourceRefs.filter(r=>r.checked&&r.role==='source').map((r,i)=>({stage:'single',ordinal:i+1,assetId:r.assetId,role:r.role})):[]),full=result.full??null,short=result.short??null;
  const draftWrites=count('apply')+count('undo');
  const text=state==='preview-ready'?result.approvedText:grants.find(([,g])=>g.type==='confirm-text')?.[1].textExact??null;
@@ -44,12 +44,33 @@ export function observations(pkg,before,after,result,restoreMainState){
   residualOptionRetained:result.residualOptionRetained??result.suppressed?.some(id=>after.picks.some(p=>p.optionId===id))??false,
   personInstanceUnchanged:equal(before.active,after.active),protectionUnchanged:equal(protectedSnapshot(before),protectedSnapshot(after)),
   draftUnchanged:equal(before.draft,after.draft)&&before.draftVersion===after.draftVersion,taskStateUnchanged:equal(before.tasks,after.tasks),
-  sessionUnchanged:equal(before,after),approvalStateUnchanged:equal(currentGrants(before),grants),approvalRecordsUnchanged:equal([before.grants,before.revoked],[after.grants,after.revoked]),
+  sessionUnchanged:equal(before,after),approvalStateUnchanged:equal(currentGrants(before,pkg.scene),grants),approvalRecordsUnchanged:equal([before.grants,before.revoked],[after.grants,after.revoked]),
   underlyingApprovalUnchanged:equal(before.grants,after.grants)&&equal(before.revoked,after.revoked),textRestriction:after.textDisabled?'disabled':'current-context',
   checkOriginalTaskOnly:{queries:count('query'),newUploads:count('upload'),newSubmissions:count('submit')}};
 }
-export function compare(pkg,expected,actual){
+function verifyHalftoneProjection(pkg,op,actual){
+ const [t]=target(pkg.scene,op.target),ids=['V05.screen-ink',op.optionId];
+ assert.deepEqual(actual.keys.map(r=>r.optionId).sort(),ids);
+ for(const id of ids){
+  const opt=pkg.opts.get(id),row=actual.keys.find(r=>r.optionId===id);
+  assert.deepEqual([row.owner,row.instanceId,row.target.revision,row.leafRegionId,row.property,row.source],
+   ['ArtStyle',t.id,t.revision,t.region,opt.typedMeaning.property,op.entryId]);
+  for(const mode of ['full','short']){
+   const phrase=opt[mode].replaceAll('{target}',scopeName(t));
+   assert.equal(row.phrases[mode],phrase);
+   assert.ok(actual[mode].includes(phrase),'missing '+id+' '+mode+' phrase');
+   assert.doesNotMatch(actual[mode],concepts.cutoff);
+  }
+ }
+ assert.deepEqual(actual.conditionalPromptRuleIds,[]);
+ return ids;
+}
+export function compare(pkg,expected,actual,op){
  const errors=[],features={};
+ if(op?.type==='probe-halftone-context'){
+  try{features.halftoneProjection=verifyHalftoneProjection(pkg,op,actual);}
+  catch(e){errors.push('halftone projection · '+e.message);}
+ }
  for(const [key,value] of Object.entries(expected)){
   try{
    if((key==='full'||key==='short')&&typeof value==='string')features[key]=verifyPrompt(value,actual[key]);

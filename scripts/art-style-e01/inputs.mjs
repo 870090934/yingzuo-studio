@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {target,index,allowed} from './contract.mjs';
+import {target,index,allowed,editableAt} from './contract.mjs';
 
 export function validateInputs(pkg,caseData,step,prior){
  const {scene,fixture,opts,controls}=pkg,op=step.operation;
@@ -58,8 +58,7 @@ export function validateInputs(pkg,caseData,step,prior){
   assert.ok(ids.every(id=>allowed(source).has(id)),'option outside declared source');
  }
  if(op.type==='set'){
-  const canSet=caseData.entries.some(e=>e.kind==='library'&&allowed(pkg.presets.get(e.presetId)).has(op.optionId)&&
-   target(scene,op.target).every(t=>e.targets.flatMap(ref=>target(scene,ref)).some(r=>r.id===t.id)));
+  const canSet=caseData.entries.some(e=>editableAt(pkg,e,op.optionId,op.target));
   assert.ok(canSet,'set outside entry binding');
  }
  if(op.type==='replace-instance-and-preview')assert.ok(scene.replacementTargets.includes(target(scene,op.to)[0].id));

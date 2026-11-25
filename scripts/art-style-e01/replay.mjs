@@ -46,7 +46,7 @@ export function replay(input){
    if(effect==='read-only'||(effect==='trusted-fixture-event'&&result.state==='blocked'))assert.deepEqual(work,before,op.type+' mutated restricted state');
    const discard=probe||effect==='isolated';
    const next=discard?input:work,actual=observations(pkg,before,work,result,discard&&equal(input,before));
-   const verification=compare(pkg,step.expected,actual);
+   const verification=compare(pkg,step.expected,actual,op);
    matrix.push({case:id,step:step.id,kind:probe?'assertion':'main',checkpoint:step.checkpoint??null,operation:op,input:saveState(before),evaluated:saveState(work),next:saveState(next),actual,expected:step.expected,verification});
    return {next,work};
   }

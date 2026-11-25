@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {isDeepStrictEqual as equal} from 'node:util';
 import {target} from './contract.mjs';
-import {blocked,currentGrants,keyOf,preview,put,sourceFor} from './preview.mjs';
+import {blocked,currentCell,currentGrants,keyOf,preview,put,sourceFor} from './preview.mjs';
 const one=(scene,ref)=>target(scene,ref)[0];
 
 function projection(s,pkg,o){
@@ -10,7 +10,8 @@ function projection(s,pkg,o){
  if(o.projectOnly||o.type==='probe-character-revision-change')s.picks=ids.map(id=>rows.find(r=>r.optionId===id));
  return ids;
 }
-function trusted(pkg,s,o){
+function trusted(pkg,current,o){
+ const s=structuredClone(current);
  const {scene}=pkg,g=scene.trustedEvents[o.confirmationId];
  assert.equal(g.caseId,s.caseId);
  if(s.revoked.includes(o.confirmationId))return blocked('trusted-event-revoked');
@@ -22,16 +23,22 @@ function trusted(pkg,s,o){
    o.context===s.draftRevision&&g.personRef===t.id&&g.personRevision===t.revision&&s.revisions[t.id]===t.revision&&g.characterRevision===s.cards[t.id]&&g.leaf===t.region&&g.operation===o.operation))return mismatch();
  }else{
   const move=o.type==='rebind-approved-text',cell=move?o.to:o.target;
-  const prior=move?currentGrants(s).find(([id,v])=>id===g.replaces&&v.cellRef===o.from):null;
+  if(!currentCell(scene,s,cell)||(move&&!currentCell(scene,s,o.from)))return mismatch();
+  const prior=move?currentGrants(s,scene).find(([id,v])=>id===g.replaces&&v.cellRef===o.from):null;
   if(!(g.type==='confirm-text'&&g.issuer==='synthetic-CreationContext'&&g.cellRef===cell&&
     (move?prior&&prior[1].textExact===g.textExact:g.textExact===o.value)))return mismatch();
   const optionId=move?s.picks.find(p=>p.target===o.from&&pkg.opts.get(p.optionId).requiresContext?.owner==='CreationContext')?.optionId:o.optionId;
   if(!optionId||pkg.opts.get(optionId)?.requiresContext?.owner!=='CreationContext')return mismatch();
   const entryId=sourceFor(pkg,s,optionId,cell);
+  if(!entryId)return mismatch();
   if(move)s.revoked.push(g.replaces);
   put(pkg,s,{entryId,optionId,target:cell});s.textDisabled=false;
  }
- s.grants[o.confirmationId]=structuredClone(g);return preview(pkg,s);
+ s.grants[o.confirmationId]=structuredClone(g);
+ const result=preview(pkg,s);
+ if(!result.allowApply)return mismatch();
+ Object.assign(current,{picks:s.picks,grants:s.grants,revoked:s.revoked,textDisabled:s.textDisabled});
+ return result;
 }
 function apply(s,render,request){
  assert.ok(render.allowApply);if(s.receipts[request])return s.receipts[request];
@@ -50,7 +57,14 @@ export function dispatch(pkg,s,o,checkpoints){
    if(o.excludeSuggestion||o.excludedSuggestion)s.excludedSuggestions.push(o.excludeSuggestion??o.excludedSuggestion);
    if(o.textAuthorization==='disabled')s.textDisabled=true;
    for(const w of o.winnerByKey??[])assign(w);break;
-  case 'set':put(pkg,s,{target:o.target,optionId:o.optionId,entryId:sourceFor(pkg,s,o.optionId,o.target)});break;
+  case 'set':{
+   if(!target(scene,o.target).every(t=>s.active.includes(t.id)&&s.revisions[t.id]===t.revision)){
+    return blocked('target-missing-await-rebind');
+   }
+   const entryId=sourceFor(pkg,s,o.optionId,o.target);
+   assert.ok(entryId,'ambiguous or unavailable bound source '+o.optionId);
+   put(pkg,s,{target:o.target,optionId:o.optionId,entryId});break;
+  }
   case 'inherit':{
    const initial=pkg.fixture.cases.find(c=>c.id===s.caseId).initialSelections;
    const row=initial.find(p=>p.target===o.target&&pkg.opts.get(p.optionId).typedMeaning.property===o.property);assert.ok(row);
@@ -62,11 +76,17 @@ export function dispatch(pkg,s,o,checkpoints){
    assert.ok(o.uncheckedStyleRefs.every(id=>scene.sourceRefs.some(r=>r.assetId===id&&!r.checked&&r.role==='style')));
    return {...preview(pkg,s),attachmentPlan:refs.map((r,i)=>({stage:'single',ordinal:i+1,assetId:r.assetId,role:r.role}))};
   }
-  case 'probe-halftone-context':case 'probe-option-selection':
+  case 'probe-halftone-context':{
+   // Project the existing medium from this entry along with the trace selected for the scenario.
+   const ink=s.picks.find(p=>p.entryId===o.entryId&&p.optionId==='V05.screen-ink');
+   assert.ok(ink,'screen ink missing from projected entry');
    if(o.scenario==='without-person'){
     s.active=s.active.filter(id=>scene.targets.find(t=>t.ref===id).kind!=='person');
     s.relations=s.relations.filter(r=>s.active.includes(r.to.split('/')[0]));
    }
+   s.picks=[{...ink,target:o.target},{entryId:o.entryId,target:o.target,optionId:o.optionId}];break;
+  }
+  case 'probe-option-selection':
    s.picks=[{entryId:o.entryId,target:o.target,optionId:o.optionId}];break;
   case 'simulate-remove-referenced-entry-in-branch':
    assert.ok(equal(s,checkpoints.get(o.returnTo)));remove(o.entryId);break;
@@ -98,7 +118,7 @@ export function dispatch(pkg,s,o,checkpoints){
    assert.ok(s.pendingTargets.includes(o.excludedTarget)&&s.picks.some(p=>p.target===o.retainedTarget));s.excluded.push(one(scene,o.excludedTarget).id);s.pendingTargets=[];break;
   case 'remove-object':s.active=s.active.filter(id=>id!==o.target);break;
   case 'decline-person-operation':{
-   const t=one(scene,o.target);for(const [id,g] of currentGrants(s))if(g.personRef===t.id&&g.leaf===t.region)s.revoked.push(id);
+   const t=one(scene,o.target);for(const [id,g] of currentGrants(s,scene))if(g.personRef===t.id&&g.leaf===t.region)s.revoked.push(id);
    break;
   }
   case 'try-untrusted-context-control':
@@ -121,7 +141,7 @@ export function dispatch(pkg,s,o,checkpoints){
   case 'request-person-expansion':{
    const t=one(scene,o.target);
    const copy=structuredClone(s);copy.picks=copy.picks.map(p=>({...p,target:o.target}));const r=preview(pkg,copy);
-   return r.reason==='person-grant-required'&&currentGrants(s).some(([,g])=>g.personRef===t.id&&g.leaf!==t.region)?{...r,reason:'new-leaf-confirmation-required'}:r;
+   return r.reason==='person-grant-required'&&currentGrants(s,scene).some(([,g])=>g.personRef===t.id&&g.leaf!==t.region)?{...r,reason:'new-leaf-confirmation-required'}:r;
   }
   case 'replace-instance-and-preview':{
    const from=one(scene,o.from),to=one(scene,o.to);assert.ok(s.active.includes(from.id)&&scene.replacementTargets.includes(to.id));

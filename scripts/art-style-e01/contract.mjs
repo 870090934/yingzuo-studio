@@ -32,6 +32,19 @@ export function target(scene,ref){
  return [{id:t.ref,revision:t.revision,region,kind:t.grid?(region==='border'?'region':t.grid.cellIds.includes(region)?'cell':'layout'):t.kind,
    label:t.alias,characterRevision:t.characterRevision}];
 }
+export function sameLeaf(a,b){
+ return a.id===b.id&&a.revision===b.revision&&a.region===b.region;
+}
+function coversLeaf(scene,entry,t){
+ return entry.targets.some(ref=>{
+  const root=ref!=='scene-bound-targets'&&!(scene.targetAliases[ref]??ref).includes('/');
+  return target(scene,ref).some(bound=>sameLeaf(bound,t)||(root&&bound.id===t.id&&bound.revision===t.revision));
+ });
+}
+export function editableAt(pkg,entry,id,scope){
+ return entry.kind==='library'&&allowed(pkg.presets.get(entry.presetId)).has(id)&&
+  target(pkg.scene,scope).every(t=>coversLeaf(pkg.scene,entry,t));
+}
 export function allowed(source){return new Set([...(source.editableOptionIds??[]),...source.selections.map(s=>s.optionId)]);}
 export function loadPackage(library,fixture){
  assert.equal(library.packageType,'s03-d1-content-handoff');assert.equal(fixture.packageType,'s03-d1-replay-fixtures');
@@ -86,7 +99,7 @@ export function loadPackage(library,fixture){
    const e=entries.get(s.entryId);assert.ok(e&&opts.has(s.optionId),'unknown selection');
    const p=(e.kind==='fixture'?virtual:presets).get(e.presetId);assert.ok(allowed(p).has(s.optionId),'source option '+s.optionId);
    for(const t of target(scene,s.target)){
-    assert.ok(e.targets.flatMap(x=>target(scene,x)).some(r=>r.id===t.id&&(r.region===t.region||e.targets.some(x=>x===t.label||x===t.id))),'outside source '+s.target);
+    assert.ok(coversLeaf(scene,e,t),'outside source '+s.target);
     const kind=t.kind==='person'&&t.region!=='*'?'personRegion':t.kind;
     assert.ok(opts.get(s.optionId).typedMeaning.targetTypes.includes(kind),'invalid initial target '+s.optionId);
     const key=JSON.stringify([e.entryId,t.id,t.region,s.optionId]);assert.ok(!seen.has(key),'duplicate selection '+key);seen.add(key);
