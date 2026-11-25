@@ -9,6 +9,8 @@ import {blankTemplate} from './Templates';
 import {CountSelect,RatioSelect,VariableFields,modeLabel,variableDefaults} from './Controls';
 import {PreserveEditor,preserveError,preserveOptionsFor} from './PreserveEditor';
 import {ModificationEditor,modificationError} from './ModificationEditor';
+import type {ParameterBlock} from '../shared/parameter-blocks';
+import {VISUAL_EFFECTS_ID} from '../shared/visual-effects';
 import {makeupLibraryId} from '../shared/makeup-styling';
 import {VerticalConfigurator} from './VerticalConfigurator';
 
@@ -40,6 +42,8 @@ export function Continue({state,creation,modify=false,notify,onClose}:Props){
  const [preserveOptions,setPreserveOptions]=useState<PreserveSelection>(()=>preserveOptionsFor(initialPreserve));
  const [modifications,setModifications]=useState('');
  const [makeupText,setMakeupText]=useState('');
+ const [visualEffect,setVisualEffect]=useState<ParameterBlock>();
+ const [visualEffectPanel,setVisualEffectPanel]=useState(false);
  const [makeupPanel,setMakeupPanel]=useState<'closed'|'open'|'hidden'>('closed');
  const [modificationReferences,setModificationReferences]=useState<ModificationReference[]>([]);
  const [uploading,setUploading]=useState(false);
@@ -52,7 +56,7 @@ export function Continue({state,creation,modify=false,notify,onClose}:Props){
  let selectedIdentityIds:string[]=[];try{if(selectedCard)selectedIdentityIds=identitySnapshot(selectedCard).referenceIds;}catch{/* Invalid cards are reported when submitting. */}
  const identityIds=modify||recipe.identityStrategy==='none'?[]:recipe.identityStrategy==='inherit'?creation.snapshot.identity?.referenceIds??[]:selectedIdentityIds;
  const baseReferenceIds=selectReferences({mode,sourceId,identityIds,operation:modify?'edit':'create'});
- const editText=[modifications.trim(),makeupText,colorText].filter(Boolean).join('\n');
+ const editText=[modifications.trim(),makeupText,visualEffect?.text,colorText].filter(Boolean).join('\n');
  const error=(!modify&&preserveError(preserveFrom))||modificationError(modify?editText:modifications,modificationReferences,baseReferenceIds);
  const effectiveRecipe=():Template=>({...recipe,preserveFrom,preserve:[...new Set([...preserveFrom.identity,...preserveFrom.reference])]});
  function update(patch:Partial<Template>){
@@ -95,7 +99,11 @@ export function Continue({state,creation,modify=false,notify,onClose}:Props){
    <button type="button" className="text-button" onClick={()=>setMakeupPanel('hidden')}>返回局部修改</button>
    <VerticalConfigurator initialId={makeupLibraryId} temporary notify={notify} onApply={block=>{setMakeupText(block.text);setMakeupPanel('hidden');}}/>
   </section>}
-  {makeupPanel!=='open'&&<div className="continue-layout"><aside className="continue-reference"><AssetImage id={sourceId} full className="continue-preview" alt={modify?'本次局部修改底图':'本次创作参考'}/><span className="eyebrow">{modify?'以这张作品为底图':'从这张作品出发'}</span><h3>{state.assets.find(asset=>asset.id===creation.assetId)?.name||'选中的作品'}</h3><p className="muted">{modify?'仅修改本次指定部分，未指定区域保持当前底图不变。人物、姿势、手势和构图延续当前图。':creation.snapshot.identity?`默认继承「${creation.snapshot.identity.name}」及这张作品的人物版本。`:'这张作品未使用人物卡。'}</p>
+  {visualEffectPanel&&<section aria-label="局部视觉特效配置">
+   <button type="button" className="text-button" onClick={()=>setVisualEffectPanel(false)}>返回局部修改</button>
+   <VerticalConfigurator initialId={VISUAL_EFFECTS_ID} temporary activeBlocks={visualEffect?[visualEffect]:[]} notify={notify} onApply={block=>{setVisualEffect(block);setVisualEffectPanel(false);}}/>
+  </section>}
+  {makeupPanel!=='open'&&!visualEffectPanel&&<div className="continue-layout"><aside className="continue-reference"><AssetImage id={sourceId} full className="continue-preview" alt={modify?'本次局部修改底图':'本次创作参考'}/><span className="eyebrow">{modify?'以这张作品为底图':'从这张作品出发'}</span><h3>{state.assets.find(asset=>asset.id===creation.assetId)?.name||'选中的作品'}</h3><p className="muted">{modify?'仅修改本次指定部分，未指定区域保持当前底图不变。人物、姿势、手势和构图延续当前图。':creation.snapshot.identity?`默认继承「${creation.snapshot.identity.name}」及这张作品的人物版本。`:'这张作品未使用人物卡。'}</p>
   {!modify&&<Field label="画面参考"><select value={referenceChoice} disabled={busy||uploading} onChange={event=>setReferenceChoice(event.target.value as 'current'|'initial')}><option value="current">当前作品</option><option value="initial" disabled={!creation.snapshot.initialSourceId}>最初样片{!creation.snapshot.initialSourceId?'（无）':''}</option></select></Field>}
   {!modify&&recipe.mode==='prompt'&&<div className="quiet-note">提示词模式：画面参考不传入生图；参考图保留项来自反推描述，人物参考按下方策略继承。</div>}
   {modify&&<div className="quiet-note">只使用当前底图与本次修改附件。历史人物卡和旧配方不会作为重画要求传入。</div>}
@@ -130,6 +138,9 @@ export function Continue({state,creation,modify=false,notify,onClose}:Props){
   {!modify&&<p className="requirements-note">上一张作品的效果已作为创作基础。这里只填写本次新变化、添加本次参考图；旧修改要求不会再次执行，也不会覆盖新模板。</p>}
   {modify&&<div className="actions">
    <button className="button small" disabled={busy||uploading} onClick={()=>setMakeupPanel('open')}>选择局部妆造</button>
+   <button className="button small" disabled={busy||uploading} onClick={()=>setVisualEffectPanel(true)}>选择局部视觉特效</button>
+   {visualEffect&&<><button className="text-button" disabled={busy} onClick={()=>setVisualEffect(undefined)}>移除局部视觉特效</button>
+    <details><summary>本次局部特效正文</summary><textarea aria-label="局部特效正文" readOnly rows={4} value={visualEffect.text}/></details></>}
    {makeupText&&<><button className="text-button" disabled={busy} onClick={()=>{setMakeupText('');setMakeupPanel('closed');}}>移除局部妆造</button>
     <details><summary>本次局部妆造正文</summary><textarea aria-label="局部妆造正文" readOnly rows={4} value={makeupText}/></details></>}
   </div>}
