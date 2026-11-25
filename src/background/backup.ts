@@ -151,7 +151,8 @@ export async function exportBackup(db:Store,prefs:Preferences,scope:BackupScope=
  }
  if(scope.type==='all'){
   const draft=(await db.get('meta',lookDraftId))?.value as Ledger|undefined;
-  if(draft){manifest.portraitLookDraft={...draft,prefs:cleanPrefs(draft.prefs)};manifest.prefs=manifest.portraitLookDraft.prefs;}
+  if(draft?.pending?.length)throw Error('请等人像风格采用或撤销完成后再导出完整备份');
+  if(draft){manifest.portraitLookDraft={...draft,pending:draft.pending??[],prefs:cleanPrefs(draft.prefs)};manifest.prefs=manifest.portraitLookDraft.prefs;}
   const libraries=(await db.all('meta')).filter(r=>r.id.startsWith('parameter-library:')).map(r=>r.value as SavedParameters);
   const markers=(await db.all('meta')).filter(r=>r.id.startsWith(legacyPrefix)).map(r=>({id:r.id,...(r.value as {original:import('../shared/palette').PaletteColor[];at:number})}));if(markers.length)manifest.colorMigration=markers;
   const colors=await listColors(db);if(colors.length)manifest.colorAssets=colors;
@@ -162,8 +163,10 @@ export async function exportBackup(db:Store,prefs:Preferences,scope:BackupScope=
 function validateManifest(m:Manifest):void {
  if(m?.portraitLookDraft!==undefined){
   const s=m.portraitLookDraft;
+  // Early B archives predate durable pending registration.
+  if(s&&s.schema===2&&s.pending===undefined)s.pending=[];
   if(!s||s.schema!==2||!safeId(s.creationKey)||!Number.isSafeInteger(s.revision)||s.revision<0||
-    !s.draft||!s.keys||!s.prefs?.quick||!Array.isArray(s.journal)||!Array.isArray(s.results)||
+    !s.draft||!s.keys||!s.prefs?.quick||!Array.isArray(s.journal)||!Array.isArray(s.results)||!Array.isArray(s.pending)||
     s.journal.some(e=>!e?.receipt||!Array.isArray(e.receipt.writes)||!Array.isArray(e.patches))||
     s.results.some(r=>!r?.outcome||typeof r.signature!=='string'))throw Error('人像风格草稿或回执备份无效');
   normalizeGenerationInputs(s.draft.inputs);
@@ -324,6 +327,7 @@ export async function importBackup(db:Store,bytes:Uint8Array,policy:'keep'|'copy
  if(restoreLookDraft&&m.portraitLookDraft){
   if(Object.values(maps).some(map=>[...map].some(([old,id])=>old!==id)))throw Error('恢复草稿需要原始参考编号，请在空资料中恢复');
   const s=m.portraitLookDraft;
+  if(s.pending.length)throw Error('备份含未完成的人像风格操作，请先完成原操作查询并重新导出');
   ops.push({table:'meta',id:lookDraftId,update:row=>{
    if(row)throw Error('已有权威草稿，无法覆盖。请在空资料中恢复');
    return {id:lookDraftId,value:{...s,prefs:cleanPrefs(s.prefs),epoch:crypto.randomUUID(),colorRevision:crypto.randomUUID(),revision:s.revision+1}};

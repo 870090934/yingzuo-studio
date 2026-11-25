@@ -1,5 +1,5 @@
 import {EvolinkSettings} from './EvolinkSettings';
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useId,useRef,useState} from 'react';
 import type {AppState,CheckResult,QuickSettings} from '../shared/types';
 import {renderTemplate} from '../shared/domain';
 import {Field,Icon} from './common';
@@ -11,18 +11,21 @@ import {PreparationSettings} from './PreparationSettings';
 import {PreparationControls} from './PreparationControls';
 import {normalizeOutputs,generationInputMasks} from '../shared/preparation';
 
-type Props={state:AppState;notify:(text:string,error?:boolean)=>void;onRefresh:()=>Promise<void>};
+type Props={state:AppState;notify:(text:string,error?:boolean)=>void;onRefresh:(syncDraft?:boolean)=>Promise<void>};
 function CheckRow({name,check,detail}:{name:string;check?:CheckResult;detail?:string}){const passed=check?.status==='passed',failed=check?.status==='failed';return <div className="connection-check"><div><strong>{name}</strong><small>{detail||check?.error||(check?.at?`最近检查 ${dateLabel(check.at)}`:'尚无实际验证记录')}</small></div><span className={`check-badge ${passed?'passed':failed?'failed':'untested'}`}><span/>{passed?'通过':failed?'失败':'未测试'}</span></div>;}
 export function Settings({state,notify,onRefresh}:Props){
  const normalizedQuick=(saved:QuickSettings):QuickSettings=>({...saved,variables:variableDefaults(state.templates.find(t=>t.id===saved.reverseTemplateId&&t.kind==='reverse'&&!t.deletedAt),saved.variables)});
- const [quick,setQuick]=useState<QuickSettings>(()=>normalizedQuick(state.prefs.quick));const [busy,setBusy]=useState('');const [diagnostics,setDiagnostics]=useState<unknown>();const [stage,setStage]=useState<Awaited<ReturnType<typeof stageBackup>>>();const [backupName,setBackupName]=useState('');const [policy,setPolicy]=useState<'keep'|'copy'>('keep');const [restorePreferences,setRestorePreferences]=useState(false);const fileInput=useRef<HTMLInputElement>(null);const token=useRef<string|undefined>(undefined);const mounted=useRef(true);
+ const [quick,setQuick]=useState<QuickSettings>(()=>normalizedQuick(state.prefs.quick));const [busy,setBusy]=useState('');const [diagnostics,setDiagnostics]=useState<unknown>();const [stage,setStage]=useState<Awaited<ReturnType<typeof stageBackup>>>();const [backupName,setBackupName]=useState('');const [policy,setPolicy]=useState<'keep'|'copy'>('keep');const [restorePreferences,setRestorePreferences]=useState(false);const [restoreLookDraft,setRestoreLookDraft]=useState(false);const [backupNotice,setBackupNotice]=useState<{message:string;error:boolean}>();const fileInput=useRef<HTMLInputElement>(null);const token=useRef<string|undefined>(undefined);const mounted=useRef(true);
+ const backupRestoreHint=useId();
+ const blockedRestoreReason=stage?.counts.lookDraftRestoreBlockedReason;
+ const restoringLook=restoreLookDraft&&!blockedRestoreReason;
  const quickDirty=useRef(false);const importing=useRef(false);
  const [projectUrl,setProjectUrl]=useState(state.prefs.chatgptProjectUrl??'');const [conversationUrl,setConversationUrl]=useState(state.prefs.chatgptConversationUrl??'');const projectDirty=useRef(false);
  useEffect(()=>{if(!projectDirty.current){setProjectUrl(state.prefs.chatgptProjectUrl??'');setConversationUrl(state.prefs.chatgptConversationUrl??'');}},[state.prefs.chatgptProjectUrl,state.prefs.chatgptConversationUrl]);
  useEffect(()=>{if(!quickDirty.current)setQuick(normalizedQuick(state.prefs.quick));},[state.prefs.quick,state.templates]);
  useEffect(()=>()=>{mounted.current=false;const held=token.current;if(held&&!importing.current){token.current=undefined;void rpc('backup.release',{token:held}).catch(()=>{});}},[]);
- async function perform(name:string,fn:()=>Promise<unknown>,message?:string){setBusy(name);if(name==='import')importing.current=true;try{await fn();if(name==='quick'||name==='import')quickDirty.current=false;if(name==='import')await onRefresh();if(message)notify(message);}catch(e){notify((e as Error).message,true);}finally{if(name==='import'){importing.current=false;if(!mounted.current&&token.current){const held=token.current;token.current=undefined;void rpc('backup.release',{token:held}).catch(()=>{});}}if(mounted.current)setBusy('');}}
- async function release(){const held=token.current;if(held){await rpc('backup.release',{token:held});token.current=undefined;}setStage(undefined);setBackupName('');}
+ async function perform(name:string,fn:()=>Promise<unknown>,message?:string){if(name==='import'&&importing.current)return;setBusy(name);if(name==='import')importing.current=true;try{await fn();if(name==='quick')quickDirty.current=false;if(message)notify(message);}catch(e){const message=(e as Error).message;if(name==='import'&&mounted.current)setBackupNotice({message,error:true});else notify(message,true);}finally{if(name==='import'){importing.current=false;if(!mounted.current&&token.current){const held=token.current;token.current=undefined;void rpc('backup.release',{token:held}).catch(()=>{});}}if(mounted.current)setBusy('');}}
+ async function release(){const held=token.current;if(held){await rpc('backup.release',{token:held});token.current=undefined;}setStage(undefined);setBackupName('');setRestoreLookDraft(false);setBackupNotice(undefined);}
  const patch=(p:Partial<QuickSettings>)=>{quickDirty.current=true;setQuick(q=>({...q,...p}));};
  const quickTemplate=state.templates.find(t=>t.id===quick.reverseTemplateId&&t.kind==='reverse'&&!t.deletedAt);
  const chooseReverse=(id:string)=>patch({reverseTemplateId:id,variables:variableDefaults(state.templates.find(t=>t.id===id&&t.kind==='reverse'&&!t.deletedAt))});
@@ -38,7 +41,48 @@ export function Settings({state,notify,onRefresh}:Props){
  </section>;
  return <div className="settings-layout"><section className="settings-section"><div className="section-heading"><div><span className="eyebrow">本机 Codex</span><h3>连接与能力</h3></div><button className="button small" disabled={!!busy} onClick={()=>void perform('status',async()=>{await rpc('status');await onRefresh();},'连接状态已刷新；能力记录来自实际任务')}><Icon name="refresh" size={15}/>{busy==='status'?'检查中…':'重新检查连接'}</button></div><div className="checks"><CheckRow name="本机连接器" check={connection.connected?{status:'passed',at:0}:connection.error?{status:'failed',at:0}:undefined} detail={connection.connected?`已连接${connection.version?` · v${connection.version}`:''}`:connection.error||'连接器未就绪'}/><CheckRow name="Codex 登录" check={typeof connection.loggedIn==='boolean'?{status:connection.loggedIn?'passed':'failed',at:0}:undefined} detail={connection.loggedIn?`使用本机登录${connection.codexVersion?` · ${connection.codexVersion}`:''}`:connection.loggedIn===false?'请在官方 Codex 完成登录后重新检查':'等待连接器返回登录状态'}/><CheckRow name="图片反推实测" check={connection.checks?.reverse}/><CheckRow name="图片生成实测" check={connection.checks?.generate}/><CheckRow name="参考生图实测" check={connection.checks?.reference}/></div><p className="settings-footnote">资料保存在本机。发起创作时，选中的图片和提示词会发送到所选生成通道；无需填写 API Key。</p></section>
  <section className="settings-section"><div className="section-heading"><div><span className="eyebrow">网页悬浮入口</span><h3>一键创作的默认设置</h3></div></div><PreparationControls value={normalizeOutputs(quick.outputs)} disabled={!!busy} onChange={outputs=>patch({outputs})}/><p className="muted">悬浮窗勾选「推／拆／模」后，点「确认输出」只制作参考，点「一键生成」自动接续成片。当前网页已打开的工作台设置优先。</p><div className="form-grid"><Field label="默认人物卡"><select value={quick.characterId} onChange={e=>patch({characterId:e.target.value})}><option value="">未选择人物</option>{state.cards.filter(c=>!c.deletedAt).map(c=><option value={c.id} key={c.id}>{c.name}</option>)}</select></Field><Field label="默认反推方案"><select value={quick.reverseTemplateId} onChange={e=>chooseReverse(e.target.value)}>{state.templates.filter(t=>t.kind==='reverse'&&!t.deletedAt).map(t=><option value={t.id} key={t.id}>{t.name}</option>)}</select></Field><Field label="默认生图模式"><select value={quick.mode} onChange={e=>patch({mode:e.target.value as QuickSettings['mode']})}><option value="prompt">不传样片原图</option><option value="reference">传入样片原图</option></select></Field><Field label="多图方式"><select value={quick.batch} onChange={e=>patch({batch:e.target.value as QuickSettings['batch']})}><option value="variants">多个版本</option><option value="series">拍一套</option></select></Field><Field label="默认画幅"><RatioSelect value={quick.ratio} onChange={ratio=>patch({ratio})}/></Field><Field label="默认张数"><CountSelect value={quick.count} onChange={count=>patch({count})}/></Field></div>{templateVariables(quickTemplate).length>0&&<><h4>反推变量默认值</h4><VariableFields template={quickTemplate} values={quick.variables} onChange={variables=>patch({variables})}/></>}<button className="primary small" disabled={!!busy} onClick={()=>void perform('quick',saveQuick,'快捷默认设置已保存')}><Icon name="check" size={15}/>保存快捷默认</button></section>
- <section className="settings-section"><div className="section-heading"><div><span className="eyebrow">给灵感一份备份</span><h3>完整资料备份</h3></div><Icon name="download" size={24}/></div><p className="muted">包含图片、人物卡、方案、任务与创作记录。ZIP 文件可在同一台或另一台电脑导入。</p><div className="actions"><button className="button" disabled={!!busy} onClick={()=>void perform('export',()=>exportZip({type:'all'},`映作完整备份_${new Date().toLocaleDateString('sv-SE')}.zip`),'备份已交给浏览器下载')}><Icon name="download"/>{busy==='export'?'正在打包…':'导出完整 ZIP'}</button><button className="button" disabled={!!busy} onClick={()=>fileInput.current?.click()}><Icon name="upload"/>{busy==='stage'?'正在检查…':'选择备份导入'}</button><input ref={fileInput} hidden type="file" accept="application/zip,.zip" onChange={e=>{const file=e.target.files?.[0];e.target.value='';if(file)void perform('stage',async()=>{await release();const result=await stageBackup(file);if(!mounted.current){await rpc('backup.release',{token:result.token});return;}token.current=result.token;setStage(result);setBackupName(file.name);});}}/></div>{stage&&<div className="backup-preview"><strong><Icon name="check" size={16}/>{backupName}</strong><div className="backup-counts"><span><b>{stage.counts.assets}</b>图片</span><span><b>{stage.counts.cards}</b>人物卡</span><span><b>{stage.counts.templates}</b>方案</span><span><b>{stage.counts.jobs}</b>任务</span></div><Field label="遇到相同资料 ID 时"><select value={policy} onChange={e=>setPolicy(e.target.value as 'keep'|'copy')}><option value="keep">保留本机已有资料，合并新资料</option><option value="copy">把冲突资料另存一份</option></select></Field><label className="check"><input type="checkbox" checked={restorePreferences} onChange={e=>setRestorePreferences(e.target.checked)}/>同时恢复备份中的偏好设置</label><div className="actions"><button className="primary small" disabled={!!busy} onClick={()=>void perform('import',async()=>{const counts=await rpc<Record<string,number>>('backup.import',{token:stage.token,policy,restorePreferences});token.current=undefined;setStage(undefined);setBackupName('');await onRefresh();notify(`导入完成：${counts.assets??0} 张图片、${counts.cards??0} 张人物卡、${counts.templates??0} 个方案`);})}>{busy==='import'?'正在导入…':'确认导入'}</button><button className="button small" disabled={!!busy} onClick={()=>void perform('release',release)}>取消</button></div></div>}</section>
+ <section className="settings-section">
+  <div className="section-heading"><div><span className="eyebrow">给灵感一份备份</span><h3>完整资料备份</h3></div><Icon name="download" size={24}/></div>
+  <p className="muted">包含图片、人物卡、方案、任务与创作记录。已有的人像风格草稿和操作回执也会存入完整 ZIP。</p>
+  <div className="actions">
+   <button className="button" disabled={!!busy} onClick={()=>void perform('export',()=>exportZip({type:'all'},`映作完整备份_${new Date().toLocaleDateString('sv-SE')}.zip`),'备份已交给浏览器下载')}><Icon name="download"/>{busy==='export'?'正在打包…':'导出完整 ZIP'}</button>
+   <button className="button" disabled={!!busy} onClick={()=>fileInput.current?.click()}><Icon name="upload"/>{busy==='stage'?'正在检查…':'选择备份导入'}</button>
+   <input ref={fileInput} hidden type="file" accept="application/zip,.zip" onChange={e=>{
+    const file=e.target.files?.[0];e.target.value='';
+    if(file)void perform('stage',async()=>{
+     await release();const result=await stageBackup(file);
+     if(!mounted.current){await rpc('backup.release',{token:result.token});return;}
+     token.current=result.token;setStage(result);setBackupName(file.name);
+    });
+   }}/>
+  </div>
+  {stage&&<div className="backup-preview">
+   <strong><Icon name="check" size={16}/>{backupName}</strong>
+   <div className="backup-counts"><span><b>{stage.counts.assets}</b>图片</span><span><b>{stage.counts.cards}</b>人物卡</span><span><b>{stage.counts.templates}</b>方案</span><span><b>{stage.counts.jobs}</b>任务</span></div>
+   <Field label="遇到相同资料 ID 时"><select value={policy} onChange={e=>setPolicy(e.target.value as 'keep'|'copy')}><option value="keep">保留本机已有资料，合并新资料</option><option value="copy">把冲突资料另存一份</option></select></Field>
+   {stage.counts.hasLookDraft&&<>
+    <label className="check"><input type="checkbox" checked={restoringLook} disabled={!!blockedRestoreReason||!!busy} aria-describedby={backupRestoreHint} onChange={e=>setRestoreLookDraft(e.target.checked)}/>恢复人像风格草稿及回执</label>
+    <p id={backupRestoreHint} className={blockedRestoreReason?'draft-sync-notice':'muted'}>{blockedRestoreReason??'备份包含人像风格草稿及回执。恢复需使用空工作台，并一并使用备份中的偏好设置。'}</p>
+   </>}
+   <label className="check"><input type="checkbox" checked={restoringLook||restorePreferences} disabled={restoringLook} onChange={e=>setRestorePreferences(e.target.checked)}/>同时恢复备份中的偏好设置</label>
+   <div className="actions">
+    <button className="primary small" disabled={!!busy} onClick={()=>void perform('import',async()=>{
+     setBackupNotice(undefined);
+     const restore=stage.counts.hasLookDraft===true&&restoringLook;
+     const counts=await rpc<Record<string,number>>('backup.import',{token:stage.token,policy,restorePreferences, ...(restore?{restoreLookDraft:true}:{})});
+     token.current=undefined;setStage(undefined);setBackupName('');setRestoreLookDraft(false);
+     quickDirty.current=false;
+     await onRefresh(counts.lookDraft===1);
+     const status=counts.lookDraft===1?'人像风格草稿及回执已恢复':restore?'未恢复人像风格草稿及回执':'';
+     const message=[`导入完成 · ${counts.assets??0} 张图片、${counts.cards??0} 张人物卡、${counts.templates??0} 个方案`,status].filter(Boolean).join('。');
+     const error=restore&&counts.lookDraft!==1;
+     if(mounted.current)setBackupNotice({message,error});else notify(message,error);
+    })}>{busy==='import'?'正在导入…':'确认导入'}</button>
+    <button className="button small" disabled={!!busy} onClick={()=>void perform('release',release)}>取消</button>
+   </div>
+  </div>}
+  {backupNotice&&<p role={backupNotice.error?'alert':'status'} className={backupNotice.error?'draft-sync-notice':'muted'}>{backupNotice.message}</p>}
+ </section>
  <EvolinkSettings prefs={state.prefs} notify={notify}/>
  <PaletteSettings prefs={state.prefs} notify={notify}/>
  <PreparationSettings prefs={state.prefs} notify={notify}/>
