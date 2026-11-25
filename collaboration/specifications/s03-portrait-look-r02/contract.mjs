@@ -1,11 +1,9 @@
 import {randomUUID} from 'node:crypto';
-import {compile,recoverBlock,cardCandidates,protectedRows,adoptedDerived,DEFAULT_PREFS,resolve,must,ref,hash,revision} from './owners.mjs';
+import {syncedGrantEpoch} from './host-authority.mjs';
+import {intersect,compile,recoverBlock,cardCandidates,protectedRows,adoptedDerived,DEFAULT_PREFS,resolve,must,ref,hash,revision} from './owners.mjs';
 
 const clone=structuredClone;
 const same=(a,b)=>hash(a)===hash(b);
-const intersect=(a,b)=>a.scope.some(t=>t==='*'||b.scope.includes('*')||b.scope.includes(t)) &&
-  a.claims.some(x=>b.claims.some(y=>x===y||x.startsWith(y+'.')||y.startsWith(x+'.')));
-
 function inspectText(ctx,rows){
   const edits=rows.flatMap(r=>r.claims);
   for(const text of [ctx.handwritten].filter(Boolean)){
@@ -141,7 +139,9 @@ export class Ledger{
     if(reconfirm)confirmations.push(hash(['reconfirm',this.#stamp(render)]));
     const plan={id:randomUUID(),basis:this.basis(),existing:clone(before),changes,impacts,confirmations,reconfirm,
       selectedMode:this.ctx.mode,render,previous:prior};
-    this.#plans.set(plan.id,clone(plan));return clone(plan);
+    const protectedPlan=[...Object.values(before),...Object.values(next)].some(t=>t.grantRef);
+    this.#plans.set(plan.id,{...clone(plan),grantEpoch:protectedPlan?syncedGrantEpoch(this.ctx):null});
+    return clone(plan);
   }
   #commit(next,changes,render){
     for(const d of changes){
@@ -158,6 +158,7 @@ export class Ledger{
   apply(id,confirmations,request){
     return this.#receipt(request,['apply',id,confirmations],()=>{
       const p=this.#plans.get(id);must(p&&p.basis===this.basis(),'stale-preview');
+      if(p.grantEpoch!==null)must(p.grantEpoch===syncedGrantEpoch(this.ctx),'stale-preview:grant-sync');
       must((p.changes.length||p.reconfirm)&&same(confirmations,p.confirmations),'confirm-every-difference');
       const next=clone(this.#values);
       for(const d of p.changes){

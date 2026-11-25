@@ -9,7 +9,8 @@ export function bindHost(ctx,initialProfile){
   // The publisher capability belongs to this host. The transport can deliver
   // authentic messages out of order, but cannot create or edit their payloads.
   const issued=new WeakMap(),history=new Map();
-  let version=0;
+  const pending=new Map();
+  let version=0,gapEpoch=0;
   function grantEnvelope(sequence,kind,payload){
     const envelope=Object.freeze({});
     issued.set(envelope,structuredClone({sequence,kind,payload}));
@@ -25,7 +26,15 @@ export function bindHost(ctx,initialProfile){
       return sequence===version?'duplicate':'stale';
     }
     // A gap could contain a withdrawal. The host must replay the missing event.
-    if(sequence!==version+1)throw Error('grant-version-gap');
+    const queued=pending.get(sequence);
+    if(queued&&!equal(queued,message))throw Error('grant-version-conflict');
+    if(sequence!==version+1){
+      if(!queued){
+        if(!pending.size)gapEpoch++;
+        pending.set(sequence,message);
+      }
+      throw Error('grant-version-gap');
+    }
     if(kind==='revoke'){
       const {grantId,grantRev}=payload;
       if(!highest.has(grantId)||highest.get(grantId).grantRev!==grantRev)
@@ -48,7 +57,7 @@ export function bindHost(ctx,initialProfile){
       current=Object.freeze(payload.map(g=>Object.freeze(structuredClone(g))));
       for(const g of current)highest.set(g.grantId,g);
     }else throw Error('grant-event-kind');
-    history.set(sequence,message);version=sequence;return 'accepted';
+    history.set(sequence,message);version=sequence;pending.delete(sequence);return 'accepted';
   }
   const factReviews=new Map();
   function reviewCardFact(binding,additionalClaims){
@@ -56,6 +65,10 @@ export function bindHost(ctx,initialProfile){
     factReviews.set(binding,Object.freeze([...new Set(additionalClaims)]));
   }
   hosts.set(ctx,{
+    syncedEpoch:()=>{
+      if(pending.size)throw Error('grant-sync-pending');
+      return gapEpoch;
+    },
     cardClaims:key=>factReviews.get(key),
     valid:g=>g.grantRev>(retired.get(g.grantId)??0)&&equal(highest.get(g.grantId),g),
     profile:()=>structuredClone(profile)
@@ -76,3 +89,8 @@ export function bindHost(ctx,initialProfile){
 export const reviewedCardClaims=(ctx,key)=>hosts.get(ctx)?.cardClaims(key);
 export const currentGrant=(ctx,grant)=>hosts.get(ctx)?.valid(grant)===true;
 export const currentProfile=ctx=>hosts.get(ctx)?.profile();
+export function syncedGrantEpoch(ctx){
+  const host=hosts.get(ctx);
+  if(!host)throw Error('grant-source');
+  return host.syncedEpoch();
+}

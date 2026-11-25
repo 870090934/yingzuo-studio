@@ -178,7 +178,7 @@ if(!old){
     const foreign={};scene('S1',foreign);
     for(const [label,message,err] of [
       ['other source',foreign.grantEnvelope(3,'snapshot',[g3]),/grant-source/],
-      ['forged',{},/grant-source/],['gap',snap(4,[g3]),/grant-version-gap/],
+      ['forged',{},/grant-source/],
       ['divergent',snap(2,[g1]),/grant-version-conflict/],['silent omission',snap(3,[]),/explicit-revoke/],
       ['older data in new snapshot',snap(3,[g1]),/stale-or-conflicting/],
       ['invalid batch',snap(3,[{...g3,grantId:'other'},g1]),/stale-or-conflicting/]
@@ -186,12 +186,18 @@ if(!old){
       probe('snapshot/'+label,()=>host.readGrant(message),err);assert.deepEqual(tx.freeze(),expected);
       assert.deepEqual(c.grants,[g2]);
     }
+    // A trusted future event changes synchronization state. Keep the assertion
+    // that its payload was not adopted, and require completion of its sequence.
+    const future=snap(4,[g3]);
+    probe('snapshot/gap',()=>host.readGrant(future),/grant-version-gap/);
+    assert.throws(()=>tx.freeze(),/grant-sync-pending/);assert.deepEqual(c.grants,[g2]);
     const withdrawn=host.grantEnvelope(3,'revoke',{grantId:g2.grantId,grantRev:2});
     log.withdrawn=host.readGrant(withdrawn);log.repeatedWithdrawal=host.readGrant(withdrawn);
     assert.equal(log.repeatedWithdrawal,'duplicate');assert.deepEqual(c.grants,[]);
-    assert.equal(host.readGrant(s2),'stale');assert.throws(()=>host.readGrant(snap(4,[g2])),/stale-or-conflicting/);
+    assert.equal(host.readGrant(s2),'stale');assert.throws(()=>host.readGrant(snap(4,[g2])),/grant-version-conflict/);
     assert.throws(()=>tx.freeze(),/grant/);assert.throws(()=>new Ledger(c).ticket('V05.graphite','CH'),/grant/);
-    log.updated=host.readGrant(snap(4,[g3]));assert.throws(()=>tx.freeze(),/stale-authority/);
+    log.updated=host.readGrant(future);
+    assert.throws(()=>host.readGrant(snap(5,[g2])),/stale-or-conflicting/);assert.throws(()=>tx.freeze(),/stale-authority/);
     const p=tx.preview([tx.ticket('V05.graphite','CH')]);
     assert.throws(()=>tx.apply(p.id,[],'third'),/confirm-every/);const rec=tx.apply(p.id,p.confirmations,'third');
     assert.equal(tx.freeze().authorizations[0].grantRev,3);

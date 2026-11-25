@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {currentGrant,currentProfile,reviewedCardClaims} from './host-authority.mjs';
+import {currentGrant,currentProfile,reviewedCardClaims,syncedGrantEpoch} from './host-authority.mjs';
 import {exactGrant,ledgerCoordinates} from './grant-key.mjs';
 import {createHash} from 'node:crypto';
 
@@ -74,6 +74,7 @@ export function resolve(ctx,option,target){
       must(ref(operation),'grant-operation');
       authorization={...address,card:parent.card,cardRev:parent.cardRev,wardrobeRev:parent.wardrobeRev,
         channel:ctx.channel,epoch:ctx.epoch,draftRevision:ctx.draftRevision,owner,option,operation};
+      syncedGrantEpoch(ctx);
       const request=ledgerCoordinates(authorization);
       const grants=ctx.grants.filter(g=>currentGrant(ctx,g)&&ref(g.grantId)&&revision(g.grantRev)&&g.status==='active'
         &&g.project===ctx.project&&g.layerId===node.layerId&&g.layerRev===layer.rev);
@@ -277,6 +278,28 @@ export function adoptedDerived(ctx,rows){
   }
   return values;
 }
+// These are read-only obligations of the pinned Camera template, distinct
+// from option writes such as task.ratio. They cover every person in the frame.
+const cameraPreserves={
+  scope:['*'],
+  claims:['identity','appearance.face','appearance.body','body','appearance.skinTone',
+    'baseSkin.protection','appearance.skinTexture','skin.microtexture','texture',
+    'appearance.makeup','makeup.finish','appearance.hair','appearance.wardrobe',
+    'pose','expression','appearance.pose','appearance.expression',
+    'scene.structure','scene.logic','object.position','material','lighting.atmosphere',
+    'lighting.position','photographic.texture']
+};
+export const intersect=(a,b)=>a.scope.some(t=>t==='*'||b.scope.includes('*')||b.scope.includes(t)) &&
+  a.claims.some(x=>b.claims.some(y=>x===y||x.startsWith(y+'.')||y.startsWith(x+'.')));
+function checkCameraPreservation(blocks,cards){
+  for(const block of blocks.filter(b=>b.id==='camera_variation')){
+    const {prefix,suffix}=libs.camera_variation.template;
+    must(block.text.startsWith(prefix)&&block.text.endsWith(suffix),'camera-template-drift');
+    for(const card of cards)
+      must(!intersect(cameraPreserves,card),'camera-preserves-card-attribute:'+card.key);
+  }
+}
+
 export function compile(ctx,rows,legacyDerived={},cardRows=[],legacyKeys=[]){
   const facts=clothing(ctx), modes={};
   for(const mode of ['full','short']){
@@ -293,6 +316,7 @@ export function compile(ctx,rows,legacyDerived={},cardRows=[],legacyKeys=[]){
       }
       keys.push(...group.map(r=>r.key));
     }
+    checkCameraPreservation(blocks,cardRows);
     for(const row of cardRows){derived[row.key]={binding:row.binding,claims:row.claims};keys.push(row.key);}
     const factLines=facts.map(f=>f.person+' · '+f.text);
     const prompt=[ctx.handwritten,...factLines].filter(Boolean).join('\n');
