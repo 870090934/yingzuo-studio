@@ -4,7 +4,7 @@ import type {SavedParameters} from '../shared/parameter-catalog';
 import {readOwners,recoverChoice} from './look-owners';
 import {preferencesWithDefaults} from './preferences';
 import {draftSignature} from '../shared/draft-comparison';
-import type {Preferences,WorkbenchDraft} from '../shared/types';
+import type {CreateRequest,Preferences,WorkbenchDraft} from '../shared/types';
 import type {Context,Inspection,Operation,Origin,Outcome,Owner,Receipt} from '../shared/portrait-look';
 import type {ParameterBlock} from '../shared/parameter-blocks';
 
@@ -38,6 +38,10 @@ export function storedOutcome(s:Ledger,op:Pick<Operation,'creationKey'|'requestI
 export class LookDraft {
  constructor(readonly db:Store,private legacy:Legacy,private readonly worker=workerEpoch){}
  async current(){return (await this.db.get('meta',lookDraftId))?.value as Ledger|undefined;}
+ async restoreBlockedReason():Promise<string|undefined>{
+  if(await this.current())return '已有权威草稿，无法覆盖。请在空资料中恢复';
+  if(Object.values((await this.legacy.get('draft')).draft??{}).some(Boolean))return '恢复人像风格草稿需要空工作台';
+ }
  async recover(){
   const s=await this.current();if(!s?.pending?.some(p=>p.worker!==this.worker))return s;
   return (await this.db.mutate('meta',lookDraftId,row=>{
@@ -55,6 +59,24 @@ export class LookDraft {
   const seed:Ledger={schema:2,creationKey:crypto.randomUUID(),epoch:crypto.randomUUID(),revision:0,
    prefs:preferencesWithDefaults(old.prefs),draft:old.draft??{},colorRevision:old.colorRevision??'',journal:[],pending:[],results:[],keys:{}};
   return (await this.db.mutate('meta',lookDraftId,row=>row??{id:lookDraftId,value:seed})).value as Ledger;
+ }
+ // A terminal negative receipt occupies the same request key as a normal dispatch.
+ // register and settlement both compare and change the ledger in a readwrite transaction.
+ async settleMissing(creationKey:string,requestId:string):Promise<Outcome>{
+  const base={creationKey,requestId};
+  let outcome:Outcome={...base,state:'blocked',reason:{code:'STALE_CONTEXT',message:'当前资料无法确认该创作的原操作',keys:[]}};
+  await this.db.write([{table:'meta',id:lookDraftId,update:row=>{
+   const state=row?.value as Ledger|undefined;if(!state)return;
+   const previous=storedOutcome(state,base);
+   if(previous){outcome=previous.outcome;return;}
+   if(state.creationKey!==creationKey)return;
+   if(state.pending?.some(p=>p.creationKey===creationKey&&p.requestId===requestId)){
+    outcome={...base,state:'unknown',pending:true,reason:{code:'RESULT_UNKNOWN',message:'后台已登记原操作，请稍后核对',keys:[]}};return;
+   }
+   outcome={...base,state:'expired',reason:{code:'REQUEST_NOT_RECEIVED',message:'原请求未登记，编号已封存。可以重新预览并采用。',keys:[]}};
+   state.results.push({signature:'not-received',outcome});return row;
+  }}]);
+  return outcome;
  }
  async register(op:Operation,signature:string){
   await this.start();
@@ -104,8 +126,27 @@ export class LookDraft {
    return {id:lookDraftId,value:next};
   });
  }
- async guardGeneration(){
-  const state=await this.current();
-  if(state&&Object.values(state.keys).some(item=>item.origin?.kind==='look'))throw Error('当前草稿已采用人像风格，带 Look 的生成将在冻结接口开放后可用。');
+ async guardGeneration(request?:CreateRequest,preparation=false){
+  const state=await this.current();if(!state)return;
+  const active=Object.entries(state.keys).filter(([,item])=>item.origin?.kind==='look');
+  if(!active.length)return;
+  const blocked=()=>{throw Error('本次请求使用已采用的人像风格，带 Look 的生成将在冻结接口开放后可用。');};
+  if(!request)return blocked();
+  if(request.operation==='edit'||!['generate','quick'].includes(request.kind))return;
+  // Ordinary generation uses explicit request inputs. Preparation can inherit quick.inputs.
+  const blocks=(request.inputs??(preparation?state.prefs.quick.inputs:undefined))?.parameters??[];
+  for(const [key,item] of active){
+   const block=blocks.find(b=>b.id===item.owner);if(!block)continue;
+   const origin=item.origin;if(origin?.kind!=='look')continue;
+   const write=state.journal.find(e=>e.receipt.id===origin.receiptId)?.receipt.writes.find(w=>w.difference.effectiveKey===key);
+   if(write?.difference.source==='derived')continue;
+   const ids=write?.difference.after?.optionIds??[];
+   if(ids.some(id=>block.optionIds?.includes(id))||effectiveBlocks(state).some(b=>b.id===block.id&&b.text===block.text))blocked();
+  }
+  // A supplied ratio (including an independently chosen 3:4), a template ratio,
+  // or a parent's frozen ratio takes precedence over the workbench default.
+  if(request.ratio||request.parentCreationId||blocks.some(b=>b.ratio)||request.templateOverride?.ratio)return;
+  if(request.templateId&&(await this.db.get('templates',request.templateId))?.ratio)return;
+  if(active.some(([key])=>JSON.parse(key).at(-1)==='task.ratio'))blocked();
  }
 }

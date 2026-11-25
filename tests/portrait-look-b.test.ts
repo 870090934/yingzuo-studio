@@ -9,6 +9,8 @@ import { exportBackup,importBackup } from '../src/background/backup';
 import { readLookContext } from '../src/background/look-context';
 import { compileOwner, recoverChoice,digest } from '../src/background/look-owners';
 import { generationPrompt } from '../src/shared/domain';
+import { builtinLibraries } from '../src/shared/parameter-catalog';
+import { initialConfig } from '../src/shared/configurator';
 import { DEFAULT_PREFS } from '../src/shared/defaults';
 import type { Mode,Owner } from '../src/shared/portrait-look';
 
@@ -140,4 +142,72 @@ test('B: S02 reapply identical data, source ABA and neutral prompt conflict inva
  const browse=await api.inspect(base),row=browse.differences.find(r=>r.owner==='photographic_color')!;
  const blocked=await api.inspect({...base,picked:[row.id]});
  assert.equal(blocked.stopReason?.code,'CONFLICT');assert.equal(blocked.approval,undefined);
+});
+
+test('BC: end a never-delivered request, reject late delivery and resume with a new request after restart',async()=>{
+ const {api,db,repo,local,select,base}=await fixture(),op=await select('camera_variation');
+ const check=()=>api.check(base.creationKey,op.requestId);
+ const first=await check();assert.ok(first.state==='unknown'&&!first.pending);
+ const rev=(await repo.current())!.revision;
+ assert.equal((await api.check('another',op.requestId,true)).state,'blocked');
+ const ended=await api.check(base.creationKey,op.requestId,true);
+ assert.ok(ended.state==='expired'&&ended.reason.code==='REQUEST_NOT_RECEIVED');
+ assert.deepEqual(await api.dispatch(op),ended);
+ assert.deepEqual(await api.check(base.creationKey,op.requestId,true),ended);
+ const before=await repo.current();assert.equal(before!.revision,rev);assert.equal(before!.journal.length,0);
+ const next=await api.dispatch(await select('camera_variation'));assert.equal(next.state,'applied');
+ await db.close();const restart=new LookWriter(new LookDraft(db,local));
+ assert.deepEqual(await restart.check(base.creationKey,op.requestId),ended);
+ assert.deepEqual(await restart.dispatch(op),ended);
+ assert.deepEqual((await restart.history(base.creationKey)).receipts.map(r=>r.id),[next.state==='applied'&&next.receiptId]);
+});
+test('BC: two windows race to register or close a missing request; an already registered operation stays pending',async()=>{
+ const {select,repo,api,base}=await fixture(),other=new LookWriter(repo);
+ const op=await select('camera_variation');
+ const [out,settled]=await Promise.all([api.dispatch(op),other.check(base.creationKey,op.requestId,true)]);
+ const final=await other.check(base.creationKey,op.requestId);
+ assert.deepEqual(out,final);
+ assert.ok(out.state==='applied'||(out.state==='expired'&&out.reason.code==='REQUEST_NOT_RECEIVED'));
+ if(settled.state!=='unknown')assert.deepEqual(settled,final);
+ assert.equal((await repo.current())!.journal.length,out.state==='applied'?1:0);
+ const pending=await select('photographic_color');await repo.register(pending,await digest(pending));
+ const wait=await api.check(base.creationKey,pending.requestId,true);
+ assert.ok(wait.state==='unknown'&&wait.pending);assert.equal((await repo.current())!.pending.length,1);
+});
+test('BC: authoritative history survives an empty catalog, unavailable library, and subject switch',async()=>{
+ const {select,repo,api,db,base}=await fixture();
+ const applied=await api.dispatch(await select('camera_variation'));assert.ok(applied.state==='applied');
+ const original=(await api.history(base.creationKey)).receipts[0];assert.equal(original.canUndo,true);
+ const lib=JSON.parse(JSON.stringify(builtinLibraries.camera_variation).replaceAll('"R02"','"R02_custom"'));
+ const config=initialConfig(lib);config.library=lib;
+ await db.put('meta',{id:'parameter-library:camera_variation',value:{id:'camera_variation',version:1,config}});
+ assert.deepEqual((await api.open()).looks,[]);
+ assert.deepEqual((await api.history(base.creationKey)).receipts,[{...original,canUndo:false}]);
+ const s=(await repo.current())!;await repo.set({prefs:{...s.prefs,quick:{...s.prefs.quick,characterId:''}}});
+ await db.put('meta',{id:'parameter-library:camera_variation',value:{invalid:true}});
+ assert.deepEqual((await api.history(base.creationKey)).receipts,[{...original,canUndo:false}]);
+ await assert.rejects(()=>api.history('another'));
+});
+test('BC: ordinary requests and continuation can use independent inputs while current Look remains gated',async()=>{
+ const {api,repo,select}=await fixture();
+ await api.dispatch(await select('camera_variation'));await api.dispatch(await select('photographic_color'));
+ const current=(await repo.current())!, inputs=current.draft.inputs!;
+ for(const ratio of ['1:1','3:4'] as const)await repo.guardGeneration({kind:'generate',ratio,prompt:'独立拍摄'});
+ await repo.guardGeneration({kind:'generate',parentCreationId:'history'});
+ await repo.guardGeneration({kind:'generate',operation:'edit',parentCreationId:'history',inputs});
+ await repo.guardGeneration({kind:'character'});await repo.guardGeneration({kind:'reverse'});
+ await assert.rejects(()=>repo.guardGeneration({kind:'generate'}),/冻结/);
+ for(const block of inputs.parameters!.filter(b=>['camera_variation','photographic_color'].includes(b.id))){
+  await assert.rejects(()=>repo.guardGeneration({kind:'generate',ratio:'1:1',inputs:{...inputs,parameters:[block]}}),/冻结/);
+ }
+ await repo.set({prefs:{...current.prefs,quick:{...current.prefs.quick,inputs}}});
+ await assert.rejects(()=>repo.guardGeneration({kind:'generate',ratio:'1:1'},true),/冻结/);
+});
+test('BC: restore eligibility is read-only and separates empty, legacy and authoritative targets',async()=>{
+ const db=new Store('look-bc-target-'+crypto.randomUUID());
+ const empty=new LookDraft(db,{get:async()=>({draft:{}}),set:async()=>{}});
+ assert.equal(await empty.restoreBlockedReason(),undefined);assert.equal(await empty.current(),undefined);
+ const legacy=new LookDraft(db,{get:async()=>({draft:{prompt:'已有手写正文'}}),set:async()=>{}});
+ assert.match(await legacy.restoreBlockedReason()??'',/空工作台/);
+ await empty.start();assert.match(await legacy.restoreBlockedReason()??'',/已有权威草稿/);
 });

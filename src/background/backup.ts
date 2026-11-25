@@ -163,6 +163,8 @@ export async function exportBackup(db:Store,prefs:Preferences,scope:BackupScope=
 function validateManifest(m:Manifest):void {
  if(m?.portraitLookDraft!==undefined){
   const s=m.portraitLookDraft;
+  // Early B archives predate durable pending registration.
+  if(s&&s.schema===2&&s.pending===undefined)s.pending=[];
   if(!s||s.schema!==2||!safeId(s.creationKey)||!Number.isSafeInteger(s.revision)||s.revision<0||
     !s.draft||!s.keys||!s.prefs?.quick||!Array.isArray(s.journal)||!Array.isArray(s.results)||!Array.isArray(s.pending)||
     s.journal.some(e=>!e?.receipt||!Array.isArray(e.receipt.writes)||!Array.isArray(e.patches))||
