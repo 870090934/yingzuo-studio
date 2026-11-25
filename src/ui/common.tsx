@@ -1,4 +1,4 @@
-import {useContext,useEffect,useRef,useState,type ReactNode} from 'react';
+import {useContext,useEffect,useId,useLayoutEffect,useRef,useState,type ReactNode} from 'react';
 import {rpc} from './api';
 import {ImageButtonContext,useImagePreview} from './ImagePreview';
 export {ImageButton} from './ImagePreview';
@@ -20,9 +20,35 @@ export function AssetImage({id,full=false,className='',alt='参考图片'}:{id?:
  const [url,setUrl]=useState('');useEffect(()=>{let alive=true;setUrl('');if(id)void rpc<{url:string}>('asset.get',{id,thumbnail:!full}).then(r=>{if(alive)setUrl(r.url);}).catch(()=>{});return()=>{alive=false;};},[id,full]);
  return url?<img src={url} className={className} alt={alt} loading="lazy" data-preview-asset={id} title="双击放大图片" tabIndex={open&&!insideButton?0:undefined} onDoubleClick={event=>{if(!id||!open)return;event.preventDefault();event.stopPropagation();open({id,alt,opener:event.currentTarget});}} onKeyDown={event=>{if(!insideButton&&id&&open&&(event.key==='Enter'||event.key===' ')){event.preventDefault();open({id,alt,opener:event.currentTarget});}}}/>:<span className={`image-placeholder ${className}`} aria-label={alt}><Icon name="image" size={24}/></span>;
 }
+function focusDialogTarget(target:HTMLElement|null|undefined){
+ if(!target?.isConnected||target.matches(':disabled,[aria-disabled="true"]')||target.closest('[hidden],[inert]'))return false;
+ target.focus({preventScroll:true});
+ return target.ownerDocument.activeElement===target;
+}
 export function Modal({title,children,onClose,wide=false}:{title:string;children:ReactNode;onClose:()=>void;wide?:boolean}){
- const ref=useRef<HTMLDialogElement>(null);const closeRef=useRef(onClose);closeRef.current=onClose;useEffect(()=>{const d=ref.current;d?.showModal();const fn=(e:Event)=>{e.preventDefault();closeRef.current();};d?.addEventListener('cancel',fn);return()=>{d?.removeEventListener('cancel',fn);d?.close();};},[]);
- return <dialog ref={ref} className={`modal ${wide?'wide':''}`}><div className="modal-head"><div><span className="eyebrow">映作 / STUDIO</span><h2>{title}</h2></div><button className="icon-button" onClick={onClose} aria-label="关闭"><Icon name="close"/></button></div><div className="modal-body">{children}</div></dialog>;
+ const titleId=useId(),ref=useRef<HTMLDialogElement>(null);
+ useLayoutEffect(()=>{
+  const dialog=ref.current!;
+  const doc=dialog.ownerDocument;
+  const active=doc.activeElement;
+  const opener=active instanceof HTMLElement&&active!==doc.body?active:null;
+  const parent=opener?.closest<HTMLDialogElement>('dialog[open]');
+  dialog.showModal();
+  return ()=>{
+   const shouldRestore=doc.activeElement===doc.body||dialog.contains(doc.activeElement);
+   dialog.close();
+   if(!shouldRestore||focusDialogTarget(opener))return;
+   if(parent?.open&&focusDialogTarget(parent.querySelector<HTMLElement>('.modal-head button,.cs-top > button,.image-preview-close')))return;
+   focusDialogTarget(doc.querySelector<HTMLElement>('.studio-header .brand,.cs-top > button'));
+  };
+ },[]);
+ return <dialog ref={ref} aria-labelledby={titleId} className={`modal ${wide?'wide':''}`} onCancel={event=>{
+  if(event.target!==event.currentTarget)return;
+  event.preventDefault();event.stopPropagation();onClose();
+ }}>
+  <div className="modal-head"><div><span className="eyebrow">映作 / STUDIO</span><h2 id={titleId}>{title}</h2></div><button type="button" className="icon-button" onClick={onClose} aria-label="关闭"><Icon name="close"/></button></div>
+  <div className="modal-body">{children}</div>
+ </dialog>;
 }
 export function Field({label,hint,children}:{label:string;hint?:string;children:ReactNode}){return <label className="field"><span className="field-label">{label}</span>{children}{hint&&<small>{hint}</small>}</label>;}
 export function Empty({icon='image',title,children}:{icon?:string;title:string;children?:ReactNode}){return <div className="empty"><div className="empty-icon"><Icon name={icon} size={30}/></div><h3>{title}</h3><p>{children}</p></div>;}
