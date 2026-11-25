@@ -1,0 +1,2634 @@
+{
+  "packageType": "s03-d1-content-handoff",
+  "schemaVersion": 1,
+  "schemaScope": "D1 交接文档格式",
+  "libraryId": "yingzuo-art-style",
+  "libraryVersion": "d1-647074d-r1",
+  "baseline": {
+    "pr": 16,
+    "commit": "647074df7ad59f1e47136a9b0687ad5beed92222"
+  },
+  "status": "待独立内容审读",
+  "facets": [
+    {
+      "name": "谱系与转译",
+      "variableIds": [
+        "V01",
+        "V02",
+        "V03"
+      ]
+    },
+    {
+      "name": "媒介与呈现",
+      "variableIds": [
+        "V04",
+        "V05",
+        "V06"
+      ]
+    },
+    {
+      "name": "具象与抽象",
+      "variableIds": [
+        "V07",
+        "V08",
+        "V09",
+        "V10"
+      ]
+    },
+    {
+      "name": "线与边缘",
+      "variableIds": [
+        "V11",
+        "V12",
+        "V13",
+        "V14"
+      ]
+    },
+    {
+      "name": "形与装饰",
+      "variableIds": [
+        "V15",
+        "V16",
+        "V17",
+        "V18"
+      ]
+    },
+    {
+      "name": "空间与版面",
+      "variableIds": [
+        "V19",
+        "V20",
+        "V21",
+        "V22"
+      ]
+    },
+    {
+      "name": "痕迹与工艺",
+      "variableIds": [
+        "V23",
+        "V24",
+        "V25",
+        "V26"
+      ]
+    },
+    {
+      "name": "图像与文字",
+      "variableIds": [
+        "V27",
+        "V28",
+        "V29"
+      ]
+    },
+    {
+      "name": "应用与融合",
+      "variableIds": [
+        "V30",
+        "V31",
+        "V32",
+        "V33",
+        "V34"
+      ]
+    }
+  ],
+  "variables": [
+    {
+      "variableId": "V01",
+      "name": "历史语汇",
+      "role": "index",
+      "optionIds": [],
+      "availability": "s03-index-or-shared-control"
+    },
+    {
+      "variableId": "V02",
+      "name": "地域与传统脉络",
+      "role": "index",
+      "optionIds": [],
+      "availability": "s03-index-or-shared-control"
+    },
+    {
+      "variableId": "V03",
+      "name": "转译方式",
+      "role": "control",
+      "optionIds": [],
+      "availability": "s03-index-or-shared-control"
+    },
+    {
+      "variableId": "V04",
+      "name": "基础媒介",
+      "role": "prompt",
+      "optionIds": [
+        "V04.photography",
+        "V04.screenprint",
+        "V04.woodcut-print"
+      ],
+      "availability": "d1-options"
+    },
+    {
+      "variableId": "V05",
+      "name": "叠加媒介",
+      "role": "prompt",
+      "optionIds": [
+        "V05.screen-ink",
+        "V05.transparent-watercolor",
+        "V05.graphite",
+        "V05.cut-paper"
+      ],
+      "availability": "d1-options"
+    },
+    {
+      "variableId": "V06",
+      "name": "载体外观",
+      "role": "prompt",
+      "optionIds": [
+        "V06.paper-support"
+      ],
+      "availability": "d1-options"
+    },
+    {
+      "variableId": "V07",
+      "name": "写实度",
+      "role": "prompt",
+      "optionIds": [
+        "V07.observed-form"
+      ],
+      "availability": "d1-options"
+    },
+    {
+      "variableId": "V08",
+      "name": "简化方式",
+      "role": "prompt",
+      "optionIds": [],
+      "availability": "retained-for-later-content"
+    },
+    {
+      "variableId": "V09",
+      "name": "局部变形",
+      "role": "prompt",
+      "optionIds": [],
+      "availability": "retained-for-later-content"
+    },
+    {
+      "variableId": "V10",
+      "name": "身份保护范围",
+      "role": "control",
+      "optionIds": [
+        "V10.base-subject-protection"
+      ],
+      "availability": "d1-options"
+    },
+    {
+      "variableId": "V11",
+      "name": "描边",
+      "role": "prompt",
+      "optionIds": [],
+      "availability": "retained-for-later-content"
+    },
+    {
+      "variableId": "V12",
+      "name": "线宽变化",
+      "role": "prompt",
+      "optionIds": [
+        "V12.turn-thickened",
+        "V12.constant-width"
+      ],
+      "availability": "d1-options"
+    },
+    {
+      "variableId": "V13",
+      "name": "边缘软硬",
+      "role": "prompt",
+      "optionIds": [
+        "V13.water-wet-edge",
+        "V13.water-dry-edge",
+        "V13.hard-paper-edge",
+        "V13.frayed-paper-edge"
+      ],
+      "availability": "d1-options"
+    },
+    {
+      "variableId": "V14",
+      "name": "边缘连续性",
+      "role": "prompt",
+      "optionIds": [
+        "V14.continuous-contour",
+        "V14.recessive-contour"
+      ],
+      "availability": "d1-options"
+    },
+    {
+      "variableId": "V15",
+      "name": "形状词汇",
+      "role": "prompt",
+      "optionIds": [
+        "V15.whiplash-curve"
+      ],
+      "availability": "d1-options"
+    },
+    {
+      "variableId": "V16",
+      "name": "正负形",
+      "role": "prompt",
+      "optionIds": [
+        "V16.relief-cutout"
+      ],
+      "availability": "d1-options"
+    },
+    {
+      "variableId": "V17",
+      "name": "装饰母题",
+      "role": "prompt",
+      "optionIds": [
+        "V17.branching-stem",
+        "V17.branching-bud"
+      ],
+      "availability": "d1-options"
+    },
+    {
+      "variableId": "V18",
+      "name": "重复节奏",
+      "role": "prompt",
+      "optionIds": [
+        "V18.uniform-rhythm"
+      ],
+      "availability": "d1-options"
+    },
+    {
+      "variableId": "V19",
+      "name": "空间表达",
+      "role": "prompt",
+      "optionIds": [
+        "V19.modular-grid"
+      ],
+      "availability": "d1-options"
+    },
+    {
+      "variableId": "V20",
+      "name": "层间遮挡",
+      "role": "prompt",
+      "optionIds": [
+        "V20.source-occlusion",
+        "V20.paper-over-photo"
+      ],
+      "availability": "d1-options"
+    },
+    {
+      "variableId": "V21",
+      "name": "图底关系",
+      "role": "prompt",
+      "optionIds": [],
+      "availability": "retained-for-later-content"
+    },
+    {
+      "variableId": "V22",
+      "name": "视线引导",
+      "role": "prompt",
+      "optionIds": [],
+      "availability": "retained-for-later-content"
+    },
+    {
+      "variableId": "V23",
+      "name": "笔触方向",
+      "role": "prompt",
+      "optionIds": [
+        "V23.form-hatch",
+        "V23.parallel-hatch"
+      ],
+      "availability": "d1-options"
+    },
+    {
+      "variableId": "V24",
+      "name": "铺色手法",
+      "role": "prompt",
+      "optionIds": [],
+      "availability": "retained-for-later-content"
+    },
+    {
+      "variableId": "V25",
+      "name": "印版痕迹",
+      "role": "prompt",
+      "optionIds": [
+        "V25.screen-spacing-gradient",
+        "V25.screen-fine-even",
+        "V25.woodcut-coarse",
+        "V25.woodcut-fine"
+      ],
+      "availability": "d1-options"
+    },
+    {
+      "variableId": "V26",
+      "name": "基底显露",
+      "role": "prompt",
+      "optionIds": [
+        "V26.reserved-paper",
+        "V26.visible-paper-tooth"
+      ],
+      "availability": "d1-options"
+    },
+    {
+      "variableId": "V27",
+      "name": "图文关系",
+      "role": "prompt",
+      "optionIds": [
+        "V27.no-type",
+        "V27.type-next-to-image"
+      ],
+      "availability": "d1-options"
+    },
+    {
+      "variableId": "V28",
+      "name": "文字许可",
+      "role": "control",
+      "optionIds": [
+        "V28.disabled",
+        "V28.approved-text-subset"
+      ],
+      "availability": "d1-options"
+    },
+    {
+      "variableId": "V29",
+      "name": "拼贴连接",
+      "role": "prompt",
+      "optionIds": [
+        "V29.trimmed-overlap"
+      ],
+      "availability": "d1-options"
+    },
+    {
+      "variableId": "V30",
+      "name": "主风格",
+      "role": "control",
+      "optionIds": [],
+      "availability": "s03-index-or-shared-control"
+    },
+    {
+      "variableId": "V31",
+      "name": "辅风格",
+      "role": "control",
+      "optionIds": [],
+      "availability": "s03-index-or-shared-control"
+    },
+    {
+      "variableId": "V32",
+      "name": "融合方式",
+      "role": "control",
+      "optionIds": [],
+      "availability": "s03-index-or-shared-control"
+    },
+    {
+      "variableId": "V33",
+      "name": "适用对象",
+      "role": "control",
+      "optionIds": [],
+      "availability": "s03-index-or-shared-control"
+    },
+    {
+      "variableId": "V34",
+      "name": "表达强度",
+      "role": "prompt",
+      "optionIds": [],
+      "availability": "s03-index-or-shared-control"
+    }
+  ],
+  "options": [
+    {
+      "id": "V04.photography",
+      "variableId": "V04",
+      "label": "摄影",
+      "definition": "以连续摄影画面承载已指定对象及环境。",
+      "visibleCriterion": "主体表面有连续摄影细节，物体尺度与接触关系一致。",
+      "applicableContext": "输入具备可追踪的现场关系时。",
+      "counterexample": "照片片上仍有摄影细节，但中途在纸边截断。",
+      "technicalNotes": "人物摄影表现沿用已有效的基础媒介。保留现有人物摄影关系不构成转译授权。",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "baseMedium",
+        "targetTypes": [
+          "background",
+          "object",
+          "person"
+        ],
+        "combinability": "singlePerPropertyAndLeaf",
+        "value": "photography"
+      },
+      "full": "{target}采用连续写实摄影表现",
+      "short": "{target}保持写实摄影",
+      "emitPrompt": true
+    },
+    {
+      "id": "V07.observed-form",
+      "variableId": "V07",
+      "label": "观察写实",
+      "definition": "按原场景可见形体与相对尺度表现。",
+      "visibleCriterion": "人物、物件与场景中相同参照物的大小比例保持稳定。",
+      "applicableContext": "有参考原图或场景对象表。",
+      "counterexample": "将前后物件一律放大成同样尺度。",
+      "technicalNotes": "表达物象尺度连续，焦距、裁幅和实际物体比例由原所有者管理。",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "formRealism",
+        "targetTypes": [
+          "background",
+          "object",
+          "person"
+        ],
+        "combinability": "singlePerPropertyAndLeaf",
+        "value": "observed"
+      },
+      "full": "{target}延续原场景的形体与相对尺度",
+      "short": "{target}尺度沿用原场景",
+      "emitPrompt": true
+    },
+    {
+      "id": "V14.continuous-contour",
+      "variableId": "V14",
+      "label": "连续轮廓",
+      "definition": "可见轮廓沿遮挡间隙连续追踪。",
+      "visibleCriterion": "离开遮挡后，轮廓在符合物象结构的位置重新出现。",
+      "applicableContext": "背景墙线、桌沿或其他可跟踪的形体。",
+      "counterexample": "裁片边缘截去仍应可见的线段。",
+      "technicalNotes": "连续性只描述已存在轮廓。被阻挡段不补画。",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "edgeContinuity",
+        "targetTypes": [
+          "background",
+          "object",
+          "person"
+        ],
+        "combinability": "singlePerPropertyAndLeaf",
+        "value": "continuous"
+      },
+      "full": "在{target}维持原可见轮廓的连续走向",
+      "short": "{target}原轮廓连续",
+      "emitPrompt": true
+    },
+    {
+      "id": "V14.recessive-contour",
+      "variableId": "V14",
+      "label": "次要边缘减弱",
+      "definition": "弱化远处次要边的局部可辨性，保留其几何走向和前景遮挡。",
+      "visibleCriterion": "次要线段有消隐，仍可从两端推知原位置。",
+      "applicableContext": "仅限背景次轮廓。",
+      "counterexample": "直线在裁口处突然错位，或出现全图雾化。",
+      "technicalNotes": "属于局部形体表达。禁止写光圈、柔焦滤镜或锐度。",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "edgeContinuity",
+        "targetTypes": [
+          "background"
+        ],
+        "combinability": "singlePerPropertyAndLeaf",
+        "value": "lose-secondary-edge"
+      },
+      "full": "{target}的次要边线局部淡出，仍沿原几何走向衔接",
+      "short": "{target}次边淡出，走向延续",
+      "emitPrompt": true
+    },
+    {
+      "id": "V20.source-occlusion",
+      "variableId": "V20",
+      "label": "原场景遮挡",
+      "definition": "保持绑定对象在原场景中的前后关系。",
+      "visibleCriterion": "物件压住原桌面线，人物在原被遮挡物前方。",
+      "applicableContext": "已声明原顺序且至少有两个可追踪对象。",
+      "counterexample": "剪片反转人物与桌沿的前后关系。",
+      "technicalNotes": "运行时引用真实层与对象 ID，本值要求沿用来源顺序。",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "occlusionOrder",
+        "targetTypes": [
+          "background",
+          "object",
+          "person"
+        ],
+        "combinability": "singlePerPropertyAndLeaf",
+        "value": "source-scene-order"
+      },
+      "full": "{target}保留原有前后遮挡关系",
+      "short": "{target}原遮挡连贯",
+      "emitPrompt": true
+    },
+    {
+      "id": "V04.screenprint",
+      "variableId": "V04",
+      "label": "网版印刷表现",
+      "definition": "用版印形块表现选区，模拟由网版模板开放区透墨的印面。",
+      "visibleCriterion": "选区的连续明暗可由印墨单元组织为可读形面。",
+      "applicableContext": "背景或明确隔离的非人物表面。",
+      "counterexample": "把无规则胶片颗粒当半色调加网。",
+      "technicalNotes": "仅在辅项明确拥有基础媒介时使用。T01 的主项已保留摄影底，使用 V05 叠加。",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "baseMedium",
+        "targetTypes": [
+          "background",
+          "object",
+          "region"
+        ],
+        "combinability": "singlePerPropertyAndLeaf",
+        "value": "screenprint"
+      },
+      "full": "{target}呈网版印刷面",
+      "short": "{target}模拟丝印",
+      "emitPrompt": true
+    },
+    {
+      "id": "V05.screen-ink",
+      "variableId": "V05",
+      "label": "丝印墨层",
+      "definition": "在现有底层上添加一层网版印墨外观。",
+      "visibleCriterion": "丝印组织在约定区域内收边，底层的既定颜色关系可辨。",
+      "applicableContext": "摄影上局部印刷混合。",
+      "counterexample": "照片表面全域撒点并覆盖人脸。",
+      "technicalNotes": "介质叠加需要显式底层和上层，并以叶区限位。",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "overlayMedium",
+        "targetTypes": [
+          "background",
+          "object",
+          "region"
+        ],
+        "combinability": "orderedDistinctMedia",
+        "value": [
+          "screen-ink"
+        ]
+      },
+      "full": "只在{target}叠加丝印墨层",
+      "short": "仅{target}丝印",
+      "emitPrompt": true
+    },
+    {
+      "id": "V25.screen-spacing-gradient",
+      "variableId": "V25",
+      "label": "圆点疏密过渡",
+      "definition": "用近等径圆点的局部间距变化形成半色调层次。",
+      "visibleCriterion": "稀疏带与密集带各有可辨点心，圆点大小近似，邻距不同。",
+      "applicableContext": "存在可切分的背景调子带。",
+      "counterexample": "同一间距下只改点径，或用不规则噪点替代。",
+      "technicalNotes": "此值是 S03 的模拟工艺。密度与点径无需绑定。保护轮廓处按目标边界截断印墨。",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "printTrace",
+        "targetTypes": [
+          "background",
+          "object",
+          "region"
+        ],
+        "combinability": "singlePerPropertyAndLeaf",
+        "value": {
+          "kind": "halftone",
+          "mark": "round",
+          "diameter": "fixed",
+          "spacing": "ordered-density-gradient"
+        }
+      },
+      "full": "{target}以圆形半色调网点的疏密分出层次，贴近人物轮廓收净",
+      "short": "{target}丝印网点疏密分层，人物边缘收净",
+      "emitPrompt": true
+    },
+    {
+      "id": "V25.screen-fine-even",
+      "variableId": "V25",
+      "label": "均匀细点",
+      "definition": "将印点切换为小直径等间距圆点，背景层次由已有形面承担。",
+      "visibleCriterion": "相隔的两个采样窗中点径和点距近似。",
+      "applicableContext": "作为均一背景印面，人物边缘继续隔离。",
+      "counterexample": "仍出现由稀到密的网点带。",
+      "technicalNotes": "目前是与疏密过渡互斥的两个 V25 值。切换应替换完整旧值。",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "printTrace",
+        "targetTypes": [
+          "background",
+          "object",
+          "region"
+        ],
+        "combinability": "singlePerPropertyAndLeaf",
+        "value": {
+          "kind": "halftone",
+          "mark": "round",
+          "diameter": "fine",
+          "spacing": "uniform"
+        }
+      },
+      "full": "{target}铺设等间距的均匀细圆网点，贴近人物轮廓收净",
+      "short": "{target}均匀细网点，人物边缘收净",
+      "emitPrompt": true
+    },
+    {
+      "id": "V15.whiplash-curve",
+      "variableId": "V15",
+      "label": "鞭线曲形",
+      "definition": "主线先收紧弯曲再长弧回弹，形成连续、非等距的反向曲率。",
+      "visibleCriterion": "沿同一轮廓能指出至少一处紧弯与外伸长弧。",
+      "applicableContext": "版面边框和绑定边饰。",
+      "counterexample": "几段同半径圆弧机械重复，或由直角阶梯形成主廓。",
+      "technicalNotes": "曲率属于形族。V17 决定题材，V12 决定笔宽。",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "shapeVocabulary",
+        "targetTypes": [
+          "region",
+          "layout"
+        ],
+        "combinability": "singlePerPropertyAndLeaf",
+        "value": "whiplash-curve"
+      },
+      "full": "沿{target}组织连续鞭线，短促回弯接向外伸展的长弧",
+      "short": "仅{target}连续鞭线",
+      "emitPrompt": true
+    },
+    {
+      "id": "V17.branching-stem",
+      "variableId": "V17",
+      "label": "茎叶分叉",
+      "definition": "枝茎从边框主廓中分出，叶尖或茎尾重新接入内外缘。",
+      "visibleCriterion": "可指认主线分叉点，及至少一处茎叶与框缘的实体连接。",
+      "applicableContext": "版面边饰。",
+      "counterexample": "叶纹作为脱离框线的贴花，或成为人物头饰。",
+      "technicalNotes": "可空并回到继承，显式 omit 时保持核心判据待复核。无新增真实道具权限。",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "ornamentMotif",
+        "targetTypes": [
+          "region",
+          "layout"
+        ],
+        "combinability": "singlePerPropertyAndLeaf",
+        "value": "branching-stem"
+      },
+      "full": "把植物茎叶从{target}主线分出并接入内外框缘",
+      "short": "{target}分叉茎叶接框",
+      "emitPrompt": true
+    },
+    {
+      "id": "V17.branching-bud",
+      "variableId": "V17",
+      "label": "茎梢花苞",
+      "definition": "主廓延展的枝茎在分叉端形成收拢花苞，茎段连回内外缘。",
+      "visibleCriterion": "花苞下可追踪至框缘的连续茎线。",
+      "applicableContext": "边框拐角或边带。",
+      "counterexample": "以散置花朵覆盖衣纹。",
+      "technicalNotes": "素材以原创建构为准，历史作品只供查考。",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "ornamentMotif",
+        "targetTypes": [
+          "region",
+          "layout"
+        ],
+        "combinability": "singlePerPropertyAndLeaf",
+        "value": "branching-bud"
+      },
+      "full": "{target}的分叉枝茎以收拢花苞收尾，茎线仍接内外框缘",
+      "short": "{target}花苞分枝接框",
+      "emitPrompt": true
+    },
+    {
+      "id": "V12.turn-thickened",
+      "variableId": "V12",
+      "label": "转折加重",
+      "definition": "在同条曲线紧弯处加宽线身，舒展段回细。",
+      "visibleCriterion": "紧弯宽于相邻长弧。",
+      "applicableContext": "同一条边框笔线。",
+      "counterexample": "以重复图案大小代替线宽变化。",
+      "technicalNotes": "独立于 V15 鞭线形状。",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "lineWidthProfile",
+        "targetTypes": [
+          "region",
+          "layout"
+        ],
+        "combinability": "singlePerPropertyAndLeaf",
+        "value": "thicken-at-turn"
+      },
+      "full": "{target}线条在紧弯处加重，舒展段回细",
+      "short": "{target}紧弯线加重",
+      "emitPrompt": true
+    },
+    {
+      "id": "V12.constant-width",
+      "variableId": "V12",
+      "label": "恒定线宽",
+      "definition": "单条边饰线内使用相同可见线宽。",
+      "visibleCriterion": "长弧及紧弯的局部宽度相近。",
+      "applicableContext": "需要更清楚显示曲率而减少粗细变化的版面。",
+      "counterexample": "不同弯曲位置忽粗忽细。",
+      "technicalNotes": "沿同一线段比较，避免与整体工艺粗细混用。",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "lineWidthProfile",
+        "targetTypes": [
+          "region",
+          "layout"
+        ],
+        "combinability": "singlePerPropertyAndLeaf",
+        "value": "constant"
+      },
+      "full": "{target}弧线保持恒定线宽",
+      "short": "{target}恒宽曲线",
+      "emitPrompt": true
+    },
+    {
+      "id": "V05.transparent-watercolor",
+      "variableId": "V05",
+      "label": "透明水彩层",
+      "definition": "用透光的薄洗表现指定表面，叠洗区下层形迹仍可见。",
+      "visibleCriterion": "同一标记在未覆盖处与被薄洗处可连续追踪。",
+      "applicableContext": "有可识别轮廓与表面底层的非人物目标。",
+      "counterexample": "不透明水粉完全遮断预设底层标记。",
+      "technicalNotes": "层次通过透明度和局部铺色表达，保留外部配色、对象外形及构造。",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "overlayMedium",
+        "targetTypes": [
+          "object",
+          "background",
+          "region"
+        ],
+        "combinability": "orderedDistinctMedia",
+        "value": [
+          "transparent-watercolor"
+        ]
+      },
+      "full": "只在{target}叠加透明水彩薄洗，叠洗处保留可读底层和原外形",
+      "short": "仅{target}透明水彩，透底并保留外形",
+      "emitPrompt": true
+    },
+    {
+      "id": "V06.paper-support",
+      "variableId": "V06",
+      "label": "纸本外观",
+      "definition": "在艺术表现区呈现承载水洗或石墨的纸本表面。",
+      "visibleCriterion": "纸面的连续底在露空处可定位。",
+      "applicableContext": "水彩或石墨表现层。",
+      "counterexample": "把场景中的真实物件材料改成纸做的道具。",
+      "technicalNotes": "绑定到表现层。不能写入物体材质或传感器噪声。",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "supportAppearance",
+        "targetTypes": [
+          "object",
+          "background",
+          "region"
+        ],
+        "combinability": "singlePerPropertyAndLeaf",
+        "value": "paper"
+      },
+      "full": "{target}的表现层使用纸本外观",
+      "short": "{target}纸本表现",
+      "emitPrompt": true
+    },
+    {
+      "id": "V13.water-wet-edge",
+      "variableId": "V13",
+      "label": "湿接渗边",
+      "definition": "湿洗色边在纸湿区扩散，轮廓从色膜向纸面渐退。",
+      "visibleCriterion": "笔洗边界存在局部过渡带，并能区分相邻留白。",
+      "applicableContext": "洗色边界，且选区可以表达。",
+      "counterexample": "对象外轮廓和场景一起失焦。",
+      "technicalNotes": "仅改洗色边的过渡，V24 若固定为干笔则与该值不相容。",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "edgeHardness",
+        "targetTypes": [
+          "object",
+          "background",
+          "region"
+        ],
+        "combinability": "singlePerPropertyAndLeaf",
+        "value": "wet-diffuse"
+      },
+      "full": "{target}薄色层的交界形成湿接渗边",
+      "short": "{target}湿接渗边",
+      "emitPrompt": true
+    },
+    {
+      "id": "V13.water-dry-edge",
+      "variableId": "V13",
+      "label": "干纸清边",
+      "definition": "薄洗在较干纸面停笔，形成窄而可辨的边界。",
+      "visibleCriterion": "同一接色处没有前态的扩散宽带，底层仍透出。",
+      "applicableContext": "洗色边界。",
+      "counterexample": "以厚水粉盖住叠色，同时误把它识作干边透明水彩。",
+      "technicalNotes": "此处为湿边对立的清边，干纸清边不要求干笔断续。",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "edgeHardness",
+        "targetTypes": [
+          "object",
+          "background",
+          "region"
+        ],
+        "combinability": "singlePerPropertyAndLeaf",
+        "value": "dry-stopped"
+      },
+      "full": "{target}薄洗在干纸边界收笔，边缘清晰",
+      "short": "{target}干纸清边",
+      "emitPrompt": true
+    },
+    {
+      "id": "V26.reserved-paper",
+      "variableId": "V26",
+      "label": "留纸高光",
+      "definition": "留出未上色纸面形成定位明确的亮部。",
+      "visibleCriterion": "可见纸面空白与连续薄洗相接的边界。",
+      "applicableContext": "已命名的物件表面亮部或版印/水彩留底区域。",
+      "counterexample": "涂一层白色不透明颜料遮盖底层来替代预留纸面。",
+      "technicalNotes": "纸白为露底关系，具体色值、色温及实际光源沿用原所有者。",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "supportReveal",
+        "targetTypes": [
+          "object",
+          "background",
+          "region"
+        ],
+        "combinability": "singlePerPropertyAndLeaf",
+        "value": "reserved-paper"
+      },
+      "full": "在{target}为高光保留未覆色纸面",
+      "short": "{target}留纸高光",
+      "emitPrompt": true
+    },
+    {
+      "id": "V04.woodcut-print",
+      "variableId": "V04",
+      "label": "木刻版印表现",
+      "definition": "模拟木板雕刻后凸部着墨、去木凹部不上墨的版印。",
+      "visibleCriterion": "连续着墨的实块内能追踪未着墨的阴线。",
+      "applicableContext": "单独版印的明确绑定区。",
+      "counterexample": "画面由均匀深线层层积出形体，缺少实块与挖线关系。",
+      "technicalNotes": "按独立媒介使用。T05 只借工艺，沿用摄影底和已锁配色。",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "baseMedium",
+        "targetTypes": [
+          "background",
+          "object",
+          "region"
+        ],
+        "combinability": "singlePerPropertyAndLeaf",
+        "value": "woodcut-print"
+      },
+      "full": "{target}呈木刻凸版印面",
+      "short": "{target}木刻版印",
+      "emitPrompt": true
+    },
+    {
+      "id": "V16.relief-cutout",
+      "variableId": "V16",
+      "label": "留版与挖线",
+      "definition": "保留相连的着印形块，用去刀处露底形成阴线。",
+      "visibleCriterion": "可指认同一实块及插入其中的露底线。",
+      "applicableContext": "有连续块面和可命名的挖线区。",
+      "counterexample": "只有平铺在原底上的细密黑排线。",
+      "technicalNotes": "正负关系不等于黑白配色。青灰锁存在时沿用既定局部着色。",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "figureGroundShape",
+        "targetTypes": [
+          "background",
+          "object",
+          "region"
+        ],
+        "combinability": "singlePerPropertyAndLeaf",
+        "value": "raised-mass-with-open-cuts"
+      },
+      "full": "{target}以留版实块与露底挖线组织正负形，保留现有配色",
+      "short": "{target}留版挖线，沿用配色",
+      "emitPrompt": true
+    },
+    {
+      "id": "V25.woodcut-coarse",
+      "variableId": "V25",
+      "label": "粗刀口",
+      "definition": "以较宽开口表现同类去刀痕，保留切入和转折。",
+      "visibleCriterion": "挖线在约定区有可读的楔口与宽窄转折。",
+      "applicableContext": "印版痕迹或由属性借用落在背景。",
+      "counterexample": "纸面附加等宽条纹或把木纹当去刀阴线。",
+      "technicalNotes": "粗细比较沿同一位置、同画幅。V12 若另用，控制单条线内部转折，非本值的整体尺度。",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "printTrace",
+        "targetTypes": [
+          "background",
+          "object",
+          "region"
+        ],
+        "combinability": "singlePerPropertyAndLeaf",
+        "value": {
+          "kind": "relief-cut",
+          "mark": "open-gouge",
+          "scale": "coarse"
+        }
+      },
+      "full": "{target}的露底挖线采用可辨的粗刀口与楔形转折",
+      "short": "{target}粗刀痕",
+      "emitPrompt": true
+    },
+    {
+      "id": "V25.woodcut-fine",
+      "variableId": "V25",
+      "label": "细刀口",
+      "definition": "以较窄开口表现同类去刀痕，保留凸面实块与露底关系。",
+      "visibleCriterion": "同位置的刀口较窄，实块及单线转折仍可分辨。",
+      "applicableContext": "以细线分出印面结构。",
+      "counterexample": "改成密集着墨凹线塑造灰调。",
+      "technicalNotes": "与粗刀口互斥。切换后不留旧粗刀口措辞。",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "printTrace",
+        "targetTypes": [
+          "background",
+          "object",
+          "region"
+        ],
+        "combinability": "singlePerPropertyAndLeaf",
+        "value": {
+          "kind": "relief-cut",
+          "mark": "open-gouge",
+          "scale": "fine"
+        }
+      },
+      "full": "{target}的露底挖线采用窄细刀口，保留可辨转折",
+      "short": "{target}细刀痕",
+      "emitPrompt": true
+    },
+    {
+      "id": "V05.graphite",
+      "variableId": "V05",
+      "label": "石墨表现层",
+      "definition": "用纸上石墨线束表现已获授权的人物叶区。",
+      "visibleCriterion": "浅灰处可辨笔迹和露底，外部摄影细节持续可见。",
+      "applicableContext": "特定人物实例与叶区获得石墨媒介操作确认。",
+      "counterexample": "给未授权眼睛、脸或原黑外套加排线。",
+      "technicalNotes": "媒介外观的授权不改结构、身份、服饰与实际肤质。",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "overlayMedium",
+        "targetTypes": [
+          "personRegion"
+        ],
+        "combinability": "orderedDistinctMedia",
+        "value": [
+          "graphite"
+        ]
+      },
+      "full": "只在{target}用石墨笔触塑形",
+      "short": "仅{target}石墨塑形",
+      "emitPrompt": true
+    },
+    {
+      "id": "V23.form-hatch",
+      "variableId": "V23",
+      "label": "顺形排线",
+      "definition": "沿可见体面转向排石墨短线，用线束密度表现既有体面。",
+      "visibleCriterion": "线束在平面变化处转向，边界对得上原体面。",
+      "applicableContext": "可辨体面的授权叶区。",
+      "counterexample": "无关轮廓地铺满同一方向的斜线。",
+      "technicalNotes": "排线只跟踪现有体面，不能改人物结构。",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "strokeDirection",
+        "targetTypes": [
+          "personRegion"
+        ],
+        "combinability": "singlePerPropertyAndLeaf",
+        "value": "contour-hatching"
+      },
+      "full": "{target}以顺体面转向的石墨排线建调",
+      "short": "{target}顺形石墨排线",
+      "emitPrompt": true
+    },
+    {
+      "id": "V23.parallel-hatch",
+      "variableId": "V23",
+      "label": "平行排线",
+      "definition": "排线保持一组方向，通过笔迹聚疏表现原体面调子。",
+      "visibleCriterion": "可对照两处方向相同、疏密不同的笔束。",
+      "applicableContext": "较平缓且可局限转译的人物叶区。",
+      "counterexample": "用近实黑的多向钢笔网线覆盖叶区。",
+      "technicalNotes": "同属石墨。本选项不停止露底，也不改变授权。",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "strokeDirection",
+        "targetTypes": [
+          "personRegion"
+        ],
+        "combinability": "singlePerPropertyAndLeaf",
+        "value": "parallel-hatching"
+      },
+      "full": "{target}用同向平行石墨排线的疏密塑形",
+      "short": "{target}平行石墨排线",
+      "emitPrompt": true
+    },
+    {
+      "id": "V26.visible-paper-tooth",
+      "variableId": "V26",
+      "label": "浅灰露纸齿",
+      "definition": "浅至中灰的石墨层中保留底纸凹处的细断点。",
+      "visibleCriterion": "放大观察可见排线之间未覆材的纸齿。",
+      "applicableContext": "石墨表现层内的浅灰取样区。",
+      "counterexample": "以全画面均匀噪点造成一层灰雾。",
+      "technicalNotes": "局部纸齿受叶区限制，包含于石墨表现层。",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "supportReveal",
+        "targetTypes": [
+          "personRegion"
+        ],
+        "combinability": "singlePerPropertyAndLeaf",
+        "value": "tooth-in-light-midtone"
+      },
+      "full": "{target}浅灰层之间保留可见纸齿",
+      "short": "{target}浅灰露纸齿",
+      "emitPrompt": true
+    },
+    {
+      "id": "V10.base-subject-protection",
+      "variableId": "V10",
+      "label": "基础人物保护",
+      "definition": "保持身份、面部结构和已指定妆造服装。",
+      "visibleCriterion": "脸部和黑外套的结构、位置及细节可与输入比对。",
+      "applicableContext": "所有人物涉及的草稿，本值来自已有效的上下文。",
+      "counterexample": "把预设选择视为人物转译确认。",
+      "technicalNotes": "静默控制。保护文本由有效裁决统一渲染，不能由本条选项直接发出。",
+      "typedMeaning": {
+        "owner": "CharacterContext",
+        "property": "subjectProtection",
+        "targetTypes": [
+          "person",
+          "personRegion"
+        ],
+        "combinability": "tightenOnly",
+        "value": "base"
+      },
+      "full": "",
+      "short": "",
+      "emitPrompt": false
+    },
+    {
+      "id": "V19.modular-grid",
+      "variableId": "V19",
+      "label": "模块网格",
+      "definition": "用共享列线、行线和沟槽定义可占一格或多格的等模单元。",
+      "visibleCriterion": "两个不同位置的单元可换位仍对齐共享列线，模块沟槽一致。",
+      "applicableContext": "已绑定的单幅版面。",
+      "counterexample": "只用一张大主图和不等尺寸的注释围绕，无法按等模换位。",
+      "technicalNotes": "列行和值域由版面绑定提供。本案例 2 列×3 行；新增格位不写 ratio 或裁幅。网格是对齐关系，通常不绘印刷参考线。",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "spatialExpression",
+        "targetTypes": [
+          "layout"
+        ],
+        "combinability": "singlePerPropertyAndLeaf",
+        "value": {
+          "kind": "modular-grid",
+          "config": "selectable"
+        }
+      },
+      "full": "按{target}已有模块格位编排，统一行列边线与沟槽，保留图文单元可换位关系",
+      "short": "{target}模块网格对齐",
+      "emitPrompt": true
+    },
+    {
+      "id": "V18.uniform-rhythm",
+      "variableId": "V18",
+      "label": "等模重复",
+      "definition": "按固定单元步长重复间隔，使相邻模块节拍一致。",
+      "visibleCriterion": "在两个独立行／列上测到相同的归一化格距。",
+      "applicableContext": "同一版面内至少两个间隔。",
+      "counterexample": "用大小相近但沟槽逐级增宽的卡片组织读序。",
+      "technicalNotes": "与 V19 格位语义分离：V19 定对齐及换位，V18 定节拍。",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "repeatRhythm",
+        "targetTypes": [
+          "layout"
+        ],
+        "combinability": "singlePerPropertyAndLeaf",
+        "value": "equal-intervals"
+      },
+      "full": "{target}相邻模块保持等间隔",
+      "short": "{target}模块等距",
+      "emitPrompt": true
+    },
+    {
+      "id": "V27.no-type",
+      "variableId": "V27",
+      "label": "无新增文字",
+      "definition": "版面以图像与空白为模块，文字模块保持空。",
+      "visibleCriterion": "没有字形、伪字、品牌标志或广告语。",
+      "applicableContext": "文字许可关或没有合法文案。",
+      "counterexample": "自动填入 Lorem Ipsum 或生成海报标题。",
+      "technicalNotes": "本值不决定是否移除外部原稿已有的受保护文字。",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "imageTextRelation",
+        "targetTypes": [
+          "layout",
+          "cell"
+        ],
+        "combinability": "singlePerPropertyAndLeaf",
+        "value": "no-text"
+      },
+      "full": "{target}保持无字布局",
+      "short": "{target}无字",
+      "emitPrompt": true
+    },
+    {
+      "id": "V27.type-next-to-image",
+      "variableId": "V27",
+      "label": "单格图文并置",
+      "definition": "合规文字模块与图像模块并排或相邻，各占明确位置。",
+      "visibleCriterion": "经批准的字出现在已绑定文字格，其他格无新增字。",
+      "applicableContext": "创作上下文已批准文字且绑定唯一格位。",
+      "counterexample": "把字叠在未批准的海报人物模块内。",
+      "technicalNotes": "完整和精简都从同一有效文案与稳定格位取值。占格参数不允许修改镜头裁幅。",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "imageTextRelation",
+        "targetTypes": [
+          "layout",
+          "cell"
+        ],
+        "combinability": "singlePerPropertyAndLeaf",
+        "value": "adjacent"
+      },
+      "full": "只在{target}准确排入「{approvedText}」，与图像格并置",
+      "short": "仅{target}排「{approvedText}」",
+      "emitPrompt": true
+    },
+    {
+      "id": "V28.disabled",
+      "variableId": "V28",
+      "label": "禁止新增文字",
+      "definition": "当前不允许新增文字。",
+      "visibleCriterion": "预览显示无新增文字权限；成片不夹入字形。",
+      "applicableContext": "默认及撤回指定文案时。",
+      "counterexample": "导入文件通过额外字段授予广告文案。",
+      "technicalNotes": "静默，图文关系根据当前允许交集计算。",
+      "typedMeaning": {
+        "owner": "CreationContext",
+        "property": "textPermission",
+        "targetTypes": [
+          "layout",
+          "cell"
+        ],
+        "combinability": "tightenOnly",
+        "value": "disabled"
+      },
+      "full": "",
+      "short": "",
+      "emitPrompt": false
+    },
+    {
+      "id": "V28.approved-text-subset",
+      "variableId": "V28",
+      "label": "已批准逐字文案的子集",
+      "definition": "使用实时文案批准记录的逐字交集。",
+      "visibleCriterion": "文案内容及格位与当前确认记录一致。",
+      "applicableContext": "批准文案与格位均已存在。",
+      "counterexample": "配置器凭预设直接默许一个字。",
+      "technicalNotes": "静默。T07 的“春”仅由测试夹具的确认事件供给。",
+      "typedMeaning": {
+        "owner": "CreationContext",
+        "property": "textPermission",
+        "targetTypes": [
+          "layout",
+          "cell"
+        ],
+        "combinability": "tightenOnly",
+        "value": "approved-subset"
+      },
+      "full": "",
+      "short": "",
+      "emitPrompt": false
+    },
+    {
+      "id": "V05.cut-paper",
+      "variableId": "V05",
+      "label": "摄影片和纸形",
+      "definition": "在同一背景基底上叠放可辨的摄影片及独立纸形。",
+      "visibleCriterion": "摄影纹理止于摄影片边缘；露出的另一层有自身纸形边界。",
+      "applicableContext": "已命名的两张片层，界面可限于背景。",
+      "counterexample": "把不同照片融成可连续进入的同一虚拟现场。",
+      "technicalNotes": "片层与人物相交时，只允许落在背景叶区。",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "overlayMedium",
+        "targetTypes": [
+          "background",
+          "region"
+        ],
+        "combinability": "orderedDistinctMedia",
+        "value": [
+          "photo-fragment",
+          "cut-paper"
+        ]
+      },
+      "full": "只在{target}叠置摄影片和独立纸形",
+      "short": "仅{target}摄影片、纸形",
+      "emitPrompt": true
+    },
+    {
+      "id": "V20.paper-over-photo",
+      "variableId": "V20",
+      "label": "纸片盖摄影片",
+      "definition": "在重叠处让上方纸形遮住下方摄影片，保留两张片的可辨接缝。",
+      "visibleCriterion": "同一重叠处出现可判读的 T 形遮挡；被压住的片边始终在后一层。",
+      "applicableContext": "实际具名两层已绑定。",
+      "counterexample": "用接缝阴影滤镜叠在无片层的连续摄影背景上。",
+      "technicalNotes": "裁决需传入具名两层 ID。主次写入该键时必须明确归属。",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "occlusionOrder",
+        "targetTypes": [
+          "background",
+          "region"
+        ],
+        "combinability": "singlePerPropertyAndLeaf",
+        "value": "named-paper-over-photo"
+      },
+      "full": "{target}以{upperLayer}覆盖{lowerLayer}形成两层遮挡",
+      "short": "{target}两层遮挡，{upperLayer}在上",
+      "emitPrompt": true
+    },
+    {
+      "id": "V29.trimmed-overlap",
+      "variableId": "V29",
+      "label": "裁口叠接",
+      "definition": "用可辨的裁片边缘形成内部叠接口。",
+      "visibleCriterion": "同一片的图像在接口终止，上层压住下层。",
+      "applicableContext": "摄影片与纸形之间的内部接缝。",
+      "counterexample": "两张照片柔边融合，接缝不可定位。",
+      "technicalNotes": "内部接口与背景外缘是可独立绑定的叶区。若无法区分则等待绑定。",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "collageJoint",
+        "targetTypes": [
+          "background",
+          "region"
+        ],
+        "combinability": "singlePerPropertyAndLeaf",
+        "value": "cut-overlap"
+      },
+      "full": "{target}在片层内部接合处保留清楚裁口",
+      "short": "{target}内接缝露裁口",
+      "emitPrompt": true
+    },
+    {
+      "id": "V13.hard-paper-edge",
+      "variableId": "V13",
+      "label": "背景外缘硬边",
+      "definition": "在选定外边界使用窄而利落的过渡。",
+      "visibleCriterion": "外缘没有可见纤维拉丝带。",
+      "applicableContext": "有独立外缘 ID 的背景片层。",
+      "counterexample": "把内部裁片工艺的存在误判为所有外缘都应硬。",
+      "technicalNotes": "T08 与 V13.frayed-paper-edge 同键相斥。首选与候选的条目来源独立保存。",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "edgeHardness",
+        "targetTypes": [
+          "background",
+          "region"
+        ],
+        "combinability": "singlePerPropertyAndLeaf",
+        "value": "hard"
+      },
+      "full": "{target}外缘采用清晰硬边",
+      "short": "{target}外缘硬边",
+      "emitPrompt": true
+    },
+    {
+      "id": "V13.frayed-paper-edge",
+      "variableId": "V13",
+      "label": "背景外缘毛边",
+      "definition": "在指定外缘用短纤维突边扩大并扰动可见过渡带。",
+      "visibleCriterion": "能沿外缘找到短纤维及细小露底缺口。",
+      "applicableContext": "可分离的背景外缘，兼容内部裁口。",
+      "counterexample": "只加柔焦模糊，却没有纸纤维或露底。",
+      "technicalNotes": "T08 选定本值时只写背景外缘毛边，禁止带出同键硬边或辅项整套撕纸。",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "edgeHardness",
+        "targetTypes": [
+          "background",
+          "region"
+        ],
+        "combinability": "singlePerPropertyAndLeaf",
+        "value": "frayed"
+      },
+      "full": "{target}外缘保留带纸纤维的毛边",
+      "short": "{target}外缘毛边",
+      "emitPrompt": true
+    }
+  ],
+  "presets": [
+    {
+      "presetId": "AS01",
+      "revision": "d1-r1",
+      "libraryVersion": "d1-647074d-r1",
+      "name": "观察式摄影",
+      "catalog": "摄影史与影像语言",
+      "outputUnit": "单图",
+      "definition": "用连续的摄影空间表现已有主体、物件和场所。场内参照物的尺度、接触及前后遮挡均可在同一画面中追踪。",
+      "provenance": "借鉴 20 世纪早期美国纪实摄影对日常场所及物件的观察方式。S03 的观察式属于产品视觉定义，一张具有这些特征的图不构成纪实真实性证据。",
+      "tags": [
+        "观察写实",
+        "documentary tradition",
+        "spatial continuity",
+        "occlusion"
+      ],
+      "sourceIds": [
+        "R01",
+        "R02"
+      ],
+      "coreCombination": [
+        {
+          "id": "AS01.F1",
+          "criterion": "主体与道具的相对尺度可由共同的桌面或墙线核对。",
+          "where": "A、X 与桌沿交界",
+          "optionIds": [
+            "V07.observed-form"
+          ]
+        },
+        {
+          "id": "AS01.F2",
+          "criterion": "被遮挡的桌沿从相符的位置重新出现，前后次序稳定。",
+          "where": "X 后的连续桌沿",
+          "optionIds": [
+            "V20.source-occlusion",
+            "V14.continuous-contour"
+          ]
+        }
+      ],
+      "selections": [
+        {
+          "optionId": "V04.photography",
+          "targetSelector": "scene-bound-targets"
+        },
+        {
+          "optionId": "V07.observed-form",
+          "targetSelector": "scene-bound-targets"
+        },
+        {
+          "optionId": "V14.continuous-contour",
+          "targetSelector": "scene-bound-targets"
+        },
+        {
+          "optionId": "V20.source-occlusion",
+          "targetSelector": "scene-bound-targets"
+        }
+      ],
+      "defaultBindings": {
+        "status": "awaitingBinding",
+        "selectors": [
+          "scene-bound-targets"
+        ],
+        "grant": null
+      },
+      "applicableTargets": {
+        "allowed": [
+          "背景 B",
+          "物件 X",
+          "人物 A 现有摄影表现"
+        ],
+        "limit": "只延续已有摄影关系。人物重绘不由本预设授权。"
+      },
+      "nearestCounterexamples": [
+        {
+          "presetId": "AS43",
+          "featureDifference": "裁片在仍应连贯的背景线上形成实际裁口，纸片有独立遮挡。",
+          "discriminator": "追踪同一墙线或桌沿，结合前后相交处定位裁口。"
+        },
+        {
+          "presetId": "AS02",
+          "featureDifference": "柔边使局部形体相融，调子形成较大连续面。",
+          "discriminator": "检查次要边消隐是否发展至主形与接触线不可读。"
+        }
+      ],
+      "editingNotes": [
+        "V14 可在背景次要边上局部弱化，保留连续的几何走向。",
+        "V20 要求实际对象的前后层。编辑提示里不写焦距、灯位或颗粒。"
+      ],
+      "fusionDefaults": {
+        "primaryCount": 1,
+        "maxSecondaries": 2,
+        "method": "by-target",
+        "donatedProperties": [],
+        "requiresExplicitAssignment": true
+      },
+      "fusionExample": {
+        "method": "property-borrow",
+        "primary": "AS01",
+        "secondary": "AS43",
+        "donation": [
+          {
+            "target": "B",
+            "properties": [
+              "overlayMedium",
+              "occlusionOrder",
+              "collageJoint"
+            ],
+            "optionIds": [
+              "V05.cut-paper",
+              "V20.paper-over-photo",
+              "V29.trimmed-overlap"
+            ]
+          }
+        ],
+        "arbitration": "B 的叠置顺序由 AS43 提供，A、X 和桌面接触关系由 AS01 提供；原场景掉落在上层纸形内的部分按有效覆盖裁决，主项仍维持其他叶区。",
+        "boundary": "裁片止于 B，移除辅项时 B 恢复连续摄影且裁片措辞完全消失。"
+      },
+      "editableOptionIds": [
+        "V04.photography",
+        "V07.observed-form",
+        "V14.continuous-contour",
+        "V14.recessive-contour",
+        "V20.source-occlusion"
+      ],
+      "referencePlanIds": [
+        "AS01-W",
+        "AS01-D",
+        "AS01-N"
+      ],
+      "terminologyIds": [
+        "AS01.V01.term-1",
+        "AS01.V02.term-1"
+      ]
+    },
+    {
+      "presetId": "AS07",
+      "revision": "d1-r1",
+      "libraryVersion": "d1-647074d-r1",
+      "name": "写实人物与背景丝印",
+      "catalog": "编辑与时装图像",
+      "outputUnit": "单图",
+      "definition": "让前景人物保持写实摄影表现，在背景以局部丝印墨层和半色调圆点组织层次，使印面在人物轮廓处明确止步。",
+      "provenance": "网版印刷通过模板选择性透墨。20 世纪美国流行艺术已有摄影取材丝印实践。本款圆点半色调及人物与背景分工是 S03 的编辑图像组合。",
+      "tags": [
+        "丝网印刷",
+        "screenprint",
+        "halftone",
+        "局部混合"
+      ],
+      "sourceIds": [
+        "R03",
+        "R04",
+        "R05"
+      ],
+      "coreCombination": [
+        {
+          "id": "AS07.F1",
+          "criterion": "脸、发丝和衣缘延续摄影细节，接缝由人形边界截净。",
+          "where": "A 发际与肩缘",
+          "optionIds": [
+            "V04.photography",
+            "V05.screen-ink"
+          ]
+        },
+        {
+          "id": "AS07.F2",
+          "criterion": "背景有可辨圆点，默认以点间距变化分层。",
+          "where": "B 的相邻疏点与密点采样窗",
+          "optionIds": [
+            "V25.screen-spacing-gradient"
+          ]
+        }
+      ],
+      "selections": [
+        {
+          "optionId": "V04.photography",
+          "targetSelector": "existing-person"
+        },
+        {
+          "optionId": "V05.screen-ink",
+          "targetSelector": "background-surface"
+        },
+        {
+          "optionId": "V25.screen-spacing-gradient",
+          "targetSelector": "background-surface"
+        }
+      ],
+      "defaultBindings": {
+        "status": "awaitingBinding",
+        "selectors": [
+          "existing-person",
+          "background-surface"
+        ],
+        "grant": null
+      },
+      "applicableTargets": {
+        "allowed": [
+          "背景 B",
+          "独立非人物物件表面",
+          "能分离的非人物语义区域"
+        ],
+        "limit": "本预设将技法默认导向背景，任何边界无法分离时停在预览。"
+      },
+      "nearestCounterexamples": [
+        {
+          "presetId": "AS28",
+          "featureDifference": "多版各有印色边界和叠压，半色调圆点可缺席。",
+          "discriminator": "在同一段背景同时寻找两种点间距和人像收边。"
+        }
+      ],
+      "editingNotes": [
+        "V25 改均匀细点后移除原疏密词，背景层次由已有形面可辨。",
+        "色相建议可在差异列表查看，已有色彩锁由摄影色彩裁决。"
+      ],
+      "fusionDefaults": {
+        "primaryCount": 1,
+        "maxSecondaries": 2,
+        "method": "by-target",
+        "donatedProperties": [],
+        "requiresExplicitAssignment": true
+      },
+      "fusionExample": {
+        "method": "process-overlay",
+        "primary": "AS01",
+        "secondary": "AS07",
+        "donation": [
+          {
+            "target": "B",
+            "properties": [
+              "overlayMedium",
+              "printTrace"
+            ],
+            "optionIds": [
+              "V05.screen-ink",
+              "V25.screen-spacing-gradient"
+            ]
+          }
+        ],
+        "arbitration": "底层为现有背景摄影，丝印墨为上层。T01 的主项为 S03 的写实编辑肖像夹具，同样保留写实人物。",
+        "boundary": "仅 B 可铺网点，青灰由外部颜色锁提供，暖红建议退出有效段。"
+      },
+      "editableOptionIds": [
+        "V04.screenprint",
+        "V05.screen-ink",
+        "V25.screen-spacing-gradient",
+        "V25.screen-fine-even"
+      ],
+      "referencePlanIds": [
+        "AS07-W",
+        "AS07-D",
+        "AS07-N"
+      ],
+      "terminologyIds": [
+        "AS07.V01.term-1",
+        "AS07.V02.term-1"
+      ]
+    },
+    {
+      "presetId": "AS13",
+      "revision": "d1-r1",
+      "libraryVersion": "d1-647074d-r1",
+      "name": "新艺术装饰框",
+      "catalog": "历史装饰与设计运动",
+      "outputUnit": "版面",
+      "definition": "以连续鞭线构成图边主轮廓，枝茎自线身分叉，叶或芽与内外框缘相接，形成非等距的植物性围合。",
+      "provenance": "采用约 1890 年代至 1910 年前后欧美新艺术的鞭线和植物形态语汇。本框采用该运动中的有机曲线一路。",
+      "tags": [
+        "新艺术",
+        "Art Nouveau",
+        "whiplash line",
+        "植物边饰"
+      ],
+      "sourceIds": [
+        "R06",
+        "R07"
+      ],
+      "coreCombination": [
+        {
+          "id": "AS13.F1",
+          "criterion": "同一框线在边角形成紧弯接长弧，连续绕图。",
+          "where": "边框上角和相邻边带",
+          "optionIds": [
+            "V15.whiplash-curve"
+          ]
+        },
+        {
+          "id": "AS13.F2",
+          "criterion": "枝茎从框线分叉，并在至少一处接入内缘或外缘。",
+          "where": "框线与枝茎交会处",
+          "optionIds": [
+            "V17.branching-stem",
+            "V17.branching-bud"
+          ]
+        }
+      ],
+      "selections": [
+        {
+          "optionId": "V15.whiplash-curve",
+          "targetSelector": "border"
+        },
+        {
+          "optionId": "V17.branching-stem",
+          "targetSelector": "border"
+        },
+        {
+          "optionId": "V12.turn-thickened",
+          "targetSelector": "border"
+        }
+      ],
+      "defaultBindings": {
+        "status": "awaitingBinding",
+        "selectors": [
+          "border"
+        ],
+        "grant": null
+      },
+      "applicableTargets": {
+        "allowed": [
+          "版面边框",
+          "可独立绑定的非人物平面边饰"
+        ],
+        "limit": "边饰停在指定框，服装、头发、脸与道具表面不继承母题。"
+      },
+      "nearestCounterexamples": [
+        {
+          "presetId": "AS14",
+          "featureDifference": "阶梯和几何放射支配边角，轴对称约束强于边框上的非等距鞭线。",
+          "discriminator": "同样的框宽内，标出侧缘是否靠紧弯长弧连续过渡。"
+        },
+        {
+          "presetId": "AS16",
+          "featureDifference": "有机纹样由可复接单元组成，并可铺展到底面。",
+          "discriminator": "观察枝茎负责围合边框，还是以平铺接版覆盖区域。"
+        }
+      ],
+      "editingNotes": [
+        "V17 茎叶与茎梢花苞可切换，保持分叉接框。",
+        "V12 只改同条线内的粗细，等宽时保留鞭线曲率。"
+      ],
+      "fusionDefaults": {
+        "primaryCount": 1,
+        "maxSecondaries": 2,
+        "method": "by-target",
+        "donatedProperties": [],
+        "requiresExplicitAssignment": true
+      },
+      "fusionExample": {
+        "method": "by-target",
+        "primary": "AS13",
+        "secondary": "AS07",
+        "donation": [
+          {
+            "target": "B",
+            "properties": [
+              "overlayMedium",
+              "printTrace"
+            ],
+            "optionIds": [
+              "V05.screen-ink",
+              "V25.screen-fine-even"
+            ]
+          }
+        ],
+        "arbitration": "框区和背景内页各有可分叶区。鞭线和枝茎用 AS13，内页网点用 AS07。",
+        "boundary": "禁止把曲线母题施到人物衣纹，版面边框不会授予人物转译权。"
+      },
+      "editableOptionIds": [
+        "V15.whiplash-curve",
+        "V17.branching-stem",
+        "V17.branching-bud",
+        "V12.turn-thickened",
+        "V12.constant-width"
+      ],
+      "referencePlanIds": [
+        "AS13-W",
+        "AS13-D",
+        "AS13-N"
+      ],
+      "terminologyIds": [
+        "AS13.V01.term-1",
+        "AS13.V02.term-1"
+      ]
+    },
+    {
+      "presetId": "AS19",
+      "revision": "d1-r1",
+      "libraryVersion": "d1-647074d-r1",
+      "name": "局部透明水彩",
+      "catalog": "绘画与水性媒介",
+      "outputUnit": "单图",
+      "definition": "在指定形体上模拟纸本透明薄洗。色膜相叠处仍可读取前层，留纸与接色边界提供工艺证据，物体轮廓和接触关系仍可追踪。",
+      "provenance": "以纸本透明水彩的水性施材方式为依据，借用湿纸扩散和干纸停边。该媒介有多地、跨时期实践，本款不设单一画派或地理归属。",
+      "tags": [
+        "透明水彩",
+        "transparent wash",
+        "wet-on-wet",
+        "paper reserve",
+        "wet-on-dry edge"
+      ],
+      "sourceIds": [
+        "R08"
+      ],
+      "coreCombination": [
+        {
+          "id": "AS19.F1",
+          "criterion": "第二层薄洗下能追踪第一层的边或同一底层标记。",
+          "where": "X 器身两洗色相交点",
+          "optionIds": [
+            "V05.transparent-watercolor"
+          ]
+        },
+        {
+          "id": "AS19.F2",
+          "criterion": "亮部留有定位明确的纸面，接色边的状态在旁侧可辨。",
+          "where": "X 器肩高光和接色边",
+          "optionIds": [
+            "V26.reserved-paper",
+            "V13.water-wet-edge",
+            "V13.water-dry-edge"
+          ]
+        }
+      ],
+      "selections": [
+        {
+          "optionId": "V05.transparent-watercolor",
+          "targetSelector": "object-surface"
+        },
+        {
+          "optionId": "V06.paper-support",
+          "targetSelector": "object-surface"
+        },
+        {
+          "optionId": "V13.water-wet-edge",
+          "targetSelector": "object-wash-edge"
+        },
+        {
+          "optionId": "V26.reserved-paper",
+          "targetSelector": "object-surface"
+        }
+      ],
+      "defaultBindings": {
+        "status": "awaitingBinding",
+        "selectors": [
+          "object-surface",
+          "object-wash-edge"
+        ],
+        "grant": null
+      },
+      "applicableTargets": {
+        "allowed": [
+          "物件 X 的表面及洗色边",
+          "可区分的背景纸本表现叶区"
+        ],
+        "limit": "物件解绑即待绑定。场景、人物和真实布光不接受该局部处理。"
+      },
+      "nearestCounterexamples": [
+        {
+          "presetId": "AS20",
+          "featureDifference": "后铺厚色遮去前层，哑光块面可见厚薄笔缘。",
+          "discriminator": "取叠洗与留纸交界。以标记继续可读和未覆底纸区别两例。"
+        }
+      ],
+      "editingNotes": [
+        "V13 在同一洗色叶区二选一。干边以薄洗停线说明，可继续透底，不能自动增加 V24 干擦。",
+        "V06 与 V26 各管载体外观和露底，不能直接改实物材料。"
+      ],
+      "fusionDefaults": {
+        "primaryCount": 1,
+        "maxSecondaries": 2,
+        "method": "by-target",
+        "donatedProperties": [],
+        "requiresExplicitAssignment": true
+      },
+      "fusionExample": {
+        "method": "process-overlay",
+        "primary": "AS01",
+        "secondary": "AS19",
+        "donation": [
+          {
+            "target": "X/surface, X/wash-edge",
+            "properties": [
+              "overlayMedium",
+              "supportAppearance",
+              "edgeHardness",
+              "supportReveal"
+            ],
+            "optionIds": [
+              "V05.transparent-watercolor",
+              "V06.paper-support",
+              "V13.water-wet-edge",
+              "V26.reserved-paper"
+            ]
+          }
+        ],
+        "arbitration": "对象原摄影几何承接表面的水彩表现，各属性按可表达叶区结算。",
+        "boundary": "水痕止于 X 表现层，桌沿、背景与人物保有原表现。"
+      },
+      "editableOptionIds": [
+        "V05.transparent-watercolor",
+        "V06.paper-support",
+        "V13.water-wet-edge",
+        "V13.water-dry-edge",
+        "V26.reserved-paper"
+      ],
+      "referencePlanIds": [
+        "AS19-W",
+        "AS19-D",
+        "AS19-N"
+      ],
+      "terminologyIds": [
+        "AS19.V01.term-1"
+      ]
+    },
+    {
+      "presetId": "AS25",
+      "revision": "d1-r1",
+      "libraryVersion": "d1-647074d-r1",
+      "name": "黑白木刻",
+      "catalog": "版画与印刷",
+      "outputUnit": "单图",
+      "definition": "模拟木刻凸版的留版和去刀关系：保留的版面在印面上形成实块，去木处以露底线进入实块，刀口具有切入和宽窄转折。",
+      "provenance": "木刻凸版技术见于多个地区及时期。此例的黑白强对照是教学语汇，青灰锁定的混合只采用木刻形底和刀痕。",
+      "tags": [
+        "木刻",
+        "woodcut",
+        "relief print",
+        "gouge mark",
+        "留版"
+      ],
+      "sourceIds": [
+        "R09",
+        "R10"
+      ],
+      "coreCombination": [
+        {
+          "id": "AS25.F1",
+          "criterion": "连贯留版块与露底阴线形成清楚的正负图形。",
+          "where": "B 的版印块面",
+          "optionIds": [
+            "V16.relief-cutout"
+          ]
+        },
+        {
+          "id": "AS25.F2",
+          "criterion": "刀口由开口到转折有宽窄变化，可见粗／细工艺尺度。",
+          "where": "同一背景斜刀纹端部",
+          "optionIds": [
+            "V25.woodcut-coarse",
+            "V25.woodcut-fine"
+          ]
+        }
+      ],
+      "selections": [
+        {
+          "optionId": "V04.woodcut-print",
+          "targetSelector": "print-surface"
+        },
+        {
+          "optionId": "V16.relief-cutout",
+          "targetSelector": "print-surface"
+        },
+        {
+          "optionId": "V25.woodcut-coarse",
+          "targetSelector": "print-surface"
+        }
+      ],
+      "defaultBindings": {
+        "status": "awaitingBinding",
+        "selectors": [
+          "print-surface"
+        ],
+        "grant": null
+      },
+      "applicableTargets": {
+        "allowed": [
+          "背景 B",
+          "非人物物件表面",
+          "独立版印区"
+        ],
+        "limit": "墨与露底按已有效配色区分。预设名里的黑白不输出，去色提议由颜色模块决定。"
+      },
+      "nearestCounterexamples": [
+        {
+          "presetId": "AS26",
+          "featureDifference": "细密凹线持墨，线本身积调。",
+          "discriminator": "同色下辨认阴线切开实块，还是暗线在亮底累积明暗。"
+        }
+      ],
+      "editingNotes": [
+        "V25 粗细改变开口尺度，不绑定 V12 的线内转折、线条数量或相机锐度。",
+        "T05 映射 V16 和 V25。整体基础媒介 V04 在该融合中沿用摄影。"
+      ],
+      "fusionDefaults": {
+        "primaryCount": 1,
+        "maxSecondaries": 2,
+        "method": "by-target",
+        "donatedProperties": [],
+        "requiresExplicitAssignment": true
+      },
+      "fusionExample": {
+        "method": "property-borrow",
+        "primary": "AS01",
+        "secondary": "AS25",
+        "donation": [
+          {
+            "target": "B",
+            "properties": [
+              "figureGroundShape",
+              "printTrace"
+            ],
+            "optionIds": [
+              "V16.relief-cutout",
+              "V25.woodcut-coarse"
+            ]
+          }
+        ],
+        "arbitration": "B 的正负形和印痕来自 AS25，原有效颜色属于 ColorStudio。",
+        "boundary": "刀纹只落在 B，亮暗纸底的具体值跟随已锁色关系。"
+      },
+      "editableOptionIds": [
+        "V04.woodcut-print",
+        "V16.relief-cutout",
+        "V25.woodcut-coarse",
+        "V25.woodcut-fine"
+      ],
+      "referencePlanIds": [
+        "AS25-W",
+        "AS25-D",
+        "AS25-N"
+      ],
+      "terminologyIds": [
+        "AS25.V01.term-1"
+      ]
+    },
+    {
+      "presetId": "AS31",
+      "revision": "d1-r1",
+      "libraryVersion": "d1-647074d-r1",
+      "name": "石墨人物转译",
+      "catalog": "线绘与插画",
+      "outputUnit": "单图",
+      "definition": "将已明确获准的人物叶区转成石墨排线表现。笔束追随现有体面或以疏密塑形，浅灰处保留纸齿和笔迹间隙。",
+      "provenance": "石墨在 16 世纪已有中欧绘画使用记录，18 世纪末后实践更普遍。本例引用纸本石墨绘画技法，人物保护来自 S03。",
+      "tags": [
+        "石墨",
+        "graphite",
+        "hatching",
+        "paper tooth",
+        "局部人物转译"
+      ],
+      "sourceIds": [
+        "R11",
+        "R12"
+      ],
+      "coreCombination": [
+        {
+          "id": "AS31.F1",
+          "criterion": "可辨方向和疏密的石墨排线描述原体面。",
+          "where": "A 已确认手背的平面转向",
+          "optionIds": [
+            "V23.form-hatch",
+            "V23.parallel-hatch"
+          ]
+        },
+        {
+          "id": "AS31.F2",
+          "criterion": "浅灰层可见纸齿细断点及笔迹间隙。",
+          "where": "同一手背较亮采样块",
+          "optionIds": [
+            "V26.visible-paper-tooth"
+          ]
+        }
+      ],
+      "selections": [
+        {
+          "optionId": "V05.graphite",
+          "targetSelector": "approved-person-leaf"
+        },
+        {
+          "optionId": "V23.form-hatch",
+          "targetSelector": "approved-person-leaf"
+        },
+        {
+          "optionId": "V26.visible-paper-tooth",
+          "targetSelector": "approved-person-leaf"
+        }
+      ],
+      "defaultBindings": {
+        "status": "awaitingBinding",
+        "selectors": [
+          "approved-person-leaf"
+        ],
+        "grant": null
+      },
+      "applicableTargets": {
+        "allowed": [
+          "明确获准的人物语义叶区"
+        ],
+        "limit": "D1 仅确认 A/hand-back。脸部结构、身份、既定妆服及未授权人物仍受保护。拒绝、换人、扩区均不复用旧确认。"
+      },
+      "nearestCounterexamples": [
+        {
+          "presetId": "AS33",
+          "featureDifference": "钢笔以两向以上线束积调，墨线起停和接笔可定位。",
+          "discriminator": "同部位对照浅处纸齿颗粒与明确墨线接笔；交叉排线本身也可用于石墨。"
+        }
+      ],
+      "editingNotes": [
+        "V23 在获准叶区选顺形或平行排线。V26 仍单独有效。",
+        "由授权裁决生成保护句。人物锁如果无法分割表达则停止。"
+      ],
+      "fusionDefaults": {
+        "primaryCount": 1,
+        "maxSecondaries": 2,
+        "method": "by-target",
+        "donatedProperties": [],
+        "requiresExplicitAssignment": true
+      },
+      "fusionExample": {
+        "method": "by-target",
+        "primary": "AS01",
+        "secondary": "AS31",
+        "donation": [
+          {
+            "target": "A/hand-back",
+            "properties": [
+              "overlayMedium",
+              "strokeDirection",
+              "supportReveal"
+            ],
+            "optionIds": [
+              "V05.graphite",
+              "V23.form-hatch",
+              "V26.visible-paper-tooth"
+            ]
+          }
+        ],
+        "arbitration": "A/hand-back 通过当前授权后才接受 AS31，其他叶区沿用 AS01。",
+        "boundary": "锁定眼部、脸型和服装，手背之外的摄影区保持原表现。"
+      },
+      "editableOptionIds": [
+        "V05.graphite",
+        "V23.form-hatch",
+        "V23.parallel-hatch",
+        "V26.visible-paper-tooth",
+        "V10.base-subject-protection"
+      ],
+      "referencePlanIds": [
+        "AS31-W",
+        "AS31-D",
+        "AS31-N"
+      ],
+      "terminologyIds": [
+        "AS31.V01.term-1",
+        "AS31.V02.term-1"
+      ]
+    },
+    {
+      "presetId": "AS37",
+      "revision": "d1-r1",
+      "libraryVersion": "d1-647074d-r1",
+      "name": "模块化海报",
+      "catalog": "平面编排与海报",
+      "outputUnit": "版面",
+      "definition": "依共享行线、列线和沟槽配置可换位的图文单元。用同一网格刻度保持跨格对齐，图文各依有效占位规则进入单幅版面。",
+      "provenance": "几何网格可追溯到 20 世纪中期瑞士国际主义设计实践。可换位单元是 S03 的功能判据，历史索引不自动套用该流派的字型、无衬线字体或配色。",
+      "tags": [
+        "模块网格",
+        "modular grid",
+        "alignment",
+        "gutter",
+        "Swiss grid"
+      ],
+      "sourceIds": [
+        "R13",
+        "R14"
+      ],
+      "coreCombination": [
+        {
+          "id": "AS37.F1",
+          "criterion": "同跨度单元换位后仍落入共享行列刻度，宽度和间隔可比。",
+          "where": "两处同规格格及其边线",
+          "optionIds": [
+            "V19.modular-grid"
+          ]
+        },
+        {
+          "id": "AS37.F2",
+          "criterion": "相邻模块在跨行跨列关系上对齐，沟槽等距。",
+          "where": "两个模块相交的行线与沟槽",
+          "optionIds": [
+            "V19.modular-grid",
+            "V18.uniform-rhythm"
+          ]
+        }
+      ],
+      "selections": [
+        {
+          "optionId": "V19.modular-grid",
+          "targetSelector": "poster-layout"
+        },
+        {
+          "optionId": "V18.uniform-rhythm",
+          "targetSelector": "poster-layout"
+        },
+        {
+          "optionId": "V27.no-type",
+          "targetSelector": "poster-layout"
+        }
+      ],
+      "defaultBindings": {
+        "status": "awaitingBinding",
+        "selectors": [
+          "poster-layout"
+        ],
+        "grant": null
+      },
+      "applicableTargets": {
+        "allowed": [
+          "已绑定单幅版面",
+          "有稳定 ID 的已批准文字格"
+        ],
+        "limit": "V28 默认禁新增文字。只有当前确认的逐字文案及格位进入提示词。相机裁幅、摄影构图、字体许可由各来源处理。"
+      },
+      "nearestCounterexamples": [
+        {
+          "presetId": "AS42",
+          "featureDifference": "编辑页可按主图、标题、注释建立读序而使用不等模网格。",
+          "discriminator": "尝试换位两个图文单元，核对其能否沿共享格线继续对齐。"
+        },
+        {
+          "presetId": "AS18",
+          "featureDifference": "可先按非对称栏网组织信息层级，未必能等模换位。",
+          "discriminator": "检查是否存在稳定的同行同跨数可替换单元。"
+        }
+      ],
+      "editingNotes": [
+        "V27 从无字切到并置时须检验 V28 有效交集。改变格位替换旧格位。",
+        "V19 可选择当前绑定提供的行列结构。2×3 为固定夹具，3×3 可用于参数探索，外部画幅保持相同。"
+      ],
+      "fusionDefaults": {
+        "primaryCount": 1,
+        "maxSecondaries": 2,
+        "method": "by-target",
+        "donatedProperties": [],
+        "requiresExplicitAssignment": true
+      },
+      "fusionExample": {
+        "method": "by-target",
+        "primary": "AS37",
+        "secondary": "AS13",
+        "donation": [
+          {
+            "target": "layout/border",
+            "properties": [
+              "shapeVocabulary",
+              "ornamentMotif"
+            ],
+            "optionIds": [
+              "V15.whiplash-curve",
+              "V17.branching-stem"
+            ]
+          }
+        ],
+        "arbitration": "外周是独立边框，内部仍按模块网格对齐。",
+        "boundary": "弧线不得占用沟槽或已批准文字格。合并后仍是一个版面。"
+      },
+      "editableOptionIds": [
+        "V19.modular-grid",
+        "V18.uniform-rhythm",
+        "V27.no-type",
+        "V27.type-next-to-image",
+        "V28.disabled",
+        "V28.approved-text-subset"
+      ],
+      "referencePlanIds": [
+        "AS37-W",
+        "AS37-D",
+        "AS37-N"
+      ],
+      "terminologyIds": [
+        "AS37.V01.term-1",
+        "AS37.V02.term-1"
+      ]
+    },
+    {
+      "presetId": "AS43",
+      "revision": "d1-r1",
+      "libraryVersion": "d1-647074d-r1",
+      "name": "摄影剪纸拼贴",
+      "catalog": "拼贴与混合媒介",
+      "outputUnit": "单图",
+      "definition": "把摄影片和独立纸形显露为两种片层，拍摄纹理止于裁缘，上下层由重叠与接缝建立。拼贴占指定区域，主体摄影表现按原绑定保留。",
+      "provenance": "纸片拼贴和摄影蒙太奇都可用剪裁或撕裂片段。S03 以显露的实体片层区分与强调空间接合的摄影蒙太奇，也区别依赖原刊版式痕迹的杂志剪片。",
+      "tags": [
+        "摄影剪纸",
+        "photo collage",
+        "papier collé",
+        "occlusion",
+        "cut edge"
+      ],
+      "sourceIds": [
+        "R15",
+        "R16"
+      ],
+      "coreCombination": [
+        {
+          "id": "AS43.F1",
+          "criterion": "摄影纹理和独立纸形由各自裁口分开。",
+          "where": "B 两片内部接缝",
+          "optionIds": [
+            "V05.cut-paper",
+            "V29.trimmed-overlap"
+          ]
+        },
+        {
+          "id": "AS43.F2",
+          "criterion": "T 形交会可读上纸片遮住下摄影片。",
+          "where": "B 两片重合点",
+          "optionIds": [
+            "V20.paper-over-photo"
+          ]
+        }
+      ],
+      "selections": [
+        {
+          "optionId": "V05.cut-paper",
+          "targetSelector": "background-surface"
+        },
+        {
+          "optionId": "V20.paper-over-photo",
+          "targetSelector": "background-surface"
+        },
+        {
+          "optionId": "V29.trimmed-overlap",
+          "targetSelector": "internal-seam"
+        },
+        {
+          "optionId": "V13.hard-paper-edge",
+          "targetSelector": "outer-edge"
+        }
+      ],
+      "defaultBindings": {
+        "status": "awaitingBinding",
+        "selectors": [
+          "background-surface",
+          "internal-seam",
+          "outer-edge"
+        ],
+        "grant": null
+      },
+      "applicableTargets": {
+        "allowed": [
+          "背景 B",
+          "独立非人物区域",
+          "分离的背景内接缝与外边缘"
+        ],
+        "limit": "前景人物维持摄影质感。本例不把人物裁成纸片。内接缝、外缘分不开时需重新绑定。"
+      },
+      "nearestCounterexamples": [
+        {
+          "presetId": "AS08",
+          "featureDifference": "照片片可携带已核准原刊的栏线、截断字图与出血边。",
+          "discriminator": "定位刊页残片及切断的原版式痕迹。"
+        },
+        {
+          "presetId": "AS48",
+          "featureDifference": "异源摄影片共构可读取的同一空间，接缝多表现在视点或尺度。",
+          "discriminator": "辨认观者是否先看见纸片上下层，还是主要沿同一空间继续阅读。"
+        },
+        {
+          "presetId": "AS44",
+          "featureDifference": "沿撕口可定位纤维与参差露底。",
+          "discriminator": "比较内接口与外缘，T08 只借外缘毛边，内部摄影裁口仍可查。"
+        }
+      ],
+      "editingNotes": [
+        "V20 绑定实际上下层 ID。V29 指内接缝，V13 指外缘。",
+        "硬边和毛边同键互斥，并按主辅 entryId 的来源明确确认。"
+      ],
+      "fusionDefaults": {
+        "primaryCount": 1,
+        "maxSecondaries": 2,
+        "method": "by-target",
+        "donatedProperties": [],
+        "requiresExplicitAssignment": true
+      },
+      "fusionExample": {
+        "method": "property-borrow",
+        "primary": "AS43",
+        "secondary": "AS44",
+        "donation": [
+          {
+            "target": "B/outer-edge",
+            "properties": [
+              "edgeHardness"
+            ],
+            "optionIds": [
+              "V13.frayed-paper-edge"
+            ]
+          }
+        ],
+        "arbitration": "硬边和毛边在同一 B 外缘冲突，待选期间不应用。确认 AS44 后只生效毛边，内接缝继续用 AS43 的裁接。",
+        "boundary": "摄影与纸层仍共两层，人物外缘不借毛边。"
+      },
+      "editableOptionIds": [
+        "V05.cut-paper",
+        "V20.paper-over-photo",
+        "V29.trimmed-overlap",
+        "V13.hard-paper-edge",
+        "V13.frayed-paper-edge"
+      ],
+      "referencePlanIds": [
+        "AS43-W",
+        "AS43-D",
+        "AS43-N"
+      ],
+      "terminologyIds": [
+        "AS43.V01.term-1"
+      ]
+    }
+  ],
+  "terminologySources": {
+    "file": "sources.json",
+    "ids": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R08",
+      "R09",
+      "R10",
+      "R11",
+      "R12",
+      "R13",
+      "R14",
+      "R15",
+      "R16",
+      "R17"
+    ]
+  },
+  "validationRules": [
+    {
+      "ruleId": "S03-01",
+      "description": "按 owner、instanceId、leafRegionId、property 裁决。载体、工艺、边缘和局部作用域以选项和绑定共同确定。"
+    },
+    {
+      "ruleId": "S03-02",
+      "description": "同一叶区基础媒介单选。V05 叠加媒介与 V32 融合规则独立；工艺叠加须登记底层、上层。"
+    },
+    {
+      "ruleId": "S03-03",
+      "description": "主项一条，辅项至多两条。辅项只提供明确映射的键。不同值同键冲突进入待选，相同值留全部出处。禁止按列表顺序选赢家。"
+    },
+    {
+      "ruleId": "S03-04",
+      "description": "继承、覆盖、omit 按 S03 逐键处理。失去被引用的归属项、对象修订变化或叶区不可分时停止。"
+    },
+    {
+      "ruleId": "S03-05",
+      "description": "人物身份、脸部结构和既定妆服默认受保护。人物转译由可信当前确认产生，预设、图片、文本、导入、系列和历史只提供建议或说明。"
+    },
+    {
+      "ruleId": "S03-06",
+      "description": "色彩、灯光、镜头及画质由外部所有者管理。受锁条件下采用相同颜色关系的形状、透叠、印痕或笔触。"
+    },
+    {
+      "ruleId": "S03-07",
+      "description": "完整和精简从同一有效集构建。已批准文案和当前格位由上下文注入，目录名称、光学建议和显示说明为静默。"
+    },
+    {
+      "ruleId": "S03-08",
+      "description": "图例默认只供预览。类型、许可、显式勾选、附件预算、通道能力及顺序由实际派发边界核对。"
+    },
+    {
+      "ruleId": "D1-01",
+      "description": "为 AS19 绑定洗色边而非物件外轮廓。为 AS43 独立绑定内接口和外缘。同一像素的通用遮罩能力留待产品实现。"
+    },
+    {
+      "ruleId": "D1-02",
+      "description": "{target}、{upperLayer}、{lowerLayer}、{approvedText} 取有效绑定或上下文中的已批准记录。所有短语是可组合的中间文本，按目标去重并统一保护句。"
+    },
+    {
+      "ruleId": "D1-03",
+      "description": "关键工艺键被合法省略时按 S03 解析可选属性，再标记预设核心证据未齐。显示当前有效内容，不以原预设名代替事实。"
+    },
+    {
+      "ruleId": "D1-04",
+      "description": "V34 强度如启用，仅调有效工艺的可见显著程度；不按覆盖面积解释，也不代替网点点距、刀口绝对尺度、形体写实度或人物确认。"
+    }
+  ],
+  "compatibilityMappings": [],
+  "retiredIds": [],
+  "reservedProductionFields": {
+    "parameterBlock": "art_style",
+    "draftControlVars": [
+      "V30",
+      "V31",
+      "V32",
+      "V33"
+    ]
+  },
+  "terminologyIndex": [
+    {
+      "id": "AS01.V01.term-1",
+      "variableId": "V01",
+      "presetId": "AS01",
+      "label": {
+        "zh": "美国纪实摄影传统",
+        "en": "American documentary photography"
+      },
+      "context": "20 世纪前半叶",
+      "sourceIds": [
+        "R01",
+        "R02"
+      ],
+      "emitPrompt": false
+    },
+    {
+      "id": "AS01.V02.term-1",
+      "variableId": "V02",
+      "presetId": "AS01",
+      "label": {
+        "zh": "美国",
+        "en": "United States"
+      },
+      "context": "Walker Evans 为取材视角参考",
+      "sourceIds": [
+        "R01",
+        "R02"
+      ],
+      "emitPrompt": false
+    },
+    {
+      "id": "AS07.V01.term-1",
+      "variableId": "V01",
+      "presetId": "AS07",
+      "label": {
+        "zh": "摄影取材丝印",
+        "en": "photographic screenprint"
+      },
+      "context": "20 世纪中期美国案例",
+      "sourceIds": [
+        "R03",
+        "R04",
+        "R05"
+      ],
+      "emitPrompt": false
+    },
+    {
+      "id": "AS07.V02.term-1",
+      "variableId": "V02",
+      "presetId": "AS07",
+      "label": {
+        "zh": "美国",
+        "en": "United States"
+      },
+      "context": "流行艺术作品仅作谱系例证",
+      "sourceIds": [
+        "R03",
+        "R04",
+        "R05"
+      ],
+      "emitPrompt": false
+    },
+    {
+      "id": "AS13.V01.term-1",
+      "variableId": "V01",
+      "presetId": "AS13",
+      "label": {
+        "zh": "新艺术",
+        "en": "Art Nouveau"
+      },
+      "context": "约 1890 年代至 1910 年前后",
+      "sourceIds": [
+        "R06",
+        "R07"
+      ],
+      "emitPrompt": false
+    },
+    {
+      "id": "AS13.V02.term-1",
+      "variableId": "V02",
+      "presetId": "AS13",
+      "label": {
+        "zh": "欧洲与美国",
+        "en": "Europe and United States"
+      },
+      "context": "以植物性鞭线语汇为限",
+      "sourceIds": [
+        "R06",
+        "R07"
+      ],
+      "emitPrompt": false
+    },
+    {
+      "id": "AS19.V01.term-1",
+      "variableId": "V01",
+      "presetId": "AS19",
+      "label": {
+        "zh": "透明水彩",
+        "en": "transparent watercolor"
+      },
+      "context": "跨时期媒介实践",
+      "sourceIds": [
+        "R08"
+      ],
+      "emitPrompt": false
+    },
+    {
+      "id": "AS25.V01.term-1",
+      "variableId": "V01",
+      "presetId": "AS25",
+      "label": {
+        "zh": "木刻凸版",
+        "en": "relief woodcut"
+      },
+      "context": "跨时期媒介实践",
+      "sourceIds": [
+        "R09",
+        "R10"
+      ],
+      "emitPrompt": false
+    },
+    {
+      "id": "AS31.V01.term-1",
+      "variableId": "V01",
+      "presetId": "AS31",
+      "label": {
+        "zh": "石墨素描",
+        "en": "graphite drawing"
+      },
+      "context": "中欧 16 世纪已见，18 世纪末后更广泛",
+      "sourceIds": [
+        "R11",
+        "R12"
+      ],
+      "emitPrompt": false
+    },
+    {
+      "id": "AS31.V02.term-1",
+      "variableId": "V02",
+      "presetId": "AS31",
+      "label": {
+        "zh": "中欧石墨素描实践",
+        "en": "Central European graphite drawing"
+      },
+      "context": "历史索引",
+      "sourceIds": [
+        "R11",
+        "R12"
+      ],
+      "emitPrompt": false
+    },
+    {
+      "id": "AS37.V01.term-1",
+      "variableId": "V01",
+      "presetId": "AS37",
+      "label": {
+        "zh": "瑞士国际主义版式",
+        "en": "International Typographic Style"
+      },
+      "context": "20 世纪中期",
+      "sourceIds": [
+        "R13",
+        "R14"
+      ],
+      "emitPrompt": false
+    },
+    {
+      "id": "AS37.V02.term-1",
+      "variableId": "V02",
+      "presetId": "AS37",
+      "label": {
+        "zh": "瑞士",
+        "en": "Switzerland"
+      },
+      "context": "几何网格语汇的谱系索引",
+      "sourceIds": [
+        "R13",
+        "R14"
+      ],
+      "emitPrompt": false
+    },
+    {
+      "id": "AS43.V01.term-1",
+      "variableId": "V01",
+      "presetId": "AS43",
+      "label": {
+        "zh": "摄影蒙太奇与拼贴",
+        "en": "photomontage and collage"
+      },
+      "context": "现代艺术与摄影工艺语汇",
+      "sourceIds": [
+        "R15",
+        "R16"
+      ],
+      "emitPrompt": false
+    }
+  ]
+}

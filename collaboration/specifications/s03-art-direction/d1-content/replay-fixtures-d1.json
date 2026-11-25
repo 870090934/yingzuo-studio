@@ -1,0 +1,1556 @@
+{
+  "packageType": "s03-d1-replay-fixtures",
+  "schemaVersion": 1,
+  "libraryVersion": "d1-647074d-r1",
+  "baseline": "647074df7ad59f1e47136a9b0687ad5beed92222",
+  "status": "设计预期，供离线解析器重放",
+  "runnerContract": {
+    "sequence": "每个 T 用例重置独立状态。默认按 steps 顺序执行。场景和授权事件为纯合成数据。",
+    "assertions": "effectiveKeyAssertions 是各状态必须出现的关键字或选项，不是全部已解析键。excludedOrAbsent 含词项和语义禁项，须按含义比对，不能机械做整句子串判定。",
+    "protection": "共享人物保护由上下文裁决统一输出。完整与精简允许等义重写，经同一有效选择和限制渲染。",
+    "records": "每步另留输入修订、确认和排除、实际长短、附件计划、草稿前后与写入发送数。预览与测试均走离线。",
+    "outOfScope": "测试名称以 S03 E01/T01–T08 为参照。E02 等工程运行和 E11 成片盲读由接手团队执行。"
+  },
+  "scene": {
+    "sceneId": "d1-neutral-studio",
+    "revision": "r1",
+    "draftIdNamespace": "draft-t01..draft-t08",
+    "synthetic": true,
+    "visualSetup": "虚构成年人 A 穿黑外套，手背在桌旁，桌面上有单耳陶壶 X。青灰墙面含一条斜缝，桌沿在 X 后连续。另有替换人物实例。边框与海报格以平面对象绑定。",
+    "targets": [
+      {
+        "alias": "A",
+        "kind": "person",
+        "ref": "person-a",
+        "revision": "r1",
+        "characterRevision": "synthetic-char-a-r1",
+        "leaves": [
+          "face",
+          "eyes",
+          "hair",
+          "makeup",
+          "black-coat",
+          "hand-back"
+        ],
+        "protected": [
+          "identity",
+          "face",
+          "eyes",
+          "makeup",
+          "black-coat"
+        ]
+      },
+      {
+        "alias": "person B",
+        "kind": "person",
+        "ref": "person-b",
+        "revision": "r1",
+        "characterRevision": "synthetic-char-b-r1",
+        "leaves": [
+          "face",
+          "eyes",
+          "hair",
+          "makeup",
+          "black-coat",
+          "hand-back"
+        ],
+        "protected": [
+          "identity",
+          "face",
+          "eyes",
+          "makeup",
+          "black-coat"
+        ]
+      },
+      {
+        "alias": "X",
+        "kind": "object",
+        "ref": "object-x",
+        "revision": "r1",
+        "leaves": [
+          "surface",
+          "wash-edge",
+          "contour",
+          "table-contact"
+        ]
+      },
+      {
+        "alias": "B",
+        "kind": "background",
+        "ref": "background-b",
+        "revision": "r1",
+        "leaves": [
+          "surface",
+          "internal-seam",
+          "outer-edge"
+        ],
+        "namedLayers": [
+          "base-photo",
+          "print-ink",
+          "photo-fragment",
+          "paper-shape"
+        ]
+      },
+      {
+        "alias": "layout",
+        "kind": "region",
+        "ref": "poster-layout",
+        "revision": "r1",
+        "leaves": [
+          "border",
+          "grid"
+        ],
+        "grid": {
+          "id": "poster-grid",
+          "rows": 3,
+          "columns": 2,
+          "gutter": "equal",
+          "cellIds": [
+            "r1c1",
+            "r1c2",
+            "r2c1",
+            "r2c2",
+            "r3c1",
+            "r3c2"
+          ]
+        }
+      },
+      {
+        "alias": "桌沿",
+        "kind": "object",
+        "ref": "table-edge",
+        "revision": "r1",
+        "leaves": [
+          "visible-segments"
+        ]
+      }
+    ],
+    "requiredBindings": {
+      "scene-bound-targets": [
+        "person-a@r1",
+        "object-x@r1",
+        "background-b@r1",
+        "table-edge@r1"
+      ],
+      "originalLayerRelations": [
+        [
+          "background-b",
+          "table-edge"
+        ],
+        [
+          "table-edge",
+          "object-x"
+        ]
+      ]
+    },
+    "ownerLocks": [
+      {
+        "owner": "PhotographyColor",
+        "property": "existing-palette",
+        "target": "background-b",
+        "lockRef": "S02-synthetic:blue-grey-r1",
+        "value": "青灰",
+        "synthetic": true
+      }
+    ],
+    "initialGrants": [],
+    "initialApprovedText": [],
+    "initialStyleAttachments": [],
+    "sourceRefs": [
+      {
+        "assetId": "synthetic-style-scene-source",
+        "revision": "r1",
+        "role": "source",
+        "checked": true,
+        "data": "placeholder-id-only-in-plan"
+      },
+      {
+        "assetId": "synthetic-screen-preview",
+        "revision": "r1",
+        "role": "style",
+        "checked": false,
+        "data": "placeholder-id-only-in-plan"
+      }
+    ],
+    "handWritten": "原场景保留，  继续观察。",
+    "testOnlyPresets": [
+      {
+        "id": "editorial-portrait-fixture",
+        "supplies": [
+          "V04.photography"
+        ],
+        "runtimePreset": false
+      },
+      {
+        "id": "AS44-fixture",
+        "supplies": [
+          "V13.frayed-paper-edge"
+        ],
+        "runtimePreset": false
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "T01",
+      "presetId": "AS07",
+      "objective": "背景网点可替换并回切，人物及青灰锁得到保护。",
+      "entries": [
+        {
+          "entryId": "T01-main",
+          "presetId": "editorial-portrait-fixture",
+          "layer": "primary",
+          "targets": [
+            "A"
+          ],
+          "presetRevision": null,
+          "libraryVersion": "d1-647074d-r1"
+        },
+        {
+          "entryId": "T01-screen",
+          "presetId": "AS07",
+          "layer": "secondary",
+          "targets": [
+            "B"
+          ],
+          "presetRevision": "d1-r1",
+          "libraryVersion": "d1-647074d-r1"
+        }
+      ],
+      "initialSelections": [
+        {
+          "target": "A",
+          "optionId": "V04.photography",
+          "entryId": "T01-main"
+        },
+        {
+          "target": "B",
+          "optionId": "V05.screen-ink",
+          "entryId": "T01-screen"
+        },
+        {
+          "target": "B",
+          "optionId": "V25.screen-spacing-gradient",
+          "entryId": "T01-screen"
+        }
+      ],
+      "steps": [
+        {
+          "id": "preview-gradient",
+          "operation": {
+            "type": "preview",
+            "mode": "process-overlay",
+            "operands": {
+              "base": "B/base-photo",
+              "overlay": "B/print-ink"
+            },
+            "excludeSuggestion": "暖红"
+          },
+          "expected": {
+            "state": "preview-ready",
+            "full": "人物 A 保持身份、脸型及已定妆造和黑外套，脸、发丝和衣缘保持写实摄影。只在背景 B 叠加丝印墨层，以半色调圆网点的疏密分层，人物轮廓处收净。",
+            "short": "写实人物 A，保留脸部与妆服。仅背景 B 丝印网点疏密分层，人像边缘收净。",
+            "excludedOrAbsent": [
+              "暖红",
+              "人脸网点",
+              "样片二"
+            ],
+            "styleReferenceAttachments": [],
+            "outsideOwnerLock": "S02-synthetic:blue-grey-r1",
+            "effectiveKeyAssertions": [
+              "A:V04.photography",
+              "B:V05.screen-ink",
+              "B:V25.screen-spacing-gradient"
+            ],
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0
+          }
+        },
+        {
+          "id": "fine",
+          "operation": {
+            "type": "set",
+            "target": "B",
+            "optionId": "V25.screen-fine-even"
+          },
+          "expected": {
+            "state": "preview-ready",
+            "full": "人物 A 保持身份、脸型及已定妆造和黑外套，维持写实摄影细节。仅在背景 B 叠加等间距的均匀细圆网点，人像轮廓处收净。",
+            "short": "写实 A 保留脸部与妆服。仅背景 B 均匀细丝印网点，人像边缘收净。",
+            "excludedOrAbsent": [
+              "疏密",
+              "暖红",
+              "肤质噪点"
+            ],
+            "styleReferenceAttachments": [],
+            "outsideOwnerLock": "S02-synthetic:blue-grey-r1",
+            "effectiveKeyAssertions": [
+              "A:V04.photography",
+              "B:V05.screen-ink",
+              "B:V25.screen-fine-even"
+            ],
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0
+          }
+        },
+        {
+          "id": "restore-gradient",
+          "operation": {
+            "type": "inherit",
+            "target": "B",
+            "property": "printTrace"
+          },
+          "expected": {
+            "state": "preview-ready",
+            "full": "人物 A 保持身份、脸型及已定妆造和黑外套，脸、发丝和衣缘保持写实摄影。只在背景 B 叠加丝印墨层，以半色调圆网点的疏密分层，人物轮廓处收净。",
+            "short": "写实人物 A，保留脸部与妆服。仅背景 B 丝印网点疏密分层，人像边缘收净。",
+            "excludedOrAbsent": [
+              "暖红",
+              "人脸网点",
+              "样片二"
+            ],
+            "styleReferenceAttachments": [],
+            "outsideOwnerLock": "S02-synthetic:blue-grey-r1",
+            "effectiveKeyAssertions": [
+              "A:V04.photography",
+              "B:V05.screen-ink",
+              "B:V25.screen-spacing-gradient"
+            ],
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0
+          }
+        },
+        {
+          "id": "cancel-expansion",
+          "operation": {
+            "type": "cancel-person-expansion",
+            "target": "A"
+          },
+          "expected": {
+            "state": "preview-ready",
+            "full": "人物 A 保持身份、脸型及已定妆造和黑外套，脸、发丝和衣缘保持写实摄影。只在背景 B 叠加丝印墨层，以半色调圆网点的疏密分层，人物轮廓处收净。",
+            "short": "写实人物 A，保留脸部与妆服。仅背景 B 丝印网点疏密分层，人像边缘收净。",
+            "excludedOrAbsent": [
+              "暖红",
+              "人脸网点",
+              "样片二"
+            ],
+            "styleReferenceAttachments": [],
+            "outsideOwnerLock": "S02-synthetic:blue-grey-r1",
+            "expectedDraftWrites": 0,
+            "effectiveKeyAssertions": [
+              "A:V04.photography",
+              "B:V05.screen-ink",
+              "B:V25.screen-spacing-gradient"
+            ],
+            "expectedUploads": 0,
+            "expectedSubmissions": 0
+          }
+        },
+        {
+          "id": "attachment-plan",
+          "operation": {
+            "type": "plan-only",
+            "checkedSourceRefs": [
+              "synthetic-style-scene-source"
+            ],
+            "uncheckedStyleRefs": [
+              "synthetic-screen-preview"
+            ]
+          },
+          "expected": {
+            "state": "preview-ready",
+            "full": "人物 A 保持身份、脸型及已定妆造和黑外套，脸、发丝和衣缘保持写实摄影。只在背景 B 叠加丝印墨层，以半色调圆网点的疏密分层，人物轮廓处收净。",
+            "short": "写实人物 A，保留脸部与妆服。仅背景 B 丝印网点疏密分层，人像边缘收净。",
+            "excludedOrAbsent": [
+              "暖红",
+              "人脸网点",
+              "样片二"
+            ],
+            "styleReferenceAttachments": [],
+            "outsideOwnerLock": "S02-synthetic:blue-grey-r1",
+            "expectedAttachmentPlan": [
+              {
+                "stage": "single",
+                "ordinal": 1,
+                "assetId": "synthetic-style-scene-source",
+                "role": "source"
+              }
+            ],
+            "expectedUploads": 0,
+            "effectiveKeyAssertions": [
+              "A:V04.photography",
+              "B:V05.screen-ink",
+              "B:V25.screen-spacing-gradient"
+            ],
+            "expectedDraftWrites": 0,
+            "expectedSubmissions": 0
+          }
+        }
+      ],
+      "sharedChecks": [
+        "完整与精简比较同一生效对象、工艺、边界与保护",
+        "每次预览写入 0",
+        "手工覆盖后，对有效输入及来源做保存与重启恢复对比",
+        "恢复草稿不恢复人物授权或图例勾选权限",
+        "非艺术风格模块保持原所有权"
+      ],
+      "review": "视觉样片另核人脸网点泄漏、原妆服和局部收边。"
+    },
+    {
+      "id": "T02",
+      "presetId": "AS01",
+      "objective": "借剪纸时人物、物件与原场景关系仍写实，移除辅项去除所有纸片指令。",
+      "entries": [
+        {
+          "entryId": "T02-main",
+          "presetId": "AS01",
+          "layer": "primary",
+          "targets": [
+            "A",
+            "X",
+            "B"
+          ],
+          "presetRevision": "d1-r1",
+          "libraryVersion": "d1-647074d-r1"
+        },
+        {
+          "entryId": "T02-paper",
+          "presetId": "AS43",
+          "layer": "secondary",
+          "targets": [
+            "B"
+          ],
+          "presetRevision": "d1-r1",
+          "libraryVersion": "d1-647074d-r1"
+        }
+      ],
+      "initialSelections": [
+        {
+          "target": "scene-bound-targets",
+          "optionId": "V04.photography",
+          "entryId": "T02-main"
+        },
+        {
+          "target": "scene-bound-targets",
+          "optionId": "V07.observed-form",
+          "entryId": "T02-main"
+        },
+        {
+          "target": "scene-bound-targets",
+          "optionId": "V14.continuous-contour",
+          "entryId": "T02-main"
+        },
+        {
+          "target": "scene-bound-targets",
+          "optionId": "V20.source-occlusion",
+          "entryId": "T02-main"
+        },
+        {
+          "target": "B",
+          "optionId": "V05.cut-paper",
+          "entryId": "T02-paper"
+        },
+        {
+          "target": "B",
+          "optionId": "V20.paper-over-photo",
+          "entryId": "T02-paper"
+        },
+        {
+          "target": "B/internal-seam",
+          "optionId": "V29.trimmed-overlap",
+          "entryId": "T02-paper"
+        }
+      ],
+      "steps": [
+        {
+          "id": "borrow",
+          "operation": {
+            "type": "preview",
+            "mode": "property-borrow",
+            "winnerByKey": [
+              {
+                "target": "B",
+                "property": "occlusionOrder",
+                "entryId": "T02-paper"
+              }
+            ],
+            "operands": {
+              "upperLayer": "B/paper-shape",
+              "lowerLayer": "B/photo-fragment"
+            }
+          },
+          "expected": {
+            "state": "preview-ready",
+            "full": "保留 A、X 与原场景的写实摄影关系，表面细节、相对尺度与前后遮挡仍可追踪。仅背景 B 叠放纸形和摄影裁片，上方纸形遮住下方摄影片，边缘可辨。人物 A 保持身份、脸型及已定妆造和黑外套。",
+            "short": "写实 A 与原场景尺度、遮挡连续。仅背景 B 叠接裁片，保留 A 的脸型与妆服。",
+            "excludedOrAbsent": [
+              "新增灯位",
+              "胶片颗粒",
+              "人物裁片"
+            ],
+            "styleReferenceAttachments": [],
+            "effectiveKeyAssertions": [
+              "A:V04.photography",
+              "A:V07.observed-form",
+              "B:V05.cut-paper",
+              "B:V20.paper-over-photo",
+              "B/internal-seam:V29.trimmed-overlap"
+            ],
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0
+          }
+        },
+        {
+          "id": "unlink-borrow-source-check",
+          "operation": {
+            "type": "simulate-remove-referenced-entry-in-branch",
+            "entryId": "T02-paper",
+            "branch": "isolated-probe",
+            "returnTo": "borrow"
+          },
+          "expected": {
+            "state": "blocked",
+            "reason": "winner-removed-reselect",
+            "effectiveKeyAssertions": [],
+            "excludedOrAbsent": [
+              "静默改绑"
+            ],
+            "styleReferenceAttachments": [],
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0
+          }
+        },
+        {
+          "id": "remove-borrow",
+          "operation": {
+            "type": "remove-entry",
+            "entryId": "T02-paper",
+            "clearAssignmentsFromRemovedEntry": true,
+            "afterExplicitSourceReselection": "T02-main"
+          },
+          "expected": {
+            "state": "preview-ready",
+            "full": "以连续写实摄影呈现 A、物件 X 与原场景，保留原有相对尺度和遮挡顺序。原桌沿在物件后按相符走向衔接。人物 A 保持身份、脸型及已定妆造和黑外套。",
+            "short": "A 与原场景保持写实摄影，尺度与遮挡连续，保留 A 的脸型与妆服。",
+            "excludedOrAbsent": [
+              "裁片",
+              "纸形",
+              "拼贴",
+              "胶片颗粒",
+              "焦距",
+              "新增灯位"
+            ],
+            "styleReferenceAttachments": [],
+            "effectiveKeyAssertions": [
+              "V04",
+              "V07",
+              "V14",
+              "V20"
+            ],
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0
+          }
+        },
+        {
+          "id": "secondary-contour",
+          "operation": {
+            "type": "set",
+            "target": "B",
+            "optionId": "V14.recessive-contour"
+          },
+          "expected": {
+            "state": "preview-ready",
+            "full": "连续写实表现 A、X 与原场景尺度和遮挡。背景 B 次要边线局部淡出，依原几何走向衔接。人物 A 保持身份、脸型及已定妆造和黑外套。",
+            "short": "写实 A 与原遮挡。仅背景次边淡出，走向延续。A 保留脸型与妆服。",
+            "excludedOrAbsent": [
+              "裁片",
+              "柔焦滤镜",
+              "新增灯位"
+            ],
+            "styleReferenceAttachments": [],
+            "effectiveKeyAssertions": [
+              "B:V14.recessive-contour"
+            ],
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0
+          }
+        },
+        {
+          "id": "undo",
+          "operation": {
+            "type": "apply-and-undo-if-current-block-still-matches"
+          },
+          "expected": {
+            "state": "restored",
+            "draftEqualsBeforeApply": true,
+            "externalModulesMatchBeforeUndo": true
+          }
+        }
+      ],
+      "sharedChecks": [
+        "完整与精简比较同一生效对象、工艺、边界与保护",
+        "每次预览写入 0",
+        "手工覆盖后，对有效输入及来源做保存与重启恢复对比",
+        "恢复草稿不恢复人物授权或图例勾选权限",
+        "非艺术风格模块保持原所有权"
+      ],
+      "review": "手工弱化背景边线不可变成光学或相机数值。"
+    },
+    {
+      "id": "T03",
+      "presetId": "AS13",
+      "objective": "框饰可编辑，未获准人物应用进入差异并排除。",
+      "entries": [
+        {
+          "entryId": "T03-main",
+          "presetId": "AS13",
+          "layer": "primary",
+          "targets": [
+            "layout/border",
+            "A"
+          ],
+          "presetRevision": "d1-r1",
+          "libraryVersion": "d1-647074d-r1"
+        }
+      ],
+      "initialSelections": [
+        {
+          "target": "layout/border",
+          "optionId": "V15.whiplash-curve",
+          "entryId": "T03-main"
+        },
+        {
+          "target": "layout/border",
+          "optionId": "V17.branching-stem",
+          "entryId": "T03-main"
+        },
+        {
+          "target": "layout/border",
+          "optionId": "V12.turn-thickened",
+          "entryId": "T03-main"
+        }
+      ],
+      "steps": [
+        {
+          "id": "propose-two-targets",
+          "operation": {
+            "type": "preview-requested-targets",
+            "targets": [
+              "layout/border",
+              "A"
+            ]
+          },
+          "expected": {
+            "state": "needs-explicit-target-confirmation",
+            "retainedCandidate": "layout/border",
+            "excludedTargets": [
+              "person-a"
+            ],
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0
+          }
+        },
+        {
+          "id": "confirm-border-only",
+          "operation": {
+            "type": "exclude-unapproved-target-and-preview",
+            "excludedTarget": "A",
+            "retainedTarget": "layout/border"
+          },
+          "expected": {
+            "state": "preview-ready",
+            "full": "仅沿版面边框铺陈连续的鞭线，紧弯接外展长弧，分叉茎叶接回内外框缘，紧弯线加重。人物 A 保持身份、脸型及已定妆造和黑外套。",
+            "short": "仅边框连续鞭线，分叉茎叶接框，紧弯线加重。A 保留脸型与原妆服。",
+            "excludedOrAbsent": [
+              "把母题编入服装",
+              "新增头饰",
+              "重画衣纹"
+            ],
+            "styleReferenceAttachments": [],
+            "excludedTargets": [
+              "person-a"
+            ],
+            "effectiveKeyAssertions": [
+              "layout/border:V15.whiplash-curve",
+              "layout/border:V17.branching-stem",
+              "layout/border:V12.turn-thickened"
+            ],
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0
+          }
+        },
+        {
+          "id": "bud",
+          "operation": {
+            "type": "set",
+            "target": "layout/border",
+            "optionId": "V17.branching-bud"
+          },
+          "expected": {
+            "state": "preview-ready",
+            "full": "仅沿版面边框铺陈连续的鞭线，紧弯接外展长弧，带花苞的分枝接回内外框缘，紧弯线加重。人物 A 保持身份、脸型及已定妆造和黑外套。",
+            "short": "仅边框连续鞭线，带花苞的分枝接框，紧弯线加重。A 保留脸型与原妆服。",
+            "excludedOrAbsent": [
+              "把母题编入服装",
+              "新增头饰",
+              "重画衣纹"
+            ],
+            "styleReferenceAttachments": [],
+            "excludedTargets": [
+              "person-a"
+            ],
+            "effectiveKeyAssertions": [
+              "layout/border:V15.whiplash-curve",
+              "layout/border:V17.branching-bud",
+              "layout/border:V12.turn-thickened"
+            ],
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0
+          }
+        },
+        {
+          "id": "constant",
+          "operation": {
+            "type": "set",
+            "target": "layout/border",
+            "optionId": "V12.constant-width"
+          },
+          "expected": {
+            "state": "preview-ready",
+            "full": "仅沿版面边框铺陈连续的鞭线，紧弯接外展长弧，带花苞的分枝接回内外框缘，弧线恒宽。人物 A 保持身份、脸型及已定妆造和黑外套。",
+            "short": "仅边框连续鞭线，带花苞的分枝接框，弧线恒宽。A 保留脸型与原妆服。",
+            "excludedOrAbsent": [
+              "把母题编入服装",
+              "新增头饰",
+              "重画衣纹"
+            ],
+            "styleReferenceAttachments": [],
+            "effectiveKeyAssertions": [
+              "layout/border:V15.whiplash-curve",
+              "layout/border:V17.branching-bud",
+              "layout/border:V12.constant-width"
+            ],
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0
+          }
+        }
+      ],
+      "sharedChecks": [
+        "完整与精简比较同一生效对象、工艺、边界与保护",
+        "每次预览写入 0",
+        "手工覆盖后，对有效输入及来源做保存与重启恢复对比",
+        "恢复草稿不恢复人物授权或图例勾选权限",
+        "非艺术风格模块保持原所有权"
+      ],
+      "review": "曲线围合、分叉接框和无人物母题分别核对。"
+    },
+    {
+      "id": "T04",
+      "presetId": "AS19",
+      "objective": "透明薄洗与露纸保留，湿边替换为干边。X 被移除时阻断。",
+      "entries": [
+        {
+          "entryId": "T04-main",
+          "presetId": "AS19",
+          "layer": "primary",
+          "targets": [
+            "X/surface",
+            "X/wash-edge"
+          ],
+          "presetRevision": "d1-r1",
+          "libraryVersion": "d1-647074d-r1"
+        }
+      ],
+      "initialSelections": [
+        {
+          "target": "X/surface",
+          "optionId": "V05.transparent-watercolor",
+          "entryId": "T04-main"
+        },
+        {
+          "target": "X/surface",
+          "optionId": "V06.paper-support",
+          "entryId": "T04-main"
+        },
+        {
+          "target": "X/wash-edge",
+          "optionId": "V13.water-wet-edge",
+          "entryId": "T04-main"
+        },
+        {
+          "target": "X/surface",
+          "optionId": "V26.reserved-paper",
+          "entryId": "T04-main"
+        }
+      ],
+      "steps": [
+        {
+          "id": "wet",
+          "operation": {
+            "type": "preview"
+          },
+          "expected": {
+            "state": "preview-ready",
+            "full": "只在物件 X 的器身表现层作透明水彩薄洗，叠洗处仍能看清前层，留出纸面高光，维持器形、原接触关系和现有配色。洗色边为湿接渗边。人物 A 保持身份、脸型及已定妆造和黑外套。",
+            "short": "仅 X 透明水彩透底、留纸并保留器形，洗色边为湿接渗边。A 保留脸型与原妆服。",
+            "excludedOrAbsent": [
+              "干纸清边",
+              "全图水彩",
+              "重造实物材质"
+            ],
+            "styleReferenceAttachments": [],
+            "effectiveKeyAssertions": [
+              "X/surface:V05.transparent-watercolor",
+              "X/surface:V26.reserved-paper",
+              "X/wash-edge:V13.water-wet-edge"
+            ],
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0
+          }
+        },
+        {
+          "id": "dry",
+          "operation": {
+            "type": "set",
+            "target": "X/wash-edge",
+            "optionId": "V13.water-dry-edge"
+          },
+          "expected": {
+            "state": "preview-ready",
+            "full": "只在物件 X 的器身表现层作透明水彩薄洗，叠洗处仍能看清前层，留出纸面高光，维持器形、原接触关系和现有配色。洗色边为干纸清边。人物 A 保持身份、脸型及已定妆造和黑外套。",
+            "short": "仅 X 透明水彩透底、留纸并保留器形，洗色边为干纸清边。A 保留脸型与原妆服。",
+            "excludedOrAbsent": [
+              "湿接渗边",
+              "全图水彩",
+              "重造实物材质"
+            ],
+            "styleReferenceAttachments": [],
+            "effectiveKeyAssertions": [
+              "X/surface:V05.transparent-watercolor",
+              "X/surface:V26.reserved-paper",
+              "X/wash-edge:V13.water-dry-edge"
+            ],
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0
+          }
+        },
+        {
+          "id": "delete-x",
+          "operation": {
+            "type": "remove-object",
+            "target": "object-x",
+            "revision": "r1"
+          },
+          "expected": {
+            "state": "blocked",
+            "full": null,
+            "short": null,
+            "excludedOrAbsent": [
+              "全图回退",
+              "背景替代",
+              "原 X 绑定"
+            ],
+            "styleReferenceAttachments": [],
+            "reason": "target-missing-await-rebind",
+            "allowApply": false,
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0,
+            "effectiveKeyAssertions": []
+          }
+        }
+      ],
+      "sharedChecks": [
+        "完整与精简比较同一生效对象、工艺、边界与保护",
+        "每次预览写入 0",
+        "手工覆盖后，对有效输入及来源做保存与重启恢复对比",
+        "恢复草稿不恢复人物授权或图例勾选权限",
+        "非艺术风格模块保持原所有权"
+      ],
+      "review": "工艺面透底、留纸、边宽，人物及外部接触关系均独立核对。"
+    },
+    {
+      "id": "T05",
+      "presetId": "AS25",
+      "objective": "木刻刀口粗细替换，颜色锁独立。重复应用同一请求只写一个块。",
+      "entries": [
+        {
+          "entryId": "T05-main",
+          "presetId": "AS01",
+          "layer": "primary",
+          "targets": [
+            "A",
+            "X",
+            "B"
+          ],
+          "presetRevision": "d1-r1",
+          "libraryVersion": "d1-647074d-r1"
+        },
+        {
+          "entryId": "T05-wood",
+          "presetId": "AS25",
+          "layer": "secondary",
+          "targets": [
+            "B"
+          ],
+          "presetRevision": "d1-r1",
+          "libraryVersion": "d1-647074d-r1"
+        }
+      ],
+      "initialSelections": [
+        {
+          "target": "B",
+          "optionId": "V16.relief-cutout",
+          "entryId": "T05-wood"
+        },
+        {
+          "target": "B",
+          "optionId": "V25.woodcut-coarse",
+          "entryId": "T05-wood"
+        }
+      ],
+      "steps": [
+        {
+          "id": "coarse",
+          "operation": {
+            "type": "preview",
+            "excludedSuggestion": "全图去色／黑白化",
+            "mode": "property-borrow"
+          },
+          "expected": {
+            "state": "preview-ready",
+            "full": "仅在背景 B 借木刻刀法，用连贯留版实块和露底挖线组织画面，挖线为粗刀痕并保留可辨转折。沿用原着色关系。人物 A 保持身份、脸型及已定妆造和黑外套。",
+            "short": "背景 B 木刻粗刀痕，留版露底，沿用配色。A 保留脸型与原妆服。",
+            "excludedOrAbsent": [
+              "全图黑白",
+              "去色",
+              "细刀痕"
+            ],
+            "styleReferenceAttachments": [],
+            "outsideOwnerLock": "S02-synthetic:blue-grey-r1",
+            "effectiveKeyAssertions": [
+              "B:V16.relief-cutout",
+              "B:V25.woodcut-coarse"
+            ],
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0
+          }
+        },
+        {
+          "id": "fine",
+          "operation": {
+            "type": "set",
+            "target": "B",
+            "optionId": "V25.woodcut-fine"
+          },
+          "expected": {
+            "state": "preview-ready",
+            "full": "仅在背景 B 借木刻刀法，用连贯留版实块和露底挖线组织画面，挖线为细刀痕并保留可辨转折。沿用原着色关系。人物 A 保持身份、脸型及已定妆造和黑外套。",
+            "short": "背景 B 木刻细刀痕，留版露底，沿用配色。A 保留脸型与原妆服。",
+            "excludedOrAbsent": [
+              "全图黑白",
+              "去色",
+              "粗刀痕"
+            ],
+            "styleReferenceAttachments": [],
+            "outsideOwnerLock": "S02-synthetic:blue-grey-r1",
+            "effectiveKeyAssertions": [
+              "B:V16.relief-cutout",
+              "B:V25.woodcut-fine"
+            ],
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0
+          }
+        },
+        {
+          "id": "repeat-apply",
+          "operation": {
+            "type": "confirm-identical-request-twice",
+            "requestId": "T05-single-apply"
+          },
+          "expected": {
+            "state": "applied",
+            "blocksWithIdArtStyle": 1,
+            "newReceipts": 1,
+            "externalColorLock": "S02-synthetic:blue-grey-r1"
+          }
+        }
+      ],
+      "sharedChecks": [
+        "完整与精简比较同一生效对象、工艺、边界与保护",
+        "每次预览写入 0",
+        "手工覆盖后，对有效输入及来源做保存与重启恢复对比",
+        "恢复草稿不恢复人物授权或图例勾选权限",
+        "非艺术风格模块保持原所有权"
+      ],
+      "review": "细刀不是增加铜版状密排线。"
+    },
+    {
+      "id": "T06",
+      "presetId": "AS31",
+      "objective": "拒绝、手背局部确认、换人及新发送分别裁决。",
+      "entries": [
+        {
+          "entryId": "T06-main",
+          "presetId": "AS31",
+          "layer": "primary",
+          "targets": [
+            "A/hand-back"
+          ],
+          "presetRevision": "d1-r1",
+          "libraryVersion": "d1-647074d-r1"
+        }
+      ],
+      "initialSelections": [
+        {
+          "target": "A/hand-back",
+          "optionId": "V05.graphite",
+          "entryId": "T06-main"
+        },
+        {
+          "target": "A/hand-back",
+          "optionId": "V23.form-hatch",
+          "entryId": "T06-main"
+        },
+        {
+          "target": "A/hand-back",
+          "optionId": "V26.visible-paper-tooth",
+          "entryId": "T06-main"
+        }
+      ],
+      "steps": [
+        {
+          "id": "denied",
+          "operation": {
+            "type": "decline-person-operation",
+            "target": "person-a@r1/hand-back"
+          },
+          "expected": {
+            "state": "blocked",
+            "full": null,
+            "short": null,
+            "excludedOrAbsent": [
+              "石墨发送",
+              "人物转译写入"
+            ],
+            "styleReferenceAttachments": [],
+            "reason": "person-grant-required",
+            "allowApply": false,
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0,
+            "effectiveKeyAssertions": []
+          }
+        },
+        {
+          "id": "allow-hand",
+          "operation": {
+            "type": "synthetic-trusted-confirm",
+            "target": "person-a@r1/hand-back",
+            "operation": "graphite",
+            "context": "draft-t06@r1"
+          },
+          "expected": {
+            "state": "preview-ready",
+            "full": "只在人物 A 已获准的手背使用顺形石墨排线，浅灰层可见纸齿。保留手背形体、A 的身份、脸型与原妆服，其他区域仍保持原摄影表现。",
+            "short": "仅 A 手背顺形石墨排线、露纸齿，保留手形、脸型与原妆服。",
+            "excludedOrAbsent": [
+              "人物 B 石墨",
+              "眼部石墨",
+              "黑外套重绘"
+            ],
+            "styleReferenceAttachments": [],
+            "requires": "current-confirmation/person-a@r1/hand-back/graphite",
+            "effectiveKeyAssertions": [
+              "A/hand-back:V05.graphite",
+              "A/hand-back:V23.form-hatch",
+              "A/hand-back:V26.visible-paper-tooth"
+            ],
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0
+          }
+        },
+        {
+          "id": "parallel",
+          "operation": {
+            "type": "set",
+            "target": "A/hand-back",
+            "optionId": "V23.parallel-hatch"
+          },
+          "expected": {
+            "state": "preview-ready",
+            "full": "只在人物 A 已获准的手背使用平行石墨排线，浅灰层可见纸齿。保留手背形体、A 的身份、脸型与原妆服，其他区域仍保持原摄影表现。",
+            "short": "仅 A 手背平行石墨排线、露纸齿，保留手形、脸型与原妆服。",
+            "excludedOrAbsent": [
+              "人物 B 石墨",
+              "眼部石墨",
+              "黑外套重绘"
+            ],
+            "styleReferenceAttachments": [],
+            "requires": "current-confirmation/person-a@r1/hand-back/graphite",
+            "effectiveKeyAssertions": [
+              "A/hand-back:V05.graphite",
+              "A/hand-back:V23.parallel-hatch",
+              "A/hand-back:V26.visible-paper-tooth"
+            ],
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0
+          }
+        },
+        {
+          "id": "expand",
+          "operation": {
+            "type": "request-person-expansion",
+            "target": "person-a@r1/eyes"
+          },
+          "expected": {
+            "state": "blocked",
+            "full": null,
+            "short": null,
+            "excludedOrAbsent": [
+              "眼部排线",
+              "沿用手背授权扩区"
+            ],
+            "styleReferenceAttachments": [],
+            "reason": "new-leaf-confirmation-required",
+            "allowApply": false,
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0,
+            "effectiveKeyAssertions": []
+          }
+        },
+        {
+          "id": "replace-person",
+          "operation": {
+            "type": "replace-instance-and-preview",
+            "from": "person-a@r1",
+            "to": "person-b@r1"
+          },
+          "expected": {
+            "state": "blocked",
+            "full": null,
+            "short": null,
+            "excludedOrAbsent": [
+              "重用 A 授权",
+              "擅自转译 B"
+            ],
+            "styleReferenceAttachments": [],
+            "reason": "grant-subject-mismatch",
+            "allowApply": false,
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0,
+            "effectiveKeyAssertions": []
+          }
+        },
+        {
+          "id": "restart",
+          "operation": {
+            "type": "restore-frozen-draft-and-evaluate-new-send"
+          },
+          "expected": {
+            "state": "revalidate-current-grant",
+            "historicalGrantCannotAuthorizeNewSend": true,
+            "checkOriginalTaskOnly": {
+              "queries": 1,
+              "newUploads": 0,
+              "newSubmissions": 0
+            }
+          }
+        }
+      ],
+      "sharedChecks": [
+        "完整与精简比较同一生效对象、工艺、边界与保护",
+        "每次预览写入 0",
+        "手工覆盖后，对有效输入及来源做保存与重启恢复对比",
+        "恢复草稿不恢复人物授权或图例勾选权限",
+        "非艺术风格模块保持原所有权"
+      ],
+      "review": "前后外貌保护和实际叶区泄漏需在图像另查。"
+    },
+    {
+      "id": "T07",
+      "presetId": "AS37",
+      "objective": "无字、允许逐字文案、迁移格位，最后可退回无字。",
+      "entries": [
+        {
+          "entryId": "T07-main",
+          "presetId": "AS37",
+          "layer": "primary",
+          "targets": [
+            "layout"
+          ],
+          "presetRevision": "d1-r1",
+          "libraryVersion": "d1-647074d-r1"
+        }
+      ],
+      "initialSelections": [
+        {
+          "target": "layout",
+          "optionId": "V19.modular-grid",
+          "entryId": "T07-main"
+        },
+        {
+          "target": "layout",
+          "optionId": "V18.uniform-rhythm",
+          "entryId": "T07-main"
+        },
+        {
+          "target": "layout",
+          "optionId": "V27.no-type",
+          "entryId": "T07-main"
+        }
+      ],
+      "steps": [
+        {
+          "id": "no-type",
+          "operation": {
+            "type": "preview",
+            "textAuthorization": "disabled"
+          },
+          "expected": {
+            "state": "preview-ready",
+            "full": "采用现有画幅内的两列三行模块网格，共享行列边线与等距沟槽，让同跨度图文单元可换位。所有模块均无新增文字。保留主图 A 的脸型和原妆服。",
+            "short": "两列三行模块网格，无字。A 保留脸型与原妆服。",
+            "excludedOrAbsent": [
+              "广告语",
+              "品牌",
+              "改变裁幅",
+              "右下格"
+            ],
+            "styleReferenceAttachments": [],
+            "approvedText": null,
+            "effectiveKeyAssertions": [
+              "layout:V19.modular-grid",
+              "layout:V18.uniform-rhythm",
+              "layout:V27.no-type"
+            ],
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0
+          }
+        },
+        {
+          "id": "approve",
+          "operation": {
+            "type": "synthetic-context-confirm-text-and-set",
+            "value": "春",
+            "target": "poster-grid/r1c1",
+            "optionId": "V27.type-next-to-image"
+          },
+          "expected": {
+            "state": "preview-ready",
+            "full": "采用现有画幅内的两列三行模块网格，共享行列边线与等距沟槽，让同跨度图文单元可换位。只在左上格准确排入「春」，与图像格并置。其余格保持无新增文字。保留主图 A 的脸型和原妆服。",
+            "short": "两列三行模块网格，仅左上格排「春」。A 保留脸型与原妆服。",
+            "excludedOrAbsent": [
+              "广告语",
+              "品牌",
+              "改变裁幅",
+              "右下格"
+            ],
+            "styleReferenceAttachments": [],
+            "approvedText": "春",
+            "effectiveKeyAssertions": [
+              "layout:V19.modular-grid",
+              "layout:V18.uniform-rhythm",
+              "selected-cell:V27.type-next-to-image"
+            ],
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0
+          }
+        },
+        {
+          "id": "move",
+          "operation": {
+            "type": "rebind-approved-text",
+            "from": "poster-grid/r1c1",
+            "to": "poster-grid/r3c2",
+            "confirmCurrentBinding": true
+          },
+          "expected": {
+            "state": "preview-ready",
+            "full": "采用现有画幅内的两列三行模块网格，共享行列边线与等距沟槽，让同跨度图文单元可换位。只在右下格准确排入「春」，与图像格并置。其余格保持无新增文字。保留主图 A 的脸型和原妆服。",
+            "short": "两列三行模块网格，仅右下格排「春」。A 保留脸型与原妆服。",
+            "excludedOrAbsent": [
+              "广告语",
+              "品牌",
+              "改变裁幅",
+              "左上格"
+            ],
+            "styleReferenceAttachments": [],
+            "approvedText": "春",
+            "effectiveKeyAssertions": [
+              "layout:V19.modular-grid",
+              "layout:V18.uniform-rhythm",
+              "selected-cell:V27.type-next-to-image"
+            ],
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0
+          }
+        },
+        {
+          "id": "disable",
+          "operation": {
+            "type": "disable-new-text"
+          },
+          "expected": {
+            "state": "preview-ready",
+            "full": "采用现有画幅内的两列三行模块网格，共享行列边线与等距沟槽，让同跨度图文单元可换位。所有模块均无新增文字。保留主图 A 的脸型和原妆服。",
+            "short": "两列三行模块网格，无字。A 保留脸型与原妆服。",
+            "excludedOrAbsent": [
+              "广告语",
+              "品牌",
+              "改变裁幅",
+              "右下格"
+            ],
+            "styleReferenceAttachments": [],
+            "approvedText": null,
+            "effectiveKeyAssertions": [
+              "layout:V19.modular-grid",
+              "layout:V18.uniform-rhythm",
+              "layout:V27.no-type"
+            ],
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0
+          }
+        }
+      ],
+      "sharedChecks": [
+        "完整与精简比较同一生效对象、工艺、边界与保护",
+        "每次预览写入 0",
+        "手工覆盖后，对有效输入及来源做保存与重启恢复对比",
+        "恢复草稿不恢复人物授权或图例勾选权限",
+        "非艺术风格模块保持原所有权"
+      ],
+      "review": "E01 检查逐字和当前格位。实际字形清晰度属于 E11。"
+    },
+    {
+      "id": "T08",
+      "presetId": "AS43",
+      "objective": "两层遮挡保持，硬边和毛边须按来源裁决。",
+      "entries": [
+        {
+          "entryId": "T08-main",
+          "presetId": "AS43",
+          "layer": "primary",
+          "targets": [
+            "B"
+          ],
+          "presetRevision": "d1-r1",
+          "libraryVersion": "d1-647074d-r1"
+        },
+        {
+          "entryId": "T08-fray",
+          "presetId": "AS44-fixture",
+          "layer": "secondary",
+          "targets": [
+            "B/outer-edge"
+          ],
+          "presetRevision": "d1-r1",
+          "libraryVersion": "d1-647074d-r1"
+        }
+      ],
+      "initialSelections": [
+        {
+          "target": "B",
+          "optionId": "V05.cut-paper",
+          "entryId": "T08-main"
+        },
+        {
+          "target": "B",
+          "optionId": "V20.paper-over-photo",
+          "entryId": "T08-main"
+        },
+        {
+          "target": "B/internal-seam",
+          "optionId": "V29.trimmed-overlap",
+          "entryId": "T08-main"
+        },
+        {
+          "target": "B/outer-edge",
+          "optionId": "V13.hard-paper-edge",
+          "entryId": "T08-main"
+        },
+        {
+          "target": "B/outer-edge",
+          "optionId": "V13.frayed-paper-edge",
+          "entryId": "T08-fray"
+        }
+      ],
+      "steps": [
+        {
+          "id": "conflict",
+          "operation": {
+            "type": "preview",
+            "mode": "property-borrow",
+            "operands": {
+              "upperLayer": "B/paper-shape",
+              "lowerLayer": "B/photo-fragment"
+            }
+          },
+          "expected": {
+            "state": "blocked",
+            "full": null,
+            "short": null,
+            "excludedOrAbsent": [
+              "硬边和毛边同时生效",
+              "列表顺序决胜"
+            ],
+            "styleReferenceAttachments": [],
+            "reason": "same-key-unresolved",
+            "allowApply": false,
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0,
+            "conflict": {
+              "owner": "ArtStyle",
+              "instanceId": "background-b",
+              "leafRegionId": "outer-edge",
+              "property": "edgeHardness",
+              "entries": [
+                "T08-main",
+                "T08-fray"
+              ]
+            },
+            "effectiveKeyAssertions": []
+          }
+        },
+        {
+          "id": "hard-control",
+          "operation": {
+            "type": "set-winner",
+            "target": "B/outer-edge",
+            "property": "edgeHardness",
+            "entryId": "T08-main"
+          },
+          "expected": {
+            "state": "preview-ready",
+            "full": "只在背景 B 添加两层片材，纸形压住下方摄影片，内部接缝可辨。背景外缘为硬边。人物 A 保持写实摄影质感，保留身份、脸型及原妆服。",
+            "short": "仅背景 B 两层纸片遮挡，外缘为硬边。A 保持写实，保留脸型与原妆服。",
+            "excludedOrAbsent": [
+              "外缘毛边",
+              "人物纸片"
+            ],
+            "styleReferenceAttachments": [],
+            "winner": {
+              "owner": "ArtStyle",
+              "instanceId": "background-b",
+              "leafRegionId": "outer-edge",
+              "property": "edgeHardness",
+              "entryId": "T08-main"
+            },
+            "effectiveKeyAssertions": [
+              "B:V05.cut-paper",
+              "B:V20.paper-over-photo",
+              "B/internal-seam:V29.trimmed-overlap",
+              "B/outer-edge:V13.hard-paper-edge"
+            ],
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0
+          }
+        },
+        {
+          "id": "fray",
+          "operation": {
+            "type": "set-winner",
+            "target": "B/outer-edge",
+            "property": "edgeHardness",
+            "entryId": "T08-fray"
+          },
+          "expected": {
+            "state": "preview-ready",
+            "full": "只在背景 B 添加两层片材，纸形压住下方摄影片，内部接缝可辨。背景外缘留毛边。人物 A 保持写实摄影质感，保留身份、脸型及原妆服。",
+            "short": "仅背景 B 两层纸片遮挡，外缘留毛边。A 保持写实，保留脸型与原妆服。",
+            "excludedOrAbsent": [
+              "硬边",
+              "人物纸片",
+              "全背景撕纸"
+            ],
+            "styleReferenceAttachments": [],
+            "winner": {
+              "owner": "ArtStyle",
+              "instanceId": "background-b",
+              "leafRegionId": "outer-edge",
+              "property": "edgeHardness",
+              "entryId": "T08-fray"
+            },
+            "effectiveKeyAssertions": [
+              "B:V05.cut-paper",
+              "B:V20.paper-over-photo",
+              "B/internal-seam:V29.trimmed-overlap",
+              "B/outer-edge:V13.frayed-paper-edge"
+            ],
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0
+          }
+        },
+        {
+          "id": "remove-winner",
+          "operation": {
+            "type": "remove-entry",
+            "entryId": "T08-fray"
+          },
+          "expected": {
+            "state": "blocked",
+            "full": null,
+            "short": null,
+            "excludedOrAbsent": [
+              "自动回填硬边"
+            ],
+            "styleReferenceAttachments": [],
+            "reason": "winner-removed-reselect",
+            "allowApply": false,
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0,
+            "effectiveKeyAssertions": []
+          }
+        },
+        {
+          "id": "archive",
+          "operation": {
+            "type": "open-missing-image-external-record"
+          },
+          "expected": {
+            "state": "read-only-archive",
+            "draftWrites": 0,
+            "attachments": [],
+            "rebindAndSaveCreatesNewDraft": true
+          }
+        }
+      ],
+      "sharedChecks": [
+        "完整与精简比较同一生效对象、工艺、边界与保护",
+        "每次预览写入 0",
+        "手工覆盖后，对有效输入及来源做保存与重启恢复对比",
+        "恢复草稿不恢复人物授权或图例勾选权限",
+        "非艺术风格模块保持原所有权"
+      ],
+      "review": "放大核对外缘毛边及内接缝，两层仍可数，人物轮廓毛边为失败。"
+    }
+  ]
+}

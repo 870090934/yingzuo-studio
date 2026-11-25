@@ -1,0 +1,1023 @@
+{
+  "packageType": "s03-d1-reference-production-plan",
+  "schemaVersion": 1,
+  "status": "图例方案待制图及独立审读",
+  "libraryVersion": "d1-647074d-r1",
+  "productionStandard": {
+    "output": "每套至少有一张整体正例和一张同题同色同构图的近邻整图，工艺局部从原图保存原生像素。八套均指定局部或布局观察图。",
+    "sameScene": "采用 replay-fixtures-d1.json 的原创合成舞台。可用 2400×1800 sRGB 主图作为工作分辨率。各组相机、场景对象、相对位置、外部照明、分配色值及裁幅用同一份冻结底，同时保留语义目标及绘制图层。版式反例仅调整需要辨识的编排关系，其他可保留的尺寸、位置和视觉占比尽量匹配。",
+    "positioning": "建议 A 位于 x 0.22–0.54，手背接在桌沿附近，X 位于 x 0.62–0.86；各组可围绕同一底图定位。每条归一化 ROI 是制图约定，成图清单填实际像素矩形并记录源图摘要。",
+    "detailedOutput": "工艺局部使用原生 1:1 像素裁切，另有需要可给标明插值方式的 2:1 显示版。标注倍率、对应原图位置和检测的特征。内部样片保留未标原图，讲解标注单独输出。",
+    "blindReview": "整体对逐组给匿名号，图像顺序随机，先让两名独立审读者各自定位两项正例证据、解释对照区别，再对照局部与来源记录。未能一致定位时回到制图或参数定义复核。",
+    "rights": "作者实际交付后填原始材料、素材许可、实际作者、制作方式、许可原文及引用。另列包内分发、向模型发送两种权限，默认均未授权、不勾选。技术文献只作来源链接。",
+    "font": "使用可追踪的原创「春」字轮廓，或预先登记并复核具体字体、版本及字库许可。成图正文只排入测试获准字；标识和箭头放在外层说明。",
+    "rightsRecordRequiredAfterProduction": [
+      "assetId",
+      "revision",
+      "sha256",
+      "stylePreset",
+      "relations",
+      "author",
+      "source",
+      "method",
+      "componentsWithRights",
+      "evidenceRef",
+      "creditLineOriginal",
+      "allowedUses",
+      "expiresOn",
+      "reviewer",
+      "reviewedOn",
+      "packageDistribution",
+      "modelTransmission"
+    ]
+  },
+  "groups": [
+    {
+      "presetId": "AS01",
+      "referenceSet": "AS01-demo",
+      "matchedCounterexample": "AS43",
+      "sourceIds": [
+        "R01",
+        "R02"
+      ],
+      "cannotConcludeFromPixels": "同样的视觉连续性可由合成得到，不能确证拍摄现场或纪实来源。",
+      "items": [
+        {
+          "plannedAssetId": "AS01-W",
+          "presetId": "AS01",
+          "plannedRevision": "r1",
+          "actualRevision": null,
+          "sha256": null,
+          "relation": {
+            "counterpart": "AS01-N"
+          },
+          "kind": "整体",
+          "features": [
+            "AS01.F1",
+            "AS01.F2"
+          ],
+          "brief": "以原始摄影式合成场景保留桌沿、墙缝、陶壶与 A 的尺度和前后。桌沿应从 X 后延续，壶底贴桌面。保留 A 的发丝、原妆服与黑外套。",
+          "captionStartsWith": "模拟工艺",
+          "maker": null,
+          "originalityPlan": "按 D1 构图与变量制作原创合成图，馆藏图片不进入制作材料",
+          "source": "D1 图例生产方案",
+          "components": [
+            "自制人物、黑外套、陶壶及背景合成底",
+            "本方案指定的原创局部工艺层"
+          ],
+          "releaseAuthorization": {
+            "status": "待逐件确认",
+            "evidenceRef": null,
+            "creditLineOriginal": null,
+            "allowedUses": [],
+            "expiresOn": null,
+            "packageDistribution": "未授权",
+            "modelTransmission": "未授权",
+            "reviewer": null,
+            "reviewedOn": null
+          },
+          "referenceDefaultSelected": false
+        },
+        {
+          "plannedAssetId": "AS01-D",
+          "presetId": "AS01",
+          "plannedRevision": "r1",
+          "actualRevision": null,
+          "sha256": null,
+          "relation": {
+            "parent": "AS01-W"
+          },
+          "kind": "局部",
+          "features": [
+            "AS01.F1",
+            "AS01.F2"
+          ],
+          "brief": "取壶底、桌沿恢复段和墙缝交遇处。核对遮挡的两段同向端点、壶底与桌面接触。",
+          "captionStartsWith": "模拟工艺",
+          "maker": null,
+          "originalityPlan": "按 D1 构图与变量制作原创合成图，馆藏图片不进入制作材料",
+          "source": "D1 图例生产方案",
+          "components": [
+            "自制人物、黑外套、陶壶及背景合成底",
+            "本方案指定的原创局部工艺层"
+          ],
+          "releaseAuthorization": {
+            "status": "待逐件确认",
+            "evidenceRef": null,
+            "creditLineOriginal": null,
+            "allowedUses": [],
+            "expiresOn": null,
+            "packageDistribution": "未授权",
+            "modelTransmission": "未授权",
+            "reviewer": null,
+            "reviewedOn": null
+          },
+          "referenceDefaultSelected": false,
+          "relativeRoi": "x: 0.57–0.86，y: 0.56–0.76",
+          "scale": "1:1 原生像素"
+        },
+        {
+          "plannedAssetId": "AS01-N",
+          "presetId": "AS01",
+          "plannedRevision": "r1",
+          "actualRevision": null,
+          "sha256": null,
+          "relation": {
+            "counterpart": "AS01-W",
+            "nearPresetId": "AS43"
+          },
+          "kind": "反例",
+          "features": [
+            "AS01.F1",
+            "AS01.F2"
+          ],
+          "brief": "只让原墙缝收在摄影裁口，另一纸形压过裁口。保留壶、桌沿、人物及色彩位置。盲审先指出被裁断的线，再判断片层上下。",
+          "captionStartsWith": "模拟工艺",
+          "maker": null,
+          "originalityPlan": "按 D1 构图与变量制作原创合成图，馆藏图片不进入制作材料",
+          "source": "D1 图例生产方案",
+          "components": [
+            "自制人物、黑外套、陶壶及背景合成底",
+            "本方案指定的原创局部工艺层"
+          ],
+          "releaseAuthorization": {
+            "status": "待逐件确认",
+            "evidenceRef": null,
+            "creditLineOriginal": null,
+            "allowedUses": [],
+            "expiresOn": null,
+            "packageDistribution": "未授权",
+            "modelTransmission": "未授权",
+            "reviewer": null,
+            "reviewedOn": null
+          },
+          "referenceDefaultSelected": false
+        }
+      ]
+    },
+    {
+      "presetId": "AS07",
+      "referenceSet": "AS07-demo",
+      "matchedCounterexample": "AS28",
+      "sourceIds": [
+        "R03",
+        "R04",
+        "R05"
+      ],
+      "cannotConcludeFromPixels": "网点外观不能确证真实丝网、目数、印刷设备或化学配方。",
+      "items": [
+        {
+          "plannedAssetId": "AS07-W",
+          "presetId": "AS07",
+          "plannedRevision": "r1",
+          "actualRevision": null,
+          "sha256": null,
+          "relation": {
+            "counterpart": "AS07-N"
+          },
+          "kind": "整体",
+          "features": [
+            "AS07.F1",
+            "AS07.F2"
+          ],
+          "brief": "对同摄影底仅在青灰墙面叠丝印圆点。背景保留两个不同点距带，人物发际与外套肩缘干净。原妆服底图沿用同一合成渲染。",
+          "captionStartsWith": "模拟工艺",
+          "maker": null,
+          "originalityPlan": "按 D1 构图与变量制作原创合成图，馆藏图片不进入制作材料",
+          "source": "D1 图例生产方案",
+          "components": [
+            "自制人物、黑外套、陶壶及背景合成底",
+            "本方案指定的原创局部工艺层"
+          ],
+          "releaseAuthorization": {
+            "status": "待逐件确认",
+            "evidenceRef": null,
+            "creditLineOriginal": null,
+            "allowedUses": [],
+            "expiresOn": null,
+            "packageDistribution": "未授权",
+            "modelTransmission": "未授权",
+            "reviewer": null,
+            "reviewedOn": null
+          },
+          "referenceDefaultSelected": false
+        },
+        {
+          "plannedAssetId": "AS07-D",
+          "presetId": "AS07",
+          "plannedRevision": "r1",
+          "actualRevision": null,
+          "sha256": null,
+          "relation": {
+            "parent": "AS07-W"
+          },
+          "kind": "局部",
+          "features": [
+            "AS07.F1",
+            "AS07.F2"
+          ],
+          "brief": "同时取背景相邻两个点距带和肩缘收边。圆点设计直径 5 原始像素，梯度参考近邻中心距 12→7 原始像素。另制等距细点直径 3、点距 8 的切换对照。取样用于讲解，不写入生成参数。",
+          "captionStartsWith": "模拟工艺",
+          "maker": null,
+          "originalityPlan": "按 D1 构图与变量制作原创合成图，馆藏图片不进入制作材料",
+          "source": "D1 图例生产方案",
+          "components": [
+            "自制人物、黑外套、陶壶及背景合成底",
+            "本方案指定的原创局部工艺层"
+          ],
+          "releaseAuthorization": {
+            "status": "待逐件确认",
+            "evidenceRef": null,
+            "creditLineOriginal": null,
+            "allowedUses": [],
+            "expiresOn": null,
+            "packageDistribution": "未授权",
+            "modelTransmission": "未授权",
+            "reviewer": null,
+            "reviewedOn": null
+          },
+          "referenceDefaultSelected": false,
+          "relativeRoi": "x: 0.10–0.49，y: 0.26–0.42（肩缘须进入窗口）",
+          "scale": "1:1 原生像素"
+        },
+        {
+          "plannedAssetId": "AS07-N",
+          "presetId": "AS07",
+          "plannedRevision": "r1",
+          "actualRevision": null,
+          "sha256": null,
+          "relation": {
+            "counterpart": "AS07-W",
+            "nearPresetId": "AS28"
+          },
+          "kind": "反例",
+          "features": [
+            "AS07.F1",
+            "AS07.F2"
+          ],
+          "brief": "保持同等印面占比与青灰关系，在同一位置改成两版平整印色的遮挡边和叠压。不要故意挪动印版来代替叠压证据。",
+          "captionStartsWith": "模拟工艺",
+          "maker": null,
+          "originalityPlan": "按 D1 构图与变量制作原创合成图，馆藏图片不进入制作材料",
+          "source": "D1 图例生产方案",
+          "components": [
+            "自制人物、黑外套、陶壶及背景合成底",
+            "本方案指定的原创局部工艺层"
+          ],
+          "releaseAuthorization": {
+            "status": "待逐件确认",
+            "evidenceRef": null,
+            "creditLineOriginal": null,
+            "allowedUses": [],
+            "expiresOn": null,
+            "packageDistribution": "未授权",
+            "modelTransmission": "未授权",
+            "reviewer": null,
+            "reviewedOn": null
+          },
+          "referenceDefaultSelected": false
+        }
+      ]
+    },
+    {
+      "presetId": "AS13",
+      "referenceSet": "AS13-demo",
+      "matchedCounterexample": "AS14",
+      "sourceIds": [
+        "R06",
+        "R07"
+      ],
+      "cannotConcludeFromPixels": "枝茎与鞭线支持新艺术语汇判据，不能确定真实作品时期、产地或作者。",
+      "items": [
+        {
+          "plannedAssetId": "AS13-W",
+          "presetId": "AS13",
+          "plannedRevision": "r1",
+          "actualRevision": null,
+          "sha256": null,
+          "relation": {
+            "counterpart": "AS13-N"
+          },
+          "kind": "整体",
+          "features": [
+            "AS13.F1",
+            "AS13.F2"
+          ],
+          "brief": "在相同版面外围布置连续鞭线与分叉茎叶，紧弯和外展长弧至少跨一个边角。人物、壶、原照片内部按同一合成底锁定。",
+          "captionStartsWith": "模拟工艺",
+          "maker": null,
+          "originalityPlan": "按 D1 构图与变量制作原创合成图，馆藏图片不进入制作材料",
+          "source": "D1 图例生产方案",
+          "components": [
+            "自制人物、黑外套、陶壶及背景合成底",
+            "本方案指定的原创局部工艺层"
+          ],
+          "releaseAuthorization": {
+            "status": "待逐件确认",
+            "evidenceRef": null,
+            "creditLineOriginal": null,
+            "allowedUses": [],
+            "expiresOn": null,
+            "packageDistribution": "未授权",
+            "modelTransmission": "未授权",
+            "reviewer": null,
+            "reviewedOn": null
+          },
+          "referenceDefaultSelected": false
+        },
+        {
+          "plannedAssetId": "AS13-D",
+          "presetId": "AS13",
+          "plannedRevision": "r1",
+          "actualRevision": null,
+          "sha256": null,
+          "relation": {
+            "parent": "AS13-W"
+          },
+          "kind": "局部",
+          "features": [
+            "AS13.F1",
+            "AS13.F2"
+          ],
+          "brief": "取版面上角两个边带交接处，审读笔宽、鞭线回弯和枝茎回接。枝叶末端另有一个简洁接框点。",
+          "captionStartsWith": "模拟工艺",
+          "maker": null,
+          "originalityPlan": "按 D1 构图与变量制作原创合成图，馆藏图片不进入制作材料",
+          "source": "D1 图例生产方案",
+          "components": [
+            "自制人物、黑外套、陶壶及背景合成底",
+            "本方案指定的原创局部工艺层"
+          ],
+          "releaseAuthorization": {
+            "status": "待逐件确认",
+            "evidenceRef": null,
+            "creditLineOriginal": null,
+            "allowedUses": [],
+            "expiresOn": null,
+            "packageDistribution": "未授权",
+            "modelTransmission": "未授权",
+            "reviewer": null,
+            "reviewedOn": null
+          },
+          "referenceDefaultSelected": false,
+          "relativeRoi": "x: 0.03–0.24，y: 0.03–0.24",
+          "scale": "1:1 原生像素"
+        },
+        {
+          "plannedAssetId": "AS13-N",
+          "presetId": "AS13",
+          "plannedRevision": "r1",
+          "actualRevision": null,
+          "sha256": null,
+          "relation": {
+            "counterpart": "AS13-W",
+            "nearPresetId": "AS14"
+          },
+          "kind": "反例",
+          "features": [
+            "AS13.F1",
+            "AS13.F2"
+          ],
+          "brief": "使用同色同厚外框和大致相同的装饰占幅，将紧弯长弧替换为轴对称阶梯与扇放射。人物造型和图边尺寸保持相同。",
+          "captionStartsWith": "模拟工艺",
+          "maker": null,
+          "originalityPlan": "按 D1 构图与变量制作原创合成图，馆藏图片不进入制作材料",
+          "source": "D1 图例生产方案",
+          "components": [
+            "自制人物、黑外套、陶壶及背景合成底",
+            "本方案指定的原创局部工艺层"
+          ],
+          "releaseAuthorization": {
+            "status": "待逐件确认",
+            "evidenceRef": null,
+            "creditLineOriginal": null,
+            "allowedUses": [],
+            "expiresOn": null,
+            "packageDistribution": "未授权",
+            "modelTransmission": "未授权",
+            "reviewer": null,
+            "reviewedOn": null
+          },
+          "referenceDefaultSelected": false
+        }
+      ]
+    },
+    {
+      "presetId": "AS19",
+      "referenceSet": "AS19-demo",
+      "matchedCounterexample": "AS20",
+      "sourceIds": [
+        "R08"
+      ],
+      "cannotConcludeFromPixels": "叠洗、纸白和渗边是呈现线索，不能确定真实颜料、胶、含水量或纸张成分。",
+      "items": [
+        {
+          "plannedAssetId": "AS19-W",
+          "presetId": "AS19",
+          "plannedRevision": "r1",
+          "actualRevision": null,
+          "sha256": null,
+          "relation": {
+            "counterpart": "AS19-N"
+          },
+          "kind": "整体",
+          "features": [
+            "AS19.F1",
+            "AS19.F2"
+          ],
+          "brief": "只将 X 器肩和器身替换为透明水彩表现，维持外轮廓、单耳弧和桌面接触。器身有两笔同色系透明薄洗，最亮位置留底纸。",
+          "captionStartsWith": "模拟工艺",
+          "maker": null,
+          "originalityPlan": "按 D1 构图与变量制作原创合成图，馆藏图片不进入制作材料",
+          "source": "D1 图例生产方案",
+          "components": [
+            "自制人物、黑外套、陶壶及背景合成底",
+            "本方案指定的原创局部工艺层"
+          ],
+          "releaseAuthorization": {
+            "status": "待逐件确认",
+            "evidenceRef": null,
+            "creditLineOriginal": null,
+            "allowedUses": [],
+            "expiresOn": null,
+            "packageDistribution": "未授权",
+            "modelTransmission": "未授权",
+            "reviewer": null,
+            "reviewedOn": null
+          },
+          "referenceDefaultSelected": false
+        },
+        {
+          "plannedAssetId": "AS19-D",
+          "presetId": "AS19",
+          "plannedRevision": "r1",
+          "actualRevision": null,
+          "sha256": null,
+          "relation": {
+            "parent": "AS19-W"
+          },
+          "kind": "局部",
+          "features": [
+            "AS19.F1",
+            "AS19.F2"
+          ],
+          "brief": "取器肩留纸与两个薄洗层的边界。留一条器身底层细线横跨重叠区，靠湿边渐退过渡。另制相同取样的干纸清边切换图。",
+          "captionStartsWith": "模拟工艺",
+          "maker": null,
+          "originalityPlan": "按 D1 构图与变量制作原创合成图，馆藏图片不进入制作材料",
+          "source": "D1 图例生产方案",
+          "components": [
+            "自制人物、黑外套、陶壶及背景合成底",
+            "本方案指定的原创局部工艺层"
+          ],
+          "releaseAuthorization": {
+            "status": "待逐件确认",
+            "evidenceRef": null,
+            "creditLineOriginal": null,
+            "allowedUses": [],
+            "expiresOn": null,
+            "packageDistribution": "未授权",
+            "modelTransmission": "未授权",
+            "reviewer": null,
+            "reviewedOn": null
+          },
+          "referenceDefaultSelected": false,
+          "relativeRoi": "x: 0.64–0.84，y: 0.47–0.68",
+          "scale": "1:1 原生像素"
+        },
+        {
+          "plannedAssetId": "AS19-N",
+          "presetId": "AS19",
+          "plannedRevision": "r1",
+          "actualRevision": null,
+          "sha256": null,
+          "relation": {
+            "counterpart": "AS19-W",
+            "nearPresetId": "AS20"
+          },
+          "kind": "反例",
+          "features": [
+            "AS19.F1",
+            "AS19.F2"
+          ],
+          "brief": "保持器形、亮暗与颜色关系。在第二次施材处用哑光不透明色覆盖底层标记，同一轮廓位置比较干净覆盖边与透明交界。",
+          "captionStartsWith": "模拟工艺",
+          "maker": null,
+          "originalityPlan": "按 D1 构图与变量制作原创合成图，馆藏图片不进入制作材料",
+          "source": "D1 图例生产方案",
+          "components": [
+            "自制人物、黑外套、陶壶及背景合成底",
+            "本方案指定的原创局部工艺层"
+          ],
+          "releaseAuthorization": {
+            "status": "待逐件确认",
+            "evidenceRef": null,
+            "creditLineOriginal": null,
+            "allowedUses": [],
+            "expiresOn": null,
+            "packageDistribution": "未授权",
+            "modelTransmission": "未授权",
+            "reviewer": null,
+            "reviewedOn": null
+          },
+          "referenceDefaultSelected": false
+        }
+      ]
+    },
+    {
+      "presetId": "AS25",
+      "referenceSet": "AS25-demo",
+      "matchedCounterexample": "AS26",
+      "sourceIds": [
+        "R09",
+        "R10"
+      ],
+      "cannotConcludeFromPixels": "图面不能确证真实凸版材料、刀具或印压。粗口与细口也可并存于不同木刻实践。",
+      "items": [
+        {
+          "plannedAssetId": "AS25-W",
+          "presetId": "AS25",
+          "plannedRevision": "r1",
+          "actualRevision": null,
+          "sha256": null,
+          "relation": {
+            "counterpart": "AS25-N"
+          },
+          "kind": "整体",
+          "features": [
+            "AS25.F1",
+            "AS25.F2"
+          ],
+          "brief": "只在青灰背景构造留版实块及露底挖线，人物和器物沿用摄影底。实块轮廓清楚，可见楔形刀起笔和折线转向。",
+          "captionStartsWith": "模拟工艺",
+          "maker": null,
+          "originalityPlan": "按 D1 构图与变量制作原创合成图，馆藏图片不进入制作材料",
+          "source": "D1 图例生产方案",
+          "components": [
+            "自制人物、黑外套、陶壶及背景合成底",
+            "本方案指定的原创局部工艺层"
+          ],
+          "releaseAuthorization": {
+            "status": "待逐件确认",
+            "evidenceRef": null,
+            "creditLineOriginal": null,
+            "allowedUses": [],
+            "expiresOn": null,
+            "packageDistribution": "未授权",
+            "modelTransmission": "未授权",
+            "reviewer": null,
+            "reviewedOn": null
+          },
+          "referenceDefaultSelected": false
+        },
+        {
+          "plannedAssetId": "AS25-D",
+          "presetId": "AS25",
+          "plannedRevision": "r1",
+          "actualRevision": null,
+          "sha256": null,
+          "relation": {
+            "parent": "AS25-W"
+          },
+          "kind": "局部",
+          "features": [
+            "AS25.F1",
+            "AS25.F2"
+          ],
+          "brief": "取同一实块中的三个刀口端点，粗细两个状态固定线数量、角度和起点。合成原图可设粗口约 10–14 像素、细口约 4–6 像素，本数值仅用于局部可读性。",
+          "captionStartsWith": "模拟工艺",
+          "maker": null,
+          "originalityPlan": "按 D1 构图与变量制作原创合成图，馆藏图片不进入制作材料",
+          "source": "D1 图例生产方案",
+          "components": [
+            "自制人物、黑外套、陶壶及背景合成底",
+            "本方案指定的原创局部工艺层"
+          ],
+          "releaseAuthorization": {
+            "status": "待逐件确认",
+            "evidenceRef": null,
+            "creditLineOriginal": null,
+            "allowedUses": [],
+            "expiresOn": null,
+            "packageDistribution": "未授权",
+            "modelTransmission": "未授权",
+            "reviewer": null,
+            "reviewedOn": null
+          },
+          "referenceDefaultSelected": false,
+          "relativeRoi": "x: 0.61–0.86，y: 0.18–0.39",
+          "scale": "1:1 原生像素"
+        },
+        {
+          "plannedAssetId": "AS25-N",
+          "presetId": "AS25",
+          "plannedRevision": "r1",
+          "actualRevision": null,
+          "sha256": null,
+          "relation": {
+            "counterpart": "AS25-W",
+            "nearPresetId": "AS26"
+          },
+          "kind": "反例",
+          "features": [
+            "AS25.F1",
+            "AS25.F2"
+          ],
+          "brief": "固定构图和各区平均明度，改为亮底上多组着墨凹线式排线积调。让刀口露底与细线积调的图底极性可被辨读。",
+          "captionStartsWith": "模拟工艺",
+          "maker": null,
+          "originalityPlan": "按 D1 构图与变量制作原创合成图，馆藏图片不进入制作材料",
+          "source": "D1 图例生产方案",
+          "components": [
+            "自制人物、黑外套、陶壶及背景合成底",
+            "本方案指定的原创局部工艺层"
+          ],
+          "releaseAuthorization": {
+            "status": "待逐件确认",
+            "evidenceRef": null,
+            "creditLineOriginal": null,
+            "allowedUses": [],
+            "expiresOn": null,
+            "packageDistribution": "未授权",
+            "modelTransmission": "未授权",
+            "reviewer": null,
+            "reviewedOn": null
+          },
+          "referenceDefaultSelected": false
+        }
+      ]
+    },
+    {
+      "presetId": "AS31",
+      "referenceSet": "AS31-demo",
+      "matchedCounterexample": "AS33",
+      "sourceIds": [
+        "R11",
+        "R12"
+      ],
+      "cannotConcludeFromPixels": "画面无法证明实际使用了石墨、人物授权成立或身份保真。授权证据从事件记录核对。",
+      "items": [
+        {
+          "plannedAssetId": "AS31-W",
+          "presetId": "AS31",
+          "plannedRevision": "r1",
+          "actualRevision": null,
+          "sha256": null,
+          "relation": {
+            "counterpart": "AS31-N"
+          },
+          "kind": "整体",
+          "features": [
+            "AS31.F1",
+            "AS31.F2"
+          ],
+          "brief": "在唯一虚构人物 A 的手背使用沿体面转向的浅灰石墨，保持手背原形、脸型、妆服和其他区域。可附同位置手背的未处理源图对比。",
+          "captionStartsWith": "模拟工艺",
+          "maker": null,
+          "originalityPlan": "按 D1 构图与变量制作原创合成图，馆藏图片不进入制作材料",
+          "source": "D1 图例生产方案",
+          "components": [
+            "自制人物、黑外套、陶壶及背景合成底",
+            "本方案指定的原创局部工艺层"
+          ],
+          "releaseAuthorization": {
+            "status": "待逐件确认",
+            "evidenceRef": null,
+            "creditLineOriginal": null,
+            "allowedUses": [],
+            "expiresOn": null,
+            "packageDistribution": "未授权",
+            "modelTransmission": "未授权",
+            "reviewer": null,
+            "reviewedOn": null
+          },
+          "referenceDefaultSelected": false
+        },
+        {
+          "plannedAssetId": "AS31-D",
+          "presetId": "AS31",
+          "plannedRevision": "r1",
+          "actualRevision": null,
+          "sha256": null,
+          "relation": {
+            "parent": "AS31-W"
+          },
+          "kind": "局部",
+          "features": [
+            "AS31.F1",
+            "AS31.F2"
+          ],
+          "brief": "取手背浅灰体面，一处可见顺形笔束转向，一处可见纸齿。再裁一小窗覆盖手腕边界、眼睛与袖口，便于比对风格隔离。眼睛窗与袖口窗分别存档，不用合成拼窗代替原裁切。",
+          "captionStartsWith": "模拟工艺",
+          "maker": null,
+          "originalityPlan": "按 D1 构图与变量制作原创合成图，馆藏图片不进入制作材料",
+          "source": "D1 图例生产方案",
+          "components": [
+            "自制人物、黑外套、陶壶及背景合成底",
+            "本方案指定的原创局部工艺层"
+          ],
+          "releaseAuthorization": {
+            "status": "待逐件确认",
+            "evidenceRef": null,
+            "creditLineOriginal": null,
+            "allowedUses": [],
+            "expiresOn": null,
+            "packageDistribution": "未授权",
+            "modelTransmission": "未授权",
+            "reviewer": null,
+            "reviewedOn": null
+          },
+          "referenceDefaultSelected": false,
+          "relativeRoi": "x: 0.36–0.47，y: 0.64–0.76",
+          "scale": "1:1 原生像素"
+        },
+        {
+          "plannedAssetId": "AS31-N",
+          "presetId": "AS31",
+          "plannedRevision": "r1",
+          "actualRevision": null,
+          "sha256": null,
+          "relation": {
+            "counterpart": "AS31-W",
+            "nearPresetId": "AS33"
+          },
+          "kind": "反例",
+          "features": [
+            "AS31.F1",
+            "AS31.F2"
+          ],
+          "brief": "只在同一手背叶区替换成两向以上的钢笔交叉排线，保留起停及接笔。保持整体调子相近、衣袖与手形一致，审核纸齿与墨线终止差异。",
+          "captionStartsWith": "模拟工艺",
+          "maker": null,
+          "originalityPlan": "按 D1 构图与变量制作原创合成图，馆藏图片不进入制作材料",
+          "source": "D1 图例生产方案",
+          "components": [
+            "自制人物、黑外套、陶壶及背景合成底",
+            "本方案指定的原创局部工艺层"
+          ],
+          "releaseAuthorization": {
+            "status": "待逐件确认",
+            "evidenceRef": null,
+            "creditLineOriginal": null,
+            "allowedUses": [],
+            "expiresOn": null,
+            "packageDistribution": "未授权",
+            "modelTransmission": "未授权",
+            "reviewer": null,
+            "reviewedOn": null
+          },
+          "referenceDefaultSelected": false
+        }
+      ]
+    },
+    {
+      "presetId": "AS37",
+      "referenceSet": "AS37-demo",
+      "matchedCounterexample": "AS42",
+      "sourceIds": [
+        "R13",
+        "R14"
+      ],
+      "cannotConcludeFromPixels": "网格与指定文字是两项独立证据，指令满足与成片字形、位置的视觉通过分别记录。",
+      "items": [
+        {
+          "plannedAssetId": "AS37-W",
+          "presetId": "AS37",
+          "plannedRevision": "r1",
+          "actualRevision": null,
+          "sha256": null,
+          "relation": {
+            "counterpart": "AS37-N"
+          },
+          "kind": "整体",
+          "features": [
+            "AS37.F1",
+            "AS37.F2"
+          ],
+          "brief": "相同画面外框内组织两列三行模块网格。A 与 X 图像格至少有两单元可同跨度换位，沟槽等距。制无字版及两张仅「春」格位不同的整版，不额外排案例标签进入成图。",
+          "captionStartsWith": "模拟工艺",
+          "maker": null,
+          "originalityPlan": "按 D1 构图与变量制作原创合成图，馆藏图片不进入制作材料",
+          "source": "D1 图例生产方案",
+          "components": [
+            "自制人物、黑外套、陶壶及背景合成底",
+            "本方案指定的原创局部工艺层",
+            "版面基础图形、原创春字轮廓或已核验字库"
+          ],
+          "releaseAuthorization": {
+            "status": "待逐件确认",
+            "evidenceRef": null,
+            "creditLineOriginal": null,
+            "allowedUses": [],
+            "expiresOn": null,
+            "packageDistribution": "未授权",
+            "modelTransmission": "未授权",
+            "reviewer": null,
+            "reviewedOn": null
+          },
+          "referenceDefaultSelected": false
+        },
+        {
+          "plannedAssetId": "AS37-D",
+          "presetId": "AS37",
+          "plannedRevision": "r1",
+          "actualRevision": null,
+          "sha256": null,
+          "relation": {
+            "parent": "AS37-W"
+          },
+          "kind": "局部",
+          "features": [
+            "AS37.F1",
+            "AS37.F2"
+          ],
+          "brief": "从网格拐角取相邻两行两列的沟槽及边线，再按相同画幅单独查看两个文字格位状态。绘制的导引线只出现在讲解覆盖层。",
+          "captionStartsWith": "模拟工艺",
+          "maker": null,
+          "originalityPlan": "按 D1 构图与变量制作原创合成图，馆藏图片不进入制作材料",
+          "source": "D1 图例生产方案",
+          "components": [
+            "自制人物、黑外套、陶壶及背景合成底",
+            "本方案指定的原创局部工艺层",
+            "版面基础图形、原创春字轮廓或已核验字库"
+          ],
+          "releaseAuthorization": {
+            "status": "待逐件确认",
+            "evidenceRef": null,
+            "creditLineOriginal": null,
+            "allowedUses": [],
+            "expiresOn": null,
+            "packageDistribution": "未授权",
+            "modelTransmission": "未授权",
+            "reviewer": null,
+            "reviewedOn": null
+          },
+          "referenceDefaultSelected": false,
+          "relativeRoi": "x: 0.36–0.64，y: 0.28–0.69",
+          "scale": "1:1 原生像素"
+        },
+        {
+          "plannedAssetId": "AS37-N",
+          "presetId": "AS37",
+          "plannedRevision": "r1",
+          "actualRevision": null,
+          "sha256": null,
+          "relation": {
+            "counterpart": "AS37-W",
+            "nearPresetId": "AS42"
+          },
+          "kind": "反例",
+          "features": [
+            "AS37.F1",
+            "AS37.F2"
+          ],
+          "brief": "主图、标题或图注按信息顺序编排。保持相同图片、文案、色彩、外框、主要占幅和尺度。对照只调整模块形状和读序组织，形成无法按等模换位的布局。",
+          "captionStartsWith": "模拟工艺",
+          "maker": null,
+          "originalityPlan": "按 D1 构图与变量制作原创合成图，馆藏图片不进入制作材料",
+          "source": "D1 图例生产方案",
+          "components": [
+            "自制人物、黑外套、陶壶及背景合成底",
+            "本方案指定的原创局部工艺层",
+            "版面基础图形、原创春字轮廓或已核验字库"
+          ],
+          "releaseAuthorization": {
+            "status": "待逐件确认",
+            "evidenceRef": null,
+            "creditLineOriginal": null,
+            "allowedUses": [],
+            "expiresOn": null,
+            "packageDistribution": "未授权",
+            "modelTransmission": "未授权",
+            "reviewer": null,
+            "reviewedOn": null
+          },
+          "referenceDefaultSelected": false
+        }
+      ]
+    },
+    {
+      "presetId": "AS43",
+      "referenceSet": "AS43-demo",
+      "matchedCounterexample": "AS08",
+      "sourceIds": [
+        "R15",
+        "R16"
+      ],
+      "cannotConcludeFromPixels": "纸边、遮挡和接合只证明画面特征，不能确认真的剪贴、复拍或使用杂志。",
+      "items": [
+        {
+          "plannedAssetId": "AS43-W",
+          "presetId": "AS43",
+          "plannedRevision": "r1",
+          "actualRevision": null,
+          "sha256": null,
+          "relation": {
+            "counterpart": "AS43-N"
+          },
+          "kind": "整体",
+          "features": [
+            "AS43.F1",
+            "AS43.F2"
+          ],
+          "brief": "在 B 上放置摄影片和独立纸形，上纸形部分压住摄影片，摄影内容在裁口终止。A、X 都在原有前景位置且保留摄影细节。基准对照可见硬外缘，变体只在 B/outer-edge 呈毛边。",
+          "captionStartsWith": "模拟工艺",
+          "maker": null,
+          "originalityPlan": "按 D1 构图与变量制作原创合成图，馆藏图片不进入制作材料",
+          "source": "D1 图例生产方案",
+          "components": [
+            "自制人物、黑外套、陶壶及背景合成底",
+            "本方案指定的原创局部工艺层"
+          ],
+          "releaseAuthorization": {
+            "status": "待逐件确认",
+            "evidenceRef": null,
+            "creditLineOriginal": null,
+            "allowedUses": [],
+            "expiresOn": null,
+            "packageDistribution": "未授权",
+            "modelTransmission": "未授权",
+            "reviewer": null,
+            "reviewedOn": null
+          },
+          "referenceDefaultSelected": false
+        },
+        {
+          "plannedAssetId": "AS43-D",
+          "presetId": "AS43",
+          "plannedRevision": "r1",
+          "actualRevision": null,
+          "sha256": null,
+          "relation": {
+            "parent": "AS43-W"
+          },
+          "kind": "局部",
+          "features": [
+            "AS43.F1",
+            "AS43.F2"
+          ],
+          "brief": "取两片重合的 T 形节点与未重合的外边缘。内接口用可见裁切接缝，两态对比仅切换外缘纤维，按同一窗口观察两层仍可数。",
+          "captionStartsWith": "模拟工艺",
+          "maker": null,
+          "originalityPlan": "按 D1 构图与变量制作原创合成图，馆藏图片不进入制作材料",
+          "source": "D1 图例生产方案",
+          "components": [
+            "自制人物、黑外套、陶壶及背景合成底",
+            "本方案指定的原创局部工艺层"
+          ],
+          "releaseAuthorization": {
+            "status": "待逐件确认",
+            "evidenceRef": null,
+            "creditLineOriginal": null,
+            "allowedUses": [],
+            "expiresOn": null,
+            "packageDistribution": "未授权",
+            "modelTransmission": "未授权",
+            "reviewer": null,
+            "reviewedOn": null
+          },
+          "referenceDefaultSelected": false,
+          "relativeRoi": "x: 0.59–0.87，y: 0.19–0.42",
+          "scale": "1:1 原生像素"
+        },
+        {
+          "plannedAssetId": "AS43-N",
+          "presetId": "AS43",
+          "plannedRevision": "r1",
+          "actualRevision": null,
+          "sha256": null,
+          "relation": {
+            "counterpart": "AS43-W",
+            "nearPresetId": "AS08"
+          },
+          "kind": "反例",
+          "features": [
+            "AS43.F1",
+            "AS43.F2"
+          ],
+          "brief": "在同片形及重叠位置改成原创模拟编辑页片，带短栏线、无意义裁切图形与出血边残片。AS48 备选对照以同一景物两张来源片拼接可续读空间，在接合处保留尺度或视点细差。",
+          "captionStartsWith": "模拟工艺",
+          "maker": null,
+          "originalityPlan": "按 D1 构图与变量制作原创合成图，馆藏图片不进入制作材料",
+          "source": "D1 图例生产方案",
+          "components": [
+            "自制人物、黑外套、陶壶及背景合成底",
+            "本方案指定的原创局部工艺层"
+          ],
+          "releaseAuthorization": {
+            "status": "待逐件确认",
+            "evidenceRef": null,
+            "creditLineOriginal": null,
+            "allowedUses": [],
+            "expiresOn": null,
+            "packageDistribution": "未授权",
+            "modelTransmission": "未授权",
+            "reviewer": null,
+            "reviewedOn": null
+          },
+          "referenceDefaultSelected": false
+        }
+      ]
+    }
+  ]
+}
