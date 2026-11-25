@@ -1,0 +1,1666 @@
+{
+  "packageType": "yingzuo-s03-portrait-look-r02-review-delta-01",
+  "schemaVersion": 1,
+  "status": "DISCUSSION_ONLY",
+  "notExecutable": true,
+  "lookRegistrationBlocked": true,
+  "productionPresetIds": [],
+  "defaultGrants": [],
+  "defaultAttachments": [],
+  "followupTo": {
+    "pullRequest": 24,
+    "reviewId": 6060866297,
+    "reviewUrl": "https://github.com/870090934/yingzuo-studio/pull/24#pullrequestreview-6060866297",
+    "commit": "65ac97dc34253ac4dbd0bff80491c41d7854b12a"
+  },
+  "precedence": {
+    "baseInputs": [
+      {
+        "commit": "65ac97dc34253ac4dbd0bff80491c41d7854b12a",
+        "path": "collaboration/specifications/s03-art-direction/portrait-first/research-first8/r02/portrait-look-r02.proposal.json"
+      },
+      {
+        "commit": "65ac97dc34253ac4dbd0bff80491c41d7854b12a",
+        "path": "collaboration/specifications/s03-art-direction/portrait-first/research-first8/portrait-look-first8.proposal.json"
+      }
+    ],
+    "policy": "仅为本轮独立复审叠加勘误。历史文件按固定提交只读。此 JSON 无生产注册权。"
+  },
+  "protections": {
+    "principle": "身份、妆服、服装、道具及姿态保有独立当次来源。原妆服等概括句不能抵消漏掉的被锁定事实。取景之外保持绑定，不能为了句子而强加道具或扩裁幅。",
+    "classifier": "固定样例用文字片段与同一组有效锚键双重检查。生产语义还需正式编译器按键核验，独立运行另验。",
+    "profiles": [
+      {
+        "id": "COS-WARDROBE",
+        "studyId": "ST-COSPLAY",
+        "anchors": [
+          {
+            "key": "cos.makeup.eye-layout",
+            "phrase": "原眼妆",
+            "src": {
+              "sourceId": "WA-COS",
+              "revision": "r1",
+              "fixtureOnly": true
+            },
+            "characteristic": "眼妆形态与位置",
+            "keptIn": [
+              "full",
+              "short"
+            ]
+          },
+          {
+            "key": "cos.headpiece.placement",
+            "phrase": "头饰原位",
+            "src": {
+              "sourceId": "WA-COS",
+              "revision": "r1",
+              "fixtureOnly": true
+            },
+            "characteristic": "同一头饰及位置",
+            "keptIn": [
+              "full",
+              "short"
+            ]
+          },
+          {
+            "key": "cos.coat.silhouette",
+            "phrase": "燕尾外套原廓形",
+            "src": {
+              "sourceId": "WA-COS",
+              "revision": "r1",
+              "fixtureOnly": true
+            },
+            "characteristic": "外套形制",
+            "keptIn": [
+              "full",
+              "short"
+            ]
+          },
+          {
+            "key": "cos.cuff.layer-count",
+            "phrase": "双层袖口",
+            "src": {
+              "sourceId": "WA-COS",
+              "revision": "r1",
+              "fixtureOnly": true
+            },
+            "characteristic": "袖口两层接缝",
+            "keptIn": [
+              "full",
+              "short"
+            ]
+          },
+          {
+            "key": "cos.brooch.shape-count",
+            "phrase": "单枚圆胸针",
+            "src": {
+              "sourceId": "WA-COS",
+              "revision": "r1",
+              "fixtureOnly": true
+            },
+            "characteristic": "数目一、圆形",
+            "keptIn": [
+              "full",
+              "short"
+            ]
+          },
+          {
+            "key": "cos.brooch.placement",
+            "phrase": "胸针在左襟原位",
+            "src": {
+              "sourceId": "WA-COS",
+              "revision": "r1",
+              "fixtureOnly": true
+            },
+            "characteristic": "本合成图例所确认的位置",
+            "keptIn": [
+              "full",
+              "short"
+            ]
+          },
+          {
+            "key": "cos.prop.folding-shape",
+            "phrase": "折叠扇原形",
+            "src": {
+              "sourceId": "X-FAN",
+              "revision": "r1",
+              "fixtureOnly": true
+            },
+            "characteristic": "折叠扇的形制",
+            "keptIn": [
+              "full",
+              "short"
+            ]
+          },
+          {
+            "key": "cos.prop.holder",
+            "phrase": "A 右手持握",
+            "src": {
+              "sourceId": "POSE-COS",
+              "revision": "r1",
+              "fixtureOnly": true
+            },
+            "characteristic": "本合成示例的既定持握人和侧别",
+            "keptIn": [
+              "full",
+              "short"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "SERIES-WARDROBE",
+        "studyId": "ST-SERIES",
+        "anchors": [
+          {
+            "key": "series.makeup.eye-layout",
+            "phrase": "原眼妆",
+            "src": {
+              "sourceId": "WA-SER",
+              "revision": "r1",
+              "fixtureOnly": true
+            },
+            "characteristic": "原妆位置不漂移",
+            "keptIn": [
+              "full",
+              "short"
+            ]
+          },
+          {
+            "key": "series.coat.silhouette",
+            "phrase": "原外套廓形",
+            "src": {
+              "sourceId": "WA-SER",
+              "revision": "r1",
+              "fixtureOnly": true
+            },
+            "characteristic": "原服装剪裁",
+            "keptIn": [
+              "full",
+              "short"
+            ]
+          },
+          {
+            "key": "series.cuff.shape",
+            "phrase": "原袖口形制",
+            "src": {
+              "sourceId": "WA-SER",
+              "revision": "r1",
+              "fixtureOnly": true
+            },
+            "characteristic": "袖口形制，不继承 Cosplay 的层数",
+            "keptIn": [
+              "full",
+              "short"
+            ]
+          },
+          {
+            "key": "series.brooch.shape-count",
+            "phrase": "单枚圆胸针",
+            "src": {
+              "sourceId": "WA-SER",
+              "revision": "r1",
+              "fixtureOnly": true
+            },
+            "characteristic": "一枚圆胸针",
+            "keptIn": [
+              "full",
+              "short"
+            ]
+          },
+          {
+            "key": "series.brooch.placement",
+            "phrase": "胸针在左襟原位",
+            "src": {
+              "sourceId": "WA-SER",
+              "revision": "r1",
+              "fixtureOnly": true
+            },
+            "characteristic": "本三镜合成造型锁定位置",
+            "keptIn": [
+              "full",
+              "short"
+            ]
+          },
+          {
+            "key": "series.props.placement",
+            "phrase": "桌上道具原位",
+            "src": {
+              "sourceId": "ENV-SER",
+              "revision": "r1",
+              "fixtureOnly": true
+            },
+            "characteristic": "保留既定场景锚",
+            "keptIn": [
+              "full",
+              "short"
+            ]
+          }
+        ]
+      }
+    ],
+    "pairs": [
+      {
+        "id": "COS-ACCEPTED",
+        "full": "保留 A 的身份、脸型和既定造型。两种景别均保护原眼妆、头饰原位、燕尾外套原廓形、双层袖口、单枚圆胸针、胸针在左襟原位、折叠扇原形、A 右手持握。姿态样片只用于已确认的抬腕。保留全身的衣装轮廓和扇形，近景核对袖层与胸针。",
+        "short": "保 A 原脸。保留原眼妆、头饰原位、燕尾外套原廓形、双层袖口、单枚圆胸针、胸针在左襟原位、折叠扇原形、A 右手持握。仅沿用已确认抬腕。",
+        "requiredAnchorProfile": "COS-WARDROBE",
+        "sharedEffectiveAnchorKeys": [
+          "cos.makeup.eye-layout",
+          "cos.headpiece.placement",
+          "cos.coat.silhouette",
+          "cos.cuff.layer-count",
+          "cos.brooch.shape-count",
+          "cos.brooch.placement",
+          "cos.prop.folding-shape",
+          "cos.prop.holder"
+        ],
+        "defaultAttachments": [],
+        "studyId": "ST-COSPLAY",
+        "replaces": "semantics.accepted",
+        "r02FixtureRef": "R02-F03"
+      },
+      {
+        "id": "SERIES-SHOT-S01",
+        "full": "SHOT-S01。环境全景定位原窗与桌，保同一 A 与主光方向。固定同一造型版本。见于该镜的部位保留原眼妆、原外套廓形、原袖口形制、单枚圆胸针、胸针在左襟原位、桌上道具原位。画外保持绑定。",
+        "short": "SHOT-S01。环境全景，保同一 A 与原光向。入幅保留原眼妆、原外套廓形、原袖口形制、单枚圆胸针、胸针在左襟原位、桌上道具原位。画外不补入。",
+        "requiredAnchorProfile": "SERIES-WARDROBE",
+        "sharedEffectiveAnchorKeys": [
+          "series.makeup.eye-layout",
+          "series.coat.silhouette",
+          "series.cuff.shape",
+          "series.brooch.shape-count",
+          "series.brooch.placement",
+          "series.props.placement"
+        ],
+        "defaultAttachments": [],
+        "studyId": "ST-SERIES",
+        "shotId": "SHOT-S01",
+        "wardrobeRevision": "WA-SER@r1"
+      },
+      {
+        "id": "SERIES-SHOT-S02",
+        "full": "SHOT-S02。中近景核对衣襟、衣袖及 A 已确认的手势，保同一 A 与主光方向。固定同一造型版本。见于该镜的部位保留原眼妆、原外套廓形、原袖口形制、单枚圆胸针、胸针在左襟原位、桌上道具原位。画外保持绑定。",
+        "short": "SHOT-S02。中近景查衣袖及手势，保同一 A 与原光向。入幅保留原眼妆、原外套廓形、原袖口形制、单枚圆胸针、胸针在左襟原位、桌上道具原位。画外不补入。",
+        "requiredAnchorProfile": "SERIES-WARDROBE",
+        "sharedEffectiveAnchorKeys": [
+          "series.makeup.eye-layout",
+          "series.coat.silhouette",
+          "series.cuff.shape",
+          "series.brooch.shape-count",
+          "series.brooch.placement",
+          "series.props.placement"
+        ],
+        "defaultAttachments": [],
+        "studyId": "ST-SERIES",
+        "shotId": "SHOT-S02",
+        "wardrobeRevision": "WA-SER@r1"
+      },
+      {
+        "id": "SERIES-SHOT-S03",
+        "full": "SHOT-S03。头肩近景核对 A 原脸与妆容，只按原画幅入镜，保主光方向。固定同一造型版本。见于该镜的部位保留原眼妆、原外套廓形、原袖口形制、单枚圆胸针、胸针在左襟原位、桌上道具原位。画外保持绑定。",
+        "short": "SHOT-S03。头肩查 A 原脸与妆，保原光向。入幅保留原眼妆、原外套廓形、原袖口形制、单枚圆胸针、胸针在左襟原位、桌上道具原位。画外不补入。",
+        "requiredAnchorProfile": "SERIES-WARDROBE",
+        "sharedEffectiveAnchorKeys": [
+          "series.makeup.eye-layout",
+          "series.coat.silhouette",
+          "series.cuff.shape",
+          "series.brooch.shape-count",
+          "series.brooch.placement",
+          "series.props.placement"
+        ],
+        "defaultAttachments": [],
+        "studyId": "ST-SERIES",
+        "shotId": "SHOT-S03",
+        "wardrobeRevision": "WA-SER@r1"
+      }
+    ],
+    "omissionFixtures": [
+      {
+        "id": "DROP-COS-ACCEPTED-full-cos.makeup.eye-layout",
+        "pairId": "COS-ACCEPTED",
+        "narrationMode": "full",
+        "removeExactlyOnce": "原眼妆",
+        "missingKey": "cos.makeup.eye-layout",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-COS-ACCEPTED-full-cos.headpiece.placement",
+        "pairId": "COS-ACCEPTED",
+        "narrationMode": "full",
+        "removeExactlyOnce": "头饰原位",
+        "missingKey": "cos.headpiece.placement",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-COS-ACCEPTED-full-cos.coat.silhouette",
+        "pairId": "COS-ACCEPTED",
+        "narrationMode": "full",
+        "removeExactlyOnce": "燕尾外套原廓形",
+        "missingKey": "cos.coat.silhouette",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-COS-ACCEPTED-full-cos.cuff.layer-count",
+        "pairId": "COS-ACCEPTED",
+        "narrationMode": "full",
+        "removeExactlyOnce": "双层袖口",
+        "missingKey": "cos.cuff.layer-count",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-COS-ACCEPTED-full-cos.brooch.shape-count",
+        "pairId": "COS-ACCEPTED",
+        "narrationMode": "full",
+        "removeExactlyOnce": "单枚圆胸针",
+        "missingKey": "cos.brooch.shape-count",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-COS-ACCEPTED-full-cos.brooch.placement",
+        "pairId": "COS-ACCEPTED",
+        "narrationMode": "full",
+        "removeExactlyOnce": "胸针在左襟原位",
+        "missingKey": "cos.brooch.placement",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-COS-ACCEPTED-full-cos.prop.folding-shape",
+        "pairId": "COS-ACCEPTED",
+        "narrationMode": "full",
+        "removeExactlyOnce": "折叠扇原形",
+        "missingKey": "cos.prop.folding-shape",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-COS-ACCEPTED-full-cos.prop.holder",
+        "pairId": "COS-ACCEPTED",
+        "narrationMode": "full",
+        "removeExactlyOnce": "A 右手持握",
+        "missingKey": "cos.prop.holder",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-COS-ACCEPTED-short-cos.makeup.eye-layout",
+        "pairId": "COS-ACCEPTED",
+        "narrationMode": "short",
+        "removeExactlyOnce": "原眼妆",
+        "missingKey": "cos.makeup.eye-layout",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-COS-ACCEPTED-short-cos.headpiece.placement",
+        "pairId": "COS-ACCEPTED",
+        "narrationMode": "short",
+        "removeExactlyOnce": "头饰原位",
+        "missingKey": "cos.headpiece.placement",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-COS-ACCEPTED-short-cos.coat.silhouette",
+        "pairId": "COS-ACCEPTED",
+        "narrationMode": "short",
+        "removeExactlyOnce": "燕尾外套原廓形",
+        "missingKey": "cos.coat.silhouette",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-COS-ACCEPTED-short-cos.cuff.layer-count",
+        "pairId": "COS-ACCEPTED",
+        "narrationMode": "short",
+        "removeExactlyOnce": "双层袖口",
+        "missingKey": "cos.cuff.layer-count",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-COS-ACCEPTED-short-cos.brooch.shape-count",
+        "pairId": "COS-ACCEPTED",
+        "narrationMode": "short",
+        "removeExactlyOnce": "单枚圆胸针",
+        "missingKey": "cos.brooch.shape-count",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-COS-ACCEPTED-short-cos.brooch.placement",
+        "pairId": "COS-ACCEPTED",
+        "narrationMode": "short",
+        "removeExactlyOnce": "胸针在左襟原位",
+        "missingKey": "cos.brooch.placement",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-COS-ACCEPTED-short-cos.prop.folding-shape",
+        "pairId": "COS-ACCEPTED",
+        "narrationMode": "short",
+        "removeExactlyOnce": "折叠扇原形",
+        "missingKey": "cos.prop.folding-shape",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-COS-ACCEPTED-short-cos.prop.holder",
+        "pairId": "COS-ACCEPTED",
+        "narrationMode": "short",
+        "removeExactlyOnce": "A 右手持握",
+        "missingKey": "cos.prop.holder",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-SERIES-SHOT-S01-full-series.makeup.eye-layout",
+        "pairId": "SERIES-SHOT-S01",
+        "narrationMode": "full",
+        "removeExactlyOnce": "原眼妆",
+        "missingKey": "series.makeup.eye-layout",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-SERIES-SHOT-S01-full-series.coat.silhouette",
+        "pairId": "SERIES-SHOT-S01",
+        "narrationMode": "full",
+        "removeExactlyOnce": "原外套廓形",
+        "missingKey": "series.coat.silhouette",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-SERIES-SHOT-S01-full-series.cuff.shape",
+        "pairId": "SERIES-SHOT-S01",
+        "narrationMode": "full",
+        "removeExactlyOnce": "原袖口形制",
+        "missingKey": "series.cuff.shape",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-SERIES-SHOT-S01-full-series.brooch.shape-count",
+        "pairId": "SERIES-SHOT-S01",
+        "narrationMode": "full",
+        "removeExactlyOnce": "单枚圆胸针",
+        "missingKey": "series.brooch.shape-count",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-SERIES-SHOT-S01-full-series.brooch.placement",
+        "pairId": "SERIES-SHOT-S01",
+        "narrationMode": "full",
+        "removeExactlyOnce": "胸针在左襟原位",
+        "missingKey": "series.brooch.placement",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-SERIES-SHOT-S01-full-series.props.placement",
+        "pairId": "SERIES-SHOT-S01",
+        "narrationMode": "full",
+        "removeExactlyOnce": "桌上道具原位",
+        "missingKey": "series.props.placement",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-SERIES-SHOT-S01-short-series.makeup.eye-layout",
+        "pairId": "SERIES-SHOT-S01",
+        "narrationMode": "short",
+        "removeExactlyOnce": "原眼妆",
+        "missingKey": "series.makeup.eye-layout",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-SERIES-SHOT-S01-short-series.coat.silhouette",
+        "pairId": "SERIES-SHOT-S01",
+        "narrationMode": "short",
+        "removeExactlyOnce": "原外套廓形",
+        "missingKey": "series.coat.silhouette",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-SERIES-SHOT-S01-short-series.cuff.shape",
+        "pairId": "SERIES-SHOT-S01",
+        "narrationMode": "short",
+        "removeExactlyOnce": "原袖口形制",
+        "missingKey": "series.cuff.shape",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-SERIES-SHOT-S01-short-series.brooch.shape-count",
+        "pairId": "SERIES-SHOT-S01",
+        "narrationMode": "short",
+        "removeExactlyOnce": "单枚圆胸针",
+        "missingKey": "series.brooch.shape-count",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-SERIES-SHOT-S01-short-series.brooch.placement",
+        "pairId": "SERIES-SHOT-S01",
+        "narrationMode": "short",
+        "removeExactlyOnce": "胸针在左襟原位",
+        "missingKey": "series.brooch.placement",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-SERIES-SHOT-S01-short-series.props.placement",
+        "pairId": "SERIES-SHOT-S01",
+        "narrationMode": "short",
+        "removeExactlyOnce": "桌上道具原位",
+        "missingKey": "series.props.placement",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-SERIES-SHOT-S02-full-series.makeup.eye-layout",
+        "pairId": "SERIES-SHOT-S02",
+        "narrationMode": "full",
+        "removeExactlyOnce": "原眼妆",
+        "missingKey": "series.makeup.eye-layout",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-SERIES-SHOT-S02-full-series.coat.silhouette",
+        "pairId": "SERIES-SHOT-S02",
+        "narrationMode": "full",
+        "removeExactlyOnce": "原外套廓形",
+        "missingKey": "series.coat.silhouette",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-SERIES-SHOT-S02-full-series.cuff.shape",
+        "pairId": "SERIES-SHOT-S02",
+        "narrationMode": "full",
+        "removeExactlyOnce": "原袖口形制",
+        "missingKey": "series.cuff.shape",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-SERIES-SHOT-S02-full-series.brooch.shape-count",
+        "pairId": "SERIES-SHOT-S02",
+        "narrationMode": "full",
+        "removeExactlyOnce": "单枚圆胸针",
+        "missingKey": "series.brooch.shape-count",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-SERIES-SHOT-S02-full-series.brooch.placement",
+        "pairId": "SERIES-SHOT-S02",
+        "narrationMode": "full",
+        "removeExactlyOnce": "胸针在左襟原位",
+        "missingKey": "series.brooch.placement",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-SERIES-SHOT-S02-full-series.props.placement",
+        "pairId": "SERIES-SHOT-S02",
+        "narrationMode": "full",
+        "removeExactlyOnce": "桌上道具原位",
+        "missingKey": "series.props.placement",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-SERIES-SHOT-S02-short-series.makeup.eye-layout",
+        "pairId": "SERIES-SHOT-S02",
+        "narrationMode": "short",
+        "removeExactlyOnce": "原眼妆",
+        "missingKey": "series.makeup.eye-layout",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-SERIES-SHOT-S02-short-series.coat.silhouette",
+        "pairId": "SERIES-SHOT-S02",
+        "narrationMode": "short",
+        "removeExactlyOnce": "原外套廓形",
+        "missingKey": "series.coat.silhouette",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-SERIES-SHOT-S02-short-series.cuff.shape",
+        "pairId": "SERIES-SHOT-S02",
+        "narrationMode": "short",
+        "removeExactlyOnce": "原袖口形制",
+        "missingKey": "series.cuff.shape",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-SERIES-SHOT-S02-short-series.brooch.shape-count",
+        "pairId": "SERIES-SHOT-S02",
+        "narrationMode": "short",
+        "removeExactlyOnce": "单枚圆胸针",
+        "missingKey": "series.brooch.shape-count",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-SERIES-SHOT-S02-short-series.brooch.placement",
+        "pairId": "SERIES-SHOT-S02",
+        "narrationMode": "short",
+        "removeExactlyOnce": "胸针在左襟原位",
+        "missingKey": "series.brooch.placement",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-SERIES-SHOT-S02-short-series.props.placement",
+        "pairId": "SERIES-SHOT-S02",
+        "narrationMode": "short",
+        "removeExactlyOnce": "桌上道具原位",
+        "missingKey": "series.props.placement",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-SERIES-SHOT-S03-full-series.makeup.eye-layout",
+        "pairId": "SERIES-SHOT-S03",
+        "narrationMode": "full",
+        "removeExactlyOnce": "原眼妆",
+        "missingKey": "series.makeup.eye-layout",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-SERIES-SHOT-S03-full-series.coat.silhouette",
+        "pairId": "SERIES-SHOT-S03",
+        "narrationMode": "full",
+        "removeExactlyOnce": "原外套廓形",
+        "missingKey": "series.coat.silhouette",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-SERIES-SHOT-S03-full-series.cuff.shape",
+        "pairId": "SERIES-SHOT-S03",
+        "narrationMode": "full",
+        "removeExactlyOnce": "原袖口形制",
+        "missingKey": "series.cuff.shape",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-SERIES-SHOT-S03-full-series.brooch.shape-count",
+        "pairId": "SERIES-SHOT-S03",
+        "narrationMode": "full",
+        "removeExactlyOnce": "单枚圆胸针",
+        "missingKey": "series.brooch.shape-count",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-SERIES-SHOT-S03-full-series.brooch.placement",
+        "pairId": "SERIES-SHOT-S03",
+        "narrationMode": "full",
+        "removeExactlyOnce": "胸针在左襟原位",
+        "missingKey": "series.brooch.placement",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-SERIES-SHOT-S03-full-series.props.placement",
+        "pairId": "SERIES-SHOT-S03",
+        "narrationMode": "full",
+        "removeExactlyOnce": "桌上道具原位",
+        "missingKey": "series.props.placement",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-SERIES-SHOT-S03-short-series.makeup.eye-layout",
+        "pairId": "SERIES-SHOT-S03",
+        "narrationMode": "short",
+        "removeExactlyOnce": "原眼妆",
+        "missingKey": "series.makeup.eye-layout",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-SERIES-SHOT-S03-short-series.coat.silhouette",
+        "pairId": "SERIES-SHOT-S03",
+        "narrationMode": "short",
+        "removeExactlyOnce": "原外套廓形",
+        "missingKey": "series.coat.silhouette",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-SERIES-SHOT-S03-short-series.cuff.shape",
+        "pairId": "SERIES-SHOT-S03",
+        "narrationMode": "short",
+        "removeExactlyOnce": "原袖口形制",
+        "missingKey": "series.cuff.shape",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-SERIES-SHOT-S03-short-series.brooch.shape-count",
+        "pairId": "SERIES-SHOT-S03",
+        "narrationMode": "short",
+        "removeExactlyOnce": "单枚圆胸针",
+        "missingKey": "series.brooch.shape-count",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-SERIES-SHOT-S03-short-series.brooch.placement",
+        "pairId": "SERIES-SHOT-S03",
+        "narrationMode": "short",
+        "removeExactlyOnce": "胸针在左襟原位",
+        "missingKey": "series.brooch.placement",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      },
+      {
+        "id": "DROP-SERIES-SHOT-S03-short-series.props.placement",
+        "pairId": "SERIES-SHOT-S03",
+        "narrationMode": "short",
+        "removeExactlyOnce": "桌上道具原位",
+        "missingKey": "series.props.placement",
+        "expected": {
+          "textOnlyDeletion": "semantic-coverage-failed",
+          "keyOnlyDeletion": "effective-anchor-missing",
+          "mayApply": false,
+          "maySend": false
+        }
+      }
+    ],
+    "stage": "短文生成前汇总实际锚点。长短任一缺失或被同目标的冲突覆盖，停止应用，无新任务及附件。",
+    "genericFallbackNegative": {
+      "pairId": "COS-ACCEPTED",
+      "mode": "short",
+      "replacement": "A 保持原妆服和道具，沿用抬腕。",
+      "expected": "semantic-coverage-failed",
+      "mayApply": false,
+      "maySend": false
+    }
+  },
+  "productPromises": {
+    "taxonomy": [
+      {
+        "kind": "portrait-shoot-brief",
+        "label": "完整人像拍摄企划",
+        "statement": "可组合来源、妆造、场景、镜头和光色，确认后分项采用。全身、近景、系列是取景和输出单位。"
+      },
+      {
+        "kind": "authorized-local-render",
+        "label": "已授权局部转绘",
+        "statement": "仅实际检查通过的人物叶区或独立非人物物件。遇到缺失、撤权或卡修订变化，重新计算范围；不可分时停止。"
+      },
+      {
+        "kind": "unverified-full-person-render",
+        "label": "全人物转绘（尚未验证）",
+        "enabledByStudy": false,
+        "statement": "全身入镜不是覆盖全人物。即命中多个叶区，也仅承诺已获准的局部画法。"
+      },
+      {
+        "kind": "album-output-layout",
+        "label": "相册输出版式",
+        "statement": "PS13 用确认的照片做相纸与贴片编排。与 PS18 的拍摄入口独立。"
+      }
+    ],
+    "cardOverrides": [
+      {
+        "studyId": "PS25",
+        "brief": "瓷糖恋人人像拍摄企划",
+        "retains": "摄影人物、已定妆造、裙装及场景",
+        "reviewDisplay": "拍摄企划 + 饰件局部工艺",
+        "prohibit": [
+          "自动完成 Sugar Rot 妆造或衣装",
+          "人物皮肤发生裂纹或整人糖釉化"
+        ],
+        "proposedTargetOnly": "已绑定且获准编辑的非皮肤饰件 XS"
+      },
+      {
+        "studyId": "PS37",
+        "brief": "韩漫半写实肖像企划",
+        "retains": "未授权叶区继续摄影，脸型、眼鼻口、妆服受保护",
+        "reviewDisplay": "拍摄企划 + 已授权局部半写实",
+        "prohibit": [
+          "整人韩漫化",
+          "默认为完整人物转绘或自动换妆"
+        ],
+        "proposedTargetOnly": "符合现行授权的 HA 发块、CH 外颊、G 衣身表现区"
+      },
+      {
+        "studyId": "PS43",
+        "brief": "古典油画肖像企划",
+        "retains": "未授权人物叶区继续摄影，原妆、服装形制和原结构保持",
+        "reviewDisplay": "拍摄企划 + 已授权局部罩染/笔势",
+        "prohibit": [
+          "人物全幅油画化",
+          "背景画布自动扩至人物"
+        ],
+        "proposedTargetOnly": "符合现行授权的 CH 脸颊、J 衣领、G 衣身表现区。CANVAS 是独立非人物底"
+      },
+      {
+        "studyId": "PS13",
+        "brief": "千禧相册输出版式",
+        "retains": "照片内部面部妆服保持",
+        "reviewDisplay": "相册输出版式",
+        "prohibit": [
+          "把后期相册当作 CCD 拍摄效果"
+        ],
+        "proposedTargetOnly": "原照片外围纸面、贴片及安全边"
+      }
+    ],
+    "approval": "真实产品文案不登记全人物转绘能力。妆发、服装及场景只经各自确认的来源。"
+  },
+  "caseRefinements": [
+    {
+      "id": "R02-F05",
+      "replaceFixture": true,
+      "studyId": "PS37",
+      "fixtureOnly": true,
+      "people": [
+        {
+          "draftRevision": "DRAFT-R02-CHECK@r1",
+          "shotId": "SHOT-PS37-01",
+          "personInstance": "ps37-a-instance-01",
+          "personInstanceRevision": "r1",
+          "characterCardId": "ps37-a-card",
+          "characterRevision": "r2"
+        },
+        {
+          "draftRevision": "DRAFT-R02-CHECK@r1",
+          "shotId": "SHOT-PS37-01",
+          "personInstance": "ps37-b-instance-01",
+          "personInstanceRevision": "r3",
+          "characterCardId": "ps37-b-card",
+          "characterRevision": "r1"
+        }
+      ],
+      "currentSyntheticGrants": [
+        {
+          "testRecordId": "SYN-F05-A-CH",
+          "scope": {
+            "draftRevision": "DRAFT-R02-CHECK@r1",
+            "shotId": "SHOT-PS37-01",
+            "personInstance": "ps37-a-instance-01",
+            "personInstanceRevision": "r1",
+            "characterCardId": "ps37-a-card",
+            "characterRevision": "r2",
+            "leafRegionId": "CH.outer-cheek-L"
+          },
+          "operation": "prospective-portrait-digital-render",
+          "synthetic": true,
+          "executableGrant": false
+        }
+      ],
+      "requested": [
+        {
+          "requestId": "F05-A-CH-M",
+          "scope": {
+            "draftRevision": "DRAFT-R02-CHECK@r1",
+            "shotId": "SHOT-PS37-01",
+            "personInstance": "ps37-a-instance-01",
+            "personInstanceRevision": "r1",
+            "characterCardId": "ps37-a-card",
+            "characterRevision": "r2",
+            "leafRegionId": "CH.outer-cheek-L"
+          },
+          "operation": "prospective-portrait-digital-render",
+          "optionId": "V04.ps37-digital-semireal",
+          "optionSource": "R01",
+          "owner": "ArtStyle",
+          "property": "baseMedium"
+        },
+        {
+          "requestId": "F05-A-CH-E",
+          "scope": {
+            "draftRevision": "DRAFT-R02-CHECK@r1",
+            "shotId": "SHOT-PS37-01",
+            "personInstance": "ps37-a-instance-01",
+            "personInstanceRevision": "r1",
+            "characterCardId": "ps37-a-card",
+            "characterRevision": "r2",
+            "leafRegionId": "CH.outer-cheek-L"
+          },
+          "operation": "prospective-portrait-digital-render",
+          "optionId": "V13.ps37-cheek-soft-band",
+          "optionSource": "R01",
+          "owner": "ArtStyle",
+          "property": "edgeHardness"
+        },
+        {
+          "requestId": "F05-A-CH-T",
+          "scope": {
+            "draftRevision": "DRAFT-R02-CHECK@r1",
+            "shotId": "SHOT-PS37-01",
+            "personInstance": "ps37-a-instance-01",
+            "personInstanceRevision": "r1",
+            "characterCardId": "ps37-a-card",
+            "characterRevision": "r2",
+            "leafRegionId": "CH.outer-cheek-L"
+          },
+          "operation": "prospective-portrait-digital-render",
+          "optionId": "V24.ps37-layered-digital-tone",
+          "optionSource": "R01",
+          "owner": "ArtStyle",
+          "property": "colorApplication"
+        },
+        {
+          "requestId": "F05-A-HA-L",
+          "scope": {
+            "draftRevision": "DRAFT-R02-CHECK@r1",
+            "shotId": "SHOT-PS37-01",
+            "personInstance": "ps37-a-instance-01",
+            "personInstanceRevision": "r1",
+            "characterCardId": "ps37-a-card",
+            "characterRevision": "r2",
+            "leafRegionId": "HA.hair-mass-contour"
+          },
+          "operation": "prospective-portrait-digital-render",
+          "optionId": "V11.ps37-selective-fine-line",
+          "optionSource": "R01",
+          "owner": "ArtStyle",
+          "property": "outlineTreatment"
+        },
+        {
+          "requestId": "F05-A-G-T",
+          "scope": {
+            "draftRevision": "DRAFT-R02-CHECK@r1",
+            "shotId": "SHOT-PS37-01",
+            "personInstance": "ps37-a-instance-01",
+            "personInstanceRevision": "r1",
+            "characterCardId": "ps37-a-card",
+            "characterRevision": "r2",
+            "leafRegionId": "G.garment-panel"
+          },
+          "operation": "prospective-portrait-digital-render",
+          "optionId": "V24.ps37-garment-tone-r02",
+          "optionSource": "R02",
+          "owner": "ArtStyle",
+          "property": "colorApplication"
+        },
+        {
+          "requestId": "F05-B-CH-T",
+          "scope": {
+            "draftRevision": "DRAFT-R02-CHECK@r1",
+            "shotId": "SHOT-PS37-01",
+            "personInstance": "ps37-b-instance-01",
+            "personInstanceRevision": "r3",
+            "characterCardId": "ps37-b-card",
+            "characterRevision": "r1",
+            "leafRegionId": "CH.outer-cheek-L"
+          },
+          "operation": "prospective-portrait-digital-render",
+          "optionId": "V24.ps37-layered-digital-tone",
+          "optionSource": "R01",
+          "owner": "ArtStyle",
+          "property": "colorApplication"
+        }
+      ],
+      "resolve": {
+        "acceptedRequestIds": [
+          "F05-A-CH-M",
+          "F05-A-CH-E",
+          "F05-A-CH-T"
+        ],
+        "rejected": [
+          {
+            "requestId": "F05-A-HA-L",
+            "reason": "no-current-grant-for-target"
+          },
+          {
+            "requestId": "F05-A-G-T",
+            "reason": "no-current-grant-for-target"
+          },
+          {
+            "requestId": "F05-B-CH-T",
+            "reason": "no-current-grant-for-target"
+          }
+        ],
+        "adoptable": "仅在显式复核并接受当前分离后的 A 左外颊集合后可进入新预览；不得默默部分采用。"
+      },
+      "expected": {
+        "state": "eligible-partial-preview",
+        "effectiveTechniqueKeys": [
+          {
+            "owner": "ArtStyle",
+            "optionId": "V04.ps37-digital-semireal",
+            "property": "baseMedium",
+            "draftRevision": "DRAFT-R02-CHECK@r1",
+            "shotId": "SHOT-PS37-01",
+            "personInstance": "ps37-a-instance-01",
+            "personInstanceRevision": "r1",
+            "characterCardId": "ps37-a-card",
+            "characterRevision": "r2",
+            "leafRegionId": "CH.outer-cheek-L",
+            "operation": "prospective-portrait-digital-render"
+          },
+          {
+            "owner": "ArtStyle",
+            "optionId": "V13.ps37-cheek-soft-band",
+            "property": "edgeHardness",
+            "draftRevision": "DRAFT-R02-CHECK@r1",
+            "shotId": "SHOT-PS37-01",
+            "personInstance": "ps37-a-instance-01",
+            "personInstanceRevision": "r1",
+            "characterCardId": "ps37-a-card",
+            "characterRevision": "r2",
+            "leafRegionId": "CH.outer-cheek-L",
+            "operation": "prospective-portrait-digital-render"
+          },
+          {
+            "owner": "ArtStyle",
+            "optionId": "V24.ps37-layered-digital-tone",
+            "property": "colorApplication",
+            "draftRevision": "DRAFT-R02-CHECK@r1",
+            "shotId": "SHOT-PS37-01",
+            "personInstance": "ps37-a-instance-01",
+            "personInstanceRevision": "r1",
+            "characterCardId": "ps37-a-card",
+            "characterRevision": "r2",
+            "leafRegionId": "CH.outer-cheek-L",
+            "operation": "prospective-portrait-digital-render"
+          }
+        ],
+        "full": "人物 A 与人物 B 各保身份和原妆服。仅 A 已获准左外颊用数字半写实表现，窄至中宽柔转并薄层叠铺。A 的发块、衣身及 B 全部保持摄影。",
+        "short": "A、B 原身份妆服。仅 A 获准左外颊半写实柔转、薄铺，其余摄影。",
+        "protected": [
+          "PS37 A 既定脸部结构和原妆服",
+          "B 全部保留摄影"
+        ],
+        "defaultAttachments": [],
+        "previewWriteCount": 0,
+        "excludedTechniqueIds": [
+          "F05-A-HA-L",
+          "F05-A-G-T",
+          "F05-B-CH-T"
+        ]
+      }
+    },
+    {
+      "id": "R02-F08",
+      "replaceFixture": true,
+      "studyId": "ST-SERIES",
+      "techniqueStudyId": "PS37",
+      "fixtureOnly": true,
+      "people": [
+        {
+          "draftRevision": "DRAFT-R02-CHECK@r1",
+          "shotId": "SHOT-S01",
+          "personInstance": "ser-a-instance-01",
+          "personInstanceRevision": "r1",
+          "characterCardId": "ser-a-card",
+          "characterRevision": "r1"
+        },
+        {
+          "draftRevision": "DRAFT-R02-CHECK@r1",
+          "shotId": "SHOT-S02",
+          "personInstance": "ser-a-instance-02",
+          "personInstanceRevision": "r1",
+          "characterCardId": "ser-a-card",
+          "characterRevision": "r1"
+        },
+        {
+          "draftRevision": "DRAFT-R02-CHECK@r1",
+          "shotId": "SHOT-S03",
+          "personInstance": "ser-a-instance-03",
+          "personInstanceRevision": "r1",
+          "characterCardId": "ser-a-card",
+          "characterRevision": "r2"
+        }
+      ],
+      "transition": {
+        "fromOrder": [
+          "SHOT-S01",
+          "SHOT-S02",
+          "SHOT-S03"
+        ],
+        "newOrder": [
+          "SHOT-S03",
+          "SHOT-S01",
+          "SHOT-S02"
+        ],
+        "changedCardBinding": {
+          "shotId": "SHOT-S03",
+          "characterCardId": "ser-a-card",
+          "characterRevisionBefore": "r1",
+          "characterRevisionAfter": "r2"
+        },
+        "unchangedDraftForIsolatedProbe": true
+      },
+      "currentSyntheticGrants": [
+        {
+          "testRecordId": "SYN-F08-S01-CH",
+          "scope": {
+            "draftRevision": "DRAFT-R02-CHECK@r1",
+            "shotId": "SHOT-S01",
+            "personInstance": "ser-a-instance-01",
+            "personInstanceRevision": "r1",
+            "characterCardId": "ser-a-card",
+            "characterRevision": "r1",
+            "leafRegionId": "CH.outer-cheek-L"
+          },
+          "operation": "prospective-portrait-digital-render",
+          "synthetic": true,
+          "executableGrant": false
+        },
+        {
+          "testRecordId": "SYN-F08-S03-STALE-CH",
+          "scope": {
+            "draftRevision": "DRAFT-R02-CHECK@r1",
+            "shotId": "SHOT-S03",
+            "personInstance": "ser-a-instance-03",
+            "personInstanceRevision": "r1",
+            "characterCardId": "ser-a-card",
+            "characterRevision": "r1",
+            "leafRegionId": "CH.outer-cheek-L"
+          },
+          "operation": "prospective-portrait-digital-render",
+          "synthetic": true,
+          "executableGrant": false
+        }
+      ],
+      "requested": [
+        {
+          "requestId": "F08-S01-CH-M",
+          "scope": {
+            "draftRevision": "DRAFT-R02-CHECK@r1",
+            "shotId": "SHOT-S01",
+            "personInstance": "ser-a-instance-01",
+            "personInstanceRevision": "r1",
+            "characterCardId": "ser-a-card",
+            "characterRevision": "r1",
+            "leafRegionId": "CH.outer-cheek-L"
+          },
+          "operation": "prospective-portrait-digital-render",
+          "optionId": "V04.ps37-digital-semireal",
+          "optionSource": "R01",
+          "owner": "ArtStyle",
+          "property": "baseMedium"
+        },
+        {
+          "requestId": "F08-S01-CH-T",
+          "scope": {
+            "draftRevision": "DRAFT-R02-CHECK@r1",
+            "shotId": "SHOT-S01",
+            "personInstance": "ser-a-instance-01",
+            "personInstanceRevision": "r1",
+            "characterCardId": "ser-a-card",
+            "characterRevision": "r1",
+            "leafRegionId": "CH.outer-cheek-L"
+          },
+          "operation": "prospective-portrait-digital-render",
+          "optionId": "V24.ps37-layered-digital-tone",
+          "optionSource": "R01",
+          "owner": "ArtStyle",
+          "property": "colorApplication"
+        },
+        {
+          "requestId": "F08-S02-CH-M",
+          "scope": {
+            "draftRevision": "DRAFT-R02-CHECK@r1",
+            "shotId": "SHOT-S02",
+            "personInstance": "ser-a-instance-02",
+            "personInstanceRevision": "r1",
+            "characterCardId": "ser-a-card",
+            "characterRevision": "r1",
+            "leafRegionId": "CH.outer-cheek-L"
+          },
+          "operation": "prospective-portrait-digital-render",
+          "optionId": "V04.ps37-digital-semireal",
+          "optionSource": "R01",
+          "owner": "ArtStyle",
+          "property": "baseMedium"
+        },
+        {
+          "requestId": "F08-S02-CH-T",
+          "scope": {
+            "draftRevision": "DRAFT-R02-CHECK@r1",
+            "shotId": "SHOT-S02",
+            "personInstance": "ser-a-instance-02",
+            "personInstanceRevision": "r1",
+            "characterCardId": "ser-a-card",
+            "characterRevision": "r1",
+            "leafRegionId": "CH.outer-cheek-L"
+          },
+          "operation": "prospective-portrait-digital-render",
+          "optionId": "V24.ps37-layered-digital-tone",
+          "optionSource": "R01",
+          "owner": "ArtStyle",
+          "property": "colorApplication"
+        },
+        {
+          "requestId": "F08-S03-CH-M",
+          "scope": {
+            "draftRevision": "DRAFT-R02-CHECK@r1",
+            "shotId": "SHOT-S03",
+            "personInstance": "ser-a-instance-03",
+            "personInstanceRevision": "r1",
+            "characterCardId": "ser-a-card",
+            "characterRevision": "r2",
+            "leafRegionId": "CH.outer-cheek-L"
+          },
+          "operation": "prospective-portrait-digital-render",
+          "optionId": "V04.ps37-digital-semireal",
+          "optionSource": "R01",
+          "owner": "ArtStyle",
+          "property": "baseMedium"
+        },
+        {
+          "requestId": "F08-S03-CH-T",
+          "scope": {
+            "draftRevision": "DRAFT-R02-CHECK@r1",
+            "shotId": "SHOT-S03",
+            "personInstance": "ser-a-instance-03",
+            "personInstanceRevision": "r1",
+            "characterCardId": "ser-a-card",
+            "characterRevision": "r2",
+            "leafRegionId": "CH.outer-cheek-L"
+          },
+          "operation": "prospective-portrait-digital-render",
+          "optionId": "V24.ps37-layered-digital-tone",
+          "optionSource": "R01",
+          "owner": "ArtStyle",
+          "property": "colorApplication"
+        }
+      ],
+      "resolve": {
+        "acceptedRequestIds": [
+          "F08-S01-CH-M",
+          "F08-S01-CH-T"
+        ],
+        "rejected": [
+          {
+            "requestId": "F08-S02-CH-M",
+            "reason": "no-grant-for-shot"
+          },
+          {
+            "requestId": "F08-S02-CH-T",
+            "reason": "no-grant-for-shot"
+          },
+          {
+            "requestId": "F08-S03-CH-M",
+            "reason": "stale-character-revision"
+          },
+          {
+            "requestId": "F08-S03-CH-T",
+            "reason": "stale-character-revision"
+          }
+        ]
+      },
+      "expected": {
+        "state": "one-shot-eligible-for-person-scope",
+        "effectiveTechniqueKeys": [
+          {
+            "owner": "ArtStyle",
+            "optionId": "V04.ps37-digital-semireal",
+            "property": "baseMedium",
+            "draftRevision": "DRAFT-R02-CHECK@r1",
+            "shotId": "SHOT-S01",
+            "personInstance": "ser-a-instance-01",
+            "personInstanceRevision": "r1",
+            "characterCardId": "ser-a-card",
+            "characterRevision": "r1",
+            "leafRegionId": "CH.outer-cheek-L",
+            "operation": "prospective-portrait-digital-render"
+          },
+          {
+            "owner": "ArtStyle",
+            "optionId": "V24.ps37-layered-digital-tone",
+            "property": "colorApplication",
+            "draftRevision": "DRAFT-R02-CHECK@r1",
+            "shotId": "SHOT-S01",
+            "personInstance": "ser-a-instance-01",
+            "personInstanceRevision": "r1",
+            "characterCardId": "ser-a-card",
+            "characterRevision": "r1",
+            "leafRegionId": "CH.outer-cheek-L",
+            "operation": "prospective-portrait-digital-render"
+          }
+        ],
+        "readyShotIds": [
+          "SHOT-S01"
+        ],
+        "perShot": [
+          {
+            "shotId": "SHOT-S01",
+            "requiredLookPair": "SERIES-SHOT-S01",
+            "longTechniqueSuffix": "仅本镜 A 的获准左外颊采用半写实数字绘制，体面薄层相接，其余区域保留摄影。",
+            "shortTechniqueSuffix": "仅本镜 A 获准左外颊半写实薄铺，其余摄影。"
+          },
+          {
+            "shotId": "SHOT-S02",
+            "requiredLookPair": "SERIES-SHOT-S02",
+            "longTechniqueSuffix": null,
+            "shortTechniqueSuffix": null
+          },
+          {
+            "shotId": "SHOT-S03",
+            "requiredLookPair": "SERIES-SHOT-S03",
+            "longTechniqueSuffix": null,
+            "shortTechniqueSuffix": null
+          }
+        ],
+        "protectsExistingFreeze": true,
+        "previewWriteCount": 0,
+        "defaultAttachments": [],
+        "noCopyGrant": true
+      }
+    },
+    {
+      "id": "R02-F11",
+      "studyId": "PS18",
+      "fixtureOnly": true,
+      "baseline": {
+        "independentlyConfirmedLight": {
+          "owner": "lighting",
+          "optionId": "LS04",
+          "layerId": "FLASH_NEAR@r1",
+          "shotId": "SHOT-PS18-01"
+        },
+        "backgroundColourLock": "blue-grey@r1",
+        "captureHighLightProfileBefore": "inherit"
+      },
+      "requested": [
+        {
+          "recommendationId": "18-hi-neutral",
+          "optionId": "HI05",
+          "owner": "image_quality",
+          "libraryVersion": "2.0",
+          "variableId": "highlights",
+          "scope": {
+            "draftRevision": "DRAFT-PS18@r1",
+            "shotId": "SHOT-PS18-01",
+            "targetInstance": "ps18-capture-frame-01",
+            "targetRevision": "r1",
+            "leafRegionId": "FRAME.captured-highlights",
+            "property": "capture.highlight-response"
+          }
+        },
+        {
+          "recommendationId": "18-hi",
+          "optionId": "HI06",
+          "owner": "image_quality",
+          "libraryVersion": "2.0",
+          "variableId": "highlights",
+          "scope": {
+            "draftRevision": "DRAFT-PS18@r1",
+            "shotId": "SHOT-PS18-01",
+            "targetInstance": "ps18-capture-frame-01",
+            "targetRevision": "r1",
+            "leafRegionId": "FRAME.captured-highlights",
+            "property": "capture.highlight-response"
+          }
+        }
+      ],
+      "expected": {
+        "state": "conflict",
+        "sameKey": {
+          "draftRevision": "DRAFT-PS18@r1",
+          "shotId": "SHOT-PS18-01",
+          "targetInstance": "ps18-capture-frame-01",
+          "targetRevision": "r1",
+          "leafRegionId": "FRAME.captured-highlights",
+          "property": "capture.highlight-response"
+        },
+        "candidates": [
+          "HI05",
+          "HI06"
+        ],
+        "automaticWinner": null,
+        "selectedGroupApplied": false,
+        "effectiveHighlightKeys": [],
+        "full": null,
+        "short": null,
+        "protection": "不输出未经解决的高光指令。已有灯位和青灰锁不被改动。",
+        "draftWriteCount": 0,
+        "uploadCount": 0,
+        "submissionCount": 0,
+        "attachments": []
+      },
+      "explicitResolutionExample": {
+        "choice": "HI05",
+        "condition": "重新只选同一键的 HI05 后预览，明确确认。",
+        "effectiveKey": {
+          "draftRevision": "DRAFT-PS18@r1",
+          "shotId": "SHOT-PS18-01",
+          "targetInstance": "ps18-capture-frame-01",
+          "targetRevision": "r1",
+          "leafRegionId": "FRAME.captured-highlights",
+          "property": "capture.highlight-response",
+          "owner": "image_quality",
+          "optionId": "HI05"
+        },
+        "full": "在已有单直闪的摄影底上，成像高光只采用数码高光截断。保留青灰背景。",
+        "short": "保留原直闪和青灰背景。高光仅数码截断。",
+        "mustExclude": [
+          "HI06 高光指令",
+          "新增闪光光源"
+        ]
+      }
+    }
+  ],
+  "statusScope": "本轮只交静态研究契约、验证用例预期和参考谓词检查。正式 E01、画法选项注册白名单、后端事务、真实图像及 E11 仍分别验证。"
+}
