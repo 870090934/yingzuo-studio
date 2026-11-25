@@ -87,7 +87,7 @@ export function LookReceiptHistory({receipts, pending, onUndo}: {
   </section>;
 }
 
-export type NoticeState = 'submitting'|'checking'|'unknown'|'applied'|'undone'|'blocked'|'expired';
+export type NoticeState = 'submitting'|'checking'|'unknown'|'applied'|'undone'|'blocked'|'expired'|'not-received';
 export type LookNotice = {
   action:'apply'|'undo';
   state:NoticeState;
@@ -99,15 +99,16 @@ export type LookNotice = {
 };
 const noticeHeadings:Record<NoticeState,string>={
   submitting:'正在等待回执', checking:'正在核对原操作', unknown:'结果待核对',
-  applied:'已采用', undone:'已撤销', blocked:'操作未完成', expired:'确认已过期',
+  applied:'已采用', undone:'已撤销', blocked:'操作未完成', expired:'确认已过期', 'not-received':'原请求已结束',
 };
 
-export function LookOperationNotice({notice,onCheck,onRefresh}: {
+export function LookOperationNotice({notice,onCheck,onEndMissing,onRefresh}: {
   notice:LookNotice;
   onCheck?:()=>void;
+  onEndMissing?:()=>void;
   onRefresh?:()=>void;
 }) {
-  const problem=notice.state==='unknown'||notice.state==='blocked'||notice.state==='expired';
+  const problem=notice.state==='unknown'||notice.state==='blocked'||notice.state==='expired'||notice.state==='not-received';
   return <section className={'pl-op-notice'+(problem?' pl-op-problem':'')} aria-label="操作状态">
     <div role="status">
       <strong>{noticeHeadings[notice.state]}</strong>
@@ -118,6 +119,10 @@ export function LookOperationNotice({notice,onCheck,onRefresh}: {
         notice.receiptId&&'回执 '+notice.receiptId].filter(Boolean).join(' · ')}
     </p>
     {notice.state==='unknown'&&onCheck&&<button type="button" onClick={onCheck}>核对原操作</button>}
-    {notice.state==='expired'&&onRefresh&&<button type="button" onClick={onRefresh}>重新预览</button>}
+    {notice.state==='unknown'&&onEndMissing&&<>
+      <p>后台未查到登记记录。结束原请求后，迟到的提交也不会执行。</p>
+      <button type="button" onClick={onEndMissing}>结束未提交请求</button>
+    </>}
+    {(notice.state==='expired'||notice.state==='not-received')&&onRefresh&&<button type="button" onClick={onRefresh}>重新预览</button>}
   </section>;
 }
