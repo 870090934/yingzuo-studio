@@ -1,9 +1,13 @@
 import type {Difference, Inspection, Mode, Owner, Slot} from '../../shared/portrait-look';
 
-export const ownerLabels: Record<Owner, string> = {
+export const ownerLabels = {
   camera_variation: '相机变化',
   photographic_color: '摄影色彩',
-};
+  lighting: '光影',
+  skin_surface: '肤质',
+  female_body: '身材',
+  image_quality: '画质',
+} satisfies Record<Owner, string> & Record<string,string>;
 export const modeLabels: Record<Mode, string> = {full:'完整', short:'精简'};
 export const referenceRoles: Record<Slot['role'],string> = {
   source:'样片', identity:'人物参考', decompose:'拆解参考', white:'白模参考', sketch:'线稿参考', modification:'修改参考',

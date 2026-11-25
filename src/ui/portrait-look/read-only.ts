@@ -76,3 +76,14 @@ export function groupDifferences(rows: readonly Difference[]) {
   }
   return groups;
 }
+
+export function groupDifferencesByOwner(rows:readonly Difference[]){
+  const owners=new Map<Difference['owner'],Map<string,{primary:Difference[];derived:Difference[]}>>();
+  for(const [id,group] of groupDifferences(rows)){
+    const owner=(group.primary[0]??group.derived[0]).owner;
+    let groups=owners.get(owner);
+    if(!groups){groups=new Map();owners.set(owner,groups);}
+    groups.set(id,group);
+  }
+  return owners;
+}

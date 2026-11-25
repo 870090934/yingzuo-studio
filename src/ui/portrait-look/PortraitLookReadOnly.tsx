@@ -1,7 +1,7 @@
 import {useId, useRef, useState, type RefObject} from 'react';
 import type {Context, Difference, Inspection, LookSummary, Mode, Origin, Owner, Reason, Receipt, Slot} from '../../shared/portrait-look';
 import {AssetImage} from '../common';
-import {groupDifferences, type LookReadService} from './read-only';
+import {groupDifferencesByOwner, type LookReadService} from './read-only';
 import {useReadOnlyLook} from './use-read-only-look';
 import {LookConfirmationDialog,LookOperationNotice,LookReceiptHistory} from './PortraitLookOperations';
 import {changeLabels,confirmationRows,modeLabels,ownerLabels,referenceRoles} from './operation-display';
@@ -9,6 +9,8 @@ import {requestKey} from './operation-requests';
 import {useLookHistory} from './use-look-history';
 import {useLookOperations} from './use-look-operations';
 import type {LookWrites} from './write-client';
+import type {WriteDirectory} from '../../shared/portrait-look-b';
+import {catalogAvailability,catalogCategory,catalogIllustrationPath,isReferenceLook,type CatalogLook} from './catalog-display';
 
 const stateNames: Record<Difference['state'],string> = {
   available:'可预览', locked:'已锁定', conflict:'有冲突', permission:'需授权', unsupported:'不可用', adopted:'已在草稿中',
@@ -18,17 +20,18 @@ const bodyLabels: Record<Inspection['bodyState'],string> = {
 };
 
 function StyleCatalog({catalog, chosen, onChoose, heading}: {
-  catalog: readonly LookSummary[]; chosen?: string; onChoose:(id:string)=>void; heading:RefObject<HTMLHeadingElement|null>;
+  catalog: readonly CatalogLook[]; chosen?: string; onChoose:(id:string)=>void; heading:RefObject<HTMLHeadingElement|null>;
 }) {
   const [query,setQuery] = useState('');
   const [category,setCategory] = useState('');
   const [starsOnly,setStarsOnly] = useState(false);
   const [stars,setStars] = useState<string[]>([]);
   const titleId=useId(), searchId=useId();
-  const categories=[...new Set(catalog.map(card=>card.category))];
+  const categories=[...new Set(catalog.map(catalogCategory))];
   const filter=categories.includes(category)?category:'';
-  const items=catalog.filter(card=>(!filter||card.category===filter)&&(!starsOnly||stars.includes(card.id))&&
-    [card.id,card.title,card.category].some(text=>text.toLowerCase().includes(query.trim().toLowerCase())));
+  const search=query.trim().toLowerCase();
+  const items=catalog.filter(card=>(!filter||catalogCategory(card)===filter)&&(!starsOnly||stars.includes(card.id))&&
+    [card.id,card.title,card.category,catalogCategory(card),...(card.scenarios??[])].some(text=>text.toLowerCase().includes(search)));
   function favorite(id:string) {
     setStars(previous=>previous.includes(id)?previous.filter(value=>value!==id):[...previous,id]);
   }
@@ -36,7 +39,7 @@ function StyleCatalog({catalog, chosen, onChoose, heading}: {
     <div className="pl-panel-title"><h3 id={titleId} ref={heading} tabIndex={-1}>风格目录</h3><span>{items.length} 项</span></div>
     {catalog.length>0&&<>
       <label className="pl-visually-hidden" htmlFor={searchId}>搜索风格</label>
-      <input id={searchId} type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="搜索名称或编号"/>
+      <input id={searchId} type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="搜索风格、编号或场景"/>
       <div className="pl-filters">
         <select aria-label="风格分类" value={filter} onChange={event=>setCategory(event.target.value)}>
           <option value="">全部分类</option>{categories.map(name=><option key={name}>{name}</option>)}
@@ -46,7 +49,7 @@ function StyleCatalog({catalog, chosen, onChoose, heading}: {
     </>}
     {items.length>0?<ul className="pl-styles">{items.map(card=><li key={card.id} className={chosen===card.id?'current':''}>
       <button className="pl-style" type="button" aria-current={chosen===card.id} onClick={()=>onChoose(card.id)}>
-        <span><strong>{card.title}</strong><small>{card.category}</small></span>
+        <span><strong>{card.title}</strong><small>{[catalogCategory(card),catalogAvailability(card)].filter(Boolean).join(' · ')}</small></span>
       </button>
       <button type="button" className="pl-star" aria-label={'本次窗口收藏 '+card.title} aria-pressed={stars.includes(card.id)}
         onClick={()=>favorite(card.id)}>{stars.includes(card.id)?'★':'☆'}</button>
@@ -54,14 +57,24 @@ function StyleCatalog({catalog, chosen, onChoose, heading}: {
   </aside>;
 }
 
-function StyleDetails({look}: {look: LookSummary}) {
-  return <div className={look.referenceAssetIds.length?'pl-feature':'pl-feature without-reference'}>
+function StyleDetails({look}: {look: CatalogLook}) {
+  const illustrations=(look.illustrations??[]).filter(image=>catalogIllustrationPath(image.src));
+  const hasIllustrations=illustrations.length>0||look.referenceAssetIds.length>0;
+  return <div className={hasIllustrations?'pl-feature':'pl-feature without-reference'}>
     <div className="pl-feature-description">
-      <span className="pl-category">{look.category}</span>
+      <span className="pl-category">{[catalogCategory(look),catalogAvailability(look)].filter(Boolean).join(' · ')}</span>
       <h4>{look.title}</h4><p>{look.description}</p>
+      {!!look.scenarios?.length&&<p className="pl-scenarios"><strong>适用场景</strong> {look.scenarios.join('、')}</p>}
+      {look.limitation&&<p className="pl-hint">{look.limitation}</p>}
     </div>
-    {look.referenceAssetIds.length>0&&<div className="pl-illustrations">
+    {hasIllustrations&&<div className="pl-illustrations">
       <div>风格图例 · 仅供浏览</div>
+      {illustrations.map(image=><figure className="pl-art" key={image.src}>
+        <a href={image.src} target="_blank" rel="noreferrer" aria-label={'查看大图：'+image.alt}>
+          <img src={image.src} alt={image.alt} loading="lazy" decoding="async"/>
+        </a>
+        {image.caption&&<figcaption>{image.caption}</figcaption>}
+      </figure>)}
       {look.referenceAssetIds.map((id,index)=><figure className="pl-art" key={id}>
         <AssetImage id={id} alt={look.title+'图例 '+(index+1)}/>
       </figure>)}
@@ -92,10 +105,11 @@ function CreationDetails({context, assetNames}: {context:Context; assetNames:Rea
   </section>;
 }
 
-const originLabel=(origin:Origin|null, look:LookSummary)=>{
+const originLabel=(origin:Origin|null, catalog:readonly LookSummary[], receipts:readonly Receipt[])=>{
   if (!origin) return null;
   if (origin.kind==='draft') return '当前草稿';
-  const source=look.id===origin.look.id&&look.revision===origin.look.revision?look.title:origin.look.id;
+  const source=receipts.find(receipt=>receipt.id===origin.receiptId)?.lookTitle??
+    catalog.find(look=>look.id===origin.look.id&&look.revision===origin.look.revision)?.title??origin.look.id;
   const revision=origin.look.revision;
   const displayRevision=revision.length>14?revision.slice(0,12)+'…':revision;
   return source+' · '+displayRevision+(origin.receiptId?' · 回执 '+origin.receiptId.slice(0,8)+'…':'');
@@ -103,13 +117,13 @@ const originLabel=(origin:Origin|null, look:LookSummary)=>{
 const valueLabel=(value:Difference['before'])=>value?.display??'未设置';
 const targetLabels: Record<string,string> = {frame:'当前画面', subject:'当前人物'};
 
-function DifferenceLine({row, checked, look, pick}:{
-  row:Difference; checked:boolean; look:LookSummary; pick:(checked:boolean)=>void;
+function DifferenceLine({row, checked, formatOrigin, pick}:{
+  row:Difference; checked:boolean; formatOrigin:(origin:Origin|null)=>string|null; pick:(checked:boolean)=>void;
 }) {
   const id=useId();
   const name=<><span>{ownerLabels[row.owner]}</span><strong>{row.name}</strong></>;
-  const before=originLabel(row.beforeOrigin,look);
-  const after=originLabel(row.afterOrigin,look);
+  const before=formatOrigin(row.beforeOrigin);
+  const after=formatOrigin(row.afterOrigin);
   return <li className={'pl-difference'+(checked?' selected':'')+(row.source==='derived'?' pl-derived':'')}>
     <div className="pl-difference-title">
       {row.source==='selection'?<label>
@@ -138,9 +152,9 @@ const emptyNames: ReadonlyMap<string,string> = new Map();
 
 type Reviewed =
   | {action:'apply'; view:Inspection; rows:readonly Difference[]}
-  | {action:'undo'; view:Inspection; receipt:Receipt; rows:readonly Difference[]};
+  | {action:'undo'; directory:WriteDirectory; receipt:Receipt; rows:readonly Difference[]};
 
-export function PortraitLookReadOnly({service, subscribe, writes, onDraftChanged, onOpenOwner, unsynced, adopted, assetNames=emptyNames}: {
+export function PortraitLookReadOnly({service, subscribe, writes, onDraftChanged, onOpenOwner, unsynced, adopted, generationBlocker, assetNames=emptyNames}: {
   service?:LookReadService;
   writes?:LookWrites;
   onDraftChanged?:()=>void;
@@ -148,10 +162,12 @@ export function PortraitLookReadOnly({service, subscribe, writes, onDraftChanged
   onOpenOwner?:(owner:Owner)=>void;
   unsynced?:boolean;
   adopted?:boolean;
+  generationBlocker?:string;
   assetNames?:ReadonlyMap<string,string>;
 }) {
   const state=useReadOnlyLook(service,subscribe);
   const {catalog, directory, look, mode, response, rows}=state;
+  const referenceOnly=isReferenceLook(look);
   const catalogHeading=useRef<HTMLHeadingElement>(null), diffHeading=useRef<HTMLHeadingElement>(null);
   const previewHeading=useRef<HTMLHeadingElement>(null);
   const diffId=useId(), previewId=useId();
@@ -161,17 +177,19 @@ export function PortraitLookReadOnly({service, subscribe, writes, onDraftChanged
   const hasWriteSession=!!writes&&state.lastDirectory?.schema===2;
   const hasAdopted=adopted??response?.effective.some(item=>item.origin.kind==='look');
   const operations=useLookOperations({directory:writeDirectory,writes,refresh:state.refresh,onCommitted:onDraftChanged});
-  const canWrite=!!writeDirectory&&!unsynced&&!operations.pending&&response?.context.authority==='current';
+  const canUndo=!!writeDirectory&&!unsynced&&!operations.pending&&writeDirectory.context.authority==='current';
+  const canApply=canUndo&&!referenceOnly&&response?.context.authority==='current';
   const confirmRows=response?.bodyState==='candidate'&&!response.stopReason&&response.approval?confirmationRows(response):undefined;
-  const history=useLookHistory(writeDirectory,writes?.history);
+  const history=useLookHistory(writeDirectory,writes?.history,!look||referenceOnly);
   const receipts=writeDirectory?(response?.receipts??history.receipts??[]).filter(receipt=>receipt.creationKey===writeDirectory.creationKey):[];
+  const formatOrigin=(origin:Origin|null)=>originLabel(origin,catalog??[],receipts);
   const visibleNotices=operations.statuses.filter(item=>['submitting','checking','unknown'].includes(item.state));
   const lastSettled=operations.statuses.filter(item=>!['submitting','checking','unknown'].includes(item.state)).at(-1);
   if(lastSettled)visibleNotices.push(lastSettled);
   const reviewedReceipt=reviewed?.action==='undo'?receipts.find(receipt=>receipt.id===reviewed.receipt.id):undefined;
-  const validConfirmation=!!reviewed&&!!canWrite&&reviewed.view===response&&
-    (reviewed.action==='apply'?!!confirmRows:reviewedReceipt?.canUndo===true);
-  const groups=groupDifferences(rows??[]);
+  const validConfirmation=reviewed?.action==='apply'?canApply&&reviewed.view===response&&!!confirmRows:
+    !!reviewed&&canUndo&&reviewed.directory===writeDirectory&&reviewedReceipt?.canUndo===true;
+  const groups=groupDifferencesByOwner(rows??[]);
   const derivedSelection=new Set(response?.confirmationIds);
   const context=response?.context??directory?.context;
   const body=response && response.bodyState!=='unavailable'?response[mode]:undefined;
@@ -189,13 +207,13 @@ export function PortraitLookReadOnly({service, subscribe, writes, onDraftChanged
     heading.current?.focus({preventScroll:true});
   }
   function reviewUndo(receipt:Receipt) {
-    if (response&&canWrite&&receipt.canUndo) {
-      setReviewed({action:'undo',view:response,receipt,rows:receipt.writes.map(row=>row.difference)});
+    if (writeDirectory&&canUndo&&receipt.canUndo) {
+      setReviewed({action:'undo',directory:writeDirectory,receipt,rows:receipt.writes.map(row=>row.difference)});
     }
   }
   function submitReviewed() {
     if (!reviewed||!validConfirmation||!writeDirectory) return;
-    const labels={creationLabel:reviewed.view.context.person?.displayName??reviewed.view.context.name,lookTitle:reviewed.action==='undo'?reviewed.receipt.lookTitle:look?.title};
+    const labels={creationLabel:writeDirectory.context.person?.displayName??writeDirectory.context.name,lookTitle:reviewed.action==='undo'?reviewed.receipt.lookTitle:look?.title};
     const creationKey=writeDirectory.creationKey;
     if (reviewed.action==='apply'&&reviewed.view.approval) {
       void operations.submit(creationKey,{action:'apply',approval:reviewed.view.approval},labels,()=>state.clear(state.chosen));
@@ -220,8 +238,8 @@ export function PortraitLookReadOnly({service, subscribe, writes, onDraftChanged
       {hasWriteSession&&<p>{hasAdopted?
         (writeDirectory?.features.lookGeneration?'当前草稿已采用人像风格。使用工作台「生成」查看实际采用的正文与参考图。':'当前草稿已采用人像风格，带人像风格的生成将在后续阶段开放。'):
         (writeDirectory?.features.lookGeneration?'当前草稿尚未采用人像风格。普通创作沿用工作台原有流程。':'普通创作沿用工作台原有流程。带人像风格的生成将在后续阶段开放。')}</p>}
-      {look&&<p>当前浏览 · {look.title}。候选参数在确认采用后进入草稿。</p>}
-      <p>使用已保存的创作条件。勾选参数可比较正文。</p>
+      {hasAdopted&&generationBlocker&&<p role="status">当前生成受限 · {generationBlocker}</p>}
+      {look&&<p>当前浏览 · {look.title}。{referenceOnly?'查看其风格和版式说明。':'勾选参数可比较正文，确认后写入草稿。'}</p>}
       {unsynced&&<p role="status">工作台有未同步的编辑，预览以已保存内容为准。</p>}
     </div>
     <nav className="pl-jump" aria-label="窄窗区域导航">
@@ -241,21 +259,32 @@ export function PortraitLookReadOnly({service, subscribe, writes, onDraftChanged
         {state.error&&<p role="alert" className="pl-error">{state.error}</p>}
         {state.expired&&<p role="status" className="pl-warning">预览已过期。{state.expired}请刷新预览。</p>}
         {state.loading&&<p role="status" className="pl-hint">{directory?'正在读取差异…':'正在读取风格目录和创作条件…'}</p>}
-        {groups.size>0&&look&&<ul className="pl-differences" aria-label="参数差异">
-          {[...groups].map(([id, group])=><li className="pl-group" key={id}><ul
-            aria-label={group.primary.map(row=>row.name).join('、')||'关联差异'}>
-            {[...group.primary,...group.derived].map(row=><DifferenceLine key={row.id} row={row} look={look}
-              checked={row.source==='selection'?state.chosen.includes(row.id):derivedSelection.has(row.id)}
-              pick={checked=>state.pick(row.id,checked)}/>)}
-          </ul></li>)}
-        </ul>}
+        {groups.size>0&&look&&<div className="pl-differences" role="group" aria-label="参数差异">
+          {[...groups].map(([owner, ownerGroups])=><section aria-label={ownerLabels[owner]} className="pl-owner-differences" key={owner}>
+            <h4>{ownerLabels[owner]}</h4><ul>
+              {[...ownerGroups].map(([id, group])=><li className="pl-group" key={id}><ul
+                aria-label={group.primary.map(row=>row.name).join('、')||'关联差异'}>
+                {[...group.primary,...group.derived].map(row=><DifferenceLine key={row.id} row={row} formatOrigin={formatOrigin}
+                  checked={row.source==='selection'?state.chosen.includes(row.id):derivedSelection.has(row.id)}
+                  pick={checked=>state.pick(row.id,checked)}/>)}
+              </ul></li>)}
+            </ul>
+          </section>)}
+        </div>}
+        {referenceOnly&&<p className="pl-hint">此条目仅供参考，没有可采用的参数。</p>}
         {response&&rows?.length===0&&<p className="pl-empty">暂无可预览的参数差异。</p>}
-        {response&&response.effective.length>0&&look&&<details className="pl-effective">
+        {!!state.effective?.length&&<details className="pl-effective">
           <summary>当前有效参数</summary>
-          <ul>{response.effective.map(item=><li key={item.effectiveKey}>
-            {(rows?.find(row=>row.effectiveKey===item.effectiveKey)?.name??'已保存参数')} · {item.value.display}
-            <small title={item.origin.kind==='look'?item.origin.receiptId:undefined}>{originLabel(item.origin,look)}</small>
-          </li>)}</ul>
+          <ul>{state.effective.map(item=>{
+            const receiptId=item.origin.kind==='look'?item.origin.receiptId:undefined;
+            const receipt=receiptId?receipts.find(receipt=>receipt.id===receiptId):undefined;
+            const parameter=rows?.find(row=>row.effectiveKey===item.effectiveKey)??
+              receipt?.writes.find(write=>write.difference.effectiveKey===item.effectiveKey)?.difference;
+            return <li key={item.effectiveKey}>
+              {parameter?.name??'已保存参数'} · {item.value.display}
+              <small title={receiptId}>{formatOrigin(item.origin)}</small>
+            </li>;
+          })}</ul>
         </details>}
         {onOpenOwner&&recoveryOwners.size>0&&<div className="pl-actions">
           {[...recoveryOwners].map(owner=><button type="button" key={owner} onClick={()=>onOpenOwner(owner)}>打开{ownerLabels[owner]}配置器</button>)}
@@ -263,15 +292,15 @@ export function PortraitLookReadOnly({service, subscribe, writes, onDraftChanged
       </section>
       <aside className="pl-panel pl-preview" aria-labelledby={previewId}>
         <div className="pl-panel-title"><h3 id={previewId} ref={previewHeading} tabIndex={-1}>正文预览</h3></div>
-        <p className="pl-body-state" role="status">{response?bodyLabels[response.bodyState]:
+        <p className="pl-body-state" role="status">{referenceOnly?'仅供参考，无生成正文':response?bodyLabels[response.bodyState]:
           state.expired?'预览已过期':state.loading?'正在读取预览…':state.error?'读取失败':'暂无正文'}</p>
-        <div className="pl-modes" role="group" aria-label="正文模式">
+        {!referenceOnly&&<><div className="pl-modes" role="group" aria-label="正文模式">
           {(Object.keys(modeLabels) as Mode[]).map(key=><button type="button" key={key} aria-pressed={mode===key}
             onClick={()=>state.setMode(key)}>{modeLabels[key]}</button>)}
         </div>
         <div className="pl-body" role="region" aria-label="正文原文" aria-busy={state.loading} tabIndex={0}>
           {body!==undefined?<pre>{body}</pre>:<p>{state.loading?'等待本次读取。':'当前没有可复制的正文。'}</p>}
-        </div>
+        </div></>}
         <ReasonFeedback reason={response?.stopReason}/>
         {response&&response.bodyState!=='unavailable'&&<section className="pl-commit" aria-label="正文使用条件">
           <div className="pl-section-title"><h4>正文使用条件</h4><span>画幅 {response.taskRatio??'未设置'}</span></div>
@@ -282,9 +311,9 @@ export function PortraitLookReadOnly({service, subscribe, writes, onDraftChanged
         <div className="pl-actions">
           {state.chosen.length>0&&<button type="button" onClick={()=>state.clear()}>清除选择</button>}
           <button type="button" onClick={state.refresh}>刷新预览</button>
-          <button type="button" disabled={body===undefined} onClick={()=>void copyBody()}>复制正文</button>
-          {hasWriteSession&&<button type="button" className="pl-op-submit" disabled={!canWrite||!confirmRows}
-            onClick={()=>{if(response&&confirmRows&&canWrite)setReviewed({action:'apply',view:response,rows:confirmRows});}}>检查并确认</button>}
+          {!referenceOnly&&<button type="button" disabled={body===undefined} onClick={()=>void copyBody()}>复制正文</button>}
+          {hasWriteSession&&!referenceOnly&&<button type="button" className="pl-op-submit" disabled={!canApply||!confirmRows}
+            onClick={()=>{if(response&&confirmRows&&canApply)setReviewed({action:'apply',view:response,rows:confirmRows});}}>检查并确认</button>}
         </div>
         {copyNotice&&copyNotice.response===response&&<p className="pl-hint" role="status">{copyNotice.text}</p>}
         {hasWriteSession&&<>
@@ -300,8 +329,8 @@ export function PortraitLookReadOnly({service, subscribe, writes, onDraftChanged
           })}
           {history.loading&&<p role="status" className="pl-hint">正在读取历史回执…</p>}
           {history.error&&<p role="alert" className="pl-error">{history.error}</p>}
-          {(response||history.receipts)&&<LookReceiptHistory receipts={receipts} pending={!canWrite}
-            onUndo={writeDirectory&&response?reviewUndo:undefined}/>}
+          {(response||history.receipts)&&<LookReceiptHistory receipts={receipts} pending={!canUndo}
+            onUndo={writeDirectory?reviewUndo:undefined}/>}
         </>}
       </aside>
     </div>

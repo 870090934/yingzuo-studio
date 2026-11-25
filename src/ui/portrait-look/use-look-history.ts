@@ -1,12 +1,12 @@
 import {useEffect,useState} from 'react';
 import type {LookHistory,WriteDirectory} from '../../shared/portrait-look-b';
 
-export function useLookHistory(directory:WriteDirectory|undefined, read:((creationKey:string)=>Promise<LookHistory>)|undefined){
-  const emptyCatalog=directory?.features.history&&directory.looks.length===0?directory:undefined;
+export function useLookHistory(directory:WriteDirectory|undefined, read:((creationKey:string)=>Promise<LookHistory>)|undefined, noInspection:boolean){
+  const standalone=directory?.features.history&&noInspection?directory:undefined;
   const [snapshot,setSnapshot]=useState<{directory:WriteDirectory;history?:LookHistory;error?:string}>();
   useEffect(()=>{
-    if(!emptyCatalog||!read)return;
-    const current=emptyCatalog, query=read;
+    if(!standalone||!read)return;
+    const current=standalone, query=read;
     let active=true;
     async function fetchHistory(){
       try{
@@ -19,7 +19,7 @@ export function useLookHistory(directory:WriteDirectory|undefined, read:((creati
     }
     void fetchHistory();
     return()=>{active=false;};
-  },[emptyCatalog,read]);
-  const visible=emptyCatalog&&snapshot?.directory===emptyCatalog?snapshot:undefined;
-  return {loading:!!emptyCatalog&&!!read&&!visible,receipts:visible?.history?.receipts,error:visible?.error};
+  },[standalone,read]);
+  const visible=standalone&&snapshot?.directory===standalone?snapshot:undefined;
+  return {loading:!!standalone&&!!read&&!visible,receipts:visible?.history?.receipts,error:visible?.error};
 }

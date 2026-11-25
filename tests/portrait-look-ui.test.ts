@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import type {Difference} from '../src/shared/portrait-look';
 import {confirmationRows} from '../src/ui/portrait-look/operation-display';
+import {groupDifferencesByOwner} from '../src/ui/portrait-look/read-only';
+import {catalogAvailability,catalogCategory,catalogIllustrationPath,isReferenceLook,type CatalogLook} from '../src/ui/portrait-look/catalog-display';
 import {belongsToRequest,forgetRecoveryKey,readRecoveryKeys,rememberRecoveryKey} from '../src/ui/portrait-look/operation-requests';
 
 const camera:Difference={
@@ -17,6 +19,29 @@ const tone:Difference={
   ...camera,id:'tone',group:'g-tone',suggestionId:'tone',owner:'photographic_color',effectiveKey:'tone',name:'色相',
 };
 const eligible={differences:[camera,ratio,tone],picked:['camera'],confirmationIds:['camera','ratio']};
+
+test('owner sections keep the complete parameter group and its derived changes together',()=>{
+  const groups=groupDifferencesByOwner([tone,{...ratio,owner:'photographic_color'},camera]);
+  assert.deepEqual([...groups.keys()],['photographic_color','camera_variation']);
+  assert.deepEqual(groups.get('camera_variation')?.get('g-camera')?.derived.map(row=>row.id),['ratio']);
+});
+
+test('catalog distinguishes technique and layout from portrait and accepts only packaged illustrations',()=>{
+  const base:CatalogLook={id:'PS13',revision:'1',title:'千禧相册贴纸肖像',category:'视觉参考',description:'相册版式',referenceAssetIds:[]};
+  const layout:CatalogLook={...base,catalogKind:'layout',availability:'reference'};
+  const technique:CatalogLook={...base,catalogKind:'technique',availability:'partial'};
+  assert.equal(catalogCategory(base),'视觉参考');
+  assert.equal(catalogCategory(layout),'相册版式');
+  assert.equal(catalogCategory(technique),'局部艺术技法');
+  assert.equal(catalogAvailability(technique),'部分参数可采用');
+  assert(isReferenceLook(layout));
+  assert(!isReferenceLook(technique));
+  assert.equal(catalogIllustrationPath('portrait-look/figures/ps13.svg'),'portrait-look/figures/ps13.svg');
+  for(const path of ['https://example.test/ps13.svg','portrait-look/figures/../photo.svg','portrait-look/figures/ps13.svg?raw',
+    'portrait-look/figures/%70s13.svg','portrait-look/figures/script.js']){
+    assert.equal(catalogIllustrationPath(path),undefined);
+  }
+});
 
 test('the UI projects each exact confirmation row in the host order',()=>{
   assert.deepEqual(confirmationRows(eligible),[camera,ratio]);
