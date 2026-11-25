@@ -36,7 +36,7 @@ export function validateDirectory(directory: LookDirectory) {
   }
   if (directory.schema === 2 &&
       (directory.readOnly || !directory.features?.persistentReceipts || !directory.features.undo ||
-       directory.features.lookGeneration !== false || !directory.operations.includes('dispatch') ||
+       typeof directory.features.lookGeneration !== 'boolean' || !directory.operations.includes('dispatch') ||
        !directory.operations.includes('check'))) {
     throw new Error('人像风格采用能力尚未就绪。');
   }

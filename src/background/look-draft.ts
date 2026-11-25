@@ -127,10 +127,12 @@ export class LookDraft {
   });
  }
  async guardGeneration(request?:CreateRequest,preparation=false){
+  if(request?.parentCreationId&&(await this.db.get('creations',request.parentCreationId))?.snapshot.frozenLook&&request.operation!=='edit')
+   throw Error('继续使用历史人像风格需在工作台重新预览；复用原快照可选择再生成');
   const state=await this.current();if(!state)return;
   const active=Object.entries(state.keys).filter(([,item])=>item.origin?.kind==='look');
   if(!active.length)return;
-  const blocked=()=>{throw Error('本次请求使用已采用的人像风格，带 Look 的生成将在冻结接口开放后可用。');};
+  const blocked=()=>{throw Error('本次请求使用已采用的人像风格，请在工作台选择普通单张「生成」并确认冻结预览。');};
   if(!request)return blocked();
   if(request.operation==='edit'||!['generate','quick'].includes(request.kind))return;
   // Ordinary generation uses explicit request inputs. Preparation can inherit quick.inputs.

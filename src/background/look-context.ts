@@ -5,7 +5,7 @@ import {sourcePalette} from './palette';
 import {makeSnapshot, identitySnapshot, snapshotReferences} from '../shared/domain';
 import {normalizeGenerationInputs} from '../shared/preparation';
 import type {Context, Reason, Slot} from '../shared/portrait-look';
-import type {Preferences, WorkbenchDraft, Snapshot, GenerationInputs, ModificationReference} from '../shared/types';
+import type {CreateRequest, Preferences, WorkbenchDraft, Snapshot, GenerationInputs, ModificationReference} from '../shared/types';
 import type {SavedParameters} from '../shared/parameter-catalog';
 import {catalog, digest, owners, readOwners} from './look-owners';
 
@@ -22,7 +22,7 @@ function referencePlan(inputs:GenerationInputs,source:string|undefined,identity:
  return plan;
 }
 
-export async function readLookContext(db:Store, storage:{get(keys:string[]):Promise<Record<string,unknown>>}, identity?:{creationKey:string;revision:number}){
+export async function readLookContext(db:Store, storage:{get(keys:string[]):Promise<Record<string,unknown>>}, identity?:{creationKey:string;revision:number}, intent?:CreateRequest){
  const [local,templates,libraries]=await Promise.all([
   storage.get(['draft','prefs','colorRevision']), db.all('templates'),
   readOwners(async id=>(await db.get('meta','parameter-library:'+id))?.value as SavedParameters|undefined)
@@ -36,8 +36,8 @@ export async function readLookContext(db:Store, storage:{get(keys:string[]):Prom
  const context:Context={workspaceId:'local',creationKey,name:'当前工作台草稿',draftRevision,basis:'',
   shot:{id:creationKey+'/single',revision:draftRevision},person:null,references:[],
   locks:owners.flatMap(o=>libraries[o].locks.map(v=>o+'/'+v)),
-  protections:[...(q.preserveFrom?.identity??[]).map(key=>({target:'subject',key,description:key})),
-   ...(q.preserveFrom?.reference??[]).map(key=>({target:'reference',key,description:key}))],
+  protections:[...((intent?.preserveFrom??q.preserveFrom)?.identity??[]).map(key=>({target:'subject',key,description:key})),
+   ...((intent?.preserveFrom??q.preserveFrom)?.reference??[]).map(key=>({target:'reference',key,description:key}))],
   owners:owners.map(o=>libraries[o].ref),authority:'current',capabilities:owners};
  let stopReason:Reason|undefined, snapshot:Snapshot|undefined, identityIds:string[]=[];
  try{
@@ -45,25 +45,25 @@ export async function readLookContext(db:Store, storage:{get(keys:string[]):Prom
    const identity=identitySnapshot(card);identityIds=identity.referenceIds;
    context.person={id:card.id,card:cardRef,displayName:card.name,confirmedVersionId:identity.versionId,identityScope:'face-structure'};
   }
-  if(!context.person||!card||inputs.additionalCardIds?.some(id=>id!==card.id)||q.count!==1||q.batch==='series')
+  if(!context.person||!card||inputs.additionalCardIds?.some(id=>id!==card.id)||(intent?.count??q.count)!==1||(intent?.batch??q.batch)==='series')
    throw Error('首期需要已选一位人物、一个镜头及普通单张生成');
   // Use the actual task compiler with just the allowed identity projection; never edit the card.
-  snapshot=makeSnapshot({kind:'generate',sourceId:draft.sourceId,prompt:draft.prompt??'',inputs,characterId:card.id,
+  snapshot=makeSnapshot(intent??{kind:'generate',sourceId:draft.sourceId,prompt:draft.prompt??'',inputs,characterId:card.id,
    provider:q.provider,mode:q.mode,ratio:q.ratio,count:q.count,batch:q.batch,variables:q.variables},[{...card,description:''}],templates,prefs,[]);
   if(snapshot.inputs?.usePalette&&snapshot.sourceId)snapshot.palette=await sourcePalette(db,snapshot.sourceId);
   const palette=snapshot.inputs?.parameters?.find(b=>b.id==='photographic_color')?.adoptedPalette;
   if(palette&&!await hasLocalAdoption(db,palette))throw Error('当前草稿的已采用色板版本失效，请在摄影色彩中重建');
  }catch(e){stopReason={code:'SCOPE_UNSUPPORTED',message:(e as Error).message,keys:[]};}
- const plan=referencePlan(snapshot?.inputs??inputs,draft.sourceId,identityIds,snapshot?.modificationReferences??q.modificationReferences??[]);
+ const plan=referencePlan(snapshot?.inputs??inputs,draft.sourceId,identityIds,(snapshot?snapshot.modificationReferences:q.modificationReferences)??[]);
  context.references=await Promise.all(plan.map(async({id,role,purposes},index)=>{
   const asset=await db.get('assets',id);
-  return {index:index+1,asset:{id,revision:asset?String(asset.createdAt):''},role,channel:q.provider??'codex',
+  return {index:index+1,asset:{id,revision:asset?String(asset.createdAt):''},role,channel:snapshot?.provider??q.provider??'codex',
    purposes,...(role==='identity'?{personId:card!.id}:{}),available:!!asset&&!asset.deletedAt};
  }));
  if(snapshot&&JSON.stringify(snapshotReferences(snapshot))!==JSON.stringify(plan.map(p=>p.id)))
   stopReason={code:'REBUILD_OWNER',message:'参考用途清单与实际任务编译结果不一致',keys:[]};
  if(context.references.some(r=>!r.available))stopReason??={code:'SCOPE_UNSUPPORTED',message:'已选参考图不可用，请重新选择',keys:[]};
  context.basis=await digest([context,snapshot,stopReason]);
- return {context,snapshot,libraries,entries:catalog(libraries),stopReason,defaultRatio:q.ratio};
+ return {context,snapshot,libraries,entries:catalog(libraries),stopReason,defaultRatio:intent?.ratio??q.ratio};
 }
 export type LookHost=Awaited<ReturnType<typeof readLookContext>>;
