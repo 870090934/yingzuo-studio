@@ -1,8 +1,11 @@
 import {useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import type {Difference, Receipt} from '../../../src/shared/portrait-look';
+import type {Context, Difference, Receipt} from '../../../src/shared/portrait-look';
 import {LookConfirmationDialog,LookOperationNotice,LookReceiptHistory,type LookNotice} from '../../../src/ui/portrait-look/PortraitLookOperations';
 import {confirmationRows} from '../../../src/ui/portrait-look/operation-display';
+import {PortraitLookReadOnly} from '../../../src/ui/portrait-look/PortraitLookReadOnly';
+import type {LookReadService} from '../../../src/ui/portrait-look/read-only';
+import type {LookWrites} from '../../../src/ui/portrait-look/write-client';
 import '../../../src/ui/portrait-look/portrait-look.css';
 import '../../../src/ui/portrait-look/operations.css';
 
@@ -55,4 +58,68 @@ function Fixture() {
   </main>;
 }
 
-createRoot(document.getElementById('root')!).render(<Fixture/>);
+// Controlled read and error replies exercise the production panel without any success response.
+function ControlledWorkspace() {
+  const creationKey=new URL(location.href).searchParams.get('creation')??'original';
+  const [unsynced,setUnsynced]=useState(false);
+  const [generation,setGeneration]=useState(1);
+  const generationRef=useRef(generation);
+  generationRef.current=generation;
+  const listener=useRef<()=>void>(undefined);
+  const n=useRef(0);
+  const calls=useRef<{op:string;key:string;requestId:string}[]>([]);
+  const views=useRef<CtxAPI|null>(null);
+  const context=():Context=>({
+    workspaceId:'display-fixture',creationKey,name:creationKey==='original'?'演示原稿':'演示其他创作',
+    basis:'read-'+generationRef.current,draftRevision:'read-'+generationRef.current,shot:{id:'one',revision:'1'},
+    person:{id:'person',card:{id:'person',revision:'1'},displayName:'演示人物',identityScope:'face-structure'},
+    references:[],locks:[],protections:[],owners:[],authority:'current',capabilities:['camera_variation','photographic_color'],
+  });
+  if(!views.current)views.current={
+    read:{
+      async open(){
+        const data=context();
+        return {schema:2,readOnly:false,features:{persistentReceipts:true,undo:true,lookGeneration:false},
+          context:data,creationKey,pending:[],operations:['open','inspect','dispatch','check'],capabilities:data.capabilities,
+          looks:[{...look,title:'读取与恢复测试',category:'静态样本',description:'此测试只返回失败或待核对。',referenceAssetIds:[]}]};
+      },
+      async inspect(choice){
+        const selected=choice.picked.includes(camera.id);
+        return {context:context(),look:choice.look,suggestions:[],effective:[],differences:[camera,ratio],
+          mode:choice.mode,bodyState:selected?'candidate':'current',confirmationIds:selected?[camera.id,ratio.id]:[],
+          picked:choice.picked,full:'演示正文',short:'演示简版',taskRatio:selected?'3:4':'1:1',attachments:[],
+          previewDigest:'fixture-only',approval:selected?'fixture-approval':undefined,receipts:[]};
+      },
+    },
+    writes:{
+      async dispatch(operation){
+        calls.current.push({op:'dispatch',key:operation.creationKey,requestId:operation.requestId});
+        throw new Error('controlled reply loss');
+      },
+      async check(key,requestId){
+        calls.current.push({op:'check',key,requestId});
+        if(++n.current===1)return {creationKey:key,requestId,state:'unknown',reason:{code:'RESULT_UNKNOWN',message:'仍待核对。',keys:[]}};
+        return {creationKey:key,requestId,state:'expired',reason:{code:'STALE_PLAN',message:'原操作已过期。',keys:[]}};
+      },
+    },
+    subscribe(invalidate){listener.current=invalidate;return()=>{listener.current=undefined;};},
+  };
+  Object.assign(window,{fe05Controlled:{
+    calls:calls.current,
+    expire(){generationRef.current++;setGeneration(generationRef.current);listener.current?.();},
+    setUnsynced,
+  }});
+  return <main>
+    <p>读取及错误流程测试 · 无后台连接</p>
+    <PortraitLookReadOnly service={views.current.read} subscribe={views.current.subscribe} writes={views.current.writes} unsynced={unsynced}/>
+  </main>;
+}
+
+type CtxAPI={
+  read:LookReadService;
+  writes:LookWrites;
+  subscribe(invalidate:()=>void):()=>void;
+};
+
+const controlled=new URL(location.href).searchParams.has('creation');
+createRoot(document.getElementById('root')!).render(controlled?<ControlledWorkspace/>:<Fixture/>);

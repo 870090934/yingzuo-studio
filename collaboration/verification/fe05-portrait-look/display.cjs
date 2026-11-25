@@ -71,6 +71,43 @@ async function run() {
     await button('重新预览',status).click();
     assert.deepEqual(await signals(),['apply','undo:sample-1','check:sample-request-4','refresh']);
     evidence.cases.push('unknown result exposes only original request check and expired state offers preview refresh');
+    const controlled=new URL(page.url());
+    controlled.searchParams.set('creation','original');
+    await page.goto(controlled.href);
+    const choose=()=>page.getByRole('checkbox',{name:'相机变化 画幅比例',exact:true}).check();
+    await choose();
+    await page.evaluate(()=>window.fe05Controlled.setUnsynced(true));
+    assert(await button('检查并确认').isDisabled());
+    await page.evaluate(()=>window.fe05Controlled.setUnsynced(false));
+    await button('检查并确认').click();
+    await page.evaluate(()=>window.fe05Controlled.expire());
+    assert(await button('确认采用',apply).isDisabled());
+    await button('返回检查',apply).click();
+    assert.deepEqual(await page.evaluate(()=>window.fe05Controlled.calls),[]);
+    await button('检查并确认').click();
+    await button('确认采用',apply).click();
+    const retryNotice=page.getByRole('region',{name:'操作状态'});
+    await retryNotice.getByText('结果待核对',{exact:true}).waitFor();
+    const original=(await page.evaluate(()=>window.fe05Controlled.calls))[0];
+    assert.equal(original.op,'dispatch');
+    assert.equal(original.key,'original');
+    assert(await button('检查并确认').isDisabled());
+    evidence.cases.push('production panel blocks unsaved and stale confirmation and preserves a lost-reply key');
+
+    controlled.searchParams.set('creation','other');
+    await page.goto(controlled.href);
+    await retryNotice.getByText(/其他创作/).waitFor();
+    await button('核对原操作',retryNotice).click();
+    await retryNotice.getByText('仍待核对。',{exact:true}).waitFor();
+    await button('核对原操作',retryNotice).click();
+    await retryNotice.getByText('确认已过期',{exact:true}).waitFor();
+    assert.deepEqual(await page.evaluate(()=>window.fe05Controlled.calls),[
+      {...original,op:'check'},{...original,op:'check'},
+    ]);
+    await page.reload();
+    await page.getByText('里程碑 B · 采用与回执',{exact:true}).waitFor();
+    assert.equal(await retryNotice.count(),0);
+    evidence.cases.push('restored original request is queried across creation only, and terminal recovery clears its key');
     assert.deepEqual(evidence.pageErrors,[]);
     assert.deepEqual(evidence.network,[]);
     await fs.writeFile(path.join(output,'display-results.json'),JSON.stringify(evidence,null,2)+'\n');
