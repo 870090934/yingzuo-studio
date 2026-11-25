@@ -1,3 +1,4 @@
+import {generationPrompt} from '../shared/domain';
 import { readLookContext, type LookHost } from './look-context';
 import { LookDraft, effectiveBlocks, lookDraftId, same, storedOutcome, type Ledger, type OwnerPatch, type Entry } from './look-draft';
 import { compileOwner, digest, owners, recoverChoice } from './look-owners';
@@ -34,7 +35,8 @@ function receipts(s:Ledger,h:LookHost){
  return s.journal.map(e=>({...e.receipt,canUndo:canReverse(s,e,h)}));
 }
 function canReverse(s:Ledger,e:Entry,h:LookHost){
- return e.receipt.action==='apply'&&e.contextEpoch===s.epoch&&!!h.context.person&&
+ return e.receipt.action==='apply'&&!!e.confirmed&&e.contextEpoch===s.epoch&&!h.stopReason&&!!h.context.person&&
+  same(e.confirmed.ownerRefs.filter(r=>e.patches.some(p=>p.owner===r.owner)),h.context.owners.filter(r=>e.patches.some(p=>p.owner===r.owner)))&&
   same(h.context.person.card,e.receipt.card)&&e.receipt.writes.every(w=>s.keys[w.difference.effectiveKey]?.generation===w.generation);
 }
 function origins(s:Ledger){return new Map(Object.entries(s.keys).flatMap(([key,v]):[string,Origin][]=>v.origin?[[key,v.origin]]:[]));}
@@ -84,18 +86,37 @@ function inversePatches(s:Ledger,h:LookHost,entry:Entry):OwnerPatch[]{
   return {owner:p.owner,before:{...live,...compiled.block},after:live};
  });
 }
+// Re-run the workbench compiler with the exact blocks that dispatch would persist.
+async function previewWrite(db:Store,s:Ledger,h:LookHost,choice:InspectChoice,guards:Guards=[]){
+ const i=await inspectLook(h,choice,receipts(s,h),origins(s));
+ if(i.stopReason||i.bodyState!=='candidate')return i;
+ for(const mode of ['full','short'] as const){
+  const candidate={...s,draft:structuredClone(s.draft),prefs:structuredClone(s.prefs)};
+  patchBlocks(candidate,applyPatches(s,h,{...i,mode}),false);
+  if(i.confirmationIds.some(id=>i.differences.find(r=>r.id===id)?.source==='derived'))candidate.prefs.quick.ratio=i.taskRatio!;
+  const out=await hostFor(db,candidate,guards);
+  if(out.stopReason||!out.snapshot){
+   i.stopReason=out.stopReason??{code:'REBUILD_OWNER',message:'无法编译候选工作台草稿',keys:[]};
+   i.bodyState='unavailable';i.full='';i.short='';i.taskRatio=null;i.attachments=[];return i;
+  }
+  i[mode]=generationPrompt(out.snapshot);i.taskRatio=out.snapshot.ratio;i.attachments=out.context.references;
+ }
+ i.previewDigest=await digest([h.context.basis,choice.look,i.confirmationIds,choice.mode,i.full,i.short,i.taskRatio,i.attachments]);
+ return i;
+}
 export class LookWriter implements PortraitLookWriteAPI {
+ private queue:Promise<unknown>=Promise.resolve();
  private plans=new Map<string,{choice:InspectChoice;digest:string;expires:number}>();
  constructor(private repo:LookDraft){}
  async open():Promise<WriteDirectory>{
   const s=await this.repo.start(),h=await hostFor(this.repo.db,s);
   return {schema:2,readOnly:false,operations:['open','inspect','dispatch','check'],creationKey:s.creationKey,
-   pending:[],context:h.context,looks:h.entries.map(e=>e.summary),capabilities:owners,stopReason:h.stopReason,
+   pending:(s.pending??[]).map(({creationKey,requestId,action})=>({creationKey,requestId,action})),context:h.context,looks:h.entries.map(e=>e.summary),capabilities:owners,stopReason:h.stopReason,
    features:{persistentReceipts:true,undo:true,lookGeneration:false}};
  }
  async inspect(choice:InspectChoice){
   const s=await this.repo.start(),h=await hostFor(this.repo.db,s);
-  const i=await inspectLook(h,choice,receipts(s,h),origins(s));
+  const i=await previewWrite(this.repo.db,s,h,choice);
   if(i.bodyState==='candidate'&&!i.stopReason&&i.confirmationIds.length){
    const now=Date.now();for(const [k,p] of this.plans)if(p.expires<=now)this.plans.delete(k);
    if(this.plans.size>=256)this.plans.delete(this.plans.keys().next().value!);
@@ -104,16 +125,25 @@ export class LookWriter implements PortraitLookWriteAPI {
   return i;
  }
  async check(creationKey:string,requestId:string):Promise<Outcome>{
-  const s=await this.repo.current();return (s&&storedOutcome(s,{creationKey,requestId})?.outcome)??
-   {creationKey,requestId,state:'unknown',reason:{code:'RESULT_UNKNOWN',message:'尚未查到原操作回执',keys:[]}};
+  const s=await this.repo.current(),pending=s?.pending?.some(p=>p.creationKey===creationKey&&p.requestId===requestId)??false;return (s&&storedOutcome(s,{creationKey,requestId})?.outcome)??
+   {creationKey,requestId,state:'unknown',pending,reason:{code:'RESULT_UNKNOWN',message:'尚未查到原操作回执',keys:[]}};
  }
- async dispatch(op:Operation):Promise<Outcome>{
+ dispatch(op:Operation):Promise<Outcome>{
+  const run=this.queue.then(()=>this.execute(op));this.queue=run.catch(()=>{});return run;
+ }
+ private async execute(op:Operation):Promise<Outcome>{
   if(!op||!['apply','undo'].includes(op.action)||typeof op.requestId!=='string'||!op.requestId||op.requestId.length>160||
      typeof op.creationKey!=='string'||typeof (op.action==='apply'?op.approval:op.receiptId)!=='string')throw Error('人像风格写请求无效');
-  const signature=await digest(op),s=await this.repo.start(),base={creationKey:op.creationKey,requestId:op.requestId};
+  const signature=await digest(op),{state:s,claimed}=await this.repo.register(op,signature),base={creationKey:op.creationKey,requestId:op.requestId};
   const replay=(old:NonNullable<ReturnType<typeof storedOutcome>>):Outcome=>old.signature===signature?old.outcome:
    {...base,state:'blocked',reason:{code:'REQUEST_MISMATCH',message:'同一请求编号已用于另一操作',keys:[]}};
   const previous=storedOutcome(s,op);if(previous)return replay(previous);
+  const matches=(p:{creationKey:string;requestId:string})=>p.creationKey===op.creationKey&&p.requestId===op.requestId;
+  if(!claimed){
+   const p=s.pending.find(matches);
+   if(p?.signature!==signature)return {...base,state:'blocked',reason:{code:'REQUEST_MISMATCH',message:'请求编号已占用',keys:[]}};
+   return this.check(op.creationKey,op.requestId);
+  }
   const guards:Guards=[];
   try{
    if(s.creationKey!==op.creationKey)stale();
@@ -122,7 +152,8 @@ export class LookWriter implements PortraitLookWriteAPI {
    const expected=s.revision;s.revision++;
    await this.repo.db.write([...guards,{table:'meta',id:lookDraftId,update:row=>{
     const live=row?.value as Ledger|undefined;
-    if(!live||live.creationKey!==s.creationKey||live.revision!==expected||storedOutcome(live,op))return stale();
+    if(!live||live.creationKey!==s.creationKey||live.revision!==expected||storedOutcome(live,op)||!live.pending?.some(matches))return stale();
+    s.pending=live.pending.filter(p=>!matches(p));
     s.results=[...live.results,{signature,outcome}];s.journal.push(entry);return {id:lookDraftId,value:s};
    }}]);
    return outcome;
@@ -130,7 +161,7 @@ export class LookWriter implements PortraitLookWriteAPI {
    if(!(e instanceof Rejected))throw e; // I/O failures may have unknown outcomes. Query the original request.
    const outcome:Outcome={...base,state:e.code==='STALE_PLAN'?'expired':'blocked',reason:{code:e.code,message:e.message,keys:[]}};
    const row=await this.repo.db.mutate('meta',lookDraftId,row=>{
-    const live=row!.value as Ledger;if(!storedOutcome(live,op))live.results.push({signature,outcome});return row!;
+    const live=row!.value as Ledger;live.pending=live.pending.filter(p=>!matches(p));if(!storedOutcome(live,op))live.results.push({signature,outcome});return row!;
    });
    return replay(storedOutcome(row.value as Ledger,op)!);
   }
@@ -139,13 +170,15 @@ export class LookWriter implements PortraitLookWriteAPI {
   if(h.stopReason)reject(h.stopReason.code,h.stopReason.message);
   const gen=String(s.revision+1),id=crypto.randomUUID(),ratioBefore=s.prefs.quick.ratio;
   let receipt:Receipt,patches:OwnerPatch[];
+  let confirmed:Entry['confirmed'];
   if(op.action==='apply'){
    const plan=this.plans.get(op.approval);if(!plan||plan.expires<=Date.now())reject('STALE_PLAN','确认已过期，请重新预览');
-   const i=await inspectLook(h,plan.choice,receipts(s,h),origins(s));
+   const i=await previewWrite(this.repo.db,s,h,plan.choice,guards);
    if(i.stopReason)reject(i.stopReason.code,i.stopReason.message);
    if(i.previewDigest!==plan.digest||!i.confirmationIds.length||i.bodyState!=='candidate')stale();
    patches=applyPatches(s,h,i);
-   const writes=i.differences.filter(d=>i.confirmationIds.includes(d.id)).map(d=>({difference:d,generation:gen}));
+   confirmed={basis:h.context.basis,full:i.full,short:i.short,ratio:i.taskRatio,attachments:i.attachments,ownerRefs:h.context.owners};
+   const writes=i.differences.filter(d=>i.confirmationIds.includes(d.id)).map(d=>({difference:{...d,afterOrigin:{kind:'look' as const,look:i.look,receiptId:id}},generation:gen}));
    receipt={id,look:i.look,lookTitle:h.entries.find(e=>e.summary.id===i.look.id)!.summary.title,subject:h.context.person!.displayName,
     creationKey:s.creationKey,requestId:op.requestId,mode:i.mode,shot:h.context.shot,card:h.context.person!.card,action:'apply',
     atRevision:gen,writes,previewDigest:i.previewDigest,canUndo:true};
@@ -157,6 +190,14 @@ export class LookWriter implements PortraitLookWriteAPI {
    patches=inversePatches(s,h,original);
    if(original.ownerVersions!==await digest(h.context.owners.filter(x=>patches.some(p=>p.owner===x.owner))))reject('STALE_OWNER','模块版本或锁定已变化，请重新预览');
    const old=original.receipt;
+   const currentView=await inspectLook(h,{creationKey:s.creationKey,look:old.look,mode:old.mode,picked:[]});
+   if(currentView.stopReason)reject(currentView.stopReason.code,currentView.stopReason.message);
+   for(const w of old.writes){
+    if(w.difference.kind==='reconfirm')continue;
+    const d=currentView.differences.find(row=>row.effectiveKey===w.difference.effectiveKey);
+    const rule=w.difference.owner==='photographic_color'?/色彩|色调|肤色|白平衡/:/画幅|宽高比/;
+    if(d?.state==='locked'||h.context.protections.some(p=>rule.test(p.key)))reject('LOCKED','当前保护项与撤销目标冲突');
+   }
    const reversed=old.writes.map(({difference:d})=>({generation:gen,difference:{...d,before:d.after,after:d.before,
     beforeOrigin:s.keys[d.effectiveKey]?.origin??null,afterOrigin:d.beforeOrigin,kind:!d.before?'remove' as const:'replace' as const}}));
    patchBlocks(s,patches,true);
@@ -169,11 +210,12 @@ export class LookWriter implements PortraitLookWriteAPI {
    const hue=patches.find(p=>p.owner==='photographic_color')?.before;
    if(hue&&check.differences.some(d=>d.owner==='photographic_color'&&d.reason?.code==='CONFLICT'&&
       d.before?.optionIds?.some(k=>k.startsWith('PC_A01_HUE_BIAS_')&&!k.endsWith('_NEUTRAL'))))reject('CONFLICT','原配色与当前中性色要求冲突');
+   confirmed={basis:h.context.basis,full:check.full,short:check.short,ratio:check.taskRatio,attachments:check.attachments,ownerRefs:h.context.owners};
    receipt={...old,id,requestId:op.requestId,action:'undo',reverses:old.id,writes:reversed,shot:h.context.shot,atRevision:gen,
      canUndo:false,previewDigest:check.previewDigest};
   }
   for(const {difference:d} of receipt.writes)s.keys[d.effectiveKey]={owner:d.owner,generation:gen,
    origin:op.action==='apply'?{kind:'look',look:receipt.look,receiptId:id}:d.afterOrigin};
-  return {receipt,patches,ratioBefore,contextEpoch:s.epoch,ownerVersions:await digest(h.context.owners.filter(x=>patches.some(p=>p.owner===x.owner)))};
+  return {receipt,confirmed,patches,ratioBefore,contextEpoch:s.epoch,ownerVersions:await digest(h.context.owners.filter(x=>patches.some(p=>p.owner===x.owner)))};
  }
 }
