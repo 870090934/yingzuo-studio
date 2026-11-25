@@ -576,7 +576,7 @@ function Workbench(){
   onDraftChanged={()=>void refresh(true)}
   unsynced={draftSaveStatus!=='草稿已保存'||controlsDirty.current||requirementsDirty.current}
   assetNames={new Map(state.assets.map(asset=>[asset.id,asset.name]))}/>:dialog.kind==='parameters'?<VerticalConfigurator initialId={dialog.id} activeBlocks={currentInputs().parameters} wardrobeSourceReady={!!(currentInputs().decompose&&currentInputs().decomposeId||currentInputs().source&&source||currentInputs().recipe&&sceneBody.trim())}
-poseReference={{context:{inputs:currentInputs(),sourceId:state.draft.sourceId,hasRecipe:!!sceneBody.trim(),preserve:preserveFrom},
+   poseReference={{context:{inputs:currentInputs(),sourceId:state.draft.sourceId,hasRecipe:!!sceneBody.trim(),preserve:preserveFrom},
    names:{source:state.assets.find(asset=>asset.id===state.draft.sourceId)?.name,
     white:state.assets.find(asset=>asset.id===currentInputs().whiteId)?.name,
     sketch:state.assets.find(asset=>asset.id===currentInputs().sketchId)?.name},
@@ -586,7 +586,7 @@ poseReference={{context:{inputs:currentInputs(),sourceId:state.draft.sourceId,ha
     if(!await flushDraft())throw Error('草稿与其他窗口有冲突，请回到工作台选择草稿');
     notify('已移除本次姿态与表演');
    }catch(error){notify((error as Error).message,true);}}}} notify={notify} onApply={async(block,append)=>{
-if(block.id===WARDROBE_ID){
+   if(block.id===WARDROBE_ID){
     await commitWardrobe(block,dialog.expected);notify('服装与配饰已应用到本次生图');setDialog(undefined);return;
    }
    if(block.id==='photographic_color'){

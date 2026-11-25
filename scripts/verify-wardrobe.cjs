@@ -142,6 +142,14 @@ async function run(){
   await apply();
   const makeup=await wait(async()=> (await state()).draft.inputs.parameters.find(b=>b.id==='makeup_styling'));
   assert.equal(makeup.text,makeupPreview);
+  await button(page,'姿态与表演').click();
+  await panel.waitFor();
+  await select('快捷组合预设','PEP_GAZE_LENS');
+  const gazeText=await preview();
+  assert.match(gazeText,/视线/);
+  await apply();
+  const pose=await wait(async()=> (await state()).draft.inputs.parameters.find(b=>b.id==='pose_expression'));
+  assert.equal(pose.text,gazeText);
   const now=await state();
   assert.deepEqual(await current(),active);
   assert.equal(now.draft.prompt,scene);
@@ -151,6 +159,7 @@ async function run(){
   const capture=await get('capture:'+final.nativeId);
   assert.equal(capture.prompt.split(active.text).length,2);
   assert.equal(capture.prompt.split(makeup.text).length,2);
+  assert.equal(capture.prompt.split(pose.text).length,2);
   assert.match(capture.prompt,/拆解图.*不采用其人物身份/);
   assert.match(capture.prompt,/人物原照.*核心面部特征/);
   assert.doesNotMatch(capture.prompt,/皮草|珍珠|双肩半披肩/);
@@ -159,6 +168,7 @@ async function run(){
   const work=(await state()).creations.find(item=>item.jobId===final.id);
   assert.deepEqual(work.actualReferenceIds,[outfit.id,face.id]);
   assert.deepEqual(work.snapshot.inputs.parameters.find(b=>b.id===active.id),active);
+  assert.deepEqual(work.snapshot.inputs.parameters.find(b=>b.id===pose.id),pose);
   assert.ok(work.effectivePrompt.endsWith(capture.prompt));
 
   const name=(await state()).assets.find(asset=>asset.id===work.assetId).name;
@@ -178,6 +188,7 @@ async function run(){
   const editedJob=await wait(async()=> (await state()).jobs.find(job=>job.id!==final.id&&job.status==='done'));
   const edited=await get('capture:'+editedJob.nativeId);
   assert.ok(edited.prompt.includes(localMakeup));
+  assert.ok(!edited.prompt.includes(gazeText));
   assert.doesNotMatch(edited.prompt,/旧书店|墨绿色|连体衣装款式|工作台/);
   assert.deepEqual(edited.images,[{key:key(result),role:'source'}]);
   assert.deepEqual((await state()).draft.inputs.parameters,now.draft.inputs.parameters);
@@ -199,7 +210,7 @@ async function run(){
    await button(nav,name).click();
    assert.equal(await page.evaluate(()=>document.activeElement?.textContent),heading);
   }
-  evidence.cases.push('妆造与服装同窗切换保留各自编辑，独立采用并在同一生成请求中各出现一次',
+  evidence.cases.push('妆造、服装与视线独立采用，在同一生成请求中各出现一次并保留在作品记录',
    '有妆造和服装的作品局部改唇色时仅使用其底图，工作台和全局妆造设置不变',
    '窄窗区域导航能定位参数和正文',
    '长短预览、逐件编辑、锁色换预设、收藏持久化、采用重开、保留手写配方与画质块',
