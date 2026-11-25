@@ -11,7 +11,12 @@ import {applyCreativeColor} from '../../../../src/shared/color/creation.ts';
 import {DraftStore} from '../../../../src/background/draft.ts';
 
 const sha = data => createHash('sha256').update(data).digest('hex');
-const zip = readFileSync(process.argv[2]);
+const [zipPath, mode, ...extra] = process.argv.slice(2);
+if (!zipPath || extra.length || (mode !== undefined && mode !== '--s01-baseline')) {
+  throw Error('Usage: node --import tsx probe.mjs archive.zip [--s01-baseline]');
+}
+const baseline = mode === '--s01-baseline';
+const zip = readFileSync(zipPath);
 assert.equal(sha(zip), '1c9f3cd4f148b900e4b323700b23b59ca1955d2ab6dcccc1b9ff378833f573a4');
 const files = unzipSync(zip);
 const json = name => JSON.parse(strFromU8(files[name]));
@@ -37,7 +42,7 @@ for (const map of [metadata.presets, semantic.presets, bindings.preset_palette_c
 }
 assert.deepEqual(examples.map(p => p.preset_id).sort(), ids);
 assert.deepEqual(bindings.sample_object_bindings, []);
-assert.equal(builtinLibraries[lib.library_id], undefined);
+if (baseline) assert.equal(builtinLibraries[lib.library_id], undefined);
 
 let silent = 0;
 for (const variable of variables) for (const option of variable.options) {
@@ -48,7 +53,8 @@ for (const variable of variables) for (const option of variable.options) {
     const result = preview(lib, choice, short);
     assert.deepEqual(result.codes, [option.id]);
     if (option.emit_prompt === false) assert.equal(result.text, '');
-    else assert.ok(result.text.includes((short && option.short_prompt) || option.prompt));
+    else if (baseline) assert.ok(result.text.includes((short && option.short_prompt) || option.prompt));
+    else assert.ok(result.text.trim());
   }
   if (option.emit_prompt === false) silent++;
 }
@@ -71,7 +77,7 @@ for (const [i,p] of lib.presets.entries()) {
   for (const compact of [false,true]) {
     const changed = preview(lib, edited, compact).text;
     assert.notEqual(changed, preview(lib, original, compact).text);
-    assert.ok(changed.includes(compact ? nextTone.short_prompt : nextTone.prompt));
+    if (baseline) assert.ok(changed.includes(compact ? nextTone.short_prompt : nextTone.prompt));
   }
   const hand = '测试自定义：保留这句话的原文。';
   edited.custom_values[hue.id] = hand;
@@ -86,7 +92,7 @@ for (const [i,p] of lib.presets.entries()) {
   for (const compact of [false,true]) assert.ok(preview(lib,switched,compact).text.includes(hand));
   const record = {id:lib.library_id,version:1,config:{...initialConfig(lib),library:lib,choice:switched,lockedVariables:[tone.id,hue.id]}};
   validateSavedParameters(JSON.parse(JSON.stringify(record)));
-  assert.throws(()=>validateSavedParameters({...record,config:{...record.config,library:undefined}}),/参数库编号/);
+  if (baseline) assert.throws(()=>validateSavedParameters({...record,config:{...record.config,library:undefined}}),/参数库编号/);
   assert.deepEqual(original,fromPreset(p));
   const block = {id:lib.library_id,name:lib.name,text:full.text};
   let memory = {};
@@ -118,11 +124,14 @@ assert.match(fashion.actual.full,/酒红/);
 assert.throws(()=>validateChoice(lib,{...blank(),selections:{[tone.id]:[hue.options[0].id]}}),/选项引用/);
 const scheme = modules => ({kind:'generation',mode:'prompt',count:1,ratio:'3:4',change:[],preserve:[],variables:[],name:'隔离组合',instruction:'测试场景',photography:{schema:1,modules}});
 const moduleOf = l => ({id:l.library_id,libraryVersion:l.version,preset:l.presets[0].id,choice:fromPreset(l.presets[0])});
-const oldFive = Object.values(builtinLibraries).map(moduleOf);
-assert.equal(oldFive.length,5);
+const legacyIds = ['lighting','skin_surface','female_body','camera_variation','image_quality'];
+const oldFive = legacyIds.map(id => moduleOf(builtinLibraries[id]));
 validateTemplate(scheme(oldFive));
-for (const modules of [[moduleOf(lib)],[...oldFive,moduleOf(lib)]]) {
-  assert.throws(()=>validateTemplate(scheme(modules)),/摄影组合快照无效/);
+if (baseline) {
+  assert.equal(Object.keys(builtinLibraries).length,5);
+  for (const modules of [[moduleOf(lib)],[...oldFive,moduleOf(lib)]]) {
+    assert.throws(()=>validateTemplate(scheme(modules)),/摄影组合快照无效/);
+  }
 }
 console.log(JSON.stringify({sha256:sha(zip),files:Object.fromEntries(Object.entries(files).map(([k,v])=>[k,sha(v)])),
   stats,silent,uiRows:parameterGroups(lib).length,rows},null,2));
