@@ -18,12 +18,15 @@
 | 原始共享源码 | v0.1.57/R03源代码根提交 `4947e6443d62e82408009a1a018d2efce18a71c4`；私有仓库为正式交接入口 | 现有PR大多保持Draft，不能把“已完成测试”推断为“已合并/已发布” |
 | S02 色彩配置器 | [PR #14](https://github.com/870090934/yingzuo-studio/pull/14) `7e9314bf03709e67e10840bdcd463c700659fbdc`；48个色彩预设。**产品负责人明确确认S02真实生图验收通过** | PR #14仍为Draft，是否合并或发布需另获授权 |
 | 样片勾选即保存 | [PR #19](https://github.com/870090934/yingzuo-studio/pull/19) `ecd19df5443d63fc3c1864f991a6e365398a04d6`；**产品负责人明确确认#19实际验收已通过**，不再作为待办重复要求用户测试 | PR #19仓库状态仍为Draft、未合并；不可由此推断已合并dev |
+| 样片功能与S02实际集成 | [PR #26](https://github.com/870090934/yingzuo-studio/pull/26) `409e7c39e34d990653bb12a5e8b753d386678f45`，开发报告S02+PR19已本机原位更新、533项验证通过；**产品负责人已确认PR #19验收通过** | PR #26仍为Draft、未合并，不能将用户验收推断为仓库已合并或版本已公开 |
 | S03 技法底层 | [PR #18](https://github.com/870090934/yingzuo-studio/pull/18) 八种技法内容研究、[PR #20](https://github.com/870090934/yingzuo-studio/pull/20) D1离线工程研究验证；此前静态和离线工程审核通过 | 不代表美学盲审、素材新用途许可或真人像产品的所有功能已经完成 |
 | S03 人像优先目录 | [PR #21](https://github.com/870090934/yingzuo-studio/pull/21) `c2561ac7ae38e03a50d6fc087a94a888d34ead90`；48个PS候选为**不可执行研究目录**，首批PS01/07/13/19/25/31/37/43 | 原独立设计审核的三项架构P1未关闭；不可直接把48个候选注册为实时产品预设 |
 | S03 接入勘察 | [PR #22](https://github.com/870090934/yingzuo-studio/pull/22) `ce29a0ae13826b24c1408dfdcab0a53c176deff1` 为PortraitLook P0工程勘察 | 不能将P0勘察当作完成了运行时编排/事务/用户界面 |
+| S03 PortraitLook R02独立工程复审 | [PR #27](https://github.com/870090934/yingzuo-studio/pull/27) `d075f5ebf83e23a1887d1062baecc12f3f3c5cb0`，[独立审核](https://github.com/870090934/yingzuo-studio/pull/27#pullrequestreview-6061246419)已经完成，返工结论：**六项P1、两项P2**，PR #21原三项架构P1均未关闭 | 权威版本、替换撤销、手写冲突、逐镜人物授权、附件用途、Cosplay衣装事实均需修订；不是可直接集成的正式契约 |
 | 首批八卡研究 | [PR #24](https://github.com/870090934/yingzuo-studio/pull/24)，当前已读HEAD `65ac97dc34253ac4dbd0bff80491c41d7854b12a`；原R01研究与后续R02增补均在研究目录中 | [最新R02审查](https://github.com/870090934/yingzuo-studio/pull/24#pullrequestreview-6060866297)：数据静态核验通过，但Cosplay精简提示词丢“双层袖口、胸针”一项P1；另有完整Look/局部技法/版式承诺区分与E01测试夹具精确化两项P2；R02仍不可运行 |
 | 协作文件入库规则 | [PR #23](https://github.com/870090934/yingzuo-studio/pull/23) 有完整提案 | 所有研究/配置/测试原件应随独立Draft PR提交GitHub，给固定SHA和相对路径；需目视审核的原图/ZIP另向ChatGPT附实际内容；不自动合并 |
 | 本机更新备份策略 | 用户最新明确决定：**未来本机更新默认跳过完整用户资料备份，只有当次明确要求才做**；[PR #25](https://github.com/870090934/yingzuo-studio/pull/25) 记录规则草案 | 可保存不含用户资料的旧构建/Native桥轻量回退材料；不可逆迁移风险先停下征求决定；PR #25仍为Draft，规则效力来自用户明确指令而非仓库已合并 |
+| Beta发行计划 | [Issue #9产品负责人确认](https://github.com/870090934/yingzuo-studio/issues/9#issuecomment-7152129282)：**Release Beta 01已暂停推进**，PR #11仍Draft | 不继续主动催审、打包、复验或对外分发，直至用户明确恢复并通过发行P0和再次授权 |
 
 ## 3. S03 当前研究/工程断点
 
@@ -32,6 +35,7 @@
 3. **PR #24最新内容**：R02已增补PS18夜间直闪CCD、自然窗光、指定Cosplay、双人和三镜系列场景，补PS25/37/43整体人像方案。但“整体摄影企划”不等于“全人物已经获得绘画授权”或“产品会自动生成完整妆造”。Cosplay必须修正精简语义中遗漏的锁定衣装锚，补负向测试并提交新固定SHA供独立增量复审。
 4. **PS13是相册输出版式研究**，不能取代真实CCD照片。PS31复用AS07的W/D/N三图，哈希曾与用户提供的原始图包核对，但新用途分发/模型发送权限与独立视觉盲审不自动通过。
 5. **不要立即扩展全部48套**；先由产品负责人根据真实写真人像任务确认第一批可执行Look的覆盖，待内容审查和编排P1通过，再排工程实施、真实生图与E11视觉验收。
+6. **新增最新工程阻断：PR #27**已经独立复审，不是待首次审核。六项P1分别为：权威版本及键的伪报；旧配置替换/撤销的语义逃逸；实际全幅范围和手写文本冲突；缺失人物/衣装/叶修订仍被授权；只检ID导致附件用途扩大及第二镜门禁缺口；锁定Cosplay服装锚点没有进入full/short最终正文。两项P2为审核来源链与Camera/Body采用边界。见[本次详细审计](CONTEXT_HANDOFF_AUDIT_2026-11-26.md)和PR #27的独立审核。
 
 ## 4. 跨Agent协作与禁止事项
 
@@ -58,3 +62,13 @@
 - 协作规则提案：[PR #23](https://github.com/870090934/yingzuo-studio/pull/23)、[PR #25](https://github.com/870090934/yingzuo-studio/pull/25)。
 
 **维护说明**：更新此文档应走独立分支与Draft PR。勿将本文件误称为覆盖所有历史聊天的完整归档，勿把已过时SHA当作永久最新状态。
+
+## 7. 从原长对话及仓库恢复的后续计划与缺口
+
+详见 [《跨对话交接缺口审计（2026-11-26）》](CONTEXT_HANDOFF_AUDIT_2026-11-26.md)。该审计逐项记录未进入初版长期档案的PR #26、PR #27、Beta暂停，以及早期人物卡、反推拆解白模、网页通道和设计否定决策的来源。
+
+**已保存的后续路线并非“只有S03当前八卡”**：[S03 PR #16 V2 §10](https://github.com/870090934/yingzuo-studio/pull/16) 有D0–D4阶段，其中D2原为48套通用ArtStyle技法及单图工作台、D3兼容与恢复、D4系列ArtDirection；PR #21又提出人像优先的PS01–PS48候选，因此旧D2不能无条件视为已批准量产。Beta发行受用户确认暂缓；更远期多人物、局部蒙版、高分辨率、其他模型平台等在早期产品规格中属于扩展方向，**不是已批准的S04以上开发排期**。
+
+**尚不能声称已交接**：旧超长聊天未归档的所有逐字讨论和审美取舍、用户电脑实时数据、尚未完成的图例许可/视觉盲审、独立S04+正式路线图。无法把旧ChatGPT聊天移入项目，不影响通过GitHub回读已版本化资料，但也不使旧聊天原文自动出现在新项目中。
+
+**新对话读档建议**：首先从PR #28当前HEAD读取本文件及审计，接着是`AGENTS.md`、`collaboration/PROJECT_CONTEXT.md`、`collaboration/REVIEW_PROTOCOL.md`、`collaboration/DESIGN_DECISIONS.md`。S03执行从PR #21/#22/**#27**/#24最新HEAD及审核恢复；未来阶段从PR #16读取；安装链从PR #14/#19/**#26**和用户验收确认恢复；Release暂停从Issue #9读取。该文档当前处于Draft PR，不在dev；后续维护须先核实各PR是否已前进。
