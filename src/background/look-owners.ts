@@ -81,6 +81,8 @@ export function catalog(libs:Libraries):Entry[]{
   description:legacy.description,referenceAssetIds:[]},modules:Object.fromEntries(Object.entries(legacy.modules)
   .map(([id,selections])=>[id,{selections,custom_values:{}}]))}];
  for(const spec of [...formalSpecs,...photography.cards]){
+  const metadata='family' in spec?{family:spec.family,researchCoordinate:spec.researchCoordinate}:familyAliases[spec.id];
+  const supplements:Record<string,NonNullable<LookSummary['illustrations']>>=photography.supplemental;
   const kind=spec.category;
   if(kind!=='portrait'&&kind!=='technique'&&kind!=='layout')throw Error('未知风格类别');
   const modules:Entry['modules']={},unavailable:string[]=[];
@@ -93,12 +95,12 @@ export function catalog(libs:Libraries):Entry[]{
   }
   if(kind!=='layout'&&(!('offerBodyPreservation' in spec)||spec.offerBodyPreservation))add('female_body',{selections:{physics:['PH08','PH09']},custom_values:{}});
   entries.push({modules,summary:{id:spec.id,revision:[spec.revision,...versions.map(ref=>ref.libraryDigest)].join('.'),
-   ...('family' in spec?{family:spec.family,researchCoordinate:spec.researchCoordinate}:familyAliases[spec.id]),
+   ...metadata,
    title:spec.name,description:spec.description,referenceAssetIds:[],catalogKind:kind,
    category:{portrait:'人像摄影',layout:'相册版式',technique:'局部艺术技法'}[kind],
    availability:kind==='layout'?'reference':unavailable.length||spec.availability==='partial'?'partial':'available',
    limitation:[spec.limitation,unavailable.length?'当前自定义专业库缺少兼容参数：'+unavailable.join('、'):''].filter(Boolean).join(' '),
-   brief:{full:spec.expression.full,short:spec.expression.short},scenarios:[spec.scene],illustrations:spec.illustrations}});
+   brief:{full:spec.expression.full,short:spec.expression.short},scenarios:[spec.scene],illustrations:[...spec.illustrations,...(supplements[metadata?.researchCoordinate]??[])]}});
  }
  return entries;
 }

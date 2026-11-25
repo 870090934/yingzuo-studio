@@ -86,12 +86,12 @@ async function run(){
       await choose(look);
       assert(look.description&&look.scenarios?.length,look.id);
       await feature.getByText('适用场景',{exact:true}).waitFor();
-      assert.equal(look.illustrations?.length,1,look.id);
+      assert.equal(look.illustrations?.filter(i=>i.caption?.startsWith('视觉原理示意')).length,1,look.id);
       for(const illustration of look.illustrations){
         const img=feature.getByRole('img',{name:illustration.alt,exact:true});
         await img.scrollIntoViewIfNeeded();
         await page.waitForFunction(alt=>[...document.images].some(image=>image.alt===alt&&image.complete&&image.naturalWidth>0),illustration.alt);
-        assert.match(illustration.caption,/^视觉原理示意/);
+        assert.ok(illustration.caption);
       }
       if(look.availability==='reference'){
         await modes.getByText('仅供参考，无生成正文',{exact:true}).waitFor();
@@ -142,6 +142,10 @@ async function run(){
           for(const fact of anchors)assert(body.includes(fact),fact);
         }
         assert.deepEqual(confirmed.attachments.map(item=>item.asset.id),[asset.id]);
+      }
+      for(const illustration of look.illustrations??[]){
+        await feature.getByRole('img',{name:illustration.alt,exact:true}).waitFor();
+        await page.waitForFunction(alt=>[...document.images].some(img=>img.alt===alt&&img.complete&&img.naturalWidth>0),illustration.alt);
       }
       assert.deepEqual(look.referenceAssetIds,[]);
       assert(look.brief.full&&look.brief.short);

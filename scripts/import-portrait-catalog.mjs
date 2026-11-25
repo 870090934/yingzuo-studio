@@ -1,9 +1,10 @@
 // Convert the pinned research exchange into workbench cards. Only reviewed module rows are writable.
+import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {readFileSync, writeFileSync} from 'node:fs';
 
-const researchCommit='55a1dcf57da340d5a959a9ae873c7e9326d16dd8';
+const researchCommit='01da7c7efb63e892bb26aae012ffdea54a67e7a9';
 const source='collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/';
 const read=path=>JSON.parse(execFileSync('git',['show',researchCommit+':'+source+path],{encoding:'utf8',maxBuffer:12_000_000}));
 const catalog=read('catalog.json');
@@ -42,7 +43,22 @@ for(const batch of ['01-photography','02-fashion-lifestyle','03-retro-cinematic'
 }
 assert.equal(seen.size,48);
 assert.equal(cards.length,41);
-const output=JSON.stringify({researchCommit,aliases,cards},null,2)+'\n';
+const supplemental={};
+for(const item of read('assets/rights-manifest.json')){
+  assert(item.bundled&&item.publicDisplay&&!item.modelInput&&!item.defaultSelected&&item.use==='supplemental-research-display');
+  assert(/^assets\/[\w-]+\.webp$/.test(item.path));
+  const filename=item.path.split('/').pop();
+  const bytes=execFileSync('git',['show',researchCommit+':'+source+item.path]);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),item.sha256);
+  const imagePath='src/ui/portrait-look/figures/'+filename;
+  if(process.argv.includes('--check'))assert(bytes.equals(readFileSync(imagePath)));
+  else writeFileSync(imagePath,bytes);
+  for(const coord of item.styles){
+    assert(seen.has(coord));
+    (supplemental[coord]??=[]).push({src:'portrait-look/figures/'+filename,alt:item.purpose,caption:item.purpose+' '+item.credit});
+  }
+}
+const output=JSON.stringify({researchCommit,aliases,supplemental,cards},null,2)+'\n';
 const path='src/shared/portrait-look-photography.json';
 if(process.argv.includes('--check'))assert.equal(readFileSync(path,'utf8').replaceAll('\r\n','\n'),output);
 else writeFileSync(path,output);
