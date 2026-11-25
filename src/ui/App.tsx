@@ -46,6 +46,13 @@ const sameDraft=(a:DraftValue|undefined,b:DraftValue|undefined)=>!!a&&!!b&&draft
 const embedded=new URLSearchParams(location.search).get('embedded')==='1';
 const standalone=new URLSearchParams(location.search).get('standalone')==='1'&&window.top===window;
 const workbenchTarget=standalone?'standalone':new URLSearchParams(location.search).get('token');
+type ColorUndoEntry={before?:ParameterBlock;after:ParameterBlock;source?:string;character:string};
+function colorUndoConflict(entry:ColorUndoEntry,draft:WorkbenchDraft,character:string){
+ if((draft.sourceId||undefined)!==entry.source||character!==entry.character)return '创作人物或样片已切换';
+ const active=draft.inputs?.parameters?.find(block=>block.id==='photographic_color');
+ if(!active)return '当前草稿已移除摄影色彩';
+ if(draftSignature(active)!==draftSignature(entry.after))return '当前草稿已替换摄影色彩';
+}
 function inputSelection(value:GenerationInputs|undefined,mode:Mode,state?:AppState):GenerationInputs{const configured=value??state?.prefs.quick.inputs;const inputs=normalizeGenerationInputs(configured,mode);if(!value&&!state?.prefs.quick.characterId)inputs.identity=false;return inputs;}
 function baseReferences(state:AppState,mode:Mode,quick=false):string[]{const inputs=inputSelection(state.draft.inputs,mode,state);const card=state.cards.find(item=>item.id===state.prefs.quick.characterId&&!item.deletedAt);let identityIds:string[]=[];try{if(card&&inputs.identity)identityIds=[...identitySnapshot(card).referenceIds,...(inputs.additionalCardIds??[]).filter(id=>id!==card.id).flatMap(id=>{const extra=state.cards.find(c=>c.id===id&&!c.deletedAt);return extra?identitySnapshot(extra).referenceIds:[];})];}catch{/* Invalid cards are reported by job.create. */}return [...(inputs.source?(state.draft.sourceId?[state.draft.sourceId,...inputs.extraSourceIds??[]]:quick?['quick-source']:[]):[]),...(inputs.decompose&&inputs.decomposeId?[inputs.decomposeId,...inputs.extraDecomposeIds??[]]:[]),...(inputs.white&&inputs.whiteId?[inputs.whiteId,...inputs.extraWhiteIds??[]]:[]),...(inputs.sketch&&inputs.sketchId?[inputs.sketchId]:[]),...identityIds];}
 
@@ -53,7 +60,7 @@ export function App(){return <ImagePreviewProvider><Workbench/></ImagePreviewPro
 function Workbench(){
  const [provider,setProvider]=useState<Provider>('codex');const [state,setState]=useState<AppState>();const [loadError,setLoadError]=useState('');const [dialog,setDialog]=useState<DialogState>();const [toasts,setToasts]=useState<Toast[]>([]);const [prompt,setPrompt]=useState('');const [mode,setMode]=useState<Mode>('reference');const [ratio,setRatio]=useState<Ratio>('3:4');const [count,setCount]=useState(1);const [batch,setBatch]=useState<Batch>('variants');const [variables,setVariables]=useState<Record<string,string>>({});const [preserveFrom,setPreserveFrom]=useState<PreserveSelection>(emptyPreserveSelection);const [preserveOptions,setPreserveOptions]=useState<PreserveSelection>(()=>preserveOptionsFor(emptyPreserveSelection()));const [modifications,setModifications]=useState('');const [modificationReferences,setModificationReferences]=useState<ModificationReference[]>([]);const [modificationUploading,setModificationUploading]=useState(false);const [savedRequirements,setSavedRequirements]=useState('');const [busy,setBusy]=useState('');const [dragging,setDragging]=useState(false);const [collapsed,setCollapsed]=useState(false);const [galleryFavorites,setGalleryFavorites]=useState(false);const [queueExpanded,setQueueExpanded]=useState(false);const [queueFilter,setQueueFilter]=useState<'all'|'attention'>('all');const [mobilePanel,setMobilePanel]=useState<'gallery'|'queue'>();
  const requirements={preserveFrom,preserveOptions,modifications:modifications.trim(),modificationReferences:modificationReferences.map(reference=>({...reference,instruction:reference.instruction.trim()}))};const requirementsKey=JSON.stringify(requirements);
- const [photographicUndo,setPhotographicUndo]=useState<{before?:ParameterBlock;after:ParameterBlock;source?:string;character:string}>();
+ const [photographicUndo,setPhotographicUndo]=useState<ColorUndoEntry>();
  const [colorSession,setColorSession]=useState<{sourceId?:string;extract?:boolean;scheme?:string;page:'配色设计'|'图片分析'|'摄影调色'}>();
  const [savedSelections,setSavedSelections]=useState('');const [draftSaveStatus,setDraftSaveStatus]=useState('草稿已保存');const [draftConflict,setDraftConflict]=useState(false);const [viewActive,setViewActive]=useState(true);const viewEpoch=useRef(0);
  const localDraft=useRef<DraftValue>({prompt:''});const confirmedDraft=useRef<DraftValue|undefined>(undefined);const remoteDraft=useRef<DraftValue|undefined>(undefined);const writingDraft=useRef<DraftValue|undefined>(undefined);const draftDirty=useRef(false);const conflictRef=useRef(false);const suspended=useRef(false);const saveTimer=useRef<number|undefined>(undefined);const saveChain=useRef<Promise<boolean>>(Promise.resolve(true));
@@ -91,7 +98,7 @@ function Workbench(){
   const request=++requestId.current;try{const next=await getState();if(request!==requestId.current)return;
    const incoming=normalizeDraft(next.draft);remoteDraft.current=incoming;
    const onlyBindingsChanged=sameDraft({...incoming,preparationJobs:localDraft.current.preparationJobs},localDraft.current);
-   if(!initialized.current||sameDraft(localDraft.current,incoming)||!draftDirty.current&&(syncDraft||editingColor.current||incoming.sourceId!==localDraft.current.sourceId||onlyBindingsChanged))adoptDraft(incoming);
+   if(!initialized.current||sameDraft(localDraft.current,incoming)||!draftDirty.current&&(syncDraft||editingColor.current||incoming.sourceId!==localDraft.current.sourceId||onlyBindingsChanged||draftSignature(incoming.inputs?.parameters)!==draftSignature(localDraft.current.inputs?.parameters)))adoptDraft(incoming);
    else if(!sameDraft(incoming,confirmedDraft.current)&&!sameDraft(incoming,writingDraft.current)){if(draftDirty.current){conflictRef.current=true;setDraftConflict(true);setDraftSaveStatus('本地配方未覆盖其他网页的新草稿');}else revision.current++;}
    const selection=normalizePreserveSelection(next.prefs.quick.preserveFrom);const options=preserveOptionsFor(selection,next.prefs.quick.preserveOptions);const text=modificationText(next.prefs.quick.modifications);const references=normalizeModificationReferences(next.prefs.quick.modificationReferences);const incomingRequirements={preserveFrom:selection,preserveOptions:options,modifications:text,modificationReferences:references};const key=JSON.stringify(incomingRequirements);
    requirementsBaseline.current=key;setSavedRequirements(key);setSavedSelections(JSON.stringify({inputs:generationInputMasks(inputSelection(undefined,next.prefs.quick.mode,next)),outputs:normalizeOutputs(next.prefs.quick.outputs)}));if(!initialized.current||!requirementsDirty.current||JSON.stringify(requirementsRef.current)===key){requirementsRef.current=incomingRequirements;requirementsDirty.current=false;setPreserveFrom(selection);setPreserveOptions(options);setModifications(text);setModificationReferences(references);}
@@ -171,7 +178,7 @@ function Workbench(){
   if(!saved.saved)throw Error('草稿版本已变化，请重新预览');
   if(block.id==='photographic_color'){
    const after=saved.draft.inputs?.parameters?.find(b=>b.id===block.id);
-   if(draftSignature(previous)!==draftSignature(after))setPhotographicUndo(after&&!append?{before:previous,after,source:saved.draft.sourceId,character:latest.prefs.quick.characterId}:undefined);
+   if(draftSignature(previous)!==draftSignature(after))setPhotographicUndo(after&&!append?{before:previous,after,source:saved.draft.sourceId||undefined,character:latest.prefs.quick.characterId}:undefined);
   }
   adoptDraft(normalizeDraft(saved.draft));await refresh();
  };
@@ -183,8 +190,14 @@ function Workbench(){
   if(!entry)return;
   if(!await flushDraft())throw Error('草稿已变化，请先核对草稿');
   const latest=await getState(),old=normalizeDraft(latest.draft);
-  const parameters=old.inputs?.parameters??[],active=parameters.find(b=>b.id==='photographic_color');
-  if(latest.prefs.quick.characterId!==entry.character||old.sourceId!==entry.source||draftSignature(active)!==draftSignature(entry.after))throw Error('色彩设置或创作对象已变化，请重新预览');
+  const parameters=old.inputs?.parameters??[];
+  const conflict=colorUndoConflict(entry,old,latest.prefs.quick.characterId);
+  if(conflict){
+   setPhotographicUndo(current=>current===entry?undefined:current);
+   await refresh(true);
+   notify(conflict+'，已保留当前草稿');
+   return;
+  }
   const blocks=parameters.flatMap(b=>b.id!=='photographic_color'?[b]:entry.before?[entry.before]:[]);
   const saved=await rpc<{saved:boolean;draft:WorkbenchDraft}>('draft.save',{...old,inputs:{...old.inputs,parameters:blocks},expectedDraft:old,expectedCharacter:entry.character});
   if(!saved.saved)throw Error('草稿版本已变化，请重新核对');
@@ -374,7 +387,7 @@ function Workbench(){
   <button className="button small" disabled={!!busy} onClick={()=>openParameters('skin_surface')}>肤质参数</button>
   <button className="button small" disabled={!!busy} onClick={()=>openParameters('photographic_color')}>摄影色彩</button>
   <button className="button small" disabled={!!busy} onClick={()=>openParameters('image_quality')}>画质参数</button>
-  {photographicUndo&&<button className="text-button" onClick={()=>void undoPhotographic().catch(e=>notify(e.message,true))}>撤销摄影色彩应用</button>}
+  {photographicUndo&&!colorUndoConflict(photographicUndo,state.draft,state.prefs.quick.characterId)&&<button className="text-button" onClick={()=>void undoPhotographic().catch(e=>notify(e.message,true))}>撤销摄影色彩应用</button>}
   {currentInputs().parameters?.map(b=><button key={b.id} className="text-button" aria-label={'移除'+b.name} onClick={()=>changeInputs({parameters:currentInputs().parameters?.filter(x=>x.id!==b.id)})}>{b.name} ×</button>)}
  </div>
  <PreserveEditor compact value={preserveFrom} options={preserveOptions} onChange={value=>changeRequirements({preserveFrom:value})} onOptionsChange={value=>changeRequirements({preserveOptions:value})} disabled={!!busy} mode={mode} identityEnabled={currentInputs().identity}/>
