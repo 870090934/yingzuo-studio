@@ -28,6 +28,13 @@ if (-not (Test-Path -LiteralPath $idFile)) { $idFile = Join-Path $extension 'ext
 $extensionId = ([IO.File]::ReadAllText($idFile)).Trim()
 if ($extensionId -cnotmatch '^[a-p]{32}$') { throw '构建产物中的扩展 ID 无效，安装已停止。' }
 foreach ($file in @((Join-Path $native 'host.cjs'), (Join-Path $extension 'manifest.json'))) { if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { throw '发布包不完整，缺少连接器或扩展。' } }
+$extensionManifest = Get-Content -LiteralPath (Join-Path $extension 'manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$digest = [Security.Cryptography.SHA256]::Create()
+try {
+  $hashed = $digest.ComputeHash([Convert]::FromBase64String($extensionManifest.key))
+  $derivedId = -join ($hashed[0..15] | ForEach-Object { [char](97 + ($_ -shr 4)); [char](97 + ($_ -band 15)) })
+} finally { $digest.Dispose() }
+if ($derivedId -cne $extensionId) { throw '扩展公钥与发布包 ID 不匹配，安装已停止。' }
 $nodeCandidates = @((Join-Path $env:ProgramFiles 'nodejs\node.exe'))
 $nodeCommand = Get-Command node.exe -ErrorAction SilentlyContinue
 if ($nodeCommand) { $nodeCandidates += $nodeCommand.Source }
@@ -35,6 +42,10 @@ $nodePath = $nodeCandidates | Where-Object { Test-Path -LiteralPath $_ -PathType
 if (-not $nodePath) { throw '未找到 Node.js，请先安装 Node.js 24。' }
 $nodeVersion = & $nodePath --version
 if ($LASTEXITCODE -ne 0 -or $nodeVersion -notmatch '^v(\d+)' -or [int]$Matches[1] -lt 24) { throw '连接器需要 Node.js 24 或更新版本。' }
+$sharpPath = Join-Path $native 'node_modules\sharp'
+if (-not (Test-Path -LiteralPath (Join-Path $sharpPath 'package.json') -PathType Leaf)) { throw '发布包缺少图片解码运行库，请重新获取完整发布包。' }
+& $nodePath -e 'try{require(process.argv[1])}catch{process.exit(1)}' $sharpPath
+if ($LASTEXITCODE -ne 0) { throw '无法加载 sharp/libvips。请核对 Node.js 和发布包的架构，或重新解压完整发布包。' }
 $codexCandidates = @()
 $codexCommand = Get-Command codex.exe -ErrorAction SilentlyContinue
 if ($codexCommand) { $codexCandidates += $codexCommand.Source }
@@ -57,6 +68,11 @@ if ($evolinkCommand) {
   $candidate = Join-Path (Split-Path -Parent $evolinkCommand.Source) 'node_modules\@evolinkai\cli\bin\evolink.mjs'
   if (Test-Path -LiteralPath $candidate -PathType Leaf) { $evolinkCliPath = [IO.Path]::GetFullPath($candidate) }
 }
+$lockFile = Join-Path $base 'data\host.lock'
+if (Test-Path -LiteralPath $lockFile) {
+  $lock = Get-Content -LiteralPath $lockFile -Raw -Encoding UTF8 | ConvertFrom-Json
+  if ($lock.pid -le 0 -or (Get-Process -Id ([int]$lock.pid) -ErrorAction SilentlyContinue)) { throw '连接器仍在运行或无法确认已退出。请等待任务完成并关闭映作和该 Chrome 后重试。' }
+}
 New-Item -ItemType Directory -Path $base,$backupRoot -Force | Out-Null
 $stamp = (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + ([Guid]::NewGuid().ToString('N').Substring(0,8))
 $backup = Assert-ManagedPath (Join-Path $backupRoot $stamp)
@@ -71,7 +87,6 @@ $movedOld = $false
 $installedNew = $false
 try {
   Copy-Item -LiteralPath (Join-Path $native 'host.cjs') -Destination (Join-Path $staging 'host.cjs')
-  if (-not (Test-Path -LiteralPath (Join-Path $native 'node_modules\sharp\package.json'))) { throw '发布包缺少图片解码运行库，请重新构建。' }
   Copy-Item -LiteralPath (Join-Path $native 'node_modules') -Destination (Join-Path $staging 'node_modules') -Recurse
   $launcher = Join-Path $native 'PortraitStudioHost.exe'
   if (Test-Path -LiteralPath $launcher) { Copy-Item -LiteralPath $launcher -Destination (Join-Path $staging 'PortraitStudioHost.exe') }
