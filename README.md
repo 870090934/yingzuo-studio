@@ -2,6 +2,8 @@
 
 映作是 Windows 上的 Chrome 人物卡与图像创作工作台，包含浏览器扩展和 Native Messaging 连接器。稳定交接后，GitHub 上的 yingzuo-studio 是正式源码仓库。旧照片工作站保留历史备查。本地候选基线为 0.1.57 / R03。
 
+受邀测试者从 [Beta 01 安装入口](docs/beta/BETA_START_HERE.md) 开始。维护者在干净的 Windows x64 检出使用 Node.js 24 执行 `npm ci`、`npm run verify`，再执行 `node scripts/package-release.mjs <新的输出目录> --stage-only` 检查待打包内容。取得归档确认后，去掉 `--stage-only` 生成 ZIP 和 ZIP 的 SHA-256。普通测试者使用包内安装脚本和相对路径。
+
 ## 从源码安装
 
 1. 准备 Windows、Chrome、Node.js 24 及 npm。使用 Codex 通道时先安装官方 Codex 并在本机完成登录。

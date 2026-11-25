@@ -1,5 +1,6 @@
 import {MAX_VISUAL_INPUTS} from '../src/shared/types.ts';
-export const VERSION = '0.1.9';
+import packageInfo from '../package.json' with {type:'json'};
+export const VERSION = packageInfo.version;
 export const PROTOCOL_VERSION = 1;
 export const MAX_FRAME = 1024 * 1024;
 export const CHUNK_BYTES = 192 * 1024;

@@ -21,7 +21,10 @@ else {
  const waitJob=async id=>{const until=Date.now()+660000;while(Date.now()<until){const job=await rpc('query',{jobId:id});if(['done','failed','cancelled','interrupted'].includes(job.state))return job;await new Promise(resolve=>setTimeout(resolve,1000));}throw Error('Task timeout');};
  const sha=b=>createHash('sha256').update(b).digest('hex');
  try {
-  const status=await rpc('status');if(status.protocol!==1)throw Error('Wrong protocol version');const diagnostics=await rpc('diagnostics');console.log(JSON.stringify({phase:'smoke',status,limits:diagnostics.limits,evidence},null,2));
+  const status=await rpc('status');if(status.protocol!==1)throw Error('Wrong protocol version');
+  const {version}=JSON.parse(await readFile(path.join(project,'package.json'),'utf8'));
+  if(status.version!==version)throw Error(`Native bridge version ${status.version} does not match release version ${version}`);
+  const diagnostics=await rpc('diagnostics');console.log(JSON.stringify({phase:'smoke',status,limits:diagnostics.limits,evidence},null,2));
   if(cli.includes('--lock-check')){if(launcherIndex<0)throw Error('Lock check requires --launcher');const second=spawn(executable,args,{windowsHide:true,stdio:['pipe','pipe','pipe'],env:childEnv});second.stderr.resume();second.stdout.resume();const code=await new Promise((resolve,reject)=>{const timer=setTimeout(()=>{second.kill();reject(Error('Duplicate launcher did not stop'));},5000);second.once('close',value=>{clearTimeout(timer);resolve(value);});});if(code!==5)throw Error('Duplicate launcher did not respect Windows mutex: '+code);console.log(JSON.stringify({phase:'mutex',secondExitCode:code,firstHostResponsive:(await rpc('status')).protocol===1}));}
   if(integration){
    const imageIndex=cli.indexOf('--integration');const source=path.resolve(cli[imageIndex+1]);const bytes=await readFile(source);const key=sha(bytes);const mime=detectImageMime(bytes);if(!mime)throw Error('Integration source must be a valid PNG/JPEG/WebP');
