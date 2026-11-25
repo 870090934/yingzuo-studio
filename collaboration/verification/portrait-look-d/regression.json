@@ -1,0 +1,54 @@
+{
+  "base": "5bd26dd1b7fb1807f2a06821ea3af98d490d88d7",
+  "node": "v24.16.0",
+  "check": "exit 0",
+  "build": "exit 0",
+  "fullSuite": "ℹ tests 559\nℹ suites 0\nℹ pass 559\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 46148.6752",
+  "browserB": {
+    "browser": "148.0.7778.96",
+    "windows": 2,
+    "startingRatio": "1:1",
+    "finalRatio": "3:4",
+    "blocks": [
+      "camera_variation"
+    ],
+    "handwritten": "新手写文字，撤销后保留",
+    "operationsAfterRestart": [
+      "applied",
+      "blocked",
+      "applied",
+      "undone"
+    ],
+    "restoredFromFullBackup": true,
+    "receipts": [
+      {
+        "id": "86d1028b-751e-4db2-ad68-6401461e0cb9",
+        "revision": "1"
+      },
+      {
+        "id": "3305f1dc-28f0-45a4-a54f-4b98105811ab",
+        "revision": "2"
+      },
+      {
+        "id": "7511ce78-5743-4736-b438-f556167b40f1",
+        "revision": "4"
+      }
+    ],
+    "jobs": 0
+  },
+  "browserFE05": {
+    "scope": "real extension; isolated synthetic profiles; no native or models",
+    "cases": [
+      "real ZIP backup; default ordinary import; explicit empty-workbench restore; occupied precheck and commit-time guard",
+      "ordinary and adopted-Look hints differ; only Look request is gated; ordinary requests reach their own input validation and queue stays empty",
+      "request lost before send recovered across restart; read and explicit close remain separate; no late write",
+      "persisted receipt is independently read and expanded while the actual catalog is empty"
+    ],
+    "errors": [],
+    "browser": "148.0.7778.96",
+    "ui.js": "75c0cebee46586555d3acbbb32d896b3d4663e8f589fbe2d3b1ad820f42fafc0",
+    "background.js": "4f17c7f17ef4d644186ebe7e974f2de7db369446960e038b462b50261b5172b0"
+  },
+  "captureSha256": "8A8CE5E8BBECD72303D6B7F0AE7FC892D75D2AE22A46232BCCFF03CE6D4B984F",
+  "screenshotSha256": "674171F5D2F4672D04CB89C5605687795DD410F2B4958DBE4DFF19652679C985"
+}

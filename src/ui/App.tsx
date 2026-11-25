@@ -1,4 +1,7 @@
 import {draftSignature} from '../shared/draft-comparison';
+import type {LookGenerationPreview} from '../shared/portrait-look';
+import {LookFreezeDetails} from './portrait-look/LookFreezeDetails';
+import type {CreateRequest} from '../shared/types';
 import type {ParameterBlock} from '../shared/parameter-blocks';
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import type {AppState,Batch,Creation,Job,Mode,ModificationReference,PreserveSelection,Provider,Ratio,Template,GenerationInputs,PreparationKind,WorkbenchDraft} from '../shared/types';
@@ -61,6 +64,7 @@ function baseReferences(state:AppState,mode:Mode,quick=false):string[]{const inp
 
 export function App(){return <ImagePreviewProvider><Workbench/></ImagePreviewProvider>;}
 function Workbench(){
+ const [lookReview,setLookReview]=useState<{request:CreateRequest;view:LookGenerationPreview}>();
  const [provider,setProvider]=useState<Provider>('codex');const [state,setState]=useState<AppState>();const [loadError,setLoadError]=useState('');const [dialog,setDialog]=useState<DialogState>();const [toasts,setToasts]=useState<Toast[]>([]);const [prompt,setPrompt]=useState('');const [mode,setMode]=useState<Mode>('reference');const [ratio,setRatio]=useState<Ratio>('3:4');const [count,setCount]=useState(1);const [batch,setBatch]=useState<Batch>('variants');const [variables,setVariables]=useState<Record<string,string>>({});const [preserveFrom,setPreserveFrom]=useState<PreserveSelection>(emptyPreserveSelection);const [preserveOptions,setPreserveOptions]=useState<PreserveSelection>(()=>preserveOptionsFor(emptyPreserveSelection()));const [modifications,setModifications]=useState('');const [modificationReferences,setModificationReferences]=useState<ModificationReference[]>([]);const [modificationUploading,setModificationUploading]=useState(false);const [savedRequirements,setSavedRequirements]=useState('');const [busy,setBusy]=useState('');const [dragging,setDragging]=useState(false);const [collapsed,setCollapsed]=useState(false);const [galleryFavorites,setGalleryFavorites]=useState(false);const [queueExpanded,setQueueExpanded]=useState(false);const [queueFilter,setQueueFilter]=useState<'all'|'attention'>('all');const [mobilePanel,setMobilePanel]=useState<'gallery'|'queue'>();
  const requirements={preserveFrom,preserveOptions,modifications:modifications.trim(),modificationReferences:modificationReferences.map(reference=>({...reference,instruction:reference.instruction.trim()}))};const requirementsKey=JSON.stringify(requirements);
  const [photographicUndo,setPhotographicUndo]=useState<ColorUndoEntry>();
@@ -350,7 +354,12 @@ function Workbench(){
   await perform(kind,async()=>{if(!await flushDraft())throw new Error('其他网页的草稿已更新，请先选择要使用的草稿');const current=stateRef.current;const error=actionError(kind,current);if(error||!current)throw new Error(error||'资料尚未载入');const submittedRevision=revision.current;
    const inputs=currentInputs(),activePreserve=effectivePreserveSelection(preserveFrom,inputs.identity);
    const usePanel=inputs.generationRecipeId?inputs.includePanelPrompt:kind!=='pipeline'||!currentOutputs().includes('reverse');
-   const request={provider,kind:'generate',sourceId:current.draft.sourceId,prompt:kind!=='prepare'&&usePanel?promptRef.current.trim():'',inputs,characterId:current.prefs.quick.characterId,mode,ratio,count,batch,reverseTemplateId:current.prefs.quick.reverseTemplateId,variables,preserve:[...new Set([...activePreserve.identity,...activePreserve.reference])],preserveFrom:activePreserve,...(kind==='prepare'?{}:{modifications,modificationReferences})};
+   const request:CreateRequest={provider,kind:'generate',sourceId:current.draft.sourceId,prompt:kind!=='prepare'&&usePanel?promptRef.current.trim():'',inputs,characterId:current.prefs.quick.characterId,mode,ratio,count,batch,reverseTemplateId:current.prefs.quick.reverseTemplateId,variables,preserve:[...new Set([...activePreserve.identity,...activePreserve.reference])],preserveFrom:activePreserve,...(kind==='prepare'?{}:{modifications,modificationReferences})};
+   if(kind==='generate'&&current.lookGeneration?.active){
+    const view=await rpc<LookGenerationPreview|null>('portraitLook.generationPreview',{schema:1,request});
+    if(!view)throw Error('人像风格草稿已变化，请刷新后重新生成');
+    setLookReview({request,view});return;
+   }
    const jobs=await rpc<Job[]>(kind==='generate'?'job.create':'job.prepare',kind==='generate'?{request}:{request,outputs:currentOutputs(),generateAfter:kind==='pipeline'});
    for(const job of jobs)if(job.kind==='reverse'||job.kind==='quick')reverseStarted.current.set(job.id,submittedRevision);
    if(kind!=='generate')await refresh(true);
@@ -493,6 +502,7 @@ function Workbench(){
  <label className="reverse-model-field">反推模型<select aria-label="反推模型" disabled={!!busy} value={state.prefs.quick.reverseProvider??'auto'} onChange={e=>{const value=e.target.value;void perform('reverse-provider',()=>rpc('prefs.save',{prefs:{quick:{reverseProvider:value==='auto'?null:value}}}));}}>
   <option value="auto">跟随生图通道</option><option value="evolink">Gemini 4 Neon（EvoLink API）</option><option value="codex">Codex 默认模型</option><option value="chatgpt">ChatGPT 网页当前模型</option>
  </select></label>
+ {state.lookGeneration?.active&&<small>人像风格已采用 · 生成前预览单张任务</small>}
  <div className="bar-buttons"> <button className="generate-button creation-action" aria-label="生成" aria-describedby="workbench-action-feedback" title={generateReason||'使用当前勾选的已就绪参考生成'} disabled={!!busy||!!generateReason} onClick={()=>void submit('generate')}><span><Icon name="spark" size={17}/>生成</span></button> <button className="creation-action quick-action" aria-label="一键生成" aria-describedby="workbench-action-feedback" title={quickReason||'先完成所选输出，再自动生成成片'} disabled={!!busy||!!quickReason} onClick={()=>void submit('pipeline')}><span><Icon name="arrow" size={17}/>一键生成</span></button></div>
  </div></footer>
  </section>
@@ -506,6 +516,14 @@ function Workbench(){
  </aside>}
  </main><div className="workspace-footnote"><span>映作 · 为同一个主角，留住不同的瞬间。</span><span>本机资料 · v{extensionVersion()}</span></div>
  {colorSession&&<StudioDialog initialScheme={colorSession.scheme} extractOnLoad={colorSession.extract} sourceId={colorSession.sourceId} initialPage={colorSession.page} creation={{version:colorVersion(state,localDraft.current),caption:'当前创作 · '+(currentInputs().identity?state.cards.find(c=>c.id===state.prefs.quick.characterId)?.name||'无人物卡':'无人物卡')+' · 已选参考 '+baseReferences(state,mode).length+' 张 · '+(state.templates.find(t=>t.id===currentInputs().generationRecipeId)?.name||'当前画面配方'),commit:commitColor}} initialPalette={currentInputs().parameters?.find(b=>b.id==='design_palette')?.designPalette} initialRecipe={currentInputs().parameters?.find(b=>b.id==='color_grading')?.gradingRecipe} onClose={()=>setColorSession(undefined)}/>}
+ {lookReview&&<Modal title="确认人像风格生成" wide onClose={()=>setLookReview(undefined)}>
+  <LookFreezeDetails frozen={lookReview.view.frozen} expanded/>
+  <button className="primary" disabled={!!busy} onClick={()=>void perform('look-generate',async()=>{
+   const {request,view}=lookReview;setLookReview(undefined);
+   const jobs=await rpc<Job[]>('job.create',{request,lookBinding:view.binding});
+   notify(`已加入 ${jobs.length} 张人像风格生成任务`);
+  })}>确认生成</button>
+ </Modal>}
  {dialog&&<Modal key={dialog.kind==='portrait-look'?'portrait-look':'workbench'} title={dialog.kind==='portrait-look'?'人像风格预览':dialog.kind==='parameters'?'提示词参数配置器':dialog.kind==='structure'?'画面结构分析':dialog.kind==='extra-prompt'?'固定附加提示词':dialog.kind==='reference'?`添加${referenceLabels[dialog.slot]}`:dialog.kind==='characters'?'人物卡':dialog.kind==='templates'?'方案库':dialog.kind==='assets'?(dialog.view?'作品与创作记录':'资产库'):dialog.kind==='settings'?'工作台设置':dialog.kind==='queue'?'任务中心':dialog.kind==='job'?'任务详情':dialog.kind==='continue'?dialog.modify?'修改这张':'继续创作':'作品与创作记录'} wide={dialog.kind!=='queue'&&dialog.kind!=='extra-prompt'} onClose={()=>{if(dialog.kind==='structure'&&dialog.fromJob)openJob(dialog.fromJob.id,dialog.fromJob.fromQueue);else if(dialog.kind==='assets'&&dialog.view)setDialog({...dialog,view:undefined});else if(dialog.kind!=='extra-prompt'||busyRef.current!=='save-extra-prompt')setDialog(undefined);}}>
   {dialog.kind==='portrait-look'?<PortraitLookReadOnly onOpenOwner={openParameters} service={portraitLookWorkspace} writes={portraitLookWrites}
   onDraftChanged={()=>void refresh(true)}

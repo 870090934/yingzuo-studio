@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Store } from '../src/background/store';
 import { LookDraft } from '../src/background/look-draft';
+import { planLookGeneration,verifyFrozenSend,frozenImageBlobs } from '../src/background/look-generation';
 import { LookWriter } from '../src/background/look-write';
 import { DraftStore } from '../src/background/draft';
 import { exportBackup,importBackup } from '../src/background/backup';
@@ -210,4 +211,37 @@ test('BC: restore eligibility is read-only and separates empty, legacy and autho
  const legacy=new LookDraft(db,{get:async()=>({draft:{prompt:'已有手写正文'}}),set:async()=>{}});
  assert.match(await legacy.restoreBlockedReason()??'',/空工作台/);
  await empty.start();assert.match(await legacy.restoreBlockedReason()??'',/已有权威草稿/);
+});
+
+test('D: bind saved workbench inputs and current card revision; reject stale queue transaction',async()=>{
+ const {repo,api,select,db}=await fixture();
+ await api.dispatch(await select('camera_variation'));
+ const s=(await repo.current())!,req={kind:'generate' as const,prompt:s.draft.prompt,inputs:s.draft.inputs};
+ const plan=await planLookGeneration(repo,req);assert.ok(plan);
+ assert.equal(plan.preview.frozen.full,generationPrompt(plan.snapshot));
+ assert.equal(plan.preview.frozen.adopted.length,2);
+ await assert.rejects(()=>planLookGeneration(repo,{...req,inputs:{...req.inputs!,parameters:[]}}),/变化/);
+ await assert.rejects(()=>planLookGeneration(repo,{...req,count:2}),/普通单张/);
+ await assert.rejects(()=>planLookGeneration(repo,{...req,batch:'series'}),/普通单张/);
+ const card=(await db.get('cards','alice'))!;await db.put('cards',{...card,updatedAt:card.updatedAt+1});
+ await assert.rejects(()=>db.write([...plan.guards,{table:'meta',value:{id:'unexpected-job',value:1}}]),/变化/);
+ assert.equal(await db.get('meta','unexpected-job'),undefined);
+ await assert.rejects(()=>planLookGeneration(repo,req),/变化/);
+});
+test('D: alternate channel and attachment order cannot silently change a frozen send',async()=>{
+ const {repo,api,select,db}=await fixture();await api.dispatch(await select('photographic_color'));
+ const s=(await repo.current())!,plan=await planLookGeneration(repo,{kind:'generate',inputs:s.draft.inputs,prompt:s.draft.prompt});
+ assert.ok(plan);const frozen=plan.preview.frozen;
+ const alternate=await planLookGeneration(repo,{kind:'generate',inputs:s.draft.inputs,prompt:s.draft.prompt,ratio:'16:9'});
+ assert.equal(alternate?.preview.frozen.ratio,'16:9');
+ assert.match(alternate!.preview.frozen.short,/16:9/);
+ assert.deepEqual(frozen.attachments.map(a=>a.asset.id),['photo']);
+ await verifyFrozenSend(plan.snapshot,frozen.selectedText);
+ await assert.rejects(()=>verifyFrozenSend({...plan.snapshot,provider:'evolink'},frozen.selectedText),/不一致/);
+ await assert.rejects(()=>verifyFrozenSend({...plan.snapshot,identity:{...plan.snapshot.identity!,referenceIds:[]}},frozen.selectedText),/不一致/);
+ await assert.rejects(()=>verifyFrozenSend(plan.snapshot,frozen.selectedText+'改动'),/不一致/);
+ assert.equal((await frozenImageBlobs(db,frozen)).length,1);
+ const image=(await db.get('images','photo'))!;
+ await db.put('images',{...image,blob:new Blob(['different bytes'])});
+ await assert.rejects(()=>frozenImageBlobs(db,frozen),/已变更/);
 });

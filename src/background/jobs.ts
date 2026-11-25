@@ -1,14 +1,14 @@
 import {checkCurrentPhotography} from './parameter-upgrade';
 import {adoptionGuard,requireLocalAdoption} from './color-studio';
-import {evolinkOptions,evolinkPrompt} from '../shared/evolink';
+import {evolinkOptions} from '../shared/evolink';
 import {sourcePalette} from './palette';
 import {applyReverseResult} from '../shared/visual-analysis';
 import {Store} from './store';
 import type {CharacterCard,CreateRequest,Creation,Job,NativeImage,NativeJob,Preferences,PreparationKind,Provider,Snapshot,Template} from '../shared/types';
+import {frozenImageBlobs,verifyFrozenSend} from './look-generation';
 import {ACTIVE_STATUSES,assertNoPreviousPhotographyColor,cardSnapshot,clone,creationContext,generationPrompt,jobFingerprint,makeSnapshot,reversePrompt,snapshotReferences,seriesPrompt,uid} from '../shared/domain';
-import {buildNativePrompt} from '../shared/native-prompt';
+import {generationEnvelope} from '../shared/generation-envelope';
 import type {NativeClient} from './native';
-import {webPrompt} from '../shared/web-task';
 import {preparationNames} from '../shared/preparation';
 import {preparationPlan,type PreparationPlan} from '../shared/preparation-snapshot';
 export type JobBridge=Pick<NativeClient,'upload'|'download'|'submit'|'cancel'>&{query(id:string,recover?:boolean):Promise<NativeJob>};
@@ -54,8 +54,8 @@ export class JobManager {
   }else{next.finishedAt=current&&!ACTIVE_STATUSES.has(current.status)?current.finishedAt??now:now;if(job.status!=='interrupted'){next.waitingForService=false;next.waitingForTaskId=undefined;}}
   return next;
  });Object.assign(job,saved);this.onChange();}
- async create(request:CreateRequest,frozen?:Snapshot):Promise<Job[]> {
-  return this.enqueueRequests([{request:clone(request),frozen:frozen&&clone(frozen)}]);
+ async create(request:CreateRequest,frozen?:Snapshot,guards:Parameters<Store['write']>[0]=[]):Promise<Job[]> {
+  return this.enqueueRequests([{request:clone(request),frozen:frozen&&clone(frozen),guards}]);
  }
  async createCaptured(request:CreateRequest,snapshot:Snapshot):Promise<Job[]>{
   return this.create(request,snapshot);
@@ -64,7 +64,7 @@ export class JobManager {
   if(!Array.isArray(requests)||!requests.length||!requests[0]?.parentCreationId||requests.some(req=>req?.kind!=='generate'||req.operation!=='create'||req.parentCreationId!==requests[0].parentCreationId))throw new Error('请选择同一作品的继续创作方案');
   return this.enqueueRequests(requests.map(request=>({request:clone(request)})));
  }
- private enqueueRequests(entries:{request:CreateRequest;frozen?:Snapshot}[]):Promise<Job[]>{
+ private enqueueRequests(entries:{request:CreateRequest;frozen?:Snapshot;guards?:Parameters<Store['write']>[0]}[]):Promise<Job[]>{
   const run=this.submission.then(()=>this.createInner(entries));this.submission=run.catch(()=>{});return run;
  }
  private async photographyGuards(snapshot?:Snapshot,checkFrozen=false):Promise<Parameters<Store['write']>[0]>{
@@ -125,12 +125,13 @@ export class JobManager {
  private async freezePalette(snapshot:Snapshot){
   if(snapshot.inputs?.usePalette&&snapshot.sourceId&&!snapshot.palette&&!snapshot.preparation)snapshot.palette=await sourcePalette(this.db,snapshot.sourceId);
  }
- private async createInner(entries:{request:CreateRequest;frozen?:Snapshot}[]):Promise<Job[]>{
+ private async createInner(entries:{request:CreateRequest;frozen?:Snapshot;guards?:Parameters<Store['write']>[0]}[]):Promise<Job[]>{
   const [cards,templates,creations,prefs,jobs]=await Promise.all([this.db.all('cards'),this.db.all('templates'),this.db.all('creations'),this.preferences(),this.db.all('jobs')]);
   const added:Job[]=[],result:Job[]=[];
   const guards:Parameters<Store['write']>[0]=[];
   // Freeze and validate every plan before the single queue transaction.
-  for(const {request:req,frozen} of entries){
+  for(const {request:req,frozen,guards:bindingGuards} of entries){
+   if(bindingGuards)guards.push(...bindingGuards);
    let snapshot:Snapshot;let target:CharacterCard|undefined;
    if(req.kind==='character'){target=cards.find(c=>c.id===req.characterId&&!c.deletedAt);if(!target)throw new Error('请先保存人物卡与源照片');snapshot={...cardSnapshot(target),provider:req.provider??prefs.quick.provider??'codex'};if(snapshot.provider==='evolink')snapshot.evolink=evolinkOptions(req.evolink??prefs.evolink);}
    else if(req.kind==='decompose'||req.kind==='white'||req.kind==='sketch')snapshot=frozen??preparationPlan(req,[req.kind],false,cards,templates,prefs,creations).preparations[0].snapshot;
@@ -202,6 +203,7 @@ export class JobManager {
   if(!['codex','chatgpt','evolink'].includes(provider))throw new Error('生成通道无效');
   const work=this.submission.then(async()=>{
    await this.executions.get(id);const j=await this.db.get('jobs',id);if(!j||j.status!=='failed')throw new Error('仅已确认失败的任务可以换通道重试；中断任务请先核对');
+   if(j.snapshot.frozenLook)throw Error('人像风格任务已冻结生成通道，换通道请回工作台重新预览');
    if((j.snapshot.provider??'codex')===provider)throw new Error('请选择另一生成通道');
    const previous=(await this.db.all('jobs')).find(x=>x.retryOf===id&&x.snapshot.provider===provider&&ACTIVE_STATUSES.has(x.status));if(previous)return [previous];
    const oldId=j.nativeId??j.nativeReverseId;
@@ -259,7 +261,16 @@ export class JobManager {
   }finally{this.pumping=false;if(this.pumpAgain){this.pumpAgain=false;void this.pump();}}
  }
  private async checkCancelled(j:Job){if(this.cancelling.has(j.id)||(await this.db.get('jobs',j.id))?.status==='cancelled')throw new Error('任务已取消');}
- private async images(j:Job,ids:string[],sourceId?:string,modificationStart=ids.length):Promise<NativeImage[]>{const out:NativeImage[]=[];for(const [index,id] of ids.entries()){const a=await this.db.get('images',id);if(!a)throw new Error('参考图已丢失');const inputs=j.snapshot.inputs,derivedStart=inputs?.source&&j.snapshot.sourceId?1+(inputs.extraSourceIds?.length??0):0,derivedEnd=derivedStart+Number(!!(inputs?.decompose&&inputs.decomposeId))+(inputs?.decompose?inputs.extraDecomposeIds?.length??0:0)+(inputs?.white?inputs.extraWhiteIds?.length??0:0)+Number(!!(inputs?.white&&inputs.whiteId))+Number(!!(inputs?.sketch&&inputs.sketchId));const derived=!!inputs&&index>=derivedStart&&index<derivedEnd;out.push({key:await this.connection(j).upload(a.blob),role:index<derivedStart||index===0&&id===sourceId||derived||index>=modificationStart?'source':'identity'});}return out;}
+ private async images(j:Job,ids:string[],sourceId?:string,modificationStart=ids.length):Promise<NativeImage[]>{const out:NativeImage[]=[];
+  if(j.snapshot.frozenLook){
+   const look=j.snapshot.frozenLook,blobs=await frozenImageBlobs(this.db,look);
+   for(const [i,blob] of blobs.entries()){
+    await this.checkCancelled(j);
+    out.push({key:await this.connection(j).upload(blob),role:look.attachments[i].role==='identity'?'identity':'source'});
+   }
+   return out;
+  }
+  for(const [index,id] of ids.entries()){const blob=(await this.db.get('images',id))?.blob;if(!blob)throw new Error('参考图已丢失');const inputs=j.snapshot.inputs,derivedStart=inputs?.source&&j.snapshot.sourceId?1+(inputs.extraSourceIds?.length??0):0,derivedEnd=derivedStart+Number(!!(inputs?.decompose&&inputs.decomposeId))+(inputs?.decompose?inputs.extraDecomposeIds?.length??0:0)+(inputs?.white?inputs.extraWhiteIds?.length??0:0)+Number(!!(inputs?.white&&inputs.whiteId))+Number(!!(inputs?.sketch&&inputs.sketchId));const derived=!!inputs&&index>=derivedStart&&index<derivedEnd;out.push({key:await this.connection(j).upload(blob),role:index<derivedStart||index===0&&id===sourceId||derived||index>=modificationStart?'source':'identity'});}return out;}
  private async wait(j:Job,id:string):Promise<NativeJob>{
   while(true){
    await this.checkCancelled(j);const r=await this.connection(j).query(id);if(r.evolinkReceipt)j.evolinkReceipt=r.evolinkReceipt;
@@ -283,9 +294,11 @@ export class JobManager {
    if(j.kind==='reverse'){j.status='done';j.stage='反推完成';await this.save(j);return;}
    await this.checkCancelled(j);
    const ids=snapshotReferences(j.snapshot);
-   const refs=await this.images(j,ids,(j.snapshot.inputs?j.snapshot.inputs.source:j.snapshot.mode==='reference')?j.snapshot.sourceId:undefined,ids.length-(j.snapshot.modificationReferences?.length??0));await this.checkCancelled(j);
    let prompt=scenePrompt(j);if(j.snapshot.batch==='series'&&j.snapshot.count>1)prompt=seriesPrompt(prompt,j.index,j.snapshot.count);
-   const finalPrompt=generationPrompt(j.snapshot,prompt,j.index);j.nativeId=uid();j.effectivePrompt=j.snapshot.provider==='evolink'?evolinkPrompt(finalPrompt,refs,j.snapshot.ratio):j.snapshot.provider==='chatgpt'?webPrompt({id:j.nativeId,kind:'generate',prompt:finalPrompt,ratio:j.snapshot.ratio}):buildNativePrompt({kind:'generate',prompt:finalPrompt,images:refs,ratio:j.snapshot.ratio});j.status='generating';j.stage=j.snapshot.operation==='edit'?'正在局部修改图片':'正在生成图片';await this.save(j);
+   const finalPrompt=generationPrompt(j.snapshot,prompt,j.index);await verifyFrozenSend(j.snapshot,finalPrompt);
+   const refs=await this.images(j,ids,(j.snapshot.inputs?j.snapshot.inputs.source:j.snapshot.mode==='reference')?j.snapshot.sourceId:undefined,ids.length-(j.snapshot.modificationReferences?.length??0));await this.checkCancelled(j);
+   if(j.snapshot.frozenLook&&generationEnvelope(j.snapshot.provider,finalPrompt,refs,j.snapshot.ratio)!==j.snapshot.frozenLook.channelText)throw Error('通道提交正文与冻结记录不一致，请重新预览');
+   j.nativeId=uid();j.effectivePrompt=generationEnvelope(j.snapshot.provider,finalPrompt,refs,j.snapshot.ratio,j.nativeId);j.status='generating';j.stage=j.snapshot.operation==='edit'?'正在局部修改图片':'正在生成图片';await this.save(j);
    await this.checkCancelled(j);await this.connection(j).submit(j.nativeId,'generate',finalPrompt,refs,j.snapshot.ratio,j.snapshot.evolink);if(this.cancelling.has(j.id))await this.connection(j).cancel(j.nativeId);
    await this.finish(j,await this.wait(j,j.nativeId));
   }catch(e){await this.fail(j,e);}

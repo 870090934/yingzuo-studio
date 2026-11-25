@@ -15,7 +15,7 @@ class Rejected extends Error {
 function reject(code:Reason['code'],message:string):never{throw new Rejected(code,message);}
 const stale=():never=>reject('STALE_CONTEXT','草稿或专业资料已变化，请重新预览');
 // Collect exactly the host records used by compilation; validate again inside the commit transaction.
-function guardedReader(db:Store,guards:Guards){
+export function guardedReader(db:Store,guards:Guards){
  return new Proxy(db,{get(target,key){
   if(key==='get')return async(table:Parameters<Store['get']>[0],id:string)=>{
    const seen=await db.get(table,id);
@@ -112,7 +112,7 @@ export class LookWriter implements PortraitLookWriteAPI {
   const s=await this.repo.start(),h=await hostFor(this.repo.db,s);
   return {schema:2,readOnly:false,operations:['open','inspect','dispatch','check'],creationKey:s.creationKey,
    pending:(s.pending??[]).map(({creationKey,requestId,action})=>({creationKey,requestId,action})),context:h.context,looks:h.entries.map(e=>e.summary),capabilities:owners,stopReason:h.stopReason,
-   features:{persistentReceipts:true,undo:true,lookGeneration:false,history:true,settleMissing:true}};
+   features:{persistentReceipts:true,undo:true,lookGeneration:true,history:true,settleMissing:true}};
  }
  async inspect(choice:InspectChoice){
   const s=await this.repo.start(),h=await hostFor(this.repo.db,s);
