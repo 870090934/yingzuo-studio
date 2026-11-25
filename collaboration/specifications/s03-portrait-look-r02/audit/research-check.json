@@ -1,0 +1,439 @@
+{
+  "source": "3f8535401c8d29a5f4bc64cc6a45514f9aae8c30",
+  "files": {
+    "research": "3636e51f7c26a030965a2f61bae0f719953a20fec2f2f6776392e53abb5230f5",
+    "authorization": "642afb1f3d87000246d6d4b35c0e13183373d9a9cd0a3438522bdbf11090fd52",
+    "r01": "8894a405893108402a95fd8b89cd72cfddf30b5469a3391258e3d07a0b1a8d07",
+    "r02": "54900c1b972102f71be39677f91a19a3e1636223974320371e32ad4b1dd0740e"
+  },
+  "anchors": [
+    {
+      "key": "cos.makeup.eye-layout",
+      "phrase": "原眼妆",
+      "src": {
+        "sourceId": "WA-COS",
+        "revision": "r1",
+        "fixtureOnly": true
+      },
+      "characteristic": "眼妆形态与位置",
+      "keptIn": [
+        "full",
+        "short"
+      ]
+    },
+    {
+      "key": "cos.headpiece.placement",
+      "phrase": "头饰原位",
+      "src": {
+        "sourceId": "WA-COS",
+        "revision": "r1",
+        "fixtureOnly": true
+      },
+      "characteristic": "同一头饰及位置",
+      "keptIn": [
+        "full",
+        "short"
+      ]
+    },
+    {
+      "key": "cos.coat.silhouette",
+      "phrase": "燕尾外套原廓形",
+      "src": {
+        "sourceId": "WA-COS",
+        "revision": "r1",
+        "fixtureOnly": true
+      },
+      "characteristic": "外套形制",
+      "keptIn": [
+        "full",
+        "short"
+      ]
+    },
+    {
+      "key": "cos.cuff.layer-count",
+      "phrase": "双层袖口",
+      "src": {
+        "sourceId": "WA-COS",
+        "revision": "r1",
+        "fixtureOnly": true
+      },
+      "characteristic": "袖口两层接缝",
+      "keptIn": [
+        "full",
+        "short"
+      ]
+    },
+    {
+      "key": "cos.brooch.shape-count",
+      "phrase": "单枚圆胸针",
+      "src": {
+        "sourceId": "WA-COS",
+        "revision": "r1",
+        "fixtureOnly": true
+      },
+      "characteristic": "数目一、圆形",
+      "keptIn": [
+        "full",
+        "short"
+      ]
+    },
+    {
+      "key": "cos.brooch.placement",
+      "phrase": "胸针在左襟原位",
+      "src": {
+        "sourceId": "WA-COS",
+        "revision": "r1",
+        "fixtureOnly": true
+      },
+      "characteristic": "本合成图例所确认的位置",
+      "keptIn": [
+        "full",
+        "short"
+      ]
+    },
+    {
+      "key": "cos.prop.folding-shape",
+      "phrase": "折叠扇原形",
+      "src": {
+        "sourceId": "X-FAN",
+        "revision": "r1",
+        "fixtureOnly": true
+      },
+      "characteristic": "折叠扇的形制",
+      "keptIn": [
+        "full",
+        "short"
+      ]
+    },
+    {
+      "key": "cos.prop.holder",
+      "phrase": "A 右手持握",
+      "src": {
+        "sourceId": "POSE-COS",
+        "revision": "r1",
+        "fixtureOnly": true
+      },
+      "characteristic": "本合成示例的既定持握人和侧别",
+      "keptIn": [
+        "full",
+        "short"
+      ]
+    }
+  ],
+  "stages": {
+    "F05-MAIN": {
+      "eligible": {
+        "F05-A-CH-M": "G05-M",
+        "F05-A-CH-E": "G05-E",
+        "F05-A-CH-T": "G05-T"
+      },
+      "rejected": {
+        "F05-A-CH-FIRM": "option-not-approved",
+        "F05-A-HA-L": "no-exact-grant-for-target",
+        "F05-A-G-T": "no-exact-grant-for-target",
+        "F05-B-CH-T": "no-exact-grant-for-target"
+      },
+      "keys": [
+        {
+          "draftId": "DRAFT-R02-CHECK",
+          "draftRevision": "r1",
+          "draftEpoch": "e1",
+          "shotId": "SHOT-PS37-01",
+          "shotRevision": "r1",
+          "personInstance": "ps37-a-instance-01",
+          "personInstanceRevision": "r1",
+          "characterCardId": "ps37-a-card",
+          "characterRevision": "r2",
+          "wardrobeRevision": "r1",
+          "leafRegionId": "CH.outer-cheek-L",
+          "leafRegionRevision": "r1",
+          "operation": "prospective-portrait-digital-render",
+          "owner": "ArtStyle",
+          "semanticProperty": "baseMedium",
+          "optionId": "V04.ps37-digital-semireal",
+          "channel": "fixture:portrait-render"
+        },
+        {
+          "draftId": "DRAFT-R02-CHECK",
+          "draftRevision": "r1",
+          "draftEpoch": "e1",
+          "shotId": "SHOT-PS37-01",
+          "shotRevision": "r1",
+          "personInstance": "ps37-a-instance-01",
+          "personInstanceRevision": "r1",
+          "characterCardId": "ps37-a-card",
+          "characterRevision": "r2",
+          "wardrobeRevision": "r1",
+          "leafRegionId": "CH.outer-cheek-L",
+          "leafRegionRevision": "r1",
+          "operation": "prospective-portrait-digital-render",
+          "owner": "ArtStyle",
+          "semanticProperty": "edgeHardness",
+          "optionId": "V13.ps37-cheek-soft-band",
+          "channel": "fixture:portrait-render"
+        },
+        {
+          "draftId": "DRAFT-R02-CHECK",
+          "draftRevision": "r1",
+          "draftEpoch": "e1",
+          "shotId": "SHOT-PS37-01",
+          "shotRevision": "r1",
+          "personInstance": "ps37-a-instance-01",
+          "personInstanceRevision": "r1",
+          "characterCardId": "ps37-a-card",
+          "characterRevision": "r2",
+          "wardrobeRevision": "r1",
+          "leafRegionId": "CH.outer-cheek-L",
+          "leafRegionRevision": "r1",
+          "operation": "prospective-portrait-digital-render",
+          "owner": "ArtStyle",
+          "semanticProperty": "colorApplication",
+          "optionId": "V24.ps37-layered-digital-tone",
+          "channel": "fixture:portrait-render"
+        }
+      ]
+    },
+    "F05-PROPERTY-ISOLATION": {
+      "eligible": {
+        "F05-A-CH-M": "G05-M",
+        "F05-A-CH-T": "G05-T"
+      },
+      "rejected": {
+        "F05-A-CH-E": "semantic-property-not-approved"
+      },
+      "keys": [
+        {
+          "draftId": "DRAFT-R02-CHECK",
+          "draftRevision": "r1",
+          "draftEpoch": "e1",
+          "shotId": "SHOT-PS37-01",
+          "shotRevision": "r1",
+          "personInstance": "ps37-a-instance-01",
+          "personInstanceRevision": "r1",
+          "characterCardId": "ps37-a-card",
+          "characterRevision": "r2",
+          "wardrobeRevision": "r1",
+          "leafRegionId": "CH.outer-cheek-L",
+          "leafRegionRevision": "r1",
+          "operation": "prospective-portrait-digital-render",
+          "owner": "ArtStyle",
+          "semanticProperty": "baseMedium",
+          "optionId": "V04.ps37-digital-semireal",
+          "channel": "fixture:portrait-render"
+        },
+        {
+          "draftId": "DRAFT-R02-CHECK",
+          "draftRevision": "r1",
+          "draftEpoch": "e1",
+          "shotId": "SHOT-PS37-01",
+          "shotRevision": "r1",
+          "personInstance": "ps37-a-instance-01",
+          "personInstanceRevision": "r1",
+          "characterCardId": "ps37-a-card",
+          "characterRevision": "r2",
+          "wardrobeRevision": "r1",
+          "leafRegionId": "CH.outer-cheek-L",
+          "leafRegionRevision": "r1",
+          "operation": "prospective-portrait-digital-render",
+          "owner": "ArtStyle",
+          "semanticProperty": "colorApplication",
+          "optionId": "V24.ps37-layered-digital-tone",
+          "channel": "fixture:portrait-render"
+        }
+      ]
+    },
+    "F08-BEFORE": {
+      "eligible": {
+        "F08-S03-CH-M-R1": "G08-S03-M",
+        "F08-S03-CH-T-R1": "G08-S03-T"
+      },
+      "rejected": {},
+      "keys": [
+        {
+          "draftId": "DRAFT-R02-CHECK",
+          "draftRevision": "r1",
+          "draftEpoch": "e1",
+          "shotId": "SHOT-S03",
+          "shotRevision": "r1",
+          "personInstance": "ser-a-instance-03",
+          "personInstanceRevision": "r1",
+          "characterCardId": "ser-a-card",
+          "characterRevision": "r1",
+          "wardrobeRevision": "r1",
+          "leafRegionId": "CH.outer-cheek-L",
+          "leafRegionRevision": "r1",
+          "operation": "prospective-portrait-digital-render",
+          "owner": "ArtStyle",
+          "semanticProperty": "baseMedium",
+          "optionId": "V04.ps37-digital-semireal",
+          "channel": "fixture:portrait-render"
+        },
+        {
+          "draftId": "DRAFT-R02-CHECK",
+          "draftRevision": "r1",
+          "draftEpoch": "e1",
+          "shotId": "SHOT-S03",
+          "shotRevision": "r1",
+          "personInstance": "ser-a-instance-03",
+          "personInstanceRevision": "r1",
+          "characterCardId": "ser-a-card",
+          "characterRevision": "r1",
+          "wardrobeRevision": "r1",
+          "leafRegionId": "CH.outer-cheek-L",
+          "leafRegionRevision": "r1",
+          "operation": "prospective-portrait-digital-render",
+          "owner": "ArtStyle",
+          "semanticProperty": "colorApplication",
+          "optionId": "V24.ps37-layered-digital-tone",
+          "channel": "fixture:portrait-render"
+        }
+      ]
+    },
+    "F08-AFTER": {
+      "eligible": {
+        "F08-S01-CH-M": "G08-S01-M",
+        "F08-S01-CH-T": "G08-S01-T"
+      },
+      "rejected": {
+        "F08-S01-CH-FIRM": "semantic-property-not-approved",
+        "F08-S01-CH-PLANAR": "option-not-approved",
+        "F08-S01-OTHER-CH-T": "no-exact-grant-for-target",
+        "F08-S01-CH-R-T": "no-exact-grant-for-target",
+        "F08-S02-CH-M": "no-exact-grant-for-shot",
+        "F08-S02-CH-T": "no-exact-grant-for-shot",
+        "F08-S03-CH-M": "stale-grant-character-revision",
+        "F08-S03-CH-T": "stale-grant-character-revision",
+        "F08-S03-CH-M-R1": "stale-request-target",
+        "F08-S03-CH-T-R1": "stale-request-target"
+      },
+      "keys": [
+        {
+          "draftId": "DRAFT-R02-CHECK",
+          "draftRevision": "r1",
+          "draftEpoch": "e1",
+          "shotId": "SHOT-S01",
+          "shotRevision": "r1",
+          "personInstance": "ser-a-instance-01",
+          "personInstanceRevision": "r1",
+          "characterCardId": "ser-a-card",
+          "characterRevision": "r1",
+          "wardrobeRevision": "r1",
+          "leafRegionId": "CH.outer-cheek-L",
+          "leafRegionRevision": "r1",
+          "operation": "prospective-portrait-digital-render",
+          "owner": "ArtStyle",
+          "semanticProperty": "baseMedium",
+          "optionId": "V04.ps37-digital-semireal",
+          "channel": "fixture:portrait-render"
+        },
+        {
+          "draftId": "DRAFT-R02-CHECK",
+          "draftRevision": "r1",
+          "draftEpoch": "e1",
+          "shotId": "SHOT-S01",
+          "shotRevision": "r1",
+          "personInstance": "ser-a-instance-01",
+          "personInstanceRevision": "r1",
+          "characterCardId": "ser-a-card",
+          "characterRevision": "r1",
+          "wardrobeRevision": "r1",
+          "leafRegionId": "CH.outer-cheek-L",
+          "leafRegionRevision": "r1",
+          "operation": "prospective-portrait-digital-render",
+          "owner": "ArtStyle",
+          "semanticProperty": "colorApplication",
+          "optionId": "V24.ps37-layered-digital-tone",
+          "channel": "fixture:portrait-render"
+        }
+      ]
+    }
+  },
+  "probes": {
+    "draftId": [
+      "malformed-key",
+      "malformed-key",
+      "no-exact-grant-for-target"
+    ],
+    "draftRevision": [
+      "malformed-key",
+      "malformed-key",
+      "no-exact-grant-for-target"
+    ],
+    "draftEpoch": [
+      "malformed-key",
+      "malformed-key",
+      "no-exact-grant-for-target"
+    ],
+    "shotId": [
+      "malformed-key",
+      "malformed-key",
+      "no-exact-grant-for-shot"
+    ],
+    "shotRevision": [
+      "malformed-key",
+      "malformed-key",
+      "no-exact-grant-for-target"
+    ],
+    "personInstance": [
+      "malformed-key",
+      "malformed-key",
+      "no-exact-grant-for-target"
+    ],
+    "personInstanceRevision": [
+      "malformed-key",
+      "malformed-key",
+      "no-exact-grant-for-target"
+    ],
+    "characterCardId": [
+      "malformed-key",
+      "malformed-key",
+      "no-exact-grant-for-target"
+    ],
+    "characterRevision": [
+      "malformed-key",
+      "malformed-key",
+      "stale-grant-character-revision"
+    ],
+    "wardrobeRevision": [
+      "malformed-key",
+      "malformed-key",
+      "no-exact-grant-for-target"
+    ],
+    "leafRegionId": [
+      "malformed-key",
+      "malformed-key",
+      "no-exact-grant-for-target"
+    ],
+    "leafRegionRevision": [
+      "malformed-key",
+      "malformed-key",
+      "no-exact-grant-for-target"
+    ],
+    "operation": [
+      "malformed-key",
+      "malformed-key",
+      "no-exact-grant-for-target"
+    ],
+    "owner": [
+      "malformed-key",
+      "malformed-key",
+      "no-exact-grant-for-target"
+    ],
+    "semanticProperty": [
+      "malformed-key",
+      "malformed-key",
+      "semantic-property-not-approved"
+    ],
+    "optionId": [
+      "malformed-key",
+      "malformed-key",
+      "option-not-approved"
+    ],
+    "channel": [
+      "malformed-key",
+      "malformed-key",
+      "no-exact-grant-for-target"
+    ]
+  },
+  "split": "option-not-approved"
+}
