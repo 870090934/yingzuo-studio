@@ -1,0 +1,70 @@
+{
+  "title": "映作制作",
+  "source_url": "https://chatgpt.com/g/g-p-6ae5e89a5e0c8191b1c689f6c3f88e78-ying-zuo/c/6b030a57-98e8-83ea-9067-5c54dac2b39f?src=history_search",
+  "captured_at": "2026-11-26T00:49:50+08:00",
+  "main_turn_count": 138,
+  "main_message_counts_by_role": {
+    "assistant": 119,
+    "user": 105
+  },
+  "available_branch_version_messages": 0,
+  "message_count": 224,
+  "messages_with_timestamp": 0,
+  "timestamp_range": {
+    "start": null,
+    "end": null
+  },
+  "links": 166,
+  "indexed_assets": 218,
+  "downloaded_assets": 0,
+  "decorative_media_excluded_from_index": 7,
+  "version_controls_observed": [
+    "8023fb9e-129c-473a-a936-1b46b9cd3219",
+    "64d93209-61a1-4d81-9f25-0db422dbf162",
+    "9c28b762-a0c2-4367-873b-0ea6e7b09773"
+  ],
+  "rendered_code_blocks": 5,
+  "rendered_tables": 172,
+  "integrity": {
+    "web_main_path_completed": false,
+    "oldest_boundary_confirmed": false,
+    "end_boundary_observed": true,
+    "chronology_conflict": false,
+    "scroll_validation": {}
+  },
+  "limitations": [
+    "长对话采用虚拟滚动和较早消息按需加载。对主消息序列无法证明首尾和逐段覆盖时，档案按已取得的范围交付。",
+    "网页视图只公开当前可访问的版本。其他独立对话及独立分支不在本次范围。",
+    "用户/助手文字及结构来自网页渲染的消息单元。用户可见 HTML 和文本同时保存在 raw JSON。Markdown 由渲染结构还原，不能逆推出原输入的全部 Markdown 标记或未渲染的字符。",
+    "图片和可读链接有逐条索引。仅支持通过浏览器可用下载动作取得媒体；已失效、无有效下载入口或仅以缩略图可见的资源按实际状态记录。",
+    "网页逐条时间字段缺失时留空。未使用浏览时间、UUID 顺序或文字日期冒充消息时间。",
+    "正文中可识别为凭据的字串与附件链接中的临时授权参数在采集时跳过，不访问登录存储或账户全集。"
+  ],
+  "files": [
+    {
+      "path": "conversation.raw.json",
+      "bytes": 1665510,
+      "sha256": "41df562b8dc82cfd6d8390fab027e960a50497647b17dd54ce3236b34c3a5eab"
+    },
+    {
+      "path": "conversation.md",
+      "bytes": 539905,
+      "sha256": "46dc60ecb451499810d43bdd5a9ee91d49919e5abe015c6173558acbc0a22ea3"
+    },
+    {
+      "path": "messages.jsonl",
+      "bytes": 1080947,
+      "sha256": "25ff7fea045d4f3cbaf8fdbc134b59352a43d569ec0a4e80f930ac2ad8bdf1e4"
+    },
+    {
+      "path": "attachments.json",
+      "bytes": 207569,
+      "sha256": "47f12125958db3a873c4cf95aea72d9349a3af4b2440bdd6305b906bf2c80976"
+    },
+    {
+      "path": "RECOVERY_REPORT.md",
+      "bytes": 3183,
+      "sha256": "049c717c9cf28a41d3a6ddcc4be6a7da3bcd2f15d2198a4dffb5ac219f2e6796"
+    }
+  ]
+}
