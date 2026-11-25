@@ -5,22 +5,25 @@ import {upload} from './api';
 
 export type ReferenceSlot='source'|'decompose'|'white'|'sketch';
 export const referenceLabels:Record<ReferenceSlot,string>={source:'样片参考',decompose:'拆解参考',white:'白模参考',sketch:'线稿参考'};
-type Props={state:AppState;slot:ReferenceSlot;onSelect:(ids:string[],isCurrent:()=>boolean,original?:string[])=>Promise<void>};
+type Props={state:AppState;slot:ReferenceSlot;onToggleSource:(id:string)=>void;onSelect:(ids:string[],isCurrent:()=>boolean,original?:string[])=>Promise<void>};
 
 /** Local import only. Selecting a reference never starts a model task. */
-export function ReferencePicker({state,slot,onSelect}:Props){
+export function ReferencePicker({state,slot,onSelect,onToggleSource}:Props){
  const label=referenceLabels[slot];
  const [busy,setBusy]=useState(false),[error,setError]=useState(''),[dragging,setDragging]=useState(false),[query,setQuery]=useState('');
- const [original]=useState(()=>slot==='source'&&state.draft.sourceId?[...new Set([state.draft.sourceId,...(state.draft.inputs??state.prefs.quick.inputs)?.extraSourceIds??[]])]:[]);
- const [picked,setPicked]=useState<string[]>(original);
- function toggle(id:string){setPicked(previous=>previous.includes(id)?previous.filter(item=>item!==id):[...previous,id]);}
+ const [staged,setStaged]=useState<string[]>([]);
+ const picked=slot==='source'?(state.draft.sourceId?[state.draft.sourceId,...(state.draft.inputs??state.prefs.quick.inputs)?.extraSourceIds??[]]:[]):staged;
+ function toggle(id:string){
+  if(slot==='source'){onToggleSource(id);return;}
+  setStaged(previous=>previous.includes(id)?previous.filter(item=>item!==id):[...previous,id]);
+ }
  const mounted=useRef(true),pending=useRef(false),select=useRef(onSelect);select.current=onSelect;
  useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;};},[]);
- async function choose(load:()=>Promise<string|string[]>,confirmed=false){
+ async function choose(load:()=>Promise<string|string[]>){
   if(pending.current)return;pending.current=true;setBusy(true);setError('');
   try{const value=await load();const ids=Array.isArray(value)?value:[value];if(!mounted.current)return;
-   const selection=slot==='source'&&!confirmed?[...new Set([...picked,...ids])]:ids;
-   if(selection.length||slot==='source')await select.current(selection,()=>mounted.current,slot==='source'?original:undefined);}
+   const selection=slot==='source'?[...new Set([...picked,...ids])]:ids;
+   if(selection.length||slot==='source')await select.current(selection,()=>mounted.current,slot==='source'?picked:undefined);}
   catch(reason){if(mounted.current)setError(reason instanceof Error?reason.message:'图片未添加成功，请重试');}
   finally{pending.current=false;if(mounted.current)setBusy(false);}
  }
@@ -60,7 +63,7 @@ export function ReferencePicker({state,slot,onSelect}:Props){
   </div>
   {error&&<p className="requirements-error" role="alert">{error}</p>}
   <div className="reference-library-heading"><h3>从资产库选择</h3><input type="search" aria-label="搜索参考图片" placeholder="搜索图片名称或标签" value={query} onChange={event=>setQuery(event.target.value)}/></div>
-  {slot==='source'?<button className="button source-selection-confirm" disabled={busy} onClick={()=>void choose(async()=>picked,true)}>确认选择（{picked.length} 张）</button>:picked.length>0&&<button className="button small" disabled={busy} onClick={()=>void choose(async()=>picked)}>添加选中的 {picked.length} 张</button>}
+  {slot!=='source'&&picked.length>0&&<button className="button small" disabled={busy} onClick={()=>void choose(async()=>picked)}>添加选中的 {picked.length} 张</button>}
   {assets.length?<div className="reference-library-grid">{assets.map(asset=><div key={asset.id}>{slot!=='sketch'&&<label className="check"><input type="checkbox" aria-label={'同时选用 '+asset.name} checked={picked.includes(asset.id)} disabled={busy} onChange={()=>toggle(asset.id)}/>{slot==='source'?(picked.includes(asset.id)?'参考图片'+(picked.indexOf(asset.id)+1):'选择'):'多选'}</label>}<ImageButton className="reference-library-item" disabled={busy} aria-label={`选作${label}：${asset.name}`} title={slot==='source'?'单击勾选或取消 · 双击放大':'单击选用 · 双击放大'} onClick={()=>slot==='source'?toggle(asset.id):void choose(async()=>asset.id)}><AssetImage id={asset.id} alt={asset.name}/><span>{asset.name}</span></ImageButton></div>)}</div>:<Empty title="暂无匹配图片">可以在上方上传或粘贴图片。</Empty>}
  </section>;
 }
