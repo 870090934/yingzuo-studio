@@ -2,6 +2,7 @@ import {createRoot} from 'react-dom/client';
 import {Studio} from './color-studio/Studio';
 import {App} from './App';
 import './styles.css';
+import './storyboard.css';
 import './color-studio/studio.css';
 import './vertical-configurator.css';
 import './scene-controls.css';
