@@ -1,11 +1,21 @@
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
-import {cp,mkdir,readFile,readdir,writeFile} from 'node:fs/promises';
+import {cp,mkdir,mkdtemp,readFile,readdir,writeFile} from 'node:fs/promises';
 import path from 'node:path';import os from 'node:os';import {zipSync} from 'fflate';
 const root=path.resolve(import.meta.dirname,'..');
 const version=JSON.parse(await readFile(path.join(root,'package.json'),'utf8')).version;
 const directory=process.argv.slice(2).find(x=>!x.startsWith('--'));
-const destination=directory?path.resolve(directory):path.join(os.homedir(),'Desktop','映作人物卡插件');
+const projectHome=path.resolve('D:/YingzuoStudio');
+const migrated=process.platform==='win32' && root.toLowerCase().startsWith(projectHome.toLowerCase()+path.sep);
+let outputRoot=path.join(root,'release');
+if(migrated){
+  const packages=path.join(projectHome,'packages');
+  await mkdir(packages,{recursive:true});
+  outputRoot=await mkdtemp(path.join(packages,'映作本机更新-'+version+'-'));
+}
+const archiveOnly=process.argv.includes('--archive-only');
+const defaultSource=migrated?path.join(projectHome,'runtime','installed'):path.join(os.homedir(),'Desktop','映作人物卡插件');
+const destination=directory?path.resolve(directory):migrated&&!archiveOnly?path.join(outputRoot,'unpacked'):defaultSource;
 if(!process.argv.includes('--archive-only')){
 await mkdir(destination,{recursive:false});await cp(path.join(root,'dist'),destination,{recursive:true});await mkdir(path.join(destination,'scripts'));
 for(const file of ['install-host.ps1','uninstall-host.ps1'])await cp(path.join(root,'scripts',file),path.join(destination,'scripts',file));
@@ -33,5 +43,5 @@ for(const [name,data] of Object.entries(additions)){
  files[name]=new Uint8Array(data);
  if(!process.argv.includes('--archive-only'))await writeFile(path.join(destination,name),data);
 }
-await mkdir(path.join(root,'release'),{recursive:true});const zip=path.join(root,'release',`映作人物卡插件-${version}-Windows.zip`);await writeFile(zip,zipSync(files,{level:6}));
+await mkdir(outputRoot,{recursive:true});const zip=path.join(outputRoot,`映作人物卡插件-${version}-Windows.zip`);await writeFile(zip,zipSync(files,{level:6}));
 console.log(JSON.stringify({folder:destination,extension:path.join(destination,'extension'),zip,files:Object.keys(files).length}));

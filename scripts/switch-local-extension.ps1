@@ -8,6 +8,14 @@ $ErrorActionPreference='Stop'
 $package=Split-Path -Parent $PSScriptRoot
 $info=Get-Content -Raw -LiteralPath (Join-Path $package 'build-info.json') -Encoding UTF8 | ConvertFrom-Json
 $version=[version]$info.version
+# Existing Chrome registrations may still point at the pre-migration desktop name.
+if (-not $PSBoundParameters.ContainsKey('InstallRoot')) {
+  $desktopInstall = Get-Item -LiteralPath $InstallRoot -Force
+  $migratedInstall = 'D:\YingzuoStudio\runtime\installed'
+  if ($desktopInstall.LinkType -eq 'Junction' -and $desktopInstall.Target -eq $migratedInstall) {
+    $InstallRoot = $migratedInstall
+  }
+}
 $root=(Resolve-Path -LiteralPath $InstallRoot).ProviderPath
 function Assert-Directory([string]$p) {
   $d=Get-Item -LiteralPath $p -Force
