@@ -15,14 +15,14 @@ type Props={state:AppState;notify:(text:string,error?:boolean)=>void;onRefresh:(
 function CheckRow({name,check,detail}:{name:string;check?:CheckResult;detail?:string}){const passed=check?.status==='passed',failed=check?.status==='failed';return <div className="connection-check"><div><strong>{name}</strong><small>{detail||check?.error||(check?.at?`最近检查 ${dateLabel(check.at)}`:'尚无实际验证记录')}</small></div><span className={`check-badge ${passed?'passed':failed?'failed':'untested'}`}><span/>{passed?'通过':failed?'失败':'未测试'}</span></div>;}
 export function Settings({state,notify,onRefresh}:Props){
  const normalizedQuick=(saved:QuickSettings):QuickSettings=>({...saved,variables:variableDefaults(state.templates.find(t=>t.id===saved.reverseTemplateId&&t.kind==='reverse'&&!t.deletedAt),saved.variables)});
- const [quick,setQuick]=useState<QuickSettings>(()=>normalizedQuick(state.prefs.quick));const [busy,setBusy]=useState('');const [diagnostics,setDiagnostics]=useState<unknown>();const [stage,setStage]=useState<Awaited<ReturnType<typeof stageBackup>>>();const [backupName,setBackupName]=useState('');const [policy,setPolicy]=useState<'keep'|'copy'>('keep');const [restorePreferences,setRestorePreferences]=useState(false);const [restoreLookDraft,setRestoreLookDraft]=useState(false);const fileInput=useRef<HTMLInputElement>(null);const token=useRef<string|undefined>(undefined);const mounted=useRef(true);
+ const [quick,setQuick]=useState<QuickSettings>(()=>normalizedQuick(state.prefs.quick));const [busy,setBusy]=useState('');const [diagnostics,setDiagnostics]=useState<unknown>();const [stage,setStage]=useState<Awaited<ReturnType<typeof stageBackup>>>();const [backupName,setBackupName]=useState('');const [policy,setPolicy]=useState<'keep'|'copy'>('keep');const [restorePreferences,setRestorePreferences]=useState(false);const [restoreLookDraft,setRestoreLookDraft]=useState(false);const [backupNotice,setBackupNotice]=useState<{message:string;error:boolean}>();const fileInput=useRef<HTMLInputElement>(null);const token=useRef<string|undefined>(undefined);const mounted=useRef(true);
  const quickDirty=useRef(false);const importing=useRef(false);
  const [projectUrl,setProjectUrl]=useState(state.prefs.chatgptProjectUrl??'');const [conversationUrl,setConversationUrl]=useState(state.prefs.chatgptConversationUrl??'');const projectDirty=useRef(false);
  useEffect(()=>{if(!projectDirty.current){setProjectUrl(state.prefs.chatgptProjectUrl??'');setConversationUrl(state.prefs.chatgptConversationUrl??'');}},[state.prefs.chatgptProjectUrl,state.prefs.chatgptConversationUrl]);
  useEffect(()=>{if(!quickDirty.current)setQuick(normalizedQuick(state.prefs.quick));},[state.prefs.quick,state.templates]);
  useEffect(()=>()=>{mounted.current=false;const held=token.current;if(held&&!importing.current){token.current=undefined;void rpc('backup.release',{token:held}).catch(()=>{});}},[]);
- async function perform(name:string,fn:()=>Promise<unknown>,message?:string){if(name==='import'&&importing.current)return;setBusy(name);if(name==='import')importing.current=true;try{await fn();if(name==='quick')quickDirty.current=false;if(message)notify(message);}catch(e){notify((e as Error).message,true);}finally{if(name==='import'){importing.current=false;if(!mounted.current&&token.current){const held=token.current;token.current=undefined;void rpc('backup.release',{token:held}).catch(()=>{});}}if(mounted.current)setBusy('');}}
- async function release(){const held=token.current;if(held){await rpc('backup.release',{token:held});token.current=undefined;}setStage(undefined);setBackupName('');setRestoreLookDraft(false);}
+ async function perform(name:string,fn:()=>Promise<unknown>,message?:string){if(name==='import'&&importing.current)return;setBusy(name);if(name==='import')importing.current=true;try{await fn();if(name==='quick')quickDirty.current=false;if(message)notify(message);}catch(e){const message=(e as Error).message;if(name==='import'&&mounted.current)setBackupNotice({message,error:true});else notify(message,true);}finally{if(name==='import'){importing.current=false;if(!mounted.current&&token.current){const held=token.current;token.current=undefined;void rpc('backup.release',{token:held}).catch(()=>{});}}if(mounted.current)setBusy('');}}
+ async function release(){const held=token.current;if(held){await rpc('backup.release',{token:held});token.current=undefined;}setStage(undefined);setBackupName('');setRestoreLookDraft(false);setBackupNotice(undefined);}
  const patch=(p:Partial<QuickSettings>)=>{quickDirty.current=true;setQuick(q=>({...q,...p}));};
  const quickTemplate=state.templates.find(t=>t.id===quick.reverseTemplateId&&t.kind==='reverse'&&!t.deletedAt);
  const chooseReverse=(id:string)=>patch({reverseTemplateId:id,variables:variableDefaults(state.templates.find(t=>t.id===id&&t.kind==='reverse'&&!t.deletedAt))});
@@ -64,17 +64,21 @@ export function Settings({state,notify,onRefresh}:Props){
    <label className="check"><input type="checkbox" checked={restoreLookDraft||restorePreferences} disabled={restoreLookDraft} onChange={e=>setRestorePreferences(e.target.checked)}/>同时恢复备份中的偏好设置</label>
    <div className="actions">
     <button className="primary small" disabled={!!busy} onClick={()=>void perform('import',async()=>{
+     setBackupNotice(undefined);
      const restore=stage.counts.hasLookDraft===true&&restoreLookDraft;
      const counts=await rpc<Record<string,number>>('backup.import',{token:stage.token,policy,restorePreferences, ...(restore?{restoreLookDraft:true}:{})});
      token.current=undefined;setStage(undefined);setBackupName('');setRestoreLookDraft(false);
      quickDirty.current=false;
      await onRefresh(counts.lookDraft===1);
      const status=counts.lookDraft===1?'人像风格草稿及回执已恢复':restore?'未恢复人像风格草稿及回执':'';
-     notify([`导入完成 · ${counts.assets??0} 张图片、${counts.cards??0} 张人物卡、${counts.templates??0} 个方案`,status].filter(Boolean).join('。'),restore&&counts.lookDraft!==1);
+     const message=[`导入完成 · ${counts.assets??0} 张图片、${counts.cards??0} 张人物卡、${counts.templates??0} 个方案`,status].filter(Boolean).join('。');
+     const error=restore&&counts.lookDraft!==1;
+     if(mounted.current)setBackupNotice({message,error});else notify(message,error);
     })}>{busy==='import'?'正在导入…':'确认导入'}</button>
     <button className="button small" disabled={!!busy} onClick={()=>void perform('release',release)}>取消</button>
    </div>
   </div>}
+  {backupNotice&&<p role={backupNotice.error?'alert':'status'} className={backupNotice.error?'draft-sync-notice':'muted'}>{backupNotice.message}</p>}
  </section>
  <EvolinkSettings prefs={state.prefs} notify={notify}/>
  <PaletteSettings prefs={state.prefs} notify={notify}/>
