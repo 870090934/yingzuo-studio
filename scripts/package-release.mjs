@@ -94,7 +94,9 @@ try {
     await add('licenses/' + name + '-' + license, path.join(directory, license));
   }
   await add('licenses/sharp-libvips-NOTICE.md', path.join(binding, 'README.md'));
-  for (const name of ['GPL-3.0.txt', 'LGPL-3.0.txt']) await add('licenses/' + name, path.join(root, 'docs', 'beta', 'licenses', name));
+  for (const name of ['GPL-3.0.txt', 'LGPL-3.0.txt', 'libvips-LGPL-2.1.txt']) {
+    await add('licenses/' + name, path.join(root, 'docs', 'beta', 'licenses', name));
+  }
 
   files.set('安装连接器.cmd', strToU8([
     '@echo off',
