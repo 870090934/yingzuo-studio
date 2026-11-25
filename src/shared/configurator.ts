@@ -21,7 +21,7 @@ export function updateCover(item:Illustrated,src:string){
 }
 export type Option = HelpText & Illustrated & {semantic?:ColorMeaning;id:string; name:string; prompt:string; short_prompt?:string; description?:string; tags?:string[]; conflicts?:string[]; slot?:string; exclusive_all?:boolean; emit_prompt?:boolean; defaults?:Values};
 export type Variable = HelpText & {id:string; name:string; scope?:string; number?:{min:number;max:number;step:number;unit:string};text_only?:boolean; parent_variable?:string;active_options?:string[];group?:string; placeholder?:string; exclusiveSlots?:boolean; selection_type:'single'|'multi'; required:boolean; allow_custom:boolean; options:Option[]};
-export type Preset = Choice & HelpText & Illustrated & {candidate_palette?:CandidateSwatch[];label_zh?:string;label_en?:string;id:string;name:string;category?:string;custom?:boolean};
+export type Preset = Choice & HelpText & Illustrated & {color_intent_zh?:string;candidate_palette?:CandidateSwatch[];label_zh?:string;label_en?:string;id:string;name:string;category?:string;custom?:boolean};
 export type Rule = {all:string[];message:string};
 export type Library = {source_library_id?:string;metadata_version?:string;documentation_version?:string;parameter_guide?:string;library_id:string; name:string; version:string; template:{prefix:string;suffix:string;layout?:string};variables:Variable[];presets:Preset[];validation_rules:Rule[];repeat?:{label:string;scope:string;anchor:string;kind:'skin'|'lighting'};default_selections?:Values;default_preset?:string};
 export type ConfigState = {lockedVariables?:string[];savedFavoritesInitialized?:boolean; choice:Choice; preset:string; favorites:string[]; compact:boolean; cards:boolean; library?:Library};
@@ -69,6 +69,7 @@ export function readLibrary(raw:any):Library{
  if(lib.repeat){const r=lib.repeat;ensure(['skin','lighting'].includes(r.kind)&&safeId(r.scope)&&string(r.label)&&lib.variables.some(v=>v.id===r.anchor&&v.scope===r.scope),'分层定义无效');}
  for(const v of vars)if(v.number){const n=v.number;ensure(Number.isFinite(n.min)&&Number.isFinite(n.max)&&n.max>=n.min&&n.step>0&&Number.isFinite(n.step)&&typeof n.unit==='string','数值范围无效');}
  for(const p of lib.presets){validateHelp(p);
+  for(const label of [p.color_intent_zh,p.label_zh,p.label_en])ensure(label===undefined||typeof label==='string','预设色彩意图与名称格式无效');
   if(p.candidate_palette!==undefined)ensure(Array.isArray(p.candidate_palette)&&p.candidate_palette.length>0&&p.candidate_palette.length<=24&&p.candidate_palette.every(c=>c&&/^#[0-9a-f]{6}$/i.test(c.hex)&&string(c.role)&&c.role.length<=60&&(c.weight===undefined||Number.isFinite(c.weight)&&c.weight>=0)),'候选色板无效');ensure(safeId(p.id)&&!presetIds.has(p.id)&&string(p.name),'预设编号重复或名称无效');presetIds.add(p.id);ensure(p.category===undefined||string(p.category),'预设分类无效');ensure(!p.preview_image||safeImage(p.preview_image),'预设预览图无效');validateChoice(lib,p);}
  validateChoice(lib,{selections:lib.default_selections??{},custom_values:{}});
  if(lib.default_preset)ensure(presetIds.has(lib.default_preset),'默认预设不存在');
