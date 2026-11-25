@@ -17,6 +17,7 @@ function wardrobeArchive(shot){
   }));
   return {id:profile.id,revision:1,person:'A',wardrobeRev:2,shot,shotRev:3,bindings};
 }
+const fixtureAuthorities=new WeakMap();
 export function scene(shot='S1',hostEditor){
   const cards=['A','B'].map(id=>({id:'card-'+id,name:'合成角色'+id,description:'',tags:[],sourceIds:['ref-'+id],
     mainSourceId:'ref-'+id,referenceAssetIds:['ref-'+id],versions:[],createdAt:1,updatedAt:2}));
@@ -50,8 +51,26 @@ export function scene(shot='S1',hostEditor){
     ctx.facts[f.key]=structuredClone(f);
     ctx.sources[f.source]={person:f.person,shot,rev:f.sourceRev};
   }
-  if(hostEditor)hostEditor.publishProfile=publish;
+  fixtureAuthorities.set(ctx,{...publish,version:0,issued:new Map()});
+  if(hostEditor)Object.assign(hostEditor,publish);
   return ctx;
+}
+
+// Compatibility driver for existing scenario assertions. An empty input is an
+// explicit fixture withdrawal; repeated old data is a read of its original envelope.
+export function fixtureGrants(ctx,records){
+  const host=fixtureAuthorities.get(ctx);
+  if(!records.length){
+    for(const {grantId,grantRev} of ctx.grants){
+      host.readGrant(host.grantEnvelope(++host.version,'revoke',{grantId,grantRev}));
+    }
+    return;
+  }
+  const key=hash(records);
+  if(!host.issued.has(key)){
+    const envelope=host.grantEnvelope(host.version+1,'snapshot',records);
+    host.readGrant(envelope);host.version++;host.issued.set(key,envelope);
+  }else host.readGrant(host.issued.get(key));
 }
 
 export function permit(ctx){

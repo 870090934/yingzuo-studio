@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {writeFileSync} from 'node:fs';
 import {Ledger} from './contract.mjs';
-import {scene,permit,factKeys} from './r03.fixture.mjs';
+import {scene,permit,factKeys,fixtureGrants} from './r03.fixture.mjs';
 import {hash} from './owners.mjs';
 
 const old=process.env.PORTRAIT_COUNTEREXAMPLE==='yes';
@@ -20,13 +20,13 @@ function result(label,fn,expect){
 }
 test('P1-02/04: repair only named stale rows; delayed active readback cannot undo revocation',()=>{
   for(const repair of ['clear','clear-after-regrant','rebind']){
-    const c=scene(),grant=permit(c);c.grants=[grant];const tx=new Ledger(c);
+    const c=scene(),grant=permit(c);fixtureGrants(c,[grant]);const tx=new Ledger(c);
     accept(tx,[['TX02','A'],['V05.graphite','CH']],'start');
     const first=tx.freeze(),key=first.render.full.keys.find(k=>k.includes('overlayMedium'));
-    c.grants=[];result(repair+'/revoked',()=>tx.freeze(),/grant/);
-    c.grants=[structuredClone(grant)];
+    fixtureGrants(c,[]);result(repair+'/revoked',()=>tx.freeze(),/grant/);
+    fixtureGrants(c,[structuredClone(grant)]);
     result(repair+'/late-active',()=>tx.freeze(),old?'allowed':/grant/);
-    c.grants=repair==='clear'?[]:[{...grant,grantRev:2}];
+    fixtureGrants(c,repair==='clear'?[]:[{...grant,grantRev:2}]);
     result(repair,()=>{
       const p=tx.preview(repair==='rebind'?[tx.ticket('V05.graphite','CH')]:[],repair==='rebind'?[]:[key]);
       assert.equal(p.changes.length,1);assert.equal(p.changes[0].key,key);
@@ -107,9 +107,9 @@ test('P1-05/06: actual white uses and correlated profile omissions at freeze',()
   }
 });
 if(!old)test('a delayed pristine read cannot revive a revoked generation even before a reader observes the gap',()=>{
-  const ctx=scene(),g=permit(ctx);ctx.grants=[g];const tx=new Ledger(ctx);
+  const ctx=scene(),g=permit(ctx);fixtureGrants(ctx,[g]);const tx=new Ledger(ctx);
   accept(tx,[['V05.graphite','CH']],'start');
-  ctx.grants=[];ctx.grants=[g];result('unobserved-withdrawal',()=>tx.freeze(),/grant/);
+  fixtureGrants(ctx,[]);fixtureGrants(ctx,[g]);result('unobserved-withdrawal',()=>tx.freeze(),/grant/);
   result('same-host new reader',()=>new Ledger(ctx).ticket('V05.graphite','CH'),/grant/);
   assert.throws(()=>ctx.grants.splice(0),TypeError);
 });
@@ -132,11 +132,12 @@ if(!old)test('changed wardrobe and chosen card attribute require fresh, scoped c
   const f=tx.freeze();assert.ok(!f.send.text.includes('折叠扇原形'));
   evidence.results.wardrobeRevision={before:previous.revision,after:next.revision,text:f.send.text};
   for(const person of ['A','B']){
-    const h=scene(),ledger=new Ledger(h),p=h.targets[person],card=h.cards.find(v=>v.id===p.card);
+    const cardEditor={},h=scene('S1',cardEditor),ledger=new Ledger(h),p=h.targets[person],card=h.cards.find(v=>v.id===p.card);
     card.description='杂糅历史描述';card.portraitFacts={发型:'短直黑发',妆容:'浓妆'};
     p.cardContent=hash(card);
     h.cardSelections=[{person,personRev:p.rev,card:p.card,cardRev:p.cardRev,cardContent:p.cardContent,
       epoch:h.epoch,draft:h.draft,shot:h.shot,shotRev:h.shotRev,attribute:'发型',valueDigest:hash('短直黑发')}];
+    cardEditor.reviewCardFact(hash({...h.cardSelections[0],project:h.project,draftRevision:h.draftRevision,wardrobeRev:p.wardrobeRev}),[]);
     assert.throws(()=>ledger.freeze(),/reconfirm/);
     accept(ledger,[],'selected');const result=ledger.freeze();
     for(const v of Object.values(result.render)){

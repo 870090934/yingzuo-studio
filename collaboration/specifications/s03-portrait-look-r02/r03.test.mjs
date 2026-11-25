@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {writeFileSync} from 'node:fs';
 import {Ledger,readHistory} from './contract.mjs';
 import {resolve,libs,preview,fromPreset,hash,verifyFacts,makeSnapshot,snapshotReferences,generationPrompt,DEFAULT_PREFS} from './owners.mjs';
-import {scene,permit,factKeys} from './r03.fixture.mjs';
+import {scene,permit,factKeys,fixtureGrants} from './r03.fixture.mjs';
 
 const evidence={baseline:'d075f5ebf83e23a1887d1062baecc12f3f3c5cb0',negative:{},cases:{}};
 const cp=structuredClone;
@@ -81,7 +81,7 @@ test('P1-03: whole-frame compiled footprint, draft text and owner block scope',(
 test('P1-04 + 06: both shots actually freeze, each gets scoped grants, ordered identities and locked facts',()=>{
   for(const shot of ['S1','S2']){
     const c=scene(shot);c.mode=shot==='S1'?'full':'short';
-    c.grants=[permit(scene('S1'))];
+    fixtureGrants(c,[permit(scene('S1'))]);
     const v=new Ledger(c),style=['V05.graphite','CH'],ink=['V05.screen-ink','XS'];
     if(shot==='S2')reject('S1 grant cannot authorize S2',()=>v.ticket(...style),/grant/);
     const options=shot==='S1'?[style,ink,texture]:[ink,texture];
@@ -109,27 +109,27 @@ test('P1-04 + 06: both shots actually freeze, each gets scoped grants, ordered i
     }
     evidence.cases[shot]=f;
     if(shot==='S1'){
-      const p=v.preview([v.ticket(...hi5)]);c.grants=[];
+      const p=v.preview([v.ticket(...hi5)]);fixtureGrants(c,[]);
       reject('revoked before apply',()=>v.apply(p.id,p.confirmations,'late'),/stale-preview/);
       reject('revoked after apply before freeze',()=>v.freeze(),/grant/);
-      c.grants=[{...permit(c),grantRev:2}];
+      fixtureGrants(c,[{...permit(c),grantRev:2}]);
       reject('new grant cannot silently revive old applied record',()=>v.freeze(),/stale-authority/);
     }
   }
   for(const [obj,k] of [['A','rev'],['A','card'],['A','cardRev'],['A','wardrobeRev'],['CH','rev'],['ctx','shotRev']]){
-    const c=scene();delete (obj==='ctx'?c:c.targets[obj])[k];c.grants=[permit(c)];
+    const c=scene();delete (obj==='ctx'?c:c.targets[obj])[k];fixtureGrants(c,[permit(c)]);
     reject('missing '+obj+'.'+k,()=>new Ledger(c).ticket('V05.graphite','CH'),/address|parent|subject-revisions/);
   }
-  const c=scene();c.grants=[permit(c)];const tx=new Ledger(c);
+  const c=scene();fixtureGrants(c,[permit(c)]);const tx=new Ledger(c);
   for(const k of Object.keys(c.grants[0])){
     const isolated=scene(),incomplete=permit(isolated);delete incomplete[k];
-    isolated.grants=[incomplete];reject('missing grant '+k,()=>new Ledger(isolated).ticket('V05.graphite','CH'),/grant/);
+    reject('missing grant '+k,()=>{fixtureGrants(isolated,[incomplete]);new Ledger(isolated).ticket('V05.graphite','CH');},/grant/);
   }
-  c.grants=[permit(c)];
+  fixtureGrants(c,[permit(c)]);
   adopt(tx,[['V05.graphite','CH']],'host-grant');
   c.draftRevision++;
   reject('superseded host draft revision',()=>tx.freeze(),/grant/);
-  c.grants=[permit(c)];
+  fixtureGrants(c,[{...permit(c),grantRev:2}]);
   reject('fresh grant cannot replace frozen key',()=>tx.freeze(),/stale-authority/);
   reject('other person',()=>tx.ticket('V05.graphite','CH2'),/grant/);
   reject('whole object expansion',()=>tx.ticket('V05.graphite','A'),/target-or-option/);

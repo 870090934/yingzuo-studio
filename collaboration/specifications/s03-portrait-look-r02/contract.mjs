@@ -1,10 +1,10 @@
 import {randomUUID} from 'node:crypto';
-import {compile,recoverBlock,resolve,must,ref,hash,revision} from './owners.mjs';
+import {compile,recoverBlock,cardCandidates,protectedRows,adoptedDerived,DEFAULT_PREFS,resolve,must,ref,hash,revision} from './owners.mjs';
 
 const clone=structuredClone;
 const same=(a,b)=>hash(a)===hash(b);
 const intersect=(a,b)=>a.scope.some(t=>t==='*'||b.scope.includes('*')||b.scope.includes(t)) &&
-  a.claims.some(c=>b.claims.includes(c));
+  a.claims.some(x=>b.claims.some(y=>x===y||x.startsWith(y+'.')||y.startsWith(x+'.')));
 
 function inspectText(ctx,rows){
   const edits=rows.flatMap(r=>r.claims);
@@ -14,7 +14,7 @@ function inspectText(ctx,rows){
     // For arbitrary prose the host must have reviewed these exact bytes, never the Look author.
     const review=ctx.reviewedText[hash(text)];
     must(Array.isArray(review),'text-needs-review');
-    must(!review.some(c=>edits.includes(c)),'existing-text-conflict');
+    must(!rows.some(row=>intersect({scope:['*'],claims:review},row)),'existing-text-conflict');
   }
 }
 function validate(ctx,values){
@@ -27,22 +27,44 @@ function validate(ctx,values){
     return r;
   });
   for(const [i,r] of rows.entries())for(const other of rows.slice(i+1))must(!intersect(r,other),'semantic-conflict');
-  const existing=[];
+  const cards=cardCandidates(ctx),protectedFacts=protectedRows(ctx);
+  const existing=[],legacyDerived={},legacyKeys=[];
   for(const b of ctx.blocks){
     // A content-reviewed neutral constraint is also checked against the final hue.
     if(/^(?:全图|画面)?(?:保持|保留|采用)中性(?:色调|色彩)(?:[，,]\s*(?:不要|避免)(?:冷青|偏色|调色))?[。！]?$/u.test(b.text)){
       must(!rows.some(r=>r.claims.includes('output.hue')),'handwritten-or-block-hue');
+      must((b.id==='legacy'||b.id?.startsWith('note-'))&&Object.keys(b).every(k=>['name','id','text'].includes(k)),'rebuild-owner-block');
       existing.push({scope:['*'],claims:['output.hue']});
       continue;
     }
-    existing.push(...recoverBlock(ctx,b));
+    const restored=recoverBlock(ctx,b);
+    existing.push(...restored.rows);
+    for(const row of restored.rows){
+      legacyKeys.push(row.key);
+      if(row.ticket.owner==='female_body')
+        must(!ctx.locks.some(lock=>intersect(lock,row)),'locked-effect:existing-body');
+    }
+    for(const [key,value] of Object.entries(restored.derived)){
+      must(!Object.hasOwn(legacyDerived,key),'duplicate-derived-field');
+      legacyDerived[key]=value;
+    }
+    const ratio=restored.derived['task.ratio'];
+    if(ratio&&ratio!==(ctx.request.ratio??DEFAULT_PREFS.quick.ratio))
+      must(!ctx.locks.some(lock=>intersect(lock,{scope:['*'],claims:['task.ratio']})),'locked-effect:existing-ratio');
   }
-  inspectText(ctx,[...rows,...existing.filter(row=>row.ticket)]);
+  for(const row of [...rows,...existing])must(!protectedFacts.some(f=>intersect(f,row)),'protected-fact:owner');
+  for(const card of cards){
+    must(!ctx.locks.some(lock=>intersect(lock,card)),'locked-effect:card');
+    must(!protectedFacts.some(f=>intersect(f,card)),'protected-fact:card');
+    must(card.reviewed,'review-card-fact-scope');
+    existing.push(card);
+  }
+  inspectText(ctx,[...rows,...existing]);
   for(const [i,row] of existing.entries()){
     for(const other of [...existing.slice(i+1),...rows])
       must(!intersect(row,other),'semantic-conflict:existing-block');
   }
-  return compile(ctx,rows);
+  return compile(ctx,rows,legacyDerived,cards,legacyKeys);
 }
 function editAllowed(ctx,ticket){
   if(!ticket)return;
@@ -66,7 +88,12 @@ export class Ledger{
       must(same(r.ticket,t)&&!Object.hasOwn(this.#values,r.key),'owner-state');
       this.#values[r.key]=clone(t);this.#footprints.set(r.key,{claims:r.claims,scope:r.scope});
     }
-    if(ctx.initial.length)this.#lastDerived=derived(ctx,validate(ctx,this.#values));
+    if(ctx.initial.length){
+      const render=validate(ctx,this.#values);
+      this.#lastDerived=adoptedDerived(ctx,Object.values(this.#values).map(t=>resolve(ctx,t.option,t.target)));
+      if(!ctx.blocks.length&&!ctx.cardSelections?.length&&ctx.protection.revision===1)
+        this.#confirmed=this.#stamp(render);
+    }
   }
   #oldEdit(key,ticket){
     if(!ticket)return;
@@ -98,14 +125,19 @@ export class Ledger{
     const render=validate(this.ctx,next);
     // Keep old occupied addresses and previously accepted derived values available
     // for CAS even if that authority can no longer compile a send plan.
-    const prior=this.#lastDerived??derived(this.ctx,validate(this.ctx,before));
+    const prior=this.#lastDerived??{'task.ratio':this.ctx.request.ratio??DEFAULT_PREFS.quick.ratio};
     const changes=diff(before,next).map(d=>({...d,action:d.before?(d.after?'replace':'remove'):'add'}));
     for(const d of changes)this.#oldEdit(d.key,d.before);
     const impacts=diff(prior,derived(this.ctx,render));
+    for(const impact of impacts){
+      const priorCard=impact.before;
+      if(impact.key.startsWith('card/')&&priorCard)
+        must(!this.ctx.locks.some(lock=>intersect(lock,{scope:[priorCard.binding.person],claims:priorCard.claims})),'locked-effect:previous-card');
+    }
     const confirmations=[...changes,...impacts].map(d=>hash(d));
     if(this.ctx.protection.revision>1&&this.#acceptedProfile!==hash(this.ctx.protection))
       confirmations.push(hash(['confirm-wardrobe',this.ctx.protection]));
-    const reconfirm=!changes.length&&(this.#confirmed!==undefined||this.ctx.protection.revision>1||this.ctx.cardSelections?.length)&&this.#confirmed!==this.#stamp(render);
+    const reconfirm=!changes.length&&(impacts.length>0||Object.keys(render.full.derived).length>0||this.#confirmed!==undefined||this.ctx.protection.revision>1||this.ctx.cardSelections?.length)&&this.#confirmed!==this.#stamp(render);
     if(reconfirm)confirmations.push(hash(['reconfirm',this.#stamp(render)]));
     const plan={id:randomUUID(),basis:this.basis(),existing:clone(before),changes,impacts,confirmations,reconfirm,
       selectedMode:this.ctx.mode,render,previous:prior};
@@ -137,7 +169,7 @@ export class Ledger{
       this.#acceptedProfile=hash(this.ctx.protection);
       this.#confirmed=this.#stamp(checked);
       return {op:'apply',look:clone(this.ctx.look),epoch:this.ctx.epoch,shot:this.ctx.shot,changes,impacts:p.impacts,
-        revision:this.revision,selectedMode:p.selectedMode,bodyDigest:hash(checked[p.selectedMode].text)};
+        revision:this.revision,selectedMode:p.selectedMode,taskRatio:checked[p.selectedMode].ratio,bodyDigest:hash(checked[p.selectedMode].text)};
     });
   }
   undo(original,request){
@@ -162,7 +194,7 @@ export class Ledger{
   freeze(){
     must(['full','short'].includes(this.ctx.mode)&&revision(this.ctx.shotRev),'freeze-mode');
     const render=validate(this.ctx,this.#values);
-    must((this.#confirmed===undefined&&this.ctx.protection.revision===1&&!(this.ctx.cardSelections?.length))||this.#confirmed===this.#stamp(render),'reconfirm-final-plan');
+    must((this.#confirmed===undefined&&this.ctx.protection.revision===1&&!(this.ctx.cardSelections?.length)&&!Object.keys(render.full.derived).length)||this.#confirmed===this.#stamp(render),'reconfirm-final-plan');
     const sent=render[this.ctx.mode];
     return clone({schema:3,required:['portrait-look.r03'],look:this.ctx.look,project:this.ctx.project,
       draft:this.ctx.draft,draftBasis:this.basis(),revision:this.revision,epoch:this.ctx.epoch,shot:this.ctx.shot,shotRev:this.ctx.shotRev,

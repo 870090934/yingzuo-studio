@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {currentGrant,currentProfile} from './host-authority.mjs';
+import {currentGrant,currentProfile,reviewedCardClaims} from './host-authority.mjs';
 import {exactGrant,ledgerCoordinates} from './grant-key.mjs';
 import {createHash} from 'node:crypto';
 
@@ -186,85 +186,124 @@ export function recoverBlock(ctx,block){
   for(const id of ids){
     const [owner,, ,kind]=semantics[id];
     const candidates=Object.keys(ctx.targets).filter(target=>ctx.targets[target].kind===kind &&
+      (owner!=='female_body'||(ctx.targets[target].bodyOptIn===true&&ctx.targets[target].bodyProfile==='adult-female')) &&
       block.id===(['camera_variation','female_body'].includes(owner)?owner:owner+'-'+target));
     must(candidates.length===1,'rebuild-owner-block');
     rows.push(resolve(ctx,id,candidates[0]));
   }
   must(rows.length>0&&new Set(rows.map(r=>r.ticket.owner)).size===1,'rebuild-owner-block');
-  const owner=rows[0].ticket.owner,choice=blank();
-  let fields=choice.selections;
-  if(owner==='lighting'){choice.layers=[{enabled:true,selections:{},custom_values:{}}];fields=choice.layers[0].selections;}
-  for(const {ticket:t} of rows)(fields[t.variable]??=[]).push(t.option);
-  must([false,true].some(compact=>{
-    const result=preview(libs[owner],choice,compact);
-    return !result.issues.length&&result.text===block.text;
-  }),'rebuild-owner-block');
-  return rows;
+  for(const compact of [false,true]){
+    const rebuilt=ownerBlock(rows,compact);
+    if(hash(rebuilt.block)===hash(block))return {rows,derived:rebuilt.derived};
+  }
+  throw Error('rebuild-owner-block:'+rows[0].ticket.owner);
 }
 
-function projectIdentities(ctx,snap){
-  const selections=ctx.cardSelections??[];
+const cardEffects={
+  '肤色':['baseSkin.protection','appearance.skinTone'],
+  '肤质':['skin.microtexture','texture','appearance.skinTexture'],
+  '身材':['body','appearance.body'],
+  '发型':['appearance.hair'],
+  '妆容':['appearance.makeup','makeup.finish']
+};
+const factDomains={'cos.makeup':'appearance.makeup','cos.headpiece':'appearance.headpiece',
+  'cos.coat':'appearance.wardrobe','cos.cuff':'appearance.wardrobe','cos.brooch':'appearance.wardrobe','cos.prop':'appearance.prop'};
+export function protectedRows(ctx){
+  return clothing(ctx).map(f=>{
+    const domain=factDomains[f.key.split('.').slice(0,2).join('.')];
+    must(domain,'unmapped-protected-fact');
+    return {scope:[f.person],claims:[domain]};
+  });
+}
+export function cardCandidates(ctx){
+  return (ctx.cardSelections??[]).map(choice=>{
+    const p=ctx.targets[choice.person],card=ctx.cards.find(c=>c.id===p?.card);
+    must(revision(p?.rev)&&revision(p.cardRev)&&revision(p.wardrobeRev)&&revision(ctx.draftRevision)&&revision(ctx.shotRev)&&revision(ctx.epoch)&&card&&Object.values(ctx.targets).filter(n=>n.kind==='person'&&n.shot===ctx.shot&&n.card===p.card).length===1&&p.kind==='person'&&p.shot===ctx.shot&&choice.shot===ctx.shot&&choice.shotRev===ctx.shotRev&&choice.draft===ctx.draft&&choice.epoch===ctx.epoch&&
+      choice.card===card.id&&choice.cardRev===p.cardRev&&choice.cardContent===p.cardContent&&choice.personRev===p.rev&&
+      card.updatedAt===p.cardRev&&hash(card)===p.cardContent,'stale-identity-selection');
+    const value=card.portraitFacts?.[choice.attribute],claims=cardEffects[choice.attribute];
+    must(Array.isArray(claims)&&ref(value)&&hash(value)===choice.valueDigest,'identity-attribute');
+    const binding={...choice,project:ctx.project,draftRevision:ctx.draftRevision,wardrobeRev:p.wardrobeRev};
+    const reviewed=reviewedCardClaims(ctx,hash(binding));
+    return {key:'card/'+choice.person+'/'+choice.attribute,scope:[choice.person],claims:[...claims,...reviewed??[]],
+      binding,value,reviewed:!!reviewed};
+  });
+}
+function projectIdentities(ctx,snap,cardRows){
   const used=new Set();
   for(const id of [snap.identity,...snap.additionalIdentities??[]].filter(Boolean)){
-    const target=Object.entries(ctx.targets).find(([,p])=>p.kind==='person'&&p.card===id.cardId&&p.shot===ctx.shot);
-    must(target,'identity-binding');
-    const [instance,p]=target,card=ctx.cards.find(c=>c.id===id.cardId);
-    const facts=[];
-    for(const choice of selections.filter(x=>x.person===instance)){
-      must(choice.shot===ctx.shot&&choice.shotRev===ctx.shotRev&&choice.draft===ctx.draft&&choice.epoch===ctx.epoch&&
-        choice.card===card.id&&choice.cardRev===p.cardRev&&choice.cardContent===p.cardContent&&choice.personRev===p.rev,
-        'stale-identity-selection');
-      const fact=card.portraitFacts?.[choice.attribute];
-      must(['肤色','肤质','身材','发型','妆容'].includes(choice.attribute)&&ref(fact)&&hash(fact)===choice.valueDigest,
-        'identity-attribute');
-      facts.push(choice.attribute+'：'+fact);used.add(choice);
-    }
+    const facts=cardRows.filter(row=>row.binding.card===id.cardId);
+    for(const row of facts)used.add(row.key);
     id.description='人物卡用于面部身份结构（基础脸型、五官比例和正侧轮廓）。'+
-      (facts.length?'本镜明确选用的附加属性：'+facts.join('；'):'其他外观依本镜创作要求。');
+      (facts.length?'本镜明确选用的附加属性：'+facts.map(r=>r.binding.attribute+'：'+r.value).join('；'):'其他外观依本镜创作要求。');
   }
-  must(used.size===selections.length,'unbound-identity-selection');
+  must(used.size===cardRows.length,'unbound-identity-selection');
   // Broad keep switches would reintroduce card-wide appearance. Only per-person
   // fact selections above can contribute that text to this offline adapter.
   must(!(snap.preserveFrom?.identity??[]).some(x=>!['人物','五官'].includes(x)),'select-card-attribute-per-person');
 }
 
-export function compile(ctx,rows){
+function ownerBlock(group,compact){
+  const {owner,target}=group[0].ticket,derived={};
+  const lib=libs[owner],choice=blank();
+  let fields=choice.selections;
+  if(owner==='lighting'){choice.layers=[{enabled:true,selections:{},custom_values:{}}];fields=choice.layers[0].selections;}
+  for(const {ticket:t} of group)(fields[t.variable]??=[]).push(t.option);
+  const out=preview(lib,choice,compact);
+  must(!out.issues.length&&group.every(r=>out.codes.some(s=>s.split('·').at(-1)===r.ticket.option)),'owner-compile');
+  const block={id:['camera_variation','female_body'].includes(owner)?owner:owner+'-'+target,name:lib.name+' · '+target,text:out.text};
+  if(owner==='camera_variation'){
+    const selected=effective(lib,choice).aspect_ratio[0];
+    const label=lib.variables.find(v=>v.id==='aspect_ratio').options.find(o=>o.id===selected).name;
+    const ratio=label.match(/\d+(?:\.\d+)?:\d+/)?.[0];
+    block.ratio=['1:1','3:4','4:3','9:16','16:9'].includes(ratio)?ratio:'auto';
+    derived['task.ratio']=block.ratio;
+  }
+  if(owner==='female_body'){
+    for(const [k,v] of Object.entries(effective(lib,choice)))derived['body/'+target+'/'+k]=v;
+  }
+  return {block,derived};
+}
+
+function groupedRows(rows){
+  return Map.groupBy(rows,r=>JSON.stringify([r.ticket.owner,r.ticket.target])).values();
+}
+// The comparison baseline contains only values already adopted by their owners.
+// Legacy blocks and explicit card facts must earn their own first confirmation.
+export function adoptedDerived(ctx,rows){
+  const values={'task.ratio':ctx.request.ratio??DEFAULT_PREFS.quick.ratio};
+  for(const group of groupedRows(rows)){
+    if(group[0].ticket.owner!=='ArtStyle')Object.assign(values,ownerBlock(group,false).derived);
+  }
+  return values;
+}
+export function compile(ctx,rows,legacyDerived={},cardRows=[],legacyKeys=[]){
   const facts=clothing(ctx), modes={};
   for(const mode of ['full','short']){
-    const compact=mode==='short',blocks=structuredClone(ctx.blocks),keys=[],derived={};
-    for(const group of Map.groupBy(rows,r=>JSON.stringify([r.ticket.owner,r.ticket.target])).values()){
+    const compact=mode==='short',blocks=structuredClone(ctx.blocks),keys=[...legacyKeys],derived={...legacyDerived};
+    for(const group of groupedRows(rows)){
       const {owner,target}=group[0].ticket;
       if(owner==='ArtStyle'){
         const text=group.map(r=>art.options.find(o=>o.id===r.ticket.option)[mode].replace('{target}',r.ticket.address.instance+'/'+target)).join('。');
         blocks.push({id:'art-'+target,name:'局部画法',text});
       }else{
-        const lib=libs[owner],choice=blank();
-        let fields=choice.selections;
-        if(owner==='lighting'){choice.layers=[{enabled:true,selections:{},custom_values:{}}];fields=choice.layers[0].selections;}
-        for(const {ticket:t} of group)fields[t.variable]=[t.option];
-        const out=preview(lib,choice,compact);
-        must(!out.issues.length&&group.every(r=>out.codes.some(s=>s.split('·').at(-1)===r.ticket.option)),'owner-compile');
-        const block={id:['camera_variation','female_body'].includes(owner)?owner:owner+'-'+target,name:lib.name+' · '+target,text:out.text};
-        if(owner==='camera_variation'){
-          const selected=effective(lib,choice).aspect_ratio[0];
-          const label=lib.variables.find(v=>v.id==='aspect_ratio').options.find(o=>o.id===selected).name;
-          const ratio=label.match(/\d+(?:\.\d+)?:\d+/)?.[0];
-          block.ratio=['1:1','3:4','4:3','9:16','16:9'].includes(ratio)?ratio:'auto';
-          derived['task.ratio']=block.ratio;
-        }
-        if(owner==='female_body'){
-          for(const [k,v] of Object.entries(effective(lib,choice)))derived['body/'+target+'/'+k]=v;
-        }
-        blocks.push(block);
+        const rebuilt=ownerBlock(group,compact);
+        Object.assign(derived,rebuilt.derived);
+        blocks.push(rebuilt.block);
       }
       keys.push(...group.map(r=>r.key));
     }
+    for(const row of cardRows){derived[row.key]={binding:row.binding,claims:row.claims};keys.push(row.key);}
     const factLines=facts.map(f=>f.person+' · '+f.text);
     const prompt=[ctx.handwritten,...factLines].filter(Boolean).join('\n');
     const req={...ctx.request,prompt,inputs:{...ctx.request.inputs,parameters:blocks}};
     const snap=makeSnapshot(req,ctx.cards,[],DEFAULT_PREFS,[]);
-    projectIdentities(ctx,snap);
+    const expectedRatio=derived['task.ratio']??ctx.request.ratio??DEFAULT_PREFS.quick.ratio;
+    must(snap.ratio===expectedRatio,'task-ratio-drift');
+    must(hash(snap.inputs?.parameters??[])===hash(blocks),'task-block-drift');
+    projectIdentities(ctx,snap,cardRows);
     const text=generationPrompt(snap);
+    must(text.includes('目标画幅：'+(snap.ratio==='auto'?'根据画面选择合适画幅':snap.ratio)+'。'),'task-ratio-text-drift');
     const refs=attachments(ctx,snap,text);
     must(!ctx.handwritten||text.includes(ctx.handwritten),'handwritten-lost');
     for(const b of blocks)must(text.includes(b.text),'owner-text-lost');
