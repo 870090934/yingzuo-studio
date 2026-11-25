@@ -21,8 +21,9 @@ const availabilityLabels:Record<NonNullable<CatalogLook['availability']>,string>
 };
 
 export const catalogCategory=(look:CatalogLook)=>look.catalogKind?categoryLabels[look.catalogKind]:look.category;
-export const catalogAvailability=(look:CatalogLook)=>look.availability?availabilityLabels[look.availability]:undefined;
-export const isReferenceLook=(look:CatalogLook|undefined)=>look?.availability==='reference';
+export const isReferenceLook=(look:CatalogLook|undefined)=>look?.catalogKind==='layout'||look?.availability==='reference';
+export const catalogAvailability=(look:CatalogLook)=>isReferenceLook(look)?availabilityLabels.reference:
+  look.availability?availabilityLabels[look.availability]:undefined;
 
 export function catalogIllustrationPath(path:string){
   return /^portrait-look\/figures\/[\w-]+\.(?:webp|avif|png|jpe?g|svg)$/i.test(path)?path:undefined;
