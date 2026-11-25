@@ -92,7 +92,7 @@ export function useReadOnlyLook(
   return {
     directory, lastDirectory:directoryRead?.data, catalog, look, mode, setMode, setLookId, chosen, pick, refresh,
     rows, response: latest?.response, expired: latest?.expired,
-    effective:read?.directory===directory?read?.response?.effective:undefined,
+    effective:directory&&read?.response&&matchesInspection(read.response,read.request,directory)?read.response.effective:undefined,
     loading: directoryRead?.generation !== generation || !!request && !latest,
     error: directoryRead?.generation === generation ? directoryRead.error ?? latest?.error : undefined,
     clear: (expected?:readonly string[])=>setChoices(previous=>!expected||previous[scope]===expected?{...previous,[scope]:noPicks}:previous),
