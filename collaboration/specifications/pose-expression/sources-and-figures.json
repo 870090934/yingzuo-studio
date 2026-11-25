@@ -1,0 +1,416 @@
+{
+  "researchedOn": "2026-11-26",
+  "external": [
+    {
+      "id": "photo-guide",
+      "creator": "Lindsay Adler / Rocky Nook",
+      "url": "https://rockynook.com/shop/photography/techniques/posing/the-photographers-guide-to-posing/",
+      "use": "摄影机透视与人像摆姿",
+      "inAppDisplay": "link_only",
+      "redistribution": "not_used",
+      "modelUse": "not_used"
+    },
+    {
+      "id": "photo-class",
+      "creator": "Lindsay Adler",
+      "url": "https://learn.lindsayadlerphotography.com/product/the-posing-series/",
+      "use": "摄影机看到的姿态、手与脸的独立引导",
+      "inAppDisplay": "link_only",
+      "redistribution": "not_used",
+      "modelUse": "not_used"
+    },
+    {
+      "id": "hand-guide",
+      "creator": "Lindsay Adler",
+      "url": "https://learn.lindsayadlerphotography.com/product/posing-hands-guide/",
+      "use": "手部专项摄影指导",
+      "inAppDisplay": "link_only",
+      "redistribution": "not_used",
+      "modelUse": "not_used"
+    },
+    {
+      "id": "gender-neutral",
+      "creator": "Lindsay Adler",
+      "url": "https://learn.lindsayadlerphotography.com/product/gender-neutral-posing-guide/",
+      "use": "去除性别默认，站、坐、靠和运动配置",
+      "inAppDisplay": "link_only",
+      "redistribution": "not_used",
+      "modelUse": "not_used"
+    },
+    {
+      "id": "portfolio",
+      "creator": "Lindsay Adler",
+      "url": "https://lindsayadlerphotography.com/editorial-beauty",
+      "use": "正式美妆摄影作品，观察近景面部与画面呈现",
+      "inAppDisplay": "link_only",
+      "redistribution": "not_used",
+      "modelUse": "not_used"
+    },
+    {
+      "id": "stability",
+      "creator": "OpenStax",
+      "url": "https://openstax.org/books/college-physics-2e/pages/9-3-stability",
+      "use": "平衡和支撑的物理关系",
+      "inAppDisplay": "link_only",
+      "redistribution": "not_used",
+      "modelUse": "not_used"
+    },
+    {
+      "id": "gait",
+      "creator": "AAPM&R",
+      "url": "https://now.aapmr.org/biomechanics-normal-gait/",
+      "use": "接地、摆动和移重时刻",
+      "inAppDisplay": "link_only",
+      "redistribution": "not_used",
+      "modelUse": "not_used"
+    },
+    {
+      "id": "facs",
+      "creator": "Paul Ekman Group",
+      "url": "https://www.paulekman.com/facial-action-coding-system/",
+      "use": "可见面部动作的分项描述",
+      "inAppDisplay": "link_only",
+      "redistribution": "not_used",
+      "modelUse": "not_used"
+    },
+    {
+      "id": "expression-study",
+      "creator": "Barrett 等",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31313636/",
+      "use": "面部运动与真实情绪推断的证据边界",
+      "inAppDisplay": "link_only",
+      "redistribution": "not_used",
+      "modelUse": "not_used"
+    },
+    {
+      "id": "gaze-study",
+      "creator": "Hecht、Wilhelm、von Castell",
+      "url": "https://journals.sagepub.com/doi/10.1177/20416695211046975",
+      "use": "头向与视线的知觉关系",
+      "inAppDisplay": "link_only",
+      "redistribution": "not_used",
+      "modelUse": "not_used"
+    },
+    {
+      "id": "actioning",
+      "creator": "National Theatre",
+      "url": "https://images.nationaltheatre.org.uk/uploads/2022/12/nt_learning_curious_rehearsal_diary.pdf",
+      "use": "排练行动与可表演的动词",
+      "inAppDisplay": "link_only",
+      "redistribution": "not_used",
+      "modelUse": "not_used"
+    }
+  ],
+  "figures": [
+    {
+      "path": "src/assets/pose-guides/stand.webp",
+      "presets": [
+        "PEP_STAND"
+      ],
+      "creator": "映作姿态与表演模块",
+      "origin": "draw-guides.py 原创二维绘制",
+      "inAppDisplay": "随映作显示",
+      "redistribution": "随映作构建及源码分发",
+      "modelUse": "仅用于界面说明，未接入模型请求"
+    },
+    {
+      "path": "src/assets/pose-guides/stand-left.webp",
+      "presets": [
+        "PEP_STAND_LEFT"
+      ],
+      "creator": "映作姿态与表演模块",
+      "origin": "draw-guides.py 原创二维绘制",
+      "inAppDisplay": "随映作显示",
+      "redistribution": "随映作构建及源码分发",
+      "modelUse": "仅用于界面说明，未接入模型请求"
+    },
+    {
+      "path": "src/assets/pose-guides/stand-cross.webp",
+      "presets": [
+        "PEP_STAND_CROSS"
+      ],
+      "creator": "映作姿态与表演模块",
+      "origin": "draw-guides.py 原创二维绘制",
+      "inAppDisplay": "随映作显示",
+      "redistribution": "随映作构建及源码分发",
+      "modelUse": "仅用于界面说明，未接入模型请求"
+    },
+    {
+      "path": "src/assets/pose-guides/turn.webp",
+      "presets": [
+        "PEP_TURN_BACK"
+      ],
+      "creator": "映作姿态与表演模块",
+      "origin": "draw-guides.py 原创二维绘制",
+      "inAppDisplay": "随映作显示",
+      "redistribution": "随映作构建及源码分发",
+      "modelUse": "仅用于界面说明，未接入模型请求"
+    },
+    {
+      "path": "src/assets/pose-guides/sit.webp",
+      "presets": [
+        "PEP_SIT_UP"
+      ],
+      "creator": "映作姿态与表演模块",
+      "origin": "draw-guides.py 原创二维绘制",
+      "inAppDisplay": "随映作显示",
+      "redistribution": "随映作构建及源码分发",
+      "modelUse": "仅用于界面说明，未接入模型请求"
+    },
+    {
+      "path": "src/assets/pose-guides/sit-side.webp",
+      "presets": [
+        "PEP_SIT_SIDE"
+      ],
+      "creator": "映作姿态与表演模块",
+      "origin": "draw-guides.py 原创二维绘制",
+      "inAppDisplay": "随映作显示",
+      "redistribution": "随映作构建及源码分发",
+      "modelUse": "仅用于界面说明，未接入模型请求"
+    },
+    {
+      "path": "src/assets/pose-guides/sit-cross.webp",
+      "presets": [
+        "PEP_SIT_CROSS"
+      ],
+      "creator": "映作姿态与表演模块",
+      "origin": "draw-guides.py 原创二维绘制",
+      "inAppDisplay": "随映作显示",
+      "redistribution": "随映作构建及源码分发",
+      "modelUse": "仅用于界面说明，未接入模型请求"
+    },
+    {
+      "path": "src/assets/pose-guides/floor.webp",
+      "presets": [
+        "PEP_FLOOR"
+      ],
+      "creator": "映作姿态与表演模块",
+      "origin": "draw-guides.py 原创二维绘制",
+      "inAppDisplay": "随映作显示",
+      "redistribution": "随映作构建及源码分发",
+      "modelUse": "仅用于界面说明，未接入模型请求"
+    },
+    {
+      "path": "src/assets/pose-guides/crouch.webp",
+      "presets": [
+        "PEP_CROUCH"
+      ],
+      "creator": "映作姿态与表演模块",
+      "origin": "draw-guides.py 原创二维绘制",
+      "inAppDisplay": "随映作显示",
+      "redistribution": "随映作构建及源码分发",
+      "modelUse": "仅用于界面说明，未接入模型请求"
+    },
+    {
+      "path": "src/assets/pose-guides/kneel.webp",
+      "presets": [
+        "PEP_KNEEL"
+      ],
+      "creator": "映作姿态与表演模块",
+      "origin": "draw-guides.py 原创二维绘制",
+      "inAppDisplay": "随映作显示",
+      "redistribution": "随映作构建及源码分发",
+      "modelUse": "仅用于界面说明，未接入模型请求"
+    },
+    {
+      "path": "src/assets/pose-guides/lie.webp",
+      "presets": [
+        "PEP_LIE"
+      ],
+      "creator": "映作姿态与表演模块",
+      "origin": "draw-guides.py 原创二维绘制",
+      "inAppDisplay": "随映作显示",
+      "redistribution": "随映作构建及源码分发",
+      "modelUse": "仅用于界面说明，未接入模型请求"
+    },
+    {
+      "path": "src/assets/pose-guides/walk.webp",
+      "presets": [
+        "PEP_WALK"
+      ],
+      "creator": "映作姿态与表演模块",
+      "origin": "draw-guides.py 原创二维绘制",
+      "inAppDisplay": "随映作显示",
+      "redistribution": "随映作构建及源码分发",
+      "modelUse": "仅用于界面说明，未接入模型请求"
+    },
+    {
+      "path": "src/assets/pose-guides/walk-turn.webp",
+      "presets": [
+        "PEP_WALK_TURN"
+      ],
+      "creator": "映作姿态与表演模块",
+      "origin": "draw-guides.py 原创二维绘制",
+      "inAppDisplay": "随映作显示",
+      "redistribution": "随映作构建及源码分发",
+      "modelUse": "仅用于界面说明，未接入模型请求"
+    },
+    {
+      "path": "src/assets/pose-guides/lean.webp",
+      "presets": [
+        "PEP_LEAN_WALL"
+      ],
+      "creator": "映作姿态与表演模块",
+      "origin": "draw-guides.py 原创二维绘制",
+      "inAppDisplay": "随映作显示",
+      "redistribution": "随映作构建及源码分发",
+      "modelUse": "仅用于界面说明，未接入模型请求"
+    },
+    {
+      "path": "src/assets/pose-guides/rail.webp",
+      "presets": [
+        "PEP_LEAN_EDGE"
+      ],
+      "creator": "映作姿态与表演模块",
+      "origin": "draw-guides.py 原创二维绘制",
+      "inAppDisplay": "随映作显示",
+      "redistribution": "随映作构建及源码分发",
+      "modelUse": "仅用于界面说明，未接入模型请求"
+    },
+    {
+      "path": "src/assets/pose-guides/sofa.webp",
+      "presets": [
+        "PEP_SOFA"
+      ],
+      "creator": "映作姿态与表演模块",
+      "origin": "draw-guides.py 原创二维绘制",
+      "inAppDisplay": "随映作显示",
+      "redistribution": "随映作构建及源码分发",
+      "modelUse": "仅用于界面说明，未接入模型请求"
+    },
+    {
+      "path": "src/assets/pose-guides/hand-relax.webp",
+      "presets": [
+        "PEP_HANG"
+      ],
+      "creator": "映作姿态与表演模块",
+      "origin": "draw-guides.py 原创二维绘制",
+      "inAppDisplay": "随映作显示",
+      "redistribution": "随映作构建及源码分发",
+      "modelUse": "仅用于界面说明，未接入模型请求"
+    },
+    {
+      "path": "src/assets/pose-guides/hand-hair.webp",
+      "presets": [
+        "PEP_HAIR_R"
+      ],
+      "creator": "映作姿态与表演模块",
+      "origin": "draw-guides.py 原创二维绘制",
+      "inAppDisplay": "随映作显示",
+      "redistribution": "随映作构建及源码分发",
+      "modelUse": "仅用于界面说明，未接入模型请求"
+    },
+    {
+      "path": "src/assets/pose-guides/hand-pinch.webp",
+      "presets": [
+        "PEP_COLLAR_L",
+        "PEP_CUFF_L"
+      ],
+      "creator": "映作姿态与表演模块",
+      "origin": "draw-guides.py 原创二维绘制",
+      "inAppDisplay": "随映作显示",
+      "redistribution": "随映作构建及源码分发",
+      "modelUse": "仅用于界面说明，未接入模型请求"
+    },
+    {
+      "path": "src/assets/pose-guides/hand-grip.webp",
+      "presets": [
+        "PEP_GRIP_R",
+        "PEP_PROP"
+      ],
+      "creator": "映作姿态与表演模块",
+      "origin": "draw-guides.py 原创二维绘制",
+      "inAppDisplay": "随映作显示",
+      "redistribution": "随映作构建及源码分发",
+      "modelUse": "仅用于界面说明，未接入模型请求"
+    },
+    {
+      "path": "src/assets/pose-guides/hand-ring.webp",
+      "presets": [
+        "PEP_RING_R"
+      ],
+      "creator": "映作姿态与表演模块",
+      "origin": "draw-guides.py 原创二维绘制",
+      "inAppDisplay": "随映作显示",
+      "redistribution": "随映作构建及源码分发",
+      "modelUse": "仅用于界面说明，未接入模型请求"
+    },
+    {
+      "path": "src/assets/pose-guides/gaze.webp",
+      "presets": [
+        "PEP_GAZE_LENS"
+      ],
+      "creator": "映作姿态与表演模块",
+      "origin": "draw-guides.py 原创二维绘制",
+      "inAppDisplay": "随映作显示",
+      "redistribution": "随映作构建及源码分发",
+      "modelUse": "仅用于界面说明，未接入模型请求"
+    },
+    {
+      "path": "src/assets/pose-guides/gaze-side.webp",
+      "presets": [
+        "PEP_GAZE_AWAY"
+      ],
+      "creator": "映作姿态与表演模块",
+      "origin": "draw-guides.py 原创二维绘制",
+      "inAppDisplay": "随映作显示",
+      "redistribution": "随映作构建及源码分发",
+      "modelUse": "仅用于界面说明，未接入模型请求"
+    },
+    {
+      "path": "src/assets/pose-guides/smile.webp",
+      "presets": [
+        "PEP_SMILE"
+      ],
+      "creator": "映作姿态与表演模块",
+      "origin": "draw-guides.py 原创二维绘制",
+      "inAppDisplay": "随映作显示",
+      "redistribution": "随映作构建及源码分发",
+      "modelUse": "仅用于界面说明，未接入模型请求"
+    },
+    {
+      "path": "src/assets/pose-guides/press.webp",
+      "presets": [
+        "PEP_PRESS"
+      ],
+      "creator": "映作姿态与表演模块",
+      "origin": "draw-guides.py 原创二维绘制",
+      "inAppDisplay": "随映作显示",
+      "redistribution": "随映作构建及源码分发",
+      "modelUse": "仅用于界面说明，未接入模型请求"
+    },
+    {
+      "path": "src/assets/pose-guides/soft.webp",
+      "presets": [
+        "PEP_SOFT"
+      ],
+      "creator": "映作姿态与表演模块",
+      "origin": "draw-guides.py 原创二维绘制",
+      "inAppDisplay": "随映作显示",
+      "redistribution": "随映作构建及源码分发",
+      "modelUse": "仅用于界面说明，未接入模型请求"
+    },
+    {
+      "path": "src/assets/pose-guides/focus.webp",
+      "presets": [
+        "PEP_FOCUS"
+      ],
+      "creator": "映作姿态与表演模块",
+      "origin": "draw-guides.py 原创二维绘制",
+      "inAppDisplay": "随映作显示",
+      "redistribution": "随映作构建及源码分发",
+      "modelUse": "仅用于界面说明，未接入模型请求"
+    },
+    {
+      "path": "src/assets/pose-guides/turn-right.webp",
+      "presets": [
+        "PEP_DRAMA"
+      ],
+      "creator": "映作姿态与表演模块",
+      "origin": "draw-guides.py 原创二维绘制",
+      "inAppDisplay": "随映作显示",
+      "redistribution": "随映作构建及源码分发",
+      "modelUse": "仅用于界面说明，未接入模型请求"
+    }
+  ]
+}

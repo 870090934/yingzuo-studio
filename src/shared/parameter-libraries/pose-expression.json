@@ -1,0 +1,2102 @@
+{
+  "library_id": "pose_expression",
+  "name": "姿态与表演",
+  "version": "1.0.0",
+  "parameter_guide": "先选全身或局部预设，再逐项修改。默认方向为人物自身。已有白模、线稿与样片在工作台的生成参考中勾选。只换眼神时可从空草稿选择视线。接触或持握需填写当前已确认的对象。未选择的属性沿用本次已有来源。研究示意图供预设浏览。",
+  "template": {
+    "prefix": "以下为单个人物的姿态与表演要求。标准选项中的左右为人物自身左右。只对明确选中的属性作局部改变，其他姿态、表情和接触沿用本次有效来源。",
+    "suffix": "人物身份、固定身体轮廓与比例、衣装结构和镜头取景分别遵循各自已选设置。"
+  },
+  "default_selections": {
+    "base": []
+  },
+  "variables": [
+    {
+      "id": "pose_source",
+      "name": "身体姿态来源",
+      "group": "参考与方向",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": false,
+      "control_content": "沿用工作台已勾选的主参考。下面明确选中的身体参数在各自范围内覆盖基线。",
+      "options": [
+        {
+          "id": "PE_SOURCE_WHITE",
+          "name": "主白模",
+          "prompt": "以本次勾选的主白模作为身体姿态、肢体和可见接触的基线，局部改动以本栏明确参数为准。白模无五官时依据其他已选来源落实表情",
+          "short_prompt": "以主白模为姿态基线，局部按本栏更改；表情另取已选来源"
+        },
+        {
+          "id": "PE_SOURCE_SKETCH",
+          "name": "主姿态线稿",
+          "prompt": "以本次勾选的主姿态线稿作为身体姿态、遮挡与接触的基线，局部改动以本栏明确参数为准。线稿仅为结构线索",
+          "short_prompt": "以主线稿为姿态、遮挡与接触基线，局部按本栏更改"
+        },
+        {
+          "id": "PE_SOURCE_SAMPLE",
+          "name": "主样片",
+          "prompt": "只从本次勾选的第一张样片读取身体姿态和接触点，局部改动以本栏明确参数为准",
+          "short_prompt": "以第一张样片为姿态和接触基线，局部按本栏更改"
+        },
+        {
+          "id": "PE_SOURCE_RECIPE",
+          "name": "所用画面配方",
+          "prompt": "按本次勾选的画面配方中已有的姿态、手势与接触描述建立基线，局部改动以本栏明确参数为准",
+          "short_prompt": "以所用配方的姿态、手势和接触为基线，局部按本栏更改"
+        }
+      ]
+    },
+    {
+      "id": "direction_frame",
+      "name": "方向说明",
+      "group": "参考与方向",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "标准选项中的左右始终指人物自身。自定义可注明画面方向或反射，最好同时说明实际用手。",
+      "options": [
+        {
+          "id": "PE_FRAME_MIRROR",
+          "name": "镜面或自拍反射",
+          "prompt": "以人物实际解剖侧落实动作，镜像或自拍画面按已指定的反射关系呈现，仅将标为「画面左／右」的描述解释为成片坐标",
+          "short_prompt": "动作按人物自身左右，画面左右按成片坐标及已指定反射关系"
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "name": "姿态基型",
+      "group": "基型与受力",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "整体落位与形态。使用家具、墙、栏杆等现存物件时填写已确认支撑物。",
+      "options": [
+        {
+          "id": "PE_BASE_STAND",
+          "name": "自然站立",
+          "prompt": "躯干自然立起，以脚下接地形成站姿",
+          "short_prompt": "自然站立"
+        },
+        {
+          "id": "PE_BASE_SIT",
+          "name": "坐面坐姿",
+          "prompt": "坐骨稳定落在已确认的坐面，衣物与坐面形成接触，双腿落位随膝部空间协调",
+          "short_prompt": "坐骨落在所指坐面，给双腿留出空间"
+        },
+        {
+          "id": "PE_BASE_LEAN",
+          "name": "站立倚靠",
+          "prompt": "保持站立，脚稳定接地，身体与已确认支撑物形成清楚的局部接触",
+          "short_prompt": "站立倚靠所指支撑物，脚接地"
+        },
+        {
+          "id": "PE_BASE_FLOOR",
+          "name": "坐地",
+          "prompt": "坐骨落在既定场景的地面，身体与地面接触处贴合",
+          "short_prompt": "坐骨落地"
+        },
+        {
+          "id": "PE_BASE_CROUCH",
+          "name": "低蹲",
+          "prompt": "髋膝自然弯曲降下，足底接触与膝脚方向协调，躯干作维持平衡的小幅前倾",
+          "short_prompt": "屈髋屈膝形成低蹲，膝脚方向协调"
+        },
+        {
+          "id": "PE_BASE_KNEEL",
+          "name": "半跪",
+          "prompt": "一膝在既定地面上接触，另一脚向前踩稳，躯干随支撑自然竖立",
+          "short_prompt": "一膝着地，另一脚踩稳"
+        },
+        {
+          "id": "PE_BASE_LIE",
+          "name": "侧躺",
+          "prompt": "身体以外侧肩背、侧髋与已确认承托面接触，颈部顺接躯干",
+          "short_prompt": "侧肩和侧髋落在所指承托面"
+        },
+        {
+          "id": "PE_BASE_WALK",
+          "name": "步行",
+          "prompt": "在同一时刻读取两脚的着地与离地关系，髋肩随步态自然呼应",
+          "short_prompt": "步行单帧，髋肩随步态协调"
+        },
+        {
+          "id": "PE_BASE_TURN",
+          "name": "转身",
+          "prompt": "以足下支撑带动骨盆转向，肩线与头部按选项承接转动",
+          "short_prompt": "从脚底支撑带动转身"
+        }
+      ]
+    },
+    {
+      "id": "weight",
+      "name": "主承重",
+      "group": "基型与受力",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "依人物自身左右指定主要重量落点。坐面承重和单脚站立属于不同支撑关系。",
+      "options": [
+        {
+          "id": "PE_WEIGHT_BOTH",
+          "name": "双脚分担",
+          "prompt": "两脚都有稳定接触，重量分布在双脚的支撑区域内",
+          "short_prompt": "双脚分担重量"
+        },
+        {
+          "id": "PE_WEIGHT_LEFT",
+          "name": "左侧脚主要承重",
+          "prompt": "主要重量落在人物左脚，骨盆顺应向支撑侧平移，左脚稳定接地",
+          "short_prompt": "人物左脚承重，骨盆向支撑侧协调"
+        },
+        {
+          "id": "PE_WEIGHT_RIGHT",
+          "name": "右侧脚主要承重",
+          "prompt": "主要重量落在人物右脚，骨盆顺应向支撑侧平移，右脚稳定接地",
+          "short_prompt": "人物右脚承重，骨盆向支撑侧协调"
+        },
+        {
+          "id": "PE_WEIGHT_SEAT",
+          "name": "坐骨承重",
+          "prompt": "主要重量由坐面承受，足底接触仅作辅助稳定",
+          "short_prompt": "坐骨主承重，足底辅助"
+        },
+        {
+          "id": "PE_WEIGHT_FLOOR",
+          "name": "坐骨落地",
+          "prompt": "主要重量通过坐骨传至地面，按实际落位让脚和手辅助稳定",
+          "short_prompt": "坐骨主承重于地面"
+        },
+        {
+          "id": "PE_WEIGHT_SIDE",
+          "name": "身体外侧承重",
+          "prompt": "重量经靠近承托面的一侧肩背、侧髋分担，接触区与身体轮廓吻合",
+          "short_prompt": "外侧肩背与侧髋分担承重"
+        },
+        {
+          "id": "PE_WEIGHT_SHIFT",
+          "name": "正在移重",
+          "prompt": "重量正在由稳固接地点转移到下一接地点，当前动作时刻的脚底关系清楚",
+          "short_prompt": "重量在两个接地点之间转移"
+        }
+      ]
+    },
+    {
+      "id": "support_contact",
+      "name": "次支撑与接触",
+      "group": "基型与受力",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "明确身体与可见表面的接触位置及轻触或受力。",
+      "options": [
+        {
+          "id": "PE_CONTACT_SHOULDER",
+          "name": "肩背轻靠",
+          "prompt": "一侧肩胛旁自然靠上已确认的支撑面，脚仍承担主要重量",
+          "short_prompt": "肩背轻靠所指支撑面，脚主承重"
+        },
+        {
+          "id": "PE_CONTACT_BACK",
+          "name": "背靠承托",
+          "prompt": "后背与已确认靠背贴合，以坐面承担主要重量",
+          "short_prompt": "后背贴合所指靠背，坐面承重"
+        },
+        {
+          "id": "PE_CONTACT_FOREARM",
+          "name": "前臂搭承托",
+          "prompt": "前臂以柔和接触搭在已确认的承托边缘，肩与手腕顺势衔接",
+          "short_prompt": "前臂轻搭所指承托边缘"
+        },
+        {
+          "id": "PE_CONTACT_HIP",
+          "name": "侧髋轻触",
+          "prompt": "一侧髋外侧轻触已确认的支撑面，脚维持主要承重",
+          "short_prompt": "侧髋轻触所指支撑面"
+        },
+        {
+          "id": "PE_CONTACT_GROUND",
+          "name": "手掌辅助撑地",
+          "prompt": "一侧手掌触及既定地面作辅助支撑，肘部保持可承接重量的自然弯曲",
+          "short_prompt": "手掌在既定地面辅助支撑"
+        }
+      ]
+    },
+    {
+      "id": "support_target",
+      "name": "已确认支撑物",
+      "group": "基型与受力",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "写已经在本次场景、配方或勾选参考中存在的物件及承托面，例如红椅坐面和靠背。",
+      "options": [],
+      "text_only": true
+    },
+    {
+      "id": "torso",
+      "name": "躯干朝向与弧度",
+      "group": "躯干、头肩",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "描述人物胸口相对骨盆的关系。示例中的正向为身体正向，镜头机位由镜头方案控制。",
+      "options": [
+        {
+          "id": "PE_TORSO_FRONT",
+          "name": "胸口与骨盆同向",
+          "prompt": "胸口和骨盆大体同向，脊柱保持自然弧度",
+          "short_prompt": "胸口与骨盆同向"
+        },
+        {
+          "id": "PE_TORSO_TURN_LEFT",
+          "name": "胸廓相对骨盆向左转",
+          "prompt": "胸廓相对骨盆向人物左侧小幅转开，腰背平顺衔接",
+          "short_prompt": "胸廓较骨盆向人物左侧微转"
+        },
+        {
+          "id": "PE_TORSO_TURN_RIGHT",
+          "name": "胸廓相对骨盆向右转",
+          "prompt": "胸廓相对骨盆向人物右侧小幅转开，腰背平顺衔接",
+          "short_prompt": "胸廓较骨盆向人物右侧微转"
+        },
+        {
+          "id": "PE_TORSO_FORWARD",
+          "name": "从髋部轻前倾",
+          "prompt": "轻微髋屈带动躯干整体向前，胸颈保持延续的自然线条",
+          "short_prompt": "由髋部带动躯干轻前倾"
+        },
+        {
+          "id": "PE_TORSO_CURVE",
+          "name": "放松弧背",
+          "prompt": "胸背略收拢，颈部顺着上背自然衔接，重心仍有明确支撑",
+          "short_prompt": "上背自然微弧"
+        }
+      ]
+    },
+    {
+      "id": "shoulders",
+      "name": "肩颈",
+      "group": "躯干、头肩",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "肩线紧张度和高低由动作带出。",
+      "options": [
+        {
+          "id": "PE_SHOULDER_RELAX",
+          "name": "双肩放松",
+          "prompt": "双肩自然下沉，颈部伸展随躯干，斜方肌放松",
+          "short_prompt": "双肩自然放松下沉"
+        },
+        {
+          "id": "PE_SHOULDER_LEFT",
+          "name": "左肩略高",
+          "prompt": "人物左肩因当前肘位略高，右肩放松，颈部保持自然衔接",
+          "short_prompt": "左肩随肘位略高"
+        },
+        {
+          "id": "PE_SHOULDER_RIGHT",
+          "name": "右肩略高",
+          "prompt": "人物右肩因当前肘位略高，左肩放松，颈部保持自然衔接",
+          "short_prompt": "右肩随肘位略高"
+        }
+      ]
+    },
+    {
+      "id": "head_turn",
+      "name": "头部转向",
+      "group": "躯干、头肩",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "相对胸廓调整头向。眼睛的注视目标另选。",
+      "options": [
+        {
+          "id": "PE_HEAD_ALIGNED",
+          "name": "头随身体正向",
+          "prompt": "鼻梁方向与胸廓大体同向，保持原机位",
+          "short_prompt": "头与胸廓大体同向"
+        },
+        {
+          "id": "PE_HEAD_LEFT",
+          "name": "头向左转",
+          "prompt": "头部相对胸廓转向人物左侧，颈线连续自然",
+          "short_prompt": "头相对胸廓向人物左转"
+        },
+        {
+          "id": "PE_HEAD_RIGHT",
+          "name": "头向右转",
+          "prompt": "头部相对胸廓转向人物右侧，颈线连续自然",
+          "short_prompt": "头相对胸廓向人物右转"
+        },
+        {
+          "id": "PE_HEAD_BACK_LEFT",
+          "name": "左肩上方回望",
+          "prompt": "头沿左侧肩线上方适度转回，颈部在自然转动幅度内",
+          "short_prompt": "头沿左肩上方转回"
+        },
+        {
+          "id": "PE_HEAD_BACK_RIGHT",
+          "name": "右肩上方回望",
+          "prompt": "头沿右侧肩线上方适度转回，颈部在自然转动幅度内",
+          "short_prompt": "头沿右肩上方转回"
+        }
+      ]
+    },
+    {
+      "id": "head_pitch",
+      "name": "头部俯仰与侧倾",
+      "group": "躯干、头肩",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "描述下巴或头颈的可见变化。",
+      "options": [
+        {
+          "id": "PE_PITCH_LEVEL",
+          "name": "下巴自然平",
+          "prompt": "下巴维持与颈线自然衔接的水平位置",
+          "short_prompt": "下巴自然水平"
+        },
+        {
+          "id": "PE_PITCH_DOWN",
+          "name": "下巴微收",
+          "prompt": "下巴轻收，下颌与颈部保留正常间隙",
+          "short_prompt": "下巴轻收"
+        },
+        {
+          "id": "PE_PITCH_UP",
+          "name": "下巴微抬",
+          "prompt": "下巴微抬，颈前拉伸幅度轻微",
+          "short_prompt": "下巴微抬"
+        },
+        {
+          "id": "PE_PITCH_TILT_LEFT",
+          "name": "头向左微倾",
+          "prompt": "头缓慢向人物左肩方向侧倾，肩线按独立选项确定",
+          "short_prompt": "头向左肩微倾"
+        },
+        {
+          "id": "PE_PITCH_TILT_RIGHT",
+          "name": "头向右微倾",
+          "prompt": "头缓慢向人物右肩方向侧倾，肩线按独立选项确定",
+          "short_prompt": "头向右肩微倾"
+        }
+      ]
+    },
+    {
+      "id": "left_leg",
+      "name": "左腿与膝",
+      "group": "左右腿与脚",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "人物左腿的屈伸、方向和交叠关系。",
+      "options": [
+        {
+          "id": "PE_L_LEG_SOFT",
+          "name": "膝自然微屈",
+          "prompt": "人物左膝自然微屈，膝脚走向协调",
+          "short_prompt": "左膝自然微屈"
+        },
+        {
+          "id": "PE_L_LEG_SUPPORT",
+          "name": "支撑腿舒展",
+          "prompt": "人物左腿作为支撑侧，膝部舒展并保留自然弯度",
+          "short_prompt": "左支撑腿自然舒展"
+        },
+        {
+          "id": "PE_L_LEG_FORWARD",
+          "name": "跨步向前",
+          "prompt": "人物左腿沿行进方向向前迈，膝随步态自然伸展",
+          "short_prompt": "左腿前跨"
+        },
+        {
+          "id": "PE_L_LEG_BACK",
+          "name": "后侧跟随",
+          "prompt": "人物左腿位于身体后方，膝自然放松以承接迈步",
+          "short_prompt": "左腿在后跟随"
+        },
+        {
+          "id": "PE_L_LEG_CROSS",
+          "name": "膝前交叠",
+          "prompt": "人物左腿在人物右腿前交叠，明确两腿前后顺序和各自足部去向",
+          "short_prompt": "左腿在右腿前交叠"
+        },
+        {
+          "id": "PE_L_LEG_OVER",
+          "name": "坐姿叠在上方",
+          "prompt": "人物左腿在坐姿中搭在人物右腿上方，两膝接触位置清楚，上层小腿自然下垂",
+          "short_prompt": "左腿搭在右腿上方，小腿自然下垂"
+        },
+        {
+          "id": "PE_L_LEG_UP",
+          "name": "屈膝抬起",
+          "prompt": "人物左膝自然屈起，大腿和小腿形成连贯折角",
+          "short_prompt": "左膝屈起"
+        },
+        {
+          "id": "PE_L_LEG_KNEEL",
+          "name": "膝触地",
+          "prompt": "人物左膝与既定地面接触，支撑关系从膝部延续到髋部",
+          "short_prompt": "左膝触地"
+        }
+      ]
+    },
+    {
+      "id": "left_foot",
+      "name": "左脚接地与朝向",
+      "group": "左右腿与脚",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "人物左脚当前接地部位和足尖方向。",
+      "options": [
+        {
+          "id": "PE_L_FOOT_FLAT",
+          "name": "全掌着地",
+          "prompt": "人物左脚全掌接地，足尖方向随膝部走向",
+          "short_prompt": "左脚全掌接地"
+        },
+        {
+          "id": "PE_L_FOOT_TOE",
+          "name": "前脚掌着地",
+          "prompt": "人物左脚以脚趾及前掌和地面接触，脚跟抬起",
+          "short_prompt": "左脚前掌着地，脚跟抬起"
+        },
+        {
+          "id": "PE_L_FOOT_HEEL",
+          "name": "脚跟刚接地",
+          "prompt": "人物左脚脚跟先触地，前掌尚未落下",
+          "short_prompt": "左脚脚跟刚接地"
+        },
+        {
+          "id": "PE_L_FOOT_AIR",
+          "name": "离地",
+          "prompt": "人物左脚处于离地状态，踝关节延续腿部方向",
+          "short_prompt": "左脚离地"
+        },
+        {
+          "id": "PE_L_FOOT_OUT",
+          "name": "足尖微外转",
+          "prompt": "人物左脚足尖轻微向身体外侧转开，膝盖随足尖方向对齐",
+          "short_prompt": "左足尖略向外，膝脚同向"
+        }
+      ]
+    },
+    {
+      "id": "left_arm",
+      "name": "左臂与肘",
+      "group": "左右臂与手",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "指定人物左臂走向，局部手势由同侧手设置。",
+      "options": [
+        {
+          "id": "PE_L_ARM_HANG",
+          "name": "垂臂",
+          "prompt": "人物左臂自然下垂，肘略松，上臂与躯干留少量空间",
+          "short_prompt": "左臂垂放，肘略松"
+        },
+        {
+          "id": "PE_L_ARM_BEND",
+          "name": "屈肘近身",
+          "prompt": "人物左肘放松弯曲，前臂抬到躯干附近，手腕平顺",
+          "short_prompt": "左肘自然弯曲，前臂近身"
+        },
+        {
+          "id": "PE_L_ARM_LIFT",
+          "name": "屈肘上抬",
+          "prompt": "人物左肘自然打开并抬高，前臂向上，肩与腕随动作顺接",
+          "short_prompt": "左肘抬高，前臂向上"
+        },
+        {
+          "id": "PE_L_ARM_REACH",
+          "name": "向外伸臂",
+          "prompt": "人物左臂沿触点方向伸出，肘保留余量，肩与腕保持连贯",
+          "short_prompt": "左臂向外伸，肘留余量"
+        },
+        {
+          "id": "PE_L_ARM_SWING",
+          "name": "自然摆臂",
+          "prompt": "人物左臂随步态小幅摆动，肘自然弯曲，摆向与对侧步态协调",
+          "short_prompt": "左臂随步态小幅摆动"
+        }
+      ]
+    },
+    {
+      "id": "left_hand",
+      "name": "左手手势",
+      "group": "左右臂与手",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "人物左手的动作与接触，可只改变指定手指。持握物件时填同侧已确认接触物。",
+      "options": [
+        {
+          "id": "PE_L_HAND_RELAX",
+          "name": "自然垂手",
+          "prompt": "人物左手指自然下垂微弯，各指松紧略有差别，腕线连续",
+          "short_prompt": "左手放松垂指"
+        },
+        {
+          "id": "PE_L_HAND_HAIR",
+          "name": "轻触发丝",
+          "prompt": "人物左手指腹轻触既有发丝，保留发缕与指尖间的可见关系，避免整手埋进发束",
+          "short_prompt": "左手指腹轻触原发丝"
+        },
+        {
+          "id": "PE_L_HAND_COLLAR",
+          "name": "轻扶衣领",
+          "prompt": "人物左手指轻扶已确认的原衣领边缘，拇指和相邻手指形成轻触点，衣领只在接触处产生少量褶皱",
+          "short_prompt": "左手轻扶所指衣领边，接触处轻微起褶"
+        },
+        {
+          "id": "PE_L_HAND_CUFF",
+          "name": "整理衣袖",
+          "prompt": "人物左手以拇指与食指轻捏已确认的原袖口边缘，布料从捏点形成细小褶皱",
+          "short_prompt": "左手拇指和食指轻捏所指袖口"
+        },
+        {
+          "id": "PE_L_HAND_GRIP",
+          "name": "握持道具",
+          "prompt": "人物左手按已确认物件的尺寸和受力点持握，拇指与其余手指自然对握，手指与物件接触和遮挡清楚",
+          "short_prompt": "左手按所指道具握点持握"
+        },
+        {
+          "id": "PE_L_HAND_REST",
+          "name": "轻搭表面",
+          "prompt": "人物左手掌或指腹顺着已确认接触面的方向轻搭，腕线松弛，接触面承担轻微重量",
+          "short_prompt": "左手轻搭所指接触面"
+        },
+        {
+          "id": "PE_L_HAND_WAIST",
+          "name": "轻搭自身腰侧",
+          "prompt": "人物左手轻搭在自身腰侧，手指自然分布，局部衣料随接触贴合",
+          "short_prompt": "左手轻搭自身腰侧"
+        },
+        {
+          "id": "PE_L_HAND_RING",
+          "name": "仅收拢无名指",
+          "prompt": "仅将人物左手的无名指自然收拢，其余手指、手掌朝向、手腕和原接触关系以当前已确认参考或配方为准",
+          "short_prompt": "左手仅收拢无名指，其余手指、掌向、腕部与接触沿用"
+        },
+        {
+          "id": "PE_L_HAND_OPEN",
+          "name": "半开放指",
+          "prompt": "人物左手腕放松，手指略分开并保留细微弯曲，不强制改变掌向",
+          "short_prompt": "左手微分指、略弯曲；掌向沿用"
+        }
+      ]
+    },
+    {
+      "id": "left_hand_target",
+      "name": "已确认左手接触物",
+      "group": "左右臂与手",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "写既有物件及左手触点，例如原折扇扇骨根部、原衬衫袖口、既有窗台上沿。",
+      "options": [],
+      "text_only": true
+    },
+    {
+      "id": "right_leg",
+      "name": "右腿与膝",
+      "group": "左右腿与脚",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "人物右腿的屈伸、方向和交叠关系。",
+      "options": [
+        {
+          "id": "PE_R_LEG_SOFT",
+          "name": "膝自然微屈",
+          "prompt": "人物右膝自然微屈，膝脚走向协调",
+          "short_prompt": "右膝自然微屈"
+        },
+        {
+          "id": "PE_R_LEG_SUPPORT",
+          "name": "支撑腿舒展",
+          "prompt": "人物右腿作为支撑侧，膝部舒展并保留自然弯度",
+          "short_prompt": "右支撑腿自然舒展"
+        },
+        {
+          "id": "PE_R_LEG_FORWARD",
+          "name": "跨步向前",
+          "prompt": "人物右腿沿行进方向向前迈，膝随步态自然伸展",
+          "short_prompt": "右腿前跨"
+        },
+        {
+          "id": "PE_R_LEG_BACK",
+          "name": "后侧跟随",
+          "prompt": "人物右腿位于身体后方，膝自然放松以承接迈步",
+          "short_prompt": "右腿在后跟随"
+        },
+        {
+          "id": "PE_R_LEG_CROSS",
+          "name": "膝前交叠",
+          "prompt": "人物右腿在人物左腿前交叠，明确两腿前后顺序和各自足部去向",
+          "short_prompt": "右腿在左腿前交叠"
+        },
+        {
+          "id": "PE_R_LEG_OVER",
+          "name": "坐姿叠在上方",
+          "prompt": "人物右腿在坐姿中搭在人物左腿上方，两膝接触位置清楚，上层小腿自然下垂",
+          "short_prompt": "右腿搭在左腿上方，小腿自然下垂"
+        },
+        {
+          "id": "PE_R_LEG_UP",
+          "name": "屈膝抬起",
+          "prompt": "人物右膝自然屈起，大腿和小腿形成连贯折角",
+          "short_prompt": "右膝屈起"
+        },
+        {
+          "id": "PE_R_LEG_KNEEL",
+          "name": "膝触地",
+          "prompt": "人物右膝与既定地面接触，支撑关系从膝部延续到髋部",
+          "short_prompt": "右膝触地"
+        }
+      ]
+    },
+    {
+      "id": "right_foot",
+      "name": "右脚接地与朝向",
+      "group": "左右腿与脚",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "人物右脚当前接地部位和足尖方向。",
+      "options": [
+        {
+          "id": "PE_R_FOOT_FLAT",
+          "name": "全掌着地",
+          "prompt": "人物右脚全掌接地，足尖方向随膝部走向",
+          "short_prompt": "右脚全掌接地"
+        },
+        {
+          "id": "PE_R_FOOT_TOE",
+          "name": "前脚掌着地",
+          "prompt": "人物右脚以脚趾及前掌和地面接触，脚跟抬起",
+          "short_prompt": "右脚前掌着地，脚跟抬起"
+        },
+        {
+          "id": "PE_R_FOOT_HEEL",
+          "name": "脚跟刚接地",
+          "prompt": "人物右脚脚跟先触地，前掌尚未落下",
+          "short_prompt": "右脚脚跟刚接地"
+        },
+        {
+          "id": "PE_R_FOOT_AIR",
+          "name": "离地",
+          "prompt": "人物右脚处于离地状态，踝关节延续腿部方向",
+          "short_prompt": "右脚离地"
+        },
+        {
+          "id": "PE_R_FOOT_OUT",
+          "name": "足尖微外转",
+          "prompt": "人物右脚足尖轻微向身体外侧转开，膝盖随足尖方向对齐",
+          "short_prompt": "右足尖略向外，膝脚同向"
+        }
+      ]
+    },
+    {
+      "id": "right_arm",
+      "name": "右臂与肘",
+      "group": "左右臂与手",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "指定人物右臂走向，局部手势由同侧手设置。",
+      "options": [
+        {
+          "id": "PE_R_ARM_HANG",
+          "name": "垂臂",
+          "prompt": "人物右臂自然下垂，肘略松，上臂与躯干留少量空间",
+          "short_prompt": "右臂垂放，肘略松"
+        },
+        {
+          "id": "PE_R_ARM_BEND",
+          "name": "屈肘近身",
+          "prompt": "人物右肘放松弯曲，前臂抬到躯干附近，手腕平顺",
+          "short_prompt": "右肘自然弯曲，前臂近身"
+        },
+        {
+          "id": "PE_R_ARM_LIFT",
+          "name": "屈肘上抬",
+          "prompt": "人物右肘自然打开并抬高，前臂向上，肩与腕随动作顺接",
+          "short_prompt": "右肘抬高，前臂向上"
+        },
+        {
+          "id": "PE_R_ARM_REACH",
+          "name": "向外伸臂",
+          "prompt": "人物右臂沿触点方向伸出，肘保留余量，肩与腕保持连贯",
+          "short_prompt": "右臂向外伸，肘留余量"
+        },
+        {
+          "id": "PE_R_ARM_SWING",
+          "name": "自然摆臂",
+          "prompt": "人物右臂随步态小幅摆动，肘自然弯曲，摆向与对侧步态协调",
+          "short_prompt": "右臂随步态小幅摆动"
+        }
+      ]
+    },
+    {
+      "id": "right_hand",
+      "name": "右手手势",
+      "group": "左右臂与手",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "人物右手的动作与接触，可只改变指定手指。持握物件时填同侧已确认接触物。",
+      "options": [
+        {
+          "id": "PE_R_HAND_RELAX",
+          "name": "自然垂手",
+          "prompt": "人物右手指自然下垂微弯，各指松紧略有差别，腕线连续",
+          "short_prompt": "右手放松垂指"
+        },
+        {
+          "id": "PE_R_HAND_HAIR",
+          "name": "轻触发丝",
+          "prompt": "人物右手指腹轻触既有发丝，保留发缕与指尖间的可见关系，避免整手埋进发束",
+          "short_prompt": "右手指腹轻触原发丝"
+        },
+        {
+          "id": "PE_R_HAND_COLLAR",
+          "name": "轻扶衣领",
+          "prompt": "人物右手指轻扶已确认的原衣领边缘，拇指和相邻手指形成轻触点，衣领只在接触处产生少量褶皱",
+          "short_prompt": "右手轻扶所指衣领边，接触处轻微起褶"
+        },
+        {
+          "id": "PE_R_HAND_CUFF",
+          "name": "整理衣袖",
+          "prompt": "人物右手以拇指与食指轻捏已确认的原袖口边缘，布料从捏点形成细小褶皱",
+          "short_prompt": "右手拇指和食指轻捏所指袖口"
+        },
+        {
+          "id": "PE_R_HAND_GRIP",
+          "name": "握持道具",
+          "prompt": "人物右手按已确认物件的尺寸和受力点持握，拇指与其余手指自然对握，手指与物件接触和遮挡清楚",
+          "short_prompt": "右手按所指道具握点持握"
+        },
+        {
+          "id": "PE_R_HAND_REST",
+          "name": "轻搭表面",
+          "prompt": "人物右手掌或指腹顺着已确认接触面的方向轻搭，腕线松弛，接触面承担轻微重量",
+          "short_prompt": "右手轻搭所指接触面"
+        },
+        {
+          "id": "PE_R_HAND_WAIST",
+          "name": "轻搭自身腰侧",
+          "prompt": "人物右手轻搭在自身腰侧，手指自然分布，局部衣料随接触贴合",
+          "short_prompt": "右手轻搭自身腰侧"
+        },
+        {
+          "id": "PE_R_HAND_RING",
+          "name": "仅收拢无名指",
+          "prompt": "仅将人物右手的无名指自然收拢，其余手指、手掌朝向、手腕和原接触关系以当前已确认参考或配方为准",
+          "short_prompt": "右手仅收拢无名指，其余手指、掌向、腕部与接触沿用"
+        },
+        {
+          "id": "PE_R_HAND_OPEN",
+          "name": "半开放指",
+          "prompt": "人物右手腕放松，手指略分开并保留细微弯曲，不强制改变掌向",
+          "short_prompt": "右手微分指、略弯曲；掌向沿用"
+        }
+      ]
+    },
+    {
+      "id": "right_hand_target",
+      "name": "已确认右手接触物",
+      "group": "左右臂与手",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "写既有物件及右手触点，例如原折扇扇骨根部、原衬衫袖口、既有窗台上沿。",
+      "options": [],
+      "text_only": true
+    },
+    {
+      "id": "hands_relation",
+      "name": "双手相互关系",
+      "group": "左右臂与手",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "跨手触碰和遮挡。单手要换动作时也可单独清除该栏。",
+      "options": [
+        {
+          "id": "PE_HANDS_TOUCH",
+          "name": "双手指尖轻触",
+          "prompt": "双手指尖轻轻接触，保留各自五指的自然遮挡和腕线",
+          "short_prompt": "双手指尖轻触"
+        },
+        {
+          "id": "PE_HANDS_LAYER",
+          "name": "一手轻覆另一手",
+          "prompt": "一手轻覆另一手手背，上下层手指和手腕边缘清楚",
+          "short_prompt": "双手轻覆，有清楚的上下关系"
+        },
+        {
+          "id": "PE_HANDS_APART",
+          "name": "双手分离",
+          "prompt": "双手各自有可辨的位置和负空间，保有合理的肩肘连接",
+          "short_prompt": "双手分离，保留负空间"
+        }
+      ]
+    },
+    {
+      "id": "gaze",
+      "name": "视线目标",
+      "group": "表情与视线",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "眼睛看向的目标，可单独调整。自定义注明人物左／右或画面左／右。",
+      "options": [
+        {
+          "id": "PE_GAZE_LENS",
+          "name": "直视镜头",
+          "prompt": "双眼自然对准拍摄镜头，保留本次头向、眼睑和嘴部设定",
+          "short_prompt": "眼睛直视镜头，头向及表情随原设定"
+        },
+        {
+          "id": "PE_GAZE_LEFT",
+          "name": "看向人物左侧",
+          "prompt": "双眼注视人物左侧的画外一点，眼球转动自然，头向依已选项",
+          "short_prompt": "双眼注视人物左侧画外一点"
+        },
+        {
+          "id": "PE_GAZE_RIGHT",
+          "name": "看向人物右侧",
+          "prompt": "双眼注视人物右侧的画外一点，眼球转动自然，头向依已选项",
+          "short_prompt": "双眼注视人物右侧画外一点"
+        },
+        {
+          "id": "PE_GAZE_LOW",
+          "name": "视线下移",
+          "prompt": "双眼注视略低于眼平线的一点，头部位置依已选项",
+          "short_prompt": "双眼注视眼平线下方一点"
+        },
+        {
+          "id": "PE_GAZE_NEAR",
+          "name": "看向已有触点",
+          "prompt": "双眼看向本次已确定的手部接触点，眼睛聚焦方向一致",
+          "short_prompt": "双眼看向已确定的手部触点"
+        },
+        {
+          "id": "PE_GAZE_FAR",
+          "name": "望向远处",
+          "prompt": "视线落在身体朝向前方的远点，双眼保持一致的注视方向",
+          "short_prompt": "双眼望向身体前方远点"
+        }
+      ]
+    },
+    {
+      "id": "eyes",
+      "name": "眼睑与眉眼",
+      "group": "表情与视线",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "记录眼睛开合和眉眼变化。",
+      "options": [
+        {
+          "id": "PE_EYES_SOFT",
+          "name": "柔和半睁",
+          "prompt": "上眼睑自然放低，双眼微睁，眉部平缓",
+          "short_prompt": "轻垂上眼睑，柔和半睁"
+        },
+        {
+          "id": "PE_EYES_RELAX",
+          "name": "自然睁眼",
+          "prompt": "上下眼睑保持自然开合，眉间放松",
+          "short_prompt": "自然睁眼，眉间放松"
+        },
+        {
+          "id": "PE_EYES_FOCUS",
+          "name": "专注眉眼",
+          "prompt": "上眼睑自然打开，下眼睑轻提，眉间只保留少量张力",
+          "short_prompt": "自然睁眼，下眼睑轻提"
+        },
+        {
+          "id": "PE_EYES_CLOSED",
+          "name": "轻闭眼",
+          "prompt": "双眼柔和闭合，眼周自然放松",
+          "short_prompt": "双眼轻闭"
+        },
+        {
+          "id": "PE_EYES_BROW",
+          "name": "单眉微抬",
+          "prompt": "一侧眉峰轻抬，双眼开合依当前自然状态",
+          "short_prompt": "一侧眉峰微抬"
+        }
+      ]
+    },
+    {
+      "id": "mouth",
+      "name": "嘴唇与嘴角",
+      "group": "表情与视线",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "只调整唇部开合、口角和可见张力。",
+      "options": [
+        {
+          "id": "PE_MOUTH_SMILE",
+          "name": "闭唇微笑",
+          "prompt": "双侧嘴角轻抬，双唇自然合拢，下颌放松",
+          "short_prompt": "嘴角轻抬，闭唇微笑"
+        },
+        {
+          "id": "PE_MOUTH_NEUTRAL",
+          "name": "嘴角平稳",
+          "prompt": "双唇自然合拢，嘴角平稳，下颌放松",
+          "short_prompt": "自然闭唇，嘴角平稳"
+        },
+        {
+          "id": "PE_MOUTH_PRESS",
+          "name": "轻抿唇",
+          "prompt": "双唇轻贴略带张力，嘴角保持平缓",
+          "short_prompt": "双唇轻抿，嘴角平缓"
+        },
+        {
+          "id": "PE_MOUTH_PART",
+          "name": "唇微启",
+          "prompt": "双唇微开，唇缝自然，牙齿仅按实际开口可见",
+          "short_prompt": "唇微启"
+        },
+        {
+          "id": "PE_MOUTH_GRIN",
+          "name": "露齿笑",
+          "prompt": "嘴角上扬并自然露出部分上齿，颊部随笑容适度抬起",
+          "short_prompt": "嘴角上扬，露出部分上齿"
+        },
+        {
+          "id": "PE_MOUTH_ASYM",
+          "name": "单侧嘴角轻抬",
+          "prompt": "一侧嘴角小幅提高，另一侧保持放松",
+          "short_prompt": "单侧嘴角轻抬"
+        }
+      ]
+    },
+    {
+      "id": "moment",
+      "name": "捕捉时刻",
+      "group": "动作时刻与表演",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "在一次动作中选单帧时机。",
+      "options": [
+        {
+          "id": "PE_MOMENT_READY",
+          "name": "即将开始",
+          "prompt": "捕捉动作发力前的停顿，支撑已经建立，动作尚未完成",
+          "short_prompt": "动作开始前的停顿"
+        },
+        {
+          "id": "PE_MOMENT_IN",
+          "name": "动作中",
+          "prompt": "捕捉动作正在发生的一刻，保留本时刻的重心和肢体相位",
+          "short_prompt": "动作进行中的单帧"
+        },
+        {
+          "id": "PE_MOMENT_END",
+          "name": "动作后停住",
+          "prompt": "捕捉动作完成或转身收住的一刻，主要支撑已经稳定",
+          "short_prompt": "动作收住后的停顿"
+        },
+        {
+          "id": "PE_MOMENT_CONTACT",
+          "name": "刚建立接触",
+          "prompt": "取手或脚刚接触目标的一瞬，重量与触点反应按当前阶段呈现",
+          "short_prompt": "取刚建立接触的一瞬"
+        }
+      ]
+    },
+    {
+      "id": "acting",
+      "name": "表演意图",
+      "group": "动作时刻与表演",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "用可表演的动词明确当前任务。眉眼、嘴角和头向由各自参数控制。",
+      "options": [
+        {
+          "id": "PE_ACT_LISTEN",
+          "name": "倾听对方",
+          "prompt": "呈现接收对方信息时的短暂停顿，动作幅度收住，选定注视方向持续",
+          "short_prompt": "接住对方信息时停一拍"
+        },
+        {
+          "id": "PE_ACT_ASSESS",
+          "name": "审视目标",
+          "prompt": "呈现用一拍打量眼前既定目标的状态，已设置的视线稳定，反应幅度克制",
+          "short_prompt": "克制地打量既定目标"
+        },
+        {
+          "id": "PE_ACT_HOLD",
+          "name": "压住反应",
+          "prompt": "呈现准备开口却短暂停住的节奏，保持已经指定的手势和脸部形状",
+          "short_prompt": "将反应收住一拍"
+        },
+        {
+          "id": "PE_ACT_WELCOME",
+          "name": "回应招呼",
+          "prompt": "以现场接到招呼后轻快回应的节奏完成本次动作，力度自然",
+          "short_prompt": "接到招呼后轻快回应"
+        },
+        {
+          "id": "PE_ACT_PRESENT",
+          "name": "展示已选物件",
+          "prompt": "以既有握点稳定地展示已选物件，手势幅度服务于可见接触",
+          "short_prompt": "稳定展示已确认的手中物件"
+        }
+      ]
+    },
+    {
+      "id": "contact_response",
+      "name": "衣料与头发响应",
+      "group": "动作时刻与表演",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "只描述姿态带来的局部受力和遮挡。",
+      "options": [
+        {
+          "id": "PE_RESPONSE_FABRIC",
+          "name": "接触点衣褶",
+          "prompt": "原衣料仅在已选触点随指腹或承托面产生轻微压褶，其余剪裁和材质按当前要求",
+          "short_prompt": "所指触点局部形成自然衣褶"
+        },
+        {
+          "id": "PE_RESPONSE_TURN",
+          "name": "转身余势",
+          "prompt": "身体转动时，既有发丝和衣摆形成与转向协调的轻微滞后，维持原发型与衣物结构",
+          "short_prompt": "原发丝和衣摆随转身略滞后"
+        },
+        {
+          "id": "PE_RESPONSE_SEAT",
+          "name": "坐面承压",
+          "prompt": "服装在坐骨与承托面接触处自然压褶，既有衣摆依布料余量落下",
+          "short_prompt": "坐面接触处衣料自然压褶"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "id": "PEP_STAND",
+      "category": "基础站姿",
+      "name": "自然标准站姿",
+      "visual_effect": "两脚落地，重心稳，肩线松弛。",
+      "recommended_usage": "棚拍试装、全身测试、基础模板。",
+      "core_combination": "双脚分重、胸髋同向、膝部放松",
+      "technical_notes": "可独立替换承重腿，替换后同步看足底。",
+      "selections": {
+        "base": [
+          "PE_BASE_STAND"
+        ],
+        "weight": [
+          "PE_WEIGHT_BOTH"
+        ],
+        "torso": [
+          "PE_TORSO_FRONT"
+        ],
+        "shoulders": [
+          "PE_SHOULDER_RELAX"
+        ],
+        "left_leg": [
+          "PE_L_LEG_SOFT"
+        ],
+        "right_leg": [
+          "PE_R_LEG_SOFT"
+        ],
+        "left_foot": [
+          "PE_L_FOOT_FLAT"
+        ],
+        "right_foot": [
+          "PE_R_FOOT_FLAT"
+        ]
+      },
+      "custom_values": {},
+      "preview_image": "pose-guides/stand.webp",
+      "reference_images": [
+        {
+          "src": "pose-guides/stand.webp",
+          "notes": "映作原创姿态示意，供配置器展示。"
+        }
+      ]
+    },
+    {
+      "id": "PEP_STAND_LEFT",
+      "category": "基础站姿",
+      "name": "左脚轻承重",
+      "visual_effect": "一侧髋自然平移，右膝松弛，形成轻微左右差。",
+      "recommended_usage": "常规写真、服装造型测试。",
+      "core_combination": "人物左脚主承重，右脚轻点地",
+      "technical_notes": "镜像场景仍按人物自身左右输入。",
+      "selections": {
+        "base": [
+          "PE_BASE_STAND"
+        ],
+        "weight": [
+          "PE_WEIGHT_LEFT"
+        ],
+        "left_leg": [
+          "PE_L_LEG_SUPPORT"
+        ],
+        "left_foot": [
+          "PE_L_FOOT_FLAT"
+        ],
+        "right_leg": [
+          "PE_R_LEG_SOFT"
+        ],
+        "right_foot": [
+          "PE_R_FOOT_TOE"
+        ]
+      },
+      "custom_values": {},
+      "preview_image": "pose-guides/stand-left.webp",
+      "reference_images": [
+        {
+          "src": "pose-guides/stand-left.webp",
+          "notes": "映作原创姿态示意，供配置器展示。"
+        }
+      ]
+    },
+    {
+      "id": "PEP_STAND_CROSS",
+      "category": "基础站姿",
+      "name": "交叠重心站",
+      "visual_effect": "一侧腿向前交叠，重心落在后侧支撑脚。",
+      "recommended_usage": "展示衣装外轮廓与长裤。",
+      "core_combination": "左脚主承重、右腿前交叠",
+      "technical_notes": "交叉幅度以脚底稳定和两腿可辨为准。",
+      "selections": {
+        "base": [
+          "PE_BASE_STAND"
+        ],
+        "weight": [
+          "PE_WEIGHT_LEFT"
+        ],
+        "left_leg": [
+          "PE_L_LEG_SUPPORT"
+        ],
+        "left_foot": [
+          "PE_L_FOOT_FLAT"
+        ],
+        "right_leg": [
+          "PE_R_LEG_CROSS"
+        ],
+        "right_foot": [
+          "PE_R_FOOT_TOE"
+        ]
+      },
+      "custom_values": {},
+      "preview_image": "pose-guides/stand-cross.webp",
+      "reference_images": [
+        {
+          "src": "pose-guides/stand-cross.webp",
+          "notes": "映作原创姿态示意，供配置器展示。"
+        }
+      ]
+    },
+    {
+      "id": "PEP_TURN_BACK",
+      "category": "基础站姿",
+      "name": "侧身左肩回望",
+      "visual_effect": "肩髋和头部向不同方向错开，回望侧轮廓清楚。",
+      "recommended_usage": "时装侧面、外套与肩部造型。",
+      "core_combination": "右脚承重、胸廓微向右、绕左肩回头",
+      "technical_notes": "可分别替换头向和视线，保持颈部自然范围。",
+      "selections": {
+        "base": [
+          "PE_BASE_TURN"
+        ],
+        "weight": [
+          "PE_WEIGHT_RIGHT"
+        ],
+        "right_foot": [
+          "PE_R_FOOT_FLAT"
+        ],
+        "left_foot": [
+          "PE_L_FOOT_TOE"
+        ],
+        "torso": [
+          "PE_TORSO_TURN_RIGHT"
+        ],
+        "head_turn": [
+          "PE_HEAD_BACK_LEFT"
+        ],
+        "moment": [
+          "PE_MOMENT_END"
+        ]
+      },
+      "custom_values": {},
+      "preview_image": "pose-guides/turn.webp",
+      "reference_images": [
+        {
+          "src": "pose-guides/turn.webp",
+          "notes": "映作原创姿态示意，供配置器展示。"
+        }
+      ]
+    },
+    {
+      "id": "PEP_SIT_UP",
+      "category": "坐姿与地面",
+      "name": "椅上端坐",
+      "visual_effect": "坐骨贴实坐面，脚掌着地，上身线条平稳。",
+      "recommended_usage": "椅上正式人像、剪裁试拍。",
+      "core_combination": "坐面主承重、双脚着地",
+      "technical_notes": "填写已确认的椅面，也可换为等高凳面。",
+      "selections": {
+        "base": [
+          "PE_BASE_SIT"
+        ],
+        "weight": [
+          "PE_WEIGHT_SEAT"
+        ],
+        "torso": [
+          "PE_TORSO_FRONT"
+        ],
+        "shoulders": [
+          "PE_SHOULDER_RELAX"
+        ],
+        "left_foot": [
+          "PE_L_FOOT_FLAT"
+        ],
+        "right_foot": [
+          "PE_R_FOOT_FLAT"
+        ]
+      },
+      "custom_values": {},
+      "preview_image": "pose-guides/sit.webp",
+      "reference_images": [
+        {
+          "src": "pose-guides/sit.webp",
+          "notes": "映作原创姿态示意，供配置器展示。"
+        }
+      ]
+    },
+    {
+      "id": "PEP_SIT_SIDE",
+      "category": "坐姿与地面",
+      "name": "放松侧坐",
+      "visual_effect": "坐骨落位，肩线相对髋侧展开，双膝自然有折角。",
+      "recommended_usage": "椅边访谈感写真、生活抓拍。",
+      "core_combination": "椅面承重、胸廓微转、双膝放松",
+      "technical_notes": "可调整躯干转向，坐具与双脚位置需相容。",
+      "selections": {
+        "base": [
+          "PE_BASE_SIT"
+        ],
+        "weight": [
+          "PE_WEIGHT_SEAT"
+        ],
+        "torso": [
+          "PE_TORSO_TURN_LEFT"
+        ],
+        "left_leg": [
+          "PE_L_LEG_SOFT"
+        ],
+        "right_leg": [
+          "PE_R_LEG_SOFT"
+        ],
+        "left_foot": [
+          "PE_L_FOOT_FLAT"
+        ],
+        "right_foot": [
+          "PE_R_FOOT_FLAT"
+        ]
+      },
+      "custom_values": {},
+      "preview_image": "pose-guides/sit-side.webp",
+      "reference_images": [
+        {
+          "src": "pose-guides/sit-side.webp",
+          "notes": "映作原创姿态示意，供配置器展示。"
+        }
+      ]
+    },
+    {
+      "id": "PEP_SIT_CROSS",
+      "category": "坐姿与地面",
+      "name": "坐姿叠腿",
+      "visual_effect": "人物右腿搭在左腿上，两个膝部的前后层次清楚。",
+      "recommended_usage": "室内时装写真、椅上肖像。",
+      "core_combination": "坐面主承重、上层右脚离地",
+      "technical_notes": "更换上腿一侧时，同时更换接地足。",
+      "selections": {
+        "base": [
+          "PE_BASE_SIT"
+        ],
+        "weight": [
+          "PE_WEIGHT_SEAT"
+        ],
+        "right_leg": [
+          "PE_R_LEG_OVER"
+        ],
+        "right_foot": [
+          "PE_R_FOOT_AIR"
+        ],
+        "left_foot": [
+          "PE_L_FOOT_FLAT"
+        ]
+      },
+      "custom_values": {},
+      "preview_image": "pose-guides/sit-cross.webp",
+      "reference_images": [
+        {
+          "src": "pose-guides/sit-cross.webp",
+          "notes": "映作原创姿态示意，供配置器展示。"
+        }
+      ]
+    },
+    {
+      "id": "PEP_FLOOR",
+      "category": "坐姿与地面",
+      "name": "坐地单膝屈起",
+      "visual_effect": "坐骨着地，一侧膝盖起伏清晰，身形有稳定底部。",
+      "recommended_usage": "榻榻米、影棚地台、低姿生活照。",
+      "core_combination": "坐骨落地、左膝屈起、左足接地",
+      "technical_notes": "保留大腿与躯干之间的自然空间。",
+      "selections": {
+        "base": [
+          "PE_BASE_FLOOR"
+        ],
+        "weight": [
+          "PE_WEIGHT_FLOOR"
+        ],
+        "left_leg": [
+          "PE_L_LEG_UP"
+        ],
+        "left_foot": [
+          "PE_L_FOOT_FLAT"
+        ]
+      },
+      "custom_values": {},
+      "preview_image": "pose-guides/floor.webp",
+      "reference_images": [
+        {
+          "src": "pose-guides/floor.webp",
+          "notes": "映作原创姿态示意，供配置器展示。"
+        }
+      ]
+    },
+    {
+      "id": "PEP_CROUCH",
+      "category": "坐姿与地面",
+      "name": "双脚低蹲",
+      "visual_effect": "大腿与小腿折角清楚，躯干略向前达到平衡。",
+      "recommended_usage": "低位创作、街景或道具旁。",
+      "core_combination": "髋膝下沉、两脚支撑、躯干轻前倾",
+      "technical_notes": "膝脚方向协调，肩颈可以保持松弛。",
+      "selections": {
+        "base": [
+          "PE_BASE_CROUCH"
+        ],
+        "weight": [
+          "PE_WEIGHT_BOTH"
+        ],
+        "left_foot": [
+          "PE_L_FOOT_FLAT"
+        ],
+        "right_foot": [
+          "PE_R_FOOT_FLAT"
+        ],
+        "torso": [
+          "PE_TORSO_FORWARD"
+        ]
+      },
+      "custom_values": {},
+      "preview_image": "pose-guides/crouch.webp",
+      "reference_images": [
+        {
+          "src": "pose-guides/crouch.webp",
+          "notes": "映作原创姿态示意，供配置器展示。"
+        }
+      ]
+    },
+    {
+      "id": "PEP_KNEEL",
+      "category": "坐姿与地面",
+      "name": "右膝半跪",
+      "visual_effect": "右膝落地，左脚在前形成前后支撑。",
+      "recommended_usage": "角色展示、低矮接触场景。",
+      "core_combination": "右膝接地、左膝起、左脚稳踩",
+      "technical_notes": "长衣摆可遮住部分膝盖，保持实际接触合理。",
+      "selections": {
+        "base": [
+          "PE_BASE_KNEEL"
+        ],
+        "right_leg": [
+          "PE_R_LEG_KNEEL"
+        ],
+        "left_leg": [
+          "PE_L_LEG_UP"
+        ],
+        "left_foot": [
+          "PE_L_FOOT_FLAT"
+        ]
+      },
+      "custom_values": {},
+      "preview_image": "pose-guides/kneel.webp",
+      "reference_images": [
+        {
+          "src": "pose-guides/kneel.webp",
+          "notes": "映作原创姿态示意，供配置器展示。"
+        }
+      ]
+    },
+    {
+      "id": "PEP_LIE",
+      "category": "坐姿与地面",
+      "name": "侧身平躺",
+      "visual_effect": "一侧肩背与侧髋连续靠近承托面，下肢有自然前后层次。",
+      "recommended_usage": "沙发、垫面、已有床面。",
+      "core_combination": "侧肩与侧髋承重、颈线延续躯干",
+      "technical_notes": "填写足以承托身体的原表面。",
+      "selections": {
+        "base": [
+          "PE_BASE_LIE"
+        ],
+        "weight": [
+          "PE_WEIGHT_SIDE"
+        ],
+        "shoulders": [
+          "PE_SHOULDER_RELAX"
+        ]
+      },
+      "custom_values": {},
+      "preview_image": "pose-guides/lie.webp",
+      "reference_images": [
+        {
+          "src": "pose-guides/lie.webp",
+          "notes": "映作原创姿态示意，供配置器展示。"
+        }
+      ]
+    },
+    {
+      "id": "PEP_WALK",
+      "category": "自然动作",
+      "name": "自然步行落脚",
+      "visual_effect": "前脚跟刚接地，后脚跟抬起，呈现明确移重时机。",
+      "recommended_usage": "街拍、行进抓拍。",
+      "core_combination": "左脚跟先着地、右前掌随后离地",
+      "technical_notes": "可以镜像左右整套步态，摆臂按需要独立选择。",
+      "selections": {
+        "base": [
+          "PE_BASE_WALK"
+        ],
+        "weight": [
+          "PE_WEIGHT_SHIFT"
+        ],
+        "left_leg": [
+          "PE_L_LEG_FORWARD"
+        ],
+        "right_leg": [
+          "PE_R_LEG_BACK"
+        ],
+        "left_foot": [
+          "PE_L_FOOT_HEEL"
+        ],
+        "right_foot": [
+          "PE_R_FOOT_TOE"
+        ],
+        "moment": [
+          "PE_MOMENT_CONTACT"
+        ]
+      },
+      "custom_values": {},
+      "preview_image": "pose-guides/walk.webp",
+      "reference_images": [
+        {
+          "src": "pose-guides/walk.webp",
+          "notes": "映作原创姿态示意，供配置器展示。"
+        }
+      ]
+    },
+    {
+      "id": "PEP_WALK_TURN",
+      "category": "自然动作",
+      "name": "步中回头",
+      "visual_effect": "脚步仍在行进，头部在右肩方向回过。",
+      "recommended_usage": "街头时装、纪实抓拍。",
+      "core_combination": "左脚稳定支撑、右腿跟摆、头从右肩回转",
+      "technical_notes": "保留推进方向，眼神目标仍可独立选。",
+      "selections": {
+        "base": [
+          "PE_BASE_WALK"
+        ],
+        "weight": [
+          "PE_WEIGHT_LEFT"
+        ],
+        "left_foot": [
+          "PE_L_FOOT_FLAT"
+        ],
+        "right_foot": [
+          "PE_R_FOOT_AIR"
+        ],
+        "head_turn": [
+          "PE_HEAD_BACK_RIGHT"
+        ],
+        "moment": [
+          "PE_MOMENT_IN"
+        ]
+      },
+      "custom_values": {},
+      "preview_image": "pose-guides/walk-turn.webp",
+      "reference_images": [
+        {
+          "src": "pose-guides/walk-turn.webp",
+          "notes": "映作原创姿态示意，供配置器展示。"
+        }
+      ]
+    },
+    {
+      "id": "PEP_LEAN_WALL",
+      "category": "场景接触",
+      "name": "肩背轻靠",
+      "visual_effect": "足底承重可辨，肩背与垂直表面形成接触。",
+      "recommended_usage": "墙、柱或已有固定面旁。",
+      "core_combination": "双脚分担，肩背轻靠",
+      "technical_notes": "在当前场景确认原墙或柱面。",
+      "selections": {
+        "base": [
+          "PE_BASE_LEAN"
+        ],
+        "weight": [
+          "PE_WEIGHT_BOTH"
+        ],
+        "support_contact": [
+          "PE_CONTACT_SHOULDER"
+        ],
+        "left_foot": [
+          "PE_L_FOOT_FLAT"
+        ],
+        "right_foot": [
+          "PE_R_FOOT_FLAT"
+        ]
+      },
+      "custom_values": {},
+      "preview_image": "pose-guides/lean.webp",
+      "reference_images": [
+        {
+          "src": "pose-guides/lean.webp",
+          "notes": "映作原创姿态示意，供配置器展示。"
+        }
+      ]
+    },
+    {
+      "id": "PEP_LEAN_EDGE",
+      "category": "场景接触",
+      "name": "前臂搭窗台或栏沿",
+      "visual_effect": "手臂形成从肩到边沿的连贯受力线。",
+      "recommended_usage": "窗边写真、已有围栏或台面。",
+      "core_combination": "前臂搭边，脚下稳定",
+      "technical_notes": "填写已确认窗台或栏沿；受力轻时保持双脚承担重量。",
+      "selections": {
+        "base": [
+          "PE_BASE_LEAN"
+        ],
+        "weight": [
+          "PE_WEIGHT_BOTH"
+        ],
+        "support_contact": [
+          "PE_CONTACT_FOREARM"
+        ]
+      },
+      "custom_values": {},
+      "preview_image": "pose-guides/rail.webp",
+      "reference_images": [
+        {
+          "src": "pose-guides/rail.webp",
+          "notes": "映作原创姿态示意，供配置器展示。"
+        }
+      ]
+    },
+    {
+      "id": "PEP_SOFA",
+      "category": "场景接触",
+      "name": "靠背放松坐",
+      "visual_effect": "坐骨落下，靠背与背部贴合，肩放松。",
+      "recommended_usage": "沙发、带靠背座椅。",
+      "core_combination": "坐面主承重，背部由靠背辅助",
+      "technical_notes": "填写同一件座具的坐面和靠背，衣褶可由接触响应单独细化。",
+      "selections": {
+        "base": [
+          "PE_BASE_SIT"
+        ],
+        "weight": [
+          "PE_WEIGHT_SEAT"
+        ],
+        "support_contact": [
+          "PE_CONTACT_BACK"
+        ],
+        "shoulders": [
+          "PE_SHOULDER_RELAX"
+        ],
+        "contact_response": [
+          "PE_RESPONSE_SEAT"
+        ]
+      },
+      "custom_values": {},
+      "preview_image": "pose-guides/sofa.webp",
+      "reference_images": [
+        {
+          "src": "pose-guides/sofa.webp",
+          "notes": "映作原创姿态示意，供配置器展示。"
+        }
+      ]
+    },
+    {
+      "id": "PEP_HANG",
+      "category": "局部手势",
+      "name": "双手自然垂放",
+      "visual_effect": "两手松弛，细小曲度有变化。",
+      "recommended_usage": "全身或半身静态肖像。",
+      "core_combination": "双腕顺势，指尖自然弯曲",
+      "technical_notes": "若原臂位支撑物件，可只调整其中一只手。",
+      "selections": {
+        "left_arm": [
+          "PE_L_ARM_HANG"
+        ],
+        "right_arm": [
+          "PE_R_ARM_HANG"
+        ],
+        "left_hand": [
+          "PE_L_HAND_RELAX"
+        ],
+        "right_hand": [
+          "PE_R_HAND_RELAX"
+        ]
+      },
+      "custom_values": {},
+      "preview_image": "pose-guides/hand-relax.webp",
+      "reference_images": [
+        {
+          "src": "pose-guides/hand-relax.webp",
+          "notes": "映作原创姿态示意，供配置器展示。"
+        }
+      ]
+    },
+    {
+      "id": "PEP_HAIR_R",
+      "category": "局部手势",
+      "name": "右手整理发丝",
+      "visual_effect": "右肘抬起，指腹在已有发束外缘形成柔和接触。",
+      "recommended_usage": "半身生活写真。",
+      "core_combination": "人物右手轻触原发丝",
+      "technical_notes": "镜头近时复核指尖与发束的遮挡。",
+      "selections": {
+        "right_arm": [
+          "PE_R_ARM_LIFT"
+        ],
+        "right_hand": [
+          "PE_R_HAND_HAIR"
+        ]
+      },
+      "custom_values": {},
+      "preview_image": "pose-guides/hand-hair.webp",
+      "reference_images": [
+        {
+          "src": "pose-guides/hand-hair.webp",
+          "notes": "映作原创姿态示意，供配置器展示。"
+        }
+      ]
+    },
+    {
+      "id": "PEP_COLLAR_L",
+      "category": "局部手势",
+      "name": "左手轻扶衣领",
+      "visual_effect": "指腹落在既有衣领边缘，衣褶集中在触点。",
+      "recommended_usage": "有明确领口的肖像与服装展示。",
+      "core_combination": "左手轻扶领边",
+      "technical_notes": "先填写确认领边。",
+      "selections": {
+        "left_hand": [
+          "PE_L_HAND_COLLAR"
+        ]
+      },
+      "custom_values": {},
+      "preview_image": "pose-guides/hand-pinch.webp",
+      "reference_images": [
+        {
+          "src": "pose-guides/hand-pinch.webp",
+          "notes": "映作原创姿态示意，供配置器展示。"
+        }
+      ]
+    },
+    {
+      "id": "PEP_CUFF_L",
+      "category": "局部手势",
+      "name": "左手整理袖口",
+      "visual_effect": "拇指和食指轻捏既有袖口，触点有短小褶皱。",
+      "recommended_usage": "袖口细节、半身抓拍。",
+      "core_combination": "左手轻捏袖口",
+      "technical_notes": "填清哪边袖口，另一只手按已选设定。",
+      "selections": {
+        "left_hand": [
+          "PE_L_HAND_CUFF"
+        ]
+      },
+      "custom_values": {},
+      "preview_image": "pose-guides/hand-pinch.webp",
+      "reference_images": [
+        {
+          "src": "pose-guides/hand-pinch.webp",
+          "notes": "映作原创姿态示意，供配置器展示。"
+        }
+      ]
+    },
+    {
+      "id": "PEP_GRIP_R",
+      "category": "局部手势",
+      "name": "右手握已选道具",
+      "visual_effect": "手指顺着握点围合，拇指形成自然对握。",
+      "recommended_usage": "折扇、杯柄、手持配件。",
+      "core_combination": "人物右手对握，需填既有物件和握点",
+      "technical_notes": "填写例如「原折扇扇骨根部」，道具造型归当前已有参考。",
+      "selections": {
+        "right_hand": [
+          "PE_R_HAND_GRIP"
+        ]
+      },
+      "custom_values": {},
+      "preview_image": "pose-guides/hand-grip.webp",
+      "reference_images": [
+        {
+          "src": "pose-guides/hand-grip.webp",
+          "notes": "映作原创姿态示意，供配置器展示。"
+        }
+      ]
+    },
+    {
+      "id": "PEP_RING_R",
+      "category": "局部手势",
+      "name": "右手仅收无名指",
+      "visual_effect": "右手第四指收拢，其余手指和腕部沿用。",
+      "recommended_usage": "已确认姿态图的局部修订。",
+      "core_combination": "只改右手无名指",
+      "technical_notes": "以当前选中的参考或配方判定其余手指，不需要指定新的掌向。",
+      "selections": {
+        "right_hand": [
+          "PE_R_HAND_RING"
+        ]
+      },
+      "custom_values": {},
+      "preview_image": "pose-guides/hand-ring.webp",
+      "reference_images": [
+        {
+          "src": "pose-guides/hand-ring.webp",
+          "notes": "映作原创姿态示意，供配置器展示。"
+        }
+      ]
+    },
+    {
+      "id": "PEP_GAZE_LENS",
+      "category": "眼神与表情",
+      "name": "只改为直视镜头",
+      "visual_effect": "瞳孔对准镜头，原头向、嘴角和眼睑继续沿用。",
+      "recommended_usage": "已有目标图的局部变化。",
+      "core_combination": "只写视线一个参数",
+      "technical_notes": "极侧脸能否自然对镜取决于既有头向，可在确需时微调头部。",
+      "selections": {
+        "gaze": [
+          "PE_GAZE_LENS"
+        ]
+      },
+      "custom_values": {},
+      "preview_image": "pose-guides/gaze.webp",
+      "reference_images": [
+        {
+          "src": "pose-guides/gaze.webp",
+          "notes": "映作原创姿态示意，供配置器展示。"
+        }
+      ]
+    },
+    {
+      "id": "PEP_GAZE_AWAY",
+      "category": "眼神与表情",
+      "name": "移向右侧画外",
+      "visual_effect": "眼睛注视人物右侧一点，头的转向另行确定。",
+      "recommended_usage": "纪实抓拍、留白构图。",
+      "core_combination": "双眼同向，侧看只要求视线",
+      "technical_notes": "人物右侧与画面右侧并非总重合。",
+      "selections": {
+        "gaze": [
+          "PE_GAZE_RIGHT"
+        ]
+      },
+      "custom_values": {},
+      "preview_image": "pose-guides/gaze-side.webp",
+      "reference_images": [
+        {
+          "src": "pose-guides/gaze-side.webp",
+          "notes": "映作原创姿态示意，供配置器展示。"
+        }
+      ]
+    },
+    {
+      "id": "PEP_SMILE",
+      "category": "眼神与表情",
+      "name": "自然闭唇微笑",
+      "visual_effect": "双侧嘴角轻抬，眼睑自然、眉间放松。",
+      "recommended_usage": "自然社交、安静棚拍。",
+      "core_combination": "闭唇浅笑＋自然睁眼",
+      "technical_notes": "视线保持当前选择；也可单换嘴部。",
+      "selections": {
+        "mouth": [
+          "PE_MOUTH_SMILE"
+        ],
+        "eyes": [
+          "PE_EYES_RELAX"
+        ]
+      },
+      "custom_values": {},
+      "preview_image": "pose-guides/smile.webp",
+      "reference_images": [
+        {
+          "src": "pose-guides/smile.webp",
+          "notes": "映作原创姿态示意，供配置器展示。"
+        }
+      ]
+    },
+    {
+      "id": "PEP_PRESS",
+      "category": "眼神与表情",
+      "name": "轻抿唇",
+      "visual_effect": "唇面轻贴，仅嘴部略有张力。",
+      "recommended_usage": "克制人物肖像。",
+      "core_combination": "只调整唇部",
+      "technical_notes": "眼睑、眼神和头向可单独选。",
+      "selections": {
+        "mouth": [
+          "PE_MOUTH_PRESS"
+        ]
+      },
+      "custom_values": {},
+      "preview_image": "pose-guides/press.webp",
+      "reference_images": [
+        {
+          "src": "pose-guides/press.webp",
+          "notes": "映作原创姿态示意，供配置器展示。"
+        }
+      ]
+    },
+    {
+      "id": "PEP_SOFT",
+      "category": "眼神与表情",
+      "name": "柔和半睁眼",
+      "visual_effect": "上眼睑轻垂，眼睛留有自然开口。",
+      "recommended_usage": "安静室内肖像、近景。",
+      "core_combination": "只调整眼睑和眉眼松紧",
+      "technical_notes": "直视、远望和垂视可按需要独立采用。",
+      "selections": {
+        "eyes": [
+          "PE_EYES_SOFT"
+        ]
+      },
+      "custom_values": {},
+      "preview_image": "pose-guides/soft.webp",
+      "reference_images": [
+        {
+          "src": "pose-guides/soft.webp",
+          "notes": "映作原创姿态示意，供配置器展示。"
+        }
+      ]
+    },
+    {
+      "id": "PEP_FOCUS",
+      "category": "角色表演",
+      "name": "冷静审视",
+      "visual_effect": "目光稳定，下眼睑轻提，口角平稳。",
+      "recommended_usage": "角色定妆、克制的时装近景。",
+      "core_combination": "对镜专注、自然闭唇、审视动词",
+      "technical_notes": "也可改为画外注视，保持其余可见信号。",
+      "selections": {
+        "gaze": [
+          "PE_GAZE_LENS"
+        ],
+        "eyes": [
+          "PE_EYES_FOCUS"
+        ],
+        "mouth": [
+          "PE_MOUTH_NEUTRAL"
+        ],
+        "acting": [
+          "PE_ACT_ASSESS"
+        ]
+      },
+      "custom_values": {},
+      "preview_image": "pose-guides/focus.webp",
+      "reference_images": [
+        {
+          "src": "pose-guides/focus.webp",
+          "notes": "映作原创姿态示意，供配置器展示。"
+        }
+      ]
+    },
+    {
+      "id": "PEP_DRAMA",
+      "category": "角色表演",
+      "name": "戏剧性回眸",
+      "visual_effect": "回身末段头沿右肩上方转回，眼神落向镜头。",
+      "recommended_usage": "角色写真、叙事性肖像。",
+      "core_combination": "右肩回望、直视、克制停顿",
+      "technical_notes": "相机仍取当前机位。若已保留原头向可只选表情和目光。",
+      "selections": {
+        "head_turn": [
+          "PE_HEAD_BACK_RIGHT"
+        ],
+        "gaze": [
+          "PE_GAZE_LENS"
+        ],
+        "mouth": [
+          "PE_MOUTH_PART"
+        ],
+        "moment": [
+          "PE_MOMENT_END"
+        ],
+        "acting": [
+          "PE_ACT_HOLD"
+        ]
+      },
+      "custom_values": {},
+      "preview_image": "pose-guides/turn-right.webp",
+      "reference_images": [
+        {
+          "src": "pose-guides/turn-right.webp",
+          "notes": "映作原创姿态示意，供配置器展示。"
+        }
+      ]
+    },
+    {
+      "id": "PEP_PROP",
+      "category": "角色表演",
+      "name": "展示手中角色道具",
+      "visual_effect": "道具握点稳，眼神可落在手的接触位置。",
+      "recommended_usage": "已有扇、杯或角色装具。",
+      "core_combination": "右手持握、注视触点、展示动词",
+      "technical_notes": "先确认道具和握点。换左手需调整对应手势。",
+      "selections": {
+        "right_hand": [
+          "PE_R_HAND_GRIP"
+        ],
+        "gaze": [
+          "PE_GAZE_NEAR"
+        ],
+        "acting": [
+          "PE_ACT_PRESENT"
+        ]
+      },
+      "custom_values": {},
+      "preview_image": "pose-guides/hand-grip.webp",
+      "reference_images": [
+        {
+          "src": "pose-guides/hand-grip.webp",
+          "notes": "映作原创姿态示意，供配置器展示。"
+        }
+      ]
+    }
+  ],
+  "validation_rules": [
+    {
+      "all": [
+        "PE_WEIGHT_LEFT",
+        "PE_L_FOOT_AIR"
+      ],
+      "message": "人物左脚被设为主承重但处于离地。"
+    },
+    {
+      "all": [
+        "PE_WEIGHT_RIGHT",
+        "PE_R_FOOT_AIR"
+      ],
+      "message": "人物右脚被设为主承重但处于离地。"
+    },
+    {
+      "all": [
+        "PE_L_FOOT_AIR",
+        "PE_R_FOOT_AIR"
+      ],
+      "message": "双脚同时离地，请确认其他有效支撑或明确动作。"
+    },
+    {
+      "all": [
+        "PE_WEIGHT_BOTH",
+        "PE_L_FOOT_AIR"
+      ],
+      "message": "双脚承重与左脚离地冲突。"
+    },
+    {
+      "all": [
+        "PE_WEIGHT_BOTH",
+        "PE_R_FOOT_AIR"
+      ],
+      "message": "双脚承重与右脚离地冲突。"
+    },
+    {
+      "all": [
+        "PE_L_LEG_OVER",
+        "PE_R_LEG_OVER"
+      ],
+      "message": "双腿同时置于对方上方，需指定唯一上下关系。"
+    },
+    {
+      "all": [
+        "PE_L_LEG_CROSS",
+        "PE_R_LEG_CROSS"
+      ],
+      "message": "双腿同时指定在对方前方，请选定前后关系。"
+    },
+    {
+      "all": [
+        "PE_EYES_CLOSED",
+        "PE_GAZE_LENS"
+      ],
+      "message": "轻闭眼时无法看见对镜的瞳孔。"
+    },
+    {
+      "all": [
+        "PE_BASE_SIT",
+        "PE_WEIGHT_LEFT"
+      ],
+      "message": "坐面坐姿选中了脚部主承重，请确认当前是端坐还是起身。"
+    },
+    {
+      "all": [
+        "PE_BASE_SIT",
+        "PE_WEIGHT_RIGHT"
+      ],
+      "message": "坐面坐姿选中了脚部主承重，请确认当前是端坐还是起身。"
+    },
+    {
+      "all": [
+        "PE_BASE_SIT",
+        "PE_WEIGHT_BOTH"
+      ],
+      "message": "坐面坐姿选中了脚部主承重，请确认当前是端坐还是起身。"
+    },
+    {
+      "all": [
+        "PE_L_ARM_HANG",
+        "PE_L_HAND_HAIR"
+      ],
+      "message": "垂臂与同侧手触发丝可能不相容，请按实际发长和肘位确认。"
+    },
+    {
+      "all": [
+        "PE_R_ARM_HANG",
+        "PE_R_HAND_HAIR"
+      ],
+      "message": "垂臂与同侧手触发丝可能不相容，请按实际发长和肘位确认。"
+    }
+  ]
+}
