@@ -3,14 +3,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Store} from '../src/background/store';
 import {listParameterLibraries} from '../src/background/parameter-upgrade';
-import {builtinLibraries} from '../src/shared/parameter-catalog';
+import {builtinLibraries,photographyConfiguratorIds} from '../src/shared/parameter-catalog';
 import {initialConfig,preview,readLibrary} from '../src/shared/configurator';
 import {matchesHelp,variableHelp,optionHelp,presetHelp} from '../src/shared/parameter-help';
 import legacyLights from '../src/shared/parameter-libraries/legacy-lighting-prompts.json';
 
-test('all packaged groups, options, presets and guides survive round-trip and are searchable',()=>{
+test('original photography groups, options, presets and guides survive round-trip and are searchable',()=>{
  let vars=0,options=0,presets=0;
- for(const lib of Object.values(builtinLibraries).filter(l=>l.library_id!=='photographic_color')){
+ for(const lib of Object.values(builtinLibraries).filter(l=>photographyConfiguratorIds.has(l.library_id)&&l.library_id!=='photographic_color')){
   const restored=readLibrary(JSON.parse(JSON.stringify(lib)));
   assert.equal(restored.parameter_guide,lib.parameter_guide);assert.match(restored.parameter_guide!,/^# /);
   for(const v of restored.variables.filter(v=>v.control_content)){

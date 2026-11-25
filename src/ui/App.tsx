@@ -39,6 +39,7 @@ import {portraitLookWorkspace,portraitLookWrites} from './portrait-look/write-cl
 
 type JobOrigin={id:string;fromQueue?:boolean};
 import {VerticalConfigurator} from './VerticalConfigurator';
+import {makeupLibraryId} from '../shared/makeup-styling';
 type DialogState={kind:'portrait-look'}|{kind:'parameters';id:string;expected:string}|{kind:'structure';id?:string;fromJob?:JobOrigin}|{kind:'extra-prompt';enableOnSave:boolean}|{kind:'characters'}|{kind:'templates';initialKind?:Template['kind'];template?:Template}|{kind:'assets';select?:boolean;view?:string}|{kind:'reference';slot:ReferenceSlot}|{kind:'settings'}|{kind:'queue'}|({kind:'job'}&JobOrigin)|{kind:'asset';id:string;fromJob?:JobOrigin}|{kind:'continue';creation:Creation;modify?:boolean};
 type Toast={id:number;text:string;error:boolean};
 type WorkbenchAction='prepare'|'generate'|'pipeline';
@@ -468,11 +469,15 @@ function Workbench(){
   <button className="button small" disabled={!!busy} onClick={()=>openParameters('camera_variation')}>镜头方案</button>
   <button className="button small" disabled={!!busy} onClick={()=>openParameters('lighting')}>光影方案</button>
   <button className="button small" disabled={!!busy} onClick={()=>openParameters('skin_surface')}>肤质参数</button>
+  <button className="button small" disabled={!!busy} onClick={()=>openParameters(makeupLibraryId)}>妆造方案</button>
   <button className="button small" disabled={!!busy} onClick={()=>openParameters('photographic_color')}>摄影色彩</button>
   <button className="button small" disabled={!!busy} onClick={()=>openParameters('image_quality')}>画质参数</button>
   {photographicUndo&&!colorUndoConflict(photographicUndo,state.draft,state.prefs.quick.characterId,state.colorRevision)&&<button className="text-button" onClick={()=>void undoPhotographic().catch(e=>notify(e.message,true))}>撤销摄影色彩应用</button>}
   {currentInputs().parameters?.map(b=><button key={b.id} className="text-button" aria-label={'移除'+b.name} onClick={()=>changeInputs({parameters:currentInputs().parameters?.filter(x=>x.id!==b.id)})}>{b.name} ×</button>)}
  </div>
+ {currentInputs().parameters?.filter(block=>block.id===makeupLibraryId).map(block=><details key={block.id} className="quiet-note">
+  <summary>本次妆造正文</summary><textarea aria-label="工作台妆造正文" rows={4} readOnly value={block.text}/>
+ </details>)}
  <PreserveEditor compact value={preserveFrom} options={preserveOptions} onChange={value=>changeRequirements({preserveFrom:value})} onOptionsChange={value=>changeRequirements({preserveOptions:value})} disabled={!!busy} mode={mode} identityEnabled={currentInputs().identity}/>
  <div className="generation-recipe-choice">
   <label>身材模板<select aria-label="本次身材模板" value={selectedBodyId??''} disabled={!!busy} onChange={e=>changeInputs({bodyTemplateId:e.target.value||undefined})}>

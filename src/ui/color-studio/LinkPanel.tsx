@@ -1,6 +1,6 @@
 import {checkModule} from '../../shared/photography-registry';
 import {useEffect,useState} from 'react';
-import {builtinLibraries,type SavedParameters} from '../../shared/parameter-catalog';
+import {builtinLibraries,photographyConfiguratorIds,type SavedParameters} from '../../shared/parameter-catalog';
 import {fromPreset,preview,type Choice} from '../../shared/configurator';
 import {retainLockedFields} from '../../shared/parameter-locks';
 import {applyColors,colorTargets} from '../../shared/color/mapping';
@@ -48,7 +48,7 @@ export function LinkPanel({initialScheme,kind,p,r,onPalette,onRecipe,onClose,not
  async function act(fn:()=>Promise<void>){if(busy)return;setBusy(true);setIssue('');try{await fn();}catch(e){setIssue((e as Error).message);setChanges(undefined);}finally{setBusy(false);}}
  return <section className="cs-link" aria-label={kind}><header><strong>{planMode?'摄影组合方案':'应用到配置器'}</strong><button onClick={onClose}>关闭面板</button></header><fieldset disabled={busy} onChange={()=>setChanges(undefined)}>
  {planMode?<><label>方案库<select aria-label="方案库" value={plan} onChange={e=>{setPlan(e.target.value);setSelected([]);}}><option value="">选择已有摄影组合</option>{plans.map(t=><option key={t.id} value={t.id}>{t.name} · v{t.version}</option>)}</select></label>
- {records.filter(row=>Object.hasOwn(builtinLibraries,row.id)).map(row=><label key={row.id}><input type="checkbox" checked={selected.includes(row.id)} onChange={()=>toggle(row.id)}/>{builtinLibraries[row.id].name}{chosenPlan?.photography?.modules.some(s=>s.id===row.id)?' · 方案已包含':''}</label>)}
+ {records.filter(row=>photographyConfiguratorIds.has(row.id)).map(row=><label key={row.id}><input type="checkbox" checked={selected.includes(row.id)} onChange={()=>toggle(row.id)}/>{builtinLibraries[row.id].name}{chosenPlan?.photography?.modules.some(s=>s.id===row.id)?' · 方案已包含':''}</label>)}
  <label>新方案名称<input value={name} onChange={e=>setName(e.target.value)}/></label><button onClick={()=>void act(savePlan)}>将所选当前配置保存到方案库</button></>:<>
  <label>目标配置器<select value={module} onChange={e=>{setModule(e.target.value);setPreset('');setTarget('');setMethod('仅色相');}}>{['lighting','image_quality','skin_surface'].map(id=><option key={id} value={id}>{builtinLibraries[id].name}</option>)}</select></label>
  <label>参数来源<select value={preset} onChange={e=>{setPreset(e.target.value);setTarget('');}}><option value="">当前配置</option>{lib.presets.map(v=><option key={v.id} value={v.id}>{v.name}</option>)}</select></label>

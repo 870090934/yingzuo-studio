@@ -9,6 +9,8 @@ import {blankTemplate} from './Templates';
 import {CountSelect,RatioSelect,VariableFields,modeLabel,variableDefaults} from './Controls';
 import {PreserveEditor,preserveError,preserveOptionsFor} from './PreserveEditor';
 import {ModificationEditor,modificationError} from './ModificationEditor';
+import {makeupLibraryId} from '../shared/makeup-styling';
+import {VerticalConfigurator} from './VerticalConfigurator';
 
 type Props={state:AppState;creation:Creation;modify?:boolean;notify:(text:string,error?:boolean)=>void;onClose:()=>void};
 function combinePreserve(inherited:PreserveSelection,template:Template):PreserveSelection{
@@ -37,6 +39,8 @@ export function Continue({state,creation,modify=false,notify,onClose}:Props){
  const [preserveFrom,setPreserveFrom]=useState<PreserveSelection>(initialPreserve);
  const [preserveOptions,setPreserveOptions]=useState<PreserveSelection>(()=>preserveOptionsFor(initialPreserve));
  const [modifications,setModifications]=useState('');
+ const [makeupText,setMakeupText]=useState('');
+ const [makeupPanel,setMakeupPanel]=useState<'closed'|'open'|'hidden'>('closed');
  const [modificationReferences,setModificationReferences]=useState<ModificationReference[]>([]);
  const [uploading,setUploading]=useState(false);
  const [referenceChoice,setReferenceChoice]=useState<'current'|'initial'>('current');
@@ -48,7 +52,8 @@ export function Continue({state,creation,modify=false,notify,onClose}:Props){
  let selectedIdentityIds:string[]=[];try{if(selectedCard)selectedIdentityIds=identitySnapshot(selectedCard).referenceIds;}catch{/* Invalid cards are reported when submitting. */}
  const identityIds=modify||recipe.identityStrategy==='none'?[]:recipe.identityStrategy==='inherit'?creation.snapshot.identity?.referenceIds??[]:selectedIdentityIds;
  const baseReferenceIds=selectReferences({mode,sourceId,identityIds,operation:modify?'edit':'create'});
- const error=(!modify&&preserveError(preserveFrom))||modificationError(modifications,modificationReferences,baseReferenceIds);
+ const editText=[modifications.trim(),makeupText,colorText].filter(Boolean).join('\n');
+ const error=(!modify&&preserveError(preserveFrom))||modificationError(modify?editText:modifications,modificationReferences,baseReferenceIds);
  const effectiveRecipe=():Template=>({...recipe,preserveFrom,preserve:[...new Set([...preserveFrom.identity,...preserveFrom.reference])]});
  function update(patch:Partial<Template>){
   setRecipe(current=>({...current,...patch}));
@@ -62,9 +67,9 @@ export function Continue({state,creation,modify=false,notify,onClose}:Props){
  async function submit(){
   if(busy||uploading)return;setBusy(true);try{
    if(error)throw new Error(error);
-   if(modify&&!modifications.trim()&&!colorText&&!modificationReferences.length)throw new Error('请写下本次想修改的内容，或添加带用途的修改参考图');
+   if(modify&&!editText&&!modificationReferences.length)throw new Error('请写下本次想修改的内容，或添加带用途的修改参考图');
    if(modify){
-    await rpc('job.create',{request:{kind:'generate',operation:'edit',parentCreationId:creation.id,referenceChoice:'current',mode:'reference',prompt:'',modifications:[modifications.trim(),colorText].filter(Boolean).join('\n'),modificationReferences,preserveFrom:emptyPreserveSelection(),preserve:[],count:1,ratio:creation.snapshot.ratio,batch:'variants',forceNew:true}});
+    await rpc('job.create',{request:{kind:'generate',operation:'edit',parentCreationId:creation.id,referenceChoice:'current',mode:'reference',prompt:'',modifications:editText,modificationReferences,preserveFrom:emptyPreserveSelection(),preserve:[],count:1,ratio:creation.snapshot.ratio,batch:'variants',forceNew:true}});
    }else{
     const plans=[{template:effectiveRecipe(),variables:values},...additional];
     const requests=plans.map(({template,variables},index):CreateRequest=>{
@@ -85,7 +90,12 @@ export function Continue({state,creation,modify=false,notify,onClose}:Props){
  async function save(copy:boolean){
   setBusy(true);try{const template={...effectiveRecipe(),batch,name:saveName.trim(),...(copy?{id:'',isDefault:false}:{})};const conflict=preserveError(preserveFrom);if(conflict)throw new Error(conflict);validateTemplate(template);const saved=await rpc<Template>('template.save',{template});setRecipe(saved);setSaveName(saved.name);notify(copy||!recipe.id?'已保存为新模板':'模板已更新，历史作品保留原版本');}catch(reason){notify((reason as Error).message,true);}finally{setBusy(false);}
  }
- return <div className="continue-layout"><aside className="continue-reference"><AssetImage id={sourceId} full className="continue-preview" alt={modify?'本次局部修改底图':'本次创作参考'}/><span className="eyebrow">{modify?'以这张作品为底图':'从这张作品出发'}</span><h3>{state.assets.find(asset=>asset.id===creation.assetId)?.name||'选中的作品'}</h3><p className="muted">{modify?'仅修改本次指定部分，未指定区域保持当前底图不变。人物、姿势、手势和构图延续当前图。':creation.snapshot.identity?`默认继承「${creation.snapshot.identity.name}」及这张作品的人物版本。`:'这张作品未使用人物卡。'}</p>
+ return <>
+  {makeupPanel!=='closed'&&<section hidden={makeupPanel!=='open'} aria-label="局部妆造配置">
+   <button type="button" className="text-button" onClick={()=>setMakeupPanel('hidden')}>返回局部修改</button>
+   <VerticalConfigurator initialId={makeupLibraryId} temporary notify={notify} onApply={block=>{setMakeupText(block.text);setMakeupPanel('hidden');}}/>
+  </section>}
+  {makeupPanel!=='open'&&<div className="continue-layout"><aside className="continue-reference"><AssetImage id={sourceId} full className="continue-preview" alt={modify?'本次局部修改底图':'本次创作参考'}/><span className="eyebrow">{modify?'以这张作品为底图':'从这张作品出发'}</span><h3>{state.assets.find(asset=>asset.id===creation.assetId)?.name||'选中的作品'}</h3><p className="muted">{modify?'仅修改本次指定部分，未指定区域保持当前底图不变。人物、姿势、手势和构图延续当前图。':creation.snapshot.identity?`默认继承「${creation.snapshot.identity.name}」及这张作品的人物版本。`:'这张作品未使用人物卡。'}</p>
   {!modify&&<Field label="画面参考"><select value={referenceChoice} disabled={busy||uploading} onChange={event=>setReferenceChoice(event.target.value as 'current'|'initial')}><option value="current">当前作品</option><option value="initial" disabled={!creation.snapshot.initialSourceId}>最初样片{!creation.snapshot.initialSourceId?'（无）':''}</option></select></Field>}
   {!modify&&recipe.mode==='prompt'&&<div className="quiet-note">提示词模式：画面参考不传入生图；参考图保留项来自反推描述，人物参考按下方策略继承。</div>}
   {modify&&<div className="quiet-note">只使用当前底图与本次修改附件。历史人物卡和旧配方不会作为重画要求传入。</div>}
@@ -118,7 +128,13 @@ export function Continue({state,creation,modify=false,notify,onClose}:Props){
    <PreserveEditor value={preserveFrom} options={preserveOptions} onChange={setPreserveFrom} onOptionsChange={setPreserveOptions} disabled={busy} mode={mode}/>
   </>}
   {!modify&&<p className="requirements-note">上一张作品的效果已作为创作基础。这里只填写本次新变化、添加本次参考图；旧修改要求不会再次执行，也不会覆盖新模板。</p>}
+  {modify&&<div className="actions">
+   <button className="button small" disabled={busy||uploading} onClick={()=>setMakeupPanel('open')}>选择局部妆造</button>
+   {makeupText&&<><button className="text-button" disabled={busy} onClick={()=>{setMakeupText('');setMakeupPanel('closed');}}>移除局部妆造</button>
+    <details><summary>本次局部妆造正文</summary><textarea aria-label="局部妆造正文" readOnly rows={4} value={makeupText}/></details></>}
+  </div>}
   <ModificationEditor modifications={modifications} references={modificationReferences} onChange={setModifications} onReferencesChange={setModificationReferences} baseReferenceIds={baseReferenceIds} mode={mode} disabled={busy} onUploadingChange={setUploading} localEdit={modify}/>
   <div className="actions sticky-actions"><button className="primary" aria-label={modify?'生成局部修改版本':'开始继续创作'} disabled={busy||uploading||!!error} onClick={()=>void submit()}><Icon name="spark"/>{uploading?'图片上传中…':busy?'正在提交…':modify?'生成局部修改版本':`开始继续创作 · ${additional.length?(additional.length+1)+' 套方案 · ':''}${totalCount} 张`}</button><button className="button" onClick={onClose} disabled={busy||uploading}>返回作品</button></div>
- </div></div>;
+ </div></div>}
+ </>;
 }
