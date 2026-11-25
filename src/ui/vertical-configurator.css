@@ -77,3 +77,15 @@
 .vc-swatches span{flex:1}
 .vc-candidate fieldset label{display:flex;align-items:center;justify-content:space-between;gap:4px}
 .vc-candidate fieldset input{width:4em}
+
+.wardrobe-layers{margin:8px 0 10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+.wardrobe-layers>span,.wardrobe-selection dt{color:var(--muted)}
+.wardrobe-layers ul{display:grid;gap:5px;list-style:none;margin:6px 0 0;padding:0}
+.wardrobe-layers li{display:grid;grid-template-columns:4em minmax(0,1fr);gap:7px;padding:5px 8px;border-left:3px solid #c39888;background:#f6eeea;border-radius:3px;overflow-wrap:anywhere}
+.wardrobe-layers li:nth-child(2){border-left-color:#9f756c}
+.wardrobe-layers li:nth-child(3){border-left-color:#795553}
+.wardrobe-selection dl{margin:6px 0 10px}
+.wardrobe-selection dl>div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px;margin-top:4px}
+.wardrobe-selection dd{margin:0;overflow-wrap:anywhere}
+.wardrobe-references{margin-top:8px}
+.wardrobe-references ul{margin:5px 0;padding-left:1.4em}
