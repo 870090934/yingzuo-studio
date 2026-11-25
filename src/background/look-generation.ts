@@ -38,7 +38,12 @@ export async function planLookGeneration(repo:LookDraft,request:CreateRequest):P
  if(snapshot.ratio!==(request.ratio??q.ratio))throw Error('工作台画幅与镜头参数的派生画幅不同，请先统一画幅');
  const adopted:FrozenLook['adopted'][number][]=[],entries=state.journal.filter(e=>active.some(([,k])=>k.origin?.kind==='look'&&k.origin.receiptId===e.receipt.id));
  const latest=entries.at(-1);if(!latest)return stale();
- const view=await inspectLook(host,{creationKey:state.creationKey,look:latest.receipt.look,mode:latest.receipt.mode,picked:[]});
+ const views=new Map<string,Awaited<ReturnType<typeof inspectLook>>>();
+ for(const entry of entries){
+  const ref=entry.receipt.look,token=JSON.stringify([ref.id,ref.revision]);
+  if(!views.has(token))views.set(token,await inspectLook(host,{creationKey:state.creationKey,look:ref,mode:entry.receipt.mode,picked:[]}));
+ }
+ const view=views.get(JSON.stringify([latest.receipt.look.id,latest.receipt.look.revision]))!;
  if(view.taskRatio!==snapshot.ratio&&!view.stopReason)throw Error('预览派生画幅与任务不一致，请重新检查镜头设置');
  if(view.stopReason||view.bodyState!=='current')throw Error(view.stopReason?.message??'当前正文无法编译');
  for(const [key,k] of active){
@@ -49,7 +54,9 @@ export async function planLookGeneration(repo:LookDraft,request:CreateRequest):P
   if(!entry||!row?.after||!value||!owner||value.digest!==row.after.digest||
      entry.contextEpoch!==state.epoch||!same(entry.receipt.card,person.card)||
      entry.confirmed?.ownerRefs.find(o=>o.owner===k.owner)?.libraryDigest!==owner.libraryDigest)return stale();
-  const issue=view.differences.find(d=>d.effectiveKey===key)?.reason;
+  const source=views.get(JSON.stringify([entry.receipt.look.id,entry.receipt.look.revision]))!;
+  if(source.stopReason)throw Error(source.stopReason.message);
+  const issue=source.differences.find(d=>d.effectiveKey===key)?.reason;
   if(issue)throw Error(issue.message);
   adopted.push({effectiveKey:key,value,owner,sourceLook:entry.receipt.look,lookTitle:entry.receipt.lookTitle,parameterName:row.name,mode:entry.receipt.mode,receiptId:entry.receipt.id});
  }

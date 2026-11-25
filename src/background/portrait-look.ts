@@ -4,13 +4,22 @@ import {blockRatio} from '../shared/camera-ratio';
 import type {Snapshot} from '../shared/types';
 import {portraitLookSchema,type Context,type Difference,type Inspection,type InspectChoice,type Origin,
  type Owner,type PortraitLookAPI,type Reason,type Receipt,type Value} from '../shared/portrait-look';
-import {compileOwner,digest,optionGroups,owners,recoverChoice} from './look-owners';
+import {compileOwner,digest,optionGroups,owners,recoverChoice,visibleLooks} from './look-owners';
 import type {LookHost} from './look-context';
 
 const reason=(code:Reason['code'],message:string,keys:string[]=[]):Reason=>({code,message,keys});
 
 const legacy:Origin={kind:'draft'};
-export const address=(c:Context,owner:Owner,key:string)=>JSON.stringify([c.workspaceId,c.creationKey,c.shot.id,'frame',owner,key]);
+function subjectOwner(owner:Owner){return owner==='skin_surface'||owner==='female_body';}
+export function protectedKeys(context:Context,owner:Owner,variable:string,changesHue=false){
+ const rule=changesHue?/色彩|色调|肤色|白平衡/:
+  owner==='lighting'?/光照|光影|光比|光线|布光|高光|阴影/:
+  owner==='skin_surface'?/肤质|皮肤纹理|毛孔|磨皮|修饰|妆容|妆面/:
+  owner==='image_quality'?/画质|成像|锐度|颗粒|清晰度/:
+  owner==='camera_variation'?(variable==='aspect_ratio'||variable==='task.ratio'?/画幅|宽高比/:/镜头|机位|构图|景别|透视/):undefined;
+ return context.protections.filter(item=>rule?.test(item.key));
+}
+export const address=(c:Context,owner:Owner,key:string)=>JSON.stringify([c.workspaceId,c.creationKey,c.shot.id,subjectOwner(owner)?'subject/'+c.person?.id:'frame',owner,key]);
 
 // The caller supplies receipts in commit order, never the currently displayed catalog item.
 // Reconfirming the same value still changes its origin. Undo carries the restored origin.
@@ -38,6 +47,10 @@ export async function inspectLook(host:LookHost,req:InspectChoice,receipts:reado
  if(!look||typeof look.id!=='string'||typeof look.revision!=='string')throw Error('风格引用无效');
  let stopReason=staleLook?reason('STALE_PLAN','风格目录版本已变化，请重新打开'):host.stopReason;
  let reliable=!!snapshot&&!host.stopReason&&!staleLook&&req.creationKey===context.creationKey;
+ const boundBody=snapshot?.inputs?.parameters?.find(b=>b.id==='female_body')?.bodySubject;
+ if(boundBody&&(boundBody.cardId!==context.person?.card.id||boundBody.revision!==context.person.card.revision)){
+  stopReason??=reason('SCOPE_UNSUPPORTED','当前身材配置属于其他人物或旧人物版本，请重新应用或移除该配置');
+ }
  const currentKeys:Inspection['effective'][number][]=[];
  if(req.creationKey!==context.creationKey)stopReason=reason('STALE_CONTEXT','创作或人物已切换，请重新打开');
  const origins=authoritativeOrigins??currentOrigins(context.creationKey,receipts);
@@ -47,8 +60,8 @@ export async function inspectLook(host:LookHost,req:InspectChoice,receipts:reado
  for(const owner of owners){
   const data=libraries[owner], block=blocks.find(b=>b.id===owner);
   const current=recoverChoice(data,block);
-  if(!current){reliable=false;stopReason??=reason('REBUILD_OWNER',data.lib.name+'旧块与编译结果不一致，请在原编辑器重建');}
-  else if(block){baseline[owner]=current;choices[owner]=structuredClone(current);}
+  if(!current&&(owner==='photographic_color'||owner==='camera_variation')){reliable=false;stopReason??=reason('REBUILD_OWNER',data.lib.name+'旧块与编译结果不一致，请在原编辑器重建');}
+  else if(block&&current){baseline[owner]=current;choices[owner]=structuredClone(current);}
   if(block&&current){
    for(const variable of data.lib.variables){
     const ids=effective(data.lib,current)[variable.id]??[], custom=current.custom_values[variable.id];
@@ -59,7 +72,10 @@ export async function inspectLook(host:LookHost,req:InspectChoice,receipts:reado
   }
   const desired=staleLook?undefined:entry?.modules[owner];if(!desired)continue;
   const old=current?effective(data.lib,current):{};
-  for(const {v,ids} of optionGroups(data,desired)){
+  for(const {v,ids:proposed} of optionGroups(data,desired)){
+   const body=owner==='female_body',target=subjectOwner(owner)?'subject':'frame';
+   // Preserve other physical constraints selected in the body editor.
+   const ids=body?[...new Set([...(old[v.id]??[]).filter(id=>id!=='@original'),...proposed])]:proposed;
    const field=owner+'/'+v.id, key=address(context,owner,v.id), group=JSON.stringify([look.id,look.revision,key]);
    const caption=(keys:string[])=>keys.map(id=>v.options.find(o=>o.id===id)?.name??id).join('、');
    const beforeText=current?.custom_values[v.id]||caption(old[v.id]??[]);
@@ -70,15 +86,17 @@ export async function inspectLook(host:LookHost,req:InspectChoice,receipts:reado
     ...blocks.filter(b=>b.id!==owner).map(b=>b.text)].filter(Boolean).join('\n');
    const changesHue=v.options.some(o=>ids.includes(o.id)&&o.semantic?.scope==='overall'&&o.semantic?.concept==='hue_bias'&&!o.id.endsWith('_NEUTRAL'));
    const neutralConflict=changesHue&&/(保持|保留|维持|锁定)[^。；\n]{0,8}中性(色彩|色调|灰|白平衡)?/.test(neutralText);
-   const protectedFields=context.protections.filter(p=>changesHue?/色彩|色调|肤色|白平衡/.test(p.key):
-    owner==='camera_variation'&&v.id==='aspect_ratio'&&/画幅|宽高比/.test(p.key));
-   const issue=protectedFields.length&&!identical?reason('LOCKED','当前保留项要求保护'+protectedFields.map(p=>p.key).join('、'),[key]):
+   const protectedFields=protectedKeys(context,owner,v.id,changesHue);
+   const issue=!current?reason('REBUILD_OWNER','请先在'+data.lib.name+'编辑器重新应用当前配置',[key]):
+    body&&(!block?.bodySubject||block.bodySubject.cardId!==context.person?.card.id||block.bodySubject.revision!==context.person.card.revision)?reason('SCOPE_UNSUPPORTED','请先在身材编辑器为当前人物应用女性身材参数，再选用保形约束',[key]):
+    owner==='lighting'&&old.LM?.includes('LM10')&&!identical?reason('LOCKED','当前草稿锁定原布光',[key]):
+    protectedFields.length&&!identical?reason('LOCKED','当前保留项要求保护'+protectedFields.map(p=>p.key).join('、'),[key]):
     data.locks.includes(v.id)&&!identical?reason('LOCKED','该参数已在原编辑器锁定',[key]):
     neutralConflict?reason('CONFLICT','当前画面要求保留中性色彩',[key]):undefined;
-   const row:Difference={id:group,group,suggestionId:group,owner,name:v.name,target:'frame',effectiveKey:key,before,after,
+   const row:Difference={id:group,group,suggestionId:group,owner,name:v.name,target,effectiveKey:key,before,after,
     beforeOrigin,afterOrigin:{kind:'look',look},kind:before?(identical?'reconfirm':'replace'):'add',
-    state:issue?(issue.code==='LOCKED'?'locked':'conflict'):identical?'adopted':'available',reason:issue,source:'selection'};
-   rows.push(row);suggestions.push({id:group,look,owner,variableId:v.id,optionIds:ids,operation:identical?'reconfirm':'set',target:'frame',scope:['frame'],dependsOn:[]});
+    state:issue?(issue.code==='LOCKED'?'locked':issue.code==='SCOPE_UNSUPPORTED'||issue.code==='REBUILD_OWNER'?'unsupported':'conflict'):identical?'adopted':'available',reason:issue,source:'selection'};
+   rows.push(row);suggestions.push({id:group,look,owner,variableId:v.id,optionIds:ids,operation:identical?'reconfirm':'set',target,scope:[subjectOwner(owner)?'subject/'+context.person?.id:'frame'],dependsOn:[]});
    if(owner==='camera_variation'&&v.id==='aspect_ratio'){
     const ratio=blockRatio(data.lib,{selections:{[v.id]:ids},custom_values:{}}), prev=snapshot?.ratio??host.defaultRatio;
     if(ratio){
@@ -141,7 +159,7 @@ export async function inspectLook(host:LookHost,req:InspectChoice,receipts:reado
 export function createLookAPI(read:()=>Promise<LookHost>):Pick<PortraitLookAPI,'open'|'inspect'>{
  return {
   async open(){const h=await read();return {schema:portraitLookSchema,readOnly:true,operations:['open','inspect'],context:h.context,creationKey:h.context.creationKey,
-   pending:[],capabilities:owners,looks:h.entries.map(e=>e.summary),stopReason:h.stopReason??(!h.entries.length?reason('EMPTY_CATALOG','当前没有可用联调条目'):undefined)};},
+   pending:[],capabilities:owners,looks:visibleLooks(h.entries),stopReason:h.stopReason??(!h.entries.length?reason('EMPTY_CATALOG','当前没有可用联调条目'):undefined)};},
   async inspect(req){return inspectLook(await read(),req);},
 
  };

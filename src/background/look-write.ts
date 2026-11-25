@@ -1,8 +1,8 @@
 import {generationPrompt} from '../shared/domain';
 import { readLookContext, type LookHost } from './look-context';
 import { LookDraft, effectiveBlocks, lookDraftId, same, storedOutcome, type Ledger, type OwnerPatch, type Entry } from './look-draft';
-import { compileOwner, digest, owners, recoverChoice } from './look-owners';
-import { inspectLook } from './portrait-look';
+import { compileOwner, digest, owners, recoverChoice, visibleLooks } from './look-owners';
+import { inspectLook,protectedKeys } from './portrait-look';
 import { Store } from './store';
 import { normalizeGenerationInputs } from '../shared/preparation';
 import type { InspectChoice, Operation, Outcome, Reason, Receipt, Origin, Inspection } from '../shared/portrait-look';
@@ -111,7 +111,7 @@ export class LookWriter implements PortraitLookWriteAPI {
  async open():Promise<WriteDirectory>{
   const s=await this.repo.start(),h=await hostFor(this.repo.db,s);
   return {schema:2,readOnly:false,operations:['open','inspect','dispatch','check'],creationKey:s.creationKey,
-   pending:(s.pending??[]).map(({creationKey,requestId,action})=>({creationKey,requestId,action})),context:h.context,looks:h.entries.map(e=>e.summary),capabilities:owners,stopReason:h.stopReason,
+   pending:(s.pending??[]).map(({creationKey,requestId,action})=>({creationKey,requestId,action})),context:h.context,looks:visibleLooks(h.entries),capabilities:owners,stopReason:h.stopReason,
    features:{persistentReceipts:true,undo:true,lookGeneration:true,history:true,settleMissing:true}};
  }
  async inspect(choice:InspectChoice){
@@ -210,8 +210,8 @@ export class LookWriter implements PortraitLookWriteAPI {
    for(const w of old.writes){
     if(w.difference.kind==='reconfirm')continue;
     const d=currentView.differences.find(row=>row.effectiveKey===w.difference.effectiveKey);
-    const rule=w.difference.owner==='photographic_color'?/色彩|色调|肤色|白平衡/:/画幅|宽高比/;
-    if(d?.state==='locked'||h.context.protections.some(p=>rule.test(p.key)))reject('LOCKED','当前保护项与撤销目标冲突');
+    const variable=JSON.parse(w.difference.effectiveKey).at(-1);
+    if(d?.state==='locked'||protectedKeys(h.context,w.difference.owner,variable,variable==='PC_A01_HUE_BIAS').length)reject('LOCKED','当前保护项与撤销目标冲突');
    }
    const reversed=old.writes.map(({difference:d})=>({generation:gen,difference:{...d,before:d.after,after:d.before,
     beforeOrigin:s.keys[d.effectiveKey]?.origin??null,afterOrigin:d.beforeOrigin,kind:!d.before?'remove' as const:'replace' as const}}));

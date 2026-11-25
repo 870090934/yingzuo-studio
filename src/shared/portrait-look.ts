@@ -1,5 +1,5 @@
 export const portraitLookSchema = 1 as const;
-export type Owner = 'camera_variation' | 'photographic_color';
+export type Owner = 'camera_variation' | 'photographic_color' | 'lighting' | 'skin_surface' | 'female_body' | 'image_quality';
 export type Mode = 'full' | 'short';
 export type Ratio = 'auto' | '1:1' | '3:4' | '4:3' | '9:16' | '16:9';
 export type Ref = { id: string; revision: string };
@@ -12,7 +12,10 @@ export interface Context {
   references: readonly Slot[]; locks: readonly string[]; protections: readonly {target:string; key:string; description:string}[]; owners: readonly OwnerRef[];
   authority: 'current'|'sync-pending'; capabilities: readonly Owner[];
 }
-export interface LookSummary extends Ref { title: string; category: string; description: string; referenceAssetIds: readonly string[] }
+export interface LookSummary extends Ref { title: string; category: string; description: string; referenceAssetIds: readonly string[];
+ catalogKind?:'portrait'|'layout'|'technique'; availability?:'available'|'partial'|'reference'; limitation?:string;
+ brief?:{full:string;short:string}; scenarios?:readonly string[]; illustrations?:readonly {src:string;alt:string;caption?:string}[];
+}
 export interface Suggestion {
   id: string; look: Ref; owner: Owner; variableId: string; optionIds: readonly string[];
   operation: 'set'|'remove'|'reconfirm'; target: 'frame'|'subject'; scope: readonly string[]; dependsOn: readonly string[];

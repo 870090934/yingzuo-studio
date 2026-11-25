@@ -154,7 +154,7 @@ export function VerticalConfigurator({initialId,activeBlocks=[],notify,onApply}:
    const blockId=lib.source_library_id??id;
    const options=new Set(lib.variables.flatMap(v=>v.options.map(o=>o.id)));
    const optionIds=result.codes.map(code=>code.split('·').at(-1)!).filter(code=>options.has(code));
-   setSaving(true);await onApply({...(choice.gradingRecipe?{gradingRecipe:choice.gradingRecipe}:{}),id:blockId,name:lib.name,text:result.text,...(colorLibrary?{libraryVersion:lib.version,presetId:state.preset||undefined}:{}),ratio:blockRatio(lib,choice),...(choice.adoptedPalette?{adoptedPalette:structuredClone(choice.adoptedPalette)}:{}),...(['camera_variation','lighting','photographic_color'].includes(blockId)?{optionIds:[...new Set(optionIds)]}:{})},append);
+   setSaving(true);await onApply({...(['lighting','female_body','skin_surface','image_quality'].includes(blockId)?{lookChoice:structuredClone(choice)}:{}),...(choice.gradingRecipe?{gradingRecipe:choice.gradingRecipe}:{}),id:blockId,name:lib.name,text:result.text,...(colorLibrary?{libraryVersion:lib.version,presetId:state.preset||undefined}:{}),ratio:blockRatio(lib,choice),...(choice.adoptedPalette?{adoptedPalette:structuredClone(choice.adoptedPalette)}:{}),...(['camera_variation','lighting','photographic_color'].includes(blockId)?{optionIds:[...new Set(optionIds)]}:{})},append);
   }catch(e){notify((e as Error).message,true);}finally{setSaving(false);}
  }
  function replaceLayer(index:number,layer:Layer){

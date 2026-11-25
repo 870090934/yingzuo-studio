@@ -8,7 +8,7 @@ import { LookWriter } from '../src/background/look-write';
 import { DraftStore } from '../src/background/draft';
 import { exportBackup,importBackup } from '../src/background/backup';
 import { readLookContext } from '../src/background/look-context';
-import { compileOwner, recoverChoice,digest } from '../src/background/look-owners';
+import { compileOwner, recoverChoice,digest,legacyLook } from '../src/background/look-owners';
 import { generationPrompt } from '../src/shared/domain';
 import { builtinLibraries } from '../src/shared/parameter-catalog';
 import { initialConfig } from '../src/shared/configurator';
@@ -25,7 +25,7 @@ async function fixture(){
  await db.saveAsset({id:'photo',name:'参考',kind:'portrait',createdAt:1,width:1,height:1,size:1,mime:'image/png',collection:'',favorite:false,tags:[],
   blob:new Blob(['1']),thumb:new Blob(['1'])});
  const repo=new LookDraft(db,local),api=new LookWriter(repo),directory=await api.open();
- const base={creationKey:directory.creationKey,look:directory.looks[0],mode:'full' as Mode,picked:[] as string[]};
+ const base={creationKey:directory.creationKey,look:legacyLook(directory.context.owners),mode:'full' as Mode,picked:[] as string[]};
  async function select(owner:Owner,client=api){
   const browse=await client.inspect(base),row=browse.differences.find(r=>r.owner===owner&&r.source==='selection')!;
   const view=await client.inspect({...base,picked:[row.id]});
@@ -180,14 +180,15 @@ test('BC: two windows race to register or close a missing request; an already re
  const wait=await api.check(base.creationKey,pending.requestId,true);
  assert.ok(wait.state==='unknown'&&wait.pending);assert.equal((await repo.current())!.pending.length,1);
 });
-test('BC: authoritative history survives an empty catalog, unavailable library, and subject switch',async()=>{
+test('BC: authoritative history survives a retired suggestion, unavailable library, and subject switch',async()=>{
  const {select,repo,api,db,base}=await fixture();
  const applied=await api.dispatch(await select('camera_variation'));assert.ok(applied.state==='applied');
  const original=(await api.history(base.creationKey)).receipts[0];assert.equal(original.canUndo,true);
  const lib=JSON.parse(JSON.stringify(builtinLibraries.camera_variation).replaceAll('"R02"','"R02_custom"'));
  const config=initialConfig(lib);config.library=lib;
  await db.put('meta',{id:'parameter-library:camera_variation',value:{id:'camera_variation',version:1,config}});
- assert.deepEqual((await api.open()).looks,[]);
+ assert.equal((await api.open()).looks.length,8);
+ assert.equal((await api.inspect(base)).stopReason?.code,'STALE_PLAN');
  assert.deepEqual((await api.history(base.creationKey)).receipts,[{...original,canUndo:false}]);
  const s=(await repo.current())!;await repo.set({prefs:{...s.prefs,quick:{...s.prefs.quick,characterId:''}}});
  await db.put('meta',{id:'parameter-library:camera_variation',value:{invalid:true}});
@@ -249,4 +250,37 @@ test('D: alternate channel and attachment order cannot silently change a frozen 
  const image=(await db.get('images','photo'))!;
  await db.put('images',{...image,blob:new Blob(['different bytes'])});
  await assert.rejects(()=>frozenImageBlobs(db,frozen),/已变更/);
+});
+
+test('six libraries opt in independently, keep a person-bound body block and undo without dropping the other owners',async()=>{
+ const {repo,api,db}=await fixture(),directory=await api.open();
+ const base={creationKey:directory.creationKey,look:directory.looks.find(l=>l.id==='PS01')!,picked:[],mode:'short' as const};
+ const state=(await repo.current())!,host=await readLookContext(db,repo,state);
+ const body=compileOwner(host.libraries.female_body,{selections:{physics:['PH01']},custom_values:{}},false).block;
+ const draft=structuredClone(state.draft);draft.inputs!.parameters=[{...body,bodySubject:{cardId:'other',revision:'2'}}];
+ const drafts=new DraftStore(repo);await drafts.save(draft,state.draft);
+ const unavailable=(await api.inspect(base)).differences.find(d=>d.owner==='female_body')!;
+ assert.equal(unavailable.state,'unsupported');
+ assert.equal((await api.inspect({...base,picked:[unavailable.id]})).approval,undefined);
+ const previous=structuredClone(draft);draft.inputs!.parameters![0].bodySubject={cardId:'alice',revision:'2'};
+ await drafts.save(draft,previous);
+ const appliedBody=structuredClone((await repo.current())!.draft.inputs!.parameters![0]);
+ const first=await api.inspect(base),mains=first.differences.filter(row=>row.source==='selection');
+ const apply=async(ids:string[])=>{
+  const view=await api.inspect({...base,picked:ids});assert.ok(view.approval,view.stopReason?.message??"应生成确认回执");
+  const out=await api.dispatch({creationKey:base.creationKey,requestId:crypto.randomUUID(),action:'apply',approval:view.approval!});
+  assert.ok(out.state==='applied');return out.receiptId;
+ };
+ await apply(mains.filter(d=>d.owner!=='female_body').map(d=>d.id));
+ const last=await apply(mains.filter(d=>d.owner==='female_body').map(d=>d.id));
+ const edited=(await repo.current())!,inputs=edited.draft.inputs!;
+ const plan=await planLookGeneration(repo,{kind:'generate',inputs,prompt:edited.draft.prompt});
+ assert.ok(plan);assert.equal(new Set(plan.preview.frozen.adopted.map(v=>v.owner.owner)).size,6);
+ assert.deepEqual(inputs.parameters!.find(b=>b.id==='female_body')?.optionIds,['PH01','PH08','PH09']);
+ assert.deepEqual(plan.preview.frozen.attachments.map(a=>a.asset.id),['photo']);
+ assert.equal(plan.preview.frozen.selectedText,generationPrompt(plan.snapshot));
+ assert.equal((await api.dispatch({creationKey:base.creationKey,requestId:'undo-physics',action:'undo',receiptId:last})).state,'undone');
+ const after=(await repo.current())!.draft.inputs!.parameters!;
+ assert.deepEqual(after.find(b=>b.id==='female_body'),appliedBody);
+ assert.equal(after.length,6);
 });

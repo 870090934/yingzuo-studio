@@ -37,7 +37,7 @@ async function run(){
   await first('prefs.save',{prefs:{quick:{characterId:card.id,ratio:'1:1',mode:'prompt',count:1}}});
   await first('draft.save',{prompt:'隔离验收',inputs:{source:false,identity:true,recipe:true,white:false,decompose:false}});
   const open=await first('portraitLook.open',{schema:2});assert.equal(open.stopReason,undefined);
-  const key=open.creationKey,choice={creationKey:key,look:open.looks[0],picked:[],mode:'full'};
+  const key=open.creationKey,choice={creationKey:key,look:{id:'integration-camera-color',revision:['1',...open.context.owners.filter(r=>['camera_variation','photographic_color'].includes(r.owner)).map(r=>r.libraryDigest)].join('.')},picked:[],mode:'full'};
   const inspect=(call,chosen)=>call('portraitLook.inspect',{schema:2,choice:{...choice,picked:chosen}});
   const main=(await inspect(first,[])).differences.filter(r=>r.source==='selection');
   async function prepare(call,owner,requestId){

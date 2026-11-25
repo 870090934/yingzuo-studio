@@ -65,6 +65,7 @@ function StyleDetails({look}: {look: CatalogLook}) {
       <span className="pl-category">{[catalogCategory(look),catalogAvailability(look)].filter(Boolean).join(' · ')}</span>
       <h4>{look.title}</h4><p>{look.description}</p>
       {!!look.scenarios?.length&&<p className="pl-scenarios"><strong>适用场景</strong> {look.scenarios.join('、')}</p>}
+      {look.brief&&<details className="pl-hint"><summary>拍摄简报 · 手动参考</summary><p>{look.brief.full}</p><p>{look.brief.short}</p></details>}
       {look.limitation&&<p className="pl-hint">{look.limitation}</p>}
       {look.catalogKind&&!hasIllustrations&&<p className="pl-hint">图例待补</p>}
     </div>

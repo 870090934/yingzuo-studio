@@ -52,7 +52,7 @@ async function run(){
   }
   async function inspect(picked=[]){
     const directory=await rpc('portraitLook.open',{schema:2});
-    const look=directory.looks[0];
+    const look={id:'integration-camera-color',revision:['1',...directory.context.owners.filter(r=>['camera_variation','photographic_color'].includes(r.owner)).map(r=>r.libraryDigest)].join('.')};
     return rpc('portraitLook.inspect',{schema:2,choice:{creationKey:directory.creationKey,look:{id:look.id,revision:look.revision},mode:'full',picked}});
   }
   const hand='FE05 收尾 · 备份合成草稿';
@@ -161,7 +161,9 @@ async function run(){
     await look.getByText(/当前草稿已采用人像风格/).waitFor();
     await shot('look-capability');
     evidence.cases.push('ordinary and adopted-Look hints differ; only Look request is gated; ordinary requests reach their own input validation and queue stays empty');
-    const color=readBack.differences.find(row=>row.source==='selection'&&row.owner==='photographic_color');
+    const directory=await rpc('portraitLook.open',{schema:2});
+    const visible=await rpc('portraitLook.inspect',{schema:2,choice:{creationKey:directory.creationKey,look:directory.looks[0],mode:'full',picked:[]}});
+    const color=visible.differences.find(row=>row.source==='selection'&&row.owner==='photographic_color');
     await look.getByRole('checkbox',{name:'摄影色彩 '+color.name,exact:true}).check();
     await button(look,'检查并确认').click();
     await page.evaluate(()=>{
@@ -225,14 +227,14 @@ async function run(){
     await rpc('parameters.save',{id:library.library_id,version:0,config:{library,choice:{selections:{},custom_values:{}},
       preset:'',favorites:[],compact:false,cards:false}});
     await button(look,'刷新预览').click();
-    await look.getByText('暂无可查看的风格。',{exact:true}).waitFor();
+    await look.getByText(/当前自定义专业库缺少兼容参数/).first().waitFor();
     const history=look.getByRole('region',{name:'当前创作的操作回执'});
     await history.getByText(/采用 ·/).first().click();
     await history.getByText('回执 '+receiptId,{exact:true}).waitFor();
     await history.getByText(/测试人物/).waitFor();
     await history.scrollIntoViewIfNeeded();
     await shot('history-empty-catalog');
-    evidence.cases.push('persisted receipt is independently read and expanded while the actual catalog is empty');
+    evidence.cases.push('persisted receipt is independently read and expanded after replacing the camera library with an empty library');
 
     assert.deepEqual(evidence.errors,[]);
     for(const file of ['ui.js','background.js']){

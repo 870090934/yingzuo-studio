@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {Store,TABLES} from '../src/background/store';
 import {createLookAPI,inspectLook} from '../src/background/portrait-look';
 import {readLookContext} from '../src/background/look-context';
-import {compileOwner} from '../src/background/look-owners';
+import {compileOwner,legacyLook} from '../src/background/look-owners';
 
 import {blank,initialConfig,preview} from '../src/shared/configurator';
 import {DEFAULT_PREFS} from '../src/shared/defaults';
@@ -24,7 +24,7 @@ async function fixture(){
   blob:new Blob(['1']),thumb:new Blob(['1'])});
  const before=()=>Promise.all(TABLES.map(t=>store.all(t)));
  const api=createLookAPI(read),opened=await api.open();
- const choice={creationKey:opened.creationKey,look:opened.looks[0],picked:[] as string[],mode:'full' as const};
+ const choice={creationKey:opened.creationKey,look:legacyLook(opened.context.owners),picked:[] as string[],mode:'full' as const};
  return {store,local,read,before,api,opened,choice};
 }
 test('A reads real owners, previews full and short, expands only selected groups, leaves all stores unchanged',async()=>{
@@ -110,9 +110,9 @@ test('owner lock and edited professional option are read from the saved library 
  option.prompt='当前本地色库的玫瑰灰粉描述';option.semantic!.phrase='本地粉调';
  const config={...initialConfig(library),library,lockedVariables:['PC_A01_HUE_BIAS']},record={id:owner,version:6,config};
  await store.put('meta',{id:'parameter-library:'+owner,value:record});
- const o=await api.open();assert.notEqual(o.looks[0].revision,choice.look.revision);
+ const o=await api.open();assert.notEqual(legacyLook(o.context.owners).revision,choice.look.revision);
  assert.equal((await api.inspect(choice)).stopReason?.code,'STALE_PLAN');
- const next={...choice,look:o.looks[0]};
+ const next={...choice,look:legacyLook(o.context.owners)};
  const rows=(await api.inspect(next)).differences;const color=rows.find(r=>r.owner===owner)!;
  assert.equal(color.state,'locked');assert.equal((await api.inspect({...next,picked:[color.id]})).bodyState,'fallback');
  config.lockedVariables=[];record.version++;

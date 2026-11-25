@@ -62,7 +62,7 @@ async function run(){
   const bytes=Buffer.from(result.split(',')[1],'base64');
   await set({release:false,output:{data:bytes.toString('base64'),meta:{key:sha(bytes),size:bytes.length,mime:'image/png'}}});
   const card=await rpc('card.save',{card:{name:'合成人物',description:'不应自动传入的旧描述',sourceIds:[face.id],mainSourceId:face.id,referenceAssetIds:[face.id]}});
-  await rpc('prefs.save',{prefs:{quick:{characterId:card.id,ratio:'1:1',provider:'codex',mode:'reference',count:1,batch:'variants'}}});
+  await rpc('prefs.save',{prefs:{quick:{characterId:card.id,ratio:'3:4',provider:'codex',mode:'reference',count:1,batch:'variants'}}});
   await rpc('draft.save',{sourceId:source.id,prompt:'合成棚拍 A',inputs:{source:true,identity:true,recipe:true,white:false,decompose:false}});
   const open=await rpc('portraitLook.open',{schema:2});assert.equal(open.features.lookGeneration,true);
   const inspect=(mode,picked)=>rpc('portraitLook.inspect',{schema:2,choice:{creationKey:open.creationKey,look:open.looks[0],mode,picked}});
@@ -81,7 +81,7 @@ async function run(){
    assert.equal((await state()).jobs.length,0);
    await button(panel,'检查并确认').click();
    const confirm=page.getByRole('dialog',{name:'确认采用人像风格',exact:true});
-   if(owner==='camera_variation')await confirm.getByText('随主项确认',{exact:true}).waitFor();
+   if(view.differences.some(row=>row.source==='derived'&&row.group===diff.group))await confirm.getByText('随主项确认',{exact:true}).waitFor();
    await button(confirm,'确认采用').click();
    await confirm.waitFor({state:'hidden'});
    const receipt=await wait(async()=> (await rpc('portraitLook.history',{schema:2,creationKey:open.creationKey})).receipts

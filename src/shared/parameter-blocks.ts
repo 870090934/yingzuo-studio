@@ -1,7 +1,8 @@
+import type {Choice} from './configurator';
 import {validateAdoption,type AdoptedPalette} from './color/photographic';
 import {readPalette,type Palette} from './color/color';
 import {validateRecipe,type Recipe} from './color/grading';
-export interface ParameterBlock{ id:string; name:string; text:string; optionIds?:string[];libraryVersion?:string;presetId?:string;adoptedPalette?:AdoptedPalette;gradingRecipe?:Recipe;designPalette?:Palette; ratio?:'1:1'|'3:4'|'4:3'|'9:16'|'16:9'|'auto' }
+export interface ParameterBlock{ id:string; name:string; text:string; lookChoice?:Choice; bodySubject?:{cardId:string;revision:string}; optionIds?:string[];libraryVersion?:string;presetId?:string;adoptedPalette?:AdoptedPalette;gradingRecipe?:Recipe;designPalette?:Palette; ratio?:'1:1'|'3:4'|'4:3'|'9:16'|'16:9'|'auto' }
 export function parameterBlocks(value:unknown):ParameterBlock[]|undefined{
  if(value===undefined)return;
  if(!Array.isArray(value))throw Error('参数配置无效');
@@ -14,6 +15,8 @@ export function parameterBlocks(value:unknown):ParameterBlock[]|undefined{
   if(b.designPalette&&(b.id!=='design_palette'||!readPalette(b.designPalette).colors.some(c=>c.weight>0)))throw Error('设计配色无效');
   if(b.adoptedPalette!==undefined&&b.id!=='photographic_color')throw Error('参数色板来源无效');
   for(const key of ['libraryVersion','presetId'])if(b[key]!==undefined&&(b.id!=='photographic_color'||typeof b[key]!=='string'||!b[key].length||b[key].length>100))throw Error('摄影色彩来源无效');
-  seen.add(b.id);return {...(b.libraryVersion?{libraryVersion:b.libraryVersion}:{}),...(b.presetId?{presetId:b.presetId}:{}),...(b.adoptedPalette!==undefined?{adoptedPalette:validateAdoption(b.adoptedPalette)}:{}),...(b.designPalette?{designPalette:readPalette(b.designPalette)}:{}),...(b.gradingRecipe?{gradingRecipe:structuredClone(b.gradingRecipe)}:{}),id:b.id,name:b.name,text:b.text,...(b.optionIds?{optionIds:[...new Set<string>(b.optionIds)]}:{}),...(b.ratio?{ratio:b.ratio}:{})};
+  if(b.lookChoice!==undefined&&(!b.lookChoice||typeof b.lookChoice!=='object'||!b.lookChoice.selections||!b.lookChoice.custom_values||JSON.stringify(b.lookChoice).length>200000))throw Error('参数选择记录无效');
+  if(b.bodySubject&&(b.id!=='female_body'||typeof b.bodySubject.cardId!=='string'||!b.bodySubject.cardId||typeof b.bodySubject.revision!=='string'||!b.bodySubject.revision))throw Error('身材参数适用人物无效');
+  seen.add(b.id);return {...(b.bodySubject?{bodySubject:{cardId:b.bodySubject.cardId,revision:b.bodySubject.revision}}:{}),...(b.lookChoice?{lookChoice:structuredClone(b.lookChoice)}:{}),...(b.libraryVersion?{libraryVersion:b.libraryVersion}:{}),...(b.presetId?{presetId:b.presetId}:{}),...(b.adoptedPalette!==undefined?{adoptedPalette:validateAdoption(b.adoptedPalette)}:{}),...(b.designPalette?{designPalette:readPalette(b.designPalette)}:{}),...(b.gradingRecipe?{gradingRecipe:structuredClone(b.gradingRecipe)}:{}),id:b.id,name:b.name,text:b.text,...(b.optionIds?{optionIds:[...new Set<string>(b.optionIds)]}:{}),...(b.ratio?{ratio:b.ratio}:{})};
  }):undefined;
 }

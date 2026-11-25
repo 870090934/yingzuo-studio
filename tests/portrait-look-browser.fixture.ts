@@ -1,4 +1,5 @@
 // Browser-only fixture, loaded on localhost in a temporary Chromium profile.
+import {legacyLook} from '../src/background/look-owners';
 import {Store,TABLES} from '../src/background/store';
 import {readLookContext} from '../src/background/look-context';
 import {createLookAPI} from '../src/background/portrait-look';
@@ -19,7 +20,7 @@ export async function run(){
   if(args[1]&&args[1]!=='readonly')writeTransactions++;
   return transaction.apply(this,args);
  };
- const before=await readAll(),o=await api.open(),look=o.looks[0];
+ const before=await readAll(),o=await api.open(),look=legacyLook(o.context.owners);
  const choice={creationKey:o.creationKey,look,picked:[] as string[],mode:'full' as const};
  const base=await api.inspect(choice);
  const mains=base.differences.filter(r=>r.source==='selection').map(r=>r.id);
