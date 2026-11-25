@@ -127,7 +127,8 @@ function DifferenceLine({row, checked, formatOrigin, pick}:{
   return <li className={'pl-difference'+(checked?' selected':'')+(row.source==='derived'?' pl-derived':'')}>
     <div className="pl-difference-title">
       {row.source==='selection'?<label>
-        <input type="checkbox" checked={checked} aria-describedby={id} onChange={event=>pick(event.target.checked)}/>{name}
+        <input type="checkbox" checked={checked} disabled={row.state==='unsupported'&&!checked}
+          aria-describedby={id} onChange={event=>pick(event.target.checked)}/>{name}
       </label>:<div className="pl-derived-label">{name}<span>随主项预览</span></div>}
       <span className="pl-kind">{changeLabels[row.kind]}</span>
       <span className={'pl-state '+row.state}>{stateNames[row.state]}</span>

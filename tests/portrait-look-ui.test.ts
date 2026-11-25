@@ -35,6 +35,7 @@ test('catalog distinguishes technique and layout from portrait and accepts only 
   assert.equal(catalogCategory(technique),'局部艺术技法');
   assert.equal(catalogAvailability(technique),'部分参数可采用');
   assert(isReferenceLook(layout));
+  assert(isReferenceLook({...layout,availability:undefined}));
   assert(!isReferenceLook(technique));
   assert.equal(catalogIllustrationPath('portrait-look/figures/ps13.svg'),'portrait-look/figures/ps13.svg');
   for(const path of ['https://example.test/ps13.svg','portrait-look/figures/../photo.svg','portrait-look/figures/ps13.svg?raw',

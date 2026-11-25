@@ -72,6 +72,7 @@ async function run(){
     const feature=panel.locator('.pl-feature');
     const modes=panel.locator('.pl-body-state');
     const seen=new Set();
+    let bodyGate=false;
     let check;
     async function choose(look){
       await entries.filter({hasText:look.title}).click();
@@ -100,6 +101,13 @@ async function run(){
         await panel.getByRole('region',{name:owners[owner],exact:true}).waitFor();
         seen.add(owner);
       }
+      const blockedBody=view.differences.find(row=>row.owner==='female_body'&&row.source==='selection'&&row.state==='unsupported');
+      if(blockedBody){
+        assert(blockedBody.reason?.message);
+        assert(await panel.getByRole('checkbox',{name:owners.female_body+' '+blockedBody.name,exact:true}).isDisabled());
+        await panel.getByText(blockedBody.reason.message,{exact:false}).first().waitFor();
+        bodyGate=true;
+      }
       if(!check&&look.catalogKind==='portrait'){
         for(const row of view.differences.filter(row=>row.source==='selection'&&row.state==='available')){
           const choice=await inspect(look,[row.id]);
@@ -111,9 +119,10 @@ async function run(){
       }
     }
     assert.deepEqual([...seen].sort(),Object.keys(owners).sort());
+    assert(bodyGate,'无女性身材模板时，至少有一条身材建议会显示阻断原因');
     evidence.cases.push({case:'正式八套、三类、六个专业模块',looks:looks.map(look=>({
       id:look.id,kind:look.catalogKind,availability:look.availability,illustrations:look.illustrations?.length??0,
-    })),owners:[...seen]});
+    })),owners:[...seen],bodyGate});
     const category=panel.getByRole('combobox',{name:'风格分类',exact:true});
     await category.selectOption({label:'相册版式'});
     assert.equal(await entries.count(),1);
