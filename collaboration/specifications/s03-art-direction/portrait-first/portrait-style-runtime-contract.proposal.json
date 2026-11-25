@@ -1,0 +1,74 @@
+{
+  "packageType": "yingzuo-s03-portrait-style-runtime-contract-proposal",
+  "status": "DESIGN_ONLY",
+  "requiredPresetFields": [
+    "stablePresetId",
+    "revision",
+    "familyId",
+    "definition",
+    "sourceIds",
+    "variableSelections",
+    "objectBindings",
+    "layerAssignments",
+    "styleIntensity",
+    "observableCriteriaAtLeast2",
+    "nearestCounterexample",
+    "scopeProtection",
+    "fullSemanticOptions",
+    "compactSemanticOptions",
+    "referencePlanIds",
+    "conflictsAndExclusions"
+  ],
+  "requiredOptionFields": [
+    "id",
+    "variableId",
+    "typedMeaning.owner",
+    "typedMeaning.property",
+    "typedMeaning.targetTypes",
+    "typedMeaning.combinability",
+    "typedMeaning.value",
+    "emitPrompt",
+    "full",
+    "short",
+    "visibleCriterion",
+    "technicalNotes"
+  ],
+  "renderingPipeline": [
+    "解析当前真实选项与对象叶区",
+    "应用硬锁及人物权限",
+    "主项与最多两个辅项结算",
+    "系列软规则→逐镜例外→当次手动",
+    "同一有效键渲染完整与精简",
+    "用户原文独立保留、无法可靠分离旧段则阻断",
+    "任务冻结与本次选中的参考附件精确一致"
+  ],
+  "exampleNonExecutingSpec": {
+    "candidateId": "PS31",
+    "name": "写实人物与丝印背景",
+    "expectedTechniqueReference": "AS07",
+    "expectedVariableCandidates": [
+      "V04",
+      "V05",
+      "V25",
+      "V33",
+      "V34"
+    ],
+    "expectedScope": "background_silkscreen_only",
+    "explicitNoAutoWrites": [
+      "S02-color",
+      "lighting",
+      "camera",
+      "character-card",
+      "makeup",
+      "wardrobe"
+    ],
+    "status": "NOT_READY_NO_OPTION_REGISTRATION"
+  },
+  "validationLayers": {
+    "catalog": "48/48候选ID唯一、八分类、无AS ID重用",
+    "data": "数据可解析、合法技术语义、来源版本、非授权项不混入",
+    "E01": "逐项选项改动/锁/融合/权利/手写保存及重放",
+    "visual": "每套整图+原生局部+同题近邻，许可单独核验",
+    "live": "当前映作及已配置API实际成片需另获工程集成授权"
+  }
+}

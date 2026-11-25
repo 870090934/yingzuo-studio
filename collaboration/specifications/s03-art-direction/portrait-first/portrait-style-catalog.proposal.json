@@ -1,0 +1,773 @@
+{
+  "packageType": "yingzuo-s03-portrait-style-catalog-proposal",
+  "schemaVersion": 1,
+  "status": "PRODUCT_PROPOSAL_ONLY_NOT_RUNTIME_DATA",
+  "notExecutable": true,
+  "designBaseline": {
+    "pr": 16,
+    "sha": "647074df7ad59f1e47136a9b0687ad5beed92222"
+  },
+  "contentBaseline": {
+    "pr": 18,
+    "sha": "c2b2d5a6208a90cf69677a815eef9eeb4389a8a8"
+  },
+  "engineBaseline": {
+    "pr": 20,
+    "sha": "ec6053fd46be75c6bec06ba4e148fc126cb7bf32"
+  },
+  "productGoal": "AI人像摄影、写真、Cosplay和系列人像优先，不是通用平面艺术设计",
+  "plannedCount": 48,
+  "familiesCount": 8,
+  "idPolicy": {
+    "portraitCandidateNamespace": "PS01–PS48",
+    "existingS03TechniqueIds": "AS01–AS48保持原义；当前D1八套是工程技法与验收资产，不自动迁移/覆盖",
+    "finalProductCountDecision": "待产品负责人确认：将原AS48作为底层技法素材，48套PS作为唯一首发的人像用户预设，避免误报96套正式用户预设",
+    "idsNotProductionRegistered": true
+  },
+  "roleBoundaries": {
+    "ArtStyle": "图像媒介、绘制方法、线边形面、图层、装饰、图底关系、设计强度及对象作用域",
+    "S02ColorStudio": "色相、区域配色、色彩等级和已采用色板",
+    "CameraLightingImageQuality": "机位、焦距、景别、快门式效果、闪光、光源、锐度、传感器颗粒与胶片模拟",
+    "SkinBodyCharacterWardrobeMakeup": "身份、脸型、身体、皮肤、发型、妆面和衣服的最终值",
+    "ArtDirection": "系列约束、逐镜差异、跨镜版本和真实连续性"
+  },
+  "permissions": {
+    "identityAndExistingOutfit": "protected_by_default",
+    "subjectStyleTransfer": "requires_explicit_current_grant_per_person_revision_region_operation",
+    "importedApproval": "not_trusted",
+    "promptTextCannotGrant": "true",
+    "modelReferenceTransmission": "opt_in_and_per_asset_license_check",
+    "portraitPaletteSuggestions": "read_only_until_color_owner_explicitly_accepts"
+  },
+  "draftCandidates": [
+    {
+      "candidateId": "PS01",
+      "familyId": "PF01",
+      "name": "高级时尚单主视觉",
+      "distinguishingMechanism": "人物与图底形成清晰主次，版面留白支持主体",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS02",
+      "familyId": "PF01",
+      "name": "极简廓形编辑",
+      "distinguishingMechanism": "通过已确定服装的外轮廓和负形组织图面，不重剪衣装",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS03",
+      "familyId": "PF01",
+      "name": "雕塑几何编辑",
+      "distinguishingMechanism": "硬边图形围合人物，保持真人身体及服装原结构",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS04",
+      "familyId": "PF01",
+      "name": "杂志封面编排",
+      "distinguishingMechanism": "预留受控标题区与画面关系，未经授权不生成文字",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS05",
+      "familyId": "PF01",
+      "name": "拼贴时装画报",
+      "distinguishingMechanism": "摄影裁片围绕主体，人物面部及装扮保持连续",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS06",
+      "familyId": "PF01",
+      "name": "系列Lookbook视觉",
+      "distinguishingMechanism": "规定可重复的单镜图底规则；跨镜一致性交ArtDirection",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS07",
+      "familyId": "PF02",
+      "name": "孤立人物剧照",
+      "distinguishingMechanism": "人物与空旷场景形成可读的叙事性图底张力",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS08",
+      "familyId": "PF02",
+      "name": "戏剧性层景肖像",
+      "distinguishingMechanism": "多层景框与遮挡组织人物进入或退出空间",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS09",
+      "familyId": "PF02",
+      "name": "悬疑倒影双层肖像",
+      "distinguishingMechanism": "实体与倒影按明确物理及图层关系并置，保留身份",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS10",
+      "familyId": "PF02",
+      "name": "回忆叠影肖像",
+      "distinguishingMechanism": "经授权的影像层透明叠显，不重塑原人物",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS11",
+      "familyId": "PF02",
+      "name": "单幅分镜剧照版式",
+      "distinguishingMechanism": "一幅版面划定分镜式阅读顺序，不能冒充独立多镜",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS12",
+      "familyId": "PF02",
+      "name": "电影海报主视觉",
+      "distinguishingMechanism": "人物与环境层形成主视觉，文案必须经许可",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS13",
+      "familyId": "PF03",
+      "name": "千禧相册贴纸肖像",
+      "distinguishingMechanism": "围绕既有照片布置相册贴片与分层图形",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS14",
+      "familyId": "PF03",
+      "name": "即时成像相纸肖像",
+      "distinguishingMechanism": "以相纸边框和留白承载真实摄影内容",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS15",
+      "familyId": "PF03",
+      "name": "自拍拼贴版面",
+      "distinguishingMechanism": "同一人物的授权照片按多框版面编排",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS16",
+      "familyId": "PF03",
+      "name": "像素图形叠层肖像",
+      "distinguishingMechanism": "网格化图形叠层受区域约束，不模拟未获准UI文字",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS17",
+      "familyId": "PF03",
+      "name": "早期网页相册版式",
+      "distinguishingMechanism": "运用卡片边框与可读布局，不凭空填账号或品牌信息",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS18",
+      "familyId": "PF03",
+      "name": "夜生活抓拍贴片",
+      "distinguishingMechanism": "以影像碎片和标签槽组织现场感，曝光/闪光仍归外部模块",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS19",
+      "familyId": "PF04",
+      "name": "阈限空房间肖像",
+      "distinguishingMechanism": "孤立人物与无用途空间之间形成尺度及图底失衡",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS20",
+      "familyId": "PF04",
+      "name": "巨窗梦境肖像",
+      "distinguishingMechanism": "超大开窗和人物轮廓在同一空间形成异常比例关系",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS21",
+      "familyId": "PF04",
+      "name": "非人体尺度错位",
+      "distinguishingMechanism": "改变场景物与室内尺度而不改变人物身体比例",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS22",
+      "familyId": "PF04",
+      "name": "循环走廊人像",
+      "distinguishingMechanism": "重复空间框架构成不合理但可追踪的纵深",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS23",
+      "familyId": "PF04",
+      "name": "双重存在梦影",
+      "distinguishingMechanism": "指定人物投影或虚像与实体分层，不自行复制身份来源",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS24",
+      "familyId": "PF04",
+      "name": "记忆残片蒙太奇",
+      "distinguishingMechanism": "空间片段与人物并置，局部边界模糊而主体可辨",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS25",
+      "familyId": "PF05",
+      "name": "瓷糖恋人",
+      "distinguishingMechanism": "瓷面与糖霜裂纹作为获准区域的材质/装饰语言",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS26",
+      "familyId": "PF05",
+      "name": "甜怖娃娃意象",
+      "distinguishingMechanism": "柔软装饰与异样图形并置，不默认改变真实脸部结构",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS27",
+      "familyId": "PF05",
+      "name": "粉彩哥特肖像",
+      "distinguishingMechanism": "尖锐与圆润图形反差组织画面，具体颜色归S02",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS28",
+      "familyId": "PF05",
+      "name": "糖果碎裂拼贴",
+      "distinguishingMechanism": "糖质透明片层与破碎边界交替，不添加未经指定伤害",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS29",
+      "familyId": "PF05",
+      "name": "暗黑浪漫肖像",
+      "distinguishingMechanism": "有机卷线、遮蔽片层与负形形成浪漫压迫感",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS30",
+      "familyId": "PF05",
+      "name": "堕落圣像式肖像",
+      "distinguishingMechanism": "经选择的光环形图框与破损饰层，不默认附加宗教标识",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS31",
+      "familyId": "PF06",
+      "name": "写实人物与丝印背景",
+      "distinguishingMechanism": "人像保留摄影细节，仅背景采用网版圆点与收边，对应D1 AS07",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS32",
+      "familyId": "PF06",
+      "name": "双重曝光肖像",
+      "distinguishingMechanism": "主体剪影内或指定对象区承载第二影像层",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS33",
+      "familyId": "PF06",
+      "name": "剪纸摄影拼贴",
+      "distinguishingMechanism": "明确摄影片层、内部接缝与外缘硬/毛边，对应D1 AS43",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS34",
+      "familyId": "PF06",
+      "name": "透明描图纸叠层",
+      "distinguishingMechanism": "透明载体层与摄影底错位叠接，保持来源可见",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS35",
+      "familyId": "PF06",
+      "name": "摄影局部手绘覆盖",
+      "distinguishingMechanism": "笔线只落在确认的对象叶区，不默认重画面部",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS36",
+      "familyId": "PF06",
+      "name": "摄影蒙太奇重构空间",
+      "distinguishingMechanism": "来自不同照片的片段形成可追踪的空间接合",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS37",
+      "familyId": "PF07",
+      "name": "韩漫半写实肖像",
+      "distinguishingMechanism": "连续细描线与柔和绘制面共同组织真实身份转译",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS38",
+      "familyId": "PF07",
+      "name": "赛璐璐动画人像",
+      "distinguishingMechanism": "硬边色块与平面阴影组织形体，保留获准面部特征",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS39",
+      "familyId": "PF07",
+      "name": "黑白漫画线绘肖像",
+      "distinguishingMechanism": "墨线轮廓及网点分工清晰，禁止自动添加文字",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS40",
+      "familyId": "PF07",
+      "name": "绘本柔线肖像",
+      "distinguishingMechanism": "简化轮廓与柔和材料笔触并置，身份保持条件单独说明",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS41",
+      "familyId": "PF07",
+      "name": "概念角色立绘转译",
+      "distinguishingMechanism": "人物以可控简化方式转为立绘表现，不自动替换服装",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS42",
+      "familyId": "PF07",
+      "name": "真人主体与插画背景",
+      "distinguishingMechanism": "仅背景绘制化，人物继续保留摄影质感",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS43",
+      "familyId": "PF08",
+      "name": "古典油画肖像",
+      "distinguishingMechanism": "透明罩染或有组织的笔触层与画布承载明确分工",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS44",
+      "familyId": "PF08",
+      "name": "印象派笔触肖像",
+      "distinguishingMechanism": "可辨方向的短笔触与局部形体交界组织肖像",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS45",
+      "familyId": "PF08",
+      "name": "透明水彩肖像",
+      "distinguishingMechanism": "薄洗透底、留纸高光与湿接边界形成媒介证据",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS46",
+      "familyId": "PF08",
+      "name": "粉彩绘写肖像",
+      "distinguishingMechanism": "可见粉粒与擦痕在获准区域塑形",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS47",
+      "familyId": "PF08",
+      "name": "石墨排线肖像",
+      "distinguishingMechanism": "顺形/平行排线和纸齿逐叶区授权，对应D1 AS31",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    },
+    {
+      "candidateId": "PS48",
+      "familyId": "PF08",
+      "name": "不透明水粉肖像",
+      "distinguishingMechanism": "覆盖性平涂与哑光笔缘优先，不以相机噪点替代",
+      "status": "research_required_non_executable",
+      "selections": [],
+      "promptSemanticMappings": [],
+      "referenceAssetIds": [],
+      "authorization": "no_grant"
+    }
+  ],
+  "families": [
+    {
+      "familyId": "PF01",
+      "name": "商业与高级时尚人像",
+      "studyVariables": [
+        "V07",
+        "V19",
+        "V21",
+        "V22",
+        "V29"
+      ],
+      "parameterOwnershipNote": "妆发、服装结构、镜头与布光由各自模块决定",
+      "candidateIds": [
+        "PS01",
+        "PS02",
+        "PS03",
+        "PS04",
+        "PS05",
+        "PS06"
+      ]
+    },
+    {
+      "familyId": "PF02",
+      "name": "电影叙事人像",
+      "studyVariables": [
+        "V19",
+        "V20",
+        "V21",
+        "V22",
+        "V27"
+      ],
+      "parameterOwnershipNote": "机位、焦距、真实灯位、色温、表演与镜头顺序分别归镜头/灯光/分镜",
+      "candidateIds": [
+        "PS07",
+        "PS08",
+        "PS09",
+        "PS10",
+        "PS11",
+        "PS12"
+      ]
+    },
+    {
+      "familyId": "PF03",
+      "name": "Y2K、CCD与网感写真",
+      "studyVariables": [
+        "V06",
+        "V18",
+        "V19",
+        "V20",
+        "V27"
+      ],
+      "parameterOwnershipNote": "CCD颗粒、闪光、曝光、数码噪声属于相机/画质/灯光；此处仅拥有图像载体及图形组织",
+      "candidateIds": [
+        "PS13",
+        "PS14",
+        "PS15",
+        "PS16",
+        "PS17",
+        "PS18"
+      ]
+    },
+    {
+      "familyId": "PF04",
+      "name": "梦核、阈限与超现实人像",
+      "studyVariables": [
+        "V07",
+        "V09",
+        "V14",
+        "V19",
+        "V20",
+        "V21"
+      ],
+      "parameterOwnershipNote": "空间色调和光照归S02与Lighting；人物结构变形仍须授权",
+      "candidateIds": [
+        "PS19",
+        "PS20",
+        "PS21",
+        "PS22",
+        "PS23",
+        "PS24"
+      ]
+    },
+    {
+      "familyId": "PF05",
+      "name": "Sugar Rot与暗黑浪漫幻想",
+      "studyVariables": [
+        "V05",
+        "V06",
+        "V13",
+        "V15",
+        "V17",
+        "V26"
+      ],
+      "parameterOwnershipNote": "妆面、发色、衣装、身体与色彩须由对应模块或用户确认",
+      "candidateIds": [
+        "PS25",
+        "PS26",
+        "PS27",
+        "PS28",
+        "PS29",
+        "PS30"
+      ]
+    },
+    {
+      "familyId": "PF06",
+      "name": "摄影拼贴与混合媒介人像",
+      "studyVariables": [
+        "V05",
+        "V06",
+        "V13",
+        "V20",
+        "V23",
+        "V25",
+        "V29"
+      ],
+      "parameterOwnershipNote": "实体身份、已定妆服及照片来源不由拼贴自动替换",
+      "candidateIds": [
+        "PS31",
+        "PS32",
+        "PS33",
+        "PS34",
+        "PS35",
+        "PS36"
+      ]
+    },
+    {
+      "familyId": "PF07",
+      "name": "韩漫、半写实与动漫转译",
+      "studyVariables": [
+        "V04",
+        "V07",
+        "V08",
+        "V11",
+        "V13",
+        "V23",
+        "V24"
+      ],
+      "parameterOwnershipNote": "涉及人物肖像媒介转换需显式逐人逐区域授权；色彩/妆造不由风格自动改写",
+      "candidateIds": [
+        "PS37",
+        "PS38",
+        "PS39",
+        "PS40",
+        "PS41",
+        "PS42"
+      ]
+    },
+    {
+      "familyId": "PF08",
+      "name": "油画、水彩及绘画人像转译",
+      "studyVariables": [
+        "V04",
+        "V05",
+        "V06",
+        "V07",
+        "V13",
+        "V23",
+        "V24",
+        "V26"
+      ],
+      "parameterOwnershipNote": "人物脸部、身体与妆服媒介转译须显式授权；光色配方仍归已有模块",
+      "candidateIds": [
+        "PS43",
+        "PS44",
+        "PS45",
+        "PS46",
+        "PS47",
+        "PS48"
+      ]
+    }
+  ],
+  "gates": {
+    "toContentReview": [
+      "研究定义",
+      "稳定的选项ID和语义",
+      "每项至少两条独立可见判据与一条近邻反例",
+      "逐区/逐对象作用域",
+      "完整及精简动态语言",
+      "S02/光影/妆造参数归属",
+      "授权与锁冲突",
+      "同题同底对照图例和权利记录"
+    ],
+    "toExecutable": [
+      "独立内容审核通过",
+      "正式参数库与版本登记",
+      "完整/精简来自同一有效属性集合",
+      "冻结快照与旧版只读",
+      "合成E01权限和对象边界回归",
+      "无声称真实生图通过"
+    ],
+    "initialPortraitPilots": [
+      "PS01",
+      "PS07",
+      "PS13",
+      "PS19",
+      "PS25",
+      "PS31",
+      "PS37",
+      "PS43"
+    ]
+  }
+}
