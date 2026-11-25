@@ -20,7 +20,7 @@ export interface Suggestion {
 export type RowState = 'available'|'locked'|'conflict'|'permission'|'unsupported'|'adopted';
 export type Change = 'add'|'replace'|'remove'|'reconfirm';
 export type Code = 'PERMISSION_REQUIRED'|'EMPTY_CATALOG'| 'READ_ONLY'|'STALE_CONTEXT'|'STALE_OWNER'|'STALE_PLAN'|'LOCKED'|'CONFLICT'|'DEPENDENCY'|
-  'SCOPE_UNSUPPORTED'|'SYNC_PENDING'|'REBUILD_OWNER'|'UNDO_SUPERSEDED'|'REQUEST_MISMATCH'|'RESULT_UNKNOWN';
+  'SCOPE_UNSUPPORTED'|'SYNC_PENDING'|'REBUILD_OWNER'|'UNDO_SUPERSEDED'|'REQUEST_MISMATCH'|'RESULT_UNKNOWN'|'REQUEST_NOT_RECEIVED';
 export type Reason = {code: Code; message: string; keys: readonly string[]};
 export interface Value { display: string; digest: string; optionIds?: readonly string[] }
 export type Origin = {kind:'draft'} | {kind:'look';look:Ref;receiptId?:string};
