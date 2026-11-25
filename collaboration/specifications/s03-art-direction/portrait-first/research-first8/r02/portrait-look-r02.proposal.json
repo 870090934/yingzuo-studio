@@ -1,0 +1,3066 @@
+{
+  "packageType": "yingzuo-s03-portrait-look-r02-research-overlay",
+  "schemaVersion": 1,
+  "studyRevision": "R02",
+  "status": "DISCUSSION_ONLY",
+  "notExecutable": true,
+  "lookRegistrationBlocked": true,
+  "registration": null,
+  "approvedProductionPresetIds": [],
+  "defaultGrants": [],
+  "defaultAttachments": [],
+  "baseline": {
+    "retainedR01": {
+      "pr": 24,
+      "sha": "055a1509e63aa1828902f8bee73b032d261ffdaf",
+      "path": "collaboration/specifications/s03-art-direction/portrait-first/research-first8/portrait-look-first8.proposal.json"
+    },
+    "planning": {
+      "pr": 21,
+      "sha": "c2561ac7ae38e03a50d6fc087a94a888d34ead90",
+      "state": "open Draft planning"
+    },
+    "engineeringProbe": {
+      "pr": 22,
+      "sha": "ce29a0ae13826b24c1408dfdcab0a53c176deff1",
+      "state": "P0 discovery only"
+    },
+    "review": {
+      "url": "https://github.com/870090934/yingzuo-studio/pull/24#pullrequestreview-6060588258",
+      "id": 6060588258
+    }
+  },
+  "counters": {
+    "retainedOriginalCards": 8,
+    "newSceneStudies": 5,
+    "expandedExistingStudies": 3,
+    "r02StudyRecords": 8,
+    "r02DraftTechniqueOptions": 4,
+    "r02ExistingModuleOptionReferences": 62,
+    "r02ReviewFixtures": 10
+  },
+  "editorialTypes": [
+    {
+      "id": "PS01",
+      "name": "高级时尚单主视觉",
+      "classification": "完整人像 Look",
+      "scope": "拍摄与图底设计。可用于已指定服装的 ST-COSPLAY，主视觉留白不能改衣。",
+      "original": "R01 fixed byte-identical"
+    },
+    {
+      "id": "PS07",
+      "name": "孤立人物剧照",
+      "classification": "完整人像 Look",
+      "scope": "限单人物和可定位的叙事线索。多人改走 ST-GROUP，真多镜改走 ST-SERIES。",
+      "original": "R01 fixed byte-identical"
+    },
+    {
+      "id": "PS13",
+      "name": "千禧相册贴纸肖像",
+      "classification": "相册输出版式",
+      "scope": "已有人像后期相册。独立于 PS18 的拍摄体验，可在许可下串联输出。",
+      "original": "R01 fixed byte-identical"
+    },
+    {
+      "id": "PS19",
+      "name": "阈限空房间肖像",
+      "classification": "完整人像 Look",
+      "scope": "以空场和人的尺度为核心，实际场景和摄影仍独立确认。自然纪实对照见 ST-NATURAL。",
+      "original": "R01 fixed byte-identical"
+    },
+    {
+      "id": "PS25",
+      "name": "瓷糖恋人",
+      "classification": "局部饰面技法（R01）／完整人像 Look 候选（R02）",
+      "scope": "XS 饰面可单选。整体层需当前造型、场景和拍摄确认。",
+      "original": "R01 fixed byte-identical"
+    },
+    {
+      "id": "PS31",
+      "name": "写实人物与丝印背景",
+      "classification": "局部混合媒介技法",
+      "scope": "AS07 背景印面复用。整体肖像仍由原摄影创作决定。",
+      "original": "R01 fixed byte-identical"
+    },
+    {
+      "id": "PS37",
+      "name": "韩漫半写实肖像",
+      "classification": "局部人物转译（R01）／完整人像 Look 候选（R02）",
+      "scope": "HA／CH 可单选，各键逐区合法。整体衣身方案需要新确认。",
+      "original": "R01 fixed byte-identical"
+    },
+    {
+      "id": "PS43",
+      "name": "古典油画肖像",
+      "classification": "局部人物转译（R01）／完整人像 Look 候选（R02）",
+      "scope": "CH、J 或 CANVAS 可独立选用，整体的 G 衣身单列。",
+      "original": "R01 fixed byte-identical"
+    }
+  ],
+  "policies": {
+    "separation": "完全保留 R01 原件。R02 是分类与场景研究的独立补充层。完整 Look 是摄影、人物、妆造、场景与媒介的组合企划。不等于执行范围。所有登记、目录席位以及艺术效果与拍摄入口仍待产品核准。",
+    "owners": "使用逐所有者建议行。module.libraryVersion 为实际版本，sourceCommit 为文件冻结出处，二者不可互换。工艺草案待审核注册。未提供写入适配器的场景/造型/参考，仅通过现有源手动确认。",
+    "proposalScope": "target 和 effectKey 是研究标签。运行时先解析（shotId, person/objectInstanceId, leafRegionId, layer, canonicalSemanticProperty）。审查前无生产数据。人像 R01 PersonRegion / ObjectRegion 是研究目标形态，拟用真实 person/object 与精确叶区映射，不新增 D1 枚举。属性白名单及归一未批准，原 D1 加载器禁止导入本研究包。",
+    "protection": "当前草稿、镜头、人物实例与修订、角色卡修订、确切叶区和实际操作一起校验。衣装图形、五官或原妆独立保护，画法授权不能换装。身份/服装/姿势/场景/技法有独立用途，参考许可及通道能力逐图验证。",
+    "rendering": "每一状态的完整和精简来自同一有效语义键。先绑定，核锁及许可，再逐目标逐属性由最终所有者确认，随后用实际编译器输出正文。重复或语义冲突时按确认的值选择，缺能力或不可分复合项阻断。将来待实际 final 正文核对。",
+    "engineeringGates": [
+      "独立 PortraitLook 可执行契约需由 PR #21/#22 定案",
+      "实际逐目标可写键和资产/草稿版本",
+      "CAS/幂等回执/撤销/冻结与实际 generationPrompt 两模式",
+      "E01、独立视觉图例盲审及真实生成各另验"
+    ]
+  },
+  "studies": [
+    {
+      "id": "PS18",
+      "formerCatalogLabel": "夜生活抓拍贴片",
+      "name": "夜间直闪 CCD",
+      "classification": "完整人像 Look",
+      "unit": "单张夜间环境人像",
+      "r01Anchor": "PS18（PR #21 候选，R02 提议改为拍摄 Look）",
+      "definition": "夜间小型相机近轴直闪主导近处人物，远环境保留低照照度和真实现有色点。局部高光接近或出现窄区截断、暗面有少量早期消费数码噪点。主体与背景的亮度落差来自光源与环境分工，CCD 的感光介质和成像响应分别标明。企划抓的是街头夜拍体验，适合已有衣装与同伴视角的抓拍。",
+      "relations": {
+        "portrait": "A 自然站在夜景灯边，衣装和脸型固定。",
+        "makeup": "已确认肤色与化妆不被‘过曝’替换。",
+        "wardrobe": "露出原织物和已有反射饰面，不新增发饰。",
+        "scene": "至少保留一个有用的暗部物体与设备/远光锚。本组是原街边墙与室外灯。",
+        "capture": "35 mm 等效中近景，近轴单直闪，摄影机角度由 Camera，灯位由 Lighting，局部响应由 IQ。",
+        "technique": "本拍摄方案无需 ArtStyle 工艺，PS13 贴纸是可另选的输出层。"
+      },
+      "manualBindings": [
+        {
+          "slot": "A",
+          "owner": "人物与身份上下文",
+          "value": "现有原创人物＋基础肤色",
+          "required": true,
+          "adoption": "manual-confirm-or-bind"
+        },
+        {
+          "slot": "WA",
+          "owner": "当前妆造及服装",
+          "value": "原眼妆、黑外套及已有饰面",
+          "required": true,
+          "adoption": "manual-confirm-or-bind"
+        },
+        {
+          "slot": "B+L0",
+          "owner": "CreationContext / 场景",
+          "value": "背景青灰墙已锁，原街灯是唯一远端环境光证据",
+          "required": true,
+          "adoption": "manual-confirm-or-bind"
+        },
+        {
+          "slot": "POSE",
+          "owner": "姿态输入",
+          "value": "确认自然抬眼或转头，保持人物与相机距离",
+          "required": true,
+          "adoption": "manual-confirm-or-bind"
+        }
+      ],
+      "suggestions": [
+        {
+          "id": "18-cam-f",
+          "owner": "camera_variation",
+          "target": "FRAME",
+          "variableId": "focal_length",
+          "optionIds": [
+            "F08"
+          ],
+          "effectKey": "capture.focal-length",
+          "reason": "35 mm 全画幅等效，近处人不靠透视畸变塑形",
+          "adoption": "unselected",
+          "presetRef": "CAM04",
+          "module": {
+            "libraryId": "camera_variation",
+            "libraryVersion": "1.0.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/camera.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "camera_variation"
+        },
+        {
+          "id": "18-cam-s",
+          "owner": "camera_variation",
+          "target": "FRAME",
+          "variableId": "shot_size",
+          "optionIds": [
+            "S10"
+          ],
+          "effectKey": "capture.shot-size",
+          "reason": "中近景同时保留一段近墙和远场",
+          "adoption": "unselected",
+          "module": {
+            "libraryId": "camera_variation",
+            "libraryVersion": "1.0.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/camera.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "camera_variation"
+        },
+        {
+          "id": "18-light",
+          "owner": "lighting",
+          "target": "FLASH_NEAR",
+          "variableId": "LS",
+          "optionIds": [
+            "LS04"
+          ],
+          "effectKey": "light.source",
+          "reason": "近轴相机直闪，灯层需绑定当前人和场景",
+          "adoption": "unselected",
+          "presetRef": "LIGHT18",
+          "dependsOn": [
+            "FLASH_NEAR",
+            "A"
+          ],
+          "module": {
+            "libraryId": "lighting",
+            "libraryVersion": "1.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/lighting.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "lighting"
+        },
+        {
+          "id": "18-shadow",
+          "owner": "lighting",
+          "target": "FLASH_NEAR",
+          "variableId": "LH",
+          "optionIds": [
+            "LH02"
+          ],
+          "effectKey": "light.shadow-edge",
+          "reason": "硬边光影，避免把成像高光说成第二盏灯",
+          "adoption": "unselected",
+          "dependsOn": [
+            "18-light"
+          ],
+          "module": {
+            "libraryId": "lighting",
+            "libraryVersion": "1.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/lighting.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "lighting"
+        },
+        {
+          "id": "18-device",
+          "owner": "image_quality",
+          "target": "FRAME",
+          "variableId": "device",
+          "optionIds": [
+            "DV03"
+          ],
+          "effectKey": "capture.device-profile",
+          "reason": "复古消费数码成像方向，若需要只确认设备键",
+          "adoption": "unselected",
+          "presetRef": "IQ07",
+          "compoundNotes": "原定义包含自然噪点和宽容度。若与已选独立 DN08 或既定数据有不可分重叠，先保留具体选项并排除设备整句，交回原模块裁决。",
+          "module": {
+            "libraryId": "image_quality",
+            "libraryVersion": "2.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/image-quality.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "image_quality"
+        },
+        {
+          "id": "18-sensor",
+          "owner": "image_quality",
+          "target": "FRAME",
+          "variableId": "sensor",
+          "optionIds": [
+            "SE03"
+          ],
+          "effectKey": "capture.sensor",
+          "reason": "CCD 成像意图，真实设备佐证需 EXIF/制作记录",
+          "adoption": "unselected",
+          "presetRef": "IQ07",
+          "module": {
+            "libraryId": "image_quality",
+            "libraryVersion": "2.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/image-quality.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "image_quality"
+        },
+        {
+          "id": "18-hi",
+          "owner": "image_quality",
+          "target": "FRAME",
+          "variableId": "highlights",
+          "optionIds": [
+            "HI06"
+          ],
+          "effectKey": "capture.highlight-response",
+          "reason": "采用高光响应，响应标签复述‘直闪’时同一目标不另签发光源。无法安全分离重复或矛盾键时改选 HI05 或停在待确认",
+          "adoption": "unselected",
+          "dependsOn": [
+            "18-light"
+          ],
+          "presetRef": "IQ07",
+          "module": {
+            "libraryId": "image_quality",
+            "libraryVersion": "2.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/image-quality.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "image_quality"
+        },
+        {
+          "id": "18-hi-neutral",
+          "owner": "image_quality",
+          "target": "FRAME",
+          "variableId": "highlights",
+          "optionIds": [
+            "HI05"
+          ],
+          "effectKey": "capture.highlight-response",
+          "reason": "数码截断的可分离候选，同键只选一个",
+          "adoption": "unselected",
+          "mutuallyExclusiveWith": [
+            "18-hi"
+          ],
+          "module": {
+            "libraryId": "image_quality",
+            "libraryVersion": "2.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/image-quality.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "image_quality"
+        },
+        {
+          "id": "18-noise",
+          "owner": "image_quality",
+          "target": "FRAME",
+          "variableId": "noise",
+          "optionIds": [
+            "DN08"
+          ],
+          "effectKey": "capture.sensor-noise",
+          "reason": "保留暗处的轻微早期数码噪点",
+          "adoption": "unselected",
+          "presetRef": "IQ07",
+          "module": {
+            "libraryId": "image_quality",
+            "libraryVersion": "2.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/image-quality.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "image_quality"
+        },
+        {
+          "id": "18-skin",
+          "owner": "skin_surface",
+          "target": "A",
+          "variableId": "texture",
+          "optionIds": [
+            "TX03"
+          ],
+          "effectKey": "skin.surface-texture",
+          "reason": "保留纹理，基础肤色及妆面已锁",
+          "adoption": "unselected",
+          "module": {
+            "libraryId": "skin_surface",
+            "libraryVersion": "2.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/skin.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "skin_surface"
+        },
+        {
+          "id": "18-color",
+          "owner": "photographic_color",
+          "target": "B",
+          "variableId": "PC_F02_TONAL",
+          "optionIds": [
+            "PC_F02_TONAL_BLUE_VIOLET_PINK"
+          ],
+          "effectKey": "grade.palette-tone",
+          "reason": "夜间青蓝及紫粉色彩的可选建议。背景锁青灰时排除",
+          "adoption": "unselected",
+          "presetRef": "PC_PRE_PHOTO_019",
+          "expectedUnderLockedBlueGrey": "rejected",
+          "module": {
+            "libraryId": "photographic_color",
+            "libraryVersion": "1.0.0-s02",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/photographic-color.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "photographic_color"
+        }
+      ],
+      "core": [
+        {
+          "id": "F1",
+          "criterion": "主体受近轴直闪，鼻下／下颌投影和与近墙相应的影边支持来光方向，近身比远景明亮。",
+          "location": "人物脸下及紧邻墙面，另查远端环境亮度"
+        },
+        {
+          "id": "F2",
+          "criterion": "小面积亮点出现局部数码高光响应，远处暗面有细颗粒，但非通幅模糊。",
+          "location": "同一头肩原生窗取反光峰值和暗背景"
+        }
+      ],
+      "counterexamples": [
+        {
+          "name": "同场弱反射闪光夜肖像",
+          "changedFactors": "仅替换光源为较大面积反射光，并以对比曝光匹配肤色中位。观察近轴硬投影消失、亮面响应变化。",
+          "constants": "同一原创合成人物、身份、妆服、机位、原场景、姿态、主体占幅及色板，保留已确认 CCD 感光与青灰背景"
+        },
+        {
+          "name": "PS13 千禧相册贴纸",
+          "changedFactors": "检查有无照片边、贴片叠压和无字版面。PS18 原片直接输出。",
+          "constants": "同一原创合成人物、身份、妆服、机位、原场景、姿态、主体占幅及色板。可对同一已拍照片独立做一次版式对照"
+        }
+      ],
+      "semantics": {
+        "accepted": {
+          "full": "保留 A 的原妆服及青灰背景。夜间用镜头近轴的单直闪照亮人物，远环境维持低照。采用 CCD 感光表现，局部形成数码高光截断，远端暗面保留早期 CCD 的细噪点。",
+          "short": "青灰背景锁定，A 原妆服。近轴直闪照亮近身，CCD 局部高光截断，暗处细噪。",
+          "effectiveSemanticKeys": [
+            "light.source",
+            "capture.sensor",
+            "capture.highlight-response",
+            "capture.sensor-noise",
+            "protected.identity-outfit",
+            "protected.background-colour"
+          ],
+          "excluded": [
+            "紫粉或新增冷青偏色",
+            "第二个闪光光源",
+            "贴纸、相纸边",
+            "更换妆面"
+          ],
+          "examplesOnly": true,
+          "attachmentPlan": []
+        },
+        "blocked": {
+          "full": null,
+          "short": null,
+          "effectiveSemanticKeys": [],
+          "excluded": [
+            "光源未获确认却编译直闪",
+            "画质整套隐含颜色 CS11 和覆盖背景的 S02 色调"
+          ],
+          "examplesOnly": true,
+          "attachmentPlan": []
+        },
+        "note": "接受示例使用显式可分离的 HI05，HIGH 原始片段由 IQ 输出。HI06 保留为需独立核验的 P0 型对照。sensor 和 noise 只表示成像意图。"
+      },
+      "switches": [
+        {
+          "switch": "直闪硬光从当前弱至强",
+          "owner": "lighting",
+          "effect": "独立重验灯层与硬投影，把现有色彩/背景锁留存"
+        },
+        {
+          "switch": "采用 HI05 而非 HI06",
+          "owner": "image_quality",
+          "effect": "只输出数码截断，不冒充灯源第二次"
+        }
+      ],
+      "sourceIds": [
+        "R02-S01",
+        "R02-S02"
+      ],
+      "hardProtection": [
+        "identity",
+        "anatomical-geometry",
+        "existing-makeup",
+        "existing-outfit",
+        "pose-unless-confirmed",
+        "scene-and-asset-locks"
+      ],
+      "defaultReferences": [],
+      "figurePlanGroupId": "PS18-R02"
+    },
+    {
+      "id": "ST-NATURAL",
+      "name": "自然窗光纪实人像",
+      "classification": "完整人像 Look",
+      "unit": "单张日常环境人像",
+      "r01Anchor": "新研究场景，无正式 PS ID",
+      "definition": "人在可查用途的原环境中进行简单自选动作，单方向自然光塑形，肤理及空间接触保留。视觉焦点是人怎样使用环境。相机距离、动作、道具位置只由已确认场景决定，避免把所有生活照拉平为灰绿滤镜。默认可零技法采用。",
+      "relations": {
+        "portrait": "A 手扶杯沿或整理窗帘，动作由用户已有输入决定。",
+        "makeup": "继续原淡妆或原素颜，不从‘自然’推断卸妆。",
+        "wardrobe": "维持原日常衣装，颜色和材质从照片与已确认事实读取。",
+        "scene": "已有窗、杯、桌这些功能线索存在于同一空间。",
+        "capture": "35 或 50mm 完成眼平半身，有真实窗侧光和接触影。",
+        "technique": "连续摄影。AS01 可作为核对尺度与遮挡的说明或显式建议。"
+      },
+      "manualBindings": [
+        {
+          "slot": "A",
+          "owner": "身份上下文",
+          "value": "原人物",
+          "required": true,
+          "adoption": "manual-confirm-or-bind"
+        },
+        {
+          "slot": "POSE",
+          "owner": "姿态输入",
+          "value": "同次确认杯边动作",
+          "required": true,
+          "adoption": "manual-confirm-or-bind"
+        },
+        {
+          "slot": "B+X",
+          "owner": "场景与道具",
+          "value": "保留窗、桌及杯的原位置",
+          "required": true,
+          "adoption": "manual-confirm-or-bind"
+        },
+        {
+          "slot": "WA",
+          "owner": "服装与妆造",
+          "value": "锁定已有衣物和妆面",
+          "required": true,
+          "adoption": "manual-confirm-or-bind"
+        }
+      ],
+      "suggestions": [
+        {
+          "id": "nat-f",
+          "owner": "camera_variation",
+          "target": "FRAME",
+          "variableId": "focal_length",
+          "optionIds": [
+            "F08"
+          ],
+          "effectKey": "capture.focal-length",
+          "reason": "眼平35 mm 等效，记录人与环境相互关系",
+          "adoption": "unselected",
+          "presetRef": "CAM04",
+          "module": {
+            "libraryId": "camera_variation",
+            "libraryVersion": "1.0.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/camera.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "camera_variation"
+        },
+        {
+          "id": "nat-s",
+          "owner": "camera_variation",
+          "target": "FRAME",
+          "variableId": "shot_size",
+          "optionIds": [
+            "S09"
+          ],
+          "effectKey": "capture.shot-size",
+          "reason": "半身露出手和在场道具",
+          "adoption": "unselected",
+          "module": {
+            "libraryId": "camera_variation",
+            "libraryVersion": "1.0.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/camera.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "camera_variation"
+        },
+        {
+          "id": "nat-p",
+          "owner": "camera_variation",
+          "target": "FRAME",
+          "variableId": "depth_of_field",
+          "optionIds": [
+            "P05"
+          ],
+          "effectKey": "capture.depth-of-field",
+          "reason": "中等景深，原窗和桌的功能仍能追踪",
+          "adoption": "unselected",
+          "module": {
+            "libraryId": "camera_variation",
+            "libraryVersion": "1.0.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/camera.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "camera_variation"
+        },
+        {
+          "id": "nat-l",
+          "owner": "lighting",
+          "target": "WINDOW",
+          "variableId": "LS",
+          "optionIds": [
+            "LS03"
+          ],
+          "effectKey": "light.source",
+          "reason": "源图有窗或用户已绑定，采用原单向窗光",
+          "adoption": "unselected",
+          "presetRef": "LIGHT07",
+          "module": {
+            "libraryId": "lighting",
+            "libraryVersion": "1.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/lighting.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "lighting"
+        },
+        {
+          "id": "nat-i",
+          "owner": "image_quality",
+          "target": "FRAME",
+          "variableId": "sharpness",
+          "optionIds": [
+            "SH03"
+          ],
+          "effectKey": "capture.acutance",
+          "reason": "自然光学锐度，保留原织物和皮肤差异",
+          "adoption": "unselected",
+          "presetRef": "IQ19",
+          "module": {
+            "libraryId": "image_quality",
+            "libraryVersion": "2.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/image-quality.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "image_quality"
+        },
+        {
+          "id": "nat-skin",
+          "owner": "skin_surface",
+          "target": "A",
+          "variableId": "texture",
+          "optionIds": [
+            "TX03"
+          ],
+          "effectKey": "skin.surface-texture",
+          "reason": "肌理细节按景别，基础肤色照旧",
+          "adoption": "unselected",
+          "module": {
+            "libraryId": "skin_surface",
+            "libraryVersion": "2.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/skin.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "skin_surface"
+        },
+        {
+          "id": "nat-color",
+          "owner": "photographic_color",
+          "target": "FRAME",
+          "variableId": "PC_C04_CHROMA",
+          "optionIds": [
+            "PC_C04_CHROMA_LOW_MED"
+          ],
+          "effectKey": "grade.chroma",
+          "reason": "适量的低至中彩度。已有色彩锁优先",
+          "adoption": "unselected",
+          "presetRef": "PC_PRE_PHOTO_002",
+          "module": {
+            "libraryId": "photographic_color",
+            "libraryVersion": "1.0.0-s02",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/photographic-color.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "photographic_color"
+        }
+      ],
+      "core": [
+        {
+          "id": "F1",
+          "criterion": "接触关系和功能链可读，手、杯、桌及原窗在同一光向与可追踪尺度内。",
+          "location": "手杯接口与桌沿能力"
+        },
+        {
+          "id": "F2",
+          "criterion": "自然侧窗光在脸形成可追踪过渡，原肤纹与衣料微小反差保留。",
+          "location": "窗侧脸颊和肩头织纹"
+        }
+      ],
+      "counterexamples": [
+        {
+          "name": "PS19 同场阈限取向",
+          "changedFactors": "只调场景图底对功能线索的组织及读序，使接触物件不成事件锚。人物动作和实体保持，正式盲审分别观察用途信息与空域权重。",
+          "constants": "同一原创合成人物、身份、妆服、机位、原场景、姿态、主体占幅及色板"
+        }
+      ],
+      "semantics": {
+        "accepted": {
+          "full": "保留人物 A 的脸型、原妆服及确认手势，按原窗侧光呈现真实肤理。手与杯、杯与桌保持同一空间和接触关系，原墙窗位置可读。",
+          "short": "原脸和妆服，按原窗侧光。手、杯和桌的接触连贯，肤理自然。",
+          "effectiveSemanticKeys": [
+            "protected.identity-outfit",
+            "pose.confirmed",
+            "scene.contact-relations",
+            "light.source",
+            "skin.surface-texture"
+          ],
+          "excluded": [
+            "凭空补道具",
+            "改姿态或删场景功能",
+            "磨皮"
+          ],
+          "examplesOnly": true,
+          "attachmentPlan": []
+        }
+      },
+      "switches": [
+        {
+          "switch": "环境构图从半身到环境全景",
+          "owner": "camera_variation",
+          "effect": "验证杯和动作仍可读，保持相机距离与脸型约束"
+        },
+        {
+          "switch": "窗不存在或未绑定",
+          "owner": "CreationContext",
+          "effect": "保持现有灯源，新窗光建议待绑定"
+        }
+      ],
+      "sourceIds": [
+        "R02-S03",
+        "R02-S02"
+      ],
+      "hardProtection": [
+        "identity",
+        "anatomical-geometry",
+        "existing-makeup",
+        "existing-outfit",
+        "pose-unless-confirmed",
+        "scene-and-asset-locks"
+      ],
+      "defaultReferences": [],
+      "figurePlanGroupId": "ST-NATURAL-R02"
+    },
+    {
+      "id": "ST-COSPLAY",
+      "name": "指定妆服与道具 Cosplay 写真",
+      "classification": "完整人像 Look",
+      "unit": "独立全身与独立近景各一张（不作为多镜连续性用例）",
+      "r01Anchor": "新研究场景。可与 PS01 主视觉配合",
+      "definition": "以用户已确认角色制作清单组织人像摄影。全身先证明实际轮廓和角色服装构成，近景证明领口、袖边、徽章和道具来源一致。照明与机位服务造型还原，另用动作样片给手势而不导入样片身份/服装。服装事实优先于审美和技法迁移。",
+      "relations": {
+        "portrait": "A 实体身份与脸部几何来自唯一确认卡。",
+        "makeup": "固定原角色眼妆及头饰位置，避开未经确认补标签。",
+        "wardrobe": "冻结原创角色燕尾外套、双层袖口和单枚圆胸针。手持道具为折叠扇，均由用户当前确认。",
+        "scene": "可换明确绑定的原创棚景。保持现有对象清单和色彩锁。",
+        "capture": "50 mm 全身保头饰和扇，85 mm 头肩检查袖口、胸针以及脸。建议主光可读纹样。",
+        "technique": "摄影原样，图面留白或 AS07 背景借技可选，人物衣装不被艺术图例覆盖。"
+      },
+      "manualBindings": [
+        {
+          "slot": "A",
+          "owner": "人物／身份来源",
+          "value": "A@r1 合成身份卡",
+          "required": true,
+          "adoption": "manual-confirm-or-bind"
+        },
+        {
+          "slot": "WA",
+          "owner": "当前造型和服装来源",
+          "value": "WA@r1 原创燕尾外套、双层袖口、原眼妆和单枚胸针",
+          "required": true,
+          "adoption": "manual-confirm-or-bind"
+        },
+        {
+          "slot": "X",
+          "owner": "道具／场景来源",
+          "value": "X@r1 折叠扇，冻结形制及握持对象",
+          "required": true,
+          "adoption": "manual-confirm-or-bind"
+        },
+        {
+          "slot": "P",
+          "owner": "姿态及相机参考",
+          "value": "P@r1 只给抬腕手势，其中另衣仅作负向证据",
+          "required": true,
+          "adoption": "manual-confirm-or-bind"
+        }
+      ],
+      "suggestions": [
+        {
+          "id": "cos-f",
+          "owner": "camera_variation",
+          "target": "FULL",
+          "variableId": "focal_length",
+          "optionIds": [
+            "F10"
+          ],
+          "effectKey": "capture.focal-length",
+          "reason": "全身50 mm 等效",
+          "adoption": "unselected",
+          "presetRef": "CAM05",
+          "module": {
+            "libraryId": "camera_variation",
+            "libraryVersion": "1.0.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/camera.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "camera_variation"
+        },
+        {
+          "id": "cos-s",
+          "owner": "camera_variation",
+          "target": "FULL",
+          "variableId": "shot_size",
+          "optionIds": [
+            "S05"
+          ],
+          "effectKey": "capture.shot-size",
+          "reason": "留出服装底边、扇柄和脚",
+          "adoption": "unselected",
+          "module": {
+            "libraryId": "camera_variation",
+            "libraryVersion": "1.0.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/camera.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "camera_variation"
+        },
+        {
+          "id": "cos-c",
+          "owner": "camera_variation",
+          "target": "CLOSE",
+          "variableId": "focal_length",
+          "optionIds": [
+            "F13"
+          ],
+          "effectKey": "capture.focal-length",
+          "reason": "独立近景查原妆饰细部",
+          "adoption": "unselected",
+          "presetRef": "CAM07",
+          "module": {
+            "libraryId": "camera_variation",
+            "libraryVersion": "1.0.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/camera.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "camera_variation"
+        },
+        {
+          "id": "cos-cs",
+          "owner": "camera_variation",
+          "target": "CLOSE",
+          "variableId": "shot_size",
+          "optionIds": [
+            "S11"
+          ],
+          "effectKey": "capture.shot-size",
+          "reason": "保持头饰与领口入幅",
+          "adoption": "unselected",
+          "module": {
+            "libraryId": "camera_variation",
+            "libraryVersion": "1.0.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/camera.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "camera_variation"
+        },
+        {
+          "id": "cos-light",
+          "owner": "lighting",
+          "target": "KEY",
+          "variableId": "LH",
+          "optionIds": [
+            "LH05"
+          ],
+          "effectKey": "light.shadow-edge",
+          "reason": "侧柔，保留两层袖边的层次",
+          "adoption": "unselected",
+          "presetRef": "LIGHT31",
+          "module": {
+            "libraryId": "lighting",
+            "libraryVersion": "1.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/lighting.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "lighting"
+        },
+        {
+          "id": "cos-tex",
+          "owner": "skin_surface",
+          "target": "A",
+          "variableId": "texture",
+          "optionIds": [
+            "TX02"
+          ],
+          "effectKey": "skin.surface-texture",
+          "reason": "保留原眼妆，仅平衡皮肤细节。拒绝整套 SKIN07 带 MK05",
+          "adoption": "unselected",
+          "presetRef": "SKIN07",
+          "module": {
+            "libraryId": "skin_surface",
+            "libraryVersion": "2.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/skin.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "skin_surface"
+        },
+        {
+          "id": "cos-iq",
+          "owner": "image_quality",
+          "target": "FRAME",
+          "variableId": "sharpness",
+          "optionIds": [
+            "SH03"
+          ],
+          "effectKey": "capture.acutance",
+          "reason": "保留织物的缝合线",
+          "adoption": "unselected",
+          "presetRef": "IQ25",
+          "module": {
+            "libraryId": "image_quality",
+            "libraryVersion": "2.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/image-quality.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "image_quality"
+        },
+        {
+          "id": "cos-col",
+          "owner": "photographic_color",
+          "target": "A",
+          "variableId": "PC_H01_SKIN_POLICY",
+          "optionIds": [
+            "PC_H01_SKIN_POLICY_BASE"
+          ],
+          "effectKey": "grade.protect-skin",
+          "reason": "保基础肤色，既定衣和金属饰固有色不自动改写",
+          "adoption": "unselected",
+          "module": {
+            "libraryId": "photographic_color",
+            "libraryVersion": "1.0.0-s02",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/photographic-color.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "photographic_color"
+        }
+      ],
+      "core": [
+        {
+          "id": "F1",
+          "criterion": "全身衣摆、双层袖口及折扇形体同锁定造型逐项同位。",
+          "location": "从头饰沿下摆到扇的持握"
+        },
+        {
+          "id": "F2",
+          "criterion": "近景胸针、原眼妆和两层接缝可定位且与指定形制相同。",
+          "location": "脸、衣襟和袖口连同实际参考比对"
+        }
+      ],
+      "counterexamples": [
+        {
+          "name": "借姿态样片导致换装（合成保护反例）",
+          "changedFactors": "使用同一原创素材，故意在离线对照制作中施加一处样片衣装错误，如以短袖替换双层袖口，以便发现违规。生产预览应拒绝这项。",
+          "constants": "同一原创合成人物、身份、妆服、机位、原场景、姿态、主体占幅及色板。故意错误仅服装叶区，真实档案不动"
+        }
+      ],
+      "semantics": {
+        "accepted": {
+          "full": "保持人物 A 原脸、原眼妆、确认的燕尾外套、双层袖口、胸针及折扇。姿态参考只用于已确认的抬腕。全身保留折扇与服装轮廓，皮肤纹理自然。",
+          "short": "A 原脸、眼妆、燕尾外套及折扇全保留，按抬腕姿势，肤理自然。",
+          "effectiveSemanticKeys": [
+            "protected.identity-outfit",
+            "protected.props",
+            "pose.confirmed",
+            "skin.surface-texture",
+            "capture.shot-size"
+          ],
+          "excluded": [
+            "参考样片另一套衣服",
+            "MK05 缎面底妆",
+            "替换道具"
+          ],
+          "examplesOnly": true,
+          "attachmentPlan": []
+        }
+      },
+      "switches": [
+        {
+          "switch": "用户另发正式换装请求",
+          "owner": "当前服装来源",
+          "effect": "新服装修订独立确认，风格与姿态参考不能替代它"
+        },
+        {
+          "switch": "切换独立近景",
+          "owner": "camera_variation",
+          "effect": "保持同一人物和造型，保护衣装标志性细节。不是对整图裁切冒充新拍摄"
+        }
+      ],
+      "sourceIds": [
+        "R02-S04"
+      ],
+      "hardProtection": [
+        "identity",
+        "anatomical-geometry",
+        "existing-makeup",
+        "existing-outfit",
+        "pose-unless-confirmed",
+        "scene-and-asset-locks"
+      ],
+      "defaultReferences": [],
+      "figurePlanGroupId": "ST-COSPLAY-R02"
+    },
+    {
+      "id": "ST-GROUP",
+      "name": "双人关系写真（可扩展多人）",
+      "classification": "完整人像 Look",
+      "unit": "单张多人关系肖像",
+      "r01Anchor": "新研究场景。检验 PS07 单人提案之外的关系创作",
+      "definition": "两位可辨人物在同一物理空间，以对视、并肩或共用道具关系构成画面。每个人拥有独立身份及优先层级，脸、眼神、肩线、接触和遮挡可分别追踪。增加人数只增加独立绑定。",
+      "relations": {
+        "portrait": "A 与 B 各有身份、服装和姿势。A 的视线回应 B，两人以同一桌沿为参照。",
+        "makeup": "各自保有原妆、肤色、发型。",
+        "wardrobe": "外套 A 与衬衫 B 明确区分，肩章位置固定。",
+        "scene": "同一桌边或沙发，同一相机与场景锚。",
+        "capture": "40–50 mm 等效、中全景、中深景深。两个脸位尽量在同一焦平面。",
+        "technique": "默认连续摄影，关系来自已确认视线、空间和遮挡。"
+      },
+      "manualBindings": [
+        {
+          "slot": "A",
+          "owner": "身份上下文",
+          "value": "A@r1 与 FA@r1",
+          "required": true,
+          "adoption": "manual-confirm-or-bind"
+        },
+        {
+          "slot": "B",
+          "owner": "身份上下文",
+          "value": "B@r3 与 FB@r2",
+          "required": true,
+          "adoption": "manual-confirm-or-bind"
+        },
+        {
+          "slot": "AB",
+          "owner": "姿态及相互关系",
+          "value": "A 看 B，B 保持既定朝向与手势",
+          "required": true,
+          "adoption": "manual-confirm-or-bind"
+        },
+        {
+          "slot": "X",
+          "owner": "场景来源",
+          "value": "桌沿与椅位固定",
+          "required": true,
+          "adoption": "manual-confirm-or-bind"
+        }
+      ],
+      "suggestions": [
+        {
+          "id": "group-f",
+          "owner": "camera_variation",
+          "target": "FRAME",
+          "variableId": "focal_length",
+          "optionIds": [
+            "F10"
+          ],
+          "effectKey": "capture.focal-length",
+          "reason": "50 mm 等效，不靠形变区分双脸",
+          "adoption": "unselected",
+          "module": {
+            "libraryId": "camera_variation",
+            "libraryVersion": "1.0.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/camera.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "camera_variation"
+        },
+        {
+          "id": "group-s",
+          "owner": "camera_variation",
+          "target": "FRAME",
+          "variableId": "shot_size",
+          "optionIds": [
+            "S07"
+          ],
+          "effectKey": "capture.shot-size",
+          "reason": "同幅纳双肩、手势和桌缘",
+          "adoption": "unselected",
+          "module": {
+            "libraryId": "camera_variation",
+            "libraryVersion": "1.0.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/camera.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "camera_variation"
+        },
+        {
+          "id": "group-p",
+          "owner": "camera_variation",
+          "target": "FRAME",
+          "variableId": "depth_of_field",
+          "optionIds": [
+            "P06"
+          ],
+          "effectKey": "capture.depth-of-field",
+          "reason": "较深景深覆盖双脸",
+          "adoption": "unselected",
+          "module": {
+            "libraryId": "camera_variation",
+            "libraryVersion": "1.0.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/camera.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "camera_variation"
+        },
+        {
+          "id": "group-light",
+          "owner": "lighting",
+          "target": "KEY",
+          "variableId": "LH",
+          "optionIds": [
+            "LH05"
+          ],
+          "effectKey": "light.shadow-edge",
+          "reason": "两个已绑定人物同向宽软光",
+          "adoption": "unselected",
+          "module": {
+            "libraryId": "lighting",
+            "libraryVersion": "1.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/lighting.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "lighting"
+        },
+        {
+          "id": "group-iq",
+          "owner": "image_quality",
+          "target": "FRAME",
+          "variableId": "sharpness",
+          "optionIds": [
+            "SH03"
+          ],
+          "effectKey": "capture.acutance",
+          "reason": "真实双脸边缘",
+          "adoption": "unselected",
+          "module": {
+            "libraryId": "image_quality",
+            "libraryVersion": "2.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/image-quality.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "image_quality"
+        },
+        {
+          "id": "group-skin-a",
+          "owner": "skin_surface",
+          "target": "A",
+          "variableId": "texture",
+          "optionIds": [
+            "TX03"
+          ],
+          "effectKey": "skin.surface-texture",
+          "reason": "A 原生肤理",
+          "adoption": "unselected",
+          "module": {
+            "libraryId": "skin_surface",
+            "libraryVersion": "2.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/skin.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "skin_surface"
+        },
+        {
+          "id": "group-skin-b",
+          "owner": "skin_surface",
+          "target": "B",
+          "variableId": "texture",
+          "optionIds": [
+            "TX03"
+          ],
+          "effectKey": "skin.surface-texture",
+          "reason": "B 原生肤理",
+          "adoption": "unselected",
+          "module": {
+            "libraryId": "skin_surface",
+            "libraryVersion": "2.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/skin.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "skin_surface"
+        }
+      ],
+      "core": [
+        {
+          "id": "F1",
+          "criterion": "A、B 两张脸与各自装扮可认，肩线与交叠次序分别可追。",
+          "location": "双人头肩和桌沿"
+        },
+        {
+          "id": "F2",
+          "criterion": "A 的视线可定位落于 B，或两人和同一道具形成明确共同事件。",
+          "location": "双人的视线或接触轴"
+        }
+      ],
+      "counterexamples": [
+        {
+          "name": "同场独立两人合影",
+          "changedFactors": "只换明确确认的视线关系，使其成为两个独立读点。",
+          "constants": "同画幅、主体、机位、妆服、灯光、色板、场景、身体位置与画面层次"
+        }
+      ],
+      "semantics": {
+        "accepted": {
+          "full": "同一场景的人物 A 与人物 B 各保留身份和已定妆服。A 的既定视线落到 B，两张脸均清楚，桌沿和双人的遮挡关系连贯。",
+          "short": "A、B 各保身份与妆服。A 看 B，双脸清楚、桌缘和遮挡连贯。",
+          "effectiveSemanticKeys": [
+            "protected.identity-outfit.A",
+            "protected.identity-outfit.B",
+            "pose.gaze",
+            "capture.depth-of-field",
+            "scene.occlusion"
+          ],
+          "excluded": [
+            "移植另一人的脸或服装",
+            "越过 B 的未授权区"
+          ],
+          "examplesOnly": true,
+          "attachmentPlan": []
+        }
+      },
+      "switches": [
+        {
+          "switch": "换三人或同一人物卡两实例",
+          "owner": "CreationContext",
+          "effect": "逐个场内实例独立绑定身份、装扮及目标"
+        },
+        {
+          "switch": "只批准 A 局部转译",
+          "owner": "CharacterContext",
+          "effect": "B 保持摄影，无法分离则停在预览"
+        }
+      ],
+      "sourceIds": [
+        "R02-S05"
+      ],
+      "hardProtection": [
+        "identity",
+        "anatomical-geometry",
+        "existing-makeup",
+        "existing-outfit",
+        "pose-unless-confirmed",
+        "scene-and-asset-locks"
+      ],
+      "defaultReferences": [],
+      "figurePlanGroupId": "ST-GROUP-R02"
+    },
+    {
+      "id": "ST-SERIES",
+      "name": "同人物同造型系列写真",
+      "classification": "完整人像 Look",
+      "unit": "真实多镜系列，三个独立输出按稳定镜头 ID 绑定",
+      "r01Anchor": "新研究场景。引入 ArtDirection 和人与服装的连续性",
+      "definition": "以同一人物、造型版本、共享环境与光色为不变量，产出实际可独立读取的环境全景、中近景、头肩三镜。共享规则和逐镜例外交由系列上下文，镜头身份、附件和许可跟固定 ID。仅改变已确认的景别、方向或手势。",
+      "relations": {
+        "portrait": "人物 A 三镜同一卡，场内实例按镜绑定。",
+        "makeup": "原眼妆和发型跨镜共享，例外另签。",
+        "wardrobe": "WA@r1 圆胸针、衣装与道具位置作为同源造型证据。",
+        "scene": "窗、桌与原光向贯穿，镜间各自成图。",
+        "capture": "环境全景、中近和头肩三种实际取景。",
+        "technique": "所有镜可保持摄影。若测试转译，个别镜头需各自授权。"
+      },
+      "manualBindings": [
+        {
+          "slot": "A",
+          "owner": "人物／身份",
+          "value": "A 原卡每镜独立绑定",
+          "required": true,
+          "adoption": "manual-confirm-or-bind"
+        },
+        {
+          "slot": "WA",
+          "owner": "造型与服装",
+          "value": "WA@r1",
+          "required": true,
+          "adoption": "manual-confirm-or-bind"
+        },
+        {
+          "slot": "ENV",
+          "owner": "场景和物件",
+          "value": "窗、桌、主光同向",
+          "required": true,
+          "adoption": "manual-confirm-or-bind"
+        },
+        {
+          "slot": "SER",
+          "owner": "ArtDirection",
+          "value": "方向 r1 和三个稳定 shotId。指定共享值和逐镜例外",
+          "required": true,
+          "adoption": "manual-confirm-or-bind"
+        }
+      ],
+      "shotPlan": [
+        {
+          "shotId": "SHOT-S01",
+          "intent": "环境全景，窗与桌、人在同一关系",
+          "allowedDelta": "确认景别与机位",
+          "fixturePermission": "only-current"
+        },
+        {
+          "shotId": "SHOT-S02",
+          "intent": "中近景，追读服装结构与手势",
+          "allowedDelta": "确认景别与手势",
+          "fixturePermission": "none"
+        },
+        {
+          "shotId": "SHOT-S03",
+          "intent": "头肩，核对脸、胸针与灯光方向",
+          "allowedDelta": "确认取景距离与视线",
+          "fixturePermission": "only-current; changing card invalidates old approval"
+        }
+      ],
+      "suggestions": [
+        {
+          "id": "ser1-s",
+          "owner": "camera_variation",
+          "target": "SHOT-S01",
+          "variableId": "shot_size",
+          "optionIds": [
+            "S04"
+          ],
+          "effectKey": "capture.shot-size",
+          "reason": "环境可读",
+          "adoption": "unselected",
+          "module": {
+            "libraryId": "camera_variation",
+            "libraryVersion": "1.0.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/camera.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "camera_variation"
+        },
+        {
+          "id": "ser2-s",
+          "owner": "camera_variation",
+          "target": "SHOT-S02",
+          "variableId": "shot_size",
+          "optionIds": [
+            "S10"
+          ],
+          "effectKey": "capture.shot-size",
+          "reason": "中近景读衣料与手",
+          "adoption": "unselected",
+          "module": {
+            "libraryId": "camera_variation",
+            "libraryVersion": "1.0.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/camera.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "camera_variation"
+        },
+        {
+          "id": "ser3-s",
+          "owner": "camera_variation",
+          "target": "SHOT-S03",
+          "variableId": "shot_size",
+          "optionIds": [
+            "S11"
+          ],
+          "effectKey": "capture.shot-size",
+          "reason": "头肩读脸与衣领",
+          "adoption": "unselected",
+          "module": {
+            "libraryId": "camera_variation",
+            "libraryVersion": "1.0.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/camera.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "camera_variation"
+        },
+        {
+          "id": "ser1-f",
+          "owner": "camera_variation",
+          "target": "SHOT-S01",
+          "variableId": "focal_length",
+          "optionIds": [
+            "F08"
+          ],
+          "effectKey": "capture.focal-length",
+          "reason": "35 mm 等效",
+          "adoption": "unselected",
+          "module": {
+            "libraryId": "camera_variation",
+            "libraryVersion": "1.0.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/camera.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "camera_variation"
+        },
+        {
+          "id": "ser3-f",
+          "owner": "camera_variation",
+          "target": "SHOT-S03",
+          "variableId": "focal_length",
+          "optionIds": [
+            "F13"
+          ],
+          "effectKey": "capture.focal-length",
+          "reason": "85 mm 等效",
+          "adoption": "unselected",
+          "module": {
+            "libraryId": "camera_variation",
+            "libraryVersion": "1.0.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/camera.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "camera_variation"
+        },
+        {
+          "id": "ser-key",
+          "owner": "lighting",
+          "target": "SER-KEY",
+          "variableId": "LH",
+          "optionIds": [
+            "LH05"
+          ],
+          "effectKey": "light.shadow-edge",
+          "reason": "共享柔度，每镜确认",
+          "adoption": "unselected",
+          "module": {
+            "libraryId": "lighting",
+            "libraryVersion": "1.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/lighting.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "lighting"
+        },
+        {
+          "id": "ser-skin",
+          "owner": "skin_surface",
+          "target": "A",
+          "variableId": "texture",
+          "optionIds": [
+            "TX03"
+          ],
+          "effectKey": "skin.surface-texture",
+          "reason": "保持原肤理",
+          "adoption": "unselected",
+          "module": {
+            "libraryId": "skin_surface",
+            "libraryVersion": "2.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/skin.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "skin_surface"
+        },
+        {
+          "id": "ser-col",
+          "owner": "photographic_color",
+          "target": "SER-B",
+          "variableId": "PC_C04_CHROMA",
+          "optionIds": [
+            "PC_C04_CHROMA_LOW_MED"
+          ],
+          "effectKey": "grade.chroma",
+          "reason": "同环境色调，原锁优先",
+          "adoption": "unselected",
+          "module": {
+            "libraryId": "photographic_color",
+            "libraryVersion": "1.0.0-s02",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/photographic-color.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "photographic_color"
+        }
+      ],
+      "core": [
+        {
+          "id": "F1",
+          "criterion": "三张可独立读取的图，各有实际不同景别、稳定身份与造型锚。",
+          "location": "按 SHOT-S01/02/03 逐张核对脸、衣与胸针"
+        },
+        {
+          "id": "F2",
+          "criterion": "同一照明方向、空间相对关系和环境色板可跨镜对应，重排后仍按 ID 对应。",
+          "location": "窗影、桌沿、衣襟等跨镜落点"
+        }
+      ],
+      "counterexamples": [
+        {
+          "name": "三镜中一处造型漂移（合成负例）",
+          "changedFactors": "对照组单独制作三幅。只令中近景的胸针错到另外一侧。",
+          "constants": "各自原摄影关系、主体、光照、妆服、色板和图幅"
+        }
+      ],
+      "semantics": {
+        "accepted": {
+          "full": "SHOT-S01 环境全景定位原窗与桌。SHOT-S02 中近景记录 A 原袖口与手势。SHOT-S03 头肩核对脸妆及胸针。三镜共用原造型修订及主光方向，按镜头独立确认。",
+          "short": "独立环境、中近、头肩三镜。同 A、原造型与光向，按固定镜头绑定。",
+          "effectiveSemanticKeys": [
+            "series.subject-version",
+            "series.wardrobe-version",
+            "series.lighting-anchor",
+            "shot.capture-shot-size"
+          ],
+          "excluded": [
+            "按显示索引转移许可",
+            "拼图当真序列",
+            "跨镜带入附件"
+          ],
+          "examplesOnly": true,
+          "attachmentPlan": []
+        },
+        "blocked": {
+          "full": null,
+          "short": null,
+          "effectiveSemanticKeys": [],
+          "excluded": [
+            "第 02 镜或换卡的第 03 镜输出未获准转译"
+          ],
+          "examplesOnly": true,
+          "attachmentPlan": []
+        }
+      },
+      "switches": [
+        {
+          "switch": "重排或复制镜头",
+          "owner": "ArtDirection",
+          "effect": "重排按原 ID 保持引用。复制新 ID 无权"
+        },
+        {
+          "switch": "只批准镜 01 与 03，随后镜 03 换卡",
+          "owner": "CharacterContext",
+          "effect": "镜 03 当前采用被阻断，历史冻结可读"
+        }
+      ],
+      "sourceIds": [
+        "R02-S06",
+        "R02-S05"
+      ],
+      "hardProtection": [
+        "identity",
+        "anatomical-geometry",
+        "existing-makeup",
+        "existing-outfit",
+        "pose-unless-confirmed",
+        "scene-and-asset-locks"
+      ],
+      "defaultReferences": [],
+      "figurePlanGroupId": "ST-SERIES-R02"
+    },
+    {
+      "id": "PS25",
+      "name": "瓷糖恋人 · 整体人像应用",
+      "classification": "完整人像 Look（研究）。原 XS 饰面保留独立入口",
+      "unit": "独立全身和独立近景",
+      "r01Anchor": "PS25 / XS、V05/V15/V26 原研究",
+      "definition": "以摄影人物为主，已确认的圆弧衣装和糖釉饰件构成次焦点。全身辨别服装比例与人物、场景关系，近景确认连续釉光、开片与糖霜停边。原有妆发、衣裙和场景分别由对应所有者确认。工艺局限于非皮肤饰面，展示材料对照和人物原貌。",
+      "relations": {
+        "portrait": "A 真实摄影，保护脸型、皮肤、身形以及原姿势。",
+        "makeup": "已有妆容原样。无既定造型时，用户可选择柔雾底妆与整洁发型。Look 只给造型提案。",
+        "wardrobe": "由用户选择已存在的圆弧领或弧形裙装，以及一枚合规胸针／手持道具。固定衣装形制与饰件位置。",
+        "scene": "低密度冷灰棚景和原座台形成层次，场景与配色各自确认。若场景已锁，只预览其图底适配。",
+        "capture": "50mm 全身、85mm 近景分开取景。宽面柔光保面部与原织物，连续亮带只在实物饰面。",
+        "technique": "釉膜、细开片和薄霜施于独立 XS 非皮肤饰面，原胸针轮廓、衣物及基础肤色保留。"
+      },
+      "manualBindings": [
+        {
+          "slot": "A",
+          "owner": "身份与人物",
+          "value": "原脸、肤色、姿态",
+          "required": true,
+          "adoption": "manual-confirm-or-bind"
+        },
+        {
+          "slot": "M",
+          "owner": "当前妆发来源",
+          "value": "现有妆造或用户明确批准的柔雾妆发",
+          "required": true,
+          "adoption": "manual-confirm-or-bind"
+        },
+        {
+          "slot": "WA",
+          "owner": "服装与饰品来源",
+          "value": "已确认圆弧衣裙和胸针形制",
+          "required": true,
+          "adoption": "manual-confirm-or-bind"
+        },
+        {
+          "slot": "B",
+          "owner": "场景来源",
+          "value": "棚景、座台及位置",
+          "required": true,
+          "adoption": "manual-confirm-or-bind"
+        },
+        {
+          "slot": "XS",
+          "owner": "场景／造型已绑定饰件叶区",
+          "value": "存在的非皮肤饰面，可从身体和衣襟分开",
+          "required": true,
+          "adoption": "manual-confirm-or-bind"
+        }
+      ],
+      "suggestions": [
+        {
+          "id": "sug-col",
+          "owner": "photographic_color",
+          "target": "B",
+          "variableId": "PC_C04_CHROMA",
+          "optionIds": [
+            "PC_C04_CHROMA_LOW_MED"
+          ],
+          "effectKey": "grade.chroma",
+          "reason": "Sugar Rot 仅查配色并逐键预览，不自动改变妆服",
+          "adoption": "unselected",
+          "presetRef": "PC_PRE_ART_002",
+          "module": {
+            "libraryId": "photographic_color",
+            "libraryVersion": "1.0.0-s02",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/photographic-color.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "photographic_color"
+        },
+        {
+          "id": "sug-f",
+          "owner": "camera_variation",
+          "target": "FULL",
+          "variableId": "focal_length",
+          "optionIds": [
+            "F10"
+          ],
+          "effectKey": "capture.focal-length",
+          "reason": "独立全身辨衣装形体",
+          "adoption": "unselected",
+          "presetRef": "CAM05",
+          "module": {
+            "libraryId": "camera_variation",
+            "libraryVersion": "1.0.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/camera.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "camera_variation"
+        },
+        {
+          "id": "sug-s",
+          "owner": "camera_variation",
+          "target": "FULL",
+          "variableId": "shot_size",
+          "optionIds": [
+            "S05"
+          ],
+          "effectKey": "capture.shot-size",
+          "reason": "衣摆与座台可见",
+          "adoption": "unselected",
+          "module": {
+            "libraryId": "camera_variation",
+            "libraryVersion": "1.0.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/camera.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "camera_variation"
+        },
+        {
+          "id": "sug-c",
+          "owner": "camera_variation",
+          "target": "CLOSE",
+          "variableId": "focal_length",
+          "optionIds": [
+            "F13"
+          ],
+          "effectKey": "capture.focal-length",
+          "reason": "独立近景查饰件和脸",
+          "adoption": "unselected",
+          "presetRef": "CAM07",
+          "module": {
+            "libraryId": "camera_variation",
+            "libraryVersion": "1.0.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/camera.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "camera_variation"
+        },
+        {
+          "id": "sug-key",
+          "owner": "lighting",
+          "target": "KEY",
+          "variableId": "LH",
+          "optionIds": [
+            "LH05"
+          ],
+          "effectKey": "light.shadow-edge",
+          "reason": "柔光保饰件高光，肤色另保",
+          "adoption": "unselected",
+          "module": {
+            "libraryId": "lighting",
+            "libraryVersion": "1.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/lighting.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "lighting"
+        },
+        {
+          "id": "sug-skin",
+          "owner": "skin_surface",
+          "target": "A",
+          "variableId": "texture",
+          "optionIds": [
+            "TX02"
+          ],
+          "effectKey": "skin.surface-texture",
+          "reason": "只采皮肤纹理，底妆 MK05 由原妆造锁排除",
+          "adoption": "unselected",
+          "presetRef": "SKIN07",
+          "module": {
+            "libraryId": "skin_surface",
+            "libraryVersion": "2.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/skin.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "skin_surface"
+        },
+        {
+          "id": "sug-iq",
+          "owner": "image_quality",
+          "target": "FRAME",
+          "variableId": "sharpness",
+          "optionIds": [
+            "SH03"
+          ],
+          "effectKey": "capture.acutance",
+          "reason": "让釉裂和原织物都可读",
+          "adoption": "unselected",
+          "presetRef": "IQ20",
+          "module": {
+            "libraryId": "image_quality",
+            "libraryVersion": "2.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/image-quality.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "image_quality"
+        }
+      ],
+      "techniqueRefs": [
+        {
+          "sourceCard": "PS25",
+          "options": [
+            "V05.ps25-clear-glaze",
+            "V15.ps25-fine-craze",
+            "V26.ps25-frost-edge"
+          ],
+          "target": "XS",
+          "bindRule": "非皮肤饰面，不能与原衣料、唇、手或脸合并，无法区分则退回绑定。"
+        }
+      ],
+      "coverageModes": {
+        "full": "已有明确人物、妆服、真实饰件和场景，已确认摄影建议后评整体。XS 只有明确绑定才能采用。",
+        "partial": "只采用饰件表面效果时，标局部技法。只选配色时不自动添加饰面。",
+        "unbound": "保留原貌和造型。缺饰件不猜新增。"
+      },
+      "core": [
+        {
+          "id": "F1",
+          "criterion": "全身可沿圆弧造型读到人物主视觉和次级饰件，服装轮廓贴合来源且场景不竞争。",
+          "location": "独立全身头到衣摆及背景留量"
+        },
+        {
+          "id": "F2",
+          "criterion": "近景见连续釉光下细枝开片，薄霜一侧与露釉边相接。邻近皮肤和衣襟保持原样。",
+          "location": "近景饰面亮带与外边"
+        }
+      ],
+      "counterexamples": [
+        {
+          "name": "仅 Sugar Rot 配色的同底肖像",
+          "changedFactors": "保持配色、饰面形制及所有摄影条件，去掉开片与薄霜。",
+          "constants": "同身份、同原妆服、姿态、背景、相机及光照"
+        },
+        {
+          "name": "PS27 平面尖圆饰面",
+          "changedFactors": "同饰件表面改平面尖圆图形，取消薄霜和透釉。",
+          "constants": "同底同色与全部造型事实"
+        }
+      ],
+      "semantics": {
+        "accepted": {
+          "full": "保持 A 身份、肤理与当前妆服。以已绑定圆弧衣裙及原棚景组织人物，只在胸针外表施透明釉膜、细枝开片和一侧薄霜。薄霜旁露釉。",
+          "short": "A 保原脸、妆服和棚景。仅胸针透釉开片，薄霜旁露釉。",
+          "effectiveSemanticKeys": [
+            "protected.identity-outfit",
+            "scene.confirmed",
+            "wardrobe.confirmed",
+            "art.XS.overlay",
+            "art.XS.craze",
+            "art.XS.reveal"
+          ],
+          "excluded": [
+            "新增唇妆",
+            "皮肤裂纹",
+            "真实衣物改材质"
+          ],
+          "examplesOnly": true,
+          "attachmentPlan": []
+        },
+        "colorOnly": {
+          "full": "保持 A 原妆服、肤色和场景结构，只采用已确认的背景低至中彩度配色。",
+          "short": "保原妆服和肤色，只用已选背景配色。",
+          "effectiveSemanticKeys": [
+            "protected.identity-outfit",
+            "grade.chroma"
+          ],
+          "excluded": [
+            "糖霜及胸针工艺",
+            "新妆服",
+            "整套 Sugar Rot"
+          ],
+          "examplesOnly": true,
+          "attachmentPlan": []
+        }
+      },
+      "switches": [
+        {
+          "switch": "仅确认色彩项",
+          "owner": "photographic_color",
+          "effect": "只输出配色变化，不含开片薄霜"
+        },
+        {
+          "switch": "XS 丢失或与皮肤无法分离",
+          "owner": "CreationContext",
+          "effect": "局部工艺不采用，其余已确认摄影方案可重预览"
+        }
+      ],
+      "sourceIds": [
+        "P09",
+        "P10",
+        "P11"
+      ],
+      "hardProtection": [
+        "identity",
+        "anatomical-geometry",
+        "existing-makeup",
+        "existing-outfit",
+        "pose-unless-confirmed",
+        "scene-and-asset-locks"
+      ],
+      "defaultReferences": [],
+      "figurePlanGroupId": "PS25-R02"
+    },
+    {
+      "id": "PS37",
+      "name": "韩漫半写实肖像 · 整体人像应用",
+      "classification": "完整人像 Look（研究、覆盖仅限获准叶区）。保留原 HA／CH 局部入口",
+      "unit": "独立全身和独立头肩",
+      "r01Anchor": "PS37 / HA 与 CH 的原有局部研究",
+      "definition": "依据原摄影底图与用户已确认人物，通过发块、脸颊和可分离衣身的细线、软边体面组织整体人像。全身读取原服装轮廓与人物比例，近景辨发缘线和脸侧连续调。每处画法需当次逐叶批准。未准区域维持摄影。",
+      "relations": {
+        "portrait": "原眉眼、鼻口、脸型、肢体比例与姿势延续。若同框 B 无授权则完整保留摄影。",
+        "makeup": "原妆的位置、结构和颜色保护。无适配器时只给造型建议或手动绑定。",
+        "wardrobe": "保原外套、衣领和徽章／图案位置。衣身仅表现层绘制，保现有剪裁与接缝。",
+        "scene": "保留绑定的原创灰墙露台或室内、地线与光向。可为背景给摄影漫反射建议。",
+        "capture": "50mm 全身，85mm 头肩。软转面属于绘制，实际影面光向由光影所有者。",
+        "technique": "HA 发块、CH 外颊、G 衣身均为表面表现叶区，眼、眉、鼻、唇及发际形状锁定。"
+      },
+      "manualBindings": [
+        {
+          "slot": "A",
+          "owner": "身份与身体",
+          "value": "面部结构、体态和姿态",
+          "required": true,
+          "adoption": "manual-confirm-or-bind"
+        },
+        {
+          "slot": "WA",
+          "owner": "当前妆服",
+          "value": "锁定原妆、外套与衣料构造",
+          "required": true,
+          "adoption": "manual-confirm-or-bind"
+        },
+        {
+          "slot": "BG",
+          "owner": "当前场景",
+          "value": "原墙地、主体位置及已有环境",
+          "required": true,
+          "adoption": "manual-confirm-or-bind"
+        },
+        {
+          "slot": "HA+CH+G",
+          "owner": "CharacterContext",
+          "value": "逐叶区、逐人物、逐镜、逐操作确认",
+          "required": true,
+          "adoption": "manual-confirm-or-bind"
+        }
+      ],
+      "suggestions": [
+        {
+          "id": "semi-f",
+          "owner": "camera_variation",
+          "target": "FULL",
+          "variableId": "focal_length",
+          "optionIds": [
+            "F10"
+          ],
+          "effectKey": "capture.focal-length",
+          "reason": "全身构图保持比例",
+          "adoption": "unselected",
+          "module": {
+            "libraryId": "camera_variation",
+            "libraryVersion": "1.0.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/camera.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "camera_variation"
+        },
+        {
+          "id": "semi-s",
+          "owner": "camera_variation",
+          "target": "FULL",
+          "variableId": "shot_size",
+          "optionIds": [
+            "S05"
+          ],
+          "effectKey": "capture.shot-size",
+          "reason": "衣装全轮廓可查",
+          "adoption": "unselected",
+          "module": {
+            "libraryId": "camera_variation",
+            "libraryVersion": "1.0.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/camera.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "camera_variation"
+        },
+        {
+          "id": "semi-c",
+          "owner": "camera_variation",
+          "target": "CLOSE",
+          "variableId": "focal_length",
+          "optionIds": [
+            "F13"
+          ],
+          "effectKey": "capture.focal-length",
+          "reason": "独立近景比对原五官",
+          "adoption": "unselected",
+          "presetRef": "CAM07",
+          "module": {
+            "libraryId": "camera_variation",
+            "libraryVersion": "1.0.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/camera.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "camera_variation"
+        },
+        {
+          "id": "semi-light",
+          "owner": "lighting",
+          "target": "A",
+          "variableId": "LH",
+          "optionIds": [
+            "LH05"
+          ],
+          "effectKey": "light.shadow-edge",
+          "reason": "原摄影光方向保留",
+          "adoption": "unselected",
+          "module": {
+            "libraryId": "lighting",
+            "libraryVersion": "1.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/lighting.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "lighting"
+        },
+        {
+          "id": "semi-iq",
+          "owner": "image_quality",
+          "target": "FRAME",
+          "variableId": "diffusion",
+          "optionIds": [
+            "DF01"
+          ],
+          "effectKey": "capture.optical-diffusion",
+          "reason": "画法软边归 ArtStyle，不加全局柔化",
+          "adoption": "unselected",
+          "module": {
+            "libraryId": "image_quality",
+            "libraryVersion": "2.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/image-quality.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "image_quality"
+        },
+        {
+          "id": "semi-skin",
+          "owner": "skin_surface",
+          "target": "A",
+          "variableId": "texture",
+          "optionIds": [
+            "TX03"
+          ],
+          "effectKey": "skin.surface-texture",
+          "reason": "未获准区按原肤理",
+          "adoption": "unselected",
+          "module": {
+            "libraryId": "skin_surface",
+            "libraryVersion": "2.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/skin.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "skin_surface"
+        },
+        {
+          "id": "semi-col",
+          "owner": "photographic_color",
+          "target": "A",
+          "variableId": "PC_H01_SKIN_POLICY",
+          "optionIds": [
+            "PC_H01_SKIN_POLICY_BASE"
+          ],
+          "effectKey": "grade.protect-skin",
+          "reason": "保护真实肤色",
+          "adoption": "unselected",
+          "module": {
+            "libraryId": "photographic_color",
+            "libraryVersion": "1.0.0-s02",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/photographic-color.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "photographic_color"
+        }
+      ],
+      "techniqueRefs": [
+        {
+          "sourceCard": "PS37",
+          "options": [
+            "V04.ps37-digital-semireal",
+            "V11.ps37-selective-fine-line",
+            "V13.ps37-cheek-soft-band",
+            "V24.ps37-layered-digital-tone"
+          ],
+          "target": "HA+CH",
+          "bindRule": "按 R01 明确区域使用，保护五官及原妆。"
+        },
+        {
+          "sourceCard": "R02",
+          "options": [
+            "V04.ps37-garment-medium-r02",
+            "V24.ps37-garment-tone-r02"
+          ],
+          "target": "G",
+          "bindRule": "逐项验证独立衣身绘制权限，不由脸区授权推导。"
+        }
+      ],
+      "guard": {
+        "trustedOwner": "CharacterContext",
+        "match": [
+          "draftRevision",
+          "shotId",
+          "personInstance",
+          "personInstanceRevision",
+          "characterRevision",
+          "leafRegionId",
+          "operation"
+        ],
+        "requiredOperation": "prospective-portrait-digital-render",
+        "evaluateEveryEmittingKey": true,
+        "grantInPackage": false,
+        "onMissingOrRevoked": "exclude-authorized-leaf-after-resolve-or-block-if-inseparable"
+      },
+      "protectedLeafIds": [
+        "eyes",
+        "brows",
+        "lips",
+        "nose-geometry",
+        "head-shape",
+        "garment-geometry",
+        "insignia",
+        "confirmed-styling"
+      ],
+      "coverageModes": {
+        "full": "HA、CH、G 分别获准时可呈现图面整体模式，未指定区域继续摄影。",
+        "partial": "只批准 HA/CH 或其一时标局部绘制。保留其余画面。",
+        "unbound": "没有有效绑定与授权则不发人物媒介语句。"
+      },
+      "core": [
+        {
+          "id": "F1",
+          "criterion": "全身的原姿势、衣装轮廓和衣领接缝可和源图对应，获准衣身薄色层顺既有褶向。",
+          "location": "全身从头肩、袖边到下摆"
+        },
+        {
+          "id": "F2",
+          "criterion": "头肩片发缘落下可定位的细描线，外颊保留连续中间调。原眼鼻口及妆线贴合源。",
+          "location": "发缘与面部形体转折"
+        }
+      ],
+      "counterexamples": [
+        {
+          "name": "PS38 赛璐璐动画人像",
+          "changedFactors": "仅在同一获准叶区以较硬阴影形与少中间调替换半写实软面。细线维持。",
+          "constants": "同底姿态、配色、原脸原妆服、摄影取景和有效授权范围"
+        }
+      ],
+      "semantics": {
+        "accepted": {
+          "full": "保留 A 的原五官、妆容与衣装结构。只把获准发块与外颊呈半写实，发缘细线，外颊用薄层过渡。只在已准的衣身表现区沿原褶薄铺。其余与背景保持摄影。",
+          "short": "A 原脸和妆服。仅获准发块细线、外颊柔面、衣身顺褶薄铺，其余摄影。",
+          "effectiveSemanticKeys": [
+            "protected.identity-outfit",
+            "art.HA.line",
+            "art.CH.tone",
+            "art.G.paint",
+            "art.region.scope"
+          ],
+          "excluded": [
+            "无范围整人转换",
+            "新增眼形、唇位或衣服剪裁"
+          ],
+          "examplesOnly": true,
+          "attachmentPlan": []
+        },
+        "partial": {
+          "full": "只在当前获准外颊作半写实薄层柔转。原五官与妆服照旧，发块、衣身和背景保留摄影。",
+          "short": "仅获准外颊薄层柔转。原脸与妆服，其余摄影。",
+          "effectiveSemanticKeys": [
+            "art.CH.tone",
+            "protected.identity-outfit"
+          ],
+          "excluded": [
+            "发块描线",
+            "衣身转译",
+            "B 转译"
+          ],
+          "examplesOnly": true,
+          "attachmentPlan": []
+        }
+      },
+      "switches": [
+        {
+          "switch": "同框 A、B 仅 A 的 CH 获准",
+          "owner": "CharacterContext",
+          "effect": "只对 A 的 CH 编译绘制，B 没有继承"
+        },
+        {
+          "switch": "换 A 人物卡修订或撤回 G",
+          "owner": "CharacterContext",
+          "effect": "移除无效叶区对应的全部语义，锁定未批准区域"
+        }
+      ],
+      "sourceIds": [
+        "P14",
+        "P15"
+      ],
+      "hardProtection": [
+        "identity",
+        "anatomical-geometry",
+        "existing-makeup",
+        "existing-outfit",
+        "pose-unless-confirmed",
+        "scene-and-asset-locks"
+      ],
+      "defaultReferences": [],
+      "figurePlanGroupId": "PS37-R02"
+    },
+    {
+      "id": "PS43",
+      "name": "古典油画肖像 · 整体人像应用",
+      "classification": "完整人像 Look（研究，人物画法依有效范围）。保留原局部和独立画布方案",
+      "unit": "独立全身／胸像和独立近景",
+      "r01Anchor": "PS43 / CH、J、CANVAS 原定义与 PS44 对照",
+      "definition": "按可查的底层建模和透明薄罩染塑形，在获准衣领及衣身以顺褶笔势组织全幅。原肖像构图、脸部比例、衣装与场景互相可追。近景必须能看见薄色覆层下保留的底层走向，画布是独立基底。",
+      "relations": {
+        "portrait": "保留 A 原脸、眼鼻口、肤色与体态。人物转译限定 CH/J/G。",
+        "makeup": "原妆色、线型与位置保留，真实换妆走独立当次请求。",
+        "wardrobe": "从原衣领、衣身的既定形制和纹章读取效果范围，不换服装。",
+        "scene": "画布 CANVAS 对应现有非人物画面，受锁的实际背景元素与光向保持。",
+        "capture": "摄影底可用 50mm 全身、85mm 近景观察结构。原方向光构成底层关系。",
+        "technique": "透明罩染是单一主工艺。衣领与衣身各自逐叶授权。CANVAS 独立，不自动向脸扩散。"
+      },
+      "manualBindings": [
+        {
+          "slot": "A",
+          "owner": "身份及原姿态",
+          "value": "原五官、体态及姿势",
+          "required": true,
+          "adoption": "manual-confirm-or-bind"
+        },
+        {
+          "slot": "WA",
+          "owner": "原妆服来源",
+          "value": "原衣领、衣身及纹章",
+          "required": true,
+          "adoption": "manual-confirm-or-bind"
+        },
+        {
+          "slot": "CANVAS",
+          "owner": "图面背景",
+          "value": "独立无人物表现区",
+          "required": true,
+          "adoption": "manual-confirm-or-bind"
+        },
+        {
+          "slot": "CH+J+G",
+          "owner": "CharacterContext",
+          "value": "当前逐叶确认油画",
+          "required": true,
+          "adoption": "manual-confirm-or-bind"
+        }
+      ],
+      "suggestions": [
+        {
+          "id": "oil-f",
+          "owner": "camera_variation",
+          "target": "FULL",
+          "variableId": "focal_length",
+          "optionIds": [
+            "F10"
+          ],
+          "effectKey": "capture.focal-length",
+          "reason": "全身原底",
+          "adoption": "unselected",
+          "module": {
+            "libraryId": "camera_variation",
+            "libraryVersion": "1.0.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/camera.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "camera_variation"
+        },
+        {
+          "id": "oil-s",
+          "owner": "camera_variation",
+          "target": "FULL",
+          "variableId": "shot_size",
+          "optionIds": [
+            "S05"
+          ],
+          "effectKey": "capture.shot-size",
+          "reason": "可见原衣摆",
+          "adoption": "unselected",
+          "module": {
+            "libraryId": "camera_variation",
+            "libraryVersion": "1.0.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/camera.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "camera_variation"
+        },
+        {
+          "id": "oil-c",
+          "owner": "camera_variation",
+          "target": "CLOSE",
+          "variableId": "focal_length",
+          "optionIds": [
+            "F13"
+          ],
+          "effectKey": "capture.focal-length",
+          "reason": "独立近景核底层",
+          "adoption": "unselected",
+          "presetRef": "CAM07",
+          "module": {
+            "libraryId": "camera_variation",
+            "libraryVersion": "1.0.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/camera.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "camera_variation"
+        },
+        {
+          "id": "oil-l",
+          "owner": "lighting",
+          "target": "KEY",
+          "variableId": "LH",
+          "optionIds": [
+            "LH04"
+          ],
+          "effectKey": "light.shadow-edge",
+          "reason": "固定原体面用光",
+          "adoption": "unselected",
+          "presetRef": "LIGHT03",
+          "module": {
+            "libraryId": "lighting",
+            "libraryVersion": "1.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/lighting.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "lighting"
+        },
+        {
+          "id": "oil-i",
+          "owner": "image_quality",
+          "target": "FRAME",
+          "variableId": "sharpness",
+          "optionIds": [
+            "SH03"
+          ],
+          "effectKey": "capture.acutance",
+          "reason": "保观察底图清晰，不加噪声冒充布纹",
+          "adoption": "unselected",
+          "presetRef": "IQ41",
+          "module": {
+            "libraryId": "image_quality",
+            "libraryVersion": "2.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/image-quality.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "image_quality"
+        },
+        {
+          "id": "oil-skin",
+          "owner": "skin_surface",
+          "target": "A",
+          "variableId": "texture",
+          "optionIds": [
+            "TX03"
+          ],
+          "effectKey": "skin.surface-texture",
+          "reason": "皮肤事实保留",
+          "adoption": "unselected",
+          "module": {
+            "libraryId": "skin_surface",
+            "libraryVersion": "2.0",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/skin.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "skin_surface"
+        },
+        {
+          "id": "oil-col",
+          "owner": "photographic_color",
+          "target": "A",
+          "variableId": "PC_H01_SKIN_POLICY",
+          "optionIds": [
+            "PC_H01_SKIN_POLICY_BASE"
+          ],
+          "effectKey": "grade.protect-skin",
+          "reason": "保肤色。罩染独立于色彩授权",
+          "adoption": "unselected",
+          "module": {
+            "libraryId": "photographic_color",
+            "libraryVersion": "1.0.0-s02",
+            "sourceCommit": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+            "path": "src/shared/parameter-libraries/photographic-color.json"
+          },
+          "requiresBoundTarget": true,
+          "requiresCurrentOwnerCapability": true,
+          "missingCapability": "manual-only",
+          "writeAuthority": "photographic_color"
+        }
+      ],
+      "techniqueRefs": [
+        {
+          "sourceCard": "PS43",
+          "options": [
+            "V04.ps43-oil-paint",
+            "V24.ps43-thin-glaze",
+            "V23.ps43-form-follow",
+            "V06.ps43-fine-canvas"
+          ],
+          "target": "CH+J+CANVAS",
+          "bindRule": "仅各自已绑定。CANVAS 不含人物。"
+        },
+        {
+          "sourceCard": "R02",
+          "options": [
+            "V04.ps43-garment-medium-r02",
+            "V23.ps43-garment-form-r02"
+          ],
+          "target": "G",
+          "bindRule": "只在获准衣身表现叶区沿原褶运笔。"
+        }
+      ],
+      "guard": {
+        "trustedOwner": "CharacterContext",
+        "match": [
+          "draftRevision",
+          "shotId",
+          "personInstance",
+          "personInstanceRevision",
+          "characterRevision",
+          "leafRegionId",
+          "operation"
+        ],
+        "requiredOperation": "prospective-portrait-oil-render",
+        "evaluateEveryEmittingKey": true,
+        "grantInPackage": false,
+        "onMissingOrRevoked": "exclude-authorized-leaf-after-resolve-or-block-if-inseparable"
+      },
+      "protectedLeafIds": [
+        "eyes",
+        "lips",
+        "nose-geometry",
+        "head-shape",
+        "confirmed-styling",
+        "costume-shape",
+        "insignia-position"
+      ],
+      "coverageModes": {
+        "full": "CH、J、G 分别通过当前核验才表达列出的各处画法。",
+        "partial": "只准画布时只表现 CANVAS。有部分人物授权时只写对应局部，其余保持摄影。",
+        "unbound": "无有效授权不输出任何人物涂层指令。"
+      },
+      "core": [
+        {
+          "id": "F1",
+          "criterion": "全身衣身笔势随原褶向，非人物画布底独立可读，原人体轮廓及衣服边界稳定。",
+          "location": "衣领、衣面及画布边界"
+        },
+        {
+          "id": "F2",
+          "criterion": "近景透明罩染下仍可追踪底层明暗转面。保护眼口、脸部原几何和原妆。",
+          "location": "外脸颊薄层及衣领交接"
+        }
+      ],
+      "counterexamples": [
+        {
+          "name": "PS45 透明水彩肖像",
+          "changedFactors": "在同一已单独获准叶区用薄洗与留纸、湿接取代油画罩染。",
+          "constants": "同一人、妆服、结构及色光，等量目标范围，各媒介各自合法演示授权"
+        },
+        {
+          "name": "PS44 印象派笔触肖像",
+          "changedFactors": "保持同一画布与调子，改短笔并置。",
+          "constants": "与 R01 一致，仅替换笔触组织"
+        }
+      ],
+      "semantics": {
+        "accepted": {
+          "full": "保留 A 原脸、肤色和妆服。仅在获准脸颊、衣领、衣身采用油画表现。脸颊薄罩染透底，衣领及衣身沿原褶运笔。独立背景区显露细织画布。",
+          "short": "A 原脸及妆服。仅获准脸颊罩染透底、衣领衣身顺褶油画。背景细织画布。",
+          "effectiveSemanticKeys": [
+            "protected.identity-outfit",
+            "art.CH.glaze",
+            "art.J.brush",
+            "art.G.brush",
+            "art.CANVAS.support"
+          ],
+          "excluded": [
+            "全脸铺色",
+            "跨镜授权继承",
+            "衣装形制变化"
+          ],
+          "examplesOnly": true,
+          "attachmentPlan": []
+        },
+        "backgroundOnly": {
+          "full": "人物 A 保持原摄影及身份、原妆和衣装。只在非人物背景呈现细织画布外观。",
+          "short": "人物原摄影和妆服，只在背景显细织画布。",
+          "effectiveSemanticKeys": [
+            "protected.identity-outfit",
+            "art.CANVAS.support"
+          ],
+          "excluded": [
+            "脸颊罩染",
+            "衣领或衣身转译"
+          ],
+          "examplesOnly": true,
+          "attachmentPlan": []
+        }
+      },
+      "switches": [
+        {
+          "switch": "单层改双层罩染且许可当前有效",
+          "owner": "art_style",
+          "effect": "只改 CH 薄罩染层数，透底与原五官仍保护"
+        },
+        {
+          "switch": "只准背景或某一镜人物",
+          "owner": "CharacterContext",
+          "effect": "对应镜只编译实际批准范围，其他镜保原摄影"
+        }
+      ],
+      "sourceIds": [
+        "P16",
+        "P18",
+        "P19",
+        "R02-S07"
+      ],
+      "hardProtection": [
+        "identity",
+        "anatomical-geometry",
+        "existing-makeup",
+        "existing-outfit",
+        "pose-unless-confirmed",
+        "scene-and-asset-locks"
+      ],
+      "defaultReferences": [],
+      "figurePlanGroupId": "PS43-R02"
+    }
+  ],
+  "studyTechniques": [
+    {
+      "id": "V04.ps37-garment-medium-r02",
+      "variableId": "V04",
+      "targetSlot": "G",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "baseMedium",
+        "value": "digital-semireal-garment",
+        "combinability": "one-medium/per-leaf",
+        "targetTypes": [
+          "personRegion"
+        ],
+        "state": "review-only-candidate"
+      },
+      "emitPrompt": true,
+      "requiresContext": {
+        "trustedOwner": "CharacterContext",
+        "match": [
+          "draftRevision",
+          "shotId",
+          "personInstance",
+          "personInstanceRevision",
+          "characterRevision",
+          "leafRegionId",
+          "operation"
+        ],
+        "requiredOperation": "prospective-portrait-digital-render",
+        "evaluateEveryEmittingKey": true,
+        "grantInPackage": false,
+        "onMissingOrRevoked": "exclude-authorized-leaf-after-resolve-or-block-if-inseparable"
+      },
+      "full": "仅在获准衣身表现叶区使用数字半写实媒介",
+      "short": "仅获准衣身半写实",
+      "observableCriterion": "衣结构不变，能区分承接源摄影的绘制体面",
+      "technicalNotes": "G 是衣身表现层，保护原衣纹、章饰、缝线、衣装剪裁及体态。仅研究。D1 目标型与白名单未注册。"
+    },
+    {
+      "id": "V24.ps37-garment-tone-r02",
+      "variableId": "V24",
+      "targetSlot": "G",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "colorApplication",
+        "value": "semireal-garment-layered-tone",
+        "combinability": "one-medium/per-leaf",
+        "targetTypes": [
+          "personRegion"
+        ],
+        "state": "review-only-candidate"
+      },
+      "emitPrompt": true,
+      "requiresContext": {
+        "trustedOwner": "CharacterContext",
+        "match": [
+          "draftRevision",
+          "shotId",
+          "personInstance",
+          "personInstanceRevision",
+          "characterRevision",
+          "leafRegionId",
+          "operation"
+        ],
+        "requiredOperation": "prospective-portrait-digital-render",
+        "evaluateEveryEmittingKey": true,
+        "grantInPackage": false,
+        "onMissingOrRevoked": "exclude-authorized-leaf-after-resolve-or-block-if-inseparable"
+      },
+      "full": "在获准衣身区沿原褶薄铺相接色面",
+      "short": "获准衣身顺褶薄铺",
+      "observableCriterion": "部分衣褶有连贯软转面",
+      "technicalNotes": "G 是衣身表现层，保护原衣纹、章饰、缝线、衣装剪裁及体态。仅研究。D1 目标型与白名单未注册。"
+    },
+    {
+      "id": "V04.ps43-garment-medium-r02",
+      "variableId": "V04",
+      "targetSlot": "G",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "baseMedium",
+        "value": "oil-garment-representation",
+        "combinability": "one-medium/per-leaf",
+        "targetTypes": [
+          "personRegion"
+        ],
+        "state": "review-only-candidate"
+      },
+      "emitPrompt": true,
+      "requiresContext": {
+        "trustedOwner": "CharacterContext",
+        "match": [
+          "draftRevision",
+          "shotId",
+          "personInstance",
+          "personInstanceRevision",
+          "characterRevision",
+          "leafRegionId",
+          "operation"
+        ],
+        "requiredOperation": "prospective-portrait-oil-render",
+        "evaluateEveryEmittingKey": true,
+        "grantInPackage": false,
+        "onMissingOrRevoked": "exclude-authorized-leaf-after-resolve-or-block-if-inseparable"
+      },
+      "full": "仅获准衣身表现层转译为油画，保留服装构造",
+      "short": "仅获准衣身油画呈现",
+      "observableCriterion": "可辨衣面绘画媒介而形制没变",
+      "technicalNotes": "G 是衣身表现层，保护原衣纹、章饰、缝线、衣装剪裁及体态。仅研究。D1 目标型与白名单未注册。"
+    },
+    {
+      "id": "V23.ps43-garment-form-r02",
+      "variableId": "V23",
+      "targetSlot": "G",
+      "typedMeaning": {
+        "owner": "ArtStyle",
+        "property": "strokeDirection",
+        "value": "garment-form-following-brush",
+        "combinability": "one-medium/per-leaf",
+        "targetTypes": [
+          "personRegion"
+        ],
+        "state": "review-only-candidate"
+      },
+      "emitPrompt": true,
+      "requiresContext": {
+        "trustedOwner": "CharacterContext",
+        "match": [
+          "draftRevision",
+          "shotId",
+          "personInstance",
+          "personInstanceRevision",
+          "characterRevision",
+          "leafRegionId",
+          "operation"
+        ],
+        "requiredOperation": "prospective-portrait-oil-render",
+        "evaluateEveryEmittingKey": true,
+        "grantInPackage": false,
+        "onMissingOrRevoked": "exclude-authorized-leaf-after-resolve-or-block-if-inseparable"
+      },
+      "full": "只在获准衣身贴原褶向留有一组长笔",
+      "short": "获准衣身顺原褶长笔",
+      "observableCriterion": "笔势沿同一折面调转并保护接缝",
+      "technicalNotes": "G 是衣身表现层，保护原衣纹、章饰、缝线、衣装剪裁及体态。仅研究。D1 目标型与白名单未注册。"
+    }
+  ],
+  "reviewFixtures": [
+    {
+      "id": "R02-F01",
+      "study": "PS18",
+      "before": {
+        "backgroundColor": "BG@blue-grey/r1 locked",
+        "lighting": "retain",
+        "quality": "retain"
+      },
+      "select": [
+        "18-light",
+        "18-sensor",
+        "18-hi-neutral",
+        "18-noise"
+      ],
+      "reject": [
+        "18-color",
+        "18-device",
+        "18-hi",
+        "IQ07/CS11"
+      ],
+      "result": "eligible-preview-expected",
+      "keyOwners": {
+        "light.source": "lighting",
+        "capture.highlight-response": "image_quality",
+        "capture.sensor": "image_quality",
+        "capture.sensor-noise": "image_quality"
+      },
+      "semanticRef": "accepted",
+      "assertions": [
+        "仅 lighting 出物理直闪一次",
+        "仅 IQ 出高光和噪点",
+        "青灰锁不写入",
+        "长短文均无 CS11、紫粉、贴纸"
+      ],
+      "attachments": []
+    },
+    {
+      "id": "R02-F02",
+      "study": "PS18",
+      "before": {
+        "backgroundColor": "blue-grey locked",
+        "lighting": "FLASH_NEAR unbound"
+      },
+      "select": [
+        "18-hi",
+        "18-color"
+      ],
+      "result": "conflict-or-dependency-block",
+      "semanticRef": "blocked",
+      "assertions": [
+        "HI06 不能代签光源",
+        "未分离复合语义则整项交回 owner 或改选可分离 HI05",
+        "S02 色锁保护"
+      ],
+      "writes": 0,
+      "attachments": []
+    },
+    {
+      "id": "R02-F03",
+      "study": "ST-COSPLAY",
+      "before": {
+        "A": "A@r1",
+        "wardrobe": "WA@r1 locked",
+        "poseRef": "P@r1，只有姿势，含不同妆服"
+      },
+      "select": [
+        "cos-s",
+        "cos-tex"
+      ],
+      "reject": [
+        "SKIN07/MK05"
+      ],
+      "result": "eligible-preview-expected",
+      "semanticRef": "accepted",
+      "assertions": [
+        "锁定妆服及折扇关键属性",
+        "pose reference 不作为 identity 或 wardrobe",
+        "默认无附件"
+      ],
+      "attachments": []
+    },
+    {
+      "id": "R02-F04",
+      "study": "PS25",
+      "before": {
+        "identity": "A@r1",
+        "lockedMakeup": "current-makeup@r1",
+        "XS": "unbound"
+      },
+      "select": [
+        "sug-col"
+      ],
+      "reject": [
+        "XS print options",
+        "SKIN07/MK05"
+      ],
+      "result": "eligible-only-colour",
+      "semanticRef": "colorOnly",
+      "assertions": [
+        "仅 S02 出背景色彩",
+        "不编译饰件或新妆"
+      ],
+      "attachments": []
+    },
+    {
+      "id": "R02-F05",
+      "study": "PS37",
+      "before": {
+        "A": "A@r1/card-r2",
+        "B": "B@r3/card-r1",
+        "grant": "仅 A/CH 当前镜许可"
+      },
+      "select": [
+        "CH terms"
+      ],
+      "reject": [
+        "HA",
+        "G",
+        "B"
+      ],
+      "result": "eligible-partial-preview",
+      "semanticRef": "partial",
+      "assertions": [
+        "只有精确叶区",
+        "五官、身份、妆服不被转译改变",
+        "B 保持摄影"
+      ],
+      "attachments": []
+    },
+    {
+      "id": "R02-F06",
+      "study": "PS37",
+      "before": {
+        "A": "A@r1/card-r3",
+        "grant": "A@r1/card-r2/G 旧授权"
+      },
+      "select": [
+        "V24.ps37-garment-tone-r02"
+      ],
+      "result": "blocked-person-keys",
+      "semanticRef": null,
+      "assertions": [
+        "单独借 V24 不降低授权检查",
+        "换卡后长短文均无 G 绘制",
+        "应用和发送为零"
+      ],
+      "writes": 0,
+      "attachments": []
+    },
+    {
+      "id": "R02-F07",
+      "study": "PS43",
+      "before": {
+        "A": "A@r1/card-r1",
+        "grant": "当前无人物授权",
+        "background": "CANVAS 明确绑定且无冲突"
+      },
+      "select": [
+        "V06.ps43-fine-canvas"
+      ],
+      "reject": [
+        "CH",
+        "J",
+        "G"
+      ],
+      "result": "eligible-background-only",
+      "semanticRef": "backgroundOnly",
+      "assertions": [
+        "两模式人物持续摄影",
+        "画布只在背景",
+        "明确列出零人物施材"
+      ],
+      "attachments": []
+    },
+    {
+      "id": "R02-F08",
+      "study": "ST-SERIES",
+      "before": {
+        "shots": [
+          "SHOT-S01",
+          "SHOT-S02",
+          "SHOT-S03"
+        ],
+        "granted": [
+          "SHOT-S01/A/CH",
+          "SHOT-S03/A/CH"
+        ]
+      },
+      "event": "重排 SHOT-S03 到开头并更换 SHOT-S03 的人物卡修订",
+      "select": [
+        "eligible assignments only"
+      ],
+      "result": "one-shot-eligible-for-person-scope",
+      "semanticRef": null,
+      "readyTargets": [
+        "SHOT-S01/A/CH"
+      ],
+      "assertions": [
+        "SHOT-S02 未授权，SHOT-S03 旧授权不匹配",
+        "旧冻结不变、不能自动发新镜",
+        "只有 SHOT-S01 的人像技法可在长短语义中评审"
+      ],
+      "attachments": []
+    },
+    {
+      "id": "R02-F09",
+      "study": "PS18",
+      "before": {
+        "previewRevision": "p1",
+        "draftRevision": "d1",
+        "locksRevision": "l1",
+        "assets": [
+          "B@r1"
+        ]
+      },
+      "event": "用户已选择灯光和画质时锁或资产更新",
+      "select": [
+        "18-light",
+        "18-hi-neutral"
+      ],
+      "result": "stale-preview-rejected-atomic (design input)",
+      "semanticRef": null,
+      "assertions": [
+        "选中两项整体失败，草稿、许可和任务不变",
+        "只有重新预览并显式勾选部分才能提交",
+        "候选样例不证明 CAS 或后台契约已实现"
+      ],
+      "writes": 0,
+      "attachments": []
+    },
+    {
+      "id": "R02-F10",
+      "study": "ST-GROUP",
+      "before": {
+        "identities": [
+          "A@r1",
+          "B@r3"
+        ],
+        "pose": "A 看 B",
+        "reviewOnlyExample": "A 和 B 的已许可身份参考可独立选择"
+      },
+      "event": "只勾选 A 的身份参考，两个艺术图例均未选",
+      "select": [
+        "group-p"
+      ],
+      "result": "eligibility-and-attachment-expected",
+      "semanticRef": "accepted",
+      "assertions": [
+        "从 A 的同镜用途确认交接",
+        "不加入 B 或未选技法资产"
+      ],
+      "attachments": [
+        {
+          "ordinal": 1,
+          "ref": "synthetic-A-identity@r1",
+          "role": "identity",
+          "target": "A",
+          "precondition": "用户明确选中、当前合规许可及通道能力"
+        }
+      ]
+    }
+  ],
+  "figurePlanCatalog": "portrait-figure-plans-r02.proposal.json",
+  "newSources": "sources-r02.json"
+}
