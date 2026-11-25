@@ -2,6 +2,7 @@ import {draftSignature} from '../shared/draft-comparison';
 import type {LookGenerationPreview} from '../shared/portrait-look';
 import {LookFreezeDetails} from './portrait-look/LookFreezeDetails';
 import type {ParameterBlock} from '../shared/parameter-blocks';
+import {WARDROBE_ID} from '../shared/wardrobe';
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import type {AppState,Batch,CreateRequest,Creation,Job,Mode,ModificationReference,PreserveSelection,Provider,Ratio,Template,GenerationInputs,PreparationKind,WorkbenchDraft} from '../shared/types';
 import {colorOnlyRecipe,ACTIVE_STATUSES,identitySnapshot,renderTemplate,resolvePhotographyColor,validateTemplate} from '../shared/domain';
@@ -214,6 +215,18 @@ function Workbench(){
   }
   adoptDraft(normalizeDraft(saved.draft));await refresh();
  };
+ async function commitWardrobe(block:ParameterBlock,expected:string){
+  if(!await flushDraft())throw Error('草稿已发生冲突，请先核对工作台草稿');
+  const latest=await getState(),old=normalizeDraft(latest.draft);
+  if(colorVersion(latest,old)!==expected||colorVersion(stateRef.current!,localDraft.current)!==expected)throw Error('人物或草稿已更新，请重新打开服装配置');
+  const inputs=currentInputs(),parameters=(inputs.parameters??[]).filter(item=>item.id!==WARDROBE_ID);
+  const saved=await rpc<{saved:boolean;draft:WorkbenchDraft}>('draft.save',{
+   ...old, inputs:{...inputs,parameters:[...parameters,block]}, expectedDraft:old,
+   expectedCharacter:latest.prefs.quick.characterId
+  });
+  if(!saved.saved)throw Error('草稿版本已变化，请重新打开服装配置');
+  adoptDraft(normalizeDraft(saved.draft));await refresh();
+ }
  function openParameters(id:string){
   if(stateRef.current)setDialog({kind:'parameters',id,expected:colorVersion(stateRef.current,localDraft.current)});
  }
@@ -472,6 +485,7 @@ function Workbench(){
   <button className="button small" disabled={!!busy} onClick={()=>openParameters(makeupLibraryId)}>妆造方案</button>
   <button className="button small" disabled={!!busy} onClick={()=>openParameters('photographic_color')}>摄影色彩</button>
   <button className="button small" disabled={!!busy} onClick={()=>openParameters('image_quality')}>画质参数</button>
+ <button className="button small" disabled={!!busy} onClick={()=>openParameters(WARDROBE_ID)}>服装与配饰</button>
   {photographicUndo&&!colorUndoConflict(photographicUndo,state.draft,state.prefs.quick.characterId,state.colorRevision)&&<button className="text-button" onClick={()=>void undoPhotographic().catch(e=>notify(e.message,true))}>撤销摄影色彩应用</button>}
   {currentInputs().parameters?.map(b=><button key={b.id} className="text-button" aria-label={'移除'+b.name} onClick={()=>changeInputs({parameters:currentInputs().parameters?.filter(x=>x.id!==b.id)})}>{b.name} ×</button>)}
  </div>
@@ -548,7 +562,10 @@ function Workbench(){
   {dialog.kind==='portrait-look'?<PortraitLookReadOnly onOpenOwner={openParameters} service={portraitLookWorkspace} writes={portraitLookWrites} adopted={state.lookGeneration?.active} generationBlocker={generateReason}
   onDraftChanged={()=>void refresh(true)}
   unsynced={draftSaveStatus!=='草稿已保存'||controlsDirty.current||requirementsDirty.current}
-  assetNames={new Map(state.assets.map(asset=>[asset.id,asset.name]))}/>:dialog.kind==='parameters'?<VerticalConfigurator initialId={dialog.id} activeBlocks={currentInputs().parameters} notify={notify} onApply={async(block,append)=>{
+  assetNames={new Map(state.assets.map(asset=>[asset.id,asset.name]))}/>:dialog.kind==='parameters'?<VerticalConfigurator initialId={dialog.id} activeBlocks={currentInputs().parameters} wardrobeSourceReady={!!(currentInputs().decompose&&currentInputs().decomposeId||currentInputs().source&&source||currentInputs().recipe&&sceneBody.trim())} notify={notify} onApply={async(block,append)=>{
+   if(block.id===WARDROBE_ID){
+    await commitWardrobe(block,dialog.expected);notify('服装与配饰已应用到本次生图');setDialog(undefined);return;
+   }
    if(block.id==='photographic_color'){
     await commitColor(block,append,dialog.expected);notify(append?'摄影色彩已追加到正文':'已应用摄影色彩');setDialog(undefined);return;
    }

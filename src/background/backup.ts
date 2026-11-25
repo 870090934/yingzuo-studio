@@ -5,7 +5,7 @@ import {validateRecipe} from '../shared/color/grading';
 import {validateBinding} from '../shared/color/mapping';
 import {lookDraftId,type Ledger} from './look-draft';
 import {draftSignature} from '../shared/draft-comparison';
-import {builtinLibraries,validateSavedParameters,type SavedParameters} from '../shared/parameter-catalog';
+import {photographyLibraries,workspaceParameterLibraries,validateSavedParameters,type SavedParameters} from '../shared/parameter-catalog';
 import {prefix as colorPrefix,legacyPrefix,encodeAsset,decodeAsset,designJSON,validateAsset,type StudioAsset} from '../shared/color/assets';
 import {listColors} from './color-studio';
 import {validatePalette} from '../shared/palette';
@@ -37,7 +37,7 @@ function libraryDefinition(lib:Library){
   repeat:lib.repeat,defaults:lib.default_selections,rules:lib.validation_rules};
 }
 function templateDependency(record:SavedParameters):SavedParameters|undefined{
- const lib=record.config.library,base=builtinLibraries[record.id];
+ const lib=record.config.library,base=photographyLibraries[record.id];
  if(!lib||sameData(libraryDefinition(lib),libraryDefinition(base)))return;
  // The module's selected values are already in the template. Export definitions, never the user's working configuration.
  const presets=lib.presets.filter(p=>base.presets.some(b=>b.id===p.id&&sameData(b,p)));
@@ -141,7 +141,7 @@ export async function exportBackup(db:Store,prefs:Preferences,scope:BackupScope=
   const modules=templates[0].photography.modules;
   for(const module of modules){
    const record=(await db.get('meta',libraryPrefix+module.id))?.value as SavedParameters|undefined;
-   const dependency=record&&Object.hasOwn(builtinLibraries,module.id)?templateDependency(record):undefined;
+   const dependency=record&&Object.hasOwn(photographyLibraries,module.id)?templateDependency(record):undefined;
    if(dependency)(manifest.parameterLibraries??=[]).push(dependency);
    const a=module.choice.adoptedPalette;
    if(!a||manifest.colorAssets?.some(asset=>asset.id===a.assetId))continue;
@@ -270,7 +270,7 @@ async function prepareParameterRestore(db:Store,m:Manifest,policy:'keep'|'copy',
  for(const t of m.templates)for(const row of t.photography?.modules??[]){
   if(!checked.has(row.id)){
    const current=(await observe(libraryPrefix+row.id))?.value as SavedParameters|undefined;
-   const source=sourceRegistry[row.id],target=current?.config.library??(!current&&incomingIds.has(row.id)?source:builtinLibraries[row.id]);
+   const source=sourceRegistry[row.id],target=current?.config.library??(!current&&incomingIds.has(row.id)?source:photographyLibraries[row.id]);
    if(source!==target&&!sameData(libraryDefinition(source),libraryDefinition(target)))throw Error('摄影组合“'+t.name+'”的注册库 '+row.id+' 版本或选项定义与目标不兼容，无法绑定到副本，已取消整批恢复');
    checked.add(row.id);
   }
@@ -283,7 +283,7 @@ async function prepareParameterRestore(db:Store,m:Manifest,policy:'keep'|'copy',
   for(const preset of record.config.library?.presets??[])await remapAdoption(preset);
   let next=record;
   if(existing){
-   const id='lib-'+uid(),lib=record.config.library??builtinLibraries[record.id];
+   const id='lib-'+uid(),lib=record.config.library??workspaceParameterLibraries[record.id];
    next={...record,id,config:{...record.config,library:{...lib,source_library_id:lib.source_library_id??lib.library_id,library_id:id,name:lib.name+'（副本）'}}};
   }
   ops.push({table:'meta',value:{id:libraryPrefix+next.id,value:next}});

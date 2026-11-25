@@ -1,4 +1,4 @@
-import {builtinLibraries,type SavedParameters} from './parameter-catalog';
+import {photographyLibraries,type SavedParameters} from './parameter-catalog';
 import {validateChoice,type Choice,type Library} from './configurator';
 
 export type ModuleSelection={id:string;libraryVersion:string;preset:string;choice:Choice;text?:string};
@@ -8,7 +8,7 @@ export const maxPhotographyBytes=1024*1024;
 export const photographyReviewNote='部分摄影参数已失效，应用前需复核。';
 export const paletteReviewNote='采用色板仅保留历史快照，待复核。';
 export function approvedLibraries(records:SavedParameters[]):PhotographyRegistry{
- const registry={...builtinLibraries};
+ const registry={...photographyLibraries};
  for(const record of records){
   if(Object.hasOwn(registry,record.id)&&record.config.library)registry[record.id]=record.config.library;
  }
@@ -29,7 +29,7 @@ export function checkModule(row:ModuleSelection,lib:Library){
  if(row.text!==undefined&&(typeof row.text!=='string'||row.text.length>24000))throw Error('模块提示词快照无效');
  validateChoice(lib,row.choice);
 }
-export function validatePhotography(plan:{schema:number;modules:ModuleSelection[]},registry:PhotographyRegistry=builtinLibraries){
+export function validatePhotography(plan:{schema:number;modules:ModuleSelection[]},registry:PhotographyRegistry=photographyLibraries){
  if(plan.schema!==1)throw Error('摄影组合版本无效');
  checkPhotographyBatch(plan.modules,registry);
  for(const module of plan.modules)checkModule(module,registry[module.id]);

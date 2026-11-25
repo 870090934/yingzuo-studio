@@ -1,4 +1,4 @@
-import {builtinLibraries, type SavedParameters} from '../shared/parameter-catalog';
+import {builtinLibraries, photographyLibraries, type SavedParameters} from '../shared/parameter-catalog';
 import {initialConfig,readLibrary,type Library} from '../shared/configurator';
 import {type HelpText,type HelpKey,variableHelp,optionHelp,presetHelp} from '../shared/parameter-help';
 import legacyLights from '../shared/parameter-libraries/legacy-lighting-prompts.json';
@@ -10,11 +10,11 @@ export async function checkCurrentPhotography(store:Store,template?:Template){
  const plan=template?.photography;
  if(!plan)return [];
  if(template.kind!=='generation'||plan.schema!==1)throw Error('摄影组合方案类型或版本无效');
- checkPhotographyBatch(plan.modules,builtinLibraries);
+ checkPhotographyBatch(plan.modules,photographyLibraries);
  const guards=plan.modules.map(module=>({
   table:'meta' as const,id:'parameter-library:'+module.id,
   update:(row:{value:unknown}|undefined)=>{
-   const library=(row?.value as SavedParameters|undefined)?.config.library??builtinLibraries[module.id];
+   const library=(row?.value as SavedParameters|undefined)?.config.library??photographyLibraries[module.id];
    checkModule(module,library);
   },
  }));

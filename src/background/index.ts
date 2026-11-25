@@ -9,7 +9,7 @@ import {checkPhotographyBatch,checkModule,type ModuleSelection} from '../shared/
 import {checkCurrentPhotography,listParameterLibraries} from './parameter-upgrade';
 import {validateChoice} from '../shared/configurator';
 import {retainLockedFields} from '../shared/parameter-locks';
-import {builtinLibraries,validateSavedParameters} from '../shared/parameter-catalog';
+import {photographyLibraries,validateSavedParameters} from '../shared/parameter-catalog';
 import {prefix as colorPrefix,encodeAsset,validateAsset,type StudioAsset} from '../shared/color/assets';
 import {listColors,migrateFavorites,saveColor} from './color-studio';
 import {sourcePalette} from './palette';
@@ -204,12 +204,12 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  case 'parameters.list':return listParameterLibraries(store);
  case 'parameters.applyChoices':{
   const changes=m.changes as {id:string;version:number;libraryVersion:string;choice:import('../shared/configurator').Choice;preset:string}[];
-  checkPhotographyBatch(changes,builtinLibraries);
+  checkPhotographyBatch(changes,photographyLibraries);
   const ops:Parameters<typeof store.write>[0]=paletteGuards(changes);
   for(const row of changes)ops.push({table:'meta',id:'parameter-library:'+row.id,update:current=>{
    const record=current?.value as import('../shared/parameter-catalog').SavedParameters|undefined;
    if(!record||record.version!==row.version)throw Error('配置器已变更，请重新预览');
-   const lib=record.config.library??builtinLibraries[row.id];checkModule(row,lib);const choice=retainLockedFields(lib,record.config.choice,row.choice,record.config.lockedVariables);
+   const lib=record.config.library??photographyLibraries[row.id];checkModule(row,lib);const choice=retainLockedFields(lib,record.config.choice,row.choice,record.config.lockedVariables);
    const next={...record,version:record.version+1,config:{...record.config,preset:row.preset,choice}};validateSavedParameters(next);return {...current,value:next};
   }});
   await store.write(ops);await broadcast();return true;
