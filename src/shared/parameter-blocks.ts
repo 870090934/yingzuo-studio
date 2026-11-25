@@ -1,9 +1,11 @@
 import type {Choice} from './configurator';
+import {readSceneAdoption,readSceneTargets,SCENE_ID,type SceneAdoption,type SceneTargets} from './scene-styling';
+import {POSE_LIBRARY_ID} from './pose-expression';
 import {readWardrobeAdoption,WARDROBE_ID,type WardrobeAdoption} from './wardrobe';
 import {validateAdoption,type AdoptedPalette} from './color/photographic';
 import {readPalette,type Palette} from './color/color';
 import {validateRecipe,type Recipe} from './color/grading';
-export interface ParameterBlock{ id:string; name:string; text:string; lookChoice?:Choice; wardrobe?:WardrobeAdoption; bodySubject?:{cardId:string;revision:string}; optionIds?:string[];libraryVersion?:string;presetId?:string;adoptedPalette?:AdoptedPalette;gradingRecipe?:Recipe;designPalette?:Palette; ratio?:'1:1'|'3:4'|'4:3'|'9:16'|'16:9'|'auto' }
+export interface ParameterBlock{ id:string; name:string; text:string; lookChoice?:Choice; wardrobe?:WardrobeAdoption; scene?:SceneAdoption; poseSceneTargets?:SceneTargets; bodySubject?:{cardId:string;revision:string}; optionIds?:string[];libraryVersion?:string;presetId?:string;adoptedPalette?:AdoptedPalette;gradingRecipe?:Recipe;designPalette?:Palette; ratio?:'1:1'|'3:4'|'4:3'|'9:16'|'16:9'|'auto' }
 export function parameterBlocks(value:unknown):ParameterBlock[]|undefined{
  if(value===undefined)return;
  if(!Array.isArray(value))throw Error('参数配置无效');
@@ -20,6 +22,10 @@ export function parameterBlocks(value:unknown):ParameterBlock[]|undefined{
   if(b.bodySubject&&(b.id!=='female_body'||typeof b.bodySubject.cardId!=='string'||!b.bodySubject.cardId||typeof b.bodySubject.revision!=='string'||!b.bodySubject.revision))throw Error('身材参数适用人物无效');
   if(b.wardrobe!==undefined&&b.id!==WARDROBE_ID)throw Error('服装采用记录与参数库不匹配');
   const wardrobe=b.wardrobe===undefined?undefined:readWardrobeAdoption(b.wardrobe);
-  seen.add(b.id);return {...(wardrobe?{wardrobe}:{}),...(b.bodySubject?{bodySubject:{cardId:b.bodySubject.cardId,revision:b.bodySubject.revision}}:{}),...(b.lookChoice?{lookChoice:structuredClone(b.lookChoice)}:{}),...(b.libraryVersion?{libraryVersion:b.libraryVersion}:{}),...(b.presetId?{presetId:b.presetId}:{}),...(b.adoptedPalette!==undefined?{adoptedPalette:validateAdoption(b.adoptedPalette)}:{}),...(b.designPalette?{designPalette:readPalette(b.designPalette)}:{}),...(b.gradingRecipe?{gradingRecipe:structuredClone(b.gradingRecipe)}:{}),id:b.id,name:b.name,text:b.text,...(b.optionIds?{optionIds:[...new Set<string>(b.optionIds)]}:{}),...(b.ratio?{ratio:b.ratio}:{})};
+  if(b.scene!==undefined&&b.id!==SCENE_ID)throw Error('场景采用记录与参数库不匹配');
+  if(b.poseSceneTargets!==undefined&&b.id!==POSE_LIBRARY_ID)throw Error('场景引用只可用于姿态参数块');
+  const scene=b.scene===undefined?undefined:readSceneAdoption(b.scene);
+  const poseSceneTargets=b.poseSceneTargets===undefined?undefined:readSceneTargets(b.poseSceneTargets);
+  seen.add(b.id);return {...(scene?{scene}:{}),...(poseSceneTargets?{poseSceneTargets}:{}),...(wardrobe?{wardrobe}:{}),...(b.bodySubject?{bodySubject:{cardId:b.bodySubject.cardId,revision:b.bodySubject.revision}}:{}),...(b.lookChoice?{lookChoice:structuredClone(b.lookChoice)}:{}),...(b.libraryVersion?{libraryVersion:b.libraryVersion}:{}),...(b.presetId?{presetId:b.presetId}:{}),...(b.adoptedPalette!==undefined?{adoptedPalette:validateAdoption(b.adoptedPalette)}:{}),...(b.designPalette?{designPalette:readPalette(b.designPalette)}:{}),...(b.gradingRecipe?{gradingRecipe:structuredClone(b.gradingRecipe)}:{}),id:b.id,name:b.name,text:b.text,...(b.optionIds?{optionIds:[...new Set<string>(b.optionIds)]}:{}),...(b.ratio?{ratio:b.ratio}:{})};
  }):undefined;
 }

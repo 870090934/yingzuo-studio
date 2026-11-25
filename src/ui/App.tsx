@@ -42,6 +42,7 @@ type JobOrigin={id:string;fromQueue?:boolean};
 import {VerticalConfigurator} from './VerticalConfigurator';
 import {makeupLibraryId} from '../shared/makeup-styling';
 import {POSE_LIBRARY_ID,poseLockIssue,poseReferenceIssue} from '../shared/pose-expression';
+import {SCENE_ID,sceneName,scenePoseIssue,sceneReferenceIssue} from '../shared/scene-styling';
 type DialogState={kind:'portrait-look'}|{kind:'parameters';id:string;expected:string}|{kind:'structure';id?:string;fromJob?:JobOrigin}|{kind:'extra-prompt';enableOnSave:boolean}|{kind:'characters'}|{kind:'templates';initialKind?:Template['kind'];template?:Template}|{kind:'assets';select?:boolean;view?:string}|{kind:'reference';slot:ReferenceSlot}|{kind:'settings'}|{kind:'queue'}|({kind:'job'}&JobOrigin)|{kind:'asset';id:string;fromJob?:JobOrigin}|{kind:'continue';creation:Creation;modify?:boolean};
 type Toast={id:number;text:string;error:boolean};
 type WorkbenchAction='prepare'|'generate'|'pipeline';
@@ -216,16 +217,17 @@ function Workbench(){
   }
   adoptDraft(normalizeDraft(saved.draft));await refresh();
  };
- async function commitWardrobe(block:ParameterBlock,expected:string){
+ async function commitSpecialist(id:string,block:ParameterBlock|undefined,expected:string){
   if(!await flushDraft())throw Error('草稿已发生冲突，请先核对工作台草稿');
   const latest=await getState(),old=normalizeDraft(latest.draft);
-  if(colorVersion(latest,old)!==expected||colorVersion(stateRef.current!,localDraft.current)!==expected)throw Error('人物或草稿已更新，请重新打开服装配置');
-  const inputs=currentInputs(),parameters=(inputs.parameters??[]).filter(item=>item.id!==WARDROBE_ID);
+  if(colorVersion(latest,old)!==expected||colorVersion(stateRef.current!,localDraft.current)!==expected)throw Error('人物或草稿已更新，请重新打开专业配置');
+  const inputs=currentInputs(),parameters=(inputs.parameters??[]).filter(item=>item.id!==id);
+  if(block)parameters.push(block);
   const saved=await rpc<{saved:boolean;draft:WorkbenchDraft}>('draft.save',{
-   ...old, inputs:{...inputs,parameters:[...parameters,block]}, expectedDraft:old,
+   ...old, inputs:{...inputs,parameters}, expectedDraft:old,
    expectedCharacter:latest.prefs.quick.characterId
   });
-  if(!saved.saved)throw Error('草稿版本已变化，请重新打开服装配置');
+  if(!saved.saved)throw Error('草稿版本已变化，请重新打开专业配置');
   adoptDraft(normalizeDraft(saved.draft));await refresh();
  }
  function openParameters(id:string){
@@ -356,6 +358,15 @@ function Workbench(){
   if(inputs.decompose&&!inputs.decomposeId&&!(kind==='pipeline'&&outputs.includes('decompose')))return '先输出或选择拆解参考';
   if(inputs.white&&!inputs.whiteId&&!(kind==='pipeline'&&outputs.includes('white')))return '先输出或选择白模参考';
   if(inputs.sketch&&!inputs.sketchId&&!(kind==='pipeline'&&outputs.includes('sketch')))return '先输出或选择线稿参考';
+  const scene=inputs.parameters?.find(block=>block.id===SCENE_ID)?.scene;
+  if(scene){
+   const upcoming=kind==='pipeline';
+   const sceneInputs={...inputs,...(upcoming&&outputs.includes('white')?{white:true,whiteId:'awaiting-white'}:{}),
+    ...(upcoming&&outputs.includes('reverse')&&!inputs.generationRecipeId?{recipe:true}:{})};
+   const issue=sceneReferenceIssue(scene.choice,{inputs:sceneInputs,sourceId:current.draft.sourceId,
+    hasRecipe:!!sceneText.trim()||upcoming&&outputs.includes('reverse'),preserve:preserveFrom});
+   if(issue)return issue;
+  }
   const poseBlock=inputs.parameters?.find(block=>block.id===POSE_LIBRARY_ID);
   if(poseBlock){
    const upcoming=kind==='pipeline';
@@ -364,7 +375,8 @@ function Workbench(){
     ...(upcoming&&outputs.includes('sketch')?{sketch:true,sketchId:'awaiting-sketch'}:{}),
     ...(upcoming&&outputs.includes('reverse')&&!inputs.generationRecipeId?{recipe:true}:{})};
    const reason=poseReferenceIssue(poseBlock.optionIds??[],{inputs:poseInputs,sourceId:current.draft.sourceId,
-    hasRecipe:!!sceneText.trim()||upcoming&&outputs.includes('reverse'),preserve:preserveFrom})??poseLockIssue(poseBlock.lookChoice,preserveFrom);
+    hasRecipe:!!sceneText.trim()||upcoming&&outputs.includes('reverse'),preserve:preserveFrom})??poseLockIssue(poseBlock.lookChoice,preserveFrom)
+    ??scenePoseIssue(poseBlock.poseSceneTargets,scene?.choice,poseBlock.optionIds??[]);
    if(reason)return reason;
   }
   const card=current.cards.find(item=>item.id===current.prefs.quick.characterId&&!item.deletedAt);
@@ -492,6 +504,7 @@ function Workbench(){
   <button className="button small" disabled={!!busy} onClick={()=>setDialog({kind:'portrait-look'})}>人像风格预览</button>
   <button className="button small" disabled={!!busy} onClick={()=>openParameters('female_body')}>身材参数</button>
   <button className="button small" disabled={!!busy} onClick={()=>openParameters(POSE_LIBRARY_ID)}>姿态与表演</button>
+  <button className="button small" disabled={!!busy} onClick={()=>openParameters(SCENE_ID)}>{sceneName}</button>
   <button className="button small" disabled={!!busy} onClick={()=>openParameters('camera_variation')}>镜头方案</button>
   <button className="button small" disabled={!!busy} onClick={()=>openParameters('lighting')}>光影方案</button>
   <button className="button small" disabled={!!busy} onClick={()=>openParameters('skin_surface')}>肤质参数</button>
@@ -502,6 +515,9 @@ function Workbench(){
   {photographicUndo&&!colorUndoConflict(photographicUndo,state.draft,state.prefs.quick.characterId,state.colorRevision)&&<button className="text-button" onClick={()=>void undoPhotographic().catch(e=>notify(e.message,true))}>撤销摄影色彩应用</button>}
   {currentInputs().parameters?.map(b=><button key={b.id} className="text-button" aria-label={'移除'+b.name} onClick={()=>changeInputs({parameters:currentInputs().parameters?.filter(x=>x.id!==b.id)})}>{b.name} ×</button>)}
  </div>
+ {currentInputs().parameters?.filter(block=>block.id===SCENE_ID).map(block=><details key={block.id} className="quiet-note">
+  <summary>本次场景正文</summary><textarea aria-label="工作台场景正文" rows={4} readOnly value={block.text}/>
+ </details>)}
  {currentInputs().parameters?.filter(block=>block.id===makeupLibraryId).map(block=><details key={block.id} className="quiet-note">
   <summary>本次妆造正文</summary><textarea aria-label="工作台妆造正文" rows={4} readOnly value={block.text}/>
  </details>)}
@@ -576,6 +592,10 @@ function Workbench(){
   onDraftChanged={()=>void refresh(true)}
   unsynced={draftSaveStatus!=='草稿已保存'||controlsDirty.current||requirementsDirty.current}
   assetNames={new Map(state.assets.map(asset=>[asset.id,asset.name]))}/>:dialog.kind==='parameters'?<VerticalConfigurator initialId={dialog.id} activeBlocks={currentInputs().parameters} wardrobeSourceReady={!!(currentInputs().decompose&&currentInputs().decomposeId||currentInputs().source&&source||currentInputs().recipe&&sceneBody.trim())}
+   sceneContext={{inputs:currentInputs(),sourceId:state.draft.sourceId,hasRecipe:!!sceneBody.trim(),preserve:preserveFrom}}
+   onRemoveScene={async()=>{try{
+    await commitSpecialist(SCENE_ID,undefined,dialog.expected);notify('已移除本次场景布景与道具');setDialog(undefined);
+   }catch(error){notify((error as Error).message,true);}}}
    poseReference={{context:{inputs:currentInputs(),sourceId:state.draft.sourceId,hasRecipe:!!sceneBody.trim(),preserve:preserveFrom},
    names:{source:state.assets.find(asset=>asset.id===state.draft.sourceId)?.name,
     white:state.assets.find(asset=>asset.id===currentInputs().whiteId)?.name,
@@ -587,7 +607,10 @@ function Workbench(){
     notify('已移除本次姿态与表演');
    }catch(error){notify((error as Error).message,true);}}}} notify={notify} onApply={async(block,append)=>{
    if(block.id===WARDROBE_ID){
-    await commitWardrobe(block,dialog.expected);notify('服装与配饰已应用到本次生图');setDialog(undefined);return;
+    await commitSpecialist(WARDROBE_ID,block,dialog.expected);notify('服装与配饰已应用到本次生图');setDialog(undefined);return;
+   }
+   if(block.id===SCENE_ID){
+    await commitSpecialist(SCENE_ID,block,dialog.expected);notify('场景布景与道具已应用到本次生图');setDialog(undefined);return;
    }
    if(block.id==='photographic_color'){
     await commitColor(block,append,dialog.expected);notify(append?'摄影色彩已追加到正文':'已应用摄影色彩');setDialog(undefined);return;

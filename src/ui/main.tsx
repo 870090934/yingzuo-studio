@@ -4,6 +4,7 @@ import {App} from './App';
 import './styles.css';
 import './color-studio/studio.css';
 import './vertical-configurator.css';
+import './scene-controls.css';
 import './portrait-look/portrait-look.css';
 import './portrait-look/operations.css';
 
