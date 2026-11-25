@@ -47,7 +47,7 @@ FACS 把可辨认的面部动作拆分记录。模块借用这种观察思路，
 
 ## 集成说明
 
-- 任务指导固定在 `0312571a12cef88f4e34add3562ca55413074093`。主开发确认的交付基线为 `8b115465b9c430c29081d6610b8bbabda81b7b18`，工作分支 `codex/pose-expression`。原始参考基线 `60b50946a9cf14b5d0786f3ffabed73d25ce3c09`。 [PR #48](https://github.com/870090934/yingzuo-studio/pull/48)
+- 任务指导固定在 `0312571a12cef88f4e34add3562ca55413074093`。主开发确认的开发基线为 `8b115465b9c430c29081d6610b8bbabda81b7b18`，交付对齐到含妆造的集成基线 `1a811441e287dce8f226c279f6c6e331d3c7d4f2`，工作分支 `codex/pose-expression`。原始参考基线 `60b50946a9cf14b5d0786f3ffabed73d25ce3c09`。 [PR #48](https://github.com/870090934/yingzuo-studio/pull/48)
 - 专业自有内容见 `parameter-libraries/pose-expression.json`、`pose-expression.ts`、`PoseReferenceContext.tsx`、`src/assets/pose-guides/` 和本说明目录。主开发可从分开的工程接入提交挑入 `App.tsx`、通用配置器、公共库注册、生成编译、`JobManager` 组照调用和打包路径。
 - 用户确认后写入现有 `ParameterBlock` 的 `id/name/text/optionIds`，并复用 `lookChoice` 留存结构化选择，便于生成前重新校验后改的参考保留项。本次请求、任务和作品保存冻结正文及实际引用。逐项编辑的 Choice、解锁状态和收藏继续走已有 `parameters.save/list` 与参数库备份。当前采用块记录实际正文和选项编号，不从历史正文反推控件；重新编辑使用上次保存的配置器草稿。宿主可继续读取旧块、旧作品及未知模块块。
 - 新库作为独立入口启用。PortraitLook 艺术研究可用 [实际选项映射](portrait-look-mapping.json) 提供手动建议。多人动作绑定和逐镜独立表演留给后续产品范围。已有「拍一套」在本次采用姿态时继续使用同一姿态，按未指定的机位和景别变化。普通旧创作沿用原组照逻辑。
