@@ -15,6 +15,7 @@ export function applyCreativeColor(draft:WorkbenchDraft,inputs:GenerationInputs,
  const text=draft.prompt??'';
  if(append){
   const next=text.includes(block.text)?text:[text,block.text].filter(Boolean).join('\n\n');
+  if(next.length>48000)throw Error('追加后超过主提示词长度限制');
   return {...draft,prompt:next,promptSourceId:undefined,inputs:{...inputs,recipe:true,includePanelPrompt:true,parameters:blocks.length?blocks:undefined}};
  }
  if(text.includes(block.text)&&inputs.recipe)throw Error('相同色彩描述已在主提示词中，无需重复应用');

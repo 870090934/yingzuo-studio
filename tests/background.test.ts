@@ -3,7 +3,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {store} from '../src/background/store';
 import {native} from '../src/background/native';
-import {DEFAULT_PREFS} from '../src/shared/defaults';
+import {DEFAULT_PREFS,DEFAULT_TEMPLATES} from '../src/shared/defaults';
 const PNG='iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAADElEQVQImWP4z8AAAAMBAQCc479ZAAAAAElFTkSuQmCC';
 let listener:(m:any,s:any,r:(v:any)=>void)=>unknown;
 let activated:(info:any)=>Promise<void>,updated:(id:number,info:any,tab:any)=>Promise<void>,action:(tab:any)=>Promise<void>;
@@ -101,4 +101,86 @@ test('explicit wide layout restores both original side panels without changing t
  local.prefs.panels={gallery:false,queue:false};const draft={sourceId:'keep-source',prompt:'未修改的配方'};local.draft={...draft};
  const sender={id:'testextension',url:'https://example.test',frameId:0,tab:{id:80,windowId:8,url:'https://example.test'}};
  const result=await send('content.overlay',{patch:{layout:'wide'}},sender);assert.equal(result.ok,true);assert.equal(result.data.layout,'wide');assert.deepEqual(local.prefs.panels,{gallery:true,queue:true});assert.deepEqual(local.draft,draft);
+});
+
+test('photography plan writes all modules atomically and rejects stale or invalid choices',async()=>{
+ const {builtinLibraries}=await import('../src/shared/parameter-catalog');
+ const list=async()=>{const response=await send('parameters.list');assert.ok(response.ok);return response.data as import('../src/shared/parameter-catalog').SavedParameters[];};
+ const initial=await list(),records=initial.filter(r=>Object.hasOwn(builtinLibraries,r.id));
+ const changes=records.map(r=>({id:r.id,version:r.version,libraryVersion:(r.config.library??builtinLibraries[r.id]).version,choice:r.config.choice,preset:r.config.preset}));
+ const sendPlan=(batch:typeof changes)=>send('parameters.applyChoices',{changes:batch});
+ for(const second of [{...changes[1],version:changes[1].version+1},{...changes[1],libraryVersion:'obsolete'},{...changes[1],choice:{selections:{unknown:['bad']},custom_values:{}}}]){
+  assert.equal((await sendPlan([changes[0],second])).ok,false);assert.deepEqual(await list(),initial);
+ }
+ assert.ok((await sendPlan(changes)).ok);
+ const after=await list();for(const change of changes)assert.equal(after.find(r=>r.id===change.id)?.version,change.version+1);
+ assert.equal((await sendPlan(changes)).ok,false);assert.deepEqual(await list(),after);
+});
+
+test('fresh use of a foreign or outdated photography palette stops before queuing a generation',async()=>{
+ const {blank}=await import('../src/shared/configurator');
+ const {builtinLibraries}=await import('../src/shared/parameter-catalog');
+ const {palette,swatch}=await import('../src/shared/color/color');
+ const {makeAsset}=await import('../src/shared/color/assets');
+ const l=builtinLibraries.photographic_color,p=palette([swatch('#FACE05')]);
+ const asset=(await send('studio.colors.save',{asset:makeAsset('测试色板',{kind:'palette',palette:p})})).data;
+ const valid={assetId:asset.id,revision:asset.revision,palette:asset.data.palette};
+ assert.ok((await send('studio.colors.checkAdoption',{adoptedPalette:valid})).ok);
+ for(const adopted of [{...valid,assetId:'external-palette'},{...valid,revision:valid.revision+1}]){
+  assert.equal((await send('studio.colors.checkAdoption',{adoptedPalette:adopted})).ok,false);
+  assert.equal((await send('studio.colors.matchesAdoption',{adoptedPalette:adopted})).data,false);
+  const choice={...blank(),adoptedPalette:adopted},row={id:l.library_id,libraryVersion:l.version,preset:'',choice,text:'已采用色板'};
+  const template={...DEFAULT_TEMPLATES[0],kind:'generation' as const,id:'',isDefault:false,name:'导入方案',instruction:row.text,photography:{schema:1 as const,modules:[row]}};
+  const historical={...template,id:crypto.randomUUID(),version:1};
+  await store.put('templates',historical); // Pre-existing archives retain the frozen content.
+  const beforeTemplates=await store.all('templates');
+  for(const draft of [template,historical]){
+   const saved=await send('template.save',{template:draft});
+   assert.equal(saved.ok,false);assert.match(saved.error,/色板|色库/);
+  }
+  assert.equal((await send('template.default',{id:historical.id})).ok,false);
+  assert.deepEqual(await store.all('templates'),beforeTemplates);
+  const before=(await store.all('jobs')).length;
+  const result=await send('job.create',{request:{kind:'generate',mode:'prompt',prompt:'桌面上的玻璃杯',inputs:{identity:false,source:false,recipe:true,generationRecipeId:historical.id,includePanelPrompt:true}}});
+  assert.equal(result.ok,false);assert.match(result.error,/色板|色库/);assert.equal((await store.all('jobs')).length,before);
+ }
+});
+
+test('regenerate an older resolved reverse group without reactivating the color metadata it replaced',async()=>{
+ const {palette,swatch}=await import('../src/shared/color/color');
+ const {blank}=await import('../src/shared/configurator');
+ const {builtinLibraries}=await import('../src/shared/parameter-catalog');
+ const l=builtinLibraries.photographic_color,adoptedPalette={assetId:'deleted-palette',revision:1,palette:palette([swatch('#456789')])};
+ const template={...DEFAULT_TEMPLATES[0],kind:'generation' as const,instruction:'旧色板',photography:{schema:1 as const,
+  modules:[{id:l.library_id,libraryVersion:l.version,preset:'',choice:{...blank(),adoptedPalette},text:'旧色板'}]}};
+ const snapshot:import('../src/shared/types').Snapshot={mode:'prompt',count:1,batch:'variants',ratio:'3:4',prompt:'反推得到的蓝杯子',variables:{},preserve:[],template};
+ const origin:import('../src/shared/types').Job={id:'legacy-reversed',kind:'generate',groupId:'legacy',index:0,createdAt:1,updatedAt:1,
+  status:'done',stage:'完成',snapshot,dependenciesResolved:true,dependencies:[{kind:'reverse',jobId:'legacy-reverse-source'}],resultIds:['legacy-image']};
+ const creation={id:'legacy-creation',assetId:'legacy-image',jobId:origin.id,snapshot,prompt:snapshot.prompt,actualReferenceIds:[],createdAt:1};
+ await store.put('jobs',origin);await store.put('creations',creation);
+ const result=await send('job.regenerate',{creationId:creation.id});
+ assert.ok(result.ok,result.error);assert.equal(result.data[0].snapshot.prompt,creation.prompt);
+ assert.equal(result.data[0].snapshot.template.photography,undefined);
+ assert.deepEqual((await store.get('creations',creation.id))!.snapshot,creation.snapshot);
+ await store.put('jobs',{...origin,dependencies:[{kind:'white',jobId:'white-source'}]});
+ const stale=await send('job.regenerate',{creationId:creation.id});
+ assert.equal(stale.ok,false);assert.match(stale.error,/采用版本/);
+});
+
+test('archived photography with mismatched modules is rejected on the save and set-default RPC paths',async()=>{
+ const {blank}=await import('../src/shared/configurator');
+ const {builtinLibraries}=await import('../src/shared/parameter-catalog');
+ const library=builtinLibraries.camera_variation;
+ const template={...DEFAULT_TEMPLATES[0],id:crypto.randomUUID(),kind:'generation' as const,name:'待复核摄影配方',isDefault:false,
+  photography:{schema:1 as const,modules:[{id:library.library_id,libraryVersion:'retired',preset:'',choice:blank()}]}};
+ await store.put('templates',template);
+ try{
+  const keep=(await send('state')).data.prefs.quick.inputs?.generationRecipeId;
+  for(const result of [await send('template.save',{template}),await send('template.default',{id:template.id})]){
+   assert.equal(result.ok,false);
+   assert.match(result.error,/版本/);
+  }
+  assert.deepEqual(await store.get('templates',template.id),template);
+  assert.equal((await send('state')).data.prefs.quick.inputs?.generationRecipeId,keep);
+ }finally{await store.remove('templates',template.id);}
 });

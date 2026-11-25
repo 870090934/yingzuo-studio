@@ -1,5 +1,11 @@
+import {approvedLibraries,checkModule,checkPhotographyBatch,paletteReviewNote,photographyReviewNote,type ModuleSelection,type PhotographyRegistry} from '../shared/photography-registry';
+import {blank,original,type Fields,type Library} from '../shared/configurator';
+import {matchesAdoption,validateAdoption,type AdoptedPalette} from '../shared/color/photographic';
+import {validateRecipe} from '../shared/color/grading';
+import {validateBinding} from '../shared/color/mapping';
+import {draftSignature} from '../shared/draft-comparison';
 import {builtinLibraries,validateSavedParameters,type SavedParameters} from '../shared/parameter-catalog';
-import {prefix as colorPrefix,legacyPrefix,encodeAsset,validateAsset,type StudioAsset} from '../shared/color/assets';
+import {prefix as colorPrefix,legacyPrefix,encodeAsset,decodeAsset,designJSON,validateAsset,type StudioAsset} from '../shared/color/assets';
 import {listColors} from './color-studio';
 import {validatePalette} from '../shared/palette';
 import {evolinkOptions} from '../shared/evolink';
@@ -7,7 +13,7 @@ import {zipSync,unzipSync,strToU8,strFromU8} from 'fflate';
 import type {AssetMeta,BackupScope,CharacterCard,Creation,Job,Preferences,Template} from '../shared/types';
 import {Store} from './store';
 import {sha256} from './images';
-import {uid,validateTemplate} from '../shared/domain';
+import {resolvePhotographyColor,snapshotReferences,uid,validateTemplate} from '../shared/domain';
 import {DEFAULT_PREFS} from '../shared/defaults';
 import {normalizeProjectUrl,normalizeConversationUrl} from '../shared/web-task';
 import {generationExtraPromptText,modificationText,normalizeModificationReferences,normalizePreserveSelection,validatePreserveSelection} from '../shared/requirements';
@@ -16,6 +22,83 @@ interface ImageEntry {id:string;path:string;thumbPath:string;hash:string;thumbHa
 interface Manifest {colorAssets?:StudioAsset[];colorMigration?:{id:string;original:import('../shared/palette').PaletteColor[];at:number}[];parameterLibraries?:SavedParameters[];format:'portrait-studio';schema:1;createdAt:number;assets:AssetMeta[];images:ImageEntry[];cards:CharacterCard[];templates:Template[];jobs:Job[];creations:Creation[];prefs:Preferences}
 const MAX_BACKUP=256*1024*1024;
 const safeId=(id:unknown):id is string=>typeof id==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(id);
+const sameData=(a:unknown,b:unknown)=>draftSignature(a)===draftSignature(b);
+const libraryPrefix='parameter-library:';
+function libraryDefinition(lib:Library){
+ // Prompt construction and validation depend on definition order and these fields. Help copy and illustrations are independent.
+ const variables=lib.variables.map(v=>({
+  id:v.id,name:v.name,scope:v.scope,number:v.number,text_only:v.text_only,parent_variable:v.parent_variable,active_options:v.active_options,
+  placeholder:v.placeholder,exclusiveSlots:v.exclusiveSlots,selection_type:v.selection_type,required:v.required,allow_custom:v.allow_custom,
+  options:v.options.map(o=>({id:o.id,name:o.name,prompt:o.prompt,short_prompt:o.short_prompt,semantic:o.semantic,conflicts:o.conflicts,
+   slot:o.slot,exclusive_all:o.exclusive_all,emit_prompt:o.emit_prompt,defaults:o.defaults}))
+ }));
+ return {version:lib.version,source:lib.source_library_id??lib.library_id,template:lib.template,variables,
+  repeat:lib.repeat,defaults:lib.default_selections,rules:lib.validation_rules};
+}
+function templateDependency(record:SavedParameters):SavedParameters|undefined{
+ const lib=record.config.library,base=builtinLibraries[record.id];
+ if(!lib||sameData(libraryDefinition(lib),libraryDefinition(base)))return;
+ // The module's selected values are already in the template. Export definitions, never the user's working configuration.
+ const presets=lib.presets.filter(p=>base.presets.some(b=>b.id===p.id&&sameData(b,p)));
+ const library={...lib,presets,default_preset:presets.some(p=>p.id===lib.default_preset)?lib.default_preset:undefined};
+ return {id:record.id,version:0,config:{library,preset:'',favorites:[],choice:blank(),compact:false,cards:false}};
+}
+function sameAdoption(asset:StudioAsset|undefined,a:AdoptedPalette){
+ return matchesAdoption(asset,a);
+}
+const staleParameters=photographyReviewNote;
+const missingPalette=paletteReviewNote;
+function addReviewNote(t:Template,note:string){
+ if(!t.description?.includes(note))t.description=[t.description,note].filter(Boolean).join('\n');
+}
+function validateArchivedFields(fields:Fields){
+ const object=(x:unknown)=>!!x&&typeof x==='object'&&!Array.isArray(x);
+ if(!object(fields)||!object(fields.selections)||!object(fields.custom_values)
+  ||Object.entries(fields.selections).some(([k,v])=>!safeId(k)||!Array.isArray(v)||v.some(id=>id!==original&&!safeId(id)))
+  ||Object.entries(fields.custom_values).some(([k,v])=>!safeId(k)||typeof v!=='string'))throw Error('摄影组合参数快照格式无效');
+ if(fields.colors!==undefined){
+  if(!object(fields.colors))throw Error('摄影组合色彩映射格式无效');
+  for(const [key,binding] of Object.entries(fields.colors))validateBinding(binding,key);
+ }
+}
+function validateArchivedModule(row:ModuleSelection){
+ if(typeof row.libraryVersion!=='string'||!row.libraryVersion.trim()||typeof row.preset!=='string'||row.preset.length>100
+  ||row.text!==undefined&&(typeof row.text!=='string'||row.text.length>24000))throw Error('摄影组合模块快照格式无效');
+ const c=row.choice;validateArchivedFields(c);
+ if(c.layers!==undefined){
+  if(!Array.isArray(c.layers))throw Error('摄影组合分层格式无效');
+  for(const layer of c.layers){validateArchivedFields(layer);if(typeof layer.enabled!=='boolean')throw Error('摄影组合分层状态无效');}
+ }
+ if(c.supplement!==undefined&&typeof c.supplement!=='string')throw Error('摄影组合补充要求无效');
+ if(c.adoptedPalette!==undefined)validateAdoption(c.adoptedPalette);
+ if(c.gradingRecipe!==undefined)validateRecipe(c.gradingRecipe);
+}
+function checkArchivedTemplate(t:Template,registry:PhotographyRegistry){
+ const plan=t.photography;
+ validateTemplate({...t,photography:undefined});
+ if(!plan)return;
+ if(t.kind!=='generation'||plan.schema!==1)throw Error('摄影组合方案类型或版本无效');
+ checkPhotographyBatch(plan.modules,registry);
+ for(const row of plan.modules){
+  validateArchivedModule(row);
+  try{checkModule(row,registry[row.id]);}catch{addReviewNote(t,staleParameters);}
+ }
+}
+function validReplacedRecipe(entry:Job|Creation,original?:Template){
+ const s=entry.snapshot,recipe=s.generationRecipe!;
+ if(recipe.photographicColor!==undefined||!s.inputs?.parameters?.some(b=>b.id==='photographic_color')
+  ||'kind' in entry&&!['generate','quick'].includes(entry.kind))return false;
+ // A matching revision can prove which module wording was removed. Later revisions
+ // (or a deleted recipe) must not be treated as evidence about the frozen task.
+ if(original?.version===recipe.version){
+  if(original.kind!=='generation'||!original.photography?.modules.some(m=>m.id==='photographic_color'))return false;
+  try{if(resolvePhotographyColor(original,true).text.trim())return false;}catch{return false;}
+ }
+ // An unresolved preparation job binds its selected image IDs only after completion.
+ const pending='kind' in entry&&entry.status!=='done'&&!entry.dependenciesResolved&&entry.dependencies?.some(d=>
+  (d.kind==='white'||d.kind==='sketch'||d.kind==='decompose')&&s.inputs?.[d.kind]);
+ return !!(snapshotReferences(s).length||pending||s.bodyTemplate||modificationText(s.modifications)||generationExtraPromptText(s.generationExtraPrompt));
+}
 export function cleanPrefs(v:Partial<Preferences>|undefined):Preferences {
  const p=structuredClone(DEFAULT_PREFS);if(!v)return p;
  if(Array.isArray(v.structureNotes))p.structureNotes=v.structureNotes.filter(item=>typeof item?.value==='string'&&typeof item.label==='string');
@@ -51,8 +134,20 @@ export async function exportBackup(db:Store,prefs:Preferences,scope:BackupScope=
  const assets=scope.type==='all'?allAssets:allAssets.filter(a=>required.has(a.id));
  const files:Record<string,Uint8Array>={};const images:ImageEntry[]=[];let total=0;
  for(const a of assets){const img=await db.get('images',a.id);if(!img)throw new Error(`缺少图片：${a.name}`);const data=new Uint8Array(await img.blob.arrayBuffer()),thumb=new Uint8Array(await img.thumb.arrayBuffer());total+=data.length+thumb.length;if(total>MAX_BACKUP)throw new Error('单个备份最多256MB，请按人物卡分别导出');const path=`images/${a.id}.bin`,thumbPath=`thumbnails/${a.id}.webp`;files[path]=data;files[thumbPath]=thumb;images.push({id:a.id,path,thumbPath,hash:await sha256(data),thumbHash:await sha256(thumb),mime:a.mime});}
- const exportedPrefs=cleanPrefs(prefs);if(scope.type!=='all')exportedPrefs.quick.modificationReferences=[];
+ const exportedPrefs=cleanPrefs(scope.type==='template'&&templates[0]?.photography?DEFAULT_PREFS:prefs);if(scope.type!=='all')exportedPrefs.quick.modificationReferences=[];
  const manifest:Manifest={format:'portrait-studio',schema:1,createdAt:Date.now(),assets,images,cards,templates,jobs:scope.type==='all'?allJobs:[],creations:scope.type==='all'?allCreations:[],prefs:exportedPrefs};
+ if(scope.type==='template'&&templates[0]?.photography){
+  const modules=templates[0].photography.modules;
+  for(const module of modules){
+   const record=(await db.get('meta',libraryPrefix+module.id))?.value as SavedParameters|undefined;
+   const dependency=record&&Object.hasOwn(builtinLibraries,module.id)?templateDependency(record):undefined;
+   if(dependency)(manifest.parameterLibraries??=[]).push(dependency);
+   const a=module.choice.adoptedPalette;
+   if(!a||manifest.colorAssets?.some(asset=>asset.id===a.assetId))continue;
+   const stored=await db.get('meta',colorPrefix+a.assetId),asset=stored&&decodeAsset(stored.value);
+   if(asset&&sameAdoption(asset,a))(manifest.colorAssets??=[]).push(asset);
+  }
+ }
  if(scope.type==='all'){
   const libraries=(await db.all('meta')).filter(r=>r.id.startsWith('parameter-library:')).map(r=>r.value as SavedParameters);
   const markers=(await db.all('meta')).filter(r=>r.id.startsWith(legacyPrefix)).map(r=>({id:r.id,...(r.value as {original:import('../shared/palette').PaletteColor[];at:number})}));if(markers.length)manifest.colorMigration=markers;
@@ -74,18 +169,22 @@ function validateManifest(m:Manifest):void {
  const requireAsset=(id:string)=>{if(!assets.has(id))throw new Error('备份存在丢失的图片引用');};
  for(const a of m.assets){if(!['source','result','portrait'].includes(a.kind)||!['image/png','image/jpeg','image/webp'].includes(a.mime)||typeof a.name!=='string'||!Array.isArray(a.tags)||a.width<=0||a.height<=0)throw new Error('图片记录无效');if(!m.images.some(i=>i.id===a.id))throw new Error('图片文件清单不完整');}
  for(const c of m.cards){if(!Array.isArray(c.sourceIds)||c.sourceIds.length<1||c.sourceIds.length>5||!Array.isArray(c.versions)||!c.sourceIds.includes(c.mainSourceId)||typeof c.name!=='string')throw new Error('人物卡记录无效');c.sourceIds.forEach(requireAsset);c.versions.forEach(v=>{if(!safeId(v.id))throw new Error('人物版本无效');requireAsset(v.assetId);});if(c.activeVersionId&&!c.versions.some(v=>v.id===c.activeVersionId&&v.confirmed))throw new Error('人物卡当前版本无效');}
- for(const t of m.templates)validateTemplate(t);
+ const registry=approvedLibraries(m.parameterLibraries??[]);
+ for(const t of m.templates)checkArchivedTemplate(t,registry);
  for(const c of m.cards)if(c.referenceAssetIds!==undefined){const allowed=new Set([...c.sourceIds,...c.versions.filter(v=>v.confirmed).map(v=>v.assetId)]);if(!Array.isArray(c.referenceAssetIds)||c.referenceAssetIds.length>5||new Set(c.referenceAssetIds).size!==c.referenceAssetIds.length||c.referenceAssetIds.some(id=>!allowed.has(id)))throw new Error('人物参考选择无效');}
  for(const e of [...m.jobs,...m.creations]){const s=e.snapshot;if(!s||!['prompt','reference'].includes(s.mode)||typeof s.prompt!=='string')throw new Error('创作快照无效');if(s.provider!==undefined&&!['codex','chatgpt','evolink'].includes(s.provider))throw new Error('快照生成通道无效');if(s.evolink!==undefined)evolinkOptions(s.evolink);if(s.sourceId)requireAsset(s.sourceId);if(s.initialSourceId)requireAsset(s.initialSourceId);for(const id of s.identity?.referenceIds??[])requireAsset(id);for(const r of normalizeModificationReferences(s.modificationReferences))requireAsset(r.assetId);if(s.preserveFrom)validatePreserveSelection(normalizePreserveSelection(s.preserveFrom));modificationText(s.modifications);for(const card of s.additionalIdentities??[]){if(!cards.has(card.cardId))throw new Error('备份缺少附加人物卡');card.referenceIds.forEach(requireAsset);}
  if(s.identity&&!cards.has(s.identity.cardId))throw new Error('创作人物引用不完整');}
- for(const {snapshot:s} of [...m.jobs,...m.creations]){
+ const templatesById=new Map(m.templates.map(t=>[t.id,t]));
+ for(const entry of [...m.jobs,...m.creations]){
+  const s=entry.snapshot;
   if(s.bodyTemplate||s.inputs?.bodyTemplateId){
    const body=s.bodyTemplate;
    if(!body||body.id!==s.inputs?.bodyTemplateId||!safeId(body.id)||typeof body.name!=='string'||!body.name.trim()||!Number.isInteger(body.version)||body.version<1||typeof body.instruction!=='string'||!body.instruction.trim()||body.instruction.length>24000||s.preparation||s.operation==='edit')throw new Error('身材模板快照无效');
   }
   if(s.generationRecipe){
    const recipe=s.generationRecipe;
-   if(!s.inputs?.recipe||recipe.id!==s.inputs.generationRecipeId||!safeId(recipe.id)||typeof recipe.name!=='string'||!recipe.name.trim()||!Number.isInteger(recipe.version)||recipe.version<0||!s.prompt.trim()||s.preparation||s.operation==='edit')throw new Error('生图配方快照无效');
+   if(!s.inputs?.recipe||recipe.id!==s.inputs.generationRecipeId||!safeId(recipe.id)||typeof recipe.name!=='string'||!recipe.name.trim()||!Number.isInteger(recipe.version)||recipe.version<0||s.preparation||s.operation==='edit'
+    ||!s.prompt.trim()&&!validReplacedRecipe(entry,templatesById.get(recipe.id)))throw new Error('生图配方快照无效');
   }else if(s.inputs?.generationRecipeId)throw new Error('缺少选中的生图配方快照');
   if(s.panelPrompt!==undefined&&(!s.generationRecipe||s.inputs?.includePanelPrompt!==true||typeof s.panelPrompt!=='string'||s.panelPrompt.length>48000))throw new Error('主面板提示词快照无效');
   if(s.inputs?.useExtraPrompt||s.generationExtraPrompt!==undefined){
@@ -115,35 +214,103 @@ export async function readBackup(bytes:Uint8Array):Promise<{manifest:Manifest;fi
  for(const image of manifest.images){if(image.path!==`images/${image.id}.bin`||image.thumbPath!==`thumbnails/${image.id}.webp`)throw new Error('图片文件路径无效');for(const [p,h] of [[image.path,image.hash],[image.thumbPath,image.thumbHash]])if(!files[p]||await sha256(files[p])!==h)throw new Error(`备份图片校验失败：${image.id}`);}
  return {manifest,files};
 }
+type RestoreOps=Parameters<Store['write']>[0];
+async function prepareParameterRestore(db:Store,m:Manifest,policy:'keep'|'copy',assetId:(id:string)=>string,prefs:Preferences){
+ const ops:RestoreOps=[],observed=new Map<string,{id:string;value:unknown}|undefined>();
+ async function observe(key:string){
+  if(!observed.has(key))observed.set(key,await db.get('meta',key));
+  return observed.get(key);
+ }
+ const colors=new Map((m.colorAssets??[]).map(asset=>[asset.id,asset]));
+ const colorIds=new Map<string,string>();
+ for(const a of colors.values()){
+  const existing=await observe(colorPrefix+a.id);
+  if(existing&&policy==='keep'){
+   if(!sameData(encodeAsset(decodeAsset(existing.value)),encodeAsset(a)))throw Error('色库中存在同 ID 不同内容的色彩资产，请另存副本');
+   continue;
+  }
+  const id=existing?uid():a.id;
+  colorIds.set(a.id,id);
+  const copy={...a,id,sourceId:a.sourceId&&assetId(a.sourceId)};
+  ops.push({table:'meta',value:{id:colorPrefix+id,value:encodeAsset(copy)}});
+ }
+ async function remapAdoption(item:{adoptedPalette?:AdoptedPalette},template?:Template){
+  const a=item.adoptedPalette;if(!a)return;
+  const incoming=colors.get(a.assetId);
+  if(incoming){
+   if(incoming.revision===a.revision&&!sameAdoption(incoming,a))throw Error('采用色板与备份中相同资产版本的内容不一致，已取消整批恢复');
+   if(template&&!sameAdoption(incoming,a))addReviewNote(template,missingPalette);
+   const id=colorIds.get(a.assetId);if(id)a.assetId=id;
+   return;
+  }
+  const existing=await observe(colorPrefix+a.assetId);
+  if(existing){
+   const local=decodeAsset(existing.value);
+   if(sameAdoption(local,a))return;
+   if(!template||local.revision===a.revision)throw Error('采用色板与目标库同 ID 资产不匹配，备份中缺少可重映射的原资产');
+  }
+  if(template)addReviewNote(template,missingPalette);
+ }
+ // A combination can only target registered module IDs. A copied user library is a standalone configurator.
+ const sourceRegistry=approvedLibraries(m.parameterLibraries??[]),incomingIds=new Set(m.parameterLibraries?.map(r=>r.id)),checked=new Set<string>();
+ for(const t of m.templates)for(const row of t.photography?.modules??[]){
+  if(!checked.has(row.id)){
+   const current=(await observe(libraryPrefix+row.id))?.value as SavedParameters|undefined;
+   const source=sourceRegistry[row.id],target=current?.config.library??(!current&&incomingIds.has(row.id)?source:builtinLibraries[row.id]);
+   if(source!==target&&!sameData(libraryDefinition(source),libraryDefinition(target)))throw Error('摄影组合“'+t.name+'”的注册库 '+row.id+' 版本或选项定义与目标不兼容，无法绑定到副本，已取消整批恢复');
+   checked.add(row.id);
+  }
+  await remapAdoption(row.choice,t);
+ }
+ for(const record of m.parameterLibraries??[]){
+  const key=libraryPrefix+record.id,existing=await observe(key);
+  if(existing&&policy==='keep')continue;
+  await remapAdoption(record.config.choice);
+  for(const preset of record.config.library?.presets??[])await remapAdoption(preset);
+  let next=record;
+  if(existing){
+   const id='lib-'+uid(),lib=record.config.library??builtinLibraries[record.id];
+   next={...record,id,config:{...record.config,library:{...lib,source_library_id:lib.source_library_id??lib.library_id,library_id:id,name:lib.name+'（副本）'}}};
+  }
+  ops.push({table:'meta',value:{id:libraryPrefix+next.id,value:next}});
+ }
+ for(const block of prefs.quick.inputs?.parameters??[])await remapAdoption(block);
+ // Recheck the exact inputs to the conflict decisions inside the single write transaction.
+ const guards:RestoreOps=Array.from(observed,([id,before])=>({table:'meta',id,update:current=>{
+  if(!sameData(current,before))throw Error('恢复期间目标参数库或色彩资产已变更，请重新导入');
+ }}));
+ return [...guards,...ops];
+}
 export async function importBackup(db:Store,bytes:Uint8Array,policy:'keep'|'copy'):Promise<{counts:Record<string,number>;prefs:Preferences}>{
  if(!['keep','copy'].includes(policy))throw new Error('请选择冲突处理方式');
  const {manifest:m,files}=await readBackup(bytes);
  const maps:Record<string,Map<string,string>>={};const existing:Record<string,Set<string>>={};const groups=new Map<string,string>();
  for(const table of ['assets','cards','templates','jobs','creations'] as const){existing[table]=new Set((await db.all(table)).map(x=>x.id));maps[table]=new Map(m[table].map(x=>[x.id,policy==='copy'&&existing[table].has(x.id)?uid():x.id]));}
+ const remap=(table:string,id:string)=>maps[table].get(id)??id;
+ const prefs=cleanPrefs(m.prefs),ops=await prepareParameterRestore(db,m,policy,id=>remap('assets',id),prefs);
  // "保留现有"必须保留相同内容，不能将新作品静默绑定到同ID的不同人物或图片。
  if(policy==='keep')for(const table of ['assets','cards','templates'] as const)for(const value of m[table])if(existing[table].has(value.id)){
   if(table==='assets'){const image=await db.get('images',value.id);const expected=m.images.find(i=>i.id===value.id)!;if(!image||await sha256(new Uint8Array(await image.blob.arrayBuffer()))!==expected.hash)throw new Error('发现同ID不同内容，请选择“另存副本”以保留完整创作关联');}
-  else {const current=await db.get(table,value.id);if(JSON.stringify(current)!==JSON.stringify(value))throw new Error('发现人物或模板版本冲突，请选择“另存副本”');}
+  else if(table==='templates'){
+   const current=await db.get('templates',value.id),incoming=value as Template;
+   if(!current)throw Error('恢复期间目标模板已变更，请重新导入');
+   const reviewed={...current};
+   if(incoming.photography)for(const note of [staleParameters,missingPalette])if(incoming.description?.includes(note))addReviewNote(reviewed,note);
+   if(!sameData(reviewed,incoming))throw Error('发现模板版本冲突，请选择“另存副本”');
+   if(reviewed.description!==current.description)ops.push({table:'templates',id:value.id,update:before=>{
+    if(!sameData(before,current))throw Error('恢复期间目标模板已变更，请重新导入');
+    return reviewed;
+   }});
+  }else {const current=await db.get(table,value.id);if(!sameData(current,value))throw new Error('发现人物版本冲突，请选择“另存副本”');}
  }
- const remap=(table:string,id:string)=>maps[table].get(id)??id;
  if(policy==='keep')for(const id of new Set(m.jobs.flatMap(j=>j.dependencies?.map(d=>d.jobId)??[])))if(existing.jobs.has(id)){
   const current=await db.get('jobs',id),incoming=m.jobs.find(j=>j.id===id)!;
   if(!current||current.kind!==incoming.kind||JSON.stringify(current.snapshot)!==JSON.stringify(incoming.snapshot)||JSON.stringify(current.resultIds)!==JSON.stringify(incoming.resultIds))throw new Error('发现任务依赖冲突，请选择“另存副本”以保留本轮加工关联');
  }
  const remapIdentity=(card:NonNullable<Job['snapshot']['identity']>)=>({...card,cardId:remap('cards',card.cardId),referenceIds:card.referenceIds.map(id=>remap('assets',id)),sourceAssetId:card.sourceAssetId&&remap('assets',card.sourceAssetId),portraitAssetId:card.portraitAssetId&&remap('assets',card.portraitAssetId),portraitAssetIds:card.portraitAssetIds?.map(id=>remap('assets',id))});
  const snapshot=(s:Job['snapshot'])=>({...s,...(s.additionalIdentities?{additionalIdentities:s.additionalIdentities.map(remapIdentity)}:{}),...(s.bodyTemplate?{bodyTemplate:{...s.bodyTemplate,id:remap('templates',s.bodyTemplate.id)}}:{}),...(s.generationRecipe?{generationRecipe:{...s.generationRecipe,id:remap('templates',s.generationRecipe.id)}}:{}),inputs:s.inputs&&{...s.inputs,...(s.inputs.bodyTemplateId?{bodyTemplateId:remap('templates',s.inputs.bodyTemplateId)}:{}),...(s.inputs.generationRecipeId?{generationRecipeId:remap('templates',s.inputs.generationRecipeId)}:{}),...(s.inputs.extraWhiteIds?{extraWhiteIds:s.inputs.extraWhiteIds.map(id=>remap('assets',id))}:{}),...(s.inputs.extraDecomposeIds?{extraDecomposeIds:s.inputs.extraDecomposeIds.map(id=>remap('assets',id))}:{}),...(s.inputs.additionalCardIds?{additionalCardIds:s.inputs.additionalCardIds.map(id=>remap('cards',id))}:{}),...(s.inputs.extraSourceIds?{extraSourceIds:s.inputs.extraSourceIds.map(id=>remap('assets',id))}:{}),decomposeId:s.inputs.decomposeId&&remap('assets',s.inputs.decomposeId),whiteId:s.inputs.whiteId&&remap('assets',s.inputs.whiteId),sketchId:s.inputs.sketchId&&remap('assets',s.inputs.sketchId)},sourceId:s.sourceId&&remap('assets',s.sourceId),initialSourceId:s.initialSourceId&&remap('assets',s.initialSourceId),parentCreationId:s.parentCreationId&&remap('creations',s.parentCreationId),modificationReferences:s.modificationReferences?.map(r=>({...r,assetId:remap('assets',r.assetId)})),identity:s.identity&&{...s.identity,cardId:remap('cards',s.identity.cardId),referenceIds:s.identity.referenceIds.map(id=>remap('assets',id)),portraitAssetId:s.identity.portraitAssetId&&remap('assets',s.identity.portraitAssetId),portraitAssetIds:s.identity.portraitAssetIds?.map(id=>remap('assets',id)),sourceAssetId:s.identity.sourceAssetId&&remap('assets',s.identity.sourceAssetId)}});
- const ops:Parameters<Store['write']>[0]=[];const counts:Record<string,number>={};
+ const counts:Record<string,number>={};
  for(const mkr of m.colorMigration??[]){const {id,...value}=mkr;ops.push({table:'meta',id,update:existing=>existing??{id,value}});}
- for(const a of m.colorAssets??[]){const exists=await db.get('meta',colorPrefix+a.id);if(exists&&policy==='keep')continue;const copy={...a,id:exists?uid():a.id,sourceId:a.sourceId&&remap('assets',a.sourceId)};ops.push({table:'meta',value:{id:colorPrefix+copy.id,value:encodeAsset(copy)}});}
- for(const record of m.parameterLibraries??[]){
-  let key='parameter-library:'+record.id,next=record;
-  if(await db.get('meta',key)){
-   if(policy==='keep')continue;
-   const id='lib-'+uid(),lib=record.config.library??builtinLibraries[record.id];
-   next={...record,id,config:{...record.config,library:{...lib,library_id:id,name:lib.name+'（副本）'}}};key='parameter-library:'+id;
-  }
-  ops.push({table:'meta',value:{id:key,value:next}});
- }
 
  for(const table of ['assets','cards','templates','jobs','creations'] as const){counts[table]=0;for(const v of m[table]){if(policy==='keep'&&existing[table].has(v.id))continue;let value:any={...v,id:remap(table,v.id)};
   if(table==='assets'){value.creationId=value.creationId&&remap('creations',value.creationId);const i=m.images.find(i=>i.id===v.id)!;ops.push({table:'images',value:{id:value.id,blob:new Blob([files[i.path] as BlobPart],{type:i.mime}),thumb:new Blob([files[i.thumbPath] as BlobPart],{type:'image/webp'})}});}
@@ -152,5 +319,5 @@ export async function importBackup(db:Store,bytes:Uint8Array,policy:'keep'|'copy
   if(table==='creations'){value.snapshot=snapshot(value.snapshot);value.assetId=remap('assets',value.assetId);value.jobId=remap('jobs',value.jobId);value.parentId=value.parentId&&remap('creations',value.parentId);value.actualReferenceIds=value.actualReferenceIds.map((id:string)=>remap('assets',id));}
   ops.push({table,value});counts[table]++;
  }}
- await db.write(ops);const prefs=cleanPrefs(m.prefs);if(prefs.quick.inputs?.bodyTemplateId)prefs.quick.inputs.bodyTemplateId=remap('templates',prefs.quick.inputs.bodyTemplateId);if(prefs.quick.inputs?.generationRecipeId)prefs.quick.inputs.generationRecipeId=remap('templates',prefs.quick.inputs.generationRecipeId);if(prefs.quick.inputs?.additionalCardIds)prefs.quick.inputs.additionalCardIds=prefs.quick.inputs.additionalCardIds.map(id=>remap('cards',id));prefs.quick.characterId=remap('cards',prefs.quick.characterId);prefs.quick.reverseTemplateId=remap('templates',prefs.quick.reverseTemplateId);prefs.quick.modificationReferences=prefs.quick.modificationReferences?.map(r=>({...r,assetId:remap('assets',r.assetId)}));prefs.defaultContinueId=remap('templates',prefs.defaultContinueId);prefs.maintenance=false;return {counts,prefs};
+ await db.write(ops);if(prefs.quick.inputs?.bodyTemplateId)prefs.quick.inputs.bodyTemplateId=remap('templates',prefs.quick.inputs.bodyTemplateId);if(prefs.quick.inputs?.generationRecipeId)prefs.quick.inputs.generationRecipeId=remap('templates',prefs.quick.inputs.generationRecipeId);if(prefs.quick.inputs?.additionalCardIds)prefs.quick.inputs.additionalCardIds=prefs.quick.inputs.additionalCardIds.map(id=>remap('cards',id));prefs.quick.characterId=remap('cards',prefs.quick.characterId);prefs.quick.reverseTemplateId=remap('templates',prefs.quick.reverseTemplateId);prefs.quick.modificationReferences=prefs.quick.modificationReferences?.map(r=>({...r,assetId:remap('assets',r.assetId)}));prefs.defaultContinueId=remap('templates',prefs.defaultContinueId);prefs.maintenance=false;return {counts,prefs};
 }

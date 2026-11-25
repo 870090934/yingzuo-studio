@@ -1,9 +1,11 @@
+import {checkCurrentPhotography} from './parameter-upgrade';
+import {adoptionGuard,requireLocalAdoption} from './color-studio';
 import {evolinkOptions,evolinkPrompt} from '../shared/evolink';
 import {sourcePalette} from './palette';
 import {applyReverseResult} from '../shared/visual-analysis';
 import {Store} from './store';
-import type {CharacterCard,CreateRequest,Creation,Job,NativeImage,NativeJob,Preferences,PreparationKind,Provider,Snapshot} from '../shared/types';
-import {ACTIVE_STATUSES,cardSnapshot,clone,creationContext,generationPrompt,jobFingerprint,makeSnapshot,reversePrompt,snapshotReferences,seriesPrompt,uid} from '../shared/domain';
+import type {CharacterCard,CreateRequest,Creation,Job,NativeImage,NativeJob,Preferences,PreparationKind,Provider,Snapshot,Template} from '../shared/types';
+import {ACTIVE_STATUSES,assertNoPreviousPhotographyColor,cardSnapshot,clone,creationContext,generationPrompt,jobFingerprint,makeSnapshot,reversePrompt,snapshotReferences,seriesPrompt,uid} from '../shared/domain';
 import {buildNativePrompt} from '../shared/native-prompt';
 import type {NativeClient} from './native';
 import {webPrompt} from '../shared/web-task';
@@ -12,6 +14,15 @@ import {preparationPlan,type PreparationPlan} from '../shared/preparation-snapsh
 export type JobBridge=Pick<NativeClient,'upload'|'download'|'submit'|'cancel'>&{query(id:string,recover?:boolean):Promise<NativeJob>};
 import {makeAsset,sha256} from './images';
 const delay=(ms:number)=>new Promise(r=>setTimeout(r,ms));
+function activeAdoption(snapshot?:Snapshot){
+ const block=snapshot?.inputs?.parameters?.find(parameter=>parameter.id==='photographic_color');
+ if(block)return block.adoptedPalette;
+ if(!snapshot||snapshot.inputs?.recipe===false)return;
+ if(snapshot.generationRecipe)return snapshot.generationRecipe.photographicColor?.choice.adoptedPalette;
+ // A reverse dependency replaces the entire generic template text before generation.
+ if(!snapshot.prompt.trim())return;
+ return snapshot.template?.photography?.modules.find(module=>module.id==='photographic_color')?.choice.adoptedPalette;
+}
 function scenePrompt(job:Job):string {
   if(job.snapshot.inputs?.recipe===false)return '';
   if(job.snapshot.generationRecipe)return job.snapshot.prompt;
@@ -46,6 +57,9 @@ export class JobManager {
  async create(request:CreateRequest,frozen?:Snapshot):Promise<Job[]> {
   return this.enqueueRequests([{request:clone(request),frozen:frozen&&clone(frozen)}]);
  }
+ async createCaptured(request:CreateRequest,snapshot:Snapshot):Promise<Job[]>{
+  return this.create(request,snapshot);
+ }
  async continueMany(requests:CreateRequest[]):Promise<Job[]>{
   if(!Array.isArray(requests)||!requests.length||!requests[0]?.parentCreationId||requests.some(req=>req?.kind!=='generate'||req.operation!=='create'||req.parentCreationId!==requests[0].parentCreationId))throw new Error('请选择同一作品的继续创作方案');
   return this.enqueueRequests(requests.map(request=>({request:clone(request)})));
@@ -53,14 +67,39 @@ export class JobManager {
  private enqueueRequests(entries:{request:CreateRequest;frozen?:Snapshot}[]):Promise<Job[]>{
   const run=this.submission.then(()=>this.createInner(entries));this.submission=run.catch(()=>{});return run;
  }
+ private async photographyGuards(snapshot?:Snapshot,checkFrozen=false):Promise<Parameters<Store['write']>[0]>{
+  if(!snapshot||snapshot.inputs?.recipe===false)return [];
+  const selected=snapshot.generationRecipe;
+  const template=selected?await this.db.get('templates',selected.id):snapshot.template;
+  if(selected&&(selected.photography||selected.photographicColor||template?.photography)&&
+     (!template||template.deletedAt||template.version!==selected.version||!template.photography)){
+   throw Error('摄影配方版本已变化，请重新选择后再生成');
+  }
+  const guards:Parameters<Store['write']>[0]=await checkCurrentPhotography(this.db,template);
+  // Snapshots created before the resolver can still contain the old color text.
+  if(checkFrozen&&snapshot.inputs?.parameters?.some(block=>block.id==='photographic_color')){
+   const previous=template?.photography?.modules.find(module=>module.id==='photographic_color');
+   if(previous)assertNoPreviousPhotographyColor(snapshot.prompt,previous);
+  }
+  if(selected&&template?.photography)guards.push({table:'templates',id:selected.id,update:(current:Template|undefined)=>{
+   if(!current||current.deletedAt||current.version!==selected.version)throw Error('摄影配方版本已变化，请重新选择后再生成');
+  }});
+  return guards;
+ }
  async freezePreparation(request:CreateRequest,outputs:PreparationKind[],generateAfter:boolean):Promise<PreparationPlan>{
   const [cards,templates,prefs,creations]=await Promise.all([this.db.all('cards'),this.db.all('templates'),this.preferences(),this.db.all('creations')]);
-  return preparationPlan(clone(request),outputs,generateAfter,cards,templates,prefs,creations);
+  const plan=preparationPlan(clone(request),outputs,generateAfter,cards,templates,prefs,creations);
+  await this.photographyGuards(plan.generation);
+  await requireLocalAdoption(this.db,activeAdoption(plan.generation));
+  return plan;
  }
  async prepare(request:CreateRequest,outputs:PreparationKind[],generateAfter:boolean,frozen?:PreparationPlan):Promise<Job[]>{
   const req=clone(request),selection=clone(outputs),held=frozen&&clone(frozen);
   const work=this.submission.then(async()=>{
    const plan=held??await this.freezePreparation(req,selection,generateAfter);
+   const adoption=activeAdoption(plan.generation);
+   const guards=await this.photographyGuards(plan.generation,!!held&&!plan.generation?.generationRecipe?.photography);
+   if(held)await requireLocalAdoption(this.db,adoption);
    if(plan.generation)await this.freezePalette(plan.generation);
    const refs=new Set(plan.preparations.flatMap(p=>snapshotReferences(p.snapshot)));
    if(plan.generation)for(const id of snapshotReferences(plan.generation))refs.add(id);
@@ -80,7 +119,7 @@ export class JobManager {
    const groupId=uid(),now=Date.now(),out:Job[]=plan.preparations.map(({kind,snapshot},index)=>({id:uid(),groupId,kind,preparationKey,status:'queued',stage:'等待'+preparationNames[kind],snapshot:clone(snapshot),index,createdAt:now,updatedAt:now,queuedAt:now,resultIds:[]}));
    const dependencies=out.map(j=>({kind:j.kind as PreparationKind,jobId:j.id}));
    if(plan.generation)for(let index=0;index<plan.generation.count;index++)out.push({id:uid(),groupId,kind:'generate',preparationKey,status:'queued',stage:'等待本轮加工结果',snapshot:clone(plan.generation),dependencies:clone(dependencies),dependenciesResolved:false,index,createdAt:now+1,updatedAt:now,queuedAt:now,resultIds:[]});
-   await this.db.write(out.map(value=>({table:'jobs',value})));this.onChange();void this.pump();return out;
+   await this.db.write([...guards,...(adoption?[adoptionGuard(adoption)]:[]),...out.map(value=>({table:'jobs' as const,value}))]);this.onChange();void this.pump();return out;
   });this.submission=work.catch(()=>{});return work;
  }
  private async freezePalette(snapshot:Snapshot){
@@ -89,12 +128,18 @@ export class JobManager {
  private async createInner(entries:{request:CreateRequest;frozen?:Snapshot}[]):Promise<Job[]>{
   const [cards,templates,creations,prefs,jobs]=await Promise.all([this.db.all('cards'),this.db.all('templates'),this.db.all('creations'),this.preferences(),this.db.all('jobs')]);
   const added:Job[]=[],result:Job[]=[];
+  const guards:Parameters<Store['write']>[0]=[];
   // Freeze and validate every plan before the single queue transaction.
   for(const {request:req,frozen} of entries){
    let snapshot:Snapshot;let target:CharacterCard|undefined;
    if(req.kind==='character'){target=cards.find(c=>c.id===req.characterId&&!c.deletedAt);if(!target)throw new Error('请先保存人物卡与源照片');snapshot={...cardSnapshot(target),provider:req.provider??prefs.quick.provider??'codex'};if(snapshot.provider==='evolink')snapshot.evolink=evolinkOptions(req.evolink??prefs.evolink);}
    else if(req.kind==='decompose'||req.kind==='white'||req.kind==='sketch')snapshot=frozen??preparationPlan(req,[req.kind],false,cards,templates,prefs,creations).preparations[0].snapshot;
    else snapshot=frozen??makeSnapshot(req,cards,templates,prefs,creations);
+   const generation=req.kind==='generate'||req.kind==='quick';
+   if(generation)guards.push(...await this.photographyGuards(snapshot,!!frozen&&!snapshot.generationRecipe?.photography));
+   const adoption=generation?activeAdoption(snapshot):undefined;
+   await requireLocalAdoption(this.db,adoption);
+   if(adoption)guards.push(adoptionGuard(adoption));
    if(req.kind==='generate'||req.kind==='quick')await this.freezePalette(snapshot);
    if(!['codex','chatgpt','evolink'].includes(snapshot.provider??'codex'))throw new Error('生成通道无效');
    const refs=new Set((req.kind==='reverse'?[snapshot.sourceId]:snapshot.inputs||snapshot.preparation?snapshotReferences(snapshot):[snapshot.sourceId,snapshot.initialSourceId,...snapshot.identity?.referenceIds??[],...snapshot.modificationReferences?.map(r=>r.assetId)??[]]).filter(Boolean) as string[]);
@@ -104,7 +149,7 @@ export class JobManager {
    for(let index=0;index<count;index++)out.push({id:uid(),groupId,kind:req.kind,status:'queued',stage:'排队等待',snapshot:clone(snapshot),index,createdAt:now,updatedAt:now,queuedAt:now,resultIds:[],characterTargetId:target?.id});
    added.push(...out);result.push(...out);jobs.push(...out);
   }
-  if(added.length){await this.db.write(added.map(value=>({table:'jobs',value})));this.onChange();void this.pump();}
+  if(added.length){await this.db.write([...guards,...added.map(value=>({table:'jobs' as const,value}))]);this.onChange();void this.pump();}
   return result;
  }
  async recover():Promise<void>{for(const job of await this.db.all('jobs'))if(ACTIVE_STATUSES.has(job.status)){if(job.dependencies?.length&&!job.nativeId){job.status='failed';job.stage='加工等待已中断';job.error='请先核对本轮加工任务，再手动重试最终生成';}else{job.status='interrupted';job.stage='上次执行已中断，请核对结果';}await this.save(job);}}

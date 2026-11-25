@@ -2,7 +2,25 @@ import {builtinLibraries, type SavedParameters} from '../shared/parameter-catalo
 import {initialConfig,readLibrary,type Library} from '../shared/configurator';
 import {type HelpText,type HelpKey,variableHelp,optionHelp,presetHelp} from '../shared/parameter-help';
 import legacyLights from '../shared/parameter-libraries/legacy-lighting-prompts.json';
+import {checkModule,checkPhotographyBatch} from '../shared/photography-registry';
+import type {Template} from '../shared/types';
 import type {Store} from './store';
+
+export async function checkCurrentPhotography(store:Store,template?:Template){
+ const plan=template?.photography;
+ if(!plan)return [];
+ if(template.kind!=='generation'||plan.schema!==1)throw Error('摄影组合方案类型或版本无效');
+ checkPhotographyBatch(plan.modules,builtinLibraries);
+ const guards=plan.modules.map(module=>({
+  table:'meta' as const,id:'parameter-library:'+module.id,
+  update:(row:{value:unknown}|undefined)=>{
+   const library=(row?.value as SavedParameters|undefined)?.config.library??builtinLibraries[module.id];
+   checkModule(module,library);
+  },
+ }));
+ await Promise.all(guards.map(async guard=>guard.update(await store.get(guard.table,guard.id))));
+ return guards;
+}
 
 function fillMissing(target:HelpText,source:HelpText,keys:HelpKey[]){
  for(const k of keys)if(target[k]===undefined&&source[k]!==undefined)target[k]=source[k];

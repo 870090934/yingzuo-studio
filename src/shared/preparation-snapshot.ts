@@ -18,8 +18,12 @@ export function preparationPlan(req:CreateRequest,selection:unknown,generateAfte
   if(outputs.includes('decompose')){inputs.decompose=true;inputs.decomposeId='awaiting-decompose';}
   if(outputs.includes('sketch')){inputs.sketch=true;inputs.sketchId='awaiting-sketch';}
   if(outputs.includes('white')){inputs.white=true;inputs.whiteId='awaiting-white';}
-  generation=makeSnapshot({...req,kind:'generate',inputs,prompt:useReverseResult?'等待本轮反推结果':req.prompt},cards,templates,prefs,creations);
-  if(useReverseResult)generation.prompt='';
+  generation=makeSnapshot({...req,kind:'generate',inputs,prompt:useReverseResult?'等待本轮反推结果':req.prompt},cards,templates,prefs,creations,{ignoreGenericInstruction:useReverseResult});
+  if(useReverseResult){
+   generation.prompt='';
+   // The reverse result replaces this generic recipe; keep its other creation settings.
+   if(generation.template)delete generation.template.photography;
+  }
   if(outputs.includes('decompose'))delete generation.inputs!.decomposeId;
   if(outputs.includes('sketch'))delete generation.inputs!.sketchId;
   if(outputs.includes('white'))delete generation.inputs!.whiteId;

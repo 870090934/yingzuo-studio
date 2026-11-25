@@ -1,3 +1,4 @@
+import {draftSignature} from '../shared/draft-comparison';
 import {parseVisualResult} from '../shared/visual-analysis';
 import type {Job,WorkbenchDraft as Draft} from '../shared/types';
 import {normalizeGenerationInputs,normalizeOutputs,normalizePreparationJobs} from '../shared/preparation';
@@ -6,13 +7,21 @@ const normalize=(d:Draft|undefined):Draft=>({sourceId:typeof d?.sourceId==='stri
 export class DraftStore{
  private pending:Promise<unknown>=Promise.resolve();
  constructor(private storage:StorageArea){}
- save(value:Draft,expected?:Draft):Promise<{saved:boolean;draft:Draft}>{
-  const run=this.pending.then(async()=>{
+ serialize<T>(work:()=>Promise<T>):Promise<T>{
+  const result=this.pending.then(work);
+  this.pending=result.catch(()=>{});
+  return result;
+ }
+ save(value:Draft,expected?:Draft,color?:{expectedRevision:string;apply:boolean}){
+  return this.serialize(async()=>{
+   const storedRevision=(await this.storage.get('colorRevision')).colorRevision;
+   const colorRevision=typeof storedRevision==='string'?storedRevision:'';
    const current=normalize((await this.storage.get('draft')).draft),next=normalize(value);
-   if(JSON.stringify(current)===JSON.stringify(next))return {saved:true,draft:current};
-   if(expected!==undefined){const base=normalize(expected);if((current.sourceId??'')!==(base.sourceId??'')||(current.prompt??'')!==(base.prompt??'')||(current.promptSourceId??'')!==(base.promptSourceId??'')||JSON.stringify(current.inputs)!==JSON.stringify(base.inputs)||JSON.stringify(current.outputs)!==JSON.stringify(base.outputs)||JSON.stringify(current.preparationJobs)!==JSON.stringify(base.preparationJobs))return {saved:false,draft:current};}
+   if(color&&colorRevision!==color.expectedRevision)return {saved:false,draft:current,colorRevision};
+   if(!color&&draftSignature(current)===draftSignature(next))return {saved:true,draft:current,colorRevision};
+   if(expected!==undefined){const base=normalize(expected);if((current.sourceId??'')!==(base.sourceId??'')||(current.prompt??'')!==(base.prompt??'')||(current.promptSourceId??'')!==(base.promptSourceId??'')||draftSignature(current.inputs)!==draftSignature(base.inputs)||draftSignature(current.outputs)!==draftSignature(base.outputs)||draftSignature(current.preparationJobs)!==draftSignature(base.preparationJobs))return {saved:false,draft:current,colorRevision};}
    const sourceChanged=current.sourceId!==next.sourceId;
-   if(!sourceChanged&&Object.keys(value).every(key=>key==='sourceId'))return {saved:true,draft:current};
+   if(!sourceChanged&&Object.keys(value).every(key=>key==='sourceId'))return {saved:true,draft:current,colorRevision};
    if(value.prompt===undefined&&(!sourceChanged||!current.promptSourceId)){next.prompt=current.prompt;next.promptSourceId=current.promptSourceId;}
    if(next.promptSourceId&&next.promptSourceId!==next.sourceId){delete next.prompt;delete next.promptSourceId;}
    if(sourceChanged){
@@ -21,8 +30,12 @@ export class DraftStore{
     next.inputs??=current.inputs;if(next.inputs&&!extras)delete next.inputs.extraSourceIds;next.outputs??=current.outputs;
     if(next.inputs){delete next.inputs.extraDecomposeIds;delete next.inputs.extraWhiteIds;delete next.inputs.decomposeId;delete next.inputs.whiteId;delete next.inputs.sketchId;delete next.inputs.sketch;next.inputs.decompose=false;next.inputs.white=false;}
    }
-   await this.storage.set({draft:next});return {saved:true,draft:next};
-  });this.pending=run.catch(()=>{});return run;
+   const block=(draft:Draft)=>draft.inputs?.parameters?.find(b=>b.id==='photographic_color');
+   const changed=sourceChanged||color?.apply||draftSignature(block(current))!==draftSignature(block(next));
+   const revision=changed?crypto.randomUUID():colorRevision;
+   await this.storage.set({draft:next,...(changed?{colorRevision:revision}:{})});
+   return {saved:true,draft:next,colorRevision:revision};
+  });
  }
  async bindPreparationJobs(sourceId:string,jobs:Pick<Job,'id'|'kind'|'snapshot'>[],expected:Draft):Promise<boolean>{
   if(expected.sourceId!==sourceId)return false;

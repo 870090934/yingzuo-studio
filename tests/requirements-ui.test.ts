@@ -4,6 +4,9 @@ import {build} from 'esbuild';
 import {Window} from 'happy-dom';
 import type {AppState,Creation,Job,Template} from '../src/shared/types';
 import {DEFAULT_PREFS,DEFAULT_TEMPLATES} from '../src/shared/defaults';
+import {builtinLibraries} from '../src/shared/parameter-catalog';
+import {blank} from '../src/shared/configurator';
+import {palette,swatch} from '../src/shared/color/color';
 
 async function page(body:string,initialState:unknown={},url='https://extension.test/'){
  // Evaluate only this repository's React components in an in-memory DOM. No browser, website or model is used.
@@ -11,7 +14,7 @@ async function page(body:string,initialState:unknown={},url='https://extension.t
  const w=new Window({url,settings:{enableJavaScriptEvaluation:true,suppressInsecureJavaScriptEnvironmentWarning:true,disableJavaScriptFileLoading:true,disableCSSFileLoading:true,disableIframePageLoading:true}});
  const intervals=new Map<ReturnType<typeof w.setInterval>,number>();const nativeInterval=w.setInterval.bind(w),nativeClearInterval=w.clearInterval.bind(w);Object.assign(w,{setInterval:(callback:()=>void,delay:number)=>{const id=nativeInterval(callback,delay);intervals.set(id,delay);return id;},clearInterval:(id:ReturnType<typeof w.setInterval>)=>{intervals.delete(id);nativeClearInterval(id);}});
  const calls:any[]=[];const listeners=new Set<(m:any,s?:any,r?:(v:any)=>void)=>void>();let state=initialState;let uploadGate:Promise<void>|undefined;let releaseUpload:undefined|(()=>void);let jobGate:Promise<void>|undefined;let releaseJob:undefined|(()=>void);let jobResponse:unknown[]=[];
- Object.assign(w,{console,structuredClone,__state:initialState,chrome:{runtime:{id:'unit-test',getManifest:()=>({version:'test'}),onMessage:{addListener:(fn:any)=>listeners.add(fn),removeListener:(fn:any)=>listeners.delete(fn)},sendMessage:async(message:any)=>{calls.push(JSON.parse(JSON.stringify(message)));if(message.op==='state')return {ok:true,data:state};if(message.op==='parameters.list')return {ok:true,data:[]};if(message.op==='asset.add'){await uploadGate;const id='uploaded-'+calls.filter(c=>c.op==='asset.add').length;const current=state as AppState;if(current.assets)state={...current,assets:[...current.assets,{id,name:message.name,kind:'source',mime:'image/png',width:1,height:1,size:1,createdAt:1,favorite:false,tags:[],collection:''}]};return {ok:true,data:{id}};}if(message.op==='asset.palette')return {ok:true,data:[{hex:'#773344',role:'主色',percent:100}]};if(message.op==='asset.get')return {ok:true,data:{url:'data:image/png;base64,AA=='}};if(message.op==='prefs.save'&&(state as AppState).prefs){
+ Object.assign(w,{console,structuredClone,__state:initialState,chrome:{runtime:{id:'unit-test',getManifest:()=>({version:'test'}),onMessage:{addListener:(fn:any)=>listeners.add(fn),removeListener:(fn:any)=>listeners.delete(fn)},sendMessage:async(message:any)=>{calls.push(JSON.parse(JSON.stringify(message)));if(message.op==='state')return {ok:true,data:state};if(message.op==='parameters.list')return {ok:true,data:[]};if(message.op==='studio.colors.matchesAdoption')return {ok:true,data:false};if(message.op==='asset.add'){await uploadGate;const id='uploaded-'+calls.filter(c=>c.op==='asset.add').length;const current=state as AppState;if(current.assets)state={...current,assets:[...current.assets,{id,name:message.name,kind:'source',mime:'image/png',width:1,height:1,size:1,createdAt:1,favorite:false,tags:[],collection:''}]};return {ok:true,data:{id}};}if(message.op==='asset.palette')return {ok:true,data:[{hex:'#773344',role:'主色',percent:100}]};if(message.op==='asset.get')return {ok:true,data:{url:'data:image/png;base64,AA=='}};if(message.op==='prefs.save'&&(state as AppState).prefs){
  const current=state as AppState,patch=message.prefs??{};
  const saved={...current.prefs,...patch,quick:{...current.prefs.quick,...patch.quick},panels:{...current.prefs.panels,...patch.panels}};
  state={...current,prefs:saved};
@@ -29,6 +32,36 @@ async function page(body:string,initialState:unknown={},url='https://extension.t
 }
 const preserveHarness=`import {PreserveEditor} from './src/ui/PreserveEditor';function Fixture(){const [value,setValue]=useState({identity:['人物'],reference:[]});const [options,setOptions]=useState({identity:['人物','发型'],reference:['服装']});return <><PreserveEditor value={value} options={options} onChange={setValue} onOptionsChange={setOptions}/><output>{JSON.stringify({value,options})}</output></>;}createRoot(document.getElementById('root')!).render(<Fixture/>);`;
 const modificationHarness=(base:string[]=[])=>`import {ModificationEditor} from './src/ui/ModificationEditor';function Fixture(){const [text,setText]=useState('');const [refs,setRefs]=useState([]);const [uploading,setUploading]=useState(false);return <><ModificationEditor modifications={text} references={refs} onChange={setText} onReferencesChange={setRefs} baseReferenceIds={${JSON.stringify(base)}} mode="reference" onUploadingChange={setUploading}/><output>{JSON.stringify({text,refs,uploading})}</output></>;}createRoot(document.getElementById('root')!).render(<Fixture/>);`;
+
+test('imported historical JSON stays read-only until the user adopts its palette and saves a new recipe',async()=>{
+ const {palette,swatch}=await import('../src/shared/color/color');
+ const {blank}=await import('../src/shared/configurator');
+ const {builtinLibraries}=await import('../src/shared/parameter-catalog');
+ const lib=builtinLibraries.photographic_color,colors=palette([swatch('#884422')]);
+ const row={id:lib.library_id,libraryVersion:lib.version,preset:'',choice:{...blank(),adoptedPalette:{assetId:'gone',revision:7,palette:colors}},text:'旧模块文字  保留空格'};
+ const template:Template={...DEFAULT_TEMPLATES[0],kind:'generation',name:'历史方案',instruction:'原文\n  第二行',photography:{schema:1,modules:[row]}};
+ const p=await page(`import {Templates} from './src/ui/Templates';createRoot(document.getElementById('root')).render(<Templates state={window.__state} notify={s=>window.__notice=s} onUseRecipe={async()=>{window.__used=true;}}/>);`,{templates:[]});
+ try{
+  const rt=(p.w as any).chrome.runtime,send=rt.sendMessage,writes:any[]=[];
+  rt.sendMessage=async(m:any)=>{
+   if(m.op==='studio.colors.matchesAdoption')return {ok:true,data:m.adoptedPalette.assetId!=='gone'};
+   if(m.op==='studio.colors.save'){writes.push(m);return {ok:true,data:{...m.asset,revision:1}};}
+   return send(m);
+  };
+  const file=new p.w.File([JSON.stringify({format:'portrait-studio-template',schema:1,template})],'历史.json',{type:'application/json'});
+  const picker=p.query('input[type="file"]');Object.defineProperty(picker,'files',{value:[file]});picker.dispatchEvent(new p.w.Event('change',{bubbles:true}));await p.settle();
+  const view=p.query('[aria-label="历史方案只读预览"]');
+  assert.match(view.textContent,/待复核/);assert.match(view.textContent,/#884422.*权重 1/);
+  assert.deepEqual([...view.querySelectorAll('textarea')].map((el:any)=>[el.value,el.readOnly]),[[template.instruction,true],[row.text,true]]);
+  assert.doesNotMatch(view.textContent,/保存并使用|保存配方/);assert.equal(writes.length,0);assert.equal(p.calls.some(c=>c.op==='template.save'),false);
+  view.querySelector('fieldset button').click();await p.settle();
+  assert.equal(writes.length,1);assert.equal(p.query('[aria-label="生图配方正文"]').value,template.instruction);
+  assert.equal(p.calls.some(c=>c.op==='template.save'),false);
+  const button=[...p.w.document.querySelectorAll('button')].find(b=>b.textContent==='保存配方')!;
+  button.click();await p.settle();const saved=p.calls.find(c=>c.op==='template.save')!.template;
+  assert.equal(saved.id,'');assert.equal(saved.instruction,template.instruction);assert.equal(saved.photography.modules[0].choice.adoptedPalette.assetId,writes[0].asset.id);assert.equal((p.w as any).__used,undefined);
+ }finally{await p.close();}
+});
 
 function addPreparationAsset(state:AppState,kind:'decompose'|'white',id:string,sourceId='previous-source'){
  const creation:Creation={...structuredClone(state.creations[0]),id:`creation-${id}`,assetId:id,jobId:`job-${id}`,createdAt:10};
@@ -399,6 +432,36 @@ function stateFixture():AppState{
  return {assets:ids.map(id=>({id,name:id,kind:id==='result'?'result':'source',mime:'image/png',width:1,height:1,size:1,createdAt:1,favorite:false,tags:[],collection:'',...(id==='result'?{creationId:'creation'}:{})})),cards:[{id:'current-card',name:'全局当前人物',tags:[],description:'',sourceIds:['current-source'],mainSourceId:'current-source',activeVersionId:'current-version',versions:[{id:'current-version',assetId:'current-portrait',createdAt:1,confirmed:true}],createdAt:1,updatedAt:1}],templates:[structuredClone(DEFAULT_TEMPLATES[0]),template],jobs:[],creations:[creation],prefs,connection:{connected:true,loggedIn:true},draft:{sourceId:'source',prompt:'本次画面要求'}};
 }
 const appHarness=`import {App} from './src/ui/App';createRoot(document.getElementById('root')!).render(<App/>);`;
+
+test('selecting a saved photography recipe checks the effective palette from the workbench and the library',async()=>{
+ const {palette,swatch}=await import('../src/shared/color/color');
+ const {builtinLibraries}=await import('../src/shared/parameter-catalog');
+ const {blank}=await import('../src/shared/configurator');
+ const lib=builtinLibraries.photographic_color,adoptedPalette={assetId:'archived',revision:1,palette:palette([swatch('#332211')])};
+ const row={id:lib.library_id,libraryVersion:lib.version,preset:'',choice:{...blank(),adoptedPalette},text:'历史色彩'};
+ const recipe:Template={...DEFAULT_TEMPLATES[0],id:'archived-recipe',kind:'generation',instruction:row.text,photography:{schema:1,modules:[row]}};
+ for(const explicit of [false,true]){
+  const state=stateFixture();state.templates.push(recipe);
+  state.draft.inputs={identity:false,source:false,recipe:true,decompose:false,white:false,...(explicit?{parameters:[{id:'photographic_color',name:'当前摄影色彩',text:'当前冷色',adoptedPalette:{...adoptedPalette,assetId:'current'}}]}:{})};
+  const p=await page(appHarness,state);
+  try{
+   const rt=(p.w as any).chrome.runtime,send=rt.sendMessage,checked:string[]=[];
+   rt.sendMessage=async(m:any)=>{
+    if(m.op==='studio.colors.checkAdoption'||m.op==='studio.colors.matchesAdoption'){
+     checked.push(m.adoptedPalette.assetId);return {ok:true,data:m.adoptedPalette.assetId==='current'};
+    }
+    return send(m);
+   };
+   const selector='[aria-label="本次生图配方"]';
+   await p.select(selector,recipe.id);assert.equal(p.query(selector).value,explicit?recipe.id:'');
+   if(explicit)await p.select(selector,'');
+   [...p.w.document.querySelectorAll('button')].find(b=>b.textContent==='配方库')!.click();await p.settle();
+   [...p.w.document.querySelectorAll('button')].find(b=>b.textContent==='使用这套')!.click();await p.settle();
+   assert.equal(p.query(selector).value,explicit?recipe.id:'');
+   assert.deepEqual(checked,explicit?['current','current']:['archived','archived']);
+  }finally{await p.close();}
+ }
+});
 
 test('body template can be selected alone, switched, and removed without changing the panel text',async()=>{
  const state=stateFixture();state.prefs.quick.modifications='';state.prefs.quick.preserveFrom={identity:[],reference:[]};
@@ -1048,5 +1111,24 @@ test('parameter help toggles a single panel independently of the toolbar explana
   }
   await p.click(notes);
   assert.equal(p.w.document.querySelectorAll('.vc-notes').length,0);
+ }finally{await p.close();}
+});
+
+test('historical JSON import exposes only read-only text when its local adoption is absent',async()=>{
+ const state=stateFixture(),lib=builtinLibraries.photographic_color;
+ const template={...state.templates[1],kind:'generation',name:'历史色彩方案',instruction:'冻结正文，照原样保留。',photography:{schema:1,modules:[{id:lib.library_id,libraryVersion:lib.version,preset:'',text:'冻结的色彩模块',choice:{...blank(),adoptedPalette:{assetId:'missing-synthetic',revision:1,palette:palette([swatch('#1F425A')])}}}]}};
+ const p=await page(`import {Templates} from './src/ui/Templates';createRoot(document.getElementById('root')!).render(<Templates state={window.__state} initialKind="generation" notify={()=>{}} onUseRecipe={()=>{throw Error('只读方案不得应用')}}/>);`,state);
+ try{
+  const input=p.query('input[type="file"]');
+  const file=new p.w.File([JSON.stringify({format:'portrait-studio-template',schema:1,template})],'历史方案.json',{type:'application/json'});
+  Object.defineProperty(input,'files',{configurable:true,value:[file]});
+  input.dispatchEvent(new p.w.Event('change',{bubbles:true}));await p.settle();await p.settle();
+  assert.match(p.query('[role="status"]').textContent,/待复核/);
+  const fields=[...p.w.document.querySelectorAll('textarea')];
+  assert.deepEqual(fields.map(x=>x.value),[template.instruction,'冻结的色彩模块']);
+  assert.ok(fields.every(x=>x.readOnly));
+  assert.deepEqual([...p.w.document.querySelectorAll('button')].map(x=>x.textContent?.trim()),['返回方案库','确认按历史快照新建并采用色板']);
+  assert.equal(p.calls.filter(c=>c.op==='studio.colors.matchesAdoption').length,1);
+  assert.equal(p.calls.some(c=>c.op==='template.save'||c.op.startsWith('job.')),false);
  }finally{await p.close();}
 });
