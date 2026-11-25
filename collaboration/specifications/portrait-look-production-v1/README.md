@@ -1,5 +1,15 @@
 # PortraitLook 首批生产接入契约 · 讨论稿 v1
 
+## 里程碑 A · 共享协议 v1
+
+后端权威定义在 [src/shared/portrait-look.ts](../../../src/shared/portrait-look.ts)。下方早期设计表涵盖 B–D，A 的实际能力以本节为准。普通工作台 RPC 携带 `schema:1`。本期仅开放 `portraitLook.open` 与 `portraitLook.inspect`。open 直接返回当前 context、目录、readOnly 和 operations；dispatch(Operation) 与 check(creationKey,requestId) 的请求和返回保留在版本化类型中，A 不注册这两个 RPC。无审批串或持久回执。目录项是经指定的 Camera R02 与 S02 真实色相选项的联调组合；缺少对应库选项时目录为空并给出原因。
+
+inspect 的 choice.picked 只收主差异 ID；响应 picked 是已识别的主项集合，confirmationIds 是完整成组集合，含 task.ratio。直接勾选派生行得到 DEPENDENCY。阻断行仍可见。mode、context.basis 与 previewDigest 绑定返回原文；bodyState 为 current / candidate / fallback / unavailable，最后一种返回空字符串、空正文附件和 null 画幅。当前可查看的附件另见 context.references。逐键 effective 读模型和差异 beforeOrigin 反映当前草稿或原采用回执里的 Look 修订；afterOrigin 表示建议来源。切换正在浏览的卡片不能修改历史来源。
+
+本期读取已保存工作台数据；窗口中未保存的修改需先按工作台既有流程同步。临时创作键限定当前服务工作线程和当前人物／样片，线程重启后重新 open。本期不把临时键写入资料库。前端对当前创作、选择及读取序号作失效检查；目录下线或切换上下文后重新 open。B 增加持久创作键、带标题和主体的回执、后台按提交顺序分页读和跨草稿未决索引。C 对接正式界面，D 冻结并核对生成请求。
+
+## 初始设计记录
+
 供总控、后端和 FE03 对齐。候选分支从 FE02 的固定提交建立。此 PR 只交付设计和独立类型声明，生产文件树沿用 FE02。[接口声明](contract.d.ts) · [前端对照、实施与验收](FE03与实施计划.md)
 
 ## 集成来源
