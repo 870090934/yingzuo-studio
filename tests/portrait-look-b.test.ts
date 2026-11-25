@@ -6,6 +6,9 @@ import { LookDraft } from '../src/background/look-draft';
 import { LookWriter } from '../src/background/look-write';
 import { DraftStore } from '../src/background/draft';
 import { exportBackup,importBackup } from '../src/background/backup';
+import { readLookContext } from '../src/background/look-context';
+import { compileOwner, recoverChoice,digest } from '../src/background/look-owners';
+import { generationPrompt } from '../src/shared/domain';
 import { DEFAULT_PREFS } from '../src/shared/defaults';
 import type { Mode,Owner } from '../src/shared/portrait-look';
 
@@ -66,6 +69,56 @@ test('B: same operation across two writers is idempotent; different payload and 
  assert.equal((await repo.current())!.journal.length,1);
  const pending=await select('photographic_color'),restart=new LookWriter(repo);
  assert.equal((await restart.dispatch(pending)).state,'expired');assert.equal((await restart.check(base.creationKey,'never-submitted')).state,'unknown');
+});
+test('B: undo only confirmed Camera keys after a different Camera field was edited',async()=>{
+ const {repo,api,select,db,base}=await fixture(),a=await api.dispatch(await select('camera_variation'));
+ assert.ok(a.state==='applied');const state=(await repo.current())!,h=await readLookContext(db,repo,state);
+ const cam=state.draft.inputs!.parameters!.find(b=>b.id==='camera_variation')!;
+ const choice=recoverChoice(h.libraries.camera_variation,cam)!;
+ const lens=h.libraries.camera_variation.lib.variables.find(v=>v.options.some(o=>o.id==='F04'))!;
+ choice.selections[lens.id]=['F04'];
+ const edited=compileOwner(h.libraries.camera_variation,choice,false).block,draft=structuredClone(state.draft);
+ draft.inputs!.parameters=draft.inputs!.parameters!.map(b=>b.id===cam.id?edited:b);
+ await new DraftStore(repo).save(draft,state.draft);
+ const undo=await api.dispatch({action:'undo',requestId:'undo',creationKey:base.creationKey,receiptId:a.receiptId});
+ assert.equal(undo.state,'undone');const final=(await repo.current())!;
+ assert.equal(final.prefs.quick.ratio,'1:1');
+ assert.deepEqual(final.draft.inputs!.parameters!.find(b=>b.id===cam.id)?.optionIds,['F04']);
+ await repo.guardGeneration();
+});
+test('B: selected mode matches persisted compiler output; preserve preset origin and reject unknown legacy preset',async()=>{
+ const {repo,api,db,base}=await fixture(),s=(await repo.current())!,host=await readLookContext(db,repo,s);
+ const c=host.libraries.photographic_color,look=host.entries[0].modules.photographic_color!;
+ const original={...compileOwner(c,look,false).block,presetId:c.lib.presets[0].id};
+ const draft=structuredClone(s.draft);draft.inputs!.parameters!.push(original);await new DraftStore(repo).save(draft,s.draft);
+ const browse=await api.inspect(base),color=browse.differences.find(r=>r.owner==='photographic_color')!;
+ const plan=await api.inspect({...base,mode:'short',picked:[color.id]});assert.ok(plan.approval);
+ assert.equal((await api.dispatch({creationKey:base.creationKey,requestId:'compact',action:'apply',approval:plan.approval})).state,'applied');
+ const current=(await repo.current())!,after=await readLookContext(db,repo,current);
+ assert.equal(generationPrompt(after.snapshot!),plan.short);
+ assert.equal(current.draft.inputs!.parameters!.at(-1)!.presetId,original.presetId);
+ const invalid=structuredClone(current.draft);invalid.inputs!.parameters!.at(-1)!.presetId='missing';
+ await new DraftStore(repo).save(invalid,current.draft);
+ assert.equal((await api.inspect(base)).stopReason?.code,'REBUILD_OWNER');
+});
+test('B: explicit reference color protection blocks the global hue change',async()=>{
+ const {repo,api,base}=await fixture(),s=(await repo.current())!,prefs=structuredClone(s.prefs);
+ prefs.quick.preserveFrom={identity:['肤色'],reference:[]};await repo.set({prefs});
+ const view=await api.inspect(base),color=view.differences.find(r=>r.owner==='photographic_color')!;
+ assert.equal(color.state,'locked');assert.equal((await api.inspect({...base,picked:[color.id]})).approval,undefined);
+});
+test('B: worker ended after durable registration and before commit; recovery proves the operation expired',async()=>{
+ const {repo,api,db,local,base,select}=await fixture(),op=await select('camera_variation');
+ const original=(await repo.current())!.draft;
+ assert.equal((await repo.register(op,await digest(op))).claimed,true);
+ const pending=await api.check(base.creationKey,op.requestId);assert.ok(pending.state==='unknown'&&pending.pending);
+ assert.deepEqual((await api.open()).pending,[{creationKey:base.creationKey,requestId:op.requestId,action:'apply'}]);
+ const fresh=new LookDraft(db,local,crypto.randomUUID()),after=new LookWriter(fresh);
+ assert.deepEqual((await after.open()).pending,[]);
+ assert.equal((await after.check(base.creationKey,op.requestId)).state,'expired');
+ assert.equal((await after.dispatch(op)).state,'expired');
+ assert.deepEqual((await fresh.current())!.draft,original);
+ assert.equal((await fresh.current())!.journal.length,0);
 });
 test('B: simultaneous independent windows commit once on the same revision',async()=>{
  const {repo,api,select}=await fixture(),other=new LookWriter(repo);

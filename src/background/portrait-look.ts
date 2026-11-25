@@ -70,7 +70,10 @@ export async function inspectLook(host:LookHost,req:InspectChoice,receipts:reado
     ...blocks.filter(b=>b.id!==owner).map(b=>b.text)].filter(Boolean).join('\n');
    const changesHue=v.options.some(o=>ids.includes(o.id)&&o.semantic?.scope==='overall'&&o.semantic?.concept==='hue_bias'&&!o.id.endsWith('_NEUTRAL'));
    const neutralConflict=changesHue&&/(保持|保留|维持|锁定)[^。；\n]{0,8}中性(色彩|色调|灰|白平衡)?/.test(neutralText);
-   const issue=data.locks.includes(v.id)&&!identical?reason('LOCKED','该参数已在原编辑器锁定',[key]):
+   const protectedFields=context.protections.filter(p=>changesHue?/色彩|色调|肤色|白平衡/.test(p.key):
+    owner==='camera_variation'&&v.id==='aspect_ratio'&&/画幅|宽高比/.test(p.key));
+   const issue=protectedFields.length&&!identical?reason('LOCKED','当前保留项要求保护'+protectedFields.map(p=>p.key).join('、'),[key]):
+    data.locks.includes(v.id)&&!identical?reason('LOCKED','该参数已在原编辑器锁定',[key]):
     neutralConflict?reason('CONFLICT','当前画面要求保留中性色彩',[key]):undefined;
    const row:Difference={id:group,group,suggestionId:group,owner,name:v.name,target:'frame',effectiveKey:key,before,after,
     beforeOrigin,afterOrigin:{kind:'look',look},kind:before?(identical?'reconfirm':'replace'):'add',

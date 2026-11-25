@@ -38,6 +38,10 @@ export function compileOwner(data:OwnerData,c:Choice,compact:boolean){
 // Rehydrate only when the actual editor output matches, including derived snapshot fields.
 export function recoverChoice(data:OwnerData,block?:ParameterBlock):Choice|undefined {
  if(!block)return blank();
+ if(block.id!==data.lib.library_id||block.name!==data.lib.name)return;
+ if(block.presetId&&!data.lib.presets.some(p=>p.id===block.presetId))return;
+ const accepted=['id','name','text','optionIds','ratio','libraryVersion','presetId','adoptedPalette'];
+ if(Object.entries(block).some(([key,value])=>value!==undefined&&!accepted.includes(key)))return;
  if(block.libraryVersion&&block.libraryVersion!==data.lib.version)return;
  const reconstructed=blank();
  for(const v of data.lib.variables){
