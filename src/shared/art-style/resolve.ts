@@ -1,3 +1,4 @@
+import {selectCandidate} from './arbitrate';
 import {keyFor,owners,validateLibrary,type Choice,type Context,type Library,type Instance,type Target,type Entry,type Grant,type Variable} from './contract';
 
 type Candidate={entry:string;preset:string;revision:number|string;value:string};
@@ -52,8 +53,7 @@ export function resolve(lib:Library,choice:Choice,ctx:Context){
  for(const row of rows.values()){
   row.candidates.sort((a,b)=>a.entry.localeCompare(b.entry));
   const requested=choice.winners?.[row.key];
-  const values=new Set(row.candidates.map(c=>c.value));
-  const winner=requested?row.candidates.find(c=>c.entry===requested):values.size===1?row.candidates[0]:undefined;
+  const winner=selectCandidate(row.candidates,requested);
   if(!winner){errors.add('需要明确属性来源 · '+row.key);continue;}
   row.value=winner.value;row.source=requested??row.candidates.map(c=>c.entry).join('+');
  }
@@ -70,7 +70,7 @@ export function resolve(lib:Library,choice:Choice,ctx:Context){
  }
  const ordered=[...rows.values()].sort((a,b)=>a.key.localeCompare(b.key));
  const full:string[]=[],short:string[]=[];
- function permits(g:Grant,r:Row){return g.draft===ctx.draft&&g.shot===ctx.shot&&g.target.id===r.subject.id&&g.target.revision===r.subject.revision&&
+ function permits(g:Grant,r:Row){return !!r.subject.characterRevision&&g.characterRevision===r.subject.characterRevision&&g.draft===ctx.draft&&g.shot===ctx.shot&&g.target.id===r.subject.id&&g.target.revision===r.subject.revision&&
   (g.target.region==='*'||g.target.region===r.leaf)&&g.variable===r.variable.id&&g.value===r.value;}
  for(const r of ordered){
   if(!r.value)continue;

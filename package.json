@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "check": "tsc --noEmit",
-    "test": "tsx --test tests/*.test.ts",
+    "test": "tsx --test tests/*.test.ts tests/art-style-e01.test.mjs",
     "build": "node scripts/build.mjs",
     "verify": "npm run check && npm test && npm run build"
   },

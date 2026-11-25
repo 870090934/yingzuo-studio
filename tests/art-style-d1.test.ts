@@ -11,7 +11,7 @@ const choice=(primary:Entry,...auxiliaries:Entry[]):Choice=>({libraryVersion:lib
 const observed=entry('AS01',{subject:ref('A')});
 const silk=entry('AS07',{background:ref('B')});
 function context():Context{return {draft:'d',shot:'01',instances:[
- {id:'A',revision:'1',kind:'person',label:'人物 A',leaves:{face:'面部',eyes:'眼部'}},
+ {id:'A',revision:'1',kind:'person',characterRevision:'card1',label:'人物 A',leaves:{face:'面部',eyes:'眼部'}},
  {id:'B',revision:'1',kind:'background',label:'背景',leaves:{surface:'底面'}},
  {id:'X',revision:'1',kind:'object',label:'物件 X',leaves:{surface:'表面'}},
  {id:'F',revision:'1',kind:'frame',label:'边框',leaves:{border:'框边'}},
@@ -74,7 +74,7 @@ test('T05 保留原摄影色板，背景刀纹独立改粗细，重复应用替�
 test('T06 人物石墨转译的授权精确到逐镜、对象、叶区、变量和值',()=>{
  const ctx=context(),face=ref('A','face'),c=choice(entry('AS31',{person:face}));
  assert.equal(replay(c,ctx).applicable,false);
- ctx.grants=[{id:'g1',draft:ctx.draft,shot:ctx.shot,target:face,variable:'V23',value:'graphite'}];
+ ctx.grants=[{id:'g1',characterRevision:'card1',draft:ctx.draft,shot:ctx.shot,target:face,variable:'V23',value:'graphite'}];
  both(replay(c,ctx),/人物 A的面部：.*石墨排线/);
  assert.equal(replay(c,{...ctx,shot:'02'}).applicable,false);
  const all=choice(entry('AS31',{person:ref('A')}));assert.equal(replay(all,ctx).applicable,false);
