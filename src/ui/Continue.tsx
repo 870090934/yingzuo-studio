@@ -1,3 +1,6 @@
+import {StoryboardEditor} from './Storyboard';
+import {draftSignature} from '../shared/draft-comparison';
+import type {StoryboardPlan,StoryboardPreview} from '../shared/storyboard';
 import {colorInheritance} from '../shared/color/inheritance';
 import {useState} from 'react';
 import type {AppState,Batch,CreateRequest,Creation,Mode,ModificationReference,PreserveSelection,Template} from '../shared/types';
@@ -28,7 +31,11 @@ export function Continue({state,creation,modify=false,notify,onClose}:Props){
  const [recipe,setRecipe]=useState<Template>(initial);
  const [values,setValues]=useState<Record<string,string>>(variableDefaults(initial));
  const [additional,setAdditional]=useState<{template:Template;variables:Record<string,string>}[]>([]);
- const totalCount=recipe.count+additional.reduce((sum,item)=>sum+item.template.count,0);
+ const [storyboard,setStoryboard]=useState<StoryboardPlan>();
+ const [editStoryboard,setEditStoryboard]=useState(false);
+ const [inheritParameters,setInheritParameters]=useState(true);
+ const activeStoryboard=!modify&&recipe.batch==='series'?storyboard:undefined;
+ const totalCount=(activeStoryboard?.shots.length??recipe.count)+additional.reduce((sum,item)=>sum+item.template.count,0);
  function toggleAdditional(template:Template,checked:boolean){
   setAdditional(items=>checked?[...items,{template:structuredClone(template),variables:variableDefaults(template)}]:items.filter(item=>item.template.id!==template.id));
  }
@@ -64,27 +71,38 @@ export function Continue({state,creation,modify=false,notify,onClose}:Props){
   const template=templates.find(item=>item.id===id);const next:Template=template?{...structuredClone(template),batch:template.batch??'variants'}:custom();
   const nextPreserve=combinePreserve(inherited,next);setRecipe(next);setPreserveFrom(nextPreserve);setPreserveOptions(current=>preserveOptionsFor(nextPreserve,current));setValues(variableDefaults(next));setSaveName(next.name);setShowEditor(!template);
  }
- async function submit(){
+ function requestsForContinuation(shotId?:string):CreateRequest[]{
+  const plans=[{template:effectiveRecipe(),variables:values},...(shotId?[]:additional)];
+  return plans.map(({template,variables},index):CreateRequest=>{
+   try{
+    validateTemplate(template);renderTemplate(template,variables);
+    if(template.identityStrategy==='selected'&&!characterId)throw new Error('请选择本次使用的人物卡');
+    const keep=index===0?preserveFrom:combinePreserve(inherited,template);
+    const selected=template.identityStrategy==='none'?{...keep,identity:[]}:keep;
+    return {kind:'generate',operation:'create',parentCreationId:creation.id,templateId:template.id||undefined,templateOverride:template,variables,
+     prompt:[extra.trim(),colorText].filter(Boolean).join('\n'),preserveFrom:selected,preserve:[...new Set([...selected.identity,...selected.reference])],
+     modifications,modificationReferences,referenceChoice,count:template.count,mode:template.mode,ratio:template.ratio,batch:template.batch??'variants',
+     ...(template.identityStrategy==='selected'?{characterId}:{}),
+     ...(index===0&&activeStoryboard?{storyboard:activeStoryboard,storyboardShotIds:shotId?[shotId]:undefined,inheritStoryboardParameters:inheritParameters}:{})};
+   }catch(reason){throw new Error(template.name+'：'+(reason as Error).message);}
+  });
+ }
+ async function previewStoryboard(shotId:string){
+  const [preview]=await rpc<StoryboardPreview[]>('storyboard.preview',{request:requestsForContinuation(shotId)[0]});
+  return preview;
+ }
+ async function submit(shotId?:string){
   if(busy||uploading)return;setBusy(true);try{
    if(error)throw new Error(error);
    if(modify&&!editText&&!modificationReferences.length)throw new Error('请写下本次想修改的内容，或添加带用途的修改参考图');
    if(modify){
     await rpc('job.create',{request:{kind:'generate',operation:'edit',parentCreationId:creation.id,referenceChoice:'current',mode:'reference',prompt:'',modifications:editText,modificationReferences,preserveFrom:emptyPreserveSelection(),preserve:[],count:1,ratio:creation.snapshot.ratio,batch:'variants',forceNew:true}});
    }else{
-    const plans=[{template:effectiveRecipe(),variables:values},...additional];
-    const requests=plans.map(({template,variables},index):CreateRequest=>{
-     try{
-      validateTemplate(template);renderTemplate(template,variables);
-      if(template.identityStrategy==='selected'&&!characterId)throw new Error('请选择本次使用的人物卡');
-      const keep=index===0?preserveFrom:combinePreserve(inherited,template);
-      const selected=template.identityStrategy==='none'?{...keep,identity:[]}:keep;
-      return {kind:'generate',operation:'create',parentCreationId:creation.id,templateId:template.id||undefined,templateOverride:template,variables,prompt:[extra.trim(),colorText].filter(Boolean).join('\n'),preserveFrom:selected,preserve:[...new Set([...selected.identity,...selected.reference])],modifications,modificationReferences,referenceChoice,count:template.count,mode:template.mode,ratio:template.ratio,batch:template.batch??'variants',...(template.identityStrategy==='selected'?{characterId}:{})};
-     }catch(reason){throw new Error(template.name+'：'+(reason as Error).message);}
-    });
+    const requests=requestsForContinuation(shotId);
     if(requests.length===1)await rpc('job.create',{request:requests[0]});
     else await rpc('job.continueMany',{requests});
    }
-   notify(modify?'局部修改任务已加入队列':'继续创作已加入队列 · '+(additional.length+1)+' 套方案，'+totalCount+' 张');onClose();
+   notify(modify?'局部修改任务已加入队列':shotId?'本镜已加入队列':'继续创作已加入队列 · '+(additional.length+1)+' 套方案，'+totalCount+' 张');onClose();
   }catch(reason){notify((reason as Error).message,true);}finally{setBusy(false);}
  }
  async function save(copy:boolean){
@@ -111,7 +129,16 @@ export function Continue({state,creation,modify=false,notify,onClose}:Props){
     <div className="save-recipe"><Field label="保存到方案库"><input value={saveName} maxLength={80} onChange={event=>setSaveName(event.target.value)} placeholder="为这个方案起个名字"/></Field><div className="actions">{recipe.id&&<button className="button small" disabled={busy||uploading} onClick={()=>void save(false)}>更新当前模板</button>}<button className="button small" disabled={busy||uploading} onClick={()=>void save(true)}><Icon name="plus" size={14}/>{recipe.id?'另存为新模板':'保存为模板'}</button></div><p className="requirements-note">模板保存两栏保留组合；修改文字与附件只用于本次创作。</p></div>
    </div>}
    <div className="form-grid"><Field label="生图模式"><select value={recipe.mode} disabled={busy||uploading} onChange={event=>update({mode:event.target.value as Mode})}><option value="prompt">{modeLabel('prompt')}</option><option value="reference">{modeLabel('reference')}</option></select></Field><Field label="多图方式"><select value={batch} onChange={event=>update({batch:event.target.value as Batch})}><option value="variants">多个版本</option><option value="series">拍一套 · 不同镜头</option></select></Field></div>
-   <div className="form-grid"><Field label="画幅"><RatioSelect value={recipe.ratio} onChange={ratio=>update({ratio})}/></Field><Field label="张数"><CountSelect value={recipe.count} onChange={count=>update({count})}/></Field></div>
+   <div className="form-grid"><Field label="画幅"><RatioSelect value={recipe.ratio} onChange={ratio=>update({ratio})}/></Field><Field label="张数">{activeStoryboard?<span className="storyboard-count">{activeStoryboard.shots.length} 张</span>:<CountSelect value={recipe.count} onChange={count=>update({count})}/>}</Field></div>
+   <button className="button small storyboard-launch" disabled={busy||uploading} onClick={()=>{update({batch:'series'});setEditStoryboard(v=>!v);}}>{editStoryboard&&batch==='series'?'收起分镜':activeStoryboard?'编辑分镜 · '+activeStoryboard.shots.length+' 镜':'从这张作品拍一套'}</button>
+   {editStoryboard&&batch==='series'&&<>
+    <label className="check"><input type="checkbox" checked={inheritParameters} onChange={e=>setInheritParameters(e.target.checked)}/>沿用原作已采用的专业参数</label>
+    <StoryboardEditor value={storyboard} onChange={setStoryboard} onPreview={previewStoryboard} onShoot={id=>void submit(id)}
+     assets={state.assets} jobs={state.jobs} disabled={busy||uploading}
+     identityName={recipe.identityStrategy==='inherit'?creation.snapshot.identity?.name:recipe.identityStrategy==='selected'?selectedCard?.name:undefined}
+     activeRefs={[...(mode==='reference'?['source'] as const:[]),...(modificationReferences.length?['modification'] as const:[])]}
+     contextKey={draftSignature([recipe,values,preserveFrom,extra,colorText,characterId,referenceChoice,inheritParameters,modifications,modificationReferences])??''}/>
+   </>}
    {templates.some(t=>t.id!==recipe.id)&&<fieldset className="continue-extra-plans" disabled={busy||uploading}>
     <legend>同时生成其他方案</legend>
     {templates.filter(t=>t.id!==recipe.id).map(template=>{
