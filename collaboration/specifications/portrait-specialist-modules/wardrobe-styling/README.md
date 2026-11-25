@@ -1,6 +1,6 @@
 # 映作服装与配饰 1.0.0
 
-面向真人写真、时装棚拍和 Cosplay 正片。专业模块编号为 `wardrobe_styling`。首版有 27 个变量、193 个选项、14 套预设。研究要求取自 [PR #48 固定指导](https://github.com/870090934/yingzuo-studio/tree/0312571a12cef88f4e34add3562ca55413074093/collaboration/specifications/portrait-specialist-modules)，代码接入基线为映作 v0.1.59 的 `8b115465b9c430c29081d6610b8bbabda81b7b18`。
+面向真人写真、时装棚拍和 Cosplay 正片。专业模块编号为 `wardrobe_styling`。首版有 27 个变量、193 个选项、14 套预设。研究要求取自 [PR #48 固定指导](https://github.com/870090934/yingzuo-studio/tree/0312571a12cef88f4e34add3562ca55413074093/collaboration/specifications/portrait-specialist-modules)，最初接入 v0.1.59 的 `8b115465b9c430c29081d6610b8bbabda81b7b18`，交付分支以 v0.1.60 的 `1715b39652e34f4f6ed920af2745d3a3821d25b0` 为基线。
 
 ## 使用
 
@@ -65,3 +65,5 @@ Vionnet 的 1936–37 礼服在前中扣件处汇集斜裁布量。Balenciaga �
 ## 本地验证入口
 
 在 Node 24 下运行 `npm ci`、`npm run check`、`npm test`、`npm run build`。专项语义回归为 `npx --no-install tsx --test tests/wardrobe.test.ts`。设已有本地 Chromium 的 `CHROMIUM_PATH` 与 Playwright Core 的 `PLAYWRIGHT_CORE` 后，运行 `node scripts/verify-wardrobe.cjs <证据目录>`。验收脚本加载实打包扩展、模拟 Native Messaging 回执，并阻断外部 HTTP 请求。
+
+最终在 v0.1.60 基线上完成类型检查、构建和 572 项回归。Chromium 148 加载成品扩展，验证窄窗跳转、长短预览、锁色换预设、收藏与采用后重开。实际扩展的后台向本地模拟连接器发送请求，捕获结果核对了生效正文、附件用途、退出字段与作品快照。模拟仅用中性色块回执，现场真人输出待补。
