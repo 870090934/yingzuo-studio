@@ -1,10 +1,9 @@
 import {draftSignature} from '../shared/draft-comparison';
 import type {LookGenerationPreview} from '../shared/portrait-look';
 import {LookFreezeDetails} from './portrait-look/LookFreezeDetails';
-import type {CreateRequest} from '../shared/types';
 import type {ParameterBlock} from '../shared/parameter-blocks';
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
-import type {AppState,Batch,Creation,Job,Mode,ModificationReference,PreserveSelection,Provider,Ratio,Template,GenerationInputs,PreparationKind,WorkbenchDraft} from '../shared/types';
+import type {AppState,Batch,CreateRequest,Creation,Job,Mode,ModificationReference,PreserveSelection,Provider,Ratio,Template,GenerationInputs,PreparationKind,WorkbenchDraft} from '../shared/types';
 import {colorOnlyRecipe,ACTIVE_STATUSES,identitySnapshot,renderTemplate,resolvePhotographyColor,validateTemplate} from '../shared/domain';
 import {AssetImage,ImageButton,Field,Icon,ImagePicker,Modal} from './common';
 import {dateLabel,extensionVersion,getState,normalizeRuntimeError,rpc,upload} from './api';
@@ -312,6 +311,10 @@ function Workbench(){
  });}
  function actionError(kind:WorkbenchAction,current=stateRef.current):string{
   if(!current)return '资料尚未载入';const outputs=currentOutputs();const inputs=currentInputs();
+  if(current.lookGeneration?.active){
+   if(kind==='pipeline')return '已采用人像风格，请用「生成」确认本次单张任务';
+   if(kind==='generate'&&(count!==1||batch!=='variants'))return '人像风格仅支持单张生成，请选择 1 张和「多个版本」';
+  }
   if(kind!=='generate'){
    if(!outputs.length)return '先勾选反推、拆解、白模或线稿；已有参考可直接点生成';
    if(outputs.length&&!current.draft.sourceId)return '先添加一张样片，再制作参考';
@@ -357,13 +360,26 @@ function Workbench(){
    const request:CreateRequest={provider,kind:'generate',sourceId:current.draft.sourceId,prompt:kind!=='prepare'&&usePanel?promptRef.current.trim():'',inputs,characterId:current.prefs.quick.characterId,mode,ratio,count,batch,reverseTemplateId:current.prefs.quick.reverseTemplateId,variables,preserve:[...new Set([...activePreserve.identity,...activePreserve.reference])],preserveFrom:activePreserve,...(kind==='prepare'?{}:{modifications,modificationReferences})};
    if(kind==='generate'&&current.lookGeneration?.active){
     const view=await rpc<LookGenerationPreview|null>('portraitLook.generationPreview',{schema:1,request});
-    if(!view)throw Error('人像风格草稿已变化，请刷新后重新生成');
+    if(!view){await refresh(true);throw Error('人像风格草稿已变化，请重新点击生成');}
     setLookReview({request,view});return;
    }
    const jobs=await rpc<Job[]>(kind==='generate'?'job.create':'job.prepare',kind==='generate'?{request}:{request,outputs:currentOutputs(),generateAfter:kind==='pipeline'});
    for(const job of jobs)if(job.kind==='reverse'||job.kind==='quick')reverseStarted.current.set(job.id,submittedRevision);
    if(kind!=='generate')await refresh(true);
    void flushDraft().catch(()=>{});notify(kind==='prepare'?'所选输出已加入队列，完成后放入配方与参考栏位':kind==='pipeline'?'一键生成已加入队列，将等待本次输出后自动生成成片':`已加入 ${jobs.length} 张创作任务`);
+  });
+ }
+ async function confirmLookGeneration(){
+  if(!lookReview)return;
+  await perform('look-generate',async()=>{
+   const {request,view}=lookReview;
+   try{
+    const jobs=await rpc<Job[]>('job.create',{request,lookBinding:view.binding});
+    notify(`已加入 ${jobs.length} 张人像风格生成任务`);
+   }finally{
+    setLookReview(undefined);
+    void refresh(true);
+   }
   });
  }
  useEffect(()=>{
@@ -502,7 +518,7 @@ function Workbench(){
  <label className="reverse-model-field">反推模型<select aria-label="反推模型" disabled={!!busy} value={state.prefs.quick.reverseProvider??'auto'} onChange={e=>{const value=e.target.value;void perform('reverse-provider',()=>rpc('prefs.save',{prefs:{quick:{reverseProvider:value==='auto'?null:value}}}));}}>
   <option value="auto">跟随生图通道</option><option value="evolink">Gemini 4 Neon（EvoLink API）</option><option value="codex">Codex 默认模型</option><option value="chatgpt">ChatGPT 网页当前模型</option>
  </select></label>
- {state.lookGeneration?.active&&<small>人像风格已采用 · 生成前预览单张任务</small>}
+ {state.lookGeneration?.active&&<small role="status">{generateReason||'当前草稿已采用人像风格 · 生成前确认实际正文、画幅和参考图'}</small>}
  <div className="bar-buttons"> <button className="generate-button creation-action" aria-label="生成" aria-describedby="workbench-action-feedback" title={generateReason||'使用当前勾选的已就绪参考生成'} disabled={!!busy||!!generateReason} onClick={()=>void submit('generate')}><span><Icon name="spark" size={17}/>生成</span></button> <button className="creation-action quick-action" aria-label="一键生成" aria-describedby="workbench-action-feedback" title={quickReason||'先完成所选输出，再自动生成成片'} disabled={!!busy||!!quickReason} onClick={()=>void submit('pipeline')}><span><Icon name="arrow" size={17}/>一键生成</span></button></div>
  </div></footer>
  </section>
@@ -516,16 +532,15 @@ function Workbench(){
  </aside>}
  </main><div className="workspace-footnote"><span>映作 · 为同一个主角，留住不同的瞬间。</span><span>本机资料 · v{extensionVersion()}</span></div>
  {colorSession&&<StudioDialog initialScheme={colorSession.scheme} extractOnLoad={colorSession.extract} sourceId={colorSession.sourceId} initialPage={colorSession.page} creation={{version:colorVersion(state,localDraft.current),caption:'当前创作 · '+(currentInputs().identity?state.cards.find(c=>c.id===state.prefs.quick.characterId)?.name||'无人物卡':'无人物卡')+' · 已选参考 '+baseReferences(state,mode).length+' 张 · '+(state.templates.find(t=>t.id===currentInputs().generationRecipeId)?.name||'当前画面配方'),commit:commitColor}} initialPalette={currentInputs().parameters?.find(b=>b.id==='design_palette')?.designPalette} initialRecipe={currentInputs().parameters?.find(b=>b.id==='color_grading')?.gradingRecipe} onClose={()=>setColorSession(undefined)}/>}
- {lookReview&&<Modal title="确认人像风格生成" wide onClose={()=>setLookReview(undefined)}>
+ {lookReview&&<Modal title="确认人像风格生成" wide onClose={()=>{if(busyRef.current!=='look-generate')setLookReview(undefined);}}>
   <LookFreezeDetails frozen={lookReview.view.frozen} expanded/>
-  <button className="primary" disabled={!!busy} onClick={()=>void perform('look-generate',async()=>{
-   const {request,view}=lookReview;setLookReview(undefined);
-   const jobs=await rpc<Job[]>('job.create',{request,lookBinding:view.binding});
-   notify(`已加入 ${jobs.length} 张人像风格生成任务`);
-  })}>确认生成</button>
+  <div className="actions sticky-actions">
+   <button className="button" type="button" disabled={!!busy} onClick={()=>setLookReview(undefined)}>返回工作台</button>
+   <button className="primary" type="button" disabled={!!busy} onClick={()=>void confirmLookGeneration()}>{busy==='look-generate'?'正在加入队列…':'确认生成'}</button>
+  </div>
  </Modal>}
  {dialog&&<Modal key={dialog.kind==='portrait-look'?'portrait-look':'workbench'} title={dialog.kind==='portrait-look'?'人像风格预览':dialog.kind==='parameters'?'提示词参数配置器':dialog.kind==='structure'?'画面结构分析':dialog.kind==='extra-prompt'?'固定附加提示词':dialog.kind==='reference'?`添加${referenceLabels[dialog.slot]}`:dialog.kind==='characters'?'人物卡':dialog.kind==='templates'?'方案库':dialog.kind==='assets'?(dialog.view?'作品与创作记录':'资产库'):dialog.kind==='settings'?'工作台设置':dialog.kind==='queue'?'任务中心':dialog.kind==='job'?'任务详情':dialog.kind==='continue'?dialog.modify?'修改这张':'继续创作':'作品与创作记录'} wide={dialog.kind!=='queue'&&dialog.kind!=='extra-prompt'} onClose={()=>{if(dialog.kind==='structure'&&dialog.fromJob)openJob(dialog.fromJob.id,dialog.fromJob.fromQueue);else if(dialog.kind==='assets'&&dialog.view)setDialog({...dialog,view:undefined});else if(dialog.kind!=='extra-prompt'||busyRef.current!=='save-extra-prompt')setDialog(undefined);}}>
-  {dialog.kind==='portrait-look'?<PortraitLookReadOnly onOpenOwner={openParameters} service={portraitLookWorkspace} writes={portraitLookWrites}
+  {dialog.kind==='portrait-look'?<PortraitLookReadOnly onOpenOwner={openParameters} service={portraitLookWorkspace} writes={portraitLookWrites} adopted={state.lookGeneration?.active}
   onDraftChanged={()=>void refresh(true)}
   unsynced={draftSaveStatus!=='草稿已保存'||controlsDirty.current||requirementsDirty.current}
   assetNames={new Map(state.assets.map(asset=>[asset.id,asset.name]))}/>:dialog.kind==='parameters'?<VerticalConfigurator initialId={dialog.id} activeBlocks={currentInputs().parameters} notify={notify} onApply={async(block,append)=>{
