@@ -19,6 +19,23 @@ export function protectedKeys(context:Context,owner:Owner,variable:string,change
   owner==='camera_variation'?(variable==='aspect_ratio'||variable==='task.ratio'?/画幅|宽高比/:/镜头|机位|构图|景别|透视/):undefined;
  return context.protections.filter(item=>rule?.test(item.key));
 }
+// Both the sensor and rendering choice can independently remove final image colour.
+export function monochromeConflict(host:LookHost,owner:Owner,ids:readonly string[]|undefined){
+ if(owner!=='image_quality'||!ids?.some(id=>id==='CS14'||id==='SE07'))return;
+ const protectedColour=host.context.protections.find(p=>/颜色|色彩|色调|肤色|发色|固有色|妆色|服装|衣装/.test(p.key));
+ if(protectedColour)return '黑白成像会移除当前保留项的颜色：'+protectedColour.key;
+ const blocks=host.snapshot?.inputs?.parameters??[];
+ const colorBlock=blocks.find(b=>b.id==='photographic_color');
+ if(blocks.some(b=>b.adoptedPalette?.palette.colors.some(c=>c.locked)||b.designPalette?.colors.some(c=>c.locked)))
+  return '黑白成像与当前色板的锁定色块冲突';
+ const color=host.libraries.photographic_color;
+ if(colorBlock&&color.lib.variables.some(v=>color.locks.includes(v.id)&&(colorBlock.lookChoice?.custom_values[v.id]||
+    colorBlock.lookChoice?.selections[v.id]?.length||v.options.some(o=>colorBlock.optionIds?.includes(o.id)))))
+  return '请先在摄影色彩中核对当前已锁定的色彩参数';
+ const notes=[host.snapshot?.prompt,host.snapshot?.panelPrompt,host.snapshot?.modifications,host.snapshot?.generationExtraPrompt];
+ if(notes.some(s=>s&&/(保留|保持|锁定|维持)[^。；\n]{0,12}(彩色|肤色|固有色|原色|服装颜色)|不要黑白|禁止黑白/.test(s)))
+  return '黑白成像与当前手写颜色要求冲突';
+}
 export const address=(c:Context,owner:Owner,key:string)=>JSON.stringify([c.workspaceId,c.creationKey,c.shot.id,subjectOwner(owner)?'subject/'+c.person?.id:'frame',owner,key]);
 
 // The caller supplies receipts in commit order, never the currently displayed catalog item.
@@ -87,7 +104,8 @@ export async function inspectLook(host:LookHost,req:InspectChoice,receipts:reado
    const changesHue=v.options.some(o=>ids.includes(o.id)&&o.semantic?.scope==='overall'&&o.semantic?.concept==='hue_bias'&&!o.id.endsWith('_NEUTRAL'));
    const neutralConflict=changesHue&&/(保持|保留|维持|锁定)[^。；\n]{0,8}中性(色彩|色调|灰|白平衡)?/.test(neutralText);
    const protectedFields=protectedKeys(context,owner,v.id,changesHue);
-   const issue=!current?reason('REBUILD_OWNER','请先在'+data.lib.name+'编辑器重新应用当前配置',[key]):
+   const mono=monochromeConflict(host,owner,ids);
+   const issue=mono?reason('CONFLICT',mono,[key]):!current?reason('REBUILD_OWNER','请先在'+data.lib.name+'编辑器重新应用当前配置',[key]):
     body&&(!block?.bodySubject||block.bodySubject.cardId!==context.person?.card.id||block.bodySubject.revision!==context.person.card.revision)?reason('SCOPE_UNSUPPORTED','请先在身材编辑器为当前人物应用女性身材参数，再选用保形约束',[key]):
     owner==='lighting'&&old.LM?.includes('LM10')&&!identical?reason('LOCKED','当前草稿锁定原布光',[key]):
     protectedFields.length&&!identical?reason('LOCKED','当前保留项要求保护'+protectedFields.map(p=>p.key).join('、'),[key]):

@@ -58,7 +58,8 @@ async function run(){
     const card=await rpc('card.save',{card:{name:'目录联调人物',sourceIds:[asset.id],mainSourceId:asset.id,referenceAssetIds:[asset.id]}});
     await rpc('prefs.save',{prefs:{quick:{characterId:card.id,provider:'codex',mode:'prompt',ratio:'3:4',count:1,batch:'variants'}}});
     const before=await rpc('state');
-    const saved=await rpc('draft.save',{prompt:'隔离目录验收 · 人像棚拍',expectedDraft:before.draft,
+    const anchors=['紫铜色燕尾外套','双层白袖口','一枚六角胸针','折扇握于左手','原眼妆'];
+    const saved=await rpc('draft.save',{prompt:anchors.join('，'),expectedDraft:before.draft,
       inputs:{identity:true,recipe:true,source:false,white:false,decompose:false}});
     assert(saved.saved);
     await page.reload();
@@ -121,14 +122,27 @@ async function run(){
       }
     }
     const additions=directory.looks.filter(look=>look.id.startsWith('PL-'));
-    assert.equal(directory.looks.length,22);
-    assert.equal(new Set(additions.map(look=>look.id)).size,14);
+    assert.equal(directory.looks.length,49);
+    assert.equal(new Set(additions.map(look=>look.id)).size,41);
+    const imported=require('../src/shared/portrait-look-photography.json');
+    const families=directory.looks.reduce((map,look)=>look.family?map.set(look.family,(map.get(look.family)||0)+1):map,new Map());
+    assert.deepEqual([...families.values()].sort(),Array(8).fill(6));
+    assert.equal(directory.looks.filter(look=>!look.family)[0].id,'PS13');
     for(const look of additions){
       await choose(look);
-      assert.equal(look.availability,look.id==='PL-F01-04'?'partial':'available',look.title);
+      assert.equal(look.availability,imported.cards.find(c=>c.id===look.id).availability,look.title);
       const view=await inspect(look);
       assert(view.differences.some(row=>row.owner==='camera_variation'&&row.state==='available'),look.id);
       assert(!view.differences.some(row=>row.owner==='female_body'),look.id);
+      if(look.researchCoordinate==='F07-02'){
+        const chosen=view.differences.find(row=>row.owner==='camera_variation'&&row.state==='available');
+        const confirmed=await inspect(look,[chosen.id]);
+        assert(confirmed.approval);
+        for(const body of [confirmed.full,confirmed.short]){
+          for(const fact of anchors)assert(body.includes(fact),fact);
+        }
+        assert.deepEqual(confirmed.attachments.map(item=>item.asset.id),[asset.id]);
+      }
       assert.deepEqual(look.referenceAssetIds,[]);
       assert(look.brief.full&&look.brief.short);
     }

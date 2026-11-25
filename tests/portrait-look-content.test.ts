@@ -98,7 +98,7 @@ test('every adoptable selection exists in the stock owner library and emits in b
 });
 
 test('photography research batches compile only adoptable global choices in both modes',()=>{
-  assert.equal(photography.cards.length,14);
+  assert.equal(photography.cards.length,41);
   for(const card of photography.cards){
     assert.ok(verifyModules(card).ownerGroups>0);
     assert.equal(card.offerBodyPreservation,false);

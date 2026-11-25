@@ -104,6 +104,21 @@ test('B: selected mode matches persisted compiler output; preserve preset origin
  await new DraftStore(repo).save(invalid,current.draft);
  assert.equal((await api.inspect(base)).stopReason?.code,'REBUILD_OWNER');
 });
+test('black and white sensor and color science both respect the current subject colour lock',async()=>{
+ const {api,repo,base}=await fixture(),s=(await repo.current())!,prefs=structuredClone(s.prefs);
+ const look=(await api.open()).looks.find(l=>l.id==='PL-F03-06')!;
+ const choice={...base,look};
+ prefs.quick.preserveFrom={identity:[],reference:[]};await repo.set({prefs});
+ for(const row of (await api.inspect(choice)).differences.filter(r=>r.after?.optionIds?.some(k=>['CS14','SE07'].includes(k)))){
+  assert.equal(row.state,'available');
+ }
+ prefs.quick.preserveFrom={identity:['肤色'],reference:[]};await repo.set({prefs});
+ for(const mode of ['full','short'] as const){
+  const rows=(await api.inspect({...choice,mode})).differences.filter(r=>r.after?.optionIds?.some(k=>['CS14','SE07'].includes(k)));
+  assert.equal(rows.length,2);
+  for(const row of rows){assert.equal(row.state,'conflict');assert.equal((await api.inspect({...choice,mode,picked:[row.id]})).approval,undefined);}
+ }
+});
 test('B: explicit reference color protection blocks the global hue change',async()=>{
  const {repo,api,base}=await fixture(),s=(await repo.current())!,prefs=structuredClone(s.prefs);
  prefs.quick.preserveFrom={identity:['肤色'],reference:[]};await repo.set({prefs});
@@ -187,7 +202,7 @@ test('BC: authoritative history survives a retired suggestion, unavailable libra
  const lib=JSON.parse(JSON.stringify(builtinLibraries.camera_variation).replaceAll('"R02"','"R02_custom"'));
  const config=initialConfig(lib);config.library=lib;
  await db.put('meta',{id:'parameter-library:camera_variation',value:{id:'camera_variation',version:1,config}});
- assert.equal((await api.open()).looks.length,22);
+ assert.equal((await api.open()).looks.length,49);
  assert.equal((await api.inspect(base)).stopReason?.code,'STALE_PLAN');
  assert.deepEqual((await api.history(base.creationKey)).receipts,[{...original,canUndo:false}]);
  const s=(await repo.current())!;await repo.set({prefs:{...s.prefs,quick:{...s.prefs.quick,characterId:''}}});

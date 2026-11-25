@@ -73,6 +73,7 @@ export function legacyLook(versions:readonly OwnerRef[]){
  return {id:legacySpecs[0].id,revision:[legacySpecs[0].revision,...(['camera_variation','photographic_color'] as const)
   .map(id=>versions.find(ref=>ref.owner===id)!.libraryDigest)].join('.')};
 }
+const familyAliases:Record<string,{family:string;researchCoordinate:string}>=photography.aliases;
 export function catalog(libs:Libraries):Entry[]{
  const versions=owners.map(id=>libs[id].ref),legacy=legacySpecs[0];
  // Preserve the original revision recipe for v0.1.58 receipts.
@@ -92,6 +93,7 @@ export function catalog(libs:Libraries):Entry[]{
   }
   if(kind!=='layout'&&(!('offerBodyPreservation' in spec)||spec.offerBodyPreservation))add('female_body',{selections:{physics:['PH08','PH09']},custom_values:{}});
   entries.push({modules,summary:{id:spec.id,revision:[spec.revision,...versions.map(ref=>ref.libraryDigest)].join('.'),
+   ...('family' in spec?{family:spec.family,researchCoordinate:spec.researchCoordinate}:familyAliases[spec.id]),
    title:spec.name,description:spec.description,referenceAssetIds:[],catalogKind:kind,
    category:{portrait:'人像摄影',layout:'相册版式',technique:'局部艺术技法'}[kind],
    availability:kind==='layout'?'reference':unavailable.length||spec.availability==='partial'?'partial':'available',

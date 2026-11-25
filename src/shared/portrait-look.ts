@@ -12,7 +12,7 @@ export interface Context {
   references: readonly Slot[]; locks: readonly string[]; protections: readonly {target:string; key:string; description:string}[]; owners: readonly OwnerRef[];
   authority: 'current'|'sync-pending'; capabilities: readonly Owner[];
 }
-export interface LookSummary extends Ref { title: string; category: string; description: string; referenceAssetIds: readonly string[];
+export interface LookSummary extends Ref { family?:string; researchCoordinate?:string; title: string; category: string; description: string; referenceAssetIds: readonly string[];
  catalogKind?:'portrait'|'layout'|'technique'; availability?:'available'|'partial'|'reference'; limitation?:string;
  brief?:{full:string;short:string}; scenarios?:readonly string[]; illustrations?:readonly {src:string;alt:string;caption?:string}[];
 }

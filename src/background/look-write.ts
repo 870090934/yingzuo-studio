@@ -2,7 +2,7 @@ import {generationPrompt} from '../shared/domain';
 import { readLookContext, type LookHost } from './look-context';
 import { LookDraft, effectiveBlocks, lookDraftId, same, storedOutcome, type Ledger, type OwnerPatch, type Entry } from './look-draft';
 import { compileOwner, digest, owners, recoverChoice, visibleLooks } from './look-owners';
-import { inspectLook,protectedKeys } from './portrait-look';
+import { inspectLook,protectedKeys,monochromeConflict } from './portrait-look';
 import { Store } from './store';
 import { normalizeGenerationInputs } from '../shared/preparation';
 import type { InspectChoice, Operation, Outcome, Reason, Receipt, Origin, Inspection } from '../shared/portrait-look';
@@ -209,6 +209,8 @@ export class LookWriter implements PortraitLookWriteAPI {
    if(currentView.stopReason)reject(currentView.stopReason.code,currentView.stopReason.message);
    for(const w of old.writes){
     if(w.difference.kind==='reconfirm')continue;
+    const mono=monochromeConflict(h,w.difference.owner,w.difference.before?.optionIds);
+    if(mono)reject('CONFLICT',mono);
     const d=currentView.differences.find(row=>row.effectiveKey===w.difference.effectiveKey);
     const variable=JSON.parse(w.difference.effectiveKey).at(-1);
     if(d?.state==='locked'||protectedKeys(h.context,w.difference.owner,variable,variable==='PC_A01_HUE_BIAS').length)reject('LOCKED','当前保护项与撤销目标冲突');
