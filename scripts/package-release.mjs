@@ -83,10 +83,12 @@ try {
       !libraries.some(file => /\.node$/.test(file))) throw new Error('原生运行库不完整。');
 
   for (const name of ['install-host.ps1', 'uninstall-host.ps1']) await add('scripts/' + name, path.join(root, 'scripts', name));
-  for (const name of ['BETA_START_HERE.md', 'CODEX_INSTALL_PROMPT.md', 'BETA_TEST_CHECKLIST.md', 'BETA_RELEASE_NOTES.md', 'FEEDBACK_TEMPLATE.md']) {
+  for (const name of [
+    'BETA_START_HERE.md', 'CODEX_INSTALL_PROMPT.md', 'BETA_TEST_CHECKLIST.md', 'BETA_RELEASE_NOTES.md', 'FEEDBACK_TEMPLATE.md',
+    'BUILTIN_TEXT_CONTENT.md', 'THIRD_PARTY_NOTICES.md', 'THIRD_PARTY_COMPONENTS.tsv', 'WIN_LIBVIPS_NOTICES.txt', 'WINDOWS_DEPENDENCY_REVIEW.md'
+  ]) {
     await add(name, path.join(root, 'docs', 'beta', name));
   }
-  await add('THIRD_PARTY_NOTICES.md', path.join(root, 'docs', 'beta', 'THIRD_PARTY_NOTICES.md'));
   for (const name of ['fflate', 'react', 'react-dom', 'scheduler']) {
     const directory = path.join(root, 'node_modules', name);
     const license = (await readdir(directory)).find(file => /^LICENSE(?:\.[a-z]+)?$/i.test(file));
