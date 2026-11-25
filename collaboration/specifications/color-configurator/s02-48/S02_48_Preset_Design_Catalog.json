@@ -1,0 +1,917 @@
+{
+  "schema": "yingzuo.color_presets.design_catalog.v1",
+  "scope": "approved_design_input_for_s02_48_complete_not_runtime_library",
+  "origin": "D03-A and D03-B ChatGPT-user product design discussion; D05-R1 validated baseline for 6 records",
+  "stable_library_id": "photographic_color",
+  "validated_d05_r1_archive_sha256": "1c9f3cd4f148b900e4b323700b23b59ca1955d2ab6dcccc1b9ff378833f573a4",
+  "palette_policy": "All HEX are candidate swatch references only; never interpret as accepted Color Studio assets or exact image pixel samples. For six validated presets the D05-R1 preset_metadata roles take precedence. Others require per-preset role approval before conversion. No weighting inferred.",
+  "protection_policy": "Do not autonomously invent physical objects, makeup, clothing, source images, identity changes, basic skin recolor, lighting or white-balance corrections. Cross-module writeback and paid generation remain separately authorized.",
+  "disallowed_implicit_effects": [
+    "scene_invention",
+    "outfit_invention",
+    "makeup_invention",
+    "identity_mutation",
+    "base_skin_recolor",
+    "source_image_attachment",
+    "lighting_parameter_writeback",
+    "image_quality_parameter_writeback",
+    "paid_generation"
+  ],
+  "count": {
+    "photography": 24,
+    "art_color": 24,
+    "total": 48,
+    "formally_mapped_in_d05_r1": 6,
+    "unmapped_design_candidates": 42
+  },
+  "presets": [
+    {
+      "id": "PC_PRE_PHOTO_001",
+      "source_design_code": "CCP01",
+      "category": "photography",
+      "name": "韩系自然清透",
+      "label_zh": "韩系自然清透",
+      "candidate_hex": [
+        "#EEE3DE",
+        "#DCC9BE",
+        "#B9ADA5",
+        "#807B79"
+      ],
+      "color_intent_zh": "自然暖中性、浅米灰、低中彩度、中高明度，保留肤色",
+      "mapping_status": "mapped_in_d05_r1_runtime_parse_validated_only",
+      "color_roles_status": "use_d05_r1_preset_metadata",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_PHOTO_002",
+      "source_design_code": "CCP02",
+      "category": "photography",
+      "name": "自然日光纪实",
+      "label_zh": "自然日光纪实",
+      "candidate_hex": [
+        "#E9DFC9",
+        "#B3B49C",
+        "#7D8979",
+        "#575C55"
+      ],
+      "color_intent_zh": "自然日光米黄与草木绿，真实固有色、适度冷暖",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_PHOTO_003",
+      "source_design_code": "CCP03",
+      "category": "photography",
+      "name": "中性商业棚拍",
+      "label_zh": "中性商业棚拍",
+      "candidate_hex": [
+        "#EEEAE5",
+        "#C9C6C2",
+        "#999A9B",
+        "#55575B"
+      ],
+      "color_intent_zh": "中性灰白商业布景，清晰明度层级、克制色彩",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_PHOTO_004",
+      "source_design_code": "CCP04",
+      "category": "photography",
+      "name": "柔和侧窗人像",
+      "label_zh": "柔和侧窗人像",
+      "candidate_hex": [
+        "#DCC5B4",
+        "#ACAAAB",
+        "#7A858E",
+        "#424B55"
+      ],
+      "color_intent_zh": "柔暖主体与冷灰背景，细腻冷暖/明度分离",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_PHOTO_005",
+      "source_design_code": "CCP05",
+      "category": "photography",
+      "name": "暖白高调人像",
+      "label_zh": "暖白高调人像",
+      "candidate_hex": [
+        "#F9F4E9",
+        "#EBDDD1",
+        "#D8C4B4",
+        "#B5A79C"
+      ],
+      "color_intent_zh": "高明度暖白与柔和奶油肤色关系，保留微对比",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_PHOTO_006",
+      "source_design_code": "CCP06",
+      "category": "photography",
+      "name": "冷白高调人像",
+      "label_zh": "冷白高调人像",
+      "candidate_hex": [
+        "#F4F6F8",
+        "#DFE7EC",
+        "#BBC9D3",
+        "#929EAA"
+      ],
+      "color_intent_zh": "高明度冰白与冷蓝灰，人物基础肤色受保护",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_PHOTO_007",
+      "source_design_code": "CCP07",
+      "category": "photography",
+      "name": "冷青电影",
+      "label_zh": "冷青电影",
+      "candidate_hex": [
+        "#1E3B48",
+        "#537C85",
+        "#BD9B83",
+        "#E3C7A9"
+      ],
+      "color_intent_zh": "冷青环境、暖主体分离，中低明度、克制彩度",
+      "mapping_status": "mapped_in_d05_r1_runtime_parse_validated_only",
+      "color_roles_status": "use_d05_r1_preset_metadata",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_PHOTO_008",
+      "source_design_code": "CCP08",
+      "category": "photography",
+      "name": "低饱和电影",
+      "label_zh": "低饱和电影",
+      "candidate_hex": [
+        "#454F55",
+        "#778581",
+        "#A6A59A",
+        "#C8B8A7"
+      ],
+      "color_intent_zh": "低彩度蓝灰、灰绿与暖米色，柔和电影层次",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_PHOTO_009",
+      "source_design_code": "CCP09",
+      "category": "photography",
+      "name": "青橙商业电影",
+      "label_zh": "青橙商业电影",
+      "candidate_hex": [
+        "#174D5A",
+        "#327F87",
+        "#E3A46E",
+        "#F0CC9E"
+      ],
+      "color_intent_zh": "冷青环境与暖橙局部对照，控制面积避免全局染色",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_PHOTO_010",
+      "source_design_code": "CCP10",
+      "category": "photography",
+      "name": "黑红时尚",
+      "label_zh": "黑红时尚",
+      "candidate_hex": [
+        "#17161C",
+        "#45222E",
+        "#8D3048",
+        "#C86A79"
+      ],
+      "color_intent_zh": "黑灰/深酒红低调，局部鲜红强调、自然肤色保护",
+      "mapping_status": "mapped_in_d05_r1_runtime_parse_validated_only",
+      "color_roles_status": "use_d05_r1_preset_metadata",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_PHOTO_011",
+      "source_design_code": "CCP11",
+      "category": "photography",
+      "name": "银灰极简",
+      "label_zh": "银灰极简",
+      "candidate_hex": [
+        "#ECEEF0",
+        "#BEC4CB",
+        "#8E97A2",
+        "#3B424C"
+      ],
+      "color_intent_zh": "银白与蓝灰近无彩配色，依靠明度建立极简层级",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_PHOTO_012",
+      "source_design_code": "CCP12",
+      "category": "photography",
+      "name": "冷调时尚编辑",
+      "label_zh": "冷调时尚编辑",
+      "candidate_hex": [
+        "#253A50",
+        "#6A829C",
+        "#B9BDCC",
+        "#E1D5DA"
+      ],
+      "color_intent_zh": "冷蓝灰与浅灰紫粉，克制而有层次的编辑色调",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_PHOTO_013",
+      "source_design_code": "CCP13",
+      "category": "photography",
+      "name": "暖金胶片",
+      "label_zh": "暖金胶片",
+      "candidate_hex": [
+        "#E8C799",
+        "#C69A70",
+        "#85836D",
+        "#514F48"
+      ],
+      "color_intent_zh": "暖金、棕橙与灰绿平衡，柔和模拟胶片综合色",
+      "mapping_status": "mapped_in_d05_r1_runtime_parse_validated_only",
+      "color_roles_status": "use_d05_r1_preset_metadata",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_PHOTO_014",
+      "source_design_code": "CCP14",
+      "category": "photography",
+      "name": "柔和模拟胶片",
+      "label_zh": "柔和模拟胶片",
+      "candidate_hex": [
+        "#D6C4AD",
+        "#AEB49D",
+        "#8A8C81",
+        "#776E69"
+      ],
+      "color_intent_zh": "柔米、灰绿及棕灰低彩度模拟胶片呈色",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_PHOTO_015",
+      "source_design_code": "CCP15",
+      "category": "photography",
+      "name": "复古港风",
+      "label_zh": "复古港风",
+      "candidate_hex": [
+        "#7C433A",
+        "#B48258",
+        "#B6A178",
+        "#384C53"
+      ],
+      "color_intent_zh": "砖红、暖棕、旧金与深青平衡，复古综合色彩",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_PHOTO_016",
+      "source_design_code": "CCP16",
+      "category": "photography",
+      "name": "复古棕金",
+      "label_zh": "复古棕金",
+      "candidate_hex": [
+        "#3B3029",
+        "#82624A",
+        "#BC9270",
+        "#D8BD92"
+      ],
+      "color_intent_zh": "棕黑、铜棕、暖金渐层，低调暖色复古色阶",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_PHOTO_017",
+      "source_design_code": "CCP17",
+      "category": "photography",
+      "name": "灰绿纪实",
+      "label_zh": "灰绿纪实",
+      "candidate_hex": [
+        "#333E3A",
+        "#67786C",
+        "#A4A594",
+        "#CEC7AF"
+      ],
+      "color_intent_zh": "灰绿、苔色与米灰，低彩度现实纪实关系",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_PHOTO_018",
+      "source_design_code": "CCP18",
+      "category": "photography",
+      "name": "奶油暖调",
+      "label_zh": "奶油暖调",
+      "candidate_hex": [
+        "#F4E9D6",
+        "#E6CFB5",
+        "#C9AA90",
+        "#998678"
+      ],
+      "color_intent_zh": "奶油暖白、浅杏与棕灰，暖而不橙化人物肤色",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_PHOTO_019",
+      "source_design_code": "CCP19",
+      "category": "photography",
+      "name": "Y2K夜间CCD",
+      "label_zh": "Y2K夜间CCD",
+      "candidate_hex": [
+        "#263A55",
+        "#637B9A",
+        "#9580B0",
+        "#DAB5BE"
+      ],
+      "color_intent_zh": "夜间蓝灰、紫与粉色；这里只定义色彩，不自动加颗粒/闪光",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_PHOTO_020",
+      "source_design_code": "CCP20",
+      "category": "photography",
+      "name": "城市霓虹",
+      "label_zh": "城市霓虹",
+      "candidate_hex": [
+        "#152638",
+        "#216E83",
+        "#A149A1",
+        "#E56C9B"
+      ],
+      "color_intent_zh": "深蓝暗部、青蓝与紫粉高彩强调，冷暖空间分离",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_PHOTO_021",
+      "source_design_code": "CCP21",
+      "category": "photography",
+      "name": "午夜蓝调",
+      "label_zh": "午夜蓝调",
+      "candidate_hex": [
+        "#101B30",
+        "#293F61",
+        "#60789B",
+        "#AFBED2"
+      ],
+      "color_intent_zh": "深夜蓝黑与冷蓝灰，低调明度和局部高光",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_PHOTO_022",
+      "source_design_code": "CCP22",
+      "category": "photography",
+      "name": "玫瑰粉调",
+      "label_zh": "玫瑰粉调",
+      "candidate_hex": [
+        "#F0D7DD",
+        "#DBAFBE",
+        "#A77F92",
+        "#635565"
+      ],
+      "color_intent_zh": "浅玫瑰粉至灰粉深紫，柔和单系层次",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_PHOTO_023",
+      "source_design_code": "CCP23",
+      "category": "photography",
+      "name": "淡紫摄影",
+      "label_zh": "淡紫摄影",
+      "candidate_hex": [
+        "#EDE4F1",
+        "#CBBBE1",
+        "#A49FBD",
+        "#6F718B"
+      ],
+      "color_intent_zh": "淡紫、灰蓝渐层，高明度与柔和冷色对比",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_PHOTO_024",
+      "source_design_code": "CCP24",
+      "category": "photography",
+      "name": "清冷月光",
+      "label_zh": "清冷月光",
+      "candidate_hex": [
+        "#14293C",
+        "#4C738D",
+        "#9CB7CA",
+        "#DBE5E8"
+      ],
+      "color_intent_zh": "夜蓝、冷青与浅冰白，月光感颜色关系而非光源指令",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_ART_001",
+      "source_design_code": "CCA01",
+      "category": "art_color",
+      "name": "Soft Liminal Dream",
+      "label_zh": "柔性阈限梦境",
+      "candidate_hex": [
+        "#EDD4E4",
+        "#C7B9E5",
+        "#CADFE2",
+        "#A6A5BB",
+        "#77758F"
+      ],
+      "color_intent_zh": "粉紫灰青，低中彩度、中高明度、轻微异常空间过渡",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_ART_002",
+      "source_design_code": "CCA02",
+      "category": "art_color",
+      "name": "Sugar Rot",
+      "label_zh": "糖霜腐梦",
+      "candidate_hex": [
+        "#F2BED9",
+        "#D4BDE6",
+        "#B8D9D1",
+        "#A55B87",
+        "#35283E"
+      ],
+      "color_intent_zh": "粉彩紫绿与腐暗紫黑反差，甜美异常、局部鲜粉",
+      "mapping_status": "mapped_in_d05_r1_runtime_parse_validated_only",
+      "color_roles_status": "use_d05_r1_preset_metadata",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_ART_003",
+      "source_design_code": "CCA03",
+      "category": "art_color",
+      "name": "Pastel Goth",
+      "label_zh": "粉彩哥特",
+      "candidate_hex": [
+        "#E9B8D6",
+        "#C6B6E8",
+        "#AFC9C7",
+        "#725675",
+        "#25222F"
+      ],
+      "color_intent_zh": "柔软粉彩与近黑色对照，主色浅淡，深色支撑",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_ART_004",
+      "source_design_code": "CCA04",
+      "category": "art_color",
+      "name": "Candy Gore",
+      "label_zh": "糖果猩红",
+      "candidate_hex": [
+        "#F6C0D5",
+        "#EE87AE",
+        "#D64869",
+        "#812D53",
+        "#382436"
+      ],
+      "color_intent_zh": "糖果粉与鲜红强彩度张力，局部深红作焦点",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_ART_005",
+      "source_design_code": "CCA05",
+      "category": "art_color",
+      "name": "Creepy Cute",
+      "label_zh": "诡萌甜感",
+      "candidate_hex": [
+        "#F1C9DB",
+        "#B9D8CE",
+        "#D6C3E8",
+        "#967C9B",
+        "#4B4558"
+      ],
+      "color_intent_zh": "淡粉灰绿与浅紫，冷灰暗部的轻微异常感",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_ART_006",
+      "source_design_code": "CCA06",
+      "category": "art_color",
+      "name": "Peach Reverie",
+      "label_zh": "蜜桃遐梦",
+      "candidate_hex": [
+        "#F7DFD5",
+        "#F3BFB7",
+        "#DCA6CB",
+        "#B9A5CB",
+        "#7E718E"
+      ],
+      "color_intent_zh": "桃粉暖杏淡紫，高明度低中彩度连续过渡",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_ART_007",
+      "source_design_code": "CCA07",
+      "category": "art_color",
+      "name": "Vamp Romantic",
+      "label_zh": "吸血鬼浪漫",
+      "candidate_hex": [
+        "#1B1720",
+        "#4B2435",
+        "#8E3D55",
+        "#C18E98",
+        "#DFCCD0"
+      ],
+      "color_intent_zh": "黑莓紫、深酒红、暗玫瑰与苍白粉灰，低调浪漫",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_ART_008",
+      "source_design_code": "CCA08",
+      "category": "art_color",
+      "name": "Crimson Reverie",
+      "label_zh": "绯红幻想",
+      "candidate_hex": [
+        "#21191F",
+        "#5A2030",
+        "#A13D54",
+        "#D2828E",
+        "#E5BAB6"
+      ],
+      "color_intent_zh": "深黑绯红与暗粉，明确的红色局部视觉中心",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_ART_009",
+      "source_design_code": "CCA09",
+      "category": "art_color",
+      "name": "Fallen Saint",
+      "label_zh": "堕落圣徒",
+      "candidate_hex": [
+        "#ECE4DB",
+        "#C8BAB6",
+        "#987E89",
+        "#5E4858",
+        "#29232D"
+      ],
+      "color_intent_zh": "暖白旧粉灰紫与炭黑，明度矛盾感、克制彩度",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_ART_010",
+      "source_design_code": "CCA10",
+      "category": "art_color",
+      "name": "Tradcath Coquette",
+      "label_zh": "古典圣洁甜美",
+      "candidate_hex": [
+        "#F4EBE5",
+        "#E0C8CF",
+        "#BDAEBB",
+        "#8C7180",
+        "#4E4148"
+      ],
+      "color_intent_zh": "奶白旧玫瑰灰紫与深棕，古典克制的色彩组织",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_ART_011",
+      "source_design_code": "CCA11",
+      "category": "art_color",
+      "name": "Velvet Night",
+      "label_zh": "丝绒夜曲",
+      "candidate_hex": [
+        "#161C2E",
+        "#3A3150",
+        "#62506E",
+        "#947A92",
+        "#CCADB7"
+      ],
+      "color_intent_zh": "深蓝紫、黑莓紫、玫瑰灰，低明度层次",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_ART_012",
+      "source_design_code": "CCA12",
+      "category": "art_color",
+      "name": "Monochrome Rose",
+      "label_zh": "单色玫瑰",
+      "candidate_hex": [
+        "#271D26",
+        "#684653",
+        "#A7788E",
+        "#D7B1BE",
+        "#F1DFE4"
+      ],
+      "color_intent_zh": "玫瑰色单色系，通过明度/彩度阶差建层级",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_ART_013",
+      "source_design_code": "CCA13",
+      "category": "art_color",
+      "name": "Extra Celestial",
+      "label_zh": "超星界",
+      "candidate_hex": [
+        "#F0EEF5",
+        "#D3D9ED",
+        "#B5C7E8",
+        "#BBA9D9",
+        "#807EAD"
+      ],
+      "color_intent_zh": "冷银白星蓝与薰衣草紫，高明度轻盈冷色",
+      "mapping_status": "mapped_in_d05_r1_runtime_parse_validated_only",
+      "color_roles_status": "use_d05_r1_preset_metadata",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_ART_014",
+      "source_design_code": "CCA14",
+      "category": "art_color",
+      "name": "Celestial Bloom",
+      "label_zh": "星辉绽放",
+      "candidate_hex": [
+        "#E9EEF3",
+        "#C5D7E5",
+        "#D5C8ED",
+        "#B4A6CC",
+        "#859CB6"
+      ],
+      "color_intent_zh": "银白淡蓝粉紫柔和层级，珠光联想不等于材质改变",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_ART_015",
+      "source_design_code": "CCA15",
+      "category": "art_color",
+      "name": "Wilderkind",
+      "label_zh": "野生灵性",
+      "candidate_hex": [
+        "#D5C6A4",
+        "#A3B08B",
+        "#688B74",
+        "#506650",
+        "#473F3A"
+      ],
+      "color_intent_zh": "苔绿泥棕浅土金，克制的自然低彩度",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_ART_016",
+      "source_design_code": "CCA16",
+      "category": "art_color",
+      "name": "Wild Genesis",
+      "label_zh": "原野初生",
+      "candidate_hex": [
+        "#E1CC9D",
+        "#B5AB70",
+        "#798B5C",
+        "#466A57",
+        "#384741"
+      ],
+      "color_intent_zh": "野地金黄草绿森林绿，真实自然冷暖关系",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_ART_017",
+      "source_design_code": "CCA17",
+      "category": "art_color",
+      "name": "Surf Crush",
+      "label_zh": "冲浪悸动",
+      "candidate_hex": [
+        "#D9EDE9",
+        "#8BCDD2",
+        "#4C9FB6",
+        "#F3B8A2",
+        "#E8D6AF"
+      ],
+      "color_intent_zh": "清亮海青与暖珊瑚粉，明快中高明度",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_ART_018",
+      "source_design_code": "CCA18",
+      "category": "art_color",
+      "name": "Mermaid Haze",
+      "label_zh": "鲛海幻雾",
+      "candidate_hex": [
+        "#D8ECEC",
+        "#9BC8D1",
+        "#75A5C1",
+        "#B7A9D0",
+        "#637B9A"
+      ],
+      "color_intent_zh": "灰青雾蓝淡紫，低彩度半透明色彩联想",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_ART_019",
+      "source_design_code": "CCA19",
+      "category": "art_color",
+      "name": "Cyber Noir",
+      "label_zh": "赛博黑色",
+      "candidate_hex": [
+        "#131A28",
+        "#25415E",
+        "#427D93",
+        "#9C4E9A",
+        "#DA6DAA"
+      ],
+      "color_intent_zh": "深蓝黑、冷青与紫粉局部高彩、暗色科技感",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_ART_020",
+      "source_design_code": "CCA20",
+      "category": "art_color",
+      "name": "Liquid Chrome",
+      "label_zh": "液态铬银",
+      "candidate_hex": [
+        "#E4E8ED",
+        "#B7C2D0",
+        "#8494AA",
+        "#5C6A83",
+        "#343B4B"
+      ],
+      "color_intent_zh": "银灰蓝灰与枪灰，近无彩层级与高光色差",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_ART_021",
+      "source_design_code": "CCA21",
+      "category": "art_color",
+      "name": "Acid Dream",
+      "label_zh": "酸性色梦",
+      "candidate_hex": [
+        "#CDEB87",
+        "#8EC77B",
+        "#D7A4DB",
+        "#E58AB0",
+        "#51436D"
+      ],
+      "color_intent_zh": "酸绿荧粉与紫形成强烈非自然色相张力",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_ART_022",
+      "source_design_code": "CCA22",
+      "category": "art_color",
+      "name": "Neon Rain",
+      "label_zh": "霓虹雨幕",
+      "candidate_hex": [
+        "#15283F",
+        "#2B7798",
+        "#33B3AD",
+        "#C157AB",
+        "#F47BBD"
+      ],
+      "color_intent_zh": "深蓝青暗部与洋红亮区，夜间冷暖彩度分离",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_ART_023",
+      "source_design_code": "CCA23",
+      "category": "art_color",
+      "name": "Analog Fever",
+      "label_zh": "模拟热潮",
+      "candidate_hex": [
+        "#6F5347",
+        "#AD7962",
+        "#D8A780",
+        "#B79E91",
+        "#646A66"
+      ],
+      "color_intent_zh": "暖褐柔橙与灰绿，复古克制综合色",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    },
+    {
+      "id": "PC_PRE_ART_024",
+      "source_design_code": "CCA24",
+      "category": "art_color",
+      "name": "Ice Porcelain",
+      "label_zh": "冰瓷色调",
+      "candidate_hex": [
+        "#F4F5F7",
+        "#D9E4EB",
+        "#B9D0DF",
+        "#9CAAC3",
+        "#687C9B"
+      ],
+      "color_intent_zh": "冰白浅蓝灰冷紫，低彩度高明度清冷层级",
+      "mapping_status": "design_only_unmapped",
+      "color_roles_status": "needs_per_palette_review",
+      "reference_images_status": "not_provided",
+      "agent_ready_tags_status": "proposed_not_implemented"
+    }
+  ]
+}
