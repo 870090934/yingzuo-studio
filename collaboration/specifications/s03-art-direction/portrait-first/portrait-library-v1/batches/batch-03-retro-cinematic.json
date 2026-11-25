@@ -1,0 +1,4192 @@
+{
+  "format": "portrait-look-content-exchange-v1",
+  "batchId": "batch-03-retro-cinematic",
+  "guideCommit": "54e134672399891bfba27c4b4eff73f23b123560",
+  "baseline": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09",
+  "integrationBaseline": "8b115465b9c430c29081d6610b8bbabda81b7b18",
+  "status": "content-handoff",
+  "cards": [
+    {
+      "researchCoordinate": "F03-02",
+      "stableProductionId": null,
+      "existingContentId": null,
+      "title": "千禧数码自拍",
+      "englishTitle": "Y2K Digital Selfie",
+      "family": "F03",
+      "kind": "photographic_portrait",
+      "contentStatus": "content-ready",
+      "sourceCommit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09",
+      "researchGuideCommit": "54e134672399891bfba27c4b4eff73f23b123560",
+      "legacySources": [
+        "PS13",
+        "PS15"
+      ],
+      "definition": "保留自拍距离和早期数码相机成像的局限，让持机角度、前近后远与略硬的局部明暗共同说明照片为何像自拍。衣装和相纸图案均由已有输入决定。在对照中，夜间直闪首先依赖夜环境的照度衰减，这一项主要看本人持机的幅面关系和较窄数码宽容度。名称指对年代快照语言的模拟。",
+      "scenes": "千禧数码自拍、镜前快照或桌边谈话",
+      "inputs": "用户确认自拍视点与当前人物、衣装或镜面",
+      "visualChecks": [
+        "头肩与前伸手的距离关系符合自拍，没有手因为广角占满画面。",
+        "亮部较早受到动态范围限制，但环境仍清楚，照片内无相纸边或贴片。"
+      ],
+      "nearest": {
+        "coordinate": "F03-01",
+        "controlledComparison": "同人物与环境改近轴外部直闪和较远拍摄位置，让影向和近亮远暗取代自拍视点。"
+      },
+      "peopleStylingAndPerformance": [
+        "原眉眼和唇妆保留，眼神可对镜头或屏幕，持机侧由用户明确。",
+        "单侧肩略前移，其他外观保持，不补品牌机外观。"
+      ],
+      "capturePlan": [
+        "40mm 等效中近景，自拍臂长附近的构图，前景手不要靠边。",
+        "现有正面窗口或桌灯，较短拍距反光明显；不强加直闪。",
+        "复古数码动态范围、普通早期 JPEG 和 CCD 噪点均为模拟线索。"
+      ],
+      "suggestions": [
+        {
+          "owner": "camera_variation",
+          "variableId": "focal_length",
+          "optionIds": [
+            "F09"
+          ],
+          "labels": [
+            "40mm标准广角"
+          ],
+          "scope": "当前单镜画幅",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "保中心人物及小范围房间。",
+          "whenConflict": "姿态、取景或构图锁冲突时保留原项；派生画幅同组确认。",
+          "source": {
+            "path": "src/shared/parameter-libraries/camera.json",
+            "version": "1.0.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "40mm定焦镜头，视角自然，兼顾人物主体与环境信息。"
+            ],
+            "short": [
+              "40mm标准广角"
+            ]
+          }
+        },
+        {
+          "owner": "camera_variation",
+          "variableId": "shot_size",
+          "optionIds": [
+            "S10"
+          ],
+          "labels": [
+            "中近景"
+          ],
+          "scope": "当前单镜画幅",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "保少量场景和自拍持机关系。",
+          "whenConflict": "姿态、取景或构图锁冲突时保留原项；派生画幅同组确认。",
+          "source": {
+            "path": "src/shared/parameter-libraries/camera.json",
+            "version": "1.0.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "从头顶至胸口附近入镜。"
+            ],
+            "short": [
+              "中近景"
+            ]
+          }
+        },
+        {
+          "owner": "camera_variation",
+          "variableId": "composition",
+          "optionIds": [
+            "C13"
+          ],
+          "labels": [
+            "紧凑构图"
+          ],
+          "scope": "当前单镜画幅",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "构图略紧。",
+          "whenConflict": "姿态、取景或构图锁冲突时保留原项；派生画幅同组确认。",
+          "source": {
+            "path": "src/shared/parameter-libraries/camera.json",
+            "version": "1.0.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "减少主体周围留白，使人物或指定局部占据主要画面面积。"
+            ],
+            "short": [
+              "紧凑构图"
+            ]
+          }
+        },
+        {
+          "owner": "image_quality",
+          "variableId": "dynamic_range",
+          "optionIds": [
+            "DR02"
+          ],
+          "labels": [
+            "复古数码动态范围"
+          ],
+          "scope": "当前镜头成像",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "呈现较窄复古数码曝光宽容。",
+          "whenConflict": "只改变成像语义，遇到既有同属性值需选赢家。",
+          "source": {
+            "path": "src/shared/parameter-libraries/image-quality.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "动态范围采用复古数码动态范围，与设备、曝光及实际拍摄条件协调。"
+            ],
+            "short": [
+              "复古数码动态范围"
+            ]
+          }
+        },
+        {
+          "owner": "image_quality",
+          "variableId": "compression",
+          "optionIds": [
+            "JC04"
+          ],
+          "labels": [
+            "早期数码JPEG"
+          ],
+          "scope": "当前镜头成像",
+          "importance": "optional",
+          "adoption": "explicit-choice",
+          "reason": "保轻度早期数码质感。",
+          "whenConflict": "只改变成像语义，遇到既有同属性值需选赢家。",
+          "source": {
+            "path": "src/shared/parameter-libraries/image-quality.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "图像压缩采用早期数码JPEG，与设备、曝光及实际拍摄条件协调。"
+            ],
+            "short": [
+              "早期数码JPEG"
+            ]
+          }
+        },
+        {
+          "owner": "image_quality",
+          "variableId": "noise",
+          "optionIds": [
+            "DN08"
+          ],
+          "labels": [
+            "早期CCD噪点"
+          ],
+          "scope": "当前镜头成像",
+          "importance": "optional",
+          "adoption": "explicit-choice",
+          "reason": "选配早期数码颗粒，而不附别的灯源。",
+          "whenConflict": "只改变成像语义，遇到既有同属性值需选赢家。",
+          "source": {
+            "path": "src/shared/parameter-libraries/image-quality.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "数字噪点采用早期CCD噪点，与设备、曝光及实际拍摄条件协调。"
+            ],
+            "short": [
+              "早期CCD噪点"
+            ]
+          }
+        },
+        {
+          "owner": "photographic_color",
+          "variableId": "PC_H01_SKIN_POLICY",
+          "optionIds": [
+            "PC_H01_SKIN_POLICY_BASE"
+          ],
+          "labels": [
+            "严格保护基础肤色"
+          ],
+          "scope": "当前单镜按选项语义处理",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "保留当前目标人物基础肤色。",
+          "whenConflict": "已锁固有色、已采用色板和肤色优先；范围不能分离时保留原值。",
+          "source": {
+            "path": "src/shared/parameter-libraries/photographic-color.json",
+            "version": "1.0.0-s02",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "保留人物基础肤色，不因配色预设而整体改变肤色。"
+            ],
+            "short": [
+              "保留人物基础肤色，不因配色预设而改变肤色。"
+            ]
+          }
+        },
+        {
+          "owner": "skin_surface",
+          "variableId": "texture",
+          "optionIds": [
+            "TX03"
+          ],
+          "labels": [
+            "原生真实纹理"
+          ],
+          "scope": "当前已选人物的可见肤质",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "保留真实皮肤微观结构。",
+          "whenConflict": "锁定肤色与妆面优先，不改变身份和妆容。",
+          "source": {
+            "path": "src/shared/parameter-libraries/skin.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "保留真实皮肤微观起伏、毛孔、细纹与自然表面差异。"
+            ],
+            "short": [
+              "原生真实纹理"
+            ]
+          }
+        }
+      ],
+      "moduleAssessment": {
+        "camera_variation": "explicit-choice",
+        "lighting": "keep-current",
+        "skin_surface": "explicit-choice",
+        "female_body": "keep-current",
+        "image_quality": "explicit-choice",
+        "photographic_color": "explicit-choice"
+      },
+      "adoptableModules": {
+        "camera_variation": [
+          {
+            "variableId": "focal_length",
+            "optionIds": [
+              "F09"
+            ]
+          },
+          {
+            "variableId": "shot_size",
+            "optionIds": [
+              "S10"
+            ]
+          },
+          {
+            "variableId": "composition",
+            "optionIds": [
+              "C13"
+            ]
+          }
+        ],
+        "skin_surface": [
+          {
+            "variableId": "texture",
+            "optionIds": [
+              "TX03"
+            ]
+          }
+        ],
+        "image_quality": [
+          {
+            "variableId": "dynamic_range",
+            "optionIds": [
+              "DR02"
+            ]
+          },
+          {
+            "variableId": "compression",
+            "optionIds": [
+              "JC04"
+            ]
+          },
+          {
+            "variableId": "noise",
+            "optionIds": [
+              "DN08"
+            ]
+          }
+        ],
+        "photographic_color": [
+          {
+            "variableId": "PC_H01_SKIN_POLICY",
+            "optionIds": [
+              "PC_H01_SKIN_POLICY_BASE"
+            ]
+          }
+        ]
+      },
+      "preserveCurrent": [
+        "当前面部身份结构",
+        "既定妆容和肤色",
+        "原服装结构及饰品锚点",
+        "已确认姿态、场景与色彩锁",
+        "现有身材比例及当前参考用途"
+      ],
+      "noDefaultBodyChanges": true,
+      "expression": {
+        "full": "等效 40mm 紧凑中近景，保已确认的自拍持机视点。局部亮度呈早期数码响应，保面部和场景纹理。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。",
+        "short": "40mm 紧凑自拍，早期数码宽容，保真实持机视点。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。",
+        "use": "human-authored-example",
+        "automatic": false,
+        "sharedBoundary": [
+          "当前面部身份结构",
+          "既定妆容和肤色",
+          "原服装结构及饰品锚点",
+          "已确认姿态、场景与色彩锁",
+          "现有身材比例及当前参考用途"
+        ]
+      },
+      "variant": {
+        "name": "保成像更干净",
+        "owner": "image_quality",
+        "variableId": "compression",
+        "before": [
+          "JC04"
+        ],
+        "after": [
+          "JC02"
+        ],
+        "afterLabels": [
+          "高质量JPEG"
+        ],
+        "fullReplacement": "去掉早期压缩，仍保自拍视点和数码动态范围。",
+        "shortReplacement": "高质量 JPEG，保早期曝光响应。",
+        "undo": "恢复此前压缩选择，保脸与场景。",
+        "unchanged": [
+          "当前面部身份结构",
+          "既定妆容和肤色",
+          "原服装结构及饰品锚点",
+          "已确认姿态、场景与色彩锁",
+          "现有身材比例及当前参考用途"
+        ]
+      },
+      "visual": {
+        "main": {
+          "status": "pending",
+          "use": "catalog-display",
+          "photoBrief": "无贴片的独立数码自拍照片。",
+          "checkPositions": "检查前伸手、人物及背景的透视关系和亮部截断。"
+        },
+        "externalSourceIds": [
+          "R02-S01",
+          "APPLE-CAMERA"
+        ],
+        "bundledAssets": [],
+        "defaultModelAttachments": [],
+        "note": "来源页供主动浏览，研究图例不进入生成槽。"
+      },
+      "acceptance": {
+        "mustSee": [
+          "头肩与前伸手的距离关系符合自拍，没有手因为广角占满画面。",
+          "亮部较早受到动态范围限制，但环境仍清楚，照片内无相纸边或贴片。"
+        ],
+        "failureAndCorrection": "身体变形时退持机/裁取而不改头身比；不要用相册边框代替成像。",
+        "currentLimitations": [
+          "参数已核对，实际采用由当前运行器和确认条件决定。"
+        ]
+      },
+      "conflicts": []
+    },
+    {
+      "researchCoordinate": "F03-03",
+      "stableProductionId": null,
+      "existingContentId": null,
+      "title": "日系负片胶片",
+      "englishTitle": "Japanese Color Negative",
+      "family": "F03",
+      "kind": "photographic_portrait",
+      "contentStatus": "content-ready",
+      "sourceCommit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09",
+      "researchGuideCommit": "54e134672399891bfba27c4b4eff73f23b123560",
+      "legacySources": [],
+      "definition": "以自然日光下的缓亮端、低至中彩度和细粒纹理形成彩色负片的观感。优先读主体真实肤色和日常环境物料，不把所有阴影统一成青调。近邻海岸写真以海风与水线解释场景，本条即使在普通室内也靠色阶和颗粒成立。日系是编辑方向，实际选项只是成像模拟，未经来源确认不指定厂牌。",
+      "scenes": "日常散步、窗口、晴日街角与室内暖材质",
+      "inputs": "现有合适日光或阴天参考、当前人物与配色锁",
+      "visualChecks": [
+        "白衣或天空亮度逐渐收拢，仍能看到薄亮处的层次。",
+        "颗粒细而不呈彩噪，肤色与周围色保持自然差异。"
+      ],
+      "nearest": {
+        "coordinate": "F02-05",
+        "controlledComparison": "固定海岸与人物，改选自然现代宽容度并移除细胶片颗粒，转为海岸写真的清晰水面。"
+      },
+      "peopleStylingAndPerformance": [
+        "原妆面不处理成统一暖橙；可保淡妆与高光。",
+        "旧衣装、发型和动作沿用，布料明暗比肤色更低彩。"
+      ],
+      "capturePlan": [
+        "50mm 半身，约 2m，背景留可读物料。",
+        "沿现场侧向日光，亮部不过曝。",
+        "彩色负片模拟、胶片高光滚降和细粒。固定肤色及衣物色优先，避免同时套品牌色学。"
+      ],
+      "suggestions": [
+        {
+          "owner": "camera_variation",
+          "variableId": "focal_length",
+          "optionIds": [
+            "F10"
+          ],
+          "labels": [
+            "50mm标准镜头"
+          ],
+          "scope": "当前单镜画幅",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "保持日常真实尺度。",
+          "whenConflict": "姿态、取景或构图锁冲突时保留原项；派生画幅同组确认。",
+          "source": {
+            "path": "src/shared/parameter-libraries/camera.json",
+            "version": "1.0.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "50mm标准定焦镜头，适中的视野，人物与环境具有自然的视觉比例。"
+            ],
+            "short": [
+              "50mm标准镜头"
+            ]
+          }
+        },
+        {
+          "owner": "camera_variation",
+          "variableId": "shot_size",
+          "optionIds": [
+            "S09"
+          ],
+          "labels": [
+            "半身中景"
+          ],
+          "scope": "当前单镜画幅",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "环境和脸同步读。",
+          "whenConflict": "姿态、取景或构图锁冲突时保留原项；派生画幅同组确认。",
+          "source": {
+            "path": "src/shared/parameter-libraries/camera.json",
+            "version": "1.0.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "从头顶至腰部或髋部附近入镜。"
+            ],
+            "short": [
+              "半身中景"
+            ]
+          }
+        },
+        {
+          "owner": "camera_variation",
+          "variableId": "depth_of_field",
+          "optionIds": [
+            "P05"
+          ],
+          "labels": [
+            "中等景深"
+          ],
+          "scope": "当前单镜画幅",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "把可读背景作为年代之外的主体线索。",
+          "whenConflict": "姿态、取景或构图锁冲突时保留原项；派生画幅同组确认。",
+          "source": {
+            "path": "src/shared/parameter-libraries/camera.json",
+            "version": "1.0.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "f/4光圈，人物主要部分清楚，环境保留一定细节。"
+            ],
+            "short": [
+              "中等景深"
+            ]
+          }
+        },
+        {
+          "owner": "image_quality",
+          "variableId": "sensor",
+          "optionIds": [
+            "SE05"
+          ],
+          "labels": [
+            "彩色负片"
+          ],
+          "scope": "当前镜头成像",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "明确彩负模拟。",
+          "whenConflict": "只改变成像语义，遇到既有同属性值需选赢家。",
+          "source": {
+            "path": "src/shared/parameter-libraries/image-quality.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "感光介质采用彩色负片，与设备、曝光及实际拍摄条件协调。"
+            ],
+            "short": [
+              "彩色负片"
+            ]
+          }
+        },
+        {
+          "owner": "image_quality",
+          "variableId": "highlights",
+          "optionIds": [
+            "HI03"
+          ],
+          "labels": [
+            "胶片式高光滚降"
+          ],
+          "scope": "当前镜头成像",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "软亮端和高光细节。",
+          "whenConflict": "只改变成像语义，遇到既有同属性值需选赢家。",
+          "source": {
+            "path": "src/shared/parameter-libraries/image-quality.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "亮部逐渐压缩，形成柔和过渡。"
+            ],
+            "short": [
+              "胶片式高光滚降"
+            ]
+          }
+        },
+        {
+          "owner": "image_quality",
+          "variableId": "grain",
+          "optionIds": [
+            "FG03"
+          ],
+          "labels": [
+            "细腻低感颗粒"
+          ],
+          "scope": "当前镜头成像",
+          "importance": "optional",
+          "adoption": "explicit-choice",
+          "reason": "选择细腻低感视觉颗粒。",
+          "whenConflict": "只改变成像语义，遇到既有同属性值需选赢家。",
+          "source": {
+            "path": "src/shared/parameter-libraries/image-quality.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "胶片颗粒采用细腻低感颗粒，与设备、曝光及实际拍摄条件协调。"
+            ],
+            "short": [
+              "细腻低感颗粒"
+            ]
+          }
+        },
+        {
+          "owner": "image_quality",
+          "variableId": "microcontrast",
+          "optionIds": [
+            "MC02"
+          ],
+          "labels": [
+            "低微反差"
+          ],
+          "scope": "当前镜头成像",
+          "importance": "optional",
+          "adoption": "explicit-choice",
+          "reason": "抑制现代数字硬锐。",
+          "whenConflict": "只改变成像语义，遇到既有同属性值需选赢家。",
+          "source": {
+            "path": "src/shared/parameter-libraries/image-quality.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "微反差采用低微反差，与设备、曝光及实际拍摄条件协调。"
+            ],
+            "short": [
+              "低微反差"
+            ]
+          }
+        },
+        {
+          "owner": "photographic_color",
+          "variableId": "PC_H01_SKIN_POLICY",
+          "optionIds": [
+            "PC_H01_SKIN_POLICY_BASE"
+          ],
+          "labels": [
+            "严格保护基础肤色"
+          ],
+          "scope": "当前单镜按选项语义处理",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "保留当前目标人物基础肤色。",
+          "whenConflict": "已锁固有色、已采用色板和肤色优先；范围不能分离时保留原值。",
+          "source": {
+            "path": "src/shared/parameter-libraries/photographic-color.json",
+            "version": "1.0.0-s02",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "保留人物基础肤色，不因配色预设而整体改变肤色。"
+            ],
+            "short": [
+              "保留人物基础肤色，不因配色预设而改变肤色。"
+            ]
+          }
+        },
+        {
+          "owner": "skin_surface",
+          "variableId": "texture",
+          "optionIds": [
+            "TX03"
+          ],
+          "labels": [
+            "原生真实纹理"
+          ],
+          "scope": "当前已选人物的可见肤质",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "保留真实皮肤微观结构。",
+          "whenConflict": "锁定肤色与妆面优先，不改变身份和妆容。",
+          "source": {
+            "path": "src/shared/parameter-libraries/skin.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "保留真实皮肤微观起伏、毛孔、细纹与自然表面差异。"
+            ],
+            "short": [
+              "原生真实纹理"
+            ]
+          }
+        }
+      ],
+      "moduleAssessment": {
+        "camera_variation": "explicit-choice",
+        "lighting": "keep-current",
+        "skin_surface": "explicit-choice",
+        "female_body": "keep-current",
+        "image_quality": "explicit-choice",
+        "photographic_color": "explicit-choice"
+      },
+      "adoptableModules": {
+        "camera_variation": [
+          {
+            "variableId": "focal_length",
+            "optionIds": [
+              "F10"
+            ]
+          },
+          {
+            "variableId": "shot_size",
+            "optionIds": [
+              "S09"
+            ]
+          },
+          {
+            "variableId": "depth_of_field",
+            "optionIds": [
+              "P05"
+            ]
+          }
+        ],
+        "skin_surface": [
+          {
+            "variableId": "texture",
+            "optionIds": [
+              "TX03"
+            ]
+          }
+        ],
+        "image_quality": [
+          {
+            "variableId": "sensor",
+            "optionIds": [
+              "SE05"
+            ]
+          },
+          {
+            "variableId": "highlights",
+            "optionIds": [
+              "HI03"
+            ]
+          },
+          {
+            "variableId": "grain",
+            "optionIds": [
+              "FG03"
+            ]
+          },
+          {
+            "variableId": "microcontrast",
+            "optionIds": [
+              "MC02"
+            ]
+          }
+        ],
+        "photographic_color": [
+          {
+            "variableId": "PC_H01_SKIN_POLICY",
+            "optionIds": [
+              "PC_H01_SKIN_POLICY_BASE"
+            ]
+          }
+        ]
+      },
+      "preserveCurrent": [
+        "当前面部身份结构",
+        "既定妆容和肤色",
+        "原服装结构及饰品锚点",
+        "已确认姿态、场景与色彩锁",
+        "现有身材比例及当前参考用途"
+      ],
+      "noDefaultBodyChanges": true,
+      "expression": {
+        "full": "50mm 日光半身，保自然室内外材质，彩色负片式亮部滚降与细颗粒，保持人物基础肤色。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。",
+        "short": "50mm 日光半身，彩负亮端与细颗粒，背景材质可辨。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。",
+        "use": "human-authored-example",
+        "automatic": false,
+        "sharedBoundary": [
+          "当前面部身份结构",
+          "既定妆容和肤色",
+          "原服装结构及饰品锚点",
+          "已确认姿态、场景与色彩锁",
+          "现有身材比例及当前参考用途"
+        ]
+      },
+      "variant": {
+        "name": "胶片颗粒稍显",
+        "owner": "image_quality",
+        "variableId": "grain",
+        "before": [
+          "FG03"
+        ],
+        "after": [
+          "FG04"
+        ],
+        "afterLabels": [
+          "自然35mm颗粒"
+        ],
+        "fullReplacement": "保持彩负亮端，颗粒改为可见的自然 35mm 观感。",
+        "shortReplacement": "自然 35mm 颗粒，亮端不变。",
+        "undo": "恢复原颗粒，肤色和曝光不随之改动。",
+        "unchanged": [
+          "当前面部身份结构",
+          "既定妆容和肤色",
+          "原服装结构及饰品锚点",
+          "已确认姿态、场景与色彩锁",
+          "现有身材比例及当前参考用途"
+        ]
+      },
+      "visual": {
+        "main": {
+          "status": "pending",
+          "use": "catalog-display",
+          "photoBrief": "真实自然光中景，白面高光与细颗粒可定位。",
+          "checkPositions": "看白衣亮区以及脸侧颗粒是否均匀克制。"
+        },
+        "externalSourceIds": [
+          "FUJI-NEG",
+          "KODAK-PORTRA"
+        ],
+        "bundledAssets": [],
+        "defaultModelAttachments": [],
+        "note": "来源页供主动浏览，研究图例不进入生成槽。"
+      },
+      "acceptance": {
+        "mustSee": [
+          "白衣或天空亮度逐渐收拢，仍能看到薄亮处的层次。",
+          "颗粒细而不呈彩噪，肤色与周围色保持自然差异。"
+        ],
+        "failureAndCorrection": "粗颗粒掩眼时减颗粒强度并保当前锐度。",
+        "currentLimitations": [
+          "参数已核对，实际采用由当前运行器和确认条件决定。"
+        ]
+      },
+      "conflicts": []
+    },
+    {
+      "researchCoordinate": "F03-04",
+      "stableProductionId": null,
+      "existingContentId": null,
+      "title": "港风夜色人像",
+      "englishTitle": "Hong Kong Retro Night",
+      "family": "F03",
+      "kind": "photographic_portrait",
+      "contentStatus": "content-ready",
+      "sourceCommit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09",
+      "researchGuideCommit": "54e134672399891bfba27c4b4eff73f23b123560",
+      "legacySources": [],
+      "definition": "将夜间街道真实灯色参与人物分层，近处面部已有暖光，后景冷色点保持可定位的实际位置。暗部有胶片式密度但不过度吃掉衣装。与夜间直闪 CCD 相比，光源来自场内设施而非相机，亮暗落点和亮部滚降跟灯具位置有关。港风为映作摄影语境名，不宣称一种年代、镜头或电影统一配方。",
+      "scenes": "夜街、路灯、商铺窗沿深夜人像",
+      "inputs": "保留已确认的真实暖光源、冷背景和角色造型",
+      "visualChecks": [
+        "暖面与冷远景有空间来源及接缝，不能整脸混成彩虹。",
+        "暗部衣料可辨，街灯亮端渐roll不直截。"
+      ],
+      "nearest": {
+        "coordinate": "F03-01",
+        "controlledComparison": "同人物、夜街、衣装，改用已确认近轴直闪并改为数码高光截断。"
+      },
+      "peopleStylingAndPerformance": [
+        "眼唇妆保当次，不默认红唇。",
+        "衣装与配饰不改色，在可站停有支点处回看。"
+      ],
+      "capturePlan": [
+        "50mm 中近景，约 1.5–2.4m，店面亮点不道具化。",
+        "靠实际侧光与反射光，确认暗环境，只用真实来源。",
+        "彩负成像和胶片滚降，带少量颗粒。确定配色锁的情况下不自动冷暖重排。"
+      ],
+      "suggestions": [
+        {
+          "owner": "camera_variation",
+          "variableId": "focal_length",
+          "optionIds": [
+            "F10"
+          ],
+          "labels": [
+            "50mm标准镜头"
+          ],
+          "scope": "当前单镜画幅",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "把人和真实灯点限制在可读距离。",
+          "whenConflict": "姿态、取景或构图锁冲突时保留原项；派生画幅同组确认。",
+          "source": {
+            "path": "src/shared/parameter-libraries/camera.json",
+            "version": "1.0.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "50mm标准定焦镜头，适中的视野，人物与环境具有自然的视觉比例。"
+            ],
+            "short": [
+              "50mm标准镜头"
+            ]
+          }
+        },
+        {
+          "owner": "camera_variation",
+          "variableId": "shot_size",
+          "optionIds": [
+            "S10"
+          ],
+          "labels": [
+            "中近景"
+          ],
+          "scope": "当前单镜画幅",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "显示暗面和背景源。",
+          "whenConflict": "姿态、取景或构图锁冲突时保留原项；派生画幅同组确认。",
+          "source": {
+            "path": "src/shared/parameter-libraries/camera.json",
+            "version": "1.0.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "从头顶至胸口附近入镜。"
+            ],
+            "short": [
+              "中近景"
+            ]
+          }
+        },
+        {
+          "owner": "camera_variation",
+          "variableId": "depth_of_field",
+          "optionIds": [
+            "P04"
+          ],
+          "labels": [
+            "自然人像景深"
+          ],
+          "scope": "当前单镜画幅",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "点光仍可定位。",
+          "whenConflict": "姿态、取景或构图锁冲突时保留原项；派生画幅同组确认。",
+          "source": {
+            "path": "src/shared/parameter-libraries/camera.json",
+            "version": "1.0.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "f/2.8光圈，保留人物主要结构，背景适度柔化。"
+            ],
+            "short": [
+              "自然人像景深"
+            ]
+          }
+        },
+        {
+          "owner": "lighting",
+          "variableId": "CR",
+          "optionIds": [
+            "CR03"
+          ],
+          "labels": [
+            "4:1"
+          ],
+          "scope": "当前单镜全局光影",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "保暗环境和主体明暗。",
+          "whenConflict": "沿用原灯位及照明对象，光比或主光冲突时取消。",
+          "source": {
+            "path": "src/shared/parameter-libraries/lighting.json",
+            "version": "1.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "人物光比采用4:1。"
+            ],
+            "short": [
+              "4:1"
+            ]
+          }
+        },
+        {
+          "owner": "image_quality",
+          "variableId": "sensor",
+          "optionIds": [
+            "SE05"
+          ],
+          "labels": [
+            "彩色负片"
+          ],
+          "scope": "当前镜头成像",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "负片模拟。",
+          "whenConflict": "只改变成像语义，遇到既有同属性值需选赢家。",
+          "source": {
+            "path": "src/shared/parameter-libraries/image-quality.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "感光介质采用彩色负片，与设备、曝光及实际拍摄条件协调。"
+            ],
+            "short": [
+              "彩色负片"
+            ]
+          }
+        },
+        {
+          "owner": "image_quality",
+          "variableId": "highlights",
+          "optionIds": [
+            "HI03"
+          ],
+          "labels": [
+            "胶片式高光滚降"
+          ],
+          "scope": "当前镜头成像",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "亮招牌以滚降代替直闪白块。",
+          "whenConflict": "只改变成像语义，遇到既有同属性值需选赢家。",
+          "source": {
+            "path": "src/shared/parameter-libraries/image-quality.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "亮部逐渐压缩，形成柔和过渡。"
+            ],
+            "short": [
+              "胶片式高光滚降"
+            ]
+          }
+        },
+        {
+          "owner": "image_quality",
+          "variableId": "grain",
+          "optionIds": [
+            "FG04"
+          ],
+          "labels": [
+            "自然35mm颗粒"
+          ],
+          "scope": "当前镜头成像",
+          "importance": "optional",
+          "adoption": "explicit-choice",
+          "reason": "低至中等可见粒。",
+          "whenConflict": "只改变成像语义，遇到既有同属性值需选赢家。",
+          "source": {
+            "path": "src/shared/parameter-libraries/image-quality.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "胶片颗粒采用自然35mm颗粒，与设备、曝光及实际拍摄条件协调。"
+            ],
+            "short": [
+              "自然35mm颗粒"
+            ]
+          }
+        },
+        {
+          "owner": "image_quality",
+          "variableId": "blacks",
+          "optionIds": [
+            "BL03"
+          ],
+          "labels": [
+            "丰富暗部细节"
+          ],
+          "scope": "当前镜头成像",
+          "importance": "optional",
+          "adoption": "explicit-choice",
+          "reason": "暗处仍能辨衣料。",
+          "whenConflict": "只改变成像语义，遇到既有同属性值需选赢家。",
+          "source": {
+            "path": "src/shared/parameter-libraries/image-quality.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "暗部表现采用丰富暗部细节，与设备、曝光及实际拍摄条件协调。"
+            ],
+            "short": [
+              "丰富暗部细节"
+            ]
+          }
+        },
+        {
+          "owner": "photographic_color",
+          "variableId": "PC_H01_SKIN_POLICY",
+          "optionIds": [
+            "PC_H01_SKIN_POLICY_BASE"
+          ],
+          "labels": [
+            "严格保护基础肤色"
+          ],
+          "scope": "当前单镜按选项语义处理",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "保留当前目标人物基础肤色。",
+          "whenConflict": "已锁固有色、已采用色板和肤色优先；范围不能分离时保留原值。",
+          "source": {
+            "path": "src/shared/parameter-libraries/photographic-color.json",
+            "version": "1.0.0-s02",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "保留人物基础肤色，不因配色预设而整体改变肤色。"
+            ],
+            "short": [
+              "保留人物基础肤色，不因配色预设而改变肤色。"
+            ]
+          }
+        },
+        {
+          "owner": "skin_surface",
+          "variableId": "texture",
+          "optionIds": [
+            "TX03"
+          ],
+          "labels": [
+            "原生真实纹理"
+          ],
+          "scope": "当前已选人物的可见肤质",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "保留真实皮肤微观结构。",
+          "whenConflict": "锁定肤色与妆面优先，不改变身份和妆容。",
+          "source": {
+            "path": "src/shared/parameter-libraries/skin.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "保留真实皮肤微观起伏、毛孔、细纹与自然表面差异。"
+            ],
+            "short": [
+              "原生真实纹理"
+            ]
+          }
+        }
+      ],
+      "moduleAssessment": {
+        "camera_variation": "explicit-choice",
+        "lighting": "explicit-choice",
+        "skin_surface": "explicit-choice",
+        "female_body": "keep-current",
+        "image_quality": "explicit-choice",
+        "photographic_color": "explicit-choice"
+      },
+      "adoptableModules": {
+        "camera_variation": [
+          {
+            "variableId": "focal_length",
+            "optionIds": [
+              "F10"
+            ]
+          },
+          {
+            "variableId": "shot_size",
+            "optionIds": [
+              "S10"
+            ]
+          },
+          {
+            "variableId": "depth_of_field",
+            "optionIds": [
+              "P04"
+            ]
+          }
+        ],
+        "lighting": [
+          {
+            "variableId": "CR",
+            "optionIds": [
+              "CR03"
+            ]
+          }
+        ],
+        "skin_surface": [
+          {
+            "variableId": "texture",
+            "optionIds": [
+              "TX03"
+            ]
+          }
+        ],
+        "image_quality": [
+          {
+            "variableId": "sensor",
+            "optionIds": [
+              "SE05"
+            ]
+          },
+          {
+            "variableId": "highlights",
+            "optionIds": [
+              "HI03"
+            ]
+          },
+          {
+            "variableId": "grain",
+            "optionIds": [
+              "FG04"
+            ]
+          },
+          {
+            "variableId": "blacks",
+            "optionIds": [
+              "BL03"
+            ]
+          }
+        ],
+        "photographic_color": [
+          {
+            "variableId": "PC_H01_SKIN_POLICY",
+            "optionIds": [
+              "PC_H01_SKIN_POLICY_BASE"
+            ]
+          }
+        ]
+      },
+      "preserveCurrent": [
+        "当前面部身份结构",
+        "既定妆容和肤色",
+        "原服装结构及饰品锚点",
+        "已确认姿态、场景与色彩锁",
+        "现有身材比例及当前参考用途"
+      ],
+      "noDefaultBodyChanges": true,
+      "expression": {
+        "full": "50mm 夜景中近，人由已确认侧灯与真实街景反光照亮。远景冷暖点保持原位，彩负亮端和夜色密度各自清楚。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。",
+        "short": "50mm 夜街；侧光照人，原灯点分层，胶片滚降。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。",
+        "use": "human-authored-example",
+        "automatic": false,
+        "sharedBoundary": [
+          "当前面部身份结构",
+          "既定妆容和肤色",
+          "原服装结构及饰品锚点",
+          "已确认姿态、场景与色彩锁",
+          "现有身材比例及当前参考用途"
+        ]
+      },
+      "variant": {
+        "name": "暗部更简洁",
+        "owner": "image_quality",
+        "variableId": "blacks",
+        "before": [
+          "BL03"
+        ],
+        "after": [
+          "BL02"
+        ],
+        "afterLabels": [
+          "自然黑位"
+        ],
+        "fullReplacement": "黑位改自然，仍能追踪人物轮廓与发丝。",
+        "shortReplacement": "自然黑位，保原灯色。",
+        "undo": "恢复原黑位而不影响来源灯色。",
+        "unchanged": [
+          "当前面部身份结构",
+          "既定妆容和肤色",
+          "原服装结构及饰品锚点",
+          "已确认姿态、场景与色彩锁",
+          "现有身材比例及当前参考用途"
+        ]
+      },
+      "visual": {
+        "main": {
+          "status": "pending",
+          "use": "catalog-display",
+          "photoBrief": "真人夜色肖像，街灯来源和浅暗处仍可读。",
+          "checkPositions": "看脸部侧亮与后灯位置，区别 CCD 的轴向影。"
+        },
+        "externalSourceIds": [
+          "P03",
+          "KODAK-PORTRA",
+          "NIKON-WINDOW"
+        ],
+        "bundledAssets": [],
+        "defaultModelAttachments": [],
+        "note": "来源页供主动浏览，研究图例不进入生成槽。"
+      },
+      "acceptance": {
+        "mustSee": [
+          "暖面与冷远景有空间来源及接缝，不能整脸混成彩虹。",
+          "暗部衣料可辨，街灯亮端渐roll不直截。"
+        ],
+        "failureAndCorrection": "统一霓虹滤镜压改肤色时回保色条，先确保物理光源可定位。",
+        "currentLimitations": [
+          "参数已核对，实际采用由当前运行器和确认条件决定。"
+        ]
+      },
+      "conflicts": []
+    },
+    {
+      "researchCoordinate": "F03-05",
+      "stableProductionId": null,
+      "existingContentId": null,
+      "title": "复古时装闪光",
+      "englishTitle": "Vintage Flash Editorial",
+      "family": "F03",
+      "kind": "photographic_portrait",
+      "contentStatus": "content-ready-partial",
+      "sourceCommit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09",
+      "researchGuideCommit": "54e134672399891bfba27c4b4eff73f23b123560",
+      "legacySources": [],
+      "definition": "在现有棚面或商业场景用克制硬闪保留衣装立体折线、短距离投影和表面反光。先读衣装及姿势，再看到照片轻压白端和微细颗粒，它是商业影像中的复古闪光方向。不同于夜间 CCD 抓拍，背景空间受控，服装可读且主灯允许偏轴，成像不靠大范围早期数码噪点。",
+      "scenes": "复古品牌服装型录与派对服装商业照",
+      "inputs": "确认衣装、棚面和闪光灯层",
+      "visualChecks": [
+        "硬闪影缘与服装褶反射处同向且衣料仍能读。",
+        "背景受控，影缘以外有可读黑位，网噪不覆盖衣纹。"
+      ],
+      "nearest": {
+        "coordinate": "F03-01",
+        "controlledComparison": "同人同妆服和站姿，变近轴直闪和实夜环境衰减，亮端改 CCD。"
+      },
+      "peopleStylingAndPerformance": [
+        "原妆维持干净边缘，不能自动增加复古大眼妆。",
+        "展示衣装肩线和下垂结构，既有花纹、纹章保持。"
+      ],
+      "capturePlan": [
+        "50mm 七分身，约 2.5–4m；灯距与墙距分开。",
+        "若存在横向裸灯，硬边投影落本墙；LS/LH 手动，不能虚构第二组闪光。",
+        "胶片过渡细粒，基本锐度让商业衣纹仍清晰。"
+      ],
+      "suggestions": [
+        {
+          "owner": "camera_variation",
+          "variableId": "focal_length",
+          "optionIds": [
+            "F10"
+          ],
+          "labels": [
+            "50mm标准镜头"
+          ],
+          "scope": "当前单镜画幅",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "适合布景、人物与墙影关系。",
+          "whenConflict": "姿态、取景或构图锁冲突时保留原项；派生画幅同组确认。",
+          "source": {
+            "path": "src/shared/parameter-libraries/camera.json",
+            "version": "1.0.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "50mm标准定焦镜头，适中的视野，人物与环境具有自然的视觉比例。"
+            ],
+            "short": [
+              "50mm标准镜头"
+            ]
+          }
+        },
+        {
+          "owner": "camera_variation",
+          "variableId": "shot_size",
+          "optionIds": [
+            "S06"
+          ],
+          "labels": [
+            "七分身景"
+          ],
+          "scope": "当前单镜画幅",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "七分身看剪裁。",
+          "whenConflict": "姿态、取景或构图锁冲突时保留原项；派生画幅同组确认。",
+          "source": {
+            "path": "src/shared/parameter-libraries/camera.json",
+            "version": "1.0.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "从头顶至小腿中段入镜。"
+            ],
+            "short": [
+              "七分身景"
+            ]
+          }
+        },
+        {
+          "owner": "lighting",
+          "variableId": "LS",
+          "optionIds": [
+            "LS06"
+          ],
+          "labels": [
+            "裸灯硬光"
+          ],
+          "scope": "当前已确认的具体光源实例；缺绑定则回光影编辑器",
+          "importance": "manual",
+          "adoption": "manual-in-owner",
+          "reason": "已有硬主灯实例单独核对。",
+          "whenConflict": "沿用原灯位及照明对象，光比或主光冲突时取消。",
+          "source": {
+            "path": "src/shared/parameter-libraries/lighting.json",
+            "version": "1.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "小面积直接光源，形成方向明确的高光与阴影。"
+            ],
+            "short": [
+              "裸灯硬光"
+            ]
+          }
+        },
+        {
+          "owner": "lighting",
+          "variableId": "SD",
+          "optionIds": [
+            "SD05"
+          ],
+          "labels": [
+            "清晰投影"
+          ],
+          "scope": "当前单镜全局光影",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "墙上应有明确可解释投影。",
+          "whenConflict": "沿用原灯位及照明对象，光比或主光冲突时取消。",
+          "source": {
+            "path": "src/shared/parameter-libraries/lighting.json",
+            "version": "1.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "阴影表现采用清晰投影。"
+            ],
+            "short": [
+              "清晰投影"
+            ]
+          }
+        },
+        {
+          "owner": "lighting",
+          "variableId": "SR",
+          "optionIds": [
+            "SR08"
+          ],
+          "labels": [
+            "高光细节保留"
+          ],
+          "scope": "当前单镜全局光影",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "饰面反射保细节。",
+          "whenConflict": "沿用原灯位及照明对象，光比或主光冲突时取消。",
+          "source": {
+            "path": "src/shared/parameter-libraries/lighting.json",
+            "version": "1.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "皮肤高光采用高光细节保留。"
+            ],
+            "short": [
+              "高光细节保留"
+            ]
+          }
+        },
+        {
+          "owner": "image_quality",
+          "variableId": "highlights",
+          "optionIds": [
+            "HI03"
+          ],
+          "labels": [
+            "胶片式高光滚降"
+          ],
+          "scope": "当前镜头成像",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "复古商业模拟不必产生 CCD 截断。",
+          "whenConflict": "只改变成像语义，遇到既有同属性值需选赢家。",
+          "source": {
+            "path": "src/shared/parameter-libraries/image-quality.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "亮部逐渐压缩，形成柔和过渡。"
+            ],
+            "short": [
+              "胶片式高光滚降"
+            ]
+          }
+        },
+        {
+          "owner": "image_quality",
+          "variableId": "grain",
+          "optionIds": [
+            "FG03"
+          ],
+          "labels": [
+            "细腻低感颗粒"
+          ],
+          "scope": "当前镜头成像",
+          "importance": "optional",
+          "adoption": "explicit-choice",
+          "reason": "支持胶片印相观感。",
+          "whenConflict": "只改变成像语义，遇到既有同属性值需选赢家。",
+          "source": {
+            "path": "src/shared/parameter-libraries/image-quality.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "胶片颗粒采用细腻低感颗粒，与设备、曝光及实际拍摄条件协调。"
+            ],
+            "short": [
+              "细腻低感颗粒"
+            ]
+          }
+        },
+        {
+          "owner": "image_quality",
+          "variableId": "sharpness",
+          "optionIds": [
+            "SH03"
+          ],
+          "labels": [
+            "自然光学锐度"
+          ],
+          "scope": "当前镜头成像",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "保持自然锐度和可识别的材质。",
+          "whenConflict": "只改变成像语义，遇到既有同属性值需选赢家。",
+          "source": {
+            "path": "src/shared/parameter-libraries/image-quality.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "保留镜头自然边缘，不额外明显锐化。"
+            ],
+            "short": [
+              "自然光学锐度"
+            ]
+          }
+        },
+        {
+          "owner": "photographic_color",
+          "variableId": "PC_H01_SKIN_POLICY",
+          "optionIds": [
+            "PC_H01_SKIN_POLICY_BASE"
+          ],
+          "labels": [
+            "严格保护基础肤色"
+          ],
+          "scope": "当前单镜按选项语义处理",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "保留当前目标人物基础肤色。",
+          "whenConflict": "已锁固有色、已采用色板和肤色优先；范围不能分离时保留原值。",
+          "source": {
+            "path": "src/shared/parameter-libraries/photographic-color.json",
+            "version": "1.0.0-s02",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "保留人物基础肤色，不因配色预设而整体改变肤色。"
+            ],
+            "short": [
+              "保留人物基础肤色，不因配色预设而改变肤色。"
+            ]
+          }
+        },
+        {
+          "owner": "skin_surface",
+          "variableId": "texture",
+          "optionIds": [
+            "TX03"
+          ],
+          "labels": [
+            "原生真实纹理"
+          ],
+          "scope": "当前已选人物的可见肤质",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "保留真实皮肤微观结构。",
+          "whenConflict": "锁定肤色与妆面优先，不改变身份和妆容。",
+          "source": {
+            "path": "src/shared/parameter-libraries/skin.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "保留真实皮肤微观起伏、毛孔、细纹与自然表面差异。"
+            ],
+            "short": [
+              "原生真实纹理"
+            ]
+          }
+        }
+      ],
+      "moduleAssessment": {
+        "camera_variation": "explicit-choice",
+        "lighting": "explicit-choice",
+        "skin_surface": "explicit-choice",
+        "female_body": "keep-current",
+        "image_quality": "explicit-choice",
+        "photographic_color": "explicit-choice"
+      },
+      "adoptableModules": {
+        "camera_variation": [
+          {
+            "variableId": "focal_length",
+            "optionIds": [
+              "F10"
+            ]
+          },
+          {
+            "variableId": "shot_size",
+            "optionIds": [
+              "S06"
+            ]
+          }
+        ],
+        "lighting": [
+          {
+            "variableId": "SD",
+            "optionIds": [
+              "SD05"
+            ]
+          },
+          {
+            "variableId": "SR",
+            "optionIds": [
+              "SR08"
+            ]
+          }
+        ],
+        "skin_surface": [
+          {
+            "variableId": "texture",
+            "optionIds": [
+              "TX03"
+            ]
+          }
+        ],
+        "image_quality": [
+          {
+            "variableId": "highlights",
+            "optionIds": [
+              "HI03"
+            ]
+          },
+          {
+            "variableId": "grain",
+            "optionIds": [
+              "FG03"
+            ]
+          },
+          {
+            "variableId": "sharpness",
+            "optionIds": [
+              "SH03"
+            ]
+          }
+        ],
+        "photographic_color": [
+          {
+            "variableId": "PC_H01_SKIN_POLICY",
+            "optionIds": [
+              "PC_H01_SKIN_POLICY_BASE"
+            ]
+          }
+        ]
+      },
+      "preserveCurrent": [
+        "当前面部身份结构",
+        "既定妆容和肤色",
+        "原服装结构及饰品锚点",
+        "已确认姿态、场景与色彩锁",
+        "现有身材比例及当前参考用途"
+      ],
+      "noDefaultBodyChanges": true,
+      "expression": {
+        "full": "50mm 七分身，沿现有硬闪保剪裁亮边与短墙影，成像仅作轻复古胶片过渡。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。",
+        "short": "50mm 七分身，硬闪墙影、衣料清晰、细颗粒。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。",
+        "use": "human-authored-example",
+        "automatic": false,
+        "sharedBoundary": [
+          "当前面部身份结构",
+          "既定妆容和肤色",
+          "原服装结构及饰品锚点",
+          "已确认姿态、场景与色彩锁",
+          "现有身材比例及当前参考用途"
+        ]
+      },
+      "variant": {
+        "name": "自然亮部",
+        "owner": "image_quality",
+        "variableId": "highlights",
+        "before": [
+          "HI03"
+        ],
+        "after": [
+          "HI02"
+        ],
+        "afterLabels": [
+          "自然高光过渡"
+        ],
+        "fullReplacement": "保硬闪真实反射，取消胶片式滚降用自然亮端。",
+        "shortReplacement": "自然亮端，硬闪不变化。",
+        "undo": "恢复之前成像高光，不动灯层。",
+        "unchanged": [
+          "当前面部身份结构",
+          "既定妆容和肤色",
+          "原服装结构及饰品锚点",
+          "已确认姿态、场景与色彩锁",
+          "现有身材比例及当前参考用途"
+        ]
+      },
+      "visual": {
+        "main": {
+          "status": "pending",
+          "use": "catalog-display",
+          "photoBrief": "单人受控商业照片，背景清晰短影。",
+          "checkPositions": "对照衣摆折射与墙影，暗侧仍见衣料。"
+        },
+        "externalSourceIds": [
+          "R02-S02",
+          "PROFOTO-HARD"
+        ],
+        "bundledAssets": [],
+        "defaultModelAttachments": [],
+        "note": "来源页供主动浏览，研究图例不进入生成槽。"
+      },
+      "acceptance": {
+        "mustSee": [
+          "硬闪影缘与服装褶反射处同向且衣料仍能读。",
+          "背景受控，影缘以外有可读黑位，网噪不覆盖衣纹。"
+        ],
+        "failureAndCorrection": "近处过曝扩大至整脸时减闪强和反光，避免高光再叠加描述。",
+        "currentLimitations": [
+          "硬闪灯实例回 Lighting 手动确认。"
+        ]
+      },
+      "conflicts": []
+    },
+    {
+      "researchCoordinate": "F03-06",
+      "stableProductionId": null,
+      "existingContentId": null,
+      "title": "黑白银盐肖像",
+      "englishTitle": "Silver-Gelatin Inspired B&W",
+      "family": "F03",
+      "kind": "photographic_portrait",
+      "contentStatus": "content-ready",
+      "sourceCommit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09",
+      "researchGuideCommit": "54e134672399891bfba27c4b4eff73f23b123560",
+      "legacySources": [],
+      "definition": "把灰阶和细银盐颗粒作为主语言，黑色衣装、灰背景与脸的中间调互相分开。优先读脸部的暗亮结构，再读深处轮廓与织物。与油画式摄影相比，允许明确的颗粒与单色成像，但保留真实摄影边缘。黑白银盐是工艺参照，样片若无记录不声称真胶卷或印相。",
+      "scenes": "单色人物卡、肖像灯光练习及编辑写真",
+      "inputs": "当前人物、妆服及明确允许画面黑白转换的选择",
+      "visualChecks": [
+        "黑衣和背景有灰阶差，脸在中间调可见纹理。",
+        "颗粒非彩噪，亮脸与最暗部的细节都有层。"
+      ],
+      "nearest": {
+        "coordinate": "F08-01",
+        "controlledComparison": "同人物光线与衣服，保暗部形体，但呈彩色与透明高光过渡，移除银盐颗粒。"
+      },
+      "peopleStylingAndPerformance": [
+        "原妆和衣装仍保结构，色彩表现只有用户确认转为黑白。",
+        "避免微表情和衣领边缘被同色块吞没。"
+      ],
+      "capturePlan": [
+        "85mm 头肩，约 1.4–2m，保持阴暗部边界。",
+        "现有侧柔光保灰阶，适度 4:1。",
+        "黑白胶片和银盐颗粒选项；若色彩锁不允许转换，保原照，仅参考层次。"
+      ],
+      "suggestions": [
+        {
+          "owner": "camera_variation",
+          "variableId": "focal_length",
+          "optionIds": [
+            "F13"
+          ],
+          "labels": [
+            "85mm人像镜头"
+          ],
+          "scope": "当前单镜画幅",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "脸正侧边界自然。",
+          "whenConflict": "姿态、取景或构图锁冲突时保留原项；派生画幅同组确认。",
+          "source": {
+            "path": "src/shared/parameter-libraries/camera.json",
+            "version": "1.0.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "85mm中长焦镜头，适合较远机位的人像摄影，人物面部比例自然。"
+            ],
+            "short": [
+              "85mm人像镜头"
+            ]
+          }
+        },
+        {
+          "owner": "camera_variation",
+          "variableId": "shot_size",
+          "optionIds": [
+            "S11"
+          ],
+          "labels": [
+            "头肩近景"
+          ],
+          "scope": "当前单镜画幅",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "读银盐细节和眼眉。",
+          "whenConflict": "姿态、取景或构图锁冲突时保留原项；派生画幅同组确认。",
+          "source": {
+            "path": "src/shared/parameter-libraries/camera.json",
+            "version": "1.0.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "头部与肩部入镜，突出面部与表情。"
+            ],
+            "short": [
+              "头肩近景"
+            ]
+          }
+        },
+        {
+          "owner": "lighting",
+          "variableId": "CR",
+          "optionIds": [
+            "CR03"
+          ],
+          "labels": [
+            "4:1"
+          ],
+          "scope": "当前单镜全局光影",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "分出亮、灰、暗三个层。",
+          "whenConflict": "沿用原灯位及照明对象，光比或主光冲突时取消。",
+          "source": {
+            "path": "src/shared/parameter-libraries/lighting.json",
+            "version": "1.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "人物光比采用4:1。"
+            ],
+            "short": [
+              "4:1"
+            ]
+          }
+        },
+        {
+          "owner": "image_quality",
+          "variableId": "sensor",
+          "optionIds": [
+            "SE07"
+          ],
+          "labels": [
+            "黑白胶片"
+          ],
+          "scope": "当前镜头成像",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "黑白胶片模拟，需显式接受单色。",
+          "whenConflict": "只改变成像语义，遇到既有同属性值需选赢家。",
+          "source": {
+            "path": "src/shared/parameter-libraries/image-quality.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "感光介质采用黑白胶片，与设备、曝光及实际拍摄条件协调。"
+            ],
+            "short": [
+              "黑白胶片"
+            ]
+          }
+        },
+        {
+          "owner": "image_quality",
+          "variableId": "color_science",
+          "optionIds": [
+            "CS14"
+          ],
+          "labels": [
+            "自然黑白"
+          ],
+          "scope": "当前镜头成像",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "明确黑白成像，只在无颜色保留冲突时采用。",
+          "whenConflict": "只改变成像语义，遇到既有同属性值需选赢家。",
+          "source": {
+            "path": "src/shared/parameter-libraries/image-quality.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "色彩科学采用自然黑白，与设备、曝光及实际拍摄条件协调。"
+            ],
+            "short": [
+              "自然黑白"
+            ]
+          }
+        },
+        {
+          "owner": "image_quality",
+          "variableId": "grain",
+          "optionIds": [
+            "FG08"
+          ],
+          "labels": [
+            "黑白银盐颗粒"
+          ],
+          "scope": "当前镜头成像",
+          "importance": "optional",
+          "adoption": "explicit-choice",
+          "reason": "参考老银盐黑白颗粒。",
+          "whenConflict": "只改变成像语义，遇到既有同属性值需选赢家。",
+          "source": {
+            "path": "src/shared/parameter-libraries/image-quality.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "胶片颗粒采用黑白银盐颗粒，与设备、曝光及实际拍摄条件协调。"
+            ],
+            "short": [
+              "黑白银盐颗粒"
+            ]
+          }
+        },
+        {
+          "owner": "image_quality",
+          "variableId": "blacks",
+          "optionIds": [
+            "BL03"
+          ],
+          "labels": [
+            "丰富暗部细节"
+          ],
+          "scope": "当前镜头成像",
+          "importance": "optional",
+          "adoption": "explicit-choice",
+          "reason": "黑位保织物，不压死暗部。",
+          "whenConflict": "只改变成像语义，遇到既有同属性值需选赢家。",
+          "source": {
+            "path": "src/shared/parameter-libraries/image-quality.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "暗部表现采用丰富暗部细节，与设备、曝光及实际拍摄条件协调。"
+            ],
+            "short": [
+              "丰富暗部细节"
+            ]
+          }
+        },
+        {
+          "owner": "photographic_color",
+          "variableId": "PC_H01_SKIN_POLICY",
+          "optionIds": [
+            "PC_H01_SKIN_POLICY_BASE"
+          ],
+          "labels": [
+            "严格保护基础肤色"
+          ],
+          "scope": "当前单镜按选项语义处理",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "保留当前目标人物基础肤色。",
+          "whenConflict": "已锁固有色、已采用色板和肤色优先；范围不能分离时保留原值。",
+          "source": {
+            "path": "src/shared/parameter-libraries/photographic-color.json",
+            "version": "1.0.0-s02",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "保留人物基础肤色，不因配色预设而整体改变肤色。"
+            ],
+            "short": [
+              "保留人物基础肤色，不因配色预设而改变肤色。"
+            ]
+          }
+        },
+        {
+          "owner": "skin_surface",
+          "variableId": "texture",
+          "optionIds": [
+            "TX03"
+          ],
+          "labels": [
+            "原生真实纹理"
+          ],
+          "scope": "当前已选人物的可见肤质",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "保留真实皮肤微观结构。",
+          "whenConflict": "锁定肤色与妆面优先，不改变身份和妆容。",
+          "source": {
+            "path": "src/shared/parameter-libraries/skin.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "保留真实皮肤微观起伏、毛孔、细纹与自然表面差异。"
+            ],
+            "short": [
+              "原生真实纹理"
+            ]
+          }
+        }
+      ],
+      "moduleAssessment": {
+        "camera_variation": "explicit-choice",
+        "lighting": "explicit-choice",
+        "skin_surface": "explicit-choice",
+        "female_body": "keep-current",
+        "image_quality": "explicit-choice",
+        "photographic_color": "explicit-choice"
+      },
+      "adoptableModules": {
+        "camera_variation": [
+          {
+            "variableId": "focal_length",
+            "optionIds": [
+              "F13"
+            ]
+          },
+          {
+            "variableId": "shot_size",
+            "optionIds": [
+              "S11"
+            ]
+          }
+        ],
+        "lighting": [
+          {
+            "variableId": "CR",
+            "optionIds": [
+              "CR03"
+            ]
+          }
+        ],
+        "skin_surface": [
+          {
+            "variableId": "texture",
+            "optionIds": [
+              "TX03"
+            ]
+          }
+        ],
+        "image_quality": [
+          {
+            "variableId": "sensor",
+            "optionIds": [
+              "SE07"
+            ]
+          },
+          {
+            "variableId": "color_science",
+            "optionIds": [
+              "CS14"
+            ]
+          },
+          {
+            "variableId": "grain",
+            "optionIds": [
+              "FG08"
+            ]
+          },
+          {
+            "variableId": "blacks",
+            "optionIds": [
+              "BL03"
+            ]
+          }
+        ],
+        "photographic_color": [
+          {
+            "variableId": "PC_H01_SKIN_POLICY",
+            "optionIds": [
+              "PC_H01_SKIN_POLICY_BASE"
+            ]
+          }
+        ]
+      },
+      "preserveCurrent": [
+        "当前面部身份结构",
+        "既定妆容和肤色",
+        "原服装结构及饰品锚点",
+        "已确认姿态、场景与色彩锁",
+        "现有身材比例及当前参考用途"
+      ],
+      "noDefaultBodyChanges": true,
+      "expression": {
+        "full": "经明确选择的 85mm 黑白头肩，侧光给脸与暗衣分灰阶，银盐颗粒克制，眼眉及衣料细节保留。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。",
+        "short": "85mm 黑白头肩，侧光分灰阶，银盐颗粒与暗部细节。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。",
+        "use": "human-authored-example",
+        "automatic": false,
+        "sharedBoundary": [
+          "当前面部身份结构",
+          "既定妆容和肤色",
+          "原服装结构及饰品锚点",
+          "已确认姿态、场景与色彩锁",
+          "现有身材比例及当前参考用途"
+        ]
+      },
+      "variant": {
+        "name": "颗粒更克制",
+        "owner": "image_quality",
+        "variableId": "grain",
+        "before": [
+          "FG08"
+        ],
+        "after": [
+          "FG02"
+        ],
+        "afterLabels": [
+          "极细胶片颗粒"
+        ],
+        "fullReplacement": "换极细颗粒，让中间调更连贯，保持黑白与黑位。",
+        "shortReplacement": "极细颗粒，保灰阶。",
+        "undo": "撤销颗粒变化不恢复彩色属性。",
+        "unchanged": [
+          "当前面部身份结构",
+          "既定妆容和肤色",
+          "原服装结构及饰品锚点",
+          "已确认姿态、场景与色彩锁",
+          "现有身材比例及当前参考用途"
+        ]
+      },
+      "visual": {
+        "main": {
+          "status": "pending",
+          "use": "catalog-display",
+          "photoBrief": "有真实黑白工序或明确模拟标记的单人照片。",
+          "checkPositions": "比对颊的中灰与深背景、暗衣之间的分离。"
+        },
+        "externalSourceIds": [
+          "ILFORD-HP5",
+          "NIKON-PORTRAIT"
+        ],
+        "bundledAssets": [],
+        "defaultModelAttachments": [],
+        "note": "来源页供主动浏览，研究图例不进入生成槽。"
+      },
+      "acceptance": {
+        "mustSee": [
+          "黑衣和背景有灰阶差，脸在中间调可见纹理。",
+          "颗粒非彩噪，亮脸与最暗部的细节都有层。"
+        ],
+        "failureAndCorrection": "先处理光比与黑位，不能靠全局强对比制造银盐效果。",
+        "currentLimitations": [
+          "参数已核对，实际采用由当前运行器和确认条件决定。"
+        ]
+      },
+      "conflicts": [
+        "若肤色或衣装锁包括成片颜色，CS14/SE07 必须取消或由使用者独立改锁。"
+      ]
+    },
+    {
+      "researchCoordinate": "F04-02",
+      "stableProductionId": null,
+      "existingContentId": null,
+      "title": "戏剧性层景肖像",
+      "englishTitle": "Layered Cinematic Portrait",
+      "family": "F04",
+      "kind": "photographic_portrait",
+      "contentStatus": "content-ready",
+      "sourceCommit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09",
+      "researchGuideCommit": "54e134672399891bfba27c4b4eff73f23b123560",
+      "legacySources": [
+        "PS08"
+      ],
+      "definition": "让观众从一个可解释的前景缝隙向内看人，主角位于中景，后景有较小的光或线收束。三层的投影、尺度和遮挡同时建立亲疏及压力。比孤立剧照更倚赖有厚度的前景界面，而非一段无遮的空域。名称是映作对前中后层叙事机位和焦点分配的工作术语。",
+      "scenes": "门框内侧、窗棂、前景物遮挡的剧照",
+      "inputs": "当前镜头已确认可遮挡的前景与人物姿势",
+      "visualChecks": [
+        "前景确实遮到中景的一部分且方向一致，不能像漂浮框。",
+        "人物眼或姿态清晰，后景层的光或透视可见。"
+      ],
+      "nearest": {
+        "coordinate": "F04-01",
+        "controlledComparison": "保持场景与姿态，移动相机到没有遮挡的视线并突出唯一事件落点。"
+      },
+      "peopleStylingAndPerformance": [
+        "保原眼妆和脸形，发丝不被门框掩掉全部。",
+        "身体围绕桌面或柱侧实际停靠，肢体与前景遮挡关系一致。"
+      ],
+      "capturePlan": [
+        "50mm 中全景，约 2.5–4m，前景贴近镜头但不遮关键脸。",
+        "前景较暗、中景受照、后景示深，沿实际空间灯。",
+        "用中景焦点与分离灰度控制视线。"
+      ],
+      "suggestions": [
+        {
+          "owner": "camera_variation",
+          "variableId": "focal_length",
+          "optionIds": [
+            "F10"
+          ],
+          "labels": [
+            "50mm标准镜头"
+          ],
+          "scope": "当前单镜画幅",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "可缩窄前景通道。",
+          "whenConflict": "姿态、取景或构图锁冲突时保留原项；派生画幅同组确认。",
+          "source": {
+            "path": "src/shared/parameter-libraries/camera.json",
+            "version": "1.0.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "50mm标准定焦镜头，适中的视野，人物与环境具有自然的视觉比例。"
+            ],
+            "short": [
+              "50mm标准镜头"
+            ]
+          }
+        },
+        {
+          "owner": "camera_variation",
+          "variableId": "shot_size",
+          "optionIds": [
+            "S07"
+          ],
+          "labels": [
+            "中全景"
+          ],
+          "scope": "当前单镜画幅",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "给前中后留足面积。",
+          "whenConflict": "姿态、取景或构图锁冲突时保留原项；派生画幅同组确认。",
+          "source": {
+            "path": "src/shared/parameter-libraries/camera.json",
+            "version": "1.0.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "从头顶至膝盖附近入镜。"
+            ],
+            "short": [
+              "中全景"
+            ]
+          }
+        },
+        {
+          "owner": "camera_variation",
+          "variableId": "composition",
+          "optionIds": [
+            "C10"
+          ],
+          "labels": [
+            "前景遮挡构图"
+          ],
+          "scope": "当前单镜画幅",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "明确前景遮挡入口。",
+          "whenConflict": "姿态、取景或构图锁冲突时保留原项；派生画幅同组确认。",
+          "source": {
+            "path": "src/shared/parameter-libraries/camera.json",
+            "version": "1.0.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "利用已有环境物体形成局部前景遮挡，增强空间层次。"
+            ],
+            "short": [
+              "前景遮挡构图"
+            ]
+          }
+        },
+        {
+          "owner": "camera_variation",
+          "variableId": "depth_of_field",
+          "optionIds": [
+            "P05"
+          ],
+          "labels": [
+            "中等景深"
+          ],
+          "scope": "当前单镜画幅",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "中景为焦，保层次。",
+          "whenConflict": "姿态、取景或构图锁冲突时保留原项；派生画幅同组确认。",
+          "source": {
+            "path": "src/shared/parameter-libraries/camera.json",
+            "version": "1.0.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "f/4光圈，人物主要部分清楚，环境保留一定细节。"
+            ],
+            "short": [
+              "中等景深"
+            ]
+          }
+        },
+        {
+          "owner": "photographic_color",
+          "variableId": "PC_C03_VALUE_SEP",
+          "optionIds": [
+            "PC_C03_VALUE_SEP_CLEAR"
+          ],
+          "labels": [
+            "明确明度分离"
+          ],
+          "scope": "当前单镜按选项语义处理",
+          "importance": "optional",
+          "adoption": "explicit-choice",
+          "reason": "区分不同距离的明暗。",
+          "whenConflict": "已锁固有色、已采用色板和肤色优先；范围不能分离时保留原值。",
+          "source": {
+            "path": "src/shared/parameter-libraries/photographic-color.json",
+            "version": "1.0.0-s02",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "主体与背景保持清晰明度差，增强轮廓可读性。"
+            ],
+            "short": [
+              "主体与背景保持清晰明度差，增强轮廓可读性。"
+            ]
+          }
+        },
+        {
+          "owner": "lighting",
+          "variableId": "SD",
+          "optionIds": [
+            "SD07"
+          ],
+          "labels": [
+            "接触阴影"
+          ],
+          "scope": "当前单镜全局光影",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "场景接触影解释遮挡。",
+          "whenConflict": "沿用原灯位及照明对象，光比或主光冲突时取消。",
+          "source": {
+            "path": "src/shared/parameter-libraries/lighting.json",
+            "version": "1.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "阴影表现采用接触阴影。"
+            ],
+            "short": [
+              "接触阴影"
+            ]
+          }
+        },
+        {
+          "owner": "image_quality",
+          "variableId": "sharpness",
+          "optionIds": [
+            "SH03"
+          ],
+          "labels": [
+            "自然光学锐度"
+          ],
+          "scope": "当前镜头成像",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "保持自然锐度和可识别的材质。",
+          "whenConflict": "只改变成像语义，遇到既有同属性值需选赢家。",
+          "source": {
+            "path": "src/shared/parameter-libraries/image-quality.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "保留镜头自然边缘，不额外明显锐化。"
+            ],
+            "short": [
+              "自然光学锐度"
+            ]
+          }
+        },
+        {
+          "owner": "skin_surface",
+          "variableId": "texture",
+          "optionIds": [
+            "TX03"
+          ],
+          "labels": [
+            "原生真实纹理"
+          ],
+          "scope": "当前已选人物的可见肤质",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "保留真实皮肤微观结构。",
+          "whenConflict": "锁定肤色与妆面优先，不改变身份和妆容。",
+          "source": {
+            "path": "src/shared/parameter-libraries/skin.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "保留真实皮肤微观起伏、毛孔、细纹与自然表面差异。"
+            ],
+            "short": [
+              "原生真实纹理"
+            ]
+          }
+        }
+      ],
+      "moduleAssessment": {
+        "camera_variation": "explicit-choice",
+        "lighting": "explicit-choice",
+        "skin_surface": "explicit-choice",
+        "female_body": "keep-current",
+        "image_quality": "explicit-choice",
+        "photographic_color": "explicit-choice"
+      },
+      "adoptableModules": {
+        "camera_variation": [
+          {
+            "variableId": "focal_length",
+            "optionIds": [
+              "F10"
+            ]
+          },
+          {
+            "variableId": "shot_size",
+            "optionIds": [
+              "S07"
+            ]
+          },
+          {
+            "variableId": "composition",
+            "optionIds": [
+              "C10"
+            ]
+          },
+          {
+            "variableId": "depth_of_field",
+            "optionIds": [
+              "P05"
+            ]
+          }
+        ],
+        "lighting": [
+          {
+            "variableId": "SD",
+            "optionIds": [
+              "SD07"
+            ]
+          }
+        ],
+        "skin_surface": [
+          {
+            "variableId": "texture",
+            "optionIds": [
+              "TX03"
+            ]
+          }
+        ],
+        "image_quality": [
+          {
+            "variableId": "sharpness",
+            "optionIds": [
+              "SH03"
+            ]
+          }
+        ],
+        "photographic_color": [
+          {
+            "variableId": "PC_C03_VALUE_SEP",
+            "optionIds": [
+              "PC_C03_VALUE_SEP_CLEAR"
+            ]
+          }
+        ]
+      },
+      "preserveCurrent": [
+        "当前面部身份结构",
+        "既定妆容和肤色",
+        "原服装结构及饰品锚点",
+        "已确认姿态、场景与色彩锁",
+        "现有身材比例及当前参考用途"
+      ],
+      "noDefaultBodyChanges": true,
+      "expression": {
+        "full": "50mm 中全景，以真实前景物遮边，人物中景清楚，后层保方向线索，各层接触影合理。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。",
+        "short": "50mm 层景，真前景遮边、人居中景、后景可读。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。",
+        "use": "human-authored-example",
+        "automatic": false,
+        "sharedBoundary": [
+          "当前面部身份结构",
+          "既定妆容和肤色",
+          "原服装结构及饰品锚点",
+          "已确认姿态、场景与色彩锁",
+          "现有身材比例及当前参考用途"
+        ]
+      },
+      "variant": {
+        "name": "增加后景可读",
+        "owner": "camera_variation",
+        "variableId": "depth_of_field",
+        "before": [
+          "P05"
+        ],
+        "after": [
+          "P06"
+        ],
+        "afterLabels": [
+          "较深景深"
+        ],
+        "fullReplacement": "保前景构图，后景的空间线索更明确。",
+        "shortReplacement": "较深景深，后景可读。",
+        "undo": "撤景深变更，保前景遮挡和角色。",
+        "unchanged": [
+          "当前面部身份结构",
+          "既定妆容和肤色",
+          "原服装结构及饰品锚点",
+          "已确认姿态、场景与色彩锁",
+          "现有身材比例及当前参考用途"
+        ]
+      },
+      "visual": {
+        "main": {
+          "status": "pending",
+          "use": "catalog-display",
+          "photoBrief": "一张由真实门框或前景分层的剧照。",
+          "checkPositions": "定位前景遮挡边和后层收束。"
+        },
+        "externalSourceIds": [
+          "P03",
+          "P04"
+        ],
+        "bundledAssets": [],
+        "defaultModelAttachments": [],
+        "note": "来源页供主动浏览，研究图例不进入生成槽。"
+      },
+      "acceptance": {
+        "mustSee": [
+          "前景确实遮到中景的一部分且方向一致，不能像漂浮框。",
+          "人物眼或姿态清晰，后景层的光或透视可见。"
+        ],
+        "failureAndCorrection": "前景遮脸无法读身份时调整机位而非补一张脸。",
+        "currentLimitations": [
+          "参数已核对，实际采用由当前运行器和确认条件决定。"
+        ]
+      },
+      "conflicts": []
+    },
+    {
+      "researchCoordinate": "F04-03",
+      "stableProductionId": null,
+      "existingContentId": null,
+      "title": "悬疑倒影人像",
+      "englishTitle": "Reflective Suspense",
+      "family": "F04",
+      "kind": "photographic_portrait",
+      "contentStatus": "content-ready-partial",
+      "sourceCommit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09",
+      "researchGuideCommit": "54e134672399891bfba27c4b4eff73f23b123560",
+      "legacySources": [
+        "PS09"
+      ],
+      "definition": "使用真实镜面或玻璃把同一人物的实像和反射纳入一个摄影空间。先看清真人，再通过镜框、视线与反射尺度理解尚未显露的一侧。比戏剧层景多一条精确的光学对称关系，不可把反射看成第二个人或允许独立装扮。命名为映作的悬疑构图，用于镜像空间阅读。",
+      "scenes": "镜边、夜窗、走廊反光中的原人物照片",
+      "inputs": "明确可用镜面和已确认原人物／装扮与视线",
+      "visualChecks": [
+        "镜面有物理边界，照面内只出现同一个人的结构与左右映射。",
+        "实像与反射视线、高度与前后尺度能够对应。"
+      ],
+      "nearest": {
+        "coordinate": "F04-02",
+        "controlledComparison": "固定镜面、人物和姿态，换遮挡角度让反射出幅，只保前中后景纵深。"
+      },
+      "peopleStylingAndPerformance": [
+        "镜像的妆服跟随原人物，允许自然左右镜像，不独立选择饰件。",
+        "保证肩头转角与眼神能在镜面对应，避免镜前动作不可能。"
+      ],
+      "capturePlan": [
+        "50mm 中近景约 2–3m，斜向拍镜；保镜框一截。",
+        "现有主光同时解释脸和镜面，不添加另一人物面光。",
+        "反射稍低反差但仍能识别同人，保实际玻璃色及妆服色。"
+      ],
+      "suggestions": [
+        {
+          "owner": "camera_variation",
+          "variableId": "focal_length",
+          "optionIds": [
+            "F10"
+          ],
+          "labels": [
+            "50mm标准镜头"
+          ],
+          "scope": "当前单镜画幅",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "同框保较自然的反射比例。",
+          "whenConflict": "姿态、取景或构图锁冲突时保留原项；派生画幅同组确认。",
+          "source": {
+            "path": "src/shared/parameter-libraries/camera.json",
+            "version": "1.0.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "50mm标准定焦镜头，适中的视野，人物与环境具有自然的视觉比例。"
+            ],
+            "short": [
+              "50mm标准镜头"
+            ]
+          }
+        },
+        {
+          "owner": "camera_variation",
+          "variableId": "shot_size",
+          "optionIds": [
+            "S10"
+          ],
+          "labels": [
+            "中近景"
+          ],
+          "scope": "当前单镜画幅",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "同时看到人、镜框和反射。",
+          "whenConflict": "姿态、取景或构图锁冲突时保留原项；派生画幅同组确认。",
+          "source": {
+            "path": "src/shared/parameter-libraries/camera.json",
+            "version": "1.0.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "从头顶至胸口附近入镜。"
+            ],
+            "short": [
+              "中近景"
+            ]
+          }
+        },
+        {
+          "owner": "camera_variation",
+          "variableId": "depth_of_field",
+          "optionIds": [
+            "P06"
+          ],
+          "labels": [
+            "较深景深"
+          ],
+          "scope": "当前单镜画幅",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "唯一次看到可读实像及镜中内容。",
+          "whenConflict": "姿态、取景或构图锁冲突时保留原项；派生画幅同组确认。",
+          "source": {
+            "path": "src/shared/parameter-libraries/camera.json",
+            "version": "1.0.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "f/5.6光圈，人物与周围环境具有较充分的清晰范围。"
+            ],
+            "short": [
+              "较深景深"
+            ]
+          }
+        },
+        {
+          "owner": "camera_variation",
+          "variableId": "composition",
+          "optionIds": [
+            "C09"
+          ],
+          "labels": [
+            "框架式构图"
+          ],
+          "scope": "当前单镜画幅",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "利用真实镜框。",
+          "whenConflict": "姿态、取景或构图锁冲突时保留原项；派生画幅同组确认。",
+          "source": {
+            "path": "src/shared/parameter-libraries/camera.json",
+            "version": "1.0.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "利用门框、窗框或合理的前景结构形成视觉框架。"
+            ],
+            "short": [
+              "框架式构图"
+            ]
+          }
+        },
+        {
+          "owner": "image_quality",
+          "variableId": "highlights",
+          "optionIds": [
+            "HI01"
+          ],
+          "labels": [
+            "完整高光细节"
+          ],
+          "scope": "当前镜头成像",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "亮点别吞掉镜框边。",
+          "whenConflict": "只改变成像语义，遇到既有同属性值需选赢家。",
+          "source": {
+            "path": "src/shared/parameter-libraries/image-quality.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "高光表现采用完整高光细节，与设备、曝光及实际拍摄条件协调。"
+            ],
+            "short": [
+              "完整高光细节"
+            ]
+          }
+        },
+        {
+          "owner": "image_quality",
+          "variableId": "sharpness",
+          "optionIds": [
+            "SH03"
+          ],
+          "labels": [
+            "自然光学锐度"
+          ],
+          "scope": "当前镜头成像",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "保持自然锐度和可识别的材质。",
+          "whenConflict": "只改变成像语义，遇到既有同属性值需选赢家。",
+          "source": {
+            "path": "src/shared/parameter-libraries/image-quality.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "保留镜头自然边缘，不额外明显锐化。"
+            ],
+            "short": [
+              "自然光学锐度"
+            ]
+          }
+        },
+        {
+          "owner": "photographic_color",
+          "variableId": "PC_H01_SKIN_POLICY",
+          "optionIds": [
+            "PC_H01_SKIN_POLICY_BASE"
+          ],
+          "labels": [
+            "严格保护基础肤色"
+          ],
+          "scope": "当前单镜按选项语义处理",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "保留当前目标人物基础肤色。",
+          "whenConflict": "已锁固有色、已采用色板和肤色优先；范围不能分离时保留原值。",
+          "source": {
+            "path": "src/shared/parameter-libraries/photographic-color.json",
+            "version": "1.0.0-s02",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "保留人物基础肤色，不因配色预设而整体改变肤色。"
+            ],
+            "short": [
+              "保留人物基础肤色，不因配色预设而改变肤色。"
+            ]
+          }
+        },
+        {
+          "owner": "skin_surface",
+          "variableId": "texture",
+          "optionIds": [
+            "TX03"
+          ],
+          "labels": [
+            "原生真实纹理"
+          ],
+          "scope": "当前已选人物的可见肤质",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "保留真实皮肤微观结构。",
+          "whenConflict": "锁定肤色与妆面优先，不改变身份和妆容。",
+          "source": {
+            "path": "src/shared/parameter-libraries/skin.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "保留真实皮肤微观起伏、毛孔、细纹与自然表面差异。"
+            ],
+            "short": [
+              "原生真实纹理"
+            ]
+          }
+        }
+      ],
+      "moduleAssessment": {
+        "camera_variation": "explicit-choice",
+        "lighting": "keep-current",
+        "skin_surface": "explicit-choice",
+        "female_body": "keep-current",
+        "image_quality": "explicit-choice",
+        "photographic_color": "explicit-choice"
+      },
+      "adoptableModules": {
+        "camera_variation": [
+          {
+            "variableId": "focal_length",
+            "optionIds": [
+              "F10"
+            ]
+          },
+          {
+            "variableId": "shot_size",
+            "optionIds": [
+              "S10"
+            ]
+          },
+          {
+            "variableId": "depth_of_field",
+            "optionIds": [
+              "P06"
+            ]
+          },
+          {
+            "variableId": "composition",
+            "optionIds": [
+              "C09"
+            ]
+          }
+        ],
+        "skin_surface": [
+          {
+            "variableId": "texture",
+            "optionIds": [
+              "TX03"
+            ]
+          }
+        ],
+        "image_quality": [
+          {
+            "variableId": "highlights",
+            "optionIds": [
+              "HI01"
+            ]
+          },
+          {
+            "variableId": "sharpness",
+            "optionIds": [
+              "SH03"
+            ]
+          }
+        ],
+        "photographic_color": [
+          {
+            "variableId": "PC_H01_SKIN_POLICY",
+            "optionIds": [
+              "PC_H01_SKIN_POLICY_BASE"
+            ]
+          }
+        ]
+      },
+      "preserveCurrent": [
+        "当前面部身份结构",
+        "既定妆容和肤色",
+        "原服装结构及饰品锚点",
+        "已确认姿态、场景与色彩锁",
+        "现有身材比例及当前参考用途"
+      ],
+      "noDefaultBodyChanges": true,
+      "expression": {
+        "full": "50mm 中近，画幅内保真实镜框、固定人物和同一人的反射。两像的姿势、妆服及光位跟同一空间。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。",
+        "short": "50mm 中近，真镜框、同人实像与反射、光向一致。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。",
+        "use": "human-authored-example",
+        "automatic": false,
+        "sharedBoundary": [
+          "当前面部身份结构",
+          "既定妆容和肤色",
+          "原服装结构及饰品锚点",
+          "已确认姿态、场景与色彩锁",
+          "现有身材比例及当前参考用途"
+        ]
+      },
+      "variant": {
+        "name": "容纳更多镜框",
+        "owner": "camera_variation",
+        "variableId": "shot_size",
+        "before": [
+          "S10"
+        ],
+        "after": [
+          "S09"
+        ],
+        "afterLabels": [
+          "半身中景"
+        ],
+        "fullReplacement": "半身取景带镜框与肩位，保同一人反射。",
+        "shortReplacement": "半身保完整镜框一侧与反射。",
+        "undo": "回到之前景别，人物、镜位和光向保留。",
+        "unchanged": [
+          "当前面部身份结构",
+          "既定妆容和肤色",
+          "原服装结构及饰品锚点",
+          "已确认姿态、场景与色彩锁",
+          "现有身材比例及当前参考用途"
+        ]
+      },
+      "visual": {
+        "main": {
+          "status": "pending",
+          "use": "catalog-display",
+          "photoBrief": "同一人和完整可解释镜面的一张单幅。",
+          "checkPositions": "检查镜边、左右饰件与镜内肩线。"
+        },
+        "externalSourceIds": [
+          "P03",
+          "NIKON-PORTRAIT"
+        ],
+        "bundledAssets": [],
+        "defaultModelAttachments": [],
+        "note": "来源页供主动浏览，研究图例不进入生成槽。"
+      },
+      "acceptance": {
+        "mustSee": [
+          "镜面有物理边界，照面内只出现同一个人的结构与左右映射。",
+          "实像与反射视线、高度与前后尺度能够对应。"
+        ],
+        "failureAndCorrection": "生成第二个人时改用已确认的镜面关系说明，不把反射单独绑定人物。",
+        "currentLimitations": [
+          "六库只保证摄影建议，需要用户提供镜面几何，未接入自动镜面编辑。"
+        ]
+      },
+      "conflicts": []
+    },
+    {
+      "researchCoordinate": "F04-04",
+      "stableProductionId": null,
+      "existingContentId": null,
+      "title": "低照度暗调电影",
+      "englishTitle": "Low-key Cinematic",
+      "family": "F04",
+      "kind": "photographic_portrait",
+      "contentStatus": "content-ready",
+      "sourceCommit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09",
+      "researchGuideCommit": "54e134672399891bfba27c4b4eff73f23b123560",
+      "legacySources": [],
+      "definition": "用可信光源解释一张暗调人像：鼻梁或眼窝仍有亮度，暗侧还有衣纹、墙面或接触关系。亮区面积小但不是漆黑中的无来源光斑。与孤立剧照相比，光比和可辨暗部是主要机制，人物不必看向事件。暗调是摄影影调设计，不等于减曝光直到暗部死黑。",
+      "scenes": "台灯、窗缝或街侧一处灯位的电影暗调人像",
+      "inputs": "具有可追溯灯位的场景和当前人物环境",
+      "visualChecks": [
+        "面部亮点和侧影由同一动机光确定。",
+        "主要暗部仍有物料和接触边，非全黑轮廓。"
+      ],
+      "nearest": {
+        "coordinate": "F04-01",
+        "controlledComparison": "保相同场景，增加一个已存在的事件落点并用连续空域引导观看。"
+      },
+      "peopleStylingAndPerformance": [
+        "原妆，面部优先读眼睛而不添加戏妆。",
+        "衣装暗面可读，保持手的实际支撑和表演重心。"
+      ],
+      "capturePlan": [
+        "58mm 中近景，约 1.7–2.6m，背景保少量可读面。",
+        "动机光侧上或侧前，用低补光保暗部，避免蓝紫从无光处冒出。",
+        "以暗部细节而非高感污点解释夜色。"
+      ],
+      "suggestions": [
+        {
+          "owner": "camera_variation",
+          "variableId": "focal_length",
+          "optionIds": [
+            "F11"
+          ],
+          "labels": [
+            "58mm标准人像"
+          ],
+          "scope": "当前单镜画幅",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "强调光区同时保原脸。",
+          "whenConflict": "姿态、取景或构图锁冲突时保留原项；派生画幅同组确认。",
+          "source": {
+            "path": "src/shared/parameter-libraries/camera.json",
+            "version": "1.0.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "58mm定焦镜头，视野略微收窄，主体相对集中。"
+            ],
+            "short": [
+              "58mm标准人像"
+            ]
+          }
+        },
+        {
+          "owner": "camera_variation",
+          "variableId": "shot_size",
+          "optionIds": [
+            "S10"
+          ],
+          "labels": [
+            "中近景"
+          ],
+          "scope": "当前单镜画幅",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "镜头保暗面与窗缘。",
+          "whenConflict": "姿态、取景或构图锁冲突时保留原项；派生画幅同组确认。",
+          "source": {
+            "path": "src/shared/parameter-libraries/camera.json",
+            "version": "1.0.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "从头顶至胸口附近入镜。"
+            ],
+            "short": [
+              "中近景"
+            ]
+          }
+        },
+        {
+          "owner": "lighting",
+          "variableId": "CR",
+          "optionIds": [
+            "CR04"
+          ],
+          "labels": [
+            "8:1"
+          ],
+          "scope": "当前单镜全局光影",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "形成局限亮区和深暗。",
+          "whenConflict": "沿用原灯位及照明对象，光比或主光冲突时取消。",
+          "source": {
+            "path": "src/shared/parameter-libraries/lighting.json",
+            "version": "1.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "人物光比采用8:1。"
+            ],
+            "short": [
+              "8:1"
+            ]
+          }
+        },
+        {
+          "owner": "lighting",
+          "variableId": "SD",
+          "optionIds": [
+            "SD03"
+          ],
+          "labels": [
+            "深阴影"
+          ],
+          "scope": "当前单镜全局光影",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "暗面有结构。",
+          "whenConflict": "沿用原灯位及照明对象，光比或主光冲突时取消。",
+          "source": {
+            "path": "src/shared/parameter-libraries/lighting.json",
+            "version": "1.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "阴影表现采用深阴影。"
+            ],
+            "short": [
+              "深阴影"
+            ]
+          }
+        },
+        {
+          "owner": "image_quality",
+          "variableId": "blacks",
+          "optionIds": [
+            "BL03"
+          ],
+          "labels": [
+            "丰富暗部细节"
+          ],
+          "scope": "当前镜头成像",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "保暗部材质方向。",
+          "whenConflict": "只改变成像语义，遇到既有同属性值需选赢家。",
+          "source": {
+            "path": "src/shared/parameter-libraries/image-quality.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "暗部表现采用丰富暗部细节，与设备、曝光及实际拍摄条件协调。"
+            ],
+            "short": [
+              "丰富暗部细节"
+            ]
+          }
+        },
+        {
+          "owner": "image_quality",
+          "variableId": "highlights",
+          "optionIds": [
+            "HI02"
+          ],
+          "labels": [
+            "自然高光过渡"
+          ],
+          "scope": "当前镜头成像",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "避免比暗影更大的亮块。",
+          "whenConflict": "只改变成像语义，遇到既有同属性值需选赢家。",
+          "source": {
+            "path": "src/shared/parameter-libraries/image-quality.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "高光表现采用自然高光过渡，与设备、曝光及实际拍摄条件协调。"
+            ],
+            "short": [
+              "自然高光过渡"
+            ]
+          }
+        },
+        {
+          "owner": "skin_surface",
+          "variableId": "texture",
+          "optionIds": [
+            "TX03"
+          ],
+          "labels": [
+            "原生真实纹理"
+          ],
+          "scope": "当前已选人物的可见肤质",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "保留真实皮肤微观结构。",
+          "whenConflict": "锁定肤色与妆面优先，不改变身份和妆容。",
+          "source": {
+            "path": "src/shared/parameter-libraries/skin.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "保留真实皮肤微观起伏、毛孔、细纹与自然表面差异。"
+            ],
+            "short": [
+              "原生真实纹理"
+            ]
+          }
+        },
+        {
+          "owner": "photographic_color",
+          "variableId": "PC_H01_SKIN_POLICY",
+          "optionIds": [
+            "PC_H01_SKIN_POLICY_BASE"
+          ],
+          "labels": [
+            "严格保护基础肤色"
+          ],
+          "scope": "当前单镜按选项语义处理",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "保留当前目标人物基础肤色。",
+          "whenConflict": "已锁固有色、已采用色板和肤色优先；范围不能分离时保留原值。",
+          "source": {
+            "path": "src/shared/parameter-libraries/photographic-color.json",
+            "version": "1.0.0-s02",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "保留人物基础肤色，不因配色预设而整体改变肤色。"
+            ],
+            "short": [
+              "保留人物基础肤色，不因配色预设而改变肤色。"
+            ]
+          }
+        }
+      ],
+      "moduleAssessment": {
+        "camera_variation": "explicit-choice",
+        "lighting": "explicit-choice",
+        "skin_surface": "explicit-choice",
+        "female_body": "keep-current",
+        "image_quality": "explicit-choice",
+        "photographic_color": "explicit-choice"
+      },
+      "adoptableModules": {
+        "camera_variation": [
+          {
+            "variableId": "focal_length",
+            "optionIds": [
+              "F11"
+            ]
+          },
+          {
+            "variableId": "shot_size",
+            "optionIds": [
+              "S10"
+            ]
+          }
+        ],
+        "lighting": [
+          {
+            "variableId": "CR",
+            "optionIds": [
+              "CR04"
+            ]
+          },
+          {
+            "variableId": "SD",
+            "optionIds": [
+              "SD03"
+            ]
+          }
+        ],
+        "skin_surface": [
+          {
+            "variableId": "texture",
+            "optionIds": [
+              "TX03"
+            ]
+          }
+        ],
+        "image_quality": [
+          {
+            "variableId": "blacks",
+            "optionIds": [
+              "BL03"
+            ]
+          },
+          {
+            "variableId": "highlights",
+            "optionIds": [
+              "HI02"
+            ]
+          }
+        ],
+        "photographic_color": [
+          {
+            "variableId": "PC_H01_SKIN_POLICY",
+            "optionIds": [
+              "PC_H01_SKIN_POLICY_BASE"
+            ]
+          }
+        ]
+      },
+      "preserveCurrent": [
+        "当前面部身份结构",
+        "既定妆容和肤色",
+        "原服装结构及饰品锚点",
+        "已确认姿态、场景与色彩锁",
+        "现有身材比例及当前参考用途"
+      ],
+      "noDefaultBodyChanges": true,
+      "expression": {
+        "full": "58mm 暗调中近景，只有已有动机光塑造眼和鼻梁，暗侧可追踪材质、接触和边界。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。",
+        "short": "58mm 低照度，单动机光，暗部仍可读。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。",
+        "use": "human-authored-example",
+        "automatic": false,
+        "sharedBoundary": [
+          "当前面部身份结构",
+          "既定妆容和肤色",
+          "原服装结构及饰品锚点",
+          "已确认姿态、场景与色彩锁",
+          "现有身材比例及当前参考用途"
+        ]
+      },
+      "variant": {
+        "name": "暗面回一档",
+        "owner": "lighting",
+        "variableId": "CR",
+        "before": [
+          "CR04"
+        ],
+        "after": [
+          "CR03"
+        ],
+        "afterLabels": [
+          "4:1"
+        ],
+        "fullReplacement": "改 4:1，暗面多一点衣纹，现有光区位置不变。",
+        "shortReplacement": "4:1，暗面留纹理。",
+        "undo": "撤销恢复之前光比，动机光不变。",
+        "unchanged": [
+          "当前面部身份结构",
+          "既定妆容和肤色",
+          "原服装结构及饰品锚点",
+          "已确认姿态、场景与色彩锁",
+          "现有身材比例及当前参考用途"
+        ]
+      },
+      "visual": {
+        "main": {
+          "status": "pending",
+          "use": "catalog-display",
+          "photoBrief": "一张真实暗调人物剧照，显出动机灯与灰阶。",
+          "checkPositions": "定位鼻下及深色衣料暗折。"
+        },
+        "externalSourceIds": [
+          "ASC-SHADOW",
+          "NIKON-WINDOW"
+        ],
+        "bundledAssets": [],
+        "defaultModelAttachments": [],
+        "note": "来源页供主动浏览，研究图例不进入生成槽。"
+      },
+      "acceptance": {
+        "mustSee": [
+          "面部亮点和侧影由同一动机光确定。",
+          "主要暗部仍有物料和接触边，非全黑轮廓。"
+        ],
+        "failureAndCorrection": "如果眼不可辨，先调整补光或黑位，不全局提亮场景。",
+        "currentLimitations": [
+          "参数已核对，实际采用由当前运行器和确认条件决定。"
+        ]
+      },
+      "conflicts": []
+    },
+    {
+      "researchCoordinate": "F04-05",
+      "stableProductionId": null,
+      "existingContentId": null,
+      "title": "浪漫电影柔光",
+      "englishTitle": "Romantic Film Still",
+      "family": "F04",
+      "kind": "photographic_portrait",
+      "contentStatus": "content-ready",
+      "sourceCommit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09",
+      "researchGuideCommit": "54e134672399891bfba27c4b4eff73f23b123560",
+      "legacySources": [],
+      "definition": "把光学柔化集中于靠近人物的亮边，让肩颊由明到暗有较长过渡，眼睛和关系线依旧清楚。空间有近处软织物或背景亮缘建立情绪距离。区别于高级柔光棚拍，这里需要生活场景的侧逆光或反射纵深，不追求整幅均质。浪漫指影调与空间组织，不自动生成情侣或妆造。",
+      "scenes": "窗帘旁、逆光角落、柔光有故事性的单人剧照",
+      "inputs": "当前人物、已定布景、实际光边与姿势",
+      "visualChecks": [
+        "漫射仅使亮边过渡变宽，主体双眼仍清楚。",
+        "人物与背景有物理远近，柔光不跨越复杂配件轮廓。"
+      ],
+      "nearest": {
+        "coordinate": "F01-05",
+        "controlledComparison": "固定人和妆装，把场景纵深收成平棚并去掉光学柔化。"
+      },
+      "peopleStylingAndPerformance": [
+        "眼妆需保边缘，唇和腮红保持当次设定。",
+        "原发丝与纱帘不要融合，手接触真实布面。"
+      ],
+      "capturePlan": [
+        "70mm 半身，约 2–3m，中浅景深保亮边与人脸。",
+        "站于已确认侧逆光或软反光侧，保自然光源位置。",
+        "温和微反差；可用黑柔扩散，脸仍保细孔。"
+      ],
+      "suggestions": [
+        {
+          "owner": "camera_variation",
+          "variableId": "focal_length",
+          "optionIds": [
+            "F12"
+          ],
+          "labels": [
+            "70mm中焦"
+          ],
+          "scope": "当前单镜画幅",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "稍窄视点压缩关系而非漂白背景。",
+          "whenConflict": "姿态、取景或构图锁冲突时保留原项；派生画幅同组确认。",
+          "source": {
+            "path": "src/shared/parameter-libraries/camera.json",
+            "version": "1.0.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "70mm中焦镜头，减少周围环境范围，突出人物主体。"
+            ],
+            "short": [
+              "70mm中焦"
+            ]
+          }
+        },
+        {
+          "owner": "camera_variation",
+          "variableId": "shot_size",
+          "optionIds": [
+            "S09"
+          ],
+          "labels": [
+            "半身中景"
+          ],
+          "scope": "当前单镜画幅",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "保人与场景的亲近距离。",
+          "whenConflict": "姿态、取景或构图锁冲突时保留原项；派生画幅同组确认。",
+          "source": {
+            "path": "src/shared/parameter-libraries/camera.json",
+            "version": "1.0.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "从头顶至腰部或髋部附近入镜。"
+            ],
+            "short": [
+              "半身中景"
+            ]
+          }
+        },
+        {
+          "owner": "camera_variation",
+          "variableId": "depth_of_field",
+          "optionIds": [
+            "P03"
+          ],
+          "labels": [
+            "柔和浅景深"
+          ],
+          "scope": "当前单镜画幅",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "柔浅景深。",
+          "whenConflict": "姿态、取景或构图锁冲突时保留原项；派生画幅同组确认。",
+          "source": {
+            "path": "src/shared/parameter-libraries/camera.json",
+            "version": "1.0.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "f/1.8光圈，合焦区域自然清楚，焦外平滑过渡。"
+            ],
+            "short": [
+              "柔和浅景深"
+            ]
+          }
+        },
+        {
+          "owner": "lighting",
+          "variableId": "SR",
+          "optionIds": [
+            "SR03"
+          ],
+          "labels": [
+            "柔和宽高光"
+          ],
+          "scope": "当前单镜全局光影",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "宽亮区可读。",
+          "whenConflict": "沿用原灯位及照明对象，光比或主光冲突时取消。",
+          "source": {
+            "path": "src/shared/parameter-libraries/lighting.json",
+            "version": "1.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "皮肤高光采用柔和宽高光。"
+            ],
+            "short": [
+              "柔和宽高光"
+            ]
+          }
+        },
+        {
+          "owner": "image_quality",
+          "variableId": "diffusion",
+          "optionIds": [
+            "DF03"
+          ],
+          "labels": [
+            "黑柔滤镜"
+          ],
+          "scope": "当前镜头成像",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "模拟有限黑柔扩散。",
+          "whenConflict": "只改变成像语义，遇到既有同属性值需选赢家。",
+          "source": {
+            "path": "src/shared/parameter-libraries/image-quality.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "高光柔和扩散，相对保留暗部深度。"
+            ],
+            "short": [
+              "黑柔滤镜"
+            ]
+          }
+        },
+        {
+          "owner": "image_quality",
+          "variableId": "sharpness",
+          "optionIds": [
+            "SH03"
+          ],
+          "labels": [
+            "自然光学锐度"
+          ],
+          "scope": "当前镜头成像",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "保持自然锐度和可识别的材质。",
+          "whenConflict": "只改变成像语义，遇到既有同属性值需选赢家。",
+          "source": {
+            "path": "src/shared/parameter-libraries/image-quality.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "保留镜头自然边缘，不额外明显锐化。"
+            ],
+            "short": [
+              "自然光学锐度"
+            ]
+          }
+        },
+        {
+          "owner": "photographic_color",
+          "variableId": "PC_H01_SKIN_POLICY",
+          "optionIds": [
+            "PC_H01_SKIN_POLICY_BASE"
+          ],
+          "labels": [
+            "严格保护基础肤色"
+          ],
+          "scope": "当前单镜按选项语义处理",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "保留当前目标人物基础肤色。",
+          "whenConflict": "已锁固有色、已采用色板和肤色优先；范围不能分离时保留原值。",
+          "source": {
+            "path": "src/shared/parameter-libraries/photographic-color.json",
+            "version": "1.0.0-s02",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "保留人物基础肤色，不因配色预设而整体改变肤色。"
+            ],
+            "short": [
+              "保留人物基础肤色，不因配色预设而改变肤色。"
+            ]
+          }
+        },
+        {
+          "owner": "skin_surface",
+          "variableId": "texture",
+          "optionIds": [
+            "TX03"
+          ],
+          "labels": [
+            "原生真实纹理"
+          ],
+          "scope": "当前已选人物的可见肤质",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "保留真实皮肤微观结构。",
+          "whenConflict": "锁定肤色与妆面优先，不改变身份和妆容。",
+          "source": {
+            "path": "src/shared/parameter-libraries/skin.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "保留真实皮肤微观起伏、毛孔、细纹与自然表面差异。"
+            ],
+            "short": [
+              "原生真实纹理"
+            ]
+          }
+        }
+      ],
+      "moduleAssessment": {
+        "camera_variation": "explicit-choice",
+        "lighting": "explicit-choice",
+        "skin_surface": "explicit-choice",
+        "female_body": "keep-current",
+        "image_quality": "explicit-choice",
+        "photographic_color": "explicit-choice"
+      },
+      "adoptableModules": {
+        "camera_variation": [
+          {
+            "variableId": "focal_length",
+            "optionIds": [
+              "F12"
+            ]
+          },
+          {
+            "variableId": "shot_size",
+            "optionIds": [
+              "S09"
+            ]
+          },
+          {
+            "variableId": "depth_of_field",
+            "optionIds": [
+              "P03"
+            ]
+          }
+        ],
+        "lighting": [
+          {
+            "variableId": "SR",
+            "optionIds": [
+              "SR03"
+            ]
+          }
+        ],
+        "skin_surface": [
+          {
+            "variableId": "texture",
+            "optionIds": [
+              "TX03"
+            ]
+          }
+        ],
+        "image_quality": [
+          {
+            "variableId": "diffusion",
+            "optionIds": [
+              "DF03"
+            ]
+          },
+          {
+            "variableId": "sharpness",
+            "optionIds": [
+              "SH03"
+            ]
+          }
+        ],
+        "photographic_color": [
+          {
+            "variableId": "PC_H01_SKIN_POLICY",
+            "optionIds": [
+              "PC_H01_SKIN_POLICY_BASE"
+            ]
+          }
+        ]
+      },
+      "preserveCurrent": [
+        "当前面部身份结构",
+        "既定妆容和肤色",
+        "原服装结构及饰品锚点",
+        "已确认姿态、场景与色彩锁",
+        "现有身材比例及当前参考用途"
+      ],
+      "noDefaultBodyChanges": true,
+      "expression": {
+        "full": "70mm 半身，已有侧逆光形成颊与衣料的长过渡，黑柔仅扩展已有亮边，眼睛和场景接触仍清晰。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。",
+        "short": "70mm 侧逆光半身，有限黑柔，眼和原衣料可读。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。",
+        "use": "human-authored-example",
+        "automatic": false,
+        "sharedBoundary": [
+          "当前面部身份结构",
+          "既定妆容和肤色",
+          "原服装结构及饰品锚点",
+          "已确认姿态、场景与色彩锁",
+          "现有身材比例及当前参考用途"
+        ]
+      },
+      "variant": {
+        "name": "去除滤镜",
+        "owner": "image_quality",
+        "variableId": "diffusion",
+        "before": [
+          "DF03"
+        ],
+        "after": [
+          "DF01"
+        ],
+        "afterLabels": [
+          "无柔化滤镜"
+        ],
+        "fullReplacement": "保原侧光和空间，移除柔化扩散。",
+        "shortReplacement": "无柔化滤镜，保持原侧光。",
+        "undo": "恢复此前滤镜设定，身份和轮廓不变。",
+        "unchanged": [
+          "当前面部身份结构",
+          "既定妆容和肤色",
+          "原服装结构及饰品锚点",
+          "已确认姿态、场景与色彩锁",
+          "现有身材比例及当前参考用途"
+        ]
+      },
+      "visual": {
+        "main": {
+          "status": "pending",
+          "use": "catalog-display",
+          "photoBrief": "主图为单人自然场景中的有源柔光摄影。",
+          "checkPositions": "检查亮边扩散范围与眼眉/发际边缘。"
+        },
+        "externalSourceIds": [
+          "ASC-SHADOW",
+          "PROFOTO-ART"
+        ],
+        "bundledAssets": [],
+        "defaultModelAttachments": [],
+        "note": "来源页供主动浏览，研究图例不进入生成槽。"
+      },
+      "acceptance": {
+        "mustSee": [
+          "漫射仅使亮边过渡变宽，主体双眼仍清楚。",
+          "人物与背景有物理远近，柔光不跨越复杂配件轮廓。"
+        ],
+        "failureAndCorrection": "脸糊时减扩散，调整真实光比而非纹理磨皮。",
+        "currentLimitations": [
+          "参数已核对，实际采用由当前运行器和确认条件决定。"
+        ]
+      },
+      "conflicts": []
+    },
+    {
+      "researchCoordinate": "F04-06",
+      "stableProductionId": null,
+      "existingContentId": null,
+      "title": "回忆感电影肖像",
+      "englishTitle": "Memory Film Portrait",
+      "family": "F04",
+      "kind": "photographic_portrait",
+      "contentStatus": "content-ready-partial",
+      "sourceCommit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09",
+      "researchGuideCommit": "54e134672399891bfba27c4b4eff73f23b123560",
+      "legacySources": [
+        "PS10"
+      ],
+      "definition": "在当前摄影底上容许受控的反光与亮缘溢散，让观者感觉看到一个发生过的片刻。视觉以清楚的主体瞬间和薄反射层分主次，不提供第二张脸。比双重曝光交代更少的独立场景，只在边缘或亮带见若有若无的光学痕迹。回忆感是映作的光学方案，实际多层影像需逐层确认。",
+      "scenes": "隔着车窗、门玻璃或窗纱拍的成长回忆式肖像",
+      "inputs": "当前主体和可用的玻璃反光或实际已确认透明介质",
+      "visualChecks": [
+        "眼与常用身份结构稳定，反光只在少数亮缘或画外侧。",
+        "亮部有轻微滚降或光晕，仍可辨原动作及场景拍摄方向。"
+      ],
+      "nearest": {
+        "coordinate": "F08-03",
+        "controlledComparison": "保持底图，额外提供独立曝光层和明确叠加区域，由用户单独选择。"
+      },
+      "peopleStylingAndPerformance": [
+        "保原发丝、眉眼和衣装边线，反光绕过眼鼻口。",
+        "沿已有姿态停留一刻，避免假装双人互相对视。"
+      ],
+      "capturePlan": [
+        "50mm 中近，约 2m，反光幅面留半边内侧。",
+        "靠实际窗面及可追踪的亮源，朝向不改变。",
+        "高光轻扩散和低微反差，禁大片白雾。"
+      ],
+      "suggestions": [
+        {
+          "owner": "camera_variation",
+          "variableId": "focal_length",
+          "optionIds": [
+            "F10"
+          ],
+          "labels": [
+            "50mm标准镜头"
+          ],
+          "scope": "当前单镜画幅",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "允许镜前透明介质仍可辨。",
+          "whenConflict": "姿态、取景或构图锁冲突时保留原项；派生画幅同组确认。",
+          "source": {
+            "path": "src/shared/parameter-libraries/camera.json",
+            "version": "1.0.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "50mm标准定焦镜头，适中的视野，人物与环境具有自然的视觉比例。"
+            ],
+            "short": [
+              "50mm标准镜头"
+            ]
+          }
+        },
+        {
+          "owner": "camera_variation",
+          "variableId": "shot_size",
+          "optionIds": [
+            "S10"
+          ],
+          "labels": [
+            "中近景"
+          ],
+          "scope": "当前单镜画幅",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "近人远影读序。",
+          "whenConflict": "姿态、取景或构图锁冲突时保留原项；派生画幅同组确认。",
+          "source": {
+            "path": "src/shared/parameter-libraries/camera.json",
+            "version": "1.0.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "从头顶至胸口附近入镜。"
+            ],
+            "short": [
+              "中近景"
+            ]
+          }
+        },
+        {
+          "owner": "camera_variation",
+          "variableId": "depth_of_field",
+          "optionIds": [
+            "P04"
+          ],
+          "labels": [
+            "自然人像景深"
+          ],
+          "scope": "当前单镜画幅",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "清楚单一人物。",
+          "whenConflict": "姿态、取景或构图锁冲突时保留原项；派生画幅同组确认。",
+          "source": {
+            "path": "src/shared/parameter-libraries/camera.json",
+            "version": "1.0.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "f/2.8光圈，保留人物主要结构，背景适度柔化。"
+            ],
+            "short": [
+              "自然人像景深"
+            ]
+          }
+        },
+        {
+          "owner": "image_quality",
+          "variableId": "diffusion",
+          "optionIds": [
+            "DF02"
+          ],
+          "labels": [
+            "白柔滤镜"
+          ],
+          "scope": "当前镜头成像",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "模拟低剂量柔白扩散。",
+          "whenConflict": "只改变成像语义，遇到既有同属性值需选赢家。",
+          "source": {
+            "path": "src/shared/parameter-libraries/image-quality.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "高光轻微扩散，暗部适度提亮，整体反差降低。"
+            ],
+            "short": [
+              "白柔滤镜"
+            ]
+          }
+        },
+        {
+          "owner": "image_quality",
+          "variableId": "highlights",
+          "optionIds": [
+            "HI04"
+          ],
+          "labels": [
+            "轻微高光溢出"
+          ],
+          "scope": "当前镜头成像",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "只让有限高光溢出。",
+          "whenConflict": "只改变成像语义，遇到既有同属性值需选赢家。",
+          "source": {
+            "path": "src/shared/parameter-libraries/image-quality.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "高光表现采用轻微高光溢出，与设备、曝光及实际拍摄条件协调。"
+            ],
+            "short": [
+              "轻微高光溢出"
+            ]
+          }
+        },
+        {
+          "owner": "image_quality",
+          "variableId": "sharpness",
+          "optionIds": [
+            "SH03"
+          ],
+          "labels": [
+            "自然光学锐度"
+          ],
+          "scope": "当前镜头成像",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "保持自然锐度和可识别的材质。",
+          "whenConflict": "只改变成像语义，遇到既有同属性值需选赢家。",
+          "source": {
+            "path": "src/shared/parameter-libraries/image-quality.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "保留镜头自然边缘，不额外明显锐化。"
+            ],
+            "short": [
+              "自然光学锐度"
+            ]
+          }
+        },
+        {
+          "owner": "photographic_color",
+          "variableId": "PC_H01_SKIN_POLICY",
+          "optionIds": [
+            "PC_H01_SKIN_POLICY_BASE"
+          ],
+          "labels": [
+            "严格保护基础肤色"
+          ],
+          "scope": "当前单镜按选项语义处理",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "保留当前目标人物基础肤色。",
+          "whenConflict": "已锁固有色、已采用色板和肤色优先；范围不能分离时保留原值。",
+          "source": {
+            "path": "src/shared/parameter-libraries/photographic-color.json",
+            "version": "1.0.0-s02",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "保留人物基础肤色，不因配色预设而整体改变肤色。"
+            ],
+            "short": [
+              "保留人物基础肤色，不因配色预设而改变肤色。"
+            ]
+          }
+        },
+        {
+          "owner": "skin_surface",
+          "variableId": "texture",
+          "optionIds": [
+            "TX03"
+          ],
+          "labels": [
+            "原生真实纹理"
+          ],
+          "scope": "当前已选人物的可见肤质",
+          "importance": "core",
+          "adoption": "explicit-choice",
+          "reason": "保留真实皮肤微观结构。",
+          "whenConflict": "锁定肤色与妆面优先，不改变身份和妆容。",
+          "source": {
+            "path": "src/shared/parameter-libraries/skin.json",
+            "version": "2.0",
+            "commit": "60b50946a9cf14b5d0786f3ffabed73d25ce3c09"
+          },
+          "semantic": {
+            "full": [
+              "保留真实皮肤微观起伏、毛孔、细纹与自然表面差异。"
+            ],
+            "short": [
+              "原生真实纹理"
+            ]
+          }
+        }
+      ],
+      "moduleAssessment": {
+        "camera_variation": "explicit-choice",
+        "lighting": "keep-current",
+        "skin_surface": "explicit-choice",
+        "female_body": "keep-current",
+        "image_quality": "explicit-choice",
+        "photographic_color": "explicit-choice"
+      },
+      "adoptableModules": {
+        "camera_variation": [
+          {
+            "variableId": "focal_length",
+            "optionIds": [
+              "F10"
+            ]
+          },
+          {
+            "variableId": "shot_size",
+            "optionIds": [
+              "S10"
+            ]
+          },
+          {
+            "variableId": "depth_of_field",
+            "optionIds": [
+              "P04"
+            ]
+          }
+        ],
+        "skin_surface": [
+          {
+            "variableId": "texture",
+            "optionIds": [
+              "TX03"
+            ]
+          }
+        ],
+        "image_quality": [
+          {
+            "variableId": "diffusion",
+            "optionIds": [
+              "DF02"
+            ]
+          },
+          {
+            "variableId": "highlights",
+            "optionIds": [
+              "HI04"
+            ]
+          },
+          {
+            "variableId": "sharpness",
+            "optionIds": [
+              "SH03"
+            ]
+          }
+        ],
+        "photographic_color": [
+          {
+            "variableId": "PC_H01_SKIN_POLICY",
+            "optionIds": [
+              "PC_H01_SKIN_POLICY_BASE"
+            ]
+          }
+        ]
+      },
+      "preserveCurrent": [
+        "当前面部身份结构",
+        "既定妆容和肤色",
+        "原服装结构及饰品锚点",
+        "已确认姿态、场景与色彩锁",
+        "现有身材比例及当前参考用途"
+      ],
+      "noDefaultBodyChanges": true,
+      "expression": {
+        "full": "50mm 玻璃旁中近景，保一个原人物，真实窗反光只占边缘，亮区轻溢，眼睛和原姿势清楚。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。",
+        "short": "50mm 中近，单人原脸，边缘薄反光与轻亮端。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。",
+        "use": "human-authored-example",
+        "automatic": false,
+        "sharedBoundary": [
+          "当前面部身份结构",
+          "既定妆容和肤色",
+          "原服装结构及饰品锚点",
+          "已确认姿态、场景与色彩锁",
+          "现有身材比例及当前参考用途"
+        ]
+      },
+      "variant": {
+        "name": "亮边更明确",
+        "owner": "image_quality",
+        "variableId": "highlights",
+        "before": [
+          "HI04"
+        ],
+        "after": [
+          "HI02"
+        ],
+        "afterLabels": [
+          "自然高光过渡"
+        ],
+        "fullReplacement": "改自然亮端保有限反射，眼睛和身份不变化。",
+        "shortReplacement": "自然高光过渡，原反光位置。",
+        "undo": "撤回高光变化复原先前成像。",
+        "unchanged": [
+          "当前面部身份结构",
+          "既定妆容和肤色",
+          "原服装结构及饰品锚点",
+          "已确认姿态、场景与色彩锁",
+          "现有身材比例及当前参考用途"
+        ]
+      },
+      "visual": {
+        "main": {
+          "status": "pending",
+          "use": "catalog-display",
+          "photoBrief": "独立拍摄的轻反射人像，屏蔽反光覆盖眼位。",
+          "checkPositions": "看眼与反光重叠是否低，亮带归属是否合理。"
+        },
+        "externalSourceIds": [
+          "NIKON-DOUBLE",
+          "ASC-SHADOW"
+        ],
+        "bundledAssets": [],
+        "defaultModelAttachments": [],
+        "note": "来源页供主动浏览，研究图例不进入生成槽。"
+      },
+      "acceptance": {
+        "mustSee": [
+          "眼与常用身份结构稳定，反光只在少数亮缘或画外侧。",
+          "亮部有轻微滚降或光晕，仍可辨原动作及场景拍摄方向。"
+        ],
+        "failureAndCorrection": "出现另一张脸先撤叠影语义，回已有透明介质设计。",
+        "currentLimitations": [
+          "真实反射通过场景和机位设置；无自动额外图层。"
+        ]
+      },
+      "conflicts": []
+    }
+  ]
+}

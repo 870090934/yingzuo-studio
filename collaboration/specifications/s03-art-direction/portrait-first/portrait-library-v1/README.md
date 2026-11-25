@@ -6,7 +6,7 @@
 
 ## 当前交付
 
-已有 18 套详细内容，剩余 30 套见 catalog.json 的 remaining-research。支持的独立采用项进入 adoptableModules。manual-in-owner 的灯层或其他选项回到所属编辑器，不能直接作为全局建议。真实采用只对目前工程支持的单人单镜上下文有效。stableProductionId 由接入方分配，既有 PS01／PS07／PS19 等以 existingContentId 对齐，防重复展示。
+已有 28 套详细内容，剩余 20 套见 catalog.json 的 remaining-research。支持的独立采用项进入 adoptableModules。manual-in-owner 的灯层或其他选项回到所属编辑器，不能直接作为全局建议。真实采用只对目前工程支持的单人单镜上下文有效。stableProductionId 由接入方分配，既有 PS01／PS07／PS19 等以 existingContentId 对齐，防重复展示。
 
 采用只编译已选键。用户锁定值、当前输入、版本及参考用途优先。艺术效果须独立具备对象与区域能力，研究 JSON 无授权权能。所有未选字段保留现状。正文示例供人比对，实际提示词经各 owner 编译。
 
