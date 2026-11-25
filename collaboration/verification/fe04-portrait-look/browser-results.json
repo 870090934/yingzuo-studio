@@ -1,0 +1,46 @@
+{
+  "scope": "chromium · synthetic RPC fixture · no service worker or model call",
+  "checks": [
+    "A01 · 真实组件入口、当前稿、人物/参考与只读控制",
+    "A02 · 主项/R02 派生 3:4、长短原文与剪贴板同值",
+    "A03 · 锁定回退、取消选择、不可展示与剪贴板错误",
+    "A04 · 乱序丢弃、版本过期、主动刷新、宿主切换",
+    "A05 · 五档宽度与按键区域聚焦",
+    "A06 · 空目录可读上下文、读取失败和重试、Esc 回焦"
+  ],
+  "layouts": [
+    {
+      "width": 375,
+      "columns": 1,
+      "overflow": false
+    },
+    {
+      "width": 570,
+      "columns": 1,
+      "overflow": false
+    },
+    {
+      "width": 970,
+      "columns": 1,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "columns": 3,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "columns": 3,
+      "overflow": false
+    }
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "browser": "148.0.7778.96",
+  "readCount": 22,
+  "operations": [
+    "portraitLook.open",
+    "portraitLook.inspect"
+  ]
+}

@@ -32,10 +32,11 @@ import {GenerationReferences} from './GenerationReferences';
 import {GenerationExtraPromptEditor} from './GenerationExtraPromptEditor';
 import {preparationReferences,type ImagePreparationKind} from './preparationReferences';
 import {ReferencePicker,referenceLabels,type ReferenceSlot} from './ReferencePicker';
+import {PortraitLookReadOnly} from './portrait-look/PortraitLookReadOnly';
 
 type JobOrigin={id:string;fromQueue?:boolean};
 import {VerticalConfigurator} from './VerticalConfigurator';
-type DialogState={kind:'parameters';id:string;expected:string}|{kind:'structure';id?:string;fromJob?:JobOrigin}|{kind:'extra-prompt';enableOnSave:boolean}|{kind:'characters'}|{kind:'templates';initialKind?:Template['kind'];template?:Template}|{kind:'assets';select?:boolean;view?:string}|{kind:'reference';slot:ReferenceSlot}|{kind:'settings'}|{kind:'queue'}|({kind:'job'}&JobOrigin)|{kind:'asset';id:string;fromJob?:JobOrigin}|{kind:'continue';creation:Creation;modify?:boolean};
+type DialogState={kind:'portrait-look'}|{kind:'parameters';id:string;expected:string}|{kind:'structure';id?:string;fromJob?:JobOrigin}|{kind:'extra-prompt';enableOnSave:boolean}|{kind:'characters'}|{kind:'templates';initialKind?:Template['kind'];template?:Template}|{kind:'assets';select?:boolean;view?:string}|{kind:'reference';slot:ReferenceSlot}|{kind:'settings'}|{kind:'queue'}|({kind:'job'}&JobOrigin)|{kind:'asset';id:string;fromJob?:JobOrigin}|{kind:'continue';creation:Creation;modify?:boolean};
 type Toast={id:number;text:string;error:boolean};
 type WorkbenchAction='prepare'|'generate'|'pipeline';
 type DraftValue=WorkbenchDraft & {prompt:string};
@@ -436,6 +437,7 @@ function Workbench(){
   <Field label="继续创作"><select aria-label="选择作品继续创作" value="" onChange={event=>{const parent=state.creations.find(record=>record.id===event.target.value);if(parent)openContinue(parent);}}><option value="">选择已有作品…</option>{continuationWorks.map(asset=><option key={asset.id} value={asset.creationId}>{asset.name} · {dateLabel(asset.createdAt)}</option>)}</select></Field>
  </div>
  <div className="parameter-launch">
+  <button className="button small" disabled={!!busy} onClick={()=>setDialog({kind:'portrait-look'})}>人像风格预览</button>
   <button className="button small" disabled={!!busy} onClick={()=>openParameters('female_body')}>身材参数</button>
   <button className="button small" disabled={!!busy} onClick={()=>openParameters('camera_variation')}>镜头方案</button>
   <button className="button small" disabled={!!busy} onClick={()=>openParameters('lighting')}>光影方案</button>
@@ -503,8 +505,10 @@ function Workbench(){
  </aside>}
  </main><div className="workspace-footnote"><span>映作 · 为同一个主角，留住不同的瞬间。</span><span>本机资料 · v{extensionVersion()}</span></div>
  {colorSession&&<StudioDialog initialScheme={colorSession.scheme} extractOnLoad={colorSession.extract} sourceId={colorSession.sourceId} initialPage={colorSession.page} creation={{version:colorVersion(state,localDraft.current),caption:'当前创作 · '+(currentInputs().identity?state.cards.find(c=>c.id===state.prefs.quick.characterId)?.name||'无人物卡':'无人物卡')+' · 已选参考 '+baseReferences(state,mode).length+' 张 · '+(state.templates.find(t=>t.id===currentInputs().generationRecipeId)?.name||'当前画面配方'),commit:commitColor}} initialPalette={currentInputs().parameters?.find(b=>b.id==='design_palette')?.designPalette} initialRecipe={currentInputs().parameters?.find(b=>b.id==='color_grading')?.gradingRecipe} onClose={()=>setColorSession(undefined)}/>}
- {dialog&&<Modal title={dialog.kind==='parameters'?'提示词参数配置器':dialog.kind==='structure'?'画面结构分析':dialog.kind==='extra-prompt'?'固定附加提示词':dialog.kind==='reference'?`添加${referenceLabels[dialog.slot]}`:dialog.kind==='characters'?'人物卡':dialog.kind==='templates'?'方案库':dialog.kind==='assets'?(dialog.view?'作品与创作记录':'资产库'):dialog.kind==='settings'?'工作台设置':dialog.kind==='queue'?'任务中心':dialog.kind==='job'?'任务详情':dialog.kind==='continue'?dialog.modify?'修改这张':'继续创作':'作品与创作记录'} wide={dialog.kind!=='queue'&&dialog.kind!=='extra-prompt'} onClose={()=>{if(dialog.kind==='structure'&&dialog.fromJob)openJob(dialog.fromJob.id,dialog.fromJob.fromQueue);else if(dialog.kind==='assets'&&dialog.view)setDialog({...dialog,view:undefined});else if(dialog.kind!=='extra-prompt'||busyRef.current!=='save-extra-prompt')setDialog(undefined);}}>
-  {dialog.kind==='parameters'?<VerticalConfigurator initialId={dialog.id} activeBlocks={currentInputs().parameters} notify={notify} onApply={async(block,append)=>{
+ {dialog&&<Modal key={dialog.kind==='portrait-look'?'portrait-look':'workbench'} title={dialog.kind==='portrait-look'?'人像风格预览':dialog.kind==='parameters'?'提示词参数配置器':dialog.kind==='structure'?'画面结构分析':dialog.kind==='extra-prompt'?'固定附加提示词':dialog.kind==='reference'?`添加${referenceLabels[dialog.slot]}`:dialog.kind==='characters'?'人物卡':dialog.kind==='templates'?'方案库':dialog.kind==='assets'?(dialog.view?'作品与创作记录':'资产库'):dialog.kind==='settings'?'工作台设置':dialog.kind==='queue'?'任务中心':dialog.kind==='job'?'任务详情':dialog.kind==='continue'?dialog.modify?'修改这张':'继续创作':'作品与创作记录'} wide={dialog.kind!=='queue'&&dialog.kind!=='extra-prompt'} onClose={()=>{if(dialog.kind==='structure'&&dialog.fromJob)openJob(dialog.fromJob.id,dialog.fromJob.fromQueue);else if(dialog.kind==='assets'&&dialog.view)setDialog({...dialog,view:undefined});else if(dialog.kind!=='extra-prompt'||busyRef.current!=='save-extra-prompt')setDialog(undefined);}}>
+  {dialog.kind==='portrait-look'?<PortraitLookReadOnly onOpenOwner={openParameters}
+  unsynced={draftSaveStatus!=='草稿已保存'||controlsDirty.current||requirementsDirty.current}
+  assetNames={new Map(state.assets.map(asset=>[asset.id,asset.name]))}/>:dialog.kind==='parameters'?<VerticalConfigurator initialId={dialog.id} activeBlocks={currentInputs().parameters} notify={notify} onApply={async(block,append)=>{
    if(block.id==='photographic_color'){
     await commitColor(block,append,dialog.expected);notify(append?'摄影色彩已追加到正文':'已应用摄影色彩');setDialog(undefined);return;
    }

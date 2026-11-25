@@ -4,6 +4,7 @@ import {App} from './App';
 import './styles.css';
 import './color-studio/studio.css';
 import './vertical-configurator.css';
+import './portrait-look/portrait-look.css';
 
 const root=document.getElementById('root');
 if(!root)throw new Error('找不到工作台入口');
