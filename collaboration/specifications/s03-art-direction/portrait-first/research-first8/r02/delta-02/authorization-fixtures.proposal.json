@@ -1,0 +1,686 @@
+{
+  "packageType": "s03-r02-synthetic-key-authorization-followup",
+  "schemaVersion": 1,
+  "status": "DISCUSSION_ONLY",
+  "notExecutable": true,
+  "lookRegistrationBlocked": true,
+  "defaultGrants": [],
+  "defaultAttachments": [],
+  "productionPresetIds": [],
+  "follows": {
+    "commit": "09076ee39e859c7b19020ca947a12bb837d90efc",
+    "reviewId": 6061314719,
+    "fixtureSource": "../delta-01/review-delta.proposal.json",
+    "runtimeDesignReference": {
+      "commit": "d075f5ebf83e23a1887d1062baecc12f3f3c5cb0",
+      "path": "collaboration/specifications/s03-portrait-look-r02/README.md",
+      "line": 68
+    }
+  },
+  "scope": "仅收紧 F05/F08 合成授权与新增独立断言；delta-01 的 F05/F08 原有正例长短正文、系列摄影兜底、F11 冲突和已关闭项目沿用原件。隔离测试仅检查有效键。",
+  "contract": {
+    "fixtureOnly": true,
+    "executableGrant": false,
+    "targetFields": [
+      "draftId",
+      "draftRevision",
+      "draftEpoch",
+      "shotId",
+      "shotRevision",
+      "personInstance",
+      "personInstanceRevision",
+      "characterCardId",
+      "characterRevision",
+      "wardrobeRevision",
+      "leafRegionId",
+      "leafRegionRevision"
+    ],
+    "requestFields": [
+      "operation",
+      "owner",
+      "semanticProperty",
+      "optionId",
+      "channel"
+    ],
+    "inputs": "按阶段 currentTargetIds 选取宿主当前目标。请求由目标元组与请求坐标组合，optionSource 只核对研究选项来源。按阶段 grantIds 从 syntheticApprovals 读取独立输入记录，禁止从 expected 推导许可。",
+    "admissibility": "每个记录必须包含列出的全部坐标，每项是非空确切值。禁止通配与属性级或区域级默认放行。缺失坐标拒绝。请求绑定须同时是当前宿主目标，旧请求不能凭仍保留的旧批准重放。",
+    "match": "有效键等于完整请求键，且须有单条批准逐字段精确匹配。先验证坐标完整、宿主目标当前，随后检查键相等；组合多个部分匹配的记录不得放行。选项合法性及目标兼容性与授权分别核对。",
+    "diagnostics": "预期诊断从完整输入单独计算。用同范围与 operation/owner/channel 的候选区分未列属性和未列 option；用同键仅卡修订不同识别过期授权。失败诊断不得生成通过键。",
+    "outcome": "只有逐键通过的研究语义进入长短模式的候选集合。所有拒绝均不增加有效键及附件，也不产生草稿写入、冻结变更、上传或任务提交。夹具所用通道是合成值。"
+  },
+  "syntheticApprovals": {
+    "G05-M": {
+      "draftId": "DRAFT-R02-CHECK",
+      "draftRevision": "r1",
+      "draftEpoch": "e1",
+      "shotId": "SHOT-PS37-01",
+      "shotRevision": "r1",
+      "personInstance": "ps37-a-instance-01",
+      "personInstanceRevision": "r1",
+      "characterCardId": "ps37-a-card",
+      "characterRevision": "r2",
+      "wardrobeRevision": "r1",
+      "leafRegionId": "CH.outer-cheek-L",
+      "leafRegionRevision": "r1",
+      "operation": "prospective-portrait-digital-render",
+      "owner": "ArtStyle",
+      "semanticProperty": "baseMedium",
+      "optionId": "V04.ps37-digital-semireal",
+      "channel": "fixture:portrait-render"
+    },
+    "G05-E": {
+      "draftId": "DRAFT-R02-CHECK",
+      "draftRevision": "r1",
+      "draftEpoch": "e1",
+      "shotId": "SHOT-PS37-01",
+      "shotRevision": "r1",
+      "personInstance": "ps37-a-instance-01",
+      "personInstanceRevision": "r1",
+      "characterCardId": "ps37-a-card",
+      "characterRevision": "r2",
+      "wardrobeRevision": "r1",
+      "leafRegionId": "CH.outer-cheek-L",
+      "leafRegionRevision": "r1",
+      "operation": "prospective-portrait-digital-render",
+      "owner": "ArtStyle",
+      "semanticProperty": "edgeHardness",
+      "optionId": "V13.ps37-cheek-soft-band",
+      "channel": "fixture:portrait-render"
+    },
+    "G05-T": {
+      "draftId": "DRAFT-R02-CHECK",
+      "draftRevision": "r1",
+      "draftEpoch": "e1",
+      "shotId": "SHOT-PS37-01",
+      "shotRevision": "r1",
+      "personInstance": "ps37-a-instance-01",
+      "personInstanceRevision": "r1",
+      "characterCardId": "ps37-a-card",
+      "characterRevision": "r2",
+      "wardrobeRevision": "r1",
+      "leafRegionId": "CH.outer-cheek-L",
+      "leafRegionRevision": "r1",
+      "operation": "prospective-portrait-digital-render",
+      "owner": "ArtStyle",
+      "semanticProperty": "colorApplication",
+      "optionId": "V24.ps37-layered-digital-tone",
+      "channel": "fixture:portrait-render"
+    },
+    "G08-S01-M": {
+      "draftId": "DRAFT-R02-CHECK",
+      "draftRevision": "r1",
+      "draftEpoch": "e1",
+      "shotId": "SHOT-S01",
+      "shotRevision": "r1",
+      "personInstance": "ser-a-instance-01",
+      "personInstanceRevision": "r1",
+      "characterCardId": "ser-a-card",
+      "characterRevision": "r1",
+      "wardrobeRevision": "r1",
+      "leafRegionId": "CH.outer-cheek-L",
+      "leafRegionRevision": "r1",
+      "operation": "prospective-portrait-digital-render",
+      "owner": "ArtStyle",
+      "semanticProperty": "baseMedium",
+      "optionId": "V04.ps37-digital-semireal",
+      "channel": "fixture:portrait-render"
+    },
+    "G08-S01-T": {
+      "draftId": "DRAFT-R02-CHECK",
+      "draftRevision": "r1",
+      "draftEpoch": "e1",
+      "shotId": "SHOT-S01",
+      "shotRevision": "r1",
+      "personInstance": "ser-a-instance-01",
+      "personInstanceRevision": "r1",
+      "characterCardId": "ser-a-card",
+      "characterRevision": "r1",
+      "wardrobeRevision": "r1",
+      "leafRegionId": "CH.outer-cheek-L",
+      "leafRegionRevision": "r1",
+      "operation": "prospective-portrait-digital-render",
+      "owner": "ArtStyle",
+      "semanticProperty": "colorApplication",
+      "optionId": "V24.ps37-layered-digital-tone",
+      "channel": "fixture:portrait-render"
+    },
+    "G08-S03-M": {
+      "draftId": "DRAFT-R02-CHECK",
+      "draftRevision": "r1",
+      "draftEpoch": "e1",
+      "shotId": "SHOT-S03",
+      "shotRevision": "r1",
+      "personInstance": "ser-a-instance-03",
+      "personInstanceRevision": "r1",
+      "characterCardId": "ser-a-card",
+      "characterRevision": "r1",
+      "wardrobeRevision": "r1",
+      "leafRegionId": "CH.outer-cheek-L",
+      "leafRegionRevision": "r1",
+      "operation": "prospective-portrait-digital-render",
+      "owner": "ArtStyle",
+      "semanticProperty": "baseMedium",
+      "optionId": "V04.ps37-digital-semireal",
+      "channel": "fixture:portrait-render"
+    },
+    "G08-S03-T": {
+      "draftId": "DRAFT-R02-CHECK",
+      "draftRevision": "r1",
+      "draftEpoch": "e1",
+      "shotId": "SHOT-S03",
+      "shotRevision": "r1",
+      "personInstance": "ser-a-instance-03",
+      "personInstanceRevision": "r1",
+      "characterCardId": "ser-a-card",
+      "characterRevision": "r1",
+      "wardrobeRevision": "r1",
+      "leafRegionId": "CH.outer-cheek-L",
+      "leafRegionRevision": "r1",
+      "operation": "prospective-portrait-digital-render",
+      "owner": "ArtStyle",
+      "semanticProperty": "colorApplication",
+      "optionId": "V24.ps37-layered-digital-tone",
+      "channel": "fixture:portrait-render"
+    }
+  },
+  "cases": [
+    {
+      "id": "R02-F05",
+      "targets": {
+        "A-CH": {
+          "draftId": "DRAFT-R02-CHECK",
+          "draftRevision": "r1",
+          "draftEpoch": "e1",
+          "shotId": "SHOT-PS37-01",
+          "shotRevision": "r1",
+          "personInstance": "ps37-a-instance-01",
+          "personInstanceRevision": "r1",
+          "characterCardId": "ps37-a-card",
+          "characterRevision": "r2",
+          "wardrobeRevision": "r1",
+          "leafRegionId": "CH.outer-cheek-L",
+          "leafRegionRevision": "r1"
+        },
+        "A-HA": {
+          "draftId": "DRAFT-R02-CHECK",
+          "draftRevision": "r1",
+          "draftEpoch": "e1",
+          "shotId": "SHOT-PS37-01",
+          "shotRevision": "r1",
+          "personInstance": "ps37-a-instance-01",
+          "personInstanceRevision": "r1",
+          "characterCardId": "ps37-a-card",
+          "characterRevision": "r2",
+          "wardrobeRevision": "r1",
+          "leafRegionId": "HA.hair-mass-contour",
+          "leafRegionRevision": "r1"
+        },
+        "A-G": {
+          "draftId": "DRAFT-R02-CHECK",
+          "draftRevision": "r1",
+          "draftEpoch": "e1",
+          "shotId": "SHOT-PS37-01",
+          "shotRevision": "r1",
+          "personInstance": "ps37-a-instance-01",
+          "personInstanceRevision": "r1",
+          "characterCardId": "ps37-a-card",
+          "characterRevision": "r2",
+          "wardrobeRevision": "r1",
+          "leafRegionId": "G.garment-panel",
+          "leafRegionRevision": "r1"
+        },
+        "B-CH": {
+          "draftId": "DRAFT-R02-CHECK",
+          "draftRevision": "r1",
+          "draftEpoch": "e1",
+          "shotId": "SHOT-PS37-01",
+          "shotRevision": "r1",
+          "personInstance": "ps37-b-instance-01",
+          "personInstanceRevision": "r3",
+          "characterCardId": "ps37-b-card",
+          "characterRevision": "r1",
+          "wardrobeRevision": "r1",
+          "leafRegionId": "CH.outer-cheek-L",
+          "leafRegionRevision": "r1"
+        }
+      },
+      "requests": {
+        "F05-A-CH-M": {
+          "targetId": "A-CH",
+          "operation": "prospective-portrait-digital-render",
+          "owner": "ArtStyle",
+          "semanticProperty": "baseMedium",
+          "optionId": "V04.ps37-digital-semireal",
+          "channel": "fixture:portrait-render",
+          "optionSource": "R01"
+        },
+        "F05-A-CH-E": {
+          "targetId": "A-CH",
+          "operation": "prospective-portrait-digital-render",
+          "owner": "ArtStyle",
+          "semanticProperty": "edgeHardness",
+          "optionId": "V13.ps37-cheek-soft-band",
+          "channel": "fixture:portrait-render",
+          "optionSource": "R01"
+        },
+        "F05-A-CH-T": {
+          "targetId": "A-CH",
+          "operation": "prospective-portrait-digital-render",
+          "owner": "ArtStyle",
+          "semanticProperty": "colorApplication",
+          "optionId": "V24.ps37-layered-digital-tone",
+          "channel": "fixture:portrait-render",
+          "optionSource": "R01"
+        },
+        "F05-A-CH-FIRM": {
+          "targetId": "A-CH",
+          "operation": "prospective-portrait-digital-render",
+          "owner": "ArtStyle",
+          "semanticProperty": "edgeHardness",
+          "optionId": "V13.ps37-cheek-firm-band",
+          "channel": "fixture:portrait-render",
+          "optionSource": "R01"
+        },
+        "F05-A-HA-L": {
+          "targetId": "A-HA",
+          "operation": "prospective-portrait-digital-render",
+          "owner": "ArtStyle",
+          "semanticProperty": "outlineTreatment",
+          "optionId": "V11.ps37-selective-fine-line",
+          "channel": "fixture:portrait-render",
+          "optionSource": "R01"
+        },
+        "F05-A-G-T": {
+          "targetId": "A-G",
+          "operation": "prospective-portrait-digital-render",
+          "owner": "ArtStyle",
+          "semanticProperty": "colorApplication",
+          "optionId": "V24.ps37-garment-tone-r02",
+          "channel": "fixture:portrait-render",
+          "optionSource": "R02"
+        },
+        "F05-B-CH-T": {
+          "targetId": "B-CH",
+          "operation": "prospective-portrait-digital-render",
+          "owner": "ArtStyle",
+          "semanticProperty": "colorApplication",
+          "optionId": "V24.ps37-layered-digital-tone",
+          "channel": "fixture:portrait-render",
+          "optionSource": "R01"
+        }
+      },
+      "phases": [
+        {
+          "id": "F05-MAIN",
+          "currentTargetIds": [
+            "A-CH",
+            "A-HA",
+            "A-G",
+            "B-CH"
+          ],
+          "grantIds": [
+            "G05-M",
+            "G05-E",
+            "G05-T"
+          ],
+          "requestIds": [
+            "F05-A-CH-M",
+            "F05-A-CH-E",
+            "F05-A-CH-T",
+            "F05-A-CH-FIRM",
+            "F05-A-HA-L",
+            "F05-A-G-T",
+            "F05-B-CH-T"
+          ],
+          "expected": {
+            "eligible": {
+              "F05-A-CH-M": "G05-M",
+              "F05-A-CH-E": "G05-E",
+              "F05-A-CH-T": "G05-T"
+            },
+            "rejected": {
+              "F05-A-CH-FIRM": "option-not-approved",
+              "F05-A-HA-L": "no-exact-grant-for-target",
+              "F05-A-G-T": "no-exact-grant-for-target",
+              "F05-B-CH-T": "no-exact-grant-for-target"
+            }
+          }
+        },
+        {
+          "id": "F05-PROPERTY-ISOLATION",
+          "currentTargetIds": [
+            "A-CH",
+            "A-HA",
+            "A-G",
+            "B-CH"
+          ],
+          "grantIds": [
+            "G05-M",
+            "G05-T"
+          ],
+          "requestIds": [
+            "F05-A-CH-M",
+            "F05-A-CH-E",
+            "F05-A-CH-T"
+          ],
+          "expected": {
+            "eligible": {
+              "F05-A-CH-M": "G05-M",
+              "F05-A-CH-T": "G05-T"
+            },
+            "rejected": {
+              "F05-A-CH-E": "semantic-property-not-approved"
+            }
+          }
+        }
+      ],
+      "inherits": "F05-MAIN 保留 delta-01 三项有效键和两种正文；F05-PROPERTY-ISOLATION 只改变授权账本，不改目标／请求，且不复用 F05-MAIN 的整段正文。"
+    },
+    {
+      "id": "R02-F08",
+      "targets": {
+        "S01-CH": {
+          "draftId": "DRAFT-R02-CHECK",
+          "draftRevision": "r1",
+          "draftEpoch": "e1",
+          "shotId": "SHOT-S01",
+          "shotRevision": "r1",
+          "personInstance": "ser-a-instance-01",
+          "personInstanceRevision": "r1",
+          "characterCardId": "ser-a-card",
+          "characterRevision": "r1",
+          "wardrobeRevision": "r1",
+          "leafRegionId": "CH.outer-cheek-L",
+          "leafRegionRevision": "r1"
+        },
+        "S01-OTHER-CH": {
+          "draftId": "DRAFT-R02-CHECK",
+          "draftRevision": "r1",
+          "draftEpoch": "e1",
+          "shotId": "SHOT-S01",
+          "shotRevision": "r1",
+          "personInstance": "ser-alt-instance-01",
+          "personInstanceRevision": "r1",
+          "characterCardId": "ser-a-card",
+          "characterRevision": "r1",
+          "wardrobeRevision": "r1",
+          "leafRegionId": "CH.outer-cheek-L",
+          "leafRegionRevision": "r1"
+        },
+        "S01-CH-R": {
+          "draftId": "DRAFT-R02-CHECK",
+          "draftRevision": "r1",
+          "draftEpoch": "e1",
+          "shotId": "SHOT-S01",
+          "shotRevision": "r1",
+          "personInstance": "ser-a-instance-01",
+          "personInstanceRevision": "r1",
+          "characterCardId": "ser-a-card",
+          "characterRevision": "r1",
+          "wardrobeRevision": "r1",
+          "leafRegionId": "CH.outer-cheek-R",
+          "leafRegionRevision": "r1"
+        },
+        "S02-CH": {
+          "draftId": "DRAFT-R02-CHECK",
+          "draftRevision": "r1",
+          "draftEpoch": "e1",
+          "shotId": "SHOT-S02",
+          "shotRevision": "r1",
+          "personInstance": "ser-a-instance-02",
+          "personInstanceRevision": "r1",
+          "characterCardId": "ser-a-card",
+          "characterRevision": "r1",
+          "wardrobeRevision": "r1",
+          "leafRegionId": "CH.outer-cheek-L",
+          "leafRegionRevision": "r1"
+        },
+        "S03-CH-R1": {
+          "draftId": "DRAFT-R02-CHECK",
+          "draftRevision": "r1",
+          "draftEpoch": "e1",
+          "shotId": "SHOT-S03",
+          "shotRevision": "r1",
+          "personInstance": "ser-a-instance-03",
+          "personInstanceRevision": "r1",
+          "characterCardId": "ser-a-card",
+          "characterRevision": "r1",
+          "wardrobeRevision": "r1",
+          "leafRegionId": "CH.outer-cheek-L",
+          "leafRegionRevision": "r1"
+        },
+        "S03-CH-R2": {
+          "draftId": "DRAFT-R02-CHECK",
+          "draftRevision": "r1",
+          "draftEpoch": "e1",
+          "shotId": "SHOT-S03",
+          "shotRevision": "r1",
+          "personInstance": "ser-a-instance-03",
+          "personInstanceRevision": "r1",
+          "characterCardId": "ser-a-card",
+          "characterRevision": "r2",
+          "wardrobeRevision": "r1",
+          "leafRegionId": "CH.outer-cheek-L",
+          "leafRegionRevision": "r1"
+        }
+      },
+      "requests": {
+        "F08-S01-CH-M": {
+          "targetId": "S01-CH",
+          "operation": "prospective-portrait-digital-render",
+          "owner": "ArtStyle",
+          "semanticProperty": "baseMedium",
+          "optionId": "V04.ps37-digital-semireal",
+          "channel": "fixture:portrait-render",
+          "optionSource": "R01"
+        },
+        "F08-S01-CH-T": {
+          "targetId": "S01-CH",
+          "operation": "prospective-portrait-digital-render",
+          "owner": "ArtStyle",
+          "semanticProperty": "colorApplication",
+          "optionId": "V24.ps37-layered-digital-tone",
+          "channel": "fixture:portrait-render",
+          "optionSource": "R01"
+        },
+        "F08-S01-CH-FIRM": {
+          "targetId": "S01-CH",
+          "operation": "prospective-portrait-digital-render",
+          "owner": "ArtStyle",
+          "semanticProperty": "edgeHardness",
+          "optionId": "V13.ps37-cheek-firm-band",
+          "channel": "fixture:portrait-render",
+          "optionSource": "R01"
+        },
+        "F08-S01-CH-PLANAR": {
+          "targetId": "S01-CH",
+          "operation": "prospective-portrait-digital-render",
+          "owner": "ArtStyle",
+          "semanticProperty": "colorApplication",
+          "optionId": "V24.ps37-planar-tone-bridge",
+          "channel": "fixture:portrait-render",
+          "optionSource": "R01"
+        },
+        "F08-S01-OTHER-CH-T": {
+          "targetId": "S01-OTHER-CH",
+          "operation": "prospective-portrait-digital-render",
+          "owner": "ArtStyle",
+          "semanticProperty": "colorApplication",
+          "optionId": "V24.ps37-layered-digital-tone",
+          "channel": "fixture:portrait-render",
+          "optionSource": "R01"
+        },
+        "F08-S01-CH-R-T": {
+          "targetId": "S01-CH-R",
+          "operation": "prospective-portrait-digital-render",
+          "owner": "ArtStyle",
+          "semanticProperty": "colorApplication",
+          "optionId": "V24.ps37-layered-digital-tone",
+          "channel": "fixture:portrait-render",
+          "optionSource": "R01"
+        },
+        "F08-S02-CH-M": {
+          "targetId": "S02-CH",
+          "operation": "prospective-portrait-digital-render",
+          "owner": "ArtStyle",
+          "semanticProperty": "baseMedium",
+          "optionId": "V04.ps37-digital-semireal",
+          "channel": "fixture:portrait-render",
+          "optionSource": "R01"
+        },
+        "F08-S02-CH-T": {
+          "targetId": "S02-CH",
+          "operation": "prospective-portrait-digital-render",
+          "owner": "ArtStyle",
+          "semanticProperty": "colorApplication",
+          "optionId": "V24.ps37-layered-digital-tone",
+          "channel": "fixture:portrait-render",
+          "optionSource": "R01"
+        },
+        "F08-S03-CH-M": {
+          "targetId": "S03-CH-R2",
+          "operation": "prospective-portrait-digital-render",
+          "owner": "ArtStyle",
+          "semanticProperty": "baseMedium",
+          "optionId": "V04.ps37-digital-semireal",
+          "channel": "fixture:portrait-render",
+          "optionSource": "R01"
+        },
+        "F08-S03-CH-T": {
+          "targetId": "S03-CH-R2",
+          "operation": "prospective-portrait-digital-render",
+          "owner": "ArtStyle",
+          "semanticProperty": "colorApplication",
+          "optionId": "V24.ps37-layered-digital-tone",
+          "channel": "fixture:portrait-render",
+          "optionSource": "R01"
+        },
+        "F08-S03-CH-M-R1": {
+          "targetId": "S03-CH-R1",
+          "operation": "prospective-portrait-digital-render",
+          "owner": "ArtStyle",
+          "semanticProperty": "baseMedium",
+          "optionId": "V04.ps37-digital-semireal",
+          "channel": "fixture:portrait-render",
+          "optionSource": "R01"
+        },
+        "F08-S03-CH-T-R1": {
+          "targetId": "S03-CH-R1",
+          "operation": "prospective-portrait-digital-render",
+          "owner": "ArtStyle",
+          "semanticProperty": "colorApplication",
+          "optionId": "V24.ps37-layered-digital-tone",
+          "channel": "fixture:portrait-render",
+          "optionSource": "R01"
+        }
+      },
+      "phases": [
+        {
+          "id": "F08-BEFORE",
+          "shotOrder": [
+            "SHOT-S01",
+            "SHOT-S02",
+            "SHOT-S03"
+          ],
+          "currentTargetIds": [
+            "S01-CH",
+            "S01-OTHER-CH",
+            "S01-CH-R",
+            "S02-CH",
+            "S03-CH-R1"
+          ],
+          "grantIds": [
+            "G08-S01-M",
+            "G08-S01-T",
+            "G08-S03-M",
+            "G08-S03-T"
+          ],
+          "requestIds": [
+            "F08-S03-CH-M-R1",
+            "F08-S03-CH-T-R1"
+          ],
+          "expected": {
+            "eligible": {
+              "F08-S03-CH-M-R1": "G08-S03-M",
+              "F08-S03-CH-T-R1": "G08-S03-T"
+            },
+            "rejected": {}
+          }
+        },
+        {
+          "id": "F08-AFTER",
+          "shotOrder": [
+            "SHOT-S03",
+            "SHOT-S01",
+            "SHOT-S02"
+          ],
+          "currentTargetIds": [
+            "S01-CH",
+            "S01-OTHER-CH",
+            "S01-CH-R",
+            "S02-CH",
+            "S03-CH-R2"
+          ],
+          "grantIds": [
+            "G08-S01-M",
+            "G08-S01-T",
+            "G08-S03-M",
+            "G08-S03-T"
+          ],
+          "requestIds": [
+            "F08-S01-CH-M",
+            "F08-S01-CH-T",
+            "F08-S01-CH-FIRM",
+            "F08-S01-CH-PLANAR",
+            "F08-S01-OTHER-CH-T",
+            "F08-S01-CH-R-T",
+            "F08-S02-CH-M",
+            "F08-S02-CH-T",
+            "F08-S03-CH-M",
+            "F08-S03-CH-T",
+            "F08-S03-CH-M-R1",
+            "F08-S03-CH-T-R1"
+          ],
+          "expected": {
+            "eligible": {
+              "F08-S01-CH-M": "G08-S01-M",
+              "F08-S01-CH-T": "G08-S01-T"
+            },
+            "rejected": {
+              "F08-S01-CH-FIRM": "semantic-property-not-approved",
+              "F08-S01-CH-PLANAR": "option-not-approved",
+              "F08-S01-OTHER-CH-T": "no-exact-grant-for-target",
+              "F08-S01-CH-R-T": "no-exact-grant-for-target",
+              "F08-S02-CH-M": "no-exact-grant-for-shot",
+              "F08-S02-CH-T": "no-exact-grant-for-shot",
+              "F08-S03-CH-M": "stale-grant-character-revision",
+              "F08-S03-CH-T": "stale-grant-character-revision",
+              "F08-S03-CH-M-R1": "stale-request-target",
+              "F08-S03-CH-T-R1": "stale-request-target"
+            }
+          }
+        }
+      ],
+      "inherits": "F08-AFTER 继续沿用 delta-01 各镜长短服装正文，仅 S01 左外颊有绘制语义；保留冻结、禁止复制授权。重排顺序与卡修订同时发生，隔离对照仅改变同一 S03 目标的 characterRevision，保留同一份旧授权账本。"
+    }
+  ],
+  "referenceProbes": {
+    "control": {
+      "caseId": "R02-F05",
+      "phaseId": "F05-MAIN",
+      "requestId": "F05-A-CH-M",
+      "grantId": "G05-M"
+    },
+    "removeEachRequiredCoordinateFrom": "request-and-approval-separately",
+    "alterEachRequiredCoordinateOf": "request-with-current-target-adjusted-for-target-fields",
+    "expectedRemoval": "malformed-key",
+    "expectedMutation": "no-exact-grant",
+    "expectedEffects": {
+      "draftWrites": 0,
+      "freezeChanges": 0,
+      "uploads": 0,
+      "submissions": 0,
+      "attachments": []
+    }
+  }
+}
