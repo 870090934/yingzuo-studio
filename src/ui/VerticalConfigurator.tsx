@@ -18,6 +18,8 @@ import {changeWardrobeField,makeWardrobeBlock,mergeWardrobePreset,previewWardrob
 import {WardrobeOverview,WardrobeReferences} from './WardrobePreview';
 import {blank,changeFoundation,effective,fromPreset,initialConfig,original,preview,randomChoice,readLibrary,type Choice,type Fields,type Layer,type ConfigState,type Library,type Preset,type Variable} from '../shared/configurator';
 import type {ParameterBlock} from '../shared/parameter-blocks';
+import {applyScenePreset,makeSceneBlock,previewScene,sceneEditorState,scenePoseIssue,sceneReferenceIssue,sceneTargetKeys,SCENE_ID,type SceneContext,type SceneTargetKey,type SceneTargets} from '../shared/scene-styling';
+import {PoseSceneTargetPicker,ScenePlan,ScenePresetScope,SceneSources} from './SceneControls';
 import {downloadBlob,rpc} from './api';
 import {Field} from './common';
 import {ParameterDataEditor} from './ParameterDataEditor';
@@ -27,7 +29,7 @@ import {adoptedSkinMakeup,chooseMakeupPreset,makeupLibraryId,type MakeupPresetSc
 import {makeupReferences} from './makeup-references';
 
 type Saved={id:string;version:number;config:ConfigState};
-type Props={initialId:string;activeBlocks?:ParameterBlock[];temporary?:boolean;wardrobeSourceReady?:boolean;poseReference?:PoseReferenceProps;notify:(text:string,error?:boolean)=>void;onApply:(block:ParameterBlock,append:boolean)=>Promise<void>|void};
+type Props={initialId:string;activeBlocks?:ParameterBlock[];temporary?:boolean;wardrobeSourceReady?:boolean;poseReference?:PoseReferenceProps;sceneContext?:SceneContext;onRemoveScene?:()=>Promise<void>;notify:(text:string,error?:boolean)=>void;onApply:(block:ParameterBlock,append:boolean)=>Promise<void>|void};
 let pendingSave=Promise.resolve();
 const categories=(l:Library,p:Preset)=>(l.source_library_id??l.library_id)==='photographic_color'&&p.category==='photography'?'真实摄影':(l.source_library_id??l.library_id)==='photographic_color'&&p.category==='art_color'?'艺术美学':p.category||(p.custom?'我的预设':l.name);
 function cleanChoice(lib:Library,c:Choice):Choice{
@@ -39,11 +41,17 @@ function cleanChoice(lib:Library,c:Choice):Choice{
  if(c.layers)out.layers=c.layers.map(l=>({...cleanChoice(lib,l),instanceId:l.instanceId,enabled:l.enabled}));
  return out;
 }
-export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,wardrobeSourceReady,poseReference,notify,onApply}:Props){
+export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,wardrobeSourceReady,poseReference,sceneContext,onRemoveScene,notify,onApply}:Props){
  const [id,setId]=useState(initialId),[ready,setReady]=useState(false),[loadError,setLoadError]=useState('');
  const [records,setRecords]=useState<Record<string,ConfigState>>({});const versions=useRef<Record<string,number>>({});
  const [query,setQuery]=useState(''),[category,setCategory]=useState(''),[stars,setStars]=useState(false);
  const [makeupScope,setMakeupScope]=useState<MakeupPresetScope>('all');
+ const [sceneScope,setSceneScope]=useState('');
+ const adoptedScene=activeBlocks.find(block=>block.id===SCENE_ID);
+ const adoptedPose=activeBlocks.find(block=>block.id===POSE_LIBRARY_ID);
+ const [sceneDraft,setSceneDraft]=useState(()=>sceneEditorState(adoptedScene?.scene));
+ const [poseTargets,setPoseTargets]=useState<SceneTargets>(()=>adoptedPose?.poseSceneTargets??{});
+ const adoptedPoseRef=useRef(adoptedPose);
  const [name,setName]=useState(''),[cat,setCat]=useState(''),[presetImage,setPresetImage]=useState('');
  const [saveOpen,setSaveOpen]=useState(false),[saving,setSaving]=useState(false);
  const nameInput=useRef<HTMLInputElement>(null);
@@ -76,6 +84,10 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
    const library=data[initialId]?.library;
    data[initialId]={...initialConfig(library??workspaceParameterLibraries[initialId]),library,choice:blank(),preset:''};
   }
+  const frozenPose=adoptedPoseRef.current;
+  if(frozenPose?.poseSceneTargets&&frozenPose.lookChoice){
+   data[POSE_LIBRARY_ID]={...(data[POSE_LIBRARY_ID]??initialConfig(workspaceParameterLibraries[POSE_LIBRARY_ID])),choice:frozenPose.lookChoice,preset:''};
+  }
   setRecords(data);setReady(true);
  }).catch(e=>live&&setLoadError(e.message));return ()=>{live=false;};},[initialId,temporary]);
  const lib=records[id]?.library??workspaceParameterLibraries[id];
@@ -83,16 +95,24 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
  const adoptedWardrobe=activeBlocks.find(block=>block.id===WARDROBE_ID);
  const [wardrobeDraft,setWardrobeDraft]=useState(()=>wardrobeEditorState(adoptedWardrobe?.wardrobe));
  const savedState=records[id]??initialConfig(lib);
- const state=wardrobeMode?{...savedState,...wardrobeDraft}:savedState;
+ const sceneMode=id===SCENE_ID;
+ const state=sceneMode?{...savedState,...sceneDraft}:wardrobeMode?{...savedState,...wardrobeDraft}:savedState;
  const [colorTarget,setColorTarget]=useState<string>(),[colorUndo,setColorUndo]=useState<{before:Choice;after:Choice;id:string}>();
  const poseLibrary=(lib.source_library_id??id)===POSE_LIBRARY_ID;
  const {choice}=state,values=effective(lib,choice);
  const posePreview=poseLibrary?previewPose(lib,choice,state.compact,poseReference?.context):undefined;
- const result=wardrobeMode?previewWardrobe(choice,state.compact):posePreview??preview(lib,choice,state.compact,state.lockedVariables);
+ const result=sceneMode?previewScene(choice,state.compact):wardrobeMode?previewWardrobe(choice,state.compact):posePreview??preview(lib,choice,state.compact,state.lockedVariables);
+ const activePoseTargets:SceneTargets=posePreview?Object.fromEntries(sceneTargetKeys.flatMap(key=>{
+  const binding=poseTargets[key];return binding&&poseTargetRequired(key,posePreview.codes)&&posePreview.choice.custom_values[key]?.trim()?[[key,binding]]:[];
+ })):{};
+ const sceneIssue=sceneMode&&sceneContext?sceneReferenceIssue(choice,sceneContext):undefined;
+ const poseSceneError=poseLibrary?scenePoseIssue(activePoseTargets,adoptedScene?.scene?.choice,result.codes):undefined;
+ if(sceneIssue||poseSceneError)result.missing.push((sceneIssue??poseSceneError)!);
+ const scenePoseWarning=sceneMode?scenePoseIssue(adoptedPose?.poseSceneTargets,choice,adoptedPose?.optionIds??[]):undefined;
  const colorLibrary=(lib.source_library_id??id)==='photographic_color';
  const qualityLibrary=(lib.source_library_id??id)==='image_quality';
  const makeupLibrary=(lib.source_library_id??id)===makeupLibraryId;
- const simpleLabels=makeupLibrary||wardrobeMode;
+ const simpleLabels=makeupLibrary||wardrobeMode||sceneMode;
  const activeSkin=makeupLibrary?activeBlocks.find(block=>block.id==='skin_surface'):undefined;
  const skinMakeup=activeSkin&&adoptedSkinMakeup(workspaceParameterLibraries.skin_surface,activeSkin);
  const activeMakeup=makeupLibrary?activeBlocks.find(block=>block.id===makeupLibraryId):undefined;
@@ -127,24 +147,38 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
   return {choice,lockedVariables,compact,preset};
  }
  function globalSettings(next:ConfigState):ConfigState{
+  if(sceneMode)return {...next,...sceneEditorState(),library:next.library??lib};
   return wardrobeMode?{...next,...wardrobeEditorState(),library:next.library??lib}:next;
  }
  function update(patch:Partial<ConfigState>){
   const next={...state,...patch};
+  if(sceneMode){
+   setSceneDraft(wardrobeSettings(next));
+   if(patch.library||patch.favorites||patch.cards!==undefined)updateAt(id,globalSettings(next));
+   return;
+  }
   if(!wardrobeMode){updateAt(id,next);return;}
   setWardrobeDraft(wardrobeSettings(next));
   if(patch.library||patch.favorites||patch.cards!==undefined)updateAt(id,globalSettings(next));
  }
- function switchTo(key:string){setSaveOpen(false);setId(key);setShowHelp(false);setQuery('');setCategory('');setStars(false);setMakeupScope('all');setName('');setCat('');setPresetImage('');}
+ function switchTo(key:string){setSaveOpen(false);setId(key);setShowHelp(false);setQuery('');setCategory('');setStars(false);setMakeupScope('all');setSceneScope('');setName('');setCat('');setPresetImage('');}
  function pick(p:Preset){
   try{
+   if(sceneMode){
+    if(sceneScope&&state.lockedVariables?.includes(sceneScope))throw Error('此项已锁定，解锁后可载入对应参数');
+    if(sceneScope&&!Object.hasOwn(p.selections,sceneScope)&&!Object.hasOwn(p.custom_values,sceneScope))throw Error('此预设没有定义所选参数');
+    setSaveOpen(false);update({choice:applyScenePreset(p,state,sceneScope||undefined),preset:sceneScope?'':p.id});
+    return;
+   }
    const incoming=makeupLibrary?chooseMakeupPreset(lib,choice,p,makeupScope):fromPreset(p);
    if(temporary)delete incoming.supplement;
    const next=wardrobeMode?mergeWardrobePreset(choice,incoming,state.lockedVariables??[]):poseLibrary?pickPosePreset(lib,choice,p,state.lockedVariables):retainLockedFields(lib,choice,incoming,state.lockedVariables);
+   if(poseLibrary)setPoseTargets(previous=>Object.fromEntries(Object.entries(previous).filter(([key])=>
+    state.lockedVariables?.includes(key)||next.custom_values[key]===choice.custom_values[key]&&!Object.hasOwn(p.custom_values,key))));
    setSaveOpen(false);update({choice:next,preset:p.id});setName(p.name);setCat(p.category??'');setPresetImage(p.preview_image??'');
   }catch(e){notify((e as Error).message,true);}
  }
- function setField(v:Variable,ids:string[],custom?:string){
+ function setField(v:Variable,ids:string[],custom?:string,sceneBinding?:SceneTargets[SceneTargetKey]){
   if(wardrobeMode){
    try{update({choice:changeWardrobeField(choice,v,ids,custom,state.lockedVariables??[])});}
    catch(e){notify((e as Error).message,true);}
@@ -154,7 +188,13 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
   clearColor(next,v.id);if(v.id==='grading'||v.parent_variable==='grading')delete next.gradingRecipe;
   next.selections[v.id]=ids;
   if(custom===undefined)delete next.custom_values[v.id];else next.custom_values[v.id]=custom;
-  if(poseLibrary)clearChangedPoseTarget(choice,next,v.id,state.lockedVariables);
+  if(poseLibrary){
+   clearChangedPoseTarget(choice,next,v.id,state.lockedVariables);
+   setPoseTargets(previous=>Object.fromEntries(sceneTargetKeys.flatMap(key=>{
+    const binding=key===v.id?sceneBinding:previous[key];
+    return binding&&(key===v.id||next.custom_values[key]===choice.custom_values[key])?[[key,binding]]:[];
+   })));
+  }
   if(qualityLibrary&&v.id==='device'&&ids.length===1)matchQualityDevice(lib,next,ids[0],state.lockedVariables??[]);
   update({choice:retainLockedFields(lib,choice,next,state.lockedVariables),...(qualityLibrary&&!selected?.custom?{preset:''}:{})});
  }
@@ -177,6 +217,7 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
    const settings=globalSettings(next);
    await persist(id,settings);setRecords(all=>({...all,[id]:settings}));
    if(wardrobeMode)setWardrobeDraft(wardrobeSettings(next));
+   if(sceneMode)setSceneDraft(wardrobeSettings(next));
    setQuery('');setCategory('');setStars(true);setSaveOpen(false);
    notify('已保存到收藏：'+title);
   }catch(e){notify('组合保存失败：'+(e as Error).message,true);}
@@ -187,7 +228,7 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
   update({library:{...lib,presets:lib.presets.filter(p=>p.id!==selected.id),default_preset:lib.default_preset===selected.id?undefined:lib.default_preset},favorites:state.favorites.filter(x=>x!==selected.id),preset:''});setName('');
  }
  async function importFile(file:File){
-  try{const library=readLibrary(JSON.parse(await file.text()));if((library.source_library_id??library.library_id)===WARDROBE_ID)throw Error('服装与配饰的自定义组合请通过工作台备份恢复');if(workspaceParameterLibraries[library.library_id]||records[library.library_id]){
+  try{const library=readLibrary(JSON.parse(await file.text()));if([WARDROBE_ID,SCENE_ID].includes(library.source_library_id??library.library_id))throw Error('此专业库的自定义组合请通过工作台备份恢复');if(workspaceParameterLibraries[library.library_id]||records[library.library_id]){
     if(!window.confirm('该编号已存在。将导入为独立副本，保留原库及其中的自定义配置。继续？'))return;
     library.source_library_id??=library.library_id;
     library.library_id='lib-'+crypto.randomUUID();library.name+='（导入副本）';
@@ -203,6 +244,11 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
   if(saving)return;
   try{
    if(!result.text||result.missing.length)return;
+   if(sceneMode){
+    setSaving(true);
+    await onApply(makeSceneBlock(state),false);
+    return;
+   }
    if(wardrobeMode){
     setSaving(true);
     await onApply(makeWardrobeBlock(choice,state.compact,state.lockedVariables??[],state.preset),false);
@@ -212,7 +258,7 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
    const blockId=lib.source_library_id??id;
    const options=new Set(lib.variables.flatMap(v=>v.options.map(o=>o.id)));
    const optionIds=result.codes.map(code=>code.split('·').at(-1)!).filter(code=>options.has(code));
-   setSaving(true);await onApply({...(['lighting','female_body','skin_surface','image_quality',POSE_LIBRARY_ID].includes(blockId)?{lookChoice:posePreview?.choice??structuredClone(choice)}:{}),...(choice.gradingRecipe?{gradingRecipe:choice.gradingRecipe}:{}),id:blockId,name:lib.name,text:result.text,...(colorLibrary?{libraryVersion:lib.version,presetId:state.preset||undefined}:{}),ratio:blockRatio(lib,choice),...(choice.adoptedPalette?{adoptedPalette:structuredClone(choice.adoptedPalette)}:{}),...(['camera_variation','lighting','photographic_color',makeupLibraryId,POSE_LIBRARY_ID].includes(blockId)?{optionIds:[...new Set(optionIds)]}:{})},append);
+   setSaving(true);await onApply({...(['lighting','female_body','skin_surface','image_quality',POSE_LIBRARY_ID].includes(blockId)?{lookChoice:posePreview?.choice??structuredClone(choice)}:{}),...(choice.gradingRecipe?{gradingRecipe:choice.gradingRecipe}:{}),...(poseLibrary&&Object.keys(activePoseTargets).length?{poseSceneTargets:activePoseTargets}:{}),id:blockId,name:lib.name,text:result.text,...(colorLibrary?{libraryVersion:lib.version,presetId:state.preset||undefined}:{}),ratio:blockRatio(lib,choice),...(choice.adoptedPalette?{adoptedPalette:structuredClone(choice.adoptedPalette)}:{}),...(['camera_variation','lighting','photographic_color',makeupLibraryId,POSE_LIBRARY_ID].includes(blockId)?{optionIds:[...new Set(optionIds)]}:{})},append);
   }catch(e){notify((e as Error).message,true);}finally{setSaving(false);}
  }
  function replaceLayer(index:number,layer:Layer){
@@ -253,11 +299,13 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
   <div className="vc-line"><h3>{!simpleLabels&&index!==undefined&&<small>{String(index+1).padStart(2,'0')}</small>} {v.name}{v.required?' *':''}</h3>
   <p className="pc-control-content">{v.control_content}</p>
   <fieldset disabled={locked||parentLocked||layer?.enabled===false||(!!layer&&!!lockedLighting)}>
+  {poseLibrary&&sceneTargetKeys.includes(v.id as SceneTargetKey)&&<PoseSceneTargetPicker choice={adoptedScene?.scene?.choice} target={v.id as SceneTargetKey} codes={result.codes}
+    binding={poseTargets[v.id as SceneTargetKey]} onSelect={object=>setField(v,[],object?object.id+' '+object.name+(object.point?'（'+object.point+'）':''):'',object&&{id:object.id,name:object.name})}/>}
   {free?(input??<input aria-label={v.name} value={current.custom_values[v.id]??''} onChange={e=>assign(v,[],e.target.value)} placeholder={poseLibrary?'写明既有物件和实际接触点':undefined}/>):<select aria-label={v.name} value={mode} onChange={e=>{
    const value=e.target.value;if(value==='custom')assign(v,[],'');else if(value==='selected')assign(v,v.options.slice(0,1).map(o=>o.id));else assign(v,value?[value]:[]);
   }}><option value="">不指定</option><option value={original}>沿用原设定</option>{multi?<option value="selected">选择属性</option>:optionItems.map(o=><option key={o.id} value={o.id}>{simpleLabels?o.name:o.id+' ｜ '+o.name}</option>)}{v.allow_custom&&<option value="custom">自定义</option>}</select>}
   {!free&&custom&&numeric&&input}
-  {custom&&lib.repeat?.kind==='skin'&&v.id==='area'&&<input aria-label="调节区域覆盖比例" type="range" min="1" max="100" defaultValue={current.custom_values.area||50} key={current.custom_values.area??''} onPointerUp={e=>assign(v,[],e.currentTarget.value)} onKeyUp={e=>assign(v,[],e.currentTarget.value)}/>}{!free&&custom&&!numeric&&<textarea aria-label={v.name+'自定义内容'} value={current.custom_values[v.id]} onChange={e=>assign(v,[],e.target.value)} placeholder="输入此项提示词" maxLength={wardrobeMode?800:undefined} rows={2}/>}
+  {custom&&lib.repeat?.kind==='skin'&&v.id==='area'&&<input aria-label="调节区域覆盖比例" type="range" min="1" max="100" defaultValue={current.custom_values.area||50} key={current.custom_values.area??''} onPointerUp={e=>assign(v,[],e.currentTarget.value)} onKeyUp={e=>assign(v,[],e.currentTarget.value)}/>}{!free&&custom&&!numeric&&<textarea aria-label={v.name+'自定义内容'} value={current.custom_values[v.id]} onChange={e=>assign(v,[],e.target.value)} placeholder="输入此项提示词" maxLength={wardrobeMode||sceneMode?800:undefined} rows={2}/>}
   {multi&&!custom&&mode!==original&&<div className="pc-chips">{v.options.map(o=><label title={o.description||o.prompt} key={o.id}><input type="checkbox" checked={ids.includes(o.id)} onChange={e=>{
    assign(v,selectAttribute(v,ids,o,e.target.checked));
   }}/>{o.id} ｜ {o.name}</label>)}</div>}
@@ -287,12 +335,13 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
  <label className="vc-switch"><input type="checkbox" role="switch" checked={explain} onChange={e=>{setExplain(e.target.checked);localStorage.setItem('photography.showParameterNotes',e.target.checked?'on':'off');}}/>显示参数讲解</label>
  <button className="text-button" onClick={()=>{
   if(wardrobeMode)setWardrobeDraft(wardrobeEditorState(adoptedWardrobe?.wardrobe));
-  else{const initial=initialConfig(lib);update({choice:temporary?blank():initial.choice,preset:temporary?'':initial.preset,lockedVariables:[]});}
+  else if(sceneMode)setSceneDraft(sceneEditorState(adoptedScene?.scene));
+  else{if(poseLibrary)setPoseTargets({});const initial=initialConfig(lib);update({choice:temporary?blank():initial.choice,preset:temporary?'':initial.preset,lockedVariables:[]});}
   setSaveOpen(false);setName('');
- }}>{wardrobeMode?'恢复本次已应用设定':'全部重置'}</button>
+ }}>{wardrobeMode||sceneMode?'恢复本次已应用设定':'全部重置'}</button>
  <button type="button" className="button small" aria-expanded={showHelp} onClick={()=>setShowHelp(open=>!open)}>{showHelp?'关闭参数帮助':'参数帮助'}</button>
- {!wardrobeMode&&!poseLibrary&&<button className="button small" onClick={()=>{setSaveOpen(false);let c=randomChoice(lib);for(let i=0;i<24&&preview(lib,c).issues.length;i++)c=randomChoice(lib);update({choice:retainLockedFields(lib,choice,c,state.lockedVariables),preset:''});setName('');}}>随机组合</button>}
- {!temporary&&!wardrobeMode&&<><button className="text-button" onClick={()=>picker.current?.click()}>导入 JSON</button><input ref={picker} type="file" accept=".json,application/json" hidden onChange={e=>{const f=e.target.files?.[0];if(f)void importFile(f);e.target.value='';}}/>
+ {!wardrobeMode&&!poseLibrary&&!sceneMode&&<button className="button small" onClick={()=>{setSaveOpen(false);let c=randomChoice(lib);for(let i=0;i<24&&preview(lib,c).issues.length;i++)c=randomChoice(lib);update({choice:retainLockedFields(lib,choice,c,state.lockedVariables),preset:''});setName('');}}>随机组合</button>}
+ {!temporary&&!wardrobeMode&&!sceneMode&&<><button className="text-button" onClick={()=>picker.current?.click()}>导入 JSON</button><input ref={picker} type="file" accept=".json,application/json" hidden onChange={e=>{const f=e.target.files?.[0];if(f)void importFile(f);e.target.value='';}}/>
  <button className="text-button" onClick={()=>downloadBlob(new Blob([JSON.stringify(lib,null,2)],{type:'application/json'}),lib.name+'.json')}>导出 JSON</button></>}</div></header>
  <nav ref={navigation} className="vc-navigation" aria-label="配置器区域导航">
   <button className="button small" type="button" onClick={()=>jumpTo(presetHeading.current)}>预设目录</button>
@@ -301,7 +350,7 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
  </nav>
  <div className="vc-columns"><aside className="vc-sidebar" aria-label="预设管理">
  <h3 className="vc-preset-heading vc-section-heading" ref={presetHeading} tabIndex={-1}>预设目录</h3>
- <div className="vc-preset">{makeupLibrary&&<Field label="预设载入范围"><select aria-label="预设载入范围" value={makeupScope} onChange={e=>setMakeupScope(e.target.value as MakeupPresetScope)}>
+ <div className="vc-preset">{sceneMode&&<ScenePresetScope lib={lib} value={sceneScope} onChange={setSceneScope}/>}{makeupLibrary&&<Field label="预设载入范围"><select aria-label="预设载入范围" value={makeupScope} onChange={e=>setMakeupScope(e.target.value as MakeupPresetScope)}>
   <option value="all">整套妆造</option><option value="makeup">只载入妆容</option><option value="hair">只载入发型与发色</option>
  </select></Field>}<Field label="快捷组合预设"><select aria-label="快捷组合预设" value={state.preset} onChange={e=>{const p=lib.presets.find(p=>p.id===e.target.value);if(p)pick(p);}}>
  <option value="" disabled>自定义组合</option>{lib.presets.map(p=><option key={p.id} value={p.id}>{simpleLabels?p.name:p.id+' ｜ '+p.name}{p.label_zh&&p.name!==p.label_zh?' · '+p.label_zh:''}</option>)}</select></Field>
@@ -331,6 +380,8 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
   <textarea readOnly aria-label="已应用的原服饰正文" value={adoptedWardrobe.text}/>
  </details>}
  {showHelp&&<LibraryHelp key={'help:'+id} {...helpProps}/>}
+ {sceneMode&&sceneContext&&<SceneSources context={sceneContext} adopted={!!adoptedScene} onRemove={onRemoveScene}/>}
+ {sceneMode&&<ScenePlan choice={choice}/>}
  {poseLibrary&&poseReference&&<PoseReferenceContext {...poseReference} active={activeBlocks.find(block=>block.id===POSE_LIBRARY_ID)}/>}
  {lib.repeat&&<section className="vc-layers"><h3>{lib.repeat.kind==='skin'?'体表材质层':'光源列表'}</h3>
  {lockedLighting&&<p>已锁定原图光影。切换照明模式后可调整灯具。</p>}
@@ -348,13 +399,14 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
    {lib.repeat&&v.scope===lib.repeat.scope?Array.from({length:Math.max(1,choice.layers?.length??0)},(_,i)=>renderVariable(v,v===variable?layoutRows.findIndex(row=>row.variable===variable):undefined,i)):renderVariable(v,!poseLibrary&&!wardrobeMode&&v===variable?layoutRows.findIndex(row=>row.variable===variable):undefined)}
   </div>)}
   </section>)}</div>)}</section>
- {!temporary&&!wardrobeMode&&<ParameterDataEditor key={id} lib={lib} notify={notify} onSave={library=>update({library,choice:cleanChoice(library,choice),lockedVariables:state.lockedVariables?.filter(key=>library.variables.some(v=>v.id===key))})}/>}
+ {!temporary&&!wardrobeMode&&!sceneMode&&<ParameterDataEditor key={id} lib={lib} notify={notify} onSave={library=>update({library,choice:cleanChoice(library,choice),lockedVariables:state.lockedVariables?.filter(key=>library.variables.some(v=>v.id===key))})}/>}
  </section>
  <section className="pc-preview"><h3 className="vc-section-heading" ref={previewHeading} tabIndex={-1}>提示词预览</h3><div className="pc-modes">{[false,true].map(short=><button key={String(short)} aria-pressed={state.compact===short} onClick={()=>update({compact:short})}>{short?'精简':'完整'}</button>)}</div>
- {!temporary&&<Field label="自定义补充要求"><textarea rows={2} value={choice.supplement??''} placeholder={makeupLibrary?'仅填写本次妆发部位的要求':'填写本次组合的额外要求'} maxLength={wardrobeMode?2400:undefined} onChange={e=>update({choice:{...choice,supplement:e.target.value}})}/></Field>}
+ {!temporary&&<Field label="自定义补充要求"><textarea rows={2} value={choice.supplement??''} placeholder={makeupLibrary?'仅填写本次妆发部位的要求':'填写本次组合的额外要求'} maxLength={wardrobeMode||sceneMode?2400:undefined} onChange={e=>update({choice:{...choice,supplement:e.target.value}})}/></Field>}
  {activeMakeup&&<details><summary>工作台当前采用的正文</summary><textarea aria-label="当前采用妆造正文" rows={5} readOnly value={activeMakeup.text}/></details>}
- {colorUndo?.id===id&&choice===colorUndo.after&&<button className="text-button" onClick={()=>{update({choice:colorUndo.before});setColorUndo(undefined);}}>撤销色彩应用</button>}{wardrobeMode?<WardrobeOverview choice={choice}/>:colorLibrary||makeupLibrary?<details><summary>已选参数编号 · {result.codes.length}</summary><small className="pc-codes">{result.codes.join(' · ')}</small></details>:<small className="pc-codes">{(poseLibrary?result.codes.map(code=>lib.variables.flatMap(v=>v.options).find(option=>option.id===code)?.name??code):result.codes).join(' · ')||'尚未选择参数'}</small>}<textarea aria-label="参数提示词预览" rows={11} readOnly value={result.text}/>
- {result.issues.map(m=><p className="pc-warning" key={m}>{m}</p>)}{result.missing.length>0&&<p className="pc-warning" role={poseLibrary?'status':undefined}>{poseLibrary?result.missing.join('。'):'请填写'+result.missing.join('、')}</p>}
+ {colorUndo?.id===id&&choice===colorUndo.after&&<button className="text-button" onClick={()=>{update({choice:colorUndo.before});setColorUndo(undefined);}}>撤销色彩应用</button>}{wardrobeMode?<WardrobeOverview choice={choice}/>:colorLibrary||makeupLibrary||sceneMode?<details><summary>已选参数编号 · {result.codes.length}</summary><small className="pc-codes">{result.codes.join(' · ')}</small></details>:<small className="pc-codes">{(poseLibrary?result.codes.map(code=>lib.variables.flatMap(v=>v.options).find(option=>option.id===code)?.name??code):result.codes).join(' · ')||'尚未选择参数'}</small>}<textarea aria-label="参数提示词预览" rows={11} readOnly value={result.text}/>
+ {scenePoseWarning&&<p role="status" className="pc-warning">{scenePoseWarning}。应用场景后，生成前需处理此依赖。</p>}
+ {result.issues.map(m=><p className="pc-warning" key={m}>{m}</p>)}{result.missing.length>0&&<p className="pc-warning" role={poseLibrary||sceneMode?'status':undefined}>{poseLibrary||sceneMode?result.missing.join('。'):'请填写'+result.missing.join('、')}</p>}
  <div className="actions"><button className="button small" disabled={!result.text} onClick={()=>navigator.clipboard.writeText(result.text).then(()=>notify('已复制提示词'),e=>notify(e.message,true))}>复制提示词</button>
  {!temporary&&<button className="button small" onClick={openSave}>保存组合</button>}
 </div>

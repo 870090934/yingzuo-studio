@@ -1,0 +1,29 @@
+.scene-plan h4, .scene-plan figure { margin:0 0 8px; }
+.scene-plan figcaption { margin:6px 0; color:var(--muted); font-size:12px; }
+.scene-plan-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-rows:repeat(4,minmax(28px,auto));
+  gap:4px;
+  padding:5px;
+  border:2px solid #777275;
+  border-radius:4px;
+  color:#40303b;
+  background:var(--scene-floor);
+}
+.scene-plan-grid span {
+  display:grid;
+  place-items:center;
+  min-width:0;
+  padding:3px;
+  border:1px solid #8a7880;
+  border-radius:4px;
+  background:#fffaf9;
+  text-align:center;
+  overflow-wrap:anywhere;
+  font-size:12px;
+}
+.scene-plan-grid small { padding:3px; align-self:end; }
+.scene-plan ul { margin:8px 0 0; padding-inline-start:16px; }
+.scene-plan li { margin-block:5px; overflow-wrap:anywhere; }
+.scene-plan li small { display:block; color:var(--muted); }
