@@ -1,3 +1,5 @@
+import {LookDraft} from './look-draft';
+import {LookWriter} from './look-write';
 import {createLookAPI} from './portrait-look';
 import {readLookContext} from './look-context';
 import {adoptionGuard,hasLocalAdoption,requireLocalAdoption} from './color-studio';
@@ -29,12 +31,14 @@ import {generationInputMasks,normalizeOutputs} from '../shared/preparation';
 import type {PreparationPlan} from '../shared/preparation-snapshot';
 import type {OverlayPatch} from '../shared/overlay';
 import type {AppState,AssetMeta,CharacterCard,Preferences,Template,CreateRequest,WorkbenchDraft} from '../shared/types';
-async function prefs():Promise<Preferences>{return preferencesWithDefaults((await chrome.storage.local.get('prefs')).prefs as Partial<Preferences> | undefined);}
+const workbench=new LookDraft(store,chrome.storage.local);
+const lookWriter=new LookWriter(workbench);
+async function prefs():Promise<Preferences>{return preferencesWithDefaults((await workbench.get('prefs')).prefs as Partial<Preferences> | undefined);}
 async function savePrefs(p:Preferences){
  await drafts.serialize(async()=>{
   const next=cleanPrefs(p),previous=await prefs();
   const switched=previous.quick.characterId!==next.quick.characterId;
-  await chrome.storage.local.set({prefs:next,...(switched?{colorRevision:crypto.randomUUID()}:{})});
+  await workbench.set({prefs:next,...(switched?{colorRevision:crypto.randomUUID()}:{})});
  });
  for(const tab of await chrome.tabs.query({}))if(tab.id)void chrome.tabs.sendMessage(tab.id,{portraitStudio:1,event:'settings'}).catch(()=>{});
 }
@@ -49,18 +53,18 @@ function paletteGuards(rows:Pick<ModuleSelection,'choice'>[]=[]){
 }
 const web=new ChatGPTBridge(store,chrome,async()=>(await prefs()).chatgptProjectUrl,async()=>(await prefs()).chatgptConversationUrl);
 const jobs=new JobManager(store,native,prefs,web,new EvolinkBridge(native));
-const portraitLook=createLookAPI(()=>readLookContext(store,chrome.storage.local));
+const portraitLook=createLookAPI(()=>readLookContext(store,workbench));
 const tokens=new Map<number,string>();
 const overlays=new OverlayStateStore(chrome.storage.local,chrome.storage.session);
-const drafts=new DraftStore(chrome.storage.local);
+const drafts=new DraftStore(workbench);
 async function broadcast(){void chrome.runtime.sendMessage({portraitStudio:1,event:'changed'}).catch(()=>{});}
 native.onChange=()=>void broadcast();jobs.onChange=()=>void broadcast();
 web.onChange=()=>void broadcast();
 web.onSettled=id=>{void store.all('jobs').then(list=>Promise.allSettled(list.filter(j=>j.snapshot.provider==='chatgpt'&&j.status==='interrupted'&&(j.nativeId===id||j.nativeReverseId===id)).map(j=>jobs.reconcile(j.id))));};
-const recoverStructure=async()=>recoverVisualResults(store,drafts,(await chrome.storage.local.get('draft')).draft as WorkbenchDraft|undefined);
+const recoverStructure=async()=>recoverVisualResults(store,drafts,(await workbench.get('draft')).draft as WorkbenchDraft|undefined);
 const ready=(async()=>{await applyRequestedEvolinkDefault(chrome.storage.local);await store.seed();await recoverStructure();await jobs.recover();})();
 async function getState():Promise<AppState>{
- const [assets,cards,templates,records,creations,d]=await Promise.all([store.all('assets'),store.all('cards'),store.all('templates'),store.all('jobs'),store.all('creations'),chrome.storage.local.get(['draft','colorRevision','prefs'])]);
+ const [assets,cards,templates,records,creations,d]=await Promise.all([store.all('assets'),store.all('cards'),store.all('templates'),store.all('jobs'),store.all('creations'),workbench.get(['draft','colorRevision','prefs'])]);
  return {assets,cards,templates,jobs:records,creations,prefs:preferencesWithDefaults(d.prefs as Partial<Preferences>|undefined),
   connection:native.connection,draft:d.draft??{},colorRevision:typeof d.colorRevision==='string'?d.colorRevision:''};
 }
@@ -146,7 +150,18 @@ async function showColorStudio(sourceId?:string){
 async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  await ready;if(String(m.op).startsWith('web.'))return web.handle(m,sender);if(!await authorized(m,sender))throw new Error('请求来源无效');
  switch(m.op){
- case 'portraitLook.open':case 'portraitLook.inspect':{
+ case 'portraitLook.check':case 'portraitLook.dispatch':case 'portraitLook.open':case 'portraitLook.inspect':{
+  if(m.schema===2){
+   if(m.op==='portraitLook.check')return lookWriter.check(m.creationKey,m.requestId);
+   return drafts.serialize(async()=>{
+    if(m.op==='portraitLook.open')return lookWriter.open();
+    if(m.op==='portraitLook.inspect')return lookWriter.inspect(m.choice);
+    const outcome=await lookWriter.dispatch(m.operation);
+    if(outcome.state==='applied'||outcome.state==='undone')await broadcast();
+    return outcome;
+   });
+  }
+  if(m.op==='portraitLook.check'||m.op==='portraitLook.dispatch')throw Error('写操作需要接口版本 2');
   if(m.schema!==1)throw Error('不支持的人像风格接口版本');
   if(m.op==='portraitLook.open')return portraitLook.open();
   return portraitLook.inspect(m.choice);
@@ -206,7 +221,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  case 'content.open':return {token:await tabToken(sender.tab!.id!),overlay:await overlays.get(sender.tab?.windowId??0)};
  case 'content.overlay':return updateOverlay(sender.tab?.windowId??0,m.patch??{});
  case 'content.disable':{const p=await prefs();const s=await contentSettings(sender);p.disabledSites=[...new Set([...p.disabledSites,s.site])];await savePrefs(p);return true;}
- case 'content.capture':{const settings=await contentSettings(sender);if(settings.disabled)throw new Error('此站点的图片入口已关闭');let frozen;let plan:PreparationPlan|undefined;let request:CreateRequest|undefined;
+ case 'content.capture':{if(m.action==='pipeline'||m.action==='quick')await workbench.guardGeneration();const settings=await contentSettings(sender);if(settings.disabled)throw new Error('此站点的图片入口已关闭');let frozen;let plan:PreparationPlan|undefined;let request:CreateRequest|undefined;
   const standalone=m.action!=='collect'&&!!(await studioWindow());
   const target=standalone?'standalone':await tabToken(sender.tab!.id!);
   const available=standalone||m.workbenchAvailable===true;
@@ -216,11 +231,11 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
    if(!inputs.generationRecipeId)inputs.recipe=outputs.includes('reverse');
    if(current.inputs===undefined&&!current.characterId&&!p.quick.characterId)inputs.identity=false;
    let prompt=current.prompt;
-   if(m.action==='pipeline'&&inputs.includePanelPrompt&&!available)prompt=((await chrome.storage.local.get('draft')).draft as WorkbenchDraft|undefined)?.prompt;
+   if(m.action==='pipeline'&&inputs.includePanelPrompt&&!available)prompt=((await workbench.get('draft')).draft as WorkbenchDraft|undefined)?.prompt;
    request={...current,kind:'generate',sourceId:'awaiting-capture',inputs,prompt};plan=await jobs.freezePreparation(request,outputs,m.action==='pipeline');
   }
   if(m.action==='reverse'||m.action==='quick'){const current=await currentCaptureOptions(target,m.action,available);const [cards,templates,p,creations]=await Promise.all([store.all('cards'),store.all('templates'),prefs(),store.all('creations')]);frozen=makeSnapshot({...current,kind:m.action,sourceId:'awaiting-capture'},cards,templates,p,creations);}
-  const blob=m.dataUrl?blobFromDataUrl(m.dataUrl):await fetchImage(m.url);const id=await add(blob,m.name||'网页样片',m.url,sender.tab?.url,m.action!=='collect');if(m.action==='collect'){await store.mutate('assets',id,a=>({...a!,favorite:true}));await broadcast();}if(frozen)await jobs.createCaptured({kind:m.action,sourceId:id},{...frozen,sourceId:id,initialSourceId:id});if(plan){for(const prep of plan.preparations){prep.snapshot.sourceId=id;prep.snapshot.initialSourceId=id;}if(plan.generation){plan.generation.sourceId=id;plan.generation.initialSourceId=id;}const expected=(await chrome.storage.local.get('draft')).draft??{};const prepared=await jobs.prepare({...request!,sourceId:id},plan.outputs,m.action==='pipeline',plan);if(await drafts.bindPreparationJobs(id,prepared,expected))await broadcast();}return {sourceId:id};}
+  const blob=m.dataUrl?blobFromDataUrl(m.dataUrl):await fetchImage(m.url);const id=await add(blob,m.name||'网页样片',m.url,sender.tab?.url,m.action!=='collect');if(m.action==='collect'){await store.mutate('assets',id,a=>({...a!,favorite:true}));await broadcast();}if(frozen)await jobs.createCaptured({kind:m.action,sourceId:id},{...frozen,sourceId:id,initialSourceId:id});if(plan){for(const prep of plan.preparations){prep.snapshot.sourceId=id;prep.snapshot.initialSourceId=id;}if(plan.generation){plan.generation.sourceId=id;plan.generation.initialSourceId=id;}const expected=(await workbench.get('draft')).draft??{};const prepared=await jobs.prepare({...request!,sourceId:id},plan.outputs,m.action==='pipeline',plan);if(await drafts.bindPreparationJobs(id,prepared,expected))await broadcast();}return {sourceId:id};}
  case 'content.screenshot':{
   const tab=sender.tab;if(!tab?.id)throw new Error('找不到截图页面');const live=await chrome.tabs.get(tab.id);if(!live.active)throw new Error('请保持截图页面在前台');
   const r=m.rect;if(!r||![r.x,r.y,r.width,r.height,m.viewportWidth,m.viewportHeight].every(Number.isFinite)||r.width<8||r.height<8||r.x<0||r.y<0||r.x+r.width>m.viewportWidth+1||r.y+r.height>m.viewportHeight+1)throw new Error('截图选区无效');
@@ -241,7 +256,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  }
  case 'asset.purge':{
   const a=await store.get('assets',m.id);if(!a?.deletedAt)throw new Error('请先移入回收站');const [cards,allJobs,creations,p]=await Promise.all([store.all('cards'),store.all('jobs'),store.all('creations'),prefs()]);
-  const d=(await chrome.storage.local.get('draft')).draft;const derived=(s:{inputs?:{extraDecomposeIds?:string[];extraWhiteIds?:string[];extraSourceIds?:string[];decomposeId?:string;whiteId?:string;sketchId?:string}})=>s.inputs?.extraDecomposeIds?.includes(a.id)||s.inputs?.extraWhiteIds?.includes(a.id)||s.inputs?.extraSourceIds?.includes(a.id)||s.inputs?.decomposeId===a.id||s.inputs?.whiteId===a.id||s.inputs?.sketchId===a.id;
+  const d=(await workbench.get('draft')).draft;const derived=(s:{inputs?:{extraDecomposeIds?:string[];extraWhiteIds?:string[];extraSourceIds?:string[];decomposeId?:string;whiteId?:string;sketchId?:string}})=>s.inputs?.extraDecomposeIds?.includes(a.id)||s.inputs?.extraWhiteIds?.includes(a.id)||s.inputs?.extraSourceIds?.includes(a.id)||s.inputs?.decomposeId===a.id||s.inputs?.whiteId===a.id||s.inputs?.sketchId===a.id;
   const used=allJobs.some(j=>j.dependencies?.some(dep=>allJobs.find(parent=>parent.id===dep.jobId)?.resultIds.includes(a.id)))||!!d&&derived(d)||allJobs.some(j=>derived(j.snapshot))||creations.some(c=>derived(c.snapshot))||cards.some(c=>c.sourceIds.includes(a.id)||c.versions.some(v=>v.assetId===a.id))||allJobs.some(j=>j.snapshot.sourceId===a.id||j.snapshot.initialSourceId===a.id||j.snapshot.identity?.referenceIds.includes(a.id)||j.snapshot.additionalIdentities?.some(c=>c.referenceIds.includes(a.id))||j.snapshot.modificationReferences?.some(r=>r.assetId===a.id))||creations.some(c=>c.actualReferenceIds.includes(a.id)||c.snapshot.modificationReferences?.some(r=>r.assetId===a.id)||!!a.creationId&&c.parentId===a.creationId)||p.quick.modificationReferences?.some(r=>r.assetId===a.id);
   if(used)throw new Error('这张图片仍被人物卡或创作记录引用，保留它可保证历史作品可继续创作');
   const ops:Parameters<typeof store.write>[0]=[{table:'assets',id:a.id},{table:'images',id:a.id}];if(a.creationId)ops.push({table:'creations',id:a.creationId});for(const j of allJobs)if(j.resultIds.includes(a.id))ops.push({table:'jobs',value:{...j,resultIds:j.resultIds.filter(id=>id!==a.id)}});await store.write(ops);await broadcast();return true;
@@ -286,9 +301,9 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  case 'template.move':{const list=(await store.all('templates')).filter(t=>!t.deletedAt).sort((a,b)=>a.sortOrder-b.sortOrder);const t=list.find(t=>t.id===m.id);if(!t)return false;const own=list.filter(x=>x.kind===t.kind);const i=own.findIndex(x=>x.id===t.id),to=i+(m.direction===-1?-1:1);if(to>=0&&to<own.length){[own[i],own[to]]=[own[to],own[i]];await store.write(own.map((value,sortOrder)=>({table:'templates',value:{...value,sortOrder}})));}await broadcast();return true;}
  case 'template.delete':{const t=await store.get('templates',m.id);if(t){t.deletedAt=Date.now();t.isDefault=false;await store.put('templates',t);const p=await prefs();const next=(await store.all('templates')).find(x=>x.kind===t.kind&&!x.deletedAt);if(p.quick.reverseTemplateId===t.id)p.quick.reverseTemplateId=next?.id??'';if(p.defaultContinueId===t.id)p.defaultContinueId=next?.id??'';if(p.quick.inputs?.bodyTemplateId===t.id)delete p.quick.inputs.bodyTemplateId;if(p.quick.inputs?.generationRecipeId===t.id){delete p.quick.inputs.generationRecipeId;p.quick.inputs.recipe=false;}await savePrefs(p);}await broadcast();return true;}
  case 'prefs.save':{const current=await prefs();const patch=m.prefs??{};const p=cleanPrefs({...current,...patch,quick:{...current.quick,...patch.quick},panels:{...current.panels,...patch.panels}});await savePrefs(p);await broadcast();return p;}
- case 'job.create':return jobs.create(m.request);
- case 'job.continueMany':return jobs.continueMany(m.requests);
- case 'job.prepare':{const expected=(await chrome.storage.local.get('draft')).draft??{};const prepared=await jobs.prepare(m.request,normalizeOutputs(m.outputs),m.generateAfter===true);if(await drafts.bindPreparationJobs(m.request.sourceId,prepared,expected))await broadcast();return prepared;}
+ case 'job.create':return drafts.serialize(async()=>{await workbench.guardGeneration();return jobs.create(m.request);});
+ case 'job.continueMany':await workbench.guardGeneration();return jobs.continueMany(m.requests);
+ case 'job.prepare':{if(m.generateAfter===true)await workbench.guardGeneration();const expected=(await workbench.get('draft')).draft??{};const prepared=await jobs.prepare(m.request,normalizeOutputs(m.outputs),m.generateAfter===true);if(await drafts.bindPreparationJobs(m.request.sourceId,prepared,expected))await broadcast();return prepared;}
  case 'job.regenerate':{
   const c=await store.get('creations',m.creationId);if(!c)throw new Error('找不到原作品');
   const snapshot=structuredClone(c.snapshot);
@@ -302,7 +317,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  case 'job.cancel':await jobs.cancel(m.id);return true;
  case 'job.retry':await jobs.retry(m.id);return true;
  case 'job.switchProvider':{
-  const expected:WorkbenchDraft=(await chrome.storage.local.get('draft')).draft??{};const replacements=await jobs.switchProvider(m.id,m.provider);
+  const expected:WorkbenchDraft=(await workbench.get('draft')).draft??{};const replacements=await jobs.switchProvider(m.id,m.provider);
   const bound=replacements.filter(job=>(job.kind==='decompose'||job.kind==='white'||job.kind==='sketch')&&job.retryOf===m.id&&expected.preparationJobs?.[job.kind]===m.id);
   if(bound.length&&expected.sourceId&&await drafts.bindPreparationJobs(expected.sourceId,bound,expected))await broadcast();
   return replacements;
@@ -314,8 +329,11 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  case 'backup.uploadChunk':return transfers.upload(m.token,m.offset,m.data);
  case 'backup.downloadChunk':return transfers.download(m.token,m.offset);
  case 'backup.release':transfers.release(m.token);return true;
- case 'backup.inspect':{const r=await readBackup(transfers.completed(m.token));return {assets:r.manifest.assets.length,cards:r.manifest.cards.length,templates:r.manifest.templates.length,jobs:r.manifest.jobs.length};}
- case 'backup.import':{if((await store.all('jobs')).some(j=>ACTIVE_STATUSES.has(j.status)))throw new Error('请等待当前任务结束，再导入备份');const r=await importBackup(store,transfers.completed(m.token),m.policy);await recoverStructure();if(m.restorePreferences)await savePrefs(r.prefs);transfers.release(m.token);await broadcast();return r.counts;}
+ case 'backup.inspect':{const r=await readBackup(transfers.completed(m.token));return {assets:r.manifest.assets.length,cards:r.manifest.cards.length,templates:r.manifest.templates.length,jobs:r.manifest.jobs.length,hasLookDraft:!!r.manifest.portraitLookDraft};}
+ case 'backup.import':{if((await store.all('jobs')).some(j=>ACTIVE_STATUSES.has(j.status)))throw new Error('请等待当前任务结束，再导入备份');const r=await drafts.serialize(async()=>{
+   if(m.restoreLookDraft&&Object.values((await workbench.get('draft')).draft??{}).some(Boolean))throw Error('恢复人像风格草稿需要空工作台');
+   return importBackup(store,transfers.completed(m.token),m.policy,m.restoreLookDraft===true);
+  });await recoverStructure();if(m.restorePreferences)await savePrefs(r.prefs);transfers.release(m.token);await broadcast();return r.counts;}
  case 'diagnostics':{if(!(await prefs()).maintenance)throw new Error('请先启用本机维护模式');return {schema:1,extensionVersion:chrome.runtime.getManifest().version,webQueue:await web.diagnostics(),connection:await native.status().catch(()=>({connected:false})),native:await native.request('diagnostics').catch(()=>({unavailable:true})),counts:{assets:(await store.all('assets')).length,cards:(await store.all('cards')).length,jobs:(await store.all('jobs')).length}};}
  default:throw new Error('不支持的操作');
  }
