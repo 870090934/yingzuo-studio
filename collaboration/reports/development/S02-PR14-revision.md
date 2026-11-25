@@ -1,5 +1,7 @@
 # ColorConfigurator S02 | PR #14 二轮复审说明
 
+本页保留 `1ead0af` 的阶段性测试记录。合并两份修订后的 Windows 与浏览器复验见[二轮复审报告](S02-二轮复审.md)。
+
 - 开发任务：Issue #12。目标：保持 Draft PR #14，分支 `codex/issue-12-color-configurator-s02`，目标分支 `dev`。
 - 审查基线：`2ee8416cc0ff6b9bbbd09772314d05b4f1eab012`。[完整审查与行内意见](https://github.com/870090934/yingzuo-studio/pull/14#pullrequestreview-6051494445)。
 
