@@ -156,10 +156,15 @@ test('BC: end a never-delivered request, reject late delivery and resume with a 
  assert.deepEqual(await api.check(base.creationKey,op.requestId,true),ended);
  const before=await repo.current();assert.equal(before!.revision,rev);assert.equal(before!.journal.length,0);
  const next=await api.dispatch(await select('camera_variation'));assert.equal(next.state,'applied');
+ // The workspace key survives a subject switch. Recovery still identifies the original person.
+ const updated=(await repo.current())!;
+ await repo.set({prefs:{...updated.prefs,quick:{...updated.prefs.quick,characterId:'another-subject'}}});
  await db.close();const restart=new LookWriter(new LookDraft(db,local));
  assert.deepEqual(await restart.check(base.creationKey,op.requestId),ended);
  assert.deepEqual(await restart.dispatch(op),ended);
- assert.deepEqual((await restart.history(base.creationKey)).receipts.map(r=>r.id),[next.state==='applied'&&next.receiptId]);
+ const history=await restart.history(base.creationKey);
+ assert.deepEqual(history.receipts.map(r=>r.id),[next.state==='applied'&&next.receiptId]);
+ assert.equal(history.receipts[0].subject,'合成人物');assert.equal(history.receipts[0].canUndo,false);
 });
 test('BC: two windows race to register or close a missing request; an already registered operation stays pending',async()=>{
  const {select,repo,api,base}=await fixture(),other=new LookWriter(repo);

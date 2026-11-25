@@ -50,7 +50,14 @@ async function run(){
   assert.equal(ca.state,'applied');assert.deepEqual(dup,ca);
   assert.equal((await second('state')).prefs.quick.ratio,'3:4');
   assert.equal((await dispatch(second,stale)).state,'blocked');
-  const color=await dispatch(second,await prepare(second,'photographic_color','color'));assert.equal(color.state,'applied');
+  const colorRequest=await prepare(second,'photographic_color','color');
+  await browser.pages().at(-1).evaluate(async operation=>{
+   const reply=await chrome.runtime.sendMessage({portraitStudio:1,op:'portraitLook.dispatch',schema:2,operation});
+   if(!reply.ok)throw Error(reply.error);
+   // Drop the successful reply at the caller boundary. No second dispatch.
+  },colorRequest);
+  const color=await first('portraitLook.check',{schema:2,creationKey:key,requestId:colorRequest.requestId});
+  assert.equal(color.state,'applied');
   const before=(await first('state')).draft;
   const text='新手写文字，撤销后保留';
   assert.equal((await first('draft.save',{...before,expectedDraft:before,prompt:text})).saved,true);
@@ -71,6 +78,13 @@ async function run(){
    return outcomes;
   }
   const results=await check(reopen);
+  const missing={schema:2,creationKey:key,requestId:'not-delivered'};
+  const query=await reopen('portraitLook.check',missing);
+  assert.equal(query.state,'unknown');assert.equal(query.pending,false);
+  const sealed=await reopen('portraitLook.check',{...missing,settleMissing:true});
+  assert.equal(sealed.reason.code,'REQUEST_NOT_RECEIVED');
+  assert.deepEqual(await dispatch(reopen,{...cam,requestId:missing.requestId}),sealed);
+  assert.equal((await reopen('portraitLook.history',{schema:2,creationKey:key})).receipts.length,3);
   await browser.close();await launch('restore');const restored=await window();
   const upload=await restored('backup.uploadBegin',{size:backup.total});
   for(const c of chunks)await restored('backup.uploadChunk',{token:upload.token,...c});
@@ -79,9 +93,25 @@ async function run(){
   await check(restored);assert.equal((await restored('state')).draft.prompt,text);
   assert.deepEqual((await restored('state')).draft.inputs.parameters,state.draft.inputs.parameters);
   assert.equal((await inspect(restored,[])).receipts.some(r=>r.canUndo),false);
+  // Only seed the prior artwork; all new jobs below use production RPCs and compiler.
+  // Native messaging and outbound network are disabled for the entire profile.
+  const [ordinary]=await restored('job.create',{request:{kind:'generate',prompt:'独立的普通拍摄',ratio:'1:1',provider:'codex'}});
+  assert.equal(ordinary.snapshot.ratio,'1:1');assert.equal(ordinary.snapshot.inputs?.parameters,undefined);
+  const parent={id:'prior-art',assetId:ref.id,jobId:ordinary.id,createdAt:1,prompt:'历史作品',actualReferenceIds:[ref.id],snapshot:ordinary.snapshot};
+  await browser.pages().at(-1).evaluate(parent=>new Promise((resolve,reject)=>{
+   const r=indexedDB.open('portrait-studio-v1');
+   r.onerror=()=>reject(r.error);r.onsuccess=()=>{const db=r.result,tx=db.transaction('creations','readwrite');
+    tx.objectStore('creations').add(parent);tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>reject(tx.error);};
+  }),parent);
+  const continuation={kind:'generate',operation:'create',parentCreationId:parent.id,provider:'codex',prompt:'继续原画幅'};
+  const variants=await restored('job.continueMany',{requests:[continuation,{...continuation,prompt:'横版',ratio:'16:9'}]});
+  assert.deepEqual(variants.map(j=>j.snapshot.ratio),['1:1','16:9']);
+  for(const job of variants){assert.equal(job.snapshot.parentCreationId,parent.id);
+   assert.deepEqual(job.snapshot.identity,ordinary.snapshot.identity);assert.equal(job.snapshot.inputs?.parameters,undefined);}
+  assert.equal((await restored('state')).prefs.quick.ratio,'3:4');
   console.log(JSON.stringify({browser:browser.browser().version(),windows:2,startingRatio:'1:1',finalRatio:state.prefs.quick.ratio,
    blocks:state.draft.inputs.parameters.map(p=>p.id),handwritten:state.draft.prompt,operationsAfterRestart:results,
-   restoredFromFullBackup:true,receipts:[ca,color,undo].map(r=>({id:r.receiptId,revision:r.draftRevision})),jobs:state.jobs.length},null,2));
+   sealedOriginal:sealed.reason.code,ordinaryRatio:ordinary.snapshot.ratio,continuationRatios:variants.map(j=>j.snapshot.ratio),restoredFromFullBackup:true,receipts:[ca,color,undo].map(r=>({id:r.receiptId,revision:r.draftRevision})),lookJobs:state.jobs.length},null,2));
  }finally{
   await browser?.close();
   if(path.dirname(temp)!==os.tmpdir()||!path.basename(temp).startsWith('yingzuo-look-b-'))throw Error('临时目录异常');
