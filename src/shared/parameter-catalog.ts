@@ -7,6 +7,7 @@ import quality from './parameter-libraries/image-quality.json';
 import makeup from './parameter-libraries/makeup-styling.json';
 import {wardrobeLibrary} from './wardrobe';
 import {visualEffectsLibrary} from './visual-effects';
+import {sceneLibrary} from './scene-styling';
 import poseExpression from './parameter-libraries/pose-expression.json';
 import {readLibrary,validateChoice,type ConfigState,type Library,type Rule} from './configurator';
 
@@ -30,7 +31,7 @@ export const photographyConfiguratorIds=new Set(Object.keys(photographyLibraries
 export const builtinLibraries:Record<string,Library>={...photographyLibraries,[makeup.library_id]:readLibrary(makeup),[poseExpression.library_id]:readLibrary(poseExpression)};
 
 // Manual specialist configurations are available in the workbench independently of Photography/Look owners.
-export const workspaceParameterLibraries={...builtinLibraries,[wardrobeLibrary.library_id]:wardrobeLibrary,[visualEffectsLibrary.library_id]:visualEffectsLibrary};
+export const workspaceParameterLibraries={...builtinLibraries,[wardrobeLibrary.library_id]:wardrobeLibrary,[sceneLibrary.library_id]:sceneLibrary,[visualEffectsLibrary.library_id]:visualEffectsLibrary};
 
 export interface SavedParameters {id:string;version:number;config:ConfigState}
 // Adapter fields implement package rules and keep their saved IDs without adding numbered groups.

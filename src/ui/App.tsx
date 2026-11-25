@@ -43,6 +43,7 @@ type JobOrigin={id:string;fromQueue?:boolean};
 import {VerticalConfigurator} from './VerticalConfigurator';
 import {makeupLibraryId} from '../shared/makeup-styling';
 import {POSE_LIBRARY_ID,poseLockIssue,poseReferenceIssue} from '../shared/pose-expression';
+import {SCENE_ID,sceneName,scenePoseIssue,sceneReferenceIssue} from '../shared/scene-styling';
 type DialogState={kind:'portrait-look'}|{kind:'parameters';id:string;expected:string}|{kind:'structure';id?:string;fromJob?:JobOrigin}|{kind:'extra-prompt';enableOnSave:boolean}|{kind:'characters'}|{kind:'templates';initialKind?:Template['kind'];template?:Template}|{kind:'assets';select?:boolean;view?:string}|{kind:'reference';slot:ReferenceSlot}|{kind:'settings'}|{kind:'queue'}|({kind:'job'}&JobOrigin)|{kind:'asset';id:string;fromJob?:JobOrigin}|{kind:'continue';creation:Creation;modify?:boolean};
 type Toast={id:number;text:string;error:boolean};
 type WorkbenchAction='prepare'|'generate'|'pipeline';
@@ -357,6 +358,15 @@ function Workbench(){
   if(inputs.decompose&&!inputs.decomposeId&&!(kind==='pipeline'&&outputs.includes('decompose')))return '先输出或选择拆解参考';
   if(inputs.white&&!inputs.whiteId&&!(kind==='pipeline'&&outputs.includes('white')))return '先输出或选择白模参考';
   if(inputs.sketch&&!inputs.sketchId&&!(kind==='pipeline'&&outputs.includes('sketch')))return '先输出或选择线稿参考';
+  const scene=inputs.parameters?.find(block=>block.id===SCENE_ID)?.scene;
+  if(scene){
+   const upcoming=kind==='pipeline';
+   const sceneInputs={...inputs,...(upcoming&&outputs.includes('white')?{white:true,whiteId:'awaiting-white'}:{}),
+    ...(upcoming&&outputs.includes('reverse')&&!inputs.generationRecipeId?{recipe:true}:{})};
+   const issue=sceneReferenceIssue(scene.choice,{inputs:sceneInputs,sourceId:current.draft.sourceId,
+    hasRecipe:!!sceneText.trim()||upcoming&&outputs.includes('reverse'),preserve:preserveFrom});
+   if(issue)return issue;
+  }
   const poseBlock=inputs.parameters?.find(block=>block.id===POSE_LIBRARY_ID);
   if(poseBlock){
    const upcoming=kind==='pipeline';
@@ -365,7 +375,8 @@ function Workbench(){
     ...(upcoming&&outputs.includes('sketch')?{sketch:true,sketchId:'awaiting-sketch'}:{}),
     ...(upcoming&&outputs.includes('reverse')&&!inputs.generationRecipeId?{recipe:true}:{})};
    const reason=poseReferenceIssue(poseBlock.optionIds??[],{inputs:poseInputs,sourceId:current.draft.sourceId,
-    hasRecipe:!!sceneText.trim()||upcoming&&outputs.includes('reverse'),preserve:preserveFrom})??poseLockIssue(poseBlock.lookChoice,preserveFrom);
+    hasRecipe:!!sceneText.trim()||upcoming&&outputs.includes('reverse'),preserve:preserveFrom})??poseLockIssue(poseBlock.lookChoice,preserveFrom)
+    ??scenePoseIssue(poseBlock.poseSceneTargets,scene?.choice,poseBlock.optionIds??[]);
    if(reason)return reason;
   }
   const card=current.cards.find(item=>item.id===current.prefs.quick.characterId&&!item.deletedAt);
@@ -493,6 +504,7 @@ function Workbench(){
   <button className="button small" disabled={!!busy} onClick={()=>setDialog({kind:'portrait-look'})}>人像风格预览</button>
   <button className="button small" disabled={!!busy} onClick={()=>openParameters('female_body')}>身材参数</button>
   <button className="button small" disabled={!!busy} onClick={()=>openParameters(POSE_LIBRARY_ID)}>姿态与表演</button>
+  <button className="button small" disabled={!!busy} onClick={()=>openParameters(SCENE_ID)}>{sceneName}</button>
   <button className="button small" disabled={!!busy} onClick={()=>openParameters('camera_variation')}>镜头方案</button>
   <button className="button small" disabled={!!busy} onClick={()=>openParameters('lighting')}>光影方案</button>
   <button className="button small" disabled={!!busy} onClick={()=>openParameters('skin_surface')}>肤质参数</button>
@@ -508,6 +520,9 @@ function Workbench(){
    void perform('remove-visual-effects',async()=>{await commitSpecialistBlock(b.id,undefined,expected);notify('已移除本次视觉特效');});
   }}>{b.name} ×</button>)}
  </div>
+ {currentInputs().parameters?.filter(block=>block.id===SCENE_ID).map(block=><details key={block.id} className="quiet-note">
+  <summary>本次场景正文</summary><textarea aria-label="工作台场景正文" rows={4} readOnly value={block.text}/>
+ </details>)}
  {currentInputs().parameters?.filter(block=>block.id===makeupLibraryId).map(block=><details key={block.id} className="quiet-note">
   <summary>本次妆造正文</summary><textarea aria-label="工作台妆造正文" rows={4} readOnly value={block.text}/>
  </details>)}
@@ -582,6 +597,10 @@ function Workbench(){
   onDraftChanged={()=>void refresh(true)}
   unsynced={draftSaveStatus!=='草稿已保存'||controlsDirty.current||requirementsDirty.current}
   assetNames={new Map(state.assets.map(asset=>[asset.id,asset.name]))}/>:dialog.kind==='parameters'?<VerticalConfigurator initialId={dialog.id} activeBlocks={currentInputs().parameters} wardrobeSourceReady={!!(currentInputs().decompose&&currentInputs().decomposeId||currentInputs().source&&source||currentInputs().recipe&&sceneBody.trim())}
+   sceneContext={{inputs:currentInputs(),sourceId:state.draft.sourceId,hasRecipe:!!sceneBody.trim(),preserve:preserveFrom}}
+   onRemoveScene={async()=>{try{
+    await commitSpecialistBlock(SCENE_ID,undefined,dialog.expected);notify('已移除本次场景布景与道具');setDialog(undefined);
+   }catch(error){notify((error as Error).message,true);}}}
    poseReference={{context:{inputs:currentInputs(),sourceId:state.draft.sourceId,hasRecipe:!!sceneBody.trim(),preserve:preserveFrom},
    names:{source:state.assets.find(asset=>asset.id===state.draft.sourceId)?.name,
     white:state.assets.find(asset=>asset.id===currentInputs().whiteId)?.name,
@@ -592,7 +611,7 @@ function Workbench(){
     if(!await flushDraft())throw Error('草稿与其他窗口有冲突，请回到工作台选择草稿');
     notify('已移除本次姿态与表演');
    }catch(error){notify((error as Error).message,true);}}}} notify={notify} onApply={async(block,append)=>{
-   if(block.id===WARDROBE_ID||block.id===VISUAL_EFFECTS_ID){
+   if(block.id===WARDROBE_ID||block.id===SCENE_ID||block.id===VISUAL_EFFECTS_ID){
     await commitSpecialistBlock(block.id,block,dialog.expected);notify(block.name+'已应用到本次生图');setDialog(undefined);return;
    }
    if(block.id==='photographic_color'){
