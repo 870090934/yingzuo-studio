@@ -1,0 +1,64 @@
+import {portraitLookSchema, type Difference, type InspectChoice, type Inspection, type PortraitLookAPI, type Reason, type Ref} from '../../shared/portrait-look';
+import {rpc} from '../api';
+
+export type ReadOnlyPortraitLook = Pick<PortraitLookAPI, 'open' | 'inspect'>;
+export type Directory = Awaited<ReturnType<ReadOnlyPortraitLook['open']>>;
+
+export const portraitLookReads: ReadOnlyPortraitLook = {
+  open: () => rpc<Directory>('portraitLook.open', {schema: portraitLookSchema}),
+  inspect: choice => rpc<Inspection>('portraitLook.inspect', {schema: portraitLookSchema, choice}),
+};
+
+export function subscribeToPortraitLookChanges(invalidate: () => void) {
+  const runtime = globalThis.chrome?.runtime;
+  const listener = (message: {portraitStudio?: number; event?: string}, sender: chrome.runtime.MessageSender) => {
+    if (runtime && sender.id === runtime.id && message?.portraitStudio === 1 && message.event === 'changed') invalidate();
+  };
+  window.addEventListener('focus', invalidate);
+  try { runtime?.onMessage?.addListener(listener); }
+  catch { /* The next read can report an invalidated extension context. */ }
+  return () => {
+    window.removeEventListener('focus', invalidate);
+    try { runtime?.onMessage?.removeListener(listener); }
+    catch { /* The extension context can be disposed before this panel. */ }
+  };
+}
+
+export function validateDirectory(directory: Directory) {
+  if (directory.schema !== portraitLookSchema || !directory.readOnly ||
+      !directory.operations.includes('open') || !directory.operations.includes('inspect')) {
+    throw new Error('当前服务未提供里程碑 A 的只读预览接口。');
+  }
+  if (directory.creationKey !== directory.context.creationKey) {
+    throw new Error('目录与创作条件已失效，请刷新预览。');
+  }
+  return directory;
+}
+
+export function isExpired(reason?: Reason) {
+  return reason?.code === 'STALE_CONTEXT' || reason?.code === 'STALE_OWNER' || reason?.code === 'STALE_PLAN';
+}
+
+export const sameRef = (left: Ref, right: Ref) => left.id === right.id && left.revision === right.revision;
+
+export function matchesInspection(result: Inspection, request: InspectChoice, directory: Directory) {
+  return result.context.creationKey === request.creationKey &&
+    result.context.workspaceId === directory.context.workspaceId &&
+    sameRef(result.context.shot, directory.context.shot) &&
+    result.context.basis === directory.context.basis &&
+    result.context.draftRevision === directory.context.draftRevision &&
+    sameRef(result.look, request.look) && result.mode === request.mode;
+}
+
+export function groupDifferences(rows: readonly Difference[]) {
+  const groups = new Map<string, {primary: Difference[]; derived: Difference[]}>();
+  for (const row of rows) {
+    let group = groups.get(row.group);
+    if (!group) {
+      group = {primary: [], derived: []};
+      groups.set(row.group, group);
+    }
+    group[row.source === 'selection' ? 'primary' : 'derived'].push(row);
+  }
+  return groups;
+}
