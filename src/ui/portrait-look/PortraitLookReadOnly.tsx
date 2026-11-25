@@ -4,7 +4,7 @@ import {AssetImage} from '../common';
 import {groupDifferences, type LookReadService} from './read-only';
 import {useReadOnlyLook} from './use-read-only-look';
 import {LookConfirmationDialog,LookOperationNotice,LookReceiptHistory} from './PortraitLookOperations';
-import {changeLabels,confirmationRows,modeLabels,ownerLabels} from './operation-display';
+import {changeLabels,confirmationRows,modeLabels,ownerLabels,referenceRoles} from './operation-display';
 import {requestKey} from './operation-requests';
 import {useLookHistory} from './use-look-history';
 import {useLookOperations} from './use-look-operations';
@@ -15,9 +15,6 @@ const stateNames: Record<Difference['state'],string> = {
 };
 const bodyLabels: Record<Inspection['bodyState'],string> = {
   current:'当前正文', candidate:'候选正文', fallback:'受阻 · 回退至当前有效正文', unavailable:'正文不可展示',
-};
-const roles: Record<Slot['role'],string> = {
-  source:'样片', identity:'人物参考', decompose:'拆解参考', white:'白模参考', sketch:'线稿参考', modification:'修改参考',
 };
 
 function StyleCatalog({catalog, chosen, onChoose, heading}: {
@@ -76,7 +73,7 @@ function ReferenceList({slots, assetNames}: {slots: readonly Slot[]; assetNames:
   if (!slots.length) return <p className="pl-empty">无参考附件</p>;
   return <ol className="pl-references">
     {slots.map(slot=><li key={slot.index}>
-      <strong>{roles[slot.role]}{assetNames.has(slot.asset.id)?' · '+assetNames.get(slot.asset.id):''}</strong>
+      <strong>{referenceRoles[slot.role]}{assetNames.has(slot.asset.id)?' · '+assetNames.get(slot.asset.id):''}</strong>
       <span>{[...slot.purposes, !slot.available&&'当前不可用'].filter(Boolean).join(' · ')}</span>
     </li>)}
   </ol>;
@@ -143,13 +140,14 @@ type Reviewed =
   | {action:'apply'; view:Inspection; rows:readonly Difference[]}
   | {action:'undo'; view:Inspection; receipt:Receipt; rows:readonly Difference[]};
 
-export function PortraitLookReadOnly({service, subscribe, writes, onDraftChanged, onOpenOwner, unsynced, assetNames=emptyNames}: {
+export function PortraitLookReadOnly({service, subscribe, writes, onDraftChanged, onOpenOwner, unsynced, adopted, assetNames=emptyNames}: {
   service?:LookReadService;
   writes?:LookWrites;
   onDraftChanged?:()=>void;
   subscribe?:Parameters<typeof useReadOnlyLook>[1];
   onOpenOwner?:(owner:Owner)=>void;
   unsynced?:boolean;
+  adopted?:boolean;
   assetNames?:ReadonlyMap<string,string>;
 }) {
   const state=useReadOnlyLook(service,subscribe);
@@ -161,6 +159,7 @@ export function PortraitLookReadOnly({service, subscribe, writes, onDraftChanged
   const [reviewed,setReviewed]=useState<Reviewed>();
   const writeDirectory=writes&&directory?.schema===2?directory:undefined;
   const hasWriteSession=!!writes&&state.lastDirectory?.schema===2;
+  const hasAdopted=adopted??response?.effective.some(item=>item.origin.kind==='look');
   const operations=useLookOperations({directory:writeDirectory,writes,refresh:state.refresh,onCommitted:onDraftChanged});
   const canWrite=!!writeDirectory&&!unsynced&&!operations.pending&&response?.context.authority==='current';
   const confirmRows=response?.bodyState==='candidate'&&!response.stopReason&&response.approval?confirmationRows(response):undefined;
@@ -218,9 +217,10 @@ export function PortraitLookReadOnly({service, subscribe, writes, onDraftChanged
   return <section className="pl" aria-label={hasWriteSession?'PortraitLook 采用与回执':'PortraitLook 只读预览'}>
     <div className="pl-intro">
       <strong>{hasWriteSession?'人像风格 · 采用与回执':'里程碑 A · 只读预览'}</strong>
-      {hasWriteSession&&<p>{response?.effective.some(item=>item.origin.kind==='look')?
-        (writeDirectory?.features.lookGeneration?'当前草稿已采用人像风格，可在工作台点击「生成」预览本次单张任务。':'当前草稿已采用人像风格，带人像风格的生成将在后续阶段开放。'):
-        (writeDirectory?.features.lookGeneration?'普通创作沿用工作台原有流程。采用人像风格后可在工作台生成单张作品。':'普通创作沿用工作台原有流程。带人像风格的生成将在后续阶段开放。')}</p>}
+      {hasWriteSession&&<p>{hasAdopted?
+        (writeDirectory?.features.lookGeneration?'当前草稿已采用人像风格。使用工作台「生成」查看实际采用的正文与参考图。':'当前草稿已采用人像风格，带人像风格的生成将在后续阶段开放。'):
+        (writeDirectory?.features.lookGeneration?'当前草稿尚未采用人像风格。普通创作沿用工作台原有流程。':'普通创作沿用工作台原有流程。带人像风格的生成将在后续阶段开放。')}</p>}
+      {look&&<p>当前浏览 · {look.title}。候选参数在确认采用后进入草稿。</p>}
       <p>使用已保存的创作条件。勾选参数可比较正文。</p>
       {unsynced&&<p role="status">工作台有未同步的编辑，预览以已保存内容为准。</p>}
     </div>
