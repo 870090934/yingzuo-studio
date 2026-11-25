@@ -1,0 +1,75 @@
+{
+  "library_id": "pose_expression",
+  "library_version": "1.0.0",
+  "mode": "manual_suggestion",
+  "research_sources": [
+    "PR #46 54e134672399891bfba27c4b4eff73f23b123560",
+    "PR #24 3f8535401c8d29a5f4bc64cc6a45514f9aae8c30"
+  ],
+  "mappings": [
+    {
+      "researchCoordinate": "F01-02",
+      "title": "极简廓形时装",
+      "use": "重心清楚且保持衣装可见",
+      "variable_id": "weight",
+      "option_id": "PE_WEIGHT_LEFT",
+      "preset_id": "PEP_STAND_LEFT"
+    },
+    {
+      "researchCoordinate": "F02-03",
+      "title": "自然窗光纪实",
+      "use": "实际已有窗台才可搭放前臂",
+      "variable_id": "support_contact",
+      "option_id": "PE_CONTACT_FOREARM",
+      "preset_id": "PEP_LEAN_EDGE"
+    },
+    {
+      "researchCoordinate": "F02-04",
+      "title": "手机随手抓拍",
+      "use": "只变行走时机，自拍画面明确镜像关系",
+      "variable_id": "moment",
+      "option_id": "PE_MOMENT_CONTACT",
+      "preset_id": "PEP_WALK"
+    },
+    {
+      "researchCoordinate": "PS07",
+      "title": "孤立人物剧照",
+      "use": "克制审视，继续沿用原视线或自定义目标",
+      "variable_id": "acting",
+      "option_id": "PE_ACT_ASSESS",
+      "preset_id": "PEP_FOCUS"
+    },
+    {
+      "researchCoordinate": "PS18",
+      "title": "夜间直闪 CCD",
+      "use": "明确注视时可单独更改眼神",
+      "variable_id": "gaze",
+      "option_id": "PE_GAZE_LENS",
+      "preset_id": "PEP_GAZE_LENS"
+    },
+    {
+      "researchCoordinate": "ST-COSPLAY",
+      "title": "指定妆服道具 Cosplay",
+      "use": "只在本次已确认原道具及右手握点时采用",
+      "variable_id": "right_hand",
+      "option_id": "PE_R_HAND_GRIP",
+      "preset_id": "PEP_GRIP_R"
+    },
+    {
+      "researchCoordinate": "ST-COSPLAY",
+      "title": "指定妆服道具 Cosplay",
+      "use": "角色画面回身后停住，按原发型及衣装落实",
+      "variable_id": "head_turn",
+      "option_id": "PE_HEAD_BACK_RIGHT",
+      "preset_id": "PEP_DRAMA"
+    },
+    {
+      "researchCoordinate": "F01-03",
+      "title": "奢华商业美妆",
+      "use": "只改表情幅度，保留身份和妆效",
+      "variable_id": "mouth",
+      "option_id": "PE_MOUTH_NEUTRAL",
+      "preset_id": "PEP_FOCUS"
+    }
+  ]
+}
