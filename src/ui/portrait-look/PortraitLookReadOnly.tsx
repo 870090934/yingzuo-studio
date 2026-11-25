@@ -4,7 +4,7 @@ import {AssetImage} from '../common';
 import {groupDifferences, type LookReadService} from './read-only';
 import {useReadOnlyLook} from './use-read-only-look';
 import {LookConfirmationDialog,LookOperationNotice,LookReceiptHistory} from './PortraitLookOperations';
-import {changeLabels,confirmationRows,modeLabels,ownerLabels} from './operation-display';
+import {changeLabels,confirmationRows,modeLabels,ownerLabels,referenceRoles} from './operation-display';
 import {requestKey} from './operation-requests';
 import {useLookHistory} from './use-look-history';
 import {useLookOperations} from './use-look-operations';
@@ -15,9 +15,6 @@ const stateNames: Record<Difference['state'],string> = {
 };
 const bodyLabels: Record<Inspection['bodyState'],string> = {
   current:'当前正文', candidate:'候选正文', fallback:'受阻 · 回退至当前有效正文', unavailable:'正文不可展示',
-};
-const roles: Record<Slot['role'],string> = {
-  source:'样片', identity:'人物参考', decompose:'拆解参考', white:'白模参考', sketch:'线稿参考', modification:'修改参考',
 };
 
 function StyleCatalog({catalog, chosen, onChoose, heading}: {
@@ -76,7 +73,7 @@ function ReferenceList({slots, assetNames}: {slots: readonly Slot[]; assetNames:
   if (!slots.length) return <p className="pl-empty">无参考附件</p>;
   return <ol className="pl-references">
     {slots.map(slot=><li key={slot.index}>
-      <strong>{roles[slot.role]}{assetNames.has(slot.asset.id)?' · '+assetNames.get(slot.asset.id):''}</strong>
+      <strong>{referenceRoles[slot.role]}{assetNames.has(slot.asset.id)?' · '+assetNames.get(slot.asset.id):''}</strong>
       <span>{[...slot.purposes, !slot.available&&'当前不可用'].filter(Boolean).join(' · ')}</span>
     </li>)}
   </ol>;
