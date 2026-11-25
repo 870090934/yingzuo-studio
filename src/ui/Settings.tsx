@@ -1,5 +1,5 @@
 import {EvolinkSettings} from './EvolinkSettings';
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useId,useRef,useState} from 'react';
 import type {AppState,CheckResult,QuickSettings} from '../shared/types';
 import {renderTemplate} from '../shared/domain';
 import {Field,Icon} from './common';
@@ -16,6 +16,9 @@ function CheckRow({name,check,detail}:{name:string;check?:CheckResult;detail?:st
 export function Settings({state,notify,onRefresh}:Props){
  const normalizedQuick=(saved:QuickSettings):QuickSettings=>({...saved,variables:variableDefaults(state.templates.find(t=>t.id===saved.reverseTemplateId&&t.kind==='reverse'&&!t.deletedAt),saved.variables)});
  const [quick,setQuick]=useState<QuickSettings>(()=>normalizedQuick(state.prefs.quick));const [busy,setBusy]=useState('');const [diagnostics,setDiagnostics]=useState<unknown>();const [stage,setStage]=useState<Awaited<ReturnType<typeof stageBackup>>>();const [backupName,setBackupName]=useState('');const [policy,setPolicy]=useState<'keep'|'copy'>('keep');const [restorePreferences,setRestorePreferences]=useState(false);const [restoreLookDraft,setRestoreLookDraft]=useState(false);const [backupNotice,setBackupNotice]=useState<{message:string;error:boolean}>();const fileInput=useRef<HTMLInputElement>(null);const token=useRef<string|undefined>(undefined);const mounted=useRef(true);
+ const backupRestoreHint=useId();
+ const blockedRestoreReason=stage?.counts.lookDraftRestoreBlockedReason;
+ const restoringLook=restoreLookDraft&&!blockedRestoreReason;
  const quickDirty=useRef(false);const importing=useRef(false);
  const [projectUrl,setProjectUrl]=useState(state.prefs.chatgptProjectUrl??'');const [conversationUrl,setConversationUrl]=useState(state.prefs.chatgptConversationUrl??'');const projectDirty=useRef(false);
  useEffect(()=>{if(!projectDirty.current){setProjectUrl(state.prefs.chatgptProjectUrl??'');setConversationUrl(state.prefs.chatgptConversationUrl??'');}},[state.prefs.chatgptProjectUrl,state.prefs.chatgptConversationUrl]);
@@ -58,14 +61,14 @@ export function Settings({state,notify,onRefresh}:Props){
    <div className="backup-counts"><span><b>{stage.counts.assets}</b>图片</span><span><b>{stage.counts.cards}</b>人物卡</span><span><b>{stage.counts.templates}</b>方案</span><span><b>{stage.counts.jobs}</b>任务</span></div>
    <Field label="遇到相同资料 ID 时"><select value={policy} onChange={e=>setPolicy(e.target.value as 'keep'|'copy')}><option value="keep">保留本机已有资料，合并新资料</option><option value="copy">把冲突资料另存一份</option></select></Field>
    {stage.counts.hasLookDraft&&<>
-    <label className="check"><input type="checkbox" checked={restoreLookDraft} onChange={e=>setRestoreLookDraft(e.target.checked)}/>恢复人像风格草稿及回执</label>
-    <p className="muted">备份包含人像风格草稿及回执。恢复需使用空工作台，并一并使用备份中的偏好设置。</p>
+    <label className="check"><input type="checkbox" checked={restoringLook} disabled={!!blockedRestoreReason||!!busy} aria-describedby={backupRestoreHint} onChange={e=>setRestoreLookDraft(e.target.checked)}/>恢复人像风格草稿及回执</label>
+    <p id={backupRestoreHint} className={blockedRestoreReason?'draft-sync-notice':'muted'}>{blockedRestoreReason??'备份包含人像风格草稿及回执。恢复需使用空工作台，并一并使用备份中的偏好设置。'}</p>
    </>}
-   <label className="check"><input type="checkbox" checked={restoreLookDraft||restorePreferences} disabled={restoreLookDraft} onChange={e=>setRestorePreferences(e.target.checked)}/>同时恢复备份中的偏好设置</label>
+   <label className="check"><input type="checkbox" checked={restoringLook||restorePreferences} disabled={restoringLook} onChange={e=>setRestorePreferences(e.target.checked)}/>同时恢复备份中的偏好设置</label>
    <div className="actions">
     <button className="primary small" disabled={!!busy} onClick={()=>void perform('import',async()=>{
      setBackupNotice(undefined);
-     const restore=stage.counts.hasLookDraft===true&&restoreLookDraft;
+     const restore=stage.counts.hasLookDraft===true&&restoringLook;
      const counts=await rpc<Record<string,number>>('backup.import',{token:stage.token,policy,restorePreferences, ...(restore?{restoreLookDraft:true}:{})});
      token.current=undefined;setStage(undefined);setBackupName('');setRestoreLookDraft(false);
      quickDirty.current=false;

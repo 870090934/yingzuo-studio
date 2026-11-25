@@ -218,7 +218,9 @@ export function PortraitLookReadOnly({service, subscribe, writes, onDraftChanged
   return <section className="pl" aria-label={hasWriteSession?'PortraitLook 采用与回执':'PortraitLook 只读预览'}>
     <div className="pl-intro">
       <strong>{hasWriteSession?'里程碑 B · 采用与回执':'里程碑 A · 只读预览'}</strong>
-      {hasWriteSession&&<p>人像风格生成将在后续阶段接入。</p>}
+      {hasWriteSession&&<p>{response?.effective.some(item=>item.origin.kind==='look')?
+        '当前草稿已采用人像风格，带人像风格的生成将在后续阶段开放。':
+        '普通创作沿用工作台原有流程。带人像风格的生成将在后续阶段开放。'}</p>}
       <p>使用已保存的创作条件。勾选参数可比较正文。</p>
       {unsynced&&<p role="status">工作台有未同步的编辑，预览以已保存内容为准。</p>}
     </div>
