@@ -12,8 +12,9 @@ export class DraftStore{
   this.pending=result.catch(()=>{});
   return result;
  }
- save(value:Draft,expected?:Draft,color?:{expectedRevision:string;apply:boolean}){
+ save(value:Draft,expected?:Draft,color?:{expectedRevision:string;apply:boolean},expectedCharacter?:string){
   return this.serialize(async()=>{
+   if(expectedCharacter!==undefined&&expectedCharacter!==((await this.storage.get('prefs')).prefs?.quick?.characterId??''))throw Error('当前人物已切换，请重新预览');
    const storedRevision=(await this.storage.get('colorRevision')).colorRevision;
    const colorRevision=typeof storedRevision==='string'?storedRevision:'';
    const current=normalize((await this.storage.get('draft')).draft),next=normalize(value);
