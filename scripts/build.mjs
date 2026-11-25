@@ -25,6 +25,7 @@ await build({entryPoints:['src/ui/color-studio/worker.ts'],outfile:'dist/extensi
 await copyFile('src/ui/index.html','dist/extension/index.html');
 await cp('src/ui/portrait-look/figures','dist/extension/portrait-look/figures',{recursive:true});
 await cp('src/assets/pose-guides','dist/extension/pose-guides',{recursive:true});
+await cp('src/assets/visual-effects','dist/extension/visual-effects',{recursive:true});
 
 }
 await build({entryPoints:['native/host.ts'],outfile:'dist/native/host.cjs',bundle:true,platform:'node',format:'cjs',target:'node24',external:['sharp']});

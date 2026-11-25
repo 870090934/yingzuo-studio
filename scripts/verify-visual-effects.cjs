@@ -1,0 +1,292 @@
+/* Run after npm run build. PLAYWRIGHT_CORE and CHROMIUM_PATH select local test tools. */
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const os = require('node:os');
+const path = require('node:path');
+const {createHash} = require('node:crypto');
+const {chromium} = require(process.env.PLAYWRIGHT_CORE || 'playwright-core');
+
+const root = path.resolve(__dirname, '..');
+const effectId = 'visual_effects';
+const button = (root, name) => root.getByRole('button', {name, exact:true});
+const field = (root, name) => root.getByRole('combobox', {name, exact:true});
+const input = (root, name) => root.getByRole('textbox', {name, exact:true});
+const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+
+function installLocalCapture() {
+  chrome.runtime.connectNative = () => {
+    let reply;
+    async function respond(message) {
+      const local = chrome.storage.local;
+      if (message.op === 'status') return {connected:true};
+      if (message.op === 'upload') return {complete:true, received:message.total};
+      if (message.op === 'submit') {
+        await local.set({['capture:'+message.jobId]:message});
+        return {state:'running'};
+      }
+      const {fixtureImage} = await local.get('fixtureImage');
+      if (message.op === 'query') return {state:'done', outputs:[fixtureImage.meta]};
+      if (message.op === 'download') return {
+        data:fixtureImage.data, total:fixtureImage.meta.size, nextOffset:fixtureImage.meta.size,
+      };
+      throw Error('Unexpected local fixture operation '+message.op);
+    }
+    return {
+      onMessage:{addListener:fn=>reply=fn},
+      onDisconnect:{addListener:()=>{}},
+      postMessage:message=>respond(message).then(
+        data=>reply({id:message.id,ok:true,data}), error=>reply({id:message.id,ok:false,error:error.message}),
+      ),
+    };
+  };
+}
+
+async function waitFor(read) {
+  for (let tries=0; tries<150; tries++) {
+    const value = await read();
+    if (value) return value;
+    await new Promise(resolve=>setTimeout(resolve,80));
+  }
+  throw Error('Timed out waiting for local state');
+}
+
+async function run() {
+  const parent = await fs.realpath(os.tmpdir());
+  const lease = await fs.mkdtemp(path.join(parent,'yingzuo-vfx-'));
+  const extension = path.join(lease,'extension');
+  const out = process.argv[2] && path.resolve(process.argv[2]);
+  const receipt = {cases:[]};
+  let context;
+  try {
+    if (out) await fs.mkdir(out,{recursive:true});
+    await fs.cp(path.join(root,'dist/extension'),extension,{recursive:true});
+    const manifestPath = path.join(extension,'manifest.json');
+    const manifest = JSON.parse(await fs.readFile(manifestPath,'utf8'));
+    manifest.permissions = manifest.permissions.filter(permission=>permission!=='nativeMessaging');
+    manifest.content_scripts = [];
+    manifest.host_permissions = [];
+    await fs.writeFile(manifestPath,JSON.stringify(manifest));
+    const serviceWorker = path.join(extension,manifest.background.service_worker);
+    await fs.writeFile(serviceWorker,'('+installLocalCapture.toString()+')();\n'+await fs.readFile(serviceWorker,'utf8'));
+
+    context = await chromium.launchPersistentContext(path.join(lease,'profile'),{
+      executablePath:process.env.CHROMIUM_PATH, headless:true, viewport:{width:1440,height:1000},
+      args:['--disable-sync','--disable-background-networking','--no-first-run',
+        '--proxy-server=http://127.0.0.1:9','--disable-extensions-except='+extension,'--load-extension='+extension],
+    });
+    await context.route(/^https?:/,route=>route.abort());
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror',error=>errors.push(error.message));
+    receipt.chromium = context.browser().version();
+    const id = (await fs.readFile(path.join(root,'dist/extension-id.txt'),'utf8')).trim();
+    await page.goto('chrome-extension://'+id+'/index.html?standalone=1');
+    const launch = button(page,'视觉特效');
+    const modal = page.getByRole('dialog',{name:'提示词参数配置器',exact:true});
+    const apply = button(modal,'应用到本次生图');
+    const pick = (code,scope=modal) => field(scope,'快捷组合预设').selectOption(code);
+    const preview = (scope=modal) => input(scope,'参数提示词预览').inputValue();
+    const rpc = (op,args={}) => page.evaluate(async request=>{
+      const result = await chrome.runtime.sendMessage({portraitStudio:1,...request});
+      if (!result?.ok) throw Error(result?.error || 'RPC failed');
+      return result.data;
+    },{op,...args});
+    const state = () => rpc('state');
+    const savedConfig = async () => (await rpc('parameters.list')).find(row=>row.id===effectId);
+    const active = draft => draft.inputs?.parameters?.find(block=>block.id===effectId);
+    const screenshot = async (loc,name) => {
+      if (out) await loc.screenshot({path:path.join(out,name+'.png'),animations:'disabled'});
+    };
+
+    await launch.waitFor();
+    const images = await page.evaluate(()=>['#aa8a97','#7f7865','#4c566a'].map(color=>{
+      const canvas = document.createElement('canvas');
+      canvas.width=32; canvas.height=24;
+      const ctx=canvas.getContext('2d'); ctx.fillStyle=color; ctx.fillRect(0,0,32,24);
+      return canvas.toDataURL();
+    }));
+    const bytes=data=>Buffer.from(data.split(',')[1],'base64');
+    const [source,omitted] = await Promise.all(images.slice(0,2).map((dataUrl,i)=>
+      rpc('asset.add',{dataUrl,name:['合成粉房样片','未勾选白模'][i],setDraft:false})));
+    const output = bytes(images[2]);
+    const outputHash = sha(output);
+    await page.evaluate(fixtureImage=>chrome.storage.local.set({fixtureImage}),{
+      data:output.toString('base64'),meta:{key:outputHash,size:output.length,mime:'image/png'},
+    });
+
+    const manual='合成手写配方：原坐姿、深蓝外衣与粉房';
+    const other = [
+      {id:'camera_variation',name:'镜头',text:'验收原镜头 50mm',ratio:'3:4'},
+      {id:'lighting',name:'光影',text:'验收原窗光'},
+      {id:'image_quality',name:'画质',text:'验收原成像'},
+      {id:'photographic_color',name:'摄影色彩',text:'验收既有粉色配色'},
+    ];
+    await rpc('prefs.save',{prefs:{quick:{provider:'codex',mode:'reference',ratio:'1:1',count:1,batch:'variants'}}});
+    await rpc('draft.save',{sourceId:source.id,prompt:manual,inputs:{
+      recipe:true,source:true,identity:false,white:false,whiteId:omitted.id,decompose:false,parameters:other,
+    }});
+    await page.reload();
+    await launch.click();
+    await apply.waitFor();
+    assert(await apply.isDisabled());
+    await pick('VFX01');
+    assert(await apply.isDisabled());
+    await modal.getByText('请写明现有对象或本次获准部位',{exact:true}).waitFor();
+    await input(modal,'已有对象或获准部位').fill('透视图中原 W01 窗内');
+    assert.match(await preview(), /W01.*\n.*后景/s);
+    await field(modal,'可见强度').selectOption('medium_strength');
+    await button(modal,'锁定可见强度').click();
+    await button(modal,'锁定已有对象或获准部位').click();
+    await pick('VFX18');
+    await modal.getByText('切换到另一效果或作用区前，请解锁并重新确认对象',{exact:true}).waitFor();
+    assert.equal(await field(modal,'快捷组合预设').inputValue(),'VFX01');
+    await button(modal,'锁定已有对象或获准部位').click();
+    await pick('VFX18');
+    assert.equal(await field(modal,'可见强度').inputValue(),'medium_strength');
+    assert(await field(modal,'可见强度').isDisabled());
+    assert.equal(await input(modal,'已有对象或获准部位').inputValue(),'');
+    assert(await apply.isDisabled());
+    await pick('VFX01');
+    await input(modal,'已有对象或获准部位').fill('透视图中原 W01 窗内');
+    const full = await preview();
+    await button(modal,'精简').click();
+    const short = await preview();
+    assert.match(short,/W01.*\n.*后景/s);
+    assert(short.length<full.length);
+    await modal.getByText('查看同角色静态对照',{exact:true}).click();
+    const diagram = modal.getByRole('img',{name:'空间介质与粒子对照效果参考',exact:true});
+    await diagram.scrollIntoViewIfNeeded();
+    await waitFor(()=>diagram.evaluate(img=>img.complete&&img.naturalWidth===1078));
+    assert.deepEqual((await state()).draft.inputs.parameters,other);
+    assert.equal((await state()).jobs.length,0);
+
+    await button(modal,'保存组合').click();
+    await input(modal,'组合名称').fill('窗口薄雾试拍');
+    await button(modal,'保存到收藏').click();
+    await button(modal,'收藏 窗口薄雾试拍').waitFor();
+    assert.equal((await savedConfig()).config.choice.custom_values.target,'透视图中原 W01 窗内');
+    await button(modal,'关闭').click();
+    await page.reload();
+    await launch.click();
+    assert.equal(await preview(),short);
+    assert(await field(modal,'可见强度').isDisabled());
+    await page.setViewportSize({width:680,height:900});
+    await button(modal,'正文预览').click();
+    assert(await modal.getByRole('heading',{name:'提示词预览',exact:true}).evaluate(element=>element===document.activeElement));
+    await screenshot(modal,'visual-effects-narrow');
+    await page.setViewportSize({width:1440,height:1000});
+    await screenshot(modal,'visual-effects-configurator');
+    await apply.click();
+    await modal.waitFor({state:'hidden'});
+    const adopted = (await state()).draft;
+    assert.equal(adopted.prompt,manual);
+    assert.deepEqual(adopted.inputs.parameters.slice(0,other.length),other);
+    assert.equal(adopted.inputs.white,false);
+    assert.equal(active(adopted).text,short);
+    assert.equal(active(adopted).lookChoice.custom_values.target,'透视图中原 W01 窗内');
+    receipt.cases.push('Missing object, locked strength, independent preview, display-only image, favorite persistence and narrow layout');
+
+    async function generate(name) {
+      const previous = new Set((await state()).jobs.map(job=>job.id));
+      await button(page,name).click();
+      const job = await waitFor(async()=>{
+        const next = (await state()).jobs.find(job=>!previous.has(job.id));
+        if (next?.status==='failed') throw Error(next.error);
+        return next?.status==='done' && next;
+      });
+      const capture = await page.evaluate(async key=>(await chrome.storage.local.get(key))[key],'capture:'+job.nativeId);
+      const work = (await state()).creations.find(row=>row.jobId===job.id);
+      return {job,capture,work};
+    }
+    const normal = await generate('生成');
+    assert(normal.capture.prompt.includes(manual));
+    assert.equal(normal.capture.prompt.split(short).length,2);
+    assert.deepEqual(normal.capture.images,[{key:sha(bytes(images[0])),role:'source'}]);
+    assert.equal(normal.capture.ratio,'3:4');
+    assert.deepEqual(active({inputs:normal.work.snapshot.inputs}),active(adopted));
+    assert.deepEqual(normal.work.actualReferenceIds,[source.id]);
+
+    const resultName = (await state()).assets.find(asset=>asset.id===normal.work.assetId).name;
+    await button(page,'查看作品：'+resultName).click();
+    await button(page,'修改这张').click();
+    const settings = await savedConfig();
+    await button(page,'选择局部视觉特效').click();
+    const local = page.getByRole('region',{name:'局部视觉特效配置',exact:true});
+    const use = button(local,'用于这次局部修改');
+    assert.equal(await preview(local),'');
+    await pick('VFX22',local);
+    assert(await use.isDisabled());
+    await input(local,'已有对象或获准部位').fill('前作北窗内侧的原玻璃');
+    await use.click();
+    await button(page,'移除局部视觉特效').click();
+    assert.equal(await input(page,'局部特效正文').count(),0);
+    await button(page,'生成局部修改版本').click();
+    await page.getByText('请写下本次想修改的内容，或添加带用途的修改参考图',{exact:true}).waitFor();
+    assert.equal((await state()).jobs.length,1);
+    await button(page,'选择局部视觉特效').click();
+    await pick('VFX23',local);
+    await input(local,'已有对象或获准部位').fill('前作北窗内侧的原玻璃');
+    const editText=await preview(local);
+    await use.click();
+    const edited=await generate('生成局部修改版本');
+    assert(edited.capture.prompt.includes(editText));
+    assert.doesNotMatch(edited.capture.prompt,/空间雾|合成手写配方|一次轻微横向偏移/);
+    assert.deepEqual(edited.capture.images,[{key:outputHash,role:'source'}]);
+    assert.deepEqual(edited.work.actualReferenceIds,[normal.work.assetId]);
+    assert.deepEqual((await state()).draft.inputs.parameters,adopted.inputs.parameters);
+    assert.deepEqual(await savedConfig(),settings);
+    receipt.cases.push('Actual native request for workbench generation and local edit, no example or unchecked input attachments');
+
+    await button(page,'关闭').click();
+    await button(page,'移除视觉特效').click();
+    await waitFor(async()=>!active((await state()).draft));
+    const plain = await generate('生成');
+    assert.doesNotMatch(plain.capture.prompt,/视觉特效|W01|空间雾|原玻璃/);
+    assert.deepEqual(plain.job.snapshot.inputs.parameters,other);
+    assert.deepEqual(active({inputs:(await state()).creations.find(row=>row.id===normal.work.id).snapshot.inputs}),active(adopted));
+
+    const archived = await rpc('backup.export',{scope:{type:'all'}});
+    const incoming = await rpc('backup.uploadBegin',{size:archived.total});
+    try {
+      for (let offset=0; offset<archived.total;) {
+        const chunk = await rpc('backup.downloadChunk',{token:archived.token,offset});
+        await rpc('backup.uploadChunk',{token:incoming.token,offset,data:chunk.data});
+        offset = chunk.nextOffset;
+      }
+      assert.equal((await rpc('backup.inspect',{token:incoming.token})).jobs,3);
+      await rpc('backup.import',{token:incoming.token,policy:'copy'});
+      const copy = (await state()).creations.find(row=>row.id!==normal.work.id&&active({inputs:row.snapshot.inputs}));
+      assert(copy);
+      assert.deepEqual(active({inputs:copy.snapshot.inputs}),active(adopted));
+      assert.notEqual(copy.actualReferenceIds[0],source.id);
+      assert((await savedConfig()).config.library.presets.some(item=>item.name==='窗口薄雾试拍'));
+      const copyConfig = (await rpc('parameters.list')).find(row=>row.config.library?.source_library_id===effectId);
+      assert(copyConfig);
+      await launch.click();
+      await field(modal,'参数库').selectOption(copyConfig.id);
+      await pick('VFX18');
+      assert(await apply.isDisabled());
+      assert.equal(await preview(),'');
+    } finally {
+      await rpc('backup.release',{token:archived.token});
+      await rpc('backup.release',{token:incoming.token});
+    }
+    assert.deepEqual(errors,[]);
+    receipt.cases.push('Removal from next request, frozen album record preserved and verified in backup copy');
+    const describe = (result,effectText) => ({
+      ratio:result.capture.ratio, images:result.capture.images, effectText,
+    });
+    receipt.requests={
+      normal:describe(normal,short),
+      edit:describe(edited,editText),
+      cleared:describe(plain,''),
+    };
+    if (out) await fs.writeFile(path.join(out,'capture.json'),JSON.stringify(receipt,null,2)+'\n');
+    console.log(JSON.stringify(receipt,null,2));
+  } finally {
+    await context?.close();
+    if (path.dirname(lease)!==parent || !path.basename(lease).startsWith('yingzuo-vfx-')) throw Error('Unexpected fixture directory');
+    await fs.rm(lease,{recursive:true,force:true,maxRetries:8,retryDelay:250});
+  }
+}
+run().catch(error=>{console.error(error);process.exitCode=1;});
