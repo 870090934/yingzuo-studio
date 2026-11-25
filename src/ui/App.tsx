@@ -540,7 +540,7 @@ function Workbench(){
   </div>
  </Modal>}
  {dialog&&<Modal key={dialog.kind==='portrait-look'?'portrait-look':'workbench'} title={dialog.kind==='portrait-look'?'人像风格预览':dialog.kind==='parameters'?'提示词参数配置器':dialog.kind==='structure'?'画面结构分析':dialog.kind==='extra-prompt'?'固定附加提示词':dialog.kind==='reference'?`添加${referenceLabels[dialog.slot]}`:dialog.kind==='characters'?'人物卡':dialog.kind==='templates'?'方案库':dialog.kind==='assets'?(dialog.view?'作品与创作记录':'资产库'):dialog.kind==='settings'?'工作台设置':dialog.kind==='queue'?'任务中心':dialog.kind==='job'?'任务详情':dialog.kind==='continue'?dialog.modify?'修改这张':'继续创作':'作品与创作记录'} wide={dialog.kind!=='queue'&&dialog.kind!=='extra-prompt'} onClose={()=>{if(dialog.kind==='structure'&&dialog.fromJob)openJob(dialog.fromJob.id,dialog.fromJob.fromQueue);else if(dialog.kind==='assets'&&dialog.view)setDialog({...dialog,view:undefined});else if(dialog.kind!=='extra-prompt'||busyRef.current!=='save-extra-prompt')setDialog(undefined);}}>
-  {dialog.kind==='portrait-look'?<PortraitLookReadOnly onOpenOwner={openParameters} service={portraitLookWorkspace} writes={portraitLookWrites} adopted={state.lookGeneration?.active}
+  {dialog.kind==='portrait-look'?<PortraitLookReadOnly onOpenOwner={openParameters} service={portraitLookWorkspace} writes={portraitLookWrites} adopted={state.lookGeneration?.active} generationBlocker={generateReason}
   onDraftChanged={()=>void refresh(true)}
   unsynced={draftSaveStatus!=='草稿已保存'||controlsDirty.current||requirementsDirty.current}
   assetNames={new Map(state.assets.map(asset=>[asset.id,asset.name]))}/>:dialog.kind==='parameters'?<VerticalConfigurator initialId={dialog.id} activeBlocks={currentInputs().parameters} notify={notify} onApply={async(block,append)=>{

@@ -1,6 +1,7 @@
 import {useCallback, useEffect, useMemo, useState} from 'react';
 import type {InspectChoice, Inspection, Mode, Reason} from '../../shared/portrait-look';
 import {isExpired, matchesInspection, portraitLookReads, subscribeToPortraitLookChanges, validateDirectory, type LookDirectory, type LookReadService} from './read-only';
+import {isReferenceLook} from './catalog-display';
 
 const noPicks: readonly string[] = [];
 const messageOf = (error: unknown) => error instanceof Error ? error.message : '暂时无法读取人像风格。';
@@ -45,7 +46,7 @@ export function useReadOnlyLook(
   const look = catalog?.find(item => item.id === lookId) ?? catalog?.[0];
   const scope = look && directory ? JSON.stringify([directory.creationKey, look.id, look.revision]) : '';
   const chosen = choices[scope] ?? noPicks;
-  const request = useMemo<InspectChoice | undefined>(() => directory && look ? {
+  const request = useMemo<InspectChoice | undefined>(() => directory && look && !isReferenceLook(look) ? {
     creationKey: directory.creationKey,
     look: {id: look.id, revision: look.revision},
     mode,
@@ -91,6 +92,7 @@ export function useReadOnlyLook(
   return {
     directory, lastDirectory:directoryRead?.data, catalog, look, mode, setMode, setLookId, chosen, pick, refresh,
     rows, response: latest?.response, expired: latest?.expired,
+    effective:read?.directory===directory?read?.response?.effective:undefined,
     loading: directoryRead?.generation !== generation || !!request && !latest,
     error: directoryRead?.generation === generation ? directoryRead.error ?? latest?.error : undefined,
     clear: (expected?:readonly string[])=>setChoices(previous=>!expected||previous[scope]===expected?{...previous,[scope]:noPicks}:previous),
