@@ -5,7 +5,7 @@
 | 需求来源 | [GitHub Issue #1](https://github.com/870090934/yingzuo-studio/issues/1) |
 | 基准 | `dev` 上的 [4947e6443d62e82408009a1a018d2efce18a71c4](https://github.com/870090934/yingzuo-studio/commit/4947e6443d62e82408009a1a018d2efce18a71c4)，v0.1.57 / R03 |
 | 任务分支 | `codex/issue-1-devbridge-acceptance` |
-| PR 目标 | `dev` |
+| Draft PR | [#2 · 提交至 dev](https://github.com/870090934/yingzuo-studio/pull/2) |
 
 ## 只读核验范围
 
