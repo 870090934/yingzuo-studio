@@ -66,6 +66,7 @@ function StyleDetails({look}: {look: CatalogLook}) {
       <h4>{look.title}</h4><p>{look.description}</p>
       {!!look.scenarios?.length&&<p className="pl-scenarios"><strong>适用场景</strong> {look.scenarios.join('、')}</p>}
       {look.limitation&&<p className="pl-hint">{look.limitation}</p>}
+      {look.catalogKind&&!hasIllustrations&&<p className="pl-hint">图例待补</p>}
     </div>
     {hasIllustrations&&<div className="pl-illustrations">
       <div>风格图例 · 仅供浏览</div>
