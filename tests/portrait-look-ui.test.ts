@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import type {Difference,LookSummary} from '../src/shared/portrait-look';
 import {confirmationRows} from '../src/ui/portrait-look/operation-display';
 import {groupDifferencesByOwner} from '../src/ui/portrait-look/read-only';
-import {catalogAvailability,catalogCategory,catalogIllustrationPath,isReferenceLook} from '../src/ui/portrait-look/catalog-display';
+import {catalogAvailability,catalogCategory,catalogFamilies,catalogIllustrationPath,filterCatalog,isReferenceLook,type CatalogLook} from '../src/ui/portrait-look/catalog-display';
 import {belongsToRequest,forgetRecoveryKey,readRecoveryKeys,rememberRecoveryKey} from '../src/ui/portrait-look/operation-requests';
 
 const camera:Difference={
@@ -42,6 +42,26 @@ test('catalog distinguishes technique and layout from portrait and accepts only 
     'portrait-look/figures/%70s13.svg','portrait-look/figures/script.js']){
     assert.equal(catalogIllustrationPath(path),undefined);
   }
+});
+
+test('family, category, favorites and search work together without hiding uncategorized legacy cards by default',()=>{
+  const fashion:CatalogLook={id:'PS01',revision:'1',title:'高级时尚单主视觉',category:'人像摄影',catalogKind:'portrait',
+    description:'连续留白与明度差',limitation:'既定衣装保持原色',scenarios:['服装型录'],family:'商业与时尚摄影',
+    researchCoordinate:'F01-01',referenceAssetIds:[]};
+  const mirror:CatalogLook={...fashion,id:'PL-F04-05',title:'悬疑倒影人像',description:'镜像与真人同框',
+    limitation:'需确认既有镜面',family:'电影叙事摄影',researchCoordinate:'F04-05'};
+  const layout:CatalogLook={id:'PS13',revision:'1',title:'千禧相册贴纸肖像',category:'相册版式',
+    catalogKind:'layout',description:'跨页照片与贴饰',referenceAssetIds:[]};
+  const catalog=[layout,mirror,fashion];
+  const options={query:'',category:'',family:''};
+  assert.deepEqual(catalogFamilies(catalog),['商业与时尚摄影','电影叙事摄影']);
+  assert.deepEqual(filterCatalog(catalog,options),catalog);
+  assert.deepEqual(filterCatalog(catalog,{...options,query:'镜像 f04–05'}),[mirror]);
+  assert.deepEqual(filterCatalog(catalog,{...options,query:'既定衣装'}),[fashion]);
+  assert.deepEqual(filterCatalog(catalog,{...options,query:'服装型录',family:mirror.family!}),[mirror]);
+  assert.deepEqual(filterCatalog(catalog,{...options,category:'相册版式'}),[layout]);
+  assert.deepEqual(filterCatalog(catalog,{...options,category:'相册版式',family:mirror.family!}),[]);
+  assert.deepEqual(filterCatalog(catalog,{...options,category:'人像摄影',favorites:[fashion.id]}),[fashion]);
 });
 
 test('the UI projects each exact confirmation row in the host order',()=>{

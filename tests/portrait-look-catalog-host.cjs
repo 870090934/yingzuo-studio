@@ -146,7 +146,37 @@ async function run(){
       assert.deepEqual(look.referenceAssetIds,[]);
       assert(look.brief.full&&look.brief.short);
     }
-    evidence.cases.push({case:'新增摄影卡实际目录与逐卡预览',ids:additions.map(look=>look.id)});
+    evidence.cases.push({case:'逐卡预览和角色保护',ids:additions.map(look=>look.id)});
+    const familyCards=directory.looks.filter(look=>look.family);
+    if(familyCards.length){
+      assert.equal(directory.looks.length,49);
+      assert.equal(familyCards.length,48);
+      assert.equal(new Set(familyCards.map(look=>look.researchCoordinate)).size,48);
+      const families=[...new Set(familyCards.map(look=>look.family))];
+      assert.equal(families.length,8);
+      const familySelect=panel.getByRole('combobox',{name:'风格家族',exact:true});
+      assert.equal(await familySelect.getByRole('option').count(),9);
+      for(const name of families){
+        await familySelect.selectOption(name);
+        const matching=familyCards.filter(look=>look.family===name);
+        assert.equal(await entries.count(),matching.length);
+        for(const look of matching)assert.equal(await entries.filter({hasText:look.title}).count(),1);
+        assert.equal(await entries.filter({hasText:looks.find(look=>look.id==='PS13').title}).count(),0);
+      }
+      await familySelect.selectOption('');
+      const search=panel.getByRole('searchbox',{name:'搜索风格',exact:true});
+      const target=familyCards.find(look=>look.description?.includes('镜像'));
+      assert(target,'倒影卡应有可检索的镜像说明');
+      assert(target.limitation,'倒影卡应有采用限制');
+      for(const query of ['镜像',target.researchCoordinate.toLowerCase().replace('-','–'),
+        target.limitation.split(/[。；，]/)[0]]){
+        assert(query);
+        await search.fill(query);
+        assert.equal(await entries.filter({hasText:target.title}).count(),1);
+      }
+      await search.fill('');
+      evidence.cases.push({case:'八家族筛选、镜像说明、限制和研究坐标搜索',families,coordinate:target.researchCoordinate});
+    }
     assert.deepEqual([...seen].sort(),Object.keys(owners).sort());
     assert(bodyGate,'无女性身材模板时，至少有一条身材建议会显示阻断原因');
     evidence.cases.push({case:'正式八套、三类、六个专业模块',looks:looks.map(look=>({

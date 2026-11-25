@@ -37,6 +37,7 @@
 .pl input[type="search"] { width: 100%; }
 .pl-filters { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6px; margin: 7px 0 9px; }
 .pl-filters select,.pl-filters button { font-size: 12px; }
+.pl-filters .pl-family-filter { grid-column: 1 / -1; min-width: 0; }
 .pl-styles li { display: flex; align-items: start; gap: 3px; margin-bottom: 3px; border: 1px solid transparent; border-radius: 10px; padding: 3px; }
 .pl-styles li.current { border-color: #efc8d5; background: #fff5f8; }
 .pl-styles .pl-style { flex: 1; min-width: 0; display: flex; align-items: center; text-align: left; gap: 8px; border: 0; border-radius: 6px; background: transparent; padding: 4px; }

@@ -10,7 +10,7 @@ import {useLookHistory} from './use-look-history';
 import {useLookOperations} from './use-look-operations';
 import type {LookWrites} from './write-client';
 import type {WriteDirectory} from '../../shared/portrait-look-b';
-import {catalogAvailability,catalogCategory,catalogIllustrationPath,isReferenceLook} from './catalog-display';
+import {catalogAvailability,catalogCategory,catalogFamilies,catalogIllustrationPath,filterCatalog,isReferenceLook,type CatalogLook} from './catalog-display';
 
 const stateNames: Record<Difference['state'],string> = {
   available:'可预览', locked:'已锁定', conflict:'有冲突', permission:'需授权', unsupported:'不可用', adopted:'已在草稿中',
@@ -20,18 +20,19 @@ const bodyLabels: Record<Inspection['bodyState'],string> = {
 };
 
 function StyleCatalog({catalog, chosen, onChoose, heading}: {
-  catalog: readonly LookSummary[]; chosen?: string; onChoose:(id:string)=>void; heading:RefObject<HTMLHeadingElement|null>;
+  catalog: readonly CatalogLook[]; chosen?: string; onChoose:(id:string)=>void; heading:RefObject<HTMLHeadingElement|null>;
 }) {
   const [query,setQuery] = useState('');
   const [category,setCategory] = useState('');
+  const [family,setFamily] = useState('');
   const [starsOnly,setStarsOnly] = useState(false);
   const [stars,setStars] = useState<string[]>([]);
   const titleId=useId(), searchId=useId();
   const categories=[...new Set(catalog.map(catalogCategory))];
+  const families=catalogFamilies(catalog);
   const filter=categories.includes(category)?category:'';
-  const search=query.trim().toLowerCase();
-  const items=catalog.filter(card=>(!filter||catalogCategory(card)===filter)&&(!starsOnly||stars.includes(card.id))&&
-    [card.id,card.title,card.category,catalogCategory(card),...(card.scenarios??[])].some(text=>text.toLowerCase().includes(search)));
+  const selectedFamily=families.includes(family)?family:'';
+  const items=filterCatalog(catalog,{query,category:filter,family:selectedFamily,favorites:starsOnly?stars:undefined});
   function favorite(id:string) {
     setStars(previous=>previous.includes(id)?previous.filter(value=>value!==id):[...previous,id]);
   }
@@ -39,12 +40,15 @@ function StyleCatalog({catalog, chosen, onChoose, heading}: {
     <div className="pl-panel-title"><h3 id={titleId} ref={heading} tabIndex={-1}>风格目录</h3><span>{items.length} 项</span></div>
     {catalog.length>0&&<>
       <label className="pl-visually-hidden" htmlFor={searchId}>搜索风格</label>
-      <input id={searchId} type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="搜索风格、编号或场景"/>
+      <input id={searchId} type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="搜索风格、说明或编号"/>
       <div className="pl-filters">
         <select aria-label="风格分类" value={filter} onChange={event=>setCategory(event.target.value)}>
           <option value="">全部分类</option>{categories.map(name=><option key={name}>{name}</option>)}
         </select>
         <button type="button" aria-pressed={starsOnly} onClick={()=>setStarsOnly(!starsOnly)}>仅看收藏</button>
+        {!!families.length&&<select className="pl-family-filter" aria-label="风格家族" value={selectedFamily} onChange={event=>setFamily(event.target.value)}>
+          <option value="">全部家族</option>{families.map(name=><option key={name}>{name}</option>)}
+        </select>}
       </div>
     </>}
     {items.length>0?<ul className="pl-styles">{items.map(card=><li key={card.id} className={chosen===card.id?'current':''}>
@@ -57,13 +61,14 @@ function StyleCatalog({catalog, chosen, onChoose, heading}: {
   </aside>;
 }
 
-function StyleDetails({look}: {look: LookSummary}) {
+function StyleDetails({look}: {look: CatalogLook}) {
   const illustrations=(look.illustrations??[]).filter(image=>catalogIllustrationPath(image.src));
   const hasIllustrations=illustrations.length>0||look.referenceAssetIds.length>0;
   return <div className={hasIllustrations?'pl-feature':'pl-feature without-reference'}>
     <div className="pl-feature-description">
-      <span className="pl-category">{[catalogCategory(look),catalogAvailability(look)].filter(Boolean).join(' · ')}</span>
+      <span className="pl-category">{[catalogCategory(look),look.family,catalogAvailability(look)].filter(Boolean).join(' · ')}</span>
       <h4>{look.title}</h4><p>{look.description}</p>
+      {look.researchCoordinate&&<p className="pl-hint">研究编号 {look.researchCoordinate}</p>}
       {!!look.scenarios?.length&&<p className="pl-scenarios"><strong>适用场景</strong> {look.scenarios.join('、')}</p>}
       {look.brief&&<details className="pl-hint"><summary>拍摄简报 · 手动参考</summary><p>{look.brief.full}</p><p>{look.brief.short}</p></details>}
       {look.limitation&&<p className="pl-hint">{look.limitation}</p>}
