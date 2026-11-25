@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>人像风格 · 映作 FE01</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="fixtures.js"></script>
+  <script defer src="prototype.js"></script>
+</head>
+<body>
+  <a class="skip" href="#review-heading">跳到建议</a>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span><strong>映作</strong><span>YINGZUO STUDIO</span></div>
+    <div class="header-right"><span class="sandbox">FE01 · 合成数据</span>
+      <details class="simulation">
+        <summary>模拟场景</summary>
+        <div class="simulation-menu">
+          <label for="scenario">验收场景</label>
+          <select id="scenario">
+            <option value="normal">正常操作</option>
+            <option value="empty">没有创作上下文</option>
+            <option value="loading">上下文加载中</option>
+            <option value="error">读取失败</option>
+            <option value="expired">预览已过期</option>
+            <option value="revoked">确认时授权撤回</option>
+            <option value="conflict">确认时版本冲突</option>
+            <option value="late">迟到回执</option>
+            <option value="undo">撤销时出现新冲突</option>
+          </select>
+          <p>切换场景会重置演示草稿。</p>
+        </div>
+      </details>
+    </div>
+  </header>
+  <div class="intro">
+    <div><h1>人像风格 <span>PortraitLook</span></h1><p>为当前创作挑选风格，逐项比较并采用建议。</p></div>
+    <span class="context-note">仅本页生效 · 关闭后重置</span>
+  </div>
+  <nav class="jump" aria-label="窄窗区域跳转">
+    <a href="#catalog-heading">风格目录</a><a href="#review-heading">逐项建议</a><a href="#preview-heading">正文与确认</a>
+  </nav>
+  <main class="layout">
+    <aside class="panel catalog" aria-labelledby="catalog-heading">
+      <div class="panel-head"><h2 id="catalog-heading" tabindex="-1">风格目录</h2><span id="catalog-count"></span></div>
+      <label class="sr-only" for="search">搜索风格</label>
+      <input id="search" type="search" placeholder="搜索名称、编号或类型">
+      <button id="stars" type="button" aria-pressed="false">☆ 仅看收藏</button>
+      <ul id="catalog"></ul>
+    </aside>
+    <section class="panel review" aria-labelledby="review-heading">
+      <div class="panel-head"><h2 id="review-heading" tabindex="-1">创作与建议</h2><span id="review-count"></span></div>
+      <div id="feature" class="feature"></div>
+      <div id="context" class="context"></div>
+      <div id="recommendations"></div>
+    </section>
+    <aside class="panel preview" aria-labelledby="preview-heading">
+      <div class="panel-head"><h2 id="preview-heading" tabindex="-1">正文预览</h2><span>模拟正文</span></div>
+      <div class="mode" role="group" aria-label="正文模式">
+        <button type="button" data-mode="full" aria-pressed="true">完整</button>
+        <button type="button" data-mode="short" aria-pressed="false">精简</button>
+      </div>
+      <p id="preview-summary"></p>
+      <div id="body" class="body-preview" role="region" aria-label="模拟正文" tabindex="0"></div>
+      <div id="plan"></div>
+      <div id="receipt"></div>
+      <footer class="preview-footer">
+        <p id="hint"></p>
+        <div class="actions">
+          <button id="refresh" type="button">重新预览</button>
+          <button id="review" type="button" class="primary" aria-describedby="hint">检查并确认</button>
+        </div>
+      </footer>
+    </aside>
+  </main>
+  <div id="announcement" class="sr-only" role="status"></div>
+  <dialog id="confirm" aria-labelledby="confirm-heading" aria-describedby="confirm-detail">
+    <div class="panel-head"><h2 id="confirm-heading">确认采用建议</h2><span>仅限合成草稿</span></div>
+    <p id="confirm-detail">以下逐项变更将按同一份模拟预览应用。</p>
+    <ul id="confirm-list"></ul>
+    <div class="actions">
+      <button id="cancel" type="button" autofocus>返回检查</button>
+      <button id="apply" type="button" class="primary">确认应用</button>
+    </div>
+  </dialog>
+</body>
+</html>
