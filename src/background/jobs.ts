@@ -231,7 +231,7 @@ export class JobManager {
    if(dep.kind==='reverse'){if(!job!.reversePrompt?.trim())throw new Error('反推加工未返回有效配方，最终生成已停止');if(!snapshot.generationRecipe&&snapshot.inputs?.recipe!==false)snapshot.prompt=job!.reversePrompt;}
    else{if(job!.resultIds.length!==1||!await this.db.get('images',job!.resultIds[0]))throw new Error(`${preparationNames[dep.kind]}加工图片未成功保存，最终生成已停止`);if(!snapshot.inputs)throw new Error('最终生成缺少冻结的参考选择');snapshot.inputs[`${dep.kind}Id` as const]=job!.resultIds[0];}
   }
-  generationPrompt(snapshot,snapshot.batch==='series'?seriesPrompt(snapshot.prompt,j.index,snapshot.count):snapshot.prompt,j.index);
+  generationPrompt(snapshot,snapshot.batch==='series'?seriesPrompt(snapshot.prompt,j.index,snapshot.count,snapshot.inputs):snapshot.prompt,j.index);
   return snapshot;
  }
  private async pump(){
@@ -294,7 +294,7 @@ export class JobManager {
    if(j.kind==='reverse'){j.status='done';j.stage='反推完成';await this.save(j);return;}
    await this.checkCancelled(j);
    const ids=snapshotReferences(j.snapshot);
-   let prompt=scenePrompt(j);if(j.snapshot.batch==='series'&&j.snapshot.count>1)prompt=seriesPrompt(prompt,j.index,j.snapshot.count);
+   let prompt=scenePrompt(j);if(j.snapshot.batch==='series'&&j.snapshot.count>1)prompt=seriesPrompt(prompt,j.index,j.snapshot.count,j.snapshot.inputs);
    const finalPrompt=generationPrompt(j.snapshot,prompt,j.index);await verifyFrozenSend(j.snapshot,finalPrompt);
    const refs=await this.images(j,ids,(j.snapshot.inputs?j.snapshot.inputs.source:j.snapshot.mode==='reference')?j.snapshot.sourceId:undefined,ids.length-(j.snapshot.modificationReferences?.length??0));await this.checkCancelled(j);
    if(j.snapshot.frozenLook&&generationEnvelope(j.snapshot.provider,finalPrompt,refs,j.snapshot.ratio)!==j.snapshot.frozenLook.channelText)throw Error('通道提交正文与冻结记录不一致，请重新预览');
@@ -318,7 +318,7 @@ export class JobManager {
   if(!r.outputs?.length)throw new InvalidImageResultError('执行结束但没有返回图片，请检查本机生图能力');
   if(j.snapshot.preparation&&r.outputs.length!==1)throw new InvalidImageResultError('加工任务必须只返回一张有效图片，请核对后重试');
   if(j.status!=='done'){j.status='generating';j.stage='正在保存图片';j.progressPhase='saving';j.waitingForService=false;await this.save(j);}
-  let prompt=j.snapshot.operation==='edit'?j.snapshot.modifications??'按修改参考图调整':scenePrompt(j);if(j.snapshot.batch==='series'&&j.snapshot.count>1)prompt=seriesPrompt(prompt,j.index,j.snapshot.count);
+  let prompt=j.snapshot.operation==='edit'?j.snapshot.modifications??'按修改参考图调整':scenePrompt(j);if(j.snapshot.batch==='series'&&j.snapshot.count>1)prompt=seriesPrompt(prompt,j.index,j.snapshot.count,j.snapshot.inputs);
   for(const output of r.outputs){
    // 下载前检查已有任务输出，防止断线核对重复写入作品。
    const marker=`output-${j.id}-${output.key}`;const existing=await this.db.get('meta',marker);if(existing&&typeof existing.value==='string'&&await this.db.get('assets',existing.value)){j.resultIds=[...new Set([...j.resultIds,existing.value])];continue;}

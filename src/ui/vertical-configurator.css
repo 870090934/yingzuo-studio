@@ -89,3 +89,11 @@
 .wardrobe-selection dd{margin:0;overflow-wrap:anywhere}
 .wardrobe-references{margin-top:8px}
 .wardrobe-references ul{margin:5px 0;padding-left:1.4em}
+.pose-context{margin:8px 0 12px;padding:12px;border:1px solid var(--line);border-radius:10px}
+.pose-context h4{margin:0 0 4px}
+.pose-context p{margin:4px 0;color:var(--muted);font-size:var(--text-sm,13px)}
+.pose-context ul{list-style:none;margin:8px 0 0;padding:0}
+.pose-context li{display:flex;justify-content:space-between;align-items:baseline;gap:8px;min-height:24px}
+.pose-context li span{min-width:0;overflow-wrap:anywhere}
+.pose-context details{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+.pose-context .pose-adopted-text{white-space:pre-wrap;overflow-wrap:anywhere}

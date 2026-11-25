@@ -6,6 +6,7 @@ import camera from './parameter-libraries/camera.json';
 import quality from './parameter-libraries/image-quality.json';
 import makeup from './parameter-libraries/makeup-styling.json';
 import {wardrobeLibrary} from './wardrobe';
+import poseExpression from './parameter-libraries/pose-expression.json';
 import {readLibrary,validateChoice,type ConfigState,type Library,type Rule} from './configurator';
 
 const cameraRules:Rule[]=[];
@@ -25,7 +26,7 @@ const shots=categorize(camera.presets,{'环境与空间':['CAM01','CAM02','CAM15
 const originalPhotography=[readLibrary(lighting),readLibrary(skin),readLibrary({...body,presets:bodies,default_preset:'BODY01'}),readLibrary({...camera,presets:shots,validation_rules:cameraRules}),readLibrary(quality),readLibrary(photographicColor)];
 export const photographyLibraries:Record<string,Library>=Object.fromEntries(originalPhotography.map(lib=>[lib.library_id,lib]));
 export const photographyConfiguratorIds=new Set(Object.keys(photographyLibraries));
-export const builtinLibraries:Record<string,Library>={...photographyLibraries,[makeup.library_id]:readLibrary(makeup)};
+export const builtinLibraries:Record<string,Library>={...photographyLibraries,[makeup.library_id]:readLibrary(makeup),[poseExpression.library_id]:readLibrary(poseExpression)};
 
 // Manual specialist configurations are available in the workbench independently of Photography/Look owners.
 export const workspaceParameterLibraries={...builtinLibraries,[wardrobeLibrary.library_id]:wardrobeLibrary};
