@@ -184,3 +184,20 @@ test('archived photography with mismatched modules is rejected on the save and s
   assert.equal((await send('state')).data.prefs.quick.inputs?.generationRecipeId,keep);
  }finally{await store.remove('templates',template.id);}
 });
+
+test('FE03 v1 transport exposes only open and inspect and reads selected saved workbench context',async()=>{
+ const previous=structuredClone(local),prefs=structuredClone(DEFAULT_PREFS);
+ Object.assign(prefs.quick,{characterId:'look-person',mode:'prompt',ratio:'1:1',count:1,batch:'variants',preserveFrom:{identity:['人物'],reference:[]}});
+ local.prefs=prefs;local.draft={prompt:'测试肖像',inputs:{source:false,recipe:true,identity:true,decompose:false,white:false}};
+ await store.put('assets',{id:'look-source',kind:'portrait',name:'合成素材',mime:'image/png',width:1,height:1,size:1,createdAt:1,favorite:false,tags:[],collection:''});
+ await store.put('cards',{id:'look-person',name:'验收',tags:[],description:'',sourceIds:['look-source'],mainSourceId:'look-source',versions:[],createdAt:1,updatedAt:1});
+ try{
+  const open=await send('portraitLook.open',{schema:1});assert.equal(open.ok,true);
+  assert.equal(open.data.stopReason,undefined);assert.deepEqual(open.data.operations,['open','inspect']);
+  const choice={creationKey:open.data.creationKey,look:open.data.looks[0],mode:'full',picked:[]};
+  const inspect=await send('portraitLook.inspect',{schema:1,choice});
+  assert.equal(inspect.data.bodyState,'current');assert.equal(inspect.data.taskRatio,'1:1');assert.equal(inspect.data.attachments[0].asset.id,'look-source');
+  for(const op of ['portraitLook.dispatch','portraitLook.check'])assert.equal((await send(op,{schema:1})).ok,false);
+  assert.equal((await send('portraitLook.open',{schema:0})).ok,false);
+ }finally{Object.assign(local,previous);await store.remove('assets','look-source');await store.remove('cards','look-person');}
+});

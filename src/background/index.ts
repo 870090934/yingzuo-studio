@@ -1,3 +1,5 @@
+import {createLookAPI} from './portrait-look';
+import {readLookContext} from './look-context';
 import {adoptionGuard,hasLocalAdoption,requireLocalAdoption} from './color-studio';
 import {validateAdoption} from '../shared/color/photographic';
 import {checkPhotographyBatch,checkModule,type ModuleSelection} from '../shared/photography-registry';
@@ -47,6 +49,7 @@ function paletteGuards(rows:Pick<ModuleSelection,'choice'>[]=[]){
 }
 const web=new ChatGPTBridge(store,chrome,async()=>(await prefs()).chatgptProjectUrl,async()=>(await prefs()).chatgptConversationUrl);
 const jobs=new JobManager(store,native,prefs,web,new EvolinkBridge(native));
+const portraitLook=createLookAPI(()=>readLookContext(store,chrome.storage.local));
 const tokens=new Map<number,string>();
 const overlays=new OverlayStateStore(chrome.storage.local,chrome.storage.session);
 const drafts=new DraftStore(chrome.storage.local);
@@ -143,6 +146,11 @@ async function showColorStudio(sourceId?:string){
 async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  await ready;if(String(m.op).startsWith('web.'))return web.handle(m,sender);if(!await authorized(m,sender))throw new Error('请求来源无效');
  switch(m.op){
+ case 'portraitLook.open':case 'portraitLook.inspect':{
+  if(m.schema!==1)throw Error('不支持的人像风格接口版本');
+  if(m.op==='portraitLook.open')return portraitLook.open();
+  return portraitLook.inspect(m.choice);
+ }
  case 'structure.collect':{
   if(typeof m.label!=='string'||typeof m.value!=='string'||!m.value.trim()||m.value.length>48000)throw new Error('请选择有效的结构描述');
   const p=await prefs(),others=(p.structureNotes??[]).filter(item=>item.label!==m.label||item.value!==m.value);
@@ -177,7 +185,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
    const lib=record.config.library??builtinLibraries[row.id];checkModule(row,lib);const choice=retainLockedFields(lib,record.config.choice,row.choice,record.config.lockedVariables);
    const next={...record,version:record.version+1,config:{...record.config,preset:row.preset,choice}};validateSavedParameters(next);return {...current,value:next};
   }});
-  await store.write(ops);return true;
+  await store.write(ops);await broadcast();return true;
  }
  case 'parameters.save':{
   if(typeof m.id!=='string'||!/^[-a-zA-Z0-9_]{1,100}$/.test(m.id)||!m.config?.choice)throw Error('参数配置无效');
@@ -187,7 +195,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
    const version=(current?.value as {version:number}|undefined)?.version??0;
    if(version!==m.version)throw Error('此参数库已在其他窗口修改，请重新打开后再编辑');
    return {id:key,value:{id:m.id,version:version+1,config:m.config}};
-  });return (saved.value as {version:number}).version;
+  });await broadcast();return (saved.value as {version:number}).version;
  }
  case 'job.openWeb':{const j=await store.get('jobs',m.id);const id=j?.nativeId??j?.nativeReverseId;if(j?.snapshot.provider!=='chatgpt'||!id)throw new Error('这条任务尚未打开 ChatGPT 网页');return web.open(id,j.serviceUrl);}
  case 'status':return native.status();

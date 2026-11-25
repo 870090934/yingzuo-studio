@@ -1,3 +1,4 @@
+import {blockRatio} from '../shared/camera-ratio';
 import {reconcileImportedPalettes} from '../shared/color/photographic';
 import type {StudioAsset} from '../shared/color/assets';
 import {CandidatePalette} from './CandidatePalette';
@@ -31,12 +32,6 @@ function cleanChoice(lib:Library,c:Choice):Choice{
  }
  if(c.layers)out.layers=c.layers.map(l=>({...cleanChoice(lib,l),instanceId:l.instanceId,enabled:l.enabled}));
  return out;
-}
-function blockRatio(lib:Library,c:Choice):ParameterBlock['ratio']{
- if((lib.source_library_id??lib.library_id)!=='camera_variation')return;
- const id=effective(lib,c).aspect_ratio?.[0];if(!id&&!c.custom_values.aspect_ratio)return;
- const line=c.custom_values.aspect_ratio||lib.variables.find(v=>v.id==='aspect_ratio')?.options.find(o=>o.id===id)?.name||'';
- return (['1:1','3:4','4:3','9:16','16:9'] as const).find(r=>line.match(/\d+(?:\.\d+)?:\d+/)?.[0]===r)??'auto';
 }
 export function VerticalConfigurator({initialId,activeBlocks=[],notify,onApply}:Props){
  const [id,setId]=useState(initialId),[ready,setReady]=useState(false),[loadError,setLoadError]=useState('');
