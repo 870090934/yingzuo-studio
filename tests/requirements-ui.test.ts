@@ -890,7 +890,7 @@ test('workbench combines checked library images per role and independent charact
   for(const label of ['样片','拆解','白模']){
    await p.click('[aria-label="添加'+label+'参考"]');
    await p.click('[aria-label="同时选用 coat"]');await p.click('[aria-label="同时选用 result"]');
-   await p.click('.reference-picker>button');await p.settle();
+   await p.click(label==='样片'?'.modal [aria-label="关闭"]':'.reference-picker>button');await p.settle();
   }
   await p.click('[aria-label="同框人物：第二位"]');await p.click('[aria-label="生成"]');
   const req=p.calls.filter(c=>c.op==='job.create').at(-1)?.request;assert.ok(req);
@@ -948,14 +948,14 @@ test('sample picker reopens checked, removes and renumbers samples in click orde
  try{
   await p.click('[aria-label="添加样片参考"]');
   assert.equal(p.query(check('source')).checked,true);assert.match(p.query(check('coat')).parentElement.textContent,/参考图片3/);
-  await p.click(check('source'));await p.click(check('old-identity'));await p.click('.source-selection-confirm');
+  await p.click(check('source'));await p.click(check('old-identity'));assert.equal(p.w.document.querySelector('.source-selection-confirm'),null);await p.click('.modal [aria-label="关闭"]');await new Promise(resolve=>setTimeout(resolve,400));
   let saved=p.calls.filter(call=>call.op==='draft.save').at(-1);
   assert.equal(saved.sourceId,'result');assert.deepEqual(saved.inputs.extraSourceIds,['coat','old-identity']);assert.equal(saved.prompt,'本次画面要求');
   await p.click('[aria-label="添加样片参考"]');
   assert.equal(p.query(check('source')).checked,false);
   for(const [i,id] of ['result','coat','old-identity'].entries())assert.ok(p.query(check(id)).parentElement.textContent.includes('参考图片'+(i+1)));
   for(const id of ['result','coat','old-identity'])await p.click(check(id));
-  await p.click('.source-selection-confirm');saved=p.calls.filter(call=>call.op==='draft.save').at(-1);
+  assert.equal(p.w.document.querySelector('.source-selection-confirm'),null);await p.click('.modal [aria-label="关闭"]');await new Promise(resolve=>setTimeout(resolve,400));saved=p.calls.filter(call=>call.op==='draft.save').at(-1);
   assert.equal(saved.sourceId,undefined);assert.equal(saved.inputs.source,false);assert.equal(saved.prompt,'本次画面要求');
  }finally{await p.close();}
 });
