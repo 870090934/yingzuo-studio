@@ -93,7 +93,7 @@ export function colorOnlyRecipe(t:Template|undefined){
  // Legacy modules have no frozen wording. Treat their original color guidance conservatively.
  return modules[0].text===undefined||modules[0].text.trim()===t.instruction.trim();
 }
-export function makeSnapshot(req:CreateRequest,cards:CharacterCard[],templates:Template[],prefs:Preferences,creations:Creation[]):Snapshot {
+export function makeSnapshot(req:CreateRequest,cards:CharacterCard[],templates:Template[],prefs:Preferences,creations:Creation[],options:{ignoreGenericInstruction?:boolean}={}):Snapshot {
   const imageProvider=req.provider??prefs.quick.provider??'codex';
   const provider=req.kind==='reverse'?(prefs.quick.reverseProvider??imageProvider):imageProvider;if(!['codex','chatgpt','evolink'].includes(provider))throw new Error('生成通道无效');
   const analysisOnly=req.kind==='reverse';
@@ -149,7 +149,8 @@ export function makeSnapshot(req:CreateRequest,cards:CharacterCard[],templates:T
   const explicitColor=!!inputs?.parameters?.some(b=>b.id==='photographic_color');
   const resolved=recipe?resolvePhotographyColor(recipe,explicitColor):undefined;
   // Older callers can supply a photographic recipe through the generic template slot.
-  const templateText=!recipe&&template&&inputs?.recipe!==false?resolvePhotographyColor(template,explicitColor).text:'';
+  const templateText=!recipe&&template&&inputs?.recipe!==false&&!options.ignoreGenericInstruction?
+   resolvePhotographyColor(template,explicitColor).text:'';
   const additions=template&&templateText?renderTemplate({...template,instruction:templateText},variables):'';
   const prompt=editing||analysisOnly||inputs?.recipe===false?'':recipe?(resolved?.text.trim()?resolved.text:((inputs?.includePanelPrompt&&req.prompt)||'')):[parent?`前作画面基线（可按本次要求调整）：\n${creationContext(parent)}`:'',additions?`本次创作方案：\n${additions}`:'',req.prompt].filter(Boolean).join('\n\n');
   const count=editing||analysisOnly?1:req.count??template?.count??prefs.quick.count;

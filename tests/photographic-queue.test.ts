@@ -252,3 +252,26 @@ test('using the registered user library succeeds until a selected option is remo
   }finally{await db.close();}
  }
 });
+
+test('legacy reverse replaces an edited generic template before evaluating any color override',async()=>{
+ const {db,manager,v1}=await setup();
+ try{
+  const oldText='整体：旧配色 #456789\n空间：以背景色为主';
+  const module={id:library.library_id,libraryVersion:library.version,preset:'',choice:{...blank(),adoptedPalette:v1},text:oldText};
+  const recipe:Template={...DEFAULT_TEMPLATES[0],id:'legacy-reverse-color',kind:'generation',
+   instruction:oldText.replace('\n','\n手写插入：先出现白色瓷杯\n'),photography:{schema:1,modules:[module]}};
+  await db.put('templates',recipe);
+  for(const selector of [{templateId:recipe.id},{templateOverride:recipe}]){
+   const req={...request(),...selector};
+   await assert.rejects(manager.create(req),/色彩.*冲突/);
+   const group=await manager.prepare(req,['reverse'],true);
+   const snapshot=group.find(job=>job.kind==='generate')!.snapshot;
+   assert.equal(snapshot.prompt,'');
+   assert.equal(snapshot.template?.photography,undefined);
+   const final=generationPrompt(snapshot,'本轮反推得到的蓝色瓷杯');
+   assert.match(final,/本轮反推得到的蓝色瓷杯/);
+   assert.match(final,/窗边柔和的冷色/);
+   assert.doesNotMatch(final,/#456789|手写插入/);
+  }
+ }finally{await db.close();}
+});
