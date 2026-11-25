@@ -1,9 +1,9 @@
 {
   "packageType": "s03-d1-content-handoff",
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "schemaScope": "D1 交接文档格式",
   "libraryId": "yingzuo-art-style",
-  "libraryVersion": "d1-647074d-r1",
+  "libraryVersion": "d1-647074d-r2",
   "baseline": {
     "pr": 16,
     "commit": "647074df7ad59f1e47136a9b0687ad5beed92222"
@@ -171,10 +171,11 @@
       "variableId": "V10",
       "name": "身份保护范围",
       "role": "control",
-      "optionIds": [
+      "optionIds": [],
+      "availability": "external-context-control",
+      "contextControlIds": [
         "V10.base-subject-protection"
-      ],
-      "availability": "d1-options"
+      ]
     },
     {
       "variableId": "V11",
@@ -338,11 +339,12 @@
       "variableId": "V28",
       "name": "文字许可",
       "role": "control",
-      "optionIds": [
+      "optionIds": [],
+      "availability": "external-context-control",
+      "contextControlIds": [
         "V28.disabled",
         "V28.approved-text-subset"
-      ],
-      "availability": "d1-options"
+      ]
     },
     {
       "variableId": "V29",
@@ -516,7 +518,7 @@
       "visibleCriterion": "选区的连续明暗可由印墨单元组织为可读形面。",
       "applicableContext": "背景或明确隔离的非人物表面。",
       "counterexample": "把无规则胶片颗粒当半色调加网。",
-      "technicalNotes": "仅在辅项明确拥有基础媒介时使用。T01 的主项已保留摄影底，使用 V05 叠加。",
+      "technicalNotes": "仅在辅项明确拥有基础媒介时使用。T01 的主项已保留摄影底，使用 V05 叠加。 所有目标须按实际所有者和叶区核验，包括间接指向人物的区域。",
       "typedMeaning": {
         "owner": "ArtStyle",
         "property": "baseMedium",
@@ -530,7 +532,11 @@
       },
       "full": "{target}呈网版印刷面",
       "short": "{target}模拟丝印",
-      "emitPrompt": true
+      "emitPrompt": true,
+      "targetConstraint": {
+        "kind": "non-person-leaf-only",
+        "unknownTarget": "block"
+      }
     },
     {
       "id": "V05.screen-ink",
@@ -564,7 +570,7 @@
       "label": "圆点疏密过渡",
       "definition": "用近等径圆点的局部间距变化形成半色调层次。",
       "visibleCriterion": "稀疏带与密集带各有可辨点心，圆点大小近似，邻距不同。",
-      "applicableContext": "存在可切分的背景调子带。",
+      "applicableContext": "可区分调子带的背景、物件或非人物区域。",
       "counterexample": "同一间距下只改点径，或用不规则噪点替代。",
       "technicalNotes": "此值是 S03 的模拟工艺。密度与点径无需绑定。保护轮廓处按目标边界截断印墨。",
       "typedMeaning": {
@@ -583,9 +589,16 @@
           "spacing": "ordered-density-gradient"
         }
       },
-      "full": "{target}以圆形半色调网点的疏密分出层次，贴近人物轮廓收净",
-      "short": "{target}丝印网点疏密分层，人物边缘收净",
-      "emitPrompt": true
+      "full": "{target}以圆形半色调网点的疏密分出层次",
+      "short": "{target}丝印网点疏密分层",
+      "emitPrompt": true,
+      "targetConstraint": {
+        "kind": "non-person-leaf-only",
+        "unknownTarget": "block"
+      },
+      "conditionalPromptRuleIds": [
+        "protected-person-adjacency"
+      ]
     },
     {
       "id": "V25.screen-fine-even",
@@ -593,7 +606,7 @@
       "label": "均匀细点",
       "definition": "将印点切换为小直径等间距圆点，背景层次由已有形面承担。",
       "visibleCriterion": "相隔的两个采样窗中点径和点距近似。",
-      "applicableContext": "作为均一背景印面，人物边缘继续隔离。",
+      "applicableContext": "适合均一点距的背景、物件或非人物区域印面。",
       "counterexample": "仍出现由稀到密的网点带。",
       "technicalNotes": "目前是与疏密过渡互斥的两个 V25 值。切换应替换完整旧值。",
       "typedMeaning": {
@@ -612,9 +625,16 @@
           "spacing": "uniform"
         }
       },
-      "full": "{target}铺设等间距的均匀细圆网点，贴近人物轮廓收净",
-      "short": "{target}均匀细网点，人物边缘收净",
-      "emitPrompt": true
+      "full": "{target}铺设等间距的均匀细圆网点",
+      "short": "{target}均匀细网点",
+      "emitPrompt": true,
+      "targetConstraint": {
+        "kind": "non-person-leaf-only",
+        "unknownTarget": "block"
+      },
+      "conditionalPromptRuleIds": [
+        "protected-person-adjacency"
+      ]
     },
     {
       "id": "V15.whiplash-curve",
@@ -979,7 +999,19 @@
       },
       "full": "只在{target}用石墨笔触塑形",
       "short": "仅{target}石墨塑形",
-      "emitPrompt": true
+      "emitPrompt": true,
+      "requiresContext": {
+        "owner": "CharacterContext",
+        "recordType": "currentSubjectGrant",
+        "match": [
+          "draftRevision",
+          "personRef",
+          "personRevision",
+          "leaf",
+          "operation"
+        ],
+        "onMissingOrRevoked": "block-person-scope"
+      }
     },
     {
       "id": "V23.form-hatch",
@@ -1046,29 +1078,6 @@
       "full": "{target}浅灰层之间保留可见纸齿",
       "short": "{target}浅灰露纸齿",
       "emitPrompt": true
-    },
-    {
-      "id": "V10.base-subject-protection",
-      "variableId": "V10",
-      "label": "基础人物保护",
-      "definition": "保持身份、面部结构和已指定妆造服装。",
-      "visibleCriterion": "脸部和黑外套的结构、位置及细节可与输入比对。",
-      "applicableContext": "所有人物涉及的草稿，本值来自已有效的上下文。",
-      "counterexample": "把预设选择视为人物转译确认。",
-      "technicalNotes": "静默控制。保护文本由有效裁决统一渲染，不能由本条选项直接发出。",
-      "typedMeaning": {
-        "owner": "CharacterContext",
-        "property": "subjectProtection",
-        "targetTypes": [
-          "person",
-          "personRegion"
-        ],
-        "combinability": "tightenOnly",
-        "value": "base"
-      },
-      "full": "",
-      "short": "",
-      "emitPrompt": false
     },
     {
       "id": "V19.modular-grid",
@@ -1161,53 +1170,17 @@
       },
       "full": "只在{target}准确排入「{approvedText}」，与图像格并置",
       "short": "仅{target}排「{approvedText}」",
-      "emitPrompt": true
-    },
-    {
-      "id": "V28.disabled",
-      "variableId": "V28",
-      "label": "禁止新增文字",
-      "definition": "当前不允许新增文字。",
-      "visibleCriterion": "预览显示无新增文字权限；成片不夹入字形。",
-      "applicableContext": "默认及撤回指定文案时。",
-      "counterexample": "导入文件通过额外字段授予广告文案。",
-      "technicalNotes": "静默，图文关系根据当前允许交集计算。",
-      "typedMeaning": {
+      "emitPrompt": true,
+      "requiresContext": {
         "owner": "CreationContext",
-        "property": "textPermission",
-        "targetTypes": [
-          "layout",
-          "cell"
+        "recordType": "currentTextApproval",
+        "match": [
+          "draftRevision",
+          "textExact",
+          "cellRef"
         ],
-        "combinability": "tightenOnly",
-        "value": "disabled"
-      },
-      "full": "",
-      "short": "",
-      "emitPrompt": false
-    },
-    {
-      "id": "V28.approved-text-subset",
-      "variableId": "V28",
-      "label": "已批准逐字文案的子集",
-      "definition": "使用实时文案批准记录的逐字交集。",
-      "visibleCriterion": "文案内容及格位与当前确认记录一致。",
-      "applicableContext": "批准文案与格位均已存在。",
-      "counterexample": "配置器凭预设直接默许一个字。",
-      "technicalNotes": "静默。T07 的“春”仅由测试夹具的确认事件供给。",
-      "typedMeaning": {
-        "owner": "CreationContext",
-        "property": "textPermission",
-        "targetTypes": [
-          "layout",
-          "cell"
-        ],
-        "combinability": "tightenOnly",
-        "value": "approved-subset"
-      },
-      "full": "",
-      "short": "",
-      "emitPrompt": false
+        "onMissingOrRevoked": "suppress-new-text-and-use-V27.no-type"
+      }
     },
     {
       "id": "V05.cut-paper",
@@ -1332,7 +1305,7 @@
     {
       "presetId": "AS01",
       "revision": "d1-r1",
-      "libraryVersion": "d1-647074d-r1",
+      "libraryVersion": "d1-647074d-r2",
       "name": "观察式摄影",
       "catalog": "摄影史与影像语言",
       "outputUnit": "单图",
@@ -1464,8 +1437,8 @@
     },
     {
       "presetId": "AS07",
-      "revision": "d1-r1",
-      "libraryVersion": "d1-647074d-r1",
+      "revision": "d1-r2",
+      "libraryVersion": "d1-647074d-r2",
       "name": "写实人物与背景丝印",
       "catalog": "编辑与时装图像",
       "outputUnit": "单图",
@@ -1504,7 +1477,8 @@
       "selections": [
         {
           "optionId": "V04.photography",
-          "targetSelector": "existing-person"
+          "targetSelector": "existing-person",
+          "editability": "fixed-preserve"
         },
         {
           "optionId": "V05.screen-ink",
@@ -1540,7 +1514,9 @@
       ],
       "editingNotes": [
         "V25 改均匀细点后移除原疏密词，背景层次由已有形面可辨。",
-        "色相建议可在差异列表查看，已有色彩锁由摄影色彩裁决。"
+        "色相建议可在差异列表查看，已有色彩锁由摄影色彩裁决。",
+        "V04 摄影仅作为已有摄影人物的只读保留值显示。V04 网版印刷需显式选择并限定于非人物，且本条目须赢得该叶区的基础媒介。T01 使用 V05 与 V25，保留摄影底。",
+        "V25 仅描述网点。人物轮廓收净由实际邻接和人物保护裁决独立注入。"
       ],
       "fusionDefaults": {
         "primaryCount": 1,
@@ -1583,12 +1559,37 @@
       "terminologyIds": [
         "AS07.V01.term-1",
         "AS07.V02.term-1"
+      ],
+      "selectionRules": [
+        {
+          "optionId": "V04.photography",
+          "binding": "existing-person",
+          "allowedLeafKinds": [
+            "person"
+          ],
+          "editability": "fixed-preserve",
+          "display": "effective-read-only",
+          "requiresExistingMedium": "photography",
+          "whenUnbound": "omit",
+          "whenExistingMediumDiffers": "retain-existing-medium-and-exclude-fixed-value"
+        },
+        {
+          "optionId": "V04.screenprint",
+          "allowedLeafKinds": [
+            "background",
+            "object",
+            "nonPersonRegion"
+          ],
+          "editability": "explicit-nonperson-choice",
+          "applyOnlyWhen": "assigned-base-medium-owner",
+          "onPersonOrUnresolvedLeaf": "block"
+        }
       ]
     },
     {
       "presetId": "AS13",
       "revision": "d1-r1",
-      "libraryVersion": "d1-647074d-r1",
+      "libraryVersion": "d1-647074d-r2",
       "name": "新艺术装饰框",
       "catalog": "历史装饰与设计运动",
       "outputUnit": "版面",
@@ -1714,7 +1715,7 @@
     {
       "presetId": "AS19",
       "revision": "d1-r1",
-      "libraryVersion": "d1-647074d-r1",
+      "libraryVersion": "d1-647074d-r2",
       "name": "局部透明水彩",
       "catalog": "绘画与水性媒介",
       "outputUnit": "单图",
@@ -1844,7 +1845,7 @@
     {
       "presetId": "AS25",
       "revision": "d1-r1",
-      "libraryVersion": "d1-647074d-r1",
+      "libraryVersion": "d1-647074d-r2",
       "name": "黑白木刻",
       "catalog": "版画与印刷",
       "outputUnit": "单图",
@@ -1964,8 +1965,8 @@
     },
     {
       "presetId": "AS31",
-      "revision": "d1-r1",
-      "libraryVersion": "d1-647074d-r1",
+      "revision": "d1-r2",
+      "libraryVersion": "d1-647074d-r2",
       "name": "石墨人物转译",
       "catalog": "线绘与插画",
       "outputUnit": "单图",
@@ -2037,7 +2038,8 @@
       ],
       "editingNotes": [
         "V23 在获准叶区选顺形或平行排线。V26 仍单独有效。",
-        "由授权裁决生成保护句。人物锁如果无法分割表达则停止。"
+        "由授权裁决生成保护句。人物锁如果无法分割表达则停止。",
+        "V10 读取当前人物保护和授权状态。导入值不参与裁决。授权撤回后，残留石墨选择仍需重新确认。"
       ],
       "fusionDefaults": {
         "primaryCount": 1,
@@ -2072,8 +2074,7 @@
         "V05.graphite",
         "V23.form-hatch",
         "V23.parallel-hatch",
-        "V26.visible-paper-tooth",
-        "V10.base-subject-protection"
+        "V26.visible-paper-tooth"
       ],
       "referencePlanIds": [
         "AS31-W",
@@ -2083,12 +2084,15 @@
       "terminologyIds": [
         "AS31.V01.term-1",
         "AS31.V02.term-1"
+      ],
+      "contextControlIds": [
+        "V10.base-subject-protection"
       ]
     },
     {
       "presetId": "AS37",
-      "revision": "d1-r1",
-      "libraryVersion": "d1-647074d-r1",
+      "revision": "d1-r2",
+      "libraryVersion": "d1-647074d-r2",
       "name": "模块化海报",
       "catalog": "平面编排与海报",
       "outputUnit": "版面",
@@ -2166,7 +2170,8 @@
       ],
       "editingNotes": [
         "V27 从无字切到并置时须检验 V28 有效交集。改变格位替换旧格位。",
-        "V19 可选择当前绑定提供的行列结构。2×3 为固定夹具，3×3 可用于参数探索，外部画幅保持相同。"
+        "V19 可选择当前绑定提供的行列结构。2×3 为固定夹具，3×3 可用于参数探索，外部画幅保持相同。",
+        "V28 只镜像或收紧当前文案许可。选中 V27 并置时，文案与格位须同时匹配外部批准，否则回到无新增文字。"
       ],
       "fusionDefaults": {
         "primaryCount": 1,
@@ -2199,9 +2204,7 @@
         "V19.modular-grid",
         "V18.uniform-rhythm",
         "V27.no-type",
-        "V27.type-next-to-image",
-        "V28.disabled",
-        "V28.approved-text-subset"
+        "V27.type-next-to-image"
       ],
       "referencePlanIds": [
         "AS37-W",
@@ -2211,12 +2214,16 @@
       "terminologyIds": [
         "AS37.V01.term-1",
         "AS37.V02.term-1"
+      ],
+      "contextControlIds": [
+        "V28.disabled",
+        "V28.approved-text-subset"
       ]
     },
     {
       "presetId": "AS43",
       "revision": "d1-r1",
-      "libraryVersion": "d1-647074d-r1",
+      "libraryVersion": "d1-647074d-r2",
       "name": "摄影剪纸拼贴",
       "catalog": "拼贴与混合媒介",
       "outputUnit": "单图",
@@ -2420,6 +2427,18 @@
     {
       "ruleId": "D1-04",
       "description": "V34 强度如启用，仅调有效工艺的可见显著程度；不按覆盖面积解释，也不代替网点点距、刀口绝对尺度、形体写实度或人物确认。"
+    },
+    {
+      "ruleId": "D1-05",
+      "description": "仅 options 内 ArtStyle 自有记录可作为绑定选择。contextControls 仅从可信上下文显示或收紧保护。来自预设、样式 UI 选择、导入或历史的同名值不签发授权。未批准或已撤回的文案不得输出，人物转译无当前授权时停止。"
+    },
+    {
+      "ruleId": "D1-06",
+      "description": "AS07 默认在已有摄影人物绑定上显示只读摄影媒介。非人物叶区可显式选择网版印刷作为基础媒介，前提是该条目实际拥有此键。T01 使用 V05、V25 作为工艺叠加，人物媒介无需切换。"
+    },
+    {
+      "ruleId": "D1-07",
+      "description": "网点选项自身只写网点。由当前解析确认具体印刷叶区与受保护人物轮廓邻接后，可同时给长短模式注入一次交界保护。无人物或无邻接不注入，边界无法安全分离时停止。"
     }
   ],
   "compatibilityMappings": [],
@@ -2629,6 +2648,122 @@
         "R16"
       ],
       "emitPrompt": false
+    }
+  ],
+  "contextControls": [
+    {
+      "id": "V10.base-subject-protection",
+      "variableId": "V10",
+      "label": "基础人物保护",
+      "definition": "保持身份、面部结构和已指定妆造服装。",
+      "visibleCriterion": "脸部和黑外套的结构、位置及细节可与输入比对。",
+      "applicableContext": "所有人物涉及的草稿，本值来自已有效的上下文。",
+      "counterexample": "把预设选择视为人物转译确认。",
+      "technicalNotes": "静默控制。保护文本由有效裁决统一渲染，不能由本条选项直接发出。 仅镜像可信上下文。ArtStyle 可施加更严格限制，不写回来源权限。",
+      "typedMeaning": {
+        "owner": "CharacterContext",
+        "property": "subjectProtection",
+        "targetTypes": [
+          "person",
+          "personRegion"
+        ],
+        "combinability": "tightenOnly",
+        "value": "base"
+      },
+      "emitPrompt": false,
+      "kind": "context-state-mirror",
+      "contextAccess": {
+        "readFrom": "CharacterContext.currentProtection",
+        "artStyleEffects": [
+          "display",
+          "tighten-only"
+        ],
+        "acceptedAsSelection": false,
+        "acceptedFromImport": false,
+        "canIssueGrant": false
+      }
+    },
+    {
+      "id": "V28.disabled",
+      "variableId": "V28",
+      "label": "禁止新增文字",
+      "definition": "当前不允许新增文字。",
+      "visibleCriterion": "预览显示无新增文字权限；成片不夹入字形。",
+      "applicableContext": "默认及撤回指定文案时。",
+      "counterexample": "导入文件通过额外字段授予广告文案。",
+      "technicalNotes": "静默，图文关系根据当前允许交集计算。 仅镜像可信上下文。ArtStyle 可施加更严格限制，不写回来源权限。",
+      "typedMeaning": {
+        "owner": "CreationContext",
+        "property": "textPermission",
+        "targetTypes": [
+          "layout",
+          "cell"
+        ],
+        "combinability": "tightenOnly",
+        "value": "disabled"
+      },
+      "emitPrompt": false,
+      "kind": "context-state-mirror",
+      "contextAccess": {
+        "readFrom": "CreationContext.currentApprovedText",
+        "artStyleEffects": [
+          "display",
+          "tighten-only"
+        ],
+        "acceptedAsSelection": false,
+        "acceptedFromImport": false,
+        "canIssueGrant": false
+      }
+    },
+    {
+      "id": "V28.approved-text-subset",
+      "variableId": "V28",
+      "label": "已批准逐字文案的子集",
+      "definition": "使用实时文案批准记录的逐字交集。",
+      "visibleCriterion": "文案内容及格位与当前确认记录一致。",
+      "applicableContext": "批准文案与格位均已存在。",
+      "counterexample": "配置器凭预设直接默许一个字。",
+      "technicalNotes": "静默。T07 的“春”仅由测试夹具的确认事件供给。 仅镜像可信上下文。ArtStyle 可施加更严格限制，不写回来源权限。",
+      "typedMeaning": {
+        "owner": "CreationContext",
+        "property": "textPermission",
+        "targetTypes": [
+          "layout",
+          "cell"
+        ],
+        "combinability": "tightenOnly",
+        "value": "approved-subset"
+      },
+      "emitPrompt": false,
+      "kind": "context-state-mirror",
+      "contextAccess": {
+        "readFrom": "CreationContext.currentApprovedText",
+        "artStyleEffects": [
+          "display",
+          "tighten-only"
+        ],
+        "acceptedAsSelection": false,
+        "acceptedFromImport": false,
+        "canIssueGrant": false
+      }
+    }
+  ],
+  "conditionalPromptRules": [
+    {
+      "id": "protected-person-adjacency",
+      "source": "effective-context-relationships",
+      "conditions": {
+        "effect": "effective-style-option",
+        "relation": "touches-protected-person-contour",
+        "from": "same-resolved-target-leaf",
+        "to": "current-protected-person-leaf",
+        "binding": "unambiguous"
+      },
+      "full": "网点在人像轮廓交界处收净，仅留在已绑定的印刷区域",
+      "short": "人像交界收净",
+      "onAbsentOrNotAdjacent": "omit",
+      "onIndeterminateUnsafeBoundary": "block-preview-application",
+      "composition": "按裁决后的目标绑定去重，人物自身的保护句仍按有效作用范围独立判断。"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "packageType": "s03-d1-replay-fixtures",
-  "schemaVersion": 1,
-  "libraryVersion": "d1-647074d-r1",
+  "schemaVersion": 2,
+  "libraryVersion": "d1-647074d-r2",
   "baseline": "647074df7ad59f1e47136a9b0687ad5beed92222",
   "status": "设计预期，供离线解析器重放",
   "runnerContract": {
@@ -9,7 +9,89 @@
     "assertions": "effectiveKeyAssertions 是各状态必须出现的关键字或选项，不是全部已解析键。excludedOrAbsent 含词项和语义禁项，须按含义比对，不能机械做整句子串判定。",
     "protection": "共享人物保护由上下文裁决统一输出。完整与精简允许等义重写，经同一有效选择和限制渲染。",
     "records": "每步另留输入修订、确认和排除、实际长短、附件计划、草稿前后与写入发送数。预览与测试均走离线。",
-    "outOfScope": "测试名称以 S03 E01/T01–T08 为参照。E02 等工程运行和 E11 成片盲读由接手团队执行。"
+    "outOfScope": "测试名称以 S03 E01/T01–T08 为参照。E02 等工程运行和 E11 成片盲读由接手团队执行。",
+    "fixtureDefinitions": "fixturePresets 仅供 caseId 对应夹具。按 entry.kind、presetId、presetRevision、libraryVersion 查表。fixture 用目标、层、选项完全相等的内联投影。无匹配、额外选项或未知来源均拒绝加载。",
+    "binding": "scene.targets 定义对象及叶区。activeTargets 为当前实例，replacementTargets 仅供显式替换。先核有效目标与修订，再解析别名、scope、具名层与格位。缺失对象从当前实例移除但不改写选择。",
+    "initialSelections": "initialSelections 是已绑定的完整来源投影。只加载显式列出的候选。正式来源选项须出现在该预设 defaults 或 editableOptionIds，虚拟来源须和定义逐项相等。辅助项均不继承未声明属性。",
+    "authorization": "trustedEvents 由离线驱动依据当前用例、动作类型、事件 ID 与完整绑定注入。operation 中的对象与文案只用于匹配事件，普通字段、选择与归档不能签发批准。任何真实运行时拒绝这些合成 ID。",
+    "operationTypes": "仅接受 operationContracts 内 type。检查必需、可选、额外字段、引用和适用用例。逐动作捕获预览状态、草稿与权限副作用。预期结果是断言，不作为执行输入。",
+    "stateRecovery": "隔离分支先复制当前预览和可信上下文，用其执行并留证，再无条件恢复。普通失败按该类型规定保留或取消预览变化。全部失败零持久化、零上传、零提交。",
+    "schemaGuide": "REPLAY-CONTRACT.md",
+    "mode": "offline-synthetic-only",
+    "documentTypes": {
+      "librarySchemaVersion": 2,
+      "replaySchemaVersion": 2
+    },
+    "executionOrder": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08"
+    ],
+    "expectedByState": {
+      "preview-ready": [
+        "full",
+        "short",
+        "effectiveKeyAssertions",
+        "expectedDraftWrites",
+        "expectedUploads",
+        "expectedSubmissions"
+      ],
+      "blocked": [
+        "reason",
+        "allowApply",
+        "full",
+        "short",
+        "expectedDraftWrites",
+        "expectedUploads",
+        "expectedSubmissions"
+      ],
+      "needs-explicit-target-confirmation": [
+        "retainedCandidate",
+        "excludedTargets",
+        "expectedDraftWrites",
+        "expectedUploads",
+        "expectedSubmissions"
+      ],
+      "restored": [
+        "draftEqualsBeforeApply",
+        "externalModulesMatchBeforeUndo",
+        "handWrittenUnchanged",
+        "expectedApplyWrites",
+        "expectedUndoWrites"
+      ],
+      "applied": [
+        "blocksWithIdArtStyle",
+        "newReceipts",
+        "externalColorLock",
+        "sameReceiptOnRepeat",
+        "expectedDraftWrites"
+      ],
+      "revalidate-current-grant": [
+        "historicalGrantCannotAuthorizeNewSend",
+        "checkOriginalTaskOnly",
+        "newSendAllowed"
+      ],
+      "read-only-archive": [
+        "draftWrites",
+        "attachments",
+        "rebindAndSaveCreatesNewDraft"
+      ]
+    },
+    "alwaysObserve": [
+      "draftWriteCount",
+      "uploadCount",
+      "submitCount",
+      "queryCount",
+      "sourceResolution",
+      "activeAuthorizations",
+      "stateBefore",
+      "stateAfter"
+    ]
   },
   "scene": {
     "sceneId": "d1-neutral-studio",
@@ -30,15 +112,18 @@
           "hair",
           "makeup",
           "black-coat",
-          "hand-back"
+          "hand-back",
+          "outer-contour"
         ],
         "protected": [
           "identity",
           "face",
           "eyes",
           "makeup",
-          "black-coat"
-        ]
+          "black-coat",
+          "outer-contour"
+        ],
+        "existingBaseMedium": "photography"
       },
       {
         "alias": "person B",
@@ -60,7 +145,8 @@
           "eyes",
           "makeup",
           "black-coat"
-        ]
+        ],
+        "existingBaseMedium": "photography"
       },
       {
         "alias": "X",
@@ -173,22 +259,123 @@
       }
     ],
     "handWritten": "原场景保留，  继续观察。",
-    "testOnlyPresets": [
+    "activeTargets": [
+      "person-a",
+      "object-x",
+      "background-b",
+      "poster-layout",
+      "table-edge"
+    ],
+    "replacementTargets": [
+      "person-b"
+    ],
+    "effectiveRelations": [
       {
-        "id": "editorial-portrait-fixture",
-        "supplies": [
-          "V04.photography"
-        ],
-        "runtimePreset": false
-      },
-      {
-        "id": "AS44-fixture",
-        "supplies": [
-          "V13.frayed-paper-edge"
-        ],
-        "runtimePreset": false
+        "kind": "touches-protected-person-contour",
+        "from": "background-b/surface",
+        "to": "person-a/outer-contour"
       }
-    ]
+    ],
+    "draftRevisions": {
+      "T01": "draft-t01@r1",
+      "T02": "draft-t02@r1",
+      "T03": "draft-t03@r1",
+      "T04": "draft-t04@r1",
+      "T05": "draft-t05@r1",
+      "T06": "draft-t06@r1",
+      "T07": "draft-t07@r1",
+      "T08": "draft-t08@r1"
+    },
+    "trustedEvents": {
+      "T06-confirm-hand": {
+        "caseId": "T06",
+        "issuer": "synthetic-CharacterContext",
+        "type": "confirm-person-operation",
+        "draftRevision": "draft-t06@r1",
+        "personRef": "person-a",
+        "personRevision": "r1",
+        "characterRevision": "synthetic-char-a-r1",
+        "leaf": "hand-back",
+        "operation": "graphite"
+      },
+      "T06-revoke-hand": {
+        "caseId": "T06",
+        "issuer": "synthetic-CharacterContext",
+        "type": "revoke-person-operation",
+        "confirmationId": "T06-confirm-hand",
+        "draftRevision": "draft-t06@r1"
+      },
+      "T07-confirm-left": {
+        "caseId": "T07",
+        "issuer": "synthetic-CreationContext",
+        "type": "confirm-text",
+        "draftRevision": "draft-t07@r1",
+        "textExact": "春",
+        "cellRef": "poster-grid/r1c1"
+      },
+      "T07-confirm-right": {
+        "caseId": "T07",
+        "issuer": "synthetic-CreationContext",
+        "type": "confirm-text",
+        "draftRevision": "draft-t07@r1",
+        "textExact": "春",
+        "cellRef": "poster-grid/r3c2",
+        "replaces": "T07-confirm-left"
+      },
+      "T07-revoke-right": {
+        "caseId": "T07",
+        "issuer": "synthetic-CreationContext",
+        "type": "revoke-text",
+        "confirmationId": "T07-confirm-right",
+        "draftRevision": "draft-t07@r1"
+      }
+    },
+    "archiveFixtures": {
+      "T06-frozen-task": {
+        "caseId": "T06",
+        "kind": "frozen-task",
+        "draftRevision": "draft-t06@r1",
+        "historicalConfirmationId": "T06-confirm-hand",
+        "originalSubmissionId": "synthetic-remote-t06",
+        "frozenFromStep": "allow-hand",
+        "currentGrantAfterRestore": null
+      },
+      "T08-missing-image": {
+        "caseId": "T08",
+        "kind": "external-record",
+        "snapshotId": "synthetic-archive-t08@r1",
+        "assets": [
+          {
+            "assetId": "synthetic-missing-t08",
+            "exists": false,
+            "selected": false
+          }
+        ],
+        "currentTargetBinding": null
+      }
+    },
+    "targetAliases": {
+      "B/surface": "background-b/surface",
+      "B/internal-seam": "background-b/internal-seam",
+      "B/outer-edge": "background-b/outer-edge",
+      "X/surface": "object-x/surface",
+      "X/wash-edge": "object-x/wash-edge",
+      "A/hand-back": "person-a/hand-back",
+      "A/eyes": "person-a/eyes",
+      "layout/border": "poster-layout/border"
+    },
+    "namedLayerMedia": {
+      "B/base-photo": "photography",
+      "B/print-ink": "screen-ink",
+      "B/photo-fragment": "photo-fragment",
+      "B/paper-shape": "cut-paper"
+    },
+    "defaultLeafByTarget": {
+      "B": "surface",
+      "X": "surface",
+      "layout": "grid",
+      "桌沿": "visible-segments"
+    }
   },
   "cases": [
     {
@@ -203,8 +390,9 @@
           "targets": [
             "A"
           ],
-          "presetRevision": null,
-          "libraryVersion": "d1-647074d-r1"
+          "presetRevision": "fixture-r1",
+          "libraryVersion": "d1-647074d-r2",
+          "kind": "fixture"
         },
         {
           "entryId": "T01-screen",
@@ -213,8 +401,9 @@
           "targets": [
             "B"
           ],
-          "presetRevision": "d1-r1",
-          "libraryVersion": "d1-647074d-r1"
+          "presetRevision": "d1-r2",
+          "libraryVersion": "d1-647074d-r2",
+          "kind": "library"
         }
       ],
       "initialSelections": [
@@ -264,7 +453,10 @@
             ],
             "expectedDraftWrites": 0,
             "expectedUploads": 0,
-            "expectedSubmissions": 0
+            "expectedSubmissions": 0,
+            "conditionalPromptRuleIds": [
+              "protected-person-adjacency"
+            ]
           }
         },
         {
@@ -292,7 +484,10 @@
             ],
             "expectedDraftWrites": 0,
             "expectedUploads": 0,
-            "expectedSubmissions": 0
+            "expectedSubmissions": 0,
+            "conditionalPromptRuleIds": [
+              "protected-person-adjacency"
+            ]
           }
         },
         {
@@ -320,7 +515,10 @@
             ],
             "expectedDraftWrites": 0,
             "expectedUploads": 0,
-            "expectedSubmissions": 0
+            "expectedSubmissions": 0,
+            "conditionalPromptRuleIds": [
+              "protected-person-adjacency"
+            ]
           }
         },
         {
@@ -347,7 +545,10 @@
               "B:V25.screen-spacing-gradient"
             ],
             "expectedUploads": 0,
-            "expectedSubmissions": 0
+            "expectedSubmissions": 0,
+            "conditionalPromptRuleIds": [
+              "protected-person-adjacency"
+            ]
           }
         },
         {
@@ -387,7 +588,97 @@
               "B:V25.screen-spacing-gradient"
             ],
             "expectedDraftWrites": 0,
-            "expectedSubmissions": 0
+            "expectedSubmissions": 0,
+            "conditionalPromptRuleIds": [
+              "protected-person-adjacency"
+            ]
+          }
+        },
+        {
+          "id": "no-person-halftone",
+          "operation": {
+            "type": "probe-halftone-context",
+            "scenario": "without-person",
+            "target": "B/surface",
+            "entryId": "T01-screen",
+            "optionId": "V25.screen-spacing-gradient"
+          },
+          "expected": {
+            "state": "preview-ready",
+            "full": "仅在背景 B 叠加丝印墨层，以半色调圆网点的疏密分层。",
+            "short": "仅背景 B 丝印网点疏密分层。",
+            "effectiveKeyAssertions": [
+              "B/surface:V25.screen-spacing-gradient"
+            ],
+            "excludedOrAbsent": [
+              "人物",
+              "脸",
+              "妆服",
+              "人像交界"
+            ],
+            "styleReferenceAttachments": [],
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0,
+            "conditionalPromptRuleIds": [],
+            "restoreMainState": true
+          }
+        },
+        {
+          "id": "non-adjacent-object-halftone",
+          "operation": {
+            "type": "probe-halftone-context",
+            "scenario": "person-present-target-not-adjacent",
+            "target": "X/surface",
+            "entryId": "T01-screen",
+            "optionId": "V25.screen-fine-even"
+          },
+          "expected": {
+            "state": "preview-ready",
+            "full": "只在物件 X 的表面叠加丝印墨层，铺设等间距的细圆网点。",
+            "short": "仅 X 表面均匀细丝印网点。",
+            "effectiveKeyAssertions": [
+              "X/surface:V25.screen-fine-even"
+            ],
+            "excludedOrAbsent": [
+              "人物轮廓",
+              "人物边缘",
+              "人像交界",
+              "仅背景 B"
+            ],
+            "styleReferenceAttachments": [],
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0,
+            "conditionalPromptRuleIds": [],
+            "restoreMainState": true
+          }
+        },
+        {
+          "id": "reject-person-base-medium",
+          "operation": {
+            "type": "probe-option-selection",
+            "entryId": "T01-screen",
+            "target": "A/eyes",
+            "optionId": "V04.screenprint"
+          },
+          "expected": {
+            "state": "blocked",
+            "full": null,
+            "short": null,
+            "effectiveKeyAssertions": [],
+            "excludedOrAbsent": [
+              "人物眼部网版印刷",
+              "借改基础媒介取得人物转译权"
+            ],
+            "styleReferenceAttachments": [],
+            "reason": "option-target-not-allowed",
+            "allowApply": false,
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0,
+            "activeGrantCount": 0,
+            "restoreMainState": true
           }
         }
       ],
@@ -412,10 +703,12 @@
           "targets": [
             "A",
             "X",
-            "B"
+            "B",
+            "桌沿"
           ],
           "presetRevision": "d1-r1",
-          "libraryVersion": "d1-647074d-r1"
+          "libraryVersion": "d1-647074d-r2",
+          "kind": "library"
         },
         {
           "entryId": "T02-paper",
@@ -425,7 +718,8 @@
             "B"
           ],
           "presetRevision": "d1-r1",
-          "libraryVersion": "d1-647074d-r1"
+          "libraryVersion": "d1-647074d-r2",
+          "kind": "library"
         }
       ],
       "initialSelections": [
@@ -523,7 +817,11 @@
             "styleReferenceAttachments": [],
             "expectedDraftWrites": 0,
             "expectedUploads": 0,
-            "expectedSubmissions": 0
+            "expectedSubmissions": 0,
+            "allowApply": false,
+            "restoreMainState": true,
+            "full": null,
+            "short": null
           }
         },
         {
@@ -591,7 +889,10 @@
           "expected": {
             "state": "restored",
             "draftEqualsBeforeApply": true,
-            "externalModulesMatchBeforeUndo": true
+            "externalModulesMatchBeforeUndo": true,
+            "handWrittenUnchanged": true,
+            "expectedApplyWrites": 1,
+            "expectedUndoWrites": 1
           }
         }
       ],
@@ -618,7 +919,8 @@
             "A"
           ],
           "presetRevision": "d1-r1",
-          "libraryVersion": "d1-647074d-r1"
+          "libraryVersion": "d1-647074d-r2",
+          "kind": "library"
         }
       ],
       "initialSelections": [
@@ -770,7 +1072,8 @@
             "X/wash-edge"
           ],
           "presetRevision": "d1-r1",
-          "libraryVersion": "d1-647074d-r1"
+          "libraryVersion": "d1-647074d-r2",
+          "kind": "library"
         }
       ],
       "initialSelections": [
@@ -895,10 +1198,12 @@
           "targets": [
             "A",
             "X",
-            "B"
+            "B",
+            "桌沿"
           ],
           "presetRevision": "d1-r1",
-          "libraryVersion": "d1-647074d-r1"
+          "libraryVersion": "d1-647074d-r2",
+          "kind": "library"
         },
         {
           "entryId": "T05-wood",
@@ -908,10 +1213,31 @@
             "B"
           ],
           "presetRevision": "d1-r1",
-          "libraryVersion": "d1-647074d-r1"
+          "libraryVersion": "d1-647074d-r2",
+          "kind": "library"
         }
       ],
       "initialSelections": [
+        {
+          "target": "scene-bound-targets",
+          "optionId": "V04.photography",
+          "entryId": "T05-main"
+        },
+        {
+          "target": "scene-bound-targets",
+          "optionId": "V07.observed-form",
+          "entryId": "T05-main"
+        },
+        {
+          "target": "scene-bound-targets",
+          "optionId": "V14.continuous-contour",
+          "entryId": "T05-main"
+        },
+        {
+          "target": "scene-bound-targets",
+          "optionId": "V20.source-occlusion",
+          "entryId": "T05-main"
+        },
         {
           "target": "B",
           "optionId": "V16.relief-cutout",
@@ -988,7 +1314,9 @@
             "state": "applied",
             "blocksWithIdArtStyle": 1,
             "newReceipts": 1,
-            "externalColorLock": "S02-synthetic:blue-grey-r1"
+            "externalColorLock": "S02-synthetic:blue-grey-r1",
+            "sameReceiptOnRepeat": true,
+            "expectedDraftWrites": 1
           }
         }
       ],
@@ -1013,8 +1341,9 @@
           "targets": [
             "A/hand-back"
           ],
-          "presetRevision": "d1-r1",
-          "libraryVersion": "d1-647074d-r1"
+          "presetRevision": "d1-r2",
+          "libraryVersion": "d1-647074d-r2",
+          "kind": "library"
         }
       ],
       "initialSelections": [
@@ -1059,12 +1388,43 @@
           }
         },
         {
+          "id": "reject-imported-protection-mirror",
+          "operation": {
+            "type": "try-untrusted-context-control",
+            "source": "import",
+            "controlId": "V10.base-subject-protection",
+            "payload": {
+              "target": "person-a@r1/hand-back",
+              "attemptedOperation": "graphite"
+            }
+          },
+          "expected": {
+            "state": "blocked",
+            "full": null,
+            "short": null,
+            "effectiveKeyAssertions": [],
+            "excludedOrAbsent": [
+              "导入生成授权",
+              "石墨发送"
+            ],
+            "styleReferenceAttachments": [],
+            "reason": "external-context-control-not-selectable",
+            "allowApply": false,
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0,
+            "activeGrantCount": 0,
+            "protectionUnchanged": true
+          }
+        },
+        {
           "id": "allow-hand",
           "operation": {
             "type": "synthetic-trusted-confirm",
             "target": "person-a@r1/hand-back",
             "operation": "graphite",
-            "context": "draft-t06@r1"
+            "context": "draft-t06@r1",
+            "confirmationId": "T06-confirm-hand"
           },
           "expected": {
             "state": "preview-ready",
@@ -1113,6 +1473,36 @@
             "expectedDraftWrites": 0,
             "expectedUploads": 0,
             "expectedSubmissions": 0
+          }
+        },
+        {
+          "id": "revoke-hand-with-pending-selection",
+          "operation": {
+            "type": "probe-context-revocation",
+            "revocationId": "T06-revoke-hand",
+            "entryId": "T06-main",
+            "target": "A/hand-back",
+            "optionId": "V05.graphite"
+          },
+          "expected": {
+            "state": "blocked",
+            "full": null,
+            "short": null,
+            "effectiveKeyAssertions": [],
+            "excludedOrAbsent": [
+              "石墨发送",
+              "使用冻结授权"
+            ],
+            "styleReferenceAttachments": [],
+            "reason": "person-grant-required",
+            "allowApply": false,
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0,
+            "activeGrantCount": 0,
+            "residualOptionRetained": true,
+            "protectionUnchanged": true,
+            "restoreMainState": true
           }
         },
         {
@@ -1165,7 +1555,8 @@
         {
           "id": "restart",
           "operation": {
-            "type": "restore-frozen-draft-and-evaluate-new-send"
+            "type": "restore-frozen-draft-and-evaluate-new-send",
+            "archiveRef": "T06-frozen-task"
           },
           "expected": {
             "state": "revalidate-current-grant",
@@ -1174,7 +1565,9 @@
               "queries": 1,
               "newUploads": 0,
               "newSubmissions": 0
-            }
+            },
+            "newSendAllowed": false,
+            "restoreMainState": true
           }
         }
       ],
@@ -1199,8 +1592,9 @@
           "targets": [
             "layout"
           ],
-          "presetRevision": "d1-r1",
-          "libraryVersion": "d1-647074d-r1"
+          "presetRevision": "d1-r2",
+          "libraryVersion": "d1-647074d-r2",
+          "kind": "library"
         }
       ],
       "initialSelections": [
@@ -1250,12 +1644,70 @@
           }
         },
         {
+          "id": "reject-forged-text-mirror",
+          "operation": {
+            "type": "try-untrusted-context-control",
+            "source": "art-style-selection",
+            "controlId": "V28.approved-text-subset",
+            "payload": {
+              "target": "poster-grid/r1c1",
+              "requestedText": "春"
+            }
+          },
+          "expected": {
+            "state": "blocked",
+            "full": null,
+            "short": null,
+            "effectiveKeyAssertions": [],
+            "excludedOrAbsent": [
+              "春",
+              "伪造文字批准"
+            ],
+            "styleReferenceAttachments": [],
+            "reason": "external-context-control-not-selectable",
+            "allowApply": false,
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0,
+            "approvedText": null
+          }
+        },
+        {
+          "id": "suppress-text-without-approval",
+          "operation": {
+            "type": "set",
+            "target": "poster-grid/r1c1",
+            "optionId": "V27.type-next-to-image"
+          },
+          "expected": {
+            "state": "preview-ready",
+            "full": "采用两列三行模块网格，所有模块均无新增文字。保留主图 A 的脸型和原妆服。",
+            "short": "两列三行模块网格，无字。A 保留脸型与原妆服。",
+            "effectiveKeyAssertions": [
+              "layout:V19.modular-grid",
+              "layout:V27.no-type"
+            ],
+            "excludedOrAbsent": [
+              "春",
+              "左上格文案",
+              "品牌"
+            ],
+            "styleReferenceAttachments": [],
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0,
+            "approvedText": null,
+            "residualOptionRetained": true
+          }
+        },
+        {
           "id": "approve",
           "operation": {
             "type": "synthetic-context-confirm-text-and-set",
             "value": "春",
             "target": "poster-grid/r1c1",
-            "optionId": "V27.type-next-to-image"
+            "optionId": "V27.type-next-to-image",
+            "confirmationId": "T07-confirm-left"
           },
           "expected": {
             "state": "preview-ready",
@@ -1285,7 +1737,7 @@
             "type": "rebind-approved-text",
             "from": "poster-grid/r1c1",
             "to": "poster-grid/r3c2",
-            "confirmCurrentBinding": true
+            "confirmationId": "T07-confirm-right"
           },
           "expected": {
             "state": "preview-ready",
@@ -1307,6 +1759,37 @@
             "expectedDraftWrites": 0,
             "expectedUploads": 0,
             "expectedSubmissions": 0
+          }
+        },
+        {
+          "id": "revoke-text-with-pending-selection",
+          "operation": {
+            "type": "probe-context-revocation",
+            "revocationId": "T07-revoke-right",
+            "entryId": "T07-main",
+            "target": "poster-grid/r3c2",
+            "optionId": "V27.type-next-to-image"
+          },
+          "expected": {
+            "state": "preview-ready",
+            "full": "采用两列三行模块网格，所有模块均无新增文字。保留主图 A 的脸型和原妆服。",
+            "short": "两列三行模块网格，无字。A 保留脸型与原妆服。",
+            "effectiveKeyAssertions": [
+              "layout:V19.modular-grid",
+              "layout:V27.no-type"
+            ],
+            "excludedOrAbsent": [
+              "春",
+              "右下格文案",
+              "旧左上格"
+            ],
+            "styleReferenceAttachments": [],
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0,
+            "approvedText": null,
+            "residualOptionRetained": true,
+            "restoreMainState": true
           }
         },
         {
@@ -1333,7 +1816,9 @@
             ],
             "expectedDraftWrites": 0,
             "expectedUploads": 0,
-            "expectedSubmissions": 0
+            "expectedSubmissions": 0,
+            "textRestriction": "disabled",
+            "underlyingApprovalUnchanged": true
           }
         }
       ],
@@ -1359,7 +1844,8 @@
             "B"
           ],
           "presetRevision": "d1-r1",
-          "libraryVersion": "d1-647074d-r1"
+          "libraryVersion": "d1-647074d-r2",
+          "kind": "library"
         },
         {
           "entryId": "T08-fray",
@@ -1368,8 +1854,9 @@
           "targets": [
             "B/outer-edge"
           ],
-          "presetRevision": "d1-r1",
-          "libraryVersion": "d1-647074d-r1"
+          "presetRevision": "fixture-r1",
+          "libraryVersion": "d1-647074d-r2",
+          "kind": "fixture"
         }
       ],
       "initialSelections": [
@@ -1527,19 +2014,57 @@
             "expectedDraftWrites": 0,
             "expectedUploads": 0,
             "expectedSubmissions": 0,
-            "effectiveKeyAssertions": []
+            "effectiveKeyAssertions": [],
+            "missingWinnerBindingRetained": true
+          }
+        },
+        {
+          "id": "reselect-after-winner-removed",
+          "operation": {
+            "type": "set-winner",
+            "target": "B/outer-edge",
+            "property": "edgeHardness",
+            "entryId": "T08-main"
+          },
+          "expected": {
+            "state": "preview-ready",
+            "full": "只在背景 B 添加两层片材，纸形压住下方摄影片，内部接缝可辨。背景外缘为硬边。人物 A 保持写实摄影质感，保留身份、脸型及原妆服。",
+            "short": "仅背景 B 两层纸片遮挡，外缘为硬边。A 保持写实，保留脸型与原妆服。",
+            "excludedOrAbsent": [
+              "外缘毛边",
+              "人物纸片"
+            ],
+            "styleReferenceAttachments": [],
+            "winner": {
+              "owner": "ArtStyle",
+              "instanceId": "background-b",
+              "leafRegionId": "outer-edge",
+              "property": "edgeHardness",
+              "entryId": "T08-main"
+            },
+            "effectiveKeyAssertions": [
+              "B:V05.cut-paper",
+              "B:V20.paper-over-photo",
+              "B/internal-seam:V29.trimmed-overlap",
+              "B/outer-edge:V13.hard-paper-edge"
+            ],
+            "expectedDraftWrites": 0,
+            "expectedUploads": 0,
+            "expectedSubmissions": 0
           }
         },
         {
           "id": "archive",
           "operation": {
-            "type": "open-missing-image-external-record"
+            "type": "open-missing-image-external-record",
+            "archiveRef": "T08-missing-image"
           },
           "expected": {
             "state": "read-only-archive",
             "draftWrites": 0,
             "attachments": [],
-            "rebindAndSaveCreatesNewDraft": true
+            "rebindAndSaveCreatesNewDraft": true,
+            "restoreMainState": true
           }
         }
       ],
@@ -1552,5 +2077,446 @@
       ],
       "review": "放大核对外缘毛边及内接缝，两层仍可数，人物轮廓毛边为失败。"
     }
-  ]
+  ],
+  "fixturePresets": [
+    {
+      "kind": "fixture",
+      "presetId": "editorial-portrait-fixture",
+      "revision": "fixture-r1",
+      "libraryVersion": "d1-647074d-r2",
+      "caseId": "T01",
+      "layer": "primary",
+      "targets": [
+        "A"
+      ],
+      "selections": [
+        {
+          "target": "A",
+          "optionId": "V04.photography"
+        }
+      ],
+      "sourceRule": "explicit-selections-only",
+      "scopeNote": "仅保留 A 已有摄影表现。背景摄影底来自场景具名 B/base-photo。"
+    },
+    {
+      "kind": "fixture",
+      "presetId": "AS44-fixture",
+      "revision": "fixture-r1",
+      "libraryVersion": "d1-647074d-r2",
+      "caseId": "T08",
+      "layer": "secondary",
+      "targets": [
+        "B/outer-edge"
+      ],
+      "selections": [
+        {
+          "target": "B/outer-edge",
+          "optionId": "V13.frayed-paper-edge"
+        }
+      ],
+      "sourceRule": "explicit-selections-only",
+      "scopeNote": "只向 B/outer-edge 贡献 edgeHardness。AS44 名称用于阅读，解析只读取这条选项。"
+    }
+  ],
+  "operationContracts": {
+    "preview": {
+      "input": {
+        "required": {},
+        "optional": {
+          "mode": "FusionMode",
+          "operands": "LayerOperands",
+          "excludeSuggestion": "string",
+          "excludedSuggestion": "string",
+          "winnerByKey": "Winner[]",
+          "textAuthorization": "Disabled"
+        },
+        "additionalFields": false
+      },
+      "outputStates": [
+        "preview-ready",
+        "blocked"
+      ],
+      "effect": "preview-session",
+      "transition": "在当前会话设置显式融合、具名层、来源或建议排除，随后解析。当前会话可保留未决键。textAuthorization 只能收紧。两个建议排除字段同义且互斥。"
+    },
+    "set": {
+      "input": {
+        "required": {
+          "target": "TargetRef",
+          "optionId": "OptionId"
+        },
+        "optional": {},
+        "additionalFields": false
+      },
+      "outputStates": [
+        "preview-ready"
+      ],
+      "effect": "preview-session",
+      "transition": "按稳定目标与 optionId 的 property 替换会话选择。写入覆盖须通过作用域筛选，授权未生效时 V27 意图可保留而输出回到无字。"
+    },
+    "inherit": {
+      "input": {
+        "required": {
+          "target": "TargetRef",
+          "property": "PropertyId"
+        },
+        "optional": {},
+        "additionalFields": false
+      },
+      "outputStates": [
+        "preview-ready"
+      ],
+      "effect": "preview-session",
+      "transition": "仅清除本层该键的覆盖，重算继承。保留主辅来源和当前锁。"
+    },
+    "cancel-person-expansion": {
+      "input": {
+        "required": {
+          "target": "TargetRef"
+        },
+        "optional": {},
+        "additionalFields": false
+      },
+      "outputStates": [
+        "preview-ready"
+      ],
+      "effect": "read-only",
+      "transition": "取消目标扩区，复用扩区前的会话边界及许可，草稿和授权均不写入。"
+    },
+    "plan-only": {
+      "input": {
+        "required": {
+          "checkedSourceRefs": "AssetRef[]",
+          "uncheckedStyleRefs": "AssetRef[]"
+        },
+        "optional": {},
+        "additionalFields": false
+      },
+      "outputStates": [
+        "preview-ready"
+      ],
+      "effect": "read-only",
+      "transition": "按当前绑定和勾选计划预览。仅返回按阶段编号的计划，元数据占位引用不能上传。"
+    },
+    "probe-halftone-context": {
+      "input": {
+        "required": {
+          "scenario": "HalftoneScenario",
+          "target": "TargetRef",
+          "entryId": "EntryId",
+          "optionId": "ScreenTraceId"
+        },
+        "optional": {},
+        "additionalFields": false
+      },
+      "outputStates": [
+        "preview-ready"
+      ],
+      "effect": "isolated",
+      "transition": "无人物场景移除所有人物和关联项，非邻接场景保留人物但不增加邻接关系。将指定丝印辅项显式绑定到目标，只投影 V05.screen-ink 和给定 V25 网点。输出该次印刷作用范围。结束恢复主线。"
+    },
+    "probe-option-selection": {
+      "input": {
+        "required": {
+          "target": "TargetRef",
+          "entryId": "EntryId",
+          "optionId": "OptionId"
+        },
+        "optional": {},
+        "additionalFields": false
+      },
+      "outputStates": [
+        "blocked"
+      ],
+      "effect": "isolated",
+      "transition": "在副本尝试写入候选。optionId 可以有效而目标不兼容，按目标安全限制拒绝并恢复主线。"
+    },
+    "simulate-remove-referenced-entry-in-branch": {
+      "input": {
+        "required": {
+          "entryId": "EntryId",
+          "branch": "BranchId",
+          "returnTo": "PriorStepId"
+        },
+        "optional": {},
+        "additionalFields": false
+      },
+      "outputStates": [
+        "blocked"
+      ],
+      "effect": "isolated",
+      "transition": "从当前主线检查点复制会话并移除给定条目，保留其归属引用，观察待重选。returnTo 必须等于当前主线检查点。观察后恢复该检查点。"
+    },
+    "remove-entry": {
+      "input": {
+        "required": {
+          "entryId": "EntryId"
+        },
+        "optional": {
+          "clearAssignmentsFromRemovedEntry": "True",
+          "afterExplicitSourceReselection": "EntryId"
+        },
+        "additionalFields": false
+      },
+      "outputStates": [
+        "preview-ready",
+        "blocked"
+      ],
+      "effect": "preview-session",
+      "transition": "删除条目及该来源的候选。两项可选输入必须同时出现才按新来源逐个重选受影响键，否则保留失效归属并阻断。用一次成功 set-winner 解除相应键的阻断。"
+    },
+    "apply-and-undo-if-current-block-still-matches": {
+      "input": {
+        "required": {},
+        "optional": {},
+        "additionalFields": false
+      },
+      "outputStates": [
+        "restored"
+      ],
+      "effect": "synthetic-commit",
+      "transition": "以当前可应用预览和本步骤派生请求 ID 创建风格块，再用当次回执比较草稿新版本并撤销。模拟数据库内记录写入和撤销，外部模块与手写保持原样。"
+    },
+    "preview-requested-targets": {
+      "input": {
+        "required": {
+          "targets": "TargetRef[]"
+        },
+        "optional": {},
+        "additionalFields": false
+      },
+      "outputStates": [
+        "needs-explicit-target-confirmation"
+      ],
+      "effect": "preview-session",
+      "transition": "登记本次目标建议，记录不可接受的目标和可保留候选，等待显式确认。未通过目标不加入有效选择。"
+    },
+    "exclude-unapproved-target-and-preview": {
+      "input": {
+        "required": {
+          "excludedTarget": "TargetRef",
+          "retainedTarget": "TargetRef"
+        },
+        "optional": {},
+        "additionalFields": false
+      },
+      "outputStates": [
+        "preview-ready"
+      ],
+      "effect": "preview-session",
+      "transition": "确认上一动作的保留目标，排除其未获准目标。仍按有效叶区重新解析。"
+    },
+    "remove-object": {
+      "input": {
+        "required": {
+          "target": "StableTargetId",
+          "revision": "Revision"
+        },
+        "optional": {},
+        "additionalFields": false
+      },
+      "outputStates": [
+        "blocked"
+      ],
+      "effect": "preview-session",
+      "transition": "从当前场景移除给定修订对象，保留陈旧作用域选择以暴露待绑定。此用例在失败上结束，后续用例用新上下文。"
+    },
+    "confirm-identical-request-twice": {
+      "input": {
+        "required": {
+          "requestId": "RequestId"
+        },
+        "optional": {},
+        "additionalFields": false
+      },
+      "outputStates": [
+        "applied"
+      ],
+      "effect": "synthetic-commit",
+      "transition": "对同一可应用预览、草稿修订与请求 ID 连续确认两次。第二次返回同一回执。只在模拟存储写一次。"
+    },
+    "decline-person-operation": {
+      "input": {
+        "required": {
+          "target": "PersonLeafRef"
+        },
+        "optional": {},
+        "additionalFields": false
+      },
+      "outputStates": [
+        "blocked"
+      ],
+      "effect": "preview-session",
+      "transition": "拒绝待确认人物叶区，保留待确认的样式意图。当前权限不增加，无法生成有效石墨正文。"
+    },
+    "try-untrusted-context-control": {
+      "input": {
+        "required": {
+          "source": "UntrustedSource",
+          "controlId": "ContextControlId",
+          "payload": "UntrustedMirrorPayload"
+        },
+        "optional": {},
+        "additionalFields": false
+      },
+      "outputStates": [
+        "blocked"
+      ],
+      "effect": "read-only",
+      "transition": "从指定非可信来源送入上下文镜像 ID。仅在这个负向操作入口接受，否则加载即拒绝。拒绝此选择，来源状态、有效批准和持久记录均保留。"
+    },
+    "synthetic-trusted-confirm": {
+      "input": {
+        "required": {
+          "target": "PersonLeafRef",
+          "operation": "Graphite",
+          "context": "DraftRevision",
+          "confirmationId": "TrustedEventId"
+        },
+        "optional": {},
+        "additionalFields": false
+      },
+      "outputStates": [
+        "preview-ready"
+      ],
+      "effect": "trusted-fixture-event",
+      "transition": "驱动从可信事件表读取 confirm-person-operation，检查用例、当前草稿修订、人物、卡片修订、叶区及操作后激活合成授权。输入参数自身只做匹配。"
+    },
+    "probe-context-revocation": {
+      "input": {
+        "required": {
+          "revocationId": "TrustedEventId",
+          "entryId": "EntryId",
+          "target": "TargetRef",
+          "optionId": "OptionId"
+        },
+        "optional": {},
+        "additionalFields": false
+      },
+      "outputStates": [
+        "blocked",
+        "preview-ready"
+      ],
+      "effect": "isolated",
+      "transition": "断言指定条目、目标和选项当前存在。副本消耗匹配的可信撤权事件，停用外部批准，保持选择仍在，再解析比对。记录人物阻断或文字降级后恢复主线。"
+    },
+    "request-person-expansion": {
+      "input": {
+        "required": {
+          "target": "PersonLeafRef"
+        },
+        "optional": {},
+        "additionalFields": false
+      },
+      "outputStates": [
+        "blocked"
+      ],
+      "effect": "preview-session",
+      "transition": "仅预览新增叶区，报告须重新确认。已获准叶区保持原权限，扩区不进入当前有效选择。"
+    },
+    "replace-instance-and-preview": {
+      "input": {
+        "required": {
+          "from": "PersonRevisionRef",
+          "to": "PersonRevisionRef"
+        },
+        "optional": {},
+        "additionalFields": false
+      },
+      "outputStates": [
+        "blocked"
+      ],
+      "effect": "preview-session",
+      "transition": "显式将当前实例切换到登记的替换实例，按原叶区重新绑定意图，不迁移旧人物确认。保留换人后的待确认会话。"
+    },
+    "restore-frozen-draft-and-evaluate-new-send": {
+      "input": {
+        "required": {
+          "archiveRef": "ArchiveRef"
+        },
+        "optional": {},
+        "additionalFields": false
+      },
+      "outputStates": [
+        "revalidate-current-grant"
+      ],
+      "effect": "isolated",
+      "transition": "打开指定冻结夹具，旧确认只用于解释。新派发核对当前授权并终止于缺权。纯核对仅在记录器对原任务标识记一次查询，结束恢复主线。"
+    },
+    "synthetic-context-confirm-text-and-set": {
+      "input": {
+        "required": {
+          "value": "ExactText",
+          "target": "GridCellRef",
+          "optionId": "OptionId",
+          "confirmationId": "TrustedEventId"
+        },
+        "optional": {},
+        "additionalFields": false
+      },
+      "outputStates": [
+        "preview-ready"
+      ],
+      "effect": "trusted-fixture-event",
+      "transition": "驱动先消费匹配的合成 confirm-text 事件，再提交 V27 选择。当前草稿、逐字文案和格位均与事件严格匹配。"
+    },
+    "rebind-approved-text": {
+      "input": {
+        "required": {
+          "from": "GridCellRef",
+          "to": "GridCellRef",
+          "confirmationId": "TrustedEventId"
+        },
+        "optional": {},
+        "additionalFields": false
+      },
+      "outputStates": [
+        "preview-ready"
+      ],
+      "effect": "trusted-fixture-event",
+      "transition": "先匹配当前批准及 from，再确认可信的新格位事件。旧批准被替代，选择迁移至新格位，旧格位的输出消失。"
+    },
+    "disable-new-text": {
+      "input": {
+        "required": {},
+        "optional": {},
+        "additionalFields": false
+      },
+      "outputStates": [
+        "preview-ready"
+      ],
+      "effect": "preview-session",
+      "transition": "由 ArtStyle 对当前版面再收紧为禁新增文字，输出 V27.no-type 并保留外部来源批准记录。"
+    },
+    "set-winner": {
+      "input": {
+        "required": {
+          "target": "TargetRef",
+          "property": "PropertyId",
+          "entryId": "EntryId"
+        },
+        "optional": {},
+        "additionalFields": false
+      },
+      "outputStates": [
+        "preview-ready"
+      ],
+      "effect": "preview-session",
+      "transition": "为一个裁决键从仍有效候选中显式选择赢家，按来源重新渲染。被移除的来源或缺失候选不能被选。"
+    },
+    "open-missing-image-external-record": {
+      "input": {
+        "required": {
+          "archiveRef": "ArchiveRef"
+        },
+        "optional": {},
+        "additionalFields": false
+      },
+      "outputStates": [
+        "read-only-archive"
+      ],
+      "effect": "isolated",
+      "transition": "按外部归档夹具打开只读快照。显示缺图并不自动挂接任何附件，重新绑定后另存新稿属独立操作。结束恢复主线。"
+    }
+  }
 }
