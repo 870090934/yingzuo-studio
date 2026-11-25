@@ -1,0 +1,4357 @@
+{
+  "packageType": "yingzuo-s03-portrait-look-evidence-proposal",
+  "schemaVersion": 1,
+  "status": "DISCUSSION_ONLY",
+  "notExecutable": true,
+  "lookRegistrationBlocked": true,
+  "revision": "ps-first8-discussion-r1",
+  "sourceBaseline": {
+    "pr": 21,
+    "sha": "c2561ac7ae38e03a50d6fc087a94a888d34ead90",
+    "draftAtRead": true,
+    "independentReview": "https://github.com/870090934/yingzuo-studio/pull/21#pullrequestreview-6060141728",
+    "reviewState": "方向有共识，实施规格仍待修订及批准"
+  },
+  "designBaseline": {
+    "pr": 16,
+    "sha": "647074df7ad59f1e47136a9b0687ad5beed92222"
+  },
+  "techniqueReference": {
+    "contentPr": 18,
+    "contentSha": "c2b2d5a6208a90cf69677a815eef9eeb4389a8a8",
+    "enginePr": 20,
+    "engineSha": "ec6053fd46be75c6bec06ba4e148fc126cb7bf32"
+  },
+  "otherModuleReference": {
+    "sha": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+    "role": "用于核对现有选项，S02 运行接入看当前能力及批准"
+  },
+  "naming": {
+    "candidateIdsOnly": true,
+    "productionPresetIds": [],
+    "optionNamespace": "研究稿借 V 编号。psXX 草案选项、typedMeaning.property 草案键与 prospective 操作名需独立登记审批。",
+    "referenceExistingOnly": [
+      "PS31→D1 AS07"
+    ]
+  },
+  "reviewOutstanding": [
+    "待实施规格获批再确认 PortraitLook 事务与回执，目录分层/首发卡数、PS13 的入口层级等单独决策。",
+    "本轮按用户指定保留八个研究对象，不冻结原提案其余目录。"
+  ],
+  "platformBoundaries": [
+    {
+      "id": "P-01",
+      "rule": "人物实例、人物卡修订、五官结构、体型、已定姿态与妆造默认保护。样式转译仅改获准画法，不能改脸型、已定服装或暗示新的授权。真实换装、换人物或改场景是用户当次的独立修改请求。"
+    },
+    {
+      "id": "P-02",
+      "rule": "人物媒介每一个会输出的独立属性均校验当前草稿、人物实例与修订、人物卡修订、确切叶区及获准操作。已确认的妆服版本为保护上下文，换镜、人物卡、目标叶区、通道、授权撤回或对象失效后重新解析。"
+    },
+    {
+      "id": "P-03",
+      "rule": "V10 和 V28 由外部可信上下文保有。本组默认无新增文案。当前卡无授予、扩张、恢复或转移许可能力。"
+    },
+    {
+      "id": "P-04",
+      "rule": "确认时绑定草稿、各模块及锁的版本、对象、服装版本、镜头、关联参考资产修订和通道。只有显式确认可改变采用集，冻结只记录实际生效键。参考默认空。"
+    }
+  ],
+  "sourceRoles": [
+    {
+      "purpose": "身份",
+      "rule": "从当前用户确认的人物卡或身份参考取身份。多角色按实例分别绑定。其他来源的相貌不竞争身份。"
+    },
+    {
+      "purpose": "造型",
+      "rule": "来自独立确认的原妆服或当次换装操作，保留版本和物件。动作参考中不同的服装无权覆盖。"
+    },
+    {
+      "purpose": "姿势／相机",
+      "rule": "已确认参考仅给姿势、构图、镜头意图。人物脸和服装由对应所有者保持。"
+    },
+    {
+      "purpose": "环境",
+      "rule": "仅给场景对象、空间与实际灯源关系。缺失模块能力时要求显式绑定或保持只读。"
+    },
+    {
+      "purpose": "技法",
+      "rule": "仅提供媒介和工艺。若有附件按现行 S03 source/identity/style 能力冻结角色、顺序和用途。用途分工不扩充锁定编译器的角色枚举。"
+    }
+  ],
+  "lookPipeline": {
+    "status": "prospective-orchestration-review-only",
+    "readOnlyPreview": {
+      "writes": 0,
+      "userOriginalText": "原编辑器独立存储"
+    },
+    "stages": [
+      "读取该次真实对象、资产、身份、姿态、造型、已有场景与版本",
+      "由各所有者给出只读候选差异，核对能力、依赖、硬锁及人物与文案授权",
+      "采用 ArtStyle 时执行 V2 主项及至多两辅、逐键冲突、系列软规则、逐镜例外与手工值；硬保护贯穿",
+      "按同一属性语义解重并显示阻断或可选排除，实际采用交由原所有者",
+      "从同一有效集合渲染完整与精简，冻结本次确认来源和采用值",
+      "执行派发前 V2 §7.2 的逐动作复核，重新确认变化"
+    ],
+    "transactionStudy": "首期允许跳转由模块手动确认。若将来支持组写入，对用户所选集原子比较修订。任何锁、来源资产或模块版本变动使整组待重预览，不能默默部分写。用户显式重新选 subset 后重新确认。撤销依匹配回执和实际写后值，避免回退后续修改。",
+    "futureReceiptFields": [
+      "lookStudyId",
+      "lookRevision",
+      "previewSignature",
+      "draftRevision",
+      "perKeyOwner",
+      "usedOptionRefs",
+      "sourceRevisions",
+      "explicitSelection",
+      "rejectedSuggestions",
+      "relevantGrants",
+      "attachmentPlanDigest"
+    ],
+    "unsupportedOwner": "只读说明、模块跳转或显示待绑定。无写入能力的场景、姿态、妆造不以 ArtStyle 属性冒写。",
+    "history": "旧端与历史只读，继续创作开新草稿并重核当前权限和选择。未采用的建议不冻结成指令。"
+  },
+  "conflictKeys": [
+    {
+      "semantic": "基础肤色",
+      "ownedBy": "skin_surface / 当前人物",
+      "separateFrom": [
+        "photographic_color 区域色彩保护",
+        "lighting 当前受光反射"
+      ],
+      "resolution": "Skin 推荐仅取纹理与修饰，不导入改肤色的整套预设。另有已确认艺术肤色时冲突单列。"
+    },
+    {
+      "semantic": "图面最终色相、空间色彩层级与 adoptedPalette",
+      "ownedBy": "photographic_color / S02ColorStudio",
+      "separateFrom": [
+        "lighting 灯色",
+        "image_quality 白平衡及成像响应"
+      ],
+      "resolution": "实际族采用时统一检查等效偏色冲突；非相同语义的物理灯色、白平衡只按真实请求显示。重复或矛盾写法去重或阻断。"
+    },
+    {
+      "semantic": "物理照明与闪光",
+      "ownedBy": "lighting",
+      "separateFrom": [
+        "image_quality CCD 传感器、局部高光曲线、曝光响应"
+      ],
+      "resolution": "灯位、闪光光源只由光影给出。避免引用整套 IQ 时又声明一个闪光光源。"
+    },
+    {
+      "semantic": "图面视觉引导与负形",
+      "ownedBy": "ArtStyle",
+      "separateFrom": [
+        "camera_variation 机位、视觉裁幅、实际画面构图"
+      ],
+      "resolution": "没有安全余量的建议停在冲突，另行确认 Camera 后重算。"
+    },
+    {
+      "semantic": "妆造及服装事实",
+      "ownedBy": "当次确认的造型与服装来源",
+      "separateFrom": [
+        "skin_surface 真实皮肤与底妆表现",
+        "image_quality 美妆后期",
+        "ArtStyle 授权媒介表现"
+      ],
+      "resolution": "皮肤和画质只采用可分离的明确键。避免把 SKIN07 的实际底妆值或 IQ21 的非必要建议改写成新妆。"
+    },
+    {
+      "semantic": "空间中的雾与光学柔化",
+      "ownedBy": "现场场景/lighting 物理呈现与 image_quality 光学柔化分别持有",
+      "separateFrom": [
+        "ArtStyle 墙地接缝的局部消隐"
+      ],
+      "resolution": "明确作用对象及层。不能用空间雾来补偿没有实际空房关系，也不能用画质扩散覆盖授权范围。"
+    }
+  ],
+  "reviewScenarios": [
+    {
+      "id": "PS-R01",
+      "scenario": "PS13 背景青灰锁与夜间 CCD 建议并存",
+      "input": [
+        "摄影色彩已有背景青灰",
+        "本人明确采用 IQ 的 DN08",
+        "未批准 PC_PRE_PHOTO_019 全量与闪光"
+      ],
+      "expect": {
+        "full": "保持原照片的青灰背景。保留经确认的早期 CCD 噪点表现；在照片安全边使用无字贴片。",
+        "short": "青灰锁保留；可用 CCD 噪点和无字边贴。",
+        "mustExclude": [
+          "紫粉背景",
+          "重新设定直闪或晕光",
+          "相册外页噪点"
+        ],
+        "referenceAttachmentPlan": []
+      }
+    },
+    {
+      "id": "PS-R02",
+      "scenario": "保留原 Cosplay 装扮，美妆画质／肤质建议不得换妆",
+      "input": [
+        "锁定盔甲与眼妆",
+        "另一个姿态参考包含不同服饰",
+        "仅采用已确认真实皮肤纹理与自然锐度"
+      ],
+      "expect": {
+        "full": "人物保留本次锁定盔甲、妆发及已指定脸部结构；采用已确认姿势，皮肤维持原生纹理。",
+        "short": "原盔甲与眼妆锁定，按许可保姿势与自然肤理。",
+        "mustExclude": [
+          "换装",
+          "复制姿态图身份或衣服",
+          "现有妆面的重置"
+        ],
+        "referenceAttachmentPlan": []
+      }
+    },
+    {
+      "id": "PS-R03",
+      "scenario": "预览后锁或资产修订变化，曾选色彩＋光影两个模块",
+      "input": [
+        "两个模块均待写入确认",
+        "旧预览生成后任一锁或选中来源修订改变"
+      ],
+      "expect": {
+        "state": "stale-preview-block-before-write",
+        "full": null,
+        "short": null,
+        "moduleWrites": 0,
+        "referenceAttachmentPlan": [],
+        "note": "需要新读回差异与用户明确选择整个集合或部分集合。"
+      }
+    },
+    {
+      "id": "PS-R04",
+      "scenario": "组照中的部分镜头获准，含同框第二人物",
+      "input": [
+        "三镜中仅镜 01 与镜 03 的人物 A 颊区已批准",
+        "镜 02 无权，镜 03 后换人物卡修订",
+        "同框 B 无权"
+      ],
+      "expect": {
+        "readyShots": [
+          "01"
+        ],
+        "blockedTargets": [
+          "02/A",
+          "03/A",
+          "01/B"
+        ],
+        "full": "镜 01 仅 A 获准脸颊使用薄层软转，人物 B 保留摄影。",
+        "short": "只转译镜 01 的 A 脸颊；B 保持摄影。",
+        "referenceAttachmentPlan": [],
+        "note": "新镜、换人、换卡或撤权不从旧镜继承。"
+      }
+    },
+    {
+      "id": "PS-R05",
+      "scenario": "PS31 发丝邻接与无邻接对照",
+      "input": [
+        "V25 均匀细点",
+        "场景中的独立背景墙不与 A 轮廓相交"
+      ],
+      "expect": {
+        "full": "只在已绑定墙面表现等间距均匀细圆网点。保持 A 的身份及原妆服。",
+        "short": "仅墙面均匀细点，A 保留原妆服。",
+        "mustExclude": [
+          "疏密分层",
+          "人像交界收净"
+        ],
+        "referenceAttachmentPlan": []
+      }
+    },
+    {
+      "id": "PS-R06",
+      "scenario": "PS37 或 PS43 只借一个人物子属性时授权被撤",
+      "input": [
+        "只用 V24 软面或罩染",
+        "当前人物实例与卡修订均已绑定",
+        "当前叶区授权被撤回"
+      ],
+      "expect": {
+        "state": "blocked-person-keys",
+        "full": null,
+        "short": null,
+        "referenceAttachmentPlan": [],
+        "scopeApplication": 0
+      }
+    },
+    {
+      "id": "PS-R07",
+      "scenario": "明确勾选已许可画法参考，只为背景提供工艺",
+      "input": [
+        "同次确认 style 资产 R@r1",
+        "目标 BS",
+        "固定 hash 及通道具备受支持角色交接"
+      ],
+      "expect": {
+        "conditionalAttachmentPlan": [
+          {
+            "order": 1,
+            "asset": "R@r1 synthetic",
+            "role": "style",
+            "purpose": "BS/background-print-technique"
+          }
+        ],
+        "negative": "若许可撤回、通道无等效派发能力或未显式勾选，则在符合 V2 的边界阻断对应发送，不能回落为身份或普通样片。"
+      }
+    }
+  ],
+  "sources": "sources.json",
+  "referencePlans": "portrait-figure-plans.proposal.json",
+  "cards": [
+    {
+      "candidateId": "PS01",
+      "familyId": "PF01",
+      "name": "高级时尚单主视觉",
+      "outputUnit": "单张人像",
+      "definition": "单幅时装编辑肖像通过一个人物焦点和一块连通的留白确立阅读顺序。人物脸、肩线与衣装外轮廓构成连续主体，背景明暗块在轮廓附近主动退让。留白组织和干扰元素的节制形成版面证据。该卡把摄影底图和图底编辑结合，建议先确定身份、服装结构及摄影约束，再调背景视觉权重。",
+      "lineage": "借鉴 20 世纪工作室时装摄影中对服装、姿态、简化空间和单一图像重心的控制。这里定义的是一种工作方式，历史作者名只作资料索引。",
+      "sourceIds": [
+        "P01",
+        "P02"
+      ],
+      "portraitRelations": {
+        "subject": "唯一人物 A。面部及肩颈仍是首读点，地面接触及身体比例遵循源图。",
+        "styling": "保留用户确认的立体肩线、面料纹理和发型。无既定造型时可提议干净剪裁、少量首饰，由妆造和服装来源确认。",
+        "scene": "无竞争性图形的后台板与一块连接到边缘的负空间。优先沿用已选空间，不能自行删去对叙事必需的元素。",
+        "photography": "中长焦半身或七分身，光线支持面部和衣料的层次，高光落点以人物为主。",
+        "media": "摄影表现为底。ArtStyle 在画面设计层控制图底和视觉路径，保持拍摄构图及裁幅。"
+      },
+      "options": [
+        {
+          "id": "V21.ps01-connected-reserve",
+          "variableId": "V21",
+          "label": "连通侧留白",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "figureGround",
+            "targetTypes": [
+              "region"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "connected-reserve"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "留白是图面信息密度，机位与画框由镜头模块决定。",
+          "visibleCriterion": "在主体一侧可描出与画缘相连的完整低信息区域。",
+          "full": "主体一侧留出连到画缘的连续空域，背景退让到人物轮廓之外",
+          "short": "侧留白连到画缘"
+        },
+        {
+          "id": "V21.ps01-silhouette-pocket",
+          "variableId": "V21",
+          "label": "肩廓周边负形",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "figureGround",
+            "targetTypes": [
+              "region"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "silhouette-pocket"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "仅在肩、头附近安排负形，人物裁幅照旧。",
+          "visibleCriterion": "头肩外轮廓与最近图形之间有连续空隙。",
+          "full": "在头肩轮廓外保留一圈连通负形，再让背景形块进入远侧",
+          "short": "头肩外侧连通留白"
+        },
+        {
+          "id": "V22.ps01-face-first",
+          "variableId": "V22",
+          "label": "人脸先读",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "visualGuidance",
+            "targetTypes": [
+              "region"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "face-first"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "导引是图面层级，不能改姿势、光源或人脸。",
+          "visibleCriterion": "背景没有与脸等权重的高密度图形，观者能直接先落到人脸。",
+          "full": "图面阅读先落到脸部，再沿原有肩线进入服装",
+          "short": "人脸先读，肩线次读"
+        },
+        {
+          "id": "V22.ps01-lapel-to-face",
+          "variableId": "V22",
+          "label": "衣襟导向面部",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "visualGuidance",
+            "targetTypes": [
+              "region"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "lapel-to-face"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "要求源图已有可追踪衣襟，没有该结构时保持原路径。",
+          "visibleCriterion": "衣襟方向把视线带回面部，旁侧形块避开这一条线。",
+          "full": "利用原有衣襟作为上行引线，最终停在面部",
+          "short": "原衣襟引向面部"
+        }
+      ],
+      "moduleRecommendations": [
+        {
+          "owner": "photographic_color",
+          "target": "全幅及 BG",
+          "intent": "中低彩银灰或中性商业方向，人物肤色与已有服装固有色锁定，只建议背景和人物现有视觉层级。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "PC_C04_CHROMA": [
+              "PC_C04_CHROMA_LOW"
+            ],
+            "PC_C03_VALUE_SEP": [
+              "PC_C03_VALUE_SEP_CLEAR"
+            ],
+            "PC_H01_SKIN_POLICY": [
+              "PC_H01_SKIN_POLICY_BASE"
+            ]
+          },
+          "referencePreset": "PC_PRE_PHOTO_011",
+          "referencePresetMode": "仅作查阅入口",
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "PC_C04_CHROMA",
+            "PC_C03_VALUE_SEP",
+            "PC_H01_SKIN_POLICY"
+          ]
+        },
+        {
+          "owner": "camera_variation",
+          "target": "全幅",
+          "intent": "70–85 mm 全画幅等效，半身至七分，眼平或肩平并给侧向设计留量。机位与距离配合维持服装比例。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "focal_length": "F13",
+            "shot_size": "S09",
+            "height": "H07",
+            "depth_of_field": "P04"
+          },
+          "referencePreset": "CAM06",
+          "referencePresetMode": "仅作查阅入口",
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "focal_length",
+            "shot_size",
+            "height",
+            "depth_of_field"
+          ]
+        },
+        {
+          "owner": "lighting",
+          "target": "人物与原背景",
+          "intent": "偏侧大面积柔光保持织物反差，若选择 2:1 则作模块填光参考，原参考锁优先。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "LH": "LH05",
+            "CR": "CR02",
+            "SR": "SR02"
+          },
+          "referencePreset": "LIGHT31",
+          "referencePresetMode": "仅作查阅入口",
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "LH",
+            "CR",
+            "SR"
+          ]
+        },
+        {
+          "owner": "image_quality",
+          "target": "整体",
+          "intent": "保留布纹与自然锐度，避免强锐化覆盖皮肤与织物的质感。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "sharpness": "SH03",
+            "microcontrast": "MC03",
+            "post": "PP05"
+          },
+          "referencePreset": "IQ25",
+          "referencePresetMode": "仅作查阅入口",
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "sharpness",
+            "microcontrast",
+            "post"
+          ]
+        },
+        {
+          "owner": "skin_surface",
+          "target": "A 已有肤色",
+          "intent": "仅建议原生纹理、自然毛孔与轻修，皮肤颜色与既定底妆单独保留。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "texture": "TX03",
+            "pores": [
+              "PO02",
+              "PO05"
+            ],
+            "retouch": "RT02"
+          },
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "texture",
+            "pores",
+            "retouch"
+          ]
+        }
+      ],
+      "preview": {
+        "full": "全幅保持摄影肖像。主体一侧留出连到画缘的连续空域，背景退让到人物轮廓之外。图面先读面部，再沿原有肩线进入服装。保留人物 A 的身份、脸部结构、发型和原妆服。",
+        "short": "摄影人像 A。侧留白连到画缘，先读人脸与肩线。保留身份、脸型及原妆服。",
+        "bindings": [
+          "L",
+          "A"
+        ],
+        "approvedExternalModules": [],
+        "excludedIntent": "相机与其他建议未采用",
+        "referenceAttachmentPlan": []
+      },
+      "entryType": "shoot-plan",
+      "entryLabel": "时装编辑单图",
+      "typicalIntent": "适合有既定服装、需要一个人物焦点的时装、棚拍或 Cosplay 主视觉。",
+      "techniqueNotes": "可选摄影图底偏好。仅在需要图面处理时采用 ArtStyle。",
+      "registration": {
+        "stablePresetId": null,
+        "studyRevision": "discussion-r1",
+        "status": "not-runtime",
+        "grants": []
+      },
+      "objectBindings": [
+        {
+          "selectorId": "BG",
+          "targetKind": "background",
+          "scope": "空背景板或非叙事图面",
+          "state": "awaiting-context",
+          "authoredInstanceId": null
+        },
+        {
+          "selectorId": "L",
+          "targetKind": "region",
+          "scope": "版面图底与观看路径",
+          "state": "awaiting-context",
+          "authoredInstanceId": null
+        },
+        {
+          "selectorId": "A",
+          "targetKind": "person",
+          "scope": "已存在摄影人物，仅保留",
+          "state": "awaiting-context",
+          "authoredInstanceId": null
+        }
+      ],
+      "variableSelections": [
+        {
+          "variableId": "V21",
+          "label": "图底关系",
+          "targetSelector": "L",
+          "defaultOptionId": "V21.ps01-connected-reserve",
+          "optionIds": [
+            "V21.ps01-connected-reserve",
+            "V21.ps01-silhouette-pocket"
+          ],
+          "targetSelectorIds": [
+            "L"
+          ]
+        },
+        {
+          "variableId": "V22",
+          "label": "视线引导",
+          "targetSelector": "L",
+          "defaultOptionId": "V22.ps01-face-first",
+          "optionIds": [
+            "V22.ps01-face-first",
+            "V22.ps01-lapel-to-face"
+          ],
+          "targetSelectorIds": [
+            "L"
+          ]
+        }
+      ],
+      "requiredModules": [
+        "CreationContext",
+        "人物／身份当次上下文"
+      ],
+      "optionalModules": [
+        "photographic_color",
+        "camera_variation",
+        "lighting",
+        "image_quality",
+        "skin_surface",
+        "ArtStyle",
+        "ArtDirection"
+      ],
+      "nonRegisteredRecommendations": [
+        {
+          "owner": "CreationContext / 场景与姿态输入",
+          "target": "当前场景和人物",
+          "intent": "无竞争性图形的后台板与一块连接到边缘的负空间。优先沿用已选空间，不能自行删去对叙事必需的元素。",
+          "status": "绑定前只读建议"
+        },
+        {
+          "owner": "人物与既定造型来源",
+          "target": "当前人物实例及造型版本",
+          "intent": "保留用户确认的立体肩线、面料纹理和发型。无既定造型时可提议干净剪裁、少量首饰，由妆造和服装来源确认。",
+          "status": "绑定并逐项确认；无适配器时只读"
+        }
+      ],
+      "scopeProtection": {
+        "baselinePolicy": "P-01",
+        "requiresCurrentGrantsFor": [],
+        "restrictedOperator": null,
+        "draftGrants": [],
+        "referenceDefaultSelected": false
+      },
+      "layerAssignments": {
+        "primary": "以现有模态为初始上下文，经选择才采用本卡有效属性",
+        "bindingExamples": [],
+        "fusion": {
+          "method": "by-target",
+          "secondary": "可借 AS13 曲线边饰研究属性，外框叶区与 L 的主体留白分开确认",
+          "boundary": "外框不能侵占人物头肩或连通留白；过强时先排除辅项"
+        },
+        "explicitWinnersRequiredOnConflict": true,
+        "allowedSecondaries": 2
+      },
+      "styleIntensity": {
+        "variableId": "V34",
+        "mode": "draft-suggestion",
+        "default": "中",
+        "allowed": [
+          "弱",
+          "中",
+          "强"
+        ],
+        "controls": "仅改变已生效工艺显著程度。对摄影纯保持场景无输出，大小、范围、身份和许可不联动。"
+      },
+      "observableCriteriaAtLeast2": [
+        {
+          "id": "F1",
+          "fact": "人脸及肩颈为唯一一级视觉群，背景元素从该群附近退开。",
+          "inspect": "整体的脸、双肩和次级背景板",
+          "variableIds": [
+            "V22"
+          ]
+        },
+        {
+          "id": "F2",
+          "fact": "与画缘相连的一块低信息区域有清楚边界，主体外轮廓可完整追踪。",
+          "inspect": "靠近头肩的背景留白连接口",
+          "variableIds": [
+            "V21"
+          ]
+        }
+      ],
+      "nearestCounterexample": {
+        "candidateId": "PS02 极简廓形编辑",
+        "difference": "PS02 的辨识重点是衣装轮廓、袖口到腰线的负形。低信息空间可以环抱衣装，视觉可先看衣装剪裁。",
+        "changeOnly": "同幅同姿态下仅重排非叙事背景面与负形，让视线先沿下摆和袖口识别衣装，不改变原有剪裁。",
+        "hold": "身份、脸、姿态、服装、背景色板、场景要素、取景、灯位和处理强度"
+      },
+      "conflictsAndExclusions": [
+        "已锁裁幅导致留白无法容纳时，候选显示冲突，只有用户重新确认镜头或选择余量较小的肩廓方案后重算。",
+        "没有现成衣襟时禁用从衣襟引导。人物身份和服装剪裁不由图底参数推断。"
+      ],
+      "dynamicCases": [
+        {
+          "change": "L 的 V21 由连通侧留白换肩廓周边负形",
+          "effect": "保留脸先读，长短均换成头肩外侧连通负形",
+          "absent": [
+            "侧留白连到画缘作为必需条件"
+          ]
+        },
+        {
+          "change": "锁了裁幅且头肩无安全余量",
+          "effect": "降级只保留可行的已确认图面层级或阻止所选项，原镜头留存",
+          "absent": [
+            "新裁切、更换焦距"
+          ]
+        }
+      ],
+      "referencePlanIds": [
+        "PS01-W-proposal",
+        "PS01-D-proposal",
+        "PS01-N-proposal"
+      ],
+      "fullSemanticOptions": {
+        "rule": "与精简使用同一有效键；按目标生成完整句，模块建议从实际采用所有者单列",
+        "optionRefs": [
+          "V21.ps01-connected-reserve",
+          "V22.ps01-face-first"
+        ],
+        "sample": "全幅保持摄影肖像。主体一侧留出连到画缘的连续空域，背景退让到人物轮廓之外。图面先读面部，再沿原有肩线进入服装。保留人物 A 的身份、脸部结构、发型和原妆服。"
+      },
+      "compactSemanticOptions": {
+        "rule": "与完整使用同一有效键；语义必需的区域、保护和许可限制不得省略",
+        "optionRefs": [
+          "V21.ps01-connected-reserve",
+          "V22.ps01-face-first"
+        ],
+        "sample": "摄影人像 A。侧留白连到画缘，先读人脸与肩线。保留身份、脸型及原妆服。"
+      }
+    },
+    {
+      "candidateId": "PS07",
+      "familyId": "PF02",
+      "name": "孤立人物剧照",
+      "outputUnit": "单张环境人像",
+      "definition": "把人物置于可解释的叙事空间中，以延伸的低密度空域和单一事件线索形成关系。人可在画幅中较小，但门洞、光池或外部注视方向给出一个可定位的叙事终点。前后层保持空间尺度与遮挡，阴影和留白帮助观察者理解某一时刻将发生什么。",
+      "lineage": "以电影中门框、景深层次和场外视线承载人物关系的实践为研究入口。该卡从单帧验证视觉线索，表演及故事仍由用户与分镜决定。",
+      "sourceIds": [
+        "P03",
+        "P04"
+      ],
+      "portraitRelations": {
+        "subject": "只拍一个已绑定主体。人物保持既定的站姿、视线及情绪表演，其位置与一处明示线索相连。",
+        "styling": "按角色职业或事件保留既有妆发、服装和携带物。服装剪裁与人物行为不由图底欲望改变。",
+        "scene": "可辨有用途的候车厅、空站廊或停业后走廊。保留一个明示出入口或窗，不随样式新增人物。",
+        "photography": "用偏广的环境中全景、水平机位和中深景深表达尺度，用动机光提供现场信息。",
+        "media": "以连续摄影为底，在画面图底和空间层次中控制目的线索和视线落点。"
+      },
+      "options": [
+        {
+          "id": "V19.ps07-continuous-depth",
+          "variableId": "V19",
+          "label": "连续前后层",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "spatialExpression",
+            "targetTypes": [
+              "region"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "continuous-depth"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "借视觉叠景保留原遮挡，不改变机位、视角或道具顺序。",
+          "visibleCriterion": "同一地面线能在遮挡前后逻辑相接。",
+          "full": "沿用原场景可读的前后层次和遮挡",
+          "short": "连续前后景"
+        },
+        {
+          "id": "V19.ps07-open-depth",
+          "variableId": "V19",
+          "label": "开放纵深",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "spatialExpression",
+            "targetTypes": [
+              "region"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "open-depth"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "只改变图面中层显著性。原有门框仍由场景所有者保留。",
+          "visibleCriterion": "低信息中层连接人物和远端空间。",
+          "full": "让中层在图面里保持低信息，保留原空间纵深",
+          "short": "中层留空，原纵深持续"
+        },
+        {
+          "id": "V21.ps07-isolated-figure",
+          "variableId": "V21",
+          "label": "空域围住人物",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "figureGround",
+            "targetTypes": [
+              "region"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "isolated-figure"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "人物始终为现有照片中的一个实体。",
+          "visibleCriterion": "可定位一片安静空域与人物轮廓相接。",
+          "full": "在人物和线索之间保持连续空域，让人物轮廓从底面清楚分出",
+          "short": "轮廓离底，空域持续"
+        },
+        {
+          "id": "V21.ps07-single-threshold",
+          "variableId": "V21",
+          "label": "单处阈口隔离",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "figureGround",
+            "targetTypes": [
+              "region"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "single-threshold"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "须有已绑定门洞或阈口。",
+          "visibleCriterion": "围合来自一处明确阈口，次级框不与它争主。",
+          "full": "用已绑定的单一阈口隔开人物和后景，其余背景保持低信息",
+          "short": "单一阈口分隔人物"
+        },
+        {
+          "id": "V22.ps07-single-destination",
+          "variableId": "V22",
+          "label": "一次叙事指向",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "visualGuidance",
+            "targetTypes": [
+              "region"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "single-destination"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "必须提供 T，词条不发明故事动作、表演或道具。",
+          "visibleCriterion": "从人物沿着现有路径可追到一个可指认的终点。",
+          "full": "让读取路径从人物通向{cue}，保持一个主要终点",
+          "short": "读线通向{cue}"
+        },
+        {
+          "id": "V22.ps07-frame-exit",
+          "variableId": "V22",
+          "label": "指向已有画外方向",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "visualGuidance",
+            "targetTypes": [
+              "region"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "frame-exit"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "要有已确认的画外方向；不新增物件或猜测发生的事。",
+          "visibleCriterion": "现有墙线或图形把阅读引向同一画缘。",
+          "full": "沿现有空间引线把阅读带向已绑定的{cue}",
+          "short": "沿空间线读向{cue}"
+        }
+      ],
+      "moduleRecommendations": [
+        {
+          "owner": "photographic_color",
+          "target": "A 与已有冷灰环境",
+          "intent": "低彩度，适度保留人物暖部和环境冷部的分离，保持基础肤色。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "PC_C04_CHROMA": [
+              "PC_C04_CHROMA_LOW"
+            ],
+            "PC_C02_THERMAL": [
+              "PC_C02_THERMAL_WARM_SUBJECT_COOL_ENV"
+            ],
+            "PC_H01_SKIN_POLICY": [
+              "PC_H01_SKIN_POLICY_BASE"
+            ]
+          },
+          "referencePreset": "PC_PRE_PHOTO_008",
+          "referencePresetMode": "仅作查阅入口",
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "PC_C04_CHROMA",
+            "PC_C02_THERMAL",
+            "PC_H01_SKIN_POLICY"
+          ]
+        },
+        {
+          "owner": "camera_variation",
+          "target": "全幅",
+          "intent": "35–40 mm 全画幅等效、环境全景近眼高，保留人物到门洞的距离，不把手或脸推到边缘。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "focal_length": "F08",
+            "shot_size": "S04",
+            "height": "H07",
+            "depth_of_field": "P06"
+          },
+          "referencePreset": "CAM15",
+          "referencePresetMode": "仅作查阅入口",
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "focal_length",
+            "shot_size",
+            "height",
+            "depth_of_field"
+          ]
+        },
+        {
+          "owner": "lighting",
+          "target": "已有门洞和人物",
+          "intent": "以现场侧光为依据，人物和背景共享光线方向，暗部保留可读信息。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "LH": "LH04",
+            "CR": "CR03",
+            "SD": [
+              "SD02",
+              "SD07"
+            ]
+          },
+          "referencePreset": "LIGHT32",
+          "referencePresetMode": "仅作查阅入口",
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "LH",
+            "CR",
+            "SD"
+          ]
+        },
+        {
+          "owner": "image_quality",
+          "target": "整体",
+          "intent": "适度压低微反差但保留人物接触线、门框和低照度暗部。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "sharpness": "SH03",
+            "microcontrast": "MC02",
+            "noise": [
+              "DN02"
+            ]
+          },
+          "referencePreset": "IQ29",
+          "referencePresetMode": "仅作查阅入口",
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "sharpness",
+            "microcontrast",
+            "noise"
+          ]
+        },
+        {
+          "owner": "skin_surface",
+          "target": "A",
+          "intent": "中景下肌理按景别呈现，保持原肤色、原底妆和自然反射。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "texture": "TX03",
+            "pores": [
+              "PO05"
+            ],
+            "retouch": "RT01"
+          },
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "texture",
+            "pores",
+            "retouch"
+          ]
+        }
+      ],
+      "preview": {
+        "full": "保持 A 的身份、原妆服及场景前后层。让人物与原有单一门洞之间留出连续空域，图面阅读沿既有地面线到门洞。",
+        "short": "写实 A 保留脸型和妆服。连续空域引向原门洞，原遮挡连贯。",
+        "bindings": [
+          "L",
+          "A",
+          "T=右侧门洞"
+        ],
+        "approvedExternalModules": [],
+        "excludedIntent": "不加入新的事件或曝光",
+        "referenceAttachmentPlan": []
+      },
+      "entryType": "shoot-plan",
+      "entryLabel": "单帧电影环境",
+      "typicalIntent": "适合有一个可定位叙事线索、人物行为已明确的单人剧照。",
+      "techniqueNotes": "ArtStyle 建议空间关系，机位和表演分别归镜头与当前创作。",
+      "registration": {
+        "stablePresetId": null,
+        "studyRevision": "discussion-r1",
+        "status": "not-runtime",
+        "grants": []
+      },
+      "objectBindings": [
+        {
+          "selectorId": "L",
+          "targetKind": "region",
+          "scope": "整体图底表达",
+          "state": "awaiting-context",
+          "authoredInstanceId": null
+        },
+        {
+          "selectorId": "T",
+          "targetKind": "object",
+          "scope": "已绑定的门洞或事件线索",
+          "state": "awaiting-context",
+          "authoredInstanceId": null
+        },
+        {
+          "selectorId": "A",
+          "targetKind": "person",
+          "scope": "既有摄影主体",
+          "state": "awaiting-context",
+          "authoredInstanceId": null
+        }
+      ],
+      "variableSelections": [
+        {
+          "variableId": "V19",
+          "label": "空间表达",
+          "targetSelector": "L",
+          "defaultOptionId": "V19.ps07-continuous-depth",
+          "optionIds": [
+            "V19.ps07-continuous-depth",
+            "V19.ps07-open-depth"
+          ],
+          "targetSelectorIds": [
+            "L"
+          ]
+        },
+        {
+          "variableId": "V21",
+          "label": "图底关系",
+          "targetSelector": "L",
+          "defaultOptionId": "V21.ps07-isolated-figure",
+          "optionIds": [
+            "V21.ps07-isolated-figure",
+            "V21.ps07-single-threshold"
+          ],
+          "targetSelectorIds": [
+            "L"
+          ]
+        },
+        {
+          "variableId": "V22",
+          "label": "视线引导",
+          "targetSelector": "L",
+          "defaultOptionId": "V22.ps07-single-destination",
+          "optionIds": [
+            "V22.ps07-single-destination",
+            "V22.ps07-frame-exit"
+          ],
+          "targetSelectorIds": [
+            "L"
+          ]
+        }
+      ],
+      "requiredModules": [
+        "CreationContext",
+        "人物／身份当次上下文"
+      ],
+      "optionalModules": [
+        "photographic_color",
+        "camera_variation",
+        "lighting",
+        "image_quality",
+        "skin_surface",
+        "ArtStyle",
+        "ArtDirection"
+      ],
+      "nonRegisteredRecommendations": [
+        {
+          "owner": "CreationContext / 场景与姿态输入",
+          "target": "当前场景和人物",
+          "intent": "可辨有用途的候车厅、空站廊或停业后走廊。保留一个明示出入口或窗，不随样式新增人物。",
+          "status": "绑定前只读建议"
+        },
+        {
+          "owner": "人物与既定造型来源",
+          "target": "当前人物实例及造型版本",
+          "intent": "按角色职业或事件保留既有妆发、服装和携带物。服装剪裁与人物行为不由图底欲望改变。",
+          "status": "绑定并逐项确认；无适配器时只读"
+        }
+      ],
+      "scopeProtection": {
+        "baselinePolicy": "P-01",
+        "requiresCurrentGrantsFor": [],
+        "restrictedOperator": null,
+        "draftGrants": [],
+        "referenceDefaultSelected": false
+      },
+      "layerAssignments": {
+        "primary": "以现有模态为初始上下文，经选择才采用本卡有效属性",
+        "bindingExamples": [],
+        "fusion": {
+          "method": "by-target",
+          "secondary": "可借 AS01 的连续摄影遮挡作为既有证据",
+          "boundary": "辅助项只维持真实层次，不插新前景挡住主体"
+        },
+        "explicitWinnersRequiredOnConflict": true,
+        "allowedSecondaries": 2
+      },
+      "styleIntensity": {
+        "variableId": "V34",
+        "mode": "draft-suggestion",
+        "default": "中",
+        "allowed": [
+          "弱",
+          "中",
+          "强"
+        ],
+        "controls": "仅改变已生效工艺显著程度。对摄影纯保持场景无输出，大小、范围、身份和许可不联动。"
+      },
+      "observableCriteriaAtLeast2": [
+        {
+          "id": "F1",
+          "fact": "单一人物与跨画面的连续低信息区形成分隔，前后场景深度仍可读。",
+          "inspect": "从人物接地处沿地面至远端",
+          "variableIds": [
+            "V19",
+            "V21"
+          ]
+        },
+        {
+          "id": "F2",
+          "fact": "只一个可定位事件线索与人物形成阅读方向，场景功能可以解释。",
+          "inspect": "人物至门洞或窗的路径",
+          "variableIds": [
+            "V22"
+          ]
+        }
+      ],
+      "nearestCounterexample": {
+        "candidateId": "PS08 戏剧性层景肖像",
+        "difference": "PS08 用前景、中景和远景的嵌套边框与显著遮挡包围人物。PS07 保留单一指向和贯通空域。",
+        "changeOnly": "同一既有门框、玻璃或帘面可用图面层级强化至少两个景框，收窄连续空域。调用场景叶区须已获准。",
+        "hold": "人物身份、装扮、姿态、地点、灯位、色板、画幅、原有实体及拍摄参数"
+      },
+      "conflictsAndExclusions": [
+        "T 未绑定时预览要求确认线索。禁止自动添加第二人、门或灯。",
+        "既有场景锁与图底方案冲突时，保留场景层与遮挡，不编译被否决指令。"
+      ],
+      "dynamicCases": [
+        {
+          "change": "V22 改为沿画缘出口；绑定确认的画外方向",
+          "effect": "两模式只出现新的方向，前后连续仍在",
+          "absent": [
+            "旧门洞终点"
+          ]
+        },
+        {
+          "change": "删除 T 或锁定不允许改读线",
+          "effect": "停留待绑定或从显式接受集中排除该键",
+          "absent": [
+            "凭空门洞与人物动作"
+          ]
+        }
+      ],
+      "referencePlanIds": [
+        "PS07-W-proposal",
+        "PS07-D-proposal",
+        "PS07-N-proposal"
+      ],
+      "fullSemanticOptions": {
+        "rule": "与精简使用同一有效键；按目标生成完整句，模块建议从实际采用所有者单列",
+        "optionRefs": [
+          "V19.ps07-continuous-depth",
+          "V21.ps07-isolated-figure",
+          "V22.ps07-single-destination"
+        ],
+        "sample": "保持 A 的身份、原妆服及场景前后层。让人物与原有单一门洞之间留出连续空域，图面阅读沿既有地面线到门洞。"
+      },
+      "compactSemanticOptions": {
+        "rule": "与完整使用同一有效键；语义必需的区域、保护和许可限制不得省略",
+        "optionRefs": [
+          "V19.ps07-continuous-depth",
+          "V21.ps07-isolated-figure",
+          "V22.ps07-single-destination"
+        ],
+        "sample": "写实 A 保留脸型和妆服。连续空域引向原门洞，原遮挡连贯。"
+      }
+    },
+    {
+      "candidateId": "PS13",
+      "familyId": "PF03",
+      "name": "千禧相册贴纸肖像",
+      "outputUnit": "单幅人像相册版面",
+      "definition": "在一张连续人物照片之外建立可读的相册载体、可剥离贴片轮廓和片层遮挡。贴片的图形节奏围绕照片边界，载体与照片仍分层。媒介证据来自片口、接缝、重复关系与照片完整性，光学与数码年代质感留给相机和画质选项。",
+      "lineage": "日本 1995 年推出的即时打印贴纸照片提供了可收藏、可贴附的材料语汇。此卡扩展为一张原创相册的图面编排。商标和厂商 UI 不进入样例。",
+      "sourceIds": [
+        "P05",
+        "P06",
+        "P07"
+      ],
+      "portraitRelations": {
+        "subject": "一张主肖像，保留原有依照同意制作的人物照片，脸和衣服无覆盖。",
+        "styling": "建议用用户已有日常配饰或校友写真妆发。任何额外贴片均是版面装饰，不能变成发饰或图案印到胸口。",
+        "scene": "照片内保留原场景。相册的外白、纸基和图形只在照片载体之外。",
+        "photography": "参考日常中近景或自拍语言，既定脸型和构图优先。可选弱直闪或自然室内光作为独立建议。",
+        "media": "一层照片面、外围相册纸面、最多两层无字贴片，叠接点只落在照片安全边带。"
+      },
+      "options": [
+        {
+          "id": "V06.ps13-matte-album",
+          "variableId": "V06",
+          "label": "亚光相册纸",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "supportAppearance",
+            "targetTypes": [
+              "region"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "matte-album-page"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "只控制照片之外载体，照片皮肤纹理照旧。",
+          "visibleCriterion": "一片连续纸底承载照片和不同贴片，表面呈亚光。",
+          "full": "在照片外围使用亚光相册纸，版心照片面保持连续",
+          "short": "外围亚光相册纸"
+        },
+        {
+          "id": "V06.ps13-laminate",
+          "variableId": "V06",
+          "label": "覆膜相册页",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "supportAppearance",
+            "targetTypes": [
+              "region"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "laminated-album-page"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "覆膜高光只描述载体，不向实际镜头加眩光。",
+          "visibleCriterion": "相册外围出现连续窄膜亮边，膜不跨脸和衣服。",
+          "full": "相册外围保留薄覆膜的窄亮边，照片本体保持清楚",
+          "short": "外围窄覆膜亮边"
+        },
+        {
+          "id": "V18.ps13-burst-and-gap",
+          "variableId": "V18",
+          "label": "组簇与间隔",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "repeatRhythm",
+            "targetTypes": [
+              "region"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "sticker-cluster-gap"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "用原创不含文字的贴片，不自动增加第四层或可读装饰词。",
+          "visibleCriterion": "一组靠近的贴片之后出现明显空白间隔。",
+          "full": "沿版面边带把无字贴片编成一组一疏一组的节奏",
+          "short": "无字贴片成组留隙"
+        },
+        {
+          "id": "V18.ps13-alternating",
+          "variableId": "V18",
+          "label": "大小单元交替",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "repeatRhythm",
+            "targetTypes": [
+              "region"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "alternating-graphic-units"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "同一原始母题在外围编辑，照片尺寸归版面确认。",
+          "visibleCriterion": "相邻贴片大小、间距有可追踪的交替。",
+          "full": "沿外围按大、小贴片交替排列，保留连续内照片",
+          "short": "无字贴片大小交替"
+        },
+        {
+          "id": "V20.ps13-sticker-over-photo-edge",
+          "variableId": "V20",
+          "label": "贴片压照片边带",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "occlusionOrder",
+            "targetTypes": [
+              "region"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "sticker-over-photo-margin"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "绑定 photoPrint 与 sticker 两层；安全带不含脸、头发、衣物或场景必要证据。",
+          "visibleCriterion": "有一个可指出的 T 形交接，贴片投影区遮住相纸边而非人物。",
+          "full": "在{region}让无字贴片压过照片安全边，保留可见裁口和上下层",
+          "short": "仅照片安全边见贴片叠压"
+        },
+        {
+          "id": "V20.ps13-page-only-sticker",
+          "variableId": "V20",
+          "label": "贴片只叠相册纸",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "occlusionOrder",
+            "targetTypes": [
+              "region"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "sticker-over-album"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "空间不够时以已绑定页区的底纸与贴纸两层替代照片边。",
+          "visibleCriterion": "贴片在底纸上形成清楚重叠边，照片全边可读。",
+          "full": "让无字贴片在相册纸外区叠接，照片四边保持可见",
+          "short": "贴片只叠相册纸"
+        }
+      ],
+      "moduleRecommendations": [
+        {
+          "owner": "photographic_color",
+          "target": "照片及外页",
+          "intent": "低至中彩度，点缀只在经确认的相册边带。青灰底与已有肤色保持。Y2K 夜间配色仅作适用参考。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "PC_C04_CHROMA": [
+              "PC_C04_CHROMA_LOW_MED"
+            ],
+            "PC_H01_SKIN_POLICY": [
+              "PC_H01_SKIN_POLICY_BASE"
+            ]
+          },
+          "referencePreset": "PC_PRE_PHOTO_019",
+          "referencePresetMode": "仅作查阅入口",
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "PC_C04_CHROMA",
+            "PC_H01_SKIN_POLICY"
+          ]
+        },
+        {
+          "owner": "camera_variation",
+          "target": "照片",
+          "intent": "约 40–50 mm 等效、头肩或中近景。自拍已有视角或构图锁优先。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "focal_length": "F09",
+            "shot_size": "S10",
+            "depth_of_field": "P09"
+          },
+          "referencePreset": "CAM13",
+          "referencePresetMode": "仅作查阅入口",
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "focal_length",
+            "shot_size",
+            "depth_of_field"
+          ]
+        },
+        {
+          "owner": "lighting",
+          "target": "照片",
+          "intent": "已有直闪参考可用弱近轴光，阴影位置保持来源，不追加强烈过曝方案。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "LH": "LH03",
+            "SR": "SR08"
+          },
+          "referencePreset": "LIGHT17",
+          "referencePresetMode": "仅作查阅入口",
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "LH",
+            "SR"
+          ]
+        },
+        {
+          "owner": "image_quality",
+          "target": "照片",
+          "intent": "允许画质模块选择早期 CCD 轻量阴影噪声。贴纸纸面保持独立，噪声不成为印版工艺。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "noise": [
+              "DN08"
+            ],
+            "sharpness": "SH03",
+            "diffusion": "DF01"
+          },
+          "referencePreset": "IQ09",
+          "referencePresetMode": "仅作查阅入口",
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "noise",
+            "sharpness",
+            "diffusion"
+          ]
+        },
+        {
+          "owner": "skin_surface",
+          "target": "照片人物",
+          "intent": "自然细纹及原底妆，CCD 与贴片不改肤色或脸型。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "texture": "TX02",
+            "pores": [
+              "PO05"
+            ],
+            "retouch": "RT02"
+          },
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "texture",
+            "pores",
+            "retouch"
+          ]
+        }
+      ],
+      "preview": {
+        "full": "在既有照片外围使用亚光相册纸，把无字贴片在边带成组留隙，只有安全边处允许一张贴片压过相纸裁口。保留人物 A 的脸型和原妆服。",
+        "short": "亚光相册外页，无字贴片成组。只压相纸安全边，A 保留脸型和妆服。",
+        "bindings": [
+          "M",
+          "J",
+          "P",
+          "A"
+        ],
+        "approvedExternalModules": [],
+        "excludedIntent": "不从相册片推断闪光或新增品牌文案",
+        "referenceAttachmentPlan": []
+      },
+      "entryType": "output-layout",
+      "entryLabel": "单幅相册版式",
+      "typicalIntent": "适合已有合规单张照片，希望后来加入相册纸与错落贴片。",
+      "techniqueNotes": "版式扩展示例。既有摄影时直接采用源图，摄影建议可全跳过。",
+      "registration": {
+        "stablePresetId": null,
+        "studyRevision": "discussion-r1",
+        "status": "not-runtime",
+        "grants": []
+      },
+      "objectBindings": [
+        {
+          "selectorId": "M",
+          "targetKind": "region",
+          "scope": "照片外页及安全边带",
+          "state": "awaiting-context",
+          "authoredInstanceId": null
+        },
+        {
+          "selectorId": "J",
+          "targetKind": "region",
+          "scope": "照片片和贴纸交叠的边带",
+          "state": "awaiting-context",
+          "authoredInstanceId": null
+        },
+        {
+          "selectorId": "A",
+          "targetKind": "person",
+          "scope": "待绑定的源图人物，保护",
+          "state": "awaiting-context",
+          "authoredInstanceId": null
+        },
+        {
+          "selectorId": "P",
+          "targetKind": "region",
+          "scope": "源照片平面",
+          "state": "awaiting-context",
+          "authoredInstanceId": null
+        }
+      ],
+      "variableSelections": [
+        {
+          "variableId": "V06",
+          "label": "载体外观",
+          "targetSelector": "M",
+          "defaultOptionId": "V06.ps13-matte-album",
+          "optionIds": [
+            "V06.ps13-matte-album",
+            "V06.ps13-laminate"
+          ],
+          "targetSelectorIds": [
+            "M"
+          ]
+        },
+        {
+          "variableId": "V18",
+          "label": "重复节奏",
+          "targetSelector": "M",
+          "defaultOptionId": "V18.ps13-burst-and-gap",
+          "optionIds": [
+            "V18.ps13-burst-and-gap",
+            "V18.ps13-alternating"
+          ],
+          "targetSelectorIds": [
+            "M"
+          ]
+        },
+        {
+          "variableId": "V20",
+          "label": "层间遮挡",
+          "targetSelector": "J",
+          "defaultOptionId": "V20.ps13-sticker-over-photo-edge",
+          "optionIds": [
+            "V20.ps13-sticker-over-photo-edge",
+            "V20.ps13-page-only-sticker"
+          ],
+          "targetSelectorIds": [
+            "J"
+          ]
+        }
+      ],
+      "requiredModules": [
+        "CreationContext",
+        "人物／身份当次上下文"
+      ],
+      "optionalModules": [
+        "photographic_color",
+        "camera_variation",
+        "lighting",
+        "image_quality",
+        "skin_surface",
+        "ArtStyle",
+        "ArtDirection"
+      ],
+      "nonRegisteredRecommendations": [
+        {
+          "owner": "CreationContext / 场景与姿态输入",
+          "target": "当前场景和人物",
+          "intent": "照片内保留原场景。相册的外白、纸基和图形只在照片载体之外。",
+          "status": "绑定前只读建议"
+        },
+        {
+          "owner": "人物与既定造型来源",
+          "target": "当前人物实例及造型版本",
+          "intent": "建议用用户已有日常配饰或校友写真妆发。任何额外贴片均是版面装饰，不能变成发饰或图案印到胸口。",
+          "status": "绑定并逐项确认；无适配器时只读"
+        }
+      ],
+      "scopeProtection": {
+        "baselinePolicy": "P-01",
+        "requiresCurrentGrantsFor": [],
+        "restrictedOperator": null,
+        "draftGrants": [],
+        "referenceDefaultSelected": false
+      },
+      "layerAssignments": {
+        "primary": "以现有模态为初始上下文，经选择才采用本卡有效属性",
+        "bindingExamples": [
+          "P/photo-print",
+          "M/album-page",
+          "J/sticker"
+        ],
+        "fusion": {
+          "method": "process-overlay",
+          "secondary": "已登记 D1 AS43 可提供纸片内部裁口方式",
+          "boundary": "只能向 J 或 M 借裁口，保持原片面和人物身份；需要明确底层与上层"
+        },
+        "explicitWinnersRequiredOnConflict": true,
+        "allowedSecondaries": 2
+      },
+      "styleIntensity": {
+        "variableId": "V34",
+        "mode": "draft-suggestion",
+        "default": "中",
+        "allowed": [
+          "弱",
+          "中",
+          "强"
+        ],
+        "controls": "仅改变已生效工艺显著程度。对摄影纯保持场景无输出，大小、范围、身份和许可不联动。"
+      },
+      "observableCriteriaAtLeast2": [
+        {
+          "id": "F1",
+          "fact": "源照片边与相册载体边可分别识别，贴片拥有第三种可见裁线及局部遮挡。",
+          "inspect": "相纸左下安全带的层交界",
+          "variableIds": [
+            "V06",
+            "V20"
+          ]
+        },
+        {
+          "id": "F2",
+          "fact": "外围贴片存在可辨的组簇/留隙或大小交替，脸与衣料仍为连续相片细节。",
+          "inspect": "外围两个相邻贴片与内照片",
+          "variableIds": [
+            "V18"
+          ]
+        }
+      ],
+      "nearestCounterexample": {
+        "candidateId": "PS14 即时成像相纸肖像",
+        "difference": "PS14 以一张相纸的完整排版边及底留白识别媒介，周边没有独立贴片叠压和有组织的重复。",
+        "changeOnly": "保留相同纸色、照片和占幅，用单张即时照片的相纸边及下留白代替独立贴片交接。",
+        "hold": "同一底图、人物、妆服、拍摄机位、冲印色关系和版面边界"
+      },
+      "conflictsAndExclusions": [
+        "默认 V27 无新增文字、V28 禁新增文字。商标、乱码、标语均不可从贴纸图形推出。",
+        "安全边带与人物重叠则去除相交处；无法分离时改为页外叠层或阻止。"
+      ],
+      "dynamicCases": [
+        {
+          "change": "V20 改为页外贴片",
+          "effect": "改用相册纸叠层，原照片边 100% 保留",
+          "absent": [
+            "压相纸安全边"
+          ]
+        },
+        {
+          "change": "页边与脸部或衣装相交，或未批准文字",
+          "effect": "排除重叠、可分离时移页外、只编译无字版",
+          "absent": [
+            "脸上贴片",
+            "新增字形"
+          ]
+        }
+      ],
+      "referencePlanIds": [
+        "PS13-W-proposal",
+        "PS13-D-proposal",
+        "PS13-N-proposal"
+      ],
+      "fullSemanticOptions": {
+        "rule": "与精简使用同一有效键；按目标生成完整句，模块建议从实际采用所有者单列",
+        "optionRefs": [
+          "V06.ps13-matte-album",
+          "V18.ps13-burst-and-gap",
+          "V20.ps13-sticker-over-photo-edge"
+        ],
+        "sample": "在既有照片外围使用亚光相册纸，把无字贴片在边带成组留隙，只有安全边处允许一张贴片压过相纸裁口。保留人物 A 的脸型和原妆服。"
+      },
+      "compactSemanticOptions": {
+        "rule": "与完整使用同一有效键；语义必需的区域、保护和许可限制不得省略",
+        "optionRefs": [
+          "V06.ps13-matte-album",
+          "V18.ps13-burst-and-gap",
+          "V20.ps13-sticker-over-photo-edge"
+        ],
+        "sample": "亚光相册外页，无字贴片成组。只压相纸安全边，A 保留脸型和妆服。"
+      }
+    },
+    {
+      "candidateId": "PS19",
+      "familyId": "PF04",
+      "name": "阈限空房间肖像",
+      "outputUnit": "单张环境人像",
+      "definition": "室内边界可信、使用状态难以解释的过渡空间内，单一人物提供尺度锚。弱信息空区覆盖主要画面，重复缝、门槛或上方未使用的墙面刻度延续。人物朝向和尺度维持可信，空间的空置与停顿来自实体关系与图底，不依赖大面积柔焦或颜色滤镜。",
+      "lineage": "研究空置建筑、空间用途与使用痕迹的关系。阈限在本卡是一种创作语汇，不能直接由空房滤镜、特定地点或临床情绪推出。",
+      "sourceIds": [
+        "P08",
+        "P04"
+      ],
+      "portraitRelations": {
+        "subject": "唯一人物 A 作为有意保留的尺度参照，脸部与身体比例受保护。",
+        "styling": "保留临场衣装，不把日常衣物改成戏服或把妆造变成梦境效果。",
+        "scene": "接近无家具的过渡房间，墙、地、门口等已有元素可见，呈现用途缺失。空间的实际大小由场景与相机共同决定。",
+        "photography": "中广环境景及水平基准，使墙地边界和人脚接地在同画面。较深景深比强虚化更容易读出无用途空间。",
+        "media": "整体仍为摄影。只编辑图面空间连通、墙地边缘连续和低信息空域的形式。"
+      },
+      "options": [
+        {
+          "id": "V19.ps19-empty-depth",
+          "variableId": "V19",
+          "label": "连续空进深",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "spatialExpression",
+            "targetTypes": [
+              "region"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "empty-depth"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "场景设施只能依据已有或用户确认。既有拍摄透视不变。",
+          "visibleCriterion": "地面、门口和墙脚连续形成可追踪进深。",
+          "full": "保留墙地和原门口的连续进深，让室内空面延展",
+          "short": "墙地相接，空面有进深"
+        },
+        {
+          "id": "V19.ps19-shallow-room",
+          "variableId": "V19",
+          "label": "浅阈间",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "spatialExpression",
+            "targetTypes": [
+              "region"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "shallow-threshold"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "要求已绑定浅空间，不通过重构透视来得到。",
+          "visibleCriterion": "画面以墙和门槛构成很浅的过渡关系。",
+          "full": "在已绑定的浅阈间保留墙面与门槛的近邻关系",
+          "short": "浅阈间空间"
+        },
+        {
+          "id": "V21.ps19-room-dominant",
+          "variableId": "V21",
+          "label": "空域占主幅",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "figureGround",
+            "targetTypes": [
+              "region"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "vacant-room-dominant"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "只提高空场作为图底的权重，人物实际大小和画幅独立。",
+          "visibleCriterion": "够大的连续低信息空间围到人物而不阻断尺度参照。",
+          "full": "让无用途提示的连续空域占视觉主体，人物作为真实尺度锚",
+          "short": "连续空面占主，人物定尺度"
+        },
+        {
+          "id": "V21.ps19-corner-reserve",
+          "variableId": "V21",
+          "label": "空角保留",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "figureGround",
+            "targetTypes": [
+              "region"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "vacant-corner-reserve"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "房间内已有家具或手写不可移除项继承不动。",
+          "visibleCriterion": "一个低信息角落整体可读，并与人物留显著间隔。",
+          "full": "保留一个连通空角，与既有人物之间保持视觉间隔",
+          "short": "连通空角与人物分隔"
+        },
+        {
+          "id": "V14.ps19-join-visible",
+          "variableId": "V14",
+          "label": "地墙接缝连续",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "edgeContinuity",
+            "targetTypes": [
+              "region"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "room-join-visible"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "只影响非人物分界显著性，禁止改人物接触线、画质锐度。",
+          "visibleCriterion": "接缝在人物或门洞遮挡两侧可找到相符方向。",
+          "full": "沿原墙地交界保留可追踪的连续线",
+          "short": "墙地交界可追踪"
+        },
+        {
+          "id": "V14.ps19-join-fade",
+          "variableId": "V14",
+          "label": "远端交界轻消隐",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "edgeContinuity",
+            "targetTypes": [
+              "region"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "room-join-partial-fade"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "限定远端非人物处，不改景深及ISO。",
+          "visibleCriterion": "近端边界仍可读，远端中止处可推断其走向。",
+          "full": "只让远端墙地末段淡出，近端接地界仍然连贯",
+          "short": "远端接缝淡出，近端连贯"
+        }
+      ],
+      "moduleRecommendations": [
+        {
+          "owner": "photographic_color",
+          "target": "房间与 A",
+          "intent": "低彩统一环境冷灰，已有肤色保护。可以预览整体柔阈色彩，不把色板解读为空间变形。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "PC_C04_CHROMA": [
+              "PC_C04_CHROMA_LOW"
+            ],
+            "PC_C02_THERMAL": [
+              "PC_C02_THERMAL_COOL_UNIFIED"
+            ],
+            "PC_H01_SKIN_POLICY": [
+              "PC_H01_SKIN_POLICY_BASE"
+            ]
+          },
+          "referencePreset": "PC_PRE_ART_001",
+          "referencePresetMode": "仅作查阅入口",
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "PC_C04_CHROMA",
+            "PC_C02_THERMAL",
+            "PC_H01_SKIN_POLICY"
+          ]
+        },
+        {
+          "owner": "camera_variation",
+          "target": "环境全幅",
+          "intent": "28–35 mm 等效，中广且相机水平。用可读房间比例表达空域，人物比例保持可信。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "focal_length": "F07",
+            "shot_size": "S04",
+            "height": "H07",
+            "composition": "C14",
+            "depth_of_field": "P07"
+          },
+          "referencePreset": "CAM18",
+          "referencePresetMode": "仅作查阅入口",
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "focal_length",
+            "shot_size",
+            "height",
+            "composition",
+            "depth_of_field"
+          ]
+        },
+        {
+          "owner": "lighting",
+          "target": "既有墙面与主体",
+          "intent": "以已存在顶灯或窗光作为可辨来源，光比温和。保留地面接触影。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "LH": "LH07",
+            "CR": "CR02",
+            "SD": [
+              "SD07"
+            ]
+          },
+          "referencePreset": "LIGHT33",
+          "referencePresetMode": "仅作查阅入口",
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "LH",
+            "CR",
+            "SD"
+          ]
+        },
+        {
+          "owner": "image_quality",
+          "target": "全幅",
+          "intent": "轻量抑制微反差以保留平静表面；墙角和人物轮廓保留真实锐度。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "sharpness": "SH03",
+            "microcontrast": "MC02",
+            "diffusion": "DF01"
+          },
+          "referencePreset": "IQ31",
+          "referencePresetMode": "仅作查阅入口",
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "sharpness",
+            "microcontrast",
+            "diffusion"
+          ]
+        },
+        {
+          "owner": "skin_surface",
+          "target": "A",
+          "intent": "保留真实肤理和原底妆，远景按景别呈现。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "texture": "TX03",
+            "pores": [
+              "PO05"
+            ],
+            "retouch": "RT01"
+          },
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "texture",
+            "pores",
+            "retouch"
+          ]
+        }
+      ],
+      "preview": {
+        "full": "保留 A 的身份、结构和原妆服。在已选空房间保持墙地及门槛进深，空面主导读图，人物仅提供可信尺度。近处墙地接缝连贯。",
+        "short": "室内空面占主，墙地连贯，A 定尺度并保留原妆服与脸型。",
+        "bindings": [
+          "B",
+          "G",
+          "L",
+          "A"
+        ],
+        "approvedExternalModules": [],
+        "excludedIntent": "不加入空间比例或曝光修改",
+        "referenceAttachmentPlan": []
+      },
+      "entryType": "shoot-plan",
+      "entryLabel": "单幅室内空间肖像",
+      "typicalIntent": "适合空间类型已选择或有原图的静止人物、空房场景。",
+      "techniqueNotes": "几何由真实场景及相机保持，ArtStyle 只编辑可辨图面关系。",
+      "registration": {
+        "stablePresetId": null,
+        "studyRevision": "discussion-r1",
+        "status": "not-runtime",
+        "grants": []
+      },
+      "objectBindings": [
+        {
+          "selectorId": "B",
+          "targetKind": "background",
+          "scope": "墙和顶面",
+          "state": "awaiting-context",
+          "authoredInstanceId": null
+        },
+        {
+          "selectorId": "G",
+          "targetKind": "region",
+          "scope": "地／墙边界图面叶区",
+          "state": "awaiting-context",
+          "authoredInstanceId": null
+        },
+        {
+          "selectorId": "L",
+          "targetKind": "region",
+          "scope": "空间与人物的图底布局",
+          "state": "awaiting-context",
+          "authoredInstanceId": null
+        },
+        {
+          "selectorId": "A",
+          "targetKind": "person",
+          "scope": "已绑定作为尺度参照",
+          "state": "awaiting-context",
+          "authoredInstanceId": null
+        }
+      ],
+      "variableSelections": [
+        {
+          "variableId": "V19",
+          "label": "空间表达",
+          "targetSelector": "L",
+          "defaultOptionId": "V19.ps19-empty-depth",
+          "optionIds": [
+            "V19.ps19-empty-depth",
+            "V19.ps19-shallow-room"
+          ],
+          "targetSelectorIds": [
+            "L"
+          ]
+        },
+        {
+          "variableId": "V21",
+          "label": "图底关系",
+          "targetSelector": "L",
+          "defaultOptionId": "V21.ps19-room-dominant",
+          "optionIds": [
+            "V21.ps19-room-dominant",
+            "V21.ps19-corner-reserve"
+          ],
+          "targetSelectorIds": [
+            "L"
+          ]
+        },
+        {
+          "variableId": "V14",
+          "label": "边缘连续",
+          "targetSelector": "G",
+          "defaultOptionId": "V14.ps19-join-visible",
+          "optionIds": [
+            "V14.ps19-join-visible",
+            "V14.ps19-join-fade"
+          ],
+          "targetSelectorIds": [
+            "G"
+          ]
+        }
+      ],
+      "requiredModules": [
+        "CreationContext",
+        "人物／身份当次上下文"
+      ],
+      "optionalModules": [
+        "photographic_color",
+        "camera_variation",
+        "lighting",
+        "image_quality",
+        "skin_surface",
+        "ArtStyle",
+        "ArtDirection"
+      ],
+      "nonRegisteredRecommendations": [
+        {
+          "owner": "CreationContext / 场景与姿态输入",
+          "target": "当前场景和人物",
+          "intent": "接近无家具的过渡房间，墙、地、门口等已有元素可见，呈现用途缺失。空间的实际大小由场景与相机共同决定。",
+          "status": "绑定前只读建议"
+        },
+        {
+          "owner": "人物与既定造型来源",
+          "target": "当前人物实例及造型版本",
+          "intent": "保留临场衣装，不把日常衣物改成戏服或把妆造变成梦境效果。",
+          "status": "绑定并逐项确认；无适配器时只读"
+        }
+      ],
+      "scopeProtection": {
+        "baselinePolicy": "P-01",
+        "requiresCurrentGrantsFor": [],
+        "restrictedOperator": null,
+        "draftGrants": [],
+        "referenceDefaultSelected": false
+      },
+      "layerAssignments": {
+        "primary": "以现有模态为初始上下文，经选择才采用本卡有效属性",
+        "bindingExamples": [],
+        "fusion": {
+          "method": "property-borrow",
+          "secondary": "AS01 可借其 V20 或连续摄影关系测试",
+          "boundary": "只保持地面与人物遮挡，避免新增前景或显示多个视觉终点"
+        },
+        "explicitWinnersRequiredOnConflict": true,
+        "allowedSecondaries": 2
+      },
+      "styleIntensity": {
+        "variableId": "V34",
+        "mode": "draft-suggestion",
+        "default": "中",
+        "allowed": [
+          "弱",
+          "中",
+          "强"
+        ],
+        "controls": "仅改变已生效工艺显著程度。对摄影纯保持场景无输出，大小、范围、身份和许可不联动。"
+      },
+      "observableCriteriaAtLeast2": [
+        {
+          "id": "F1",
+          "fact": "室内长线及接地关系成立，大片空区和人物的相对尺度清楚可估。",
+          "inspect": "脚与地面、门与墙地交界",
+          "variableIds": [
+            "V19",
+            "V14"
+          ]
+        },
+        {
+          "id": "F2",
+          "fact": "主要空区缺少可明确使用目标的线索，阅读停在空段，人是尺度锚而非正在行动的主事件。",
+          "inspect": "室内拐角与人物之间的空段",
+          "variableIds": [
+            "V21"
+          ]
+        }
+      ],
+      "nearestCounterexample": {
+        "candidateId": "PS07 孤立人物剧照",
+        "difference": "即使人数、主体面积、色彩相同，PS07 仍有可定位的事件线索及从人物到该处的方向。PS19 的可见空间本身承担主要阅读。",
+        "changeOnly": "使用同一已绑定门洞，PS07 版只强调已有门位成为叙事终点，PS19 版保持其为普通阈口，降低人物到门的引导。",
+        "hold": "同一室内、同一人及姿势、等效机位与画幅、道具、配色和照明"
+      },
+      "conflictsAndExclusions": [
+        "如果家具或可读用途标识已锁，保留原记录。其可见性影响本卡核心判据时提示改选场景或局部方案。",
+        "不使用 V09 变形作本卡默认。拒绝借室内比例扩张来改人脸或身体。"
+      ],
+      "dynamicCases": [
+        {
+          "change": "V14 改远端接缝轻消隐",
+          "effect": "两模式描述远端渐退，近端接地保护仍在",
+          "absent": [
+            "远端全段连续的旧值",
+            "镜头柔焦"
+          ]
+        },
+        {
+          "change": "旧场景家具及标识锁定",
+          "effect": "不抹除，显示此卡核心空用途判据是否不足",
+          "absent": [
+            "强制清空场景"
+          ]
+        }
+      ],
+      "referencePlanIds": [
+        "PS19-W-proposal",
+        "PS19-D-proposal",
+        "PS19-N-proposal"
+      ],
+      "fullSemanticOptions": {
+        "rule": "与精简使用同一有效键；按目标生成完整句，模块建议从实际采用所有者单列",
+        "optionRefs": [
+          "V19.ps19-empty-depth",
+          "V21.ps19-room-dominant",
+          "V14.ps19-join-visible"
+        ],
+        "sample": "保留 A 的身份、结构和原妆服。在已选空房间保持墙地及门槛进深，空面主导读图，人物仅提供可信尺度。近处墙地接缝连贯。"
+      },
+      "compactSemanticOptions": {
+        "rule": "与完整使用同一有效键；语义必需的区域、保护和许可限制不得省略",
+        "optionRefs": [
+          "V19.ps19-empty-depth",
+          "V21.ps19-room-dominant",
+          "V14.ps19-join-visible"
+        ],
+        "sample": "室内空面占主，墙地连贯，A 定尺度并保留原妆服与脸型。"
+      }
+    },
+    {
+      "candidateId": "PS25",
+      "familyId": "PF05",
+      "name": "瓷糖恋人",
+      "outputUnit": "单张幻想人像",
+      "definition": "保留一张真实可读的人像，将细密釉裂及半透明糖霜表层安排到一件已确认的非皮肤装饰件。亮面沿曲面连续，微裂与糖霜颗粒集中在指定材质交界。软圆材质与克制的破裂组织形成双重观看距离。它是创作组合名，默认可用胸针、发夹外表面或手持物，不触及人体组织。",
+      "lineage": "釉裂借鉴陶瓷釉层开片的可见形态，糖霜借鉴糖塑和甜点表面。馆藏官窑例使用开片青瓷釉石质坯体，它支持釉裂形态，不能用于证明所有瓷或糖的工艺相同。Sugar Rot 只作项目审美与色彩参考。",
+      "sourceIds": [
+        "P09",
+        "P10",
+        "P11"
+      ],
+      "portraitRelations": {
+        "subject": "A 为主视觉，头肩和手势保持已定，皮肤及器官没有裂纹或覆盖材质。",
+        "styling": "建议用已确认的圆面胸针或独立手持饰物。既定妆面、发色、肤色和衣服由原模块保留。若无饰物绑定，先选择素材或实体。",
+        "scene": "中性近景背景减少干扰，饰物入镜大小足以在局部识别裂网、釉或糖霜。",
+        "photography": "中长焦近景，侧方柔光给装饰件连续局部亮带，人物侧同一光向。",
+        "media": "ArtStyle 对非皮肤装饰表现层规定釉面、裂网与基底显露。真实可穿戴饰物材质归用户造型，皮肤覆盖材质另按 Skin 和权限裁决。"
+      },
+      "options": [
+        {
+          "id": "V05.ps25-clear-glaze",
+          "variableId": "V05",
+          "label": "透明亮釉模拟",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "overlayMedium",
+            "targetTypes": [
+              "objectRegion"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "faux-clear-glaze"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "目标必须是非皮肤装饰外表面，不能改变实物颜色或模拟伤口。",
+          "visibleCriterion": "亮带沿饰面的局部曲率连贯，其间可看见底层色面。",
+          "full": "在{region}保留沿曲面延续的透明亮釉膜",
+          "short": "仅饰面透亮釉膜"
+        },
+        {
+          "id": "V05.ps25-satin-glaze",
+          "variableId": "V05",
+          "label": "缎面半透釉模拟",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "overlayMedium",
+            "targetTypes": [
+              "objectRegion"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "faux-satin-glaze"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "降低釉面镜面感仅作用于装饰层，灯位及皮肤高光仍由原模块确定。",
+          "visibleCriterion": "宽亮带变弱，釉膜下仍可辨饰面底。",
+          "full": "在{region}采用缎面半透釉层，留可读底色",
+          "short": "饰面缎光半透"
+        },
+        {
+          "id": "V15.ps25-fine-craze",
+          "variableId": "V15",
+          "label": "短枝细釉裂",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "shapeVocabulary",
+            "targetTypes": [
+              "objectRegion"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "fine-craze-network"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "裂网限定釉层表面，排除接缝、皮肤与人体裂开语义。",
+          "visibleCriterion": "至少两个小型闭合或半闭合格由细分支相连。",
+          "full": "让{region}的釉层形成短枝交接的细开片网",
+          "short": "饰面细枝开片"
+        },
+        {
+          "id": "V15.ps25-loose-craze",
+          "variableId": "V15",
+          "label": "疏格树状裂网",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "shapeVocabulary",
+            "targetTypes": [
+              "objectRegion"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "loose-craze-network"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "仅改变裂网分支数量和格距，不扩大叶区或增加剥落。",
+          "visibleCriterion": "格距比细釉裂更宽，仍能看到分支连接。",
+          "full": "让{region}釉层保留少量较疏的树状开片",
+          "short": "饰面疏格开片"
+        },
+        {
+          "id": "V26.ps25-frost-edge",
+          "variableId": "V26",
+          "label": "露釉与薄霜边",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "supportReveal",
+            "targetTypes": [
+              "objectRegion"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "glaze-exposed-at-frost-edge"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "支撑糖霜感的颗粒属于物件层，排除肤质与图像噪声。",
+          "visibleCriterion": "在细粒带旁可指出一段完整、连续的无颗粒亮釉。",
+          "full": "让薄糖霜只沿{region}的一侧停积，另一侧露出连续釉面",
+          "short": "饰面一侧薄霜，旁侧露釉"
+        },
+        {
+          "id": "V26.ps25-frost-islands",
+          "variableId": "V26",
+          "label": "糖霜岛与露釉",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "supportReveal",
+            "targetTypes": [
+              "objectRegion"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "glaze-between-frost-islands"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "在同一指定区域分布少量堆积单元，不增加实际道具。",
+          "visibleCriterion": "两处糖霜岛之间露出可追踪的连通釉底。",
+          "full": "在{region}留出小片糖霜颗粒岛，岛间维持连通露釉",
+          "short": "糖霜岛间露釉"
+        }
+      ],
+      "moduleRecommendations": [
+        {
+          "owner": "photographic_color",
+          "target": "饰件及低彩背景",
+          "intent": "淡冷底上的小面积低彩饰件，Sugar Rot 色板只供查看。保护基础肤色与原衣色，艺术肤色需另确认。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "PC_C04_CHROMA": [
+              "PC_C04_CHROMA_LOW_MED"
+            ],
+            "PC_D01_COLOR_LAYER": [
+              "PC_D01_COLOR_LAYER_OBJECT"
+            ],
+            "PC_H01_SKIN_POLICY": [
+              "PC_H01_SKIN_POLICY_BASE"
+            ]
+          },
+          "referencePreset": "PC_PRE_ART_002",
+          "referencePresetMode": "仅作查阅入口",
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "PC_C04_CHROMA",
+            "PC_D01_COLOR_LAYER",
+            "PC_H01_SKIN_POLICY"
+          ]
+        },
+        {
+          "owner": "camera_variation",
+          "target": "全幅",
+          "intent": "约 70–85 mm 等效、头肩或中近景，使饰件和面部都落在可读平面。局部由原生 crop 导出。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "focal_length": "F13",
+            "shot_size": "S10",
+            "depth_of_field": "P04"
+          },
+          "referencePreset": "CAM07",
+          "referencePresetMode": "仅作查阅入口",
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "focal_length",
+            "shot_size",
+            "depth_of_field"
+          ]
+        },
+        {
+          "owner": "lighting",
+          "target": "A 和饰件",
+          "intent": "用宽边柔光保留脸部自然反差，同时让饰件产生短而可定位的高光。模块参考高光保留。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "LH": "LH05",
+            "CR": "CR02",
+            "SR": "SR08"
+          },
+          "referencePreset": "LIGHT34",
+          "referencePresetMode": "仅作查阅入口",
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "LH",
+            "CR",
+            "SR"
+          ]
+        },
+        {
+          "owner": "image_quality",
+          "target": "全幅",
+          "intent": "维持细裂可读，用自然微反差和低噪；不能靠过锐化合成裂纹。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "sharpness": "SH03",
+            "microcontrast": "MC03",
+            "noise": [
+              "DN01"
+            ]
+          },
+          "referencePreset": "IQ20",
+          "referencePresetMode": "仅作查阅入口",
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "sharpness",
+            "microcontrast",
+            "noise"
+          ]
+        },
+        {
+          "owner": "skin_surface",
+          "target": "A",
+          "intent": "保持自然纹理与微光。一律不把瓷面理解为换肤、磨皮或身体材质。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "texture": "TX03",
+            "sheen": "SH03",
+            "retouch": "RT01"
+          },
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "texture",
+            "sheen",
+            "retouch"
+          ]
+        }
+      ],
+      "preview": {
+        "full": "保持 A 的写实肤理、脸部结构和已定妆服。只在已绑定胸针外表面表现透明釉膜与短枝细开片。薄糖霜停在外缘一侧，旁侧露出连贯亮釉。",
+        "short": "A 保持原脸和妆服。仅胸针透釉、细枝开片，薄霜边露釉。",
+        "bindings": [
+          "A",
+          "X=胸针",
+          "XS=饰面"
+        ],
+        "approvedExternalModules": [],
+        "excludedIntent": "拒绝皮肤裂纹与新增饰件",
+        "referenceAttachmentPlan": []
+      },
+      "entryType": "surface-treatment",
+      "entryLabel": "局部饰件与幻想人像",
+      "typicalIntent": "适合用户已确定衣服、拥有可独立编辑胸针或饰件的写真。",
+      "techniqueNotes": "若饰件丢失，保留待绑定候选。",
+      "registration": {
+        "stablePresetId": null,
+        "studyRevision": "discussion-r1",
+        "status": "not-runtime",
+        "grants": []
+      },
+      "objectBindings": [
+        {
+          "selectorId": "X",
+          "targetKind": "object",
+          "scope": "已确认的装饰件",
+          "state": "awaiting-context",
+          "authoredInstanceId": null
+        },
+        {
+          "selectorId": "XS",
+          "targetKind": "objectRegion",
+          "scope": "饰面内的釉裂与糖霜边带",
+          "state": "awaiting-context",
+          "authoredInstanceId": null
+        },
+        {
+          "selectorId": "A",
+          "targetKind": "person",
+          "scope": "摄影人物，受保护",
+          "state": "awaiting-context",
+          "authoredInstanceId": null
+        }
+      ],
+      "variableSelections": [
+        {
+          "variableId": "V05",
+          "label": "叠加媒介",
+          "targetSelector": "XS",
+          "defaultOptionId": "V05.ps25-clear-glaze",
+          "optionIds": [
+            "V05.ps25-clear-glaze",
+            "V05.ps25-satin-glaze"
+          ],
+          "targetSelectorIds": [
+            "XS"
+          ]
+        },
+        {
+          "variableId": "V15",
+          "label": "形状词汇",
+          "targetSelector": "XS",
+          "defaultOptionId": "V15.ps25-fine-craze",
+          "optionIds": [
+            "V15.ps25-fine-craze",
+            "V15.ps25-loose-craze"
+          ],
+          "targetSelectorIds": [
+            "XS"
+          ]
+        },
+        {
+          "variableId": "V26",
+          "label": "基底显露",
+          "targetSelector": "XS",
+          "defaultOptionId": "V26.ps25-frost-edge",
+          "optionIds": [
+            "V26.ps25-frost-edge",
+            "V26.ps25-frost-islands"
+          ],
+          "targetSelectorIds": [
+            "XS"
+          ]
+        }
+      ],
+      "requiredModules": [
+        "CreationContext",
+        "人物／身份当次上下文",
+        "当前饰件绑定"
+      ],
+      "optionalModules": [
+        "photographic_color",
+        "camera_variation",
+        "lighting",
+        "image_quality",
+        "skin_surface",
+        "ArtStyle",
+        "ArtDirection"
+      ],
+      "nonRegisteredRecommendations": [
+        {
+          "owner": "CreationContext / 场景与姿态输入",
+          "target": "当前场景和人物",
+          "intent": "中性近景背景减少干扰，饰物入镜大小足以在局部识别裂网、釉或糖霜。",
+          "status": "绑定前只读建议"
+        },
+        {
+          "owner": "人物与既定造型来源",
+          "target": "当前人物实例及造型版本",
+          "intent": "建议用已确认的圆面胸针或独立手持饰物。既定妆面、发色、肤色和衣服由原模块保留。若无饰物绑定，先选择素材或实体。",
+          "status": "绑定并逐项确认；无适配器时只读"
+        }
+      ],
+      "scopeProtection": {
+        "baselinePolicy": "P-01",
+        "requiresCurrentGrantsFor": [],
+        "restrictedOperator": null,
+        "draftGrants": [],
+        "referenceDefaultSelected": false
+      },
+      "layerAssignments": {
+        "primary": "以现有模态为初始上下文，经选择才采用本卡有效属性",
+        "bindingExamples": [],
+        "fusion": {
+          "method": "by-target",
+          "secondary": "可采用已审核的摄影底作为身份表现",
+          "boundary": "釉裂、糖霜只写饰件叶区。背景、皮肤或嘴唇不借工艺"
+        },
+        "explicitWinnersRequiredOnConflict": true,
+        "allowedSecondaries": 2
+      },
+      "styleIntensity": {
+        "variableId": "V34",
+        "mode": "draft-suggestion",
+        "default": "中",
+        "allowed": [
+          "弱",
+          "中",
+          "强"
+        ],
+        "controls": "仅改变已生效工艺显著程度。对摄影纯保持场景无输出，大小、范围、身份和许可不联动。"
+      },
+      "observableCriteriaAtLeast2": [
+        {
+          "id": "F1",
+          "fact": "细裂网能在连续釉膜下定位，裂线相接而表面轮廓保持完整。",
+          "inspect": "饰面的亮带及两处细裂交点",
+          "variableIds": [
+            "V05",
+            "V15"
+          ]
+        },
+        {
+          "id": "F2",
+          "fact": "细粒糖霜与平整露釉形成可辨界面，两种材料只局限在已选装饰。",
+          "inspect": "饰件靠近衣襟的一段薄霜停边",
+          "variableIds": [
+            "V26"
+          ]
+        }
+      ],
+      "nearestCounterexample": {
+        "candidateId": "PS27 粉彩哥特肖像",
+        "difference": "PS27 依靠尖锐与圆润的图形冲突，可保持饰件无开片和平面表现。PS25 的区别落在材料表面与粒状边。",
+        "changeOnly": "在同一装饰件表面改用尖圆并置的平面印饰，保持其轮廓、相机和色彩，去掉釉膜裂网与薄霜。",
+        "hold": "同一人物、妆服、饰件形体、景别、光向和色板"
+      },
+      "conflictsAndExclusions": [
+        "未绑定独立饰件时停在预览。若衣服图案与已定装扮冲突，仅保留允许处理的饰件叶区。",
+        "若衣物区域与皮肤或脸重叠，排除皮肤叶区。皮肤覆盖需改由合法外部模块及用户批准。"
+      ],
+      "dynamicCases": [
+        {
+          "change": "V15 细枝改疏格开片",
+          "effect": "釉层和露釉继续，细枝替换为疏格",
+          "absent": [
+            "连续细裂密网"
+          ]
+        },
+        {
+          "change": "选区指向脸或作品试图添加不存在的胸针",
+          "effect": "提示仅绑定到确认非皮肤饰件，拒绝",
+          "absent": [
+            "皮肤裂纹",
+            "新增饰件"
+          ]
+        }
+      ],
+      "referencePlanIds": [
+        "PS25-W-proposal",
+        "PS25-D-proposal",
+        "PS25-N-proposal"
+      ],
+      "fullSemanticOptions": {
+        "rule": "与精简使用同一有效键；按目标生成完整句，模块建议从实际采用所有者单列",
+        "optionRefs": [
+          "V05.ps25-clear-glaze",
+          "V15.ps25-fine-craze",
+          "V26.ps25-frost-edge"
+        ],
+        "sample": "保持 A 的写实肤理、脸部结构和已定妆服。只在已绑定胸针外表面表现透明釉膜与短枝细开片。薄糖霜停在外缘一侧，旁侧露出连贯亮釉。"
+      },
+      "compactSemanticOptions": {
+        "rule": "与完整使用同一有效键；语义必需的区域、保护和许可限制不得省略",
+        "optionRefs": [
+          "V05.ps25-clear-glaze",
+          "V15.ps25-fine-craze",
+          "V26.ps25-frost-edge"
+        ],
+        "sample": "A 保持原脸和妆服。仅胸针透釉、细枝开片，薄霜边露釉。"
+      }
+    },
+    {
+      "candidateId": "PS31",
+      "familyId": "PF06",
+      "name": "写实人物与丝印背景",
+      "outputUnit": "单张混合媒介人像",
+      "definition": "两个媒介在一张人像中以边界分工。人物脸、发丝、原妆服与道具保留连续摄影细节。仅指定背景呈现规则圆形半色调网点，默认用中心距变化组织层次，在邻接受保护人物的轮廓处收停。",
+      "lineage": "以真实丝网模板透墨原理和半色调点阵为依据。在本设计中是局部模拟印面。直接采纳已审 D1 AS07 技法资料和 AS07-r1 产品确认视觉样例。",
+      "sourceIds": [
+        "P12",
+        "P13",
+        "P17"
+      ],
+      "portraitRelations": {
+        "subject": "现有照片人像 A 的身份、自然皮肤细节、眼睛、头发和原服装全部保留。",
+        "styling": "保留清楚的肩线、发丝与原面料，禁把圆点自动变成衣料纹样。",
+        "scene": "优先采用易分割的青灰背景墙。手持物、家具和原布光各有独立边界，默认不铺网点。",
+        "photography": "沿用同一清洁底图。建议眼平半身和清楚发丝分离，避免靠极浅景深遮住收边问题。",
+        "media": "人物摄影底只读，AS07 的 V05 丝印墨层和 V25 网点仅写背景。由可信邻接关系为长短两种模式共同注入收边。"
+      },
+      "options": [],
+      "reuse": {
+        "presetId": "AS07",
+        "presetRevision": "d1-r2",
+        "libraryVersion": "d1-647074d-r3",
+        "sha": "c2b2d5a6208a90cf69677a815eef9eeb4389a8a8",
+        "optionIds": [
+          "V04.photography",
+          "V05.screen-ink",
+          "V25.screen-spacing-gradient",
+          "V25.screen-fine-even"
+        ],
+        "readOnly": [
+          "V04.photography"
+        ],
+        "conditionalPromptRuleIds": [
+          "protected-person-adjacency"
+        ],
+        "supportingVariant": "如独立非人物叶区有明确基础媒介所有权，可预览 D1 V04.screenprint。该选项不进入当前 PS31 工艺叠加默认。"
+      },
+      "moduleRecommendations": [
+        {
+          "owner": "photographic_color",
+          "target": "背景 B，A 保持",
+          "intent": "青灰或已有摄影中性底，墨色与背景底按锁定调色关系。停留在背景颜色权限。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "PC_C04_CHROMA": [
+              "PC_C04_CHROMA_LOW"
+            ],
+            "PC_H01_SKIN_POLICY": [
+              "PC_H01_SKIN_POLICY_BASE"
+            ]
+          },
+          "referencePreset": "PC_PRE_PHOTO_003",
+          "referencePresetMode": "仅作查阅入口",
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "PC_C04_CHROMA",
+            "PC_H01_SKIN_POLICY"
+          ]
+        },
+        {
+          "owner": "camera_variation",
+          "target": "全幅",
+          "intent": "约 50 mm 等效、眼平半身及中等景深。人物边缘可核，沿用已有源底时只读。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "focal_length": "F10",
+            "shot_size": "S09",
+            "height": "H07",
+            "depth_of_field": "P05"
+          },
+          "referencePreset": "CAM06",
+          "referencePresetMode": "仅作查阅入口",
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "focal_length",
+            "shot_size",
+            "height",
+            "depth_of_field"
+          ]
+        },
+        {
+          "owner": "lighting",
+          "target": "人物和墙",
+          "intent": "单向窗边柔光，发缘和肩缘与墙面分离。丝印的明暗分层不属于光强变化。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "LH": "LH05",
+            "CR": "CR02",
+            "SD": [
+              "SD02"
+            ]
+          },
+          "referencePreset": "LIGHT07",
+          "referencePresetMode": "仅作查阅入口",
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "LH",
+            "CR",
+            "SD"
+          ]
+        },
+        {
+          "owner": "image_quality",
+          "target": "源摄影",
+          "intent": "自然锐度和低噪，直接冻结原成像可参考保留画质。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "sharpness": "SH03",
+            "noise": [
+              "DN01"
+            ],
+            "diffusion": "DF01"
+          },
+          "referencePreset": "IQ42",
+          "referencePresetMode": "仅作查阅入口",
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "sharpness",
+            "noise",
+            "diffusion"
+          ]
+        },
+        {
+          "owner": "skin_surface",
+          "target": "A",
+          "intent": "现有人物肤理保留，成像颗粒与印版网点都不当作皮肤变化。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "texture": "TX03",
+            "pores": [
+              "PO05"
+            ],
+            "retouch": "RT01"
+          },
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "texture",
+            "pores",
+            "retouch"
+          ]
+        }
+      ],
+      "preview": {
+        "full": "人物 A 保持写实摄影，保留身份、面部结构与原妆服。只在背景墙叠加圆形丝印网点，以疏密分层。网点沿邻接的人物轮廓收净。",
+        "short": "写实 A 保留脸部与原妆服。仅背景网点疏密分层，人像交界收净。",
+        "bindings": [
+          "A",
+          "BS=墙面，与 A 轮廓存在可信邻接"
+        ],
+        "approvedExternalModules": [],
+        "excludedIntent": "排除暖红建议与人脸网点",
+        "referenceAttachmentPlan": []
+      },
+      "entryType": "mixed-media",
+      "entryLabel": "人物摄影背景印刷",
+      "typicalIntent": "适合已有人物照片、要求改明确背景且保持面部与服装。",
+      "techniqueNotes": "引用已审 AS07 的稳定定义和邻接规则。",
+      "registration": {
+        "stablePresetId": null,
+        "studyRevision": "discussion-r1",
+        "status": "not-runtime",
+        "grants": []
+      },
+      "objectBindings": [
+        {
+          "selectorId": "A",
+          "targetKind": "person",
+          "scope": "摄影人物只读保留位",
+          "state": "awaiting-context",
+          "authoredInstanceId": null
+        },
+        {
+          "selectorId": "B",
+          "targetKind": "background",
+          "scope": "独立背景墙",
+          "state": "awaiting-context",
+          "authoredInstanceId": null
+        },
+        {
+          "selectorId": "BS",
+          "targetKind": "region",
+          "scope": "可分离的背景叶区",
+          "state": "awaiting-context",
+          "authoredInstanceId": null
+        }
+      ],
+      "variableSelections": [
+        {
+          "variableId": "V04",
+          "label": "基础媒介",
+          "targetSelector": "A",
+          "defaultOptionId": "V04.photography",
+          "optionIds": [
+            "V04.photography"
+          ],
+          "targetSelectorIds": [
+            "A"
+          ]
+        },
+        {
+          "variableId": "V05",
+          "label": "叠加媒介",
+          "targetSelector": "BS",
+          "defaultOptionId": "V05.screen-ink",
+          "optionIds": [
+            "V05.screen-ink"
+          ],
+          "targetSelectorIds": [
+            "BS"
+          ]
+        },
+        {
+          "variableId": "V25",
+          "label": "印版痕迹",
+          "targetSelector": "BS",
+          "defaultOptionId": "V25.screen-spacing-gradient",
+          "optionIds": [
+            "V25.screen-spacing-gradient",
+            "V25.screen-fine-even"
+          ],
+          "targetSelectorIds": [
+            "BS"
+          ]
+        }
+      ],
+      "requiredModules": [
+        "CreationContext",
+        "人物／身份当次上下文"
+      ],
+      "optionalModules": [
+        "photographic_color",
+        "camera_variation",
+        "lighting",
+        "image_quality",
+        "skin_surface",
+        "ArtStyle",
+        "ArtDirection"
+      ],
+      "nonRegisteredRecommendations": [
+        {
+          "owner": "CreationContext / 场景与姿态输入",
+          "target": "当前场景和人物",
+          "intent": "优先采用易分割的青灰背景墙。手持物、家具和原布光各有独立边界，默认不铺网点。",
+          "status": "绑定前只读建议"
+        },
+        {
+          "owner": "人物与既定造型来源",
+          "target": "当前人物实例及造型版本",
+          "intent": "保留清楚的肩线、发丝与原面料，禁把圆点自动变成衣料纹样。",
+          "status": "绑定并逐项确认；无适配器时只读"
+        }
+      ],
+      "scopeProtection": {
+        "baselinePolicy": "P-01",
+        "requiresCurrentGrantsFor": [],
+        "restrictedOperator": null,
+        "draftGrants": [],
+        "referenceDefaultSelected": false
+      },
+      "layerAssignments": {
+        "primary": "以现有模态为初始上下文，经选择才采用本卡有效属性",
+        "bindingExamples": [
+          "BS/base-photo",
+          "BS/screen-ink"
+        ],
+        "fusion": {
+          "method": "process-overlay",
+          "secondary": "AS07，摄影背景为底、丝印墨为上层",
+          "boundary": "只按真实目标键和可信邻接结算，不把合成图例当身份底图"
+        },
+        "explicitWinnersRequiredOnConflict": true,
+        "allowedSecondaries": 2
+      },
+      "styleIntensity": {
+        "variableId": "V34",
+        "mode": "draft-suggestion",
+        "default": "中",
+        "allowed": [
+          "弱",
+          "中",
+          "强"
+        ],
+        "controls": "仅改变已生效工艺显著程度。对摄影纯保持场景无输出，大小、范围、身份和许可不联动。"
+      },
+      "observableCriteriaAtLeast2": [
+        {
+          "id": "F1",
+          "fact": "人物的毛发、脸部和服装织物连续，背景纹理解剖到轮廓处停止。",
+          "inspect": "发际和肩缘各取一个边界核对",
+          "variableIds": [
+            "V04",
+            "V05"
+          ]
+        },
+        {
+          "id": "F2",
+          "fact": "背景半色调圆点可辨；默认同径而疏密变化。均匀细点由独立选项选择。",
+          "inspect": "观察两处背景采样窗的点距关系",
+          "variableIds": [
+            "V25"
+          ]
+        }
+      ],
+      "nearestCounterexample": {
+        "candidateId": "AS28 凸版套印",
+        "difference": "AS28 的核心是两道版层独立边界及交叠，不要求半色调圆点。两个案例都保留摄影人物和同色背景。",
+        "changeOnly": "只把背景圆点印面改为两道平整版层和叠印带。保持原人物和同色配方。",
+        "hold": "人物、底图、物件、灯光、拍摄构图、背景叶区及墨覆盖程度"
+      },
+      "conflictsAndExclusions": [
+        "V04.photography 是已有摄影人物的固定保留值，V05 与 V25 仅落可区分非人物叶区。背景选区和脸无法分离时停止。",
+        "邻接规则独立于网点值。无邻接时仅写工艺，背景不接受暖红等已被外部颜色锁排除的建议。"
+      ],
+      "dynamicCases": [
+        {
+          "change": "V25 从梯度换均匀细点",
+          "effect": "两模式改为均匀细圆网点，当前有真实邻接时保留收边",
+          "absent": [
+            "疏密分层"
+          ]
+        },
+        {
+          "change": "壁面与人物不相邻",
+          "effect": "两模式只写背景网点。人物保护由自己的上下文决定",
+          "absent": [
+            "人像交界收净"
+          ]
+        },
+        {
+          "change": "背景青灰色锁与暖红建议冲突",
+          "effect": "只取可用工艺，不改变色所有者有效输出",
+          "absent": [
+            "暖红和全图着色"
+          ]
+        }
+      ],
+      "referencePlanIds": [
+        "PS31-W-proposal",
+        "PS31-D-proposal",
+        "PS31-N-proposal"
+      ],
+      "fullSemanticOptions": {
+        "rule": "与精简使用同一有效键；按目标生成完整句，模块建议从实际采用所有者单列",
+        "optionRefs": [
+          "V04.photography",
+          "V05.screen-ink",
+          "V25.screen-spacing-gradient"
+        ],
+        "sample": "人物 A 保持写实摄影，保留身份、面部结构与原妆服。只在背景墙叠加圆形丝印网点，以疏密分层。网点沿邻接的人物轮廓收净。"
+      },
+      "compactSemanticOptions": {
+        "rule": "与完整使用同一有效键；语义必需的区域、保护和许可限制不得省略",
+        "optionRefs": [
+          "V04.photography",
+          "V05.screen-ink",
+          "V25.screen-spacing-gradient"
+        ],
+        "sample": "写实 A 保留脸部与原妆服。仅背景网点疏密分层，人像交界收净。"
+      }
+    },
+    {
+      "candidateId": "PS37",
+      "familyId": "PF07",
+      "name": "韩漫半写实肖像",
+      "outputUnit": "单张授权数字绘制人像",
+      "definition": "在保留人物原五官空间关系和整体比例的前提下，以受控细轮廓和连续绘制色面表现已获准的肖像叶区。外缘有选择地交给线，内部转面以软边渐进连接。风格定位为横跨角色插画与观察写实的项目工作定义。",
+      "lineage": "参考韩国网络漫画创作者和出版平台的角色绘制实践。平台与媒介包含多种画法，本卡的细线、软面组合是产品选择。脸型、眼睛大小、地域外貌与既定妆造都从人物输入而来。",
+      "sourceIds": [
+        "P14",
+        "P15"
+      ],
+      "portraitRelations": {
+        "subject": "采用原创成年人物，默认仅预览。图例建议授权外脸颊表现叶区和发块轮廓，保持眼鼻口和面部比例、顔向、眼神以及皮肤固有色。",
+        "styling": "原妆结构、发型和服装不替换。发块若参与绘制也保持发际和实际轮廓，眼装不从线稿推断。",
+        "scene": "保留简单摄影背景和光向，脸颊边线及软面可单独观察。",
+        "photography": "眼平头肩或中近景，参考照为锚，灯光方向从参考照保留。",
+        "media": "已确认人物表现区用数字半写实绘制，其余维持摄影。眼部、嘴唇或新增服装转译均需新确认且守基本保护。"
+      },
+      "options": [
+        {
+          "id": "V04.ps37-digital-semireal",
+          "variableId": "V04",
+          "label": "数字半写实绘制",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "baseMedium",
+            "targetTypes": [
+              "personRegion"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "digital-semireal"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "对已获准的叶区单独授权及渲染，其他保留摄影，验证原五官位置。",
+          "visibleCriterion": "叶区出现绘制表面，但可回查原头肩与面部结构。",
+          "full": "仅在{region}用半写实数字绘制表现原形体",
+          "short": "仅获准区半写实绘制",
+          "requiresContext": {
+            "owner": "CharacterContext",
+            "recordType": "currentSubjectGrant",
+            "match": [
+              "draftRevision",
+              "personRef",
+              "personRevision",
+              "characterRevision",
+              "leaf",
+              "operation"
+            ],
+            "requiredValues": {
+              "operation": "prospective-portrait-digital-render"
+            },
+            "evaluation": "independent-per-effective-key",
+            "checkAt": [
+              "resolve",
+              "render-full",
+              "render-short",
+              "apply"
+            ],
+            "onMissingOrRevoked": "block-person-scope",
+            "fixtureOnly": true
+          }
+        },
+        {
+          "id": "V11.ps37-selective-fine-line",
+          "variableId": "V11",
+          "label": "选择性细单线",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "outlineTreatment",
+            "targetTypes": [
+              "personRegion"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "selective-fine-line"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "仅在边缘叶区授权，不加眼线或改发际走向。",
+          "visibleCriterion": "顺发块轮廓有单薄连续线，并在高光交界收住。",
+          "full": "沿{region}外缘保留一条连续细描线，按原边界走向收笔",
+          "short": "获准发块轮廓细单线",
+          "requiresContext": {
+            "owner": "CharacterContext",
+            "recordType": "currentSubjectGrant",
+            "match": [
+              "draftRevision",
+              "personRef",
+              "personRevision",
+              "characterRevision",
+              "leaf",
+              "operation"
+            ],
+            "requiredValues": {
+              "operation": "prospective-portrait-digital-render"
+            },
+            "evaluation": "independent-per-effective-key",
+            "checkAt": [
+              "resolve",
+              "render-full",
+              "render-short",
+              "apply"
+            ],
+            "onMissingOrRevoked": "block-person-scope",
+            "fixtureOnly": true
+          }
+        },
+        {
+          "id": "V11.ps37-broken-fine-line",
+          "variableId": "V11",
+          "label": "间断细线",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "outlineTreatment",
+            "targetTypes": [
+              "personRegion"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "broken-fine-line"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "先验证未被授权的发际或眼区，线段断点只落在叶区内。",
+          "visibleCriterion": "暗部轮廓有线，既有亮段可见断开。",
+          "full": "在{region}暗侧用间断细线勾边，亮段露出原轮廓",
+          "short": "获准轮廓暗侧断续细线",
+          "requiresContext": {
+            "owner": "CharacterContext",
+            "recordType": "currentSubjectGrant",
+            "match": [
+              "draftRevision",
+              "personRef",
+              "personRevision",
+              "characterRevision",
+              "leaf",
+              "operation"
+            ],
+            "requiredValues": {
+              "operation": "prospective-portrait-digital-render"
+            },
+            "evaluation": "independent-per-effective-key",
+            "checkAt": [
+              "resolve",
+              "render-full",
+              "render-short",
+              "apply"
+            ],
+            "onMissingOrRevoked": "block-person-scope",
+            "fixtureOnly": true
+          }
+        },
+        {
+          "id": "V13.ps37-cheek-soft-band",
+          "variableId": "V13",
+          "label": "脸颊柔转边",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "edgeHardness",
+            "targetTypes": [
+              "personRegion"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "soft-cheek-transition"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "V13 只管内色面的交界，非面部重塑和镜头柔焦。",
+          "visibleCriterion": "同一脸颊形体的亮暗交界存在宽度可辨的渐退带。",
+          "full": "在{region}使用窄至中宽的柔和明暗转面，维持脸颊结构",
+          "short": "获准脸颊柔和转面",
+          "requiresContext": {
+            "owner": "CharacterContext",
+            "recordType": "currentSubjectGrant",
+            "match": [
+              "draftRevision",
+              "personRef",
+              "personRevision",
+              "characterRevision",
+              "leaf",
+              "operation"
+            ],
+            "requiredValues": {
+              "operation": "prospective-portrait-digital-render"
+            },
+            "evaluation": "independent-per-effective-key",
+            "checkAt": [
+              "resolve",
+              "render-full",
+              "render-short",
+              "apply"
+            ],
+            "onMissingOrRevoked": "block-person-scope",
+            "fixtureOnly": true
+          }
+        },
+        {
+          "id": "V13.ps37-cheek-firm-band",
+          "variableId": "V13",
+          "label": "脸颊半硬转边",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "edgeHardness",
+            "targetTypes": [
+              "personRegion"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "firm-cheek-transition"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "边界更集中但仍有过渡带。眼鼻口不接管。",
+          "visibleCriterion": "转面边较集中，仍可见两面间软过渡。",
+          "full": "在{region}用收窄的半硬明暗转面，保留过渡与脸颊结构",
+          "short": "获准脸颊半硬过渡",
+          "requiresContext": {
+            "owner": "CharacterContext",
+            "recordType": "currentSubjectGrant",
+            "match": [
+              "draftRevision",
+              "personRef",
+              "personRevision",
+              "characterRevision",
+              "leaf",
+              "operation"
+            ],
+            "requiredValues": {
+              "operation": "prospective-portrait-digital-render"
+            },
+            "evaluation": "independent-per-effective-key",
+            "checkAt": [
+              "resolve",
+              "render-full",
+              "render-short",
+              "apply"
+            ],
+            "onMissingOrRevoked": "block-person-scope",
+            "fixtureOnly": true
+          }
+        },
+        {
+          "id": "V24.ps37-layered-digital-tone",
+          "variableId": "V24",
+          "label": "薄层叠铺绘制面",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "colorApplication",
+            "targetTypes": [
+              "personRegion"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "layered-digital-tone"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "铺色是局部施材顺序，具体色值和底色归外部模块。",
+          "visibleCriterion": "内面有分明的中间调过渡，层次分组稳定。",
+          "full": "对{region}按承接原明暗的薄层叠铺保留连续中间调",
+          "short": "获准体面薄层过渡",
+          "requiresContext": {
+            "owner": "CharacterContext",
+            "recordType": "currentSubjectGrant",
+            "match": [
+              "draftRevision",
+              "personRef",
+              "personRevision",
+              "characterRevision",
+              "leaf",
+              "operation"
+            ],
+            "requiredValues": {
+              "operation": "prospective-portrait-digital-render"
+            },
+            "evaluation": "independent-per-effective-key",
+            "checkAt": [
+              "resolve",
+              "render-full",
+              "render-short",
+              "apply"
+            ],
+            "onMissingOrRevoked": "block-person-scope",
+            "fixtureOnly": true
+          }
+        },
+        {
+          "id": "V24.ps37-planar-tone-bridge",
+          "variableId": "V24",
+          "label": "概括平面间桥接",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "colorApplication",
+            "targetTypes": [
+              "personRegion"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "controlled-planar-tone-bridge"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "遵守保护和既有有效光向，不能成为多层硬边赛璐璐。",
+          "visibleCriterion": "至少两个概括体面通过局部中间调相接。",
+          "full": "在{region}概括主要体面，用窄中间调桥接软边",
+          "short": "主要体面间留软桥",
+          "requiresContext": {
+            "owner": "CharacterContext",
+            "recordType": "currentSubjectGrant",
+            "match": [
+              "draftRevision",
+              "personRef",
+              "personRevision",
+              "characterRevision",
+              "leaf",
+              "operation"
+            ],
+            "requiredValues": {
+              "operation": "prospective-portrait-digital-render"
+            },
+            "evaluation": "independent-per-effective-key",
+            "checkAt": [
+              "resolve",
+              "render-full",
+              "render-short",
+              "apply"
+            ],
+            "onMissingOrRevoked": "block-person-scope",
+            "fixtureOnly": true
+          }
+        }
+      ],
+      "moduleRecommendations": [
+        {
+          "owner": "photographic_color",
+          "target": "底图及授权绘制叶区",
+          "intent": "保持基础肤色，若冷灰色彩只建议环境层。原面部阴影色相随已有关系。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "PC_C04_CHROMA": [
+              "PC_C04_CHROMA_LOW_MED"
+            ],
+            "PC_H01_SKIN_POLICY": [
+              "PC_H01_SKIN_POLICY_BASE"
+            ]
+          },
+          "referencePreset": "PC_PRE_PHOTO_001",
+          "referencePresetMode": "仅作查阅入口",
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "PC_C04_CHROMA",
+            "PC_H01_SKIN_POLICY"
+          ]
+        },
+        {
+          "owner": "camera_variation",
+          "target": "底图",
+          "intent": "建议 58–85 mm 等效、眼平头肩，保留眼距与脸颊空间。构图或镜头已有锁时沿用。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "focal_length": "F11",
+            "shot_size": "S11",
+            "height": "H07",
+            "depth_of_field": "P04"
+          },
+          "referencePreset": "CAM07",
+          "referencePresetMode": "仅作查阅入口",
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "focal_length",
+            "shot_size",
+            "height",
+            "depth_of_field"
+          ]
+        },
+        {
+          "owner": "lighting",
+          "target": "A 原光向",
+          "intent": "建议单侧柔光或既有窗光，保持表情面转折的上下关系。绘制软边不改灯位。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "LH": "LH05",
+            "CR": "CR02",
+            "SD": [
+              "SD02"
+            ]
+          },
+          "referencePreset": "LIGHT07",
+          "referencePresetMode": "仅作查阅入口",
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "LH",
+            "CR",
+            "SD"
+          ]
+        },
+        {
+          "owner": "image_quality",
+          "target": "原摄影参照",
+          "intent": "参考照不新增噪声与全局柔化；绘制软件的边缘处理只归 ArtStyle。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "sharpness": "SH03",
+            "noise": [
+              "DN01"
+            ],
+            "diffusion": "DF01"
+          },
+          "referencePreset": "IQ42",
+          "referencePresetMode": "仅作查阅入口",
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "sharpness",
+            "noise",
+            "diffusion"
+          ]
+        },
+        {
+          "owner": "skin_surface",
+          "target": "A 未授权区域和肤色参考",
+          "intent": "只建议保留自然肤理。当前皮肤不做嘈杂纹理补偿，授权脸颊表现层承接原肤色。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "texture": "TX03",
+            "pores": [
+              "PO05"
+            ],
+            "retouch": "RT01"
+          },
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "texture",
+            "pores",
+            "retouch"
+          ]
+        }
+      ],
+      "preview": {
+        "full": "保留人物 A 的身份、五官位置、妆服与原背景。仅在已确认的发块与脸颊用半写实数字绘制。发块外缘用细描线，脸颊薄铺中间调作柔和转面。",
+        "short": "A 保留脸型和妆服。仅获准发块、脸颊半写实，发块细线，脸颊薄层柔转。",
+        "bindings": [
+          "HA",
+          "CH",
+          "B"
+        ],
+        "approvedExternalModules": [],
+        "excludedIntent": "样例以合成测试授权为前提。缺失或撤权时两模式均排除该区转译",
+        "referenceAttachmentPlan": [],
+        "requiresSyntheticFixtureGrants": [
+          {
+            "selectorId": "CH",
+            "operation": "prospective-portrait-digital-render",
+            "source": "仅为预期输出说明"
+          },
+          {
+            "selectorId": "HA",
+            "operation": "prospective-portrait-digital-render",
+            "source": "仅为预期输出说明"
+          }
+        ]
+      },
+      "entryType": "authorized-transfer",
+      "entryLabel": "人物局部绘制",
+      "typicalIntent": "适合明确想把特定叶区转为数字绘制但保留角色身份的摄影原图。",
+      "techniqueNotes": "逐人逐叶授权，按真实关系分离眼鼻口等保护区域。",
+      "registration": {
+        "stablePresetId": null,
+        "studyRevision": "discussion-r1",
+        "status": "not-runtime",
+        "grants": []
+      },
+      "objectBindings": [
+        {
+          "selectorId": "A",
+          "targetKind": "person",
+          "scope": "已绑定的原摄影人物",
+          "state": "awaiting-context",
+          "authoredInstanceId": null
+        },
+        {
+          "selectorId": "CH",
+          "targetKind": "personRegion",
+          "scope": "外脸颊体面，保护结构和五官",
+          "state": "awaiting-context",
+          "authoredInstanceId": null
+        },
+        {
+          "selectorId": "HA",
+          "targetKind": "personRegion",
+          "scope": "发块表现层与其可分轮廓",
+          "state": "awaiting-context",
+          "authoredInstanceId": null
+        },
+        {
+          "selectorId": "B",
+          "targetKind": "background",
+          "scope": "原摄影背景",
+          "state": "awaiting-context",
+          "authoredInstanceId": null
+        }
+      ],
+      "variableSelections": [
+        {
+          "variableId": "V04",
+          "label": "基础媒介",
+          "targetSelector": "CH+HA",
+          "defaultOptionId": "V04.ps37-digital-semireal",
+          "optionIds": [
+            "V04.ps37-digital-semireal"
+          ],
+          "targetSelectorIds": [
+            "CH",
+            "HA"
+          ]
+        },
+        {
+          "variableId": "V11",
+          "label": "描边",
+          "targetSelector": "HA",
+          "defaultOptionId": "V11.ps37-selective-fine-line",
+          "optionIds": [
+            "V11.ps37-selective-fine-line",
+            "V11.ps37-broken-fine-line"
+          ],
+          "targetSelectorIds": [
+            "HA"
+          ]
+        },
+        {
+          "variableId": "V13",
+          "label": "边缘软硬",
+          "targetSelector": "CH",
+          "defaultOptionId": "V13.ps37-cheek-soft-band",
+          "optionIds": [
+            "V13.ps37-cheek-soft-band",
+            "V13.ps37-cheek-firm-band"
+          ],
+          "targetSelectorIds": [
+            "CH"
+          ]
+        },
+        {
+          "variableId": "V24",
+          "label": "铺色手法",
+          "targetSelector": "CH",
+          "defaultOptionId": "V24.ps37-layered-digital-tone",
+          "optionIds": [
+            "V24.ps37-layered-digital-tone",
+            "V24.ps37-planar-tone-bridge"
+          ],
+          "targetSelectorIds": [
+            "CH"
+          ]
+        }
+      ],
+      "requiredModules": [
+        "CreationContext",
+        "人物／身份当次上下文",
+        "人物叶区与当前确认（仅转译分支）"
+      ],
+      "optionalModules": [
+        "photographic_color",
+        "camera_variation",
+        "lighting",
+        "image_quality",
+        "skin_surface",
+        "ArtStyle",
+        "ArtDirection"
+      ],
+      "nonRegisteredRecommendations": [
+        {
+          "owner": "CreationContext / 场景与姿态输入",
+          "target": "当前场景和人物",
+          "intent": "保留简单摄影背景和光向，脸颊边线及软面可单独观察。",
+          "status": "绑定前只读建议"
+        },
+        {
+          "owner": "人物与既定造型来源",
+          "target": "当前人物实例及造型版本",
+          "intent": "原妆结构、发型和服装不替换。发块若参与绘制也保持发际和实际轮廓，眼装不从线稿推断。",
+          "status": "绑定并逐项确认；无适配器时只读"
+        }
+      ],
+      "scopeProtection": {
+        "baselinePolicy": "P-01",
+        "requiresCurrentGrantsFor": [
+          "V04.ps37-digital-semireal",
+          "V11.ps37-selective-fine-line",
+          "V11.ps37-broken-fine-line",
+          "V13.ps37-cheek-soft-band",
+          "V13.ps37-cheek-firm-band",
+          "V24.ps37-layered-digital-tone",
+          "V24.ps37-planar-tone-bridge"
+        ],
+        "restrictedOperator": "prospective-portrait-digital-render",
+        "draftGrants": [],
+        "referenceDefaultSelected": false
+      },
+      "layerAssignments": {
+        "primary": "以现有模态为初始上下文，经选择才采用本卡有效属性",
+        "bindingExamples": [],
+        "fusion": {
+          "method": "by-target",
+          "secondary": "摄影背景单独保持原媒介，可与非人物框饰另区配合",
+          "boundary": "只有已批准叶区可写绘制属性，摄影与绘制禁止在同一属性位冲突叠加"
+        },
+        "explicitWinnersRequiredOnConflict": true,
+        "allowedSecondaries": 2
+      },
+      "styleIntensity": {
+        "variableId": "V34",
+        "mode": "draft-suggestion",
+        "default": "中",
+        "allowed": [
+          "弱",
+          "中",
+          "强"
+        ],
+        "controls": "仅改变已生效工艺显著程度。对摄影纯保持场景无输出，大小、范围、身份和许可不联动。"
+      },
+      "observableCriteriaAtLeast2": [
+        {
+          "id": "F1",
+          "fact": "获准发缘有可定位的细描线，轮廓与源图的发块走向一致。",
+          "inspect": "发缘与原背景交界",
+          "variableIds": [
+            "V11"
+          ]
+        },
+        {
+          "id": "F2",
+          "fact": "获准脸颊内部的绘制色面有连续中间调及柔和明暗过渡，面部结构仍和源头像匹配。",
+          "inspect": "脸颊暗侧进亮侧，眼、鼻、口与原图比对",
+          "variableIds": [
+            "V04",
+            "V13",
+            "V24"
+          ]
+        }
+      ],
+      "nearestCounterexample": {
+        "candidateId": "PS38 赛璐璐动画人像",
+        "difference": "PS38 在相同叶区用较硬的阴影色块和较少中间调。连续描线可同时存在，两者用内转面区分。",
+        "changeOnly": "只在已确认的脸颊表现面用平坦投影块和硬边，发缘细线继续保留作为对照。",
+        "hold": "同一人物与脸型、姿态、妆服、相似明暗中位与色板、镜头、光向及授权作用范围"
+      },
+      "conflictsAndExclusions": [
+        "V04、V11、V13、V24 各自验证同一当前人物和确切叶区的授权。授权仅改变画法，脸部结构、眼鼻口、妆造和身份仍按原规则保护。",
+        "没有两处叶区授权时显示各自候选。可分离的已确认叶区独立应用；无法分开时阻断。"
+      ],
+      "dynamicCases": [
+        {
+          "change": "V11 连续细线改间断细线，HA 正常授权",
+          "effect": "两模式显示暗侧断续，脸颊的独立软面维持",
+          "absent": [
+            "连续外缘"
+          ]
+        },
+        {
+          "change": "撤回 CH 或人物卡修订变化",
+          "effect": "该叶区无数字铺色。可分离且授权仍有效的其他叶区按确认结果保留",
+          "absent": [
+            "撤权脸颊的任何绘制语句"
+          ]
+        }
+      ],
+      "referencePlanIds": [
+        "PS37-W-proposal",
+        "PS37-D-proposal",
+        "PS37-N-proposal"
+      ],
+      "fullSemanticOptions": {
+        "rule": "与精简使用同一有效键；按目标生成完整句，模块建议从实际采用所有者单列",
+        "optionRefs": [
+          "V04.ps37-digital-semireal",
+          "V11.ps37-selective-fine-line",
+          "V13.ps37-cheek-soft-band",
+          "V24.ps37-layered-digital-tone"
+        ],
+        "sample": "保留人物 A 的身份、五官位置、妆服与原背景。仅在已确认的发块与脸颊用半写实数字绘制。发块外缘用细描线，脸颊薄铺中间调作柔和转面。"
+      },
+      "compactSemanticOptions": {
+        "rule": "与完整使用同一有效键；语义必需的区域、保护和许可限制不得省略",
+        "optionRefs": [
+          "V04.ps37-digital-semireal",
+          "V11.ps37-selective-fine-line",
+          "V13.ps37-cheek-soft-band",
+          "V24.ps37-layered-digital-tone"
+        ],
+        "sample": "A 保留脸型和妆服。仅获准发块、脸颊半写实，发块细线，脸颊薄层柔转。"
+      }
+    },
+    {
+      "candidateId": "PS43",
+      "familyId": "PF08",
+      "name": "古典油画肖像",
+      "outputUnit": "单张授权油画媒介模拟肖像",
+      "definition": "以较连续的底层明暗塑造人物，通过薄层透明罩染调整已有体面，在肩、面部外侧和衣料转折形成可读笔势。画布承载、绘画层和边缘层次明确分工。肖像可见真实身份结构，但局部成为画面表现，眼鼻口不可随技法夸张。",
+      "lineage": "参考欧洲油画肖像传统中的底层建模、透明罩染与画布载体。本卡选择罩染塑形为核心，与以短彩笔触为主的印象派人像形成可测近邻。具体历史时期、作者与材料不能从效果推出。",
+      "sourceIds": [
+        "P16",
+        "P18",
+        "P19"
+      ],
+      "portraitRelations": {
+        "subject": "保留头像身份和原比例，仅在经确认的脸颊外侧、衣领绘制表现层展示罩染和笔势。脸部小尺度器官与表情不移位。",
+        "styling": "原妆造、原服装轮廓及图案继承。画笔形成的色层仅落获准衣襟表面，无权真实换装。",
+        "scene": "选择用户原简单空间。可另经确认把非人物背景表现为画布底，服装与背景互不借盖。",
+        "photography": "保留源构图作为观察脚手架。柔方向光和中等光比在人物侧保留体面，真实灯位仍归光影模块。",
+        "media": "V04 油画表现为核，罩染、笔向、边缘和画布纹理各自可调。画布只能在已绑定非人物载体或经许可的已绘制皮肤之外的衣装表现区显露。"
+      },
+      "options": [
+        {
+          "id": "V04.ps43-oil-paint",
+          "variableId": "V04",
+          "label": "油画表现媒介",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "baseMedium",
+            "targetTypes": [
+              "personRegion"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "oil-paint-representation"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "皮肤及衣料以视觉媒介转译，不替换身份、身体或真实衣物。局部需逐叶授权。",
+          "visibleCriterion": "边轮廓和真实体面可和源图核对，局部能读作绘画。",
+          "full": "仅在{region}以油画表现原有结构与妆服形态",
+          "short": "仅获准区作原形油画",
+          "requiresContext": {
+            "owner": "CharacterContext",
+            "recordType": "currentSubjectGrant",
+            "match": [
+              "draftRevision",
+              "personRef",
+              "personRevision",
+              "characterRevision",
+              "leaf",
+              "operation"
+            ],
+            "requiredValues": {
+              "operation": "prospective-portrait-oil-render"
+            },
+            "evaluation": "independent-per-effective-key",
+            "checkAt": [
+              "resolve",
+              "render-full",
+              "render-short",
+              "apply"
+            ],
+            "onMissingOrRevoked": "block-person-scope",
+            "fixtureOnly": true
+          }
+        },
+        {
+          "id": "V24.ps43-thin-glaze",
+          "variableId": "V24",
+          "label": "单层透明罩染",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "colorApplication",
+            "targetTypes": [
+              "personRegion"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "single-thin-glaze"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "在已有效的底层上逐薄层施材。颜色归其他模块，本项不可替换肤色。",
+          "visibleCriterion": "罩染区下的中间调走向和底层边界均可定位。",
+          "full": "在{region}以一层透明薄罩染承接底层明暗，使底层可见",
+          "short": "脸颊薄罩染透底",
+          "requiresContext": {
+            "owner": "CharacterContext",
+            "recordType": "currentSubjectGrant",
+            "match": [
+              "draftRevision",
+              "personRef",
+              "personRevision",
+              "characterRevision",
+              "leaf",
+              "operation"
+            ],
+            "requiredValues": {
+              "operation": "prospective-portrait-oil-render"
+            },
+            "evaluation": "independent-per-effective-key",
+            "checkAt": [
+              "resolve",
+              "render-full",
+              "render-short",
+              "apply"
+            ],
+            "onMissingOrRevoked": "block-person-scope",
+            "fixtureOnly": true
+          }
+        },
+        {
+          "id": "V24.ps43-layered-glaze",
+          "variableId": "V24",
+          "label": "多层透明罩染",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "colorApplication",
+            "targetTypes": [
+              "personRegion"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "layered-transparent-glaze"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "多层在同一叶区内以色膜积累表达，不能自动制造厚涂笔脊或皮肤色偏。",
+          "visibleCriterion": "深度有递增暗部但底层继续可识别，薄层边可在局部追踪。",
+          "full": "在{region}叠两道透明薄色膜，深处加深而原底层仍透出",
+          "short": "同区叠罩染并透底",
+          "requiresContext": {
+            "owner": "CharacterContext",
+            "recordType": "currentSubjectGrant",
+            "match": [
+              "draftRevision",
+              "personRef",
+              "personRevision",
+              "characterRevision",
+              "leaf",
+              "operation"
+            ],
+            "requiredValues": {
+              "operation": "prospective-portrait-oil-render"
+            },
+            "evaluation": "independent-per-effective-key",
+            "checkAt": [
+              "resolve",
+              "render-full",
+              "render-short",
+              "apply"
+            ],
+            "onMissingOrRevoked": "block-person-scope",
+            "fixtureOnly": true
+          }
+        },
+        {
+          "id": "V23.ps43-form-follow",
+          "variableId": "V23",
+          "label": "顺褶长笔",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "strokeDirection",
+            "targetTypes": [
+              "personRegion"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "form-following-brush"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "必须当前允许并绑定衣领，单项也要检查授权。笔向不可改变衣领形制。",
+          "visibleCriterion": "笔迹沿既定褶线转向，同一接缝两边分别可辨。",
+          "full": "沿{region}原有褶向保留少量连续长笔",
+          "short": "衣领顺原褶保留长笔",
+          "requiresContext": {
+            "owner": "CharacterContext",
+            "recordType": "currentSubjectGrant",
+            "match": [
+              "draftRevision",
+              "personRef",
+              "personRevision",
+              "characterRevision",
+              "leaf",
+              "operation"
+            ],
+            "requiredValues": {
+              "operation": "prospective-portrait-oil-render"
+            },
+            "evaluation": "independent-per-effective-key",
+            "checkAt": [
+              "resolve",
+              "render-full",
+              "render-short",
+              "apply"
+            ],
+            "onMissingOrRevoked": "block-person-scope",
+            "fixtureOnly": true
+          }
+        },
+        {
+          "id": "V23.ps43-parallel-reset",
+          "variableId": "V23",
+          "label": "薄铺同向收笔",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "strokeDirection",
+            "targetTypes": [
+              "personRegion"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "parallel-final-brush"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "用于平整衣面表现。光向和弯折留来源，无原平面时不采用。",
+          "visibleCriterion": "同向短笔有明确走向，衣物图案和外廓未改变。",
+          "full": "在{region}平面以同向收笔做薄层，保留原衣纹",
+          "short": "衣领薄铺同向收笔",
+          "requiresContext": {
+            "owner": "CharacterContext",
+            "recordType": "currentSubjectGrant",
+            "match": [
+              "draftRevision",
+              "personRef",
+              "personRevision",
+              "characterRevision",
+              "leaf",
+              "operation"
+            ],
+            "requiredValues": {
+              "operation": "prospective-portrait-oil-render"
+            },
+            "evaluation": "independent-per-effective-key",
+            "checkAt": [
+              "resolve",
+              "render-full",
+              "render-short",
+              "apply"
+            ],
+            "onMissingOrRevoked": "block-person-scope",
+            "fixtureOnly": true
+          }
+        },
+        {
+          "id": "V06.ps43-fine-canvas",
+          "variableId": "V06",
+          "label": "细织画布底",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "supportAppearance",
+            "targetTypes": [
+              "region"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "fine-canvas"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "只写独立面板。画布细纹不是摄影噪声、肤质或假旧裂纹。",
+          "visibleCriterion": "底边露出细小经纬节奏，人物和主体绘制面均无通幅滤镜。",
+          "full": "仅在{region}露出低幅度的细织画布基底",
+          "short": "外围细织画布"
+        },
+        {
+          "id": "V06.ps43-medium-canvas",
+          "variableId": "V06",
+          "label": "中密画布底",
+          "typedMeaning": {
+            "owner": "ArtStyle",
+            "property": "supportAppearance",
+            "targetTypes": [
+              "region"
+            ],
+            "combinability": "同一对象叶区同属性单值",
+            "value": "medium-canvas"
+          },
+          "emitPrompt": true,
+          "technicalNotes": "不能随换载体把纹理刷进未授权人物叶区。",
+          "visibleCriterion": "经纬纹在底部无色区更可辨，方向仍一致。",
+          "full": "仅在{region}保留可定位的中密画布经纬基底",
+          "short": "外围中密画布纹"
+        }
+      ],
+      "moduleRecommendations": [
+        {
+          "owner": "photographic_color",
+          "target": "授权绘制叶区与原背景",
+          "intent": "暖灰或自然棕金方向可作预览。基础肤色严格保护，亮暗关系先对齐源图。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "PC_C04_CHROMA": [
+              "PC_C04_CHROMA_LOW"
+            ],
+            "PC_H01_SKIN_POLICY": [
+              "PC_H01_SKIN_POLICY_BASE"
+            ]
+          },
+          "referencePreset": "PC_PRE_PHOTO_016",
+          "referencePresetMode": "仅作查阅入口",
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "PC_C04_CHROMA",
+            "PC_H01_SKIN_POLICY"
+          ]
+        },
+        {
+          "owner": "camera_variation",
+          "target": "摄影底",
+          "intent": "约85 mm 等效眼平中近景或胸像。摄影构图用于原身份、接触与画面比例，不宣称绘画需要镜头。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "focal_length": "F13",
+            "shot_size": "S10",
+            "height": "H07",
+            "depth_of_field": "P04"
+          },
+          "referencePreset": "CAM07",
+          "referencePresetMode": "仅作查阅入口",
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "focal_length",
+            "shot_size",
+            "height",
+            "depth_of_field"
+          ]
+        },
+        {
+          "owner": "lighting",
+          "target": "已有 A 和背景",
+          "intent": "保留原有侧方造型光、自然阴影及双眼能读到的光线关系。建议适度光比，不把画笔调性写入灯位。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "LH": "LH04",
+            "CR": "CR03",
+            "SD": [
+              "SD02"
+            ]
+          },
+          "referencePreset": "LIGHT03",
+          "referencePresetMode": "仅作查阅入口",
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "LH",
+            "CR",
+            "SD"
+          ]
+        },
+        {
+          "owner": "image_quality",
+          "target": "源图与未转译区",
+          "intent": "参考 RAW 中性成像，保持原有解析力。油画笔触与画布纹由 ArtStyle 提供。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "sharpness": "SH03",
+            "noise": [
+              "DN01"
+            ],
+            "diffusion": "DF01"
+          },
+          "referencePreset": "IQ41",
+          "referencePresetMode": "仅作查阅入口",
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "sharpness",
+            "noise",
+            "diffusion"
+          ]
+        },
+        {
+          "owner": "skin_surface",
+          "target": "真实肤质与表现层的边界",
+          "intent": "保留源照肤理和肤色。若脸颊绘制获准，真实皮肤模块仍不改底色；未授权区域不覆盖。",
+          "adoption": "显式逐项确认后由该所有者处理",
+          "selections": {
+            "texture": "TX03",
+            "retouch": "RT01"
+          },
+          "moduleRevision": "7e9314bf03709e67e10840bdcd463c700659fbdc",
+          "endorsementState": "unaccepted",
+          "capabilityMissing": "readonly-manual",
+          "dependency": "当前模块能力、版本与目标绑定；已锁或不可分区时不采用",
+          "semanticOwnerOutput": "由该所有者编译一次",
+          "properties": [
+            "texture",
+            "retouch"
+          ]
+        }
+      ],
+      "preview": {
+        "full": "人物 A 保留身份、脸部结构及已定妆服。仅在已确认的脸颊和衣领以油画表现。脸颊外侧用一层透明薄罩染，让原体面在色膜下可辨。衣领获准区沿原褶运笔，独立外围露细织画布。",
+        "short": "A 保留原脸和妆服。仅获准脸颊与衣领用油画，罩染透底、顺褶长笔。外围细织画布。",
+        "bindings": [
+          "CH",
+          "J",
+          "CANVAS"
+        ],
+        "approvedExternalModules": [],
+        "excludedIntent": "缺少当前授权时两种提示均禁写对应人物油画属性",
+        "referenceAttachmentPlan": [],
+        "requiresSyntheticFixtureGrants": [
+          {
+            "selectorId": "CH",
+            "operation": "prospective-portrait-oil-render",
+            "source": "仅为预期输出说明"
+          },
+          {
+            "selectorId": "J",
+            "operation": "prospective-portrait-oil-render",
+            "source": "仅为预期输出说明"
+          }
+        ]
+      },
+      "entryType": "authorized-transfer",
+      "entryLabel": "人物局部油画表现",
+      "typicalIntent": "适合以摄影底图为锚、要求薄罩染及顺褶笔触的单张肖像。",
+      "techniqueNotes": "逐叶授权。画布作为独立非人物区域。",
+      "registration": {
+        "stablePresetId": null,
+        "studyRevision": "discussion-r1",
+        "status": "not-runtime",
+        "grants": []
+      },
+      "objectBindings": [
+        {
+          "selectorId": "A",
+          "targetKind": "person",
+          "scope": "原有摄影人物来源",
+          "state": "awaiting-context",
+          "authoredInstanceId": null
+        },
+        {
+          "selectorId": "CH",
+          "targetKind": "personRegion",
+          "scope": "获准的脸颊外侧绘制叶区",
+          "state": "awaiting-context",
+          "authoredInstanceId": null
+        },
+        {
+          "selectorId": "J",
+          "targetKind": "personRegion",
+          "scope": "获准的原衣领表现叶区",
+          "state": "awaiting-context",
+          "authoredInstanceId": null
+        },
+        {
+          "selectorId": "CANVAS",
+          "targetKind": "region",
+          "scope": "独立图面基底，排除人体和服装",
+          "state": "awaiting-context",
+          "authoredInstanceId": null
+        }
+      ],
+      "variableSelections": [
+        {
+          "variableId": "V04",
+          "label": "基础媒介",
+          "targetSelector": "CH+J",
+          "defaultOptionId": "V04.ps43-oil-paint",
+          "optionIds": [
+            "V04.ps43-oil-paint"
+          ],
+          "targetSelectorIds": [
+            "CH",
+            "J"
+          ]
+        },
+        {
+          "variableId": "V24",
+          "label": "铺色手法",
+          "targetSelector": "CH",
+          "defaultOptionId": "V24.ps43-thin-glaze",
+          "optionIds": [
+            "V24.ps43-thin-glaze",
+            "V24.ps43-layered-glaze"
+          ],
+          "targetSelectorIds": [
+            "CH"
+          ]
+        },
+        {
+          "variableId": "V23",
+          "label": "笔触方向",
+          "targetSelector": "J",
+          "defaultOptionId": "V23.ps43-form-follow",
+          "optionIds": [
+            "V23.ps43-form-follow",
+            "V23.ps43-parallel-reset"
+          ],
+          "targetSelectorIds": [
+            "J"
+          ]
+        },
+        {
+          "variableId": "V06",
+          "label": "载体外观",
+          "targetSelector": "CANVAS",
+          "defaultOptionId": "V06.ps43-fine-canvas",
+          "optionIds": [
+            "V06.ps43-fine-canvas",
+            "V06.ps43-medium-canvas"
+          ],
+          "targetSelectorIds": [
+            "CANVAS"
+          ]
+        }
+      ],
+      "requiredModules": [
+        "CreationContext",
+        "人物／身份当次上下文",
+        "人物叶区与当前确认（仅转译分支）"
+      ],
+      "optionalModules": [
+        "photographic_color",
+        "camera_variation",
+        "lighting",
+        "image_quality",
+        "skin_surface",
+        "ArtStyle",
+        "ArtDirection"
+      ],
+      "nonRegisteredRecommendations": [
+        {
+          "owner": "CreationContext / 场景与姿态输入",
+          "target": "当前场景和人物",
+          "intent": "选择用户原简单空间。可另经确认把非人物背景表现为画布底，服装与背景互不借盖。",
+          "status": "绑定前只读建议"
+        },
+        {
+          "owner": "人物与既定造型来源",
+          "target": "当前人物实例及造型版本",
+          "intent": "原妆造、原服装轮廓及图案继承。画笔形成的色层仅落获准衣襟表面，无权真实换装。",
+          "status": "绑定并逐项确认；无适配器时只读"
+        }
+      ],
+      "scopeProtection": {
+        "baselinePolicy": "P-01",
+        "requiresCurrentGrantsFor": [
+          "V04.ps43-oil-paint",
+          "V24.ps43-thin-glaze",
+          "V24.ps43-layered-glaze",
+          "V23.ps43-form-follow",
+          "V23.ps43-parallel-reset"
+        ],
+        "restrictedOperator": "prospective-portrait-oil-render",
+        "draftGrants": [],
+        "referenceDefaultSelected": false
+      },
+      "layerAssignments": {
+        "primary": "以现有模态为初始上下文，经选择才采用本卡有效属性",
+        "bindingExamples": [],
+        "fusion": {
+          "method": "by-target",
+          "secondary": "保持原摄影的身份/构图，仅让独立背景基底露画布",
+          "boundary": "选择一个已获准基础媒介。局部的罩染可在合法底层上建立，不能同时接受互斥硬平涂"
+        },
+        "explicitWinnersRequiredOnConflict": true,
+        "allowedSecondaries": 2
+      },
+      "styleIntensity": {
+        "variableId": "V34",
+        "mode": "draft-suggestion",
+        "default": "中",
+        "allowed": [
+          "弱",
+          "中",
+          "强"
+        ],
+        "controls": "仅改变已生效工艺显著程度。对摄影纯保持场景无输出，大小、范围、身份和许可不联动。"
+      },
+      "observableCriteriaAtLeast2": [
+        {
+          "id": "F1",
+          "fact": "脸颊或同一获准区的罩染薄膜下仍保留一段清楚底层过渡，重色处由透叠产生。",
+          "inspect": "脸颊靠外的明暗转面及薄层交界",
+          "variableIds": [
+            "V04",
+            "V24"
+          ]
+        },
+        {
+          "id": "F2",
+          "fact": "衣领笔势随原衣褶组织；邻近非人物基底可看到独立画布经纬。",
+          "inspect": "衣襟、褶线与基底各取一个部分",
+          "variableIds": [
+            "V23",
+            "V06"
+          ]
+        }
+      ],
+      "nearestCounterexample": {
+        "candidateId": "PS44 印象派笔触肖像",
+        "difference": "PS44 用方向可辨的短笔并置构成局部色面。PS43 可见大块连贯底色与薄膜下的连续转面。",
+        "changeOnly": "在相同授权叶区切换成短笔面，不换色板、裁幅、肤色、妆服或光向。采用同样底部画布。",
+        "hold": "人物及其姿势、镜头、配色、打光、衣服结构、所有授权边界"
+      },
+      "conflictsAndExclusions": [
+        "每个人物属性均核验当前人物、人物卡及叶区的油画授权；改变画布叶区时不自动向脸扩区。",
+        "已有妆造、衣服图案或眼口锁优先。锁与画法无法分区时停止。导入或继续创作须重新核验现行授权。"
+      ],
+      "dynamicCases": [
+        {
+          "change": "V24 单层改两层罩染",
+          "effect": "同一叶区改以两道薄膜继续透底，衣领和基底不受牵连",
+          "absent": [
+            "单层罩染旧值",
+            "真实肌肤替换"
+          ]
+        },
+        {
+          "change": "V23 衣领授权有效，但脸部授权已撤或过期",
+          "effect": "在条件允许分区时只保留衣领已授权表现；若不能分区则暂停",
+          "absent": [
+            "未获准的脸颊罩染"
+          ]
+        }
+      ],
+      "referencePlanIds": [
+        "PS43-W-proposal",
+        "PS43-D-proposal",
+        "PS43-N-proposal"
+      ],
+      "fullSemanticOptions": {
+        "rule": "与精简使用同一有效键；按目标生成完整句，模块建议从实际采用所有者单列",
+        "optionRefs": [
+          "V04.ps43-oil-paint",
+          "V24.ps43-thin-glaze",
+          "V23.ps43-form-follow",
+          "V06.ps43-fine-canvas"
+        ],
+        "sample": "人物 A 保留身份、脸部结构及已定妆服。仅在已确认的脸颊和衣领以油画表现。脸颊外侧用一层透明薄罩染，让原体面在色膜下可辨。衣领获准区沿原褶运笔，独立外围露细织画布。"
+      },
+      "compactSemanticOptions": {
+        "rule": "与完整使用同一有效键；语义必需的区域、保护和许可限制不得省略",
+        "optionRefs": [
+          "V04.ps43-oil-paint",
+          "V24.ps43-thin-glaze",
+          "V23.ps43-form-follow",
+          "V06.ps43-fine-canvas"
+        ],
+        "sample": "A 保留原脸和妆服。仅获准脸颊与衣领用油画，罩染透底、顺褶长笔。外围细织画布。"
+      }
+    }
+  ]
+}
