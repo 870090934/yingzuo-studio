@@ -1,12 +1,14 @@
 import {useId, useRef, useState, type RefObject} from 'react';
-import type {Context, Difference, Inspection, LookSummary, Mode, Origin, Owner, Reason, Slot} from '../../shared/portrait-look';
+import type {Context, Difference, Inspection, LookSummary, Mode, Origin, Owner, Reason, Receipt, Slot} from '../../shared/portrait-look';
 import {AssetImage} from '../common';
-import {groupDifferences, type ReadOnlyPortraitLook} from './read-only';
+import {groupDifferences, type LookReadService} from './read-only';
 import {useReadOnlyLook} from './use-read-only-look';
+import {LookConfirmationDialog,LookOperationNotice,LookReceiptHistory} from './PortraitLookOperations';
+import {changeLabels,confirmationRows,modeLabels,ownerLabels} from './operation-display';
+import {requestKey} from './operation-requests';
+import {useLookOperations} from './use-look-operations';
+import type {LookWrites} from './write-client';
 
-const modes: Record<Mode,string> = {full:'完整', short:'精简'};
-const owners: Record<Owner,string> = {camera_variation:'相机变化', photographic_color:'摄影色彩'};
-const changeNames: Record<Difference['kind'],string> = {add:'新增',replace:'替换',remove:'移除',reconfirm:'重新确认'};
 const stateNames: Record<Difference['state'],string> = {
   available:'可预览', locked:'已锁定', conflict:'有冲突', permission:'需授权', unsupported:'不可用', adopted:'已在草稿中',
 };
@@ -98,7 +100,7 @@ const originLabel=(origin:Origin|null, look:LookSummary)=>{
   const source=look.id===origin.look.id&&look.revision===origin.look.revision?look.title:origin.look.id;
   const revision=origin.look.revision;
   const displayRevision=revision.length>14?revision.slice(0,12)+'…':revision;
-  return source+' · '+displayRevision+(origin.receiptId?' · 回执 '+origin.receiptId:'');
+  return source+' · '+displayRevision+(origin.receiptId?' · 回执 '+origin.receiptId.slice(0,8)+'…':'');
 };
 const valueLabel=(value:Difference['before'])=>value?.display??'未设置';
 const targetLabels: Record<string,string> = {frame:'当前画面', subject:'当前人物'};
@@ -107,7 +109,7 @@ function DifferenceLine({row, checked, look, pick}:{
   row:Difference; checked:boolean; look:LookSummary; pick:(checked:boolean)=>void;
 }) {
   const id=useId();
-  const name=<><span>{owners[row.owner]}</span><strong>{row.name}</strong></>;
+  const name=<><span>{ownerLabels[row.owner]}</span><strong>{row.name}</strong></>;
   const before=originLabel(row.beforeOrigin,look);
   const after=originLabel(row.afterOrigin,look);
   return <li className={'pl-difference'+(checked?' selected':'')+(row.source==='derived'?' pl-derived':'')}>
@@ -115,11 +117,11 @@ function DifferenceLine({row, checked, look, pick}:{
       {row.source==='selection'?<label>
         <input type="checkbox" checked={checked} aria-describedby={id} onChange={event=>pick(event.target.checked)}/>{name}
       </label>:<div className="pl-derived-label">{name}<span>随主项预览</span></div>}
-      <span className="pl-kind">{changeNames[row.kind]}</span>
+      <span className="pl-kind">{changeLabels[row.kind]}</span>
       <span className={'pl-state '+row.state}>{stateNames[row.state]}</span>
     </div>
     <dl className="pl-comparison">
-      <div><dt>原值</dt><dd>{valueLabel(row.before)}{before&&<small>{before}</small>}</dd></div>
+      <div><dt>原值</dt><dd>{valueLabel(row.before)}{before&&<small title={row.beforeOrigin?.kind==='look'?row.beforeOrigin.receiptId:undefined}>{before}</small>}</dd></div>
       <div><dt>建议</dt><dd>{row.kind==='remove'?'移除该项':valueLabel(row.after)}{after&&<small>{after}</small>}</dd></div>
     </dl>
     <p className="pl-reason" id={id}>{[targetLabels[row.target]??row.target,row.reason?.message].filter(Boolean).join(' · ')}</p>
@@ -136,8 +138,14 @@ function ReasonFeedback({reason}: {reason?:Reason}) {
 const recoveryCodes = new Set<Reason['code']>(['LOCKED','CONFLICT','PERMISSION_REQUIRED','REBUILD_OWNER']);
 const emptyNames: ReadonlyMap<string,string> = new Map();
 
-export function PortraitLookReadOnly({service, subscribe, onOpenOwner, unsynced, assetNames=emptyNames}: {
-  service?:ReadOnlyPortraitLook;
+type Reviewed =
+  | {action:'apply'; view:Inspection; rows:readonly Difference[]}
+  | {action:'undo'; view:Inspection; receipt:Receipt; rows:readonly Difference[]};
+
+export function PortraitLookReadOnly({service, subscribe, writes, onDraftChanged, onOpenOwner, unsynced, assetNames=emptyNames}: {
+  service?:LookReadService;
+  writes?:LookWrites;
+  onDraftChanged?:()=>void;
   subscribe?:Parameters<typeof useReadOnlyLook>[1];
   onOpenOwner?:(owner:Owner)=>void;
   unsynced?:boolean;
@@ -149,6 +157,19 @@ export function PortraitLookReadOnly({service, subscribe, onOpenOwner, unsynced,
   const previewHeading=useRef<HTMLHeadingElement>(null);
   const diffId=useId(), previewId=useId();
   const [copyNotice,setCopyNotice]=useState<{response:Inspection;text:string}>();
+  const [reviewed,setReviewed]=useState<Reviewed>();
+  const writeDirectory=writes&&directory?.schema===2?directory:undefined;
+  const hasWriteSession=!!writes&&state.lastDirectory?.schema===2;
+  const operations=useLookOperations({directory:writeDirectory,writes,refresh:state.refresh,onCommitted:onDraftChanged});
+  const canWrite=!!writeDirectory&&!unsynced&&!operations.pending&&response?.context.authority==='current';
+  const confirmRows=response?.bodyState==='candidate'&&!response.stopReason&&response.approval?confirmationRows(response):undefined;
+  const receipts=writeDirectory&&response?response.receipts.filter(receipt=>receipt.creationKey===writeDirectory.creationKey):[];
+  const visibleNotices=operations.statuses.filter(item=>['submitting','checking','unknown'].includes(item.state));
+  const lastSettled=operations.statuses.filter(item=>!['submitting','checking','unknown'].includes(item.state)).at(-1);
+  if(lastSettled)visibleNotices.push(lastSettled);
+  const reviewedReceipt=reviewed?.action==='undo'?receipts.find(receipt=>receipt.id===reviewed.receipt.id):undefined;
+  const validConfirmation=!!reviewed&&!!canWrite&&reviewed.view===response&&
+    (reviewed.action==='apply'?!!confirmRows:reviewedReceipt?.canUndo===true);
   const groups=groupDifferences(rows??[]);
   const derivedSelection=new Set(response?.confirmationIds);
   const context=response?.context??directory?.context;
@@ -166,19 +187,36 @@ export function PortraitLookReadOnly({service, subscribe, onOpenOwner, unsynced,
     heading.current?.scrollIntoView({block:'start'});
     heading.current?.focus({preventScroll:true});
   }
+  function reviewUndo(receipt:Receipt) {
+    if (response&&canWrite&&receipt.canUndo) {
+      setReviewed({action:'undo',view:response,receipt,rows:receipt.writes.map(row=>row.difference)});
+    }
+  }
+  function submitReviewed() {
+    if (!reviewed||!validConfirmation||!writeDirectory) return;
+    const labels={creationLabel:reviewed.view.context.person?.displayName??reviewed.view.context.name,lookTitle:reviewed.action==='undo'?reviewed.receipt.lookTitle:look?.title};
+    const creationKey=writeDirectory.creationKey;
+    if (reviewed.action==='apply'&&reviewed.view.approval) {
+      void operations.submit(creationKey,{action:'apply',approval:reviewed.view.approval},labels,()=>state.clear(state.chosen));
+    } else if (reviewed.action==='undo') {
+      void operations.submit(creationKey,{action:'undo',receiptId:reviewed.receipt.id},labels);
+    }
+    setReviewed(undefined);
+  }
   async function copyBody() {
     if (!response || body===undefined) return;
     try {
       await navigator.clipboard.writeText(body);
-      setCopyNotice({response,text:'已复制'+modes[mode]+'正文。'});
+      setCopyNotice({response,text:'已复制'+modeLabels[mode]+'正文。'});
     } catch {
       setCopyNotice({response,text:'无法访问剪贴板，请在正文中手动复制。'});
     }
   }
 
-  return <section className="pl" aria-label="PortraitLook 只读预览">
+  return <section className="pl" aria-label={hasWriteSession?'PortraitLook 采用与回执':'PortraitLook 只读预览'}>
     <div className="pl-intro">
-      <strong>里程碑 A · 只读预览</strong>
+      <strong>{hasWriteSession?'里程碑 B · 采用与回执':'里程碑 A · 只读预览'}</strong>
+      {hasWriteSession&&<p>人像风格生成将在后续阶段接入。</p>}
       <p>使用已保存的创作条件。勾选参数可比较正文。</p>
       {unsynced&&<p role="status">工作台有未同步的编辑，预览以已保存内容为准。</p>}
     </div>
@@ -212,11 +250,11 @@ export function PortraitLookReadOnly({service, subscribe, onOpenOwner, unsynced,
           <summary>当前有效参数</summary>
           <ul>{response.effective.map(item=><li key={item.effectiveKey}>
             {(rows?.find(row=>row.effectiveKey===item.effectiveKey)?.name??'已保存参数')} · {item.value.display}
-            <small>{originLabel(item.origin,look)}</small>
+            <small title={item.origin.kind==='look'?item.origin.receiptId:undefined}>{originLabel(item.origin,look)}</small>
           </li>)}</ul>
         </details>}
         {onOpenOwner&&recoveryOwners.size>0&&<div className="pl-actions">
-          {[...recoveryOwners].map(owner=><button type="button" key={owner} onClick={()=>onOpenOwner(owner)}>打开{owners[owner]}配置器</button>)}
+          {[...recoveryOwners].map(owner=><button type="button" key={owner} onClick={()=>onOpenOwner(owner)}>打开{ownerLabels[owner]}配置器</button>)}
         </div>}
       </section>
       <aside className="pl-panel pl-preview" aria-labelledby={previewId}>
@@ -224,8 +262,8 @@ export function PortraitLookReadOnly({service, subscribe, onOpenOwner, unsynced,
         <p className="pl-body-state" role="status">{response?bodyLabels[response.bodyState]:
           state.expired?'预览已过期':state.loading?'正在读取预览…':state.error?'读取失败':'暂无正文'}</p>
         <div className="pl-modes" role="group" aria-label="正文模式">
-          {(Object.keys(modes) as Mode[]).map(key=><button type="button" key={key} aria-pressed={mode===key}
-            onClick={()=>state.setMode(key)}>{modes[key]}</button>)}
+          {(Object.keys(modeLabels) as Mode[]).map(key=><button type="button" key={key} aria-pressed={mode===key}
+            onClick={()=>state.setMode(key)}>{modeLabels[key]}</button>)}
         </div>
         <div className="pl-body" role="region" aria-label="正文原文" aria-busy={state.loading} tabIndex={0}>
           {body!==undefined?<pre>{body}</pre>:<p>{state.loading?'等待本次读取。':'当前没有可复制的正文。'}</p>}
@@ -238,12 +276,32 @@ export function PortraitLookReadOnly({service, subscribe, onOpenOwner, unsynced,
         {response&&response.picked.length>0&&<p className="pl-hint">已选 {response.picked.length} 个主项，成组差异 {response.confirmationIds.length} 项。</p>}
         {dismissed&&<p className="pl-hint" role="status">部分选择已失效。可清除选择后重新勾选。</p>}
         <div className="pl-actions">
-          {state.chosen.length>0&&<button type="button" onClick={state.clear}>清除选择</button>}
+          {state.chosen.length>0&&<button type="button" onClick={()=>state.clear()}>清除选择</button>}
           <button type="button" onClick={state.refresh}>刷新预览</button>
           <button type="button" disabled={body===undefined} onClick={()=>void copyBody()}>复制正文</button>
+          {hasWriteSession&&<button type="button" className="pl-op-submit" disabled={!canWrite||!confirmRows}
+            onClick={()=>{if(response&&confirmRows&&canWrite)setReviewed({action:'apply',view:response,rows:confirmRows});}}>检查并确认</button>}
         </div>
         {copyNotice&&copyNotice.response===response&&<p className="pl-hint" role="status">{copyNotice.text}</p>}
+        {hasWriteSession&&<>
+          {visibleNotices.map(item=>{
+            const receipt=receipts.find(row=>row.creationKey===item.creationKey&&row.requestId===item.requestId);
+            const creationLabel=receipt?.subject??item.creationLabel??
+              (item.creationKey!==state.lastDirectory?.creationKey?'其他创作':undefined);
+            return <LookOperationNotice key={requestKey(item)}
+              notice={{...item,creationLabel,lookTitle:receipt?.lookTitle??item.lookTitle}}
+              onCheck={writeDirectory?()=>void operations.check(item):undefined} onRefresh={state.refresh}/>;
+          })}
+          {response&&<LookReceiptHistory receipts={receipts} pending={!canWrite}
+            onUndo={writeDirectory?reviewUndo:undefined}/>}
+        </>}
       </aside>
     </div>
+    {reviewed&&<LookConfirmationDialog action={reviewed.action} rows={reviewed.rows}
+      description={reviewed.action==='apply'?
+        [reviewed.view.context.name,reviewed.view.context.person?.displayName,look?.title,modeLabels[reviewed.view.mode]+'正文'].filter(Boolean).join(' · '):
+        [reviewed.receipt.subject,reviewed.receipt.lookTitle,'回执 '+reviewed.receipt.id].join(' · ')}
+      blockedReason={validConfirmation?undefined:'当前确认依据已失效，请返回检查后重新预览。'}
+      fallback={previewHeading} onClose={()=>setReviewed(undefined)} onSubmit={submitReviewed}/>}
   </section>;
 }
