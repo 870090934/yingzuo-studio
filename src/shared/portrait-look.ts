@@ -59,10 +59,15 @@ export interface PortraitLookAPI {
 }
 /** 后台专用。已有 job.create 返回 Job[]；界面没有传入或编辑 FrozenLook 的能力。 */
 export interface LookEnqueueBinding { schema:1; creationKey:string; expectedDraftRevision:string; expectedPreviewDigest:string }
+/** Preview accepts the normal workbench request. A confirming client sends just the binding and that request. */
+export type LookGenerationMessage =
+ | {op:'portraitLook.generationPreview';schema:1;request:import('./types').CreateRequest}
+ | {op:'job.create';lookBinding:LookEnqueueBinding;request:import('./types').CreateRequest};
+export interface LookGenerationPreview { binding:LookEnqueueBinding; frozen:FrozenLook }
 export interface FrozenLook {
   schema: 1; required: readonly ['portrait-look.v1']; creationKey: string; draftRevision: string;
   look: Ref; shot: Ref; person: NonNullable<Context['person']>; receiptIds: readonly string[];
-  owners: readonly OwnerRef[]; adopted: readonly {effectiveKey:string; value:Value|null; owner:OwnerRef; sourceLook:Ref; receiptId:string}[];
-  attachments: readonly Slot[]; ratio: Ratio; mode: Mode; full: string; short: string; selectedTextDigest: string;
+  owners: readonly OwnerRef[]; adopted: readonly {effectiveKey:string; value:Value|null; owner:OwnerRef; sourceLook:Ref; lookTitle:string; parameterName:string; mode:Mode; receiptId:string}[];
+  attachments: readonly (Slot & {contentSha256:string})[]; ratio: Ratio; mode: Mode|'mixed'; full: string; short: string; selectedText: string; selectedTextDigest: string; channelText: string;
   provider: 'codex'|'chatgpt'|'evolink'; adoptedPalette?: Ref;
 }

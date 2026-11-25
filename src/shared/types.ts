@@ -48,6 +48,7 @@ export interface Template {
 }
 export interface IdentitySnapshot { cardId: string; name: string; versionId?: string; referenceIds: string[]; description: string; portraitAssetId?:string; portraitAssetIds?:string[]; sourceAssetId?:string }
 export interface Snapshot {
+  frozenLook?:import('./portrait-look').FrozenLook;
   reverseModel?:'gemini-4-neon';
   additionalIdentities?:IdentitySnapshot[];
   palette?:import('./palette').PaletteColor[];
@@ -121,6 +122,7 @@ export interface Connection {
   codexVersion?: string; checks?: {reverse?: CheckResult; generate?: CheckResult; reference?: CheckResult};
 }
 export interface AppState {
+  lookGeneration?:{active:boolean; supported:true};
   assets: AssetMeta[]; cards: CharacterCard[]; templates: Template[]; jobs: Job[];
   creations: Creation[]; prefs: Preferences; connection: Connection;
   draft: WorkbenchDraft;

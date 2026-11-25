@@ -301,6 +301,15 @@ export async function importBackup(db:Store,bytes:Uint8Array,policy:'keep'|'copy
  const maps:Record<string,Map<string,string>>={};const existing:Record<string,Set<string>>={};const groups=new Map<string,string>();
  for(const table of ['assets','cards','templates','jobs','creations'] as const){existing[table]=new Set((await db.all(table)).map(x=>x.id));maps[table]=new Map(m[table].map(x=>[x.id,policy==='copy'&&existing[table].has(x.id)?uid():x.id]));}
  const remap=(table:string,id:string)=>maps[table].get(id)??id;
+ // Frozen receipt and attachment coordinates are historical facts. A copy that
+ // reassigns them could later send different images under the original receipt.
+ for(const {snapshot} of [...m.jobs,...m.creations]){
+  const f=snapshot.frozenLook;if(!f)continue;
+  if(f.schema!==1||!Array.isArray(f.adopted)||!Array.isArray(f.attachments)||!f.person?.card?.id)
+   throw Error('人像风格冻结记录不兼容');
+  if(remap('cards',f.person.card.id)!==f.person.card.id||f.attachments.some(a=>remap('assets',a.asset.id)!==a.asset.id))
+   throw Error('人像风格历史依赖原始人物及参考编号，请在空资料中恢复完整备份');
+ }
  const prefs=cleanPrefs(m.prefs),ops=await prepareParameterRestore(db,m,policy,id=>remap('assets',id),prefs);
  // "保留现有"必须保留相同内容，不能将新作品静默绑定到同ID的不同人物或图片。
  if(policy==='keep')for(const table of ['assets','cards','templates'] as const)for(const value of m[table])if(existing[table].has(value.id)){

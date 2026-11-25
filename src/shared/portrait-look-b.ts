@@ -7,7 +7,7 @@ export interface LookHistory { creationKey:string; receipts:readonly Receipt[] }
 export interface WriteDirectory extends Omit<Directory, 'schema'|'readOnly'> {
   schema: 2;
   readOnly: false;
-  features: { persistentReceipts: true; undo: true; lookGeneration: false; history?:true; settleMissing?:true };
+  features: { persistentReceipts: true; undo: true; lookGeneration: boolean; history?:true; settleMissing?:true };
 }
 export interface PortraitLookWriteAPI {
   open(): Promise<WriteDirectory>;

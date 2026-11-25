@@ -1,4 +1,5 @@
-import {LookDraft} from './look-draft';
+import {planLookGeneration} from './look-generation';
+import {same,LookDraft} from './look-draft';
 import {LookWriter} from './look-write';
 import {createLookAPI} from './portrait-look';
 import {readLookContext} from './look-context';
@@ -60,6 +61,7 @@ const tokens=new Map<number,string>();
 const overlays=new OverlayStateStore(chrome.storage.local,chrome.storage.session);
 const drafts=new DraftStore(workbench);
 function enqueueCurrent<T>(requests:CreateRequest[],run:()=>Promise<T>,preparation=false){
+  if(!requests.length)return run(); // A preparation-only job never consumes a Look or locks the editor.
   return drafts.serialize(async()=>{
    for(const request of requests)await workbench.guardGeneration(request,preparation);
    return run();
@@ -72,9 +74,10 @@ web.onSettled=id=>{void store.all('jobs').then(list=>Promise.allSettled(list.fil
 const recoverStructure=async()=>recoverVisualResults(store,drafts,(await workbench.get('draft')).draft as WorkbenchDraft|undefined);
 const ready=(async()=>{await applyRequestedEvolinkDefault(chrome.storage.local);await store.seed();await workbench.recover();await recoverStructure();await jobs.recover();})();
 async function getState():Promise<AppState>{
- const [assets,cards,templates,records,creations,d]=await Promise.all([store.all('assets'),store.all('cards'),store.all('templates'),store.all('jobs'),store.all('creations'),workbench.get(['draft','colorRevision','prefs'])]);
- return {assets,cards,templates,jobs:records,creations,prefs:preferencesWithDefaults(d.prefs as Partial<Preferences>|undefined),
-  connection:native.connection,draft:d.draft??{},colorRevision:typeof d.colorRevision==='string'?d.colorRevision:''};
+ const [assets,cards,templates,records,creations,ledger]=await Promise.all([store.all('assets'),store.all('cards'),store.all('templates'),store.all('jobs'),store.all('creations'),workbench.current()]);
+ const values:Partial<Pick<AppState,'prefs'|'draft'|'colorRevision'>>=ledger??await chrome.storage.local.get(['draft','colorRevision','prefs'])??{};
+ return {lookGeneration:{supported:true,active:Object.values(ledger?.keys??{}).some(k=>k.origin?.kind==='look')},assets,cards,templates,jobs:records,creations,prefs:preferencesWithDefaults(values.prefs as Partial<Preferences>|undefined),
+  connection:native.connection,draft:values.draft??{},colorRevision:typeof values.colorRevision==='string'?values.colorRevision:''};
 }
 async function add(blob:Blob,name:string,sourceUrl?:string,pageUrl?:string,setDraft=true){
  // Exact bytes from the same source reuse their asset, so repeated hover clicks deduplicate.
@@ -311,12 +314,24 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  case 'template.move':{const list=(await store.all('templates')).filter(t=>!t.deletedAt).sort((a,b)=>a.sortOrder-b.sortOrder);const t=list.find(t=>t.id===m.id);if(!t)return false;const own=list.filter(x=>x.kind===t.kind);const i=own.findIndex(x=>x.id===t.id),to=i+(m.direction===-1?-1:1);if(to>=0&&to<own.length){[own[i],own[to]]=[own[to],own[i]];await store.write(own.map((value,sortOrder)=>({table:'templates',value:{...value,sortOrder}})));}await broadcast();return true;}
  case 'template.delete':{const t=await store.get('templates',m.id);if(t){t.deletedAt=Date.now();t.isDefault=false;await store.put('templates',t);const p=await prefs();const next=(await store.all('templates')).find(x=>x.kind===t.kind&&!x.deletedAt);if(p.quick.reverseTemplateId===t.id)p.quick.reverseTemplateId=next?.id??'';if(p.defaultContinueId===t.id)p.defaultContinueId=next?.id??'';if(p.quick.inputs?.bodyTemplateId===t.id)delete p.quick.inputs.bodyTemplateId;if(p.quick.inputs?.generationRecipeId===t.id){delete p.quick.inputs.generationRecipeId;p.quick.inputs.recipe=false;}await savePrefs(p);}await broadcast();return true;}
  case 'prefs.save':{const patch=m.prefs??{};const p=await savePrefs(current=>({...current,...patch,quick:{...current.quick,...patch.quick},panels:{...current.panels,...patch.panels}}));await broadcast();return p;}
- case 'job.create':return enqueueCurrent([m.request],()=>jobs.create(m.request));
+ case 'portraitLook.generationPreview':{
+  if(m.schema!==1)throw Error('人像风格生成接口版本不可用');
+  return drafts.serialize(async()=>(await planLookGeneration(workbench,m.request))?.preview??null);
+ }
+ case 'job.create':{
+  if(m.lookBinding!==undefined)return drafts.serialize(async()=>{
+   const plan=await planLookGeneration(workbench,m.request);
+   if(!plan||!same(plan.preview.binding,m.lookBinding))throw Error('生成预览已失效，请按当前工作台重新预览');
+   return jobs.create(m.request,plan.snapshot,plan.guards);
+  });
+  return enqueueCurrent([m.request],()=>jobs.create(m.request));
+ }
  case 'job.continueMany':return enqueueCurrent(m.requests,()=>jobs.continueMany(m.requests));
  case 'job.prepare':{const expected=(await workbench.get('draft')).draft??{};const prepared=await enqueueCurrent(m.generateAfter===true?[m.request]:[],()=>jobs.prepare(m.request,normalizeOutputs(m.outputs),m.generateAfter===true),true);if(await drafts.bindPreparationJobs(m.request.sourceId,prepared,expected))await broadcast();return prepared;}
  case 'job.regenerate':{
   const c=await store.get('creations',m.creationId);if(!c)throw new Error('找不到原作品');
   const snapshot=structuredClone(c.snapshot);
+  if(snapshot.frozenLook)return jobs.create({kind:'generate',forceNew:true},snapshot);
   // Older reverse-then-generate jobs retained the unused generic recipe in their metadata.
   if(snapshot.template?.photography&&!snapshot.generationRecipe){
    const parent=await store.get('jobs',c.jobId);
