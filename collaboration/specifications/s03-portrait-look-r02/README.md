@@ -1,4 +1,6 @@
-# PortraitLook R02 · 人像风格卡跨模块实施契约
+# PortraitLook · 跨模块实施契约与重放入口
+
+**当前审核版本为 R03。** [六项 P1、两项 P2 的整改矩阵及复现命令](R03-整改矩阵.md) · [旧版反例实测](audit/red.json) · [新版逐镜冻结、最终正文与附件](audit/green.json)。下文保留 R02 的设计背景与当时的证据范围；当前可执行协议及差异以 R03 为准。
 
 **审查对象**是“同一张人像卡如何提出、裁决和冻结一组修改”。产品卡、模块编译器、用户确认和发送许可有四个独立的版本边界。一张纯摄影卡可以没有 ArtStyle，一条局部画法也不能代表整人换装。此目录是独立的设计与可执行参照，入口为 [离线重放](#复现)。当前工作台没有注册这个入口。
 
@@ -8,8 +10,10 @@
 |---|---|---|
 | [#21 独审三项 P1 · c2561ac](https://github.com/870090934/yingzuo-studio/pull/21#pullrequestreview-6060141728) | Look 有独立读模型、逐项建议、确认消息和回执。所有者提供实际语义和正文。人物／镜头／通道许可只由宿主签发。 | 下文的事务、逐键矩阵和保护表 |
 | [#22 P0 · ce29a0a](../s03-portrait-look-p0/README.md) | 沿用 parameter-catalog、各库 preview、makeSnapshot、generationPrompt、snapshotReferences。在不可分的旧块上禁止伪造局部编辑。现有 expectedDraft 和 S02 colorRevision 只覆盖部分写入。 | [P0 源码探针](../s03-portrait-look-p0/baseline.test.ts)，[R02 重放](replay.test.mjs) |
-| [#24 最新可读独审 · 055a150](https://github.com/870090934/yingzuo-studio/pull/24#pullrequestreview-6060588258) 和 [内容增补 · 65ac97d](https://github.com/870090934/yingzuo-studio/tree/65ac97dc34253ac4dbd0bff80491c41d7854b12a/collaboration/specifications/s03-art-direction/portrait-first/research-first8/r02) | 原件、增补和独审分别标记。PS13 是相册输出，PS31 是局部技法，PS18 是拍摄。PS25／37／43 的未确认造型、全身衣物和新画法留在建议栏；图例计划及待批复用图无模型发送权。 | 目标映射、首批场景表；重放只使用固定库选项和合成身份 |
+| [#24 首轮独审 · 055a150](https://github.com/870090934/yingzuo-studio/pull/24#pullrequestreview-6060588258) 和 [内容增补 · 65ac97d](https://github.com/870090934/yingzuo-studio/tree/65ac97dc34253ac4dbd0bff80491c41d7854b12a/collaboration/specifications/s03-art-direction/portrait-first/research-first8/r02) | 原件、增补和独审分别标记。PS13 是相册输出，PS31 是局部技法，PS18 是拍摄。PS25／37／43 的未确认造型、全身衣物和新画法留在建议栏；图例计划及待批复用图无模型发送权。 | 目标映射、首批场景表；重放只使用固定库选项和合成身份 |
 | [S02 · 7e9314b](https://github.com/870090934/yingzuo-studio/tree/7e9314bf03709e67e10840bdcd463c700659fbdc/src/shared)；[D1 · ec6053f](https://github.com/870090934/yingzuo-studio/blob/ec6053fd46be75c6bec06ba4e148fc126cb7bf32/scripts/art-style-e01/preview.mjs) | S02 的库和最终正文构造器从固定 Git 对象直接执行；D1 读取经过审核的 r3 选项与目标类型，本轮没有给 D1 新增选项。 | [运行器](replay.py)、[最终正文与附件证据](replay-evidence.json) |
+
+R03 另核对了 [#24 增量独审 6060866297](https://github.com/870090934/yingzuo-studio/pull/24#pullrequestreview-6060866297) 及 [09076ee 内容勘误](https://github.com/870090934/yingzuo-studio/tree/09076ee39e859c7b19020ca947a12bb837d90efc/collaboration/specifications/s03-art-direction/portrait-first/research-first8/r02/delta-01)。衣装锚点、局部与全人物承诺、F05/F08 精确输入和 F11 互斥分别见 R03 矩阵。
 
 ## 权威数据及所有者
 
@@ -87,14 +91,13 @@ sourceCommit 标识代码及随附原始数据；libraryVersion 标识库发布�
 | 瓷糖局部与整套造型 | 单选配色、选饰面、确认全幅拍摄分别标注交付范围；独立全身和近景核对。 |
 | 受授权的人物转译 | PS37／43 按叶区验收，只有头发／外颊／衣领等各自获得批准后才表达对应画法。相同许可范围内作近邻比较。 |
 
-### 复现
+### R02 历史测试及兼容重放
 
 完整 Git 克隆需包含固定 S02 和 D1 对象，若为浅克隆，先获取相应 PR 的历史。Node 24、Python 3.12+，在本分支根目录安装锁文件依赖后运行：
 
 ```powershell
 npm ci
 node --import tsx --test collaboration/specifications/s03-portrait-look-p0/baseline.test.ts
-$env:PORTRAIT_EVIDENCE = Join-Path $PWD 'collaboration/specifications/s03-portrait-look-r02/replay-evidence.json'
 python collaboration/specifications/s03-portrait-look-r02/replay.py
 git diff --exit-code -- collaboration/specifications/s03-portrait-look-r02/replay-evidence.json
 ```

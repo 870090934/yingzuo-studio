@@ -1,194 +1,142 @@
-import {createHash, randomUUID} from 'node:crypto';
+import {randomUUID} from 'node:crypto';
+import {compile,resolve,must,ref,hash,revision} from './owners.mjs';
 
-export function digest(value) {
-  const canonical = item => {
-    if (Array.isArray(item)) return item.map(canonical);
-    if (item && typeof item === 'object') {
-      return Object.fromEntries(Object.keys(item).sort().map(k => [k, canonical(item[k])]));
+const clone=structuredClone;
+const same=(a,b)=>hash(a)===hash(b);
+const intersect=(a,b)=>a.scope.some(t=>t==='*'||b.scope.includes('*')||b.scope.includes(t)) &&
+  a.claims.some(c=>b.claims.includes(c));
+
+function inspectText(ctx,rows){
+  const edits=rows.flatMap(r=>r.claims);
+  for(const text of [ctx.handwritten,...ctx.blocks.map(b=>b.text)].filter(Boolean)){
+    if(/中性(?:色彩|色调)|不要冷青|不(?:要|加).*调色/u.test(text))
+      must(!edits.includes('output.hue'),'handwritten-or-block-hue');
+    // For arbitrary prose the host must have reviewed these exact bytes, never the Look author.
+    const review=ctx.reviewedText[hash(text)];
+    must(Array.isArray(review),'text-needs-review');
+    must(!review.some(c=>edits.includes(c)),'existing-text-conflict');
+  }
+}
+function validate(ctx,values){
+  must(['full','short'].includes(ctx.mode)&&ref(ctx.look?.id)&&revision(ctx.look.revision),'plan-header');
+  const rows=Object.keys(values).sort().map(key=>{
+    const ticket=values[key];
+    const r=resolve(ctx,ticket.option,ticket.target);
+    must(same(ticket,r.ticket),'stale-authority');
+    if(!ctx.initial.some(t=>same(t,ticket)))editAllowed(ctx,ticket);
+    return r;
+  });
+  for(const [i,r] of rows.entries())for(const other of rows.slice(i+1))must(!intersect(r,other),'semantic-conflict');
+  inspectText(ctx,rows);
+  return compile(ctx,rows);
+}
+function editAllowed(ctx,ticket){
+  if(!ticket)return;
+  const row=resolve(ctx,ticket.option,ticket.target);
+  must(!ctx.locks.some(l=>intersect(l,row)),'locked-effect');
+}
+function diff(before,after){
+  return [...new Set([...Object.keys(before),...Object.keys(after)])].sort()
+    .filter(k=>!same(before[k]??null,after[k]??null))
+    .map(key=>({key,before:before[key]??null,after:after[key]??null}));
+}
+function derived(ctx,view){return {'task.ratio':view.full.ratio,...view.full.derived};}
+
+// Only the host constructs this instance. Incoming messages are tickets or confirmation IDs.
+// Original owner state and later owner writes participate in the same monotonic generations.
+export class Ledger{
+  #values={};#generations={};#serial=0;#plans=new Map();#requests=new Map();#confirmed;
+  constructor(ctx){this.ctx=ctx;
+    for(const t of ctx.initial){
+      const r=resolve(ctx,t.option,t.target);
+      must(same(r.ticket,t)&&!Object.hasOwn(this.#values,r.key),'owner-state');
+      this.#values[r.key]=clone(t);
     }
-    return item;
-  };
-  return createHash('sha256').update(JSON.stringify(canonical(value))).digest('hex');
-}
-const copy = structuredClone;
-const requireThat = (condition, message) => { if (!condition) throw Error(message); };
-const entryKey = r => JSON.stringify([r.shot, r.target, r.property]);
-
-// This is a closed, host-owned semantic inventory for the replay, not a preset catalog.
-// Shared claims describe the rendered meaning, including side effects of indivisible prose.
-export const vocabulary = {
-  LS04: ['lighting','LS','lamp.source',['flash'],'lamp'],
-  HI06: ['image_quality','highlights','sensor.highlights',['highlights','flash'],'frame'],
-  HI05: ['image_quality','highlights','sensor.highlights',['highlights'],'frame'],
-  SE03: ['image_quality','sensor','sensor.medium',['sensor'],'frame'],
-  CS11: ['image_quality','color_science','camera.science',['output.hue'],'frame'],
-  CG02: ['image_quality','grading','grade.shadow',['grade.shadow','output.hue'],'frame'],
-  PP07: ['image_quality','post','image.retouch',['retouch','appearance.makeup'],'frame'],
-  TX02: ['skin_surface','texture','skin.microtexture',['texture'],'person'],
-  MK05: ['skin_surface','makeup','makeup.finish',['appearance.makeup'],'person'],
-  PC_F02_TONAL_BLUE_VIOLET_PINK: ['photographic_color','PC_F02_TONAL','grade.palette',['output.hue','grade.shadow'],'frame'],
-  PC_A01_HUE_BIAS_ROSE: ['photographic_color','PC_A01_HUE_BIAS','grade.hueBias',['output.hue'],'frame'],
-  PC_H01_SKIN_POLICY_BASE: ['photographic_color','PC_H01_SKIN_POLICY','grade.protectSkin',['baseSkin.protection'],'person'],
-};
-
-// scope is the effect footprint, distinct from the address of the owner (e.g. a lamp).
-function overlaps(a,b) { return a.includes('*') || b.includes('*') || a.some(x=>b.includes(x)); }
-function intersects(a,b) { return a.claims.some(k=>b.claims.includes(k)) && overlaps(a.scope,b.scope); }
-
-export function resolveOption(ctx, libs, proposal) {
-  const {owner,version,variable,option,target,shot} = proposal;
-  const item = Object.hasOwn(vocabulary,option) && vocabulary[option];
-  const library = libs[owner], module = ctx.modules[owner], node = ctx.targets[target];
-  requireThat(library && module && version===library.version && version===module.version,'module-version');
-  requireThat(item && item[0]===owner && item[1]===variable &&
-    library.variables.find(v=>v.id===variable)?.options.some(o=>o.id===option),'owner-option');
-  requireThat(shot===ctx.shot && node?.kind===item[4] && node.shot===shot,'target-binding');
-  requireThat(node.scope?.length,'unknown-footprint');
-  const row={...proposal,property:item[2],claims:item[3],scope:node.scope};
-  requireThat(!ctx.locks.some(lock=>intersects(lock,row)),'protected-or-locked');
-  return row;
-}
-
-// A research selector locates an existing leaf. It never expands an option's targetTypes.
-export function resolveTechnique(ctx, art, {selector,parent,leaf,option,property,shot,preset}) {
-  const o=art.options.find(x=>x.id===option);
-  requireThat(o && o.typedMeaning.owner==='ArtStyle' && o.typedMeaning.property===property,'unreviewed-option-property');
-  const p=ctx.targets[parent], child=ctx.targets[leaf];
-  const requiredParent={personRegion:'person',objectRegion:'object'}[selector];
-  requireThat(requiredParent && p?.kind===requiredParent && child?.parent===parent &&
-    child.kind==='leaf' && child.shot===shot && p.shot===shot && shot===ctx.shot,'leaf-binding');
-  const hostType=requiredParent==='person'?'personRegion':'object';
-  requireThat(o.typedMeaning.targetTypes.includes(hostType),'unsupported-target-type');
-  const source=art.presets.find(p=>p.presetId===preset);
-  requireThat(source && [...source.editableOptionIds??[],...source.selections.map(s=>s.optionId)].includes(option),'unsupported-source');
-  requireThat(!source.selectionRules?.some(r=>r.optionId===option && r.editability==='fixed-preserve' &&
-    r.requiresExistingMedium!==p.existingBaseMedium),'preserve-only');
-  const binding={draft:ctx.draftId,epoch:ctx.epoch,channel:ctx.channel,shot,shotRev:ctx.shotRev,parent,parentRev:p.rev,
-    card:p.card??null,cardRev:p.cardRev??null,wardrobeRev:p.wardrobeRev??null,leaf,leafRev:child.rev,property,option,
-    operation:o.requiresContext?.requiredValues.operation??null};
-  if(requiredParent==='person'){
-    requireThat(p.card && p.cardRev && ctx.grants.some(g=>digest(g)===digest(binding)),'leaf-grant');
   }
-  requireThat(!ctx.locks.some(l=>intersects(l,{claims:[property],scope:[parent,leaf]})),'protected-or-locked');
-  return {hostType,binding};
-}
-
-// Simulates one serializable transaction domain. Callers only send preview IDs and row IDs.
-export class Ledger {
-  constructor(context, libs, compile) {
-    this.ctx=copy(context); this.libs=libs; this.compile=compile;
-    this.values={}; this.generations={}; this.serial=0; this.previews=new Map(); this.requests=new Map();
+  get revision(){return this.#serial;}
+  ticket(option,target){return clone(resolve(this.ctx,option,target).ticket);}
+  basis(){return hash([this.ctx,this.#serial,this.#values]);}
+  #receipt(id,payload,fn){
+    must(ref(id),'request-id');
+    const prior=this.#requests.get(id);
+    if(prior){must(prior.digest===hash(payload),'request-reuse');return clone(prior.receipt);}
+    const receipt=fn();this.#requests.set(id,{digest:hash(payload),receipt:clone(receipt)});return clone(receipt);
   }
-  basis() {return digest([this.ctx,this.serial]);}
-  preview(look, proposals) {
-    const rows=proposals.map(p=>{
-      const name=p.id;
-      try {
-        const row=resolveOption(this.ctx,this.libs,p);
-        const before=copy(this.values[entryKey(row)]??null);
-        const unchanged=before?.option===row.option && before.confirmedContext===digest(this.ctx);
-        return {...row,before,state:unchanged?'unchanged':'eligible'};
-      } catch(e) {return {id:name,state:'blocked',reason:e.message};}
-    });
-    requireThat(new Set(rows.map(r=>r.id)).size===rows.length,'duplicate-row');
-    const result={id:randomUUID(),look:copy(look),basis:this.basis(),rows};
-    // Include conflicts with existing effective keys as well as other proposals.
-    result.conflicts=[];
-    for(const [i,a] of rows.entries()){
-      if(a.state!=='eligible')continue;
-      for(const b of [...rows.slice(i+1).filter(r=>r.state==='eligible'),...Object.values(this.values)]){
-        if(a.shot===b.shot && intersects(a,b) && (a.id!==b.id || a.option!==b.option))
-          result.conflicts.push([a.id,b.id]);
-      }
+  preview(tickets=[],removeKeys=[]){
+    const before=this.#values,next=clone(before),seen=new Set();
+    for(const key of removeKeys){
+      must(Object.hasOwn(next,key),'unknown-removal');editAllowed(this.ctx,before[key]);delete next[key];
     }
-    this.previews.set(result.id,copy(result));
-    return result;
+    for(const t of tickets){
+      const r=resolve(this.ctx,t.option,t.target);
+      must(same(t,r.ticket),'forged-or-stale-ticket');must(!seen.has(r.key),'choose-one');seen.add(r.key);
+      editAllowed(this.ctx,t);next[r.key]=clone(r.ticket);
+    }
+    const prior=validate(this.ctx,before),render=validate(this.ctx,next);
+    const changes=diff(before,next).map(d=>({...d,action:d.before?(d.after?'replace':'remove'):'add'}));
+    const impacts=diff(derived(this.ctx,prior),derived(this.ctx,render));
+    const confirmations=[...changes,...impacts].map(d=>hash(d));
+    const reconfirm=!changes.length&&this.#confirmed!==undefined&&this.#confirmed!==this.#stamp(render);
+    if(reconfirm)confirmations.push(hash(['reconfirm',this.#stamp(render)]));
+    const plan={id:randomUUID(),basis:this.basis(),existing:clone(before),changes,impacts,confirmations,reconfirm,
+      selectedMode:this.ctx.mode,render,previous:prior};
+    this.#plans.set(plan.id,clone(plan));return clone(plan);
   }
-  once(id,payload,fn) {
-    requireThat(typeof id==='string' && id.length>0,'request-id');
-    const hash=digest(payload), cached=this.requests.get(id);
-    if(cached){requireThat(cached.hash===hash,'request-reuse');return copy(cached.receipt);}
-    const receipt=fn();
-    this.requests.set(id,{hash,receipt:copy(receipt)});return copy(receipt);
+  #commit(next,changes){
+    this.#values=next;this.#serial++;
+    return changes.map(d=>({...d,generation:this.#generations[d.key]=(this.#generations[d.key]??0)+1}));
   }
-  apply(previewId, ids, request) {
-    return this.once(request,['apply',previewId,ids],()=>{
-      const p=this.previews.get(previewId);
-      requireThat(p && p.basis===this.basis(),'stale-preview');
-      requireThat(ids.length && new Set(ids).size===ids.length,'selection');
-      const next=copy(this.values), changes=[];
-      for(const id of ids){
-        const r=p.rows.find(x=>x.id===id);
-        requireThat(r?.state==='eligible','blocked-selection');
-        resolveOption(this.ctx,this.libs,r);
-        const key=entryKey(r);
-        requireThat(!changes.some(c=>c.key===key),'choose-one');
-        const {before,state,...value}=r;
-        next[key]={...value,look:p.look,confirmedContext:digest(this.ctx)};
-        changes.push({key,before,after:next[key],generation:(this.generations[key]??0)+1});
+  #stamp(render){return hash([this.ctx,render]);}
+  apply(id,confirmations,request){
+    return this.#receipt(request,['apply',id,confirmations],()=>{
+      const p=this.#plans.get(id);must(p&&p.basis===this.basis(),'stale-preview');
+      must((p.changes.length||p.reconfirm)&&same(confirmations,p.confirmations),'confirm-every-difference');
+      const next=clone(this.#values);
+      for(const d of p.changes){
+        editAllowed(this.ctx,d.before);editAllowed(this.ctx,d.after);
+        if(d.after)next[d.key]=d.after;else delete next[d.key];
       }
-      const active=Object.values(next);
-      for(const [i,a] of active.entries()) for(const b of active.slice(i+1)){
-        requireThat(a.shot!==b.shot || !intersects(a,b),'semantic-conflict');
-      }
-      this.compile(active); // preflight both modes before committing any change
-      this.values=next;
-      for(const c of changes)this.generations[c.key]=c.generation;
-      return {op:'apply',context:digest(this.ctx),look:p.look,changes,revision:++this.serial};
+      const checked=validate(this.ctx,next);must(same(checked,p.render),'render-drift');
+      const changes=this.#commit(next,p.changes);
+      this.#confirmed=this.#stamp(checked);
+      return {op:'apply',look:clone(this.ctx.look),epoch:this.ctx.epoch,shot:this.ctx.shot,changes,impacts:p.impacts,
+        revision:this.revision,selectedMode:p.selectedMode,bodyDigest:hash(checked[p.selectedMode].text)};
     });
   }
-  undo(original,request) {
-    return this.once(request,['undo',original],()=>{
-      const r=this.requests.get(original)?.receipt;
-      requireThat(r?.op==='apply' && r.context===digest(this.ctx),'stale-context');
-      requireThat(r.changes.every(c=>this.generations[c.key]===c.generation),'stale-generation');
+  undo(original,request){
+    return this.#receipt(request,['undo',original],()=>{
+      const r=this.#requests.get(original)?.receipt;
+      must(r?.op==='apply'&&r.shot===this.ctx.shot&&r.epoch===this.ctx.epoch,'undo-context');
+      const next=clone(this.#values);
       for(const c of r.changes){
-        if(c.before)this.values[c.key]=copy(c.before);else delete this.values[c.key];
-        this.generations[c.key]++;
+        must(this.#generations[c.key]===c.generation,'undo-generation');
+        editAllowed(this.ctx,c.after);editAllowed(this.ctx,c.before);
+        if(c.before)next[c.key]=c.before;else delete next[c.key];
       }
-      return {op:'undo',original,revision:++this.serial,keys:r.changes.map(c=>c.key)};
+      const before=validate(this.ctx,this.#values),after=validate(this.ctx,next);
+      const sameContext=this.#confirmed===this.#stamp(before);
+      const reverse=diff(derived(this.ctx,before),derived(this.ctx,after));
+      must(same(reverse,r.impacts.map(d=>({key:d.key,before:d.after,after:d.before}))),'undo-derived-conflict');
+      const changes=this.#commit(next,diff(this.#values,next));
+      this.#confirmed=sameContext?this.#stamp(after):'awaiting-reconfirmation';
+      return {op:'undo',original,revision:this.revision,changes,impacts:reverse};
     });
   }
-  freeze() {
-    const active=Object.values(this.values);
-    for(const r of active){
-      requireThat(r.confirmedContext===digest(this.ctx),'reconfirm-context');
-      resolveOption(this.ctx,this.libs,r);
-    }
-    const render=this.compile(active);
-    for(const view of [render.full,render.short]){
-      checkAttachments(this.ctx,this.ctx.selected,view.attachments);
-      for(const [card,ids] of view.roles){
-        requireThat(digest(ids)===digest(this.ctx.selected.filter(r=>r.role==='identity' && r.card===card).map(r=>r.asset)),
-          'reference-person');
-      }
-    }
-    return copy({schema:2,required:['portrait-look.r02'],context:this.ctx.draftId,shot:this.ctx.shot,
-      modules:this.ctx.modules,subjects:Object.entries(this.ctx.targets).filter(([,n])=>n.kind==='person'),
-      shotRev:this.ctx.shotRev,channel:this.ctx.channel,contextEpoch:this.ctx.epoch,
-      references:this.ctx.selected,revision:this.serial,active,render});
+  freeze(){
+    must(['full','short'].includes(this.ctx.mode)&&revision(this.ctx.shotRev),'freeze-mode');
+    const render=validate(this.ctx,this.#values);
+    must(this.#confirmed===undefined||this.#confirmed===this.#stamp(render),'reconfirm-final-plan');
+    const sent=render[this.ctx.mode];
+    return clone({schema:3,required:['portrait-look.r03'],look:this.ctx.look,project:this.ctx.project,
+      draft:this.ctx.draft,draftBasis:this.basis(),revision:this.revision,epoch:this.ctx.epoch,shot:this.ctx.shot,shotRev:this.ctx.shotRev,
+      channel:this.ctx.channel,selectedMode:this.ctx.mode,handwritten:this.ctx.handwritten,existingBlocks:this.ctx.blocks,
+      accepted:Object.values(this.#values),authorizations:Object.values(this.#values).map(t=>resolve(this.ctx,t.option,t.target).authorization).filter(Boolean),
+      render,send:{text:sent.text,bodyDigest:hash(sent.text),attachments:sent.attachments,ratio:sent.ratio}});
   }
 }
 
-export function readHistory(record,capabilities) {
-  if(!Object.hasOwn(record,'schema') && !Object.hasOwn(record,'required'))return 'legacy-reader';
-  if(record.schema!==2 || !Array.isArray(record.required) || !record.required.includes('portrait-look.r02') ||
-     record.required.some(x=>!capabilities.includes(x)))return 'opaque-readonly';
-  return 'frozen-readonly';
-}
-
-// Compare the host's explicit attachment plan with the real snapshot's ordered IDs.
-export function checkAttachments(ctx, selected, actual) {
-  requireThat(digest(selected.map(x=>x.asset))===digest(actual),'attachment-order');
-  for(const ref of selected) {
-    const asset=ctx.assets[ref.asset];
-    requireThat(asset && asset.revision===ref.revision && ref.shot===ctx.shot &&
-      asset.uses.some(u=>u.channel===ctx.channel && u.role===ref.role && u.target===ref.target),'attachment-permission');
-    if(ref.role==='identity'){
-      const person=ctx.targets[ref.target];
-      requireThat(person?.kind==='person' && person.shot===ctx.shot && person.card===ref.card &&
-        person.cardRev===ref.cardRev && asset.card===ref.card,'reference-person');
-    }
-  }
-  return copy(selected);
+export function readHistory(r,capabilities){
+  if(!Object.hasOwn(r,'schema')&&!Object.hasOwn(r,'required'))return 'legacy-reader';
+  const id={2:'portrait-look.r02',3:'portrait-look.r03'}[r.schema];
+  return id&&Array.isArray(r.required)&&r.required.includes(id)&&r.required.every(x=>capabilities.includes(x))?'frozen-readonly':'opaque-readonly';
 }

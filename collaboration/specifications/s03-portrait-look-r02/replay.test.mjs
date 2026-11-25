@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {Ledger,resolveTechnique,readHistory,vocabulary,checkAttachments} from './contract.mjs';
 
 const root=process.env.PORTRAIT_FIXTURE_ROOT;
+// Retained R02 historical suite. replay.py extracts this suite and its original implementation from d075f5e.
+const {Ledger,resolveTechnique,readHistory,vocabulary,checkAttachments}=await import(pathToFileURL(join(root,'contract.mjs')));
 const shared=name=>import(pathToFileURL(join(root,'src/shared',name+'.ts')));
 const {builtinLibraries:libs}=await shared('parameter-catalog');
 const {blank,preview}=await shared('configurator');
