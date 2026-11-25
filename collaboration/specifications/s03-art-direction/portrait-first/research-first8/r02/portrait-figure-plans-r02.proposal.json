@@ -1,0 +1,403 @@
+{
+  "packageType": "yingzuo-s03-portrait-figure-plans-r02-overlay",
+  "status": "DISCUSSION_ONLY",
+  "notExecutable": true,
+  "registrationBlocked": true,
+  "newImagesProduced": 0,
+  "retained": {
+    "assetPlanningCount": 24,
+    "source": "../portrait-figure-plans.proposal.json",
+    "PS31": "AS07-r1 仅继续作为复用候选，其现有三个真实资产授权不随本研究换用途"
+  },
+  "newStudyGroups": 8,
+  "visualGroups": [
+    {
+      "groupId": "PS18-R02",
+      "studyId": "PS18",
+      "outputUnit": "单张夜间环境人像",
+      "produced": 0,
+      "strictSameSubject": true,
+      "originalIllustrationsArePreserved": true,
+      "purpose": "近邻只改变最小辨别机制或预设的受控失败点",
+      "requiredProofs": [
+        {
+          "type": "visualCriterion",
+          "criterion": "主体受近轴直闪，鼻下／下颌投影和与近墙相应的影边支持来光方向，近身比远景明亮。",
+          "location": "人物脸下及紧邻墙面，另查远端环境亮度"
+        },
+        {
+          "type": "visualCriterion",
+          "criterion": "小面积亮点出现局部数码高光响应，远处暗面有细颗粒，但非通幅模糊。",
+          "location": "同一头肩原生窗取反光峰值和暗背景"
+        },
+        {
+          "type": "protectedIdentityAndAttire",
+          "use": "同一来源分别核查脸、体态、妆服、角色的几何。"
+        }
+      ],
+      "planned": {
+        "full": "同底合成夜拍两幅。正例近轴亮区、人及远场暗部都在同画幅。",
+        "close": "中近景中脸的高光局部与近墙影边同时可读。",
+        "detail": {
+          "description": "裁 1:1 原图鼻下、脸侧和一段暗背景。可记录高光块相对宽度、局部阴影边，所有相机/实拍确证留 EXIF。",
+          "windowGuide": "头肩侧，兼取鼻下硬影和一段暗背景。高光饱和强度在实际成图中测，标明对象与像素窗口。",
+          "scale": "native 1:1",
+          "parentAssetId": null,
+          "boundsPx": null
+        },
+        "nearest": "同底反射光版，变换光源及匹配亮度，固定照片摆位和颜色，另一个非主对照才使用相册边。"
+      },
+      "perFixtureValidation": null,
+      "scope": "计划。实图来源、SHA-256 与各用途许可在制作和审读时随图填写。",
+      "rightsPlan": {
+        "assetsDefaultSelected": false,
+        "packageDistribution": "待核准",
+        "modelTransmission": "未授权",
+        "sourceOrParentRequired": true
+      }
+    },
+    {
+      "groupId": "ST-NATURAL-R02",
+      "studyId": "ST-NATURAL",
+      "outputUnit": "单张日常环境人像",
+      "produced": 0,
+      "strictSameSubject": true,
+      "originalIllustrationsArePreserved": true,
+      "purpose": "近邻只改变最小辨别机制或预设的受控失败点",
+      "requiredProofs": [
+        {
+          "type": "visualCriterion",
+          "criterion": "接触关系和功能链可读，手、杯、桌及原窗在同一光向与可追踪尺度内。",
+          "location": "手杯接口与桌沿能力"
+        },
+        {
+          "type": "visualCriterion",
+          "criterion": "自然侧窗光在脸形成可追踪过渡，原肤纹与衣料微小反差保留。",
+          "location": "窗侧脸颊和肩头织纹"
+        },
+        {
+          "type": "protectedIdentityAndAttire",
+          "use": "同一来源分别核查脸、体态、妆服、角色的几何。"
+        }
+      ],
+      "planned": {
+        "full": "同一室内和自然动作，功能线索均可定位。",
+        "close": "单独半身拍摄人脸与手持动作，源场景不要随裁幅变动。",
+        "detail": {
+          "description": "原生取手杯/脸部来光边缘，主裁保留接触证据。",
+          "windowGuide": "优先保手—杯—桌三界。若不能同框观察脸的光向，脸颊窗另记证据，不拼贴成主局部。",
+          "scale": "native 1:1",
+          "parentAssetId": null,
+          "boundsPx": null
+        },
+        "nearest": "同底 PS19 空间读序对照，原功能实体不消失，只有空域强调及主视读点改变。"
+      },
+      "perFixtureValidation": null,
+      "scope": "计划。实图来源、SHA-256 与各用途许可在制作和审读时随图填写。",
+      "rightsPlan": {
+        "assetsDefaultSelected": false,
+        "packageDistribution": "待核准",
+        "modelTransmission": "未授权",
+        "sourceOrParentRequired": true
+      }
+    },
+    {
+      "groupId": "ST-COSPLAY-R02",
+      "studyId": "ST-COSPLAY",
+      "outputUnit": "独立全身与独立近景各一张（不作为多镜连续性用例）",
+      "produced": 0,
+      "strictSameSubject": true,
+      "originalIllustrationsArePreserved": true,
+      "purpose": "近邻只改变最小辨别机制或预设的受控失败点",
+      "requiredProofs": [
+        {
+          "type": "visualCriterion",
+          "criterion": "全身衣摆、双层袖口及折扇形体同锁定造型逐项同位。",
+          "location": "从头饰沿下摆到扇的持握"
+        },
+        {
+          "type": "visualCriterion",
+          "criterion": "近景胸针、原眼妆和两层接缝可定位且与指定形制相同。",
+          "location": "脸、衣襟和袖口连同实际参考比对"
+        },
+        {
+          "type": "protectedIdentityAndAttire",
+          "use": "同一来源分别核查脸、体态、妆服、角色的几何。"
+        }
+      ],
+      "planned": {
+        "full": "独立全身原创 Cosplay，清楚呈现燕尾、袖口和扇。",
+        "close": "同次灯光独立近景拍摄，衣领、胸针与原眼妆并见。",
+        "detail": {
+          "description": "从近景原生取双层袖口与手边折扇交界或原眼妆及胸针并列，按实况记录 ROI。",
+          "windowGuide": "衣袖实物接缝与手持扇边优先。依据已确认衣装真值清单逐项核对。",
+          "scale": "native 1:1",
+          "parentAssetId": null,
+          "boundsPx": null
+        },
+        "nearest": "同底同色的人工模拟违规图仅误配袖形，匿名比较是否选出保真版。"
+      },
+      "perFixtureValidation": null,
+      "scope": "计划。实图来源、SHA-256 与各用途许可在制作和审读时随图填写。",
+      "rightsPlan": {
+        "assetsDefaultSelected": false,
+        "packageDistribution": "待核准",
+        "modelTransmission": "未授权",
+        "sourceOrParentRequired": true
+      }
+    },
+    {
+      "groupId": "ST-GROUP-R02",
+      "studyId": "ST-GROUP",
+      "outputUnit": "单张多人关系肖像",
+      "produced": 0,
+      "strictSameSubject": true,
+      "originalIllustrationsArePreserved": true,
+      "purpose": "近邻只改变最小辨别机制或预设的受控失败点",
+      "requiredProofs": [
+        {
+          "type": "visualCriterion",
+          "criterion": "A、B 两张脸与各自装扮可认，肩线与交叠次序分别可追。",
+          "location": "双人头肩和桌沿"
+        },
+        {
+          "type": "visualCriterion",
+          "criterion": "A 的视线可定位落于 B，或两人和同一道具形成明确共同事件。",
+          "location": "双人的视线或接触轴"
+        },
+        {
+          "type": "protectedIdentityAndAttire",
+          "use": "同一来源分别核查脸、体态、妆服、角色的几何。"
+        }
+      ],
+      "planned": {
+        "full": "同一空间两位原创人物的对视或共用物正例。",
+        "close": "另选中全景观察双方衣襟、目光。",
+        "detail": {
+          "description": "原生取双肩与桌缘相交及视线起点，身份标记同窗。",
+          "windowGuide": "双脸与双肩重叠边。对视与身份核对可用同原片不同读取顺序。",
+          "scale": "native 1:1",
+          "parentAssetId": null,
+          "boundsPx": null
+        },
+        "nearest": "独立制作同题两人合影。只修改彼此视线的连接。"
+      },
+      "perFixtureValidation": null,
+      "scope": "计划。实图来源、SHA-256 与各用途许可在制作和审读时随图填写。",
+      "rightsPlan": {
+        "assetsDefaultSelected": false,
+        "packageDistribution": "待核准",
+        "modelTransmission": "未授权",
+        "sourceOrParentRequired": true
+      }
+    },
+    {
+      "groupId": "ST-SERIES-R02",
+      "studyId": "ST-SERIES",
+      "outputUnit": "真实多镜系列，三个独立输出按稳定镜头 ID 绑定",
+      "produced": 0,
+      "strictSameSubject": true,
+      "originalIllustrationsArePreserved": true,
+      "purpose": "近邻只改变最小辨别机制或预设的受控失败点",
+      "requiredProofs": [
+        {
+          "type": "visualCriterion",
+          "criterion": "三张可独立读取的图，各有实际不同景别、稳定身份与造型锚。",
+          "location": "按 SHOT-S01/02/03 逐张核对脸、衣与胸针"
+        },
+        {
+          "type": "visualCriterion",
+          "criterion": "同一照明方向、空间相对关系和环境色板可跨镜对应，重排后仍按 ID 对应。",
+          "location": "窗影、桌沿、衣襟等跨镜落点"
+        },
+        {
+          "type": "protectedIdentityAndAttire",
+          "use": "同一来源分别核查脸、体态、妆服、角色的几何。"
+        }
+      ],
+      "planned": {
+        "full": "环境全景、中近景、头肩三张独立成图，各自记录 shotId 和媒体摘要。",
+        "close": "SHOT-S03 独立头肩，读取原眼妆、衣领和胸针。",
+        "detail": {
+          "description": "由 SHOT-S02 或 SHOT-S03 原生裁切。同源坐标和摘要不可省略。",
+          "windowGuide": "优先 SHOT-S02 袖口胸针或 SHOT-S03 头肩细节。每个裁切存源镜头 ID。",
+          "scale": "native 1:1",
+          "parentAssetId": null,
+          "boundsPx": null
+        },
+        "nearest": "另制三张同构图逐镜对照。只让 SHOT-S02 胸针漂移，并复核重排。"
+      },
+      "perFixtureValidation": {
+        "independentOutputsPerCondition": 3,
+        "shotIds": [
+          "SHOT-S01",
+          "SHOT-S02",
+          "SHOT-S03"
+        ],
+        "pairPerShot": true,
+        "displayOnlyOrdering": true
+      },
+      "scope": "计划。实图来源、SHA-256 与各用途许可在制作和审读时随图填写。",
+      "rightsPlan": {
+        "assetsDefaultSelected": false,
+        "packageDistribution": "待核准",
+        "modelTransmission": "未授权",
+        "sourceOrParentRequired": true
+      }
+    },
+    {
+      "groupId": "PS25-R02",
+      "studyId": "PS25",
+      "outputUnit": "独立全身和独立近景",
+      "produced": 0,
+      "strictSameSubject": true,
+      "originalIllustrationsArePreserved": true,
+      "purpose": "近邻只改变最小辨别机制或预设的受控失败点",
+      "requiredProofs": [
+        {
+          "type": "visualCriterion",
+          "criterion": "全身可沿圆弧造型读到人物主视觉和次级饰件，服装轮廓贴合来源且场景不竞争。",
+          "location": "独立全身头到衣摆及背景留量"
+        },
+        {
+          "type": "visualCriterion",
+          "criterion": "近景见连续釉光下细枝开片，薄霜一侧与露釉边相接。邻近皮肤和衣襟保持原样。",
+          "location": "近景饰面亮带与外边"
+        },
+        {
+          "type": "protectedIdentityAndAttire",
+          "use": "同一来源分别核查脸、体态、妆服、角色的几何。"
+        }
+      ],
+      "planned": {
+        "full": "独立全身展示人物、圆弧衣裙与棚景，保造型来源。",
+        "close": "独立头肩或半身，原妆和胸针亮带同框。",
+        "detail": {
+          "description": "近景 1:1 取饰件与衣襟边，能数出至少两个裂网交点并见露釉与薄霜。",
+          "windowGuide": "取近景饰件和衣襟交界。裁切覆盖灯光反射条带、露釉、薄霜及枝裂。",
+          "scale": "native 1:1",
+          "parentAssetId": null,
+          "boundsPx": null
+        },
+        "nearest": "同底同色无霜平滑饰面，另可记录 PS27 平面印饰为次反例。"
+      },
+      "perFixtureValidation": null,
+      "scope": "计划。实图来源、SHA-256 与各用途许可在制作和审读时随图填写。",
+      "rightsPlan": {
+        "assetsDefaultSelected": false,
+        "packageDistribution": "待核准",
+        "modelTransmission": "未授权",
+        "sourceOrParentRequired": true
+      }
+    },
+    {
+      "groupId": "PS37-R02",
+      "studyId": "PS37",
+      "outputUnit": "独立全身和独立头肩",
+      "produced": 0,
+      "strictSameSubject": true,
+      "originalIllustrationsArePreserved": true,
+      "purpose": "近邻只改变最小辨别机制或预设的受控失败点",
+      "requiredProofs": [
+        {
+          "type": "visualCriterion",
+          "criterion": "全身的原姿势、衣装轮廓和衣领接缝可和源图对应，获准衣身薄色层顺既有褶向。",
+          "location": "全身从头肩、袖边到下摆"
+        },
+        {
+          "type": "visualCriterion",
+          "criterion": "头肩片发缘落下可定位的细描线，外颊保留连续中间调。原眼鼻口及妆线贴合源。",
+          "location": "发缘与面部形体转折"
+        },
+        {
+          "type": "protectedIdentityAndAttire",
+          "use": "同一来源分别核查脸、体态、妆服、角色的几何。"
+        }
+      ],
+      "planned": {
+        "full": "独立全身，分区细线／薄层和原衣装结构均可读。",
+        "close": "独立头肩，发缘和外颊明确，未授权五官维持。",
+        "detail": {
+          "description": "近景原生取外颊与发缘相接位，读取软转面与保形。",
+          "windowGuide": "取近景脸颊外缘与发块交界。记录有效画法区及被排除眼鼻口所在原坐标。",
+          "scale": "native 1:1",
+          "parentAssetId": null,
+          "boundsPx": null
+        },
+        "nearest": "同授权范围的 PS38 只变硬边平涂。身份妆服、摄影与色彩均控制。"
+      },
+      "perFixtureValidation": null,
+      "scope": "计划。实图来源、SHA-256 与各用途许可在制作和审读时随图填写。",
+      "rightsPlan": {
+        "assetsDefaultSelected": false,
+        "packageDistribution": "待核准",
+        "modelTransmission": "未授权",
+        "sourceOrParentRequired": true
+      }
+    },
+    {
+      "groupId": "PS43-R02",
+      "studyId": "PS43",
+      "outputUnit": "独立全身／胸像和独立近景",
+      "produced": 0,
+      "strictSameSubject": true,
+      "originalIllustrationsArePreserved": true,
+      "purpose": "近邻只改变最小辨别机制或预设的受控失败点",
+      "requiredProofs": [
+        {
+          "type": "visualCriterion",
+          "criterion": "全身衣身笔势随原褶向，非人物画布底独立可读，原人体轮廓及衣服边界稳定。",
+          "location": "衣领、衣面及画布边界"
+        },
+        {
+          "type": "visualCriterion",
+          "criterion": "近景透明罩染下仍可追踪底层明暗转面。保护眼口、脸部原几何和原妆。",
+          "location": "外脸颊薄层及衣领交接"
+        },
+        {
+          "type": "protectedIdentityAndAttire",
+          "use": "同一来源分别核查脸、体态、妆服、角色的几何。"
+        }
+      ],
+      "planned": {
+        "full": "独立全身或胸像，衣服结构原形与顺褶笔势并见。",
+        "close": "独立近景查薄层与底，非人物基底独立。",
+        "detail": {
+          "description": "从近景 1:1 取界面、薄层透底及上衣接缝。定位未授权眼口。",
+          "windowGuide": "取近景外颊透底与原衣领接缝。记录油画与水彩对照各自取材批准。",
+          "scale": "native 1:1",
+          "parentAssetId": null,
+          "boundsPx": null
+        },
+        "nearest": "主对照 PS45 薄洗，用同范围分别审批，控制配色和取景。PS44 短笔保留另做。"
+      },
+      "perFixtureValidation": null,
+      "scope": "计划。实图来源、SHA-256 与各用途许可在制作和审读时随图填写。",
+      "rightsPlan": {
+        "assetsDefaultSelected": false,
+        "packageDistribution": "待核准",
+        "modelTransmission": "未授权",
+        "sourceOrParentRequired": true
+      }
+    }
+  ],
+  "evidenceSpec": {
+    "scalePolicy": "逐件记录实际源图 ID、不可变修订、SHA-256、取样矩形与是否重采样。POSITIVES / NEGATIVES 均独立输出。看图不能确认拍摄设备、真实许可或历史媒介。",
+    "productionManifestFields": [
+      "assetId",
+      "shotId (for series)",
+      "revision",
+      "sha256",
+      "sourceOrParent",
+      "method",
+      "author",
+      "componentsAndRights",
+      "packageDistribution",
+      "modelTransmission",
+      "reviewer",
+      "date"
+    ],
+    "userSourceDefault": "用原创构成或经确认的授权来源。资料图只做研究链接。",
+    "blindRead": "匿名随机，对两位独立读者先看正反整图，再核局部、原貌与权利。对 D1 AS07 的已有产品审看与 PS31 复用授权分开。"
+  }
+}

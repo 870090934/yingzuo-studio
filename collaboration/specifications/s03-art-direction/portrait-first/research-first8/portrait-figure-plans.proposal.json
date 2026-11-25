@@ -1,0 +1,456 @@
+{
+  "packageType": "yingzuo-s03-portrait-figure-plans-proposal",
+  "schemaVersion": 1,
+  "status": "planning-only",
+  "notExecutable": true,
+  "proposalSha": "c2561ac7ae38e03a50d6fc087a94a888d34ead90",
+  "numberOfVisualPlans": 24,
+  "downloadIncluded": false,
+  "productionNotAuthorizedByPlan": true,
+  "common": {
+    "freeze": "每套同底/同题/同色/同构图。冻结合成人像、妆服、姿态、对象与版面、照明、拍摄和背景锁。各自独立输出完整正例和完整近邻。在不破坏可见差别的前提下，只替换近邻的确切工艺、图层或视觉分工。",
+    "crop": "在正例成图用 1:1 原生像素裁切。记录父图资产 ID、修订、SHA-256 与坐标，坐标原点为左上，右下为排除边。不得以重采样或九宫格拼接代替。建议裁切目标只在成图确认后落整数坐标。",
+    "humanFirst": "主体身份、原定妆造及服装保持。骨骼体面与描线实验只用虚构或正式授权人物，人物转译仍用可查的当次批准、叶区与操作。图例授权不替代人物授权。",
+    "unit": "单张摄影或媒介输出、单幅输出版式、真多镜分别辨明。八套当前均是单张或单幅。未来若做系列，独立输出需与 shotId 匹配。",
+    "blindProtocol": [
+      "每对以随机匿名编号提供两张独立整图",
+      "由两名未参与制作人员分别定位两项正例证据、说明同题差异",
+      "第一阶段完成后查原生局部、权限和来源。异议仍待复审"
+    ],
+    "outputSourceTerms": "研究引用只作链接。原创构成、字体、底照、授权、署名、许可范围和有效期逐件登记。包内分发与发送模型分别验。候选生成/编辑和成片均需另行批准。",
+    "requiredAssetRecord": [
+      "assetId",
+      "immutableRevision",
+      "sha256",
+      "plannedRole",
+      "sourceOrParent",
+      "author",
+      "productionMethod",
+      "componentSources",
+      "rightsEvidence",
+      "attribution",
+      "authorizedUses",
+      "expiry",
+      "packageDistribution",
+      "modelTransmission",
+      "reviewedBy",
+      "reviewedAt"
+    ],
+    "initialReferenceAttachmentPlan": []
+  },
+  "groups": [
+    {
+      "candidateId": "PS01",
+      "outputUnit": "单张人像",
+      "near": "PS02 极简廓形编辑",
+      "controlledVariables": "身份、脸、姿态、服装、背景色板、场景要素、取景、灯位和处理强度",
+      "observableIDs": [
+        "F1",
+        "F2"
+      ],
+      "state": "unproduced",
+      "assets": [
+        {
+          "planId": "PS01-W-proposal",
+          "kind": "整体正例",
+          "specification": "原创合成人像单张。用锁定的同一黑外套、半身摄影底和灰背景，主体清楚，朝向侧留下完整空域。",
+          "analogLimits": "同题对照只能确定图面层级，不能从图确认所用焦距、布光设备或品牌。",
+          "defaultSelected": false,
+          "rights": {
+            "packageDistribution": "待核准",
+            "modelTransmission": "未授权"
+          }
+        },
+        {
+          "planId": "PS01-D-proposal",
+          "kind": "原生像素局部",
+          "specification": "原生取面部外缘、肩线与空域连接口。框须看得到留白和完整轮廓。",
+          "estimatedCropGuide": "x 0.32–0.68 / y 0.19–0.62。以头肩边缘和侧留白相接处为中心。",
+          "nativeScale": "1:1",
+          "parentPlanId": "PS01-W-proposal",
+          "analogLimits": "同题对照只能确定图面层级，不能从图确认所用焦距、布光设备或品牌。",
+          "defaultSelected": false,
+          "rights": {
+            "packageDistribution": "待核准",
+            "modelTransmission": "未授权"
+          }
+        },
+        {
+          "planId": "PS01-N-proposal",
+          "kind": "独立近邻反例",
+          "specification": "同底单独输出 PS02：保留衣装造型与同色，转为围绕袖口到腰线的负形与服装先读。",
+          "analogLimits": "同题对照只能确定图面层级，不能从图确认所用焦距、布光设备或品牌。",
+          "defaultSelected": false,
+          "rights": {
+            "packageDistribution": "待核准",
+            "modelTransmission": "未授权"
+          }
+        }
+      ]
+    },
+    {
+      "candidateId": "PS07",
+      "outputUnit": "单张环境人像",
+      "near": "PS08 戏剧性层景肖像",
+      "controlledVariables": "人物身份、装扮、姿态、地点、灯位、色板、画幅、原有实体及拍摄参数",
+      "observableIDs": [
+        "F1",
+        "F2"
+      ],
+      "state": "unproduced",
+      "assets": [
+        {
+          "planId": "PS07-W-proposal",
+          "kind": "整体正例",
+          "specification": "同一原创人像站在可读有用途的长廊，只保留一处可定位服务门指向。",
+          "analogLimits": "可辨识孤立图底及叙事指向，不能仅凭图判定剧情、物理灯位或焦距。",
+          "defaultSelected": false,
+          "rights": {
+            "packageDistribution": "待核准",
+            "modelTransmission": "未授权"
+          }
+        },
+        {
+          "planId": "PS07-D-proposal",
+          "kind": "原生像素局部",
+          "specification": "取人物轮廓、地面接触线与其后延向门洞的走廊线，局部须包含一个边界转折。",
+          "estimatedCropGuide": "x 0.22–0.62 / y 0.42–0.78。取人物接地、地面线修正点和一部分原门阈。",
+          "nativeScale": "1:1",
+          "parentPlanId": "PS07-W-proposal",
+          "analogLimits": "可辨识孤立图底及叙事指向，不能仅凭图判定剧情、物理灯位或焦距。",
+          "defaultSelected": false,
+          "rights": {
+            "packageDistribution": "待核准",
+            "modelTransmission": "未授权"
+          }
+        },
+        {
+          "planId": "PS07-N-proposal",
+          "kind": "独立近邻反例",
+          "specification": "同景同色独立渲染 PS08，强调已存在两个不同深度的框及边缘遮挡。主体、相机、空间实体和照明固定。",
+          "analogLimits": "可辨识孤立图底及叙事指向，不能仅凭图判定剧情、物理灯位或焦距。",
+          "defaultSelected": false,
+          "rights": {
+            "packageDistribution": "待核准",
+            "modelTransmission": "未授权"
+          }
+        }
+      ]
+    },
+    {
+      "candidateId": "PS13",
+      "outputUnit": "单幅人像相册版面",
+      "near": "PS14 即时成像相纸肖像",
+      "controlledVariables": "同一底图、人物、妆服、拍摄机位、冲印色关系和版面边界",
+      "observableIDs": [
+        "F1",
+        "F2"
+      ],
+      "state": "unproduced",
+      "assets": [
+        {
+          "planId": "PS13-W-proposal",
+          "kind": "整体正例",
+          "specification": "一幅无字原创相册。主照片的人像清晰，画外边带见三个原创几何贴片及两处有读义的层交接。",
+          "analogLimits": "能读出介质模拟与拼接层，不能确定真实相纸品牌、自拍设备或传感器。",
+          "defaultSelected": false,
+          "rights": {
+            "packageDistribution": "待核准",
+            "modelTransmission": "未授权"
+          }
+        },
+        {
+          "planId": "PS13-D-proposal",
+          "kind": "原生像素局部",
+          "specification": "在原生像素取照片角、贴纸切边和投影接口，至少露出两种介质的一段边。",
+          "estimatedCropGuide": "x 0.15–0.52 / y 0.58–0.92。选择相纸左下角贴层边，人物位置按同一照片约束。",
+          "nativeScale": "1:1",
+          "parentPlanId": "PS13-W-proposal",
+          "analogLimits": "能读出介质模拟与拼接层，不能确定真实相纸品牌、自拍设备或传感器。",
+          "defaultSelected": false,
+          "rights": {
+            "packageDistribution": "待核准",
+            "modelTransmission": "未授权"
+          }
+        },
+        {
+          "planId": "PS13-N-proposal",
+          "kind": "独立近邻反例",
+          "specification": "同题同色独立做 PS14，相同主照片和位置维持，外边呈单张即时相纸且下缘留白，无贴层接缝。",
+          "analogLimits": "能读出介质模拟与拼接层，不能确定真实相纸品牌、自拍设备或传感器。",
+          "defaultSelected": false,
+          "rights": {
+            "packageDistribution": "待核准",
+            "modelTransmission": "未授权"
+          }
+        }
+      ]
+    },
+    {
+      "candidateId": "PS19",
+      "outputUnit": "单张环境人像",
+      "near": "PS07 孤立人物剧照",
+      "controlledVariables": "同一室内、同一人及姿势、等效机位与画幅、道具、配色和照明",
+      "observableIDs": [
+        "F1",
+        "F2"
+      ],
+      "state": "unproduced",
+      "assets": [
+        {
+          "planId": "PS19-W-proposal",
+          "kind": "整体正例",
+          "specification": "以原创人物居空房一侧，中央和上方是有边界而缺用途线索的空区，人物接地真实。",
+          "analogLimits": "可辨空置与尺度关系，无法确认建筑真实用途或人物心理。",
+          "defaultSelected": false,
+          "rights": {
+            "packageDistribution": "待核准",
+            "modelTransmission": "未授权"
+          }
+        },
+        {
+          "planId": "PS19-D-proposal",
+          "kind": "原生像素局部",
+          "specification": "同一取样窗口穿过人物脚边、地墙缝和阈口侧缘。",
+          "estimatedCropGuide": "x 0.20–0.67 / y 0.53–0.85。先确保近端墙地接缝、人物脚和门槛同窗。",
+          "nativeScale": "1:1",
+          "parentPlanId": "PS19-W-proposal",
+          "analogLimits": "可辨空置与尺度关系，无法确认建筑真实用途或人物心理。",
+          "defaultSelected": false,
+          "rights": {
+            "packageDistribution": "待核准",
+            "modelTransmission": "未授权"
+          }
+        },
+        {
+          "planId": "PS19-N-proposal",
+          "kind": "独立近邻反例",
+          "specification": "同底独立做 PS07，使用同一门洞作为唯一可定位叙事线索，人物姿态、灯光与裁幅控制一致。",
+          "analogLimits": "可辨空置与尺度关系，无法确认建筑真实用途或人物心理。",
+          "defaultSelected": false,
+          "rights": {
+            "packageDistribution": "待核准",
+            "modelTransmission": "未授权"
+          }
+        }
+      ]
+    },
+    {
+      "candidateId": "PS25",
+      "outputUnit": "单张幻想人像",
+      "near": "PS27 粉彩哥特肖像",
+      "controlledVariables": "同一人物、妆服、饰件形体、景别、光向和色板",
+      "observableIDs": [
+        "F1",
+        "F2"
+      ],
+      "state": "unproduced",
+      "assets": [
+        {
+          "planId": "PS25-W-proposal",
+          "kind": "整体正例",
+          "specification": "原创半身人像，胸针或手持饰物形成次焦点。透明亮带、细裂网与糖霜外边可定位，皮肤和衣服保持。",
+          "analogLimits": "可辨材质语言，不能确定实际成分、陶瓷窑口、实体商标或人的皮肤材料。",
+          "defaultSelected": false,
+          "rights": {
+            "packageDistribution": "待核准",
+            "modelTransmission": "未授权"
+          }
+        },
+        {
+          "planId": "PS25-D-proposal",
+          "kind": "原生像素局部",
+          "specification": "原生裁取饰件与衣襟相邻处，同时见到至少两个裂网交点、露釉及停霜边。",
+          "estimatedCropGuide": "x 0.30–0.64 / y 0.40–0.72。以饰件轴线对齐，裁切覆盖釉裂、露釉、薄霜边和衣襟。",
+          "nativeScale": "1:1",
+          "parentPlanId": "PS25-W-proposal",
+          "analogLimits": "可辨材质语言，不能确定实际成分、陶瓷窑口、实体商标或人的皮肤材料。",
+          "defaultSelected": false,
+          "rights": {
+            "packageDistribution": "待核准",
+            "modelTransmission": "未授权"
+          }
+        },
+        {
+          "planId": "PS25-N-proposal",
+          "kind": "独立近邻反例",
+          "specification": "同题同色制作 PS27 表面平面尖圆装饰版，比较有无真实可读的釉裂、糖霜与露釉交接。",
+          "analogLimits": "可辨材质语言，不能确定实际成分、陶瓷窑口、实体商标或人的皮肤材料。",
+          "defaultSelected": false,
+          "rights": {
+            "packageDistribution": "待核准",
+            "modelTransmission": "未授权"
+          }
+        }
+      ]
+    },
+    {
+      "candidateId": "PS31",
+      "outputUnit": "单张混合媒介人像",
+      "near": "AS28 凸版套印",
+      "controlledVariables": "人物、底图、物件、灯光、拍摄构图、背景叶区及墨覆盖程度",
+      "observableIDs": [
+        "F1",
+        "F2"
+      ],
+      "state": "existing-AS07-demo-reference-candidate",
+      "assets": [
+        {
+          "planId": "PS31-W-proposal",
+          "kind": "整体正例",
+          "specification": "复用 AS07-r1 正例作为 PS31 的教学候选，确认风格卡新范围后归档复用关系。保持摄影主体、同一底图及蓝灰网点。",
+          "existingAssetCandidate": {
+            "assetId": "AS07-W",
+            "revision": "r1",
+            "sha256": "17f6a6acb8150745985be2f1f4d47cbdead3c6da6f216ad9ca5b5dd022da2d77",
+            "source": "AS07-r1 产品确认及制版证据",
+            "status": "可审阅参考，PS31复用范围和权利待另核"
+          },
+          "analogLimits": "图例经 AS07-r1 产品标准确认。PS31 独立内容审读和用途权利仍待确认。成图无法证明真实网目、设备或配方。",
+          "defaultSelected": false,
+          "rights": {
+            "packageDistribution": "待核准",
+            "modelTransmission": "未授权"
+          }
+        },
+        {
+          "planId": "PS31-D-proposal",
+          "kind": "原生像素局部",
+          "specification": "复用已核对 AS07-D@r1 原生裁切。实际坐标 x=116、y=315、宽 434、高 280 px，见 AS07-r1 证据清单。另可并置同窗口均匀细点证据。",
+          "estimatedCropGuide": "现有 AS07-D@r1 原图坐标 (116,315)，尺寸 434×280，保持 1:1 原生像素。",
+          "nativeScale": "1:1",
+          "parentPlanId": "PS31-W-proposal",
+          "existingAssetCandidate": {
+            "assetId": "AS07-D",
+            "revision": "r1",
+            "sha256": "9cd5868a1136638318888ee89d06f1621886664ea6ffd48768b85921214e2a18",
+            "source": "AS07-r1 产品确认及制版证据",
+            "status": "可审阅参考，PS31复用范围和权利待另核"
+          },
+          "analogLimits": "图例经 AS07-r1 产品标准确认。PS31 独立内容审读和用途权利仍待确认。成图无法证明真实网目、设备或配方。",
+          "defaultSelected": false,
+          "rights": {
+            "packageDistribution": "待核准",
+            "modelTransmission": "未授权"
+          }
+        },
+        {
+          "planId": "PS31-N-proposal",
+          "kind": "独立近邻反例",
+          "specification": "使用同底的 AS28 近邻 AS07-N@r1。正反图保持原生 1448×1086。来源、包内分发和向模型发送权重新按目标用途登记。",
+          "existingAssetCandidate": {
+            "assetId": "AS07-N",
+            "revision": "r1",
+            "sha256": "3b7bab60c3ba56cb4bb914c41a2aaba097504985c1dff907c9f1dd1deaa093e9",
+            "source": "AS07-r1 产品确认及制版证据",
+            "status": "可审阅参考，PS31复用范围和权利待另核"
+          },
+          "analogLimits": "图例经 AS07-r1 产品标准确认。PS31 独立内容审读和用途权利仍待确认。成图无法证明真实网目、设备或配方。",
+          "defaultSelected": false,
+          "rights": {
+            "packageDistribution": "待核准",
+            "modelTransmission": "未授权"
+          }
+        }
+      ]
+    },
+    {
+      "candidateId": "PS37",
+      "outputUnit": "单张授权数字绘制人像",
+      "near": "PS38 赛璐璐动画人像",
+      "controlledVariables": "同一人物与脸型、姿态、妆服、相似明暗中位与色板、镜头、光向及授权作用范围",
+      "observableIDs": [
+        "F1",
+        "F2"
+      ],
+      "state": "unproduced",
+      "assets": [
+        {
+          "planId": "PS37-W-proposal",
+          "kind": "整体正例",
+          "specification": "原创授权合成肖像，保留眼鼻口，发块外缘和脸颊体面各可辨。背景与未获准五官保留原摄影。",
+          "analogLimits": "可辨线与绘制面，不能从成图判断授权、国籍、作品作者或身份保真。",
+          "defaultSelected": false,
+          "rights": {
+            "packageDistribution": "待核准",
+            "modelTransmission": "未授权"
+          }
+        },
+        {
+          "planId": "PS37-D-proposal",
+          "kind": "原生像素局部",
+          "specification": "用原图 1:1 取发缘与脸颊近界；另存源图同位肖像区域供核对身份约束。",
+          "estimatedCropGuide": "x 0.34–0.72 / y 0.16–0.61。主局部需同见发缘和脸颊转面，人物区域须符合演示批准。",
+          "nativeScale": "1:1",
+          "parentPlanId": "PS37-W-proposal",
+          "analogLimits": "可辨线与绘制面，不能从成图判断授权、国籍、作品作者或身份保真。",
+          "defaultSelected": false,
+          "rights": {
+            "packageDistribution": "待核准",
+            "modelTransmission": "未授权"
+          }
+        },
+        {
+          "planId": "PS37-N-proposal",
+          "kind": "独立近邻反例",
+          "specification": "制作同一已授权叶区的 PS38 硬边色块版，保留镜头、发缘细线、明度范围和妆服。",
+          "analogLimits": "可辨线与绘制面，不能从成图判断授权、国籍、作品作者或身份保真。",
+          "defaultSelected": false,
+          "rights": {
+            "packageDistribution": "待核准",
+            "modelTransmission": "未授权"
+          }
+        }
+      ]
+    },
+    {
+      "candidateId": "PS43",
+      "outputUnit": "单张授权油画媒介模拟肖像",
+      "near": "PS44 印象派笔触肖像",
+      "controlledVariables": "人物及其姿势、镜头、配色、打光、衣服结构、所有授权边界",
+      "observableIDs": [
+        "F1",
+        "F2"
+      ],
+      "state": "unproduced",
+      "assets": [
+        {
+          "planId": "PS43-W-proposal",
+          "kind": "整体正例",
+          "specification": "同底原创人物。脸颊保留大体面与透层，衣领有沿现有褶线的笔触，独立基底仅轻露画布。",
+          "analogLimits": "可判断透明层、笔触和承载的图面组织，不能确认实际颜料油料、年代、作者或皮肤妆造权。",
+          "defaultSelected": false,
+          "rights": {
+            "packageDistribution": "待核准",
+            "modelTransmission": "未授权"
+          }
+        },
+        {
+          "planId": "PS43-D-proposal",
+          "kind": "原生像素局部",
+          "specification": "同源取脸颊转面与衣领边 1:1，需同时看到底层明暗和透明笔层。画布可用说明记录另一观察位置，不用多格拼图替代输出。",
+          "estimatedCropGuide": "x 0.32–0.78 / y 0.34–0.81。取脸颊外侧明暗与衣领转折，局部旁边如有画布另录位置。",
+          "nativeScale": "1:1",
+          "parentPlanId": "PS43-W-proposal",
+          "analogLimits": "可判断透明层、笔触和承载的图面组织，不能确认实际颜料油料、年代、作者或皮肤妆造权。",
+          "defaultSelected": false,
+          "rights": {
+            "packageDistribution": "待核准",
+            "modelTransmission": "未授权"
+          }
+        },
+        {
+          "planId": "PS43-N-proposal",
+          "kind": "独立近邻反例",
+          "specification": "同底 PS44 只改获准面内工艺为同色短笔并置。源照、衣物结构、亮暗、配色、画框和授权范围完全相同。",
+          "analogLimits": "可判断透明层、笔触和承载的图面组织，不能确认实际颜料油料、年代、作者或皮肤妆造权。",
+          "defaultSelected": false,
+          "rights": {
+            "packageDistribution": "待核准",
+            "modelTransmission": "未授权"
+          }
+        }
+      ]
+    }
+  ]
+}
