@@ -30,6 +30,7 @@ async function run(){
     evidence.browser=browser.browser().version();
     const page=await browser.newPage();
     page.on('pageerror',error=>evidence.pageErrors.push(error.message));
+    const shot=name=>page.screenshot({path:path.join(output,name+'.png'),animations:'disabled'});
     await page.goto('chrome-extension://'+id+'/index.html?standalone=1');
     await button(page,'人像风格预览').waitFor();
     const worker=browser.serviceWorkers().find(worker=>worker.url().includes('fe06-capture-worker.js'));
@@ -61,9 +62,16 @@ async function run(){
     const ordinaryCapture=await worker.evaluate(()=>globalThis.fe06Captures[0]);
     assert.equal(ordinaryCapture.jobId,ordinary.nativeId);
     assert(ordinaryCapture.prompt.includes(marker));
-    const ordinaryWork=(await rpc('state')).creations.find(creation=>creation.jobId===ordinary.id);
+    const afterOrdinary=await rpc('state');
+    const ordinaryWork=afterOrdinary.creations.find(creation=>creation.jobId===ordinary.id);
     assert(ordinaryWork,'fixture image must be saved through the real workbench');
-    evidence.cases.push({name:'普通创作 · 现有生成按钮',ratio:ordinaryCapture.ratio,images:ordinaryCapture.images.length,localFixtureSaved:true});
+    const ordinaryAsset=afterOrdinary.assets.find(asset=>asset.id===ordinaryWork.assetId);
+    await button(page,'查看作品：'+ordinaryAsset.name).click();
+    const ordinaryRecord=page.getByRole('dialog',{name:'作品与创作记录',exact:true});
+    await ordinaryRecord.getByText('实际提示词',{exact:true}).waitFor();
+    await shot('ordinary-work-record');
+    await button(ordinaryRecord,'关闭').click();
+    evidence.cases.push({name:'普通创作 · 现有生成按钮',ratio:ordinaryCapture.ratio,images:ordinaryCapture.images.length,localFixtureSaved:true,screenshot:'ordinary-work-record.png'});
 
     const lookMarker='FE06 LOCAL CAPTURE · 人像风格';
     const image=await page.evaluate(()=>{
@@ -96,6 +104,7 @@ async function run(){
     await button(panel,'精简').click();
     await panel.getByRole('checkbox',{name:'相机变化 '+camera.name,exact:true}).check();
     await panel.locator('.pl-body-state').getByText('候选正文',{exact:true}).waitFor();
+    assert.equal((await worker.evaluate(()=>globalThis.fe06Captures)).length,1,'preview cannot submit a generation request');
     await button(panel,'检查并确认').click();
     const approval=page.getByRole('dialog',{name:'确认采用人像风格',exact:true});
     await button(approval,'确认采用').click();
