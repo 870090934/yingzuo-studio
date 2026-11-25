@@ -23,7 +23,7 @@ export async function planLookGeneration(repo:LookDraft,request:CreateRequest):P
  const active=Object.entries(state.keys).filter(([,v])=>v.origin?.kind==='look');
  if(!active.length)return null;
  const q=state.prefs.quick, draft=state.draft, mode=request.mode??q.mode;
- if(request.kind!=='generate'||request.parentCreationId||request.operation==='edit'||request.templateOverride||request.templateId||
+ if(request.kind!=='generate'||request.storyboard!==undefined||request.parentCreationId||request.operation==='edit'||request.templateOverride||request.templateId||
     (request.count??q.count)!==1||(request.batch??q.batch)!=='variants')
   throw Error('已采用的人像风格仅支持工作台普通单张生成');
  const inputs=normalizeGenerationInputs(request.inputs,mode);

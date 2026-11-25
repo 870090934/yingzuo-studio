@@ -19,7 +19,7 @@ export interface GenerationInputs {
   includePanelPrompt?: boolean;
   decomposeId?: string; whiteId?: string; sketchId?: string;
 }
-export interface WorkbenchDraft {sourceId?:string;prompt?:string;promptSourceId?:string;inputs?:GenerationInputs;outputs?:PreparationKind[];preparationJobs?:Partial<Record<'decompose'|'white'|'sketch',string>>}
+export interface WorkbenchDraft {storyboard?:import('./storyboard').StoryboardPlan; batch?:Batch;sourceId?:string;prompt?:string;promptSourceId?:string;inputs?:GenerationInputs;outputs?:PreparationKind[];preparationJobs?:Partial<Record<'decompose'|'white'|'sketch',string>>}
 export interface PreparationSnapshot {kind:PreparationKind;instruction:string;version:number;referencePolicy:'source-only'}
 export interface AssetMeta {
   id: string; kind: 'source' | 'result' | 'portrait'; name: string; mime: string;
@@ -48,6 +48,7 @@ export interface Template {
 }
 export interface IdentitySnapshot { cardId: string; name: string; versionId?: string; referenceIds: string[]; description: string; portraitAssetId?:string; portraitAssetIds?:string[]; sourceAssetId?:string }
 export interface Snapshot {
+  storyboard?:import('./storyboard').FrozenStoryboardShot;
   frozenLook?:import('./portrait-look').FrozenLook;
   reverseModel?:'gemini-4-neon';
   additionalIdentities?:IdentitySnapshot[];
@@ -129,6 +130,9 @@ export interface AppState {
   colorRevision?:string;
 }
 export interface CreateRequest {
+  storyboard?:import('./storyboard').StoryboardPlan;
+  storyboardShotIds?:string[];
+  inheritStoryboardParameters?:boolean;
   evolink?: import('./evolink').EvolinkOptions;
   provider?: Provider;
   inputs?: GenerationInputs;

@@ -4,6 +4,7 @@ import {matchesAdoption,validateAdoption,type AdoptedPalette} from '../shared/co
 import {validateRecipe} from '../shared/color/grading';
 import {validateBinding} from '../shared/color/mapping';
 import {lookDraftId,type Ledger} from './look-draft';
+import {readFrozenStoryboard,readStoryboardPlan,storyboardRatios} from '../shared/storyboard';
 import {draftSignature} from '../shared/draft-comparison';
 import {photographyLibraries,workspaceParameterLibraries,validateSavedParameters,type SavedParameters} from '../shared/parameter-catalog';
 import {prefix as colorPrefix,legacyPrefix,encodeAsset,decodeAsset,designJSON,validateAsset,type StudioAsset} from '../shared/color/assets';
@@ -98,7 +99,7 @@ function validReplacedRecipe(entry:Job|Creation,original?:Template){
  // An unresolved preparation job binds its selected image IDs only after completion.
  const pending='kind' in entry&&entry.status!=='done'&&!entry.dependenciesResolved&&entry.dependencies?.some(d=>
   (d.kind==='white'||d.kind==='sketch'||d.kind==='decompose')&&s.inputs?.[d.kind]);
- return !!(snapshotReferences(s).length||pending||s.bodyTemplate||modificationText(s.modifications)||generationExtraPromptText(s.generationExtraPrompt));
+ return !!(snapshotReferences(s).length||pending||s.storyboard||s.bodyTemplate||modificationText(s.modifications)||generationExtraPromptText(s.generationExtraPrompt));
 }
 export function cleanPrefs(v:Partial<Preferences>|undefined):Preferences {
  const p=structuredClone(DEFAULT_PREFS);if(!v)return p;
@@ -170,6 +171,8 @@ function validateManifest(m:Manifest):void {
     s.journal.some(e=>!e?.receipt||!Array.isArray(e.receipt.writes)||!Array.isArray(e.patches))||
     s.results.some(r=>!r?.outcome||typeof r.signature!=='string'))throw Error('人像风格草稿或回执备份无效');
   normalizeGenerationInputs(s.draft.inputs);
+  if(s.draft.storyboard!==undefined)readStoryboardPlan(s.draft.storyboard);
+  if(s.draft.batch!==undefined&&!['series','variants'].includes(s.draft.batch))throw Error('分镜草稿的多图方式无效');
  }
  if(m?.colorMigration!==undefined&&(!Array.isArray(m.colorMigration)||m.colorMigration.length>10000||m.colorMigration.some(r=>!r.id.startsWith(legacyPrefix)||!/^legacy-[a-f0-9]{64}$/.test(r.id.slice(legacyPrefix.length))||!validatePalette(r.original)||!Number.isFinite(r.at))))throw Error('色卡迁移备份无效');
  if(m?.colorAssets!==undefined){if(!Array.isArray(m.colorAssets)||m.colorAssets.length>10000||new Set(m.colorAssets.map(x=>x.id)).size!==m.colorAssets.length)throw Error('色彩资产列表无效');m.colorAssets.forEach(validateAsset);}
@@ -191,6 +194,12 @@ function validateManifest(m:Manifest):void {
  const templatesById=new Map(m.templates.map(t=>[t.id,t]));
  for(const entry of [...m.jobs,...m.creations]){
   const s=entry.snapshot;
+  if(s.storyboard!==undefined){
+   const shot=readFrozenStoryboard(s.storyboard);
+   if(s.batch!=='series'||s.operation==='edit'||s.preparation||s.frozenLook||!s.inputs||!storyboardRatios.includes(s.ratio)||s.count!==shot.total||
+      'kind' in entry&&(entry.kind!=='generate'||entry.index!==shot.position-1)||
+      'actualReferenceIds' in entry&&!sameData(entry.actualReferenceIds,snapshotReferences(s)))throw Error('分镜快照与任务不匹配');
+  }
   if(s.bodyTemplate||s.inputs?.bodyTemplateId){
    const body=s.bodyTemplate;
    if(!body||body.id!==s.inputs?.bodyTemplateId||!safeId(body.id)||typeof body.name!=='string'||!body.name.trim()||!Number.isInteger(body.version)||body.version<1||typeof body.instruction!=='string'||!body.instruction.trim()||body.instruction.length>24000||s.preparation||s.operation==='edit')throw new Error('身材模板快照无效');
