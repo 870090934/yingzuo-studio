@@ -144,6 +144,7 @@ export function Continue({state,creation,modify=false,notify,onClose}:Props){
     <StoryboardEditor value={storyboard} onChange={setStoryboard} onPreview={previewStoryboard} onShoot={id=>void submit(id)}
      assets={state.assets} jobs={state.jobs} disabled={busy||uploading}
      identityName={recipe.identityStrategy==='inherit'?creation.snapshot.identity?.name:recipe.identityStrategy==='selected'?selectedCard?.name:undefined}
+     hasAdoptedEffect={inheritParameters&&creation.snapshot.inputs?.parameters?.some(block=>block.id===VISUAL_EFFECTS_ID)}
      activeRefs={[...(mode==='reference'?['source'] as const:[]),...(modificationReferences.length?['modification'] as const:[])]}
      contextKey={draftSignature([recipe,values,preserveFrom,extra,colorText,characterId,referenceChoice,inheritParameters,modifications,modificationReferences])??''}/>
    </>}

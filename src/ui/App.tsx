@@ -625,6 +625,7 @@ function Workbench(){
   {dialog.kind==='storyboard'?<>
    <StoryboardEditor value={localDraft.current.storyboard} onChange={updateStoryboard} onPreview={previewStoryboard}
     onShoot={id=>void submit('generate',id)} onJob={id=>openJob(id)} jobs={state.jobs} assets={state.assets} identityName={currentInputs().identity?currentCard?.name:undefined}
+    hasAdoptedEffect={currentInputs().parameters?.some(block=>block.id===VISUAL_EFFECTS_ID)}
     activeRefs={(['source','decompose','white','sketch','modification'] as const).filter(r=>r==='modification'?modificationReferences.length:currentInputs()[r])}
     contextKey={draftSignature([currentInputs(),state.draft.sourceId,prompt,ratio,provider,state.prefs.quick.characterId,requirementsKey,state.lookGeneration?.active])??''} disabled={!!busy}/>
    {activeStoryboard()&&<div className="actions sticky-actions">

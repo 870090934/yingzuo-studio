@@ -1,4 +1,5 @@
 import type {GenerationInputs,Ratio,Snapshot} from './types';
+import {VISUAL_EFFECTS_ID} from './visual-effects';
 import {referencePoseLocked,POSE_LIBRARY_ID} from './pose-expression';
 
 export const storyboardRatios:Ratio[]=['auto','1:1','3:4','4:3','9:16','16:9'];
@@ -25,6 +26,7 @@ export interface StoryboardShot {
  ratio?:Ratio;
  exceptions:Partial<Record<Fact,Exception>>;
  omit:Ref[];
+ omitAdoptedEffect?:boolean;
 }
 export interface StoryboardPlan {
  schema:1;
@@ -88,6 +90,7 @@ function readBrief(value:unknown):StoryboardBrief {
 }
 function readShot(value:unknown):StoryboardShot {
  const s=object(value),raw=object(s.exceptions);
+ if(s.omitAdoptedEffect!==undefined&&typeof s.omitAdoptedEffect!=='boolean')throw invalid();
  if(!safeId(s.id)||!Array.isArray(s.omit)||s.omit.some(k=>!referenceKeys.includes(k)))throw invalid();
  const exceptions:StoryboardShot['exceptions']={};
  for(const key of factKeys){
@@ -98,7 +101,7 @@ function readShot(value:unknown):StoryboardShot {
   else throw invalid();
  }
  const format=ratio(s.ratio);
- return {id:s.id,purpose:text(s.purpose,storyboardTextLimits.purpose),camera:text(s.camera,storyboardTextLimits.camera),performance:text(s.performance,storyboardTextLimits.performance),focus:text(s.focus,storyboardTextLimits.focus),continuity:text(s.continuity,storyboardTextLimits.continuity),...(format?{ratio:format}:{}),exceptions,omit:referenceKeys.filter(key=>(s.omit as Ref[]).includes(key))};
+ return {id:s.id,purpose:text(s.purpose,storyboardTextLimits.purpose),camera:text(s.camera,storyboardTextLimits.camera),performance:text(s.performance,storyboardTextLimits.performance),focus:text(s.focus,storyboardTextLimits.focus),continuity:text(s.continuity,storyboardTextLimits.continuity),...(format?{ratio:format}:{}),exceptions,...(s.omitAdoptedEffect?{omitAdoptedEffect:true}:{}),omit:referenceKeys.filter(key=>(s.omit as Ref[]).includes(key))};
 }
 export function readStoryboardPlan(value:unknown):StoryboardPlan {
  const p=object(value);
@@ -123,6 +126,7 @@ export function storyboardShotIssue(frozen:FrozenStoryboardShot):string|undefine
  if(!brief.name.trim()||!brief.theme.trim())return '请填写系列名称与创作命题';
  if(!shot.purpose.trim()||![shot.camera,shot.performance,shot.focus].some(t=>t.trim()))return where+'需要用途，以及至少一项取景、表演或画面焦点';
  if(brief.ratioLocked&&shot.ratio)return where+'使用了逐镜画幅，但全组画幅已锁定';
+ if(shot.omitAdoptedEffect&&brief.facts.effect?.locked)return where+'不能取消全组已锁定的视觉特效';
  for(const key of factKeys){
   const change=shot.exceptions[key];
   if(!change)continue;
@@ -139,6 +143,7 @@ export function emptyStoryboardShot():StoryboardShot{
 }
 export function storyboardInputs(inputs:GenerationInputs,shot:StoryboardShot):GenerationInputs{
  return {...inputs,
+  ...(shot.omitAdoptedEffect&&inputs.parameters?{parameters:inputs.parameters.filter(block=>block.id!==VISUAL_EFFECTS_ID)}:{}),
   ...(shot.omit.includes('source')?{source:false,extraSourceIds:undefined,usePalette:false}:{}),
   ...(shot.omit.includes('decompose')?{decompose:false,decomposeId:undefined,extraDecomposeIds:undefined}:{}),
   ...(shot.omit.includes('white')?{white:false,whiteId:undefined,extraWhiteIds:undefined}:{}),

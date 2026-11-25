@@ -101,6 +101,21 @@ async function run(){
   await rpc('draft.save',{sourceId:sample.id,prompt:'不发送的旧配方标记',inputs:{recipe:false,identity:true,source:true,decompose:true,decomposeId:wardrobe.id,white:false,whiteId:excluded.id}});
   await page.evaluate(fixturePhotos=>chrome.storage.local.set({fixturePhotos}),colors.slice(4).map(fixture));
   await page.reload();
+  const ownerPanel=page.getByRole('dialog',{name:'提示词参数配置器',exact:true});
+  const pickPreset=(id)=>ownerPanel.getByRole('combobox',{name:'快捷组合预设',exact:true}).selectOption(id);
+  await button(page,'场景布景与道具').click();
+  await pickPreset('SCP_PINK');
+  await button(ownerPanel,'锁定平面结构').click();
+  await button(ownerPanel,'应用到本次生图').click();
+  await ownerPanel.waitFor({state:'hidden'});
+  await button(page,'视觉特效').click();
+  await pickPreset('VFX01');
+  await ownerPanel.getByRole('textbox',{name:'已有对象或获准部位',exact:true}).fill('W01 窗内的局部空间雾');
+  await button(ownerPanel,'应用到本次生图').click();
+  await ownerPanel.waitFor({state:'hidden'});
+  const blocks=(await state()).draft.inputs.parameters;
+  const adoptedScene=blocks.find(b=>b.id==='scene_styling'),adoptedEffect=blocks.find(b=>b.id==='visual_effects');
+  assert.ok(adoptedScene?.scene&&adoptedEffect?.lookChoice);
   await button(page,'拍一套 · 编辑分镜').click();
   const modal=page.getByRole('dialog',{name:'拍一套 · 静态摄影分镜'});
   await modal.getByRole('button',{name:/粉房间里的失序记忆/}).click();
@@ -111,11 +126,15 @@ async function run(){
    await button(modal,'删除此镜').click();
   }
   assert.equal(await nav.locator('li').count(),3);
+  const keepEffect=modal.getByRole('checkbox',{name:'本镜沿用已采用的视觉特效'});
+  await nav.getByRole('button',{name:/建立世界/}).click();
+  await keepEffect.uncheck();
   await nav.getByRole('button',{name:/主视觉停顿/}).click();
   await button(modal,'上移').click();
   assert.match(await nav.locator('li').first().innerText(),/主视觉停顿/);
   await button(modal,'下移').click();
   const performance=modal.getByRole('textbox',{name:'位置、姿态、视线与情绪',exact:true});
+  await keepEffect.uncheck();
   await performance.fill('坐在沙发西段，双脚落地；独立扶手标记。');
   await modal.getByText('本镜参考选择',{exact:true}).click();
   await modal.getByRole('checkbox',{name:'继承样片',exact:true}).uncheck();
@@ -146,6 +165,13 @@ async function run(){
   const requests=await captures();
   const items=original.map(j=>requests['capture:'+j.nativeId]);
   assert.equal(items[1].prompt,full);
+  items.forEach((item,index)=>{
+   assert.ok(item.prompt.includes(adoptedScene.text));
+   assert.equal(item.prompt.includes(adoptedEffect.text),index===2);
+   assert.deepEqual(original[index].snapshot.inputs.parameters.find(b=>b.id==='scene_styling'),adoptedScene);
+   assert.equal(original[index].snapshot.inputs.parameters.some(b=>b.id==='visual_effects'),index===2);
+  });
+  assert.deepEqual((await state()).draft.inputs.parameters,blocks);
   assert.deepEqual(items.map(m=>m.ratio),['3:4','3:4','3:4']);
   assert.deepEqual(items.map(m=>m.images.map(r=>r.role)),[['source','source','identity'],['source','identity'],['source','source','identity']]);
   assert.equal(items[0].images[0].key,fixture(colors[0]).meta.key);
@@ -186,6 +212,7 @@ async function run(){
   assert.doesNotMatch(await continued.locator('pre').innerText(),/独立扶手标记|本张镜头方案/);
   assert.deepEqual(errors,[]);
   const report={browser:context.browser().version(),previewed:[9,6],submitted:items.length,recovered:1,creations:finished.creations.length,
+   sceneAndEffect:items.map((request,index)=>({position:index+1,scene:request.prompt.includes(adoptedScene.text),effect:request.prompt.includes(adoptedEffect.text),referenceRoles:request.images.map(image=>image.role)})),
    checks:['预设、删除、调序、独立改写、参考取消、保存与重载','每镜正文、画幅、真实附件顺序、独立入队与成片回收','结果未知只核对原任务','工作台之外从作品进入六镜与原身份预览']};
   if(out)await fs.writeFile(path.join(out,'offline-browser-report.json'),JSON.stringify(report,null,2));
   console.log(JSON.stringify(report,null,2));

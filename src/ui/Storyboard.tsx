@@ -14,6 +14,7 @@ type Props={
  assets:AppState['assets'];
  jobs:Job[];
  activeRefs:(keyof typeof storyboardRefs)[];
+ hasAdoptedEffect?:boolean;
  identityName?:string;
  disabled?:boolean;
  contextKey:string;
@@ -35,7 +36,7 @@ function Format({value,onChange,disabled,inherit}:{value?:Ratio;onChange:(ratio?
  </select>;
 }
 
-export function StoryboardEditor({value:plan,onChange,onPreview,onShoot,onJob,assets,jobs,activeRefs,identityName,disabled,contextKey}:Props){
+export function StoryboardEditor({value:plan,onChange,onPreview,onShoot,onJob,assets,jobs,activeRefs,hasAdoptedEffect,identityName,disabled,contextKey}:Props){
  const [selected,setSelected]=useState('');
  const [view,setView]=useState<{key:string;data?:StoryboardPreview;error?:string}>();
  const [previewing,setPreviewing]=useState(false);
@@ -194,6 +195,9 @@ export function StoryboardEditor({value:plan,onChange,onPreview,onShoot,onJob,as
         </div>;
        })}
       </details>
+      {(hasAdoptedEffect||shot.omitAdoptedEffect)&&<label className="check"><input type="checkbox" checked={!shot.omitAdoptedEffect}
+       disabled={!!plan.brief.facts.effect?.locked&&!shot.omitAdoptedEffect}
+       onChange={e=>shotPatch({omitAdoptedEffect:e.target.checked?undefined:true})}/>本镜沿用已采用的视觉特效</label>}
       <details open={shot.omit.length>0}>
        <summary>本镜参考选择</summary>
        <p className="muted">可取消继承本次已勾选的参考组。人物卡按全组选择沿用。</p>

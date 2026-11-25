@@ -171,3 +171,18 @@ test('three room shots independently submit, save and recover a single unknown a
   assert.deepEqual(new Set((await copy.all('jobs')).map(j=>j.snapshot.storyboard?.shot.id)),new Set([first.id,seat.id,window.id]));
  }finally{await db.close();await copy.close();}
 });
+
+test('per-shot effect omission respects a locked series and applies after inheritance from a work',()=>{
+ const board=preset('window-light-3');
+ board.shots[1].omitAdoptedEffect=true;
+ const block={id:'visual_effects',name:'视觉特效',text:'原作窗内薄雾'};
+ const request={...baseRequest,storyboard:board,inputs:{...baseRequest.inputs!,parameters:[block]}};
+ const shots=plans(request);
+ assert.deepEqual(shots.map(s=>generationPrompt(s).includes(block.text)),[true,false,true]);
+ const parent={id:'parent',assetId:'photo',jobId:'job',createdAt:1,snapshot:shots[0],prompt:'原作',actualReferenceIds:[]};
+ const inherited=makeStoryboardSnapshots({...request,inputs:undefined,parentCreationId:parent.id,inheritStoryboardParameters:true},[card],[],prefs,[parent]);
+ assert.deepEqual(inherited.map(s=>s.inputs?.parameters?.some(b=>b.id===block.id)??false),[true,false,true]);
+ assert.deepEqual(parent.snapshot.inputs?.parameters,[block]);
+ board.brief.facts.effect={text:'所有镜头沿用同一特效',locked:true};
+ assert.throws(()=>plans(request),/不能取消全组已锁定的视觉特效/);
+});

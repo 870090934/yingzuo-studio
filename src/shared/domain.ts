@@ -127,13 +127,14 @@ export function makeSnapshot(req:CreateRequest,cards:CharacterCard[],templates:T
   }:req.inputs;
   let inputs=!editing&&requestInputs!==undefined?normalizeGenerationInputs(requestInputs,req.mode??prefs.quick.mode):undefined;
   if(storyboard){
-   inputs=storyboardInputs(inputs??normalizeGenerationInputs(undefined,req.mode??prefs.quick.mode),storyboard.shot);
+   inputs??=normalizeGenerationInputs(undefined,req.mode??prefs.quick.mode);
    if(parent&&req.inheritStoryboardParameters){
     const own=inputs.parameters??[];
     const inherited=(parent.snapshot.inputs?.parameters??[]).filter(b=>
      !own.some(p=>p.id===b.id)&&(!b.bodySubject||templateStrategy!=='selected'&&b.bodySubject.cardId===parent.snapshot.identity?.cardId));
     if(inherited.length)inputs.parameters=[...inherited,...own];
    }
+   inputs=storyboardInputs(inputs,storyboard.shot);
   }
   if(inputs&&req.kind!=='generate'&&req.kind!=='quick'){delete inputs.parameters;delete inputs.bodyTemplateId;delete inputs.useExtraPrompt;delete inputs.generationRecipeId;delete inputs.includePanelPrompt;}
   if(inputs){if(prefs.paletteMode&&req.sourceId&&!editing&&!analysisOnly){inputs.usePalette??=!!prefs.defaultPalette;}else delete inputs.usePalette;}
