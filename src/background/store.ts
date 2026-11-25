@@ -1,0 +1,43 @@
+import type {Asset,AssetMeta,CharacterCard,Creation,Job,Template} from '../shared/types';
+import {DEFAULT_TEMPLATES,NATURAL_BODY_TEMPLATE,VISUAL_TEMPLATE} from '../shared/defaults';
+export const TABLES=['assets','images','cards','templates','jobs','creations','meta'] as const;
+type Table=typeof TABLES[number];
+type Entities={assets:AssetMeta;images:{id:string;blob:Blob;thumb:Blob};cards:CharacterCard;templates:Template;jobs:Job;creations:Creation;meta:{id:string;value:unknown}};
+export class Store {
+ private db?:Promise<IDBDatabase>;
+ constructor(private name='portrait-studio-v1'){}
+ open():Promise<IDBDatabase>{
+  if(!this.db) this.db=new Promise((resolve,reject)=>{
+   const r=indexedDB.open(this.name,1);
+   r.onupgradeneeded=()=>{for(const t of TABLES) if(!r.result.objectStoreNames.contains(t)) r.result.createObjectStore(t,{keyPath:'id'});};
+   r.onsuccess=()=>{r.result.onversionchange=()=>{r.result.close();this.db=undefined;};resolve(r.result);};
+   r.onerror=()=>reject(r.error);r.onblocked=()=>reject(new Error('资料库升级被其他窗口占用，请关闭旧工作台后重试'));
+  });return this.db;
+ }
+ async all<K extends Table>(table:K):Promise<Entities[K][]> {const db=await this.open();return new Promise((resolve,reject)=>{const r=db.transaction(table).objectStore(table).getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
+ async get<K extends Table>(table:K,id:string):Promise<Entities[K]|undefined>{const db=await this.open();return new Promise((resolve,reject)=>{const r=db.transaction(table).objectStore(table).get(id);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
+ async put<K extends Table>(table:K,value:Entities[K]):Promise<void>{await this.write([{table,value}]);}
+ async deleteColorRevision(id:string,revision:number){const db=await this.open();return new Promise<void>((resolve,reject)=>{const tx=db.transaction('meta','readwrite'),s=tx.objectStore('meta'),key='colorStudio:v2:asset:'+id,r=s.get(key);r.onsuccess=()=>{if(r.result?.value?.revision!==revision){tx.abort();return;}s.delete(key);};tx.oncomplete=()=>resolve();tx.onabort=()=>reject(Error('资产版本已变更，请刷新后删除'));tx.onerror=()=>reject(tx.error);});}
+ async remove(table:Table,id:string):Promise<void>{await this.write([{table,id}]);}
+ async mutate<K extends Table>(table:K,id:string,fn:(current:Entities[K]|undefined)=>Entities[K]):Promise<Entities[K]>{const db=await this.open();return new Promise((resolve,reject)=>{const tx=db.transaction(table,'readwrite'),s=tx.objectStore(table);let value:Entities[K];let failure:unknown;const read=s.get(id);read.onsuccess=()=>{try{value=fn(read.result);s.put(value);}catch(e){failure=e;tx.abort();}};tx.oncomplete=()=>resolve(value);tx.onerror=()=>reject(failure??tx.error);tx.onabort=()=>reject(failure??tx.error);});}
+ async write(ops:({table:Table;value?:unknown;id?:string;update?:(current:any)=>unknown})[]):Promise<void>{
+  if(!ops.length)return;const db=await this.open();
+  return new Promise((resolve,reject)=>{const tx=db.transaction([...new Set(ops.map(o=>o.table))],'readwrite');for(const op of ops){const s=tx.objectStore(op.table);if(op.update&&op.id){const read=s.get(op.id);read.onsuccess=()=>{try{const value=op.update!(read.result);if(value!==undefined)s.put(value);}catch{tx.abort();}};}else if(op.value!==undefined)s.put(op.value);else if(op.id)s.delete(op.id);}tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error?.name==='QuotaExceededError'?new Error('本地资料库空间不足，请导出备份并清理回收站'):tx.error);tx.onabort=()=>reject(tx.error??new Error('资料库事务中断'));});
+ }
+ async saveAsset(asset:Asset):Promise<void>{const {blob,thumb,...meta}=asset;await this.write([{table:'assets',value:meta},{table:'images',value:{id:meta.id,blob,thumb}}]);}
+ async asset(id:string):Promise<Asset|undefined>{const [meta,img]=await Promise.all([this.get('assets',id),this.get('images',id)]);return meta&&img?{...meta,...img}:undefined;}
+ async seed():Promise<void>{
+  if(await this.get('meta','seeded')){
+   for(const template of [NATURAL_BODY_TEMPLATE,VISUAL_TEMPLATE]){
+    const id=template.id;
+    if(!await this.get('templates',id)){
+     await this.write([{table:'templates',id,update:current=>current?undefined:structuredClone(template)}]);
+    }
+   }
+   return;
+  }
+  await this.write([...DEFAULT_TEMPLATES.map(value=>({table:'templates' as const,value:structuredClone(value)})),{table:'meta',value:{id:'seeded',value:true}}]);
+ }
+ async close(){(await this.db)?.close();this.db=undefined;}
+}
+export const store=new Store();

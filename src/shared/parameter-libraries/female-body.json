@@ -1,0 +1,3485 @@
+{
+  "library_id": "female_body",
+  "name": "女性身材参数库",
+  "version": "1.0.0",
+  "template": "**身材与人体比例：**\n\n人物为明确成年的女性。\n\n基础体型：{{基础体型}}\n身高体态：{{身高体态}}\n骨架大小：{{骨架大小}}\n头身比例：{{头身比例}}\n躯干比例：{{躯干比例}}\n肩背形态：{{肩背形态}}\n胸部体量：{{胸部体量}}\n腰腹形态：{{腰腹形态}}\n髋部形态：{{髋部形态}}\n臀部形态：{{臀部形态}}\n腿部形态：{{腿部形态}}\n手臂形态：{{手臂形态}}\n软组织分布：{{软组织分布}}\n肌肉训练程度：{{肌肉训练程度}}\n身体物理特性：{{身体物理特性}}\n\n各项身体特征相互协调，保持真实的骨骼、关节、肌肉与软组织结构。人物在不同姿态、服装、拍摄距离及观察角度下保持一致的基础体型。\n身体局部的视觉大小与轮廓随实际姿态、受力、遮挡和摄影透视合理变化，不通过拉伸四肢、压缩躯干或扭曲人体结构实现指定比例。\n",
+  "variables": [
+    {
+      "id": "base_type",
+      "name": "基础体型",
+      "placeholder": "{{基础体型}}",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "BT01",
+          "name": "丰满沙漏型",
+          "prompt": "丰满上身、明显细腰、宽髋、丰满大腿。",
+          "short_prompt": "丰满沙漏型",
+          "description": "丰满上身、明显细腰、宽髋、丰满大腿。",
+          "tags": [
+            "基础体型"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "base_type",
+          "defaults": {
+            "height": "HT03",
+            "frame": "BF03",
+            "head_ratio": "HR03",
+            "torso": [
+              "TP02"
+            ],
+            "shoulders": [
+              "SB01"
+            ],
+            "bust": "BS05",
+            "waist": [
+              "WA03"
+            ],
+            "hips": [
+              "HP03"
+            ],
+            "glutes": "GL03",
+            "legs": [
+              "LG03"
+            ],
+            "arms": "AR02",
+            "soft_tissue": "ST04",
+            "training": "MT01",
+            "physics": [
+              "PH01",
+              "PH02",
+              "PH03",
+              "PH04",
+              "PH05",
+              "PH06",
+              "PH07",
+              "PH08",
+              "PH09"
+            ]
+          },
+          "emit_prompt": false,
+          "visual_effect": "丰满上身、明显细腰、宽髋、丰满大腿。",
+          "recommended_usage": "需要丰满沙漏型效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "BT02",
+          "name": "纤细沙漏型",
+          "prompt": "全身体量较轻，肩髋平衡，腰线明显。",
+          "short_prompt": "纤细沙漏型",
+          "description": "全身体量较轻，肩髋平衡，腰线明显。",
+          "tags": [
+            "基础体型"
+          ],
+          "preview_image": null,
+          "conflicts": [
+            "ST06"
+          ],
+          "slot": "base_type",
+          "defaults": {
+            "height": "HT03",
+            "frame": "BF02",
+            "head_ratio": "HR03",
+            "torso": [
+              "TP01"
+            ],
+            "shoulders": [
+              "SB02"
+            ],
+            "bust": "BS03",
+            "waist": [
+              "WA03"
+            ],
+            "hips": [
+              "HP02"
+            ],
+            "glutes": "GL02",
+            "legs": [
+              "LG01"
+            ],
+            "arms": "AR01",
+            "soft_tissue": "ST01",
+            "training": "MT01",
+            "physics": [
+              "PH01",
+              "PH02",
+              "PH03",
+              "PH04",
+              "PH05",
+              "PH06",
+              "PH07",
+              "PH08",
+              "PH09"
+            ]
+          },
+          "emit_prompt": false,
+          "visual_effect": "全身体量较轻，肩髋平衡，腰线明显。",
+          "recommended_usage": "需要纤细沙漏型效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "BT03",
+          "name": "自然匀称型",
+          "prompt": "肩腰髋比例协调，整体体量适中。",
+          "short_prompt": "自然匀称型",
+          "description": "肩腰髋比例协调，整体体量适中。",
+          "tags": [
+            "基础体型"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "base_type",
+          "defaults": {
+            "height": "HT03",
+            "frame": "BF04",
+            "head_ratio": "HR02",
+            "torso": [
+              "TP01"
+            ],
+            "shoulders": [
+              "SB02"
+            ],
+            "bust": "BS03",
+            "waist": [
+              "WA02"
+            ],
+            "hips": [
+              "HP02"
+            ],
+            "glutes": "GL01",
+            "legs": [
+              "LG02"
+            ],
+            "arms": "AR02",
+            "soft_tissue": "ST03",
+            "training": "MT01",
+            "physics": [
+              "PH01",
+              "PH02",
+              "PH03",
+              "PH04",
+              "PH05",
+              "PH06",
+              "PH07",
+              "PH08",
+              "PH09"
+            ]
+          },
+          "emit_prompt": false,
+          "visual_effect": "肩腰髋比例协调，整体体量适中。",
+          "recommended_usage": "需要自然匀称型效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "BT04",
+          "name": "梨形",
+          "prompt": "上身轻巧，髋臀与大腿丰满。",
+          "short_prompt": "梨形",
+          "description": "上身轻巧，髋臀与大腿丰满。",
+          "tags": [
+            "基础体型"
+          ],
+          "preview_image": null,
+          "conflicts": [
+            "HP01"
+          ],
+          "slot": "base_type",
+          "defaults": {
+            "height": "HT03",
+            "frame": "BF03",
+            "head_ratio": "HR03",
+            "torso": [
+              "TP01"
+            ],
+            "shoulders": [
+              "SB01"
+            ],
+            "bust": "BS02",
+            "waist": [
+              "WA02"
+            ],
+            "hips": [
+              "HP04"
+            ],
+            "glutes": "GL03",
+            "legs": [
+              "LG03"
+            ],
+            "arms": "AR01",
+            "soft_tissue": "ST08",
+            "training": "MT01",
+            "physics": [
+              "PH01",
+              "PH02",
+              "PH03",
+              "PH04",
+              "PH05",
+              "PH06",
+              "PH07",
+              "PH08",
+              "PH09"
+            ]
+          },
+          "emit_prompt": false,
+          "visual_effect": "上身轻巧，髋臀与大腿丰满。",
+          "recommended_usage": "需要梨形效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "BT05",
+          "name": "直筒H型",
+          "prompt": "肩腰髋宽度接近，腰部轻度内收。",
+          "short_prompt": "直筒H型",
+          "description": "肩腰髋宽度接近，腰部轻度内收。",
+          "tags": [
+            "基础体型"
+          ],
+          "preview_image": null,
+          "conflicts": [
+            "WA03",
+            "WA04"
+          ],
+          "slot": "base_type",
+          "defaults": {
+            "height": "HT03",
+            "frame": "BF04",
+            "head_ratio": "HR02",
+            "torso": [
+              "TP01"
+            ],
+            "shoulders": [
+              "SB02"
+            ],
+            "bust": "BS03",
+            "waist": [
+              "WA01"
+            ],
+            "hips": [
+              "HP02"
+            ],
+            "glutes": "GL01",
+            "legs": [
+              "LG02"
+            ],
+            "arms": "AR02",
+            "soft_tissue": "ST03",
+            "training": "MT01",
+            "physics": [
+              "PH01",
+              "PH02",
+              "PH03",
+              "PH04",
+              "PH05",
+              "PH06",
+              "PH07",
+              "PH08",
+              "PH09"
+            ]
+          },
+          "emit_prompt": false,
+          "visual_effect": "肩腰髋宽度接近，腰部轻度内收。",
+          "recommended_usage": "需要直筒H型效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "BT06",
+          "name": "倒三角型",
+          "prompt": "肩背宽于髋部，躯干向下收窄。",
+          "short_prompt": "倒三角型",
+          "description": "肩背宽于髋部，躯干向下收窄。",
+          "tags": [
+            "基础体型"
+          ],
+          "preview_image": null,
+          "conflicts": [
+            "SB01",
+            "HP04"
+          ],
+          "slot": "base_type",
+          "defaults": {
+            "height": "HT03",
+            "frame": "BF04",
+            "head_ratio": "HR03",
+            "torso": [
+              "TP01"
+            ],
+            "shoulders": [
+              "SB03"
+            ],
+            "bust": "BS03",
+            "waist": [
+              "WA02"
+            ],
+            "hips": [
+              "HP01"
+            ],
+            "glutes": "GL01",
+            "legs": [
+              "LG02"
+            ],
+            "arms": "AR02",
+            "soft_tissue": "ST03",
+            "training": "MT01",
+            "physics": [
+              "PH01",
+              "PH02",
+              "PH03",
+              "PH04",
+              "PH05",
+              "PH06",
+              "PH07",
+              "PH08",
+              "PH09"
+            ]
+          },
+          "emit_prompt": false,
+          "visual_effect": "肩背宽于髋部，躯干向下收窄。",
+          "recommended_usage": "需要倒三角型效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "BT07",
+          "name": "苹果型",
+          "prompt": "体量集中在躯干中段，腰腹圆润。",
+          "short_prompt": "苹果型",
+          "description": "体量集中在躯干中段，腰腹圆润。",
+          "tags": [
+            "基础体型"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "base_type",
+          "defaults": {
+            "height": "HT03",
+            "frame": "BF04",
+            "head_ratio": "HR02",
+            "torso": [
+              "TP01"
+            ],
+            "shoulders": [
+              "SB02"
+            ],
+            "bust": "BS04",
+            "waist": [
+              "WA07"
+            ],
+            "hips": [
+              "HP02"
+            ],
+            "glutes": "GL01",
+            "legs": [
+              "LG02"
+            ],
+            "arms": "AR02",
+            "soft_tissue": "ST09",
+            "training": "MT01",
+            "physics": [
+              "PH01",
+              "PH02",
+              "PH03",
+              "PH04",
+              "PH05",
+              "PH06",
+              "PH07",
+              "PH08",
+              "PH09"
+            ]
+          },
+          "emit_prompt": false,
+          "visual_effect": "体量集中在躯干中段，腰腹圆润。",
+          "recommended_usage": "需要苹果型效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "BT08",
+          "name": "丰腴匀称型",
+          "prompt": "躯干与四肢均有充足软组织体量。",
+          "short_prompt": "丰腴匀称型",
+          "description": "躯干与四肢均有充足软组织体量。",
+          "tags": [
+            "基础体型"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "base_type",
+          "defaults": {
+            "height": "HT03",
+            "frame": "BF04",
+            "head_ratio": "HR02",
+            "torso": [
+              "TP01"
+            ],
+            "shoulders": [
+              "SB09"
+            ],
+            "bust": "BS04",
+            "waist": [
+              "WA07"
+            ],
+            "hips": [
+              "HP03"
+            ],
+            "glutes": "GL06",
+            "legs": [
+              "LG07"
+            ],
+            "arms": "AR03",
+            "soft_tissue": "ST06",
+            "training": "MT01",
+            "physics": [
+              "PH01",
+              "PH02",
+              "PH03",
+              "PH04",
+              "PH05",
+              "PH06",
+              "PH07",
+              "PH08",
+              "PH09"
+            ]
+          },
+          "emit_prompt": false,
+          "visual_effect": "躯干与四肢均有充足软组织体量。",
+          "recommended_usage": "需要丰腴匀称型效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "BT09",
+          "name": "运动紧实型",
+          "prompt": "肩臂、腰腹、臀腿具有适度肌肉轮廓。",
+          "short_prompt": "运动紧实型",
+          "description": "肩臂、腰腹、臀腿具有适度肌肉轮廓。",
+          "tags": [
+            "基础体型"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "base_type",
+          "defaults": {
+            "height": "HT03",
+            "frame": "BF04",
+            "head_ratio": "HR03",
+            "torso": [
+              "TP01"
+            ],
+            "shoulders": [
+              "SB10"
+            ],
+            "bust": "BS03",
+            "waist": [
+              "WA09"
+            ],
+            "hips": [
+              "HP02"
+            ],
+            "glutes": "GL04",
+            "legs": [
+              "LG05"
+            ],
+            "arms": "AR05",
+            "soft_tissue": "ST10",
+            "training": "MT03",
+            "physics": [
+              "PH01",
+              "PH02",
+              "PH03",
+              "PH04",
+              "PH05",
+              "PH06",
+              "PH07",
+              "PH08",
+              "PH09"
+            ]
+          },
+          "emit_prompt": false,
+          "visual_effect": "肩臂、腰腹、臀腿具有适度肌肉轮廓。",
+          "recommended_usage": "需要运动紧实型效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "BT10",
+          "name": "丰满运动沙漏型",
+          "prompt": "丰满胸臀、明显腰线、紧实肩臂和臀腿。",
+          "short_prompt": "丰满运动沙漏型",
+          "description": "丰满胸臀、明显腰线、紧实肩臂和臀腿。",
+          "tags": [
+            "基础体型"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "base_type",
+          "defaults": {
+            "height": "HT03",
+            "frame": "BF03",
+            "head_ratio": "HR03",
+            "torso": [
+              "TP02"
+            ],
+            "shoulders": [
+              "SB10"
+            ],
+            "bust": "BS05",
+            "waist": [
+              "WA04"
+            ],
+            "hips": [
+              "HP03"
+            ],
+            "glutes": "GL05",
+            "legs": [
+              "LG05"
+            ],
+            "arms": "AR04",
+            "soft_tissue": "ST10",
+            "training": "MT03",
+            "physics": [
+              "PH01",
+              "PH02",
+              "PH03",
+              "PH04",
+              "PH05",
+              "PH06",
+              "PH07",
+              "PH08",
+              "PH09"
+            ]
+          },
+          "emit_prompt": false,
+          "visual_effect": "丰满胸臀、明显腰线、紧实肩臂和臀腿。",
+          "recommended_usage": "需要丰满运动沙漏型效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        }
+      ],
+      "control_content": "肩腰髋整体轮廓",
+      "description": "控制肩腰髋整体轮廓。",
+      "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "height",
+      "name": "身高体态",
+      "placeholder": "{{身高体态}}",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "HT01",
+          "name": "娇小型",
+          "prompt": "整体身高偏矮，身体尺度娇小，躯干与四肢比例协调。",
+          "short_prompt": "娇小型",
+          "description": "整体身高偏矮，身体尺度娇小，躯干与四肢比例协调。",
+          "tags": [
+            "身高体态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "height",
+          "visual_effect": "整体身高偏矮，身体尺度娇小，躯干与四肢比例协调。",
+          "recommended_usage": "需要娇小型效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "HT02",
+          "name": "小巧型",
+          "prompt": "身高略低于平均水平，整体轮廓轻巧，身体结构紧凑。",
+          "short_prompt": "小巧型",
+          "description": "身高略低于平均水平，整体轮廓轻巧，身体结构紧凑。",
+          "tags": [
+            "身高体态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "height",
+          "visual_effect": "身高略低于平均水平，整体轮廓轻巧，身体结构紧凑。",
+          "recommended_usage": "需要小巧型效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "HT03",
+          "name": "标准身高",
+          "prompt": "身高适中，头部、躯干与四肢具有自然比例。",
+          "short_prompt": "标准身高",
+          "description": "身高适中，头部、躯干与四肢具有自然比例。",
+          "tags": [
+            "身高体态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "height",
+          "visual_effect": "身高适中，头部、躯干与四肢具有自然比例。",
+          "recommended_usage": "需要标准身高效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "HT04",
+          "name": "高挑型",
+          "prompt": "整体身高偏高，纵向比例舒展，下肢修长。",
+          "short_prompt": "高挑型",
+          "description": "整体身高偏高，纵向比例舒展，下肢修长。",
+          "tags": [
+            "身高体态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "height",
+          "visual_effect": "整体身高偏高，纵向比例舒展，下肢修长。",
+          "recommended_usage": "需要高挑型效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "HT05",
+          "name": "超高挑型",
+          "prompt": "身高明显偏高，躯干与四肢具有较长的纵向尺度，保持真实人体比例。",
+          "short_prompt": "超高挑型",
+          "description": "身高明显偏高，躯干与四肢具有较长的纵向尺度，保持真实人体比例。",
+          "tags": [
+            "身高体态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "height",
+          "visual_effect": "身高明显偏高，躯干与四肢具有较长的纵向尺度，保持真实人体比例。",
+          "recommended_usage": "需要超高挑型效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "HT06",
+          "name": "原始身高",
+          "prompt": "严格保留人物参考图的身高设定与纵向比例。",
+          "short_prompt": "原始身高",
+          "description": "严格保留人物参考图的身高设定与纵向比例。",
+          "tags": [
+            "身高体态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "height",
+          "visual_effect": "严格保留人物参考图的身高设定与纵向比例。",
+          "recommended_usage": "需要原始身高效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        }
+      ],
+      "control_content": "娇小、高挑等纵向尺度",
+      "description": "控制娇小、高挑等纵向尺度。",
+      "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "frame",
+      "name": "骨架大小",
+      "placeholder": "{{骨架大小}}",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "BF01",
+          "name": "精巧小骨架",
+          "prompt": "骨架尺度较小，骨骼与关节精巧，手腕和脚踝较细。",
+          "short_prompt": "精巧小骨架",
+          "description": "骨架尺度较小，骨骼与关节精巧，手腕和脚踝较细。",
+          "tags": [
+            "骨架大小"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "frame",
+          "visual_effect": "骨架尺度较小，骨骼与关节精巧，手腕和脚踝较细。",
+          "recommended_usage": "需要精巧小骨架效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "BF02",
+          "name": "小骨架",
+          "prompt": "整体骨架偏小，关节尺度较细巧，身体体量与骨架协调。",
+          "short_prompt": "小骨架",
+          "description": "整体骨架偏小，关节尺度较细巧，身体体量与骨架协调。",
+          "tags": [
+            "骨架大小"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "frame",
+          "visual_effect": "整体骨架偏小，关节尺度较细巧，身体体量与骨架协调。",
+          "recommended_usage": "需要小骨架效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "BF03",
+          "name": "小到中等骨架",
+          "prompt": "骨架介于小型与中等之间，肩带、胸廓和关节比例自然。",
+          "short_prompt": "小到中等骨架",
+          "description": "骨架介于小型与中等之间，肩带、胸廓和关节比例自然。",
+          "tags": [
+            "骨架大小"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "frame",
+          "visual_effect": "骨架介于小型与中等之间，肩带、胸廓和关节比例自然。",
+          "recommended_usage": "需要小到中等骨架效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "BF04",
+          "name": "中等骨架",
+          "prompt": "骨架尺度适中，骨骼与关节具有均衡的结构比例。",
+          "short_prompt": "中等骨架",
+          "description": "骨架尺度适中，骨骼与关节具有均衡的结构比例。",
+          "tags": [
+            "骨架大小"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "frame",
+          "visual_effect": "骨架尺度适中，骨骼与关节具有均衡的结构比例。",
+          "recommended_usage": "需要中等骨架效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "BF05",
+          "name": "中大型骨架",
+          "prompt": "骨架尺度较大，关节和躯干结构具有一定厚度。",
+          "short_prompt": "中大型骨架",
+          "description": "骨架尺度较大，关节和躯干结构具有一定厚度。",
+          "tags": [
+            "骨架大小"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "frame",
+          "visual_effect": "骨架尺度较大，关节和躯干结构具有一定厚度。",
+          "recommended_usage": "需要中大型骨架效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "BF06",
+          "name": "大骨架",
+          "prompt": "整体骨架宽厚，骨骼与关节尺度较大，身体结构舒展。",
+          "short_prompt": "大骨架",
+          "description": "整体骨架宽厚，骨骼与关节尺度较大，身体结构舒展。",
+          "tags": [
+            "骨架大小"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "frame",
+          "visual_effect": "整体骨架宽厚，骨骼与关节尺度较大，身体结构舒展。",
+          "recommended_usage": "需要大骨架效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        }
+      ],
+      "control_content": "骨骼与关节尺度",
+      "description": "控制骨骼与关节尺度。",
+      "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "head_ratio",
+      "name": "头身比例",
+      "placeholder": "{{头身比例}}",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "HR01",
+          "name": "6.5头身",
+          "prompt": "约6.5头身比例，整体体态相对紧凑。",
+          "short_prompt": "6.5头身",
+          "description": "约6.5头身比例，整体体态相对紧凑。",
+          "tags": [
+            "头身比例"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "head_ratio",
+          "visual_effect": "约6.5头身比例，整体体态相对紧凑。",
+          "recommended_usage": "需要6.5头身效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "HR02",
+          "name": "7头身",
+          "prompt": "约7头身比例，自然日常人体比例。",
+          "short_prompt": "7头身",
+          "description": "约7头身比例，自然日常人体比例。",
+          "tags": [
+            "头身比例"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "head_ratio",
+          "visual_effect": "约7头身比例，自然日常人体比例。",
+          "recommended_usage": "需要7头身效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "HR03",
+          "name": "7.5头身",
+          "prompt": "约7.5头身比例，身体纵向舒展，具有自然修长感。",
+          "short_prompt": "7.5头身",
+          "description": "约7.5头身比例，身体纵向舒展，具有自然修长感。",
+          "tags": [
+            "头身比例"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "head_ratio",
+          "visual_effect": "约7.5头身比例，身体纵向舒展，具有自然修长感。",
+          "recommended_usage": "需要7.5头身效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "HR04",
+          "name": "8头身",
+          "prompt": "约8头身比例，偏高挑的时装模特式比例。",
+          "short_prompt": "8头身",
+          "description": "约8头身比例，偏高挑的时装模特式比例。",
+          "tags": [
+            "头身比例"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "head_ratio",
+          "visual_effect": "约8头身比例，偏高挑的时装模特式比例。",
+          "recommended_usage": "需要8头身效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "HR05",
+          "name": "8.5头身",
+          "prompt": "约8.5头身比例，具有明显的时尚造型化修长感。",
+          "short_prompt": "8.5头身",
+          "description": "约8.5头身比例，具有明显的时尚造型化修长感。",
+          "tags": [
+            "头身比例"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "head_ratio",
+          "visual_effect": "约8.5头身比例，具有明显的时尚造型化修长感。",
+          "recommended_usage": "需要8.5头身效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "HR06",
+          "name": "自然头身比",
+          "prompt": "遵循真实人体结构，不固定头身数值。",
+          "short_prompt": "自然头身比",
+          "description": "遵循真实人体结构，不固定头身数值。",
+          "tags": [
+            "头身比例"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "head_ratio",
+          "visual_effect": "遵循真实人体结构，不固定头身数值。",
+          "recommended_usage": "需要自然头身比效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        }
+      ],
+      "control_content": "头部与全身比例",
+      "description": "控制头部与全身比例。",
+      "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "torso",
+      "name": "躯干比例",
+      "placeholder": "{{躯干比例}}",
+      "selection_type": "multi",
+      "required": false,
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "TP01",
+          "name": "标准躯干",
+          "prompt": "躯干长度适中，胸廓、腰部与骨盆比例协调。",
+          "short_prompt": "标准躯干",
+          "description": "躯干长度适中，胸廓、腰部与骨盆比例协调。",
+          "tags": [
+            "躯干比例"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "torso_1",
+          "visual_effect": "躯干长度适中，胸廓、腰部与骨盆比例协调。",
+          "recommended_usage": "需要标准躯干效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "TP02",
+          "name": "短腰段",
+          "prompt": "胸廓下缘至骨盆上缘之间的纵向距离较短，腰段紧凑。",
+          "short_prompt": "短腰段",
+          "description": "胸廓下缘至骨盆上缘之间的纵向距离较短，腰段紧凑。",
+          "tags": [
+            "躯干比例"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "torso_1",
+          "visual_effect": "胸廓下缘至骨盆上缘之间的纵向距离较短，腰段紧凑。",
+          "recommended_usage": "需要短腰段效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "TP03",
+          "name": "极短腰段",
+          "prompt": "腰段纵向长度明显偏短，同时保留完整自然的腹部结构。",
+          "short_prompt": "极短腰段",
+          "description": "腰段纵向长度明显偏短，同时保留完整自然的腹部结构。",
+          "tags": [
+            "躯干比例"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "torso_1",
+          "visual_effect": "腰段纵向长度明显偏短，同时保留完整自然的腹部结构。",
+          "recommended_usage": "需要极短腰段效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "TP04",
+          "name": "长腰段",
+          "prompt": "胸廓至骨盆之间的纵向距离较长，腰腹轮廓舒展。",
+          "short_prompt": "长腰段",
+          "description": "胸廓至骨盆之间的纵向距离较长，腰腹轮廓舒展。",
+          "tags": [
+            "躯干比例"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "torso_1",
+          "visual_effect": "胸廓至骨盆之间的纵向距离较长，腰腹轮廓舒展。",
+          "recommended_usage": "需要长腰段效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "TP05",
+          "name": "高腰线",
+          "prompt": "腰部视觉位置偏高，整体下肢占比相对较高。",
+          "short_prompt": "高腰线",
+          "description": "腰部视觉位置偏高，整体下肢占比相对较高。",
+          "tags": [
+            "躯干比例"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "torso_2",
+          "visual_effect": "腰部视觉位置偏高，整体下肢占比相对较高。",
+          "recommended_usage": "需要高腰线效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "TP06",
+          "name": "长腿短躯干",
+          "prompt": "躯干相对紧凑，下肢占比较高，腿部比例修长。",
+          "short_prompt": "长腿短躯干",
+          "description": "躯干相对紧凑，下肢占比较高，腿部比例修长。",
+          "tags": [
+            "躯干比例"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "torso_3",
+          "visual_effect": "躯干相对紧凑，下肢占比较高，腿部比例修长。",
+          "recommended_usage": "需要长腿短躯干效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "TP07",
+          "name": "长躯干",
+          "prompt": "躯干纵向比例较长，四肢与躯干自然协调。",
+          "short_prompt": "长躯干",
+          "description": "躯干纵向比例较长，四肢与躯干自然协调。",
+          "tags": [
+            "躯干比例"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "torso_1",
+          "visual_effect": "躯干纵向比例较长，四肢与躯干自然协调。",
+          "recommended_usage": "需要长躯干效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "TP08",
+          "name": "均衡上下身",
+          "prompt": "上下半身纵向比例均衡，不刻意强化腿长或腰段长度。",
+          "short_prompt": "均衡上下身",
+          "description": "上下半身纵向比例均衡，不刻意强化腿长或腰段长度。",
+          "tags": [
+            "躯干比例"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "torso_3",
+          "visual_effect": "上下半身纵向比例均衡，不刻意强化腿长或腰段长度。",
+          "recommended_usage": "需要均衡上下身效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        }
+      ],
+      "control_content": "腰段、躯干及腿长关系",
+      "description": "控制腰段、躯干及腿长关系。",
+      "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "shoulders",
+      "name": "肩背形态",
+      "placeholder": "{{肩背形态}}",
+      "selection_type": "multi",
+      "required": false,
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "SB01",
+          "name": "窄肩",
+          "prompt": "肩带尺度较窄，肩部轮廓轻巧。",
+          "short_prompt": "窄肩",
+          "description": "肩带尺度较窄，肩部轮廓轻巧。",
+          "tags": [
+            "肩背形态"
+          ],
+          "preview_image": null,
+          "conflicts": [
+            "BT06"
+          ],
+          "slot": "shoulders_1",
+          "visual_effect": "肩带尺度较窄，肩部轮廓轻巧。",
+          "recommended_usage": "需要窄肩效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "SB02",
+          "name": "适中肩宽",
+          "prompt": "肩部宽度适中，与胸廓及髋部协调。",
+          "short_prompt": "适中肩宽",
+          "description": "肩部宽度适中，与胸廓及髋部协调。",
+          "tags": [
+            "肩背形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "shoulders_1",
+          "visual_effect": "肩部宽度适中，与胸廓及髋部协调。",
+          "recommended_usage": "需要适中肩宽效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "SB03",
+          "name": "宽肩",
+          "prompt": "肩带骨架舒展，锁骨与上背具有较明显宽度。",
+          "short_prompt": "宽肩",
+          "description": "肩带骨架舒展，锁骨与上背具有较明显宽度。",
+          "tags": [
+            "肩背形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "shoulders_1",
+          "visual_effect": "肩带骨架舒展，锁骨与上背具有较明显宽度。",
+          "recommended_usage": "需要宽肩效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "SB04",
+          "name": "平直肩线",
+          "prompt": "肩线接近水平，肩颈连接自然。",
+          "short_prompt": "平直肩线",
+          "description": "肩线接近水平，肩颈连接自然。",
+          "tags": [
+            "肩背形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "shoulders_2",
+          "visual_effect": "肩线接近水平，肩颈连接自然。",
+          "recommended_usage": "需要平直肩线效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "SB05",
+          "name": "柔和溜肩",
+          "prompt": "肩线从颈部向外侧自然倾斜，轮廓柔和。",
+          "short_prompt": "柔和溜肩",
+          "description": "肩线从颈部向外侧自然倾斜，轮廓柔和。",
+          "tags": [
+            "肩背形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "shoulders_2",
+          "visual_effect": "肩线从颈部向外侧自然倾斜，轮廓柔和。",
+          "recommended_usage": "需要柔和溜肩效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "SB06",
+          "name": "直角肩观感",
+          "prompt": "肩线较平直，肩颈与上臂连接清楚，保留自然关节结构。",
+          "short_prompt": "直角肩观感",
+          "description": "肩线较平直，肩颈与上臂连接清楚，保留自然关节结构。",
+          "tags": [
+            "肩背形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "shoulders_2",
+          "visual_effect": "肩线较平直，肩颈与上臂连接清楚，保留自然关节结构。",
+          "recommended_usage": "需要直角肩观感效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "SB07",
+          "name": "纤薄背部",
+          "prompt": "背部体量较轻，肩胛区域与脊柱轮廓自然。",
+          "short_prompt": "纤薄背部",
+          "description": "背部体量较轻，肩胛区域与脊柱轮廓自然。",
+          "tags": [
+            "肩背形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "shoulders_3",
+          "visual_effect": "背部体量较轻，肩胛区域与脊柱轮廓自然。",
+          "recommended_usage": "需要纤薄背部效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "SB08",
+          "name": "紧实背部",
+          "prompt": "上背肌肉具有适度训练痕迹，肩胛区域结构清楚。",
+          "short_prompt": "紧实背部",
+          "description": "上背肌肉具有适度训练痕迹，肩胛区域结构清楚。",
+          "tags": [
+            "肩背形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "shoulders_3",
+          "visual_effect": "上背肌肉具有适度训练痕迹，肩胛区域结构清楚。",
+          "recommended_usage": "需要紧实背部效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "SB09",
+          "name": "丰满背部",
+          "prompt": "背部具有较充足的软组织厚度，轮廓圆润柔和。",
+          "short_prompt": "丰满背部",
+          "description": "背部具有较充足的软组织厚度，轮廓圆润柔和。",
+          "tags": [
+            "肩背形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "shoulders_3",
+          "visual_effect": "背部具有较充足的软组织厚度，轮廓圆润柔和。",
+          "recommended_usage": "需要丰满背部效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "SB10",
+          "name": "运动肩背",
+          "prompt": "三角肌与上背肌肉适度发达，肩背轮廓紧实。",
+          "short_prompt": "运动肩背",
+          "description": "三角肌与上背肌肉适度发达，肩背轮廓紧实。",
+          "tags": [
+            "肩背形态"
+          ],
+          "preview_image": null,
+          "conflicts": [
+            "MT01"
+          ],
+          "slot": "shoulders_3",
+          "visual_effect": "三角肌与上背肌肉适度发达，肩背轮廓紧实。",
+          "recommended_usage": "需要运动肩背效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        }
+      ],
+      "control_content": "肩宽、肩线、背部轮廓",
+      "description": "控制肩宽、肩线、背部轮廓。",
+      "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "bust",
+      "name": "胸部体量",
+      "placeholder": "{{胸部体量}}",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "BS01",
+          "name": "平缓型",
+          "prompt": "上身轮廓较平缓，胸部体量较小，与胸廓自然衔接。",
+          "short_prompt": "平缓型",
+          "description": "上身轮廓较平缓，胸部体量较小，与胸廓自然衔接。",
+          "tags": [
+            "胸部体量"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "bust",
+          "visual_effect": "上身轮廓较平缓，胸部体量较小，与胸廓自然衔接。",
+          "recommended_usage": "需要平缓型效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "BS02",
+          "name": "小巧型",
+          "prompt": "胸部体量较轻，整体上身轮廓轻巧。",
+          "short_prompt": "小巧型",
+          "description": "胸部体量较轻，整体上身轮廓轻巧。",
+          "tags": [
+            "胸部体量"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "bust",
+          "visual_effect": "胸部体量较轻，整体上身轮廓轻巧。",
+          "recommended_usage": "需要小巧型效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "BS03",
+          "name": "自然适中型",
+          "prompt": "胸部具有与骨架相称的适度体量，轮廓自然。",
+          "short_prompt": "自然适中型",
+          "description": "胸部具有与骨架相称的适度体量，轮廓自然。",
+          "tags": [
+            "胸部体量"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "bust",
+          "visual_effect": "胸部具有与骨架相称的适度体量，轮廓自然。",
+          "recommended_usage": "需要自然适中型效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "BS04",
+          "name": "丰满型",
+          "prompt": "胸部体量较丰满，胸腰之间具有清楚的轮廓变化。",
+          "short_prompt": "丰满型",
+          "description": "胸部体量较丰满，胸腰之间具有清楚的轮廓变化。",
+          "tags": [
+            "胸部体量"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "bust",
+          "visual_effect": "胸部体量较丰满，胸腰之间具有清楚的轮廓变化。",
+          "recommended_usage": "需要丰满型效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "BS05",
+          "name": "高丰满型",
+          "prompt": "上半身体量明显，胸部丰满程度较高，保持真实重量感与自然轮廓。",
+          "short_prompt": "高丰满型",
+          "description": "上半身体量明显，胸部丰满程度较高，保持真实重量感与自然轮廓。",
+          "tags": [
+            "胸部体量"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "bust",
+          "visual_effect": "上半身体量明显，胸部丰满程度较高，保持真实重量感与自然轮廓。",
+          "recommended_usage": "需要高丰满型效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "BS06",
+          "name": "窄胸廓丰满型",
+          "prompt": "胸廓相对窄，上身具有明显丰满度，整体结构协调。",
+          "short_prompt": "窄胸廓丰满型",
+          "description": "胸廓相对窄，上身具有明显丰满度，整体结构协调。",
+          "tags": [
+            "胸部体量"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "bust",
+          "visual_effect": "胸廓相对窄，上身具有明显丰满度，整体结构协调。",
+          "recommended_usage": "需要窄胸廓丰满型效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "BS07",
+          "name": "宽胸廓丰满型",
+          "prompt": "胸廓较宽，胸部体量与宽阔的上身骨架相协调。",
+          "short_prompt": "宽胸廓丰满型",
+          "description": "胸廓较宽，胸部体量与宽阔的上身骨架相协调。",
+          "tags": [
+            "胸部体量"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "bust",
+          "visual_effect": "胸廓较宽，胸部体量与宽阔的上身骨架相协调。",
+          "recommended_usage": "需要宽胸廓丰满型效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        }
+      ],
+      "control_content": "上半身丰满程度",
+      "description": "控制上半身丰满程度。",
+      "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "waist",
+      "name": "腰腹形态",
+      "placeholder": "{{腰腹形态}}",
+      "selection_type": "multi",
+      "required": false,
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "WA01",
+          "name": "平直腰线",
+          "prompt": "腰部内收程度较轻，躯干侧面轮廓较平直。",
+          "short_prompt": "平直腰线",
+          "description": "腰部内收程度较轻，躯干侧面轮廓较平直。",
+          "tags": [
+            "腰腹形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "waist_1",
+          "visual_effect": "腰部内收程度较轻，躯干侧面轮廓较平直。",
+          "recommended_usage": "需要平直腰线效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "WA02",
+          "name": "自然收腰",
+          "prompt": "腰部具有适度内收，腰髋过渡自然。",
+          "short_prompt": "自然收腰",
+          "description": "腰部具有适度内收，腰髋过渡自然。",
+          "tags": [
+            "腰腹形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "waist_1",
+          "visual_effect": "腰部具有适度内收，腰髋过渡自然。",
+          "recommended_usage": "需要自然收腰效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "WA03",
+          "name": "明显细腰",
+          "prompt": "腰部明显收束，与胸廓及髋部形成清楚比例变化。",
+          "short_prompt": "明显细腰",
+          "description": "腰部明显收束，与胸廓及髋部形成清楚比例变化。",
+          "tags": [
+            "腰腹形态"
+          ],
+          "preview_image": null,
+          "conflicts": [
+            "BT05"
+          ],
+          "slot": "waist_1",
+          "visual_effect": "腰部明显收束，与胸廓及髋部形成清楚比例变化。",
+          "recommended_usage": "需要明显细腰效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "WA04",
+          "name": "高腰臀反差",
+          "prompt": "腰部相对纤细，髋部较宽，形成明显腰臀轮廓反差。",
+          "short_prompt": "高腰臀反差",
+          "description": "腰部相对纤细，髋部较宽，形成明显腰臀轮廓反差。",
+          "tags": [
+            "腰腹形态"
+          ],
+          "preview_image": null,
+          "conflicts": [
+            "BT05"
+          ],
+          "slot": "waist_1",
+          "visual_effect": "腰部相对纤细，髋部较宽，形成明显腰臀轮廓反差。",
+          "recommended_usage": "需要高腰臀反差效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "WA05",
+          "name": "紧实平腹",
+          "prompt": "腹部整体平整紧实，保留自然身体厚度。",
+          "short_prompt": "紧实平腹",
+          "description": "腹部整体平整紧实，保留自然身体厚度。",
+          "tags": [
+            "腰腹形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "waist_2",
+          "visual_effect": "腹部整体平整紧实，保留自然身体厚度。",
+          "recommended_usage": "需要紧实平腹效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "WA06",
+          "name": "柔软小腹",
+          "prompt": "腹部具有轻微自然圆润度与柔软体积。",
+          "short_prompt": "柔软小腹",
+          "description": "腹部具有轻微自然圆润度与柔软体积。",
+          "tags": [
+            "腰腹形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "waist_2",
+          "visual_effect": "腹部具有轻微自然圆润度与柔软体积。",
+          "recommended_usage": "需要柔软小腹效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "WA07",
+          "name": "圆润腰腹",
+          "prompt": "腰腹体量较充足，曲面柔和，腰线温和。",
+          "short_prompt": "圆润腰腹",
+          "description": "腰腹体量较充足，曲面柔和，腰线温和。",
+          "tags": [
+            "腰腹形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "waist_2",
+          "visual_effect": "腰腹体量较充足，曲面柔和，腰线温和。",
+          "recommended_usage": "需要圆润腰腹效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "WA08",
+          "name": "轻微马甲线",
+          "prompt": "腹部具有轻微纵向肌肉轮廓，放松时仍然自然。",
+          "short_prompt": "轻微马甲线",
+          "description": "腹部具有轻微纵向肌肉轮廓，放松时仍然自然。",
+          "tags": [
+            "腰腹形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "waist_3",
+          "visual_effect": "腹部具有轻微纵向肌肉轮廓，放松时仍然自然。",
+          "recommended_usage": "需要轻微马甲线效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "WA09",
+          "name": "运动核心",
+          "prompt": "腰腹肌肉具有适度训练痕迹，核心区域紧实。",
+          "short_prompt": "运动核心",
+          "description": "腰腹肌肉具有适度训练痕迹，核心区域紧实。",
+          "tags": [
+            "腰腹形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "waist_3",
+          "visual_effect": "腰腹肌肉具有适度训练痕迹，核心区域紧实。",
+          "recommended_usage": "需要运动核心效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "WA10",
+          "name": "明显腹肌",
+          "prompt": "腹部具有较清楚的肌肉分区与训练痕迹，保持真实组织厚度。",
+          "short_prompt": "明显腹肌",
+          "description": "腹部具有较清楚的肌肉分区与训练痕迹，保持真实组织厚度。",
+          "tags": [
+            "腰腹形态"
+          ],
+          "preview_image": null,
+          "conflicts": [
+            "MT01"
+          ],
+          "slot": "waist_3",
+          "visual_effect": "腹部具有较清楚的肌肉分区与训练痕迹，保持真实组织厚度。",
+          "recommended_usage": "需要明显腹肌效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        }
+      ],
+      "control_content": "腰部收束与腹部形态",
+      "description": "控制腰部收束与腹部形态。",
+      "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "hips",
+      "name": "髋部形态",
+      "placeholder": "{{髋部形态}}",
+      "selection_type": "multi",
+      "required": false,
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "HP01",
+          "name": "窄髋",
+          "prompt": "髋部横向宽度较小，骨盆轮廓相对收敛。",
+          "short_prompt": "窄髋",
+          "description": "髋部横向宽度较小，骨盆轮廓相对收敛。",
+          "tags": [
+            "髋部形态"
+          ],
+          "preview_image": null,
+          "conflicts": [
+            "BT04"
+          ],
+          "slot": "hips_1",
+          "visual_effect": "髋部横向宽度较小，骨盆轮廓相对收敛。",
+          "recommended_usage": "需要窄髋效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "HP02",
+          "name": "标准髋宽",
+          "prompt": "髋部宽度适中，与躯干和腿部比例协调。",
+          "short_prompt": "标准髋宽",
+          "description": "髋部宽度适中，与躯干和腿部比例协调。",
+          "tags": [
+            "髋部形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "hips_1",
+          "visual_effect": "髋部宽度适中，与躯干和腿部比例协调。",
+          "recommended_usage": "需要标准髋宽效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "HP03",
+          "name": "宽髋",
+          "prompt": "髋部横向轮廓较宽，与腰部形成明显比例变化。",
+          "short_prompt": "宽髋",
+          "description": "髋部横向轮廓较宽，与腰部形成明显比例变化。",
+          "tags": [
+            "髋部形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "hips_1",
+          "visual_effect": "髋部横向轮廓较宽，与腰部形成明显比例变化。",
+          "recommended_usage": "需要宽髋效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "HP04",
+          "name": "明显宽髋",
+          "prompt": "髋部具有突出的横向宽度，保持合理骨盆结构。",
+          "short_prompt": "明显宽髋",
+          "description": "髋部具有突出的横向宽度，保持合理骨盆结构。",
+          "tags": [
+            "髋部形态"
+          ],
+          "preview_image": null,
+          "conflicts": [
+            "BT06"
+          ],
+          "slot": "hips_1",
+          "visual_effect": "髋部具有突出的横向宽度，保持合理骨盆结构。",
+          "recommended_usage": "需要明显宽髋效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "HP05",
+          "name": "圆润髋线",
+          "prompt": "腰部至髋部的侧面过渡连续，轮廓圆润。",
+          "short_prompt": "圆润髋线",
+          "description": "腰部至髋部的侧面过渡连续，轮廓圆润。",
+          "tags": [
+            "髋部形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "hips_2",
+          "visual_effect": "腰部至髋部的侧面过渡连续，轮廓圆润。",
+          "recommended_usage": "需要圆润髋线效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "HP06",
+          "name": "自然髋凹",
+          "prompt": "髋部侧面保留自然的骨骼与肌肉连接凹陷。",
+          "short_prompt": "自然髋凹",
+          "description": "髋部侧面保留自然的骨骼与肌肉连接凹陷。",
+          "tags": [
+            "髋部形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "hips_2",
+          "visual_effect": "髋部侧面保留自然的骨骼与肌肉连接凹陷。",
+          "recommended_usage": "需要自然髋凹效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "HP07",
+          "name": "饱满髋侧",
+          "prompt": "髋部侧面具有较充足的软组织体量，轮廓饱满。",
+          "short_prompt": "饱满髋侧",
+          "description": "髋部侧面具有较充足的软组织体量，轮廓饱满。",
+          "tags": [
+            "髋部形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "hips_2",
+          "visual_effect": "髋部侧面具有较充足的软组织体量，轮廓饱满。",
+          "recommended_usage": "需要饱满髋侧效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        }
+      ],
+      "control_content": "髋宽与骨盆轮廓",
+      "description": "控制髋宽与骨盆轮廓。",
+      "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "glutes",
+      "name": "臀部形态",
+      "placeholder": "{{臀部形态}}",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "GL01",
+          "name": "自然型",
+          "prompt": "臀部具有与骨架相称的自然体量，轮廓适中。",
+          "short_prompt": "自然型",
+          "description": "臀部具有与骨架相称的自然体量，轮廓适中。",
+          "tags": [
+            "臀部形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "glutes",
+          "visual_effect": "臀部具有与骨架相称的自然体量，轮廓适中。",
+          "recommended_usage": "需要自然型效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "GL02",
+          "name": "圆润型",
+          "prompt": "臀部曲面圆润，腰髋与大腿之间过渡自然。",
+          "short_prompt": "圆润型",
+          "description": "臀部曲面圆润，腰髋与大腿之间过渡自然。",
+          "tags": [
+            "臀部形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "glutes",
+          "visual_effect": "臀部曲面圆润，腰髋与大腿之间过渡自然。",
+          "recommended_usage": "需要圆润型效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "GL03",
+          "name": "丰满型",
+          "prompt": "臀部具有较充足体量，侧面轮廓饱满。",
+          "short_prompt": "丰满型",
+          "description": "臀部具有较充足体量，侧面轮廓饱满。",
+          "tags": [
+            "臀部形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "glutes",
+          "visual_effect": "臀部具有较充足体量，侧面轮廓饱满。",
+          "recommended_usage": "需要丰满型效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "GL04",
+          "name": "紧实上提型",
+          "prompt": "臀部具有适度肌肉支撑，轮廓紧实并自然上提。",
+          "short_prompt": "紧实上提型",
+          "description": "臀部具有适度肌肉支撑，轮廓紧实并自然上提。",
+          "tags": [
+            "臀部形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "glutes",
+          "visual_effect": "臀部具有适度肌肉支撑，轮廓紧实并自然上提。",
+          "recommended_usage": "需要紧实上提型效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "GL05",
+          "name": "运动丰满型",
+          "prompt": "臀部具有较充足体量和训练后的肌肉支撑，整体饱满紧实。",
+          "short_prompt": "运动丰满型",
+          "description": "臀部具有较充足体量和训练后的肌肉支撑，整体饱满紧实。",
+          "tags": [
+            "臀部形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "glutes",
+          "visual_effect": "臀部具有较充足体量和训练后的肌肉支撑，整体饱满紧实。",
+          "recommended_usage": "需要运动丰满型效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "GL06",
+          "name": "柔软丰腴型",
+          "prompt": "臀部具有较多自然软组织，曲面柔和，保留真实重量感。",
+          "short_prompt": "柔软丰腴型",
+          "description": "臀部具有较多自然软组织，曲面柔和，保留真实重量感。",
+          "tags": [
+            "臀部形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "glutes",
+          "visual_effect": "臀部具有较多自然软组织，曲面柔和，保留真实重量感。",
+          "recommended_usage": "需要柔软丰腴型效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        }
+      ],
+      "control_content": "臀部体量与轮廓",
+      "description": "控制臀部体量与轮廓。",
+      "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "legs",
+      "name": "腿部形态",
+      "placeholder": "{{腿部形态}}",
+      "selection_type": "multi",
+      "required": false,
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "LG01",
+          "name": "纤细长腿",
+          "prompt": "腿部修长纤细，膝部和脚踝结构自然。",
+          "short_prompt": "纤细长腿",
+          "description": "腿部修长纤细，膝部和脚踝结构自然。",
+          "tags": [
+            "腿部形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "legs_1",
+          "visual_effect": "腿部修长纤细，膝部和脚踝结构自然。",
+          "recommended_usage": "需要纤细长腿效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "LG02",
+          "name": "自然匀称腿",
+          "prompt": "大腿、小腿与躯干体量协调，粗细适中。",
+          "short_prompt": "自然匀称腿",
+          "description": "大腿、小腿与躯干体量协调，粗细适中。",
+          "tags": [
+            "腿部形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "legs_1",
+          "visual_effect": "大腿、小腿与躯干体量协调，粗细适中。",
+          "recommended_usage": "需要自然匀称腿效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "LG03",
+          "name": "丰满大腿",
+          "prompt": "大腿具有较充足的软组织厚度，小腿自然收细。",
+          "short_prompt": "丰满大腿",
+          "description": "大腿具有较充足的软组织厚度，小腿自然收细。",
+          "tags": [
+            "腿部形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "legs_1",
+          "visual_effect": "大腿具有较充足的软组织厚度，小腿自然收细。",
+          "recommended_usage": "需要丰满大腿效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "LG04",
+          "name": "丰满长腿",
+          "prompt": "下肢纵向比例修长，同时保留大腿丰满度。",
+          "short_prompt": "丰满长腿",
+          "description": "下肢纵向比例修长，同时保留大腿丰满度。",
+          "tags": [
+            "腿部形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "legs_1",
+          "visual_effect": "下肢纵向比例修长，同时保留大腿丰满度。",
+          "recommended_usage": "需要丰满长腿效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "LG05",
+          "name": "运动紧实腿",
+          "prompt": "大腿与小腿具有适度肌肉形态，整体紧实。",
+          "short_prompt": "运动紧实腿",
+          "description": "大腿与小腿具有适度肌肉形态，整体紧实。",
+          "tags": [
+            "腿部形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "legs_1",
+          "visual_effect": "大腿与小腿具有适度肌肉形态，整体紧实。",
+          "recommended_usage": "需要运动紧实腿效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "LG06",
+          "name": "力量型臀腿",
+          "prompt": "大腿肌肉体积较明显，臀腿具有力量感。",
+          "short_prompt": "力量型臀腿",
+          "description": "大腿肌肉体积较明显，臀腿具有力量感。",
+          "tags": [
+            "腿部形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "legs_1",
+          "visual_effect": "大腿肌肉体积较明显，臀腿具有力量感。",
+          "recommended_usage": "需要力量型臀腿效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "LG07",
+          "name": "柔软肉感腿",
+          "prompt": "腿部具有较充足软组织，轮廓柔和圆润。",
+          "short_prompt": "柔软肉感腿",
+          "description": "腿部具有较充足软组织，轮廓柔和圆润。",
+          "tags": [
+            "腿部形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "legs_1",
+          "visual_effect": "腿部具有较充足软组织，轮廓柔和圆润。",
+          "recommended_usage": "需要柔软肉感腿效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "LG08",
+          "name": "纤细小腿",
+          "prompt": "小腿轮廓相对纤细，向脚踝平缓收窄。",
+          "short_prompt": "纤细小腿",
+          "description": "小腿轮廓相对纤细，向脚踝平缓收窄。",
+          "tags": [
+            "腿部形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "legs_2",
+          "visual_effect": "小腿轮廓相对纤细，向脚踝平缓收窄。",
+          "recommended_usage": "需要纤细小腿效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "LG09",
+          "name": "肌肉型小腿",
+          "prompt": "小腿肌肉形态适度突出，具有训练后的结构感。",
+          "short_prompt": "肌肉型小腿",
+          "description": "小腿肌肉形态适度突出，具有训练后的结构感。",
+          "tags": [
+            "腿部形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "legs_2",
+          "visual_effect": "小腿肌肉形态适度突出，具有训练后的结构感。",
+          "recommended_usage": "需要肌肉型小腿效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "LG10",
+          "name": "高腿长比例",
+          "prompt": "下肢占全身纵向比例较高，保持正常关节与骨盆结构。",
+          "short_prompt": "高腿长比例",
+          "description": "下肢占全身纵向比例较高，保持正常关节与骨盆结构。",
+          "tags": [
+            "腿部形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "legs_3",
+          "visual_effect": "下肢占全身纵向比例较高，保持正常关节与骨盆结构。",
+          "recommended_usage": "需要高腿长比例效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        }
+      ],
+      "control_content": "大腿、小腿与腿长比例",
+      "description": "控制大腿、小腿与腿长比例。",
+      "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "arms",
+      "name": "手臂形态",
+      "placeholder": "{{手臂形态}}",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "AR01",
+          "name": "纤细手臂",
+          "prompt": "上臂与前臂纤细，保留自然组织厚度。",
+          "short_prompt": "纤细手臂",
+          "description": "上臂与前臂纤细，保留自然组织厚度。",
+          "tags": [
+            "手臂形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "arms",
+          "visual_effect": "上臂与前臂纤细，保留自然组织厚度。",
+          "recommended_usage": "需要纤细手臂效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "AR02",
+          "name": "匀称手臂",
+          "prompt": "手臂体量适中，与肩背和躯干协调。",
+          "short_prompt": "匀称手臂",
+          "description": "手臂体量适中，与肩背和躯干协调。",
+          "tags": [
+            "手臂形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "arms",
+          "visual_effect": "手臂体量适中，与肩背和躯干协调。",
+          "recommended_usage": "需要匀称手臂效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "AR03",
+          "name": "柔软丰满手臂",
+          "prompt": "上臂具有较充足软组织，轮廓圆润。",
+          "short_prompt": "柔软丰满手臂",
+          "description": "上臂具有较充足软组织，轮廓圆润。",
+          "tags": [
+            "手臂形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "arms",
+          "visual_effect": "上臂具有较充足软组织，轮廓圆润。",
+          "recommended_usage": "需要柔软丰满手臂效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "AR04",
+          "name": "紧实手臂",
+          "prompt": "上臂和前臂具有轻微肌肉线条，整体紧实。",
+          "short_prompt": "紧实手臂",
+          "description": "上臂和前臂具有轻微肌肉线条，整体紧实。",
+          "tags": [
+            "手臂形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "arms",
+          "visual_effect": "上臂和前臂具有轻微肌肉线条，整体紧实。",
+          "recommended_usage": "需要紧实手臂效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "AR05",
+          "name": "运动手臂",
+          "prompt": "三角肌、上臂与前臂具有可辨认的训练痕迹。",
+          "short_prompt": "运动手臂",
+          "description": "三角肌、上臂与前臂具有可辨认的训练痕迹。",
+          "tags": [
+            "手臂形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "arms",
+          "visual_effect": "三角肌、上臂与前臂具有可辨认的训练痕迹。",
+          "recommended_usage": "需要运动手臂效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "AR06",
+          "name": "力量型手臂",
+          "prompt": "手臂具有较明显肌肉体积，关节与肌肉过渡自然。",
+          "short_prompt": "力量型手臂",
+          "description": "手臂具有较明显肌肉体积，关节与肌肉过渡自然。",
+          "tags": [
+            "手臂形态"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "arms",
+          "visual_effect": "手臂具有较明显肌肉体积，关节与肌肉过渡自然。",
+          "recommended_usage": "需要力量型手臂效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        }
+      ],
+      "control_content": "手臂体量与紧实程度",
+      "description": "控制手臂体量与紧实程度。",
+      "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "soft_tissue",
+      "name": "软组织分布",
+      "placeholder": "{{软组织分布}}",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "ST01",
+          "name": "轻盈纤细",
+          "prompt": "全身软组织体量较轻，保留正常身体厚度。",
+          "short_prompt": "轻盈纤细",
+          "description": "全身软组织体量较轻，保留正常身体厚度。",
+          "tags": [
+            "软组织分布"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "soft_tissue",
+          "visual_effect": "全身软组织体量较轻，保留正常身体厚度。",
+          "recommended_usage": "需要轻盈纤细效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "ST02",
+          "name": "偏瘦紧实",
+          "prompt": "软组织体量较少，身体轮廓较清楚。",
+          "short_prompt": "偏瘦紧实",
+          "description": "软组织体量较少，身体轮廓较清楚。",
+          "tags": [
+            "软组织分布"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "soft_tissue",
+          "visual_effect": "软组织体量较少，身体轮廓较清楚。",
+          "recommended_usage": "需要偏瘦紧实效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "ST03",
+          "name": "自然适中",
+          "prompt": "全身具有适度肌肉与软组织厚度。",
+          "short_prompt": "自然适中",
+          "description": "全身具有适度肌肉与软组织厚度。",
+          "tags": [
+            "软组织分布"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "soft_tissue",
+          "visual_effect": "全身具有适度肌肉与软组织厚度。",
+          "recommended_usage": "需要自然适中效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "ST04",
+          "name": "轻微肉感",
+          "prompt": "身体保留少量柔软体积，轮廓细腻圆润。",
+          "short_prompt": "轻微肉感",
+          "description": "身体保留少量柔软体积，轮廓细腻圆润。",
+          "tags": [
+            "软组织分布"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "soft_tissue",
+          "visual_effect": "身体保留少量柔软体积，轮廓细腻圆润。",
+          "recommended_usage": "需要轻微肉感效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "ST05",
+          "name": "局部丰满",
+          "prompt": "丰满程度主要集中于指定身体区域，其余部位保持原有体量。",
+          "short_prompt": "局部丰满",
+          "description": "丰满程度主要集中于指定身体区域，其余部位保持原有体量。",
+          "tags": [
+            "软组织分布"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "soft_tissue",
+          "visual_effect": "丰满程度主要集中于指定身体区域，其余部位保持原有体量。",
+          "recommended_usage": "需要局部丰满效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "ST06",
+          "name": "全身丰满",
+          "prompt": "躯干与四肢均具有较充足的软组织体积。",
+          "short_prompt": "全身丰满",
+          "description": "躯干与四肢均具有较充足的软组织体积。",
+          "tags": [
+            "软组织分布"
+          ],
+          "preview_image": null,
+          "conflicts": [
+            "BT02"
+          ],
+          "slot": "soft_tissue",
+          "visual_effect": "躯干与四肢均具有较充足的软组织体积。",
+          "recommended_usage": "需要全身丰满效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "ST07",
+          "name": "上身丰满",
+          "prompt": "身体体量更多集中于胸背及上半身。",
+          "short_prompt": "上身丰满",
+          "description": "身体体量更多集中于胸背及上半身。",
+          "tags": [
+            "软组织分布"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "soft_tissue",
+          "visual_effect": "身体体量更多集中于胸背及上半身。",
+          "recommended_usage": "需要上身丰满效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "ST08",
+          "name": "下身丰满",
+          "prompt": "身体体量更多集中于臀髋与大腿。",
+          "short_prompt": "下身丰满",
+          "description": "身体体量更多集中于臀髋与大腿。",
+          "tags": [
+            "软组织分布"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "soft_tissue",
+          "visual_effect": "身体体量更多集中于臀髋与大腿。",
+          "recommended_usage": "需要下身丰满效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "ST09",
+          "name": "腰腹丰满",
+          "prompt": "身体体量更多集中于躯干中段与腰腹。",
+          "short_prompt": "腰腹丰满",
+          "description": "身体体量更多集中于躯干中段与腰腹。",
+          "tags": [
+            "软组织分布"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "soft_tissue",
+          "visual_effect": "身体体量更多集中于躯干中段与腰腹。",
+          "recommended_usage": "需要腰腹丰满效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "ST10",
+          "name": "肌肉与柔软组织并存",
+          "prompt": "身体具有训练后的肌肉基础，同时保留适度柔软体积。",
+          "short_prompt": "肌肉与柔软组织并存",
+          "description": "身体具有训练后的肌肉基础，同时保留适度柔软体积。",
+          "tags": [
+            "软组织分布"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "soft_tissue",
+          "visual_effect": "身体具有训练后的肌肉基础，同时保留适度柔软体积。",
+          "recommended_usage": "需要肌肉与柔软组织并存效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        }
+      ],
+      "control_content": "全身软组织体量与分布",
+      "description": "控制全身软组织体量与分布。",
+      "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "training",
+      "name": "肌肉训练程度",
+      "placeholder": "{{肌肉训练程度}}",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "MT01",
+          "name": "自然未训练体态",
+          "prompt": "自然身体结构，无明显健身线条。",
+          "short_prompt": "自然未训练体态",
+          "description": "自然身体结构，无明显健身线条。",
+          "tags": [
+            "肌肉训练程度"
+          ],
+          "preview_image": null,
+          "conflicts": [
+            "SB10",
+            "WA10"
+          ],
+          "slot": "training",
+          "visual_effect": "自然身体结构，无明显健身线条。",
+          "recommended_usage": "需要自然未训练体态效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "MT02",
+          "name": "轻微健身痕迹",
+          "prompt": "身体略紧实，局部肌肉轮廓隐约可见。",
+          "short_prompt": "轻微健身痕迹",
+          "description": "身体略紧实，局部肌肉轮廓隐约可见。",
+          "tags": [
+            "肌肉训练程度"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "training",
+          "visual_effect": "身体略紧实，局部肌肉轮廓隐约可见。",
+          "recommended_usage": "需要轻微健身痕迹效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "MT03",
+          "name": "中度健身痕迹",
+          "prompt": "肩臂、腰腹与臀腿具有可辨认的训练线条。",
+          "short_prompt": "中度健身痕迹",
+          "description": "肩臂、腰腹与臀腿具有可辨认的训练线条。",
+          "tags": [
+            "肌肉训练程度"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "training",
+          "visual_effect": "肩臂、腰腹与臀腿具有可辨认的训练线条。",
+          "recommended_usage": "需要中度健身痕迹效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "MT04",
+          "name": "明显力量训练",
+          "prompt": "肌肉体量较充足，肩背和臀腿结构清楚。",
+          "short_prompt": "明显力量训练",
+          "description": "肌肉体量较充足，肩背和臀腿结构清楚。",
+          "tags": [
+            "肌肉训练程度"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "training",
+          "visual_effect": "肌肉体量较充足，肩背和臀腿结构清楚。",
+          "recommended_usage": "需要明显力量训练效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "MT05",
+          "name": "专业运动员体态",
+          "prompt": "全身具有明显肌肉发展与运动结构。",
+          "short_prompt": "专业运动员体态",
+          "description": "全身具有明显肌肉发展与运动结构。",
+          "tags": [
+            "肌肉训练程度"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "training",
+          "visual_effect": "全身具有明显肌肉发展与运动结构。",
+          "recommended_usage": "需要专业运动员体态效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "MT06",
+          "name": "健美训练体态",
+          "prompt": "肌肉体积与分区较明显，具有健美训练特征。",
+          "short_prompt": "健美训练体态",
+          "description": "肌肉体积与分区较明显，具有健美训练特征。",
+          "tags": [
+            "肌肉训练程度"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "training",
+          "visual_effect": "肌肉体积与分区较明显，具有健美训练特征。",
+          "recommended_usage": "需要健美训练体态效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        }
+      ],
+      "control_content": "训练痕迹与肌肉形态",
+      "description": "控制训练痕迹与肌肉形态。",
+      "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "physics",
+      "name": "身体物理特性",
+      "placeholder": "{{身体物理特性}}",
+      "selection_type": "multi",
+      "required": false,
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "PH01",
+          "name": "真实人体结构",
+          "prompt": "骨骼、关节、肌肉与软组织结构相互协调，人体比例自然。",
+          "short_prompt": "真实人体结构",
+          "description": "骨骼、关节、肌肉与软组织结构相互协调，人体比例自然。",
+          "tags": [
+            "身体物理特性"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "physics",
+          "visual_effect": "骨骼、关节、肌肉与软组织结构相互协调，人体比例自然。",
+          "recommended_usage": "需要真实人体结构效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "PH02",
+          "name": "自然重力",
+          "prompt": "身体各部位遵循重力与真实重量分布，轮廓随姿态变化。",
+          "short_prompt": "自然重力",
+          "description": "身体各部位遵循重力与真实重量分布，轮廓随姿态变化。",
+          "tags": [
+            "身体物理特性"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "physics",
+          "visual_effect": "身体各部位遵循重力与真实重量分布，轮廓随姿态变化。",
+          "recommended_usage": "需要自然重力效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "PH03",
+          "name": "接触受力",
+          "prompt": "身体与物体接触时产生合理的局部压缩与支撑形变。",
+          "short_prompt": "接触受力",
+          "description": "身体与物体接触时产生合理的局部压缩与支撑形变。",
+          "tags": [
+            "身体物理特性"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "physics",
+          "visual_effect": "身体与物体接触时产生合理的局部压缩与支撑形变。",
+          "recommended_usage": "需要接触受力效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "PH04",
+          "name": "运动牵拉",
+          "prompt": "身体转动、抬臂和弯曲时，肌肉与表面轮廓随动作自然变化。",
+          "short_prompt": "运动牵拉",
+          "description": "身体转动、抬臂和弯曲时，肌肉与表面轮廓随动作自然变化。",
+          "tags": [
+            "身体物理特性"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "physics",
+          "visual_effect": "身体转动、抬臂和弯曲时，肌肉与表面轮廓随动作自然变化。",
+          "recommended_usage": "需要运动牵拉效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "PH05",
+          "name": "自然不对称",
+          "prompt": "身体左右两侧允许因姿态与受力差异出现轻微不对称。",
+          "short_prompt": "自然不对称",
+          "description": "身体左右两侧允许因姿态与受力差异出现轻微不对称。",
+          "tags": [
+            "身体物理特性"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "physics",
+          "visual_effect": "身体左右两侧允许因姿态与受力差异出现轻微不对称。",
+          "recommended_usage": "需要自然不对称效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "PH06",
+          "name": "衣物物理",
+          "prompt": "衣物张力、褶皱与身体体积、材质和动作相互对应。",
+          "short_prompt": "衣物物理",
+          "description": "衣物张力、褶皱与身体体积、材质和动作相互对应。",
+          "tags": [
+            "身体物理特性"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "physics",
+          "visual_effect": "衣物张力、褶皱与身体体积、材质和动作相互对应。",
+          "recommended_usage": "需要衣物物理效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "PH07",
+          "name": "肌肉张力",
+          "prompt": "肌肉在放松与发力时呈现合理的轮廓变化。",
+          "short_prompt": "肌肉张力",
+          "description": "肌肉在放松与发力时呈现合理的轮廓变化。",
+          "tags": [
+            "身体物理特性"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "physics",
+          "visual_effect": "肌肉在放松与发力时呈现合理的轮廓变化。",
+          "recommended_usage": "需要肌肉张力效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "PH08",
+          "name": "身材一致性",
+          "prompt": "在不同姿态、镜头和服装下保持人物原有骨架与身体体量。",
+          "short_prompt": "身材一致性",
+          "description": "在不同姿态、镜头和服装下保持人物原有骨架与身体体量。",
+          "tags": [
+            "身体物理特性"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "physics",
+          "visual_effect": "在不同姿态、镜头和服装下保持人物原有骨架与身体体量。",
+          "recommended_usage": "需要身材一致性效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        },
+        {
+          "id": "PH09",
+          "name": "自然人体透视",
+          "prompt": "身体视觉比例随拍摄距离与角度自然变化，不拉伸或压缩人体结构。",
+          "short_prompt": "自然人体透视",
+          "description": "身体视觉比例随拍摄距离与角度自然变化，不拉伸或压缩人体结构。",
+          "tags": [
+            "身体物理特性"
+          ],
+          "preview_image": null,
+          "conflicts": [],
+          "slot": "physics",
+          "visual_effect": "身体视觉比例随拍摄距离与角度自然变化，不拉伸或压缩人体结构。",
+          "recommended_usage": "需要自然人体透视效果的摄影配置。",
+          "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+        }
+      ],
+      "control_content": "重力、受力及姿态形变",
+      "description": "控制重力、受力及姿态形变。",
+      "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    }
+  ],
+  "presets": [
+    {
+      "id": "BODY01",
+      "name": "丰满沙漏型",
+      "selections": {
+        "base_type": "BT01",
+        "height": "HT03",
+        "frame": "BF03",
+        "head_ratio": "HR03",
+        "torso": [
+          "TP02"
+        ],
+        "shoulders": [
+          "SB01"
+        ],
+        "bust": "BS05",
+        "waist": [
+          "WA03"
+        ],
+        "hips": [
+          "HP03"
+        ],
+        "glutes": "GL03",
+        "legs": [
+          "LG03"
+        ],
+        "arms": "AR02",
+        "soft_tissue": "ST04",
+        "training": "MT01",
+        "physics": [
+          "PH01",
+          "PH02",
+          "PH03",
+          "PH04",
+          "PH05",
+          "PH06",
+          "PH07",
+          "PH08",
+          "PH09"
+        ]
+      },
+      "core_combination": "丰满沙漏型、标准身高、小到中等骨架、7.5头身、短腰段、窄肩、高丰满型、明显细腰、宽髋、丰满型、丰满大腿、匀称手臂、轻微肉感、自然未训练体态",
+      "description": "丰满沙漏型组合预设。",
+      "visual_effect": "丰满沙漏型、标准身高、小到中等骨架、7.5头身、短腰段、窄肩、高丰满型、明显细腰、宽髋、丰满型、丰满大腿、匀称手臂、轻微肉感、自然未训练体态",
+      "recommended_usage": "适用于丰满沙漏型方向的摄影。",
+      "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+    },
+    {
+      "id": "BODY02",
+      "name": "纤细沙漏型",
+      "selections": {
+        "base_type": "BT02",
+        "height": "HT03",
+        "frame": "BF02",
+        "head_ratio": "HR03",
+        "torso": [
+          "TP01"
+        ],
+        "shoulders": [
+          "SB02"
+        ],
+        "bust": "BS03",
+        "waist": [
+          "WA03"
+        ],
+        "hips": [
+          "HP02"
+        ],
+        "glutes": "GL02",
+        "legs": [
+          "LG01"
+        ],
+        "arms": "AR01",
+        "soft_tissue": "ST01",
+        "training": "MT01",
+        "physics": [
+          "PH01",
+          "PH02",
+          "PH03",
+          "PH04",
+          "PH05",
+          "PH06",
+          "PH07",
+          "PH08",
+          "PH09"
+        ]
+      },
+      "core_combination": "纤细沙漏型、标准身高、小骨架、7.5头身、标准躯干、适中肩宽、自然适中型、明显细腰、标准髋宽、圆润型、纤细长腿、纤细手臂、轻盈纤细、自然未训练体态",
+      "description": "纤细沙漏型组合预设。",
+      "visual_effect": "纤细沙漏型、标准身高、小骨架、7.5头身、标准躯干、适中肩宽、自然适中型、明显细腰、标准髋宽、圆润型、纤细长腿、纤细手臂、轻盈纤细、自然未训练体态",
+      "recommended_usage": "适用于纤细沙漏型方向的摄影。",
+      "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+    },
+    {
+      "id": "BODY03",
+      "name": "自然匀称型",
+      "selections": {
+        "base_type": "BT03",
+        "height": "HT03",
+        "frame": "BF04",
+        "head_ratio": "HR02",
+        "torso": [
+          "TP01"
+        ],
+        "shoulders": [
+          "SB02"
+        ],
+        "bust": "BS03",
+        "waist": [
+          "WA02"
+        ],
+        "hips": [
+          "HP02"
+        ],
+        "glutes": "GL01",
+        "legs": [
+          "LG02"
+        ],
+        "arms": "AR02",
+        "soft_tissue": "ST03",
+        "training": "MT01",
+        "physics": [
+          "PH01",
+          "PH02",
+          "PH03",
+          "PH04",
+          "PH05",
+          "PH06",
+          "PH07",
+          "PH08",
+          "PH09"
+        ]
+      },
+      "core_combination": "自然匀称型、标准身高、中等骨架、7头身、标准躯干、适中肩宽、自然适中型、自然收腰、标准髋宽、自然型、自然匀称腿、匀称手臂、自然适中、自然未训练体态",
+      "description": "自然匀称型组合预设。",
+      "visual_effect": "自然匀称型、标准身高、中等骨架、7头身、标准躯干、适中肩宽、自然适中型、自然收腰、标准髋宽、自然型、自然匀称腿、匀称手臂、自然适中、自然未训练体态",
+      "recommended_usage": "适用于自然匀称型方向的摄影。",
+      "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+    },
+    {
+      "id": "BODY04",
+      "name": "梨形",
+      "selections": {
+        "base_type": "BT04",
+        "height": "HT03",
+        "frame": "BF03",
+        "head_ratio": "HR03",
+        "torso": [
+          "TP01"
+        ],
+        "shoulders": [
+          "SB01"
+        ],
+        "bust": "BS02",
+        "waist": [
+          "WA02"
+        ],
+        "hips": [
+          "HP04"
+        ],
+        "glutes": "GL03",
+        "legs": [
+          "LG03"
+        ],
+        "arms": "AR01",
+        "soft_tissue": "ST08",
+        "training": "MT01",
+        "physics": [
+          "PH01",
+          "PH02",
+          "PH03",
+          "PH04",
+          "PH05",
+          "PH06",
+          "PH07",
+          "PH08",
+          "PH09"
+        ]
+      },
+      "core_combination": "梨形、标准身高、小到中等骨架、7.5头身、标准躯干、窄肩、小巧型、自然收腰、明显宽髋、丰满型、丰满大腿、纤细手臂、下身丰满、自然未训练体态",
+      "description": "梨形组合预设。",
+      "visual_effect": "梨形、标准身高、小到中等骨架、7.5头身、标准躯干、窄肩、小巧型、自然收腰、明显宽髋、丰满型、丰满大腿、纤细手臂、下身丰满、自然未训练体态",
+      "recommended_usage": "适用于梨形方向的摄影。",
+      "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+    },
+    {
+      "id": "BODY05",
+      "name": "直筒H型",
+      "selections": {
+        "base_type": "BT05",
+        "height": "HT03",
+        "frame": "BF04",
+        "head_ratio": "HR02",
+        "torso": [
+          "TP01"
+        ],
+        "shoulders": [
+          "SB02"
+        ],
+        "bust": "BS03",
+        "waist": [
+          "WA01"
+        ],
+        "hips": [
+          "HP02"
+        ],
+        "glutes": "GL01",
+        "legs": [
+          "LG02"
+        ],
+        "arms": "AR02",
+        "soft_tissue": "ST03",
+        "training": "MT01",
+        "physics": [
+          "PH01",
+          "PH02",
+          "PH03",
+          "PH04",
+          "PH05",
+          "PH06",
+          "PH07",
+          "PH08",
+          "PH09"
+        ]
+      },
+      "core_combination": "直筒H型、标准身高、中等骨架、7头身、标准躯干、适中肩宽、自然适中型、平直腰线、标准髋宽、自然型、自然匀称腿、匀称手臂、自然适中、自然未训练体态",
+      "description": "直筒H型组合预设。",
+      "visual_effect": "直筒H型、标准身高、中等骨架、7头身、标准躯干、适中肩宽、自然适中型、平直腰线、标准髋宽、自然型、自然匀称腿、匀称手臂、自然适中、自然未训练体态",
+      "recommended_usage": "适用于直筒H型方向的摄影。",
+      "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+    },
+    {
+      "id": "BODY06",
+      "name": "倒三角型",
+      "selections": {
+        "base_type": "BT06",
+        "height": "HT03",
+        "frame": "BF04",
+        "head_ratio": "HR03",
+        "torso": [
+          "TP01"
+        ],
+        "shoulders": [
+          "SB03"
+        ],
+        "bust": "BS03",
+        "waist": [
+          "WA02"
+        ],
+        "hips": [
+          "HP01"
+        ],
+        "glutes": "GL01",
+        "legs": [
+          "LG02"
+        ],
+        "arms": "AR02",
+        "soft_tissue": "ST03",
+        "training": "MT01",
+        "physics": [
+          "PH01",
+          "PH02",
+          "PH03",
+          "PH04",
+          "PH05",
+          "PH06",
+          "PH07",
+          "PH08",
+          "PH09"
+        ]
+      },
+      "core_combination": "倒三角型、标准身高、中等骨架、7.5头身、标准躯干、宽肩、自然适中型、自然收腰、窄髋、自然型、自然匀称腿、匀称手臂、自然适中、自然未训练体态",
+      "description": "倒三角型组合预设。",
+      "visual_effect": "倒三角型、标准身高、中等骨架、7.5头身、标准躯干、宽肩、自然适中型、自然收腰、窄髋、自然型、自然匀称腿、匀称手臂、自然适中、自然未训练体态",
+      "recommended_usage": "适用于倒三角型方向的摄影。",
+      "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+    },
+    {
+      "id": "BODY07",
+      "name": "苹果型",
+      "selections": {
+        "base_type": "BT07",
+        "height": "HT03",
+        "frame": "BF04",
+        "head_ratio": "HR02",
+        "torso": [
+          "TP01"
+        ],
+        "shoulders": [
+          "SB02"
+        ],
+        "bust": "BS04",
+        "waist": [
+          "WA07"
+        ],
+        "hips": [
+          "HP02"
+        ],
+        "glutes": "GL01",
+        "legs": [
+          "LG02"
+        ],
+        "arms": "AR02",
+        "soft_tissue": "ST09",
+        "training": "MT01",
+        "physics": [
+          "PH01",
+          "PH02",
+          "PH03",
+          "PH04",
+          "PH05",
+          "PH06",
+          "PH07",
+          "PH08",
+          "PH09"
+        ]
+      },
+      "core_combination": "苹果型、标准身高、中等骨架、7头身、标准躯干、适中肩宽、丰满型、圆润腰腹、标准髋宽、自然型、自然匀称腿、匀称手臂、腰腹丰满、自然未训练体态",
+      "description": "苹果型组合预设。",
+      "visual_effect": "苹果型、标准身高、中等骨架、7头身、标准躯干、适中肩宽、丰满型、圆润腰腹、标准髋宽、自然型、自然匀称腿、匀称手臂、腰腹丰满、自然未训练体态",
+      "recommended_usage": "适用于苹果型方向的摄影。",
+      "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+    },
+    {
+      "id": "BODY08",
+      "name": "丰腴匀称型",
+      "selections": {
+        "base_type": "BT08",
+        "height": "HT03",
+        "frame": "BF04",
+        "head_ratio": "HR02",
+        "torso": [
+          "TP01"
+        ],
+        "shoulders": [
+          "SB09"
+        ],
+        "bust": "BS04",
+        "waist": [
+          "WA07"
+        ],
+        "hips": [
+          "HP03"
+        ],
+        "glutes": "GL06",
+        "legs": [
+          "LG07"
+        ],
+        "arms": "AR03",
+        "soft_tissue": "ST06",
+        "training": "MT01",
+        "physics": [
+          "PH01",
+          "PH02",
+          "PH03",
+          "PH04",
+          "PH05",
+          "PH06",
+          "PH07",
+          "PH08",
+          "PH09"
+        ]
+      },
+      "core_combination": "丰腴匀称型、标准身高、中等骨架、7头身、标准躯干、丰满背部、丰满型、圆润腰腹、宽髋、柔软丰腴型、柔软肉感腿、柔软丰满手臂、全身丰满、自然未训练体态",
+      "description": "丰腴匀称型组合预设。",
+      "visual_effect": "丰腴匀称型、标准身高、中等骨架、7头身、标准躯干、丰满背部、丰满型、圆润腰腹、宽髋、柔软丰腴型、柔软肉感腿、柔软丰满手臂、全身丰满、自然未训练体态",
+      "recommended_usage": "适用于丰腴匀称型方向的摄影。",
+      "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+    },
+    {
+      "id": "BODY09",
+      "name": "运动紧实型",
+      "selections": {
+        "base_type": "BT09",
+        "height": "HT03",
+        "frame": "BF04",
+        "head_ratio": "HR03",
+        "torso": [
+          "TP01"
+        ],
+        "shoulders": [
+          "SB10"
+        ],
+        "bust": "BS03",
+        "waist": [
+          "WA09"
+        ],
+        "hips": [
+          "HP02"
+        ],
+        "glutes": "GL04",
+        "legs": [
+          "LG05"
+        ],
+        "arms": "AR05",
+        "soft_tissue": "ST10",
+        "training": "MT03",
+        "physics": [
+          "PH01",
+          "PH02",
+          "PH03",
+          "PH04",
+          "PH05",
+          "PH06",
+          "PH07",
+          "PH08",
+          "PH09"
+        ]
+      },
+      "core_combination": "运动紧实型、标准身高、中等骨架、7.5头身、标准躯干、运动肩背、自然适中型、运动核心、标准髋宽、紧实上提型、运动紧实腿、运动手臂、肌肉与柔软组织并存、中度健身痕迹",
+      "description": "运动紧实型组合预设。",
+      "visual_effect": "运动紧实型、标准身高、中等骨架、7.5头身、标准躯干、运动肩背、自然适中型、运动核心、标准髋宽、紧实上提型、运动紧实腿、运动手臂、肌肉与柔软组织并存、中度健身痕迹",
+      "recommended_usage": "适用于运动紧实型方向的摄影。",
+      "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+    },
+    {
+      "id": "BODY10",
+      "name": "丰满运动沙漏型",
+      "selections": {
+        "base_type": "BT10",
+        "height": "HT03",
+        "frame": "BF03",
+        "head_ratio": "HR03",
+        "torso": [
+          "TP02"
+        ],
+        "shoulders": [
+          "SB10"
+        ],
+        "bust": "BS05",
+        "waist": [
+          "WA04"
+        ],
+        "hips": [
+          "HP03"
+        ],
+        "glutes": "GL05",
+        "legs": [
+          "LG05"
+        ],
+        "arms": "AR04",
+        "soft_tissue": "ST10",
+        "training": "MT03",
+        "physics": [
+          "PH01",
+          "PH02",
+          "PH03",
+          "PH04",
+          "PH05",
+          "PH06",
+          "PH07",
+          "PH08",
+          "PH09"
+        ]
+      },
+      "core_combination": "丰满运动沙漏型、标准身高、小到中等骨架、7.5头身、短腰段、运动肩背、高丰满型、高腰臀反差、宽髋、运动丰满型、运动紧实腿、紧实手臂、肌肉与柔软组织并存、中度健身痕迹",
+      "description": "丰满运动沙漏型组合预设。",
+      "visual_effect": "丰满运动沙漏型、标准身高、小到中等骨架、7.5头身、短腰段、运动肩背、高丰满型、高腰臀反差、宽髋、运动丰满型、运动紧实腿、紧实手臂、肌肉与柔软组织并存、中度健身痕迹",
+      "recommended_usage": "适用于丰满运动沙漏型方向的摄影。",
+      "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+    },
+    {
+      "id": "BODY11",
+      "name": "高挑小骨架沙漏型",
+      "selections": {
+        "base_type": "BT01",
+        "height": "HT04",
+        "frame": "BF02",
+        "head_ratio": "HR03",
+        "torso": [
+          "TP02"
+        ],
+        "shoulders": [
+          "SB01"
+        ],
+        "bust": "BS05",
+        "waist": [
+          "WA03"
+        ],
+        "hips": [
+          "HP03"
+        ],
+        "glutes": "GL03",
+        "legs": [
+          "LG03"
+        ],
+        "arms": "AR02",
+        "soft_tissue": "ST04",
+        "training": "MT01",
+        "physics": [
+          "PH01",
+          "PH02",
+          "PH03",
+          "PH04",
+          "PH05",
+          "PH06",
+          "PH07",
+          "PH08",
+          "PH09"
+        ]
+      },
+      "core_combination": "丰满沙漏型、高挑型、小骨架、7.5头身、短腰段、窄肩、高丰满型、明显细腰、宽髋、丰满型、丰满大腿、匀称手臂、轻微肉感、自然未训练体态",
+      "description": "高挑小骨架沙漏型组合预设。",
+      "visual_effect": "丰满沙漏型、高挑型、小骨架、7.5头身、短腰段、窄肩、高丰满型、明显细腰、宽髋、丰满型、丰满大腿、匀称手臂、轻微肉感、自然未训练体态",
+      "recommended_usage": "适用于高挑小骨架沙漏型方向的摄影。",
+      "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+    },
+    {
+      "id": "BODY12",
+      "name": "韩系偶像纤细型",
+      "selections": {
+        "base_type": "BT02",
+        "height": "HT04",
+        "frame": "BF02",
+        "head_ratio": "HR03",
+        "torso": [
+          "TP01"
+        ],
+        "shoulders": [
+          "SB02"
+        ],
+        "bust": "BS02",
+        "waist": [
+          "WA03"
+        ],
+        "hips": [
+          "HP02"
+        ],
+        "glutes": "GL02",
+        "legs": [
+          "LG01"
+        ],
+        "arms": "AR01",
+        "soft_tissue": "ST01",
+        "training": "MT01",
+        "physics": [
+          "PH01",
+          "PH02",
+          "PH03",
+          "PH04",
+          "PH05",
+          "PH06",
+          "PH07",
+          "PH08",
+          "PH09"
+        ]
+      },
+      "core_combination": "纤细沙漏型、高挑型、小骨架、7.5头身、标准躯干、适中肩宽、小巧型、明显细腰、标准髋宽、圆润型、纤细长腿、纤细手臂、轻盈纤细、自然未训练体态",
+      "description": "韩系偶像纤细型组合预设。",
+      "visual_effect": "纤细沙漏型、高挑型、小骨架、7.5头身、标准躯干、适中肩宽、小巧型、明显细腰、标准髋宽、圆润型、纤细长腿、纤细手臂、轻盈纤细、自然未训练体态",
+      "recommended_usage": "适用于韩系偶像纤细型方向的摄影。",
+      "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+    },
+    {
+      "id": "BODY13",
+      "name": "高挑时装模特型",
+      "selections": {
+        "base_type": "BT02",
+        "height": "HT05",
+        "frame": "BF02",
+        "head_ratio": "HR04",
+        "torso": [
+          "TP06"
+        ],
+        "shoulders": [
+          "SB02"
+        ],
+        "bust": "BS03",
+        "waist": [
+          "WA03"
+        ],
+        "hips": [
+          "HP02"
+        ],
+        "glutes": "GL02",
+        "legs": [
+          "LG01"
+        ],
+        "arms": "AR01",
+        "soft_tissue": "ST01",
+        "training": "MT01",
+        "physics": [
+          "PH01",
+          "PH02",
+          "PH03",
+          "PH04",
+          "PH05",
+          "PH06",
+          "PH07",
+          "PH08",
+          "PH09"
+        ]
+      },
+      "core_combination": "纤细沙漏型、超高挑型、小骨架、8头身、长腿短躯干、适中肩宽、自然适中型、明显细腰、标准髋宽、圆润型、纤细长腿、纤细手臂、轻盈纤细、自然未训练体态",
+      "description": "高挑时装模特型组合预设。",
+      "visual_effect": "纤细沙漏型、超高挑型、小骨架、8头身、长腿短躯干、适中肩宽、自然适中型、明显细腰、标准髋宽、圆润型、纤细长腿、纤细手臂、轻盈纤细、自然未训练体态",
+      "recommended_usage": "适用于高挑时装模特型方向的摄影。",
+      "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+    },
+    {
+      "id": "BODY14",
+      "name": "娇小丰满型",
+      "selections": {
+        "base_type": "BT01",
+        "height": "HT01",
+        "frame": "BF02",
+        "head_ratio": "HR03",
+        "torso": [
+          "TP02"
+        ],
+        "shoulders": [
+          "SB01"
+        ],
+        "bust": "BS05",
+        "waist": [
+          "WA03"
+        ],
+        "hips": [
+          "HP03"
+        ],
+        "glutes": "GL03",
+        "legs": [
+          "LG03"
+        ],
+        "arms": "AR02",
+        "soft_tissue": "ST04",
+        "training": "MT01",
+        "physics": [
+          "PH01",
+          "PH02",
+          "PH03",
+          "PH04",
+          "PH05",
+          "PH06",
+          "PH07",
+          "PH08",
+          "PH09"
+        ]
+      },
+      "core_combination": "丰满沙漏型、娇小型、小骨架、7.5头身、短腰段、窄肩、高丰满型、明显细腰、宽髋、丰满型、丰满大腿、匀称手臂、轻微肉感、自然未训练体态",
+      "description": "娇小丰满型组合预设。",
+      "visual_effect": "丰满沙漏型、娇小型、小骨架、7.5头身、短腰段、窄肩、高丰满型、明显细腰、宽髋、丰满型、丰满大腿、匀称手臂、轻微肉感、自然未训练体态",
+      "recommended_usage": "适用于娇小丰满型方向的摄影。",
+      "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+    },
+    {
+      "id": "BODY15",
+      "name": "娇小运动型",
+      "selections": {
+        "base_type": "BT09",
+        "height": "HT01",
+        "frame": "BF02",
+        "head_ratio": "HR03",
+        "torso": [
+          "TP01"
+        ],
+        "shoulders": [
+          "SB10"
+        ],
+        "bust": "BS03",
+        "waist": [
+          "WA09"
+        ],
+        "hips": [
+          "HP02"
+        ],
+        "glutes": "GL04",
+        "legs": [
+          "LG05"
+        ],
+        "arms": "AR05",
+        "soft_tissue": "ST10",
+        "training": "MT03",
+        "physics": [
+          "PH01",
+          "PH02",
+          "PH03",
+          "PH04",
+          "PH05",
+          "PH06",
+          "PH07",
+          "PH08",
+          "PH09"
+        ]
+      },
+      "core_combination": "运动紧实型、娇小型、小骨架、7.5头身、标准躯干、运动肩背、自然适中型、运动核心、标准髋宽、紧实上提型、运动紧实腿、运动手臂、肌肉与柔软组织并存、中度健身痕迹",
+      "description": "娇小运动型组合预设。",
+      "visual_effect": "运动紧实型、娇小型、小骨架、7.5头身、标准躯干、运动肩背、自然适中型、运动核心、标准髋宽、紧实上提型、运动紧实腿、运动手臂、肌肉与柔软组织并存、中度健身痕迹",
+      "recommended_usage": "适用于娇小运动型方向的摄影。",
+      "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+    },
+    {
+      "id": "BODY16",
+      "name": "高挑运动沙漏型",
+      "selections": {
+        "base_type": "BT10",
+        "height": "HT04",
+        "frame": "BF02",
+        "head_ratio": "HR03",
+        "torso": [
+          "TP02"
+        ],
+        "shoulders": [
+          "SB10"
+        ],
+        "bust": "BS06",
+        "waist": [
+          "WA04"
+        ],
+        "hips": [
+          "HP03"
+        ],
+        "glutes": "GL05",
+        "legs": [
+          "LG05"
+        ],
+        "arms": "AR04",
+        "soft_tissue": "ST10",
+        "training": "MT03",
+        "physics": [
+          "PH01",
+          "PH02",
+          "PH03",
+          "PH04",
+          "PH05",
+          "PH06",
+          "PH07",
+          "PH08",
+          "PH09"
+        ]
+      },
+      "core_combination": "丰满运动沙漏型、高挑型、小骨架、7.5头身、短腰段、运动肩背、窄胸廓丰满型、高腰臀反差、宽髋、运动丰满型、运动紧实腿、紧实手臂、肌肉与柔软组织并存、中度健身痕迹",
+      "description": "高挑运动沙漏型组合预设。",
+      "visual_effect": "丰满运动沙漏型、高挑型、小骨架、7.5头身、短腰段、运动肩背、窄胸廓丰满型、高腰臀反差、宽髋、运动丰满型、运动紧实腿、紧实手臂、肌肉与柔软组织并存、中度健身痕迹",
+      "recommended_usage": "适用于高挑运动沙漏型方向的摄影。",
+      "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+    },
+    {
+      "id": "BODY17",
+      "name": "运动梨形",
+      "selections": {
+        "base_type": "BT04",
+        "height": "HT03",
+        "frame": "BF03",
+        "head_ratio": "HR03",
+        "torso": [
+          "TP01"
+        ],
+        "shoulders": [
+          "SB08"
+        ],
+        "bust": "BS02",
+        "waist": [
+          "WA02"
+        ],
+        "hips": [
+          "HP04"
+        ],
+        "glutes": "GL05",
+        "legs": [
+          "LG06"
+        ],
+        "arms": "AR04",
+        "soft_tissue": "ST10",
+        "training": "MT03",
+        "physics": [
+          "PH01",
+          "PH02",
+          "PH03",
+          "PH04",
+          "PH05",
+          "PH06",
+          "PH07",
+          "PH08",
+          "PH09"
+        ]
+      },
+      "core_combination": "梨形、标准身高、小到中等骨架、7.5头身、标准躯干、紧实背部、小巧型、自然收腰、明显宽髋、运动丰满型、力量型臀腿、紧实手臂、肌肉与柔软组织并存、中度健身痕迹",
+      "description": "运动梨形组合预设。",
+      "visual_effect": "梨形、标准身高、小到中等骨架、7.5头身、标准躯干、紧实背部、小巧型、自然收腰、明显宽髋、运动丰满型、力量型臀腿、紧实手臂、肌肉与柔软组织并存、中度健身痕迹",
+      "recommended_usage": "适用于运动梨形方向的摄影。",
+      "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+    },
+    {
+      "id": "BODY18",
+      "name": "运动倒三角型",
+      "selections": {
+        "base_type": "BT06",
+        "height": "HT03",
+        "frame": "BF04",
+        "head_ratio": "HR03",
+        "torso": [
+          "TP01"
+        ],
+        "shoulders": [
+          "SB03"
+        ],
+        "bust": "BS03",
+        "waist": [
+          "WA09"
+        ],
+        "hips": [
+          "HP01"
+        ],
+        "glutes": "GL01",
+        "legs": [
+          "LG05"
+        ],
+        "arms": "AR05",
+        "soft_tissue": "ST10",
+        "training": "MT03",
+        "physics": [
+          "PH01",
+          "PH02",
+          "PH03",
+          "PH04",
+          "PH05",
+          "PH06",
+          "PH07",
+          "PH08",
+          "PH09"
+        ]
+      },
+      "core_combination": "倒三角型、标准身高、中等骨架、7.5头身、标准躯干、宽肩、自然适中型、运动核心、窄髋、自然型、运动紧实腿、运动手臂、肌肉与柔软组织并存、中度健身痕迹",
+      "description": "运动倒三角型组合预设。",
+      "visual_effect": "倒三角型、标准身高、中等骨架、7.5头身、标准躯干、宽肩、自然适中型、运动核心、窄髋、自然型、运动紧实腿、运动手臂、肌肉与柔软组织并存、中度健身痕迹",
+      "recommended_usage": "适用于运动倒三角型方向的摄影。",
+      "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+    },
+    {
+      "id": "BODY19",
+      "name": "柔软肉感沙漏型",
+      "selections": {
+        "base_type": "BT01",
+        "height": "HT03",
+        "frame": "BF03",
+        "head_ratio": "HR03",
+        "torso": [
+          "TP02"
+        ],
+        "shoulders": [
+          "SB01"
+        ],
+        "bust": "BS05",
+        "waist": [
+          "WA03"
+        ],
+        "hips": [
+          "HP03"
+        ],
+        "glutes": "GL06",
+        "legs": [
+          "LG07"
+        ],
+        "arms": "AR02",
+        "soft_tissue": "ST06",
+        "training": "MT01",
+        "physics": [
+          "PH01",
+          "PH02",
+          "PH03",
+          "PH04",
+          "PH05",
+          "PH06",
+          "PH07",
+          "PH08",
+          "PH09"
+        ]
+      },
+      "core_combination": "丰满沙漏型、标准身高、小到中等骨架、7.5头身、短腰段、窄肩、高丰满型、明显细腰、宽髋、柔软丰腴型、柔软肉感腿、匀称手臂、全身丰满、自然未训练体态",
+      "description": "柔软肉感沙漏型组合预设。",
+      "visual_effect": "丰满沙漏型、标准身高、小到中等骨架、7.5头身、短腰段、窄肩、高丰满型、明显细腰、宽髋、柔软丰腴型、柔软肉感腿、匀称手臂、全身丰满、自然未训练体态",
+      "recommended_usage": "适用于柔软肉感沙漏型方向的摄影。",
+      "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+    },
+    {
+      "id": "BODY20",
+      "name": "高挑丰满长腿型",
+      "selections": {
+        "base_type": "BT01",
+        "height": "HT04",
+        "frame": "BF03",
+        "head_ratio": "HR03",
+        "torso": [
+          "TP02"
+        ],
+        "shoulders": [
+          "SB01"
+        ],
+        "bust": "BS05",
+        "waist": [
+          "WA03"
+        ],
+        "hips": [
+          "HP03"
+        ],
+        "glutes": "GL03",
+        "legs": [
+          "LG04"
+        ],
+        "arms": "AR02",
+        "soft_tissue": "ST04",
+        "training": "MT01",
+        "physics": [
+          "PH01",
+          "PH02",
+          "PH03",
+          "PH04",
+          "PH05",
+          "PH06",
+          "PH07",
+          "PH08",
+          "PH09"
+        ]
+      },
+      "core_combination": "丰满沙漏型、高挑型、小到中等骨架、7.5头身、短腰段、窄肩、高丰满型、明显细腰、宽髋、丰满型、丰满长腿、匀称手臂、轻微肉感、自然未训练体态",
+      "description": "高挑丰满长腿型组合预设。",
+      "visual_effect": "丰满沙漏型、高挑型、小到中等骨架、7.5头身、短腰段、窄肩、高丰满型、明显细腰、宽髋、丰满型、丰满长腿、匀称手臂、轻微肉感、自然未训练体态",
+      "recommended_usage": "适用于高挑丰满长腿型方向的摄影。",
+      "technical_notes": "局部参数覆盖基础体型；保持真实人体结构。"
+    }
+  ],
+  "validation_rules": {
+    "priority": [
+      "manual",
+      "preset",
+      "base_type_defaults",
+      "reference"
+    ],
+    "base_type_emit_prompt": false,
+    "slot_policy": "one option per slot except physics; different slots may coexist",
+    "clear_policy": "explicit null suppresses inherited value",
+    "warnings": [
+      {
+        "all_of": [
+          "BT06",
+          "SB01"
+        ],
+        "message": "倒三角与窄肩可能冲突"
+      },
+      {
+        "all_of": [
+          "BT06",
+          "HP04"
+        ],
+        "message": "倒三角与明显宽髋可能冲突"
+      },
+      {
+        "all_of": [
+          "BT05",
+          "WA03"
+        ],
+        "message": "H型与明显细腰可能冲突"
+      },
+      {
+        "all_of": [
+          "BT05",
+          "WA04"
+        ],
+        "message": "H型与高腰臀反差可能冲突"
+      },
+      {
+        "all_of": [
+          "BT02",
+          "ST06"
+        ],
+        "message": "纤细体型与全身丰满可能冲突"
+      },
+      {
+        "all_of": [
+          "MT01",
+          "SB10"
+        ],
+        "message": "未训练与运动肩背可能冲突"
+      },
+      {
+        "all_of": [
+          "MT01",
+          "WA10"
+        ],
+        "message": "未训练与明显腹肌可能冲突"
+      },
+      {
+        "all_of": [
+          "BT04",
+          "HP01"
+        ],
+        "message": "梨形与窄髋可能冲突"
+      }
+    ],
+    "custom_text_policy": "保留原文，无法可靠解析时提示人工确认",
+    "notes": "警告不阻止输出；基础体型标签仅作配置来源，不重复输出其轮廓描述。"
+  },
+  "metadata_version": "2.0",
+  "documentation_version": "2.0",
+  "parameter_guide": "# 女性身材参数库说明\n\n## 基础体型\n控制内容：肩腰髋整体轮廓\n\n局部参数覆盖基础体型；保持真实人体结构。\n\n- **BT01 丰满沙漏型**：丰满上身、明显细腰、宽髋、丰满大腿。\n- **BT02 纤细沙漏型**：全身体量较轻，肩髋平衡，腰线明显。\n- **BT03 自然匀称型**：肩腰髋比例协调，整体体量适中。\n- **BT04 梨形**：上身轻巧，髋臀与大腿丰满。\n- **BT05 直筒H型**：肩腰髋宽度接近，腰部轻度内收。\n- **BT06 倒三角型**：肩背宽于髋部，躯干向下收窄。\n- **BT07 苹果型**：体量集中在躯干中段，腰腹圆润。\n- **BT08 丰腴匀称型**：躯干与四肢均有充足软组织体量。\n- **BT09 运动紧实型**：肩臂、腰腹、臀腿具有适度肌肉轮廓。\n- **BT10 丰满运动沙漏型**：丰满胸臀、明显腰线、紧实肩臂和臀腿。\n## 身高体态\n控制内容：娇小、高挑等纵向尺度\n\n局部参数覆盖基础体型；保持真实人体结构。\n\n- **HT01 娇小型**：整体身高偏矮，身体尺度娇小，躯干与四肢比例协调。\n- **HT02 小巧型**：身高略低于平均水平，整体轮廓轻巧，身体结构紧凑。\n- **HT03 标准身高**：身高适中，头部、躯干与四肢具有自然比例。\n- **HT04 高挑型**：整体身高偏高，纵向比例舒展，下肢修长。\n- **HT05 超高挑型**：身高明显偏高，躯干与四肢具有较长的纵向尺度，保持真实人体比例。\n- **HT06 原始身高**：严格保留人物参考图的身高设定与纵向比例。\n## 骨架大小\n控制内容：骨骼与关节尺度\n\n局部参数覆盖基础体型；保持真实人体结构。\n\n- **BF01 精巧小骨架**：骨架尺度较小，骨骼与关节精巧，手腕和脚踝较细。\n- **BF02 小骨架**：整体骨架偏小，关节尺度较细巧，身体体量与骨架协调。\n- **BF03 小到中等骨架**：骨架介于小型与中等之间，肩带、胸廓和关节比例自然。\n- **BF04 中等骨架**：骨架尺度适中，骨骼与关节具有均衡的结构比例。\n- **BF05 中大型骨架**：骨架尺度较大，关节和躯干结构具有一定厚度。\n- **BF06 大骨架**：整体骨架宽厚，骨骼与关节尺度较大，身体结构舒展。\n## 头身比例\n控制内容：头部与全身比例\n\n局部参数覆盖基础体型；保持真实人体结构。\n\n- **HR01 6.5头身**：约6.5头身比例，整体体态相对紧凑。\n- **HR02 7头身**：约7头身比例，自然日常人体比例。\n- **HR03 7.5头身**：约7.5头身比例，身体纵向舒展，具有自然修长感。\n- **HR04 8头身**：约8头身比例，偏高挑的时装模特式比例。\n- **HR05 8.5头身**：约8.5头身比例，具有明显的时尚造型化修长感。\n- **HR06 自然头身比**：遵循真实人体结构，不固定头身数值。\n## 躯干比例\n控制内容：腰段、躯干及腿长关系\n\n局部参数覆盖基础体型；保持真实人体结构。\n\n- **TP01 标准躯干**：躯干长度适中，胸廓、腰部与骨盆比例协调。\n- **TP02 短腰段**：胸廓下缘至骨盆上缘之间的纵向距离较短，腰段紧凑。\n- **TP03 极短腰段**：腰段纵向长度明显偏短，同时保留完整自然的腹部结构。\n- **TP04 长腰段**：胸廓至骨盆之间的纵向距离较长，腰腹轮廓舒展。\n- **TP05 高腰线**：腰部视觉位置偏高，整体下肢占比相对较高。\n- **TP06 长腿短躯干**：躯干相对紧凑，下肢占比较高，腿部比例修长。\n- **TP07 长躯干**：躯干纵向比例较长，四肢与躯干自然协调。\n- **TP08 均衡上下身**：上下半身纵向比例均衡，不刻意强化腿长或腰段长度。\n## 肩背形态\n控制内容：肩宽、肩线、背部轮廓\n\n局部参数覆盖基础体型；保持真实人体结构。\n\n- **SB01 窄肩**：肩带尺度较窄，肩部轮廓轻巧。\n- **SB02 适中肩宽**：肩部宽度适中，与胸廓及髋部协调。\n- **SB03 宽肩**：肩带骨架舒展，锁骨与上背具有较明显宽度。\n- **SB04 平直肩线**：肩线接近水平，肩颈连接自然。\n- **SB05 柔和溜肩**：肩线从颈部向外侧自然倾斜，轮廓柔和。\n- **SB06 直角肩观感**：肩线较平直，肩颈与上臂连接清楚，保留自然关节结构。\n- **SB07 纤薄背部**：背部体量较轻，肩胛区域与脊柱轮廓自然。\n- **SB08 紧实背部**：上背肌肉具有适度训练痕迹，肩胛区域结构清楚。\n- **SB09 丰满背部**：背部具有较充足的软组织厚度，轮廓圆润柔和。\n- **SB10 运动肩背**：三角肌与上背肌肉适度发达，肩背轮廓紧实。\n## 胸部体量\n控制内容：上半身丰满程度\n\n局部参数覆盖基础体型；保持真实人体结构。\n\n- **BS01 平缓型**：上身轮廓较平缓，胸部体量较小，与胸廓自然衔接。\n- **BS02 小巧型**：胸部体量较轻，整体上身轮廓轻巧。\n- **BS03 自然适中型**：胸部具有与骨架相称的适度体量，轮廓自然。\n- **BS04 丰满型**：胸部体量较丰满，胸腰之间具有清楚的轮廓变化。\n- **BS05 高丰满型**：上半身体量明显，胸部丰满程度较高，保持真实重量感与自然轮廓。\n- **BS06 窄胸廓丰满型**：胸廓相对窄，上身具有明显丰满度，整体结构协调。\n- **BS07 宽胸廓丰满型**：胸廓较宽，胸部体量与宽阔的上身骨架相协调。\n## 腰腹形态\n控制内容：腰部收束与腹部形态\n\n局部参数覆盖基础体型；保持真实人体结构。\n\n- **WA01 平直腰线**：腰部内收程度较轻，躯干侧面轮廓较平直。\n- **WA02 自然收腰**：腰部具有适度内收，腰髋过渡自然。\n- **WA03 明显细腰**：腰部明显收束，与胸廓及髋部形成清楚比例变化。\n- **WA04 高腰臀反差**：腰部相对纤细，髋部较宽，形成明显腰臀轮廓反差。\n- **WA05 紧实平腹**：腹部整体平整紧实，保留自然身体厚度。\n- **WA06 柔软小腹**：腹部具有轻微自然圆润度与柔软体积。\n- **WA07 圆润腰腹**：腰腹体量较充足，曲面柔和，腰线温和。\n- **WA08 轻微马甲线**：腹部具有轻微纵向肌肉轮廓，放松时仍然自然。\n- **WA09 运动核心**：腰腹肌肉具有适度训练痕迹，核心区域紧实。\n- **WA10 明显腹肌**：腹部具有较清楚的肌肉分区与训练痕迹，保持真实组织厚度。\n## 髋部形态\n控制内容：髋宽与骨盆轮廓\n\n局部参数覆盖基础体型；保持真实人体结构。\n\n- **HP01 窄髋**：髋部横向宽度较小，骨盆轮廓相对收敛。\n- **HP02 标准髋宽**：髋部宽度适中，与躯干和腿部比例协调。\n- **HP03 宽髋**：髋部横向轮廓较宽，与腰部形成明显比例变化。\n- **HP04 明显宽髋**：髋部具有突出的横向宽度，保持合理骨盆结构。\n- **HP05 圆润髋线**：腰部至髋部的侧面过渡连续，轮廓圆润。\n- **HP06 自然髋凹**：髋部侧面保留自然的骨骼与肌肉连接凹陷。\n- **HP07 饱满髋侧**：髋部侧面具有较充足的软组织体量，轮廓饱满。\n## 臀部形态\n控制内容：臀部体量与轮廓\n\n局部参数覆盖基础体型；保持真实人体结构。\n\n- **GL01 自然型**：臀部具有与骨架相称的自然体量，轮廓适中。\n- **GL02 圆润型**：臀部曲面圆润，腰髋与大腿之间过渡自然。\n- **GL03 丰满型**：臀部具有较充足体量，侧面轮廓饱满。\n- **GL04 紧实上提型**：臀部具有适度肌肉支撑，轮廓紧实并自然上提。\n- **GL05 运动丰满型**：臀部具有较充足体量和训练后的肌肉支撑，整体饱满紧实。\n- **GL06 柔软丰腴型**：臀部具有较多自然软组织，曲面柔和，保留真实重量感。\n## 腿部形态\n控制内容：大腿、小腿与腿长比例\n\n局部参数覆盖基础体型；保持真实人体结构。\n\n- **LG01 纤细长腿**：腿部修长纤细，膝部和脚踝结构自然。\n- **LG02 自然匀称腿**：大腿、小腿与躯干体量协调，粗细适中。\n- **LG03 丰满大腿**：大腿具有较充足的软组织厚度，小腿自然收细。\n- **LG04 丰满长腿**：下肢纵向比例修长，同时保留大腿丰满度。\n- **LG05 运动紧实腿**：大腿与小腿具有适度肌肉形态，整体紧实。\n- **LG06 力量型臀腿**：大腿肌肉体积较明显，臀腿具有力量感。\n- **LG07 柔软肉感腿**：腿部具有较充足软组织，轮廓柔和圆润。\n- **LG08 纤细小腿**：小腿轮廓相对纤细，向脚踝平缓收窄。\n- **LG09 肌肉型小腿**：小腿肌肉形态适度突出，具有训练后的结构感。\n- **LG10 高腿长比例**：下肢占全身纵向比例较高，保持正常关节与骨盆结构。\n## 手臂形态\n控制内容：手臂体量与紧实程度\n\n局部参数覆盖基础体型；保持真实人体结构。\n\n- **AR01 纤细手臂**：上臂与前臂纤细，保留自然组织厚度。\n- **AR02 匀称手臂**：手臂体量适中，与肩背和躯干协调。\n- **AR03 柔软丰满手臂**：上臂具有较充足软组织，轮廓圆润。\n- **AR04 紧实手臂**：上臂和前臂具有轻微肌肉线条，整体紧实。\n- **AR05 运动手臂**：三角肌、上臂与前臂具有可辨认的训练痕迹。\n- **AR06 力量型手臂**：手臂具有较明显肌肉体积，关节与肌肉过渡自然。\n## 软组织分布\n控制内容：全身软组织体量与分布\n\n局部参数覆盖基础体型；保持真实人体结构。\n\n- **ST01 轻盈纤细**：全身软组织体量较轻，保留正常身体厚度。\n- **ST02 偏瘦紧实**：软组织体量较少，身体轮廓较清楚。\n- **ST03 自然适中**：全身具有适度肌肉与软组织厚度。\n- **ST04 轻微肉感**：身体保留少量柔软体积，轮廓细腻圆润。\n- **ST05 局部丰满**：丰满程度主要集中于指定身体区域，其余部位保持原有体量。\n- **ST06 全身丰满**：躯干与四肢均具有较充足的软组织体积。\n- **ST07 上身丰满**：身体体量更多集中于胸背及上半身。\n- **ST08 下身丰满**：身体体量更多集中于臀髋与大腿。\n- **ST09 腰腹丰满**：身体体量更多集中于躯干中段与腰腹。\n- **ST10 肌肉与柔软组织并存**：身体具有训练后的肌肉基础，同时保留适度柔软体积。\n## 肌肉训练程度\n控制内容：训练痕迹与肌肉形态\n\n局部参数覆盖基础体型；保持真实人体结构。\n\n- **MT01 自然未训练体态**：自然身体结构，无明显健身线条。\n- **MT02 轻微健身痕迹**：身体略紧实，局部肌肉轮廓隐约可见。\n- **MT03 中度健身痕迹**：肩臂、腰腹与臀腿具有可辨认的训练线条。\n- **MT04 明显力量训练**：肌肉体量较充足，肩背和臀腿结构清楚。\n- **MT05 专业运动员体态**：全身具有明显肌肉发展与运动结构。\n- **MT06 健美训练体态**：肌肉体积与分区较明显，具有健美训练特征。\n## 身体物理特性\n控制内容：重力、受力及姿态形变\n\n局部参数覆盖基础体型；保持真实人体结构。\n\n- **PH01 真实人体结构**：骨骼、关节、肌肉与软组织结构相互协调，人体比例自然。\n- **PH02 自然重力**：身体各部位遵循重力与真实重量分布，轮廓随姿态变化。\n- **PH03 接触受力**：身体与物体接触时产生合理的局部压缩与支撑形变。\n- **PH04 运动牵拉**：身体转动、抬臂和弯曲时，肌肉与表面轮廓随动作自然变化。\n- **PH05 自然不对称**：身体左右两侧允许因姿态与受力差异出现轻微不对称。\n- **PH06 衣物物理**：衣物张力、褶皱与身体体积、材质和动作相互对应。\n- **PH07 肌肉张力**：肌肉在放松与发力时呈现合理的轮廓变化。\n- **PH08 身材一致性**：在不同姿态、镜头和服装下保持人物原有骨架与身体体量。\n- **PH09 自然人体透视**：身体视觉比例随拍摄距离与角度自然变化，不拉伸或压缩人体结构。\n\n## 组合预设\n- **BODY01 丰满沙漏型**：丰满沙漏型、标准身高、小到中等骨架、7.5头身、短腰段、窄肩、高丰满型、明显细腰、宽髋、丰满型、丰满大腿、匀称手臂、轻微肉感、自然未训练体态\n- **BODY02 纤细沙漏型**：纤细沙漏型、标准身高、小骨架、7.5头身、标准躯干、适中肩宽、自然适中型、明显细腰、标准髋宽、圆润型、纤细长腿、纤细手臂、轻盈纤细、自然未训练体态\n- **BODY03 自然匀称型**：自然匀称型、标准身高、中等骨架、7头身、标准躯干、适中肩宽、自然适中型、自然收腰、标准髋宽、自然型、自然匀称腿、匀称手臂、自然适中、自然未训练体态\n- **BODY04 梨形**：梨形、标准身高、小到中等骨架、7.5头身、标准躯干、窄肩、小巧型、自然收腰、明显宽髋、丰满型、丰满大腿、纤细手臂、下身丰满、自然未训练体态\n- **BODY05 直筒H型**：直筒H型、标准身高、中等骨架、7头身、标准躯干、适中肩宽、自然适中型、平直腰线、标准髋宽、自然型、自然匀称腿、匀称手臂、自然适中、自然未训练体态\n- **BODY06 倒三角型**：倒三角型、标准身高、中等骨架、7.5头身、标准躯干、宽肩、自然适中型、自然收腰、窄髋、自然型、自然匀称腿、匀称手臂、自然适中、自然未训练体态\n- **BODY07 苹果型**：苹果型、标准身高、中等骨架、7头身、标准躯干、适中肩宽、丰满型、圆润腰腹、标准髋宽、自然型、自然匀称腿、匀称手臂、腰腹丰满、自然未训练体态\n- **BODY08 丰腴匀称型**：丰腴匀称型、标准身高、中等骨架、7头身、标准躯干、丰满背部、丰满型、圆润腰腹、宽髋、柔软丰腴型、柔软肉感腿、柔软丰满手臂、全身丰满、自然未训练体态\n- **BODY09 运动紧实型**：运动紧实型、标准身高、中等骨架、7.5头身、标准躯干、运动肩背、自然适中型、运动核心、标准髋宽、紧实上提型、运动紧实腿、运动手臂、肌肉与柔软组织并存、中度健身痕迹\n- **BODY10 丰满运动沙漏型**：丰满运动沙漏型、标准身高、小到中等骨架、7.5头身、短腰段、运动肩背、高丰满型、高腰臀反差、宽髋、运动丰满型、运动紧实腿、紧实手臂、肌肉与柔软组织并存、中度健身痕迹\n- **BODY11 高挑小骨架沙漏型**：丰满沙漏型、高挑型、小骨架、7.5头身、短腰段、窄肩、高丰满型、明显细腰、宽髋、丰满型、丰满大腿、匀称手臂、轻微肉感、自然未训练体态\n- **BODY12 韩系偶像纤细型**：纤细沙漏型、高挑型、小骨架、7.5头身、标准躯干、适中肩宽、小巧型、明显细腰、标准髋宽、圆润型、纤细长腿、纤细手臂、轻盈纤细、自然未训练体态\n- **BODY13 高挑时装模特型**：纤细沙漏型、超高挑型、小骨架、8头身、长腿短躯干、适中肩宽、自然适中型、明显细腰、标准髋宽、圆润型、纤细长腿、纤细手臂、轻盈纤细、自然未训练体态\n- **BODY14 娇小丰满型**：丰满沙漏型、娇小型、小骨架、7.5头身、短腰段、窄肩、高丰满型、明显细腰、宽髋、丰满型、丰满大腿、匀称手臂、轻微肉感、自然未训练体态\n- **BODY15 娇小运动型**：运动紧实型、娇小型、小骨架、7.5头身、标准躯干、运动肩背、自然适中型、运动核心、标准髋宽、紧实上提型、运动紧实腿、运动手臂、肌肉与柔软组织并存、中度健身痕迹\n- **BODY16 高挑运动沙漏型**：丰满运动沙漏型、高挑型、小骨架、7.5头身、短腰段、运动肩背、窄胸廓丰满型、高腰臀反差、宽髋、运动丰满型、运动紧实腿、紧实手臂、肌肉与柔软组织并存、中度健身痕迹\n- **BODY17 运动梨形**：梨形、标准身高、小到中等骨架、7.5头身、标准躯干、紧实背部、小巧型、自然收腰、明显宽髋、运动丰满型、力量型臀腿、紧实手臂、肌肉与柔软组织并存、中度健身痕迹\n- **BODY18 运动倒三角型**：倒三角型、标准身高、中等骨架、7.5头身、标准躯干、宽肩、自然适中型、运动核心、窄髋、自然型、运动紧实腿、运动手臂、肌肉与柔软组织并存、中度健身痕迹\n- **BODY19 柔软肉感沙漏型**：丰满沙漏型、标准身高、小到中等骨架、7.5头身、短腰段、窄肩、高丰满型、明显细腰、宽髋、柔软丰腴型、柔软肉感腿、匀称手臂、全身丰满、自然未训练体态\n- **BODY20 高挑丰满长腿型**：丰满沙漏型、高挑型、小到中等骨架、7.5头身、短腰段、窄肩、高丰满型、明显细腰、宽髋、丰满型、丰满长腿、匀称手臂、轻微肉感、自然未训练体态"
+}

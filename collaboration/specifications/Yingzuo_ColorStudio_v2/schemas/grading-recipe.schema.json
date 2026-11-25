@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "algorithmVersion",
+    "wheels",
+    "curves"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 2
+    },
+    "algorithmVersion": {
+      "type": "string"
+    },
+    "wheels": {
+      "type": "object",
+      "required": [
+        "shadow",
+        "mid",
+        "highlight",
+        "global"
+      ],
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "hue",
+          "strength",
+          "lightness"
+        ],
+        "properties": {
+          "hue": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 360
+          },
+          "strength": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "lightness": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    "curves": {
+      "type": "object",
+      "required": [
+        "RGB",
+        "R",
+        "G",
+        "B"
+      ],
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 2,
+        "items": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,59 @@
+import {builtinLibraries, type SavedParameters} from '../shared/parameter-catalog';
+import {initialConfig,readLibrary,type Library} from '../shared/configurator';
+import {type HelpText,type HelpKey,variableHelp,optionHelp,presetHelp} from '../shared/parameter-help';
+import legacyLights from '../shared/parameter-libraries/legacy-lighting-prompts.json';
+import type {Store} from './store';
+
+function fillMissing(target:HelpText,source:HelpText,keys:HelpKey[]){
+ for(const k of keys)if(target[k]===undefined&&source[k]!==undefined)target[k]=source[k];
+}
+export function enrichSavedLibrary(saved:Library,builtin:Library):Library{
+ const next=structuredClone(saved);
+ next.metadata_version=builtin.metadata_version;next.documentation_version??=builtin.documentation_version;
+ next.parameter_guide??=builtin.parameter_guide;
+ for(const v of next.variables){
+  const standard=builtin.variables.find(x=>x.id===v.id);if(!standard)continue;
+  fillMissing(v,standard,variableHelp);
+  for(const o of v.options){
+   const source=standard.options.find(x=>x.id===o.id);if(!source)continue;
+   fillMissing(o,source,optionHelp);
+   if(o.preview_image===undefined)o.preview_image=source.preview_image;
+   if(o.short_prompt===undefined)o.short_prompt=source.short_prompt;
+   if(builtin.library_id==='lighting'&&o.prompt===(legacyLights as Record<string,string>)[o.id])o.prompt=source.prompt;
+  }
+ }
+ for(const p of next.presets){const source=builtin.presets.find(x=>x.id===p.id);if(source)fillMissing(p,source,presetHelp);}
+ return readLibrary(next);
+}
+
+// Save the original and its enrichment in one transaction. Other workbench windows see one revision.
+export async function listParameterLibraries(store:Store):Promise<SavedParameters[]>{
+ const db=await store.open();
+ await new Promise<void>((resolve,reject)=>{
+  const tx=db.transaction('meta','readwrite'),meta=tx.objectStore('meta');let failure:unknown;
+  const prefix='parameter-library:';
+  const request=meta.getAll(IDBKeyRange.bound(prefix,prefix+'\uffff'));
+  request.onsuccess=()=>{try{
+   const records=new Map<string,SavedParameters>();
+   for(const row of request.result){const record=row.value as SavedParameters;records.set(record.id,record);}
+   for(const key of new Set([...Object.keys(builtinLibraries),...records.keys()])){
+    const record=records.get(key),builtin=builtinLibraries[key],previous=record?.config.library;
+    const enrich=!!builtin&&previous?.metadata_version!==builtin.metadata_version;
+    if(record?.config.savedFavoritesInitialized&&!enrich)continue;
+    const library=enrich&&previous?enrichSavedLibrary(previous,builtin):previous??builtin;
+    if(!library)continue;
+    if(record&&enrich){
+     const backup='parameter-help-backup-v2:'+key,check=meta.get(backup);
+     check.onsuccess=()=>{if(!check.result)meta.put({id:backup,value:record});};
+    }
+    const config=record?.config??initialConfig(library);
+    const favorites=config.savedFavoritesInitialized?config.favorites:
+     [...new Set([...config.favorites,...library.presets.filter(p=>p.custom).map(p=>p.id)])];
+    const value:SavedParameters={id:key,version:(record?.version??0)+1,config:{...config,library,favorites,savedFavoritesInitialized:true}};
+    meta.put({id:prefix+key,value});
+   }
+  }catch(error){failure=error;tx.abort();}};
+  tx.oncomplete=()=>resolve();tx.onabort=()=>reject(failure??tx.error);tx.onerror=()=>reject(failure??tx.error);
+ });
+ return (await store.all('meta')).filter(x=>x.id.startsWith('parameter-library:')).map(x=>x.value as SavedParameters);
+}

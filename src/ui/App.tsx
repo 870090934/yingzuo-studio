@@ -1,0 +1,413 @@
+import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
+import type {AppState,Batch,Creation,Job,Mode,ModificationReference,PreserveSelection,Provider,Ratio,Template,GenerationInputs,PreparationKind,WorkbenchDraft} from '../shared/types';
+import {ACTIVE_STATUSES,identitySnapshot,renderTemplate,validateTemplate} from '../shared/domain';
+import {AssetImage,ImageButton,Field,Icon,ImagePicker,Modal} from './common';
+import {dateLabel,extensionVersion,getState,normalizeRuntimeError,rpc,upload} from './api';
+import {Characters} from './Characters';
+import {Templates,blankTemplate} from './Templates';
+import {Assets,AssetDetail} from './Assets';
+import {Continue} from './Continue';
+import {Queue} from './Queue';
+import {RecentWorks,TaskSummary} from './StudioRail';
+import {JobDetail} from './JobDetail';
+import {DEFAULT_EVOLINK,EVOLINK_MODELS} from '../shared/evolink';
+import {ProviderSwitch,providerName} from './ProviderSwitch';
+import {Settings} from './Settings';
+import {CountSelect,RatioSelect,VariableFields,variableDefaults} from './Controls';
+import {effectivePreserveSelection,emptyPreserveSelection,modificationText,normalizeModificationReferences,normalizePreserveSelection} from '../shared/requirements';
+import {PreserveEditor,preserveError,preserveOptionsFor} from './PreserveEditor';
+import {ModificationEditor,modificationError} from './ModificationEditor';
+import {ImagePreviewProvider} from './ImagePreview';
+import {hasSelectedPreparationImage,normalizeGenerationInputs,normalizeOutputs,normalizePreparationJobs,generationInputMasks} from '../shared/preparation';
+import {PreparationControls} from './PreparationControls';
+import {paletteText} from '../shared/color/perceptual';
+import {applyCreativeColor} from '../shared/color/creation';
+import type {CreationHost} from './color-studio/CreationBar';
+import {StudioDialog} from './color-studio/Studio';
+import {PalettePanel,StructurePanel} from './VisualAnalysis';
+import {GenerationReferences} from './GenerationReferences';
+import {GenerationExtraPromptEditor} from './GenerationExtraPromptEditor';
+import {preparationReferences,type ImagePreparationKind} from './preparationReferences';
+import {ReferencePicker,referenceLabels,type ReferenceSlot} from './ReferencePicker';
+
+type JobOrigin={id:string;fromQueue?:boolean};
+import {VerticalConfigurator} from './VerticalConfigurator';
+type DialogState={kind:'parameters';id:string}|{kind:'structure';id?:string;fromJob?:JobOrigin}|{kind:'extra-prompt';enableOnSave:boolean}|{kind:'characters'}|{kind:'templates';initialKind?:Template['kind'];template?:Template}|{kind:'assets';select?:boolean;view?:string}|{kind:'reference';slot:ReferenceSlot}|{kind:'settings'}|{kind:'queue'}|({kind:'job'}&JobOrigin)|{kind:'asset';id:string;fromJob?:JobOrigin}|{kind:'continue';creation:Creation;modify?:boolean};
+type Toast={id:number;text:string;error:boolean};
+type WorkbenchAction='prepare'|'generate'|'pipeline';
+type DraftValue=WorkbenchDraft & {prompt:string};
+type RequirementValues={preserveFrom:PreserveSelection;preserveOptions:PreserveSelection;modifications:string;modificationReferences:ModificationReference[]};
+type ControlValues={provider:Provider;mode:Mode;ratio:Ratio;count:number;batch:Batch;variables:Record<string,string>};
+const normalizeDraft=(draft:AppState['draft']):DraftValue=>({sourceId:draft.sourceId||undefined,prompt:draft.prompt||'',...(draft.promptSourceId?{promptSourceId:draft.promptSourceId}:{}),...(draft.inputs?{inputs:normalizeGenerationInputs(draft.inputs)}:{}),...(draft.outputs?{outputs:normalizeOutputs(draft.outputs)}:{}),...(draft.preparationJobs?{preparationJobs:normalizePreparationJobs(draft.preparationJobs)}:{})});
+const sameDraft=(a:DraftValue|undefined,b:DraftValue|undefined)=>!!a&&!!b&&JSON.stringify(a)===JSON.stringify(b);
+const embedded=new URLSearchParams(location.search).get('embedded')==='1';
+const standalone=new URLSearchParams(location.search).get('standalone')==='1'&&window.top===window;
+const workbenchTarget=standalone?'standalone':new URLSearchParams(location.search).get('token');
+function inputSelection(value:GenerationInputs|undefined,mode:Mode,state?:AppState):GenerationInputs{const configured=value??state?.prefs.quick.inputs;const inputs=normalizeGenerationInputs(configured,mode);if(!value&&!state?.prefs.quick.characterId)inputs.identity=false;return inputs;}
+function baseReferences(state:AppState,mode:Mode,quick=false):string[]{const inputs=inputSelection(state.draft.inputs,mode,state);const card=state.cards.find(item=>item.id===state.prefs.quick.characterId&&!item.deletedAt);let identityIds:string[]=[];try{if(card&&inputs.identity)identityIds=[...identitySnapshot(card).referenceIds,...(inputs.additionalCardIds??[]).filter(id=>id!==card.id).flatMap(id=>{const extra=state.cards.find(c=>c.id===id&&!c.deletedAt);return extra?identitySnapshot(extra).referenceIds:[];})];}catch{/* Invalid cards are reported by job.create. */}return [...(inputs.source?(state.draft.sourceId?[state.draft.sourceId,...inputs.extraSourceIds??[]]:quick?['quick-source']:[]):[]),...(inputs.decompose&&inputs.decomposeId?[inputs.decomposeId,...inputs.extraDecomposeIds??[]]:[]),...(inputs.white&&inputs.whiteId?[inputs.whiteId,...inputs.extraWhiteIds??[]]:[]),...(inputs.sketch&&inputs.sketchId?[inputs.sketchId]:[]),...identityIds];}
+
+export function App(){return <ImagePreviewProvider><Workbench/></ImagePreviewProvider>;}
+function Workbench(){
+ const [provider,setProvider]=useState<Provider>('codex');const [state,setState]=useState<AppState>();const [loadError,setLoadError]=useState('');const [dialog,setDialog]=useState<DialogState>();const [toasts,setToasts]=useState<Toast[]>([]);const [prompt,setPrompt]=useState('');const [mode,setMode]=useState<Mode>('reference');const [ratio,setRatio]=useState<Ratio>('3:4');const [count,setCount]=useState(1);const [batch,setBatch]=useState<Batch>('variants');const [variables,setVariables]=useState<Record<string,string>>({});const [preserveFrom,setPreserveFrom]=useState<PreserveSelection>(emptyPreserveSelection);const [preserveOptions,setPreserveOptions]=useState<PreserveSelection>(()=>preserveOptionsFor(emptyPreserveSelection()));const [modifications,setModifications]=useState('');const [modificationReferences,setModificationReferences]=useState<ModificationReference[]>([]);const [modificationUploading,setModificationUploading]=useState(false);const [savedRequirements,setSavedRequirements]=useState('');const [busy,setBusy]=useState('');const [dragging,setDragging]=useState(false);const [collapsed,setCollapsed]=useState(false);const [galleryFavorites,setGalleryFavorites]=useState(false);const [queueExpanded,setQueueExpanded]=useState(false);const [queueFilter,setQueueFilter]=useState<'all'|'attention'>('all');const [mobilePanel,setMobilePanel]=useState<'gallery'|'queue'>();
+ const requirements={preserveFrom,preserveOptions,modifications:modifications.trim(),modificationReferences:modificationReferences.map(reference=>({...reference,instruction:reference.instruction.trim()}))};const requirementsKey=JSON.stringify(requirements);
+ const [colorSession,setColorSession]=useState<{sourceId?:string;extract?:boolean;scheme?:string;page:'配色设计'|'图片分析'|'摄影调色'}>();
+ const [savedSelections,setSavedSelections]=useState('');const [draftSaveStatus,setDraftSaveStatus]=useState('草稿已保存');const [draftConflict,setDraftConflict]=useState(false);const [viewActive,setViewActive]=useState(true);const viewEpoch=useRef(0);
+ const localDraft=useRef<DraftValue>({prompt:''});const confirmedDraft=useRef<DraftValue|undefined>(undefined);const remoteDraft=useRef<DraftValue|undefined>(undefined);const writingDraft=useRef<DraftValue|undefined>(undefined);const draftDirty=useRef(false);const conflictRef=useRef(false);const suspended=useRef(false);const saveTimer=useRef<number|undefined>(undefined);const saveChain=useRef<Promise<boolean>>(Promise.resolve(true));
+ const requirementsRef=useRef<RequirementValues>(requirements);requirementsRef.current=requirements;const requirementsDirty=useRef(false);const requirementsBaseline=useRef('');
+ const controlsRef=useRef<ControlValues>({provider,mode,ratio,count,batch,variables});controlsRef.current={provider,mode,ratio,count,batch,variables};const controlsDirty=useRef(false);const controlsBaseline=useRef('');
+ const derivedSeen=useRef(new Set<string>());
+ const modificationUploadingRef=useRef(modificationUploading);modificationUploadingRef.current=modificationUploading;
+ const stateRef=useRef<AppState|undefined>(undefined);stateRef.current=state;const promptRef=useRef(prompt);promptRef.current=prompt;const initialized=useRef(false);const revision=useRef(0);const reverseSeen=useRef(new Set<string>());const reverseStarted=useRef(new Map<string,number>());const firstJobs=useRef(true);const requestId=useRef(0);const textarea=useRef<HTMLTextAreaElement>(null);const toastTimers=useRef<number[]>([]);const serial=useRef(0);const busyRef=useRef('');
+ const notify=useCallback((text:string,error=false)=>{const id=++serial.current;setToasts(ts=>[...ts.slice(-3),{id,text,error}]);toastTimers.current.push(window.setTimeout(()=>setToasts(ts=>ts.filter(t=>t.id!==id)),error?9000:5000));},[]);
+ const flushDraft=useCallback((allowSuspended=false):Promise<boolean>=>{
+  if(saveTimer.current!==undefined){window.clearTimeout(saveTimer.current);saveTimer.current=undefined;}
+  const pending=saveChain.current.catch(()=>false).then(async()=>{
+   if(!initialized.current||!draftDirty.current)return true;
+   if(conflictRef.current||suspended.current&&!allowSuspended)return false;
+   const candidate={...localDraft.current};const expected=confirmedDraft.current&&{...confirmedDraft.current};if(!expected)return false;writingDraft.current=candidate;setDraftSaveStatus('正在保存草稿…');
+   try{const result=await rpc<{saved?:boolean;draft?:AppState['draft']}>('draft.save',{...candidate,expectedDraft:expected});const saved=normalizeDraft(result?.draft??candidate);remoteDraft.current=saved;
+    if(result?.saved===false&&!sameDraft(localDraft.current,saved)){conflictRef.current=true;setDraftConflict(true);setDraftSaveStatus('本地配方未覆盖其他网页的新草稿');return false;}
+    confirmedDraft.current=saved;draftDirty.current=!sameDraft(localDraft.current,saved);if(!draftDirty.current){conflictRef.current=false;setDraftConflict(false);setDraftSaveStatus('草稿已保存');}else{setDraftSaveStatus('本地配方待保存');if(!suspended.current)saveTimer.current=window.setTimeout(()=>void flushDraft().catch(()=>{}),300);}return true;
+   }catch(reason){setDraftSaveStatus(normalizeRuntimeError(reason).message);throw reason;}finally{writingDraft.current=undefined;}
+  });saveChain.current=pending;return pending;
+ },[]);
+ const changeLocalDraft=useCallback((next:DraftValue,autosave=true)=>{
+  const sourceChanged=next.sourceId!==localDraft.current.sourceId;const draft=normalizeDraft(sourceChanged?{...next,preparationJobs:undefined,outputs:next.outputs??localDraft.current.outputs,inputs:{...inputSelection(next.inputs??localDraft.current.inputs,controlsRef.current.mode,stateRef.current),decompose:false,white:false,sketch:false,extraWhiteIds:undefined,extraDecomposeIds:undefined,decomposeId:undefined,whiteId:undefined,sketchId:undefined}}:next);if(localDraft.current.sourceId!==draft.sourceId||localDraft.current.prompt!==draft.prompt)revision.current++;localDraft.current=draft;promptRef.current=draft.prompt;setPrompt(draft.prompt);
+  if(stateRef.current){const visible={...stateRef.current,draft:{...draft}};stateRef.current=visible;setState(visible);}
+  if(sameDraft(draft,remoteDraft.current)){confirmedDraft.current=remoteDraft.current;conflictRef.current=false;setDraftConflict(false);}
+  draftDirty.current=!sameDraft(draft,confirmedDraft.current);setDraftSaveStatus(draftDirty.current?'本地配方待保存':'草稿已保存');
+  if(saveTimer.current!==undefined){window.clearTimeout(saveTimer.current);saveTimer.current=undefined;}
+  if(autosave&&draftDirty.current&&!suspended.current&&!conflictRef.current)saveTimer.current=window.setTimeout(()=>void flushDraft().catch(()=>{}),300);
+ },[flushDraft]);
+ function changeRequirements(patch:Partial<RequirementValues>){const next={...requirementsRef.current,...patch};requirementsRef.current={...next,modifications:next.modifications.trim(),modificationReferences:next.modificationReferences.map(reference=>({...reference,instruction:reference.instruction.trim()}))};requirementsDirty.current=JSON.stringify(requirementsRef.current)!==requirementsBaseline.current;if(patch.preserveFrom)setPreserveFrom(patch.preserveFrom);if(patch.preserveOptions)setPreserveOptions(patch.preserveOptions);if(patch.modifications!==undefined)setModifications(patch.modifications);if(patch.modificationReferences)setModificationReferences(patch.modificationReferences);}
+ function changeControls(patch:Partial<ControlValues>){const next={...controlsRef.current,...patch};controlsRef.current=next;controlsDirty.current=JSON.stringify(next)!==controlsBaseline.current;if(patch.provider)setProvider(patch.provider);if(patch.mode)setMode(patch.mode);if(patch.ratio)setRatio(patch.ratio);if(patch.count!==undefined)setCount(patch.count);if(patch.batch)setBatch(patch.batch);if(patch.variables)setVariables(patch.variables);if(patch.mode)changeLocalDraft({...localDraft.current,inputs:{...inputSelection(localDraft.current.inputs,patch.mode,stateRef.current),source:patch.mode==='reference'}});}
+ const adoptDraft=useCallback((draft:DraftValue)=>{if(initialized.current&&(localDraft.current.sourceId!==draft.sourceId||localDraft.current.prompt!==draft.prompt))revision.current++;localDraft.current=draft;confirmedDraft.current=draft;remoteDraft.current=draft;promptRef.current=draft.prompt;draftDirty.current=false;conflictRef.current=false;setDraftConflict(false);setPrompt(draft.prompt);setDraftSaveStatus('草稿已保存');},[]);
+ const editingColor=useRef(false);editingColor.current=!!colorSession;
+ const refresh=useCallback(async(syncDraft=false)=>{
+  const request=++requestId.current;try{const next=await getState();if(request!==requestId.current)return;
+   const incoming=normalizeDraft(next.draft);remoteDraft.current=incoming;
+   const onlyBindingsChanged=sameDraft({...incoming,preparationJobs:localDraft.current.preparationJobs},localDraft.current);
+   if(!initialized.current||sameDraft(localDraft.current,incoming)||!draftDirty.current&&(syncDraft||editingColor.current||incoming.sourceId!==localDraft.current.sourceId||onlyBindingsChanged))adoptDraft(incoming);
+   else if(!sameDraft(incoming,confirmedDraft.current)&&!sameDraft(incoming,writingDraft.current)){if(draftDirty.current){conflictRef.current=true;setDraftConflict(true);setDraftSaveStatus('本地配方未覆盖其他网页的新草稿');}else revision.current++;}
+   const selection=normalizePreserveSelection(next.prefs.quick.preserveFrom);const options=preserveOptionsFor(selection,next.prefs.quick.preserveOptions);const text=modificationText(next.prefs.quick.modifications);const references=normalizeModificationReferences(next.prefs.quick.modificationReferences);const incomingRequirements={preserveFrom:selection,preserveOptions:options,modifications:text,modificationReferences:references};const key=JSON.stringify(incomingRequirements);
+   requirementsBaseline.current=key;setSavedRequirements(key);setSavedSelections(JSON.stringify({inputs:generationInputMasks(inputSelection(undefined,next.prefs.quick.mode,next)),outputs:normalizeOutputs(next.prefs.quick.outputs)}));if(!initialized.current||!requirementsDirty.current||JSON.stringify(requirementsRef.current)===key){requirementsRef.current=incomingRequirements;requirementsDirty.current=false;setPreserveFrom(selection);setPreserveOptions(options);setModifications(text);setModificationReferences(references);}
+   const template=next.templates.find(item=>item.id===next.prefs.quick.reverseTemplateId&&item.kind==='reverse'&&!item.deletedAt);const incomingControls={provider:next.prefs.quick.provider??'codex',mode:next.prefs.quick.mode,ratio:next.prefs.quick.ratio,count:next.prefs.quick.count,batch:next.prefs.quick.batch,variables:variableDefaults(template,next.prefs.quick.variables)};const controlKey=JSON.stringify(incomingControls);controlsBaseline.current=controlKey;
+   if(!initialized.current||!controlsDirty.current||JSON.stringify(controlsRef.current)===controlKey){controlsRef.current=incomingControls;controlsDirty.current=false;setProvider(incomingControls.provider);setMode(incomingControls.mode);setRatio(incomingControls.ratio);setCount(incomingControls.count);setBatch(incomingControls.batch);setVariables(incomingControls.variables);}
+   initialized.current=true;const visible={...next,draft:{...localDraft.current}};stateRef.current=visible;setState(visible);setLoadError('');
+  }catch(reason){if(request===requestId.current)setLoadError(normalizeRuntimeError(reason).message);}
+ },[adoptDraft]);
+ useEffect(()=>{document.documentElement.classList.toggle('embedded',embedded);void refresh();const listener=(message:{portraitStudio?:number;event?:string;kind?:string;target?:string},sender:chrome.runtime.MessageSender,reply:(value:unknown)=>void)=>{
+  if(message?.portraitStudio!==1)return;
+  if(message.event==='changed'){void refresh();return;}
+  if(message.event!=='quick-capture-settings'||sender?.id!==globalThis.chrome?.runtime?.id||(!embedded&&!standalone)||!workbenchTarget||message.target!==workbenchTarget||!['quick','reverse'].includes(message.kind??''))return;
+  const current=stateRef.current;const error=!initialized.current||!current?'工作台资料尚未就绪':busyRef.current?'当前工作台操作正在提交，请稍后重试':message.kind==='quick'&&modificationUploadingRef.current?'修改参考图正在上传，请稍后再生成':'';
+  const captureInputs=generationInputMasks(inputSelection(localDraft.current.inputs,controlsRef.current.mode,current));
+  reply(error?{portraitStudio:1,quickCapture:true,ok:false,error}:{portraitStudio:1,quickCapture:true,ok:true,settings:{...controlsRef.current,...requirementsRef.current,characterId:current!.prefs.quick.characterId,reverseTemplateId:current!.prefs.quick.reverseTemplateId,inputs:captureInputs,...(message.kind==='quick'&&captureInputs.includePanelPrompt?{panelPrompt:promptRef.current}:{}),outputs:normalizeOutputs(localDraft.current.outputs??current!.prefs.quick.outputs)}});
+ };try{globalThis.chrome?.runtime?.onMessage?.addListener(listener);}catch(reason){setLoadError(normalizeRuntimeError(reason).message);}void rpc('status').then(()=>refresh()).catch(reason=>notify(normalizeRuntimeError(reason).message,true));return()=>{try{globalThis.chrome?.runtime?.onMessage?.removeListener(listener);}catch{/* Context may already be invalidated. */}for(const timer of toastTimers.current)clearTimeout(timer);if(saveTimer.current!==undefined)window.clearTimeout(saveTimer.current);};},[refresh,notify]);
+ useEffect(()=>{
+  const pause=()=>{viewEpoch.current++;suspended.current=true;setViewActive(false);void flushDraft(true).catch(()=>{});};
+  const resume=()=>{const epoch=++viewEpoch.current;suspended.current=true;setViewActive(false);void refresh(true).finally(()=>{if(epoch===viewEpoch.current){suspended.current=false;setViewActive(true);if(draftDirty.current&&!conflictRef.current)saveTimer.current=window.setTimeout(()=>void flushDraft().catch(()=>{}),300);}});};
+  const hostMessage=(event:MessageEvent)=>{if(!embedded||event.source!==window.parent||!/^https?:\/\//i.test(event.origin)||event.data?.portraitStudioOverlay!==1)return;if(event.data.action==='suspend')pause();else if(event.data.action==='resume')resume();};
+  const visibility=()=>{if(document.visibilityState==='hidden')pause();else resume();};
+  window.addEventListener('message',hostMessage);window.addEventListener('pagehide',pause);window.addEventListener('focus',resume);document.addEventListener('visibilitychange',visibility);
+  return()=>{window.removeEventListener('message',hostMessage);window.removeEventListener('pagehide',pause);window.removeEventListener('focus',resume);document.removeEventListener('visibilitychange',visibility);};
+ },[flushDraft,refresh]);
+ const reverseTemplate=state?.templates.find(t=>t.id===state.prefs.quick.reverseTemplateId&&!t.deletedAt&&t.kind==='reverse');
+ useEffect(()=>{if(!state||!viewActive||suspended.current)return;const relevant=state.jobs.filter(j=>(j.kind==='reverse'||j.kind==='quick')).sort((a,b)=>b.updatedAt-a.updatedAt);if(firstJobs.current){firstJobs.current=false;const latest=relevant.find(j=>j.reversePrompt&&j.snapshot.sourceId===localDraft.current.sourceId);if(latest&&!promptRef.current&&!draftDirty.current){changeLocalDraft({...localDraft.current,prompt:latest.reversePrompt!,promptSourceId:latest.snapshot.sourceId},false);void flushDraft().catch(()=>{});}for(const job of relevant){if(job.reversePrompt)reverseSeen.current.add(job.id);else if(ACTIVE_STATUSES.has(job.status))reverseStarted.current.set(job.id,revision.current);}return;}
+  if(busy==='prepare'||busy==='pipeline')return;
+  let loaded=false;for(const job of relevant){if(reverseSeen.current.has(job.id))continue;if(!job.reversePrompt){if(!reverseStarted.current.has(job.id)&&ACTIVE_STATUSES.has(job.status))reverseStarted.current.set(job.id,revision.current);continue;}reverseSeen.current.add(job.id);if(!loaded&&!(localDraft.current.inputs?.generationRecipeId&&promptRef.current.trim())&&!conflictRef.current&&job.snapshot.sourceId===localDraft.current.sourceId&&(reverseStarted.current.get(job.id)===revision.current||!reverseStarted.current.has(job.id)&&!promptRef.current.trim()&&!draftDirty.current&&revision.current===0)){loaded=true;if(job.analysis)setDialog(current=>current??{kind:'structure',id:job.id});changeLocalDraft({...localDraft.current,prompt:job.reversePrompt,promptSourceId:job.snapshot.sourceId},false);notify('反推已完成，提示词已载入，可继续编辑');void flushDraft().catch(()=>{});}else if(job.snapshot.sourceId===localDraft.current.sourceId)notify('反推已完成；保留你的编辑，可在任务中载入新提示词');}
+ },[state?.jobs,state?.draft.sourceId,notify,busy,viewActive,changeLocalDraft,flushDraft]);
+ async function perform(name:string,fn:()=>Promise<unknown>,message?:string){if(busyRef.current){notify('当前操作正在提交，请稍候');return;}busyRef.current=name;setBusy(name);try{await fn();if(message)notify(message);}catch(e){notify((e as Error).message,true);}finally{busyRef.current='';setBusy('');}}
+ async function saveDraft(...args:[]|[sourceId:string|undefined,value?:string,promptSourceId?:string]){if(args.length){const keep=args[0]===localDraft.current.sourceId||!localDraft.current.promptSourceId;changeLocalDraft({...localDraft.current,...(args[0]!==localDraft.current.sourceId?{inputs:{...currentInputs(),extraSourceIds:undefined}}:{}),sourceId:args[0],prompt:args[1]??(keep?promptRef.current:''),promptSourceId:args[2]??(keep?localDraft.current.promptSourceId:undefined)},false);}const saved=await flushDraft();if(args.length&&!saved)throw new Error('其他网页的草稿已更新，本地内容已保留，请先选择要使用的草稿');}
+ const appendSources=useCallback((ids:string[])=>{
+  const draft=localDraft.current,inputs=inputSelection(draft.inputs,controlsRef.current.mode,stateRef.current);
+  const [sourceId,...extraSourceIds]=[...new Set([...(draft.sourceId?[draft.sourceId,...inputs.extraSourceIds??[]]:[]),...ids])];
+  changeLocalDraft({...draft,sourceId,inputs:{...inputs,source:true,extraSourceIds}},false);
+ },[changeLocalDraft]);
+ const importImage=useCallback(async(files:Blob[],name='粘贴的图片')=>{if(busyRef.current){notify('当前操作正在处理，请稍候');return;}busyRef.current='upload';setBusy('upload');try{const ids:string[]=[];for(const file of files)ids.push(await upload(file,file instanceof File?file.name:name,false));appendSources(ids);const saved=await flushDraft();await refresh();notify(saved?'样片已就位，可勾选反推、拆解、白模或线稿':'样片已留在当前工作台；其他网页有新草稿，请选择要使用的草稿',!saved);}catch(e){notify((e as Error).message,true);}finally{busyRef.current='';setBusy('');}},[notify,refresh,appendSources,flushDraft]);
+ useEffect(()=>{const listener=(e:ClipboardEvent)=>{if(dialog)return;const files=Array.from(e.clipboardData?.files??[]).filter(f=>f.type.startsWith('image/'));if(files.length){e.preventDefault();if(busy){notify('图片正在处理，请稍候');return;}void importImage(files);}};window.addEventListener('paste',listener);return()=>window.removeEventListener('paste',listener);},[dialog,busy,importImage,notify]);
+ async function pasteImage(){await perform('paste',async()=>{const items=await navigator.clipboard.read();const ids:string[]=[];for(const item of items){const type=item.types.find(t=>t.startsWith('image/'));if(type){const blob=await item.getType(type);const id=await upload(blob,'粘贴的图片',false);ids.push(id);}}if(ids.length){appendSources(ids);if(!await flushDraft())throw new Error('其他网页已更新草稿，请选择本地或最新草稿');await refresh();notify('剪贴板样片已添加');return;}throw new Error('剪贴板里没有图片，可复制图片后按 Ctrl+V');});}
+ async function selectSource(id:string){await perform('source',async()=>{await saveDraft(id);await refresh();setDialog(undefined);},'已选择样片，可确认输出或一键生成');}
+ async function selectReference(id:string,kind:ImagePreparationKind){await perform('reference',async()=>{
+  const current=stateRef.current;if(!current||!preparationReferences(current).some(item=>item.asset.id===id&&item.kind===kind))throw new Error('这张参考图已不可用，请重新选择');
+  changeInputs({[kind]:true,[`${kind}Id` as const]:id});
+  if(!await flushDraft())throw new Error('其他网页的草稿已更新，本地参考选择已保留，请先选择要使用的草稿');
+  setDialog(undefined);
+ },`已选作${kind==='decompose'?'拆解':kind==='white'?'白模':'线稿'}参考并勾选，可直接生成`);}
+ async function selectManualReference(ids:string[],slot:ReferenceSlot,isCurrent:()=>boolean,original?:string[]){await perform('reference',async()=>{
+  // Read back the upload before assigning it. Closing the picker cancels assignment,
+  // while the imported file remains available in the local asset library.
+  const current=await getState();if(!isCurrent())return;
+  const [id,...additional]=ids;
+  if(ids.some(key=>!current.assets.some(asset=>asset.id===key&&!asset.deletedAt)))throw new Error('这张参考图已不可用，请重新选择');
+  if(slot==='source'){
+   const draft=localDraft.current,inputs=currentInputs();
+   const previous=draft.sourceId?[draft.sourceId,...inputs.extraSourceIds??[]]:[];
+   if(original&&JSON.stringify(previous)!==JSON.stringify(original))throw new Error('样片已在其他位置更改，请重新打开选择窗口');
+   const clearRecipe=draft.sourceId!==id&&!!draft.promptSourceId;
+   changeLocalDraft({...draft,sourceId:id,inputs:{...inputs,source:!!id,extraSourceIds:additional},...(clearRecipe?{prompt:'',promptSourceId:undefined}:{})},false);
+  }else if(slot==='decompose'||slot==='white'){
+   const inputs=currentInputs(),mainKey=`${slot}Id` as const,extraKey=slot==='white'?'extraWhiteIds':'extraDecomposeIds';
+   const [first,...rest]=[...new Set([...(inputs[mainKey]?[inputs[mainKey]!]:[]),...inputs[extraKey]??[],id,...additional])];
+   changeInputs({[slot]:true,[mainKey]:first,[extraKey]:rest});
+  }else changeInputs({[slot]:true,[`${slot}Id` as const]:id});
+  if(!await flushDraft())throw new Error('其他网页的草稿已更新，本地参考选择已保留，请先选择要使用的草稿');
+  await refresh();if(isCurrent())setDialog(undefined);notify(slot==='source'?'已保存样片选择':referenceLabels[slot]+'已添加并勾选');
+ });}
+ function openColor(sourceId?:string,page:'配色设计'|'图片分析'|'摄影调色'='配色设计',extract=false){setColorSession(current=>current??{sourceId,page,extract});}
+ function colorVersion(s:AppState,d:DraftValue){return JSON.stringify([d,s.prefs.quick.characterId,s.cards.filter(c=>c.id===s.prefs.quick.characterId||d.inputs?.additionalCardIds?.includes(c.id)).map(c=>[c.id,c.updatedAt,c.deletedAt]),s.templates.filter(t=>t.id===d.inputs?.generationRecipeId).map(t=>[t.id,t.version,t.deletedAt]),baseReferences({...s,draft:d},controlsRef.current.mode),controlsRef.current.mode]);}
+ const commitColor:CreationHost['commit']=async(block,append,expected)=>{
+  if(!await flushDraft())throw Error('草稿已发生冲突，请先核对工作台草稿');
+  const latest=await getState(),old=normalizeDraft(latest.draft);
+  if(colorVersion(latest,old)!==expected||colorVersion(stateRef.current!,localDraft.current)!==expected)throw Error('人物或草稿已更新，请重新预览');
+  const next=applyCreativeColor(old,currentInputs(),block,append);
+  const saved=await rpc<{saved:boolean;draft:WorkbenchDraft}>('draft.save',{...next,expectedDraft:old,expectedCharacter:latest.prefs.quick.characterId});
+  if(!saved.saved)throw Error('草稿版本已变化，请重新预览');
+  adoptDraft(normalizeDraft(saved.draft));await refresh();
+ };
+ function currentInputs():GenerationInputs{return inputSelection(localDraft.current.inputs,mode,stateRef.current);}
+ async function useSavedRecipe(id:string){
+  await refresh();
+  if(!stateRef.current?.templates.some(t=>t.id===id&&t.kind==='generation'&&!t.deletedAt))throw new Error('生图配方已不可用，请重新选择');
+  changeInputs({recipe:true,generationRecipeId:id});setDialog(undefined);
+ }
+ async function useBodyTemplate(id:string){
+  await refresh();
+  if(!stateRef.current?.templates.some(t=>t.id===id&&t.kind==='body'&&!t.deletedAt))throw new Error('身材模板已不可用，请重新选择');
+  changeInputs({bodyTemplateId:id});setDialog(undefined);
+ }
+ function selectReverseScheme(id:string){
+  const template=stateRef.current?.templates.find(item=>item.id===id&&item.kind==='reverse'&&!item.deletedAt);
+  if(!template)return;
+  const nextVariables=variableDefaults(template);
+  changeControls({variables:nextVariables});
+  return perform('template',()=>rpc('prefs.save',{prefs:{quick:{reverseTemplateId:id,variables:nextVariables}}}));
+ }
+ function currentOutputs():PreparationKind[]{return normalizeOutputs(localDraft.current.outputs??stateRef.current?.prefs.quick.outputs);}
+ async function saveGenerationExtraPrompt(text:string,enable:boolean){
+  await perform('save-extra-prompt',async()=>{
+   await rpc('prefs.save',{prefs:{generationExtraPrompt:text}});
+   if(enable||(!text&&currentInputs().useExtraPrompt)){
+    changeInputs({useExtraPrompt:!!text});
+    if(!await flushDraft())throw new Error('附加提示词已保存，勾选状态遇到草稿冲突，请先选择要使用的草稿');
+   }
+   await refresh();
+   setDialog(undefined);
+  },text?'生图附加提示词已保存':'生图附加提示词已清空');
+ }
+ function changeInputs(patch:Partial<GenerationInputs>){
+  if(patch.bodyTemplateId&&currentInputs().parameters?.some(b=>b.id==='female_body'))patch={...patch,parameters:currentInputs().parameters?.filter(b=>b.id!=='female_body')};
+  const preparationJobs={...localDraft.current.preparationJobs};if('decomposeId' in patch)delete preparationJobs.decompose;if('whiteId' in patch)delete preparationJobs.white;if('sketchId' in patch)delete preparationJobs.sketch;changeLocalDraft({...localDraft.current,...(localDraft.current.preparationJobs?{preparationJobs}:{}),inputs:{...currentInputs(),...patch}});}
+ async function selectCharacter(characterId:string){await perform('character',async()=>{
+  const inputs={...generationInputMasks(stateRef.current?.prefs.quick.inputs,mode),identity:!!characterId};
+  await rpc('prefs.save',{prefs:{quick:{characterId,inputs:generationInputMasks(inputs,mode)}}});
+  changeInputs({identity:!!characterId,additionalCardIds:characterId?(currentInputs().additionalCardIds??[]).filter(id=>id!==characterId):[]});
+  if(!await flushDraft())throw new Error('人物选择已保存；其他网页的草稿已更新，本地参考选择已保留，请先选择要使用的草稿');
+  await refresh();
+ });}
+ function actionError(kind:WorkbenchAction,current=stateRef.current):string{
+  if(!current)return '资料尚未载入';const outputs=currentOutputs();const inputs=currentInputs();
+  if(kind!=='generate'){
+   if(!outputs.length)return '先勾选反推、拆解、白模或线稿；已有参考可直接点生成';
+   if(outputs.length&&!current.draft.sourceId)return '先添加一张样片，再制作参考';
+   if(outputs.includes('reverse')){const template=current.templates.find(item=>item.id===current.prefs.quick.reverseTemplateId&&item.kind==='reverse'&&!item.deletedAt);if(!template)return '先选择有效的反推方案';try{validateTemplate(template);renderTemplate(template,variables);}catch(error){return (error as Error).message;}}
+  }
+  if(kind==='prepare')return '';
+  const recipe=inputs.recipe&&inputs.generationRecipeId?current.templates.find(t=>t.kind==='generation'&&t.id===inputs.generationRecipeId&&!t.deletedAt):undefined;
+  if(inputs.recipe&&inputs.generationRecipeId&&!recipe)return '所选生图配方已不可用，请重新选择';
+  if(inputs.bodyTemplateId&&!current.templates.some(t=>t.id===inputs.bodyTemplateId&&t.kind==='body'&&!t.deletedAt))return '所选身材模板已不可用，请重新选择';
+  const sceneText=recipe?.instruction??promptRef.current;
+  const extraPrompt=inputs.useExtraPrompt?current.prefs.generationExtraPrompt?.trim():'';
+  if(inputs.useExtraPrompt&&!extraPrompt)return '请填写生图附加提示词，或取消勾选';
+  const preserveIssue=preserveError(effectivePreserveSelection(preserveFrom,inputs.identity));if(preserveIssue)return preserveIssue;
+  if(inputs.source&&!current.draft.sourceId)return '样片未就位，可添加样片或取消样片参考';
+  for(const output of ['decompose','white','sketch'] as const){
+   if(!inputs[output]||kind==='pipeline'&&outputs.includes(output))continue;
+   const id=localDraft.current.preparationJobs?.[output];if(!id)continue;
+   const label=output==='decompose'?'拆解':output==='white'?'白模':'线稿';const job=current.jobs.find(item=>item.id===id&&item.kind===output&&item.snapshot.sourceId===current.draft.sourceId);
+   if(!job)return `${label}任务已丢失，请重新输出或手动选择参考`;
+   if(job.status!=='done')return `${label}${job.status==='failed'?'输出失败':job.status==='cancelled'?'输出已取消':job.status==='interrupted'?'结果待核对':'制作中'}，请处理本次任务或手动选择参考`;
+   const resultId=inputs[`${output}Id` as const];
+   if(!resultId||!job.resultIds.includes(resultId)||!current.assets.some(asset=>asset.id===resultId&&!asset.deletedAt))return `本次${label}参考尚未就位，请重新输出或手动选择参考`;
+  }
+  if(inputs.decompose&&!inputs.decomposeId&&!(kind==='pipeline'&&outputs.includes('decompose')))return '先输出或选择拆解参考';
+  if(inputs.white&&!inputs.whiteId&&!(kind==='pipeline'&&outputs.includes('white')))return '先输出或选择白模参考';
+  if(inputs.sketch&&!inputs.sketchId&&!(kind==='pipeline'&&outputs.includes('sketch')))return '先输出或选择线稿参考';
+  const card=current.cards.find(item=>item.id===current.prefs.quick.characterId&&!item.deletedAt);
+  if(inputs.identity&&!card)return '请先选择人物卡，或取消人物卡参考';
+  if(inputs.recipe&&!sceneText.trim()&&!hasSelectedPreparationImage(inputs)&&!inputs.bodyTemplateId&&!inputs.parameters?.length&&!extraPrompt&&kind!=='pipeline')return '配方为空，可选择拆解、白模或线稿参考、先反推，或取消使用配方';
+  if(inputs.identity&&card)try{identitySnapshot(card);for(const id of inputs.additionalCardIds??[]){const extra=current.cards.find(c=>c.id===id&&!c.deletedAt);if(!extra)return '附加人物卡已不可用，请重新选择';identitySnapshot(extra);}}catch(error){return (error as Error).message;}
+  if(modificationUploading)return '修改参考图上传中；仍可先确认输出';
+  const visual=baseReferences(current,mode);
+  const upcomingInput=kind==='pipeline'&&outputs.some(output=>output!=='reverse'||!inputs.generationRecipeId);
+  if(!visual.length&&!(inputs.recipe&&sceneText.trim())&&!inputs.bodyTemplateId&&!inputs.parameters?.length&&!extraPrompt&&!modifications.trim()&&!upcomingInput)return '至少选择一项有效参考或填写画面配方';
+  return modificationError(modifications,modificationReferences,visual);
+ }
+ async function submit(kind:WorkbenchAction){
+  await perform(kind,async()=>{if(!await flushDraft())throw new Error('其他网页的草稿已更新，请先选择要使用的草稿');const current=stateRef.current;const error=actionError(kind,current);if(error||!current)throw new Error(error||'资料尚未载入');const submittedRevision=revision.current;
+   const inputs=currentInputs(),activePreserve=effectivePreserveSelection(preserveFrom,inputs.identity);
+   const usePanel=inputs.generationRecipeId?inputs.includePanelPrompt:kind!=='pipeline'||!currentOutputs().includes('reverse');
+   const request={provider,kind:'generate',sourceId:current.draft.sourceId,prompt:kind!=='prepare'&&usePanel?promptRef.current.trim():'',inputs,characterId:current.prefs.quick.characterId,mode,ratio,count,batch,reverseTemplateId:current.prefs.quick.reverseTemplateId,variables,preserve:[...new Set([...activePreserve.identity,...activePreserve.reference])],preserveFrom:activePreserve,...(kind==='prepare'?{}:{modifications,modificationReferences})};
+   const jobs=await rpc<Job[]>(kind==='generate'?'job.create':'job.prepare',kind==='generate'?{request}:{request,outputs:currentOutputs(),generateAfter:kind==='pipeline'});
+   for(const job of jobs)if(job.kind==='reverse'||job.kind==='quick')reverseStarted.current.set(job.id,submittedRevision);
+   if(kind!=='generate')await refresh(true);
+   void flushDraft().catch(()=>{});notify(kind==='prepare'?'所选输出已加入队列，完成后放入配方与参考栏位':kind==='pipeline'?'一键生成已加入队列，将等待本次输出后自动生成成片':`已加入 ${jobs.length} 张创作任务`);
+  });
+ }
+ useEffect(()=>{
+  if(!state||!viewActive||suspended.current||busy==='prepare'||busy==='pipeline')return;
+  let next=inputSelection(localDraft.current.inputs,controlsRef.current.mode,state),changed=false;
+  for(const kind of ['decompose','white','sketch'] as const){
+   const job=state.jobs.find(item=>item.id===localDraft.current.preparationJobs?.[kind]&&item.kind===kind&&item.snapshot.sourceId===localDraft.current.sourceId);
+   if(!job||derivedSeen.current.has(job.id))continue;
+   if(job.status!=='done'||conflictRef.current)continue;if(!state.assets.some(asset=>asset.id===job.resultIds[0]&&!asset.deletedAt))continue;derivedSeen.current.add(job.id);
+   const key=`${kind}Id` as const;
+   if(next[key]!==job.resultIds[0]){next={...next,[key]:job.resultIds[0]};changed=true;}
+  }
+  if(changed){changeLocalDraft({...localDraft.current,inputs:next});notify('参考图已就位，可勾选后生成或先点击预览');}
+ },[state?.jobs,state?.draft.preparationJobs,state?.draft.sourceId,state?.assets,busy,viewActive,changeLocalDraft,notify]);
+ async function saveRequirements(){await perform('requirements',async()=>{const current=stateRef.current;if(!current)throw new Error('资料尚未载入');if(modificationUploading)throw new Error('修改参考图正在上传，请稍候');const error=preserveError(preserveFrom)||modificationError(modifications,modificationReferences,baseReferences(current,current.prefs.quick.mode,true));if(error)throw new Error(error);const selections={inputs:generationInputMasks(currentInputs(),mode),outputs:currentOutputs()};await rpc('prefs.save',{prefs:{quick:{...requirements,...selections}}});setSavedSelections(JSON.stringify(selections));requirementsBaseline.current=requirementsKey;requirementsDirty.current=JSON.stringify(requirementsRef.current)!==requirementsKey;setSavedRequirements(requirementsKey);},'保留与修改要求已保存，网页悬浮快捷生成将使用这些设置');}
+ function loadPrompt(job:Job){if(!job.reversePrompt)return;setDialog(undefined);void perform('prompt',async()=>{changeInputs(currentInputs().generationRecipeId?{recipe:true,includePanelPrompt:true}:{recipe:true});await saveDraft(job.snapshot.sourceId,job.reversePrompt,job.snapshot.sourceId);},'反推提示词已载入');textarea.current?.focus();}
+ async function togglePanel(panel:'gallery'|'queue',close=false){if(!state)return;const narrow=window.matchMedia('(max-width: 900px)').matches;if(narrow&&!close){setMobilePanel(p=>p===panel?undefined:panel);if(!state.prefs.panels[panel])await rpc('prefs.save',{prefs:{panels:{[panel]:true}}});}else{if(close)setMobilePanel(undefined);await rpc('prefs.save',{prefs:{panels:{[panel]:close?false:!state.prefs.panels[panel]}}});}}
+ function closeWorkbench(){if(standalone){void perform('minimize',async()=>{
+  await flushDraft(true);const current=await chrome.windows.getCurrent();if(current.id!==undefined)await chrome.windows.update(current.id,{state:'minimized'});
+ });return;}if(embedded){try{window.parent.postMessage({portraitStudioOverlay:1,action:'minimize'},'*');}catch{/* The runtime fallback can still minimize. */}void rpc('overlay.close').catch(()=>{});}else setCollapsed(true);viewEpoch.current++;suspended.current=true;setViewActive(false);void flushDraft(true).catch(()=>{});}
+ async function resolveDraft(useLocal:boolean){try{const next=await getState();const incoming=normalizeDraft(next.draft);if(useLocal){confirmedDraft.current=incoming;remoteDraft.current=incoming;conflictRef.current=false;setDraftConflict(false);draftDirty.current=!sameDraft(localDraft.current,incoming);await flushDraft();}else adoptDraft(incoming);await refresh();}catch(reason){notify(normalizeRuntimeError(reason).message,true);}}
+ const openContinue=(creation:Creation,modify=false)=>setDialog({kind:'continue',creation,modify});
+ const openAsset=(id:string)=>setDialog({kind:'asset',id});
+ const openJob=(id:string,fromQueue=false)=>setDialog({kind:'job',id,fromQueue});
+ const toastRegion=<div className="toast-stack" aria-live="polite">{toasts.map(t=><div key={t.id} role={t.error?'alert':'status'} className={`toast ${t.error?'error':''}`}><Icon name={t.error?'info':'check'} size={17}/><span>{t.text}</span><button className="icon-button" aria-label="关闭提示" onClick={()=>setToasts(ts=>ts.filter(x=>x.id!==t.id))}><Icon name="close" size={14}/></button></div>)}</div>;
+ const minimizeButton=<button className="icon-button minimize-workbench" aria-label={standalone?'最小化映作窗口':'最小化为悬浮按钮（任务继续运行）'} title={standalone?'最小化映作窗口':'最小化为悬浮按钮（任务继续运行）'} onClick={closeWorkbench}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>;
+ const continuationWorks=useMemo(()=>{
+  const ids=new Set(state?.creations.filter(c=>!c.snapshot.preparation).map(c=>c.id));
+  return state?.assets.filter(a=>!a.deletedAt&&a.creationId&&ids.has(a.creationId)).sort((a,b)=>b.createdAt-a.createdAt)??[];
+ },[state?.assets,state?.creations]);
+ if(collapsed)return <div className="collapsed-workbench"><div className="brand-mark"><Icon name="spark" size={26}/></div><h1>映作</h1><p>{state?.jobs.some(job=>ACTIVE_STATUSES.has(job.status))?'创作任务继续运行':'你的创作桌已收起'}</p><button className="primary" onClick={()=>{setCollapsed(false);window.dispatchEvent(new Event('focus'));}}>返回工作台<Icon name="arrow"/></button>{toastRegion}</div>;
+ if(!state)return <div className="startup">{minimizeButton}<div className="brand-mark"><Icon name="spark" size={26}/></div><span className="eyebrow">映作 · 人物卡创作工作台</span><h1>{loadError?'工作台暂未连接':'正在打开你的创作桌'}</h1><p>{loadError||'读取本机图片、人物卡和任务记录…'}</p>{loadError&&<button className="primary" onClick={()=>void refresh()}><Icon name="refresh"/>重新连接</button>}{toastRegion}</div>;
+ const currentCard=state.cards.find(c=>c.id===state.prefs.quick.characterId&&!c.deletedAt);const source=state.assets.find(a=>a.id===state.draft.sourceId);const gallery=state.assets.filter(a=>!a.deletedAt&&a.kind!=='source'&&(!galleryFavorites||a.favorite)).sort((a,b)=>b.createdAt-a.createdAt);const activeCount=state.jobs.filter(j=>ACTIVE_STATUSES.has(j.status)).length;const latestReverse=state.jobs.filter(j=>j.reversePrompt&&j.snapshot.sourceId===source?.id).sort((a,b)=>b.updatedAt-a.updatedAt)[0];
+ const showQueue=state.prefs.panels.queue&&(mobilePanel==='queue'||(mobilePanel!=='gallery'&&queueExpanded));
+ function openRailQueue(filter:'all'|'attention'){setQueueFilter(filter);setQueueExpanded(true);if(mobilePanel)setMobilePanel('queue');}
+ function closeRailQueue(){setQueueExpanded(false);if(mobilePanel)setMobilePanel(state?.prefs.panels.gallery?'gallery':undefined);}
+ const generationRecipes=state.templates.filter(t=>t.kind==='generation'&&!t.deletedAt).sort((a,b)=>a.sortOrder-b.sortOrder);
+ const bodyTemplates=state.templates.filter(t=>t.kind==='body'&&!t.deletedAt).sort((a,b)=>a.sortOrder-b.sortOrder);
+ const selectedBodyId=currentInputs().bodyTemplateId;
+ const selectedRecipeId=currentInputs().generationRecipeId;
+ const selectedRecipe=generationRecipes.find(t=>t.id===selectedRecipeId);
+ const sceneBody=selectedRecipeId?selectedRecipe?.instruction??'':prompt;
+ const structureJobs=state.jobs.filter(job=>job.analysis?.sections?.length).sort((a,b)=>b.updatedAt-a.updatedAt);
+ const preferredStructure=structureJobs.find(job=>source&&job.snapshot.sourceId===source.id)??structureJobs[0];
+ const structureJob=dialog?.kind==='structure'?structureJobs.find(job=>job.id===dialog.id)??preferredStructure:undefined;
+ const imageModelLabel=provider==='evolink'?EVOLINK_MODELS.find(model=>model.id===(state.prefs.evolink??DEFAULT_EVOLINK).model)?.label:providerName(provider);
+ const reverseChannel=state.prefs.quick.reverseProvider??provider;
+ const reverseReason=actionError('prepare',state),generateReason=actionError('generate',state),quickReason=actionError('pipeline',state);const issueGroups=new Map<string,string[]>();for(const [label,reason] of [['确认输出',reverseReason],['生成',generateReason],['一键生成',quickReason]])if(reason)issueGroups.set(reason,[...(issueGroups.get(reason)??[]),label]);const actionIssues=[...issueGroups].map(([reason,labels])=>`${labels.join(' / ')}：${reason}`);
+ return <div className={`studio ${embedded?'is-embedded':''}`}><header className="studio-header"><button className="brand" onClick={()=>{setDialog(undefined);setMobilePanel(undefined);}} title="回到创作桌"><span className="brand-mark"><Icon name="spark" size={24}/></span><span><strong>映作<span className="brand-dot">.</span></strong><small>人物卡创作工作台</small></span></button><nav className="main-nav" aria-label="工作台导航"><button onClick={()=>setDialog({kind:'characters'})}><Icon name="person"/><span>人物卡</span></button><button onClick={()=>setDialog({kind:'templates'})}><Icon name="template"/><span>方案库</span></button><button onClick={()=>setDialog({kind:'assets'})}><Icon name="grid"/><span>资产</span></button><button onClick={()=>setDialog({kind:'settings'})}><Icon name="settings"/><span>设置</span></button></nav><div className="header-actions">{embedded&&<button className="icon-button" title="在独立窗口打开工作台" aria-label="在独立窗口打开工作台" onClick={()=>void perform('full',()=>rpc('open.full'))}><Icon name="external"/></button>}{minimizeButton}</div></header>
+ {loadError&&<div className="connection-banner"><Icon name="info" size={16}/><span>{loadError}</span><button className="text-button" onClick={()=>void refresh()}>重试</button></div>}
+ <div className="mobile-toolbar"><button className="button small" onClick={()=>void togglePanel('gallery').catch(e=>notify(e.message,true))}><Icon name="image" size={16}/>相册 <span>{gallery.length}</span></button><span>CREATION DESK</span><button className="button small" onClick={()=>void togglePanel('queue').catch(e=>notify(e.message,true))}><Icon name="queue" size={16}/>队列 {activeCount>0&&<b>{activeCount}</b>}</button></div>
+ <main className={`workspace studio-rail-layout ${!state.prefs.panels.gallery?'no-gallery':''} ${!state.prefs.panels.queue?'no-queue':''}`}>
+ {mobilePanel&&<button className="drawer-backdrop" aria-label="关闭侧面板" onClick={()=>setMobilePanel(undefined)}/>}
+ <section className={`panel creator-panel ${dragging?'is-dragging':''}`} onDragOver={e=>{e.preventDefault();setDragging(true);}} onDragLeave={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))setDragging(false);}} onDrop={e=>{e.preventDefault();setDragging(false);if(busy){notify('当前操作正在处理，请稍候');return;}const files=Array.from(e.dataTransfer.files).filter(f=>f.type.startsWith('image/'));if(files.length)void importImage(files);else notify('请拖入 PNG、JPG 或 WebP 图片',true);}}>
+ {dragging&&<div className="drop-overlay"><Icon name="upload" size={36}/><strong>松手，把灵感放进来</strong><span>图片会成为本次样片参考</span></div>}
+ <div className="creator-columns"><section className="creator-scroll" aria-label="创作编辑"><div className="editor-heading"><h2 className="creator-column-heading">创作编辑</h2><button className={`connection-strip ${state.connection.connected&&state.connection.loggedIn?'connected':''}`} onClick={()=>setDialog({kind:'settings'})}><span className="connection-emblem"><Icon name="spark" size={20}/></span><span><strong>{state.connection.connected?state.connection.loggedIn?'Codex 已连接':'连接器已连接':'连接本机 Codex'}</strong><small>{state.connection.connected?state.connection.loggedIn?'准备好了，开始你的下一张作品':'登录状态与能力记录请在设置中查看':state.connection.error||'打开设置，查看连接状态'}</small></span><span className="connection-led"/><Icon name="chevron" size={14}/></button>
+ </div><div className="source-toolbar"><ImagePicker multiple disabled={!!busy} onFiles={files=>void importImage(files)}>上传样片</ImagePicker><button className="button" disabled={!!busy} onClick={()=>void pasteImage()} title="从剪贴板粘贴图片"><Icon name="copy" size={16}/><span>粘贴</span></button><button className="button" aria-label="截图样片" disabled={!!busy} onClick={()=>void perform('screenshot',async()=>{if(!await flushDraft())throw new Error('其他网页有新草稿，请先选择要使用的草稿');await rpc('screenshot.start');})}><Icon name="crop" size={16}/><span>截图</span></button><button className="button" disabled={!!busy} onClick={()=>openColor(source?.id)}>色彩工作室</button><button className="button palette-toggle" aria-pressed={!!state.prefs.paletteMode} disabled={!!busy} onClick={()=>void perform('palette-mode',()=>rpc('prefs.save',{prefs:{paletteMode:!state.prefs.paletteMode}}))}>样片色卡参考</button><button className="button" onClick={()=>openColor(source?.id)}>选用配色</button><button className="button" onClick={()=>setDialog({kind:'structure',id:preferredStructure?.id})}>画面结构分析</button><button className="icon-button" title="从资产库选样片" onClick={()=>setDialog({kind:'assets',select:true})}><Icon name="grid" size={17}/></button></div>
+ {state.prefs.paletteMode&&source&&<PalettePanel id={source.id} prefs={state.prefs} override={currentInputs().usePalette} change={usePalette=>changeInputs({usePalette})} notify={notify}/>}
+ {state.prefs.paletteMode&&!source&&<p className="muted" role="status">添加主样片后可查看色卡。</p>}
+ <div className="recipe-heading"><h2>画面配方<span>01</span></h2><div className="actions"><button className="text-button" disabled={!prompt.trim()||!!busy} onClick={()=>setDialog({kind:'templates',initialKind:'generation',template:{...blankTemplate('generation'),instruction:prompt}})}>存为生图配方</button><button className="icon-button" title={reverseTemplate?.description||"管理反推方案"} aria-label="管理反推方案" onClick={()=>setDialog({kind:'templates',initialKind:'reverse'})}><Icon name="settings" size={16}/></button></div><div className="recipe-picker"><button className="text-button" disabled={!reverseTemplate} onClick={()=>reverseTemplate&&setDialog({kind:'templates',initialKind:'reverse',template:structuredClone(reverseTemplate)})}>编辑方案</button><button className="icon-button" title="新建反推方案" onClick={()=>setDialog({kind:'templates',initialKind:'reverse',template:blankTemplate('reverse')})}><Icon name="plus" size={17}/></button></div></div>
+ <VariableFields template={reverseTemplate} values={variables} onChange={value=>changeControls({variables:value})}/>
+ <div className="prompt-wrap"><textarea ref={textarea} className="prompt-editor" aria-label="创作提示词" placeholder={'把你想拍的画面写在这里。\n\n也可以添加样片，勾选「反推」并确认输出，让光线、构图和氛围变成可编辑的配方。'} value={prompt} maxLength={48000} onChange={e=>changeLocalDraft({...localDraft.current,prompt:e.target.value,promptSourceId:undefined,inputs:{...currentInputs(),...(e.target.value.trim()&&!selectedRecipeId?{recipe:true}:{})}})} onBlur={()=>void saveDraft().catch(()=>{})}/><div className="prompt-footer"><span><i/>{source?'样片已就位':'支持拖入图片 · Ctrl+V 粘贴'}</span><div><span>{prompt.length.toLocaleString()} 字</span><button className="icon-button" title="复制提示词" disabled={!prompt} onClick={()=>void perform('copy',()=>navigator.clipboard.writeText(prompt),'提示词已复制')}><Icon name="copy" size={14}/></button></div></div></div>
+ {selectedRecipeId&&currentInputs().recipe?<label className="recipe-reference-toggle"><input type="checkbox" aria-label="附带主面板提示词" checked={!!currentInputs().includePanelPrompt} disabled={!!busy} onChange={e=>changeInputs({includePanelPrompt:e.target.checked})}/><span>附带主面板提示词</span><small>{prompt.trim()?'冲突时以所选配方为准':'主面板暂无文字'}</small></label>:<label className={`recipe-reference-toggle ${sceneBody.trim()&&!currentInputs().recipe?'recipe-excluded':''}`}><input type="checkbox" aria-label={selectedRecipeId?'使用所选生图配方':'使用反推配方'} checked={currentInputs().recipe} disabled={!!busy} onChange={e=>changeInputs({recipe:e.target.checked})}/><span>{selectedRecipeId?'使用所选生图配方':'使用反推／编辑后的配方'}</span><small>{sceneBody.trim()?currentInputs().recipe?`${sceneBody.length} 字`:'未勾选，不参与生成':!generateReason&&hasSelectedPreparationImage(currentInputs())?'空配方，按图片参考生成':'尚无配方'}</small></label>}
+ 
+ {!!prompt.trim()&&(!currentInputs().recipe||!!selectedRecipeId&&!currentInputs().includePanelPrompt)&&<div className="prompt-selection-notice" role="status"><span>{currentInputs().recipe&&selectedRecipe?'本次使用「'+selectedRecipe.name+'」':'此提示词未勾选，不参与生成'}</span><button type="button" className="text-button" disabled={!!busy} onClick={()=>changeInputs(selectedRecipeId?{recipe:true,includePanelPrompt:true}:{recipe:true})}>{selectedRecipeId?'附带主面板提示词':'使用此提示词'}</button></div>}
+ {currentInputs().source&&state.draft.sourceId&&<details className="sample-prompt-order"><summary>提示词中的样片编号</summary><ol>{[state.draft.sourceId,...currentInputs().extraSourceIds??[]].map((id,index)=><li key={id}>参考图片{index+1} · {state.assets.find(asset=>asset.id===id)?.name??'样片'}</li>)}</ol></details>}
+ <div className="draft-save-state" role="status">{draftSaveStatus}{prompt.trim()&&<> · {localDraft.current.promptSourceId?'当前样片反推配方':'手写／编辑配方，更换样片时保留'}</>}</div>{draftConflict&&<div className="draft-sync-notice" role="status"><p>其他网页已更新草稿。本地配方和未保存要求仍在这里，请选择要继续使用的配方。</p><div className="actions"><button className="button small" aria-label="载入最新草稿" onClick={()=>void resolveDraft(false)}>载入最新草稿</button><button className="button small" aria-label="使用本地配方" onClick={()=>void resolveDraft(true)}>使用本地配方</button></div></div>}
+ {latestReverse&&latestReverse.reversePrompt!==prompt&&<button className="reverse-result" onClick={()=>loadPrompt(latestReverse)}><Icon name="check" size={15}/><span>已有反推结果</span><strong>载入提示词<Icon name="arrow" size={13}/></strong></button>}
+ 
+ {latestReverse?.analysis&&<button className="button small" onClick={()=>setDialog({kind:'structure',id:latestReverse.id})}><Icon name="grid" size={15}/>查看画面结构</button>}
+ <ModificationEditor modifications={modifications} references={modificationReferences} onChange={value=>changeRequirements({modifications:value})} onReferencesChange={value=>changeRequirements({modificationReferences:value})} baseReferenceIds={baseReferences(state,mode)} mode={mode} disabled={!!busy} onUploadingChange={setModificationUploading}/><div className="requirements-save"><span role="status">{savedRequirements===requirementsKey&&savedSelections===JSON.stringify({inputs:generationInputMasks(currentInputs(),mode),outputs:currentOutputs()})?'已保存为默认 · 当前网页快捷生成同步当前内容':'未保存为默认 · 当前网页快捷生成使用当前内容'}</span><button className="button small" aria-label="保存保留与修改快捷设置" disabled={!!busy||modificationUploading||!!preserveError(preserveFrom)||!!modificationError(modifications,modificationReferences,baseReferences(state,mode))} onClick={()=>void saveRequirements()}><Icon name="check" size={14}/>{busy==='requirements'?'保存中…':'保存为默认快捷设置'}</button></div>
+ </section><section className="generate-dock creation-dock" aria-label="生成参考"><div className="editor-heading"><h2 className="creator-column-heading">生成参考</h2><div className="panel-toggles"><button className={`icon-button ${state.prefs.panels.gallery?'active':''}`} title="显示 / 收起相册" onClick={()=>void togglePanel('gallery').catch(e=>notify(e.message,true))}><Icon name="image" size={15}/></button><button className={`icon-button ${state.prefs.panels.queue?'active':''}`} title="显示 / 收起任务队列" onClick={()=>void togglePanel('queue').catch(e=>notify(e.message,true))}><Icon name="queue" size={15}/></button></div></div>
+ <GenerationReferences characterSelect={<div className="character-select"><Icon name="person" size={17}/><select aria-label="当前人物卡" value={state.prefs.quick.characterId} disabled={!!busy} onChange={e=>void selectCharacter(e.target.value)}><option value="">不使用人物卡</option>{state.cards.filter(c=>!c.deletedAt).map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select><button className="text-button" onClick={()=>setDialog({kind:'characters'})}>{currentCard?'管理':'新建人物卡'}</button></div>} state={state} value={currentInputs()} disabled={!!busy} onChange={changeInputs} onSource={()=>setDialog({kind:'reference',slot:'source'})} onReference={slot=>setDialog({kind:'reference',slot})} onCharacters={()=>setDialog({kind:'characters'})} onRemoveSource={()=>void perform('remove-source',async()=>{
+ const draft=localDraft.current,inputs=currentInputs(),[sourceId,...rest]=inputs.extraSourceIds??[];
+ changeLocalDraft({...draft,sourceId,inputs:{...inputs,extraSourceIds:rest},prompt:draft.promptSourceId?'':draft.prompt,promptSourceId:undefined},false);
+ if(!await flushDraft())throw new Error('其他网页的草稿已更新，请先选择草稿');
+ })}/>
+ <div className="middle-batch-settings">
+  <Field label="生成张数"><CountSelect value={count} onChange={value=>changeControls({count:value})}/></Field>
+  <Field label="多图方式"><select value={batch} onChange={event=>changeControls({batch:event.target.value as Batch})}><option value="variants">多个版本</option><option value="series">拍一套 · 不同镜头</option></select></Field>
+  <Field label="继续创作"><select aria-label="选择作品继续创作" value="" onChange={event=>{const parent=state.creations.find(record=>record.id===event.target.value);if(parent)openContinue(parent);}}><option value="">选择已有作品…</option>{continuationWorks.map(asset=><option key={asset.id} value={asset.creationId}>{asset.name} · {dateLabel(asset.createdAt)}</option>)}</select></Field>
+ </div>
+ <div className="parameter-launch">
+  <button className="button small" disabled={!!busy} onClick={()=>setDialog({kind:'parameters',id:'female_body'})}>身材参数</button>
+  <button className="button small" disabled={!!busy} onClick={()=>setDialog({kind:'parameters',id:'camera_variation'})}>镜头方案</button>
+  <button className="button small" disabled={!!busy} onClick={()=>setDialog({kind:'parameters',id:'lighting'})}>光影方案</button>
+  <button className="button small" disabled={!!busy} onClick={()=>setDialog({kind:'parameters',id:'skin_surface'})}>肤质参数</button>
+  <button className="button small" disabled={!!busy} onClick={()=>setDialog({kind:'parameters',id:'image_quality'})}>画质参数</button>
+  {currentInputs().parameters?.map(b=><button key={b.id} className="text-button" aria-label={'移除'+b.name} onClick={()=>changeInputs({parameters:currentInputs().parameters?.filter(x=>x.id!==b.id)})}>{b.name} ×</button>)}
+ </div>
+ <PreserveEditor compact value={preserveFrom} options={preserveOptions} onChange={value=>changeRequirements({preserveFrom:value})} onOptionsChange={value=>changeRequirements({preserveOptions:value})} disabled={!!busy} mode={mode} identityEnabled={currentInputs().identity}/>
+ <div className="generation-recipe-choice">
+  <label>身材模板<select aria-label="本次身材模板" value={selectedBodyId??''} disabled={!!busy} onChange={e=>changeInputs({bodyTemplateId:e.target.value||undefined})}>
+   <option value="">不使用身材模板</option>
+   {selectedBodyId&&!bodyTemplates.some(t=>t.id===selectedBodyId)&&<option disabled value={selectedBodyId}>模板已删除，请重新选择</option>}
+   {bodyTemplates.map(t=><option key={t.id} value={t.id}>{t.name}</option>)}
+  </select></label>
+  <button className="text-button" disabled={!!busy} aria-label="打开身材模板库" onClick={()=>setDialog({kind:'templates',initialKind:'body'})}>身材模板库</button>
+ </div>
+ <div className="generation-extra-choice">
+  <label className="recipe-reference-toggle">
+   <input type="checkbox" aria-label="使用生图附加提示词" checked={!!currentInputs().useExtraPrompt} disabled={!!busy} onChange={event=>{
+    if(event.target.checked&&!state.prefs.generationExtraPrompt)setDialog({kind:'extra-prompt',enableOnSave:true});
+    else changeInputs({useExtraPrompt:event.target.checked});
+   }}/>
+   <span>固定附加提示词</span>
+  </label>
+  <button className="text-button" disabled={!!busy} aria-label="编辑生图附加提示词" onClick={()=>setDialog({kind:'extra-prompt',enableOnSave:false})}>{state.prefs.generationExtraPrompt?'编辑':'填写'}</button>
+ </div>
+ <details className="reference-mode-settings"><summary>样片传入设置</summary><div className="mode-options" role="group" aria-label="生图模式"><button className={!currentInputs().source?'selected':''} onClick={()=>changeControls({mode:'prompt'})}><span className="radio-mark"/><span><strong>不传样片原图</strong><small>使用下方勾选的配方与参考</small></span></button><button className={currentInputs().source?'selected':''} onClick={()=>changeControls({mode:'reference'})}><span className="radio-mark"/><span><strong>传入样片原图</strong><small>同时参考样片的画面</small></span></button></div></details>
+ </section></div><footer className="workbench-bar" aria-label="创作操作栏">
+ <div className="bar-row bar-recipes">
+ <div className="generation-recipe-choice">
+  <label>生图配方<select aria-label="本次生图配方" value={selectedRecipeId??''} disabled={!!busy} onChange={e=>changeInputs({recipe:true,generationRecipeId:e.target.value||undefined})}>
+   <option value="">当前反推／手写配方</option>
+   {selectedRecipeId&&!selectedRecipe&&<option disabled value={selectedRecipeId}>配方已删除，请重新选择</option>}
+   {generationRecipes.map(t=><option value={t.id} key={t.id}>{t.name}</option>)}
+  </select></label>
+  <button className="text-button" disabled={!!busy} onClick={()=>setDialog({kind:'templates',initialKind:'generation'})}>配方库</button>
+ </div>
+ 
+ <label className="bar-field">反推配方<select aria-label="反推方案" value={state.prefs.quick.reverseTemplateId} onChange={e=>void selectReverseScheme(e.target.value)}>{state.templates.filter(t=>!t.deletedAt&&t.kind==='reverse').sort((a,b)=>a.sortOrder-b.sortOrder).map(t=><option value={t.id} key={t.id}>{t.name}{t.isDefault?' · 默认':''}</option>)}</select></label>
+ <button type="button" className="bar-status text-button" popoverTarget="action-status">{busy?'处理中':actionIssues.length?'操作提示 · '+actionIssues.length:'就绪'}</button>
+ <div id="action-status" popover="auto" className="bar-popover"><div className="dock-action-feedback" id="workbench-action-feedback" role="status">{busy?<p>正在处理当前操作…</p>:actionIssues.length?actionIssues.map(issue=><p key={issue}>{issue}</p>):<p>确认输出只制作参考；一键生成等待本次输出后自动完成 {count} 张成片。</p>}</div></div>
+ </div>
+ <div className="bar-row bar-prepare"><PreparationControls apiReverse={reverseChannel==='evolink'} value={currentOutputs()} disabled={!!busy} onChange={outputs=>changeLocalDraft({...localDraft.current,outputs})}/><button className="creation-action reverse-action" aria-label="确认输出" aria-describedby="workbench-action-feedback" title={reverseReason||'只制作勾选的配方与参考图'} disabled={!!busy||!!reverseReason} onClick={()=>void submit('prepare')}><span><Icon name="check" size={17}/>确认输出</span></button></div>
+ <div className="bar-row bar-generate" role="group" aria-label="创作功能">
+ <button className="bar-select model-trigger" type="button" popoverTarget="image-options"><span>生图模型</span> {imageModelLabel} ▾</button>
+ <div className="bar-popover" id="image-options" popover="auto"><strong>生图模型与通道</strong><div className="preparation-dock-heading"><ProviderSwitch value={provider} evolink={state.prefs.evolink} onEvolinkChange={value=>void perform('evolink',()=>rpc('prefs.save',{prefs:{evolink:value}}))} disabled={!!busy} onChange={value=>{changeControls({provider:value});void perform('provider',()=>rpc('prefs.save',{prefs:{quick:{provider:value}}}));}}/></div>
+ </div>
+ <button className="bar-select format-trigger" type="button" popoverTarget="format-options" aria-label="画幅、张数与多图方式">{ratio==='auto'?'自动画幅':ratio} · {count} 张 ▾</button>
+ <div className="bar-popover" id="format-options" popover="auto"><strong>画幅与张数</strong><div className="generation-settings"><Field label="画幅"><RatioSelect value={ratio} onChange={value=>changeControls({ratio:value})}/></Field><Field label="张数"><CountSelect value={count} onChange={value=>changeControls({count:value})}/></Field><Field label="多图方式"><select value={batch} onChange={e=>changeControls({batch:e.target.value as Batch})}><option value="variants">多个版本</option><option value="series">拍一套</option></select></Field></div></div>
+ <label className="reverse-model-field">反推模型<select aria-label="反推模型" disabled={!!busy} value={state.prefs.quick.reverseProvider??'auto'} onChange={e=>{const value=e.target.value;void perform('reverse-provider',()=>rpc('prefs.save',{prefs:{quick:{reverseProvider:value==='auto'?null:value}}}));}}>
+  <option value="auto">跟随生图通道</option><option value="evolink">Gemini 4 Neon（EvoLink API）</option><option value="codex">Codex 默认模型</option><option value="chatgpt">ChatGPT 网页当前模型</option>
+ </select></label>
+ <div className="bar-buttons"> <button className="generate-button creation-action" aria-label="生成" aria-describedby="workbench-action-feedback" title={generateReason||'使用当前勾选的已就绪参考生成'} disabled={!!busy||!!generateReason} onClick={()=>void submit('generate')}><span><Icon name="spark" size={17}/>生成</span></button> <button className="creation-action quick-action" aria-label="一键生成" aria-describedby="workbench-action-feedback" title={quickReason||'先完成所选输出，再自动生成成片'} disabled={!!busy||!!quickReason} onClick={()=>void submit('pipeline')}><span><Icon name="arrow" size={17}/>一键生成</span></button></div>
+ </div></footer>
+ </section>
+ {(state.prefs.panels.gallery||state.prefs.panels.queue||mobilePanel)&&<aside className={`panel studio-rail ${mobilePanel?'mobile-open':''}`} aria-label="作品与任务">
+  {mobilePanel&&<button className="text-button rail-mobile-close" onClick={()=>setMobilePanel(undefined)}>关闭侧栏</button>}
+  {state.prefs.panels.queue&&<TaskSummary jobs={state.jobs} expanded={showQueue} onToggle={()=>showQueue?closeRailQueue():openRailQueue('all')} onAttention={()=>openRailQueue('attention')}/>}
+  {showQueue?<section className="queue-panel rail-queue"><div className="panel-heading"><h2>任务队列{activeCount>0&&<span className="count-pill pink">{activeCount}</span>}</h2><button className="text-button" onClick={closeRailQueue}>收起队列</button></div>
+   <div className="queue-scroll"><Queue key={queueFilter} initialFilter={queueFilter} state={state} notify={notify} onAsset={openAsset} onPrompt={loadPrompt} onJob={openJob}/></div>
+   <button className="panel-footer" onClick={()=>setDialog({kind:'queue'})}><Icon name="queue" size={17}/>任务中心<Icon name="arrow" size={16}/></button></section>
+   :(state.prefs.panels.gallery||mobilePanel==='gallery')&&<RecentWorks key={galleryFavorites?'favorites':'recent'} assets={gallery} favorites={galleryFavorites} onFavorites={()=>setGalleryFavorites(v=>!v)} onOpen={openAsset} onAssets={()=>setDialog({kind:'assets'})}/>}
+ </aside>}
+ </main><div className="workspace-footnote"><span>映作 · 为同一个主角，留住不同的瞬间。</span><span>本机资料 · v{extensionVersion()}</span></div>
+ {colorSession&&<StudioDialog initialScheme={colorSession.scheme} extractOnLoad={colorSession.extract} sourceId={colorSession.sourceId} initialPage={colorSession.page} creation={{version:colorVersion(state,localDraft.current),caption:'当前创作 · '+(currentInputs().identity?state.cards.find(c=>c.id===state.prefs.quick.characterId)?.name||'无人物卡':'无人物卡')+' · 已选参考 '+baseReferences(state,mode).length+' 张 · '+(state.templates.find(t=>t.id===currentInputs().generationRecipeId)?.name||'当前画面配方'),commit:commitColor}} initialPalette={currentInputs().parameters?.find(b=>b.id==='design_palette')?.designPalette} initialRecipe={currentInputs().parameters?.find(b=>b.id==='color_grading')?.gradingRecipe} onClose={()=>setColorSession(undefined)}/>}
+ {dialog&&<Modal title={dialog.kind==='parameters'?'提示词参数配置器':dialog.kind==='structure'?'画面结构分析':dialog.kind==='extra-prompt'?'固定附加提示词':dialog.kind==='reference'?`添加${referenceLabels[dialog.slot]}`:dialog.kind==='characters'?'人物卡':dialog.kind==='templates'?'方案库':dialog.kind==='assets'?(dialog.view?'作品与创作记录':'资产库'):dialog.kind==='settings'?'工作台设置':dialog.kind==='queue'?'任务中心':dialog.kind==='job'?'任务详情':dialog.kind==='continue'?dialog.modify?'修改这张':'继续创作':'作品与创作记录'} wide={dialog.kind!=='queue'&&dialog.kind!=='extra-prompt'} onClose={()=>{if(dialog.kind==='structure'&&dialog.fromJob)openJob(dialog.fromJob.id,dialog.fromJob.fromQueue);else if(dialog.kind==='assets'&&dialog.view)setDialog({...dialog,view:undefined});else if(dialog.kind!=='extra-prompt'||busyRef.current!=='save-extra-prompt')setDialog(undefined);}}>
+  {dialog.kind==='parameters'?<VerticalConfigurator initialId={dialog.id} activeBlocks={currentInputs().parameters} notify={notify} onApply={(block,append)=>{
+   const inputs=currentInputs(),parameters=(inputs.parameters??[]).filter(x=>x.id!==block.id);
+   if(append){const text=[promptRef.current,block.text].filter(Boolean).join('\n\n');if(text.length>48000)throw Error('追加后超过主提示词长度限制');changeLocalDraft({...localDraft.current,prompt:text,promptSourceId:undefined,inputs:{...inputs,parameters,recipe:true,...(inputs.generationRecipeId?{includePanelPrompt:true}:{})}});}
+   else changeInputs({parameters:[...parameters,block],...(block.id==='female_body'?{bodyTemplateId:undefined}:{})});
+   notify(append?'已追加到主提示词':'已应用到本次生图');setDialog(undefined);
+  }}/>:dialog.kind==='structure'?<>{structureJob?<><label className="reverse-model-field">分析记录<select aria-label="分析记录" value={structureJob.id} onChange={e=>setDialog({...dialog,id:e.target.value})}>{structureJobs.map(job=><option key={job.id} value={job.id}>{state.assets.find(asset=>asset.id===job.snapshot.sourceId)?.name??'样片'} · {dateLabel(job.updatedAt)}</option>)}</select></label><StructurePanel prefs={state.prefs} notify={notify} analysis={structureJob.analysis}/></>:<><p role="status">还没有画面结构分析记录。上传样片，在「反推方案」里选择「画面结构反推」，勾选「反推」后点「确认输出」。完成后可在这里逐项查看。</p>{state.templates.some(template=>template.id==='reverse-visual-structure'&&!template.deletedAt)&&<button className="button" disabled={!!busy} onClick={()=>{void selectReverseScheme('reverse-visual-structure');setDialog(undefined);changeLocalDraft({...localDraft.current,outputs:[...new Set<PreparationKind>(['reverse',...currentOutputs()])]});}}>选用画面结构反推</button>}</>}</>:dialog.kind==='extra-prompt'?<GenerationExtraPromptEditor initialText={state.prefs.generationExtraPrompt??''} enableOnSave={dialog.enableOnSave} saving={busy==='save-extra-prompt'} onSave={text=>void saveGenerationExtraPrompt(text,dialog.enableOnSave)} onCancel={()=>setDialog(undefined)}/>:dialog.kind==='reference'?<ReferencePicker key={dialog.slot} state={state} slot={dialog.slot} onSelect={(ids,isCurrent,original)=>selectManualReference(ids,dialog.slot,isCurrent,original)}/>:dialog.kind==='characters'?<Characters state={state} notify={notify} onClose={()=>setDialog(undefined)}/>:dialog.kind==='templates'?<Templates onScheme={id=>setColorSession({page:'配色设计',scheme:id})} state={state} notify={notify} initialKind={dialog.initialKind} initialTemplate={dialog.template} onUseRecipe={useSavedRecipe} onUseBody={useBodyTemplate}/>:dialog.kind==='assets'?<Assets onColor={openColor} state={state} notify={notify} onContinue={openContinue} onUseSource={id=>void selectSource(id)} onUseReference={selectReference} selectionMode={dialog.select} view={dialog.view} onView={view=>setDialog({...dialog,view})}/>:dialog.kind==='settings'?<Settings state={state} notify={notify} onRefresh={refresh}/>:dialog.kind==='queue'?<Queue state={state} notify={notify} onAsset={openAsset} onPrompt={loadPrompt} onJob={id=>openJob(id,true)} all/>:dialog.kind==='job'?<><button className="text-button detail-back" onClick={()=>setDialog(dialog.fromQueue?{kind:'queue'}:undefined)}><Icon name="back"/>{dialog.fromQueue?'返回任务中心':'返回工作台'}</button><JobDetail onStructure={()=>setDialog({kind:'structure',id:dialog.id,fromJob:{id:dialog.id,fromQueue:dialog.fromQueue}})} key={dialog.id} state={state} jobId={dialog.id} notify={notify} onAsset={id=>setDialog({kind:'asset',id,fromJob:{id:dialog.id,fromQueue:dialog.fromQueue}})}/></>:dialog.kind==='asset'?<>{dialog.fromJob&&<button className="text-button detail-back" aria-label="返回任务详情" onClick={()=>openJob(dialog.fromJob!.id,dialog.fromJob!.fromQueue)}><Icon name="back"/>返回任务详情</button>}<AssetDetail onColor={openColor} key={dialog.id} state={state} assetId={dialog.id} notify={notify} onContinue={openContinue} onUseSource={id=>void selectSource(id)} onUseReference={selectReference} onSelect={id=>setDialog({kind:'asset',id,fromJob:dialog.fromJob})}/></>:<Continue key={`${dialog.creation.id}-${dialog.modify}`} state={state} creation={dialog.creation} modify={dialog.modify} notify={notify} onClose={()=>openAsset(dialog.creation.assetId)}/>}
+  <div className="dialog-feedback">{toastRegion}</div>
+ </Modal>}{!dialog&&toastRegion}
+ </div>;
+}

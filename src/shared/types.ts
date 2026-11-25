@@ -1,0 +1,150 @@
+export const SCHEMA_VERSION = 1;
+/** Local request budget; the upstream model may enforce a smaller limit. */
+export const MAX_VISUAL_INPUTS = 99;
+export const MAX_PROMPT_LENGTH = 32768;
+export type Mode = 'prompt' | 'reference';
+export type Provider = 'codex' | 'chatgpt' | 'evolink';
+export type Ratio = '1:1' | '3:4' | '4:3' | '9:16' | '16:9' | 'auto';
+export type Batch = 'variants' | 'series';
+export type PreparationKind = 'reverse' | 'decompose' | 'white' | 'sketch';
+export interface GenerationInputs {
+  source: boolean; recipe: boolean; identity: boolean; decompose: boolean; white: boolean; sketch?: boolean;
+  extraSourceIds?: string[];
+  extraDecomposeIds?:string[]; extraWhiteIds?:string[]; additionalCardIds?:string[];
+  usePalette?: boolean;
+  useExtraPrompt?: boolean;
+  generationRecipeId?: string;
+  bodyTemplateId?: string;
+  parameters?: import('./parameter-blocks').ParameterBlock[];
+  includePanelPrompt?: boolean;
+  decomposeId?: string; whiteId?: string; sketchId?: string;
+}
+export interface WorkbenchDraft {sourceId?:string;prompt?:string;promptSourceId?:string;inputs?:GenerationInputs;outputs?:PreparationKind[];preparationJobs?:Partial<Record<'decompose'|'white'|'sketch',string>>}
+export interface PreparationSnapshot {kind:PreparationKind;instruction:string;version:number;referencePolicy:'source-only'}
+export interface AssetMeta {
+  id: string; kind: 'source' | 'result' | 'portrait'; name: string; mime: string;
+  width: number; height: number; size: number; createdAt: number;
+  favorite: boolean; tags: string[]; collection: string;
+  sourceUrl?: string; pageUrl?: string; deletedAt?: number; creationId?: string;
+}
+export interface Asset extends AssetMeta { blob: Blob; thumb: Blob }
+export interface CardVersion { id: string; assetId: string; createdAt: number; confirmed: boolean }
+export interface CharacterCard {
+  id: string; name: string; tags: string[]; description: string; sourceIds: string[];
+  mainSourceId: string; versions: CardVersion[]; activeVersionId?: string;
+  referenceAssetIds?: string[];
+  createdAt: number; updatedAt: number; deletedAt?: number;
+}
+export interface TemplateVariable { key: string; required: boolean; defaultValue: string }
+export interface PreserveSelection { identity: string[]; reference: string[] }
+export interface ModificationReference { assetId: string; instruction: string }
+export interface Template {
+  photography?:{schema:1;modules:{id:string;libraryVersion:string;preset:string;choice:import('./configurator').Choice}[]};
+  id: string; kind: 'reverse' | 'continue' | 'generation' | 'body'; name: string; description: string; category: string;
+  instruction: string; preserve: string[]; change: string[]; variables: TemplateVariable[];
+  preserveFrom?: PreserveSelection;
+  mode: Mode; count: number; ratio: Ratio; batch?: Batch; identityStrategy: 'inherit' | 'selected' | 'none';
+  version: number; sortOrder: number; isDefault: boolean; createdAt: number; updatedAt: number; deletedAt?: number;
+}
+export interface IdentitySnapshot { cardId: string; name: string; versionId?: string; referenceIds: string[]; description: string; portraitAssetId?:string; portraitAssetIds?:string[]; sourceAssetId?:string }
+export interface Snapshot {
+  reverseModel?:'gemini-4-neon';
+  additionalIdentities?:IdentitySnapshot[];
+  palette?:import('./palette').PaletteColor[];
+  evolink?: import('./evolink').EvolinkOptions;
+  provider?: Provider;
+  inputs?: GenerationInputs;
+  preparation?: PreparationSnapshot;
+  generationExtraPrompt?: string;
+  panelPrompt?: string;
+  bodyTemplate?: Pick<Template,'id'|'name'|'version'|'instruction'>;
+  generationRecipe?: Pick<Template,'id'|'name'|'version'>;
+  mode: Mode; ratio: Ratio; count: number; batch: Batch; prompt: string;
+  sourceId?: string; initialSourceId?: string; identity?: IdentitySnapshot;
+  template?: Template; reverseTemplate?: Template; variables: Record<string,string>;
+  parentCreationId?: string; preserve: string[];
+  operation?: 'create' | 'edit'; preserveFrom?: PreserveSelection;
+  modifications?: string; modificationReferences?: ModificationReference[];
+  continuationPrompt?: string;
+}
+export type JobStatus = 'queued' | 'loading' | 'reversing' | 'generating' | 'done' | 'failed' | 'cancelled' | 'interrupted';
+export type ProgressPhase = 'loading' | 'reversing' | 'generating' | 'saving';
+export interface Job {
+  analysis?:import('./visual-analysis').VisualAnalysis;
+  evolinkReceipt?: import('./evolink').EvolinkReceipt;
+  retryOf?: string; serviceUrl?: string;
+  id: string; groupId: string; kind: 'reverse' | 'generate' | 'quick' | 'character' | 'decompose' | 'white' | 'sketch';
+  dependencies?: {kind:PreparationKind;jobId:string}[];
+  dependenciesResolved?: boolean;
+  /** Stable request key, retained when dependency outputs are bound to the snapshot. */
+  preparationKey?: string;
+  status: JobStatus; stage: string; snapshot: Snapshot; index: number;
+  createdAt: number; updatedAt: number; reversePrompt?: string; resultIds: string[];
+  nativeId?: string; nativeReverseId?: string; error?: string; hidden?: boolean; characterTargetId?: string;
+  effectivePrompt?: string;
+  /** Latest enqueue/retry time; old records fall back to startedAt/createdAt for display. */
+  queuedAt?: number; startedAt?: number; phaseStartedAt?: number; finishedAt?: number;
+  progressPhase?: ProgressPhase; waitingForService?: boolean;
+  /** Remote task currently occupying the selected conversation; absent in older records. */
+  waitingForTaskId?: string;
+  manualReverseRetry?: boolean;
+}
+export interface Creation {
+  id: string; assetId: string; jobId: string; createdAt: number; parentId?: string;
+  snapshot: Snapshot; prompt: string; actualReferenceIds: string[];
+  effectivePrompt?: string;
+  continuationPrompt?: string;
+}
+export interface QuickSettings {
+  provider?: Provider;
+  reverseProvider?: Provider;
+  inputs?: GenerationInputs; outputs?: PreparationKind[];
+  characterId: string; reverseTemplateId: string; mode: Mode; ratio: Ratio; count: number; batch: Batch; variables: Record<string,string>;
+  preserveOptions?: PreserveSelection; preserveFrom?: PreserveSelection;
+  modifications?: string; modificationReferences?: ModificationReference[];
+}
+export interface Preferences {
+  paletteMode?:boolean; defaultPalette?:boolean;
+  structureNotes?:{label:string;value:string}[];
+  favoritePalettes?:import('./palette').PaletteColor[][];
+  evolink?: import('./evolink').EvolinkOptions;
+  preparationPrompts?: {decompose:string;white:string;sketch?:string};
+  generationExtraPrompt?: string;
+  chatgptProjectUrl?: string;
+  chatgptConversationUrl?: string;
+  schema: number; quick: QuickSettings; maintenance: boolean; disabledSites: string[];
+  panels: { gallery: boolean; queue: boolean }; defaultContinueId: string;
+}
+export interface CheckResult { at: number; status: string; error?: string }
+export interface Connection {
+  connected: boolean; error?: string; version?: string; protocol?: number; loggedIn?: boolean;
+  codexVersion?: string; checks?: {reverse?: CheckResult; generate?: CheckResult; reference?: CheckResult};
+}
+export interface AppState {
+  assets: AssetMeta[]; cards: CharacterCard[]; templates: Template[]; jobs: Job[];
+  creations: Creation[]; prefs: Preferences; connection: Connection;
+  draft: WorkbenchDraft;
+}
+export interface CreateRequest {
+  evolink?: import('./evolink').EvolinkOptions;
+  provider?: Provider;
+  inputs?: GenerationInputs;
+  kind: Job['kind']; sourceId?: string; prompt?: string; characterId?: string;
+  mode?: Mode; ratio?: Ratio; count?: number; batch?: Batch;
+  templateId?: string; templateOverride?: Template; reverseTemplateId?: string;
+  variables?: Record<string,string>; parentCreationId?: string; referenceChoice?: 'current' | 'initial';
+  preserve?: string[]; forceNew?: boolean;
+  operation?: 'create' | 'edit'; preserveFrom?: PreserveSelection;
+  modifications?: string; modificationReferences?: ModificationReference[];
+}
+export interface NativeImage { key: string; role: 'source' | 'identity' }
+export interface NativeJob {
+  evolinkReceipt?: import('./evolink').EvolinkReceipt;
+  serviceUrl?: string;
+  waitingForTaskId?: string;
+  id: string; kind: 'reverse' | 'generate'; state: 'queued'|'running'|'done'|'failed'|'cancelled'|'interrupted';
+  stage: string; createdAt: number; finishedAt?: number; text?: string;
+  outputs?: {key:string;mime:string;size:number}[]; error?: string; inputRoles?: NativeImage[];
+}
+export interface RpcResult<T=unknown> { ok: boolean; data?: T; error?: string }
+export type BackupScope = { type: 'all' } | { type: 'card' | 'template'; id: string };

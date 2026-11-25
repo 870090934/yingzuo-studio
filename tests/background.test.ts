@@ -1,0 +1,104 @@
+import 'fake-indexeddb/auto';
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {store} from '../src/background/store';
+import {native} from '../src/background/native';
+import {DEFAULT_PREFS} from '../src/shared/defaults';
+const PNG='iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAADElEQVQImWP4z8AAAAMBAQCc479ZAAAAAElFTkSuQmCC';
+let listener:(m:any,s:any,r:(v:any)=>void)=>unknown;
+let activated:(info:any)=>Promise<void>,updated:(id:number,info:any,tab:any)=>Promise<void>,action:(tab:any)=>Promise<void>;
+const tabs:any[]=[],tabMessages:any[]=[],injections:any[]=[],created:any[]=[];let missingContent=false;let captureReply:any;
+const local:Record<string,any>={prefs:structuredClone(DEFAULT_PREFS)},session:Record<string,any>={};
+const storage=(data:Record<string,any>)=>({get:async(key:string|string[])=>Object.fromEntries((Array.isArray(key)?key:[key]).map(k=>[k,structuredClone(data[k])])),set:async(p:any)=>Object.assign(data,structuredClone(p)),remove:async(key:string)=>{delete data[key];}});
+const popups:any[]=[],windowChanges:any[]=[];
+(globalThis as any).chrome={windows:{getAll:async()=>popups,get:async(id:number)=>({id}),create:async(p:any)=>{created.push(p);const win={id:88,state:'normal',tabs:[{url:p.url}]};popups.push(win);return win;},update:async(id:number,patch:any)=>windowChanges.push({id,...patch})},runtime:{id:'testextension',getURL:(p:string)=>'chrome-extension://testextension/'+p,getManifest:()=>({version:'test'}),sendMessage:async(m:any)=>m.event==='quick-capture-settings'?structuredClone(captureReply):undefined,onMessage:{addListener:(f:any)=>listener=f}},storage:{local:storage(local),session:storage(session)},tabs:{query:async(q:any)=>tabs.filter(t=>q.windowId===undefined||t.windowId===q.windowId),get:async(id:number)=>tabs.find(t=>t.id===id),create:async(p:any)=>created.push(p),sendMessage:async(id:number,m:any)=>{tabMessages.push({id,...m});if(missingContent)throw new Error('No receiver');},onRemoved:{addListener:()=>{}},onActivated:{addListener:(f:any)=>activated=f},onUpdated:{addListener:(f:any)=>updated=f}},scripting:{executeScript:async(p:any)=>{injections.push(p);missingContent=false;}},action:{onClicked:{addListener:(f:any)=>action=f}}};
+(globalThis as any).createImageBitmap=async()=>({width:1,height:1,close:()=>{}});
+(globalThis as any).OffscreenCanvas=class{constructor(public width:number,public height:number){}getContext(){return {drawImage:()=>{}}}async convertToBlob(){return new Blob(['thumb'],{type:'image/webp'})}};
+native.upload=async()=>await new Promise<string>(()=>{});
+await import('../src/background/index');
+const send=(op:string,p:any={},s:any={id:'testextension',url:'chrome-extension://testextension/index.html',frameId:0})=>new Promise<any>(resolve=>listener({portraitStudio:1,op,...p},s,resolve));
+test('public embedded pages require the matching tab token',async()=>{
+ const rogue={id:'testextension',url:'chrome-extension://testextension/index.html?embedded=1',frameId:2,tab:{id:7,url:'https://example.test'}};
+ assert.equal((await send('prefs.save',{prefs:{maintenance:true}},rogue)).ok,false);assert.equal(local.prefs.maintenance,false);
+ session['token-7']='expected';assert.equal((await send('prefs.save',{prefs:{maintenance:true}},{...rogue,url:rogue.url+'&token=wrong'})).ok,false);
+ assert.equal((await send('state',{}, {...rogue,url:rogue.url+'&token=expected'})).ok,true);
+});
+test('hover request freezes identity before a slow image download',async()=>{
+ await send('state');
+ for(const id of ['a','b']){await store.saveAsset({id:'photo-'+id,kind:'source',name:id,mime:'image/png',width:1,height:1,size:1,createdAt:1,favorite:false,tags:[],collection:'',blob:new Blob([id],{type:'image/png'}),thumb:new Blob([id],{type:'image/webp'})});await store.put('cards',{id:'card-'+id,name:id,tags:[],description:'',sourceIds:['photo-'+id],mainSourceId:'photo-'+id,versions:[],createdAt:1,updatedAt:1});}
+ local.prefs.quick.characterId='card-a';let release!:(r:Response)=>void;let started!:()=>void;const hit=new Promise<void>(r=>started=r);
+ const oldFetch=globalThis.fetch;globalThis.fetch=(async()=>{started();return new Promise<Response>(r=>release=r);}) as typeof fetch;
+ const pending=send('content.capture',{url:'https://example.test/sample.png',action:'quick'},{id:'testextension',url:'https://example.test',frameId:0,tab:{id:8,url:'https://example.test'}});
+ await hit;local.prefs.quick.characterId='card-b';release(new Response(new Blob([Buffer.from(PNG,'base64')],{type:'image/png'}),{headers:{'content-type':'image/png'}}));const result=await pending;globalThis.fetch=oldFetch;assert.equal(result.ok,true);const [job]=await store.all('jobs');assert.equal(job.snapshot.identity?.cardId,'card-a');assert.equal(job.snapshot.identity?.referenceIds[0],'photo-a');
+});
+test('concurrent first opens get the same authorized tab token',async()=>{
+ const sender={id:'testextension',url:'https://example.test',frameId:0,tab:{id:99,url:'https://example.test'}};const [a,b]=await Promise.all([send('content.open',{},sender),send('content.open',{},sender)]);assert.equal(a.data.token,b.data.token);assert.equal((await send('state',{}, {...sender,frameId:1,url:'chrome-extension://testextension/index.html?embedded=1&token='+a.data.token})).ok,true);
+});
+
+test('hover uses the same-page live selection, freezes it and refuses an unresponsive open workbench',async()=>{
+ const sender={id:'testextension',url:'https://example.test',frameId:0,tab:{id:81,url:'https://example.test'}};
+ local.prefs.quick.characterId='card-b';local.prefs.quick.preserveFrom={identity:['人物'],reference:[]};
+ captureReply={portraitStudio:1,quickCapture:true,ok:true,settings:{characterId:'card-a',preserveFrom:{identity:['人物','发型','发色'],reference:['服装']},mode:'reference',count:1,ratio:'1:1',batch:'variants',modifications:'本次眼镜要求',modificationReferences:[],variables:{},prompt:'不能带入旧配方',parentCreationId:'不能借此覆盖创作来源'}};
+ const before=new Set((await store.all('jobs')).map(j=>j.id));
+ try{
+  const result=await send('content.capture',{action:'quick',workbenchAvailable:true,dataUrl:'data:image/png;base64,'+PNG},sender);assert.equal(result.ok,true);
+  const job=(await store.all('jobs')).find(j=>!before.has(j.id))!;assert.deepEqual(job.snapshot.preserveFrom,{identity:['人物','发型','发色'],reference:['服装']});assert.equal(job.snapshot.identity?.cardId,'card-a');assert.equal(job.snapshot.ratio,'1:1');assert.equal(job.snapshot.prompt,'');assert.equal(job.snapshot.parentCreationId,undefined);assert.equal(local.prefs.quick.preserveFrom.identity.length,1);
+  const count=(await store.all('jobs')).length;captureReply=undefined;
+  const missing=await send('content.capture',{action:'quick',workbenchAvailable:true,dataUrl:'data:image/png;base64,'+PNG},sender);assert.equal(missing.ok,false);assert.match(missing.error,/工作台.*(响应|就绪)/);assert.equal((await store.all('jobs')).length,count);
+  captureReply={portraitStudio:1,quickCapture:true,ok:false,error:'修改参考图正在上传'};const uploading=await send('content.capture',{action:'quick',workbenchAvailable:true,dataUrl:'data:image/png;base64,'+PNG},sender);assert.equal(uploading.ok,false);assert.match(uploading.error,/上传/);assert.equal((await store.all('jobs')).length,count);
+ }finally{captureReply=undefined;}
+});
+test('collect marks favorites without replacing the current draft',async()=>{
+ local.draft={sourceId:'keep',prompt:'keep'};const result=await send('content.capture',{action:'collect',dataUrl:'data:image/png;base64,'+PNG},{id:'testextension',url:'https://example.test',frameId:0,tab:{id:3,url:'https://example.test'}});assert.equal(result.ok,true);assert.equal((await store.get('assets',result.data.sourceId))?.favorite,true);assert.deepEqual(local.draft,{sourceId:'keep',prompt:'keep'});
+});
+test('unsetting a template default also clears the corresponding preference',async()=>{
+ const t=(await store.all('templates')).find(t=>t.kind==='reverse'&&t.isDefault)!;const r=await send('template.save',{template:{...t,isDefault:false}});assert.equal(r.ok,true);assert.equal(local.prefs.quick.reverseTemplateId,'');
+});
+
+test('saved template retains separate preservation sources',async()=>{const t=(await store.all('templates')).find(t=>t.kind==='continue')!;const preserveFrom={identity:['发型'],reference:['服装']};const r=await send('template.save',{template:{...t,id:'',name:'来源模板',preserve:['发型','服装'],change:[],preserveFrom}});assert.equal(r.ok,true);assert.deepEqual(r.data.preserveFrom,preserveFrom);});
+test('current modification reference is protected from permanent asset deletion',async()=>{await store.saveAsset({id:'active-glasses',kind:'source',name:'眼镜',mime:'image/png',width:1,height:1,size:1,createdAt:1,favorite:false,tags:[],collection:'',deletedAt:Date.now(),blob:new Blob(['x']),thumb:new Blob(['t'])});assert.equal((await send('prefs.save',{prefs:{quick:{modificationReferences:[{assetId:'active-glasses',instruction:'眼镜款式'}]}}})).ok,true);const result=await send('asset.purge',{id:'active-glasses'});assert.equal(result.ok,false);assert.match(result.error,/引用/);assert(await store.get('images','active-glasses'));});
+test('card reference selections can exclude the original without deleting it',async()=>{const c=(await store.get('cards','card-a'))!;const result=await send('card.save',{card:{...c,referenceAssetIds:[]}});assert.equal(result.ok,true);assert.deepEqual(result.data.referenceAssetIds,[]);assert.deepEqual(result.data.sourceIds,['photo-a']);assert(await store.get('images','photo-a'));});
+
+test('activated and newly completed ordinary tabs restore the window floating state',async()=>{
+ const first={id:70,windowId:5,url:'https://example.test/one',active:true},second={id:71,windowId:5,url:'https://example.test/two',active:true};tabs.push(first,second);
+ const sender={id:'testextension',url:first.url,frameId:0,tab:first};
+ assert.equal((await send('content.overlay',{patch:{enabled:true,mode:'minimized',launcher:{x:.25,y:.75}}},sender)).ok,true);
+ await activated({tabId:71,windowId:5});assert.equal(tabMessages.at(-1).id,71);assert.equal(tabMessages.at(-1).overlay.mode,'minimized');assert.deepEqual(tabMessages.at(-1).overlay.launcher,{x:.25,y:.75});
+ missingContent=true;await updated(71,{status:'complete'},second);assert.equal(injections.at(-1).target.tabId,71);assert.equal(tabMessages.at(-1).event,'overlay');
+ const settings=await send('content.settings',{}, {...sender,url:second.url,tab:second});assert.equal(settings.data.overlay.enabled,true);
+});
+test('Chrome internal pages and the extension store never receive injection; toolbar opens full workbench',async()=>{
+ const internal={id:72,windowId:5,url:'chrome://newtab',active:true};tabs.push(internal);const previous=injections.length;
+ await activated({tabId:72,windowId:5});await updated(72,{status:'complete'},internal);await action(internal);assert.equal(injections.length,previous);assert.equal(created.at(-1).url,'chrome-extension://testextension/index.html?standalone=1');assert.equal(created.at(-1).type,'popup');const count=created.length;
+ const storeTab={...internal,id:73,url:'https://chromewebstore.google.com/detail/example'};tabs.push(storeTab);await action(storeTab);assert.equal(injections.length,previous);assert.equal(created.length,count);assert.deepEqual(windowChanges.at(-1),{id:88,focused:true});const sourceTab={...internal,id:74,url:'https://example.test/source',windowId:11};tabs.push(sourceTab);
+ await action(sourceTab);assert.equal(session.studioSourceWindow,11);
+ const capture=await send('screenshot.start',{},{id:'testextension',frameId:0,url:'chrome-extension://testextension/index.html?standalone=1',tab:{id:89,windowId:88}});
+ assert.equal(capture.ok,true);assert.deepEqual(windowChanges.at(-1),{id:11,focused:true});assert.equal(tabMessages.at(-1).id,74);assert.equal(tabMessages.at(-1).event,'screenshot');popups.length=0;
+});
+test('toolbar and floating button share a minimized popup when Chrome redacts tab URLs, including after worker memory is lost',async()=>{
+ const origin={id:74,windowId:11,url:'https://example.test/source',active:true};
+ const sender={id:'testextension',url:origin.url,frameId:0,tab:origin};
+ popups.length=0;delete session.studioPopupId;const before=created.length;
+ await Promise.all([action(origin),send('content.showStudio',{},sender)]);
+ assert.equal(created.length,before+1);assert.equal(session.studioPopupId,88);
+ popups[0].tabs=[{id:89}];popups[0].state='minimized';
+ await action(origin);assert.equal(created.length,before+1);
+ assert.deepEqual(windowChanges.slice(-2),[{id:88,state:'normal'},{id:88,focused:true}]);
+ delete session.studioPopupId;
+ const runtime=(globalThis as any).chrome.runtime;runtime.ContextType={TAB:'TAB'};
+ runtime.getContexts=async(filter:any)=>{assert.deepEqual(filter.documentUrls,[runtime.getURL('index.html?standalone=1')]);return [{windowId:88,frameId:0}];};
+ assert.equal((await send('content.showStudio',{},sender)).ok,true);
+ assert.equal(session.studioPopupId,88);assert.equal(created.length,before+1);
+ popups.length=0;runtime.getContexts=async()=>[];await action(origin);assert.equal(created.length,before+2);
+ popups.length=0;delete runtime.getContexts;delete session.studioPopupId;
+});
+test('draft compare-and-save protects a newer source from delayed blur in an older tab',async()=>{
+ await send('draft.save',{sourceId:'latest',prompt:'new'});const result=await send('draft.save',{sourceId:'old',prompt:'stale',expectedDraft:{sourceId:'old',prompt:'previous'}});assert.equal(result.ok,true);assert.equal(result.data.saved,false);assert.equal(local.draft.prompt,'new');
+ const saved=await send('draft.save',{sourceId:'latest',prompt:'edited',expectedDraft:{sourceId:'latest',prompt:'new'}});assert.equal(saved.data.saved,true);assert.equal(local.draft.prompt,'edited');
+});
+
+test('explicit wide layout restores both original side panels without changing the draft',async()=>{
+ local.prefs.panels={gallery:false,queue:false};const draft={sourceId:'keep-source',prompt:'未修改的配方'};local.draft={...draft};
+ const sender={id:'testextension',url:'https://example.test',frameId:0,tab:{id:80,windowId:8,url:'https://example.test'}};
+ const result=await send('content.overlay',{patch:{layout:'wide'}},sender);assert.equal(result.ok,true);assert.equal(result.data.layout,'wide');assert.deepEqual(local.prefs.panels,{gallery:true,queue:true});assert.deepEqual(local.draft,draft);
+});

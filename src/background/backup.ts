@@ -1,0 +1,156 @@
+import {builtinLibraries,validateSavedParameters,type SavedParameters} from '../shared/parameter-catalog';
+import {prefix as colorPrefix,legacyPrefix,encodeAsset,validateAsset,type StudioAsset} from '../shared/color/assets';
+import {listColors} from './color-studio';
+import {validatePalette} from '../shared/palette';
+import {evolinkOptions} from '../shared/evolink';
+import {zipSync,unzipSync,strToU8,strFromU8} from 'fflate';
+import type {AssetMeta,BackupScope,CharacterCard,Creation,Job,Preferences,Template} from '../shared/types';
+import {Store} from './store';
+import {sha256} from './images';
+import {uid,validateTemplate} from '../shared/domain';
+import {DEFAULT_PREFS} from '../shared/defaults';
+import {normalizeProjectUrl,normalizeConversationUrl} from '../shared/web-task';
+import {generationExtraPromptText,modificationText,normalizeModificationReferences,normalizePreserveSelection,validatePreserveSelection} from '../shared/requirements';
+import {DEFAULT_PREPARATION_PROMPTS,generationInputMasks,normalizeGenerationInputs,normalizeOutputs} from '../shared/preparation';
+interface ImageEntry {id:string;path:string;thumbPath:string;hash:string;thumbHash:string;mime:string}
+interface Manifest {colorAssets?:StudioAsset[];colorMigration?:{id:string;original:import('../shared/palette').PaletteColor[];at:number}[];parameterLibraries?:SavedParameters[];format:'portrait-studio';schema:1;createdAt:number;assets:AssetMeta[];images:ImageEntry[];cards:CharacterCard[];templates:Template[];jobs:Job[];creations:Creation[];prefs:Preferences}
+const MAX_BACKUP=256*1024*1024;
+const safeId=(id:unknown):id is string=>typeof id==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(id);
+export function cleanPrefs(v:Partial<Preferences>|undefined):Preferences {
+ const p=structuredClone(DEFAULT_PREFS);if(!v)return p;
+ if(Array.isArray(v.structureNotes))p.structureNotes=v.structureNotes.filter(item=>typeof item?.value==='string'&&typeof item.label==='string');
+ if(v.paletteMode)p.paletteMode=true;
+ if(v.defaultPalette&&p.paletteMode)p.defaultPalette=true;
+ if(Array.isArray(v.favoritePalettes))p.favoritePalettes=v.favoritePalettes.filter(validatePalette);
+ p.evolink=evolinkOptions(v.evolink);
+ if(v.generationExtraPrompt!==undefined)p.generationExtraPrompt=generationExtraPromptText(v.generationExtraPrompt);
+ if(v.chatgptProjectUrl!==undefined)p.chatgptProjectUrl=normalizeProjectUrl(v.chatgptProjectUrl);
+ if(v.chatgptConversationUrl!==undefined)p.chatgptConversationUrl=normalizeConversationUrl(v.chatgptConversationUrl,p.chatgptProjectUrl);
+ if(v.quick?.reverseProvider!==undefined&&v.quick.reverseProvider!==null){
+  if(!['codex','chatgpt','evolink'].includes(v.quick.reverseProvider))throw new Error('反推模型无效');
+  p.quick.reverseProvider=v.quick.reverseProvider;
+ }
+ if(v.quick?.provider!==undefined){if(!['codex','chatgpt','evolink'].includes(v.quick.provider))throw new Error('生成通道无效');p.quick.provider=v.quick.provider;}
+ const q=v.quick;if(q){if(typeof q.characterId==='string')p.quick.characterId=q.characterId;if(typeof q.reverseTemplateId==='string')p.quick.reverseTemplateId=q.reverseTemplateId;if(['prompt','reference'].includes(q.mode))p.quick.mode=q.mode;if(['auto','1:1','3:4','4:3','16:9','9:16'].includes(q.ratio))p.quick.ratio=q.ratio;if(Number.isInteger(q.count)&&q.count>=1&&q.count<=6)p.quick.count=q.count;if(['variants','series'].includes(q.batch))p.quick.batch=q.batch;}
+ if(q?.variables&&typeof q.variables==='object'&&!Array.isArray(q.variables))p.quick.variables=Object.fromEntries(Object.entries(q.variables).filter(([k,val])=>k.length<=80&&typeof val==='string').slice(0,30).map(([k,val])=>[k,String(val).slice(0,4000)]));
+ if(q?.preserveOptions!==undefined){const options=normalizePreserveSelection(q.preserveOptions);for(const group of [options.identity,options.reference])if(group.length>30||group.some(s=>s.length>80))throw new Error('保留标签目录超出限制');p.quick.preserveOptions=options;}
+ if(q?.preserveFrom!==undefined){const from=normalizePreserveSelection(q.preserveFrom);validatePreserveSelection(from);p.quick.preserveFrom=from;}
+ if(q?.modifications!==undefined)p.quick.modifications=modificationText(q.modifications);
+ if(q?.modificationReferences!==undefined)p.quick.modificationReferences=normalizeModificationReferences(q.modificationReferences);
+ p.quick.inputs=generationInputMasks(q?.inputs,p.quick.mode);p.quick.outputs=normalizeOutputs(q?.outputs);
+ if(!p.generationExtraPrompt)delete p.quick.inputs.useExtraPrompt;
+ p.preparationPrompts={...DEFAULT_PREPARATION_PROMPTS};
+ for(const kind of ['decompose','white','sketch'] as const)if(v.preparationPrompts?.[kind]!==undefined){const text=v.preparationPrompts[kind];if(typeof text!=='string'||!text.trim()||text.length>24000)throw new Error('加工提示词需填写正文且最多24000字');p.preparationPrompts[kind]=text;}
+ p.maintenance=v.maintenance===true;p.disabledSites=(v.disabledSites??[]).filter(s=>typeof s==='string'&&/^[a-z0-9.-]+$/i.test(s)).slice(0,1000);p.panels={gallery:v.panels?.gallery!==false,queue:v.panels?.queue!==false};if(typeof v.defaultContinueId==='string')p.defaultContinueId=v.defaultContinueId;return p;
+}
+export async function exportBackup(db:Store,prefs:Preferences,scope:BackupScope={type:'all'}):Promise<Uint8Array>{
+ const [allAssets,allCards,allTemplates,allJobs,allCreations]=await Promise.all([db.all('assets'),db.all('cards'),db.all('templates'),db.all('jobs'),db.all('creations')]);
+ const cards=scope.type==='all'?allCards:scope.type==='card'?allCards.filter(c=>c.id===scope.id):[];
+ const templates=scope.type==='all'?allTemplates:scope.type==='template'?allTemplates.filter(t=>t.id===scope.id):[];
+ const required=new Set(cards.flatMap(c=>[...c.sourceIds,...c.versions.map(v=>v.assetId)]));
+ const assets=scope.type==='all'?allAssets:allAssets.filter(a=>required.has(a.id));
+ const files:Record<string,Uint8Array>={};const images:ImageEntry[]=[];let total=0;
+ for(const a of assets){const img=await db.get('images',a.id);if(!img)throw new Error(`缺少图片：${a.name}`);const data=new Uint8Array(await img.blob.arrayBuffer()),thumb=new Uint8Array(await img.thumb.arrayBuffer());total+=data.length+thumb.length;if(total>MAX_BACKUP)throw new Error('单个备份最多256MB，请按人物卡分别导出');const path=`images/${a.id}.bin`,thumbPath=`thumbnails/${a.id}.webp`;files[path]=data;files[thumbPath]=thumb;images.push({id:a.id,path,thumbPath,hash:await sha256(data),thumbHash:await sha256(thumb),mime:a.mime});}
+ const exportedPrefs=cleanPrefs(prefs);if(scope.type!=='all')exportedPrefs.quick.modificationReferences=[];
+ const manifest:Manifest={format:'portrait-studio',schema:1,createdAt:Date.now(),assets,images,cards,templates,jobs:scope.type==='all'?allJobs:[],creations:scope.type==='all'?allCreations:[],prefs:exportedPrefs};
+ if(scope.type==='all'){
+  const libraries=(await db.all('meta')).filter(r=>r.id.startsWith('parameter-library:')).map(r=>r.value as SavedParameters);
+  const markers=(await db.all('meta')).filter(r=>r.id.startsWith(legacyPrefix)).map(r=>({id:r.id,...(r.value as {original:import('../shared/palette').PaletteColor[];at:number})}));if(markers.length)manifest.colorMigration=markers;
+  const colors=await listColors(db);if(colors.length)manifest.colorAssets=colors;
+  if(libraries.length)manifest.parameterLibraries=libraries;
+ }
+ files['manifest.json']=strToU8(JSON.stringify(manifest));return zipSync(files,{level:0});
+}
+function validateManifest(m:Manifest):void {
+ if(m?.colorMigration!==undefined&&(!Array.isArray(m.colorMigration)||m.colorMigration.length>10000||m.colorMigration.some(r=>!r.id.startsWith(legacyPrefix)||!/^legacy-[a-f0-9]{64}$/.test(r.id.slice(legacyPrefix.length))||!validatePalette(r.original)||!Number.isFinite(r.at))))throw Error('色卡迁移备份无效');
+ if(m?.colorAssets!==undefined){if(!Array.isArray(m.colorAssets)||m.colorAssets.length>10000||new Set(m.colorAssets.map(x=>x.id)).size!==m.colorAssets.length)throw Error('色彩资产列表无效');m.colorAssets.forEach(validateAsset);}
+ if(m?.parameterLibraries!==undefined){
+  if(!Array.isArray(m.parameterLibraries)||new Set(m.parameterLibraries.map(r=>r.id)).size!==m.parameterLibraries.length)throw Error('备份参数库列表无效');
+  m.parameterLibraries.forEach(validateSavedParameters);
+ }
+ if(m?.format!=='portrait-studio'||m.schema!==1)throw new Error('不是支持的人物卡工作台备份（版本1）');
+ for(const k of ['assets','images','cards','templates','jobs','creations'] as const){if(!Array.isArray(m[k])||m[k].length>10000)throw new Error('备份清单无效');const ids=new Set<string>();for(const e of m[k]){if(!safeId(e.id)||ids.has(e.id))throw new Error('备份包含无效或重复ID');ids.add(e.id);}}
+ const assets=new Set(m.assets.map(a=>a.id)),cards=new Set(m.cards.map(c=>c.id)),creations=new Set(m.creations.map(c=>c.id));
+ const requireAsset=(id:string)=>{if(!assets.has(id))throw new Error('备份存在丢失的图片引用');};
+ for(const a of m.assets){if(!['source','result','portrait'].includes(a.kind)||!['image/png','image/jpeg','image/webp'].includes(a.mime)||typeof a.name!=='string'||!Array.isArray(a.tags)||a.width<=0||a.height<=0)throw new Error('图片记录无效');if(!m.images.some(i=>i.id===a.id))throw new Error('图片文件清单不完整');}
+ for(const c of m.cards){if(!Array.isArray(c.sourceIds)||c.sourceIds.length<1||c.sourceIds.length>5||!Array.isArray(c.versions)||!c.sourceIds.includes(c.mainSourceId)||typeof c.name!=='string')throw new Error('人物卡记录无效');c.sourceIds.forEach(requireAsset);c.versions.forEach(v=>{if(!safeId(v.id))throw new Error('人物版本无效');requireAsset(v.assetId);});if(c.activeVersionId&&!c.versions.some(v=>v.id===c.activeVersionId&&v.confirmed))throw new Error('人物卡当前版本无效');}
+ for(const t of m.templates)validateTemplate(t);
+ for(const c of m.cards)if(c.referenceAssetIds!==undefined){const allowed=new Set([...c.sourceIds,...c.versions.filter(v=>v.confirmed).map(v=>v.assetId)]);if(!Array.isArray(c.referenceAssetIds)||c.referenceAssetIds.length>5||new Set(c.referenceAssetIds).size!==c.referenceAssetIds.length||c.referenceAssetIds.some(id=>!allowed.has(id)))throw new Error('人物参考选择无效');}
+ for(const e of [...m.jobs,...m.creations]){const s=e.snapshot;if(!s||!['prompt','reference'].includes(s.mode)||typeof s.prompt!=='string')throw new Error('创作快照无效');if(s.provider!==undefined&&!['codex','chatgpt','evolink'].includes(s.provider))throw new Error('快照生成通道无效');if(s.evolink!==undefined)evolinkOptions(s.evolink);if(s.sourceId)requireAsset(s.sourceId);if(s.initialSourceId)requireAsset(s.initialSourceId);for(const id of s.identity?.referenceIds??[])requireAsset(id);for(const r of normalizeModificationReferences(s.modificationReferences))requireAsset(r.assetId);if(s.preserveFrom)validatePreserveSelection(normalizePreserveSelection(s.preserveFrom));modificationText(s.modifications);for(const card of s.additionalIdentities??[]){if(!cards.has(card.cardId))throw new Error('备份缺少附加人物卡');card.referenceIds.forEach(requireAsset);}
+ if(s.identity&&!cards.has(s.identity.cardId))throw new Error('创作人物引用不完整');}
+ for(const {snapshot:s} of [...m.jobs,...m.creations]){
+  if(s.bodyTemplate||s.inputs?.bodyTemplateId){
+   const body=s.bodyTemplate;
+   if(!body||body.id!==s.inputs?.bodyTemplateId||!safeId(body.id)||typeof body.name!=='string'||!body.name.trim()||!Number.isInteger(body.version)||body.version<1||typeof body.instruction!=='string'||!body.instruction.trim()||body.instruction.length>24000||s.preparation||s.operation==='edit')throw new Error('身材模板快照无效');
+  }
+  if(s.generationRecipe){
+   const recipe=s.generationRecipe;
+   if(!s.inputs?.recipe||recipe.id!==s.inputs.generationRecipeId||!safeId(recipe.id)||typeof recipe.name!=='string'||!recipe.name.trim()||!Number.isInteger(recipe.version)||recipe.version<0||!s.prompt.trim()||s.preparation||s.operation==='edit')throw new Error('生图配方快照无效');
+  }else if(s.inputs?.generationRecipeId)throw new Error('缺少选中的生图配方快照');
+  if(s.panelPrompt!==undefined&&(!s.generationRecipe||s.inputs?.includePanelPrompt!==true||typeof s.panelPrompt!=='string'||s.panelPrompt.length>48000))throw new Error('主面板提示词快照无效');
+  if(s.inputs?.useExtraPrompt||s.generationExtraPrompt!==undefined){
+   if(!s.inputs?.useExtraPrompt||!generationExtraPromptText(s.generationExtraPrompt)||s.preparation||s.operation==='edit')throw new Error('生图附加提示词快照无效');
+  }
+  if(s.palette!==undefined&&!validatePalette(s.palette))throw new Error('任务色卡格式无效');
+  if(s.inputs){const inputs=normalizeGenerationInputs(s.inputs,s.mode);inputs.extraSourceIds?.forEach(requireAsset);inputs.extraWhiteIds?.forEach(requireAsset);inputs.extraDecomposeIds?.forEach(requireAsset);if(inputs.decomposeId)requireAsset(inputs.decomposeId);if(inputs.whiteId)requireAsset(inputs.whiteId);if(inputs.sketchId)requireAsset(inputs.sketchId);}
+  if(s.preparation){const p=s.preparation;if(!['reverse','decompose','white','sketch'].includes(p.kind)||p.referencePolicy!=='source-only'||typeof p.instruction!=='string'||!p.instruction.trim()||p.instruction.length>32768||!Number.isInteger(p.version)||p.version<0||!s.sourceId||s.count!==1||s.identity||s.modificationReferences?.length)throw new Error('加工快照无效');}
+ }
+ for(const r of cleanPrefs(m.prefs).quick.modificationReferences??[])requireAsset(r.assetId);
+ for(const c of m.creations){requireAsset(c.assetId);c.actualReferenceIds.forEach(requireAsset);if(c.parentId&&!creations.has(c.parentId))throw new Error('父作品引用不完整');}
+ for(const j of m.jobs){if(!['queued','loading','reversing','generating','done','failed','cancelled','interrupted'].includes(j.status))throw new Error('任务状态无效');j.resultIds.forEach(requireAsset);}
+ for(const j of m.jobs){
+  if(!['reverse','generate','quick','character','decompose','white','sketch'].includes(j.kind))throw new Error('加工任务类型无效');
+  if(j.snapshot.preparation&&j.snapshot.preparation.kind!==j.kind)throw new Error('加工任务类型与快照不匹配');
+  if(j.dependencies!==undefined){
+   if(j.kind!=='generate'||!Array.isArray(j.dependencies)||j.dependencies.length<1||j.dependencies.length>3||new Set(j.dependencies.map(d=>d.kind)).size!==j.dependencies.length||new Set(j.dependencies.map(d=>d.jobId)).size!==j.dependencies.length)throw new Error('加工依赖引用无效');
+   for(const d of j.dependencies){const dependency=m.jobs.find(p=>p.id===d.jobId);if(!safeId(d.jobId)||!dependency||dependency.id===j.id||dependency.kind!==d.kind||dependency.snapshot.preparation?.kind!==d.kind||dependency.dependencies||dependency.snapshot.sourceId!==j.snapshot.sourceId)throw new Error('加工依赖引用丢失或不匹配');}
+  }
+  if(j.dependenciesResolved!==undefined&&typeof j.dependenciesResolved!=='boolean')throw new Error('加工依赖状态无效');
+ }
+}
+export async function readBackup(bytes:Uint8Array):Promise<{manifest:Manifest;files:Record<string,Uint8Array>}>{
+ if(bytes.length>MAX_BACKUP)throw new Error('备份超过256MB');let total=0;
+ const files=unzipSync(bytes,{filter:file=>{if(file.name.includes('..')||file.name.startsWith('/')||file.name.includes('\\'))throw new Error('备份路径无效');total+=file.originalSize;if(total>MAX_BACKUP||file.originalSize>40*1024*1024)throw new Error('解压后的备份过大');return true;}});
+ if(!files['manifest.json'])throw new Error('找不到备份清单');const manifest=JSON.parse(strFromU8(files['manifest.json'])) as Manifest;validateManifest(manifest);
+ for(const image of manifest.images){if(image.path!==`images/${image.id}.bin`||image.thumbPath!==`thumbnails/${image.id}.webp`)throw new Error('图片文件路径无效');for(const [p,h] of [[image.path,image.hash],[image.thumbPath,image.thumbHash]])if(!files[p]||await sha256(files[p])!==h)throw new Error(`备份图片校验失败：${image.id}`);}
+ return {manifest,files};
+}
+export async function importBackup(db:Store,bytes:Uint8Array,policy:'keep'|'copy'):Promise<{counts:Record<string,number>;prefs:Preferences}>{
+ if(!['keep','copy'].includes(policy))throw new Error('请选择冲突处理方式');
+ const {manifest:m,files}=await readBackup(bytes);
+ const maps:Record<string,Map<string,string>>={};const existing:Record<string,Set<string>>={};const groups=new Map<string,string>();
+ for(const table of ['assets','cards','templates','jobs','creations'] as const){existing[table]=new Set((await db.all(table)).map(x=>x.id));maps[table]=new Map(m[table].map(x=>[x.id,policy==='copy'&&existing[table].has(x.id)?uid():x.id]));}
+ // "保留现有"必须保留相同内容，不能将新作品静默绑定到同ID的不同人物或图片。
+ if(policy==='keep')for(const table of ['assets','cards','templates'] as const)for(const value of m[table])if(existing[table].has(value.id)){
+  if(table==='assets'){const image=await db.get('images',value.id);const expected=m.images.find(i=>i.id===value.id)!;if(!image||await sha256(new Uint8Array(await image.blob.arrayBuffer()))!==expected.hash)throw new Error('发现同ID不同内容，请选择“另存副本”以保留完整创作关联');}
+  else {const current=await db.get(table,value.id);if(JSON.stringify(current)!==JSON.stringify(value))throw new Error('发现人物或模板版本冲突，请选择“另存副本”');}
+ }
+ const remap=(table:string,id:string)=>maps[table].get(id)??id;
+ if(policy==='keep')for(const id of new Set(m.jobs.flatMap(j=>j.dependencies?.map(d=>d.jobId)??[])))if(existing.jobs.has(id)){
+  const current=await db.get('jobs',id),incoming=m.jobs.find(j=>j.id===id)!;
+  if(!current||current.kind!==incoming.kind||JSON.stringify(current.snapshot)!==JSON.stringify(incoming.snapshot)||JSON.stringify(current.resultIds)!==JSON.stringify(incoming.resultIds))throw new Error('发现任务依赖冲突，请选择“另存副本”以保留本轮加工关联');
+ }
+ const remapIdentity=(card:NonNullable<Job['snapshot']['identity']>)=>({...card,cardId:remap('cards',card.cardId),referenceIds:card.referenceIds.map(id=>remap('assets',id)),sourceAssetId:card.sourceAssetId&&remap('assets',card.sourceAssetId),portraitAssetId:card.portraitAssetId&&remap('assets',card.portraitAssetId),portraitAssetIds:card.portraitAssetIds?.map(id=>remap('assets',id))});
+ const snapshot=(s:Job['snapshot'])=>({...s,...(s.additionalIdentities?{additionalIdentities:s.additionalIdentities.map(remapIdentity)}:{}),...(s.bodyTemplate?{bodyTemplate:{...s.bodyTemplate,id:remap('templates',s.bodyTemplate.id)}}:{}),...(s.generationRecipe?{generationRecipe:{...s.generationRecipe,id:remap('templates',s.generationRecipe.id)}}:{}),inputs:s.inputs&&{...s.inputs,...(s.inputs.bodyTemplateId?{bodyTemplateId:remap('templates',s.inputs.bodyTemplateId)}:{}),...(s.inputs.generationRecipeId?{generationRecipeId:remap('templates',s.inputs.generationRecipeId)}:{}),...(s.inputs.extraWhiteIds?{extraWhiteIds:s.inputs.extraWhiteIds.map(id=>remap('assets',id))}:{}),...(s.inputs.extraDecomposeIds?{extraDecomposeIds:s.inputs.extraDecomposeIds.map(id=>remap('assets',id))}:{}),...(s.inputs.additionalCardIds?{additionalCardIds:s.inputs.additionalCardIds.map(id=>remap('cards',id))}:{}),...(s.inputs.extraSourceIds?{extraSourceIds:s.inputs.extraSourceIds.map(id=>remap('assets',id))}:{}),decomposeId:s.inputs.decomposeId&&remap('assets',s.inputs.decomposeId),whiteId:s.inputs.whiteId&&remap('assets',s.inputs.whiteId),sketchId:s.inputs.sketchId&&remap('assets',s.inputs.sketchId)},sourceId:s.sourceId&&remap('assets',s.sourceId),initialSourceId:s.initialSourceId&&remap('assets',s.initialSourceId),parentCreationId:s.parentCreationId&&remap('creations',s.parentCreationId),modificationReferences:s.modificationReferences?.map(r=>({...r,assetId:remap('assets',r.assetId)})),identity:s.identity&&{...s.identity,cardId:remap('cards',s.identity.cardId),referenceIds:s.identity.referenceIds.map(id=>remap('assets',id)),portraitAssetId:s.identity.portraitAssetId&&remap('assets',s.identity.portraitAssetId),portraitAssetIds:s.identity.portraitAssetIds?.map(id=>remap('assets',id)),sourceAssetId:s.identity.sourceAssetId&&remap('assets',s.identity.sourceAssetId)}});
+ const ops:Parameters<Store['write']>[0]=[];const counts:Record<string,number>={};
+ for(const mkr of m.colorMigration??[]){const {id,...value}=mkr;ops.push({table:'meta',id,update:existing=>existing??{id,value}});}
+ for(const a of m.colorAssets??[]){const exists=await db.get('meta',colorPrefix+a.id);if(exists&&policy==='keep')continue;const copy={...a,id:exists?uid():a.id,sourceId:a.sourceId&&remap('assets',a.sourceId)};ops.push({table:'meta',value:{id:colorPrefix+copy.id,value:encodeAsset(copy)}});}
+ for(const record of m.parameterLibraries??[]){
+  let key='parameter-library:'+record.id,next=record;
+  if(await db.get('meta',key)){
+   if(policy==='keep')continue;
+   const id='lib-'+uid(),lib=record.config.library??builtinLibraries[record.id];
+   next={...record,id,config:{...record.config,library:{...lib,library_id:id,name:lib.name+'（副本）'}}};key='parameter-library:'+id;
+  }
+  ops.push({table:'meta',value:{id:key,value:next}});
+ }
+
+ for(const table of ['assets','cards','templates','jobs','creations'] as const){counts[table]=0;for(const v of m[table]){if(policy==='keep'&&existing[table].has(v.id))continue;let value:any={...v,id:remap(table,v.id)};
+  if(table==='assets'){value.creationId=value.creationId&&remap('creations',value.creationId);const i=m.images.find(i=>i.id===v.id)!;ops.push({table:'images',value:{id:value.id,blob:new Blob([files[i.path] as BlobPart],{type:i.mime}),thumb:new Blob([files[i.thumbPath] as BlobPart],{type:'image/webp'})}});}
+  if(table==='cards'){value.sourceIds=value.sourceIds.map((id:string)=>remap('assets',id));value.mainSourceId=remap('assets',value.mainSourceId);value.referenceAssetIds=value.referenceAssetIds?.map((id:string)=>remap('assets',id));value.versions=value.versions.map((x:any)=>({...x,assetId:remap('assets',x.assetId)}));}
+  if(table==='jobs'){value.preparationKey=undefined;value.dependencies=value.dependencies?.map((d:any)=>({...d,jobId:remap('jobs',d.jobId)}));value.retryOf=value.retryOf&&remap('jobs',value.retryOf);value.snapshot=snapshot(value.snapshot);value.resultIds=value.resultIds.map((id:string)=>remap('assets',id));value.characterTargetId=value.characterTargetId&&remap('cards',value.characterTargetId);if(policy==='copy'){if(!groups.has(value.groupId))groups.set(value.groupId,uid());value.groupId=groups.get(value.groupId);}if(['queued','loading','reversing','generating'].includes(value.status)){value.status='interrupted';value.stage='从备份恢复，需手动核对原任务；无法核对时请勿重发';}}
+  if(table==='creations'){value.snapshot=snapshot(value.snapshot);value.assetId=remap('assets',value.assetId);value.jobId=remap('jobs',value.jobId);value.parentId=value.parentId&&remap('creations',value.parentId);value.actualReferenceIds=value.actualReferenceIds.map((id:string)=>remap('assets',id));}
+  ops.push({table,value});counts[table]++;
+ }}
+ await db.write(ops);const prefs=cleanPrefs(m.prefs);if(prefs.quick.inputs?.bodyTemplateId)prefs.quick.inputs.bodyTemplateId=remap('templates',prefs.quick.inputs.bodyTemplateId);if(prefs.quick.inputs?.generationRecipeId)prefs.quick.inputs.generationRecipeId=remap('templates',prefs.quick.inputs.generationRecipeId);if(prefs.quick.inputs?.additionalCardIds)prefs.quick.inputs.additionalCardIds=prefs.quick.inputs.additionalCardIds.map(id=>remap('cards',id));prefs.quick.characterId=remap('cards',prefs.quick.characterId);prefs.quick.reverseTemplateId=remap('templates',prefs.quick.reverseTemplateId);prefs.quick.modificationReferences=prefs.quick.modificationReferences?.map(r=>({...r,assetId:remap('assets',r.assetId)}));prefs.defaultContinueId=remap('templates',prefs.defaultContinueId);prefs.maintenance=false;return {counts,prefs};
+}

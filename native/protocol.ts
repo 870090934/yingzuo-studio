@@ -1,0 +1,70 @@
+import {MAX_FRAME, CHUNK_BYTES, MAX_IMAGE_BYTES, MAX_IMAGES, PublicError, isKey, isJobId, isMime} from './types.ts';
+import type {NativeRequest} from './types.ts';
+import {evolinkOptions} from '../src/shared/evolink.ts';
+
+/** Four-byte unsigned little-endian length, followed by exactly that many UTF-8 bytes. */
+export class FrameDecoder {
+  private buffer = Buffer.alloc(0);
+  push(chunk: Uint8Array): unknown[] {
+    this.buffer = Buffer.concat([this.buffer, chunk]);
+    const frames: unknown[] = [];
+    while (this.buffer.length >= 4) {
+      const length = this.buffer.readUInt32LE(0);
+      if (length === 0 || length > MAX_FRAME) throw new PublicError('消息长度超出允许范围。');
+      if (this.buffer.length < length + 4) break;
+      const payload = this.buffer.subarray(4, 4 + length);
+      this.buffer = this.buffer.subarray(4 + length);
+      try { frames.push(JSON.parse(new TextDecoder('utf-8', {fatal: true}).decode(payload))); }
+      catch { throw new PublicError('消息不是有效的 UTF-8 JSON。'); }
+    }
+    return frames;
+  }
+  end(): void { if (this.buffer.length) throw new PublicError('连接结束时收到不完整消息。'); }
+}
+export function encodeFrame(value: unknown): Buffer {
+  const payload = Buffer.from(JSON.stringify(value), 'utf8');
+  if (payload.length >= MAX_FRAME) throw new PublicError('响应超过本机协议上限。');
+  const frame = Buffer.allocUnsafe(payload.length + 4);
+  frame.writeUInt32LE(payload.length, 0); payload.copy(frame, 4); return frame;
+}
+const operationKeys: Record<string, string[]> = {
+  'evolink.status': [], 'evolink.submit':['jobId','kind','prompt','images','ratio','options'],
+  'evolink.query':['jobId','recover'], 'evolink.cancel':['jobId'],
+  status: [], diagnostics: [], upload: ['key', 'offset', 'total', 'mime', 'data'],
+  submit: ['jobId', 'kind', 'prompt', 'images', 'ratio'], query: ['jobId'], cancel: ['jobId'], download: ['key', 'offset', 'length'],
+};
+const ratios = new Set(['auto', '1:1', '4:3', '3:4', '16:9', '9:16', '3:2', '2:3', '21:9', '9:21']);
+function integer(value: unknown, min: number, max: number): boolean { return Number.isSafeInteger(value) && Number(value) >= min && Number(value) <= max; }
+export function validateRequest(value: unknown): NativeRequest {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new PublicError('请求必须是 JSON 对象。');
+  const r = value as Record<string, unknown>;
+  if (typeof r.id !== 'string' || !/^[\w.-]{1,128}$/.test(r.id)) throw new PublicError('请求 id 无效。');
+  if (typeof r.op !== 'string' || !Object.hasOwn(operationKeys, r.op)) throw new PublicError('不支持此本机操作。');
+  const allowed = new Set(['id', 'op', ...operationKeys[r.op]!]);
+  if (Object.keys(r).some(key => !allowed.has(key))) throw new PublicError('请求包含不支持的字段；本机接口不接受命令或文件路径。');
+  if (['query','cancel','submit','evolink.query','evolink.cancel','evolink.submit'].includes(r.op)) if (!isJobId(r.jobId)) throw new PublicError('任务 ID 无效。');
+  if(r.op==='evolink.query'&&r.recover!==undefined&&typeof r.recover!=='boolean')throw new PublicError('核对参数无效');
+  if(r.op==='evolink.submit'){
+    if(r.kind==='reverse'&&(!Array.isArray(r.images)||r.images.length!==1||(r.images[0] as {role?:string})?.role!=='source'))throw new PublicError('Gemini 反推只接受一张主样片');
+    try{evolinkOptions(r.options);}catch(e){throw new PublicError((e as Error).message);}
+  }
+  if (r.op === 'upload' || r.op === 'download') if (!isKey(r.key)) throw new PublicError('图片键必须是 SHA-256，不接受文件路径。');
+  if (r.op === 'upload') {
+    if (!integer(r.total, 1, MAX_IMAGE_BYTES) || !integer(r.offset, 0, Number(r.total)) || !isMime(r.mime)) throw new PublicError('图片上传参数无效或图片超过 20 MiB。');
+    if (typeof r.data !== 'string' || r.data.length > Math.ceil(CHUNK_BYTES / 3) * 4 || !/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(r.data) || r.data.length === 0) throw new PublicError('图片分块不是有效 Base64，或超过 192 KiB。');
+    const decoded = Buffer.from(r.data, 'base64');
+    if (decoded.length > CHUNK_BYTES || decoded.toString('base64') !== r.data || Number(r.offset) + decoded.length > Number(r.total)) throw new PublicError('图片分块长度无效。');
+  }
+  if (r.op === 'download' && (!integer(r.offset, 0, MAX_IMAGE_BYTES) || (r.length !== undefined && !integer(r.length, 1, CHUNK_BYTES)))) throw new PublicError('下载分块参数无效。');
+  if (r.op === 'submit'||r.op==='evolink.submit') {
+    if (r.kind !== 'reverse' && r.kind !== 'generate') throw new PublicError('任务类型无效。');
+    if (typeof r.prompt !== 'string' || !r.prompt.trim() || r.prompt.length > 32768) throw new PublicError('提示词必须为 1–32768 个字符。');
+    if (typeof r.ratio !== 'string' || !ratios.has(r.ratio)) throw new PublicError('画面比例无效。');
+    if (!Array.isArray(r.images) || r.images.length > MAX_IMAGES) throw new PublicError(`一次最多使用 ${MAX_IMAGES} 张参考图片。`);
+    for (const image of r.images) {
+      if (!image || typeof image !== 'object' || Array.isArray(image) || Object.keys(image).some(k => k !== 'key' && k !== 'role') || !isKey(image.key) || (image.role !== 'source' && image.role !== 'identity')) throw new PublicError('参考图片或角色无效。');
+    }
+    if (r.kind === 'reverse' && r.images.length === 0) throw new PublicError('反推至少需要一张图片。');
+  }
+  return r as NativeRequest;
+}

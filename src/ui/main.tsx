@@ -1,0 +1,11 @@
+import {createRoot} from 'react-dom/client';
+import {Studio} from './color-studio/Studio';
+import {App} from './App';
+import './styles.css';
+import './color-studio/studio.css';
+import './vertical-configurator.css';
+
+const root=document.getElementById('root');
+if(!root)throw new Error('找不到工作台入口');
+const args=new URLSearchParams(location.search);
+createRoot(root).render(args.get('tool')==='color-studio'?<Studio sourceId={args.get('source')??undefined} startPhoto={args.has('source')} onClose={()=>window.close()}/>:<App/>);

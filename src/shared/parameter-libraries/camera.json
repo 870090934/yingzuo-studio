@@ -1,0 +1,1677 @@
+{
+  "schema_version": "1.0.0",
+  "library_id": "camera_variation",
+  "name": "镜头变化摄影",
+  "notes": [
+    "焦距均为全画幅等效焦距。",
+    "拍摄距离为镜头至人物主体的实际距离。",
+    "左右以人物自身方向为准。",
+    "焦距、距离、景别及景深描述为参考，实际结果依赖拍摄条件。"
+  ],
+  "variables": [
+    {
+      "id": "focal_length",
+      "name": "镜头焦距",
+      "placeholder": "{{镜头焦距}}",
+      "options": [
+        {
+          "id": "F01",
+          "name": "12mm极端超广角",
+          "prompt": "12mm极端超广角镜头，极宽视野，强烈的近大远小关系，保留真实的边缘透视拉伸。",
+          "description": "12mm极端超广角镜头，极宽视野，强烈的近大远小关系，保留真实的边缘透视拉伸。",
+          "visual_effect": "12mm极端超广角镜头，极宽视野，强烈的近大远小关系，保留真实的边缘透视拉伸。",
+          "recommended_usage": "需要12mm极端超广角效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "12mm极端超广角",
+          "preview_image": null
+        },
+        {
+          "id": "F02",
+          "name": "14mm超广角",
+          "prompt": "14mm超广角镜头，大范围环境视野，明显的空间纵深与近远尺度差异。",
+          "description": "14mm超广角镜头，大范围环境视野，明显的空间纵深与近远尺度差异。",
+          "visual_effect": "14mm超广角镜头，大范围环境视野，明显的空间纵深与近远尺度差异。",
+          "recommended_usage": "需要14mm超广角效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "14mm超广角",
+          "preview_image": null
+        },
+        {
+          "id": "F03",
+          "name": "16mm超广角",
+          "prompt": "16mm超广角镜头，宽阔的空间表现，较明显的广角透视。",
+          "description": "16mm超广角镜头，宽阔的空间表现，较明显的广角透视。",
+          "visual_effect": "16mm超广角镜头，宽阔的空间表现，较明显的广角透视。",
+          "recommended_usage": "需要16mm超广角效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "16mm超广角",
+          "preview_image": null
+        },
+        {
+          "id": "F04",
+          "name": "18mm超广角",
+          "prompt": "18mm超广角定焦镜头，宽阔视野，强调人物与环境的空间关系。",
+          "description": "18mm超广角定焦镜头，宽阔视野，强调人物与环境的空间关系。",
+          "visual_effect": "18mm超广角定焦镜头，宽阔视野，强调人物与环境的空间关系。",
+          "recommended_usage": "需要18mm超广角效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "18mm超广角",
+          "preview_image": null
+        },
+        {
+          "id": "F05",
+          "name": "20mm超广角",
+          "prompt": "20mm广角定焦镜头，保留明显的空间纵深与自然广角透视。",
+          "description": "20mm广角定焦镜头，保留明显的空间纵深与自然广角透视。",
+          "visual_effect": "20mm广角定焦镜头，保留明显的空间纵深与自然广角透视。",
+          "recommended_usage": "需要20mm超广角效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "20mm超广角",
+          "preview_image": null
+        },
+        {
+          "id": "F06",
+          "name": "24mm广角",
+          "prompt": "24mm广角镜头，兼顾人物与周围环境，具有自然的手机主摄式视角。",
+          "description": "24mm广角镜头，兼顾人物与周围环境，具有自然的手机主摄式视角。",
+          "visual_effect": "24mm广角镜头，兼顾人物与周围环境，具有自然的手机主摄式视角。",
+          "recommended_usage": "需要24mm广角效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "24mm广角",
+          "preview_image": null
+        },
+        {
+          "id": "F07",
+          "name": "28mm广角",
+          "prompt": "28mm广角镜头，自然环境人像视角，保留适度空间纵深。",
+          "description": "28mm广角镜头，自然环境人像视角，保留适度空间纵深。",
+          "visual_effect": "28mm广角镜头，自然环境人像视角，保留适度空间纵深。",
+          "recommended_usage": "需要28mm广角效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "28mm广角",
+          "preview_image": null
+        },
+        {
+          "id": "F08",
+          "name": "35mm人文镜头",
+          "prompt": "35mm定焦镜头，人物与环境比例协调，具有自然的生活纪实摄影视角。",
+          "description": "35mm定焦镜头，人物与环境比例协调，具有自然的生活纪实摄影视角。",
+          "visual_effect": "35mm定焦镜头，人物与环境比例协调，具有自然的生活纪实摄影视角。",
+          "recommended_usage": "需要35mm人文镜头效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "35mm人文镜头",
+          "preview_image": null
+        },
+        {
+          "id": "F09",
+          "name": "40mm标准广角",
+          "prompt": "40mm定焦镜头，视角自然，兼顾人物主体与环境信息。",
+          "description": "40mm定焦镜头，视角自然，兼顾人物主体与环境信息。",
+          "visual_effect": "40mm定焦镜头，视角自然，兼顾人物主体与环境信息。",
+          "recommended_usage": "需要40mm标准广角效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "40mm标准广角",
+          "preview_image": null
+        },
+        {
+          "id": "F10",
+          "name": "50mm标准镜头",
+          "prompt": "50mm标准定焦镜头，适中的视野，人物与环境具有自然的视觉比例。",
+          "description": "50mm标准定焦镜头，适中的视野，人物与环境具有自然的视觉比例。",
+          "visual_effect": "50mm标准定焦镜头，适中的视野，人物与环境具有自然的视觉比例。",
+          "recommended_usage": "需要50mm标准镜头效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "50mm标准镜头",
+          "preview_image": null
+        },
+        {
+          "id": "F11",
+          "name": "58mm标准人像",
+          "prompt": "58mm定焦镜头，视野略微收窄，主体相对集中。",
+          "description": "58mm定焦镜头，视野略微收窄，主体相对集中。",
+          "visual_effect": "58mm定焦镜头，视野略微收窄，主体相对集中。",
+          "recommended_usage": "需要58mm标准人像效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "58mm标准人像",
+          "preview_image": null
+        },
+        {
+          "id": "F12",
+          "name": "70mm中焦",
+          "prompt": "70mm中焦镜头，减少周围环境范围，突出人物主体。",
+          "description": "70mm中焦镜头，减少周围环境范围，突出人物主体。",
+          "visual_effect": "70mm中焦镜头，减少周围环境范围，突出人物主体。",
+          "recommended_usage": "需要70mm中焦效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "70mm中焦",
+          "preview_image": null
+        },
+        {
+          "id": "F13",
+          "name": "85mm人像镜头",
+          "prompt": "85mm中长焦镜头，适合较远机位的人像摄影，人物面部比例自然。",
+          "description": "85mm中长焦镜头，适合较远机位的人像摄影，人物面部比例自然。",
+          "visual_effect": "85mm中长焦镜头，适合较远机位的人像摄影，人物面部比例自然。",
+          "recommended_usage": "需要85mm人像镜头效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "85mm人像镜头",
+          "preview_image": null
+        },
+        {
+          "id": "F14",
+          "name": "105mm中长焦",
+          "prompt": "105mm中长焦镜头，视野集中，适合远距离人像与局部特写。",
+          "description": "105mm中长焦镜头，视野集中，适合远距离人像与局部特写。",
+          "visual_effect": "105mm中长焦镜头，视野集中，适合远距离人像与局部特写。",
+          "recommended_usage": "需要105mm中长焦效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "105mm中长焦",
+          "preview_image": null
+        },
+        {
+          "id": "F15",
+          "name": "135mm长焦",
+          "prompt": "135mm长焦镜头，窄视野，适合远距离拍摄，结合较远机位形成明显的空间压缩观感。",
+          "description": "135mm长焦镜头，窄视野，适合远距离拍摄，结合较远机位形成明显的空间压缩观感。",
+          "visual_effect": "135mm长焦镜头，窄视野，适合远距离拍摄，结合较远机位形成明显的空间压缩观感。",
+          "recommended_usage": "需要135mm长焦效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "135mm长焦",
+          "preview_image": null
+        },
+        {
+          "id": "F16",
+          "name": "200mm长焦",
+          "prompt": "200mm长焦镜头，远距离取景，主体集中，前后景视觉距离相对压缩。",
+          "description": "200mm长焦镜头，远距离取景，主体集中，前后景视觉距离相对压缩。",
+          "visual_effect": "200mm长焦镜头，远距离取景，主体集中，前后景视觉距离相对压缩。",
+          "recommended_usage": "需要200mm长焦效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "200mm长焦",
+          "preview_image": null
+        },
+        {
+          "id": "F17",
+          "name": "8mm鱼眼镜头",
+          "prompt": "8mm鱼眼镜头，极端宽广视野，具有明显的弧形畸变与特殊空间表现。",
+          "description": "8mm鱼眼镜头，极端宽广视野，具有明显的弧形畸变与特殊空间表现。",
+          "visual_effect": "8mm鱼眼镜头，极端宽广视野，具有明显的弧形畸变与特殊空间表现。",
+          "recommended_usage": "需要8mm鱼眼镜头效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "8mm鱼眼镜头",
+          "preview_image": null
+        }
+      ],
+      "control_content": "全画幅等效焦距与视野",
+      "description": "控制全画幅等效焦距与视野。",
+      "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "shot_size",
+      "name": "拍摄景别",
+      "placeholder": "{{拍摄景别}}",
+      "options": [
+        {
+          "id": "S01",
+          "name": "极远景",
+          "prompt": "人物仅占画面高度约5%–15%，环境是主要视觉内容。",
+          "description": "人物仅占画面高度约5%–15%，环境是主要视觉内容。",
+          "visual_effect": "人物仅占画面高度约5%–15%，环境是主要视觉内容。",
+          "recommended_usage": "需要极远景效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "极远景",
+          "preview_image": null
+        },
+        {
+          "id": "S02",
+          "name": "大远景",
+          "prompt": "人物占画面高度约15%–30%，大面积呈现周围空间。",
+          "description": "人物占画面高度约15%–30%，大面积呈现周围空间。",
+          "visual_effect": "人物占画面高度约15%–30%，大面积呈现周围空间。",
+          "recommended_usage": "需要大远景效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "大远景",
+          "preview_image": null
+        },
+        {
+          "id": "S03",
+          "name": "远景",
+          "prompt": "人物占画面高度约30%–50%，完整保留人物与环境。",
+          "description": "人物占画面高度约30%–50%，完整保留人物与环境。",
+          "visual_effect": "人物占画面高度约30%–50%，完整保留人物与环境。",
+          "recommended_usage": "需要远景效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "远景",
+          "preview_image": null
+        },
+        {
+          "id": "S04",
+          "name": "环境全景",
+          "prompt": "完整人物入镜，同时保留充足的周围环境。",
+          "description": "完整人物入镜，同时保留充足的周围环境。",
+          "visual_effect": "完整人物入镜，同时保留充足的周围环境。",
+          "recommended_usage": "需要环境全景效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "环境全景",
+          "preview_image": null
+        },
+        {
+          "id": "S05",
+          "name": "标准全身景",
+          "prompt": "从头顶到脚部完整入镜，人物是画面主要主体。",
+          "description": "从头顶到脚部完整入镜，人物是画面主要主体。",
+          "visual_effect": "从头顶到脚部完整入镜，人物是画面主要主体。",
+          "recommended_usage": "需要标准全身景效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "标准全身景",
+          "preview_image": null
+        },
+        {
+          "id": "S06",
+          "name": "七分身景",
+          "prompt": "从头顶至小腿中段入镜。",
+          "description": "从头顶至小腿中段入镜。",
+          "visual_effect": "从头顶至小腿中段入镜。",
+          "recommended_usage": "需要七分身景效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "七分身景",
+          "preview_image": null
+        },
+        {
+          "id": "S07",
+          "name": "中全景",
+          "prompt": "从头顶至膝盖附近入镜。",
+          "description": "从头顶至膝盖附近入镜。",
+          "visual_effect": "从头顶至膝盖附近入镜。",
+          "recommended_usage": "需要中全景效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "中全景",
+          "preview_image": null
+        },
+        {
+          "id": "S08",
+          "name": "美式中景",
+          "prompt": "从头顶至大腿中段入镜。",
+          "description": "从头顶至大腿中段入镜。",
+          "visual_effect": "从头顶至大腿中段入镜。",
+          "recommended_usage": "需要美式中景效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "美式中景",
+          "preview_image": null
+        },
+        {
+          "id": "S09",
+          "name": "半身中景",
+          "prompt": "从头顶至腰部或髋部附近入镜。",
+          "description": "从头顶至腰部或髋部附近入镜。",
+          "visual_effect": "从头顶至腰部或髋部附近入镜。",
+          "recommended_usage": "需要半身中景效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "半身中景",
+          "preview_image": null
+        },
+        {
+          "id": "S10",
+          "name": "中近景",
+          "prompt": "从头顶至胸口附近入镜。",
+          "description": "从头顶至胸口附近入镜。",
+          "visual_effect": "从头顶至胸口附近入镜。",
+          "recommended_usage": "需要中近景效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "中近景",
+          "preview_image": null
+        },
+        {
+          "id": "S11",
+          "name": "头肩近景",
+          "prompt": "头部与肩部入镜，突出面部与表情。",
+          "description": "头部与肩部入镜，突出面部与表情。",
+          "visual_effect": "头部与肩部入镜，突出面部与表情。",
+          "recommended_usage": "需要头肩近景效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "头肩近景",
+          "preview_image": null
+        },
+        {
+          "id": "S12",
+          "name": "面部特写",
+          "prompt": "面部占据画面主要面积，突出五官细节。",
+          "description": "面部占据画面主要面积，突出五官细节。",
+          "visual_effect": "面部占据画面主要面积，突出五官细节。",
+          "recommended_usage": "需要面部特写效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "面部特写",
+          "preview_image": null
+        },
+        {
+          "id": "S13",
+          "name": "局部特写",
+          "prompt": "仅拍摄指定身体部位、服装结构或配饰，保留真实的局部透视。",
+          "description": "仅拍摄指定身体部位、服装结构或配饰，保留真实的局部透视。",
+          "visual_effect": "仅拍摄指定身体部位、服装结构或配饰，保留真实的局部透视。",
+          "recommended_usage": "需要局部特写效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "局部特写",
+          "preview_image": null
+        },
+        {
+          "id": "S14",
+          "name": "极近特写",
+          "prompt": "指定局部占据画面绝大部分，突出表面纹理与微观细节。",
+          "description": "指定局部占据画面绝大部分，突出表面纹理与微观细节。",
+          "visual_effect": "指定局部占据画面绝大部分，突出表面纹理与微观细节。",
+          "recommended_usage": "需要极近特写效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "极近特写",
+          "preview_image": null
+        },
+        {
+          "id": "S15",
+          "name": "微距摄影",
+          "prompt": "微距级局部取景，突出细小材质结构，景深符合微距拍摄特性。",
+          "description": "微距级局部取景，突出细小材质结构，景深符合微距拍摄特性。",
+          "visual_effect": "微距级局部取景，突出细小材质结构，景深符合微距拍摄特性。",
+          "recommended_usage": "需要微距摄影效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "微距摄影",
+          "preview_image": null
+        }
+      ],
+      "control_content": "人物在画面中的占比与裁切范围",
+      "description": "控制人物在画面中的占比与裁切范围。",
+      "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "distance",
+      "name": "拍摄距离",
+      "placeholder": "{{拍摄距离}}",
+      "options": [
+        {
+          "id": "D01",
+          "name": "极近距离",
+          "prompt": "镜头距离人物约15–25厘米，保留真实近距离透视。",
+          "description": "镜头距离人物约15–25厘米，保留真实近距离透视。",
+          "visual_effect": "镜头距离人物约15–25厘米，保留真实近距离透视。",
+          "recommended_usage": "需要极近距离效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "极近距离",
+          "preview_image": null
+        },
+        {
+          "id": "D02",
+          "name": "近距离",
+          "prompt": "镜头距离人物约30–50厘米。",
+          "description": "镜头距离人物约30–50厘米。",
+          "visual_effect": "镜头距离人物约30–50厘米。",
+          "recommended_usage": "需要近距离效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "近距离",
+          "preview_image": null
+        },
+        {
+          "id": "D03",
+          "name": "自拍距离",
+          "prompt": "镜头距离人物约50–80厘米。",
+          "description": "镜头距离人物约50–80厘米。",
+          "visual_effect": "镜头距离人物约50–80厘米。",
+          "recommended_usage": "需要自拍距离效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "自拍距离",
+          "preview_image": null
+        },
+        {
+          "id": "D04",
+          "name": "一米距离",
+          "prompt": "镜头距离人物约1米。",
+          "description": "镜头距离人物约1米。",
+          "visual_effect": "镜头距离人物约1米。",
+          "recommended_usage": "需要一米距离效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "一米距离",
+          "preview_image": null
+        },
+        {
+          "id": "D05",
+          "name": "近中距离",
+          "prompt": "镜头距离人物约1.5米。",
+          "description": "镜头距离人物约1.5米。",
+          "visual_effect": "镜头距离人物约1.5米。",
+          "recommended_usage": "需要近中距离效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "近中距离",
+          "preview_image": null
+        },
+        {
+          "id": "D06",
+          "name": "两米距离",
+          "prompt": "镜头距离人物约2米。",
+          "description": "镜头距离人物约2米。",
+          "visual_effect": "镜头距离人物约2米。",
+          "recommended_usage": "需要两米距离效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "两米距离",
+          "preview_image": null
+        },
+        {
+          "id": "D07",
+          "name": "三米距离",
+          "prompt": "镜头距离人物约3米。",
+          "description": "镜头距离人物约3米。",
+          "visual_effect": "镜头距离人物约3米。",
+          "recommended_usage": "需要三米距离效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "三米距离",
+          "preview_image": null
+        },
+        {
+          "id": "D08",
+          "name": "四米距离",
+          "prompt": "镜头距离人物约4米。",
+          "description": "镜头距离人物约4米。",
+          "visual_effect": "镜头距离人物约4米。",
+          "recommended_usage": "需要四米距离效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "四米距离",
+          "preview_image": null
+        },
+        {
+          "id": "D09",
+          "name": "五至六米距离",
+          "prompt": "相机实际后移至距离人物5–6米的位置。",
+          "description": "相机实际后移至距离人物5–6米的位置。",
+          "visual_effect": "相机实际后移至距离人物5–6米的位置。",
+          "recommended_usage": "需要五至六米距离效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "五至六米距离",
+          "preview_image": null
+        },
+        {
+          "id": "D10",
+          "name": "中远距离",
+          "prompt": "镜头距离人物约8–10米。",
+          "description": "镜头距离人物约8–10米。",
+          "visual_effect": "镜头距离人物约8–10米。",
+          "recommended_usage": "需要中远距离效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "中远距离",
+          "preview_image": null
+        },
+        {
+          "id": "D11",
+          "name": "远距离",
+          "prompt": "镜头距离人物约15–20米。",
+          "description": "镜头距离人物约15–20米。",
+          "visual_effect": "镜头距离人物约15–20米。",
+          "recommended_usage": "需要远距离效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "远距离",
+          "preview_image": null
+        },
+        {
+          "id": "D12",
+          "name": "超远距离",
+          "prompt": "镜头距离人物约30–50米。",
+          "description": "镜头距离人物约30–50米。",
+          "visual_effect": "镜头距离人物约30–50米。",
+          "recommended_usage": "需要超远距离效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "超远距离",
+          "preview_image": null
+        }
+      ],
+      "control_content": "镜头至主体实际距离",
+      "description": "控制镜头至主体实际距离。",
+      "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "height",
+      "name": "机位高度",
+      "placeholder": "{{机位高度}}",
+      "options": [
+        {
+          "id": "H01",
+          "name": "贴地机位",
+          "prompt": "相机距离地面约5–15厘米。",
+          "description": "相机距离地面约5–15厘米。",
+          "visual_effect": "相机距离地面约5–15厘米。",
+          "recommended_usage": "需要贴地机位效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "贴地机位",
+          "preview_image": null
+        },
+        {
+          "id": "H02",
+          "name": "膝盖机位",
+          "prompt": "相机位于人物膝盖附近高度。",
+          "description": "相机位于人物膝盖附近高度。",
+          "visual_effect": "相机位于人物膝盖附近高度。",
+          "recommended_usage": "需要膝盖机位效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "膝盖机位",
+          "preview_image": null
+        },
+        {
+          "id": "H03",
+          "name": "髋部机位",
+          "prompt": "相机位于人物髋部附近高度。",
+          "description": "相机位于人物髋部附近高度。",
+          "visual_effect": "相机位于人物髋部附近高度。",
+          "recommended_usage": "需要髋部机位效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "髋部机位",
+          "preview_image": null
+        },
+        {
+          "id": "H04",
+          "name": "腰部机位",
+          "prompt": "相机与人物腰部基本同高。",
+          "description": "相机与人物腰部基本同高。",
+          "visual_effect": "相机与人物腰部基本同高。",
+          "recommended_usage": "需要腰部机位效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "腰部机位",
+          "preview_image": null
+        },
+        {
+          "id": "H05",
+          "name": "胸口机位",
+          "prompt": "相机与人物胸口基本同高。",
+          "description": "相机与人物胸口基本同高。",
+          "visual_effect": "相机与人物胸口基本同高。",
+          "recommended_usage": "需要胸口机位效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "胸口机位",
+          "preview_image": null
+        },
+        {
+          "id": "H06",
+          "name": "肩部机位",
+          "prompt": "相机与人物肩部基本同高。",
+          "description": "相机与人物肩部基本同高。",
+          "visual_effect": "相机与人物肩部基本同高。",
+          "recommended_usage": "需要肩部机位效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "肩部机位",
+          "preview_image": null
+        },
+        {
+          "id": "H07",
+          "name": "眼平机位",
+          "prompt": "相机与人物眼睛基本同高。",
+          "description": "相机与人物眼睛基本同高。",
+          "visual_effect": "相机与人物眼睛基本同高。",
+          "recommended_usage": "需要眼平机位效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "眼平机位",
+          "preview_image": null
+        },
+        {
+          "id": "H08",
+          "name": "高机位",
+          "prompt": "相机位于人物头顶以上约30–60厘米。",
+          "description": "相机位于人物头顶以上约30–60厘米。",
+          "visual_effect": "相机位于人物头顶以上约30–60厘米。",
+          "recommended_usage": "需要高机位效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "高机位",
+          "preview_image": null
+        },
+        {
+          "id": "H09",
+          "name": "超高机位",
+          "prompt": "相机位于人物头顶以上约1–2米。",
+          "description": "相机位于人物头顶以上约1–2米。",
+          "visual_effect": "相机位于人物头顶以上约1–2米。",
+          "recommended_usage": "需要超高机位效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "超高机位",
+          "preview_image": null
+        },
+        {
+          "id": "H10",
+          "name": "正上方机位",
+          "prompt": "相机位于人物主体正上方。",
+          "description": "相机位于人物主体正上方。",
+          "visual_effect": "相机位于人物主体正上方。",
+          "recommended_usage": "需要正上方机位效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "正上方机位",
+          "preview_image": null
+        },
+        {
+          "id": "H11",
+          "name": "原始机位高度",
+          "prompt": "保持原图相机高度不变。",
+          "description": "保持原图相机高度不变。",
+          "visual_effect": "保持原图相机高度不变。",
+          "recommended_usage": "需要原始机位高度效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "原始机位高度",
+          "preview_image": null
+        }
+      ],
+      "control_content": "相机相对人物高度",
+      "description": "控制相机相对人物高度。",
+      "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "direction",
+      "name": "拍摄方向",
+      "placeholder": "{{拍摄方向}}",
+      "options": [
+        {
+          "id": "A01",
+          "name": "正面",
+          "prompt": "相机位于人物正前方0°位置。",
+          "description": "相机位于人物正前方0°位置。",
+          "visual_effect": "相机位于人物正前方0°位置。",
+          "recommended_usage": "需要正面效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "正面",
+          "preview_image": null
+        },
+        {
+          "id": "A02",
+          "name": "轻微侧前方",
+          "prompt": "相机位于人物正面偏侧15°–30°位置。",
+          "description": "相机位于人物正面偏侧15°–30°位置。",
+          "visual_effect": "相机位于人物正面偏侧15°–30°位置。",
+          "recommended_usage": "需要轻微侧前方效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "轻微侧前方",
+          "preview_image": null
+        },
+        {
+          "id": "A03",
+          "name": "左前方45°",
+          "prompt": "相机位于人物左前方45°位置。",
+          "description": "相机位于人物左前方45°位置。",
+          "visual_effect": "相机位于人物左前方45°位置。",
+          "recommended_usage": "需要左前方45°效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "左前方45°",
+          "preview_image": null
+        },
+        {
+          "id": "A04",
+          "name": "右前方45°",
+          "prompt": "相机位于人物右前方45°位置。",
+          "description": "相机位于人物右前方45°位置。",
+          "visual_effect": "相机位于人物右前方45°位置。",
+          "recommended_usage": "需要右前方45°效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "右前方45°",
+          "preview_image": null
+        },
+        {
+          "id": "A05",
+          "name": "左侧面",
+          "prompt": "相机位于人物左侧90°位置。",
+          "description": "相机位于人物左侧90°位置。",
+          "visual_effect": "相机位于人物左侧90°位置。",
+          "recommended_usage": "需要左侧面效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "左侧面",
+          "preview_image": null
+        },
+        {
+          "id": "A06",
+          "name": "右侧面",
+          "prompt": "相机位于人物右侧90°位置。",
+          "description": "相机位于人物右侧90°位置。",
+          "visual_effect": "相机位于人物右侧90°位置。",
+          "recommended_usage": "需要右侧面效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "右侧面",
+          "preview_image": null
+        },
+        {
+          "id": "A07",
+          "name": "左后方135°",
+          "prompt": "相机位于人物左后方135°位置。",
+          "description": "相机位于人物左后方135°位置。",
+          "visual_effect": "相机位于人物左后方135°位置。",
+          "recommended_usage": "需要左后方135°效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "左后方135°",
+          "preview_image": null
+        },
+        {
+          "id": "A08",
+          "name": "右后方135°",
+          "prompt": "相机位于人物右后方135°位置。",
+          "description": "相机位于人物右后方135°位置。",
+          "visual_effect": "相机位于人物右后方135°位置。",
+          "recommended_usage": "需要右后方135°效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "右后方135°",
+          "preview_image": null
+        },
+        {
+          "id": "A09",
+          "name": "正背面",
+          "prompt": "相机位于人物正后方180°位置。",
+          "description": "相机位于人物正后方180°位置。",
+          "visual_effect": "相机位于人物正后方180°位置。",
+          "recommended_usage": "需要正背面效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "正背面",
+          "preview_image": null
+        },
+        {
+          "id": "A10",
+          "name": "原始方向",
+          "prompt": "保持原图相机拍摄方向不变。",
+          "description": "保持原图相机拍摄方向不变。",
+          "visual_effect": "保持原图相机拍摄方向不变。",
+          "recommended_usage": "需要原始方向效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "原始方向",
+          "preview_image": null
+        }
+      ],
+      "control_content": "相机绕人物的水平观察方向",
+      "description": "控制相机绕人物的水平观察方向。",
+      "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "tilt",
+      "name": "俯仰角度",
+      "placeholder": "{{俯仰角度}}",
+      "options": [
+        {
+          "id": "T01",
+          "name": "水平拍摄",
+          "prompt": "镜头光轴保持水平，0°俯仰角。",
+          "description": "镜头光轴保持水平，0°俯仰角。",
+          "visual_effect": "镜头光轴保持水平，0°俯仰角。",
+          "recommended_usage": "需要水平拍摄效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "水平拍摄",
+          "preview_image": null
+        },
+        {
+          "id": "T02",
+          "name": "轻微俯拍",
+          "prompt": "镜头向下倾斜约15°。",
+          "description": "镜头向下倾斜约15°。",
+          "visual_effect": "镜头向下倾斜约15°。",
+          "recommended_usage": "需要轻微俯拍效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "轻微俯拍",
+          "preview_image": null
+        },
+        {
+          "id": "T03",
+          "name": "中度俯拍",
+          "prompt": "镜头向下倾斜约30°。",
+          "description": "镜头向下倾斜约30°。",
+          "visual_effect": "镜头向下倾斜约30°。",
+          "recommended_usage": "需要中度俯拍效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "中度俯拍",
+          "preview_image": null
+        },
+        {
+          "id": "T04",
+          "name": "45°俯拍",
+          "prompt": "镜头向下倾斜约45°。",
+          "description": "镜头向下倾斜约45°。",
+          "visual_effect": "镜头向下倾斜约45°。",
+          "recommended_usage": "需要45°俯拍效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "45°俯拍",
+          "preview_image": null
+        },
+        {
+          "id": "T05",
+          "name": "大角度俯拍",
+          "prompt": "镜头向下倾斜约60°。",
+          "description": "镜头向下倾斜约60°。",
+          "visual_effect": "镜头向下倾斜约60°。",
+          "recommended_usage": "需要大角度俯拍效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "大角度俯拍",
+          "preview_image": null
+        },
+        {
+          "id": "T06",
+          "name": "垂直顶拍",
+          "prompt": "镜头垂直向下90°拍摄。",
+          "description": "镜头垂直向下90°拍摄。",
+          "visual_effect": "镜头垂直向下90°拍摄。",
+          "recommended_usage": "需要垂直顶拍效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "垂直顶拍",
+          "preview_image": null
+        },
+        {
+          "id": "T07",
+          "name": "轻微仰拍",
+          "prompt": "镜头向上倾斜约15°。",
+          "description": "镜头向上倾斜约15°。",
+          "visual_effect": "镜头向上倾斜约15°。",
+          "recommended_usage": "需要轻微仰拍效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "轻微仰拍",
+          "preview_image": null
+        },
+        {
+          "id": "T08",
+          "name": "中度仰拍",
+          "prompt": "镜头向上倾斜约30°。",
+          "description": "镜头向上倾斜约30°。",
+          "visual_effect": "镜头向上倾斜约30°。",
+          "recommended_usage": "需要中度仰拍效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "中度仰拍",
+          "preview_image": null
+        },
+        {
+          "id": "T09",
+          "name": "45°仰拍",
+          "prompt": "镜头向上倾斜约45°。",
+          "description": "镜头向上倾斜约45°。",
+          "visual_effect": "镜头向上倾斜约45°。",
+          "recommended_usage": "需要45°仰拍效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "45°仰拍",
+          "preview_image": null
+        },
+        {
+          "id": "T10",
+          "name": "大角度仰拍",
+          "prompt": "镜头向上倾斜约60°。",
+          "description": "镜头向上倾斜约60°。",
+          "visual_effect": "镜头向上倾斜约60°。",
+          "recommended_usage": "需要大角度仰拍效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "大角度仰拍",
+          "preview_image": null
+        },
+        {
+          "id": "T11",
+          "name": "垂直仰拍",
+          "prompt": "镜头垂直向上90°拍摄。",
+          "description": "镜头垂直向上90°拍摄。",
+          "visual_effect": "镜头垂直向上90°拍摄。",
+          "recommended_usage": "需要垂直仰拍效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "垂直仰拍",
+          "preview_image": null
+        },
+        {
+          "id": "T12",
+          "name": "原始俯仰角",
+          "prompt": "保持原图镜头俯仰角度。",
+          "description": "保持原图镜头俯仰角度。",
+          "visual_effect": "保持原图镜头俯仰角度。",
+          "recommended_usage": "需要原始俯仰角效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "原始俯仰角",
+          "preview_image": null
+        }
+      ],
+      "control_content": "镜头俯仰角度",
+      "description": "控制镜头俯仰角度。",
+      "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "composition",
+      "name": "画面构图",
+      "placeholder": "{{画面构图}}",
+      "options": [
+        {
+          "id": "C01",
+          "name": "中心构图",
+          "prompt": "人物主体位于画面中心区域，视觉重心集中。",
+          "description": "人物主体位于画面中心区域，视觉重心集中。",
+          "visual_effect": "人物主体位于画面中心区域，视觉重心集中。",
+          "recommended_usage": "需要中心构图效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "中心构图",
+          "preview_image": null
+        },
+        {
+          "id": "C02",
+          "name": "左三分构图",
+          "prompt": "人物位于画面左侧三分线附近，右侧保留环境空间。",
+          "description": "人物位于画面左侧三分线附近，右侧保留环境空间。",
+          "visual_effect": "人物位于画面左侧三分线附近，右侧保留环境空间。",
+          "recommended_usage": "需要左三分构图效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "左三分构图",
+          "preview_image": null
+        },
+        {
+          "id": "C03",
+          "name": "右三分构图",
+          "prompt": "人物位于画面右侧三分线附近，左侧保留环境空间。",
+          "description": "人物位于画面右侧三分线附近，左侧保留环境空间。",
+          "visual_effect": "人物位于画面右侧三分线附近，左侧保留环境空间。",
+          "recommended_usage": "需要右三分构图效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "右三分构图",
+          "preview_image": null
+        },
+        {
+          "id": "C04",
+          "name": "上部留白",
+          "prompt": "人物位于画面中下部，上方保留大面积环境。",
+          "description": "人物位于画面中下部，上方保留大面积环境。",
+          "visual_effect": "人物位于画面中下部，上方保留大面积环境。",
+          "recommended_usage": "需要上部留白效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "上部留白",
+          "preview_image": null
+        },
+        {
+          "id": "C05",
+          "name": "下部留白",
+          "prompt": "人物位于画面中上部，下方保留前景空间。",
+          "description": "人物位于画面中上部，下方保留前景空间。",
+          "visual_effect": "人物位于画面中上部，下方保留前景空间。",
+          "recommended_usage": "需要下部留白效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "下部留白",
+          "preview_image": null
+        },
+        {
+          "id": "C06",
+          "name": "极简大留白",
+          "prompt": "人物占据较小画面面积，周围保留大面积负空间。",
+          "description": "人物占据较小画面面积，周围保留大面积负空间。",
+          "visual_effect": "人物占据较小画面面积，周围保留大面积负空间。",
+          "recommended_usage": "需要极简大留白效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "极简大留白",
+          "preview_image": null
+        },
+        {
+          "id": "C07",
+          "name": "对称构图",
+          "prompt": "人物与环境围绕画面中心轴形成相对对称关系。",
+          "description": "人物与环境围绕画面中心轴形成相对对称关系。",
+          "visual_effect": "人物与环境围绕画面中心轴形成相对对称关系。",
+          "recommended_usage": "需要对称构图效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "对称构图",
+          "preview_image": null
+        },
+        {
+          "id": "C08",
+          "name": "对角线构图",
+          "prompt": "利用人物、家具或建筑线条形成自然的对角线视觉引导。",
+          "description": "利用人物、家具或建筑线条形成自然的对角线视觉引导。",
+          "visual_effect": "利用人物、家具或建筑线条形成自然的对角线视觉引导。",
+          "recommended_usage": "需要对角线构图效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "对角线构图",
+          "preview_image": null
+        },
+        {
+          "id": "C09",
+          "name": "框架式构图",
+          "prompt": "利用门框、窗框或合理的前景结构形成视觉框架。",
+          "description": "利用门框、窗框或合理的前景结构形成视觉框架。",
+          "visual_effect": "利用门框、窗框或合理的前景结构形成视觉框架。",
+          "recommended_usage": "需要框架式构图效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "框架式构图",
+          "preview_image": null
+        },
+        {
+          "id": "C10",
+          "name": "前景遮挡构图",
+          "prompt": "利用已有环境物体形成局部前景遮挡，增强空间层次。",
+          "description": "利用已有环境物体形成局部前景遮挡，增强空间层次。",
+          "visual_effect": "利用已有环境物体形成局部前景遮挡，增强空间层次。",
+          "recommended_usage": "需要前景遮挡构图效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "前景遮挡构图",
+          "preview_image": null
+        },
+        {
+          "id": "C11",
+          "name": "倾斜构图",
+          "prompt": "相机沿镜头光轴旋转约10°–15°，形成自然倾斜画面。",
+          "description": "相机沿镜头光轴旋转约10°–15°，形成自然倾斜画面。",
+          "visual_effect": "相机沿镜头光轴旋转约10°–15°，形成自然倾斜画面。",
+          "recommended_usage": "需要倾斜构图效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "倾斜构图",
+          "preview_image": null
+        },
+        {
+          "id": "C12",
+          "name": "随手抓拍构图",
+          "prompt": "构图略微偏移，留白不完全均衡，保留真实随手拍摄感。",
+          "description": "构图略微偏移，留白不完全均衡，保留真实随手拍摄感。",
+          "visual_effect": "构图略微偏移，留白不完全均衡，保留真实随手拍摄感。",
+          "recommended_usage": "需要随手抓拍构图效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "随手抓拍构图",
+          "preview_image": null
+        },
+        {
+          "id": "C13",
+          "name": "紧凑构图",
+          "prompt": "减少主体周围留白，使人物或指定局部占据主要画面面积。",
+          "description": "减少主体周围留白，使人物或指定局部占据主要画面面积。",
+          "visual_effect": "减少主体周围留白，使人物或指定局部占据主要画面面积。",
+          "recommended_usage": "需要紧凑构图效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "紧凑构图",
+          "preview_image": null
+        },
+        {
+          "id": "C14",
+          "name": "环境主导构图",
+          "prompt": "环境占据画面大部分面积，人物作为空间中的视觉节点。",
+          "description": "环境占据画面大部分面积，人物作为空间中的视觉节点。",
+          "visual_effect": "环境占据画面大部分面积，人物作为空间中的视觉节点。",
+          "recommended_usage": "需要环境主导构图效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "环境主导构图",
+          "preview_image": null
+        },
+        {
+          "id": "C15",
+          "name": "原始构图关系",
+          "prompt": "尽量保留原图主体位置与视觉重心关系。",
+          "description": "尽量保留原图主体位置与视觉重心关系。",
+          "visual_effect": "尽量保留原图主体位置与视觉重心关系。",
+          "recommended_usage": "需要原始构图关系效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "原始构图关系",
+          "preview_image": null
+        }
+      ],
+      "control_content": "主体位置与留白",
+      "description": "控制主体位置与留白。",
+      "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "depth_of_field",
+      "name": "光圈与景深",
+      "placeholder": "{{光圈与景深}}",
+      "options": [
+        {
+          "id": "P01",
+          "name": "极浅景深",
+          "prompt": "f/1.2大光圈，合焦范围较窄，焦外区域明显柔化。",
+          "description": "f/1.2大光圈，合焦范围较窄，焦外区域明显柔化。",
+          "visual_effect": "f/1.2大光圈，合焦范围较窄，焦外区域明显柔化。",
+          "recommended_usage": "需要极浅景深效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "极浅景深",
+          "preview_image": null
+        },
+        {
+          "id": "P02",
+          "name": "浅景深",
+          "prompt": "f/1.4大光圈，主体合焦区域清楚，背景具有明显虚化倾向。",
+          "description": "f/1.4大光圈，主体合焦区域清楚，背景具有明显虚化倾向。",
+          "visual_effect": "f/1.4大光圈，主体合焦区域清楚，背景具有明显虚化倾向。",
+          "recommended_usage": "需要浅景深效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "浅景深",
+          "preview_image": null
+        },
+        {
+          "id": "P03",
+          "name": "柔和浅景深",
+          "prompt": "f/1.8光圈，合焦区域自然清楚，焦外平滑过渡。",
+          "description": "f/1.8光圈，合焦区域自然清楚，焦外平滑过渡。",
+          "visual_effect": "f/1.8光圈，合焦区域自然清楚，焦外平滑过渡。",
+          "recommended_usage": "需要柔和浅景深效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "柔和浅景深",
+          "preview_image": null
+        },
+        {
+          "id": "P04",
+          "name": "自然人像景深",
+          "prompt": "f/2.8光圈，保留人物主要结构，背景适度柔化。",
+          "description": "f/2.8光圈，保留人物主要结构，背景适度柔化。",
+          "visual_effect": "f/2.8光圈，保留人物主要结构，背景适度柔化。",
+          "recommended_usage": "需要自然人像景深效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "自然人像景深",
+          "preview_image": null
+        },
+        {
+          "id": "P05",
+          "name": "中等景深",
+          "prompt": "f/4光圈，人物主要部分清楚，环境保留一定细节。",
+          "description": "f/4光圈，人物主要部分清楚，环境保留一定细节。",
+          "visual_effect": "f/4光圈，人物主要部分清楚，环境保留一定细节。",
+          "recommended_usage": "需要中等景深效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "中等景深",
+          "preview_image": null
+        },
+        {
+          "id": "P06",
+          "name": "较深景深",
+          "prompt": "f/5.6光圈，人物与周围环境具有较充分的清晰范围。",
+          "description": "f/5.6光圈，人物与周围环境具有较充分的清晰范围。",
+          "visual_effect": "f/5.6光圈，人物与周围环境具有较充分的清晰范围。",
+          "recommended_usage": "需要较深景深效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "较深景深",
+          "preview_image": null
+        },
+        {
+          "id": "P07",
+          "name": "环境深景深",
+          "prompt": "f/8光圈，人物与环境主要结构清楚。",
+          "description": "f/8光圈，人物与环境主要结构清楚。",
+          "visual_effect": "f/8光圈，人物与环境主要结构清楚。",
+          "recommended_usage": "需要环境深景深效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "环境深景深",
+          "preview_image": null
+        },
+        {
+          "id": "P08",
+          "name": "大范围景深",
+          "prompt": "f/11光圈，前后景保留较广的清晰范围。",
+          "description": "f/11光圈，前后景保留较广的清晰范围。",
+          "visual_effect": "f/11光圈，前后景保留较广的清晰范围。",
+          "recommended_usage": "需要大范围景深效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "大范围景深",
+          "preview_image": null
+        },
+        {
+          "id": "P09",
+          "name": "手机自然景深",
+          "prompt": "普通手机拍照模式，保留手机镜头自然景深，不添加模拟背景虚化。",
+          "description": "普通手机拍照模式，保留手机镜头自然景深，不添加模拟背景虚化。",
+          "visual_effect": "普通手机拍照模式，保留手机镜头自然景深，不添加模拟背景虚化。",
+          "recommended_usage": "需要手机自然景深效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "手机自然景深",
+          "preview_image": null
+        },
+        {
+          "id": "P10",
+          "name": "手机人像模式",
+          "prompt": "手机计算摄影人像模式，主体清楚，背景具有适度模拟虚化。",
+          "description": "手机计算摄影人像模式，主体清楚，背景具有适度模拟虚化。",
+          "visual_effect": "手机计算摄影人像模式，主体清楚，背景具有适度模拟虚化。",
+          "recommended_usage": "需要手机人像模式效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "手机人像模式",
+          "preview_image": null
+        },
+        {
+          "id": "P11",
+          "name": "原始景深",
+          "prompt": "保持原图的清晰度与景深风格，按照新机位合理调整。",
+          "description": "保持原图的清晰度与景深风格，按照新机位合理调整。",
+          "visual_effect": "保持原图的清晰度与景深风格，按照新机位合理调整。",
+          "recommended_usage": "需要原始景深效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "原始景深",
+          "preview_image": null
+        }
+      ],
+      "control_content": "光圈与景深表现",
+      "description": "控制光圈与景深表现。",
+      "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "aspect_ratio",
+      "name": "画幅比例",
+      "placeholder": "{{画幅比例}}",
+      "options": [
+        {
+          "id": "R01",
+          "name": "1:1正方形画幅",
+          "prompt": "1:1正方形画幅",
+          "description": "1:1正方形画幅",
+          "visual_effect": "1:1正方形画幅",
+          "recommended_usage": "需要1:1正方形画幅效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "1:1正方形画幅",
+          "preview_image": null
+        },
+        {
+          "id": "R02",
+          "name": "3:4竖向画幅",
+          "prompt": "3:4竖向画幅",
+          "description": "3:4竖向画幅",
+          "visual_effect": "3:4竖向画幅",
+          "recommended_usage": "需要3:4竖向画幅效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "3:4竖向画幅",
+          "preview_image": null
+        },
+        {
+          "id": "R03",
+          "name": "2:3竖向画幅",
+          "prompt": "2:3竖向画幅",
+          "description": "2:3竖向画幅",
+          "visual_effect": "2:3竖向画幅",
+          "recommended_usage": "需要2:3竖向画幅效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "2:3竖向画幅",
+          "preview_image": null
+        },
+        {
+          "id": "R04",
+          "name": "4:5竖向画幅",
+          "prompt": "4:5竖向画幅",
+          "description": "4:5竖向画幅",
+          "visual_effect": "4:5竖向画幅",
+          "recommended_usage": "需要4:5竖向画幅效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "4:5竖向画幅",
+          "preview_image": null
+        },
+        {
+          "id": "R05",
+          "name": "9:16竖向画幅",
+          "prompt": "9:16竖向画幅",
+          "description": "9:16竖向画幅",
+          "visual_effect": "9:16竖向画幅",
+          "recommended_usage": "需要9:16竖向画幅效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "9:16竖向画幅",
+          "preview_image": null
+        },
+        {
+          "id": "R06",
+          "name": "4:3横向画幅",
+          "prompt": "4:3横向画幅",
+          "description": "4:3横向画幅",
+          "visual_effect": "4:3横向画幅",
+          "recommended_usage": "需要4:3横向画幅效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "4:3横向画幅",
+          "preview_image": null
+        },
+        {
+          "id": "R07",
+          "name": "3:2横向画幅",
+          "prompt": "3:2横向画幅",
+          "description": "3:2横向画幅",
+          "visual_effect": "3:2横向画幅",
+          "recommended_usage": "需要3:2横向画幅效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "3:2横向画幅",
+          "preview_image": null
+        },
+        {
+          "id": "R08",
+          "name": "16:9横向宽画幅",
+          "prompt": "16:9横向宽画幅",
+          "description": "16:9横向宽画幅",
+          "visual_effect": "16:9横向宽画幅",
+          "recommended_usage": "需要16:9横向宽画幅效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "16:9横向宽画幅",
+          "preview_image": null
+        },
+        {
+          "id": "R09",
+          "name": "21:9超宽画幅",
+          "prompt": "21:9超宽画幅",
+          "description": "21:9超宽画幅",
+          "visual_effect": "21:9超宽画幅",
+          "recommended_usage": "需要21:9超宽画幅效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "21:9超宽画幅",
+          "preview_image": null
+        },
+        {
+          "id": "R10",
+          "name": "2.39:1宽银幕画幅",
+          "prompt": "2.39:1宽银幕画幅",
+          "description": "2.39:1宽银幕画幅",
+          "visual_effect": "2.39:1宽银幕画幅",
+          "recommended_usage": "需要2.39:1宽银幕画幅效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "2.39:1宽银幕画幅",
+          "preview_image": null
+        },
+        {
+          "id": "R11",
+          "name": "保持原图画幅比例",
+          "prompt": "保持原图画幅比例",
+          "description": "保持原图画幅比例",
+          "visual_effect": "保持原图画幅比例",
+          "recommended_usage": "需要保持原图画幅比例效果的摄影配置。",
+          "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+          "short_prompt": "保持原图画幅比例",
+          "preview_image": null
+        }
+      ],
+      "control_content": "画面宽高比例",
+      "description": "控制画面宽高比例。",
+      "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    }
+  ],
+  "presets": [
+    {
+      "id": "CAM01",
+      "name": "超广角远距离环境摄影",
+      "selections": {
+        "focal_length": "F04",
+        "shot_size": "S02",
+        "distance": "D09",
+        "tilt": "T01"
+      },
+      "custom_values": {},
+      "core_combination": "18mm超广角、大远景、五至六米距离、水平拍摄",
+      "description": "超广角远距离环境摄影组合预设。",
+      "visual_effect": "18mm超广角、大远景、五至六米距离、水平拍摄",
+      "recommended_usage": "适用于超广角远距离环境摄影方向的摄影。",
+      "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。"
+    },
+    {
+      "id": "CAM02",
+      "name": "超广角空间摄影",
+      "selections": {
+        "focal_length": "F02",
+        "shot_size": "S04"
+      },
+      "custom_values": {
+        "distance": "相机距离人物3–5米。"
+      },
+      "core_combination": "14mm超广角、环境全景",
+      "description": "超广角空间摄影组合预设。",
+      "visual_effect": "14mm超广角、环境全景",
+      "recommended_usage": "适用于超广角空间摄影方向的摄影。",
+      "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。"
+    },
+    {
+      "id": "CAM03",
+      "name": "iPhone日常随手拍",
+      "selections": {
+        "focal_length": "F06",
+        "shot_size": "S04",
+        "depth_of_field": "P09"
+      },
+      "custom_values": {
+        "distance": "相机距离人物2–3米。"
+      },
+      "core_combination": "24mm广角、环境全景、手机自然景深",
+      "description": "iPhone日常随手拍组合预设。",
+      "visual_effect": "24mm广角、环境全景、手机自然景深",
+      "recommended_usage": "适用于iPhone日常随手拍方向的摄影。",
+      "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。"
+    },
+    {
+      "id": "CAM04",
+      "name": "自然生活纪实人像",
+      "selections": {
+        "focal_length": "F08",
+        "shot_size": "S09",
+        "depth_of_field": "P05"
+      },
+      "custom_values": {
+        "distance": "相机距离人物2–3米。"
+      },
+      "core_combination": "35mm人文镜头、半身中景、中等景深",
+      "description": "自然生活纪实人像组合预设。",
+      "visual_effect": "35mm人文镜头、半身中景、中等景深",
+      "recommended_usage": "适用于自然生活纪实人像方向的摄影。",
+      "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。"
+    },
+    {
+      "id": "CAM05",
+      "name": "标准全身写真",
+      "selections": {
+        "focal_length": "F10",
+        "shot_size": "S05",
+        "depth_of_field": "P05"
+      },
+      "custom_values": {
+        "distance": "相机距离人物4–5米。"
+      },
+      "core_combination": "50mm标准镜头、标准全身景、中等景深",
+      "description": "标准全身写真组合预设。",
+      "visual_effect": "50mm标准镜头、标准全身景、中等景深",
+      "recommended_usage": "适用于标准全身写真方向的摄影。",
+      "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。"
+    },
+    {
+      "id": "CAM06",
+      "name": "标准半身写真",
+      "selections": {
+        "focal_length": "F10",
+        "shot_size": "S09",
+        "distance": "D06",
+        "depth_of_field": "P04"
+      },
+      "custom_values": {},
+      "core_combination": "50mm标准镜头、半身中景、两米距离、自然人像景深",
+      "description": "标准半身写真组合预设。",
+      "visual_effect": "50mm标准镜头、半身中景、两米距离、自然人像景深",
+      "recommended_usage": "适用于标准半身写真方向的摄影。",
+      "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。"
+    },
+    {
+      "id": "CAM07",
+      "name": "中长焦面部写真",
+      "selections": {
+        "focal_length": "F13",
+        "shot_size": "S11",
+        "depth_of_field": "P04"
+      },
+      "custom_values": {
+        "distance": "相机距离人物约1.2–1.5米。"
+      },
+      "core_combination": "85mm人像镜头、头肩近景、自然人像景深",
+      "description": "中长焦面部写真组合预设。",
+      "visual_effect": "85mm人像镜头、头肩近景、自然人像景深",
+      "recommended_usage": "适用于中长焦面部写真方向的摄影。",
+      "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。"
+    },
+    {
+      "id": "CAM08",
+      "name": "长焦远距离人像",
+      "selections": {
+        "focal_length": "F15",
+        "distance": "D10",
+        "shot_size": "S05",
+        "depth_of_field": "P04"
+      },
+      "custom_values": {},
+      "core_combination": "135mm长焦、中远距离、标准全身景、自然人像景深",
+      "description": "长焦远距离人像组合预设。",
+      "visual_effect": "135mm长焦、中远距离、标准全身景、自然人像景深",
+      "recommended_usage": "适用于长焦远距离人像方向的摄影。",
+      "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。"
+    },
+    {
+      "id": "CAM09",
+      "name": "低机位广角全身照",
+      "selections": {
+        "focal_length": "F06",
+        "distance": "D06",
+        "height": "H02",
+        "tilt": "T07",
+        "shot_size": "S05"
+      },
+      "custom_values": {},
+      "core_combination": "24mm广角、两米距离、膝盖机位、轻微仰拍、标准全身景",
+      "description": "低机位广角全身照组合预设。",
+      "visual_effect": "24mm广角、两米距离、膝盖机位、轻微仰拍、标准全身景",
+      "recommended_usage": "适用于低机位广角全身照方向的摄影。",
+      "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。"
+    },
+    {
+      "id": "CAM10",
+      "name": "贴地超广角摄影",
+      "selections": {
+        "focal_length": "F04",
+        "distance": "D06",
+        "height": "H01"
+      },
+      "custom_values": {
+        "tilt": "镜头向上仰拍，角度随构图调整。"
+      },
+      "core_combination": "18mm超广角、两米距离、贴地机位",
+      "description": "贴地超广角摄影组合预设。",
+      "visual_effect": "18mm超广角、两米距离、贴地机位",
+      "recommended_usage": "适用于贴地超广角摄影方向的摄影。",
+      "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。"
+    },
+    {
+      "id": "CAM11",
+      "name": "高机位俯拍人像",
+      "selections": {
+        "focal_length": "F08",
+        "height": "H08",
+        "tilt": "T04"
+      },
+      "custom_values": {},
+      "core_combination": "35mm人文镜头、高机位、45°俯拍",
+      "description": "高机位俯拍人像组合预设。",
+      "visual_effect": "35mm人文镜头、高机位、45°俯拍",
+      "recommended_usage": "适用于高机位俯拍人像方向的摄影。",
+      "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。"
+    },
+    {
+      "id": "CAM12",
+      "name": "垂直顶拍摄影",
+      "selections": {
+        "focal_length": "F06",
+        "height": "H10",
+        "tilt": "T06"
+      },
+      "custom_values": {},
+      "core_combination": "24mm广角、正上方机位、垂直顶拍",
+      "description": "垂直顶拍摄影组合预设。",
+      "visual_effect": "24mm广角、正上方机位、垂直顶拍",
+      "recommended_usage": "适用于垂直顶拍摄影方向的摄影。",
+      "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。"
+    },
+    {
+      "id": "CAM13",
+      "name": "近距离手机自拍",
+      "selections": {
+        "focal_length": "F06",
+        "distance": "D03",
+        "shot_size": "S11"
+      },
+      "custom_values": {},
+      "core_combination": "24mm广角、自拍距离、头肩近景",
+      "description": "近距离手机自拍组合预设。",
+      "visual_effect": "24mm广角、自拍距离、头肩近景",
+      "recommended_usage": "适用于近距离手机自拍方向的摄影。",
+      "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。"
+    },
+    {
+      "id": "CAM14",
+      "name": "侧面纪实摄影",
+      "selections": {
+        "focal_length": "F10",
+        "height": "H07"
+      },
+      "custom_values": {
+        "direction": "相机位于人物侧面90°位置，左右侧按画面需要选择。"
+      },
+      "core_combination": "50mm标准镜头、眼平机位",
+      "description": "侧面纪实摄影组合预设。",
+      "visual_effect": "50mm标准镜头、眼平机位",
+      "recommended_usage": "适用于侧面纪实摄影方向的摄影。",
+      "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。"
+    },
+    {
+      "id": "CAM15",
+      "name": "远距离空间观察",
+      "selections": {
+        "focal_length": "F13",
+        "shot_size": "S03"
+      },
+      "custom_values": {
+        "distance": "相机距离人物10–15米。"
+      },
+      "core_combination": "85mm人像镜头、远景",
+      "description": "远距离空间观察组合预设。",
+      "visual_effect": "85mm人像镜头、远景",
+      "recommended_usage": "适用于远距离空间观察方向的摄影。",
+      "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。"
+    },
+    {
+      "id": "CAM16",
+      "name": "广角倾斜抓拍",
+      "selections": {
+        "focal_length": "F07",
+        "distance": "D05",
+        "composition": "C11"
+      },
+      "custom_values": {},
+      "core_combination": "28mm广角、近中距离、倾斜构图",
+      "description": "广角倾斜抓拍组合预设。",
+      "visual_effect": "28mm广角、近中距离、倾斜构图",
+      "recommended_usage": "适用于广角倾斜抓拍方向的摄影。",
+      "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。"
+    },
+    {
+      "id": "CAM17",
+      "name": "前景遮挡观察式摄影",
+      "selections": {
+        "focal_length": "F10",
+        "composition": "C10"
+      },
+      "custom_values": {
+        "distance": "相机距离人物3–5米。"
+      },
+      "core_combination": "50mm标准镜头、前景遮挡构图",
+      "description": "前景遮挡观察式摄影组合预设。",
+      "visual_effect": "50mm标准镜头、前景遮挡构图",
+      "recommended_usage": "适用于前景遮挡观察式摄影方向的摄影。",
+      "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。"
+    },
+    {
+      "id": "CAM18",
+      "name": "极简空间大留白",
+      "selections": {
+        "focal_length": "F04",
+        "shot_size": "S02",
+        "composition": "C06"
+      },
+      "custom_values": {
+        "distance": "相机距离人物5–8米。"
+      },
+      "core_combination": "18mm超广角、大远景、极简大留白",
+      "description": "极简空间大留白组合预设。",
+      "visual_effect": "18mm超广角、大远景、极简大留白",
+      "recommended_usage": "适用于极简空间大留白方向的摄影。",
+      "technical_notes": "焦距与距离、景别联动；透视主要由机位决定。"
+    }
+  ],
+  "template": {
+    "prefix": "保持原图人物的面部身份、五官比例、身材、肤色、妆容、发型、服装、姿态与表情，保持原有环境结构、物体位置、材质、光照氛围及摄影质感。",
+    "suffix": "通过实际改变相机位置、镜头焦距和拍摄角度重新取景，根据新的摄影条件重新呈现人物在画面中的大小、位置、可见范围、遮挡关系及环境空间范围。\n\n严格遵守自然的人体透视、空间透视、近大远小关系和镜头光学特性。人物身体比例保持不变，允许因观察角度和拍摄距离变化产生合理的视觉透视差异。\n\n根据新机位合理补全原图未显示的人物部分与环境空间。保持原有场景逻辑、人物身份、身体结构、光源位置及材质一致性。\n\n仅改变摄影方式，不主动改变人物姿态、服装和环境。不通过简单数字缩放、拉伸人物或扭曲背景模拟物理机位变化。"
+  },
+  "default_selections": {
+    "focal_length": "F04",
+    "shot_size": "S02",
+    "distance": "D09",
+    "height": "H11",
+    "direction": "A10",
+    "tilt": "T01",
+    "composition": "C14",
+    "depth_of_field": "P07",
+    "aspect_ratio": "R02"
+  },
+  "metadata_version": "2.0",
+  "documentation_version": "2.0",
+  "parameter_guide": "# 镜头变化摄影说明\n\n## 镜头焦距\n控制内容：全画幅等效焦距与视野\n\n焦距与距离、景别联动；透视主要由机位决定。\n\n- **F01 12mm极端超广角**：12mm极端超广角镜头，极宽视野，强烈的近大远小关系，保留真实的边缘透视拉伸。\n- **F02 14mm超广角**：14mm超广角镜头，大范围环境视野，明显的空间纵深与近远尺度差异。\n- **F03 16mm超广角**：16mm超广角镜头，宽阔的空间表现，较明显的广角透视。\n- **F04 18mm超广角**：18mm超广角定焦镜头，宽阔视野，强调人物与环境的空间关系。\n- **F05 20mm超广角**：20mm广角定焦镜头，保留明显的空间纵深与自然广角透视。\n- **F06 24mm广角**：24mm广角镜头，兼顾人物与周围环境，具有自然的手机主摄式视角。\n- **F07 28mm广角**：28mm广角镜头，自然环境人像视角，保留适度空间纵深。\n- **F08 35mm人文镜头**：35mm定焦镜头，人物与环境比例协调，具有自然的生活纪实摄影视角。\n- **F09 40mm标准广角**：40mm定焦镜头，视角自然，兼顾人物主体与环境信息。\n- **F10 50mm标准镜头**：50mm标准定焦镜头，适中的视野，人物与环境具有自然的视觉比例。\n- **F11 58mm标准人像**：58mm定焦镜头，视野略微收窄，主体相对集中。\n- **F12 70mm中焦**：70mm中焦镜头，减少周围环境范围，突出人物主体。\n- **F13 85mm人像镜头**：85mm中长焦镜头，适合较远机位的人像摄影，人物面部比例自然。\n- **F14 105mm中长焦**：105mm中长焦镜头，视野集中，适合远距离人像与局部特写。\n- **F15 135mm长焦**：135mm长焦镜头，窄视野，适合远距离拍摄，结合较远机位形成明显的空间压缩观感。\n- **F16 200mm长焦**：200mm长焦镜头，远距离取景，主体集中，前后景视觉距离相对压缩。\n- **F17 8mm鱼眼镜头**：8mm鱼眼镜头，极端宽广视野，具有明显的弧形畸变与特殊空间表现。\n## 拍摄景别\n控制内容：人物在画面中的占比与裁切范围\n\n焦距与距离、景别联动；透视主要由机位决定。\n\n- **S01 极远景**：人物仅占画面高度约5%–15%，环境是主要视觉内容。\n- **S02 大远景**：人物占画面高度约15%–30%，大面积呈现周围空间。\n- **S03 远景**：人物占画面高度约30%–50%，完整保留人物与环境。\n- **S04 环境全景**：完整人物入镜，同时保留充足的周围环境。\n- **S05 标准全身景**：从头顶到脚部完整入镜，人物是画面主要主体。\n- **S06 七分身景**：从头顶至小腿中段入镜。\n- **S07 中全景**：从头顶至膝盖附近入镜。\n- **S08 美式中景**：从头顶至大腿中段入镜。\n- **S09 半身中景**：从头顶至腰部或髋部附近入镜。\n- **S10 中近景**：从头顶至胸口附近入镜。\n- **S11 头肩近景**：头部与肩部入镜，突出面部与表情。\n- **S12 面部特写**：面部占据画面主要面积，突出五官细节。\n- **S13 局部特写**：仅拍摄指定身体部位、服装结构或配饰，保留真实的局部透视。\n- **S14 极近特写**：指定局部占据画面绝大部分，突出表面纹理与微观细节。\n- **S15 微距摄影**：微距级局部取景，突出细小材质结构，景深符合微距拍摄特性。\n## 拍摄距离\n控制内容：镜头至主体实际距离\n\n焦距与距离、景别联动；透视主要由机位决定。\n\n- **D01 极近距离**：镜头距离人物约15–25厘米，保留真实近距离透视。\n- **D02 近距离**：镜头距离人物约30–50厘米。\n- **D03 自拍距离**：镜头距离人物约50–80厘米。\n- **D04 一米距离**：镜头距离人物约1米。\n- **D05 近中距离**：镜头距离人物约1.5米。\n- **D06 两米距离**：镜头距离人物约2米。\n- **D07 三米距离**：镜头距离人物约3米。\n- **D08 四米距离**：镜头距离人物约4米。\n- **D09 五至六米距离**：相机实际后移至距离人物5–6米的位置。\n- **D10 中远距离**：镜头距离人物约8–10米。\n- **D11 远距离**：镜头距离人物约15–20米。\n- **D12 超远距离**：镜头距离人物约30–50米。\n## 机位高度\n控制内容：相机相对人物高度\n\n焦距与距离、景别联动；透视主要由机位决定。\n\n- **H01 贴地机位**：相机距离地面约5–15厘米。\n- **H02 膝盖机位**：相机位于人物膝盖附近高度。\n- **H03 髋部机位**：相机位于人物髋部附近高度。\n- **H04 腰部机位**：相机与人物腰部基本同高。\n- **H05 胸口机位**：相机与人物胸口基本同高。\n- **H06 肩部机位**：相机与人物肩部基本同高。\n- **H07 眼平机位**：相机与人物眼睛基本同高。\n- **H08 高机位**：相机位于人物头顶以上约30–60厘米。\n- **H09 超高机位**：相机位于人物头顶以上约1–2米。\n- **H10 正上方机位**：相机位于人物主体正上方。\n- **H11 原始机位高度**：保持原图相机高度不变。\n## 拍摄方向\n控制内容：相机绕人物的水平观察方向\n\n焦距与距离、景别联动；透视主要由机位决定。\n\n- **A01 正面**：相机位于人物正前方0°位置。\n- **A02 轻微侧前方**：相机位于人物正面偏侧15°–30°位置。\n- **A03 左前方45°**：相机位于人物左前方45°位置。\n- **A04 右前方45°**：相机位于人物右前方45°位置。\n- **A05 左侧面**：相机位于人物左侧90°位置。\n- **A06 右侧面**：相机位于人物右侧90°位置。\n- **A07 左后方135°**：相机位于人物左后方135°位置。\n- **A08 右后方135°**：相机位于人物右后方135°位置。\n- **A09 正背面**：相机位于人物正后方180°位置。\n- **A10 原始方向**：保持原图相机拍摄方向不变。\n## 俯仰角度\n控制内容：镜头俯仰角度\n\n焦距与距离、景别联动；透视主要由机位决定。\n\n- **T01 水平拍摄**：镜头光轴保持水平，0°俯仰角。\n- **T02 轻微俯拍**：镜头向下倾斜约15°。\n- **T03 中度俯拍**：镜头向下倾斜约30°。\n- **T04 45°俯拍**：镜头向下倾斜约45°。\n- **T05 大角度俯拍**：镜头向下倾斜约60°。\n- **T06 垂直顶拍**：镜头垂直向下90°拍摄。\n- **T07 轻微仰拍**：镜头向上倾斜约15°。\n- **T08 中度仰拍**：镜头向上倾斜约30°。\n- **T09 45°仰拍**：镜头向上倾斜约45°。\n- **T10 大角度仰拍**：镜头向上倾斜约60°。\n- **T11 垂直仰拍**：镜头垂直向上90°拍摄。\n- **T12 原始俯仰角**：保持原图镜头俯仰角度。\n## 画面构图\n控制内容：主体位置与留白\n\n焦距与距离、景别联动；透视主要由机位决定。\n\n- **C01 中心构图**：人物主体位于画面中心区域，视觉重心集中。\n- **C02 左三分构图**：人物位于画面左侧三分线附近，右侧保留环境空间。\n- **C03 右三分构图**：人物位于画面右侧三分线附近，左侧保留环境空间。\n- **C04 上部留白**：人物位于画面中下部，上方保留大面积环境。\n- **C05 下部留白**：人物位于画面中上部，下方保留前景空间。\n- **C06 极简大留白**：人物占据较小画面面积，周围保留大面积负空间。\n- **C07 对称构图**：人物与环境围绕画面中心轴形成相对对称关系。\n- **C08 对角线构图**：利用人物、家具或建筑线条形成自然的对角线视觉引导。\n- **C09 框架式构图**：利用门框、窗框或合理的前景结构形成视觉框架。\n- **C10 前景遮挡构图**：利用已有环境物体形成局部前景遮挡，增强空间层次。\n- **C11 倾斜构图**：相机沿镜头光轴旋转约10°–15°，形成自然倾斜画面。\n- **C12 随手抓拍构图**：构图略微偏移，留白不完全均衡，保留真实随手拍摄感。\n- **C13 紧凑构图**：减少主体周围留白，使人物或指定局部占据主要画面面积。\n- **C14 环境主导构图**：环境占据画面大部分面积，人物作为空间中的视觉节点。\n- **C15 原始构图关系**：尽量保留原图主体位置与视觉重心关系。\n## 光圈与景深\n控制内容：光圈与景深表现\n\n焦距与距离、景别联动；透视主要由机位决定。\n\n- **P01 极浅景深**：f/1.2大光圈，合焦范围较窄，焦外区域明显柔化。\n- **P02 浅景深**：f/1.4大光圈，主体合焦区域清楚，背景具有明显虚化倾向。\n- **P03 柔和浅景深**：f/1.8光圈，合焦区域自然清楚，焦外平滑过渡。\n- **P04 自然人像景深**：f/2.8光圈，保留人物主要结构，背景适度柔化。\n- **P05 中等景深**：f/4光圈，人物主要部分清楚，环境保留一定细节。\n- **P06 较深景深**：f/5.6光圈，人物与周围环境具有较充分的清晰范围。\n- **P07 环境深景深**：f/8光圈，人物与环境主要结构清楚。\n- **P08 大范围景深**：f/11光圈，前后景保留较广的清晰范围。\n- **P09 手机自然景深**：普通手机拍照模式，保留手机镜头自然景深，不添加模拟背景虚化。\n- **P10 手机人像模式**：手机计算摄影人像模式，主体清楚，背景具有适度模拟虚化。\n- **P11 原始景深**：保持原图的清晰度与景深风格，按照新机位合理调整。\n## 画幅比例\n控制内容：画面宽高比例\n\n焦距与距离、景别联动；透视主要由机位决定。\n\n- **R01 1:1正方形画幅**：1:1正方形画幅\n- **R02 3:4竖向画幅**：3:4竖向画幅\n- **R03 2:3竖向画幅**：2:3竖向画幅\n- **R04 4:5竖向画幅**：4:5竖向画幅\n- **R05 9:16竖向画幅**：9:16竖向画幅\n- **R06 4:3横向画幅**：4:3横向画幅\n- **R07 3:2横向画幅**：3:2横向画幅\n- **R08 16:9横向宽画幅**：16:9横向宽画幅\n- **R09 21:9超宽画幅**：21:9超宽画幅\n- **R10 2.39:1宽银幕画幅**：2.39:1宽银幕画幅\n- **R11 保持原图画幅比例**：保持原图画幅比例\n\n## 组合预设\n- **CAM01 超广角远距离环境摄影**：18mm超广角、大远景、五至六米距离、水平拍摄\n- **CAM02 超广角空间摄影**：14mm超广角、环境全景\n- **CAM03 iPhone日常随手拍**：24mm广角、环境全景、手机自然景深\n- **CAM04 自然生活纪实人像**：35mm人文镜头、半身中景、中等景深\n- **CAM05 标准全身写真**：50mm标准镜头、标准全身景、中等景深\n- **CAM06 标准半身写真**：50mm标准镜头、半身中景、两米距离、自然人像景深\n- **CAM07 中长焦面部写真**：85mm人像镜头、头肩近景、自然人像景深\n- **CAM08 长焦远距离人像**：135mm长焦、中远距离、标准全身景、自然人像景深\n- **CAM09 低机位广角全身照**：24mm广角、两米距离、膝盖机位、轻微仰拍、标准全身景\n- **CAM10 贴地超广角摄影**：18mm超广角、两米距离、贴地机位\n- **CAM11 高机位俯拍人像**：35mm人文镜头、高机位、45°俯拍\n- **CAM12 垂直顶拍摄影**：24mm广角、正上方机位、垂直顶拍\n- **CAM13 近距离手机自拍**：24mm广角、自拍距离、头肩近景\n- **CAM14 侧面纪实摄影**：50mm标准镜头、眼平机位\n- **CAM15 远距离空间观察**：85mm人像镜头、远景\n- **CAM16 广角倾斜抓拍**：28mm广角、近中距离、倾斜构图\n- **CAM17 前景遮挡观察式摄影**：50mm标准镜头、前景遮挡构图\n- **CAM18 极简空间大留白**：18mm超广角、大远景、极简大留白"
+}

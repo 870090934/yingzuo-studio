@@ -1,0 +1,273 @@
+import {listParameterLibraries} from './parameter-upgrade';
+import {validateChoice} from '../shared/configurator';
+import {retainLockedFields} from '../shared/parameter-locks';
+import {builtinLibraries,validateSavedParameters} from '../shared/parameter-catalog';
+import {prefix as colorPrefix,encodeAsset,validateAsset,type StudioAsset} from '../shared/color/assets';
+import {listColors,migrateFavorites,saveColor} from './color-studio';
+import {sourcePalette} from './palette';
+import {EvolinkBridge} from './evolink';
+import {store} from './store';
+import {native} from './native';
+import {JobManager} from './jobs';
+import {transfers} from './transfers';
+import {base64ToBytes,blobFromDataUrl,bytesToBase64,dataUrl,fetchImage,makeAsset,sha256} from './images';
+import {cleanPrefs,exportBackup,importBackup,readBackup} from './backup';
+import {uid,validateTemplate,ACTIVE_STATUSES,makeSnapshot} from '../shared/domain';
+import {normalizePreserveSelection} from '../shared/requirements';
+import {OverlayStateStore} from './overlay';
+import {DraftStore,recoverVisualResults} from './draft';
+import {currentCaptureOptions} from './quick-capture';
+import {ChatGPTBridge} from './chatgpt';
+import {preferencesWithDefaults,applyRequestedEvolinkDefault} from './preferences';
+import {markedWebEntry} from '../shared/web-task';
+import {generationInputMasks,normalizeOutputs} from '../shared/preparation';
+import type {PreparationPlan} from '../shared/preparation-snapshot';
+import type {OverlayPatch} from '../shared/overlay';
+import type {AppState,AssetMeta,CharacterCard,Preferences,Template,CreateRequest,WorkbenchDraft} from '../shared/types';
+async function prefs():Promise<Preferences>{return preferencesWithDefaults((await chrome.storage.local.get('prefs')).prefs as Partial<Preferences> | undefined);}
+async function savePrefs(p:Preferences){await chrome.storage.local.set({prefs:cleanPrefs(p)});for(const tab of await chrome.tabs.query({}))if(tab.id)void chrome.tabs.sendMessage(tab.id,{portraitStudio:1,event:'settings'}).catch(()=>{});}
+function setDefaultTemplate(p:Preferences,t:Template){
+ if(t.kind==='body')p.quick.inputs={...generationInputMasks(p.quick.inputs,p.quick.mode),bodyTemplateId:t.id};
+ else if(t.kind==='generation')p.quick.inputs={...generationInputMasks(p.quick.inputs,p.quick.mode),recipe:true,generationRecipeId:t.id};
+ else if(t.kind==='reverse')p.quick.reverseTemplateId=t.id;
+ else p.defaultContinueId=t.id;
+}
+const web=new ChatGPTBridge(store,chrome,async()=>(await prefs()).chatgptProjectUrl,async()=>(await prefs()).chatgptConversationUrl);
+const jobs=new JobManager(store,native,prefs,web,new EvolinkBridge(native));
+const tokens=new Map<number,string>();
+const overlays=new OverlayStateStore(chrome.storage.local,chrome.storage.session);
+const drafts=new DraftStore(chrome.storage.local);
+async function broadcast(){void chrome.runtime.sendMessage({portraitStudio:1,event:'changed'}).catch(()=>{});}
+native.onChange=()=>void broadcast();jobs.onChange=()=>void broadcast();
+web.onChange=()=>void broadcast();
+web.onSettled=id=>{void store.all('jobs').then(list=>Promise.allSettled(list.filter(j=>j.snapshot.provider==='chatgpt'&&j.status==='interrupted'&&(j.nativeId===id||j.nativeReverseId===id)).map(j=>jobs.reconcile(j.id))));};
+const recoverStructure=async()=>recoverVisualResults(store,drafts,(await chrome.storage.local.get('draft')).draft as WorkbenchDraft|undefined);
+const ready=(async()=>{await applyRequestedEvolinkDefault(chrome.storage.local);await store.seed();await recoverStructure();await jobs.recover();})();
+async function getState():Promise<AppState>{const [assets,cards,templates,records,creations,p,d]=await Promise.all([store.all('assets'),store.all('cards'),store.all('templates'),store.all('jobs'),store.all('creations'),prefs(),chrome.storage.local.get('draft')]);return {assets,cards,templates,jobs:records,creations,prefs:p,connection:native.connection,draft:d.draft??{}};}
+async function add(blob:Blob,name:string,sourceUrl?:string,pageUrl?:string,setDraft=true){
+ // Exact bytes from the same source reuse their asset, so repeated hover clicks deduplicate.
+ const hash=await sha256(new Uint8Array(await blob.arrayBuffer()));const index=await store.get('meta',`source-${hash}`);
+ if(index&&typeof index.value==='string'){const old=await store.get('assets',index.value);if(old&&!old.deletedAt){if(setDraft)await drafts.save({sourceId:old.id});await broadcast();return old.id;}}
+ const a=await makeAsset(blob,name);a.sourceUrl=sourceUrl;a.pageUrl=pageUrl;await store.saveAsset(a);await store.put('meta',{id:`source-${hash}`,value:a.id});if(setDraft)await drafts.save({sourceId:a.id});await broadcast();return a.id;
+}
+async function contentSettings(sender:chrome.runtime.MessageSender){const automatic=sender.tab?.id&&(await web.ownsTab(sender.tab.id,sender.url)||markedWebEntry(sender.url??''));const p=await prefs();const card=await store.get('cards',p.quick.characterId);let site='';try{site=new URL(sender.tab?.url??sender.url??'').hostname;}catch{}return {outputs:normalizeOutputs(p.quick.outputs),inputs:generationInputMasks(p.quick.inputs,p.quick.mode),disabled:p.disabledSites.includes(site),characterName:card&&!card.deletedAt?card.name:'未选择人物',site,overlay:{...await overlays.get(sender.tab?.windowId??0),mode:'minimized',...(automatic?{enabled:false}:{})}};}
+async function tabToken(tabId:number){const cached=tokens.get(tabId);if(cached)return cached;const saved=(await chrome.storage.session.get(`token-${tabId}`))[`token-${tabId}`] as string|undefined;const existing=tokens.get(tabId);if(existing)return existing;const token=saved??uid();tokens.set(tabId,token);await chrome.storage.session.set({[`token-${tabId}`]:token});return token;}
+function supportsOverlay(url=''){try{const u=new URL(url);return ['http:','https:'].includes(u.protocol)&&u.hostname!=='chromewebstore.google.com'&&!(u.hostname==='chrome.google.com'&&u.pathname.startsWith('/webstore'));}catch{return false;}}
+async function updateOverlay(windowId:number,patch:OverlayPatch){
+ const overlay=await overlays.update(windowId,patch);
+ if(patch.layout==='wide'){const p=await prefs();if(!p.panels.gallery||!p.panels.queue){await savePrefs({...p,panels:{gallery:true,queue:true}});await broadcast();}}
+ await Promise.allSettled((await chrome.tabs.query({windowId})).filter(t=>t.id!==undefined&&supportsOverlay(t.url)).map(t=>chrome.tabs.sendMessage(t.id!,{portraitStudio:1,event:'overlay',overlay})));
+ return overlay;
+}
+async function sendOverlay(tabId:number,message:Record<string,unknown>){try{await chrome.tabs.sendMessage(tabId,{portraitStudio:1,...message});}catch{await chrome.scripting.executeScript({target:{tabId},files:['content.js']});await chrome.tabs.sendMessage(tabId,{portraitStudio:1,...message});}}
+const studioURL=()=>chrome.runtime.getURL('index.html?standalone=1');
+async function studioWindow(){
+ const {studioPopupId}=await chrome.storage.session.get('studioPopupId');
+ const windows=await chrome.windows.getAll({windowTypes:['popup'],populate:true});
+ const url=studioURL(),saved=windows.find(win=>win.id===studioPopupId);
+ // Chrome can omit Tab.url and pendingUrl without the tabs permission.
+ if(saved&&(!saved.tabs?.some(tab=>tab.url||tab.pendingUrl)||saved.tabs.some(tab=>tab.url===url||tab.pendingUrl===url)))return saved;
+ let found=windows.find(win=>win.tabs?.some(tab=>tab.url===url||tab.pendingUrl===url));
+ if(!found&&chrome.runtime.getContexts){
+  const contexts=await chrome.runtime.getContexts({contextTypes:[chrome.runtime.ContextType.TAB],documentUrls:[url]});
+  found=windows.find(win=>contexts.some(ctx=>ctx.windowId===win.id&&ctx.frameId===0));
+ }
+ if(found?.id!==undefined)await chrome.storage.session.set({studioPopupId:found.id});
+ return found;
+}
+let openingStudio:Promise<void>|undefined;
+async function openStudio(origin?:chrome.tabs.Tab){
+ if(origin?.windowId!==undefined&&supportsOverlay(origin.url))await chrome.storage.session.set({studioSourceWindow:origin.windowId});
+ if(openingStudio)return openingStudio;
+ openingStudio=(async()=>{
+  const existing=await studioWindow();
+  if(existing?.id!==undefined){
+   if(existing.state==='minimized')await chrome.windows.update(existing.id,{state:'normal'});
+   await chrome.windows.update(existing.id,{focused:true});return;
+  }
+  const created=await chrome.windows.create({url:studioURL(),type:'popup',width:1280,height:850,focused:true});
+  if(created?.id!==undefined)await chrome.storage.session.set({studioPopupId:created.id});
+ })().finally(()=>{openingStudio=undefined;});
+ return openingStudio;
+}
+async function followTab(tab:chrome.tabs.Tab|undefined){if(!tab?.id||!supportsOverlay(tab.url)||await web.ownsTab(tab.id,tab.url)||markedWebEntry(tab.url??''))return;const overlay=await overlays.get(tab.windowId);if(overlay.enabled)await sendOverlay(tab.id,{event:'overlay',overlay:{...overlay,mode:'minimized'}});}
+chrome.action.onClicked.addListener(tab=>openStudio(tab));
+chrome.tabs.onActivated?.addListener(async info=>{try{await followTab(await chrome.tabs.get(info.tabId));}catch{/* Closed or restricted tabs have no injectable surface. */}});
+chrome.tabs.onUpdated?.addListener(async(_id,change,tab)=>{if(change.status==='complete'&&tab.active)try{await followTab(tab);}catch{/* Manual toolbar remains available. */}});
+chrome.tabs.onRemoved.addListener(id=>{tokens.delete(id);void web.forgetTab(id);void chrome.storage.session.remove(`token-${id}`);});
+async function authorized(message:any,sender:chrome.runtime.MessageSender):Promise<boolean>{
+ if(sender.id!==chrome.runtime.id)return false;
+ if(String(message.op).startsWith('content.'))return Boolean(sender.tab?.id)&&/^https?:/.test(sender.url??'');
+ if(!sender.url?.startsWith(chrome.runtime.getURL('index.html')))return false;
+ const token=new URL(sender.url).searchParams.get('token');if(!token)return sender.frameId===0&&!new URL(sender.url).searchParams.has('embedded');
+ const tabId=sender.tab?.id;if(!tabId)return false;const expected=tokens.get(tabId)??(await chrome.storage.session.get(`token-${tabId}`))[`token-${tabId}`];return token===expected;
+}
+let studioOpening:Promise<void>|undefined;
+chrome.windows?.onRemoved?.addListener(id=>{
+ studioOpening=(studioOpening??Promise.resolve()).catch(()=>{}).then(async()=>{
+  const current=await chrome.storage.session.get('colorStudioWindow');
+  if(current.colorStudioWindow===id)await chrome.storage.session.remove(['colorStudioWindow','colorStudioTab','colorStudioIncoming']);
+ });
+});
+async function showColorStudio(sourceId?:string){
+ const url=new URL(chrome.runtime.getURL('index.html'));url.searchParams.set('tool','color-studio');if(sourceId)url.searchParams.set('source',sourceId);
+ const {colorStudioWindow:previous,colorStudioTab:previousTab}=await chrome.storage.session.get(['colorStudioWindow','colorStudioTab']);
+ const windows=await chrome.windows.getAll({populate:true,windowTypes:['popup']});
+ const matches=(s?:string)=>{if(!s)return false;try{const t=new URL(s);return t.origin===url.origin&&t.pathname===url.pathname&&t.searchParams.get('tool')==='color-studio';}catch{return false;}};
+ const contexts=await chrome.runtime.getContexts({contextTypes:['TAB']});
+ const owned=new Set(contexts.filter(c=>matches(c.documentUrl)).map(c=>c.tabId));
+ const existing=windows.filter(w=>w.tabs?.some(t=>matches(t.url)||matches(t.pendingUrl)||owned.has(t.id!)||(w.id===previous&&t.id===previousTab&&!t.url&&!t.pendingUrl&&t.status==='loading'))).sort((a,b)=>Number(b.id===previous)-Number(a.id===previous))[0];
+ if(existing?.id!==undefined){
+  if(existing.state==='minimized')await chrome.windows.update(existing.id,{state:'normal'});
+  await chrome.windows.update(existing.id,{focused:true});await chrome.storage.session.set({colorStudioWindow:existing.id,colorStudioTab:existing.tabs?.[0]?.id,...(sourceId?{colorStudioIncoming:{sourceId,at:Date.now(),request:crypto.randomUUID()}}:{})});return;
+ }
+ const win=await chrome.windows.create({url:url.href,type:'popup',width:1230,height:840});if(win?.id!==undefined)await chrome.storage.session.set({colorStudioWindow:win.id,colorStudioTab:win.tabs?.[0]?.id,colorStudioIncoming:{sourceId,at:Date.now(),request:crypto.randomUUID()}});
+}
+async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
+ await ready;if(String(m.op).startsWith('web.'))return web.handle(m,sender);if(!await authorized(m,sender))throw new Error('请求来源无效');
+ switch(m.op){
+ case 'structure.collect':{
+  if(typeof m.label!=='string'||typeof m.value!=='string'||!m.value.trim()||m.value.length>48000)throw new Error('请选择有效的结构描述');
+  const p=await prefs(),others=(p.structureNotes??[]).filter(item=>item.label!==m.label||item.value!==m.value);
+  p.structureNotes=m.enabled===true?[...others,{label:m.label,value:m.value}]:others;
+  await savePrefs(p);await broadcast();return true;
+ }
+ case 'palette.favorite':{
+  const colors=await sourcePalette(store,m.id),p=await prefs(),key=JSON.stringify(colors);
+  const others=(p.favoritePalettes??[]).filter(item=>JSON.stringify(item)!==key);
+  p.favoritePalettes=m.enabled===true?[...others,colors]:others;
+  await savePrefs(p);await broadcast();return true;
+ }
+ case 'asset.palette':return sourcePalette(store,m.id);
+ case 'state':return getState();
+ case 'studio.colors.open':studioOpening=(studioOpening??Promise.resolve()).catch(()=>{}).then(()=>showColorStudio(typeof m.sourceId==='string'?m.sourceId:undefined));await studioOpening;return true;
+ case 'studio.colors.originals':{const originals={...((await store.get('meta','colorStudio:v2:before-migration'))?.value as Record<string,unknown>??{})};for(const row of await store.all('meta'))if(row.id.startsWith('colorStudio:v2:legacy:'))originals[row.id.slice('colorStudio:v2:legacy:'.length)]=(row.value as {original:unknown}).original;return Object.values(originals);}
+ case 'studio.colors.sources':{const creations=new Map((await store.all('creations')).map(c=>[c.id,c]));return (await store.all('assets')).filter(a=>!a.deletedAt).map(a=>({id:a.id,name:a.name,createdAt:a.createdAt,collection:a.collection,tags:a.tags,character:creations.get(a.creationId??'')?.snapshot.identity?.name}));}
+ case 'studio.colors.list':await migrateFavorites(store,(await prefs()).favoritePalettes??[]);return listColors(store);
+ case 'studio.colors.save':return saveColor(store,m.asset);
+ case 'studio.colors.import':{if(!Array.isArray(m.assets)||m.assets.length>1000)throw Error('色彩资产列表无效');const ops=m.assets.map((raw:StudioAsset)=>{const a=validateAsset({...raw,id:uid(),revision:1});return {table:'meta' as const,value:{id:colorPrefix+a.id,value:encodeAsset(a)}};});await store.write(ops);return true;}
+ case 'studio.colors.delete':return store.deleteColorRevision(m.id,m.revision);
+ case 'parameters.list':return listParameterLibraries(store);
+ case 'parameters.applyChoices':{
+  const changes=m.changes as {id:string;version:number;choice:import('../shared/configurator').Choice;preset:string}[];
+  if(!Array.isArray(changes)||!changes.length||changes.length>5||new Set(changes.map(row=>row.id)).size!==changes.length)throw Error('参数变更无效');
+  await store.write(changes.map(row=>({table:'meta',id:'parameter-library:'+row.id,update:current=>{
+   const record=current?.value as import('../shared/parameter-catalog').SavedParameters|undefined;
+   if(!record||record.version!==row.version)throw Error('配置器已变更，请重新预览');
+   const lib=record.config.library??builtinLibraries[row.id];const choice=retainLockedFields(lib,record.config.choice,row.choice,record.config.lockedVariables);
+   const next={...record,version:record.version+1,config:{...record.config,preset:row.preset,choice}};validateSavedParameters(next);return {...current,value:next};
+  }})));return true;
+ }
+ case 'parameters.save':{
+  if(typeof m.id!=='string'||!/^[-a-zA-Z0-9_]{1,100}$/.test(m.id)||!m.config?.choice)throw Error('参数配置无效');
+  validateSavedParameters({id:m.id,version:m.version,config:m.config});
+  const key='parameter-library:'+m.id;
+  const saved=await store.mutate('meta',key,current=>{
+   const version=(current?.value as {version:number}|undefined)?.version??0;
+   if(version!==m.version)throw Error('此参数库已在其他窗口修改，请重新打开后再编辑');
+   return {id:key,value:{id:m.id,version:version+1,config:m.config}};
+  });return (saved.value as {version:number}).version;
+ }
+ case 'job.openWeb':{const j=await store.get('jobs',m.id);const id=j?.nativeId??j?.nativeReverseId;if(j?.snapshot.provider!=='chatgpt'||!id)throw new Error('这条任务尚未打开 ChatGPT 网页');return web.open(id,j.serviceUrl);}
+ case 'status':return native.status();
+ case 'evolink.status':return native.request('evolink.status',{},150000);
+ case 'open.full':case 'content.showStudio':await openStudio(sender.tab);return true;
+ case 'overlay.close':if(sender.tab?.id)await updateOverlay(sender.tab.windowId??0,{enabled:true,mode:'minimized'});return true;
+ case 'content.settings':return contentSettings(sender);
+ case 'content.open':return {token:await tabToken(sender.tab!.id!),overlay:await overlays.get(sender.tab?.windowId??0)};
+ case 'content.overlay':return updateOverlay(sender.tab?.windowId??0,m.patch??{});
+ case 'content.disable':{const p=await prefs();const s=await contentSettings(sender);p.disabledSites=[...new Set([...p.disabledSites,s.site])];await savePrefs(p);return true;}
+ case 'content.capture':{const settings=await contentSettings(sender);if(settings.disabled)throw new Error('此站点的图片入口已关闭');let frozen;let plan:PreparationPlan|undefined;let request:CreateRequest|undefined;
+  const standalone=m.action!=='collect'&&!!(await studioWindow());
+  const target=standalone?'standalone':await tabToken(sender.tab!.id!);
+  const available=standalone||m.workbenchAvailable===true;
+  if(m.action==='prepare'||m.action==='pipeline'){
+   const current=await currentCaptureOptions(target,m.action==='prepare'?'reverse':'quick',available),p=await prefs(),outputs=normalizeOutputs(m.outputs??current.outputs??p.quick.outputs);
+   const inputs=generationInputMasks(current.inputs??p.quick.inputs,current.mode??p.quick.mode);
+   if(!inputs.generationRecipeId)inputs.recipe=outputs.includes('reverse');
+   if(current.inputs===undefined&&!current.characterId&&!p.quick.characterId)inputs.identity=false;
+   let prompt=current.prompt;
+   if(m.action==='pipeline'&&inputs.includePanelPrompt&&!available)prompt=((await chrome.storage.local.get('draft')).draft as WorkbenchDraft|undefined)?.prompt;
+   request={...current,kind:'generate',sourceId:'awaiting-capture',inputs,prompt};plan=await jobs.freezePreparation(request,outputs,m.action==='pipeline');
+  }
+  if(m.action==='reverse'||m.action==='quick'){const current=await currentCaptureOptions(target,m.action,available);const [cards,templates,p,creations]=await Promise.all([store.all('cards'),store.all('templates'),prefs(),store.all('creations')]);frozen=makeSnapshot({...current,kind:m.action,sourceId:'awaiting-capture'},cards,templates,p,creations);}
+  const blob=m.dataUrl?blobFromDataUrl(m.dataUrl):await fetchImage(m.url);const id=await add(blob,m.name||'网页样片',m.url,sender.tab?.url,m.action!=='collect');if(m.action==='collect'){await store.mutate('assets',id,a=>({...a!,favorite:true}));await broadcast();}if(frozen)await jobs.create({kind:m.action,sourceId:id},{...frozen,sourceId:id,initialSourceId:id});if(plan){for(const prep of plan.preparations){prep.snapshot.sourceId=id;prep.snapshot.initialSourceId=id;}if(plan.generation){plan.generation.sourceId=id;plan.generation.initialSourceId=id;}const expected=(await chrome.storage.local.get('draft')).draft??{};const prepared=await jobs.prepare({...request!,sourceId:id},plan.outputs,m.action==='pipeline',plan);if(await drafts.bindPreparationJobs(id,prepared,expected))await broadcast();}return {sourceId:id};}
+ case 'content.screenshot':{
+  const tab=sender.tab;if(!tab?.id)throw new Error('找不到截图页面');const live=await chrome.tabs.get(tab.id);if(!live.active)throw new Error('请保持截图页面在前台');
+  const r=m.rect;if(!r||![r.x,r.y,r.width,r.height,m.viewportWidth,m.viewportHeight].every(Number.isFinite)||r.width<8||r.height<8||r.x<0||r.y<0||r.x+r.width>m.viewportWidth+1||r.y+r.height>m.viewportHeight+1)throw new Error('截图选区无效');
+  const screen=await chrome.tabs.captureVisibleTab(tab.windowId,{format:'png'});const bitmap=await createImageBitmap(blobFromDataUrl(screen));const sx=bitmap.width/m.viewportWidth,sy=bitmap.height/m.viewportHeight;const canvas=new OffscreenCanvas(Math.round(r.width*sx),Math.round(r.height*sy));canvas.getContext('2d')!.drawImage(bitmap,r.x*sx,r.y*sy,r.width*sx,r.height*sy,0,0,canvas.width,canvas.height);bitmap.close();return {sourceId:await add(await canvas.convertToBlob({type:'image/png'}),'网页截图',undefined,tab.url)};
+ }
+ case 'screenshot.start':{
+  let tab=sender.tab;if(!tab||sender.url===studioURL()||tab.url?.startsWith('chrome-extension:')){const {studioSourceWindow}=await chrome.storage.session.get('studioSourceWindow');
+    const sourceWindow=typeof studioSourceWindow==='number'?await chrome.windows.get(studioSourceWindow).catch(()=>undefined):undefined;
+    const browser=sourceWindow??await chrome.windows.getLastFocused({windowTypes:['normal']});
+    if(browser?.id!==undefined){[tab]=await chrome.tabs.query({active:true,windowId:browser.id});if(tab&&supportsOverlay(tab.url))await chrome.windows.update(browser.id,{focused:true});}}
+  if(!tab?.id||!/^https?:/.test(tab.url??''))throw new Error('请在网页上点击插件图标，再使用截图选区');await sendOverlay(tab.id,{event:'screenshot'});return true;
+ }
+ case 'asset.add':return {id:await add(blobFromDataUrl(m.dataUrl),m.name||'本地样片',undefined,undefined,m.setDraft!==false)};
+ case 'asset.get':{const a=await store.get('images',m.id);if(!a)throw new Error('找不到图片');return {url:await dataUrl(m.thumbnail?a.thumb:a.blob)};}
+ case 'draft.save':{if(m.expectedCharacter!==undefined&&m.expectedCharacter!==(await prefs()).quick.characterId)throw Error('当前人物已切换，请重新预览');const result=await drafts.save({sourceId:m.sourceId,prompt:m.prompt,promptSourceId:m.promptSourceId,inputs:m.inputs,outputs:m.outputs,preparationJobs:m.preparationJobs},m.expectedDraft);if(result.saved)await broadcast();return result;}
+ case 'asset.update':{
+  if(!Array.isArray(m.ids)||m.ids.length>1000)throw new Error('请选择有效图片');for(const id of m.ids){const a=await store.get('assets',id);if(!a)continue;const patch=m.patch??{};if(typeof patch.favorite==='boolean')a.favorite=patch.favorite;if(typeof patch.collection==='string')a.collection=patch.collection.slice(0,100);if(Array.isArray(patch.tags))a.tags=patch.tags.filter((t:unknown)=>typeof t==='string').slice(0,30);if('deletedAt'in patch)a.deletedAt=patch.deletedAt?Date.now():undefined;await store.put('assets',a);}await broadcast();return true;
+ }
+ case 'asset.purge':{
+  const a=await store.get('assets',m.id);if(!a?.deletedAt)throw new Error('请先移入回收站');const [cards,allJobs,creations,p]=await Promise.all([store.all('cards'),store.all('jobs'),store.all('creations'),prefs()]);
+  const d=(await chrome.storage.local.get('draft')).draft;const derived=(s:{inputs?:{extraDecomposeIds?:string[];extraWhiteIds?:string[];extraSourceIds?:string[];decomposeId?:string;whiteId?:string;sketchId?:string}})=>s.inputs?.extraDecomposeIds?.includes(a.id)||s.inputs?.extraWhiteIds?.includes(a.id)||s.inputs?.extraSourceIds?.includes(a.id)||s.inputs?.decomposeId===a.id||s.inputs?.whiteId===a.id||s.inputs?.sketchId===a.id;
+  const used=allJobs.some(j=>j.dependencies?.some(dep=>allJobs.find(parent=>parent.id===dep.jobId)?.resultIds.includes(a.id)))||!!d&&derived(d)||allJobs.some(j=>derived(j.snapshot))||creations.some(c=>derived(c.snapshot))||cards.some(c=>c.sourceIds.includes(a.id)||c.versions.some(v=>v.assetId===a.id))||allJobs.some(j=>j.snapshot.sourceId===a.id||j.snapshot.initialSourceId===a.id||j.snapshot.identity?.referenceIds.includes(a.id)||j.snapshot.additionalIdentities?.some(c=>c.referenceIds.includes(a.id))||j.snapshot.modificationReferences?.some(r=>r.assetId===a.id))||creations.some(c=>c.actualReferenceIds.includes(a.id)||c.snapshot.modificationReferences?.some(r=>r.assetId===a.id)||!!a.creationId&&c.parentId===a.creationId)||p.quick.modificationReferences?.some(r=>r.assetId===a.id);
+  if(used)throw new Error('这张图片仍被人物卡或创作记录引用，保留它可保证历史作品可继续创作');
+  const ops:Parameters<typeof store.write>[0]=[{table:'assets',id:a.id},{table:'images',id:a.id}];if(a.creationId)ops.push({table:'creations',id:a.creationId});for(const j of allJobs)if(j.resultIds.includes(a.id))ops.push({table:'jobs',value:{...j,resultIds:j.resultIds.filter(id=>id!==a.id)}});await store.write(ops);await broadcast();return true;
+ }
+ case 'card.save':{
+  const v=m.card;if(typeof v?.name!=='string'||!v.name.trim()||!Array.isArray(v.sourceIds)||v.sourceIds.length<1||v.sourceIds.length>5||new Set(v.sourceIds).size!==v.sourceIds.length||!v.sourceIds.includes(v.mainSourceId))throw new Error('请填写人物名称，上传1–5张照片并选择主参考');
+  for(const id of v.sourceIds)if(!await store.get('images',id))throw new Error('源照片不存在');const old=v.id?await store.get('cards',v.id):undefined;
+  if(v.referenceAssetIds!==undefined){const allowed=new Set([...v.sourceIds,...old?.versions.filter(x=>x.confirmed).map(x=>x.assetId)??[]]);if(!Array.isArray(v.referenceAssetIds)||v.referenceAssetIds.length>5||new Set(v.referenceAssetIds).size!==v.referenceAssetIds.length||v.referenceAssetIds.some((id:unknown)=>typeof id!=='string'||!allowed.has(id)))throw new Error('人物参考选择无效，请选择已保存原照或已确认三视图，最多5张');}
+  const c:CharacterCard={id:old?.id??uid(),name:v.name.trim().slice(0,80),tags:Array.isArray(v.tags)?v.tags.filter((s:unknown)=>typeof s==='string').slice(0,20):[],description:String(v.description??'').slice(0,4000),sourceIds:v.sourceIds,mainSourceId:v.mainSourceId,versions:old?.versions??[],activeVersionId:old?.activeVersionId,referenceAssetIds:v.referenceAssetIds===undefined?old?.referenceAssetIds:[...v.referenceAssetIds],createdAt:old?.createdAt??Date.now(),updatedAt:Date.now()};const saved=await store.mutate('cards',c.id,current=>({...c,versions:current?.versions??[],activeVersionId:current?.activeVersionId,referenceAssetIds:v.referenceAssetIds===undefined?current?.referenceAssetIds:c.referenceAssetIds}));await broadcast();return saved;
+ }
+ case 'card.confirm':{const c=await store.mutate('cards',m.id,c=>{if(!c)throw new Error('找不到人物卡');const v=c.versions.find(v=>v.id===m.versionId);if(!v)throw new Error('找不到人物版本');v.confirmed=true;return {...c,activeVersionId:v.id,referenceAssetIds:[v.assetId],updatedAt:Date.now()};});await broadcast();return c;}
+ case 'card.trash':{const c=await store.get('cards',m.id);if(c){c.deletedAt=m.restore?undefined:Date.now();await store.put('cards',c);const p=await prefs();if(!m.restore&&p.quick.characterId===c.id){p.quick.characterId='';await savePrefs(p);}}await broadcast();return true;}
+ case 'template.save':{
+  const v=m.template as Template;validateTemplate(v);const old=v.id?await store.get('templates',v.id):undefined;
+  const t:Template={id:old?.id??uid(),kind:v.kind,name:v.name.trim().slice(0,80),category:String(v.category??'自定义').slice(0,60),description:String(v.description??'').slice(0,1000),instruction:v.instruction,preserve:v.preserve.map(String).slice(0,30),change:v.change.map(String).slice(0,30),variables:v.variables.map(x=>({key:String(x.key).slice(0,80),required:!!x.required,defaultValue:String(x.defaultValue??'').slice(0,4000)})).slice(0,30),mode:v.mode,count:v.count,ratio:v.ratio,batch:v.batch??'variants',identityStrategy:v.identityStrategy,version:(old?.version??0)+1,sortOrder:old?.sortOrder??Date.now(),isDefault:!!v.isDefault,createdAt:old?.createdAt??Date.now(),updatedAt:Date.now()};
+  if(v.photography){const rows=await listParameterLibraries(store);for(const module of v.photography.modules){const lib=rows.find(row=>row.id===module.id)?.config.library??builtinLibraries[module.id];validateChoice(lib,module.choice);}t.photography=structuredClone(v.photography);}
+  if(v.preserveFrom!==undefined){t.preserveFrom=normalizePreserveSelection(v.preserveFrom);t.preserve=[...t.preserveFrom.identity,...t.preserveFrom.reference];}
+  if(old&&old.kind!==v.kind)throw new Error('方案类型已变化，请重新打开');
+  if(t.kind==='generation'||t.kind==='body'){
+   const saved=await store.mutate('templates',t.id,previous=>{
+    if(v.id&&(!previous||previous.deletedAt||previous.version!==v.version))throw new Error(`这套${t.kind==='body'?'身材模板':'生图配方'}已在其他窗口更改，请重新打开或另存一套`);
+    return {...t,isDefault:previous?.isDefault??false,sortOrder:previous?.sortOrder??t.sortOrder};
+   });
+   await broadcast();return saved;
+  }
+  if(old?.isDefault&&!t.isDefault){const p=await prefs();if(t.kind==='reverse'&&p.quick.reverseTemplateId===t.id){p.quick.reverseTemplateId='';p.quick.variables={};}if(t.kind==='continue'&&p.defaultContinueId===t.id)p.defaultContinueId='';await savePrefs(p);}
+  if(t.isDefault){for(const other of await store.all('templates'))if(other.kind===t.kind&&other.isDefault&&other.id!==t.id)await store.put('templates',{...other,isDefault:false});const p=await prefs();setDefaultTemplate(p,t);await savePrefs(p);}await store.put('templates',t);await broadcast();return t;
+ }
+ case 'template.default':{const t=await store.get('templates',m.id);if(!t||t.deletedAt)throw new Error('找不到方案');for(const other of await store.all('templates'))if(other.kind===t.kind)await store.put('templates',{...other,isDefault:other.id===t.id});const p=await prefs();setDefaultTemplate(p,t);await savePrefs(p);await broadcast();return true;}
+ case 'template.move':{const list=(await store.all('templates')).filter(t=>!t.deletedAt).sort((a,b)=>a.sortOrder-b.sortOrder);const t=list.find(t=>t.id===m.id);if(!t)return false;const own=list.filter(x=>x.kind===t.kind);const i=own.findIndex(x=>x.id===t.id),to=i+(m.direction===-1?-1:1);if(to>=0&&to<own.length){[own[i],own[to]]=[own[to],own[i]];await store.write(own.map((value,sortOrder)=>({table:'templates',value:{...value,sortOrder}})));}await broadcast();return true;}
+ case 'template.delete':{const t=await store.get('templates',m.id);if(t){t.deletedAt=Date.now();t.isDefault=false;await store.put('templates',t);const p=await prefs();const next=(await store.all('templates')).find(x=>x.kind===t.kind&&!x.deletedAt);if(p.quick.reverseTemplateId===t.id)p.quick.reverseTemplateId=next?.id??'';if(p.defaultContinueId===t.id)p.defaultContinueId=next?.id??'';if(p.quick.inputs?.bodyTemplateId===t.id)delete p.quick.inputs.bodyTemplateId;if(p.quick.inputs?.generationRecipeId===t.id){delete p.quick.inputs.generationRecipeId;p.quick.inputs.recipe=false;}await savePrefs(p);}await broadcast();return true;}
+ case 'prefs.save':{const current=await prefs();const patch=m.prefs??{};const p=cleanPrefs({...current,...patch,quick:{...current.quick,...patch.quick},panels:{...current.panels,...patch.panels}});await savePrefs(p);await broadcast();return p;}
+ case 'job.create':return jobs.create(m.request);
+ case 'job.continueMany':return jobs.continueMany(m.requests);
+ case 'job.prepare':{const expected=(await chrome.storage.local.get('draft')).draft??{};const prepared=await jobs.prepare(m.request,normalizeOutputs(m.outputs),m.generateAfter===true);if(await drafts.bindPreparationJobs(m.request.sourceId,prepared,expected))await broadcast();return prepared;}
+ case 'job.regenerate':{const c=await store.get('creations',m.creationId);if(!c)throw new Error('找不到原作品');return jobs.create({kind:c.snapshot.preparation?.kind??'generate',forceNew:true},{...structuredClone(c.snapshot),count:1,batch:'variants',prompt:c.prompt,parentCreationId:c.id});}
+ case 'job.cancel':await jobs.cancel(m.id);return true;
+ case 'job.retry':await jobs.retry(m.id);return true;
+ case 'job.switchProvider':{
+  const expected:WorkbenchDraft=(await chrome.storage.local.get('draft')).draft??{};const replacements=await jobs.switchProvider(m.id,m.provider);
+  const bound=replacements.filter(job=>(job.kind==='decompose'||job.kind==='white'||job.kind==='sketch')&&job.retryOf===m.id&&expected.preparationJobs?.[job.kind]===m.id);
+  if(bound.length&&expected.sourceId&&await drafts.bindPreparationJobs(expected.sourceId,bound,expected))await broadcast();
+  return replacements;
+ }
+ case 'job.reconcile':await jobs.reconcile(m.id);return true;
+ case 'job.hide':{await store.mutate('jobs',m.id,j=>{if(!j)throw new Error('找不到任务');return {...j,hidden:!j.hidden};});await broadcast();return true;}
+ case 'backup.export':{const bytes=await exportBackup(store,await prefs(),m.scope);return transfers.begin(bytes.length,bytes);}
+ case 'backup.uploadBegin':return transfers.begin(m.size);
+ case 'backup.uploadChunk':return transfers.upload(m.token,m.offset,m.data);
+ case 'backup.downloadChunk':return transfers.download(m.token,m.offset);
+ case 'backup.release':transfers.release(m.token);return true;
+ case 'backup.inspect':{const r=await readBackup(transfers.completed(m.token));return {assets:r.manifest.assets.length,cards:r.manifest.cards.length,templates:r.manifest.templates.length,jobs:r.manifest.jobs.length};}
+ case 'backup.import':{if((await store.all('jobs')).some(j=>ACTIVE_STATUSES.has(j.status)))throw new Error('请等待当前任务结束，再导入备份');const r=await importBackup(store,transfers.completed(m.token),m.policy);await recoverStructure();if(m.restorePreferences)await savePrefs(r.prefs);transfers.release(m.token);await broadcast();return r.counts;}
+ case 'diagnostics':{if(!(await prefs()).maintenance)throw new Error('请先启用本机维护模式');return {schema:1,extensionVersion:chrome.runtime.getManifest().version,webQueue:await web.diagnostics(),connection:await native.status().catch(()=>({connected:false})),native:await native.request('diagnostics').catch(()=>({unavailable:true})),counts:{assets:(await store.all('assets')).length,cards:(await store.all('cards')).length,jobs:(await store.all('jobs')).length}};}
+ default:throw new Error('不支持的操作');
+ }
+}
+chrome.runtime.onMessage.addListener((m,sender,reply)=>{if(m?.portraitStudio!==1||!m.op)return;void handler(m,sender).then(data=>reply({ok:true,data}),error=>reply({ok:false,error:String(error?.message??error)}));return true;});

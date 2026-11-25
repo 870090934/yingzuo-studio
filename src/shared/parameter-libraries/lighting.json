@@ -1,0 +1,5088 @@
+{
+  "library_id": "lighting",
+  "version": "1.0",
+  "name": "光影照明",
+  "variables": [
+    {
+      "id": "LM",
+      "name": "照明模式",
+      "placeholder": "{{照明模式}}",
+      "scope": "global",
+      "selection_type": "single",
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "LM01",
+          "name": "纯自然光",
+          "prompt": "照明模式采用纯自然光，仅使用场景自然光，不额外人工补光。",
+          "short_prompt": "纯自然光",
+          "description": "照明模式采用纯自然光，仅使用场景自然光，不额外人工补光。",
+          "visual_effect": "照明模式采用纯自然光，仅使用场景自然光，不额外人工补光。",
+          "recommended_usage": "需要纯自然光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LM02",
+          "name": "现场环境光",
+          "prompt": "照明模式采用现场环境光，遵循现场已有灯具。",
+          "short_prompt": "现场环境光",
+          "description": "照明模式采用现场环境光，遵循现场已有灯具。",
+          "visual_effect": "照明模式采用现场环境光，遵循现场已有灯具。",
+          "recommended_usage": "需要现场环境光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LM03",
+          "name": "自然光与人工混合",
+          "prompt": "照明模式采用自然光与人工混合，保留合理冷暖差异。",
+          "short_prompt": "自然光与人工混合",
+          "description": "照明模式采用自然光与人工混合，保留合理冷暖差异。",
+          "visual_effect": "照明模式采用自然光与人工混合，保留合理冷暖差异。",
+          "recommended_usage": "需要自然光与人工混合效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LM04",
+          "name": "单光源照明",
+          "prompt": "照明模式采用单光源照明。",
+          "short_prompt": "单光源照明",
+          "description": "照明模式采用单光源照明。",
+          "visual_effect": "照明模式采用单光源照明。",
+          "recommended_usage": "需要单光源照明效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LM05",
+          "name": "双光源照明",
+          "prompt": "照明模式采用双光源照明。",
+          "short_prompt": "双光源照明",
+          "description": "照明模式采用双光源照明。",
+          "visual_effect": "照明模式采用双光源照明。",
+          "recommended_usage": "需要双光源照明效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LM06",
+          "name": "三点布光",
+          "prompt": "照明模式采用三点布光。",
+          "short_prompt": "三点布光",
+          "description": "照明模式采用三点布光。",
+          "visual_effect": "照明模式采用三点布光。",
+          "recommended_usage": "需要三点布光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LM07",
+          "name": "多光源布光",
+          "prompt": "照明模式采用多光源布光。",
+          "short_prompt": "多光源布光",
+          "description": "照明模式采用多光源布光。",
+          "visual_effect": "照明模式采用多光源布光。",
+          "recommended_usage": "需要多光源布光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LM08",
+          "name": "相机直闪",
+          "prompt": "照明模式采用相机直闪。",
+          "short_prompt": "相机直闪",
+          "description": "照明模式采用相机直闪。",
+          "visual_effect": "照明模式采用相机直闪。",
+          "recommended_usage": "需要相机直闪效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LM09",
+          "name": "跳闪照明",
+          "prompt": "照明模式采用跳闪照明。",
+          "short_prompt": "跳闪照明",
+          "description": "照明模式采用跳闪照明。",
+          "visual_effect": "照明模式采用跳闪照明。",
+          "recommended_usage": "需要跳闪照明效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LM10",
+          "name": "原始光影锁定",
+          "prompt": "照明模式采用原始光影锁定，保留参考图光源位置、色温及明暗关系。",
+          "short_prompt": "原始光影锁定",
+          "description": "照明模式采用原始光影锁定，保留参考图光源位置、色温及明暗关系。",
+          "visual_effect": "照明模式采用原始光影锁定，保留参考图光源位置、色温及明暗关系。",
+          "recommended_usage": "需要原始光影锁定效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        }
+      ],
+      "group": "环境与光比",
+      "control_content": "自然光、现场光、人工布光",
+      "description": "控制自然光、现场光、人工布光。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "EL",
+      "name": "环境照度",
+      "placeholder": "{{环境照度}}",
+      "scope": "global",
+      "selection_type": "single",
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "EL01",
+          "name": "极低照度",
+          "prompt": "环境接近黑暗，仅保留微弱可见的环境结构。",
+          "short_prompt": "极低照度",
+          "description": "环境接近黑暗，仅保留微弱可见的环境结构。",
+          "visual_effect": "环境接近黑暗，仅保留微弱可见的环境结构。",
+          "recommended_usage": "需要极低照度效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "EL02",
+          "name": "低照度",
+          "prompt": "夜间或昏暗室内环境，人物主要依靠局部光源照明。",
+          "short_prompt": "低照度",
+          "description": "夜间或昏暗室内环境，人物主要依靠局部光源照明。",
+          "visual_effect": "夜间或昏暗室内环境，人物主要依靠局部光源照明。",
+          "recommended_usage": "需要低照度效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "EL03",
+          "name": "偏暗环境",
+          "prompt": "环境整体较暗，但主要空间结构清楚可辨。",
+          "short_prompt": "偏暗环境",
+          "description": "环境整体较暗，但主要空间结构清楚可辨。",
+          "visual_effect": "环境整体较暗，但主要空间结构清楚可辨。",
+          "recommended_usage": "需要偏暗环境效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "EL04",
+          "name": "普通室内照度",
+          "prompt": "日常室内亮度，人物与环境均具有自然可见度。",
+          "short_prompt": "普通室内照度",
+          "description": "日常室内亮度，人物与环境均具有自然可见度。",
+          "visual_effect": "日常室内亮度，人物与环境均具有自然可见度。",
+          "recommended_usage": "需要普通室内照度效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "EL05",
+          "name": "明亮室内",
+          "prompt": "室内具有充足照明，暗部层次较丰富。",
+          "short_prompt": "明亮室内",
+          "description": "室内具有充足照明，暗部层次较丰富。",
+          "visual_effect": "室内具有充足照明，暗部层次较丰富。",
+          "recommended_usage": "需要明亮室内效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "EL06",
+          "name": "明亮户外",
+          "prompt": "充足的自然天光照明，环境整体明亮。",
+          "short_prompt": "明亮户外",
+          "description": "充足的自然天光照明，环境整体明亮。",
+          "visual_effect": "充足的自然天光照明，环境整体明亮。",
+          "recommended_usage": "需要明亮户外效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "EL07",
+          "name": "强光环境",
+          "prompt": "现场照明强烈，受光表面具有较高亮度与明确反射。",
+          "short_prompt": "强光环境",
+          "description": "现场照明强烈，受光表面具有较高亮度与明确反射。",
+          "visual_effect": "现场照明强烈，受光表面具有较高亮度与明确反射。",
+          "recommended_usage": "需要强光环境效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        }
+      ],
+      "group": "环境与光比",
+      "control_content": "环境整体明暗程度",
+      "description": "控制环境整体明暗程度。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "LS",
+      "name": "光源类型",
+      "placeholder": "{{光源类型}}",
+      "scope": "light",
+      "selection_type": "single",
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "LS01",
+          "name": "直射阳光",
+          "prompt": "太阳直射照明，光线方向明确，阴影具有较清楚的边缘。",
+          "short_prompt": "直射阳光",
+          "description": "太阳直射照明，光线方向明确，阴影具有较清楚的边缘。",
+          "visual_effect": "太阳直射照明，光线方向明确，阴影具有较清楚的边缘。",
+          "recommended_usage": "需要直射阳光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LS02",
+          "name": "阴天天光",
+          "prompt": "天空散射光形成大面积柔和照明。",
+          "short_prompt": "阴天天光",
+          "description": "天空散射光形成大面积柔和照明。",
+          "visual_effect": "天空散射光形成大面积柔和照明。",
+          "recommended_usage": "需要阴天天光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LS03",
+          "name": "自然窗光",
+          "prompt": "自然光通过窗户进入室内，形成具有方向性的照明。",
+          "short_prompt": "自然窗光",
+          "description": "自然光通过窗户进入室内，形成具有方向性的照明。",
+          "visual_effect": "自然光通过窗户进入室内，形成具有方向性的照明。",
+          "recommended_usage": "需要自然窗光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LS04",
+          "name": "相机直闪",
+          "prompt": "小型闪光灯从镜头附近直接照亮人物。",
+          "short_prompt": "相机直闪",
+          "description": "小型闪光灯从镜头附近直接照亮人物。",
+          "visual_effect": "小型闪光灯从镜头附近直接照亮人物。",
+          "recommended_usage": "需要相机直闪效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LS05",
+          "name": "柔光箱",
+          "prompt": "大面积扩散光源照明，形成柔和连续的明暗过渡。",
+          "short_prompt": "柔光箱",
+          "description": "大面积扩散光源照明，形成柔和连续的明暗过渡。",
+          "visual_effect": "大面积扩散光源照明，形成柔和连续的明暗过渡。",
+          "recommended_usage": "需要柔光箱效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LS06",
+          "name": "裸灯硬光",
+          "prompt": "小面积直接光源，形成方向明确的高光与阴影。",
+          "short_prompt": "裸灯硬光",
+          "description": "小面积直接光源，形成方向明确的高光与阴影。",
+          "visual_effect": "小面积直接光源，形成方向明确的高光与阴影。",
+          "recommended_usage": "需要裸灯硬光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LS07",
+          "name": "钨丝灯",
+          "prompt": "暖色钨丝灯照明，保留自然暖黄色光线。",
+          "short_prompt": "钨丝灯",
+          "description": "暖色钨丝灯照明，保留自然暖黄色光线。",
+          "visual_effect": "暖色钨丝灯照明，保留自然暖黄色光线。",
+          "recommended_usage": "需要钨丝灯效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LS08",
+          "name": "荧光灯",
+          "prompt": "日常荧光灯照明，允许存在符合灯具特性的轻微色偏。",
+          "short_prompt": "荧光灯",
+          "description": "日常荧光灯照明，允许存在符合灯具特性的轻微色偏。",
+          "visual_effect": "日常荧光灯照明，允许存在符合灯具特性的轻微色偏。",
+          "recommended_usage": "需要荧光灯效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LS09",
+          "name": "RGB灯管",
+          "prompt": "长条形彩色LED光源，形成具有方向性的彩色照明。",
+          "short_prompt": "RGB灯管",
+          "description": "长条形彩色LED光源，形成具有方向性的彩色照明。",
+          "visual_effect": "长条形彩色LED光源，形成具有方向性的彩色照明。",
+          "recommended_usage": "需要RGB灯管效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LS10",
+          "name": "LED面板",
+          "prompt": "面状LED光源，照明范围与发光面尺寸一致。",
+          "short_prompt": "LED面板",
+          "description": "面状LED光源，照明范围与发光面尺寸一致。",
+          "visual_effect": "面状LED光源，照明范围与发光面尺寸一致。",
+          "recommended_usage": "需要LED面板效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LS11",
+          "name": "环形灯",
+          "prompt": "环形光源从人物前方照明，眼部形成对应环形反光。",
+          "short_prompt": "环形灯",
+          "description": "环形光源从人物前方照明，眼部形成对应环形反光。",
+          "visual_effect": "环形光源从人物前方照明，眼部形成对应环形反光。",
+          "recommended_usage": "需要环形灯效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LS12",
+          "name": "手机闪光灯",
+          "prompt": "手机小型LED闪光灯近轴照明，保留真实手机直闪特征。",
+          "short_prompt": "手机闪光灯",
+          "description": "手机小型LED闪光灯近轴照明，保留真实手机直闪特征。",
+          "visual_effect": "手机小型LED闪光灯近轴照明，保留真实手机直闪特征。",
+          "recommended_usage": "需要手机闪光灯效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LS13",
+          "name": "屏幕光",
+          "prompt": "手机、电脑或显示器发出的低强度面状照明。",
+          "short_prompt": "屏幕光",
+          "description": "手机、电脑或显示器发出的低强度面状照明。",
+          "visual_effect": "手机、电脑或显示器发出的低强度面状照明。",
+          "recommended_usage": "需要屏幕光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LS14",
+          "name": "烛光",
+          "prompt": "小型暖色火焰光源，亮度与距离变化自然。",
+          "short_prompt": "烛光",
+          "description": "小型暖色火焰光源，亮度与距离变化自然。",
+          "visual_effect": "小型暖色火焰光源，亮度与距离变化自然。",
+          "recommended_usage": "需要烛光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LS15",
+          "name": "月光",
+          "prompt": "夜间较弱的自然方向性照明，冷暖倾向遵循环境。",
+          "short_prompt": "月光",
+          "description": "夜间较弱的自然方向性照明，冷暖倾向遵循环境。",
+          "visual_effect": "夜间较弱的自然方向性照明，冷暖倾向遵循环境。",
+          "recommended_usage": "需要月光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LS16",
+          "name": "路灯",
+          "prompt": "夜间道路照明，保留实际灯具的色温与照射范围。",
+          "short_prompt": "路灯",
+          "description": "夜间道路照明，保留实际灯具的色温与照射范围。",
+          "visual_effect": "夜间道路照明，保留实际灯具的色温与照射范围。",
+          "recommended_usage": "需要路灯效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LS17",
+          "name": "霓虹灯",
+          "prompt": "彩色发光灯具形成局部环境照明与材质反射。",
+          "short_prompt": "霓虹灯",
+          "description": "彩色发光灯具形成局部环境照明与材质反射。",
+          "visual_effect": "彩色发光灯具形成局部环境照明与材质反射。",
+          "recommended_usage": "需要霓虹灯效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LS18",
+          "name": "聚光灯",
+          "prompt": "具有明确光束范围的集中照明。",
+          "short_prompt": "聚光灯",
+          "description": "具有明确光束范围的集中照明。",
+          "visual_effect": "具有明确光束范围的集中照明。",
+          "recommended_usage": "需要聚光灯效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LS19",
+          "name": "天花板顶灯",
+          "prompt": "光线从人物上方照射，符合日常室内顶灯特征。",
+          "short_prompt": "天花板顶灯",
+          "description": "光线从人物上方照射，符合日常室内顶灯特征。",
+          "visual_effect": "光线从人物上方照射，符合日常室内顶灯特征。",
+          "recommended_usage": "需要天花板顶灯效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LS20",
+          "name": "反射光源",
+          "prompt": "光线经过墙壁、天花板或反光板反射后照亮人物。",
+          "short_prompt": "反射光源",
+          "description": "光线经过墙壁、天花板或反光板反射后照亮人物。",
+          "visual_effect": "光线经过墙壁、天花板或反光板反射后照亮人物。",
+          "recommended_usage": "需要反射光源效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        }
+      ],
+      "group": "阴影与反射",
+      "control_content": "太阳、窗光、闪光灯、LED等",
+      "description": "控制太阳、窗光、闪光灯、LED等。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "LR",
+      "name": "光源用途",
+      "placeholder": "{{光源用途}}",
+      "scope": "light",
+      "selection_type": "single",
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "LR01",
+          "name": "主光",
+          "prompt": "决定人物主要受光方向与明暗结构。",
+          "short_prompt": "主光",
+          "description": "决定人物主要受光方向与明暗结构。",
+          "visual_effect": "决定人物主要受光方向与明暗结构。",
+          "recommended_usage": "需要主光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LR02",
+          "name": "辅光",
+          "prompt": "补充人物阴影区域的亮度，控制人物光比。",
+          "short_prompt": "辅光",
+          "description": "补充人物阴影区域的亮度，控制人物光比。",
+          "visual_effect": "补充人物阴影区域的亮度，控制人物光比。",
+          "recommended_usage": "需要辅光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LR03",
+          "name": "轮廓光",
+          "prompt": "从侧后方或后方照亮人物边缘，形成合理轮廓反光。",
+          "short_prompt": "轮廓光",
+          "description": "从侧后方或后方照亮人物边缘，形成合理轮廓反光。",
+          "visual_effect": "从侧后方或后方照亮人物边缘，形成合理轮廓反光。",
+          "recommended_usage": "需要轮廓光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LR04",
+          "name": "发丝光",
+          "prompt": "主要照亮头发区域，呈现真实发束反射。",
+          "short_prompt": "发丝光",
+          "description": "主要照亮头发区域，呈现真实发束反射。",
+          "visual_effect": "主要照亮头发区域，呈现真实发束反射。",
+          "recommended_usage": "需要发丝光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LR05",
+          "name": "背景光",
+          "prompt": "主要照亮背景，不主动改变人物主要受光方向。",
+          "short_prompt": "背景光",
+          "description": "主要照亮背景，不主动改变人物主要受光方向。",
+          "visual_effect": "主要照亮背景，不主动改变人物主要受光方向。",
+          "recommended_usage": "需要背景光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LR06",
+          "name": "环境光",
+          "prompt": "提供场景整体基础照明。",
+          "short_prompt": "环境光",
+          "description": "提供场景整体基础照明。",
+          "visual_effect": "提供场景整体基础照明。",
+          "recommended_usage": "需要环境光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LR07",
+          "name": "局部强调光",
+          "prompt": "照亮指定人物区域、服装或场景物体。",
+          "short_prompt": "局部强调光",
+          "description": "照亮指定人物区域、服装或场景物体。",
+          "visual_effect": "照亮指定人物区域、服装或场景物体。",
+          "recommended_usage": "需要局部强调光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LR08",
+          "name": "眼神光",
+          "prompt": "在眼睛表面形成与实际光源对应的反光。",
+          "short_prompt": "眼神光",
+          "description": "在眼睛表面形成与实际光源对应的反光。",
+          "visual_effect": "在眼睛表面形成与实际光源对应的反光。",
+          "recommended_usage": "需要眼神光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        }
+      ],
+      "group": "阴影与反射",
+      "control_content": "主光、辅光、轮廓光等",
+      "description": "控制主光、辅光、轮廓光等。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "LA",
+      "name": "水平灯位",
+      "placeholder": "{{水平灯位}}",
+      "scope": "light",
+      "selection_type": "single",
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "LA01",
+          "name": "正面光",
+          "prompt": "水平灯位采用正面光，人物正前方0°。",
+          "short_prompt": "正面光",
+          "description": "水平灯位采用正面光，人物正前方0°。",
+          "visual_effect": "水平灯位采用正面光，人物正前方0°。",
+          "recommended_usage": "需要正面光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LA02",
+          "name": "左前侧光",
+          "prompt": "水平灯位采用左前侧光，人物左前45°。",
+          "short_prompt": "左前侧光",
+          "description": "水平灯位采用左前侧光，人物左前45°。",
+          "visual_effect": "水平灯位采用左前侧光，人物左前45°。",
+          "recommended_usage": "需要左前侧光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LA03",
+          "name": "右前侧光",
+          "prompt": "水平灯位采用右前侧光，人物右前45°。",
+          "short_prompt": "右前侧光",
+          "description": "水平灯位采用右前侧光，人物右前45°。",
+          "visual_effect": "水平灯位采用右前侧光，人物右前45°。",
+          "recommended_usage": "需要右前侧光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LA04",
+          "name": "左侧光",
+          "prompt": "水平灯位采用左侧光，人物左侧90°。",
+          "short_prompt": "左侧光",
+          "description": "水平灯位采用左侧光，人物左侧90°。",
+          "visual_effect": "水平灯位采用左侧光，人物左侧90°。",
+          "recommended_usage": "需要左侧光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LA05",
+          "name": "右侧光",
+          "prompt": "水平灯位采用右侧光，人物右侧90°。",
+          "short_prompt": "右侧光",
+          "description": "水平灯位采用右侧光，人物右侧90°。",
+          "visual_effect": "水平灯位采用右侧光，人物右侧90°。",
+          "recommended_usage": "需要右侧光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LA06",
+          "name": "左侧逆光",
+          "prompt": "水平灯位采用左侧逆光，人物左后135°。",
+          "short_prompt": "左侧逆光",
+          "description": "水平灯位采用左侧逆光，人物左后135°。",
+          "visual_effect": "水平灯位采用左侧逆光，人物左后135°。",
+          "recommended_usage": "需要左侧逆光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LA07",
+          "name": "右侧逆光",
+          "prompt": "水平灯位采用右侧逆光，人物右后135°。",
+          "short_prompt": "右侧逆光",
+          "description": "水平灯位采用右侧逆光，人物右后135°。",
+          "visual_effect": "水平灯位采用右侧逆光，人物右后135°。",
+          "recommended_usage": "需要右侧逆光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LA08",
+          "name": "正逆光",
+          "prompt": "水平灯位采用正逆光，人物正后180°。",
+          "short_prompt": "正逆光",
+          "description": "水平灯位采用正逆光，人物正后180°。",
+          "visual_effect": "水平灯位采用正逆光，人物正后180°。",
+          "recommended_usage": "需要正逆光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LA09",
+          "name": "镜头近轴光",
+          "prompt": "水平灯位采用镜头近轴光，随相机移动。",
+          "short_prompt": "镜头近轴光",
+          "description": "水平灯位采用镜头近轴光，随相机移动。",
+          "visual_effect": "水平灯位采用镜头近轴光，随相机移动。",
+          "recommended_usage": "需要镜头近轴光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LA10",
+          "name": "自定义灯位",
+          "prompt": "水平灯位采用自定义灯位。",
+          "short_prompt": "自定义灯位",
+          "description": "水平灯位采用自定义灯位。",
+          "visual_effect": "水平灯位采用自定义灯位。",
+          "recommended_usage": "需要自定义灯位效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        }
+      ],
+      "group": "阴影与反射",
+      "number": {
+        "min": 0,
+        "max": 360,
+        "unit": "°",
+        "step": 1
+      },
+      "control_content": "光源相对于人物的水平角度",
+      "description": "控制光源相对于人物的水平角度。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "LV",
+      "name": "垂直灯位",
+      "placeholder": "{{垂直灯位}}",
+      "scope": "light",
+      "selection_type": "single",
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "LV01",
+          "name": "正顶光",
+          "prompt": "垂直灯位采用正顶光，仰角90°。",
+          "short_prompt": "正顶光",
+          "description": "垂直灯位采用正顶光，仰角90°。",
+          "visual_effect": "垂直灯位采用正顶光，仰角90°。",
+          "recommended_usage": "需要正顶光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LV02",
+          "name": "高位光",
+          "prompt": "垂直灯位采用高位光，仰角60°。",
+          "short_prompt": "高位光",
+          "description": "垂直灯位采用高位光，仰角60°。",
+          "visual_effect": "垂直灯位采用高位光，仰角60°。",
+          "recommended_usage": "需要高位光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LV03",
+          "name": "斜上方光",
+          "prompt": "垂直灯位采用斜上方光，仰角30–45°。",
+          "short_prompt": "斜上方光",
+          "description": "垂直灯位采用斜上方光，仰角30–45°。",
+          "visual_effect": "垂直灯位采用斜上方光，仰角30–45°。",
+          "recommended_usage": "需要斜上方光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LV04",
+          "name": "眼平光",
+          "prompt": "垂直灯位采用眼平光，仰角0°。",
+          "short_prompt": "眼平光",
+          "description": "垂直灯位采用眼平光，仰角0°。",
+          "visual_effect": "垂直灯位采用眼平光，仰角0°。",
+          "recommended_usage": "需要眼平光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LV05",
+          "name": "低位光",
+          "prompt": "垂直灯位采用低位光，从低处向上照射。",
+          "short_prompt": "低位光",
+          "description": "垂直灯位采用低位光，从低处向上照射。",
+          "visual_effect": "垂直灯位采用低位光，从低处向上照射。",
+          "recommended_usage": "需要低位光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LV06",
+          "name": "底光",
+          "prompt": "垂直灯位采用底光，接近地面向上照射。",
+          "short_prompt": "底光",
+          "description": "垂直灯位采用底光，接近地面向上照射。",
+          "visual_effect": "垂直灯位采用底光，接近地面向上照射。",
+          "recommended_usage": "需要底光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LV07",
+          "name": "自定义高度",
+          "prompt": "垂直灯位采用自定义高度。",
+          "short_prompt": "自定义高度",
+          "description": "垂直灯位采用自定义高度。",
+          "visual_effect": "垂直灯位采用自定义高度。",
+          "recommended_usage": "需要自定义高度效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        }
+      ],
+      "group": "阴影与反射",
+      "number": {
+        "min": -90,
+        "max": 90,
+        "unit": "°",
+        "step": 1
+      },
+      "control_content": "光源高度与照射角度",
+      "description": "控制光源高度与照射角度。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "LD",
+      "name": "光源距离",
+      "placeholder": "{{光源距离}}",
+      "scope": "light",
+      "selection_type": "single",
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "LD01",
+          "name": "极近光源",
+          "prompt": "光源距离采用极近光源，10–30厘米。",
+          "short_prompt": "极近光源",
+          "description": "光源距离采用极近光源，10–30厘米。",
+          "visual_effect": "光源距离采用极近光源，10–30厘米。",
+          "recommended_usage": "需要极近光源效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LD02",
+          "name": "近距离光源",
+          "prompt": "光源距离采用近距离光源，0.5米。",
+          "short_prompt": "近距离光源",
+          "description": "光源距离采用近距离光源，0.5米。",
+          "visual_effect": "光源距离采用近距离光源，0.5米。",
+          "recommended_usage": "需要近距离光源效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LD03",
+          "name": "一米光源",
+          "prompt": "光源距离采用一米光源，1米。",
+          "short_prompt": "一米光源",
+          "description": "光源距离采用一米光源，1米。",
+          "visual_effect": "光源距离采用一米光源，1米。",
+          "recommended_usage": "需要一米光源效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LD04",
+          "name": "两米光源",
+          "prompt": "光源距离采用两米光源，2米。",
+          "short_prompt": "两米光源",
+          "description": "光源距离采用两米光源，2米。",
+          "visual_effect": "光源距离采用两米光源，2米。",
+          "recommended_usage": "需要两米光源效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LD05",
+          "name": "三米光源",
+          "prompt": "光源距离采用三米光源，3米。",
+          "short_prompt": "三米光源",
+          "description": "光源距离采用三米光源，3米。",
+          "visual_effect": "光源距离采用三米光源，3米。",
+          "recommended_usage": "需要三米光源效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LD06",
+          "name": "远距离光源",
+          "prompt": "光源距离采用远距离光源，5–8米。",
+          "short_prompt": "远距离光源",
+          "description": "光源距离采用远距离光源，5–8米。",
+          "visual_effect": "光源距离采用远距离光源，5–8米。",
+          "recommended_usage": "需要远距离光源效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LD07",
+          "name": "极远光源",
+          "prompt": "光源距离采用极远光源，方向近似平行。",
+          "short_prompt": "极远光源",
+          "description": "光源距离采用极远光源，方向近似平行。",
+          "visual_effect": "光源距离采用极远光源，方向近似平行。",
+          "recommended_usage": "需要极远光源效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LD08",
+          "name": "场景自适应",
+          "prompt": "光源距离采用场景自适应。",
+          "short_prompt": "场景自适应",
+          "description": "光源距离采用场景自适应。",
+          "visual_effect": "光源距离采用场景自适应。",
+          "recommended_usage": "需要场景自适应效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        }
+      ],
+      "group": "阴影与反射",
+      "number": {
+        "min": 0.01,
+        "max": 1000,
+        "unit": " m",
+        "step": 0.01
+      },
+      "control_content": "光源与人物的距离",
+      "description": "控制光源与人物的距离。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "LZ",
+      "name": "光源尺寸",
+      "placeholder": "{{光源尺寸}}",
+      "scope": "light",
+      "selection_type": "single",
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "LZ01",
+          "name": "微型点光源",
+          "prompt": "光源尺寸采用微型点光源。",
+          "short_prompt": "微型点光源",
+          "description": "光源尺寸采用微型点光源。",
+          "visual_effect": "光源尺寸采用微型点光源。",
+          "recommended_usage": "需要微型点光源效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LZ02",
+          "name": "小型光源",
+          "prompt": "光源尺寸采用小型光源，5–15厘米。",
+          "short_prompt": "小型光源",
+          "description": "光源尺寸采用小型光源，5–15厘米。",
+          "visual_effect": "光源尺寸采用小型光源，5–15厘米。",
+          "recommended_usage": "需要小型光源效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LZ03",
+          "name": "中小型光源",
+          "prompt": "光源尺寸采用中小型光源，30–60厘米。",
+          "short_prompt": "中小型光源",
+          "description": "光源尺寸采用中小型光源，30–60厘米。",
+          "visual_effect": "光源尺寸采用中小型光源，30–60厘米。",
+          "recommended_usage": "需要中小型光源效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LZ04",
+          "name": "中型面光源",
+          "prompt": "光源尺寸采用中型面光源，60–90厘米。",
+          "short_prompt": "中型面光源",
+          "description": "光源尺寸采用中型面光源，60–90厘米。",
+          "visual_effect": "光源尺寸采用中型面光源，60–90厘米。",
+          "recommended_usage": "需要中型面光源效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LZ05",
+          "name": "大型面光源",
+          "prompt": "光源尺寸采用大型面光源，120–150厘米。",
+          "short_prompt": "大型面光源",
+          "description": "光源尺寸采用大型面光源，120–150厘米。",
+          "visual_effect": "光源尺寸采用大型面光源，120–150厘米。",
+          "recommended_usage": "需要大型面光源效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LZ06",
+          "name": "超大型面光源",
+          "prompt": "光源尺寸采用超大型面光源，2–3米。",
+          "short_prompt": "超大型面光源",
+          "description": "光源尺寸采用超大型面光源，2–3米。",
+          "visual_effect": "光源尺寸采用超大型面光源，2–3米。",
+          "recommended_usage": "需要超大型面光源效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LZ07",
+          "name": "环境扩散光源",
+          "prompt": "光源尺寸采用环境扩散光源。",
+          "short_prompt": "环境扩散光源",
+          "description": "光源尺寸采用环境扩散光源。",
+          "visual_effect": "光源尺寸采用环境扩散光源。",
+          "recommended_usage": "需要环境扩散光源效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LZ08",
+          "name": "长条形光源",
+          "prompt": "光源尺寸采用长条形光源。",
+          "short_prompt": "长条形光源",
+          "description": "光源尺寸采用长条形光源。",
+          "visual_effect": "光源尺寸采用长条形光源。",
+          "recommended_usage": "需要长条形光源效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        }
+      ],
+      "group": "阴影与反射",
+      "control_content": "发光面的大小",
+      "description": "控制发光面的大小。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "LH",
+      "name": "光线软硬",
+      "placeholder": "{{光线软硬}}",
+      "scope": "light",
+      "selection_type": "single",
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "LH01",
+          "name": "极硬光",
+          "prompt": "投影边界锐利，局部高光明确。",
+          "short_prompt": "极硬光",
+          "description": "投影边界锐利，局部高光明确。",
+          "visual_effect": "投影边界锐利，局部高光明确。",
+          "recommended_usage": "需要极硬光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LH02",
+          "name": "硬光",
+          "prompt": "阴影边缘清楚，具有较强方向性。",
+          "short_prompt": "硬光",
+          "description": "阴影边缘清楚，具有较强方向性。",
+          "visual_effect": "阴影边缘清楚，具有较强方向性。",
+          "recommended_usage": "需要硬光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LH03",
+          "name": "半硬光",
+          "prompt": "保留清楚阴影，边缘存在轻微过渡。",
+          "short_prompt": "半硬光",
+          "description": "保留清楚阴影，边缘存在轻微过渡。",
+          "visual_effect": "保留清楚阴影，边缘存在轻微过渡。",
+          "recommended_usage": "需要半硬光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LH04",
+          "name": "中性柔光",
+          "prompt": "阴影具有自然过渡，人物结构清楚。",
+          "short_prompt": "中性柔光",
+          "description": "阴影具有自然过渡，人物结构清楚。",
+          "visual_effect": "阴影具有自然过渡，人物结构清楚。",
+          "recommended_usage": "需要中性柔光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LH05",
+          "name": "柔光",
+          "prompt": "阴影边缘柔和，亮暗过渡平缓。",
+          "short_prompt": "柔光",
+          "description": "阴影边缘柔和，亮暗过渡平缓。",
+          "visual_effect": "阴影边缘柔和，亮暗过渡平缓。",
+          "recommended_usage": "需要柔光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LH06",
+          "name": "超柔光",
+          "prompt": "大面积扩散照明，阴影边缘非常柔和。",
+          "short_prompt": "超柔光",
+          "description": "大面积扩散照明，阴影边缘非常柔和。",
+          "visual_effect": "大面积扩散照明，阴影边缘非常柔和。",
+          "recommended_usage": "需要超柔光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LH07",
+          "name": "均匀漫射光",
+          "prompt": "多方向扩散照明，局部投影较弱。",
+          "short_prompt": "均匀漫射光",
+          "description": "多方向扩散照明，局部投影较弱。",
+          "visual_effect": "多方向扩散照明，局部投影较弱。",
+          "recommended_usage": "需要均匀漫射光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        }
+      ],
+      "group": "阴影与反射",
+      "control_content": "阴影边缘与光线扩散程度",
+      "description": "控制阴影边缘与光线扩散程度。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "LI",
+      "name": "光源强度",
+      "placeholder": "{{光源强度}}",
+      "scope": "light",
+      "selection_type": "single",
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "LI01",
+          "name": "极弱光",
+          "prompt": "光源强度采用极弱光，-4EV。",
+          "short_prompt": "极弱光",
+          "description": "光源强度采用极弱光，-4EV。",
+          "visual_effect": "光源强度采用极弱光，-4EV。",
+          "recommended_usage": "需要极弱光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LI02",
+          "name": "微弱光",
+          "prompt": "光源强度采用微弱光，-3EV。",
+          "short_prompt": "微弱光",
+          "description": "光源强度采用微弱光，-3EV。",
+          "visual_effect": "光源强度采用微弱光，-3EV。",
+          "recommended_usage": "需要微弱光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LI03",
+          "name": "弱光",
+          "prompt": "光源强度采用弱光，-2EV。",
+          "short_prompt": "弱光",
+          "description": "光源强度采用弱光，-2EV。",
+          "visual_effect": "光源强度采用弱光，-2EV。",
+          "recommended_usage": "需要弱光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LI04",
+          "name": "轻度补光",
+          "prompt": "光源强度采用轻度补光，-1EV。",
+          "short_prompt": "轻度补光",
+          "description": "光源强度采用轻度补光，-1EV。",
+          "visual_effect": "光源强度采用轻度补光，-1EV。",
+          "recommended_usage": "需要轻度补光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LI05",
+          "name": "等强度",
+          "prompt": "光源强度采用等强度，0EV。",
+          "short_prompt": "等强度",
+          "description": "光源强度采用等强度，0EV。",
+          "visual_effect": "光源强度采用等强度，0EV。",
+          "recommended_usage": "需要等强度效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LI06",
+          "name": "较强光",
+          "prompt": "光源强度采用较强光，+1EV。",
+          "short_prompt": "较强光",
+          "description": "光源强度采用较强光，+1EV。",
+          "visual_effect": "光源强度采用较强光，+1EV。",
+          "recommended_usage": "需要较强光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LI07",
+          "name": "强光",
+          "prompt": "光源强度采用强光，+2EV。",
+          "short_prompt": "强光",
+          "description": "光源强度采用强光，+2EV。",
+          "visual_effect": "光源强度采用强光，+2EV。",
+          "recommended_usage": "需要强光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LI08",
+          "name": "极强光",
+          "prompt": "光源强度采用极强光，+3EV。",
+          "short_prompt": "极强光",
+          "description": "光源强度采用极强光，+3EV。",
+          "visual_effect": "光源强度采用极强光，+3EV。",
+          "recommended_usage": "需要极强光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LI09",
+          "name": "自定义强度",
+          "prompt": "光源强度采用自定义强度。",
+          "short_prompt": "自定义强度",
+          "description": "光源强度采用自定义强度。",
+          "visual_effect": "光源强度采用自定义强度。",
+          "recommended_usage": "需要自定义强度效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        }
+      ],
+      "group": "阴影与反射",
+      "number": {
+        "min": -5,
+        "max": 3,
+        "unit": " EV",
+        "step": 0.1
+      },
+      "control_content": "各光源相对亮度",
+      "description": "控制各光源相对亮度。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "LK",
+      "name": "光源色温",
+      "placeholder": "{{光源色温}}",
+      "scope": "light",
+      "selection_type": "single",
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "LK01",
+          "name": "1800K",
+          "prompt": "光源色温采用1800K。",
+          "short_prompt": "1800K",
+          "description": "光源色温采用1800K。",
+          "visual_effect": "光源色温采用1800K。",
+          "recommended_usage": "需要1800K效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LK02",
+          "name": "2200K",
+          "prompt": "光源色温采用2200K。",
+          "short_prompt": "2200K",
+          "description": "光源色温采用2200K。",
+          "visual_effect": "光源色温采用2200K。",
+          "recommended_usage": "需要2200K效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LK03",
+          "name": "2700K",
+          "prompt": "光源色温采用2700K。",
+          "short_prompt": "2700K",
+          "description": "光源色温采用2700K。",
+          "visual_effect": "光源色温采用2700K。",
+          "recommended_usage": "需要2700K效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LK04",
+          "name": "3200K",
+          "prompt": "光源色温采用3200K。",
+          "short_prompt": "3200K",
+          "description": "光源色温采用3200K。",
+          "visual_effect": "光源色温采用3200K。",
+          "recommended_usage": "需要3200K效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LK05",
+          "name": "4000K",
+          "prompt": "光源色温采用4000K。",
+          "short_prompt": "4000K",
+          "description": "光源色温采用4000K。",
+          "visual_effect": "光源色温采用4000K。",
+          "recommended_usage": "需要4000K效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LK06",
+          "name": "4500K",
+          "prompt": "光源色温采用4500K。",
+          "short_prompt": "4500K",
+          "description": "光源色温采用4500K。",
+          "visual_effect": "光源色温采用4500K。",
+          "recommended_usage": "需要4500K效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LK07",
+          "name": "5000K",
+          "prompt": "光源色温采用5000K。",
+          "short_prompt": "5000K",
+          "description": "光源色温采用5000K。",
+          "visual_effect": "光源色温采用5000K。",
+          "recommended_usage": "需要5000K效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LK08",
+          "name": "5600K",
+          "prompt": "光源色温采用5600K。",
+          "short_prompt": "5600K",
+          "description": "光源色温采用5600K。",
+          "visual_effect": "光源色温采用5600K。",
+          "recommended_usage": "需要5600K效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LK09",
+          "name": "6500K",
+          "prompt": "光源色温采用6500K。",
+          "short_prompt": "6500K",
+          "description": "光源色温采用6500K。",
+          "visual_effect": "光源色温采用6500K。",
+          "recommended_usage": "需要6500K效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LK10",
+          "name": "7500K",
+          "prompt": "光源色温采用7500K。",
+          "short_prompt": "7500K",
+          "description": "光源色温采用7500K。",
+          "visual_effect": "光源色温采用7500K。",
+          "recommended_usage": "需要7500K效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LK11",
+          "name": "9000K",
+          "prompt": "光源色温采用9000K。",
+          "short_prompt": "9000K",
+          "description": "光源色温采用9000K。",
+          "visual_effect": "光源色温采用9000K。",
+          "recommended_usage": "需要9000K效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LK12",
+          "name": "10000K",
+          "prompt": "光源色温采用10000K。",
+          "short_prompt": "10000K",
+          "description": "光源色温采用10000K。",
+          "visual_effect": "光源色温采用10000K。",
+          "recommended_usage": "需要10000K效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LK13",
+          "name": "自定义色温",
+          "prompt": "光源色温采用自定义色温。",
+          "short_prompt": "自定义色温",
+          "description": "光源色温采用自定义色温。",
+          "visual_effect": "光源色温采用自定义色温。",
+          "recommended_usage": "需要自定义色温效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        }
+      ],
+      "group": "阴影与反射",
+      "number": {
+        "min": 1800,
+        "max": 10000,
+        "unit": " K",
+        "step": 1
+      },
+      "control_content": "光源冷暖",
+      "description": "控制光源冷暖。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "LC",
+      "name": "光源颜色",
+      "placeholder": "{{光源颜色}}",
+      "scope": "light",
+      "selection_type": "single",
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "LC01",
+          "name": "中性白",
+          "prompt": "光源颜色采用中性白。",
+          "short_prompt": "中性白",
+          "description": "光源颜色采用中性白。",
+          "visual_effect": "光源颜色采用中性白。",
+          "recommended_usage": "需要中性白效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LC02",
+          "name": "暖黄",
+          "prompt": "光源颜色采用暖黄。",
+          "short_prompt": "暖黄",
+          "description": "光源颜色采用暖黄。",
+          "visual_effect": "光源颜色采用暖黄。",
+          "recommended_usage": "需要暖黄效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LC03",
+          "name": "橙色",
+          "prompt": "光源颜色采用橙色。",
+          "short_prompt": "橙色",
+          "description": "光源颜色采用橙色。",
+          "visual_effect": "光源颜色采用橙色。",
+          "recommended_usage": "需要橙色效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LC04",
+          "name": "红色",
+          "prompt": "光源颜色采用红色。",
+          "short_prompt": "红色",
+          "description": "光源颜色采用红色。",
+          "visual_effect": "光源颜色采用红色。",
+          "recommended_usage": "需要红色效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LC05",
+          "name": "粉色",
+          "prompt": "光源颜色采用粉色。",
+          "short_prompt": "粉色",
+          "description": "光源颜色采用粉色。",
+          "visual_effect": "光源颜色采用粉色。",
+          "recommended_usage": "需要粉色效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LC06",
+          "name": "洋红",
+          "prompt": "光源颜色采用洋红。",
+          "short_prompt": "洋红",
+          "description": "光源颜色采用洋红。",
+          "visual_effect": "光源颜色采用洋红。",
+          "recommended_usage": "需要洋红效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LC07",
+          "name": "紫色",
+          "prompt": "光源颜色采用紫色。",
+          "short_prompt": "紫色",
+          "description": "光源颜色采用紫色。",
+          "visual_effect": "光源颜色采用紫色。",
+          "recommended_usage": "需要紫色效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LC08",
+          "name": "蓝色",
+          "prompt": "光源颜色采用蓝色。",
+          "short_prompt": "蓝色",
+          "description": "光源颜色采用蓝色。",
+          "visual_effect": "光源颜色采用蓝色。",
+          "recommended_usage": "需要蓝色效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LC09",
+          "name": "冷青",
+          "prompt": "光源颜色采用冷青。",
+          "short_prompt": "冷青",
+          "description": "光源颜色采用冷青。",
+          "visual_effect": "光源颜色采用冷青。",
+          "recommended_usage": "需要冷青效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LC10",
+          "name": "青绿",
+          "prompt": "光源颜色采用青绿。",
+          "short_prompt": "青绿",
+          "description": "光源颜色采用青绿。",
+          "visual_effect": "光源颜色采用青绿。",
+          "recommended_usage": "需要青绿效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LC11",
+          "name": "绿色",
+          "prompt": "光源颜色采用绿色。",
+          "short_prompt": "绿色",
+          "description": "光源颜色采用绿色。",
+          "visual_effect": "光源颜色采用绿色。",
+          "recommended_usage": "需要绿色效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LC12",
+          "name": "黄绿色",
+          "prompt": "光源颜色采用黄绿色。",
+          "short_prompt": "黄绿色",
+          "description": "光源颜色采用黄绿色。",
+          "visual_effect": "光源颜色采用黄绿色。",
+          "recommended_usage": "需要黄绿色效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LC13",
+          "name": "自定义RGB颜色",
+          "prompt": "光源颜色采用自定义RGB颜色。",
+          "short_prompt": "自定义RGB颜色",
+          "description": "光源颜色采用自定义RGB颜色。",
+          "visual_effect": "光源颜色采用自定义RGB颜色。",
+          "recommended_usage": "需要自定义RGB颜色效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LC14",
+          "name": "双色混合光",
+          "prompt": "光源颜色采用双色混合光。",
+          "short_prompt": "双色混合光",
+          "description": "光源颜色采用双色混合光。",
+          "visual_effect": "光源颜色采用双色混合光。",
+          "recommended_usage": "需要双色混合光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LC15",
+          "name": "多色环境反射光",
+          "prompt": "光源颜色采用多色环境反射光。",
+          "short_prompt": "多色环境反射光",
+          "description": "光源颜色采用多色环境反射光。",
+          "visual_effect": "光源颜色采用多色环境反射光。",
+          "recommended_usage": "需要多色环境反射光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        }
+      ],
+      "group": "阴影与反射",
+      "control_content": "彩色照明与混合光",
+      "description": "控制彩色照明与混合光。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "LB",
+      "name": "光束范围",
+      "placeholder": "{{光束范围}}",
+      "scope": "light",
+      "selection_type": "single",
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "LB01",
+          "name": "极窄聚光",
+          "prompt": "光束范围采用极窄聚光。",
+          "short_prompt": "极窄聚光",
+          "description": "光束范围采用极窄聚光。",
+          "visual_effect": "光束范围采用极窄聚光。",
+          "recommended_usage": "需要极窄聚光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LB02",
+          "name": "窄范围聚光",
+          "prompt": "光束范围采用窄范围聚光。",
+          "short_prompt": "窄范围聚光",
+          "description": "光束范围采用窄范围聚光。",
+          "visual_effect": "光束范围采用窄范围聚光。",
+          "recommended_usage": "需要窄范围聚光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LB03",
+          "name": "中等光束",
+          "prompt": "光束范围采用中等光束。",
+          "short_prompt": "中等光束",
+          "description": "光束范围采用中等光束。",
+          "visual_effect": "光束范围采用中等光束。",
+          "recommended_usage": "需要中等光束效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LB04",
+          "name": "宽范围照明",
+          "prompt": "光束范围采用宽范围照明。",
+          "short_prompt": "宽范围照明",
+          "description": "光束范围采用宽范围照明。",
+          "visual_effect": "光束范围采用宽范围照明。",
+          "recommended_usage": "需要宽范围照明效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LB05",
+          "name": "大范围泛光",
+          "prompt": "光束范围采用大范围泛光。",
+          "short_prompt": "大范围泛光",
+          "description": "光束范围采用大范围泛光。",
+          "visual_effect": "光束范围采用大范围泛光。",
+          "recommended_usage": "需要大范围泛光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LB06",
+          "name": "条状光束",
+          "prompt": "光束范围采用条状光束。",
+          "short_prompt": "条状光束",
+          "description": "光束范围采用条状光束。",
+          "visual_effect": "光束范围采用条状光束。",
+          "recommended_usage": "需要条状光束效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LB07",
+          "name": "窗形光束",
+          "prompt": "光束范围采用窗形光束。",
+          "short_prompt": "窗形光束",
+          "description": "光束范围采用窗形光束。",
+          "visual_effect": "光束范围采用窗形光束。",
+          "recommended_usage": "需要窗形光束效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LB08",
+          "name": "自然光束",
+          "prompt": "光束范围采用自然光束。",
+          "short_prompt": "自然光束",
+          "description": "光束范围采用自然光束。",
+          "visual_effect": "光束范围采用自然光束。",
+          "recommended_usage": "需要自然光束效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        }
+      ],
+      "group": "阴影与反射",
+      "control_content": "聚光、泛光与局部照明",
+      "description": "控制聚光、泛光与局部照明。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "CR",
+      "name": "人物光比",
+      "placeholder": "{{人物光比}}",
+      "scope": "global",
+      "selection_type": "single",
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "CR01",
+          "name": "1:1",
+          "prompt": "人物光比采用1:1。",
+          "short_prompt": "1:1",
+          "description": "人物光比采用1:1。",
+          "visual_effect": "人物光比采用1:1。",
+          "recommended_usage": "需要1:1效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "CR02",
+          "name": "2:1",
+          "prompt": "人物光比采用2:1。",
+          "short_prompt": "2:1",
+          "description": "人物光比采用2:1。",
+          "visual_effect": "人物光比采用2:1。",
+          "recommended_usage": "需要2:1效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "CR03",
+          "name": "4:1",
+          "prompt": "人物光比采用4:1。",
+          "short_prompt": "4:1",
+          "description": "人物光比采用4:1。",
+          "visual_effect": "人物光比采用4:1。",
+          "recommended_usage": "需要4:1效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "CR04",
+          "name": "8:1",
+          "prompt": "人物光比采用8:1。",
+          "short_prompt": "8:1",
+          "description": "人物光比采用8:1。",
+          "visual_effect": "人物光比采用8:1。",
+          "recommended_usage": "需要8:1效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "CR05",
+          "name": "16:1",
+          "prompt": "人物光比采用16:1。",
+          "short_prompt": "16:1",
+          "description": "人物光比采用16:1。",
+          "visual_effect": "人物光比采用16:1。",
+          "recommended_usage": "需要16:1效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "CR06",
+          "name": "32:1",
+          "prompt": "人物光比采用32:1。",
+          "short_prompt": "32:1",
+          "description": "人物光比采用32:1。",
+          "visual_effect": "人物光比采用32:1。",
+          "recommended_usage": "需要32:1效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        }
+      ],
+      "group": "环境与光比",
+      "control_content": "人物亮面与暗面差异",
+      "description": "控制人物亮面与暗面差异。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "BG",
+      "name": "背景光比",
+      "placeholder": "{{背景光比}}",
+      "scope": "global",
+      "selection_type": "single",
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "BG01",
+          "name": "明亮背景",
+          "prompt": "背景光比采用明亮背景，+1–2EV。",
+          "short_prompt": "明亮背景",
+          "description": "背景光比采用明亮背景，+1–2EV。",
+          "visual_effect": "背景光比采用明亮背景，+1–2EV。",
+          "recommended_usage": "需要明亮背景效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "BG02",
+          "name": "略亮背景",
+          "prompt": "背景光比采用略亮背景，+0.5EV。",
+          "short_prompt": "略亮背景",
+          "description": "背景光比采用略亮背景，+0.5EV。",
+          "visual_effect": "背景光比采用略亮背景，+0.5EV。",
+          "recommended_usage": "需要略亮背景效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "BG03",
+          "name": "均衡亮度",
+          "prompt": "背景光比采用均衡亮度，0EV。",
+          "short_prompt": "均衡亮度",
+          "description": "背景光比采用均衡亮度，0EV。",
+          "visual_effect": "背景光比采用均衡亮度，0EV。",
+          "recommended_usage": "需要均衡亮度效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "BG04",
+          "name": "略暗背景",
+          "prompt": "背景光比采用略暗背景，-0.5EV。",
+          "short_prompt": "略暗背景",
+          "description": "背景光比采用略暗背景，-0.5EV。",
+          "visual_effect": "背景光比采用略暗背景，-0.5EV。",
+          "recommended_usage": "需要略暗背景效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "BG05",
+          "name": "暗背景",
+          "prompt": "背景光比采用暗背景，-1EV。",
+          "short_prompt": "暗背景",
+          "description": "背景光比采用暗背景，-1EV。",
+          "visual_effect": "背景光比采用暗背景，-1EV。",
+          "recommended_usage": "需要暗背景效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "BG06",
+          "name": "明显暗背景",
+          "prompt": "背景光比采用明显暗背景，-2EV。",
+          "short_prompt": "明显暗背景",
+          "description": "背景光比采用明显暗背景，-2EV。",
+          "visual_effect": "背景光比采用明显暗背景，-2EV。",
+          "recommended_usage": "需要明显暗背景效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "BG07",
+          "name": "深暗背景",
+          "prompt": "背景光比采用深暗背景，-3EV。",
+          "short_prompt": "深暗背景",
+          "description": "背景光比采用深暗背景，-3EV。",
+          "visual_effect": "背景光比采用深暗背景，-3EV。",
+          "recommended_usage": "需要深暗背景效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "BG08",
+          "name": "接近黑暗背景",
+          "prompt": "背景光比采用接近黑暗背景，-4–5EV。",
+          "short_prompt": "接近黑暗背景",
+          "description": "背景光比采用接近黑暗背景，-4–5EV。",
+          "visual_effect": "背景光比采用接近黑暗背景，-4–5EV。",
+          "recommended_usage": "需要接近黑暗背景效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "BG09",
+          "name": "自然现场亮度",
+          "prompt": "背景光比采用自然现场亮度。",
+          "short_prompt": "自然现场亮度",
+          "description": "背景光比采用自然现场亮度。",
+          "visual_effect": "背景光比采用自然现场亮度。",
+          "recommended_usage": "需要自然现场亮度效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        }
+      ],
+      "group": "环境与光比",
+      "control_content": "人物与背景亮度关系",
+      "description": "控制人物与背景亮度关系。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "SD",
+      "name": "阴影表现",
+      "placeholder": "{{阴影表现}}",
+      "scope": "global",
+      "selection_type": "multi",
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "SD01",
+          "name": "浅阴影",
+          "prompt": "阴影表现采用浅阴影。",
+          "short_prompt": "浅阴影",
+          "slot": "set0",
+          "description": "阴影表现采用浅阴影。",
+          "visual_effect": "阴影表现采用浅阴影。",
+          "recommended_usage": "需要浅阴影效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "SD02",
+          "name": "自然阴影",
+          "prompt": "阴影表现采用自然阴影。",
+          "short_prompt": "自然阴影",
+          "slot": "set0",
+          "description": "阴影表现采用自然阴影。",
+          "visual_effect": "阴影表现采用自然阴影。",
+          "recommended_usage": "需要自然阴影效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "SD03",
+          "name": "深阴影",
+          "prompt": "阴影表现采用深阴影。",
+          "short_prompt": "深阴影",
+          "slot": "set0",
+          "description": "阴影表现采用深阴影。",
+          "visual_effect": "阴影表现采用深阴影。",
+          "recommended_usage": "需要深阴影效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "SD04",
+          "name": "极深阴影",
+          "prompt": "阴影表现采用极深阴影。",
+          "short_prompt": "极深阴影",
+          "slot": "set0",
+          "description": "阴影表现采用极深阴影。",
+          "visual_effect": "阴影表现采用极深阴影。",
+          "recommended_usage": "需要极深阴影效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "SD05",
+          "name": "清晰投影",
+          "prompt": "阴影表现采用清晰投影。",
+          "short_prompt": "清晰投影",
+          "slot": "set1",
+          "description": "阴影表现采用清晰投影。",
+          "visual_effect": "阴影表现采用清晰投影。",
+          "recommended_usage": "需要清晰投影效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "SD06",
+          "name": "柔和投影",
+          "prompt": "阴影表现采用柔和投影。",
+          "short_prompt": "柔和投影",
+          "slot": "set1",
+          "description": "阴影表现采用柔和投影。",
+          "visual_effect": "阴影表现采用柔和投影。",
+          "recommended_usage": "需要柔和投影效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "SD07",
+          "name": "接触阴影",
+          "prompt": "阴影表现采用接触阴影。",
+          "short_prompt": "接触阴影",
+          "description": "阴影表现采用接触阴影。",
+          "visual_effect": "阴影表现采用接触阴影。",
+          "recommended_usage": "需要接触阴影效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "SD08",
+          "name": "环境遮蔽",
+          "prompt": "阴影表现采用环境遮蔽。",
+          "short_prompt": "环境遮蔽",
+          "description": "阴影表现采用环境遮蔽。",
+          "visual_effect": "阴影表现采用环境遮蔽。",
+          "recommended_usage": "需要环境遮蔽效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "SD09",
+          "name": "自然暗部色彩",
+          "prompt": "阴影表现采用自然暗部色彩。",
+          "short_prompt": "自然暗部色彩",
+          "description": "阴影表现采用自然暗部色彩。",
+          "visual_effect": "阴影表现采用自然暗部色彩。",
+          "recommended_usage": "需要自然暗部色彩效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "SD10",
+          "name": "多光源投影",
+          "prompt": "阴影表现采用多光源投影。",
+          "short_prompt": "多光源投影",
+          "description": "阴影表现采用多光源投影。",
+          "visual_effect": "阴影表现采用多光源投影。",
+          "recommended_usage": "需要多光源投影效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        }
+      ],
+      "group": "阴影与反射",
+      "exclusiveSlots": true,
+      "control_content": "阴影深度、边缘、层次",
+      "description": "控制阴影深度、边缘、层次。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "SR",
+      "name": "皮肤高光",
+      "placeholder": "{{皮肤高光}}",
+      "scope": "global",
+      "selection_type": "multi",
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "SR01",
+          "name": "自然漫反射",
+          "prompt": "皮肤高光采用自然漫反射。",
+          "short_prompt": "自然漫反射",
+          "description": "皮肤高光采用自然漫反射。",
+          "visual_effect": "皮肤高光采用自然漫反射。",
+          "recommended_usage": "需要自然漫反射效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "SR02",
+          "name": "克制局部高光",
+          "prompt": "皮肤高光采用克制局部高光。",
+          "short_prompt": "克制局部高光",
+          "description": "皮肤高光采用克制局部高光。",
+          "visual_effect": "皮肤高光采用克制局部高光。",
+          "recommended_usage": "需要克制局部高光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "SR03",
+          "name": "柔和宽高光",
+          "prompt": "皮肤高光采用柔和宽高光。",
+          "short_prompt": "柔和宽高光",
+          "description": "皮肤高光采用柔和宽高光。",
+          "visual_effect": "皮肤高光采用柔和宽高光。",
+          "recommended_usage": "需要柔和宽高光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "SR04",
+          "name": "清晰小高光",
+          "prompt": "皮肤高光采用清晰小高光。",
+          "short_prompt": "清晰小高光",
+          "description": "皮肤高光采用清晰小高光。",
+          "visual_effect": "皮肤高光采用清晰小高光。",
+          "recommended_usage": "需要清晰小高光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "SR05",
+          "name": "连续曲面反射",
+          "prompt": "皮肤高光采用连续曲面反射。",
+          "short_prompt": "连续曲面反射",
+          "description": "皮肤高光采用连续曲面反射。",
+          "visual_effect": "皮肤高光采用连续曲面反射。",
+          "recommended_usage": "需要连续曲面反射效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "SR06",
+          "name": "侧逆光反射",
+          "prompt": "皮肤高光采用侧逆光反射。",
+          "short_prompt": "侧逆光反射",
+          "description": "皮肤高光采用侧逆光反射。",
+          "visual_effect": "皮肤高光采用侧逆光反射。",
+          "recommended_usage": "需要侧逆光反射效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "SR07",
+          "name": "材质自适应反射",
+          "prompt": "皮肤高光采用材质自适应反射。",
+          "short_prompt": "材质自适应反射",
+          "description": "皮肤高光采用材质自适应反射。",
+          "visual_effect": "皮肤高光采用材质自适应反射。",
+          "recommended_usage": "需要材质自适应反射效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "SR08",
+          "name": "高光细节保留",
+          "prompt": "皮肤高光采用高光细节保留。",
+          "short_prompt": "高光细节保留",
+          "description": "皮肤高光采用高光细节保留。",
+          "visual_effect": "皮肤高光采用高光细节保留。",
+          "recommended_usage": "需要高光细节保留效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        }
+      ],
+      "group": "阴影与反射",
+      "control_content": "皮肤受光与反射",
+      "description": "控制皮肤受光与反射。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "RB",
+      "name": "环境反射光",
+      "placeholder": "{{环境反射光}}",
+      "scope": "global",
+      "selection_type": "multi",
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "RB01",
+          "name": "极弱环境反光",
+          "prompt": "环境反射光采用极弱环境反光。",
+          "short_prompt": "极弱环境反光",
+          "description": "环境反射光采用极弱环境反光。",
+          "visual_effect": "环境反射光采用极弱环境反光。",
+          "recommended_usage": "需要极弱环境反光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "RB02",
+          "name": "自然环境反光",
+          "prompt": "环境反射光采用自然环境反光。",
+          "short_prompt": "自然环境反光",
+          "description": "环境反射光采用自然环境反光。",
+          "visual_effect": "环境反射光采用自然环境反光。",
+          "recommended_usage": "需要自然环境反光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "RB03",
+          "name": "白墙反射",
+          "prompt": "环境反射光采用白墙反射。",
+          "short_prompt": "白墙反射",
+          "description": "环境反射光采用白墙反射。",
+          "visual_effect": "环境反射光采用白墙反射。",
+          "recommended_usage": "需要白墙反射效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "RB04",
+          "name": "地面反射",
+          "prompt": "环境反射光采用地面反射。",
+          "short_prompt": "地面反射",
+          "description": "环境反射光采用地面反射。",
+          "visual_effect": "环境反射光采用地面反射。",
+          "recommended_usage": "需要地面反射效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "RB05",
+          "name": "彩色墙面反射",
+          "prompt": "环境反射光采用彩色墙面反射。",
+          "short_prompt": "彩色墙面反射",
+          "description": "环境反射光采用彩色墙面反射。",
+          "visual_effect": "环境反射光采用彩色墙面反射。",
+          "recommended_usage": "需要彩色墙面反射效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "RB06",
+          "name": "水面反射",
+          "prompt": "环境反射光采用水面反射。",
+          "short_prompt": "水面反射",
+          "description": "环境反射光采用水面反射。",
+          "visual_effect": "环境反射光采用水面反射。",
+          "recommended_usage": "需要水面反射效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "RB07",
+          "name": "金属反射",
+          "prompt": "环境反射光采用金属反射。",
+          "short_prompt": "金属反射",
+          "description": "环境反射光采用金属反射。",
+          "visual_effect": "环境反射光采用金属反射。",
+          "recommended_usage": "需要金属反射效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "RB08",
+          "name": "多环境反射",
+          "prompt": "环境反射光采用多环境反射。",
+          "short_prompt": "多环境反射",
+          "description": "环境反射光采用多环境反射。",
+          "visual_effect": "环境反射光采用多环境反射。",
+          "recommended_usage": "需要多环境反射效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "RB09",
+          "name": "负补光",
+          "prompt": "环境反射光采用负补光。",
+          "short_prompt": "负补光",
+          "description": "环境反射光采用负补光。",
+          "visual_effect": "环境反射光采用负补光。",
+          "recommended_usage": "需要负补光效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        }
+      ],
+      "group": "阴影与反射",
+      "control_content": "地面、墙壁及物体反光",
+      "description": "控制地面、墙壁及物体反光。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "MA",
+      "name": "布光附件",
+      "placeholder": "{{布光附件}}",
+      "scope": "light",
+      "selection_type": "multi",
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "MA01",
+          "name": "八角柔光箱",
+          "prompt": "布光附件采用八角柔光箱。",
+          "short_prompt": "八角柔光箱",
+          "description": "布光附件采用八角柔光箱。",
+          "visual_effect": "布光附件采用八角柔光箱。",
+          "recommended_usage": "需要八角柔光箱效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "MA02",
+          "name": "方形柔光箱",
+          "prompt": "布光附件采用方形柔光箱。",
+          "short_prompt": "方形柔光箱",
+          "description": "布光附件采用方形柔光箱。",
+          "visual_effect": "布光附件采用方形柔光箱。",
+          "recommended_usage": "需要方形柔光箱效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "MA03",
+          "name": "条形柔光箱",
+          "prompt": "布光附件采用条形柔光箱。",
+          "short_prompt": "条形柔光箱",
+          "description": "布光附件采用条形柔光箱。",
+          "visual_effect": "布光附件采用条形柔光箱。",
+          "recommended_usage": "需要条形柔光箱效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "MA04",
+          "name": "雷达罩",
+          "prompt": "布光附件采用雷达罩。",
+          "short_prompt": "雷达罩",
+          "description": "布光附件采用雷达罩。",
+          "visual_effect": "布光附件采用雷达罩。",
+          "recommended_usage": "需要雷达罩效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "MA05",
+          "name": "蜂巢格栅",
+          "prompt": "布光附件采用蜂巢格栅。",
+          "short_prompt": "蜂巢格栅",
+          "description": "布光附件采用蜂巢格栅。",
+          "visual_effect": "布光附件采用蜂巢格栅。",
+          "recommended_usage": "需要蜂巢格栅效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "MA06",
+          "name": "遮扉",
+          "prompt": "布光附件采用遮扉。",
+          "short_prompt": "遮扉",
+          "description": "布光附件采用遮扉。",
+          "visual_effect": "布光附件采用遮扉。",
+          "recommended_usage": "需要遮扉效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "MA07",
+          "name": "反光板",
+          "prompt": "布光附件采用反光板。",
+          "short_prompt": "反光板",
+          "description": "布光附件采用反光板。",
+          "visual_effect": "布光附件采用反光板。",
+          "recommended_usage": "需要反光板效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "MA08",
+          "name": "柔光幕",
+          "prompt": "布光附件采用柔光幕。",
+          "short_prompt": "柔光幕",
+          "description": "布光附件采用柔光幕。",
+          "visual_effect": "布光附件采用柔光幕。",
+          "recommended_usage": "需要柔光幕效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "MA09",
+          "name": "黑色遮光板",
+          "prompt": "布光附件采用黑色遮光板。",
+          "short_prompt": "黑色遮光板",
+          "description": "布光附件采用黑色遮光板。",
+          "visual_effect": "布光附件采用黑色遮光板。",
+          "recommended_usage": "需要黑色遮光板效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "MA10",
+          "name": "聚光筒",
+          "prompt": "布光附件采用聚光筒。",
+          "short_prompt": "聚光筒",
+          "description": "布光附件采用聚光筒。",
+          "visual_effect": "布光附件采用聚光筒。",
+          "recommended_usage": "需要聚光筒效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "MA11",
+          "name": "投影遮片",
+          "prompt": "布光附件采用投影遮片。",
+          "short_prompt": "投影遮片",
+          "description": "布光附件采用投影遮片。",
+          "visual_effect": "布光附件采用投影遮片。",
+          "recommended_usage": "需要投影遮片效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "MA12",
+          "name": "无附件",
+          "prompt": "布光附件采用无附件。",
+          "short_prompt": "无附件",
+          "description": "布光附件采用无附件。",
+          "visual_effect": "布光附件采用无附件。",
+          "recommended_usage": "需要无附件效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        }
+      ],
+      "group": "阴影与反射",
+      "control_content": "柔光箱、反光板、遮光板等",
+      "description": "控制柔光箱、反光板、遮光板等。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "FX",
+      "name": "空间光效",
+      "placeholder": "{{空间光效}}",
+      "scope": "global",
+      "selection_type": "multi",
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "FX01",
+          "name": "窗框投影",
+          "prompt": "空间光效采用窗框投影。",
+          "short_prompt": "窗框投影",
+          "description": "空间光效采用窗框投影。",
+          "visual_effect": "空间光效采用窗框投影。",
+          "recommended_usage": "需要窗框投影效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "FX02",
+          "name": "百叶窗光影",
+          "prompt": "空间光效采用百叶窗光影。",
+          "short_prompt": "百叶窗光影",
+          "description": "空间光效采用百叶窗光影。",
+          "visual_effect": "空间光效采用百叶窗光影。",
+          "recommended_usage": "需要百叶窗光影效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "FX03",
+          "name": "树影光斑",
+          "prompt": "空间光效采用树影光斑。",
+          "short_prompt": "树影光斑",
+          "description": "空间光效采用树影光斑。",
+          "visual_effect": "空间光效采用树影光斑。",
+          "recommended_usage": "需要树影光斑效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "FX04",
+          "name": "体积光束",
+          "prompt": "空间光效采用体积光束。",
+          "short_prompt": "体积光束",
+          "description": "空间光效采用体积光束。",
+          "visual_effect": "空间光效采用体积光束。",
+          "recommended_usage": "需要体积光束效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "FX05",
+          "name": "水波焦散",
+          "prompt": "空间光效采用水波焦散。",
+          "short_prompt": "水波焦散",
+          "description": "空间光效采用水波焦散。",
+          "visual_effect": "空间光效采用水波焦散。",
+          "recommended_usage": "需要水波焦散效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "FX06",
+          "name": "薄雾扩散",
+          "prompt": "空间光效采用薄雾扩散。",
+          "short_prompt": "薄雾扩散",
+          "description": "空间光效采用薄雾扩散。",
+          "visual_effect": "空间光效采用薄雾扩散。",
+          "recommended_usage": "需要薄雾扩散效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "FX07",
+          "name": "局部光斑",
+          "prompt": "空间光效采用局部光斑。",
+          "short_prompt": "局部光斑",
+          "description": "空间光效采用局部光斑。",
+          "visual_effect": "空间光效采用局部光斑。",
+          "recommended_usage": "需要局部光斑效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "FX08",
+          "name": "光线渐变",
+          "prompt": "空间光效采用光线渐变。",
+          "short_prompt": "光线渐变",
+          "description": "空间光效采用光线渐变。",
+          "visual_effect": "空间光效采用光线渐变。",
+          "recommended_usage": "需要光线渐变效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "FX09",
+          "name": "彩色光影交叠",
+          "prompt": "空间光效采用彩色光影交叠。",
+          "short_prompt": "彩色光影交叠",
+          "description": "空间光效采用彩色光影交叠。",
+          "visual_effect": "空间光效采用彩色光影交叠。",
+          "recommended_usage": "需要彩色光影交叠效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "FX10",
+          "name": "无额外空间光效",
+          "prompt": "空间光效采用无额外空间光效。",
+          "short_prompt": "无额外空间光效",
+          "description": "空间光效采用无额外空间光效。",
+          "visual_effect": "空间光效采用无额外空间光效。",
+          "recommended_usage": "需要无额外空间光效效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        }
+      ],
+      "group": "阴影与反射",
+      "control_content": "光束、光斑、窗影、雾气",
+      "description": "控制光束、光斑、窗影、雾气。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "LP",
+      "name": "光影物理约束",
+      "placeholder": "{{光影物理约束}}",
+      "scope": "global",
+      "selection_type": "multi",
+      "allow_custom": true,
+      "options": [
+        {
+          "id": "LP01",
+          "name": "光源方向一致",
+          "prompt": "光影物理约束采用光源方向一致。",
+          "short_prompt": "光源方向一致",
+          "description": "光影物理约束采用光源方向一致。",
+          "visual_effect": "光影物理约束采用光源方向一致。",
+          "recommended_usage": "需要光源方向一致效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LP02",
+          "name": "自然距离衰减",
+          "prompt": "光影物理约束采用自然距离衰减。",
+          "short_prompt": "自然距离衰减",
+          "description": "光影物理约束采用自然距离衰减。",
+          "visual_effect": "光影物理约束采用自然距离衰减。",
+          "recommended_usage": "需要自然距离衰减效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LP03",
+          "name": "真实投影",
+          "prompt": "光影物理约束采用真实投影。",
+          "short_prompt": "真实投影",
+          "description": "光影物理约束采用真实投影。",
+          "visual_effect": "光影物理约束采用真实投影。",
+          "recommended_usage": "需要真实投影效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LP04",
+          "name": "接触阴影",
+          "prompt": "光影物理约束采用接触阴影。",
+          "short_prompt": "接触阴影",
+          "description": "光影物理约束采用接触阴影。",
+          "visual_effect": "光影物理约束采用接触阴影。",
+          "recommended_usage": "需要接触阴影效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LP05",
+          "name": "材质独立反射",
+          "prompt": "光影物理约束采用材质独立反射。",
+          "short_prompt": "材质独立反射",
+          "description": "光影物理约束采用材质独立反射。",
+          "visual_effect": "光影物理约束采用材质独立反射。",
+          "recommended_usage": "需要材质独立反射效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LP06",
+          "name": "自然皮肤散射",
+          "prompt": "光影物理约束采用自然皮肤散射。",
+          "short_prompt": "自然皮肤散射",
+          "description": "光影物理约束采用自然皮肤散射。",
+          "visual_effect": "光影物理约束采用自然皮肤散射。",
+          "recommended_usage": "需要自然皮肤散射效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LP07",
+          "name": "环境色一致",
+          "prompt": "光影物理约束采用环境色一致。",
+          "short_prompt": "环境色一致",
+          "description": "光影物理约束采用环境色一致。",
+          "visual_effect": "光影物理约束采用环境色一致。",
+          "recommended_usage": "需要环境色一致效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LP08",
+          "name": "眼部反光一致",
+          "prompt": "光影物理约束采用眼部反光一致。",
+          "short_prompt": "眼部反光一致",
+          "description": "光影物理约束采用眼部反光一致。",
+          "visual_effect": "光影物理约束采用眼部反光一致。",
+          "recommended_usage": "需要眼部反光一致效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LP09",
+          "name": "多光源叠加",
+          "prompt": "光影物理约束采用多光源叠加。",
+          "short_prompt": "多光源叠加",
+          "description": "光影物理约束采用多光源叠加。",
+          "visual_effect": "光影物理约束采用多光源叠加。",
+          "recommended_usage": "需要多光源叠加效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LP10",
+          "name": "无额外虚假光源",
+          "prompt": "光影物理约束采用无额外虚假光源。",
+          "short_prompt": "无额外虚假光源",
+          "description": "光影物理约束采用无额外虚假光源。",
+          "visual_effect": "光影物理约束采用无额外虚假光源。",
+          "recommended_usage": "需要无额外虚假光源效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LP11",
+          "name": "人物环境融合",
+          "prompt": "光影物理约束采用人物环境融合。",
+          "short_prompt": "人物环境融合",
+          "description": "光影物理约束采用人物环境融合。",
+          "visual_effect": "光影物理约束采用人物环境融合。",
+          "recommended_usage": "需要人物环境融合效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        },
+        {
+          "id": "LP12",
+          "name": "保留原始肤色",
+          "prompt": "光影物理约束采用保留原始肤色。",
+          "short_prompt": "保留原始肤色",
+          "description": "光影物理约束采用保留原始肤色。",
+          "visual_effect": "光影物理约束采用保留原始肤色。",
+          "recommended_usage": "需要保留原始肤色效果的摄影配置。",
+          "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+          "preview_image": null
+        }
+      ],
+      "group": "阴影与反射",
+      "control_content": "真实照明、反射及投影关系",
+      "description": "控制真实照明、反射及投影关系。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "background_ev",
+      "name": "背景曝光补偿",
+      "scope": "global",
+      "selection_type": "single",
+      "options": [],
+      "group": "环境与光比",
+      "number": {
+        "min": -10,
+        "max": 10,
+        "unit": " EV",
+        "step": 0.1
+      }
+    },
+    {
+      "id": "subject_heading",
+      "name": "人物朝向",
+      "scope": "global",
+      "selection_type": "single",
+      "options": [],
+      "group": "坐标系",
+      "number": {
+        "min": 0,
+        "max": 360,
+        "unit": "°",
+        "step": 1
+      }
+    },
+    {
+      "id": "camera_heading",
+      "name": "相机方位",
+      "scope": "global",
+      "selection_type": "single",
+      "options": [],
+      "group": "坐标系",
+      "number": {
+        "min": 0,
+        "max": 360,
+        "unit": "°",
+        "step": 1
+      }
+    },
+    {
+      "id": "coordinate",
+      "name": "灯位坐标系",
+      "scope": "light",
+      "selection_type": "single",
+      "options": [
+        {
+          "id": "CO_scene",
+          "name": "场景坐标",
+          "prompt": "场景坐标"
+        },
+        {
+          "id": "CO_subject",
+          "name": "人物坐标",
+          "prompt": "人物坐标"
+        },
+        {
+          "id": "CO_camera",
+          "name": "相机坐标",
+          "prompt": "相机坐标"
+        }
+      ]
+    },
+    {
+      "id": "rgb",
+      "name": "RGB 灯色",
+      "scope": "light",
+      "selection_type": "single",
+      "options": [],
+      "text_only": true
+    },
+    {
+      "id": "saturation",
+      "name": "颜色饱和度",
+      "scope": "light",
+      "selection_type": "single",
+      "options": [],
+      "number": {
+        "min": 0,
+        "max": 100,
+        "unit": "%",
+        "step": 1
+      }
+    },
+    {
+      "id": "target",
+      "name": "照明目标区域",
+      "scope": "light",
+      "selection_type": "single",
+      "options": [],
+      "text_only": true
+    }
+  ],
+  "repeat": {
+    "label": "光源",
+    "scope": "light",
+    "anchor": "LS",
+    "kind": "lighting"
+  },
+  "template": {
+    "prefix": "",
+    "suffix": "人物与环境遵循统一实际光照关系，不同材质独立反射，保留基础肤色，不添加无来源光线。"
+  },
+  "validation_rules": [],
+  "presets": [
+    {
+      "id": "LIGHT01",
+      "name": "蝴蝶光",
+      "category": "人像布光",
+      "custom_values": {
+        "background_ev": "0"
+      },
+      "selections": {
+        "EL": "EL04",
+        "LM": "LM07",
+        "LP": [
+          "LP01",
+          "LP02",
+          "LP03",
+          "LP04",
+          "LP05",
+          "LP06",
+          "LP07",
+          "LP08",
+          "LP09",
+          "LP10",
+          "LP11",
+          "LP12"
+        ]
+      },
+      "layers": [
+        {
+          "selections": {
+            "LS": [
+              "LS05"
+            ],
+            "LR": [
+              "LR01"
+            ],
+            "LH": [
+              "LH05"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "0",
+            "LV": "45",
+            "LD": "1.5",
+            "LI": "0",
+            "LK": "5600"
+          },
+          "enabled": true
+        },
+        {
+          "selections": {
+            "LS": [
+              "LS20"
+            ],
+            "LR": [
+              "LR02"
+            ],
+            "LH": [
+              "LH05"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "315",
+            "LV": "10",
+            "LI": "-2",
+            "LK": "5600"
+          },
+          "enabled": true
+        }
+      ],
+      "core_combination": "普通室内照度、多光源布光、柔光箱、主光、柔光、反射光源、辅光",
+      "description": "蝴蝶光组合预设。",
+      "visual_effect": "普通室内照度、多光源布光、柔光箱、主光、柔光、反射光源、辅光",
+      "recommended_usage": "适用于蝴蝶光方向的摄影。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。"
+    },
+    {
+      "id": "LIGHT02",
+      "name": "环形鼻影光",
+      "category": "人像布光",
+      "custom_values": {
+        "background_ev": "0"
+      },
+      "selections": {
+        "EL": "EL04",
+        "LM": "LM07",
+        "LP": [
+          "LP01",
+          "LP02",
+          "LP03",
+          "LP04",
+          "LP05",
+          "LP06",
+          "LP07",
+          "LP08",
+          "LP09",
+          "LP10",
+          "LP11",
+          "LP12"
+        ]
+      },
+      "layers": [
+        {
+          "selections": {
+            "LS": [
+              "LS05"
+            ],
+            "LR": [
+              "LR01"
+            ],
+            "LH": [
+              "LH04"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "45",
+            "LV": "30",
+            "LD": "1.5",
+            "LI": "0",
+            "LK": "5600"
+          },
+          "enabled": true
+        },
+        {
+          "selections": {
+            "LS": [
+              "LS20"
+            ],
+            "LR": [
+              "LR02"
+            ],
+            "LH": [
+              "LH05"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "315",
+            "LV": "10",
+            "LI": "-2",
+            "LK": "5600"
+          },
+          "enabled": true
+        }
+      ],
+      "core_combination": "普通室内照度、多光源布光、柔光箱、主光、中性柔光、反射光源、辅光、柔光",
+      "description": "环形鼻影光组合预设。",
+      "visual_effect": "普通室内照度、多光源布光、柔光箱、主光、中性柔光、反射光源、辅光、柔光",
+      "recommended_usage": "适用于环形鼻影光方向的摄影。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。"
+    },
+    {
+      "id": "LIGHT03",
+      "name": "伦勃朗光",
+      "category": "人像布光",
+      "custom_values": {
+        "background_ev": "-1"
+      },
+      "selections": {
+        "EL": "EL03",
+        "LM": "LM07",
+        "LP": [
+          "LP01",
+          "LP02",
+          "LP03",
+          "LP04",
+          "LP05",
+          "LP06",
+          "LP07",
+          "LP08",
+          "LP09",
+          "LP10",
+          "LP11",
+          "LP12"
+        ]
+      },
+      "layers": [
+        {
+          "selections": {
+            "LS": [
+              "LS05"
+            ],
+            "LR": [
+              "LR01"
+            ],
+            "LH": [
+              "LH04"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "60",
+            "LV": "45",
+            "LD": "1.5",
+            "LI": "0",
+            "LK": "5600"
+          },
+          "enabled": true
+        },
+        {
+          "selections": {
+            "LS": [
+              "LS20"
+            ],
+            "LR": [
+              "LR02"
+            ],
+            "LH": [
+              "LH05"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "315",
+            "LV": "10",
+            "LI": "-2",
+            "LK": "5600"
+          },
+          "enabled": true
+        }
+      ],
+      "core_combination": "偏暗环境、多光源布光、柔光箱、主光、中性柔光、反射光源、辅光、柔光",
+      "description": "伦勃朗光组合预设。",
+      "visual_effect": "偏暗环境、多光源布光、柔光箱、主光、中性柔光、反射光源、辅光、柔光",
+      "recommended_usage": "适用于伦勃朗光方向的摄影。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。"
+    },
+    {
+      "id": "LIGHT04",
+      "name": "分割光",
+      "category": "人像布光",
+      "custom_values": {
+        "background_ev": "-2"
+      },
+      "selections": {
+        "EL": "EL03",
+        "LM": "LM04",
+        "LP": [
+          "LP01",
+          "LP02",
+          "LP03",
+          "LP04",
+          "LP05",
+          "LP06",
+          "LP07",
+          "LP08",
+          "LP09",
+          "LP10",
+          "LP11",
+          "LP12"
+        ]
+      },
+      "layers": [
+        {
+          "selections": {
+            "LS": [
+              "LS06"
+            ],
+            "LR": [
+              "LR01"
+            ],
+            "LH": [
+              "LH02"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "90",
+            "LV": "0",
+            "LD": "1.5",
+            "LI": "0",
+            "LK": "5600"
+          },
+          "enabled": true
+        }
+      ],
+      "core_combination": "偏暗环境、单光源照明、裸灯硬光、主光、硬光",
+      "description": "分割光组合预设。",
+      "visual_effect": "偏暗环境、单光源照明、裸灯硬光、主光、硬光",
+      "recommended_usage": "适用于分割光方向的摄影。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。"
+    },
+    {
+      "id": "LIGHT05",
+      "name": "蛤壳光",
+      "category": "人像布光",
+      "custom_values": {
+        "background_ev": "0"
+      },
+      "selections": {
+        "EL": "EL04",
+        "LM": "LM07",
+        "LP": [
+          "LP01",
+          "LP02",
+          "LP03",
+          "LP04",
+          "LP05",
+          "LP06",
+          "LP07",
+          "LP08",
+          "LP09",
+          "LP10",
+          "LP11",
+          "LP12"
+        ]
+      },
+      "layers": [
+        {
+          "selections": {
+            "LS": [
+              "LS05"
+            ],
+            "LR": [
+              "LR01"
+            ],
+            "LH": [
+              "LH05"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "0",
+            "LV": "45",
+            "LD": "1.5",
+            "LI": "0",
+            "LK": "5600"
+          },
+          "enabled": true
+        },
+        {
+          "selections": {
+            "LS": [
+              "LS20"
+            ],
+            "LR": [
+              "LR02"
+            ],
+            "LH": [
+              "LH05"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "315",
+            "LV": "-30",
+            "LI": "-1",
+            "LK": "5600"
+          },
+          "enabled": true
+        }
+      ],
+      "core_combination": "普通室内照度、多光源布光、柔光箱、主光、柔光、反射光源、辅光",
+      "description": "蛤壳光组合预设。",
+      "visual_effect": "普通室内照度、多光源布光、柔光箱、主光、柔光、反射光源、辅光",
+      "recommended_usage": "适用于蛤壳光方向的摄影。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。"
+    },
+    {
+      "id": "LIGHT06",
+      "name": "逆光人像",
+      "category": "人像布光",
+      "custom_values": {
+        "background_ev": "0"
+      },
+      "selections": {
+        "EL": "EL06",
+        "LM": "LM07",
+        "LP": [
+          "LP01",
+          "LP02",
+          "LP03",
+          "LP04",
+          "LP05",
+          "LP06",
+          "LP07",
+          "LP08",
+          "LP09",
+          "LP10",
+          "LP11",
+          "LP12"
+        ]
+      },
+      "layers": [
+        {
+          "selections": {
+            "LS": [
+              "LS01"
+            ],
+            "LR": [
+              "LR01"
+            ],
+            "LH": [
+              "LH02"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "180",
+            "LV": "30",
+            "LI": "0",
+            "LK": "5600"
+          },
+          "enabled": true
+        },
+        {
+          "selections": {
+            "LS": [
+              "LS20"
+            ],
+            "LR": [
+              "LR02"
+            ],
+            "LH": [
+              "LH05"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "315",
+            "LV": "10",
+            "LI": "-2",
+            "LK": "5600"
+          },
+          "enabled": true
+        }
+      ],
+      "core_combination": "明亮户外、多光源布光、直射阳光、主光、硬光、反射光源、辅光、柔光",
+      "description": "逆光人像组合预设。",
+      "visual_effect": "明亮户外、多光源布光、直射阳光、主光、硬光、反射光源、辅光、柔光",
+      "recommended_usage": "适用于逆光人像方向的摄影。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。"
+    },
+    {
+      "id": "LIGHT07",
+      "name": "自然窗边柔光",
+      "category": "自然与室内",
+      "custom_values": {
+        "background_ev": "0"
+      },
+      "selections": {
+        "EL": "EL04",
+        "LM": "LM07",
+        "LP": [
+          "LP01",
+          "LP02",
+          "LP03",
+          "LP04",
+          "LP05",
+          "LP06",
+          "LP07",
+          "LP08",
+          "LP09",
+          "LP10",
+          "LP11",
+          "LP12"
+        ]
+      },
+      "layers": [
+        {
+          "selections": {
+            "LS": [
+              "LS03"
+            ],
+            "LR": [
+              "LR01"
+            ],
+            "LH": [
+              "LH05"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "45",
+            "LV": "30",
+            "LI": "0",
+            "LK": "5600"
+          },
+          "enabled": true
+        },
+        {
+          "selections": {
+            "LS": [
+              "LS20"
+            ],
+            "LR": [
+              "LR02"
+            ],
+            "LH": [
+              "LH05"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "315",
+            "LV": "10",
+            "LI": "-2",
+            "LK": "5600"
+          },
+          "enabled": true
+        }
+      ],
+      "core_combination": "普通室内照度、多光源布光、自然窗光、主光、柔光、反射光源、辅光",
+      "description": "自然窗边柔光组合预设。",
+      "visual_effect": "普通室内照度、多光源布光、自然窗光、主光、柔光、反射光源、辅光",
+      "recommended_usage": "适用于自然窗边柔光方向的摄影。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。"
+    },
+    {
+      "id": "LIGHT08",
+      "name": "阴天户外柔光",
+      "category": "自然与室内",
+      "custom_values": {
+        "background_ev": "0"
+      },
+      "selections": {
+        "EL": "EL06",
+        "LM": "LM04",
+        "LP": [
+          "LP01",
+          "LP02",
+          "LP03",
+          "LP04",
+          "LP05",
+          "LP06",
+          "LP07",
+          "LP08",
+          "LP09",
+          "LP10",
+          "LP11",
+          "LP12"
+        ]
+      },
+      "layers": [
+        {
+          "selections": {
+            "LS": [
+              "LS02"
+            ],
+            "LR": [
+              "LR01"
+            ],
+            "LH": [
+              "LH07"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "0",
+            "LV": "45",
+            "LI": "0",
+            "LK": "6500"
+          },
+          "enabled": true
+        }
+      ],
+      "core_combination": "明亮户外、单光源照明、阴天天光、主光、均匀漫射光",
+      "description": "阴天户外柔光组合预设。",
+      "visual_effect": "明亮户外、单光源照明、阴天天光、主光、均匀漫射光",
+      "recommended_usage": "适用于阴天户外柔光方向的摄影。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。"
+    },
+    {
+      "id": "LIGHT09",
+      "name": "晴天直射阳光",
+      "category": "自然与室内",
+      "custom_values": {
+        "background_ev": "0"
+      },
+      "selections": {
+        "EL": "EL07",
+        "LM": "LM04",
+        "LP": [
+          "LP01",
+          "LP02",
+          "LP03",
+          "LP04",
+          "LP05",
+          "LP06",
+          "LP07",
+          "LP08",
+          "LP09",
+          "LP10",
+          "LP11",
+          "LP12"
+        ]
+      },
+      "layers": [
+        {
+          "selections": {
+            "LS": [
+              "LS01"
+            ],
+            "LR": [
+              "LR01"
+            ],
+            "LH": [
+              "LH02"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "45",
+            "LV": "45",
+            "LI": "0",
+            "LK": "5600"
+          },
+          "enabled": true
+        }
+      ],
+      "core_combination": "强光环境、单光源照明、直射阳光、主光、硬光",
+      "description": "晴天直射阳光组合预设。",
+      "visual_effect": "强光环境、单光源照明、直射阳光、主光、硬光",
+      "recommended_usage": "适用于晴天直射阳光方向的摄影。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。"
+    },
+    {
+      "id": "LIGHT10",
+      "name": "黄金时刻侧光",
+      "category": "自然与室内",
+      "custom_values": {
+        "background_ev": "0"
+      },
+      "selections": {
+        "EL": "EL06",
+        "LM": "LM04",
+        "LP": [
+          "LP01",
+          "LP02",
+          "LP03",
+          "LP04",
+          "LP05",
+          "LP06",
+          "LP07",
+          "LP08",
+          "LP09",
+          "LP10",
+          "LP11",
+          "LP12"
+        ]
+      },
+      "layers": [
+        {
+          "selections": {
+            "LS": [
+              "LS01"
+            ],
+            "LR": [
+              "LR01"
+            ],
+            "LH": [
+              "LH02"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "90",
+            "LV": "10",
+            "LI": "0",
+            "LK": "3200"
+          },
+          "enabled": true
+        }
+      ],
+      "core_combination": "明亮户外、单光源照明、直射阳光、主光、硬光",
+      "description": "黄金时刻侧光组合预设。",
+      "visual_effect": "明亮户外、单光源照明、直射阳光、主光、硬光",
+      "recommended_usage": "适用于黄金时刻侧光方向的摄影。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。"
+    },
+    {
+      "id": "LIGHT11",
+      "name": "蓝调时刻",
+      "category": "自然与室内",
+      "custom_values": {
+        "background_ev": "0"
+      },
+      "selections": {
+        "EL": "EL02",
+        "LM": "LM04",
+        "LP": [
+          "LP01",
+          "LP02",
+          "LP03",
+          "LP04",
+          "LP05",
+          "LP06",
+          "LP07",
+          "LP08",
+          "LP09",
+          "LP10",
+          "LP11",
+          "LP12"
+        ]
+      },
+      "layers": [
+        {
+          "selections": {
+            "LS": [
+              "LS02"
+            ],
+            "LR": [
+              "LR01"
+            ],
+            "LH": [
+              "LH07"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "0",
+            "LV": "30",
+            "LI": "0",
+            "LK": "7500"
+          },
+          "enabled": true
+        }
+      ],
+      "core_combination": "低照度、单光源照明、阴天天光、主光、均匀漫射光",
+      "description": "蓝调时刻组合预设。",
+      "visual_effect": "低照度、单光源照明、阴天天光、主光、均匀漫射光",
+      "recommended_usage": "适用于蓝调时刻方向的摄影。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。"
+    },
+    {
+      "id": "LIGHT12",
+      "name": "普通室内顶灯",
+      "category": "自然与室内",
+      "custom_values": {
+        "background_ev": "0"
+      },
+      "selections": {
+        "EL": "EL04",
+        "LM": "LM04",
+        "LP": [
+          "LP01",
+          "LP02",
+          "LP03",
+          "LP04",
+          "LP05",
+          "LP06",
+          "LP07",
+          "LP08",
+          "LP09",
+          "LP10",
+          "LP11",
+          "LP12"
+        ]
+      },
+      "layers": [
+        {
+          "selections": {
+            "LS": [
+              "LS19"
+            ],
+            "LR": [
+              "LR01"
+            ],
+            "LH": [
+              "LH04"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "0",
+            "LV": "90",
+            "LI": "0",
+            "LK": "4000"
+          },
+          "enabled": true
+        }
+      ],
+      "core_combination": "普通室内照度、单光源照明、天花板顶灯、主光、中性柔光",
+      "description": "普通室内顶灯组合预设。",
+      "visual_effect": "普通室内照度、单光源照明、天花板顶灯、主光、中性柔光",
+      "recommended_usage": "适用于普通室内顶灯方向的摄影。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。"
+    },
+    {
+      "id": "LIGHT13",
+      "name": "暖色家居灯",
+      "category": "自然与室内",
+      "custom_values": {
+        "background_ev": "0"
+      },
+      "selections": {
+        "EL": "EL04",
+        "LM": "LM04",
+        "LP": [
+          "LP01",
+          "LP02",
+          "LP03",
+          "LP04",
+          "LP05",
+          "LP06",
+          "LP07",
+          "LP08",
+          "LP09",
+          "LP10",
+          "LP11",
+          "LP12"
+        ]
+      },
+      "layers": [
+        {
+          "selections": {
+            "LS": [
+              "LS07"
+            ],
+            "LR": [
+              "LR01"
+            ],
+            "LH": [
+              "LH04"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "45",
+            "LV": "30",
+            "LD": "1.5",
+            "LI": "0",
+            "LK": "2700"
+          },
+          "enabled": true
+        }
+      ],
+      "core_combination": "普通室内照度、单光源照明、钨丝灯、主光、中性柔光",
+      "description": "暖色家居灯组合预设。",
+      "visual_effect": "普通室内照度、单光源照明、钨丝灯、主光、中性柔光",
+      "recommended_usage": "适用于暖色家居灯方向的摄影。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。"
+    },
+    {
+      "id": "LIGHT14",
+      "name": "商场荧光照明",
+      "category": "自然与室内",
+      "custom_values": {
+        "background_ev": "0"
+      },
+      "selections": {
+        "EL": "EL05",
+        "LM": "LM04",
+        "LP": [
+          "LP01",
+          "LP02",
+          "LP03",
+          "LP04",
+          "LP05",
+          "LP06",
+          "LP07",
+          "LP08",
+          "LP09",
+          "LP10",
+          "LP11",
+          "LP12"
+        ]
+      },
+      "layers": [
+        {
+          "selections": {
+            "LS": [
+              "LS08"
+            ],
+            "LR": [
+              "LR01"
+            ],
+            "LH": [
+              "LH04"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "0",
+            "LV": "75",
+            "LD": "1.5",
+            "LI": "0",
+            "LK": "4500"
+          },
+          "enabled": true
+        }
+      ],
+      "core_combination": "明亮室内、单光源照明、荧光灯、主光、中性柔光",
+      "description": "商场荧光照明组合预设。",
+      "visual_effect": "明亮室内、单光源照明、荧光灯、主光、中性柔光",
+      "recommended_usage": "适用于商场荧光照明方向的摄影。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。"
+    },
+    {
+      "id": "LIGHT15",
+      "name": "iPhone日常实拍",
+      "category": "现场与氛围",
+      "custom_values": {
+        "background_ev": "0"
+      },
+      "selections": {
+        "EL": "EL04",
+        "LM": "LM02",
+        "LP": [
+          "LP01",
+          "LP02",
+          "LP03",
+          "LP04",
+          "LP05",
+          "LP06",
+          "LP07",
+          "LP08",
+          "LP09",
+          "LP10",
+          "LP11",
+          "LP12"
+        ]
+      },
+      "layers": [],
+      "core_combination": "普通室内照度、现场环境光",
+      "description": "iPhone日常实拍组合预设。",
+      "visual_effect": "普通室内照度、现场环境光",
+      "recommended_usage": "适用于iPhone日常实拍方向的摄影。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。"
+    },
+    {
+      "id": "LIGHT16",
+      "name": "iPhone夜间直闪",
+      "category": "现场与氛围",
+      "custom_values": {
+        "background_ev": "-2"
+      },
+      "selections": {
+        "EL": "EL02",
+        "LM": "LM04",
+        "LP": [
+          "LP01",
+          "LP02",
+          "LP03",
+          "LP04",
+          "LP05",
+          "LP06",
+          "LP07",
+          "LP08",
+          "LP09",
+          "LP10",
+          "LP11",
+          "LP12"
+        ]
+      },
+      "layers": [
+        {
+          "selections": {
+            "LS": [
+              "LS12"
+            ],
+            "LR": [
+              "LR01"
+            ],
+            "LH": [
+              "LH02"
+            ],
+            "coordinate": [
+              "CO_camera"
+            ]
+          },
+          "custom_values": {
+            "LA": "0",
+            "LV": "0",
+            "LD": "1.5",
+            "LI": "0",
+            "LK": "5500"
+          },
+          "enabled": true
+        }
+      ],
+      "core_combination": "低照度、单光源照明、手机闪光灯、主光、硬光",
+      "description": "iPhone夜间直闪组合预设。",
+      "visual_effect": "低照度、单光源照明、手机闪光灯、主光、硬光",
+      "recommended_usage": "适用于iPhone夜间直闪方向的摄影。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。"
+    },
+    {
+      "id": "LIGHT17",
+      "name": "CCD弱直闪",
+      "category": "现场与氛围",
+      "custom_values": {
+        "background_ev": "-1"
+      },
+      "selections": {
+        "EL": "EL02",
+        "LM": "LM04",
+        "LP": [
+          "LP01",
+          "LP02",
+          "LP03",
+          "LP04",
+          "LP05",
+          "LP06",
+          "LP07",
+          "LP08",
+          "LP09",
+          "LP10",
+          "LP11",
+          "LP12"
+        ]
+      },
+      "layers": [
+        {
+          "selections": {
+            "LS": [
+              "LS04"
+            ],
+            "LR": [
+              "LR01"
+            ],
+            "LH": [
+              "LH02"
+            ],
+            "coordinate": [
+              "CO_camera"
+            ]
+          },
+          "custom_values": {
+            "LA": "0",
+            "LV": "0",
+            "LD": "1.5",
+            "LI": "0",
+            "LK": "5500"
+          },
+          "enabled": true
+        }
+      ],
+      "core_combination": "低照度、单光源照明、相机直闪、主光、硬光",
+      "description": "CCD弱直闪组合预设。",
+      "visual_effect": "低照度、单光源照明、相机直闪、主光、硬光",
+      "recommended_usage": "适用于CCD弱直闪方向的摄影。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。"
+    },
+    {
+      "id": "LIGHT18",
+      "name": "CCD爆闪",
+      "category": "现场与氛围",
+      "custom_values": {
+        "background_ev": "-4"
+      },
+      "selections": {
+        "EL": "EL01",
+        "LM": "LM04",
+        "LP": [
+          "LP01",
+          "LP02",
+          "LP03",
+          "LP04",
+          "LP05",
+          "LP06",
+          "LP07",
+          "LP08",
+          "LP09",
+          "LP10",
+          "LP11",
+          "LP12"
+        ]
+      },
+      "layers": [
+        {
+          "selections": {
+            "LS": [
+              "LS04"
+            ],
+            "LR": [
+              "LR01"
+            ],
+            "LH": [
+              "LH01"
+            ],
+            "coordinate": [
+              "CO_camera"
+            ]
+          },
+          "custom_values": {
+            "LA": "0",
+            "LV": "0",
+            "LD": "1.5",
+            "LI": "0",
+            "LK": "5500"
+          },
+          "enabled": true
+        }
+      ],
+      "core_combination": "极低照度、单光源照明、相机直闪、主光、极硬光",
+      "description": "CCD爆闪组合预设。",
+      "visual_effect": "极低照度、单光源照明、相机直闪、主光、极硬光",
+      "recommended_usage": "适用于CCD爆闪方向的摄影。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。"
+    },
+    {
+      "id": "LIGHT19",
+      "name": "室内跳闪",
+      "category": "现场与氛围",
+      "custom_values": {
+        "background_ev": "0"
+      },
+      "selections": {
+        "EL": "EL04",
+        "LM": "LM04",
+        "LP": [
+          "LP01",
+          "LP02",
+          "LP03",
+          "LP04",
+          "LP05",
+          "LP06",
+          "LP07",
+          "LP08",
+          "LP09",
+          "LP10",
+          "LP11",
+          "LP12"
+        ]
+      },
+      "layers": [
+        {
+          "selections": {
+            "LS": [
+              "LS20"
+            ],
+            "LR": [
+              "LR01"
+            ],
+            "LH": [
+              "LH05"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "0",
+            "LV": "75",
+            "LI": "0",
+            "LK": "5600"
+          },
+          "enabled": true
+        }
+      ],
+      "core_combination": "普通室内照度、单光源照明、反射光源、主光、柔光",
+      "description": "室内跳闪组合预设。",
+      "visual_effect": "普通室内照度、单光源照明、反射光源、主光、柔光",
+      "recommended_usage": "适用于室内跳闪方向的摄影。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。"
+    },
+    {
+      "id": "LIGHT20",
+      "name": "夜间路灯",
+      "category": "现场与氛围",
+      "custom_values": {
+        "background_ev": "-2"
+      },
+      "selections": {
+        "EL": "EL02",
+        "LM": "LM04",
+        "LP": [
+          "LP01",
+          "LP02",
+          "LP03",
+          "LP04",
+          "LP05",
+          "LP06",
+          "LP07",
+          "LP08",
+          "LP09",
+          "LP10",
+          "LP11",
+          "LP12"
+        ]
+      },
+      "layers": [
+        {
+          "selections": {
+            "LS": [
+              "LS16"
+            ],
+            "LR": [
+              "LR01"
+            ],
+            "LH": [
+              "LH02"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "45",
+            "LV": "60",
+            "LI": "0",
+            "LK": "3200"
+          },
+          "enabled": true
+        }
+      ],
+      "core_combination": "低照度、单光源照明、路灯、主光、硬光",
+      "description": "夜间路灯组合预设。",
+      "visual_effect": "低照度、单光源照明、路灯、主光、硬光",
+      "recommended_usage": "适用于夜间路灯方向的摄影。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。"
+    },
+    {
+      "id": "LIGHT21",
+      "name": "夜间便利店",
+      "category": "现场与氛围",
+      "custom_values": {
+        "background_ev": "-2"
+      },
+      "selections": {
+        "EL": "EL03",
+        "LM": "LM04",
+        "LP": [
+          "LP01",
+          "LP02",
+          "LP03",
+          "LP04",
+          "LP05",
+          "LP06",
+          "LP07",
+          "LP08",
+          "LP09",
+          "LP10",
+          "LP11",
+          "LP12"
+        ]
+      },
+      "layers": [
+        {
+          "selections": {
+            "LS": [
+              "LS08"
+            ],
+            "LR": [
+              "LR01"
+            ],
+            "LH": [
+              "LH04"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "45",
+            "LV": "60",
+            "LD": "1.5",
+            "LI": "0",
+            "LK": "4500"
+          },
+          "enabled": true
+        }
+      ],
+      "core_combination": "偏暗环境、单光源照明、荧光灯、主光、中性柔光",
+      "description": "夜间便利店组合预设。",
+      "visual_effect": "偏暗环境、单光源照明、荧光灯、主光、中性柔光",
+      "recommended_usage": "适用于夜间便利店方向的摄影。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。"
+    },
+    {
+      "id": "LIGHT22",
+      "name": "地下停车场",
+      "category": "现场与氛围",
+      "custom_values": {
+        "background_ev": "-1"
+      },
+      "selections": {
+        "EL": "EL03",
+        "LM": "LM04",
+        "LP": [
+          "LP01",
+          "LP02",
+          "LP03",
+          "LP04",
+          "LP05",
+          "LP06",
+          "LP07",
+          "LP08",
+          "LP09",
+          "LP10",
+          "LP11",
+          "LP12"
+        ]
+      },
+      "layers": [
+        {
+          "selections": {
+            "LS": [
+              "LS08"
+            ],
+            "LR": [
+              "LR01"
+            ],
+            "LH": [
+              "LH03"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "0",
+            "LV": "75",
+            "LD": "1.5",
+            "LI": "0",
+            "LK": "4500"
+          },
+          "enabled": true
+        }
+      ],
+      "core_combination": "偏暗环境、单光源照明、荧光灯、主光、半硬光",
+      "description": "地下停车场组合预设。",
+      "visual_effect": "偏暗环境、单光源照明、荧光灯、主光、半硬光",
+      "recommended_usage": "适用于地下停车场方向的摄影。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。"
+    },
+    {
+      "id": "LIGHT23",
+      "name": "手机屏幕光",
+      "category": "现场与氛围",
+      "custom_values": {
+        "background_ev": "-3"
+      },
+      "selections": {
+        "EL": "EL01",
+        "LM": "LM04",
+        "LP": [
+          "LP01",
+          "LP02",
+          "LP03",
+          "LP04",
+          "LP05",
+          "LP06",
+          "LP07",
+          "LP08",
+          "LP09",
+          "LP10",
+          "LP11",
+          "LP12"
+        ]
+      },
+      "layers": [
+        {
+          "selections": {
+            "LS": [
+              "LS13"
+            ],
+            "LR": [
+              "LR01"
+            ],
+            "LH": [
+              "LH04"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "0",
+            "LV": "-15",
+            "LD": "1.5",
+            "LI": "0",
+            "LK": "6500"
+          },
+          "enabled": true
+        }
+      ],
+      "core_combination": "极低照度、单光源照明、屏幕光、主光、中性柔光",
+      "description": "手机屏幕光组合预设。",
+      "visual_effect": "极低照度、单光源照明、屏幕光、主光、中性柔光",
+      "recommended_usage": "适用于手机屏幕光方向的摄影。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。"
+    },
+    {
+      "id": "LIGHT24",
+      "name": "电脑桌面光",
+      "category": "现场与氛围",
+      "custom_values": {
+        "background_ev": "-2"
+      },
+      "selections": {
+        "EL": "EL02",
+        "LM": "LM04",
+        "LP": [
+          "LP01",
+          "LP02",
+          "LP03",
+          "LP04",
+          "LP05",
+          "LP06",
+          "LP07",
+          "LP08",
+          "LP09",
+          "LP10",
+          "LP11",
+          "LP12"
+        ]
+      },
+      "layers": [
+        {
+          "selections": {
+            "LS": [
+              "LS13"
+            ],
+            "LR": [
+              "LR01"
+            ],
+            "LH": [
+              "LH04"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "0",
+            "LV": "0",
+            "LD": "1.5",
+            "LI": "0",
+            "LK": "6500"
+          },
+          "enabled": true
+        }
+      ],
+      "core_combination": "低照度、单光源照明、屏幕光、主光、中性柔光",
+      "description": "电脑桌面光组合预设。",
+      "visual_effect": "低照度、单光源照明、屏幕光、主光、中性柔光",
+      "recommended_usage": "适用于电脑桌面光方向的摄影。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。"
+    },
+    {
+      "id": "LIGHT25",
+      "name": "烛光照明",
+      "category": "现场与氛围",
+      "custom_values": {
+        "background_ev": "-3"
+      },
+      "selections": {
+        "EL": "EL01",
+        "LM": "LM04",
+        "LP": [
+          "LP01",
+          "LP02",
+          "LP03",
+          "LP04",
+          "LP05",
+          "LP06",
+          "LP07",
+          "LP08",
+          "LP09",
+          "LP10",
+          "LP11",
+          "LP12"
+        ]
+      },
+      "layers": [
+        {
+          "selections": {
+            "LS": [
+              "LS14"
+            ],
+            "LR": [
+              "LR01"
+            ],
+            "LH": [
+              "LH02"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "45",
+            "LV": "0",
+            "LD": "1.5",
+            "LI": "0",
+            "LK": "1800"
+          },
+          "enabled": true
+        }
+      ],
+      "core_combination": "极低照度、单光源照明、烛光、主光、硬光",
+      "description": "烛光照明组合预设。",
+      "visual_effect": "极低照度、单光源照明、烛光、主光、硬光",
+      "recommended_usage": "适用于烛光照明方向的摄影。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。"
+    },
+    {
+      "id": "LIGHT26",
+      "name": "红蓝双色光",
+      "category": "现场与氛围",
+      "custom_values": {
+        "background_ev": "-2"
+      },
+      "selections": {
+        "EL": "EL02",
+        "LM": "LM07",
+        "LP": [
+          "LP01",
+          "LP02",
+          "LP03",
+          "LP04",
+          "LP05",
+          "LP06",
+          "LP07",
+          "LP08",
+          "LP09",
+          "LP10",
+          "LP11",
+          "LP12"
+        ]
+      },
+      "layers": [
+        {
+          "selections": {
+            "LS": [
+              "LS09"
+            ],
+            "LR": [
+              "LR01"
+            ],
+            "LH": [
+              "LH03"
+            ],
+            "LC": [
+              "LC08"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "45",
+            "LV": "30",
+            "LD": "1.5",
+            "LI": "0"
+          },
+          "enabled": true
+        },
+        {
+          "selections": {
+            "LS": [
+              "LS09"
+            ],
+            "LR": [
+              "LR03"
+            ],
+            "LH": [
+              "LH03"
+            ],
+            "LC": [
+              "LC04"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "225",
+            "LV": "30",
+            "LD": "1.5",
+            "LI": "-1"
+          },
+          "enabled": true
+        }
+      ],
+      "core_combination": "低照度、多光源布光、RGB灯管、主光、半硬光、蓝色、轮廓光、红色",
+      "description": "红蓝双色光组合预设。",
+      "visual_effect": "低照度、多光源布光、RGB灯管、主光、半硬光、蓝色、轮廓光、红色",
+      "recommended_usage": "适用于红蓝双色光方向的摄影。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。"
+    },
+    {
+      "id": "LIGHT27",
+      "name": "紫色氛围光",
+      "category": "现场与氛围",
+      "custom_values": {
+        "background_ev": "-2"
+      },
+      "selections": {
+        "EL": "EL02",
+        "LM": "LM07",
+        "LP": [
+          "LP01",
+          "LP02",
+          "LP03",
+          "LP04",
+          "LP05",
+          "LP06",
+          "LP07",
+          "LP08",
+          "LP09",
+          "LP10",
+          "LP11",
+          "LP12"
+        ]
+      },
+      "layers": [
+        {
+          "selections": {
+            "LS": [
+              "LS10"
+            ],
+            "LR": [
+              "LR01"
+            ],
+            "LH": [
+              "LH05"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "45",
+            "LV": "30",
+            "LD": "1.5",
+            "LI": "0",
+            "LK": "5600"
+          },
+          "enabled": true
+        },
+        {
+          "selections": {
+            "LS": [
+              "LS09"
+            ],
+            "LR": [
+              "LR03"
+            ],
+            "LH": [
+              "LH03"
+            ],
+            "LC": [
+              "LC07"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "225",
+            "LV": "30",
+            "LD": "1.5",
+            "LI": "-1"
+          },
+          "enabled": true
+        }
+      ],
+      "core_combination": "低照度、多光源布光、LED面板、主光、柔光、RGB灯管、轮廓光、半硬光、紫色",
+      "description": "紫色氛围光组合预设。",
+      "visual_effect": "低照度、多光源布光、LED面板、主光、柔光、RGB灯管、轮廓光、半硬光、紫色",
+      "recommended_usage": "适用于紫色氛围光方向的摄影。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。"
+    },
+    {
+      "id": "LIGHT28",
+      "name": "冷青侧光",
+      "category": "现场与氛围",
+      "custom_values": {
+        "background_ev": "-2"
+      },
+      "selections": {
+        "EL": "EL02",
+        "LM": "LM04",
+        "LP": [
+          "LP01",
+          "LP02",
+          "LP03",
+          "LP04",
+          "LP05",
+          "LP06",
+          "LP07",
+          "LP08",
+          "LP09",
+          "LP10",
+          "LP11",
+          "LP12"
+        ]
+      },
+      "layers": [
+        {
+          "selections": {
+            "LS": [
+              "LS09"
+            ],
+            "LR": [
+              "LR01"
+            ],
+            "LH": [
+              "LH03"
+            ],
+            "LC": [
+              "LC09"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "90",
+            "LV": "30",
+            "LD": "1.5",
+            "LI": "0"
+          },
+          "enabled": true
+        }
+      ],
+      "core_combination": "低照度、单光源照明、RGB灯管、主光、半硬光、冷青",
+      "description": "冷青侧光组合预设。",
+      "visual_effect": "低照度、单光源照明、RGB灯管、主光、半硬光、冷青",
+      "recommended_usage": "适用于冷青侧光方向的摄影。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。"
+    },
+    {
+      "id": "LIGHT29",
+      "name": "黑红暗调光",
+      "category": "现场与氛围",
+      "custom_values": {
+        "background_ev": "-3"
+      },
+      "selections": {
+        "EL": "EL01",
+        "LM": "LM07",
+        "LP": [
+          "LP01",
+          "LP02",
+          "LP03",
+          "LP04",
+          "LP05",
+          "LP06",
+          "LP07",
+          "LP08",
+          "LP09",
+          "LP10",
+          "LP11",
+          "LP12"
+        ]
+      },
+      "layers": [
+        {
+          "selections": {
+            "LS": [
+              "LS18"
+            ],
+            "LR": [
+              "LR01"
+            ],
+            "LH": [
+              "LH03"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "45",
+            "LV": "45",
+            "LD": "1.5",
+            "LI": "0",
+            "LK": "5600"
+          },
+          "enabled": true
+        },
+        {
+          "selections": {
+            "LS": [
+              "LS09"
+            ],
+            "LR": [
+              "LR03"
+            ],
+            "LH": [
+              "LH03"
+            ],
+            "LC": [
+              "LC04"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "225",
+            "LV": "30",
+            "LD": "1.5",
+            "LI": "-1"
+          },
+          "enabled": true
+        }
+      ],
+      "core_combination": "极低照度、多光源布光、聚光灯、主光、半硬光、RGB灯管、轮廓光、红色",
+      "description": "黑红暗调光组合预设。",
+      "visual_effect": "极低照度、多光源布光、聚光灯、主光、半硬光、RGB灯管、轮廓光、红色",
+      "recommended_usage": "适用于黑红暗调光方向的摄影。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。"
+    },
+    {
+      "id": "LIGHT30",
+      "name": "单束聚光",
+      "category": "现场与氛围",
+      "custom_values": {
+        "background_ev": "-4"
+      },
+      "selections": {
+        "EL": "EL01",
+        "LM": "LM04",
+        "LP": [
+          "LP01",
+          "LP02",
+          "LP03",
+          "LP04",
+          "LP05",
+          "LP06",
+          "LP07",
+          "LP08",
+          "LP09",
+          "LP10",
+          "LP11",
+          "LP12"
+        ]
+      },
+      "layers": [
+        {
+          "selections": {
+            "LS": [
+              "LS18"
+            ],
+            "LR": [
+              "LR01"
+            ],
+            "LH": [
+              "LH02"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "45",
+            "LV": "45",
+            "LD": "1.5",
+            "LI": "0",
+            "LK": "5600"
+          },
+          "enabled": true
+        }
+      ],
+      "core_combination": "极低照度、单光源照明、聚光灯、主光、硬光",
+      "description": "单束聚光组合预设。",
+      "visual_effect": "极低照度、单光源照明、聚光灯、主光、硬光",
+      "recommended_usage": "适用于单束聚光方向的摄影。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。"
+    },
+    {
+      "id": "LIGHT31",
+      "name": "高调商业摄影",
+      "category": "摄影风格",
+      "custom_values": {
+        "background_ev": "1"
+      },
+      "selections": {
+        "EL": "EL05",
+        "LM": "LM07",
+        "LP": [
+          "LP01",
+          "LP02",
+          "LP03",
+          "LP04",
+          "LP05",
+          "LP06",
+          "LP07",
+          "LP08",
+          "LP09",
+          "LP10",
+          "LP11",
+          "LP12"
+        ]
+      },
+      "layers": [
+        {
+          "selections": {
+            "LS": [
+              "LS05"
+            ],
+            "LR": [
+              "LR01"
+            ],
+            "LH": [
+              "LH06"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "45",
+            "LV": "30",
+            "LD": "1.5",
+            "LI": "0",
+            "LK": "5600"
+          },
+          "enabled": true
+        },
+        {
+          "selections": {
+            "LS": [
+              "LS20"
+            ],
+            "LR": [
+              "LR02"
+            ],
+            "LH": [
+              "LH05"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "315",
+            "LV": "10",
+            "LI": "-1",
+            "LK": "5600"
+          },
+          "enabled": true
+        }
+      ],
+      "core_combination": "明亮室内、多光源布光、柔光箱、主光、超柔光、反射光源、辅光、柔光",
+      "description": "高调商业摄影组合预设。",
+      "visual_effect": "明亮室内、多光源布光、柔光箱、主光、超柔光、反射光源、辅光、柔光",
+      "recommended_usage": "适用于高调商业摄影方向的摄影。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。"
+    },
+    {
+      "id": "LIGHT32",
+      "name": "低调人像摄影",
+      "category": "摄影风格",
+      "custom_values": {
+        "background_ev": "-3"
+      },
+      "selections": {
+        "EL": "EL02",
+        "LM": "LM04",
+        "LP": [
+          "LP01",
+          "LP02",
+          "LP03",
+          "LP04",
+          "LP05",
+          "LP06",
+          "LP07",
+          "LP08",
+          "LP09",
+          "LP10",
+          "LP11",
+          "LP12"
+        ]
+      },
+      "layers": [
+        {
+          "selections": {
+            "LS": [
+              "LS05"
+            ],
+            "LR": [
+              "LR01"
+            ],
+            "LH": [
+              "LH03"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "60",
+            "LV": "45",
+            "LD": "1.5",
+            "LI": "0",
+            "LK": "5600"
+          },
+          "enabled": true
+        }
+      ],
+      "core_combination": "低照度、单光源照明、柔光箱、主光、半硬光",
+      "description": "低调人像摄影组合预设。",
+      "visual_effect": "低照度、单光源照明、柔光箱、主光、半硬光",
+      "recommended_usage": "适用于低调人像摄影方向的摄影。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。"
+    },
+    {
+      "id": "LIGHT33",
+      "name": "梦核柔光",
+      "category": "摄影风格",
+      "custom_values": {
+        "background_ev": "0"
+      },
+      "selections": {
+        "EL": "EL05",
+        "LM": "LM07",
+        "LP": [
+          "LP01",
+          "LP02",
+          "LP03",
+          "LP04",
+          "LP05",
+          "LP06",
+          "LP07",
+          "LP08",
+          "LP09",
+          "LP10",
+          "LP11",
+          "LP12"
+        ]
+      },
+      "layers": [
+        {
+          "selections": {
+            "LS": [
+              "LS05"
+            ],
+            "LR": [
+              "LR01"
+            ],
+            "LH": [
+              "LH07"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "45",
+            "LV": "30",
+            "LD": "1.5",
+            "LI": "0",
+            "LK": "5600"
+          },
+          "enabled": true
+        },
+        {
+          "selections": {
+            "LS": [
+              "LS20"
+            ],
+            "LR": [
+              "LR02"
+            ],
+            "LH": [
+              "LH05"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "315",
+            "LV": "10",
+            "LI": "-2",
+            "LK": "5600"
+          },
+          "enabled": true
+        }
+      ],
+      "core_combination": "明亮室内、多光源布光、柔光箱、主光、均匀漫射光、反射光源、辅光、柔光",
+      "description": "梦核柔光组合预设。",
+      "visual_effect": "明亮室内、多光源布光、柔光箱、主光、均匀漫射光、反射光源、辅光、柔光",
+      "recommended_usage": "适用于梦核柔光方向的摄影。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。"
+    },
+    {
+      "id": "LIGHT34",
+      "name": "白柔梦幻光",
+      "category": "摄影风格",
+      "custom_values": {
+        "background_ev": "0"
+      },
+      "selections": {
+        "EL": "EL05",
+        "LM": "LM07",
+        "LP": [
+          "LP01",
+          "LP02",
+          "LP03",
+          "LP04",
+          "LP05",
+          "LP06",
+          "LP07",
+          "LP08",
+          "LP09",
+          "LP10",
+          "LP11",
+          "LP12"
+        ]
+      },
+      "layers": [
+        {
+          "selections": {
+            "LS": [
+              "LS05"
+            ],
+            "LR": [
+              "LR01"
+            ],
+            "LH": [
+              "LH06"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "45",
+            "LV": "30",
+            "LD": "1.5",
+            "LI": "0",
+            "LK": "5600"
+          },
+          "enabled": true
+        },
+        {
+          "selections": {
+            "LS": [
+              "LS20"
+            ],
+            "LR": [
+              "LR02"
+            ],
+            "LH": [
+              "LH05"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "315",
+            "LV": "10",
+            "LI": "-2",
+            "LK": "5600"
+          },
+          "enabled": true
+        }
+      ],
+      "core_combination": "明亮室内、多光源布光、柔光箱、主光、超柔光、反射光源、辅光、柔光",
+      "description": "白柔梦幻光组合预设。",
+      "visual_effect": "明亮室内、多光源布光、柔光箱、主光、超柔光、反射光源、辅光、柔光",
+      "recommended_usage": "适用于白柔梦幻光方向的摄影。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。"
+    },
+    {
+      "id": "LIGHT35",
+      "name": "湿润皮肤摄影",
+      "category": "摄影风格",
+      "custom_values": {
+        "background_ev": "-1"
+      },
+      "selections": {
+        "EL": "EL04",
+        "LM": "LM07",
+        "LP": [
+          "LP01",
+          "LP02",
+          "LP03",
+          "LP04",
+          "LP05",
+          "LP06",
+          "LP07",
+          "LP08",
+          "LP09",
+          "LP10",
+          "LP11",
+          "LP12"
+        ]
+      },
+      "layers": [
+        {
+          "selections": {
+            "LS": [
+              "LS05"
+            ],
+            "LR": [
+              "LR01"
+            ],
+            "LH": [
+              "LH04"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "60",
+            "LV": "30",
+            "LD": "1.5",
+            "LI": "0",
+            "LK": "5600"
+          },
+          "enabled": true
+        },
+        {
+          "selections": {
+            "LS": [
+              "LS20"
+            ],
+            "LR": [
+              "LR02"
+            ],
+            "LH": [
+              "LH05"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "315",
+            "LV": "10",
+            "LI": "-2",
+            "LK": "5600"
+          },
+          "enabled": true
+        }
+      ],
+      "core_combination": "普通室内照度、多光源布光、柔光箱、主光、中性柔光、反射光源、辅光、柔光",
+      "description": "湿润皮肤摄影组合预设。",
+      "visual_effect": "普通室内照度、多光源布光、柔光箱、主光、中性柔光、反射光源、辅光、柔光",
+      "recommended_usage": "适用于湿润皮肤摄影方向的摄影。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。"
+    },
+    {
+      "id": "LIGHT36",
+      "name": "运动健身照明",
+      "category": "摄影风格",
+      "custom_values": {
+        "background_ev": "-1"
+      },
+      "selections": {
+        "EL": "EL03",
+        "LM": "LM07",
+        "LP": [
+          "LP01",
+          "LP02",
+          "LP03",
+          "LP04",
+          "LP05",
+          "LP06",
+          "LP07",
+          "LP08",
+          "LP09",
+          "LP10",
+          "LP11",
+          "LP12"
+        ]
+      },
+      "layers": [
+        {
+          "selections": {
+            "LS": [
+              "LS05"
+            ],
+            "LR": [
+              "LR01"
+            ],
+            "LH": [
+              "LH03"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "60",
+            "LV": "45",
+            "LD": "1.5",
+            "LI": "0",
+            "LK": "5600"
+          },
+          "enabled": true
+        },
+        {
+          "selections": {
+            "LS": [
+              "LS20"
+            ],
+            "LR": [
+              "LR02"
+            ],
+            "LH": [
+              "LH05"
+            ],
+            "coordinate": [
+              "CO_scene"
+            ]
+          },
+          "custom_values": {
+            "LA": "315",
+            "LV": "10",
+            "LI": "-2",
+            "LK": "5600"
+          },
+          "enabled": true
+        }
+      ],
+      "core_combination": "偏暗环境、多光源布光、柔光箱、主光、半硬光、反射光源、辅光、柔光",
+      "description": "运动健身照明组合预设。",
+      "visual_effect": "偏暗环境、多光源布光、柔光箱、主光、半硬光、反射光源、辅光、柔光",
+      "recommended_usage": "适用于运动健身照明方向的摄影。",
+      "technical_notes": "光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。"
+    }
+  ],
+  "metadata_version": "2.0",
+  "documentation_version": "2.0",
+  "parameter_guide": "# 光影照明说明\n\n## 照明模式\n控制内容：自然光、现场光、人工布光\n\n光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。\n\n- **LM01 纯自然光**：照明模式采用纯自然光，仅使用场景自然光，不额外人工补光。\n- **LM02 现场环境光**：照明模式采用现场环境光，遵循现场已有灯具。\n- **LM03 自然光与人工混合**：照明模式采用自然光与人工混合，保留合理冷暖差异。\n- **LM04 单光源照明**：照明模式采用单光源照明。\n- **LM05 双光源照明**：照明模式采用双光源照明。\n- **LM06 三点布光**：照明模式采用三点布光。\n- **LM07 多光源布光**：照明模式采用多光源布光。\n- **LM08 相机直闪**：照明模式采用相机直闪。\n- **LM09 跳闪照明**：照明模式采用跳闪照明。\n- **LM10 原始光影锁定**：照明模式采用原始光影锁定，保留参考图光源位置、色温及明暗关系。\n## 环境照度\n控制内容：环境整体明暗程度\n\n光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。\n\n- **EL01 极低照度**：环境接近黑暗，仅保留微弱可见的环境结构。\n- **EL02 低照度**：夜间或昏暗室内环境，人物主要依靠局部光源照明。\n- **EL03 偏暗环境**：环境整体较暗，但主要空间结构清楚可辨。\n- **EL04 普通室内照度**：日常室内亮度，人物与环境均具有自然可见度。\n- **EL05 明亮室内**：室内具有充足照明，暗部层次较丰富。\n- **EL06 明亮户外**：充足的自然天光照明，环境整体明亮。\n- **EL07 强光环境**：现场照明强烈，受光表面具有较高亮度与明确反射。\n## 光源类型\n控制内容：太阳、窗光、闪光灯、LED等\n\n光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。\n\n- **LS01 直射阳光**：太阳直射照明，光线方向明确，阴影具有较清楚的边缘。\n- **LS02 阴天天光**：天空散射光形成大面积柔和照明。\n- **LS03 自然窗光**：自然光通过窗户进入室内，形成具有方向性的照明。\n- **LS04 相机直闪**：小型闪光灯从镜头附近直接照亮人物。\n- **LS05 柔光箱**：大面积扩散光源照明，形成柔和连续的明暗过渡。\n- **LS06 裸灯硬光**：小面积直接光源，形成方向明确的高光与阴影。\n- **LS07 钨丝灯**：暖色钨丝灯照明，保留自然暖黄色光线。\n- **LS08 荧光灯**：日常荧光灯照明，允许存在符合灯具特性的轻微色偏。\n- **LS09 RGB灯管**：长条形彩色LED光源，形成具有方向性的彩色照明。\n- **LS10 LED面板**：面状LED光源，照明范围与发光面尺寸一致。\n- **LS11 环形灯**：环形光源从人物前方照明，眼部形成对应环形反光。\n- **LS12 手机闪光灯**：手机小型LED闪光灯近轴照明，保留真实手机直闪特征。\n- **LS13 屏幕光**：手机、电脑或显示器发出的低强度面状照明。\n- **LS14 烛光**：小型暖色火焰光源，亮度与距离变化自然。\n- **LS15 月光**：夜间较弱的自然方向性照明，冷暖倾向遵循环境。\n- **LS16 路灯**：夜间道路照明，保留实际灯具的色温与照射范围。\n- **LS17 霓虹灯**：彩色发光灯具形成局部环境照明与材质反射。\n- **LS18 聚光灯**：具有明确光束范围的集中照明。\n- **LS19 天花板顶灯**：光线从人物上方照射，符合日常室内顶灯特征。\n- **LS20 反射光源**：光线经过墙壁、天花板或反光板反射后照亮人物。\n## 光源用途\n控制内容：主光、辅光、轮廓光等\n\n光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。\n\n- **LR01 主光**：决定人物主要受光方向与明暗结构。\n- **LR02 辅光**：补充人物阴影区域的亮度，控制人物光比。\n- **LR03 轮廓光**：从侧后方或后方照亮人物边缘，形成合理轮廓反光。\n- **LR04 发丝光**：主要照亮头发区域，呈现真实发束反射。\n- **LR05 背景光**：主要照亮背景，不主动改变人物主要受光方向。\n- **LR06 环境光**：提供场景整体基础照明。\n- **LR07 局部强调光**：照亮指定人物区域、服装或场景物体。\n- **LR08 眼神光**：在眼睛表面形成与实际光源对应的反光。\n## 水平灯位\n控制内容：光源相对于人物的水平角度\n\n光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。\n\n- **LA01 正面光**：水平灯位采用正面光，人物正前方0°。\n- **LA02 左前侧光**：水平灯位采用左前侧光，人物左前45°。\n- **LA03 右前侧光**：水平灯位采用右前侧光，人物右前45°。\n- **LA04 左侧光**：水平灯位采用左侧光，人物左侧90°。\n- **LA05 右侧光**：水平灯位采用右侧光，人物右侧90°。\n- **LA06 左侧逆光**：水平灯位采用左侧逆光，人物左后135°。\n- **LA07 右侧逆光**：水平灯位采用右侧逆光，人物右后135°。\n- **LA08 正逆光**：水平灯位采用正逆光，人物正后180°。\n- **LA09 镜头近轴光**：水平灯位采用镜头近轴光，随相机移动。\n- **LA10 自定义灯位**：水平灯位采用自定义灯位。\n## 垂直灯位\n控制内容：光源高度与照射角度\n\n光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。\n\n- **LV01 正顶光**：垂直灯位采用正顶光，仰角90°。\n- **LV02 高位光**：垂直灯位采用高位光，仰角60°。\n- **LV03 斜上方光**：垂直灯位采用斜上方光，仰角30–45°。\n- **LV04 眼平光**：垂直灯位采用眼平光，仰角0°。\n- **LV05 低位光**：垂直灯位采用低位光，从低处向上照射。\n- **LV06 底光**：垂直灯位采用底光，接近地面向上照射。\n- **LV07 自定义高度**：垂直灯位采用自定义高度。\n## 光源距离\n控制内容：光源与人物的距离\n\n光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。\n\n- **LD01 极近光源**：光源距离采用极近光源，10–30厘米。\n- **LD02 近距离光源**：光源距离采用近距离光源，0.5米。\n- **LD03 一米光源**：光源距离采用一米光源，1米。\n- **LD04 两米光源**：光源距离采用两米光源，2米。\n- **LD05 三米光源**：光源距离采用三米光源，3米。\n- **LD06 远距离光源**：光源距离采用远距离光源，5–8米。\n- **LD07 极远光源**：光源距离采用极远光源，方向近似平行。\n- **LD08 场景自适应**：光源距离采用场景自适应。\n## 光源尺寸\n控制内容：发光面的大小\n\n光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。\n\n- **LZ01 微型点光源**：光源尺寸采用微型点光源。\n- **LZ02 小型光源**：光源尺寸采用小型光源，5–15厘米。\n- **LZ03 中小型光源**：光源尺寸采用中小型光源，30–60厘米。\n- **LZ04 中型面光源**：光源尺寸采用中型面光源，60–90厘米。\n- **LZ05 大型面光源**：光源尺寸采用大型面光源，120–150厘米。\n- **LZ06 超大型面光源**：光源尺寸采用超大型面光源，2–3米。\n- **LZ07 环境扩散光源**：光源尺寸采用环境扩散光源。\n- **LZ08 长条形光源**：光源尺寸采用长条形光源。\n## 光线软硬\n控制内容：阴影边缘与光线扩散程度\n\n光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。\n\n- **LH01 极硬光**：投影边界锐利，局部高光明确。\n- **LH02 硬光**：阴影边缘清楚，具有较强方向性。\n- **LH03 半硬光**：保留清楚阴影，边缘存在轻微过渡。\n- **LH04 中性柔光**：阴影具有自然过渡，人物结构清楚。\n- **LH05 柔光**：阴影边缘柔和，亮暗过渡平缓。\n- **LH06 超柔光**：大面积扩散照明，阴影边缘非常柔和。\n- **LH07 均匀漫射光**：多方向扩散照明，局部投影较弱。\n## 光源强度\n控制内容：各光源相对亮度\n\n光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。\n\n- **LI01 极弱光**：光源强度采用极弱光，-4EV。\n- **LI02 微弱光**：光源强度采用微弱光，-3EV。\n- **LI03 弱光**：光源强度采用弱光，-2EV。\n- **LI04 轻度补光**：光源强度采用轻度补光，-1EV。\n- **LI05 等强度**：光源强度采用等强度，0EV。\n- **LI06 较强光**：光源强度采用较强光，+1EV。\n- **LI07 强光**：光源强度采用强光，+2EV。\n- **LI08 极强光**：光源强度采用极强光，+3EV。\n- **LI09 自定义强度**：光源强度采用自定义强度。\n## 光源色温\n控制内容：光源冷暖\n\n光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。\n\n- **LK01 1800K**：光源色温采用1800K。\n- **LK02 2200K**：光源色温采用2200K。\n- **LK03 2700K**：光源色温采用2700K。\n- **LK04 3200K**：光源色温采用3200K。\n- **LK05 4000K**：光源色温采用4000K。\n- **LK06 4500K**：光源色温采用4500K。\n- **LK07 5000K**：光源色温采用5000K。\n- **LK08 5600K**：光源色温采用5600K。\n- **LK09 6500K**：光源色温采用6500K。\n- **LK10 7500K**：光源色温采用7500K。\n- **LK11 9000K**：光源色温采用9000K。\n- **LK12 10000K**：光源色温采用10000K。\n- **LK13 自定义色温**：光源色温采用自定义色温。\n## 光源颜色\n控制内容：彩色照明与混合光\n\n光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。\n\n- **LC01 中性白**：光源颜色采用中性白。\n- **LC02 暖黄**：光源颜色采用暖黄。\n- **LC03 橙色**：光源颜色采用橙色。\n- **LC04 红色**：光源颜色采用红色。\n- **LC05 粉色**：光源颜色采用粉色。\n- **LC06 洋红**：光源颜色采用洋红。\n- **LC07 紫色**：光源颜色采用紫色。\n- **LC08 蓝色**：光源颜色采用蓝色。\n- **LC09 冷青**：光源颜色采用冷青。\n- **LC10 青绿**：光源颜色采用青绿。\n- **LC11 绿色**：光源颜色采用绿色。\n- **LC12 黄绿色**：光源颜色采用黄绿色。\n- **LC13 自定义RGB颜色**：光源颜色采用自定义RGB颜色。\n- **LC14 双色混合光**：光源颜色采用双色混合光。\n- **LC15 多色环境反射光**：光源颜色采用多色环境反射光。\n## 光束范围\n控制内容：聚光、泛光与局部照明\n\n光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。\n\n- **LB01 极窄聚光**：光束范围采用极窄聚光。\n- **LB02 窄范围聚光**：光束范围采用窄范围聚光。\n- **LB03 中等光束**：光束范围采用中等光束。\n- **LB04 宽范围照明**：光束范围采用宽范围照明。\n- **LB05 大范围泛光**：光束范围采用大范围泛光。\n- **LB06 条状光束**：光束范围采用条状光束。\n- **LB07 窗形光束**：光束范围采用窗形光束。\n- **LB08 自然光束**：光束范围采用自然光束。\n## 人物光比\n控制内容：人物亮面与暗面差异\n\n光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。\n\n- **CR01 1:1**：人物光比采用1:1。\n- **CR02 2:1**：人物光比采用2:1。\n- **CR03 4:1**：人物光比采用4:1。\n- **CR04 8:1**：人物光比采用8:1。\n- **CR05 16:1**：人物光比采用16:1。\n- **CR06 32:1**：人物光比采用32:1。\n## 背景光比\n控制内容：人物与背景亮度关系\n\n光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。\n\n- **BG01 明亮背景**：背景光比采用明亮背景，+1–2EV。\n- **BG02 略亮背景**：背景光比采用略亮背景，+0.5EV。\n- **BG03 均衡亮度**：背景光比采用均衡亮度，0EV。\n- **BG04 略暗背景**：背景光比采用略暗背景，-0.5EV。\n- **BG05 暗背景**：背景光比采用暗背景，-1EV。\n- **BG06 明显暗背景**：背景光比采用明显暗背景，-2EV。\n- **BG07 深暗背景**：背景光比采用深暗背景，-3EV。\n- **BG08 接近黑暗背景**：背景光比采用接近黑暗背景，-4–5EV。\n- **BG09 自然现场亮度**：背景光比采用自然现场亮度。\n## 阴影表现\n控制内容：阴影深度、边缘、层次\n\n光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。\n\n- **SD01 浅阴影**：阴影表现采用浅阴影。\n- **SD02 自然阴影**：阴影表现采用自然阴影。\n- **SD03 深阴影**：阴影表现采用深阴影。\n- **SD04 极深阴影**：阴影表现采用极深阴影。\n- **SD05 清晰投影**：阴影表现采用清晰投影。\n- **SD06 柔和投影**：阴影表现采用柔和投影。\n- **SD07 接触阴影**：阴影表现采用接触阴影。\n- **SD08 环境遮蔽**：阴影表现采用环境遮蔽。\n- **SD09 自然暗部色彩**：阴影表现采用自然暗部色彩。\n- **SD10 多光源投影**：阴影表现采用多光源投影。\n## 皮肤高光\n控制内容：皮肤受光与反射\n\n光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。\n\n- **SR01 自然漫反射**：皮肤高光采用自然漫反射。\n- **SR02 克制局部高光**：皮肤高光采用克制局部高光。\n- **SR03 柔和宽高光**：皮肤高光采用柔和宽高光。\n- **SR04 清晰小高光**：皮肤高光采用清晰小高光。\n- **SR05 连续曲面反射**：皮肤高光采用连续曲面反射。\n- **SR06 侧逆光反射**：皮肤高光采用侧逆光反射。\n- **SR07 材质自适应反射**：皮肤高光采用材质自适应反射。\n- **SR08 高光细节保留**：皮肤高光采用高光细节保留。\n## 环境反射光\n控制内容：地面、墙壁及物体反光\n\n光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。\n\n- **RB01 极弱环境反光**：环境反射光采用极弱环境反光。\n- **RB02 自然环境反光**：环境反射光采用自然环境反光。\n- **RB03 白墙反射**：环境反射光采用白墙反射。\n- **RB04 地面反射**：环境反射光采用地面反射。\n- **RB05 彩色墙面反射**：环境反射光采用彩色墙面反射。\n- **RB06 水面反射**：环境反射光采用水面反射。\n- **RB07 金属反射**：环境反射光采用金属反射。\n- **RB08 多环境反射**：环境反射光采用多环境反射。\n- **RB09 负补光**：环境反射光采用负补光。\n## 布光附件\n控制内容：柔光箱、反光板、遮光板等\n\n光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。\n\n- **MA01 八角柔光箱**：布光附件采用八角柔光箱。\n- **MA02 方形柔光箱**：布光附件采用方形柔光箱。\n- **MA03 条形柔光箱**：布光附件采用条形柔光箱。\n- **MA04 雷达罩**：布光附件采用雷达罩。\n- **MA05 蜂巢格栅**：布光附件采用蜂巢格栅。\n- **MA06 遮扉**：布光附件采用遮扉。\n- **MA07 反光板**：布光附件采用反光板。\n- **MA08 柔光幕**：布光附件采用柔光幕。\n- **MA09 黑色遮光板**：布光附件采用黑色遮光板。\n- **MA10 聚光筒**：布光附件采用聚光筒。\n- **MA11 投影遮片**：布光附件采用投影遮片。\n- **MA12 无附件**：布光附件采用无附件。\n## 空间光效\n控制内容：光束、光斑、窗影、雾气\n\n光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。\n\n- **FX01 窗框投影**：空间光效采用窗框投影。\n- **FX02 百叶窗光影**：空间光效采用百叶窗光影。\n- **FX03 树影光斑**：空间光效采用树影光斑。\n- **FX04 体积光束**：空间光效采用体积光束。\n- **FX05 水波焦散**：空间光效采用水波焦散。\n- **FX06 薄雾扩散**：空间光效采用薄雾扩散。\n- **FX07 局部光斑**：空间光效采用局部光斑。\n- **FX08 光线渐变**：空间光效采用光线渐变。\n- **FX09 彩色光影交叠**：空间光效采用彩色光影交叠。\n- **FX10 无额外空间光效**：空间光效采用无额外空间光效。\n## 光影物理约束\n控制内容：真实照明、反射及投影关系\n\n光源位置、尺寸、距离与软硬程度需协调；光源色温不同于相机白平衡。\n\n- **LP01 光源方向一致**：光影物理约束采用光源方向一致。\n- **LP02 自然距离衰减**：光影物理约束采用自然距离衰减。\n- **LP03 真实投影**：光影物理约束采用真实投影。\n- **LP04 接触阴影**：光影物理约束采用接触阴影。\n- **LP05 材质独立反射**：光影物理约束采用材质独立反射。\n- **LP06 自然皮肤散射**：光影物理约束采用自然皮肤散射。\n- **LP07 环境色一致**：光影物理约束采用环境色一致。\n- **LP08 眼部反光一致**：光影物理约束采用眼部反光一致。\n- **LP09 多光源叠加**：光影物理约束采用多光源叠加。\n- **LP10 无额外虚假光源**：光影物理约束采用无额外虚假光源。\n- **LP11 人物环境融合**：光影物理约束采用人物环境融合。\n- **LP12 保留原始肤色**：光影物理约束采用保留原始肤色。\n\n## 组合预设\n- **LIGHT01 蝴蝶光**：普通室内照度、多光源布光、柔光箱、主光、柔光、反射光源、辅光\n- **LIGHT02 环形鼻影光**：普通室内照度、多光源布光、柔光箱、主光、中性柔光、反射光源、辅光、柔光\n- **LIGHT03 伦勃朗光**：偏暗环境、多光源布光、柔光箱、主光、中性柔光、反射光源、辅光、柔光\n- **LIGHT04 分割光**：偏暗环境、单光源照明、裸灯硬光、主光、硬光\n- **LIGHT05 蛤壳光**：普通室内照度、多光源布光、柔光箱、主光、柔光、反射光源、辅光\n- **LIGHT06 逆光人像**：明亮户外、多光源布光、直射阳光、主光、硬光、反射光源、辅光、柔光\n- **LIGHT07 自然窗边柔光**：普通室内照度、多光源布光、自然窗光、主光、柔光、反射光源、辅光\n- **LIGHT08 阴天户外柔光**：明亮户外、单光源照明、阴天天光、主光、均匀漫射光\n- **LIGHT09 晴天直射阳光**：强光环境、单光源照明、直射阳光、主光、硬光\n- **LIGHT10 黄金时刻侧光**：明亮户外、单光源照明、直射阳光、主光、硬光\n- **LIGHT11 蓝调时刻**：低照度、单光源照明、阴天天光、主光、均匀漫射光\n- **LIGHT12 普通室内顶灯**：普通室内照度、单光源照明、天花板顶灯、主光、中性柔光\n- **LIGHT13 暖色家居灯**：普通室内照度、单光源照明、钨丝灯、主光、中性柔光\n- **LIGHT14 商场荧光照明**：明亮室内、单光源照明、荧光灯、主光、中性柔光\n- **LIGHT15 iPhone日常实拍**：普通室内照度、现场环境光\n- **LIGHT16 iPhone夜间直闪**：低照度、单光源照明、手机闪光灯、主光、硬光\n- **LIGHT17 CCD弱直闪**：低照度、单光源照明、相机直闪、主光、硬光\n- **LIGHT18 CCD爆闪**：极低照度、单光源照明、相机直闪、主光、极硬光\n- **LIGHT19 室内跳闪**：普通室内照度、单光源照明、反射光源、主光、柔光\n- **LIGHT20 夜间路灯**：低照度、单光源照明、路灯、主光、硬光\n- **LIGHT21 夜间便利店**：偏暗环境、单光源照明、荧光灯、主光、中性柔光\n- **LIGHT22 地下停车场**：偏暗环境、单光源照明、荧光灯、主光、半硬光\n- **LIGHT23 手机屏幕光**：极低照度、单光源照明、屏幕光、主光、中性柔光\n- **LIGHT24 电脑桌面光**：低照度、单光源照明、屏幕光、主光、中性柔光\n- **LIGHT25 烛光照明**：极低照度、单光源照明、烛光、主光、硬光\n- **LIGHT26 红蓝双色光**：低照度、多光源布光、RGB灯管、主光、半硬光、蓝色、轮廓光、红色\n- **LIGHT27 紫色氛围光**：低照度、多光源布光、LED面板、主光、柔光、RGB灯管、轮廓光、半硬光、紫色\n- **LIGHT28 冷青侧光**：低照度、单光源照明、RGB灯管、主光、半硬光、冷青\n- **LIGHT29 黑红暗调光**：极低照度、多光源布光、聚光灯、主光、半硬光、RGB灯管、轮廓光、红色\n- **LIGHT30 单束聚光**：极低照度、单光源照明、聚光灯、主光、硬光\n- **LIGHT31 高调商业摄影**：明亮室内、多光源布光、柔光箱、主光、超柔光、反射光源、辅光、柔光\n- **LIGHT32 低调人像摄影**：低照度、单光源照明、柔光箱、主光、半硬光\n- **LIGHT33 梦核柔光**：明亮室内、多光源布光、柔光箱、主光、均匀漫射光、反射光源、辅光、柔光\n- **LIGHT34 白柔梦幻光**：明亮室内、多光源布光、柔光箱、主光、超柔光、反射光源、辅光、柔光\n- **LIGHT35 湿润皮肤摄影**：普通室内照度、多光源布光、柔光箱、主光、中性柔光、反射光源、辅光、柔光\n- **LIGHT36 运动健身照明**：偏暗环境、多光源布光、柔光箱、主光、半硬光、反射光源、辅光、柔光"
+}

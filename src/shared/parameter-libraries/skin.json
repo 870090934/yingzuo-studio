@@ -1,0 +1,3844 @@
+{
+  "library_id": "skin_surface",
+  "name": "肤质与体表材质参数库",
+  "version": "2.0",
+  "variables": [
+    {
+      "id": "color",
+      "name": "基础肤色",
+      "placeholder": "{{基础肤色}}",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "scope": "global",
+      "options": [
+        {
+          "id": "SC01",
+          "name": "极白肤色",
+          "prompt": "基础肤色明度非常高，保留自然血色，不依靠过曝制造白肤效果。",
+          "short_prompt": "极白肤色",
+          "description": "基础肤色明度非常高，保留自然血色，不依靠过曝制造白肤效果。",
+          "visual_effect": "基础肤色明度非常高，保留自然血色，不依靠过曝制造白肤效果。",
+          "recommended_usage": "需要极白肤色效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SC02",
+          "name": "自然白皙",
+          "prompt": "整体自然白皙，皮肤明亮，保留真实色彩变化。",
+          "short_prompt": "自然白皙",
+          "description": "整体自然白皙，皮肤明亮，保留真实色彩变化。",
+          "visual_effect": "整体自然白皙，皮肤明亮，保留真实色彩变化。",
+          "recommended_usage": "需要自然白皙效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SC03",
+          "name": "浅肤色",
+          "prompt": "自然浅色皮肤，具有适度肤色层次。",
+          "short_prompt": "浅肤色",
+          "description": "自然浅色皮肤，具有适度肤色层次。",
+          "visual_effect": "自然浅色皮肤，具有适度肤色层次。",
+          "recommended_usage": "需要浅肤色效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SC04",
+          "name": "自然中等肤色",
+          "prompt": "基础肤色明度适中，保留自然血色。",
+          "short_prompt": "自然中等肤色",
+          "description": "基础肤色明度适中，保留自然血色。",
+          "visual_effect": "基础肤色明度适中，保留自然血色。",
+          "recommended_usage": "需要自然中等肤色效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SC05",
+          "name": "浅小麦色",
+          "prompt": "略深的自然肤色，具有健康的暖色观感。",
+          "short_prompt": "浅小麦色",
+          "description": "略深的自然肤色，具有健康的暖色观感。",
+          "visual_effect": "略深的自然肤色，具有健康的暖色观感。",
+          "recommended_usage": "需要浅小麦色效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SC06",
+          "name": "小麦色",
+          "prompt": "自然小麦色皮肤，保留真实光影与色彩变化。",
+          "short_prompt": "小麦色",
+          "description": "自然小麦色皮肤，保留真实光影与色彩变化。",
+          "visual_effect": "自然小麦色皮肤，保留真实光影与色彩变化。",
+          "recommended_usage": "需要小麦色效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SC07",
+          "name": "蜜糖肤色",
+          "prompt": "较深的蜜糖色皮肤，色彩温润。",
+          "short_prompt": "蜜糖肤色",
+          "description": "较深的蜜糖色皮肤，色彩温润。",
+          "visual_effect": "较深的蜜糖色皮肤，色彩温润。",
+          "recommended_usage": "需要蜜糖肤色效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SC08",
+          "name": "深棕肤色",
+          "prompt": "深棕色基础肤色，保留丰富的反光与暗部层次。",
+          "short_prompt": "深棕肤色",
+          "description": "深棕色基础肤色，保留丰富的反光与暗部层次。",
+          "visual_effect": "深棕色基础肤色，保留丰富的反光与暗部层次。",
+          "recommended_usage": "需要深棕肤色效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SC09",
+          "name": "深色肤色",
+          "prompt": "基础肤色较深，受光区域保留自然色彩与反射层次。",
+          "short_prompt": "深色肤色",
+          "description": "基础肤色较深，受光区域保留自然色彩与反射层次。",
+          "visual_effect": "基础肤色较深，受光区域保留自然色彩与反射层次。",
+          "recommended_usage": "需要深色肤色效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        }
+      ],
+      "group": "基础肤质",
+      "control_content": "皮肤基础明度",
+      "description": "控制皮肤基础明度。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "undertone",
+      "name": "肤色底调",
+      "placeholder": "{{肤色底调}}",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "scope": "global",
+      "options": [
+        {
+          "id": "UT01",
+          "name": "冷调",
+          "prompt": "基础肤色略偏冷，黄色倾向较弱，保留自然血色。",
+          "short_prompt": "冷调",
+          "description": "基础肤色略偏冷，黄色倾向较弱，保留自然血色。",
+          "visual_effect": "基础肤色略偏冷，黄色倾向较弱，保留自然血色。",
+          "recommended_usage": "需要冷调效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "UT02",
+          "name": "冷粉调",
+          "prompt": "肤色具有细微冷粉色底调，整体清透。",
+          "short_prompt": "冷粉调",
+          "description": "肤色具有细微冷粉色底调，整体清透。",
+          "visual_effect": "肤色具有细微冷粉色底调，整体清透。",
+          "recommended_usage": "需要冷粉调效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "UT03",
+          "name": "中性调",
+          "prompt": "肤色冷暖均衡，保留自然皮肤色彩。",
+          "short_prompt": "中性调",
+          "description": "肤色冷暖均衡，保留自然皮肤色彩。",
+          "visual_effect": "肤色冷暖均衡，保留自然皮肤色彩。",
+          "recommended_usage": "需要中性调效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "UT04",
+          "name": "暖调",
+          "prompt": "肤色具有柔和暖色底调。",
+          "short_prompt": "暖调",
+          "description": "肤色具有柔和暖色底调。",
+          "visual_effect": "肤色具有柔和暖色底调。",
+          "recommended_usage": "需要暖调效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "UT05",
+          "name": "暖黄调",
+          "prompt": "基础肤色带有自然浅黄色倾向。",
+          "short_prompt": "暖黄调",
+          "description": "基础肤色带有自然浅黄色倾向。",
+          "visual_effect": "基础肤色带有自然浅黄色倾向。",
+          "recommended_usage": "需要暖黄调效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "UT06",
+          "name": "橄榄调",
+          "prompt": "肤色带有克制的黄绿色底调，保留自然血色。",
+          "short_prompt": "橄榄调",
+          "description": "肤色带有克制的黄绿色底调，保留自然血色。",
+          "visual_effect": "肤色带有克制的黄绿色底调，保留自然血色。",
+          "recommended_usage": "需要橄榄调效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "UT07",
+          "name": "桃粉调",
+          "prompt": "肤色具有柔和的桃粉色倾向。",
+          "short_prompt": "桃粉调",
+          "description": "肤色具有柔和的桃粉色倾向。",
+          "visual_effect": "肤色具有柔和的桃粉色倾向。",
+          "recommended_usage": "需要桃粉调效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "UT08",
+          "name": "金棕调",
+          "prompt": "肤色具有自然金棕色底调。",
+          "short_prompt": "金棕调",
+          "description": "肤色具有自然金棕色底调。",
+          "visual_effect": "肤色具有自然金棕色底调。",
+          "recommended_usage": "需要金棕调效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        }
+      ],
+      "group": "基础肤质",
+      "control_content": "冷暖与粉黄等底调",
+      "description": "控制冷暖与粉黄等底调。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "evenness",
+      "name": "肤色均匀度",
+      "placeholder": "{{肤色均匀度}}",
+      "selection_type": "multi",
+      "required": false,
+      "allow_custom": true,
+      "scope": "global",
+      "options": [
+        {
+          "id": "EV01",
+          "name": "高度均匀",
+          "prompt": "基础肤色整体均匀，保留极轻微局部色差。",
+          "short_prompt": "高度均匀",
+          "slot": "set0",
+          "description": "基础肤色整体均匀，保留极轻微局部色差。",
+          "visual_effect": "基础肤色整体均匀，保留极轻微局部色差。",
+          "recommended_usage": "需要高度均匀效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "EV02",
+          "name": "自然均匀",
+          "prompt": "面部与身体基础肤色协调，保留自然局部血色。",
+          "short_prompt": "自然均匀",
+          "slot": "set0",
+          "description": "面部与身体基础肤色协调，保留自然局部血色。",
+          "visual_effect": "面部与身体基础肤色协调，保留自然局部血色。",
+          "recommended_usage": "需要自然均匀效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "EV03",
+          "name": "原生肤色",
+          "prompt": "保留不同身体区域自然存在的肤色差异。",
+          "short_prompt": "原生肤色",
+          "slot": "set0",
+          "description": "保留不同身体区域自然存在的肤色差异。",
+          "visual_effect": "保留不同身体区域自然存在的肤色差异。",
+          "recommended_usage": "需要原生肤色效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "EV04",
+          "name": "淡淡血色",
+          "prompt": "面颊、耳廓及关节处具有轻微自然血色。",
+          "short_prompt": "淡淡血色",
+          "description": "面颊、耳廓及关节处具有轻微自然血色。",
+          "visual_effect": "面颊、耳廓及关节处具有轻微自然血色。",
+          "recommended_usage": "需要淡淡血色效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "EV05",
+          "name": "自然红晕",
+          "prompt": "局部皮肤具有较明显但自然的红润色彩。",
+          "short_prompt": "自然红晕",
+          "description": "局部皮肤具有较明显但自然的红润色彩。",
+          "visual_effect": "局部皮肤具有较明显但自然的红润色彩。",
+          "recommended_usage": "需要自然红晕效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "EV06",
+          "name": "轻微晒痕",
+          "prompt": "保留不同身体区域因日晒形成的自然色差。",
+          "short_prompt": "轻微晒痕",
+          "description": "保留不同身体区域因日晒形成的自然色差。",
+          "visual_effect": "保留不同身体区域因日晒形成的自然色差。",
+          "recommended_usage": "需要轻微晒痕效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "EV07",
+          "name": "原始肤色锁定",
+          "prompt": "保留人物参考图的基础肤色与局部色彩特征。",
+          "short_prompt": "原始肤色锁定",
+          "slot": "set0",
+          "description": "保留人物参考图的基础肤色与局部色彩特征。",
+          "visual_effect": "保留人物参考图的基础肤色与局部色彩特征。",
+          "recommended_usage": "需要原始肤色锁定效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        }
+      ],
+      "group": "基础肤质",
+      "exclusiveSlots": true,
+      "control_content": "血色及局部色差",
+      "description": "控制血色及局部色差。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "texture",
+      "name": "皮肤纹理",
+      "placeholder": "{{皮肤纹理}}",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "scope": "global",
+      "options": [
+        {
+          "id": "TX01",
+          "name": "丝滑细腻",
+          "prompt": "皮肤表面细腻柔和，微观纹理较轻，保留真实皮肤结构。",
+          "short_prompt": "丝滑细腻",
+          "description": "皮肤表面细腻柔和，微观纹理较轻，保留真实皮肤结构。",
+          "visual_effect": "皮肤表面细腻柔和，微观纹理较轻，保留真实皮肤结构。",
+          "recommended_usage": "需要丝滑细腻效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "TX02",
+          "name": "自然细腻",
+          "prompt": "皮肤纹理细腻自然，近距离可见细小毛孔与局部肤质差异。",
+          "short_prompt": "自然细腻",
+          "description": "皮肤纹理细腻自然，近距离可见细小毛孔与局部肤质差异。",
+          "visual_effect": "皮肤纹理细腻自然，近距离可见细小毛孔与局部肤质差异。",
+          "recommended_usage": "需要自然细腻效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "TX03",
+          "name": "原生真实纹理",
+          "prompt": "保留真实皮肤微观起伏、毛孔、细纹与自然表面差异。",
+          "short_prompt": "原生真实纹理",
+          "description": "保留真实皮肤微观起伏、毛孔、细纹与自然表面差异。",
+          "visual_effect": "保留真实皮肤微观起伏、毛孔、细纹与自然表面差异。",
+          "recommended_usage": "需要原生真实纹理效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "TX04",
+          "name": "高清微观纹理",
+          "prompt": "近距离合焦区域具有较清楚的皮肤微观结构，细节随景别变化。",
+          "short_prompt": "高清微观纹理",
+          "description": "近距离合焦区域具有较清楚的皮肤微观结构，细节随景别变化。",
+          "visual_effect": "近距离合焦区域具有较清楚的皮肤微观结构，细节随景别变化。",
+          "recommended_usage": "需要高清微观纹理效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "TX05",
+          "name": "干燥纹理",
+          "prompt": "皮肤表面具有轻微干燥纹理与局部细小起伏，反光较弱。",
+          "short_prompt": "干燥纹理",
+          "description": "皮肤表面具有轻微干燥纹理与局部细小起伏，反光较弱。",
+          "visual_effect": "皮肤表面具有轻微干燥纹理与局部细小起伏，反光较弱。",
+          "recommended_usage": "需要干燥纹理效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        }
+      ],
+      "group": "基础肤质",
+      "control_content": "皮肤微观结构",
+      "description": "控制皮肤微观结构。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "pores",
+      "name": "毛孔表现",
+      "placeholder": "{{毛孔表现}}",
+      "selection_type": "multi",
+      "required": false,
+      "allow_custom": true,
+      "scope": "global",
+      "options": [
+        {
+          "id": "PO01",
+          "name": "极细毛孔",
+          "prompt": "毛孔细小，只有近距离合焦区域隐约可辨。",
+          "short_prompt": "极细毛孔",
+          "slot": "set1",
+          "description": "毛孔细小，只有近距离合焦区域隐约可辨。",
+          "visual_effect": "毛孔细小，只有近距离合焦区域隐约可辨。",
+          "recommended_usage": "需要极细毛孔效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "PO02",
+          "name": "自然细腻毛孔",
+          "prompt": "毛孔大小与疏密符合不同皮肤区域的真实结构。",
+          "short_prompt": "自然细腻毛孔",
+          "slot": "set1",
+          "description": "毛孔大小与疏密符合不同皮肤区域的真实结构。",
+          "visual_effect": "毛孔大小与疏密符合不同皮肤区域的真实结构。",
+          "recommended_usage": "需要自然细腻毛孔效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "PO03",
+          "name": "清晰自然毛孔",
+          "prompt": "近处受光区域可见较清楚的毛孔，分布自然。",
+          "short_prompt": "清晰自然毛孔",
+          "slot": "set1",
+          "description": "近处受光区域可见较清楚的毛孔，分布自然。",
+          "visual_effect": "近处受光区域可见较清楚的毛孔，分布自然。",
+          "recommended_usage": "需要清晰自然毛孔效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "PO04",
+          "name": "微距毛孔",
+          "prompt": "微距拍摄下可见皮肤毛孔与表面微观起伏。",
+          "short_prompt": "微距毛孔",
+          "slot": "set1",
+          "description": "微距拍摄下可见皮肤毛孔与表面微观起伏。",
+          "visual_effect": "微距拍摄下可见皮肤毛孔与表面微观起伏。",
+          "recommended_usage": "需要微距毛孔效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "PO05",
+          "name": "景别自适应",
+          "prompt": "毛孔清晰度随拍摄距离、分辨率与对焦位置变化。",
+          "short_prompt": "景别自适应",
+          "description": "毛孔清晰度随拍摄距离、分辨率与对焦位置变化。",
+          "visual_effect": "毛孔清晰度随拍摄距离、分辨率与对焦位置变化。",
+          "recommended_usage": "需要景别自适应效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        }
+      ],
+      "group": "基础肤质",
+      "exclusiveSlots": true,
+      "control_content": "毛孔可见程度",
+      "description": "控制毛孔可见程度。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "vellus",
+      "name": "细微汗毛",
+      "placeholder": "{{细微汗毛}}",
+      "selection_type": "multi",
+      "required": false,
+      "allow_custom": true,
+      "scope": "global",
+      "options": [
+        {
+          "id": "VH01",
+          "name": "干净细腻",
+          "prompt": "汗毛不明显，皮肤表面仍保留真实结构。",
+          "short_prompt": "干净细腻",
+          "slot": "set2",
+          "description": "汗毛不明显，皮肤表面仍保留真实结构。",
+          "visual_effect": "汗毛不明显，皮肤表面仍保留真实结构。",
+          "recommended_usage": "需要干净细腻效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "VH02",
+          "name": "自然细小汗毛",
+          "prompt": "近距离合焦区域隐约可见细小自然汗毛。",
+          "short_prompt": "自然细小汗毛",
+          "slot": "set2",
+          "description": "近距离合焦区域隐约可见细小自然汗毛。",
+          "visual_effect": "近距离合焦区域隐约可见细小自然汗毛。",
+          "recommended_usage": "需要自然细小汗毛效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "VH03",
+          "name": "面部绒毛",
+          "prompt": "面颊、下颌等区域保留细微面部绒毛。",
+          "short_prompt": "面部绒毛",
+          "description": "面颊、下颌等区域保留细微面部绒毛。",
+          "visual_effect": "面颊、下颌等区域保留细微面部绒毛。",
+          "recommended_usage": "需要面部绒毛效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "VH04",
+          "name": "逆光汗毛",
+          "prompt": "细小汗毛在实际侧逆光照射下形成轻微亮边。",
+          "short_prompt": "逆光汗毛",
+          "description": "细小汗毛在实际侧逆光照射下形成轻微亮边。",
+          "visual_effect": "细小汗毛在实际侧逆光照射下形成轻微亮边。",
+          "recommended_usage": "需要逆光汗毛效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "VH05",
+          "name": "湿润汗毛",
+          "prompt": "汗毛受到水分影响，部分贴合皮肤表面。",
+          "short_prompt": "湿润汗毛",
+          "description": "汗毛受到水分影响，部分贴合皮肤表面。",
+          "visual_effect": "汗毛受到水分影响，部分贴合皮肤表面。",
+          "recommended_usage": "需要湿润汗毛效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        }
+      ],
+      "group": "基础肤质",
+      "exclusiveSlots": true,
+      "control_content": "汗毛与绒毛",
+      "description": "控制汗毛与绒毛。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "sheen",
+      "name": "皮肤光泽",
+      "placeholder": "{{皮肤光泽}}",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "scope": "global",
+      "options": [
+        {
+          "id": "SH01",
+          "name": "自然哑光肌",
+          "prompt": "皮肤反光较弱，以柔和漫反射为主，表面干净细腻。",
+          "short_prompt": "自然哑光肌",
+          "description": "皮肤反光较弱，以柔和漫反射为主，表面干净细腻。",
+          "visual_effect": "皮肤反光较弱，以柔和漫反射为主，表面干净细腻。",
+          "recommended_usage": "需要自然哑光肌效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SH02",
+          "name": "柔缎肌",
+          "prompt": "皮肤具有柔和、细腻的缎面光泽，高光宽而克制。",
+          "short_prompt": "柔缎肌",
+          "description": "皮肤具有柔和、细腻的缎面光泽，高光宽而克制。",
+          "visual_effect": "皮肤具有柔和、细腻的缎面光泽，高光宽而克制。",
+          "recommended_usage": "需要柔缎肌效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SH03",
+          "name": "自然微光肌",
+          "prompt": "皮肤具有轻微自然光泽，鼻尖与颧骨出现局部高光。",
+          "short_prompt": "自然微光肌",
+          "description": "皮肤具有轻微自然光泽，鼻尖与颧骨出现局部高光。",
+          "visual_effect": "皮肤具有轻微自然光泽，鼻尖与颧骨出现局部高光。",
+          "recommended_usage": "需要自然微光肌效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SH04",
+          "name": "韩系水光肌",
+          "prompt": "皮肤白皙细腻，具有较明显但克制的局部水润高光。",
+          "short_prompt": "韩系水光肌",
+          "description": "皮肤白皙细腻，具有较明显但克制的局部水润高光。",
+          "visual_effect": "皮肤白皙细腻，具有较明显但克制的局部水润高光。",
+          "recommended_usage": "需要韩系水光肌效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SH05",
+          "name": "玻璃肌",
+          "prompt": "皮肤通透，受光区域呈现较连续的水润反射，保留真实微观纹理。",
+          "short_prompt": "玻璃肌",
+          "description": "皮肤通透，受光区域呈现较连续的水润反射，保留真实微观纹理。",
+          "visual_effect": "皮肤通透，受光区域呈现较连续的水润反射，保留真实微观纹理。",
+          "recommended_usage": "需要玻璃肌效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SH06",
+          "name": "湿润光泽",
+          "prompt": "皮肤表面具有明显湿润反光，高光随光源与身体曲面变化。",
+          "short_prompt": "湿润光泽",
+          "description": "皮肤表面具有明显湿润反光，高光随光源与身体曲面变化。",
+          "visual_effect": "皮肤表面具有明显湿润反光，高光随光源与身体曲面变化。",
+          "recommended_usage": "需要湿润光泽效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SH07",
+          "name": "油润光泽",
+          "prompt": "皮肤表面具有油膜形成的连续反光，光泽较明显，保留底层皮肤纹理。",
+          "short_prompt": "油润光泽",
+          "description": "皮肤表面具有油膜形成的连续反光，光泽较明显，保留底层皮肤纹理。",
+          "visual_effect": "皮肤表面具有油膜形成的连续反光，光泽较明显，保留底层皮肤纹理。",
+          "recommended_usage": "需要油润光泽效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SH08",
+          "name": "珠光肌",
+          "prompt": "皮肤表面具有细微珠光反射，亮度与色彩随观察角度变化。",
+          "short_prompt": "珠光肌",
+          "description": "皮肤表面具有细微珠光反射，亮度与色彩随观察角度变化。",
+          "visual_effect": "皮肤表面具有细微珠光反射，亮度与色彩随观察角度变化。",
+          "recommended_usage": "需要珠光肌效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        }
+      ],
+      "group": "基础肤质",
+      "control_content": "哑光、水光、油润等",
+      "description": "控制哑光、水光、油润等。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "highlights",
+      "name": "局部高光",
+      "placeholder": "{{局部高光}}",
+      "selection_type": "multi",
+      "required": false,
+      "allow_custom": true,
+      "scope": "global",
+      "options": [
+        {
+          "id": "HL01",
+          "name": "鼻尖微光",
+          "prompt": "鼻尖具有细小、柔和的局部高光。",
+          "short_prompt": "鼻尖微光",
+          "description": "鼻尖具有细小、柔和的局部高光。",
+          "visual_effect": "鼻尖具有细小、柔和的局部高光。",
+          "recommended_usage": "需要鼻尖微光效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "HL02",
+          "name": "鼻梁高光",
+          "prompt": "鼻梁沿实际受光方向形成自然高光。",
+          "short_prompt": "鼻梁高光",
+          "description": "鼻梁沿实际受光方向形成自然高光。",
+          "visual_effect": "鼻梁沿实际受光方向形成自然高光。",
+          "recommended_usage": "需要鼻梁高光效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "HL03",
+          "name": "颧骨高光",
+          "prompt": "颧骨受光位置具有柔和的局部光泽。",
+          "short_prompt": "颧骨高光",
+          "description": "颧骨受光位置具有柔和的局部光泽。",
+          "visual_effect": "颧骨受光位置具有柔和的局部光泽。",
+          "recommended_usage": "需要颧骨高光效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "HL04",
+          "name": "额头微光",
+          "prompt": "额头受光区域具有轻微自然反射。",
+          "short_prompt": "额头微光",
+          "description": "额头受光区域具有轻微自然反射。",
+          "visual_effect": "额头受光区域具有轻微自然反射。",
+          "recommended_usage": "需要额头微光效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "HL05",
+          "name": "唇部水光",
+          "prompt": "唇部保留自然唇纹与局部湿润高光。",
+          "short_prompt": "唇部水光",
+          "description": "唇部保留自然唇纹与局部湿润高光。",
+          "visual_effect": "唇部保留自然唇纹与局部湿润高光。",
+          "recommended_usage": "需要唇部水光效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "HL06",
+          "name": "肩颈高光",
+          "prompt": "肩部与颈部曲面出现符合光源方向的反射。",
+          "short_prompt": "肩颈高光",
+          "description": "肩部与颈部曲面出现符合光源方向的反射。",
+          "visual_effect": "肩部与颈部曲面出现符合光源方向的反射。",
+          "recommended_usage": "需要肩颈高光效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "HL07",
+          "name": "锁骨高光",
+          "prompt": "锁骨及周围受光位置具有自然局部光泽。",
+          "short_prompt": "锁骨高光",
+          "description": "锁骨及周围受光位置具有自然局部光泽。",
+          "visual_effect": "锁骨及周围受光位置具有自然局部光泽。",
+          "recommended_usage": "需要锁骨高光效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "HL08",
+          "name": "四肢高光",
+          "prompt": "手臂与腿部受光曲面出现自然高光。",
+          "short_prompt": "四肢高光",
+          "description": "手臂与腿部受光曲面出现自然高光。",
+          "visual_effect": "手臂与腿部受光曲面出现自然高光。",
+          "recommended_usage": "需要四肢高光效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "HL09",
+          "name": "全身自适应高光",
+          "prompt": "所有高光位置由实际光源、表面材质与身体曲面决定。",
+          "short_prompt": "全身自适应高光",
+          "description": "所有高光位置由实际光源、表面材质与身体曲面决定。",
+          "visual_effect": "所有高光位置由实际光源、表面材质与身体曲面决定。",
+          "recommended_usage": "需要全身自适应高光效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        }
+      ],
+      "group": "基础肤质",
+      "control_content": "高光位置与形态",
+      "description": "控制高光位置与形态。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "scatter",
+      "name": "皮肤通透感",
+      "placeholder": "{{皮肤通透感}}",
+      "selection_type": "multi",
+      "required": false,
+      "allow_custom": true,
+      "scope": "global",
+      "options": [
+        {
+          "id": "SS01",
+          "name": "自然皮肤散射",
+          "prompt": "皮肤保留真实的次表面散射观感与自然色彩层次。",
+          "short_prompt": "自然皮肤散射",
+          "slot": "set3",
+          "description": "皮肤保留真实的次表面散射观感与自然色彩层次。",
+          "visual_effect": "皮肤保留真实的次表面散射观感与自然色彩层次。",
+          "recommended_usage": "需要自然皮肤散射效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SS02",
+          "name": "清透白皙",
+          "prompt": "白皙皮肤具有柔和通透感，亮暗之间保留自然血色。",
+          "short_prompt": "清透白皙",
+          "slot": "set3",
+          "description": "白皙皮肤具有柔和通透感，亮暗之间保留自然血色。",
+          "visual_effect": "白皙皮肤具有柔和通透感，亮暗之间保留自然血色。",
+          "recommended_usage": "需要清透白皙效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SS03",
+          "name": "柔和瓷肌",
+          "prompt": "皮肤色彩干净、细腻，保留真实纹理与自然透光观感。",
+          "short_prompt": "柔和瓷肌",
+          "slot": "set3",
+          "description": "皮肤色彩干净、细腻，保留真实纹理与自然透光观感。",
+          "visual_effect": "皮肤色彩干净、细腻，保留真实纹理与自然透光观感。",
+          "recommended_usage": "需要柔和瓷肌效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SS04",
+          "name": "玉质通透",
+          "prompt": "皮肤亮部呈现较明显的柔和通透感，避免蜡质或塑料质感。",
+          "short_prompt": "玉质通透",
+          "slot": "set3",
+          "description": "皮肤亮部呈现较明显的柔和通透感，避免蜡质或塑料质感。",
+          "visual_effect": "皮肤亮部呈现较明显的柔和通透感，避免蜡质或塑料质感。",
+          "recommended_usage": "需要玉质通透效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SS05",
+          "name": "局部透光",
+          "prompt": "耳廓、指尖等较薄区域在实际逆光下呈现轻微暖红透光。",
+          "short_prompt": "局部透光",
+          "description": "耳廓、指尖等较薄区域在实际逆光下呈现轻微暖红透光。",
+          "visual_effect": "耳廓、指尖等较薄区域在实际逆光下呈现轻微暖红透光。",
+          "recommended_usage": "需要局部透光效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        }
+      ],
+      "group": "基础肤质",
+      "exclusiveSlots": true,
+      "control_content": "皮下散射与透光观感",
+      "description": "控制皮下散射与透光观感。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "firmness",
+      "name": "皮肤紧致度",
+      "placeholder": "{{皮肤紧致度}}",
+      "selection_type": "multi",
+      "required": false,
+      "allow_custom": true,
+      "scope": "global",
+      "options": [
+        {
+          "id": "FT01",
+          "name": "自然紧致",
+          "prompt": "皮肤自然贴合身体结构，保留正常细纹与表面起伏。",
+          "short_prompt": "自然紧致",
+          "slot": "set4",
+          "description": "皮肤自然贴合身体结构，保留正常细纹与表面起伏。",
+          "visual_effect": "皮肤自然贴合身体结构，保留正常细纹与表面起伏。",
+          "recommended_usage": "需要自然紧致效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "FT02",
+          "name": "年轻细腻",
+          "prompt": "成年年轻皮肤具有自然弹性，轮廓细腻。",
+          "short_prompt": "年轻细腻",
+          "slot": "set4",
+          "description": "成年年轻皮肤具有自然弹性，轮廓细腻。",
+          "visual_effect": "成年年轻皮肤具有自然弹性，轮廓细腻。",
+          "recommended_usage": "需要年轻细腻效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "FT03",
+          "name": "运动紧实",
+          "prompt": "皮肤贴合紧实的身体轮廓，随肌肉状态自然变化。",
+          "short_prompt": "运动紧实",
+          "slot": "set4",
+          "description": "皮肤贴合紧实的身体轮廓，随肌肉状态自然变化。",
+          "visual_effect": "皮肤贴合紧实的身体轮廓，随肌肉状态自然变化。",
+          "recommended_usage": "需要运动紧实效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "FT04",
+          "name": "柔软自然",
+          "prompt": "皮肤与软组织形成柔和曲面，保留自然受压变化。",
+          "short_prompt": "柔软自然",
+          "slot": "set4",
+          "description": "皮肤与软组织形成柔和曲面，保留自然受压变化。",
+          "visual_effect": "皮肤与软组织形成柔和曲面，保留自然受压变化。",
+          "recommended_usage": "需要柔软自然效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "FT05",
+          "name": "自然褶皱",
+          "prompt": "关节、颈部及身体弯曲位置保留符合姿态的细微褶皱。",
+          "short_prompt": "自然褶皱",
+          "description": "关节、颈部及身体弯曲位置保留符合姿态的细微褶皱。",
+          "visual_effect": "关节、颈部及身体弯曲位置保留符合姿态的细微褶皱。",
+          "recommended_usage": "需要自然褶皱效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "FT06",
+          "name": "成熟肤质",
+          "prompt": "保留符合人物年龄的自然纹理、细纹与皮肤状态。",
+          "short_prompt": "成熟肤质",
+          "slot": "set4",
+          "description": "保留符合人物年龄的自然纹理、细纹与皮肤状态。",
+          "visual_effect": "保留符合人物年龄的自然纹理、细纹与皮肤状态。",
+          "recommended_usage": "需要成熟肤质效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        }
+      ],
+      "group": "基础肤质",
+      "exclusiveSlots": true,
+      "control_content": "皮肤张力与褶皱",
+      "description": "控制皮肤张力与褶皱。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "details",
+      "name": "皮肤自然细节",
+      "placeholder": "{{皮肤自然细节}}",
+      "selection_type": "multi",
+      "required": false,
+      "allow_custom": true,
+      "scope": "global",
+      "options": [
+        {
+          "id": "SD01",
+          "name": "干净自然肤质",
+          "prompt": "皮肤整体干净，保留少量不规则的真实肤质差异。",
+          "short_prompt": "干净自然肤质",
+          "description": "皮肤整体干净，保留少量不规则的真实肤质差异。",
+          "visual_effect": "皮肤整体干净，保留少量不规则的真实肤质差异。",
+          "recommended_usage": "需要干净自然肤质效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SD02",
+          "name": "淡雀斑",
+          "prompt": "局部皮肤具有少量自然分布的浅色雀斑。",
+          "short_prompt": "淡雀斑",
+          "description": "局部皮肤具有少量自然分布的浅色雀斑。",
+          "visual_effect": "局部皮肤具有少量自然分布的浅色雀斑。",
+          "recommended_usage": "需要淡雀斑效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SD03",
+          "name": "自然小痣",
+          "prompt": "指定区域保留少量自然小痣。",
+          "short_prompt": "自然小痣",
+          "description": "指定区域保留少量自然小痣。",
+          "visual_effect": "指定区域保留少量自然小痣。",
+          "recommended_usage": "需要自然小痣效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SD04",
+          "name": "局部红晕",
+          "prompt": "局部皮肤呈现轻微自然红润。",
+          "short_prompt": "局部红晕",
+          "description": "局部皮肤呈现轻微自然红润。",
+          "visual_effect": "局部皮肤呈现轻微自然红润。",
+          "recommended_usage": "需要局部红晕效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SD05",
+          "name": "细微血管",
+          "prompt": "较薄皮肤区域隐约可见自然浅表血管。",
+          "short_prompt": "细微血管",
+          "description": "较薄皮肤区域隐约可见自然浅表血管。",
+          "visual_effect": "较薄皮肤区域隐约可见自然浅表血管。",
+          "recommended_usage": "需要细微血管效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SD06",
+          "name": "自然唇纹",
+          "prompt": "唇部保留细腻真实的纵向纹理。",
+          "short_prompt": "自然唇纹",
+          "description": "唇部保留细腻真实的纵向纹理。",
+          "visual_effect": "唇部保留细腻真实的纵向纹理。",
+          "recommended_usage": "需要自然唇纹效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SD07",
+          "name": "轻微压痕",
+          "prompt": "衣物或物体接触位置保留符合受力的轻微压痕。",
+          "short_prompt": "轻微压痕",
+          "description": "衣物或物体接触位置保留符合受力的轻微压痕。",
+          "visual_effect": "衣物或物体接触位置保留符合受力的轻微压痕。",
+          "recommended_usage": "需要轻微压痕效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SD08",
+          "name": "自然晒痕",
+          "prompt": "保留日晒造成的局部肤色边界。",
+          "short_prompt": "自然晒痕",
+          "description": "保留日晒造成的局部肤色边界。",
+          "visual_effect": "保留日晒造成的局部肤色边界。",
+          "recommended_usage": "需要自然晒痕效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SD09",
+          "name": "自然生长纹",
+          "prompt": "指定区域保留细微、自然的皮肤生长纹。",
+          "short_prompt": "自然生长纹",
+          "description": "指定区域保留细微、自然的皮肤生长纹。",
+          "visual_effect": "指定区域保留细微、自然的皮肤生长纹。",
+          "recommended_usage": "需要自然生长纹效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SD10",
+          "name": "参考图细节锁定",
+          "prompt": "保留参考图原有的痣、雀斑及其他肤质特征。",
+          "short_prompt": "参考图细节锁定",
+          "description": "保留参考图原有的痣、雀斑及其他肤质特征。",
+          "visual_effect": "保留参考图原有的痣、雀斑及其他肤质特征。",
+          "recommended_usage": "需要参考图细节锁定效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        }
+      ],
+      "group": "基础肤质",
+      "control_content": "雀斑、痣、红晕等",
+      "description": "控制雀斑、痣、红晕等。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "makeup",
+      "name": "底妆质感",
+      "placeholder": "{{底妆质感}}",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "scope": "global",
+      "options": [
+        {
+          "id": "MK01",
+          "name": "原生素颜肌",
+          "prompt": "不额外添加底妆覆盖，保留自然皮肤状态。",
+          "short_prompt": "原生素颜肌",
+          "description": "不额外添加底妆覆盖，保留自然皮肤状态。",
+          "visual_effect": "不额外添加底妆覆盖，保留自然皮肤状态。",
+          "recommended_usage": "需要原生素颜肌效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "MK02",
+          "name": "轻薄裸妆",
+          "prompt": "底妆轻薄贴合皮肤，保留自然肤质与毛孔。",
+          "short_prompt": "轻薄裸妆",
+          "description": "底妆轻薄贴合皮肤，保留自然肤质与毛孔。",
+          "visual_effect": "底妆轻薄贴合皮肤，保留自然肤质与毛孔。",
+          "recommended_usage": "需要轻薄裸妆效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "MK03",
+          "name": "韩系水光底妆",
+          "prompt": "底妆细腻通透，局部呈现柔和水润光泽。",
+          "short_prompt": "韩系水光底妆",
+          "description": "底妆细腻通透，局部呈现柔和水润光泽。",
+          "visual_effect": "底妆细腻通透，局部呈现柔和水润光泽。",
+          "recommended_usage": "需要韩系水光底妆效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "MK04",
+          "name": "柔雾底妆",
+          "prompt": "底妆呈细腻柔雾质感，降低表面油亮反射。",
+          "short_prompt": "柔雾底妆",
+          "description": "底妆呈细腻柔雾质感，降低表面油亮反射。",
+          "visual_effect": "底妆呈细腻柔雾质感，降低表面油亮反射。",
+          "recommended_usage": "需要柔雾底妆效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "MK05",
+          "name": "缎面底妆",
+          "prompt": "底妆呈自然缎面光泽，亮度均衡。",
+          "short_prompt": "缎面底妆",
+          "description": "底妆呈自然缎面光泽，亮度均衡。",
+          "visual_effect": "底妆呈自然缎面光泽，亮度均衡。",
+          "recommended_usage": "需要缎面底妆效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "MK06",
+          "name": "高遮瑕底妆",
+          "prompt": "底妆具有较高覆盖力，仍保留合理表面纹理。",
+          "short_prompt": "高遮瑕底妆",
+          "description": "底妆具有较高覆盖力，仍保留合理表面纹理。",
+          "visual_effect": "底妆具有较高覆盖力，仍保留合理表面纹理。",
+          "recommended_usage": "需要高遮瑕底妆效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "MK07",
+          "name": "局部珠光底妆",
+          "prompt": "指定区域具有细微珠光与角度相关的反射。",
+          "short_prompt": "局部珠光底妆",
+          "description": "指定区域具有细微珠光与角度相关的反射。",
+          "visual_effect": "指定区域具有细微珠光与角度相关的反射。",
+          "recommended_usage": "需要局部珠光底妆效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "MK08",
+          "name": "运动后妆面",
+          "prompt": "妆容受到汗水和活动影响，局部出现自然变化。",
+          "short_prompt": "运动后妆面",
+          "description": "妆容受到汗水和活动影响，局部出现自然变化。",
+          "visual_effect": "妆容受到汗水和活动影响，局部出现自然变化。",
+          "recommended_usage": "需要运动后妆面效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        }
+      ],
+      "group": "基础肤质",
+      "control_content": "底妆与皮肤融合方式",
+      "description": "控制底妆与皮肤融合方式。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "retouch",
+      "name": "皮肤修饰程度",
+      "placeholder": "{{皮肤修饰程度}}",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "scope": "global",
+      "options": [
+        {
+          "id": "RT01",
+          "name": "完全原生肤质",
+          "prompt": "保留自然皮肤纹理与细微肤色差异，不做明显磨皮。",
+          "short_prompt": "完全原生肤质",
+          "description": "保留自然皮肤纹理与细微肤色差异，不做明显磨皮。",
+          "visual_effect": "保留自然皮肤纹理与细微肤色差异，不做明显磨皮。",
+          "recommended_usage": "需要完全原生肤质效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "RT02",
+          "name": "轻微自然修饰",
+          "prompt": "轻微均衡肤色，保留主要毛孔与真实纹理。",
+          "short_prompt": "轻微自然修饰",
+          "description": "轻微均衡肤色，保留主要毛孔与真实纹理。",
+          "visual_effect": "轻微均衡肤色，保留主要毛孔与真实纹理。",
+          "recommended_usage": "需要轻微自然修饰效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "RT03",
+          "name": "自然商业精修",
+          "prompt": "改善局部肤色与明显瑕疵，保留高低频皮肤结构。",
+          "short_prompt": "自然商业精修",
+          "description": "改善局部肤色与明显瑕疵，保留高低频皮肤结构。",
+          "visual_effect": "改善局部肤色与明显瑕疵，保留高低频皮肤结构。",
+          "recommended_usage": "需要自然商业精修效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "RT04",
+          "name": "精致美妆精修",
+          "prompt": "皮肤整体更加细腻，保留必要的微观纹理与面部体积。",
+          "short_prompt": "精致美妆精修",
+          "description": "皮肤整体更加细腻，保留必要的微观纹理与面部体积。",
+          "visual_effect": "皮肤整体更加细腻，保留必要的微观纹理与面部体积。",
+          "recommended_usage": "需要精致美妆精修效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "RT05",
+          "name": "柔肤写真",
+          "prompt": "皮肤细节适度柔化，五官与主要结构仍保持清楚。",
+          "short_prompt": "柔肤写真",
+          "description": "皮肤细节适度柔化，五官与主要结构仍保持清楚。",
+          "visual_effect": "皮肤细节适度柔化，五官与主要结构仍保持清楚。",
+          "recommended_usage": "需要柔肤写真效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "RT06",
+          "name": "高度光洁风格",
+          "prompt": "皮肤表面高度均匀光洁，属于明显的风格化修饰。",
+          "short_prompt": "高度光洁风格",
+          "description": "皮肤表面高度均匀光洁，属于明显的风格化修饰。",
+          "visual_effect": "皮肤表面高度均匀光洁，属于明显的风格化修饰。",
+          "recommended_usage": "需要高度光洁风格效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        }
+      ],
+      "group": "基础肤质",
+      "control_content": "原生肤质、精修、磨皮",
+      "description": "控制原生肤质、精修、磨皮。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "material",
+      "name": "体表覆盖材质",
+      "placeholder": "{{体表覆盖材质}}",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "scope": "material_layer",
+      "options": [
+        {
+          "id": "CV01",
+          "name": "水雾喷淋",
+          "prompt": "皮肤表面覆盖细小水雾凝结形成的微型水珠，分布自然，底层肤质清楚可见。",
+          "short_prompt": "水雾喷淋",
+          "description": "皮肤表面覆盖细小水雾凝结形成的微型水珠，分布自然，底层肤质清楚可见。",
+          "visual_effect": "皮肤表面覆盖细小水雾凝结形成的微型水珠，分布自然，底层肤质清楚可见。",
+          "recommended_usage": "需要水雾喷淋效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CV02",
+          "name": "水珠附着",
+          "prompt": "皮肤表面附着大小不一的透明水珠，水珠具有自然表面张力、折射与局部高光。",
+          "short_prompt": "水珠附着",
+          "description": "皮肤表面附着大小不一的透明水珠，水珠具有自然表面张力、折射与局部高光。",
+          "visual_effect": "皮肤表面附着大小不一的透明水珠，水珠具有自然表面张力、折射与局部高光。",
+          "recommended_usage": "需要水珠附着效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CV03",
+          "name": "连续水膜",
+          "prompt": "皮肤表面覆盖薄而透明的连续水膜，局部形成连贯湿润反光，保留底层皮肤色彩。",
+          "short_prompt": "连续水膜",
+          "description": "皮肤表面覆盖薄而透明的连续水膜，局部形成连贯湿润反光，保留底层皮肤色彩。",
+          "visual_effect": "皮肤表面覆盖薄而透明的连续水膜，局部形成连贯湿润反光，保留底层皮肤色彩。",
+          "recommended_usage": "需要连续水膜效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CV04",
+          "name": "淋水流痕",
+          "prompt": "透明水流沿皮肤曲面和重力方向形成自然流痕，局部汇聚为较大的水滴。",
+          "short_prompt": "淋水流痕",
+          "description": "透明水流沿皮肤曲面和重力方向形成自然流痕，局部汇聚为较大的水滴。",
+          "visual_effect": "透明水流沿皮肤曲面和重力方向形成自然流痕，局部汇聚为较大的水滴。",
+          "recommended_usage": "需要淋水流痕效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CV05",
+          "name": "轻微汗湿",
+          "prompt": "额头、鼻侧、颈部等区域出现少量细小汗珠，皮肤具有轻微湿润光泽。",
+          "short_prompt": "轻微汗湿",
+          "description": "额头、鼻侧、颈部等区域出现少量细小汗珠，皮肤具有轻微湿润光泽。",
+          "visual_effect": "额头、鼻侧、颈部等区域出现少量细小汗珠，皮肤具有轻微湿润光泽。",
+          "recommended_usage": "需要轻微汗湿效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CV06",
+          "name": "运动大量出汗",
+          "prompt": "运动后皮肤出现较多汗珠与局部汗液流痕，分布符合出汗部位及身体活动状态。",
+          "short_prompt": "运动大量出汗",
+          "description": "运动后皮肤出现较多汗珠与局部汗液流痕，分布符合出汗部位及身体活动状态。",
+          "visual_effect": "运动后皮肤出现较多汗珠与局部汗液流痕，分布符合出汗部位及身体活动状态。",
+          "recommended_usage": "需要运动大量出汗效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CV07",
+          "name": "轻薄护肤油",
+          "prompt": "皮肤表面覆盖极薄透明护肤油膜，光泽柔和连贯，底层肤色与纹理清楚可见。",
+          "short_prompt": "轻薄护肤油",
+          "description": "皮肤表面覆盖极薄透明护肤油膜，光泽柔和连贯，底层肤色与纹理清楚可见。",
+          "visual_effect": "皮肤表面覆盖极薄透明护肤油膜，光泽柔和连贯，底层肤色与纹理清楚可见。",
+          "recommended_usage": "需要轻薄护肤油效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CV08",
+          "name": "明显按摩油膜",
+          "prompt": "皮肤表面具有较明显的透明油膜，反光连续，油膜厚度随涂抹位置自然变化。",
+          "short_prompt": "明显按摩油膜",
+          "description": "皮肤表面具有较明显的透明油膜，反光连续，油膜厚度随涂抹位置自然变化。",
+          "visual_effect": "皮肤表面具有较明显的透明油膜，反光连续，油膜厚度随涂抹位置自然变化。",
+          "recommended_usage": "需要明显按摩油膜效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CV09",
+          "name": "干性美容油",
+          "prompt": "皮肤表面呈现轻盈油润光泽，反光细腻，缺少明显液滴与厚重油膜。",
+          "short_prompt": "干性美容油",
+          "description": "皮肤表面呈现轻盈油润光泽，反光细腻，缺少明显液滴与厚重油膜。",
+          "visual_effect": "皮肤表面呈现轻盈油润光泽，反光细腻，缺少明显液滴与厚重油膜。",
+          "recommended_usage": "需要干性美容油效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CV10",
+          "name": "透明护肤凝胶",
+          "prompt": "皮肤表面覆盖透明半流动凝胶，具有一定黏度与厚度，边缘形成自然聚集。",
+          "short_prompt": "透明护肤凝胶",
+          "description": "皮肤表面覆盖透明半流动凝胶，具有一定黏度与厚度，边缘形成自然聚集。",
+          "visual_effect": "皮肤表面覆盖透明半流动凝胶，具有一定黏度与厚度，边缘形成自然聚集。",
+          "recommended_usage": "需要透明护肤凝胶效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CV11",
+          "name": "身体乳与润肤霜",
+          "prompt": "皮肤表面附着乳白色护肤乳霜，保留自然涂抹纹理与不同吸收程度的色差。",
+          "short_prompt": "身体乳与润肤霜",
+          "description": "皮肤表面附着乳白色护肤乳霜，保留自然涂抹纹理与不同吸收程度的色差。",
+          "visual_effect": "皮肤表面附着乳白色护肤乳霜，保留自然涂抹纹理与不同吸收程度的色差。",
+          "recommended_usage": "需要身体乳与润肤霜效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CV12",
+          "name": "防晒霜覆盖",
+          "prompt": "皮肤表面保留浅色防晒霜涂抹痕迹，边缘自然过渡，厚薄分布符合涂抹动作。",
+          "short_prompt": "防晒霜覆盖",
+          "description": "皮肤表面保留浅色防晒霜涂抹痕迹，边缘自然过渡，厚薄分布符合涂抹动作。",
+          "visual_effect": "皮肤表面保留浅色防晒霜涂抹痕迹，边缘自然过渡，厚薄分布符合涂抹动作。",
+          "recommended_usage": "需要防晒霜覆盖效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CV13",
+          "name": "细密清洁泡沫",
+          "prompt": "皮肤表面附着细密白色清洁泡沫，泡沫具有柔软体积与细小气泡结构。",
+          "short_prompt": "细密清洁泡沫",
+          "description": "皮肤表面附着细密白色清洁泡沫，泡沫具有柔软体积与细小气泡结构。",
+          "visual_effect": "皮肤表面附着细密白色清洁泡沫，泡沫具有柔软体积与细小气泡结构。",
+          "recommended_usage": "需要细密清洁泡沫效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CV14",
+          "name": "透明气泡",
+          "prompt": "皮肤表面附着大小不一的透明气泡，具有薄膜反射与细微虹彩。",
+          "short_prompt": "透明气泡",
+          "description": "皮肤表面附着大小不一的透明气泡，具有薄膜反射与细微虹彩。",
+          "visual_effect": "皮肤表面附着大小不一的透明气泡，具有薄膜反射与细微虹彩。",
+          "recommended_usage": "需要透明气泡效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CV15",
+          "name": "湿润泥膜",
+          "prompt": "皮肤表面覆盖湿润矿物泥膜，材质具有不透明度、自然厚度与涂抹纹理。",
+          "short_prompt": "湿润泥膜",
+          "description": "皮肤表面覆盖湿润矿物泥膜，材质具有不透明度、自然厚度与涂抹纹理。",
+          "visual_effect": "皮肤表面覆盖湿润矿物泥膜，材质具有不透明度、自然厚度与涂抹纹理。",
+          "recommended_usage": "需要湿润泥膜效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CV16",
+          "name": "干燥泥膜",
+          "prompt": "泥膜表面逐渐干燥，反光减弱，局部出现自然细小裂纹。",
+          "short_prompt": "干燥泥膜",
+          "description": "泥膜表面逐渐干燥，反光减弱，局部出现自然细小裂纹。",
+          "visual_effect": "泥膜表面逐渐干燥，反光减弱，局部出现自然细小裂纹。",
+          "recommended_usage": "需要干燥泥膜效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CV17",
+          "name": "细沙附着",
+          "prompt": "细小沙粒不规则附着于皮肤表面，湿润位置颗粒聚集更明显。",
+          "short_prompt": "细沙附着",
+          "description": "细小沙粒不规则附着于皮肤表面，湿润位置颗粒聚集更明显。",
+          "visual_effect": "细小沙粒不规则附着于皮肤表面，湿润位置颗粒聚集更明显。",
+          "recommended_usage": "需要细沙附着效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CV18",
+          "name": "粉末覆盖",
+          "prompt": "皮肤表面附着细小粉末颗粒，局部形成哑光覆盖，保留自然堆积与脱落边缘。",
+          "short_prompt": "粉末覆盖",
+          "description": "皮肤表面附着细小粉末颗粒，局部形成哑光覆盖，保留自然堆积与脱落边缘。",
+          "visual_effect": "皮肤表面附着细小粉末颗粒，局部形成哑光覆盖，保留自然堆积与脱落边缘。",
+          "recommended_usage": "需要粉末覆盖效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CV19",
+          "name": "细闪亮粉",
+          "prompt": "皮肤表面附着细小闪光颗粒，亮点随光源与观察角度变化。",
+          "short_prompt": "细闪亮粉",
+          "description": "皮肤表面附着细小闪光颗粒，亮点随光源与观察角度变化。",
+          "visual_effect": "皮肤表面附着细小闪光颗粒，亮点随光源与观察角度变化。",
+          "recommended_usage": "需要细闪亮粉效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CV20",
+          "name": "珠光颜料",
+          "prompt": "皮肤表面覆盖细腻珠光颜料，具有随角度变化的柔和彩色反射。",
+          "short_prompt": "珠光颜料",
+          "description": "皮肤表面覆盖细腻珠光颜料，具有随角度变化的柔和彩色反射。",
+          "visual_effect": "皮肤表面覆盖细腻珠光颜料，具有随角度变化的柔和彩色反射。",
+          "recommended_usage": "需要珠光颜料效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CV21",
+          "name": "金箔银箔",
+          "prompt": "不规则薄金属箔片附着于皮肤表面，保留真实边缘、褶皱与金属反射。",
+          "short_prompt": "金箔银箔",
+          "description": "不规则薄金属箔片附着于皮肤表面，保留真实边缘、褶皱与金属反射。",
+          "visual_effect": "不规则薄金属箔片附着于皮肤表面，保留真实边缘、褶皱与金属反射。",
+          "recommended_usage": "需要金箔银箔效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CV22",
+          "name": "金属颜料",
+          "prompt": "皮肤表面覆盖金属质感颜料，反光随身体曲面与光源变化，保留涂层厚度。",
+          "short_prompt": "金属颜料",
+          "description": "皮肤表面覆盖金属质感颜料，反光随身体曲面与光源变化，保留涂层厚度。",
+          "visual_effect": "皮肤表面覆盖金属质感颜料，反光随身体曲面与光源变化，保留涂层厚度。",
+          "recommended_usage": "需要金属颜料效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CV23",
+          "name": "艺术体彩",
+          "prompt": "皮肤表面覆盖指定颜色的专业体彩颜料，保留笔触、色彩边界与自然涂层变化。",
+          "short_prompt": "艺术体彩",
+          "description": "皮肤表面覆盖指定颜色的专业体彩颜料，保留笔触、色彩边界与自然涂层变化。",
+          "visual_effect": "皮肤表面覆盖指定颜色的专业体彩颜料，保留笔触、色彩边界与自然涂层变化。",
+          "recommended_usage": "需要艺术体彩效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CV24",
+          "name": "冰晶雪粒",
+          "prompt": "皮肤表面附着少量细小雪粒与冰晶，局部呈现融化水珠与晶体反光。",
+          "short_prompt": "冰晶雪粒",
+          "description": "皮肤表面附着少量细小雪粒与冰晶，局部呈现融化水珠与晶体反光。",
+          "visual_effect": "皮肤表面附着少量细小雪粒与冰晶，局部呈现融化水珠与晶体反光。",
+          "recommended_usage": "需要冰晶雪粒效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        }
+      ],
+      "group": "关联状态与约束",
+      "control_content": "水、油、泡沫、颜料等",
+      "description": "控制水、油、泡沫、颜料等。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "area",
+      "name": "材质覆盖面积",
+      "placeholder": "{{材质覆盖面积}}",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "scope": "material_layer",
+      "options": [
+        {
+          "id": "CA01",
+          "name": "极少量覆盖",
+          "prompt": "材质覆盖指定区域约1%–5%。",
+          "short_prompt": "极少量覆盖",
+          "description": "材质覆盖指定区域约1%–5%。",
+          "visual_effect": "材质覆盖指定区域约1%–5%。",
+          "recommended_usage": "需要极少量覆盖效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CA02",
+          "name": "少量覆盖",
+          "prompt": "材质覆盖指定区域约5%–15%。",
+          "short_prompt": "少量覆盖",
+          "description": "材质覆盖指定区域约5%–15%。",
+          "visual_effect": "材质覆盖指定区域约5%–15%。",
+          "recommended_usage": "需要少量覆盖效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CA03",
+          "name": "局部覆盖",
+          "prompt": "材质覆盖指定区域约15%–30%。",
+          "short_prompt": "局部覆盖",
+          "description": "材质覆盖指定区域约15%–30%。",
+          "visual_effect": "材质覆盖指定区域约15%–30%。",
+          "recommended_usage": "需要局部覆盖效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CA04",
+          "name": "中等覆盖",
+          "prompt": "材质覆盖指定区域约30%–50%。",
+          "short_prompt": "中等覆盖",
+          "description": "材质覆盖指定区域约30%–50%。",
+          "visual_effect": "材质覆盖指定区域约30%–50%。",
+          "recommended_usage": "需要中等覆盖效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CA05",
+          "name": "大面积覆盖",
+          "prompt": "材质覆盖指定区域约50%–75%。",
+          "short_prompt": "大面积覆盖",
+          "description": "材质覆盖指定区域约50%–75%。",
+          "visual_effect": "材质覆盖指定区域约50%–75%。",
+          "recommended_usage": "需要大面积覆盖效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CA06",
+          "name": "高覆盖",
+          "prompt": "材质覆盖指定区域约75%–90%。",
+          "short_prompt": "高覆盖",
+          "description": "材质覆盖指定区域约75%–90%。",
+          "visual_effect": "材质覆盖指定区域约75%–90%。",
+          "recommended_usage": "需要高覆盖效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CA07",
+          "name": "近乎完整覆盖",
+          "prompt": "材质覆盖指定区域约90%–100%。",
+          "short_prompt": "近乎完整覆盖",
+          "description": "材质覆盖指定区域约90%–100%。",
+          "visual_effect": "材质覆盖指定区域约90%–100%。",
+          "recommended_usage": "需要近乎完整覆盖效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        }
+      ],
+      "group": "关联状态与约束",
+      "number": {
+        "min": 1,
+        "max": 100,
+        "unit": "%",
+        "step": 1
+      },
+      "control_content": "指定区域的覆盖面积",
+      "description": "控制指定区域的覆盖面积。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "thickness",
+      "name": "材质覆盖厚度",
+      "placeholder": "{{材质覆盖厚度}}",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "scope": "material_layer",
+      "options": [
+        {
+          "id": "CT01",
+          "name": "极薄覆盖",
+          "prompt": "材质形成极薄表层，底层纹理清楚可见。",
+          "short_prompt": "极薄覆盖",
+          "description": "材质形成极薄表层，底层纹理清楚可见。",
+          "visual_effect": "材质形成极薄表层，底层纹理清楚可见。",
+          "recommended_usage": "需要极薄覆盖效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CT02",
+          "name": "薄层覆盖",
+          "prompt": "材质具有轻微厚度，保留自然边缘。",
+          "short_prompt": "薄层覆盖",
+          "description": "材质具有轻微厚度，保留自然边缘。",
+          "visual_effect": "材质具有轻微厚度，保留自然边缘。",
+          "recommended_usage": "需要薄层覆盖效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CT03",
+          "name": "中等厚度",
+          "prompt": "材质具有可辨认的覆盖厚度与表面结构。",
+          "short_prompt": "中等厚度",
+          "description": "材质具有可辨认的覆盖厚度与表面结构。",
+          "visual_effect": "材质具有可辨认的覆盖厚度与表面结构。",
+          "recommended_usage": "需要中等厚度效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CT04",
+          "name": "厚层覆盖",
+          "prompt": "材质形成明显厚度，局部具有堆积与立体边缘。",
+          "short_prompt": "厚层覆盖",
+          "description": "材质形成明显厚度，局部具有堆积与立体边缘。",
+          "visual_effect": "材质形成明显厚度，局部具有堆积与立体边缘。",
+          "recommended_usage": "需要厚层覆盖效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CT05",
+          "name": "不均匀厚度",
+          "prompt": "材质厚薄自然变化，局部形成聚集。",
+          "short_prompt": "不均匀厚度",
+          "description": "材质厚薄自然变化，局部形成聚集。",
+          "visual_effect": "材质厚薄自然变化，局部形成聚集。",
+          "recommended_usage": "需要不均匀厚度效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        }
+      ],
+      "group": "关联状态与约束",
+      "control_content": "覆盖层厚度",
+      "description": "控制覆盖层厚度。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "location",
+      "name": "材质覆盖位置",
+      "placeholder": "{{材质覆盖位置}}",
+      "selection_type": "multi",
+      "required": false,
+      "allow_custom": true,
+      "scope": "material_layer",
+      "options": [
+        {
+          "id": "CL01",
+          "name": "面部",
+          "prompt": "材质主要分布在面部。",
+          "short_prompt": "面部",
+          "description": "材质主要分布在面部。",
+          "visual_effect": "材质主要分布在面部。",
+          "recommended_usage": "需要面部效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CL02",
+          "name": "颈部",
+          "prompt": "材质主要分布在颈部。",
+          "short_prompt": "颈部",
+          "description": "材质主要分布在颈部。",
+          "visual_effect": "材质主要分布在颈部。",
+          "recommended_usage": "需要颈部效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CL03",
+          "name": "肩部",
+          "prompt": "材质主要分布在肩部。",
+          "short_prompt": "肩部",
+          "description": "材质主要分布在肩部。",
+          "visual_effect": "材质主要分布在肩部。",
+          "recommended_usage": "需要肩部效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CL04",
+          "name": "手臂",
+          "prompt": "材质主要分布在手臂。",
+          "short_prompt": "手臂",
+          "description": "材质主要分布在手臂。",
+          "visual_effect": "材质主要分布在手臂。",
+          "recommended_usage": "需要手臂效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CL05",
+          "name": "手部",
+          "prompt": "材质主要分布在手部。",
+          "short_prompt": "手部",
+          "description": "材质主要分布在手部。",
+          "visual_effect": "材质主要分布在手部。",
+          "recommended_usage": "需要手部效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CL06",
+          "name": "背部",
+          "prompt": "材质主要分布在背部。",
+          "short_prompt": "背部",
+          "description": "材质主要分布在背部。",
+          "visual_effect": "材质主要分布在背部。",
+          "recommended_usage": "需要背部效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CL07",
+          "name": "腿部",
+          "prompt": "材质主要分布在腿部。",
+          "short_prompt": "腿部",
+          "description": "材质主要分布在腿部。",
+          "visual_effect": "材质主要分布在腿部。",
+          "recommended_usage": "需要腿部效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CL08",
+          "name": "足部",
+          "prompt": "材质主要分布在足部。",
+          "short_prompt": "足部",
+          "description": "材质主要分布在足部。",
+          "visual_effect": "材质主要分布在足部。",
+          "recommended_usage": "需要足部效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CL09",
+          "name": "所有可见皮肤",
+          "prompt": "材质主要分布在所有可见皮肤。",
+          "short_prompt": "所有可见皮肤",
+          "description": "材质主要分布在所有可见皮肤。",
+          "visual_effect": "材质主要分布在所有可见皮肤。",
+          "recommended_usage": "需要所有可见皮肤效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CL10",
+          "name": "自定义区域",
+          "prompt": "材质主要分布在自定义区域。",
+          "short_prompt": "自定义区域",
+          "description": "材质主要分布在自定义区域。",
+          "visual_effect": "材质主要分布在自定义区域。",
+          "recommended_usage": "需要自定义区域效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        }
+      ],
+      "group": "关联状态与约束",
+      "control_content": "覆盖的身体区域",
+      "description": "控制覆盖的身体区域。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "distribution",
+      "name": "材质分布形态",
+      "placeholder": "{{材质分布形态}}",
+      "selection_type": "multi",
+      "required": false,
+      "allow_custom": true,
+      "scope": "material_layer",
+      "options": [
+        {
+          "id": "DS01",
+          "name": "细密点状",
+          "prompt": "材质以细小、不规则点状结构分布。",
+          "short_prompt": "细密点状",
+          "description": "材质以细小、不规则点状结构分布。",
+          "visual_effect": "材质以细小、不规则点状结构分布。",
+          "recommended_usage": "需要细密点状效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "DS02",
+          "name": "大小液滴",
+          "prompt": "液滴大小不一，具有自然表面张力。",
+          "short_prompt": "大小液滴",
+          "description": "液滴大小不一，具有自然表面张力。",
+          "visual_effect": "液滴大小不一，具有自然表面张力。",
+          "recommended_usage": "需要大小液滴效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "DS03",
+          "name": "连续薄膜",
+          "prompt": "材质沿皮肤表面形成连续覆盖层。",
+          "short_prompt": "连续薄膜",
+          "description": "材质沿皮肤表面形成连续覆盖层。",
+          "visual_effect": "材质沿皮肤表面形成连续覆盖层。",
+          "recommended_usage": "需要连续薄膜效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "DS04",
+          "name": "重力流痕",
+          "prompt": "液体沿重力方向及身体曲面形成流动痕迹。",
+          "short_prompt": "重力流痕",
+          "description": "液体沿重力方向及身体曲面形成流动痕迹。",
+          "visual_effect": "液体沿重力方向及身体曲面形成流动痕迹。",
+          "recommended_usage": "需要重力流痕效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "DS05",
+          "name": "局部聚集",
+          "prompt": "材质在合理凹陷与接触位置自然聚集。",
+          "short_prompt": "局部聚集",
+          "description": "材质在合理凹陷与接触位置自然聚集。",
+          "visual_effect": "材质在合理凹陷与接触位置自然聚集。",
+          "recommended_usage": "需要局部聚集效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "DS06",
+          "name": "涂抹纹理",
+          "prompt": "保留手工涂抹形成的方向性纹理。",
+          "short_prompt": "涂抹纹理",
+          "description": "保留手工涂抹形成的方向性纹理。",
+          "visual_effect": "保留手工涂抹形成的方向性纹理。",
+          "recommended_usage": "需要涂抹纹理效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "DS07",
+          "name": "飞溅分布",
+          "prompt": "材质以不规则飞溅点和局部斑块分布。",
+          "short_prompt": "飞溅分布",
+          "description": "材质以不规则飞溅点和局部斑块分布。",
+          "visual_effect": "材质以不规则飞溅点和局部斑块分布。",
+          "recommended_usage": "需要飞溅分布效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "DS08",
+          "name": "自然渐变",
+          "prompt": "材质覆盖程度从集中区域向外自然减弱。",
+          "short_prompt": "自然渐变",
+          "description": "材质覆盖程度从集中区域向外自然减弱。",
+          "visual_effect": "材质覆盖程度从集中区域向外自然减弱。",
+          "recommended_usage": "需要自然渐变效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "DS09",
+          "name": "不规则斑块",
+          "prompt": "材质以大小不一、边缘自然的斑块分布。",
+          "short_prompt": "不规则斑块",
+          "description": "材质以大小不一、边缘自然的斑块分布。",
+          "visual_effect": "材质以大小不一、边缘自然的斑块分布。",
+          "recommended_usage": "需要不规则斑块效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        }
+      ],
+      "group": "关联状态与约束",
+      "control_content": "水珠、液膜、流痕等",
+      "description": "控制水珠、液膜、流痕等。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "physical",
+      "name": "材质物理特性",
+      "placeholder": "{{材质物理特性}}",
+      "selection_type": "multi",
+      "required": false,
+      "allow_custom": true,
+      "scope": "material_layer",
+      "options": [
+        {
+          "id": "MP01",
+          "name": "完全透明",
+          "prompt": "材质透明，底层肤色与纹理清楚可见。",
+          "short_prompt": "完全透明",
+          "slot": "set5",
+          "description": "材质透明，底层肤色与纹理清楚可见。",
+          "visual_effect": "材质透明，底层肤色与纹理清楚可见。",
+          "recommended_usage": "需要完全透明效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "MP02",
+          "name": "半透明",
+          "prompt": "材质具有一定透光性，底层肤色部分可见。",
+          "short_prompt": "半透明",
+          "slot": "set5",
+          "description": "材质具有一定透光性，底层肤色部分可见。",
+          "visual_effect": "材质具有一定透光性，底层肤色部分可见。",
+          "recommended_usage": "需要半透明效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "MP03",
+          "name": "不透明",
+          "prompt": "材质覆盖区域遮挡底层肤色，保留涂层自身纹理。",
+          "short_prompt": "不透明",
+          "slot": "set5",
+          "description": "材质覆盖区域遮挡底层肤色，保留涂层自身纹理。",
+          "visual_effect": "材质覆盖区域遮挡底层肤色，保留涂层自身纹理。",
+          "recommended_usage": "需要不透明效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "MP04",
+          "name": "低黏度",
+          "prompt": "液体流动性较强，沿重力方向自然流动。",
+          "short_prompt": "低黏度",
+          "slot": "set6",
+          "description": "液体流动性较强，沿重力方向自然流动。",
+          "visual_effect": "液体流动性较强，沿重力方向自然流动。",
+          "recommended_usage": "需要低黏度效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "MP05",
+          "name": "中等黏度",
+          "prompt": "材质流动较缓慢，具有一定附着性。",
+          "short_prompt": "中等黏度",
+          "slot": "set6",
+          "description": "材质流动较缓慢，具有一定附着性。",
+          "visual_effect": "材质流动较缓慢，具有一定附着性。",
+          "recommended_usage": "需要中等黏度效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "MP06",
+          "name": "高黏度",
+          "prompt": "材质具有较强附着性，能够保留一定厚度与涂抹形态。",
+          "short_prompt": "高黏度",
+          "slot": "set6",
+          "description": "材质具有较强附着性，能够保留一定厚度与涂抹形态。",
+          "visual_effect": "材质具有较强附着性，能够保留一定厚度与涂抹形态。",
+          "recommended_usage": "需要高黏度效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "MP07",
+          "name": "低反射",
+          "prompt": "材质反光较弱，以漫反射为主。",
+          "short_prompt": "低反射",
+          "slot": "set7",
+          "description": "材质反光较弱，以漫反射为主。",
+          "visual_effect": "材质反光较弱，以漫反射为主。",
+          "recommended_usage": "需要低反射效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "MP08",
+          "name": "柔和反射",
+          "prompt": "材质具有较宽、柔和的反光。",
+          "short_prompt": "柔和反射",
+          "slot": "set7",
+          "description": "材质具有较宽、柔和的反光。",
+          "visual_effect": "材质具有较宽、柔和的反光。",
+          "recommended_usage": "需要柔和反射效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "MP09",
+          "name": "明显镜面反射",
+          "prompt": "材质表面具有较清楚的高光与光源反射。",
+          "short_prompt": "明显镜面反射",
+          "slot": "set7",
+          "description": "材质表面具有较清楚的高光与光源反射。",
+          "visual_effect": "材质表面具有较清楚的高光与光源反射。",
+          "recommended_usage": "需要明显镜面反射效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "MP10",
+          "name": "颗粒反射",
+          "prompt": "独立颗粒随光源与角度产生局部闪光。",
+          "short_prompt": "颗粒反射",
+          "description": "独立颗粒随光源与角度产生局部闪光。",
+          "visual_effect": "独立颗粒随光源与角度产生局部闪光。",
+          "recommended_usage": "需要颗粒反射效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "MP11",
+          "name": "自然重力流动",
+          "prompt": "液体分布符合重力、表面张力及接触关系。",
+          "short_prompt": "自然重力流动",
+          "description": "液体分布符合重力、表面张力及接触关系。",
+          "visual_effect": "液体分布符合重力、表面张力及接触关系。",
+          "recommended_usage": "需要自然重力流动效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "MP12",
+          "name": "自然干燥",
+          "prompt": "材质随干燥程度出现合理的光泽、颜色与纹理变化。",
+          "short_prompt": "自然干燥",
+          "description": "材质随干燥程度出现合理的光泽、颜色与纹理变化。",
+          "visual_effect": "材质随干燥程度出现合理的光泽、颜色与纹理变化。",
+          "recommended_usage": "需要自然干燥效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        }
+      ],
+      "group": "关联状态与约束",
+      "exclusiveSlots": true,
+      "control_content": "透明度、黏度、反射与流动",
+      "description": "控制透明度、黏度、反射与流动。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "hair",
+      "name": "头发湿润状态",
+      "placeholder": "{{头发湿润状态}}",
+      "selection_type": "multi",
+      "required": false,
+      "allow_custom": true,
+      "scope": "global",
+      "options": [
+        {
+          "id": "HW01",
+          "name": "干爽头发",
+          "prompt": "头发保持干爽，发束蓬松自然。",
+          "short_prompt": "干爽头发",
+          "slot": "set8",
+          "description": "头发保持干爽，发束蓬松自然。",
+          "visual_effect": "头发保持干爽，发束蓬松自然。",
+          "recommended_usage": "需要干爽头发效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "HW02",
+          "name": "微湿头发",
+          "prompt": "头发局部微湿，少量发丝自然聚合。",
+          "short_prompt": "微湿头发",
+          "slot": "set8",
+          "description": "头发局部微湿，少量发丝自然聚合。",
+          "visual_effect": "头发局部微湿，少量发丝自然聚合。",
+          "recommended_usage": "需要微湿头发效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "HW03",
+          "name": "湿发造型",
+          "prompt": "头发呈湿发造型，发束具有较明显的聚合与湿润反光。",
+          "short_prompt": "湿发造型",
+          "slot": "set8",
+          "description": "头发呈湿发造型，发束具有较明显的聚合与湿润反光。",
+          "visual_effect": "头发呈湿发造型，发束具有较明显的聚合与湿润反光。",
+          "recommended_usage": "需要湿发造型效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "HW04",
+          "name": "完全湿透",
+          "prompt": "头发整体湿透，蓬松度降低，发束随重力自然垂落。",
+          "short_prompt": "完全湿透",
+          "slot": "set8",
+          "description": "头发整体湿透，蓬松度降低，发束随重力自然垂落。",
+          "visual_effect": "头发整体湿透，蓬松度降低，发束随重力自然垂落。",
+          "recommended_usage": "需要完全湿透效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "HW05",
+          "name": "发梢滴水",
+          "prompt": "湿润发束末端聚集透明水滴，水滴符合重力与表面张力。",
+          "short_prompt": "发梢滴水",
+          "description": "湿润发束末端聚集透明水滴，水滴符合重力与表面张力。",
+          "visual_effect": "湿润发束末端聚集透明水滴，水滴符合重力与表面张力。",
+          "recommended_usage": "需要发梢滴水效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "HW06",
+          "name": "汗湿头发",
+          "prompt": "发际线与颈后头发受到汗水影响，局部自然贴合皮肤。",
+          "short_prompt": "汗湿头发",
+          "slot": "set8",
+          "description": "发际线与颈后头发受到汗水影响，局部自然贴合皮肤。",
+          "visual_effect": "发际线与颈后头发受到汗水影响，局部自然贴合皮肤。",
+          "recommended_usage": "需要汗湿头发效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        }
+      ],
+      "group": "关联状态与约束",
+      "exclusiveSlots": true,
+      "control_content": "干发、湿发、滴水",
+      "description": "控制干发、湿发、滴水。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "clothes",
+      "name": "衣物湿润状态",
+      "placeholder": "{{衣物湿润状态}}",
+      "selection_type": "multi",
+      "required": false,
+      "allow_custom": true,
+      "scope": "global",
+      "options": [
+        {
+          "id": "CW01",
+          "name": "干爽衣物",
+          "prompt": "衣物保持原有干燥材质与自然褶皱。",
+          "short_prompt": "干爽衣物",
+          "slot": "set9",
+          "description": "衣物保持原有干燥材质与自然褶皱。",
+          "visual_effect": "衣物保持原有干燥材质与自然褶皱。",
+          "recommended_usage": "需要干爽衣物效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CW02",
+          "name": "局部水渍",
+          "prompt": "衣物指定位置出现自然吸水色差与不规则湿润边缘。",
+          "short_prompt": "局部水渍",
+          "slot": "set9",
+          "description": "衣物指定位置出现自然吸水色差与不规则湿润边缘。",
+          "visual_effect": "衣物指定位置出现自然吸水色差与不规则湿润边缘。",
+          "recommended_usage": "需要局部水渍效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CW03",
+          "name": "雨水打湿",
+          "prompt": "衣物表面具有自然雨水附着与局部吸水变化。",
+          "short_prompt": "雨水打湿",
+          "slot": "set9",
+          "description": "衣物表面具有自然雨水附着与局部吸水变化。",
+          "visual_effect": "衣物表面具有自然雨水附着与局部吸水变化。",
+          "recommended_usage": "需要雨水打湿效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CW04",
+          "name": "大面积湿润",
+          "prompt": "衣物大面积吸水，颜色、重量与垂坠程度随材质变化。",
+          "short_prompt": "大面积湿润",
+          "slot": "set9",
+          "description": "衣物大面积吸水，颜色、重量与垂坠程度随材质变化。",
+          "visual_effect": "衣物大面积吸水，颜色、重量与垂坠程度随材质变化。",
+          "recommended_usage": "需要大面积湿润效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CW05",
+          "name": "完全湿透",
+          "prompt": "衣物呈现充分吸水后的材质变化，保持原有服装结构与遮盖性。",
+          "short_prompt": "完全湿透",
+          "slot": "set9",
+          "description": "衣物呈现充分吸水后的材质变化，保持原有服装结构与遮盖性。",
+          "visual_effect": "衣物呈现充分吸水后的材质变化，保持原有服装结构与遮盖性。",
+          "recommended_usage": "需要完全湿透效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CW06",
+          "name": "运动汗湿",
+          "prompt": "衣物在合理出汗位置出现自然湿润色差。",
+          "short_prompt": "运动汗湿",
+          "slot": "set9",
+          "description": "衣物在合理出汗位置出现自然湿润色差。",
+          "visual_effect": "衣物在合理出汗位置出现自然湿润色差。",
+          "recommended_usage": "需要运动汗湿效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CW07",
+          "name": "防水材质挂珠",
+          "prompt": "水珠附着于防水衣物表面，保留真实表面张力。",
+          "short_prompt": "防水材质挂珠",
+          "description": "水珠附着于防水衣物表面，保留真实表面张力。",
+          "visual_effect": "水珠附着于防水衣物表面，保留真实表面张力。",
+          "recommended_usage": "需要防水材质挂珠效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "CW08",
+          "name": "湿润材质反光",
+          "prompt": "衣物湿润后反射特性随实际面料变化。",
+          "short_prompt": "湿润材质反光",
+          "description": "衣物湿润后反射特性随实际面料变化。",
+          "visual_effect": "衣物湿润后反射特性随实际面料变化。",
+          "recommended_usage": "需要湿润材质反光效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        }
+      ],
+      "group": "关联状态与约束",
+      "exclusiveSlots": true,
+      "control_content": "衣物吸水、色差、重量变化",
+      "description": "控制衣物吸水、色差、重量变化。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "constraints",
+      "name": "皮肤物理特性",
+      "placeholder": "{{皮肤物理特性}}",
+      "selection_type": "multi",
+      "required": false,
+      "allow_custom": true,
+      "scope": "global",
+      "options": [
+        {
+          "id": "SP01",
+          "name": "真实皮肤结构",
+          "prompt": "保留自然皮肤微观结构、色彩变化与真实表面起伏。",
+          "short_prompt": "真实皮肤结构",
+          "description": "保留自然皮肤微观结构、色彩变化与真实表面起伏。",
+          "visual_effect": "保留自然皮肤微观结构、色彩变化与真实表面起伏。",
+          "recommended_usage": "需要真实皮肤结构效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SP02",
+          "name": "自然光源反射",
+          "prompt": "高光的位置、形状与强度符合实际光源和身体曲面。",
+          "short_prompt": "自然光源反射",
+          "description": "高光的位置、形状与强度符合实际光源和身体曲面。",
+          "visual_effect": "高光的位置、形状与强度符合实际光源和身体曲面。",
+          "recommended_usage": "需要自然光源反射效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SP03",
+          "name": "皮肤次表面散射",
+          "prompt": "保留真实皮肤的柔和透光与色彩层次。",
+          "short_prompt": "皮肤次表面散射",
+          "description": "保留真实皮肤的柔和透光与色彩层次。",
+          "visual_effect": "保留真实皮肤的柔和透光与色彩层次。",
+          "recommended_usage": "需要皮肤次表面散射效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SP04",
+          "name": "景别自适应",
+          "prompt": "皮肤纹理与材质细节随拍摄距离、景别和对焦变化。",
+          "short_prompt": "景别自适应",
+          "description": "皮肤纹理与材质细节随拍摄距离、景别和对焦变化。",
+          "visual_effect": "皮肤纹理与材质细节随拍摄距离、景别和对焦变化。",
+          "recommended_usage": "需要景别自适应效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SP05",
+          "name": "材质分层",
+          "prompt": "区分底层皮肤与表面覆盖物各自的颜色、反光和纹理。",
+          "short_prompt": "材质分层",
+          "description": "区分底层皮肤与表面覆盖物各自的颜色、反光和纹理。",
+          "visual_effect": "区分底层皮肤与表面覆盖物各自的颜色、反光和纹理。",
+          "recommended_usage": "需要材质分层效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SP06",
+          "name": "重力与表面张力",
+          "prompt": "液体遵循真实重力、表面张力与附着关系。",
+          "short_prompt": "重力与表面张力",
+          "description": "液体遵循真实重力、表面张力与附着关系。",
+          "visual_effect": "液体遵循真实重力、表面张力与附着关系。",
+          "recommended_usage": "需要重力与表面张力效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SP07",
+          "name": "材质接触关系",
+          "prompt": "覆盖物沿实际皮肤曲面附着，不出现悬浮或穿模。",
+          "short_prompt": "材质接触关系",
+          "description": "覆盖物沿实际皮肤曲面附着，不出现悬浮或穿模。",
+          "visual_effect": "覆盖物沿实际皮肤曲面附着，不出现悬浮或穿模。",
+          "recommended_usage": "需要材质接触关系效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SP08",
+          "name": "肤色一致性",
+          "prompt": "面部与身体保持协调一致的基础肤色。",
+          "short_prompt": "肤色一致性",
+          "description": "面部与身体保持协调一致的基础肤色。",
+          "visual_effect": "面部与身体保持协调一致的基础肤色。",
+          "recommended_usage": "需要肤色一致性效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SP09",
+          "name": "避免塑料肤质",
+          "prompt": "避免蜡质皮肤、重复毛孔、过度磨皮及不合理的统一反光。",
+          "short_prompt": "避免塑料肤质",
+          "description": "避免蜡质皮肤、重复毛孔、过度磨皮及不合理的统一反光。",
+          "visual_effect": "避免蜡质皮肤、重复毛孔、过度磨皮及不合理的统一反光。",
+          "recommended_usage": "需要避免塑料肤质效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        },
+        {
+          "id": "SP10",
+          "name": "材质光影一致性",
+          "prompt": "人物、皮肤覆盖物、头发、衣物与环境遵循同一套光照关系。",
+          "short_prompt": "材质光影一致性",
+          "description": "人物、皮肤覆盖物、头发、衣物与环境遵循同一套光照关系。",
+          "visual_effect": "人物、皮肤覆盖物、头发、衣物与环境遵循同一套光照关系。",
+          "recommended_usage": "需要材质光影一致性效果的摄影配置。",
+          "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+          "preview_image": null
+        }
+      ],
+      "group": "关联状态与约束",
+      "control_content": "反射、受力与真实感约束",
+      "description": "控制反射、受力与真实感约束。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。",
+      "usage_tips": "按目标选择；未指定时沿用原设定。"
+    },
+    {
+      "id": "custom_region",
+      "name": "指定区域",
+      "scope": "material_layer",
+      "selection_type": "single",
+      "options": [],
+      "text_only": true
+    },
+    {
+      "id": "material_color",
+      "name": "自定义材质颜色",
+      "scope": "material_layer",
+      "selection_type": "single",
+      "options": [],
+      "text_only": true
+    }
+  ],
+  "repeat": {
+    "label": "材质层",
+    "scope": "material_layer",
+    "anchor": "material",
+    "kind": "skin"
+  },
+  "template": {
+    "prefix": "",
+    "suffix": "区分底层皮肤与覆盖物各自的色彩、纹理、透明度、粗糙度和反射特征。保持人物原有身体结构及服装遮盖性。细节随实际景别、对焦和照明变化。"
+  },
+  "validation_rules": [
+    {
+      "all": [
+        "SH01",
+        "CV03"
+      ],
+      "message": "覆盖区反射以水膜为准，未覆盖区保留哑光。"
+    },
+    {
+      "all": [
+        "SH01",
+        "CV07"
+      ],
+      "message": "覆盖区反射以油膜为准。"
+    },
+    {
+      "all": [
+        "TX04",
+        "RT06"
+      ],
+      "message": "微观纹理与高度修饰可能冲突。"
+    }
+  ],
+  "presets": [
+    {
+      "id": "SKIN01",
+      "name": "超写实冷白肌",
+      "selections": {
+        "color": "SC01",
+        "undertone": "UT01",
+        "evenness": [
+          "EV02"
+        ],
+        "texture": "TX03",
+        "pores": [
+          "PO02",
+          "PO05"
+        ],
+        "vellus": [
+          "VH02"
+        ],
+        "sheen": "SH03",
+        "highlights": [
+          "HL01"
+        ],
+        "scatter": [
+          "SS01"
+        ],
+        "retouch": "RT01",
+        "constraints": [
+          "SP01",
+          "SP02",
+          "SP03",
+          "SP04",
+          "SP08",
+          "SP09",
+          "SP10"
+        ]
+      },
+      "category": "基础肤质",
+      "layers": [],
+      "core_combination": "极白肤色、冷调、自然均匀、原生真实纹理、自然细腻毛孔、景别自适应、自然细小汗毛、自然微光肌、鼻尖微光、自然皮肤散射、完全原生肤质",
+      "description": "超写实冷白肌组合预设。",
+      "visual_effect": "极白肤色、冷调、自然均匀、原生真实纹理、自然细腻毛孔、景别自适应、自然细小汗毛、自然微光肌、鼻尖微光、自然皮肤散射、完全原生肤质",
+      "recommended_usage": "适用于超写实冷白肌方向的摄影。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。"
+    },
+    {
+      "id": "SKIN02",
+      "name": "韩系水光肌",
+      "selections": {
+        "color": "SC02",
+        "undertone": "UT02",
+        "texture": "TX02",
+        "sheen": "SH04",
+        "highlights": [
+          "HL01",
+          "HL03"
+        ],
+        "makeup": "MK03",
+        "retouch": "RT02",
+        "constraints": [
+          "SP01",
+          "SP02",
+          "SP03",
+          "SP04",
+          "SP08",
+          "SP09",
+          "SP10"
+        ]
+      },
+      "category": "基础肤质",
+      "layers": [],
+      "core_combination": "自然白皙、冷粉调、自然细腻、韩系水光肌、鼻尖微光、颧骨高光、韩系水光底妆、轻微自然修饰",
+      "description": "韩系水光肌组合预设。",
+      "visual_effect": "自然白皙、冷粉调、自然细腻、韩系水光肌、鼻尖微光、颧骨高光、韩系水光底妆、轻微自然修饰",
+      "recommended_usage": "适用于韩系水光肌方向的摄影。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。"
+    },
+    {
+      "id": "SKIN03",
+      "name": "韩系玻璃肌",
+      "selections": {
+        "color": "SC01",
+        "undertone": "UT02",
+        "texture": "TX02",
+        "sheen": "SH05",
+        "scatter": [
+          "SS02"
+        ],
+        "makeup": "MK03",
+        "retouch": "RT02",
+        "constraints": [
+          "SP01",
+          "SP02",
+          "SP03",
+          "SP04",
+          "SP08",
+          "SP09",
+          "SP10"
+        ]
+      },
+      "category": "基础肤质",
+      "layers": [],
+      "core_combination": "极白肤色、冷粉调、自然细腻、玻璃肌、清透白皙、韩系水光底妆、轻微自然修饰",
+      "description": "韩系玻璃肌组合预设。",
+      "visual_effect": "极白肤色、冷粉调、自然细腻、玻璃肌、清透白皙、韩系水光底妆、轻微自然修饰",
+      "recommended_usage": "适用于韩系玻璃肌方向的摄影。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。"
+    },
+    {
+      "id": "SKIN04",
+      "name": "原生素颜肌",
+      "selections": {
+        "evenness": [
+          "EV03"
+        ],
+        "texture": "TX03",
+        "pores": [
+          "PO02"
+        ],
+        "vellus": [
+          "VH02"
+        ],
+        "makeup": "MK01",
+        "retouch": "RT01",
+        "constraints": [
+          "SP01",
+          "SP02",
+          "SP03",
+          "SP04",
+          "SP08",
+          "SP09",
+          "SP10"
+        ]
+      },
+      "category": "基础肤质",
+      "layers": [],
+      "core_combination": "原生肤色、原生真实纹理、自然细腻毛孔、自然细小汗毛、原生素颜肌、完全原生肤质",
+      "description": "原生素颜肌组合预设。",
+      "visual_effect": "原生肤色、原生真实纹理、自然细腻毛孔、自然细小汗毛、原生素颜肌、完全原生肤质",
+      "recommended_usage": "适用于原生素颜肌方向的摄影。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。"
+    },
+    {
+      "id": "SKIN05",
+      "name": "iPhone真实肤质",
+      "selections": {
+        "color": "SC02",
+        "evenness": [
+          "EV02"
+        ],
+        "texture": "TX02",
+        "pores": [
+          "PO05"
+        ],
+        "sheen": "SH03",
+        "retouch": "RT01",
+        "constraints": [
+          "SP01",
+          "SP02",
+          "SP03",
+          "SP04",
+          "SP08",
+          "SP09",
+          "SP10"
+        ]
+      },
+      "category": "基础肤质",
+      "layers": [],
+      "core_combination": "自然白皙、自然均匀、自然细腻、景别自适应、自然微光肌、完全原生肤质",
+      "description": "iPhone真实肤质组合预设。",
+      "visual_effect": "自然白皙、自然均匀、自然细腻、景别自适应、自然微光肌、完全原生肤质",
+      "recommended_usage": "适用于iPhone真实肤质方向的摄影。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。"
+    },
+    {
+      "id": "SKIN06",
+      "name": "柔雾瓷肌",
+      "selections": {
+        "color": "SC01",
+        "texture": "TX02",
+        "sheen": "SH01",
+        "scatter": [
+          "SS03"
+        ],
+        "makeup": "MK04",
+        "retouch": "RT02",
+        "constraints": [
+          "SP01",
+          "SP02",
+          "SP03",
+          "SP04",
+          "SP08",
+          "SP09",
+          "SP10"
+        ]
+      },
+      "category": "基础肤质",
+      "layers": [],
+      "core_combination": "极白肤色、自然细腻、自然哑光肌、柔和瓷肌、柔雾底妆、轻微自然修饰",
+      "description": "柔雾瓷肌组合预设。",
+      "visual_effect": "极白肤色、自然细腻、自然哑光肌、柔和瓷肌、柔雾底妆、轻微自然修饰",
+      "recommended_usage": "适用于柔雾瓷肌方向的摄影。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。"
+    },
+    {
+      "id": "SKIN07",
+      "name": "商业美妆精修",
+      "selections": {
+        "evenness": [
+          "EV02"
+        ],
+        "texture": "TX02",
+        "pores": [
+          "PO01"
+        ],
+        "retouch": "RT03",
+        "makeup": "MK05",
+        "constraints": [
+          "SP01",
+          "SP02",
+          "SP03",
+          "SP04",
+          "SP08",
+          "SP09",
+          "SP10"
+        ]
+      },
+      "category": "基础肤质",
+      "layers": [],
+      "core_combination": "自然均匀、自然细腻、极细毛孔、自然商业精修、缎面底妆",
+      "description": "商业美妆精修组合预设。",
+      "visual_effect": "自然均匀、自然细腻、极细毛孔、自然商业精修、缎面底妆",
+      "recommended_usage": "适用于商业美妆精修方向的摄影。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。"
+    },
+    {
+      "id": "SKIN08",
+      "name": "自然小麦肌",
+      "selections": {
+        "color": "SC06",
+        "undertone": "UT04",
+        "evenness": [
+          "EV03"
+        ],
+        "sheen": "SH03",
+        "texture": "TX03",
+        "constraints": [
+          "SP01",
+          "SP02",
+          "SP03",
+          "SP04",
+          "SP08",
+          "SP09",
+          "SP10"
+        ]
+      },
+      "category": "基础肤质",
+      "layers": [],
+      "core_combination": "小麦色、暖调、原生肤色、自然微光肌、原生真实纹理",
+      "description": "自然小麦肌组合预设。",
+      "visual_effect": "小麦色、暖调、原生肤色、自然微光肌、原生真实纹理",
+      "recommended_usage": "适用于自然小麦肌方向的摄影。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。"
+    },
+    {
+      "id": "SKIN09",
+      "name": "运动健康肌",
+      "selections": {
+        "evenness": [
+          "EV04"
+        ],
+        "firmness": [
+          "FT03"
+        ],
+        "sheen": "SH03",
+        "constraints": [
+          "SP01",
+          "SP02",
+          "SP03",
+          "SP04",
+          "SP08",
+          "SP09",
+          "SP10",
+          "SP05",
+          "SP06",
+          "SP07"
+        ]
+      },
+      "category": "体表材质",
+      "layers": [
+        {
+          "selections": {
+            "material": [
+              "CV05"
+            ],
+            "area": [
+              "CA02"
+            ],
+            "location": [
+              "CL01",
+              "CL02"
+            ],
+            "distribution": [
+              "DS01"
+            ],
+            "physical": [
+              "MP01",
+              "MP04"
+            ]
+          },
+          "custom_values": {},
+          "enabled": true
+        }
+      ],
+      "core_combination": "淡淡血色、运动紧实、自然微光肌、轻微汗湿、少量覆盖、面部、颈部、细密点状、完全透明、低黏度",
+      "description": "运动健康肌组合预设。",
+      "visual_effect": "淡淡血色、运动紧实、自然微光肌、轻微汗湿、少量覆盖、面部、颈部、细密点状、完全透明、低黏度",
+      "recommended_usage": "适用于运动健康肌方向的摄影。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。"
+    },
+    {
+      "id": "SKIN10",
+      "name": "运动汗湿肌",
+      "selections": {
+        "firmness": [
+          "FT03"
+        ],
+        "sheen": "SH06",
+        "hair": [
+          "HW06"
+        ],
+        "clothes": [
+          "CW06"
+        ],
+        "constraints": [
+          "SP01",
+          "SP02",
+          "SP03",
+          "SP04",
+          "SP08",
+          "SP09",
+          "SP10",
+          "SP05",
+          "SP06",
+          "SP07"
+        ]
+      },
+      "category": "体表材质",
+      "layers": [
+        {
+          "selections": {
+            "material": [
+              "CV06"
+            ],
+            "area": [
+              "CA04"
+            ],
+            "location": [
+              "CL09"
+            ],
+            "distribution": [
+              "DS02",
+              "DS04"
+            ],
+            "physical": [
+              "MP01",
+              "MP04"
+            ]
+          },
+          "custom_values": {},
+          "enabled": true
+        }
+      ],
+      "core_combination": "运动紧实、湿润光泽、汗湿头发、运动汗湿、运动大量出汗、中等覆盖、所有可见皮肤、大小液滴、重力流痕、完全透明、低黏度",
+      "description": "运动汗湿肌组合预设。",
+      "visual_effect": "运动紧实、湿润光泽、汗湿头发、运动汗湿、运动大量出汗、中等覆盖、所有可见皮肤、大小液滴、重力流痕、完全透明、低黏度",
+      "recommended_usage": "适用于运动汗湿肌方向的摄影。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。"
+    },
+    {
+      "id": "SKIN11",
+      "name": "微湿水光肌",
+      "selections": {
+        "sheen": "SH04",
+        "texture": "TX02",
+        "constraints": [
+          "SP01",
+          "SP02",
+          "SP03",
+          "SP04",
+          "SP08",
+          "SP09",
+          "SP10",
+          "SP05",
+          "SP06",
+          "SP07"
+        ]
+      },
+      "category": "体表材质",
+      "layers": [
+        {
+          "selections": {
+            "material": [
+              "CV01"
+            ],
+            "area": [
+              "CA03"
+            ],
+            "location": [
+              "CL09"
+            ],
+            "distribution": [
+              "DS01"
+            ],
+            "physical": [
+              "MP01",
+              "MP04"
+            ]
+          },
+          "custom_values": {},
+          "enabled": true
+        }
+      ],
+      "core_combination": "韩系水光肌、自然细腻、水雾喷淋、局部覆盖、所有可见皮肤、细密点状、完全透明、低黏度",
+      "description": "微湿水光肌组合预设。",
+      "visual_effect": "韩系水光肌、自然细腻、水雾喷淋、局部覆盖、所有可见皮肤、细密点状、完全透明、低黏度",
+      "recommended_usage": "适用于微湿水光肌方向的摄影。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。"
+    },
+    {
+      "id": "SKIN12",
+      "name": "雨中湿身",
+      "selections": {
+        "sheen": "SH06",
+        "hair": [
+          "HW04",
+          "HW05"
+        ],
+        "clothes": [
+          "CW04"
+        ],
+        "constraints": [
+          "SP01",
+          "SP02",
+          "SP03",
+          "SP04",
+          "SP08",
+          "SP09",
+          "SP10",
+          "SP05",
+          "SP06",
+          "SP07"
+        ]
+      },
+      "category": "体表材质",
+      "layers": [
+        {
+          "selections": {
+            "material": [
+              "CV03"
+            ],
+            "area": [
+              "CA06"
+            ],
+            "location": [
+              "CL09"
+            ],
+            "thickness": [
+              "CT01"
+            ],
+            "distribution": [
+              "DS03"
+            ],
+            "physical": [
+              "MP01",
+              "MP04"
+            ]
+          },
+          "custom_values": {},
+          "enabled": true
+        },
+        {
+          "selections": {
+            "material": [
+              "CV02"
+            ],
+            "area": [
+              "CA03"
+            ],
+            "location": [
+              "CL09"
+            ],
+            "distribution": [
+              "DS02"
+            ],
+            "physical": [
+              "MP01"
+            ]
+          },
+          "custom_values": {},
+          "enabled": true
+        },
+        {
+          "selections": {
+            "material": [
+              "CV04"
+            ],
+            "area": [
+              "CA02"
+            ],
+            "location": [
+              "CL09"
+            ],
+            "distribution": [
+              "DS04"
+            ],
+            "physical": [
+              "MP01"
+            ]
+          },
+          "custom_values": {},
+          "enabled": true
+        }
+      ],
+      "core_combination": "湿润光泽、完全湿透、发梢滴水、大面积湿润、连续水膜、高覆盖、所有可见皮肤、极薄覆盖、连续薄膜、完全透明、低黏度、水珠附着、局部覆盖、大小液滴、淋水流痕、少量覆盖、重力流痕",
+      "description": "雨中湿身组合预设。",
+      "visual_effect": "湿润光泽、完全湿透、发梢滴水、大面积湿润、连续水膜、高覆盖、所有可见皮肤、极薄覆盖、连续薄膜、完全透明、低黏度、水珠附着、局部覆盖、大小液滴、淋水流痕、少量覆盖、重力流痕",
+      "recommended_usage": "适用于雨中湿身方向的摄影。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。"
+    },
+    {
+      "id": "SKIN13",
+      "name": "淋水摄影",
+      "selections": {
+        "sheen": "SH06",
+        "hair": [
+          "HW04",
+          "HW05"
+        ],
+        "clothes": [
+          "CW04"
+        ],
+        "constraints": [
+          "SP01",
+          "SP02",
+          "SP03",
+          "SP04",
+          "SP08",
+          "SP09",
+          "SP10",
+          "SP05",
+          "SP06",
+          "SP07"
+        ]
+      },
+      "category": "体表材质",
+      "layers": [
+        {
+          "selections": {
+            "material": [
+              "CV03"
+            ],
+            "area": [
+              "CA06"
+            ],
+            "location": [
+              "CL09"
+            ],
+            "thickness": [
+              "CT01"
+            ],
+            "distribution": [
+              "DS03"
+            ],
+            "physical": [
+              "MP01"
+            ]
+          },
+          "custom_values": {},
+          "enabled": true
+        },
+        {
+          "selections": {
+            "material": [
+              "CV04"
+            ],
+            "area": [
+              "CA03"
+            ],
+            "location": [
+              "CL09"
+            ],
+            "distribution": [
+              "DS04"
+            ],
+            "physical": [
+              "MP01",
+              "MP04"
+            ]
+          },
+          "custom_values": {},
+          "enabled": true
+        }
+      ],
+      "core_combination": "湿润光泽、完全湿透、发梢滴水、大面积湿润、连续水膜、高覆盖、所有可见皮肤、极薄覆盖、连续薄膜、完全透明、淋水流痕、局部覆盖、重力流痕、低黏度",
+      "description": "淋水摄影组合预设。",
+      "visual_effect": "湿润光泽、完全湿透、发梢滴水、大面积湿润、连续水膜、高覆盖、所有可见皮肤、极薄覆盖、连续薄膜、完全透明、淋水流痕、局部覆盖、重力流痕、低黏度",
+      "recommended_usage": "适用于淋水摄影方向的摄影。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。"
+    },
+    {
+      "id": "SKIN14",
+      "name": "水珠微距摄影",
+      "selections": {
+        "texture": "TX04",
+        "pores": [
+          "PO04"
+        ],
+        "constraints": [
+          "SP01",
+          "SP02",
+          "SP03",
+          "SP04",
+          "SP08",
+          "SP09",
+          "SP10",
+          "SP05",
+          "SP06",
+          "SP07"
+        ]
+      },
+      "category": "体表材质",
+      "layers": [
+        {
+          "selections": {
+            "material": [
+              "CV02"
+            ],
+            "area": [
+              "CA03"
+            ],
+            "location": [
+              "CL09"
+            ],
+            "distribution": [
+              "DS02"
+            ],
+            "physical": [
+              "MP01"
+            ]
+          },
+          "custom_values": {},
+          "enabled": true
+        }
+      ],
+      "core_combination": "高清微观纹理、微距毛孔、水珠附着、局部覆盖、所有可见皮肤、大小液滴、完全透明",
+      "description": "水珠微距摄影组合预设。",
+      "visual_effect": "高清微观纹理、微距毛孔、水珠附着、局部覆盖、所有可见皮肤、大小液滴、完全透明",
+      "recommended_usage": "适用于水珠微距摄影方向的摄影。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。"
+    },
+    {
+      "id": "SKIN15",
+      "name": "轻薄护肤油肌",
+      "selections": {
+        "sheen": "SH03",
+        "texture": "TX02",
+        "constraints": [
+          "SP01",
+          "SP02",
+          "SP03",
+          "SP04",
+          "SP08",
+          "SP09",
+          "SP10",
+          "SP05",
+          "SP06",
+          "SP07"
+        ]
+      },
+      "category": "体表材质",
+      "layers": [
+        {
+          "selections": {
+            "material": [
+              "CV07"
+            ],
+            "area": [
+              "CA06"
+            ],
+            "location": [
+              "CL09"
+            ],
+            "thickness": [
+              "CT01"
+            ],
+            "distribution": [
+              "DS03"
+            ],
+            "physical": [
+              "MP01",
+              "MP08"
+            ]
+          },
+          "custom_values": {},
+          "enabled": true
+        }
+      ],
+      "core_combination": "自然微光肌、自然细腻、轻薄护肤油、高覆盖、所有可见皮肤、极薄覆盖、连续薄膜、完全透明、柔和反射",
+      "description": "轻薄护肤油肌组合预设。",
+      "visual_effect": "自然微光肌、自然细腻、轻薄护肤油、高覆盖、所有可见皮肤、极薄覆盖、连续薄膜、完全透明、柔和反射",
+      "recommended_usage": "适用于轻薄护肤油肌方向的摄影。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。"
+    },
+    {
+      "id": "SKIN16",
+      "name": "高光泽美容油肌",
+      "selections": {
+        "sheen": "SH07",
+        "texture": "TX03",
+        "constraints": [
+          "SP01",
+          "SP02",
+          "SP03",
+          "SP04",
+          "SP08",
+          "SP09",
+          "SP10",
+          "SP05",
+          "SP06",
+          "SP07"
+        ]
+      },
+      "category": "体表材质",
+      "layers": [
+        {
+          "selections": {
+            "material": [
+              "CV08"
+            ],
+            "area": [
+              "CA06"
+            ],
+            "location": [
+              "CL09"
+            ],
+            "thickness": [
+              "CT02"
+            ],
+            "distribution": [
+              "DS03"
+            ],
+            "physical": [
+              "MP01",
+              "MP09"
+            ]
+          },
+          "custom_values": {},
+          "enabled": true
+        }
+      ],
+      "core_combination": "油润光泽、原生真实纹理、明显按摩油膜、高覆盖、所有可见皮肤、薄层覆盖、连续薄膜、完全透明、明显镜面反射",
+      "description": "高光泽美容油肌组合预设。",
+      "visual_effect": "油润光泽、原生真实纹理、明显按摩油膜、高覆盖、所有可见皮肤、薄层覆盖、连续薄膜、完全透明、明显镜面反射",
+      "recommended_usage": "适用于高光泽美容油肌方向的摄影。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。"
+    },
+    {
+      "id": "SKIN17",
+      "name": "运动健美油光肌",
+      "selections": {
+        "firmness": [
+          "FT03"
+        ],
+        "sheen": "SH07",
+        "constraints": [
+          "SP01",
+          "SP02",
+          "SP03",
+          "SP04",
+          "SP08",
+          "SP09",
+          "SP10",
+          "SP05",
+          "SP06",
+          "SP07"
+        ]
+      },
+      "category": "体表材质",
+      "layers": [
+        {
+          "selections": {
+            "material": [
+              "CV07"
+            ],
+            "area": [
+              "CA05"
+            ],
+            "location": [
+              "CL09"
+            ],
+            "thickness": [
+              "CT01"
+            ],
+            "distribution": [
+              "DS03"
+            ],
+            "physical": [
+              "MP01",
+              "MP09"
+            ]
+          },
+          "custom_values": {},
+          "enabled": true
+        }
+      ],
+      "core_combination": "运动紧实、油润光泽、轻薄护肤油、大面积覆盖、所有可见皮肤、极薄覆盖、连续薄膜、完全透明、明显镜面反射",
+      "description": "运动健美油光肌组合预设。",
+      "visual_effect": "运动紧实、油润光泽、轻薄护肤油、大面积覆盖、所有可见皮肤、极薄覆盖、连续薄膜、完全透明、明显镜面反射",
+      "recommended_usage": "适用于运动健美油光肌方向的摄影。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。"
+    },
+    {
+      "id": "SKIN18",
+      "name": "透明凝胶护肤",
+      "selections": {
+        "texture": "TX02",
+        "constraints": [
+          "SP01",
+          "SP02",
+          "SP03",
+          "SP04",
+          "SP08",
+          "SP09",
+          "SP10",
+          "SP05",
+          "SP06",
+          "SP07"
+        ]
+      },
+      "category": "体表材质",
+      "layers": [
+        {
+          "selections": {
+            "material": [
+              "CV10"
+            ],
+            "area": [
+              "CA03"
+            ],
+            "location": [
+              "CL04"
+            ],
+            "thickness": [
+              "CT03"
+            ],
+            "distribution": [
+              "DS06"
+            ],
+            "physical": [
+              "MP01",
+              "MP05"
+            ]
+          },
+          "custom_values": {},
+          "enabled": true
+        }
+      ],
+      "core_combination": "自然细腻、透明护肤凝胶、局部覆盖、手臂、中等厚度、涂抹纹理、完全透明、中等黏度",
+      "description": "透明凝胶护肤组合预设。",
+      "visual_effect": "自然细腻、透明护肤凝胶、局部覆盖、手臂、中等厚度、涂抹纹理、完全透明、中等黏度",
+      "recommended_usage": "适用于透明凝胶护肤方向的摄影。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。"
+    },
+    {
+      "id": "SKIN19",
+      "name": "身体乳护肤摄影",
+      "selections": {
+        "texture": "TX02",
+        "constraints": [
+          "SP01",
+          "SP02",
+          "SP03",
+          "SP04",
+          "SP08",
+          "SP09",
+          "SP10",
+          "SP05",
+          "SP06",
+          "SP07"
+        ]
+      },
+      "category": "体表材质",
+      "layers": [
+        {
+          "selections": {
+            "material": [
+              "CV11"
+            ],
+            "area": [
+              "CA03"
+            ],
+            "location": [
+              "CL04"
+            ],
+            "thickness": [
+              "CT02"
+            ],
+            "distribution": [
+              "DS06"
+            ],
+            "physical": [
+              "MP03",
+              "MP05"
+            ]
+          },
+          "custom_values": {},
+          "enabled": true
+        }
+      ],
+      "core_combination": "自然细腻、身体乳与润肤霜、局部覆盖、手臂、薄层覆盖、涂抹纹理、不透明、中等黏度",
+      "description": "身体乳护肤摄影组合预设。",
+      "visual_effect": "自然细腻、身体乳与润肤霜、局部覆盖、手臂、薄层覆盖、涂抹纹理、不透明、中等黏度",
+      "recommended_usage": "适用于身体乳护肤摄影方向的摄影。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。"
+    },
+    {
+      "id": "SKIN20",
+      "name": "清洁泡沫摄影",
+      "selections": {
+        "texture": "TX02",
+        "constraints": [
+          "SP01",
+          "SP02",
+          "SP03",
+          "SP04",
+          "SP08",
+          "SP09",
+          "SP10",
+          "SP05",
+          "SP06",
+          "SP07"
+        ]
+      },
+      "category": "体表材质",
+      "layers": [
+        {
+          "selections": {
+            "material": [
+              "CV13"
+            ],
+            "area": [
+              "CA03"
+            ],
+            "location": [
+              "CL05"
+            ],
+            "thickness": [
+              "CT03"
+            ],
+            "distribution": [
+              "DS05"
+            ],
+            "physical": [
+              "MP03"
+            ]
+          },
+          "custom_values": {},
+          "enabled": true
+        }
+      ],
+      "core_combination": "自然细腻、细密清洁泡沫、局部覆盖、手部、中等厚度、局部聚集、不透明",
+      "description": "清洁泡沫摄影组合预设。",
+      "visual_effect": "自然细腻、细密清洁泡沫、局部覆盖、手部、中等厚度、局部聚集、不透明",
+      "recommended_usage": "适用于清洁泡沫摄影方向的摄影。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。"
+    },
+    {
+      "id": "SKIN21",
+      "name": "沙滩湿润肌",
+      "selections": {
+        "evenness": [
+          "EV06"
+        ],
+        "details": [
+          "SD08"
+        ],
+        "sheen": "SH06",
+        "constraints": [
+          "SP01",
+          "SP02",
+          "SP03",
+          "SP04",
+          "SP08",
+          "SP09",
+          "SP10",
+          "SP05",
+          "SP06",
+          "SP07"
+        ]
+      },
+      "category": "体表材质",
+      "layers": [
+        {
+          "selections": {
+            "material": [
+              "CV02"
+            ],
+            "area": [
+              "CA03"
+            ],
+            "location": [
+              "CL04",
+              "CL07"
+            ],
+            "distribution": [
+              "DS02"
+            ],
+            "physical": [
+              "MP01"
+            ]
+          },
+          "custom_values": {},
+          "enabled": true
+        },
+        {
+          "selections": {
+            "material": [
+              "CV17"
+            ],
+            "area": [
+              "CA02"
+            ],
+            "location": [
+              "CL04",
+              "CL07"
+            ],
+            "distribution": [
+              "DS01"
+            ]
+          },
+          "custom_values": {},
+          "enabled": true
+        }
+      ],
+      "core_combination": "轻微晒痕、自然晒痕、湿润光泽、水珠附着、局部覆盖、手臂、腿部、大小液滴、完全透明、细沙附着、少量覆盖、细密点状",
+      "description": "沙滩湿润肌组合预设。",
+      "visual_effect": "轻微晒痕、自然晒痕、湿润光泽、水珠附着、局部覆盖、手臂、腿部、大小液滴、完全透明、细沙附着、少量覆盖、细密点状",
+      "recommended_usage": "适用于沙滩湿润肌方向的摄影。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。"
+    },
+    {
+      "id": "SKIN22",
+      "name": "珠光艺术肌",
+      "selections": {
+        "sheen": "SH08",
+        "constraints": [
+          "SP01",
+          "SP02",
+          "SP03",
+          "SP04",
+          "SP08",
+          "SP09",
+          "SP10",
+          "SP05",
+          "SP06",
+          "SP07"
+        ]
+      },
+      "category": "体表材质",
+      "layers": [
+        {
+          "selections": {
+            "material": [
+              "CV20"
+            ],
+            "area": [
+              "CA03"
+            ],
+            "location": [
+              "CL03"
+            ],
+            "thickness": [
+              "CT01"
+            ],
+            "distribution": [
+              "DS08"
+            ],
+            "physical": [
+              "MP10"
+            ]
+          },
+          "custom_values": {},
+          "enabled": true
+        }
+      ],
+      "core_combination": "珠光肌、珠光颜料、局部覆盖、肩部、极薄覆盖、自然渐变、颗粒反射",
+      "description": "珠光艺术肌组合预设。",
+      "visual_effect": "珠光肌、珠光颜料、局部覆盖、肩部、极薄覆盖、自然渐变、颗粒反射",
+      "recommended_usage": "适用于珠光艺术肌方向的摄影。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。"
+    },
+    {
+      "id": "SKIN23",
+      "name": "金箔艺术肌",
+      "selections": {
+        "texture": "TX02",
+        "constraints": [
+          "SP01",
+          "SP02",
+          "SP03",
+          "SP04",
+          "SP08",
+          "SP09",
+          "SP10",
+          "SP05",
+          "SP06",
+          "SP07"
+        ]
+      },
+      "category": "体表材质",
+      "layers": [
+        {
+          "selections": {
+            "material": [
+              "CV21"
+            ],
+            "area": [
+              "CA02"
+            ],
+            "location": [
+              "CL01"
+            ],
+            "distribution": [
+              "DS09"
+            ],
+            "physical": [
+              "MP03",
+              "MP09"
+            ]
+          },
+          "custom_values": {},
+          "enabled": true
+        }
+      ],
+      "core_combination": "自然细腻、金箔银箔、少量覆盖、面部、不规则斑块、不透明、明显镜面反射",
+      "description": "金箔艺术肌组合预设。",
+      "visual_effect": "自然细腻、金箔银箔、少量覆盖、面部、不规则斑块、不透明、明显镜面反射",
+      "recommended_usage": "适用于金箔艺术肌方向的摄影。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。"
+    },
+    {
+      "id": "SKIN24",
+      "name": "金属体彩肌",
+      "selections": {
+        "texture": "TX02",
+        "constraints": [
+          "SP01",
+          "SP02",
+          "SP03",
+          "SP04",
+          "SP08",
+          "SP09",
+          "SP10",
+          "SP05",
+          "SP06",
+          "SP07"
+        ]
+      },
+      "category": "体表材质",
+      "layers": [
+        {
+          "selections": {
+            "material": [
+              "CV22"
+            ],
+            "area": [
+              "CA04"
+            ],
+            "location": [
+              "CL04"
+            ],
+            "thickness": [
+              "CT02"
+            ],
+            "distribution": [
+              "DS06"
+            ],
+            "physical": [
+              "MP03",
+              "MP09"
+            ]
+          },
+          "custom_values": {},
+          "enabled": true
+        }
+      ],
+      "core_combination": "自然细腻、金属颜料、中等覆盖、手臂、薄层覆盖、涂抹纹理、不透明、明显镜面反射",
+      "description": "金属体彩肌组合预设。",
+      "visual_effect": "自然细腻、金属颜料、中等覆盖、手臂、薄层覆盖、涂抹纹理、不透明、明显镜面反射",
+      "recommended_usage": "适用于金属体彩肌方向的摄影。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。"
+    },
+    {
+      "id": "SKIN25",
+      "name": "彩绘艺术肌",
+      "selections": {
+        "texture": "TX02",
+        "constraints": [
+          "SP01",
+          "SP02",
+          "SP03",
+          "SP04",
+          "SP08",
+          "SP09",
+          "SP10",
+          "SP05",
+          "SP06",
+          "SP07"
+        ]
+      },
+      "category": "体表材质",
+      "layers": [
+        {
+          "selections": {
+            "material": [
+              "CV23"
+            ],
+            "area": [
+              "CA04"
+            ],
+            "location": [
+              "CL04"
+            ],
+            "thickness": [
+              "CT02"
+            ],
+            "distribution": [
+              "DS06"
+            ],
+            "physical": [
+              "MP03"
+            ]
+          },
+          "custom_values": {},
+          "enabled": true
+        }
+      ],
+      "core_combination": "自然细腻、艺术体彩、中等覆盖、手臂、薄层覆盖、涂抹纹理、不透明",
+      "description": "彩绘艺术肌组合预设。",
+      "visual_effect": "自然细腻、艺术体彩、中等覆盖、手臂、薄层覆盖、涂抹纹理、不透明",
+      "recommended_usage": "适用于彩绘艺术肌方向的摄影。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。"
+    },
+    {
+      "id": "SKIN26",
+      "name": "冬日冰雪肌",
+      "selections": {
+        "evenness": [
+          "EV05"
+        ],
+        "details": [
+          "SD04"
+        ],
+        "constraints": [
+          "SP01",
+          "SP02",
+          "SP03",
+          "SP04",
+          "SP08",
+          "SP09",
+          "SP10",
+          "SP05",
+          "SP06",
+          "SP07"
+        ]
+      },
+      "category": "体表材质",
+      "layers": [
+        {
+          "selections": {
+            "material": [
+              "CV24"
+            ],
+            "area": [
+              "CA02"
+            ],
+            "location": [
+              "CL04"
+            ],
+            "distribution": [
+              "DS01"
+            ]
+          },
+          "custom_values": {},
+          "enabled": true
+        },
+        {
+          "selections": {
+            "material": [
+              "CV02"
+            ],
+            "area": [
+              "CA01"
+            ],
+            "location": [
+              "CL04"
+            ],
+            "distribution": [
+              "DS02"
+            ],
+            "physical": [
+              "MP01"
+            ]
+          },
+          "custom_values": {},
+          "enabled": true
+        }
+      ],
+      "core_combination": "自然红晕、局部红晕、冰晶雪粒、少量覆盖、手臂、细密点状、水珠附着、极少量覆盖、大小液滴、完全透明",
+      "description": "冬日冰雪肌组合预设。",
+      "visual_effect": "自然红晕、局部红晕、冰晶雪粒、少量覆盖、手臂、细密点状、水珠附着、极少量覆盖、大小液滴、完全透明",
+      "recommended_usage": "适用于冬日冰雪肌方向的摄影。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。"
+    },
+    {
+      "id": "SKIN27",
+      "name": "矿物泥膜肌",
+      "selections": {
+        "texture": "TX02",
+        "constraints": [
+          "SP01",
+          "SP02",
+          "SP03",
+          "SP04",
+          "SP08",
+          "SP09",
+          "SP10",
+          "SP05",
+          "SP06",
+          "SP07"
+        ]
+      },
+      "category": "体表材质",
+      "layers": [
+        {
+          "selections": {
+            "material": [
+              "CV15"
+            ],
+            "area": [
+              "CA04"
+            ],
+            "location": [
+              "CL01"
+            ],
+            "thickness": [
+              "CT03"
+            ],
+            "distribution": [
+              "DS06"
+            ],
+            "physical": [
+              "MP03",
+              "MP05",
+              "MP08"
+            ]
+          },
+          "custom_values": {},
+          "enabled": true
+        }
+      ],
+      "core_combination": "自然细腻、湿润泥膜、中等覆盖、面部、中等厚度、涂抹纹理、不透明、中等黏度、柔和反射",
+      "description": "矿物泥膜肌组合预设。",
+      "visual_effect": "自然细腻、湿润泥膜、中等覆盖、面部、中等厚度、涂抹纹理、不透明、中等黏度、柔和反射",
+      "recommended_usage": "适用于矿物泥膜肌方向的摄影。",
+      "technical_notes": "区分基础皮肤与覆盖材质；细节随景别变化。"
+    }
+  ],
+  "metadata_version": "2.0",
+  "documentation_version": "2.0",
+  "parameter_guide": "# 肤质与体表材质参数库说明\n\n## 基础肤色\n控制内容：皮肤基础明度\n\n区分基础皮肤与覆盖材质；细节随景别变化。\n\n- **SC01 极白肤色**：基础肤色明度非常高，保留自然血色，不依靠过曝制造白肤效果。\n- **SC02 自然白皙**：整体自然白皙，皮肤明亮，保留真实色彩变化。\n- **SC03 浅肤色**：自然浅色皮肤，具有适度肤色层次。\n- **SC04 自然中等肤色**：基础肤色明度适中，保留自然血色。\n- **SC05 浅小麦色**：略深的自然肤色，具有健康的暖色观感。\n- **SC06 小麦色**：自然小麦色皮肤，保留真实光影与色彩变化。\n- **SC07 蜜糖肤色**：较深的蜜糖色皮肤，色彩温润。\n- **SC08 深棕肤色**：深棕色基础肤色，保留丰富的反光与暗部层次。\n- **SC09 深色肤色**：基础肤色较深，受光区域保留自然色彩与反射层次。\n## 肤色底调\n控制内容：冷暖与粉黄等底调\n\n区分基础皮肤与覆盖材质；细节随景别变化。\n\n- **UT01 冷调**：基础肤色略偏冷，黄色倾向较弱，保留自然血色。\n- **UT02 冷粉调**：肤色具有细微冷粉色底调，整体清透。\n- **UT03 中性调**：肤色冷暖均衡，保留自然皮肤色彩。\n- **UT04 暖调**：肤色具有柔和暖色底调。\n- **UT05 暖黄调**：基础肤色带有自然浅黄色倾向。\n- **UT06 橄榄调**：肤色带有克制的黄绿色底调，保留自然血色。\n- **UT07 桃粉调**：肤色具有柔和的桃粉色倾向。\n- **UT08 金棕调**：肤色具有自然金棕色底调。\n## 肤色均匀度\n控制内容：血色及局部色差\n\n区分基础皮肤与覆盖材质；细节随景别变化。\n\n- **EV01 高度均匀**：基础肤色整体均匀，保留极轻微局部色差。\n- **EV02 自然均匀**：面部与身体基础肤色协调，保留自然局部血色。\n- **EV03 原生肤色**：保留不同身体区域自然存在的肤色差异。\n- **EV04 淡淡血色**：面颊、耳廓及关节处具有轻微自然血色。\n- **EV05 自然红晕**：局部皮肤具有较明显但自然的红润色彩。\n- **EV06 轻微晒痕**：保留不同身体区域因日晒形成的自然色差。\n- **EV07 原始肤色锁定**：保留人物参考图的基础肤色与局部色彩特征。\n## 皮肤纹理\n控制内容：皮肤微观结构\n\n区分基础皮肤与覆盖材质；细节随景别变化。\n\n- **TX01 丝滑细腻**：皮肤表面细腻柔和，微观纹理较轻，保留真实皮肤结构。\n- **TX02 自然细腻**：皮肤纹理细腻自然，近距离可见细小毛孔与局部肤质差异。\n- **TX03 原生真实纹理**：保留真实皮肤微观起伏、毛孔、细纹与自然表面差异。\n- **TX04 高清微观纹理**：近距离合焦区域具有较清楚的皮肤微观结构，细节随景别变化。\n- **TX05 干燥纹理**：皮肤表面具有轻微干燥纹理与局部细小起伏，反光较弱。\n## 毛孔表现\n控制内容：毛孔可见程度\n\n区分基础皮肤与覆盖材质；细节随景别变化。\n\n- **PO01 极细毛孔**：毛孔细小，只有近距离合焦区域隐约可辨。\n- **PO02 自然细腻毛孔**：毛孔大小与疏密符合不同皮肤区域的真实结构。\n- **PO03 清晰自然毛孔**：近处受光区域可见较清楚的毛孔，分布自然。\n- **PO04 微距毛孔**：微距拍摄下可见皮肤毛孔与表面微观起伏。\n- **PO05 景别自适应**：毛孔清晰度随拍摄距离、分辨率与对焦位置变化。\n## 细微汗毛\n控制内容：汗毛与绒毛\n\n区分基础皮肤与覆盖材质；细节随景别变化。\n\n- **VH01 干净细腻**：汗毛不明显，皮肤表面仍保留真实结构。\n- **VH02 自然细小汗毛**：近距离合焦区域隐约可见细小自然汗毛。\n- **VH03 面部绒毛**：面颊、下颌等区域保留细微面部绒毛。\n- **VH04 逆光汗毛**：细小汗毛在实际侧逆光照射下形成轻微亮边。\n- **VH05 湿润汗毛**：汗毛受到水分影响，部分贴合皮肤表面。\n## 皮肤光泽\n控制内容：哑光、水光、油润等\n\n区分基础皮肤与覆盖材质；细节随景别变化。\n\n- **SH01 自然哑光肌**：皮肤反光较弱，以柔和漫反射为主，表面干净细腻。\n- **SH02 柔缎肌**：皮肤具有柔和、细腻的缎面光泽，高光宽而克制。\n- **SH03 自然微光肌**：皮肤具有轻微自然光泽，鼻尖与颧骨出现局部高光。\n- **SH04 韩系水光肌**：皮肤白皙细腻，具有较明显但克制的局部水润高光。\n- **SH05 玻璃肌**：皮肤通透，受光区域呈现较连续的水润反射，保留真实微观纹理。\n- **SH06 湿润光泽**：皮肤表面具有明显湿润反光，高光随光源与身体曲面变化。\n- **SH07 油润光泽**：皮肤表面具有油膜形成的连续反光，光泽较明显，保留底层皮肤纹理。\n- **SH08 珠光肌**：皮肤表面具有细微珠光反射，亮度与色彩随观察角度变化。\n## 局部高光\n控制内容：高光位置与形态\n\n区分基础皮肤与覆盖材质；细节随景别变化。\n\n- **HL01 鼻尖微光**：鼻尖具有细小、柔和的局部高光。\n- **HL02 鼻梁高光**：鼻梁沿实际受光方向形成自然高光。\n- **HL03 颧骨高光**：颧骨受光位置具有柔和的局部光泽。\n- **HL04 额头微光**：额头受光区域具有轻微自然反射。\n- **HL05 唇部水光**：唇部保留自然唇纹与局部湿润高光。\n- **HL06 肩颈高光**：肩部与颈部曲面出现符合光源方向的反射。\n- **HL07 锁骨高光**：锁骨及周围受光位置具有自然局部光泽。\n- **HL08 四肢高光**：手臂与腿部受光曲面出现自然高光。\n- **HL09 全身自适应高光**：所有高光位置由实际光源、表面材质与身体曲面决定。\n## 皮肤通透感\n控制内容：皮下散射与透光观感\n\n区分基础皮肤与覆盖材质；细节随景别变化。\n\n- **SS01 自然皮肤散射**：皮肤保留真实的次表面散射观感与自然色彩层次。\n- **SS02 清透白皙**：白皙皮肤具有柔和通透感，亮暗之间保留自然血色。\n- **SS03 柔和瓷肌**：皮肤色彩干净、细腻，保留真实纹理与自然透光观感。\n- **SS04 玉质通透**：皮肤亮部呈现较明显的柔和通透感，避免蜡质或塑料质感。\n- **SS05 局部透光**：耳廓、指尖等较薄区域在实际逆光下呈现轻微暖红透光。\n## 皮肤紧致度\n控制内容：皮肤张力与褶皱\n\n区分基础皮肤与覆盖材质；细节随景别变化。\n\n- **FT01 自然紧致**：皮肤自然贴合身体结构，保留正常细纹与表面起伏。\n- **FT02 年轻细腻**：成年年轻皮肤具有自然弹性，轮廓细腻。\n- **FT03 运动紧实**：皮肤贴合紧实的身体轮廓，随肌肉状态自然变化。\n- **FT04 柔软自然**：皮肤与软组织形成柔和曲面，保留自然受压变化。\n- **FT05 自然褶皱**：关节、颈部及身体弯曲位置保留符合姿态的细微褶皱。\n- **FT06 成熟肤质**：保留符合人物年龄的自然纹理、细纹与皮肤状态。\n## 皮肤自然细节\n控制内容：雀斑、痣、红晕等\n\n区分基础皮肤与覆盖材质；细节随景别变化。\n\n- **SD01 干净自然肤质**：皮肤整体干净，保留少量不规则的真实肤质差异。\n- **SD02 淡雀斑**：局部皮肤具有少量自然分布的浅色雀斑。\n- **SD03 自然小痣**：指定区域保留少量自然小痣。\n- **SD04 局部红晕**：局部皮肤呈现轻微自然红润。\n- **SD05 细微血管**：较薄皮肤区域隐约可见自然浅表血管。\n- **SD06 自然唇纹**：唇部保留细腻真实的纵向纹理。\n- **SD07 轻微压痕**：衣物或物体接触位置保留符合受力的轻微压痕。\n- **SD08 自然晒痕**：保留日晒造成的局部肤色边界。\n- **SD09 自然生长纹**：指定区域保留细微、自然的皮肤生长纹。\n- **SD10 参考图细节锁定**：保留参考图原有的痣、雀斑及其他肤质特征。\n## 底妆质感\n控制内容：底妆与皮肤融合方式\n\n区分基础皮肤与覆盖材质；细节随景别变化。\n\n- **MK01 原生素颜肌**：不额外添加底妆覆盖，保留自然皮肤状态。\n- **MK02 轻薄裸妆**：底妆轻薄贴合皮肤，保留自然肤质与毛孔。\n- **MK03 韩系水光底妆**：底妆细腻通透，局部呈现柔和水润光泽。\n- **MK04 柔雾底妆**：底妆呈细腻柔雾质感，降低表面油亮反射。\n- **MK05 缎面底妆**：底妆呈自然缎面光泽，亮度均衡。\n- **MK06 高遮瑕底妆**：底妆具有较高覆盖力，仍保留合理表面纹理。\n- **MK07 局部珠光底妆**：指定区域具有细微珠光与角度相关的反射。\n- **MK08 运动后妆面**：妆容受到汗水和活动影响，局部出现自然变化。\n## 皮肤修饰程度\n控制内容：原生肤质、精修、磨皮\n\n区分基础皮肤与覆盖材质；细节随景别变化。\n\n- **RT01 完全原生肤质**：保留自然皮肤纹理与细微肤色差异，不做明显磨皮。\n- **RT02 轻微自然修饰**：轻微均衡肤色，保留主要毛孔与真实纹理。\n- **RT03 自然商业精修**：改善局部肤色与明显瑕疵，保留高低频皮肤结构。\n- **RT04 精致美妆精修**：皮肤整体更加细腻，保留必要的微观纹理与面部体积。\n- **RT05 柔肤写真**：皮肤细节适度柔化，五官与主要结构仍保持清楚。\n- **RT06 高度光洁风格**：皮肤表面高度均匀光洁，属于明显的风格化修饰。\n## 体表覆盖材质\n控制内容：水、油、泡沫、颜料等\n\n区分基础皮肤与覆盖材质；细节随景别变化。\n\n- **CV01 水雾喷淋**：皮肤表面覆盖细小水雾凝结形成的微型水珠，分布自然，底层肤质清楚可见。\n- **CV02 水珠附着**：皮肤表面附着大小不一的透明水珠，水珠具有自然表面张力、折射与局部高光。\n- **CV03 连续水膜**：皮肤表面覆盖薄而透明的连续水膜，局部形成连贯湿润反光，保留底层皮肤色彩。\n- **CV04 淋水流痕**：透明水流沿皮肤曲面和重力方向形成自然流痕，局部汇聚为较大的水滴。\n- **CV05 轻微汗湿**：额头、鼻侧、颈部等区域出现少量细小汗珠，皮肤具有轻微湿润光泽。\n- **CV06 运动大量出汗**：运动后皮肤出现较多汗珠与局部汗液流痕，分布符合出汗部位及身体活动状态。\n- **CV07 轻薄护肤油**：皮肤表面覆盖极薄透明护肤油膜，光泽柔和连贯，底层肤色与纹理清楚可见。\n- **CV08 明显按摩油膜**：皮肤表面具有较明显的透明油膜，反光连续，油膜厚度随涂抹位置自然变化。\n- **CV09 干性美容油**：皮肤表面呈现轻盈油润光泽，反光细腻，缺少明显液滴与厚重油膜。\n- **CV10 透明护肤凝胶**：皮肤表面覆盖透明半流动凝胶，具有一定黏度与厚度，边缘形成自然聚集。\n- **CV11 身体乳与润肤霜**：皮肤表面附着乳白色护肤乳霜，保留自然涂抹纹理与不同吸收程度的色差。\n- **CV12 防晒霜覆盖**：皮肤表面保留浅色防晒霜涂抹痕迹，边缘自然过渡，厚薄分布符合涂抹动作。\n- **CV13 细密清洁泡沫**：皮肤表面附着细密白色清洁泡沫，泡沫具有柔软体积与细小气泡结构。\n- **CV14 透明气泡**：皮肤表面附着大小不一的透明气泡，具有薄膜反射与细微虹彩。\n- **CV15 湿润泥膜**：皮肤表面覆盖湿润矿物泥膜，材质具有不透明度、自然厚度与涂抹纹理。\n- **CV16 干燥泥膜**：泥膜表面逐渐干燥，反光减弱，局部出现自然细小裂纹。\n- **CV17 细沙附着**：细小沙粒不规则附着于皮肤表面，湿润位置颗粒聚集更明显。\n- **CV18 粉末覆盖**：皮肤表面附着细小粉末颗粒，局部形成哑光覆盖，保留自然堆积与脱落边缘。\n- **CV19 细闪亮粉**：皮肤表面附着细小闪光颗粒，亮点随光源与观察角度变化。\n- **CV20 珠光颜料**：皮肤表面覆盖细腻珠光颜料，具有随角度变化的柔和彩色反射。\n- **CV21 金箔银箔**：不规则薄金属箔片附着于皮肤表面，保留真实边缘、褶皱与金属反射。\n- **CV22 金属颜料**：皮肤表面覆盖金属质感颜料，反光随身体曲面与光源变化，保留涂层厚度。\n- **CV23 艺术体彩**：皮肤表面覆盖指定颜色的专业体彩颜料，保留笔触、色彩边界与自然涂层变化。\n- **CV24 冰晶雪粒**：皮肤表面附着少量细小雪粒与冰晶，局部呈现融化水珠与晶体反光。\n## 材质覆盖面积\n控制内容：指定区域的覆盖面积\n\n区分基础皮肤与覆盖材质；细节随景别变化。\n\n- **CA01 极少量覆盖**：材质覆盖指定区域约1%–5%。\n- **CA02 少量覆盖**：材质覆盖指定区域约5%–15%。\n- **CA03 局部覆盖**：材质覆盖指定区域约15%–30%。\n- **CA04 中等覆盖**：材质覆盖指定区域约30%–50%。\n- **CA05 大面积覆盖**：材质覆盖指定区域约50%–75%。\n- **CA06 高覆盖**：材质覆盖指定区域约75%–90%。\n- **CA07 近乎完整覆盖**：材质覆盖指定区域约90%–100%。\n## 材质覆盖厚度\n控制内容：覆盖层厚度\n\n区分基础皮肤与覆盖材质；细节随景别变化。\n\n- **CT01 极薄覆盖**：材质形成极薄表层，底层纹理清楚可见。\n- **CT02 薄层覆盖**：材质具有轻微厚度，保留自然边缘。\n- **CT03 中等厚度**：材质具有可辨认的覆盖厚度与表面结构。\n- **CT04 厚层覆盖**：材质形成明显厚度，局部具有堆积与立体边缘。\n- **CT05 不均匀厚度**：材质厚薄自然变化，局部形成聚集。\n## 材质覆盖位置\n控制内容：覆盖的身体区域\n\n区分基础皮肤与覆盖材质；细节随景别变化。\n\n- **CL01 面部**：材质主要分布在面部。\n- **CL02 颈部**：材质主要分布在颈部。\n- **CL03 肩部**：材质主要分布在肩部。\n- **CL04 手臂**：材质主要分布在手臂。\n- **CL05 手部**：材质主要分布在手部。\n- **CL06 背部**：材质主要分布在背部。\n- **CL07 腿部**：材质主要分布在腿部。\n- **CL08 足部**：材质主要分布在足部。\n- **CL09 所有可见皮肤**：材质主要分布在所有可见皮肤。\n- **CL10 自定义区域**：材质主要分布在自定义区域。\n## 材质分布形态\n控制内容：水珠、液膜、流痕等\n\n区分基础皮肤与覆盖材质；细节随景别变化。\n\n- **DS01 细密点状**：材质以细小、不规则点状结构分布。\n- **DS02 大小液滴**：液滴大小不一，具有自然表面张力。\n- **DS03 连续薄膜**：材质沿皮肤表面形成连续覆盖层。\n- **DS04 重力流痕**：液体沿重力方向及身体曲面形成流动痕迹。\n- **DS05 局部聚集**：材质在合理凹陷与接触位置自然聚集。\n- **DS06 涂抹纹理**：保留手工涂抹形成的方向性纹理。\n- **DS07 飞溅分布**：材质以不规则飞溅点和局部斑块分布。\n- **DS08 自然渐变**：材质覆盖程度从集中区域向外自然减弱。\n- **DS09 不规则斑块**：材质以大小不一、边缘自然的斑块分布。\n## 材质物理特性\n控制内容：透明度、黏度、反射与流动\n\n区分基础皮肤与覆盖材质；细节随景别变化。\n\n- **MP01 完全透明**：材质透明，底层肤色与纹理清楚可见。\n- **MP02 半透明**：材质具有一定透光性，底层肤色部分可见。\n- **MP03 不透明**：材质覆盖区域遮挡底层肤色，保留涂层自身纹理。\n- **MP04 低黏度**：液体流动性较强，沿重力方向自然流动。\n- **MP05 中等黏度**：材质流动较缓慢，具有一定附着性。\n- **MP06 高黏度**：材质具有较强附着性，能够保留一定厚度与涂抹形态。\n- **MP07 低反射**：材质反光较弱，以漫反射为主。\n- **MP08 柔和反射**：材质具有较宽、柔和的反光。\n- **MP09 明显镜面反射**：材质表面具有较清楚的高光与光源反射。\n- **MP10 颗粒反射**：独立颗粒随光源与角度产生局部闪光。\n- **MP11 自然重力流动**：液体分布符合重力、表面张力及接触关系。\n- **MP12 自然干燥**：材质随干燥程度出现合理的光泽、颜色与纹理变化。\n## 头发湿润状态\n控制内容：干发、湿发、滴水\n\n区分基础皮肤与覆盖材质；细节随景别变化。\n\n- **HW01 干爽头发**：头发保持干爽，发束蓬松自然。\n- **HW02 微湿头发**：头发局部微湿，少量发丝自然聚合。\n- **HW03 湿发造型**：头发呈湿发造型，发束具有较明显的聚合与湿润反光。\n- **HW04 完全湿透**：头发整体湿透，蓬松度降低，发束随重力自然垂落。\n- **HW05 发梢滴水**：湿润发束末端聚集透明水滴，水滴符合重力与表面张力。\n- **HW06 汗湿头发**：发际线与颈后头发受到汗水影响，局部自然贴合皮肤。\n## 衣物湿润状态\n控制内容：衣物吸水、色差、重量变化\n\n区分基础皮肤与覆盖材质；细节随景别变化。\n\n- **CW01 干爽衣物**：衣物保持原有干燥材质与自然褶皱。\n- **CW02 局部水渍**：衣物指定位置出现自然吸水色差与不规则湿润边缘。\n- **CW03 雨水打湿**：衣物表面具有自然雨水附着与局部吸水变化。\n- **CW04 大面积湿润**：衣物大面积吸水，颜色、重量与垂坠程度随材质变化。\n- **CW05 完全湿透**：衣物呈现充分吸水后的材质变化，保持原有服装结构与遮盖性。\n- **CW06 运动汗湿**：衣物在合理出汗位置出现自然湿润色差。\n- **CW07 防水材质挂珠**：水珠附着于防水衣物表面，保留真实表面张力。\n- **CW08 湿润材质反光**：衣物湿润后反射特性随实际面料变化。\n## 皮肤物理特性\n控制内容：反射、受力与真实感约束\n\n区分基础皮肤与覆盖材质；细节随景别变化。\n\n- **SP01 真实皮肤结构**：保留自然皮肤微观结构、色彩变化与真实表面起伏。\n- **SP02 自然光源反射**：高光的位置、形状与强度符合实际光源和身体曲面。\n- **SP03 皮肤次表面散射**：保留真实皮肤的柔和透光与色彩层次。\n- **SP04 景别自适应**：皮肤纹理与材质细节随拍摄距离、景别和对焦变化。\n- **SP05 材质分层**：区分底层皮肤与表面覆盖物各自的颜色、反光和纹理。\n- **SP06 重力与表面张力**：液体遵循真实重力、表面张力与附着关系。\n- **SP07 材质接触关系**：覆盖物沿实际皮肤曲面附着，不出现悬浮或穿模。\n- **SP08 肤色一致性**：面部与身体保持协调一致的基础肤色。\n- **SP09 避免塑料肤质**：避免蜡质皮肤、重复毛孔、过度磨皮及不合理的统一反光。\n- **SP10 材质光影一致性**：人物、皮肤覆盖物、头发、衣物与环境遵循同一套光照关系。\n\n## 组合预设\n- **SKIN01 超写实冷白肌**：极白肤色、冷调、自然均匀、原生真实纹理、自然细腻毛孔、景别自适应、自然细小汗毛、自然微光肌、鼻尖微光、自然皮肤散射、完全原生肤质\n- **SKIN02 韩系水光肌**：自然白皙、冷粉调、自然细腻、韩系水光肌、鼻尖微光、颧骨高光、韩系水光底妆、轻微自然修饰\n- **SKIN03 韩系玻璃肌**：极白肤色、冷粉调、自然细腻、玻璃肌、清透白皙、韩系水光底妆、轻微自然修饰\n- **SKIN04 原生素颜肌**：原生肤色、原生真实纹理、自然细腻毛孔、自然细小汗毛、原生素颜肌、完全原生肤质\n- **SKIN05 iPhone真实肤质**：自然白皙、自然均匀、自然细腻、景别自适应、自然微光肌、完全原生肤质\n- **SKIN06 柔雾瓷肌**：极白肤色、自然细腻、自然哑光肌、柔和瓷肌、柔雾底妆、轻微自然修饰\n- **SKIN07 商业美妆精修**：自然均匀、自然细腻、极细毛孔、自然商业精修、缎面底妆\n- **SKIN08 自然小麦肌**：小麦色、暖调、原生肤色、自然微光肌、原生真实纹理\n- **SKIN09 运动健康肌**：淡淡血色、运动紧实、自然微光肌、轻微汗湿、少量覆盖、面部、颈部、细密点状、完全透明、低黏度\n- **SKIN10 运动汗湿肌**：运动紧实、湿润光泽、汗湿头发、运动汗湿、运动大量出汗、中等覆盖、所有可见皮肤、大小液滴、重力流痕、完全透明、低黏度\n- **SKIN11 微湿水光肌**：韩系水光肌、自然细腻、水雾喷淋、局部覆盖、所有可见皮肤、细密点状、完全透明、低黏度\n- **SKIN12 雨中湿身**：湿润光泽、完全湿透、发梢滴水、大面积湿润、连续水膜、高覆盖、所有可见皮肤、极薄覆盖、连续薄膜、完全透明、低黏度、水珠附着、局部覆盖、大小液滴、淋水流痕、少量覆盖、重力流痕\n- **SKIN13 淋水摄影**：湿润光泽、完全湿透、发梢滴水、大面积湿润、连续水膜、高覆盖、所有可见皮肤、极薄覆盖、连续薄膜、完全透明、淋水流痕、局部覆盖、重力流痕、低黏度\n- **SKIN14 水珠微距摄影**：高清微观纹理、微距毛孔、水珠附着、局部覆盖、所有可见皮肤、大小液滴、完全透明\n- **SKIN15 轻薄护肤油肌**：自然微光肌、自然细腻、轻薄护肤油、高覆盖、所有可见皮肤、极薄覆盖、连续薄膜、完全透明、柔和反射\n- **SKIN16 高光泽美容油肌**：油润光泽、原生真实纹理、明显按摩油膜、高覆盖、所有可见皮肤、薄层覆盖、连续薄膜、完全透明、明显镜面反射\n- **SKIN17 运动健美油光肌**：运动紧实、油润光泽、轻薄护肤油、大面积覆盖、所有可见皮肤、极薄覆盖、连续薄膜、完全透明、明显镜面反射\n- **SKIN18 透明凝胶护肤**：自然细腻、透明护肤凝胶、局部覆盖、手臂、中等厚度、涂抹纹理、完全透明、中等黏度\n- **SKIN19 身体乳护肤摄影**：自然细腻、身体乳与润肤霜、局部覆盖、手臂、薄层覆盖、涂抹纹理、不透明、中等黏度\n- **SKIN20 清洁泡沫摄影**：自然细腻、细密清洁泡沫、局部覆盖、手部、中等厚度、局部聚集、不透明\n- **SKIN21 沙滩湿润肌**：轻微晒痕、自然晒痕、湿润光泽、水珠附着、局部覆盖、手臂、腿部、大小液滴、完全透明、细沙附着、少量覆盖、细密点状\n- **SKIN22 珠光艺术肌**：珠光肌、珠光颜料、局部覆盖、肩部、极薄覆盖、自然渐变、颗粒反射\n- **SKIN23 金箔艺术肌**：自然细腻、金箔银箔、少量覆盖、面部、不规则斑块、不透明、明显镜面反射\n- **SKIN24 金属体彩肌**：自然细腻、金属颜料、中等覆盖、手臂、薄层覆盖、涂抹纹理、不透明、明显镜面反射\n- **SKIN25 彩绘艺术肌**：自然细腻、艺术体彩、中等覆盖、手臂、薄层覆盖、涂抹纹理、不透明\n- **SKIN26 冬日冰雪肌**：自然红晕、局部红晕、冰晶雪粒、少量覆盖、手臂、细密点状、水珠附着、极少量覆盖、大小液滴、完全透明\n- **SKIN27 矿物泥膜肌**：自然细腻、湿润泥膜、中等覆盖、面部、中等厚度、涂抹纹理、不透明、中等黏度、柔和反射"
+}

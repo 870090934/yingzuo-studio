@@ -1,0 +1,16 @@
+import {readPalette,type Palette} from './color/color';
+import {validateRecipe,type Recipe} from './color/grading';
+export interface ParameterBlock{ id:string; name:string; text:string; optionIds?:string[];gradingRecipe?:Recipe;designPalette?:Palette; ratio?:'1:1'|'3:4'|'4:3'|'9:16'|'16:9'|'auto' }
+export function parameterBlocks(value:unknown):ParameterBlock[]|undefined{
+ if(value===undefined)return;
+ if(!Array.isArray(value))throw Error('参数配置无效');
+ const seen=new Set();
+ return value.length?value.map(b=>{
+  if(!b||typeof b.id!=='string'||!/^[\w-]{1,100}$/.test(b.id)||seen.has(b.id)||typeof b.name!=='string'||!b.name.trim()||typeof b.text!=='string'||!b.text.trim()||b.text.length>24000)throw Error('参数配置无效或提示词过长');
+  if(b.ratio!==undefined&&(!['3:4','4:3','1:1','16:9','9:16','auto'].includes(b.ratio)||b.id!=='camera_variation'))throw Error('镜头画幅无效');
+  if(b.optionIds!==undefined&&(!Array.isArray(b.optionIds)||!b.optionIds.every((id:unknown)=>typeof id==='string'&&/^[\w-]{1,100}$/.test(id))))throw Error('参数选项编号无效');
+  if(b.gradingRecipe&&(!['image_quality','color_grading'].includes(b.id)||!validateRecipe(b.gradingRecipe)))throw Error('调色配方无效');
+  if(b.designPalette&&(b.id!=='design_palette'||!readPalette(b.designPalette).colors.some(c=>c.weight>0)))throw Error('设计配色无效');
+  seen.add(b.id);return {...(b.designPalette?{designPalette:readPalette(b.designPalette)}:{}),...(b.gradingRecipe?{gradingRecipe:structuredClone(b.gradingRecipe)}:{}),id:b.id,name:b.name,text:b.text,...(b.optionIds?{optionIds:[...new Set<string>(b.optionIds)]}:{}),...(b.ratio?{ratio:b.ratio}:{})};
+ }):undefined;
+}

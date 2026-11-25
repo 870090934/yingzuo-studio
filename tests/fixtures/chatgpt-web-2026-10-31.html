@@ -1,0 +1,33 @@
+<!-- Reduced fixture based on the live page inspected on 2026-10-31.
+     Attributes and grouping are observed; IDs, text and URLs are test data.
+     This is not a full captured page or a live integration test. -->
+<main>
+  <div data-turn-key="fixture-turn">
+    <div data-content-search-turn-key="fallback-turn-1">
+      <div><div data-talvt-turn-state="complete"><div>
+        <div><div><h4 data-conversation-role="user">你说：</h4><p>[映作任务 current]</p>
+          <img alt="已生成图像 1" src="https://chatgpt.com/input-one.png">
+          <img alt="用户附件" src="https://chatgpt.com/input-two.png">
+        </div></div>
+        <div><h4 data-conversation-role="assistant" tabindex="-1">ChatGPT说：</h4>
+          <div data-chatgpt-search-message-ids="fixture-message"><div><div data-testid="generated-image-gallery">
+            <div><div data-web-image-tile="true" data-image-transparency-backdrop-scope>
+              <button data-testid="generated-image-preview" aria-label="已生成图像 1" aria-hidden="false" type="button">
+                <img alt="已生成图像 1" width="1448" height="1086" src="blob:https://chatgpt.com/fixture-result">
+              </button>
+            </div></div>
+          </div></div></div>
+        </div>
+      </div></div></div>
+    </div>
+  </div>
+  <form data-chatgpt-composer data-composer-placement="thread" data-thread-find-composer="true">
+    <div data-composer-body><div data-composer-footer-responsive><div data-composer-input>
+      <div data-composer-input-layout="single-line"><div contenteditable="true" aria-multiline="true" role="textbox" class="ProseMirror" data-composer-markdown aria-label="询问 ChatGPT"><p><br></p></div></div>
+    </div><button type="button" aria-label="发送"></button></div></div>
+    <input class="hidden" accept="image/*" aria-label="拍照" capture="environment" type="file">
+    <input class="hidden" accept="image/*,video/*" aria-label="附加照片或视频" multiple type="file">
+    <input class="hidden" accept="image/*" aria-label="添加照片" multiple type="file">
+    <input class="hidden" aria-label="附加文件" multiple type="file">
+  </form>
+</main>

@@ -1,0 +1,251 @@
+import {StudioDialog,type StudioResult} from './color-studio/Studio';
+import {applyColors,clearColor,colorTargets} from '../shared/color/mapping';
+import {VariableHelp,LibraryHelp,PresetHelp,ParameterNotes} from './ParameterHelp';
+import {matchesHelp} from '../shared/parameter-help';
+import {ParameterReference} from './ParameterReference';
+import {retainLockedFields} from '../shared/parameter-locks';
+
+import {changeCoordinates} from '../shared/light-position';
+import {useEffect,useRef,useState} from 'react';
+import {builtinLibraries,parameterGroups} from '../shared/parameter-catalog';
+import {blank,changeFoundation,effective,fromPreset,initialConfig,original,preview,randomChoice,readLibrary,type Choice,type Fields,type Layer,type ConfigState,type Library,type Preset,type Variable} from '../shared/configurator';
+import type {ParameterBlock} from '../shared/parameter-blocks';
+import {downloadBlob,rpc} from './api';
+import {Field} from './common';
+import {ParameterDataEditor} from './ParameterDataEditor';
+import {activeField,referencesOf,selectAttribute,updateCover} from '../shared/configurator';
+import {matchQualityDevice,qualityContextWarnings} from '../shared/image-quality';
+
+type Saved={id:string;version:number;config:ConfigState};
+type Props={initialId:string;activeBlocks?:ParameterBlock[];notify:(text:string,error?:boolean)=>void;onApply:(block:ParameterBlock,append:boolean)=>void};
+let pendingSave=Promise.resolve();
+const categories=(l:Library,p:Preset)=>p.category||(p.custom?'我的预设':l.name);
+function cleanChoice(lib:Library,c:Choice):Choice{
+ const out=blank();if(c.gradingRecipe&&lib.variables.some(v=>v.id==='grading'))out.gradingRecipe=structuredClone(c.gradingRecipe);if(c.colors)out.colors=Object.fromEntries(Object.entries(c.colors).filter(([id])=>lib.variables.some(v=>v.id===id)));if(c.supplement)out.supplement=c.supplement;
+ for(const v of lib.variables){
+  if(Object.hasOwn(c.selections,v.id))out.selections[v.id]=c.selections[v.id].filter(id=>id===original||v.options.some(o=>o.id===id));
+  if(v.allow_custom&&Object.hasOwn(c.custom_values,v.id))out.custom_values[v.id]=c.custom_values[v.id];
+ }
+ if(c.layers)out.layers=c.layers.map(l=>({...cleanChoice(lib,l),instanceId:l.instanceId,enabled:l.enabled}));
+ return out;
+}
+function blockRatio(lib:Library,c:Choice):ParameterBlock['ratio']{
+ if((lib.source_library_id??lib.library_id)!=='camera_variation')return;
+ const id=effective(lib,c).aspect_ratio?.[0];if(!id&&!c.custom_values.aspect_ratio)return;
+ const line=c.custom_values.aspect_ratio||lib.variables.find(v=>v.id==='aspect_ratio')?.options.find(o=>o.id===id)?.name||'';
+ return (['1:1','3:4','4:3','9:16','16:9'] as const).find(r=>line.match(/\d+(?:\.\d+)?:\d+/)?.[0]===r)??'auto';
+}
+export function VerticalConfigurator({initialId,activeBlocks=[],notify,onApply}:Props){
+ const [id,setId]=useState(initialId),[ready,setReady]=useState(false),[loadError,setLoadError]=useState('');
+ const [records,setRecords]=useState<Record<string,ConfigState>>({});const versions=useRef<Record<string,number>>({});
+ const [query,setQuery]=useState(''),[category,setCategory]=useState(''),[stars,setStars]=useState(false);
+ const [name,setName]=useState(''),[cat,setCat]=useState(''),[presetImage,setPresetImage]=useState('');
+ const [saveOpen,setSaveOpen]=useState(false),[saving,setSaving]=useState(false);
+ const nameInput=useRef<HTMLInputElement>(null);
+ useEffect(()=>{if(saveOpen){nameInput.current?.focus();nameInput.current?.select();}},[saveOpen]);
+ const [showHelp,setShowHelp]=useState(false);
+ const [explain,setExplain]=useState(()=>localStorage.getItem('photography.showParameterNotes')==='on');
+
+ const picker=useRef<HTMLInputElement>(null);
+ useEffect(()=>{let live=true;pendingSave.then(()=>rpc<Saved[]>('parameters.list')).then(rows=>{
+  if(!live)return;const data:Record<string,ConfigState>={};
+  for(const row of rows){data[row.id]=row.config;versions.current[row.id]=row.version;}
+  setRecords(data);setReady(true);
+ }).catch(e=>live&&setLoadError(e.message));return ()=>{live=false;};},[]);
+ const lib=records[id]?.library??builtinLibraries[id],state=records[id]??initialConfig(lib);
+ const [colorTarget,setColorTarget]=useState<string>(),[colorUndo,setColorUndo]=useState<{before:Choice;after:Choice;id:string}>();
+ const {choice}=state,values=effective(lib,choice),result=preview(lib,choice,state.compact);
+ const qualityLibrary=(lib.source_library_id??id)==='image_quality';
+ if(qualityLibrary)result.issues.push(...qualityContextWarnings(result.codes,activeBlocks));
+ const helpProps={lib,notify,save:(library:Library)=>update({library:readLibrary(library)})};
+ const selected=lib.presets.find(p=>p.id===state.preset);
+ const targets=colorTargets(lib,choice,state.lockedVariables);
+ function acceptStudio(v:StudioResult){
+  let next:Choice;
+  if(v.kind==='recipe'){
+   if(!qualityLibrary||state.lockedVariables?.some(k=>k==='grading'||k.startsWith('grading_')))return;
+   next=structuredClone(choice);next.gradingRecipe=structuredClone(v.recipe);next.selections.grading=[];next.custom_values.grading=v.text;
+   clearColor(next,'grading');
+  }else{
+   const picks=v.kind==='single'?{[colorTarget!]:v.id}:v.picks;
+   next=applyColors(lib,choice,state.lockedVariables??[],v.palette,picks);
+   if(qualityLibrary)delete next.gradingRecipe;
+  }
+  setColorUndo({before:choice,after:next,id});update({choice:next,preset:''});setColorTarget(undefined);
+ }
+ function persist(key:string,next:ConfigState){
+  const saving=pendingSave.then(async()=>{versions.current[key]=await rpc<number>('parameters.save',{id:key,version:versions.current[key]??0,config:next});});
+  pendingSave=saving.catch(()=>{});
+  return saving;
+ }
+ function updateAt(key:string,next:ConfigState){
+  setRecords(all=>({...all,[key]:next}));
+  void persist(key,next).catch(e=>notify('保存参数失败：'+e.message,true));
+ }
+ function update(patch:Partial<ConfigState>){updateAt(id,{...state,...patch});}
+ function switchTo(key:string){setSaveOpen(false);setId(key);setShowHelp(false);setQuery('');setCategory('');setStars(false);setName('');setCat('');setPresetImage('');}
+ function pick(p:Preset){setSaveOpen(false);update({choice:retainLockedFields(lib,choice,fromPreset(p),state.lockedVariables),preset:p.id});setName(p.name);setCat(p.category??'');setPresetImage(p.preview_image??'');}
+ function setField(v:Variable,ids:string[],custom?:string){
+  const next=changeFoundation(lib,choice,v,ids,selected);
+  clearColor(next,v.id);if(v.id==='grading'||v.parent_variable==='grading')delete next.gradingRecipe;
+  next.selections[v.id]=ids;
+  if(custom===undefined)delete next.custom_values[v.id];else next.custom_values[v.id]=custom;
+  if(qualityLibrary&&v.id==='device'&&ids.length===1)matchQualityDevice(lib,next,ids[0],state.lockedVariables??[]);
+  update({choice:retainLockedFields(lib,choice,next,state.lockedVariables),...(qualityLibrary&&!selected?.custom?{preset:''}:{})});
+ }
+ function openSave(){
+  if(saveOpen){nameInput.current?.focus();return;}
+  setName(selected?.custom?selected.name:selected?selected.name+' · 我的组合':'我的'+lib.name.replace(/参数库$/,'')+'组合');
+  setCat(selected?.custom?selected.category??'我的预设':'我的预设');
+  setPresetImage(selected?.custom?selected.preview_image??'':'');setSaveOpen(true);
+ }
+ async function savePreset(asNew:boolean){
+  const title=name.trim();if(!title||saving)return;
+  const edit=selected?.custom&&!asNew?selected:undefined;
+  const p:Preset={...edit,...fromPreset(choice),id:edit?.id??'P-'+crypto.randomUUID(),name:title,
+   category:cat.trim()||'我的预设',preview_image:selected?.custom?selected.preview_image:undefined,reference_images:selected?.custom?selected.reference_images:undefined,custom:true};
+  updateCover(p,presetImage.trim());
+  setSaving(true);
+  try{
+   const library=readLibrary({...lib,presets:[p,...lib.presets.filter(x=>x.id!==p.id)]});
+   const next={...state,library,preset:p.id,favorites:[...new Set([...state.favorites,p.id])]};
+   await persist(id,next);setRecords(all=>({...all,[id]:next}));setQuery('');setCategory('');setStars(true);setSaveOpen(false);
+   notify('已保存到收藏：'+title);
+  }catch(e){notify('组合保存失败：'+(e as Error).message,true);}
+  finally{setSaving(false);}
+ }
+ function deletePreset(){
+  if(!selected?.custom||!window.confirm('删除自定义预设「'+selected.name+'」？'))return;setSaveOpen(false);
+  update({library:{...lib,presets:lib.presets.filter(p=>p.id!==selected.id),default_preset:lib.default_preset===selected.id?undefined:lib.default_preset},favorites:state.favorites.filter(x=>x!==selected.id),preset:''});setName('');
+ }
+ async function importFile(file:File){
+  try{const library=readLibrary(JSON.parse(await file.text()));if(builtinLibraries[library.library_id]||records[library.library_id]){
+    if(!window.confirm('该编号已存在。将导入为独立副本，保留原库及其中的自定义配置。继续？'))return;
+    library.source_library_id??=library.library_id;
+    library.library_id='lib-'+crypto.randomUUID();library.name+='（导入副本）';
+   }
+   updateAt(library.library_id,{...initialConfig(library),library});switchTo(library.library_id);notify('已导入「'+library.name+'」');
+  }catch(e){notify('导入失败：'+(e as Error).message,true);}
+ }
+ function apply(append:boolean){
+  try{
+   if(result.issues.length&&!window.confirm(result.issues.join('\n')+'\n仍使用这组参数？'))return;
+   const blockId=lib.source_library_id??id;
+   const options=new Set(lib.variables.flatMap(v=>v.options.map(o=>o.id)));
+   const optionIds=result.codes.map(code=>code.split('·').at(-1)!).filter(code=>options.has(code));
+   onApply({...(choice.gradingRecipe?{gradingRecipe:choice.gradingRecipe}:{}),id:blockId,name:lib.name,text:result.text,ratio:blockRatio(lib,choice),...(['camera_variation','lighting'].includes(blockId)?{optionIds:[...new Set(optionIds)]}:{})},append);
+  }catch(e){notify((e as Error).message,true);}
+ }
+ function replaceLayer(index:number,layer:Layer){
+  const layers=[...choice.layers??[]];layers[index]=layer;
+  update({choice:retainLockedFields(lib,choice,{...choice,layers},state.lockedVariables)});
+ }
+ function changeLayers(index:number,action:'copy'|'up'|'down'|'remove'){
+  const layers=[...choice.layers??[]];
+  if(action==='copy'){const copy=structuredClone(layers[index]);copy.instanceId=crypto.randomUUID();for(const b of Object.values(copy.colors??{}))b.target_id=copy.instanceId;layers.splice(index+1,0,copy);}
+  else if(action==='remove')layers.splice(index,1);
+  else {const to=index+(action==='up'?-1:1);[layers[index],layers[to]]=[layers[to],layers[index]];}
+  update({choice:{...choice,layers}});
+ }
+ function renderVariable(v:Variable,index:number|undefined,layerIndex?:number){
+  const layer=layerIndex===undefined?undefined:choice.layers?.[layerIndex]??{...blank(),enabled:true};
+  const current:Fields=layer??choice;
+  const assign=(v:Variable,ids:string[],custom?:string)=>{
+   if(!layer||layerIndex===undefined){setField(v,ids,custom);return;}
+   if(lib.repeat?.kind==='lighting'&&v.id==='coordinate'&&ids[0]?.startsWith('CO_')){replaceLayer(layerIndex,changeCoordinates(choice,layer,ids[0]));return;}
+   const next=structuredClone(layer);clearColor(next,v.id);if(v.id==='LC'&&!ids.includes('LC13'))delete next.custom_values.rgb;if(v.id==='LK'&&(ids.length||custom?.trim())&&next.colors?.rgb){if(state.lockedVariables?.some(id=>id==='LC'||id==='rgb')){notify('RGB 灯色已锁定',true);return;}delete next.colors.rgb;delete next.custom_values.rgb;delete next.custom_values.LC;next.selections.LC=[];}next.selections[v.id]=ids;
+   if(custom===undefined)delete next.custom_values[v.id];else next.custom_values[v.id]=custom;
+   replaceLayer(layerIndex,next);
+  };
+  const ids=(layer?.selections??values)[v.id]??[],custom=Object.hasOwn(current.custom_values,v.id),multi=v.selection_type==='multi',mode=custom?'custom':ids.includes(original)?original:multi&&ids.length?'selected':ids[0]??'';
+  const info=<VariableHelp {...helpProps} v={v} ids={ids}/>;
+
+  const numeric=v.number;
+  const input=numeric?<input key={String(layerIndex)+v.id+String(current.custom_values[v.id]??'')} aria-label={v.name+'数值'} type="number" min={numeric.min} max={numeric.max} step={numeric.step} defaultValue={current.custom_values[v.id]??''} onBlur={e=>{
+   if(!e.target.validity.valid){notify(v.name+'的范围为 '+numeric.min+' 至 '+numeric.max,true);e.target.value=current.custom_values[v.id]??'';return;}
+   if(e.target.value!==(current.custom_values[v.id]??''))assign(v,[],e.target.value||undefined);
+  }} placeholder={numeric.min+' 至 '+numeric.max+' '+numeric.unit}/>:null;
+  const free=!v.options.length&&(v.text_only||numeric);
+  const locked=state.lockedVariables?.includes(v.id);
+  const parentLocked=!!v.parent_variable&&state.lockedVariables?.includes(v.parent_variable);
+  return <div className="vc-control" key={layerIndex??v.id}>
+  {layer&&<span className="vc-layer-name">{lib.repeat!.label} {layerIndex!+1}{!layer.enabled?' · 已停用':''}</span>}
+  <div className="vc-line"><h3>{index!==undefined&&<small>{String(index+1).padStart(2,'0')}</small>} {v.name}{v.required?' *':''}</h3>
+  <p className="pc-control-content">{v.control_content}</p>
+  <fieldset disabled={locked||parentLocked||layer?.enabled===false||(!!layer&&!!lockedLighting)}>
+  {free?(input??<input aria-label={v.name} value={current.custom_values[v.id]??''} onChange={e=>assign(v,[],e.target.value)}/>):<select aria-label={v.name} value={mode} onChange={e=>{
+   const value=e.target.value;if(value==='custom')assign(v,[],'');else if(value==='selected')assign(v,v.options.slice(0,1).map(o=>o.id));else assign(v,value?[value]:[]);
+  }}><option value="">不指定</option><option value={original}>沿用原设定</option>{multi?<option value="selected">选择属性</option>:v.options.map(o=><option key={o.id} value={o.id}>{o.id} ｜ {o.name}</option>)}{v.allow_custom&&<option value="custom">自定义</option>}</select>}
+  {!free&&custom&&numeric&&input}
+  {custom&&lib.repeat?.kind==='skin'&&v.id==='area'&&<input aria-label="调节区域覆盖比例" type="range" min="1" max="100" defaultValue={current.custom_values.area||50} key={current.custom_values.area??''} onPointerUp={e=>assign(v,[],e.currentTarget.value)} onKeyUp={e=>assign(v,[],e.currentTarget.value)}/>}{!free&&custom&&!numeric&&<textarea aria-label={v.name+'自定义内容'} value={current.custom_values[v.id]} onChange={e=>assign(v,[],e.target.value)} placeholder="输入此项提示词" rows={2}/>}
+  {multi&&!custom&&mode!==original&&<div className="pc-chips">{v.options.map(o=><label title={o.description||o.prompt} key={o.id}><input type="checkbox" checked={ids.includes(o.id)} onChange={e=>{
+   assign(v,selectAttribute(v,ids,o,e.target.checked));
+  }}/>{o.id} ｜ {o.name}</label>)}</div>}
+  </fieldset>
+  <button type="button" className="vc-lock text-button" aria-label={'锁定'+v.name} aria-pressed={!!locked} onClick={()=>update({lockedVariables:locked?state.lockedVariables?.filter(k=>k!==v.id):[...state.lockedVariables??[],v.id]})}>{locked?'已锁定':'锁定'}</button></div>
+  {((v.id==='LC'||v.id==='material'&&lib.repeat?.kind==='skin')&&layerIndex!==undefined||v.id==='grading'&&qualityLibrary)&&<div className="actions">{targets.filter(t=>layerIndex===undefined||t.index===layerIndex).map(t=><button type="button" className="button small" disabled={t.locked} key={t.target_id} onClick={()=>setColorTarget(t.target_id)}><i style={{background:/^#[0-9a-f]{6}$/i.test(t.before)?t.before:'#b99eaa',width:14,height:14,borderRadius:4}}/>{t.label} · 编辑色盘</button>)}</div>}
+  {explain&&<ParameterNotes v={v} ids={custom?[]:ids}/>}
+  {!custom&&v.options.filter(o=>ids.includes(o.id)).flatMap(o=>referencesOf(o).map((image,i)=><ParameterReference key={o.id+i+image.src.slice(-32)} src={image.src} name={o.name}/>))}
+  {info}
+  </div>;
+ }
+ if(loadError)return <p role="alert">{loadError}</p>;if(!ready)return <p>正在读取参数库…</p>;
+
+ const lockedLighting=lib.repeat?.kind==='lighting'&&!choice.custom_values.LM?.trim()&&values.LM?.includes('LM10');
+
+ const libraries={...builtinLibraries,...Object.fromEntries(Object.entries(records).filter(([,v])=>v.library).map(([k,v])=>[k,v.library!]))};
+ return <div className="pc-workspace vc-workspace" inert={saving} aria-busy={saving}>
+ {colorTarget&&<StudioDialog targets={targets} focusTarget={colorTarget} allowRecipe={qualityLibrary&&!state.lockedVariables?.some(k=>k==='grading'||k.startsWith('grading_'))} initialRecipe={choice.gradingRecipe} initialPalette={(choice.layers?.find(l=>l.instanceId===colorTarget)?.colors?.rgb??Object.values(choice.colors??{})[0])?.palette} onApply={acceptStudio} onClose={()=>setColorTarget(undefined)}/>}
+ <header className="pc-toolbar"><select aria-label="参数库" value={id} onChange={e=>switchTo(e.target.value)}>{Object.values(libraries).map(l=><option key={l.library_id} value={l.library_id}>{l.name}</option>)}</select><div className="actions">
+ <label className="vc-switch"><input type="checkbox" role="switch" checked={explain} onChange={e=>{setExplain(e.target.checked);localStorage.setItem('photography.showParameterNotes',e.target.checked?'on':'off');}}/>显示参数讲解</label>
+ <button className="text-button" onClick={()=>{const initial=initialConfig(lib);update({choice:initial.choice,preset:initial.preset,lockedVariables:[]});setSaveOpen(false);setName('');}}>全部重置</button>
+ <button type="button" className="button small" aria-expanded={showHelp} onClick={()=>setShowHelp(open=>!open)}>{showHelp?'关闭参数帮助':'参数帮助'}</button>
+ <button className="button small" onClick={()=>{setSaveOpen(false);let c=randomChoice(lib);for(let i=0;i<24&&preview(lib,c).issues.length;i++)c=randomChoice(lib);update({choice:retainLockedFields(lib,choice,c,state.lockedVariables),preset:''});setName('');}}>随机组合</button>
+ <button className="text-button" onClick={()=>picker.current?.click()}>导入 JSON</button><input ref={picker} type="file" accept=".json,application/json" hidden onChange={e=>{const f=e.target.files?.[0];if(f)void importFile(f);e.target.value='';}}/>
+ <button className="text-button" onClick={()=>downloadBlob(new Blob([JSON.stringify(lib,null,2)],{type:'application/json'}),lib.name+'.json')}>导出 JSON</button></div></header>
+ <div className="vc-columns"><aside className="vc-sidebar" aria-label="预设管理"><div className="vc-preset"><Field label="快捷组合预设"><select aria-label="快捷组合预设" value={state.preset} onChange={e=>{const p=lib.presets.find(p=>p.id===e.target.value);if(p)pick(p);}}>
+ <option value="" disabled>自定义组合</option>{lib.presets.map(p=><option key={p.id} value={p.id}>{p.id} ｜ {p.name}</option>)}</select></Field>
+ {selected?.core_combination&&<p className="pc-control-content">{selected.core_combination}</p>}
+ {selected&&referencesOf(selected).map((image,i)=><ParameterReference key={id+selected.id+i+image.src.slice(-32)} src={image.src} name={selected.name}/>)}</div>
+ <section className="pc-presets"><div className="pc-heading"><h3>组合预设</h3><button className="text-button" onClick={()=>update({cards:!state.cards})}>{state.cards?'列表视图':'卡片视图'}</button></div>
+ <input aria-label="搜索预设" placeholder="搜索名称或编号" value={query} onChange={e=>setQuery(e.target.value)}/><div className="actions"><select aria-label="预设分类" value={category} onChange={e=>setCategory(e.target.value)}><option value="">全部分类</option>{[...new Set(lib.presets.map(p=>categories(lib,p)))].map(s=><option key={s}>{s}</option>)}</select><label><input type="checkbox" checked={stars} onChange={e=>setStars(e.target.checked)}/>收藏</label></div>
+ <div className={'pc-preset-list '+(state.cards?'cards':'')}>{lib.presets.filter(p=>(!stars||state.favorites.includes(p.id))&&(!category||categories(lib,p)===category)&&matchesHelp(p,query)).map(p=><div className={'pc-preset '+(state.preset===p.id?'selected':'')} key={p.id}>
+ <button className="pc-preset-pick" onClick={()=>pick(p)}>{p.preview_image&&<img src={p.preview_image} alt=""/>}<small>{p.id}</small><span>{p.name}</span>{p.core_combination&&(state.preset===p.id||state.cards)&&<small className="pc-core" title={p.core_combination}>{p.core_combination}</small>}</button><button className="text-button" aria-label={'收藏 '+p.name} aria-pressed={state.favorites.includes(p.id)} onClick={()=>update({favorites:state.favorites.includes(p.id)?state.favorites.filter(x=>x!==p.id):[...state.favorites,p.id]})}>{state.favorites.includes(p.id)?'★':'☆'}</button></div>)}</div>
+ {selected&&<PresetHelp key={selected.id} {...helpProps} id={selected.id}/>}</section></aside>
+ <section className="vc-middle" aria-label="参数编辑"><div className="pc-heading"><h3>参数配置</h3></div>
+ {showHelp&&<LibraryHelp key={'help:'+id} {...helpProps}/>}
+ {lib.repeat&&<section className="vc-layers"><h3>{lib.repeat.kind==='skin'?'体表材质层':'光源列表'}</h3>
+ {lockedLighting&&<p>已锁定原图光影。切换照明模式后可调整灯具。</p>}
+ {(choice.layers??[]).map((l,i)=><div key={i} className="actions vc-layer-actions"><strong>{lib.repeat!.label} {i+1}</strong>
+ <label><input type="checkbox" disabled={!!lockedLighting} checked={l.enabled} onChange={e=>replaceLayer(i,{...l,enabled:e.target.checked})}/>启用</label>
+ <button onClick={()=>changeLayers(i,'up')} disabled={!!lockedLighting||!i}>上移</button><button onClick={()=>changeLayers(i,'down')} disabled={!!lockedLighting||i===(choice.layers?.length??0)-1}>下移</button><button disabled={!!lockedLighting} onClick={()=>changeLayers(i,'copy')}>复制</button><button disabled={!!lockedLighting} onClick={()=>changeLayers(i,'remove')}>移除</button></div>)}
+ <button className="button small" disabled={!!lockedLighting} onClick={()=>update({choice:{...choice,layers:[...choice.layers??[],{...blank(),enabled:true}]}})}>添加{lib.repeat.label}</button>
+ </section>}
+ <section className="vc-fields" aria-label="参数配置">{parameterGroups(lib).map(({variable,auxiliary},index)=>
+  <section key={id+':'+variable.id} className="vc-variable" data-variable={variable.id}>
+  {[variable,...auxiliary].filter(v=>activeField(v,values,choice.custom_values)).map(v=><div key={v.id} className={v===variable?'vc-primary-field':'vc-aux-field'}>
+   {lib.repeat&&v.scope===lib.repeat.scope?Array.from({length:Math.max(1,choice.layers?.length??0)},(_,i)=>renderVariable(v,v===variable?index:undefined,i)):renderVariable(v,v===variable?index:undefined)}
+  </div>)}
+  </section>)}</section>
+ <ParameterDataEditor key={id} lib={lib} notify={notify} onSave={library=>update({library,choice:cleanChoice(library,choice),lockedVariables:state.lockedVariables?.filter(key=>library.variables.some(v=>v.id===key))})}/>
+ </section>
+ <section className="pc-preview"><h3>提示词预览</h3><div className="pc-modes">{[false,true].map(short=><button key={String(short)} aria-pressed={state.compact===short} onClick={()=>update({compact:short})}>{short?'精简':'完整'}</button>)}</div>
+ <Field label="自定义补充要求"><textarea rows={2} value={choice.supplement??''} placeholder="填写本次组合的额外要求" onChange={e=>update({choice:{...choice,supplement:e.target.value}})}/></Field>
+ {colorUndo?.id===id&&choice===colorUndo.after&&<button className="text-button" onClick={()=>{update({choice:colorUndo.before});setColorUndo(undefined);}}>撤销色彩应用</button>}<small className="pc-codes">{result.codes.join(' · ')||'尚未选择参数'}</small><textarea aria-label="参数提示词预览" rows={11} readOnly value={result.text}/>
+ {result.issues.map(m=><p className="pc-warning" key={m}>{m}</p>)}{result.missing.length>0&&<p className="pc-warning">请填写{result.missing.join('、')}</p>}
+ <div className="actions"><button className="button small" disabled={!result.text} onClick={()=>navigator.clipboard.writeText(result.text).then(()=>notify('已复制提示词'),e=>notify(e.message,true))}>复制提示词</button>
+ <button className="button small" onClick={openSave}>保存组合</button>
+</div>
+ {saveOpen&&<form className="pc-save pc-save-combination" onSubmit={e=>{e.preventDefault();void savePreset(false);}}>
+ <Field label="组合名称"><input ref={nameInput} required value={name} onChange={e=>setName(e.target.value)}/></Field>
+ <div className="actions"><button className="button small" type="submit" disabled={!name.trim()||saving}>{selected?.custom?'更新收藏':'保存到收藏'}</button>
+ {selected?.custom&&<button type="button" disabled={!name.trim()||saving} onClick={()=>void savePreset(true)}>另存为新组合</button>}
+ <button type="button" onClick={()=>setSaveOpen(false)}>取消</button></div>
+ <details><summary>更多选项</summary><Field label="分类"><input value={cat} onChange={e=>setCat(e.target.value)}/></Field>
+ <Field label="预览图地址（可选）"><input value={presetImage} onChange={e=>setPresetImage(e.target.value)}/></Field>
+ {selected?.custom&&<button type="button" onClick={deletePreset}>删除这个组合</button>}</details></form>}
+
+ {blockRatio(lib,choice)&&<small className="pc-codes">生图画幅 · {blockRatio(lib,choice)==='auto'?'按镜头提示词取景，实际尺寸由模型决定':blockRatio(lib,choice)}</small>}
+ <div className="pc-apply"><button className="primary" disabled={!result.text||!!result.missing.length} onClick={()=>apply(false)}>应用到本次生图</button><button className="button" disabled={!result.text||!!result.missing.length} onClick={()=>apply(true)}>追加到主提示词</button></div>
+ </section></div></div>;
+}
