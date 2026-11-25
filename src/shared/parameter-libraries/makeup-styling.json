@@ -1,0 +1,1588 @@
+{
+  "library_id": "makeup_styling",
+  "name": "妆造方案",
+  "version": "1.0.0",
+  "parameter_guide": "# 妆造方案使用指南\n## 先定范围\n从空白按部位任选，或在左栏载入整套、只载入妆容、只载入发型与发色。锁定发色后换组合，当前发色保留。\n## 对照已采用的条件\n肤色、肤理、全脸底妆和湿发由肤质参数控制。眼线、眼影、唇色、唇部质地可分别调整。发饰固定位置只作用于已指定的实体。\n## 使用本次结果\n不指定会从两种预览移除该部位。沿用原设定会明确保留此项。预览满意时应用到本次生图，可另存常用组合。\n",
+  "template": {
+    "prefix": "仅调整所选妆发部位。维持已确定的脸型、五官结构、固有肤色与其余造型设定。局部彩妆的反光遵循现场照明，沿用已采用的全脸底妆和肤质。",
+    "suffix": ""
+  },
+  "default_selections": {
+    "brow": []
+  },
+  "variables": [
+    {
+      "id": "brow",
+      "name": "眉妆",
+      "group": "眉眼",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "控制着色、毛流与眉峰的描画。沿着原有眉骨确定位置。",
+      "options": [
+        {
+          "id": "MU_BROW_FEATHER",
+          "name": "轻描毛流",
+          "prompt": "以纤细短笔触填补眉毛空隙，眉头疏松，颜色由内向眉尾略加深，沿原有眉形向外梳理。",
+          "short_prompt": "内浅外深的自然毛流",
+          "description": "边缘轻，适合能看见眉毛根数的近景。"
+        },
+        {
+          "id": "MU_BROW_SOFT_ARC",
+          "name": "柔弧眉",
+          "prompt": "顺原眉骨勾勒柔和眉峰，眉头轻扫，眉尾收细并保持柔边。",
+          "short_prompt": "柔弧眉峰与干净眉尾",
+          "description": "较轻描毛流更强调连贯眉线。"
+        },
+        {
+          "id": "MU_BROW_LINEAR",
+          "name": "利落平缓眉",
+          "prompt": "沿已有眉毛画出平缓的色带，保留最高点位置，眉尾略深并干净收束。",
+          "short_prompt": "平缓眉线，眉尾清楚",
+          "description": "适合风格化眼线，仍能看到原眉弓。"
+        },
+        {
+          "id": "MU_BROW_UP",
+          "name": "上梳分束眉",
+          "prompt": "眉头向上梳开，外半往太阳穴斜梳，保留一根根分离的眉毛和空隙。",
+          "short_prompt": "上梳可见毛束",
+          "description": "毛流是视觉焦点。"
+        },
+        {
+          "id": "MU_BROW_THIN_ARC",
+          "name": "细弧描眉",
+          "prompt": "以纤细粉质眉线沿原眉峰形成小弧度，眉端淡出，露出周围正常肤色。",
+          "short_prompt": "纤细高弧描线",
+          "description": "复古或艺术妆用的绘妆线条。"
+        }
+      ]
+    },
+    {
+      "id": "eye_shadow",
+      "name": "眼影",
+      "group": "眉眼",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "选择颜色、上下眼区域和晕染边缘。",
+      "options": [
+        {
+          "id": "MU_SHADOW_TAUPE",
+          "name": "浅灰棕贴睫晕染",
+          "prompt": "在活动眼皮近睫处扫浅灰棕，向上薄薄晕开，保留眼褶原来的深浅。",
+          "short_prompt": "浅灰棕贴睫晕开",
+          "description": "自然写真与轻描毛流组合。"
+        },
+        {
+          "id": "MU_SHADOW_PINK",
+          "name": "粉杏眼影",
+          "prompt": "用粉杏薄扫上眼皮，眼尾和下眼外三分之一略浓，边界柔和。",
+          "short_prompt": "粉杏色薄扫上眼皮",
+          "description": "中央是薄雾色块。"
+        },
+        {
+          "id": "MU_SHADOW_BRONZE",
+          "name": "铜棕缎光",
+          "prompt": "以铜棕覆盖上眼皮中央，外角用偏深暖棕晕开，反光收在上睑活动区。",
+          "short_prompt": "铜棕上睑缎光",
+          "description": "近景能看到细暖反光。"
+        },
+        {
+          "id": "MU_SHADOW_COOL",
+          "name": "冷灰外晕",
+          "prompt": "冷灰棕沿上睫线过渡至外眼角，外侧加深成窄楔形，眼头保持轻透。",
+          "short_prompt": "冷灰贴睫，外角加深",
+          "description": "清晰的外侧深浅分配。"
+        },
+        {
+          "id": "MU_SHADOW_WINE",
+          "name": "酒红眼尾烟熏",
+          "prompt": "把暗酒红集中在外眼角及下睑外三分之一，向外上方柔和晕开，眼头留出明度。",
+          "short_prompt": "外眼角酒红晕染",
+          "description": "对照全眼黑烟熏，酒红颜色在外侧可辨。"
+        },
+        {
+          "id": "MU_SHADOW_PLUM",
+          "name": "梅紫外深内浅",
+          "prompt": "淡薰衣草色薄铺上睑，外眼角收深为冷梅紫，上下边缘有连续渐变。",
+          "short_prompt": "淡紫上睑，深梅紫外角",
+          "description": "粉彩与暗色锚点同框。"
+        },
+        {
+          "id": "MU_SHADOW_SILVER",
+          "name": "冰银薄膜",
+          "prompt": "极细冰银珠光贴在上睑中央和内眼角，外眼角保持低反光灰褐。",
+          "short_prompt": "冰银色集中在上睑中央",
+          "description": "银色区域有限，适合把饰面放在脸侧。"
+        },
+        {
+          "id": "MU_SHADOW_OLIVE",
+          "name": "苔棕眼窝",
+          "prompt": "将低饱和苔绿压在上眼皮外半部，沿眼窝边缘过渡到温暖灰褐，下眼只保留一点褐色。",
+          "short_prompt": "苔绿与褐色外晕",
+          "description": "分辨苔绿和自然阴影。"
+        },
+        {
+          "id": "MU_SHADOW_PEACH",
+          "name": "杏棕上下过渡",
+          "prompt": "浅杏色铺上眼皮，茶棕沿睫根和外角收深，内眼头保留本来的明度。",
+          "short_prompt": "杏棕分区晕染",
+          "description": "传统色调的通用角色妆起点。"
+        }
+      ]
+    },
+    {
+      "id": "eyeliner",
+      "name": "眼线",
+      "group": "眉眼",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "沿真实眼缘控制线宽、色彩和尾端方向。",
+      "options": [
+        {
+          "id": "MU_LINER_TIGHT",
+          "name": "棕色内收细线",
+          "prompt": "棕色细线紧贴上睫根，眼尾止于原眼角，呈自然的睫根浓度。",
+          "short_prompt": "贴上睫根的短棕线",
+          "description": "远看接近自然睫根。"
+        },
+        {
+          "id": "MU_LINER_UP",
+          "name": "短上扬眼尾",
+          "prompt": "由上睫外三分之一带出短黑尾线，随外眼角微微上扬，内侧细而干净。",
+          "short_prompt": "外角短上扬黑线",
+          "description": "适合真实眼形的小范围加强。"
+        },
+        {
+          "id": "MU_LINER_WING",
+          "name": "清晰挑翼",
+          "prompt": "沿上睫根画细黑线，外角延出一道尖端明确的短三角，保持原眼缘开合。",
+          "short_prompt": "窄而锐利的黑色挑翼",
+          "description": "与柔焦眼影形成锐边对比。"
+        },
+        {
+          "id": "MU_LINER_SOFT",
+          "name": "深棕柔化眼线",
+          "prompt": "贴外上睫根放深棕线，用少量棕色虚化边缘，外角水平收束。",
+          "short_prompt": "深棕外眼线柔焦",
+          "description": "保留线的方向，弱化硬边。"
+        },
+        {
+          "id": "MU_LINER_GRAPHIC",
+          "name": "悬浮双线",
+          "prompt": "上睫根保留连贯细黑线，另画一道短细线悬在外眼褶上方，两条线之间留出干净间隔。",
+          "short_prompt": "上睫黑线及外眼褶悬浮细线",
+          "description": "独立的第二条细线是主判据。"
+        },
+        {
+          "id": "MU_LINER_CRIMSON",
+          "name": "砖红细眼尾",
+          "prompt": "仅沿上睫外三分之一描一条砖红细线，顺着原眼角平向收尖。",
+          "short_prompt": "砖红短线贴上睫外缘",
+          "description": "真实眼缘上可辨的红色笔触。"
+        },
+        {
+          "id": "MU_LINER_ROLE",
+          "name": "按角色原设",
+          "prompt": "眼线的颜色、方向和依据以本次明确指定的文字或已选角色妆发参考为准，沿模特真实眼缘落笔。没有可读设定时沿用现状。",
+          "short_prompt": "依据本次角色设定转成真人眼线",
+          "description": "可自定义角色标记与准确落点。"
+        }
+      ]
+    },
+    {
+      "id": "lashes",
+      "name": "睫毛",
+      "group": "眉眼",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "选择毛束密度、长度和强调部位。",
+      "options": [
+        {
+          "id": "MU_LASH_SEPARATED",
+          "name": "自然分根",
+          "prompt": "保持真实睫毛生长方向，轻抬上睫弧度，保持短细毛束分离。",
+          "short_prompt": "自然卷翘，根根分明",
+          "description": "可用于淡妆或窄景。"
+        },
+        {
+          "id": "MU_LASH_OUTER",
+          "name": "外眼角加密",
+          "prompt": "仅在上眼外三分一区域加入几簇短细睫毛，外侧密度略高。",
+          "short_prompt": "外侧细束加密",
+          "description": "比整排浓密更容易保留自然眼型。"
+        },
+        {
+          "id": "MU_LASH_SPIKE",
+          "name": "漫画分束",
+          "prompt": "沿原上睫根布置疏密相间的尖睫毛束，束间露出间隔，下睫只做细短点缀。",
+          "short_prompt": "上睫尖束疏密相间",
+          "description": "真人角色妆可见分束节律。"
+        },
+        {
+          "id": "MU_LASH_FAN",
+          "name": "展开扇形",
+          "prompt": "上睫从中央向外扩展成纤细扇形，逐束长度有差异，保留毛状尖端。",
+          "short_prompt": "扇形向外展开",
+          "description": "商业美妆局部可辨纤细边缘。"
+        }
+      ]
+    },
+    {
+      "id": "blush",
+      "name": "腮红",
+      "group": "面颊与唇",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "只控制彩妆色料在面颊的落点与边缘。",
+      "options": [
+        {
+          "id": "MU_BLUSH_PEACH",
+          "name": "杏桃颊心",
+          "prompt": "低饱和杏桃落在笑肌上方，边缘呈薄晕，靠近鼻翼处淡出。",
+          "short_prompt": "杏桃色从颊心淡开",
+          "description": "适合淡妆与红唇的次要彩妆。"
+        },
+        {
+          "id": "MU_BLUSH_PINK",
+          "name": "柔粉面中",
+          "prompt": "浅粉局限于两颊面中，向外细腻晕开，留出自然皮肤间隔。",
+          "short_prompt": "柔粉落在颊心，轻向外扩",
+          "description": "柔甜妆面的粉色主判据。"
+        },
+        {
+          "id": "MU_BLUSH_PLUM",
+          "name": "高颧冷玫",
+          "prompt": "冷玫色集中在颧侧上缘，朝太阳穴拉开，颊心保留低饱和。",
+          "short_prompt": "冷玫沿外颧斜扫",
+          "description": "重心在高处，适合暗红眼唇。"
+        },
+        {
+          "id": "MU_BLUSH_DRAPE",
+          "name": "复古上扬腮红",
+          "prompt": "从外颧到太阳穴做一条渐淡玫珊瑚带，面中留空，保持正常颧骨轮廓。",
+          "short_prompt": "玫珊瑚从颧侧晕向太阳穴",
+          "description": "与圆形甜粉腮红区分。"
+        },
+        {
+          "id": "MU_BLUSH_DUST",
+          "name": "裸茶薄扫",
+          "prompt": "外颧薄扫低饱和裸茶，边缘透明，保留颊心原色。",
+          "short_prompt": "裸茶薄扫外颧",
+          "description": "适合突出局部亮片或轮廓妆。"
+        }
+      ]
+    },
+    {
+      "id": "contour",
+      "name": "局部修饰",
+      "group": "面颊与唇",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "控制颊侧或鼻侧的小范围彩妆。全脸底妆在肤质参数中设置。",
+      "options": [
+        {
+          "id": "MU_CONTOUR_CHEEK",
+          "name": "柔化颧下阴影",
+          "prompt": "沿已有颧下阴影薄扫灰棕粉，淡化边缘，保留脸宽与原有骨相。",
+          "short_prompt": "颧下浅灰棕修容",
+          "description": "近景里观察阴影过渡。"
+        },
+        {
+          "id": "MU_CONTOUR_NOSE",
+          "name": "鼻侧微量修饰",
+          "prompt": "沿真实鼻侧边缘用低饱和阴影轻扫，避开鼻尖和鼻翼轮廓，不增加假性高鼻梁。",
+          "short_prompt": "鼻侧浅色修容，保留鼻形",
+          "description": "让造型在中近景看起来自然。"
+        },
+        {
+          "id": "MU_CONTOUR_PEARL",
+          "name": "颧侧细珠光",
+          "prompt": "只在上颧外缘放少量细微珠光，随现有光线形成有限反射，保持周围底妆质感。",
+          "short_prompt": "上颧外缘的细珠光",
+          "description": "局部珠光边界比面部整体反光更重要。"
+        }
+      ]
+    },
+    {
+      "id": "lip_color",
+      "name": "唇色",
+      "group": "面颊与唇",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "只选唇部色料。质地与涂布可分别保留或改变。",
+      "options": [
+        {
+          "id": "MU_LIPS_ROSE",
+          "name": "低饱和裸玫瑰",
+          "prompt": "沿原唇形使用低饱和裸玫瑰色，唇色与人物原有面部色调协调。",
+          "short_prompt": "低饱和裸玫瑰唇色",
+          "description": "适合自然写真。"
+        },
+        {
+          "id": "MU_LIPS_PINK",
+          "name": "粉杏",
+          "prompt": "沿真实唇线填粉杏色，保持自然唇峰和嘴角位置。",
+          "short_prompt": "柔粉杏唇色",
+          "description": "暖粉柔甜。"
+        },
+        {
+          "id": "MU_LIPS_BRICK",
+          "name": "复古朱砖红",
+          "prompt": "唇部用带些棕调的朱砖红，颜色限定在原唇缘以内。",
+          "short_prompt": "朱砖红唇色",
+          "description": "色相偏暖，有别于酒红。"
+        },
+        {
+          "id": "MU_LIPS_RED",
+          "name": "正红",
+          "prompt": "使用饱和而均匀的正红，红色只落在真实唇缘内，保留原唇峰。",
+          "short_prompt": "饱和正红唇色",
+          "description": "让嘴唇成为清晰主色。"
+        },
+        {
+          "id": "MU_LIPS_WINE",
+          "name": "暗酒红",
+          "prompt": "沿原唇线使用低明度暗酒红，唇峰和口角保持本来的位置。",
+          "short_prompt": "暗酒红唇色",
+          "description": "搭配酒红外眼而色阶不同。"
+        },
+        {
+          "id": "MU_LIPS_MAUVE",
+          "name": "灰梅玫",
+          "prompt": "沿原唇线填低饱和灰梅玫色，颜色略冷，保持自然唇部形状。",
+          "short_prompt": "灰梅玫唇色",
+          "description": "适合粉彩哥特和冷感时尚。"
+        },
+        {
+          "id": "MU_LIPS_BERRY",
+          "name": "浆果红",
+          "prompt": "沿实际唇轮廓使用中等饱和的浆果红色，保留天然唇纹的可见层次。",
+          "short_prompt": "通透浆果红唇色",
+          "description": "比暗酒红更清亮。"
+        },
+        {
+          "id": "MU_LIPS_ROLE",
+          "name": "按角色原色",
+          "prompt": "只采用本次角色设定明确的唇色，缺少唇色信息时沿用现状。",
+          "short_prompt": "取明确角色设定的唇色",
+          "description": "允许把色名和来源写入自定义。"
+        }
+      ]
+    },
+    {
+      "id": "lip_finish",
+      "name": "唇部质地",
+      "group": "面颊与唇",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "控制唇面反射和涂布，保持唇部几何。",
+      "options": [
+        {
+          "id": "MU_FINISH_BALM",
+          "name": "薄润唇膏感",
+          "prompt": "保留可见唇纹，唇面覆盖薄润膜，反光柔和细碎。",
+          "short_prompt": "薄润唇膏感",
+          "description": "淡妆近景。"
+        },
+        {
+          "id": "MU_FINISH_SATIN",
+          "name": "均匀缎面",
+          "prompt": "唇面为受原灯光影响的均匀缎光，沿原唇缘清楚收边。",
+          "short_prompt": "均匀缎面，唇缘清晰",
+          "description": "适合棚拍、红唇或商业妆。"
+        },
+        {
+          "id": "MU_FINISH_MATTE",
+          "name": "柔哑丝绒",
+          "prompt": "把亮反射降到细微、均匀的柔哑表面，保留真实唇纹和原唇缘。",
+          "short_prompt": "柔哑丝绒，保留唇纹",
+          "description": "外轮廓可读，适合暗红。"
+        },
+        {
+          "id": "MU_FINISH_GRADIENT",
+          "name": "内深外透渐变",
+          "prompt": "唇部色料由中央内缘向两侧原唇缘逐步淡出，保留唇峰形状和外缘底色。",
+          "short_prompt": "唇内侧深，向原唇缘淡开",
+          "description": "用来改变着色分布。"
+        },
+        {
+          "id": "MU_FINISH_GLOSS",
+          "name": "唇心亮膜",
+          "prompt": "透明亮膜集中在上下唇中央，保持原唇形，亮点随原有光线变化。",
+          "short_prompt": "中央透明亮膜",
+          "description": "直闪或近景可观察光点。"
+        }
+      ]
+    },
+    {
+      "id": "face_art",
+      "name": "面部彩绘与饰面",
+      "group": "艺术妆效",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "选择有明确边界的面部彩绘、箔片或贴饰。",
+      "options": [
+        {
+          "id": "MU_ART_SILVER",
+          "name": "眼尾银闪",
+          "prompt": "细银闪点缀于上眼尾至外眼窝附近，小点之间保留可见皮肤。",
+          "short_prompt": "上眼尾细银闪",
+          "description": "肉眼可辨点状反射。"
+        },
+        {
+          "id": "MU_ART_STARS",
+          "name": "星点与星形贴饰",
+          "prompt": "在人物左侧太阳穴放三枚大小有序的银白星形贴点，离开睫根和瞳孔区域，周围皮肤正常。",
+          "short_prompt": "单侧颞部三枚银白星点",
+          "description": "从中近景能看出三点分布。"
+        },
+        {
+          "id": "MU_ART_PEARLS",
+          "name": "瓷糖釉珠",
+          "prompt": "在同一侧颧上缘贴两颗大小略异的瓷糖圆珠，仅珠体呈白色釉光，周围是人物本来的皮肤。",
+          "short_prompt": "上颧两颗小圆釉珠贴饰",
+          "description": "珠体应能看出边缘与薄接触影。"
+        },
+        {
+          "id": "MU_ART_FOIL",
+          "name": "碎金箔",
+          "prompt": "沿人物右侧外颧布少量大小不一的碎金箔，留出分明皮肤间隙，贴片反光服从实际光线。",
+          "short_prompt": "单侧外颧薄碎金箔",
+          "description": "与亮片的粒径和形状不同。"
+        },
+        {
+          "id": "MU_ART_MOSS",
+          "name": "苔金细枝彩绘",
+          "prompt": "在一侧颧外缘画窄幅苔绿色枝线，枝端点两三粒柔金小点，彩绘只约覆盖指尖大小。",
+          "short_prompt": "单侧颧侧苔绿细枝和彩绘金点",
+          "description": "可见线条和自然肌理同时存在。"
+        },
+        {
+          "id": "MU_ART_LILAC",
+          "name": "不对称粉紫划线",
+          "prompt": "在一侧外眼褶上方画一条淡紫短弧，边界清楚，留出眼皮与眉间的空白。",
+          "short_prompt": "单侧外眼褶淡紫短线",
+          "description": "真人粉彩哥特的局部反差。"
+        },
+        {
+          "id": "MU_ART_TEAR",
+          "name": "冷灰短泪线",
+          "prompt": "在一侧下睑外缘下方画一道短而细的冷灰泪线，泪线末端止于上颊。",
+          "short_prompt": "单侧下眼冷灰短泪线",
+          "description": "材质是平面的妆线。"
+        },
+        {
+          "id": "MU_ART_ROLE",
+          "name": "按设定彩绘",
+          "prompt": "仅在本次角色参考或文字明确给出的面部部位复现妆线、贴饰或彩绘，保留底图的真实脸型和原有皮肤。",
+          "short_prompt": "只还原明确指定的面部记号",
+          "description": "可为左右与位置添加自定义。"
+        }
+      ]
+    },
+    {
+      "id": "hair_form",
+      "name": "发型轮廓",
+      "group": "发型与发色",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "控制长度、外轮廓和束发结构。分缝、刘海、发色各自设置。",
+      "options": [
+        {
+          "id": "HA_FORM_LAYER",
+          "name": "松散及肩层次",
+          "prompt": "头发自然落到肩线，脸侧发束略轻，外轮廓有松散层次，发尾保留轻微弧度。",
+          "short_prompt": "及肩松散层次",
+          "description": "适合日常真人写真。"
+        },
+        {
+          "id": "HA_FORM_S_WAVE",
+          "name": "松软长 S 波",
+          "prompt": "长发以连续大间距 S 形波纹下落，波峰宽，边缘可见独立细发束。",
+          "short_prompt": "长发松散 S 形波纹",
+          "description": "比规则复古大波更松软。"
+        },
+        {
+          "id": "HA_FORM_RETRO",
+          "name": "复古整齐大波",
+          "prompt": "头部侧面及长发形成连续的规则同向 S 波，波峰连贯，发尾向内完整收束。",
+          "short_prompt": "规则大 S 波，发尾内收",
+          "description": "复古红唇和港风的典型结构。"
+        },
+        {
+          "id": "HA_FORM_BOB",
+          "name": "齐颌短波波",
+          "prompt": "发尾围绕下颌线附近形成清楚的短发外沿，发尖略内弯，轻盈露出颈部。",
+          "short_prompt": "齐颌短波波，发梢轻内弯",
+          "description": "适合强调时装剪裁与简洁外轮廓。"
+        },
+        {
+          "id": "HA_FORM_BUN",
+          "name": "低盘发",
+          "prompt": "将头发拢向后颈，盘成低位发髻，发髻体积紧凑，侧面可见收束路径。",
+          "short_prompt": "后颈低发髻",
+          "description": "近景看发丝方向，侧景看发髻位置。"
+        },
+        {
+          "id": "HA_FORM_HIGH",
+          "name": "高马尾",
+          "prompt": "发束集中到头顶后方，以单束扎紧后沿重力方向落下，扎点有真实结构。",
+          "short_prompt": "发顶后方高马尾",
+          "description": "强调头部上部轮廓。"
+        },
+        {
+          "id": "HA_FORM_HALF",
+          "name": "半束披发",
+          "prompt": "两侧上层发束收向后脑固定，下层保持披散、自然落在肩背。",
+          "short_prompt": "后脑半束，下部披散",
+          "description": "可留出固定发饰的空间。"
+        },
+        {
+          "id": "HA_FORM_TWIN",
+          "name": "双侧低束",
+          "prompt": "在两耳下方将头发分成两束，保持左右清楚的固定点，真实发尾落向肩侧。",
+          "short_prompt": "两侧低束，发尾自然落下",
+          "description": "适合糖果色、粉彩和角色妆。"
+        },
+        {
+          "id": "HA_FORM_BRAID",
+          "name": "侧编辫",
+          "prompt": "单侧发束沿肩线落下，编织走向清晰，辫身保留自然细碎发和重量。",
+          "short_prompt": "松软侧编辫",
+          "description": "自然幻想或角色造型。"
+        },
+        {
+          "id": "HA_FORM_ROLE",
+          "name": "按角色原发型",
+          "prompt": "按本次角色设定确定发长、轮廓和扎点，做成可拍摄的真人发束或假发结构。设定看不清的部分沿用当前形态。",
+          "short_prompt": "取本次明确的角色发型结构",
+          "description": "适合特征明确的假发与角色造型。"
+        }
+      ]
+    },
+    {
+      "id": "hair_part",
+      "name": "分缝与刘海",
+      "group": "发型与发色",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "只处理额前分区。已有发型设置或参考可继续沿用。",
+      "options": [
+        {
+          "id": "HA_PART_CENTER",
+          "name": "柔中分",
+          "prompt": "从额际中央向后自然分发，保留原发际线与两侧细小毛流。",
+          "short_prompt": "柔中分，露出中央额际",
+          "description": "低盘发及长发可搭配。"
+        },
+        {
+          "id": "HA_PART_DEEP",
+          "name": "深侧分",
+          "prompt": "在额前一侧做明确偏分，一侧发束形成软弧，真实发际线连续。",
+          "short_prompt": "深侧分，额前弧线",
+          "description": "适合复古波纹，也可用于精致盘发。"
+        },
+        {
+          "id": "HA_PART_CURTAIN",
+          "name": "八字帘刘海",
+          "prompt": "额前发束在中央分开，向两侧颧缘弯曲，中央上额留出自然开口。",
+          "short_prompt": "中央开口的帘式刘海",
+          "description": "留出眼眉展示空间。"
+        },
+        {
+          "id": "HA_PART_WISPY",
+          "name": "疏薄刘海",
+          "prompt": "额前布置少量细软发束，长度在眉附近，发束间留出额头间隙。",
+          "short_prompt": "薄短发束，额头透出",
+          "description": "区别厚齐刘海。"
+        },
+        {
+          "id": "HA_PART_BLUNT",
+          "name": "齐刘海",
+          "prompt": "以相对整齐的横向发尾落在原眉线上方，保留发丝边缘与自然根部间距。",
+          "short_prompt": "清晰齐刘海下缘",
+          "description": "适用于明确角色轮廓。"
+        },
+        {
+          "id": "HA_PART_BACK",
+          "name": "额前顺梳后收",
+          "prompt": "额前发丝沿自然发际线向后收拢，露出额头，保持发际真实小毛流。",
+          "short_prompt": "露额顺梳后收",
+          "description": "发向与原有束发组合。"
+        }
+      ]
+    },
+    {
+      "id": "hair_texture",
+      "name": "发丝造型",
+      "group": "发型与发色",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "控制蓬松度、飞丝和发束分离。头发湿润状态在肤质参数中设置。",
+      "options": [
+        {
+          "id": "HA_TEX_AIR",
+          "name": "轻根蓬松",
+          "prompt": "头顶发根轻微蓬松，鬓边有少量自然碎发，保留细发走向。",
+          "short_prompt": "根部轻抬、少量碎发",
+          "description": "自然写真和轻盈半束。"
+        },
+        {
+          "id": "HA_TEX_POLISHED",
+          "name": "顺滑发束",
+          "prompt": "发束连贯地顺着既定方向铺开，细丝可见，块面反光沿发弧柔和变化。",
+          "short_prompt": "发束顺滑，细丝并行",
+          "description": "造型抛光感，不指定头发湿润状态。"
+        },
+        {
+          "id": "HA_TEX_PIECY",
+          "name": "清楚束间空隙",
+          "prompt": "沿既定发型整理成自然粗细不同的几束，束间留可读空隙并保留细发丝。",
+          "short_prompt": "清楚的发束分离",
+          "description": "适合直闪与假发定型。"
+        },
+        {
+          "id": "HA_TEX_WISPS",
+          "name": "轻碎鬓发",
+          "prompt": "在鬓边和耳前保留几根细软短发，主发束维持既定方向。",
+          "short_prompt": "鬓边少量碎发",
+          "description": "使编发和低盘更自然。"
+        }
+      ]
+    },
+    {
+      "id": "hair_color",
+      "name": "发色",
+      "group": "发型与发色",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "只调整头发的固有色。保留真实发际、现有发型与眉毛颜色。",
+      "options": [
+        {
+          "id": "HA_COLOR_DARK",
+          "name": "自然黑棕",
+          "prompt": "头发整体为自然黑棕，暗侧保留细丝分区，沿现有光线呈现黑棕层次。",
+          "short_prompt": "自然黑棕发色",
+          "description": "适合靠色阶而非纯黑塑造的造型。"
+        },
+        {
+          "id": "HA_COLOR_CHESTNUT",
+          "name": "栗棕",
+          "prompt": "头发为中低明度栗棕，发根略深，沿发长均匀连贯。",
+          "short_prompt": "柔和栗棕发色",
+          "description": "适合复古明艳和自然暖色。"
+        },
+        {
+          "id": "HA_COLOR_ASH",
+          "name": "冷茶灰棕",
+          "prompt": "头发整体呈低饱和冷茶灰棕，仍可分辨深浅发丝。",
+          "short_prompt": "低饱和冷茶灰棕",
+          "description": "冷感写真可选。"
+        },
+        {
+          "id": "HA_COLOR_WINE",
+          "name": "黑樱桃发色",
+          "prompt": "发色为接近暗棕的黑樱桃红，较亮发丝露出红紫底色。",
+          "short_prompt": "深黑樱桃色，红意集中在发束亮侧",
+          "description": "与暗酒红唇形成呼应。"
+        },
+        {
+          "id": "HA_COLOR_LILAC",
+          "name": "雾紫渐变",
+          "prompt": "发根为深灰紫，向中段淡雾紫过渡，发尾更浅，沿发束自然渐变。",
+          "short_prompt": "深灰紫根部至淡雾紫发尾",
+          "description": "可作为可替换的幻想与假发色。"
+        },
+        {
+          "id": "HA_COLOR_SILVER",
+          "name": "烟银发色",
+          "prompt": "发色为中性偏冷的烟银色，根部略深，发束细节保留。",
+          "short_prompt": "烟银色发丝，根部略深",
+          "description": "亮度可通过既有光影与机位呈现。"
+        },
+        {
+          "id": "HA_COLOR_ROLE",
+          "name": "按角色原色",
+          "prompt": "只取角色妆发设定明确指定的发色或挑染部位。未知发色沿用现状，保持眉毛与身体颜色。",
+          "short_prompt": "取本次明确的角色发色",
+          "description": "可以自定义挑染位置和渐变起止。"
+        }
+      ]
+    },
+    {
+      "id": "hair_accessory",
+      "name": "发饰固定位置",
+      "group": "发型与发色",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "定位本次已指定的发饰及其发束关系。实体材质和款式沿用品物设定。",
+      "options": [
+        {
+          "id": "HA_PIN_TEMPLE",
+          "name": "单侧耳上",
+          "prompt": "将本次指定的一件发饰固定在一侧耳上发束，具体左右可在自定义中指定；没有指定发饰时沿用现状。",
+          "short_prompt": "发饰若已指定，固定在一侧耳上",
+          "description": "侧脸能读出发束遮挡与固定点。"
+        },
+        {
+          "id": "HA_PIN_CROWN",
+          "name": "头顶后侧",
+          "prompt": "本次已指定的发饰若适合顶戴，让它贴合头顶后侧发束，保留既定的发型轮廓和自然重量。",
+          "short_prompt": "发饰若已指定，固定在头顶后侧",
+          "description": "适合已指定小冠或头饰的造型。"
+        },
+        {
+          "id": "HA_PIN_BUN",
+          "name": "发髻侧缘",
+          "prompt": "将本次指定的一件发饰固定在低发髻侧缘，与发髻接触牢靠；没有指定发饰时维持现状。",
+          "short_prompt": "发饰若已指定，固定在低发髻侧缘",
+          "description": "需实际采用低盘发或参考已有低髻。"
+        },
+        {
+          "id": "HA_PIN_HALF",
+          "name": "后脑束结",
+          "prompt": "本次指定的发饰固定在后脑半束的扎点，沿用既有发束。未指定实体时沿用现状。",
+          "short_prompt": "发饰若已指定，固定在后脑半束扎点",
+          "description": "适合已确认的半束造型。"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "id": "MS_NATURAL",
+      "name": "自然淡妆",
+      "category": "自然写真",
+      "core_combination": "薄灰棕、自然眉与裸玫瑰，配及肩松散层次。",
+      "visual_effect": "睫根轻描、唇面薄润，眉毛间隙仍清楚。",
+      "recommended_usage": "窗光半身与日常纪实。肤质可选轻薄底妆或沿用本次底妆。",
+      "usage_tips": "长发替换为松软长 S 波，发色沿用。",
+      "selections": {
+        "brow": [
+          "MU_BROW_FEATHER"
+        ],
+        "eye_shadow": [
+          "MU_SHADOW_TAUPE"
+        ],
+        "eyeliner": [
+          "MU_LINER_TIGHT"
+        ],
+        "lashes": [
+          "MU_LASH_SEPARATED"
+        ],
+        "blush": [
+          "MU_BLUSH_PEACH"
+        ],
+        "lip_color": [
+          "MU_LIPS_ROSE"
+        ],
+        "lip_finish": [
+          "MU_FINISH_BALM"
+        ],
+        "hair_form": [
+          "HA_FORM_LAYER"
+        ],
+        "hair_texture": [
+          "HA_TEX_AIR"
+        ]
+      },
+      "custom_values": {}
+    },
+    {
+      "id": "MS_CLEAR",
+      "name": "韩系清透",
+      "category": "自然写真",
+      "core_combination": "粉杏上睑、唇内缘渐变、疏薄刘海。",
+      "visual_effect": "轻量腮红与鼻侧留白，主色集中在唇内缘。",
+      "recommended_usage": "清透生活感写真，底妆质感可在肤质库单独设定。",
+      "usage_tips": "根据发际替换帘式刘海，肤色不随分类改变。",
+      "selections": {
+        "brow": [
+          "MU_BROW_SOFT_ARC"
+        ],
+        "eye_shadow": [
+          "MU_SHADOW_PINK"
+        ],
+        "eyeliner": [
+          "MU_LINER_TIGHT"
+        ],
+        "lashes": [
+          "MU_LASH_SEPARATED"
+        ],
+        "blush": [
+          "MU_BLUSH_PEACH"
+        ],
+        "lip_color": [
+          "MU_LIPS_BERRY"
+        ],
+        "lip_finish": [
+          "MU_FINISH_GRADIENT"
+        ],
+        "hair_form": [
+          "HA_FORM_S_WAVE"
+        ],
+        "hair_part": [
+          "HA_PART_WISPY"
+        ]
+      },
+      "custom_values": {}
+    },
+    {
+      "id": "MS_ROSE",
+      "name": "柔甜粉调",
+      "category": "自然写真",
+      "core_combination": "粉色颊心与柔粉杏唇，半束披发。",
+      "visual_effect": "面中粉红和鬓边细丝同时可见，唇缘透明。",
+      "recommended_usage": "适合放松的环境人像或半身，妆色由颊部建立。",
+      "usage_tips": "可清除刘海或固定已指定的发饰于后脑扎点。",
+      "selections": {
+        "brow": [
+          "MU_BROW_SOFT_ARC"
+        ],
+        "eye_shadow": [
+          "MU_SHADOW_PINK"
+        ],
+        "eyeliner": [
+          "MU_LINER_TIGHT"
+        ],
+        "lashes": [
+          "MU_LASH_OUTER"
+        ],
+        "blush": [
+          "MU_BLUSH_PINK"
+        ],
+        "lip_color": [
+          "MU_LIPS_PINK"
+        ],
+        "lip_finish": [
+          "MU_FINISH_GRADIENT"
+        ],
+        "hair_form": [
+          "HA_FORM_HALF"
+        ],
+        "hair_part": [
+          "HA_PART_CURTAIN"
+        ],
+        "hair_texture": [
+          "HA_TEX_WISPS"
+        ]
+      },
+      "custom_values": {}
+    },
+    {
+      "id": "MS_COOL",
+      "name": "冷感时尚",
+      "category": "精致时尚",
+      "core_combination": "冷灰外晕、锐利挑翼与下颌短发。",
+      "visual_effect": "眼角边缘干净，低饱和眼唇和短发形成轮廓。",
+      "recommended_usage": "近景美妆和半身时装均可，主光条件由光影方案决定。",
+      "usage_tips": "可替换为低盘发，角色发长可锁或清除。",
+      "selections": {
+        "brow": [
+          "MU_BROW_LINEAR"
+        ],
+        "eye_shadow": [
+          "MU_SHADOW_COOL"
+        ],
+        "eyeliner": [
+          "MU_LINER_WING"
+        ],
+        "lashes": [
+          "MU_LASH_OUTER"
+        ],
+        "blush": [
+          "MU_BLUSH_DUST"
+        ],
+        "lip_color": [
+          "MU_LIPS_MAUVE"
+        ],
+        "lip_finish": [
+          "MU_FINISH_MATTE"
+        ],
+        "hair_form": [
+          "HA_FORM_BOB"
+        ],
+        "hair_part": [
+          "HA_PART_CENTER"
+        ],
+        "hair_texture": [
+          "HA_TEX_POLISHED"
+        ]
+      },
+      "custom_values": {}
+    },
+    {
+      "id": "MS_LUXE",
+      "name": "商业缎光美妆",
+      "category": "精致时尚",
+      "core_combination": "铜棕眼睑、缎光唇与利落低盘发。",
+      "visual_effect": "细铜色反光在活动眼皮，唇缘具可见边界。",
+      "recommended_usage": "商业美妆特写及半身。底妆可参考肤质库缎面选项。",
+      "usage_tips": "可将裸玫瑰换为正红，其他光泽保持选定位置。",
+      "selections": {
+        "brow": [
+          "MU_BROW_UP"
+        ],
+        "eye_shadow": [
+          "MU_SHADOW_BRONZE"
+        ],
+        "eyeliner": [
+          "MU_LINER_SOFT"
+        ],
+        "lashes": [
+          "MU_LASH_FAN"
+        ],
+        "blush": [
+          "MU_BLUSH_PEACH"
+        ],
+        "lip_color": [
+          "MU_LIPS_ROSE"
+        ],
+        "lip_finish": [
+          "MU_FINISH_SATIN"
+        ],
+        "hair_form": [
+          "HA_FORM_BUN"
+        ],
+        "hair_part": [
+          "HA_PART_BACK"
+        ],
+        "hair_texture": [
+          "HA_TEX_POLISHED"
+        ]
+      },
+      "custom_values": {}
+    },
+    {
+      "id": "MS_RED",
+      "name": "复古正红唇",
+      "category": "精致时尚",
+      "core_combination": "正红清楚唇缘、短挑翼和深分缝大波。",
+      "visual_effect": "红唇主导，侧分与规则 S 波在半身构图仍可识别。",
+      "recommended_usage": "复古时装、棚拍或半身写真。",
+      "usage_tips": "眼线替换短上扬以适配眼角，卷度可锁。",
+      "selections": {
+        "brow": [
+          "MU_BROW_SOFT_ARC"
+        ],
+        "eye_shadow": [
+          "MU_SHADOW_TAUPE"
+        ],
+        "eyeliner": [
+          "MU_LINER_WING"
+        ],
+        "lashes": [
+          "MU_LASH_FAN"
+        ],
+        "blush": [
+          "MU_BLUSH_PEACH"
+        ],
+        "lip_color": [
+          "MU_LIPS_RED"
+        ],
+        "lip_finish": [
+          "MU_FINISH_SATIN"
+        ],
+        "hair_form": [
+          "HA_FORM_RETRO"
+        ],
+        "hair_part": [
+          "HA_PART_DEEP"
+        ],
+        "hair_texture": [
+          "HA_TEX_POLISHED"
+        ]
+      },
+      "custom_values": {}
+    },
+    {
+      "id": "MS_HK",
+      "name": "港风明艳",
+      "category": "精致时尚",
+      "core_combination": "朱砖红、玫珊瑚颊侧与栗棕头发。",
+      "visual_effect": "红唇带暖棕底，颧侧色带向外延开，轮廓仍有自然留白。",
+      "recommended_usage": "半身街景或胶片感肖像，成像风格由摄影库设置。",
+      "usage_tips": "发色可沿用，朱砖红可替换正红。",
+      "selections": {
+        "brow": [
+          "MU_BROW_SOFT_ARC"
+        ],
+        "eye_shadow": [
+          "MU_SHADOW_BRONZE"
+        ],
+        "eyeliner": [
+          "MU_LINER_UP"
+        ],
+        "lashes": [
+          "MU_LASH_FAN"
+        ],
+        "blush": [
+          "MU_BLUSH_DRAPE"
+        ],
+        "lip_color": [
+          "MU_LIPS_BRICK"
+        ],
+        "lip_finish": [
+          "MU_FINISH_MATTE"
+        ],
+        "hair_form": [
+          "HA_FORM_RETRO"
+        ],
+        "hair_part": [
+          "HA_PART_DEEP"
+        ],
+        "hair_color": [
+          "HA_COLOR_CHESTNUT"
+        ]
+      },
+      "custom_values": {}
+    },
+    {
+      "id": "MS_Y2K",
+      "name": "千禧银闪",
+      "category": "复古网感",
+      "core_combination": "银闪、裸玫瑰亮唇与高马尾。",
+      "visual_effect": "点状银闪和唇心镜面反射分开，高马尾扎点清楚。",
+      "recommended_usage": "数码抓拍或棚内近中景，千禧风格不依赖自动调色。",
+      "usage_tips": "亮片可换悬浮眼线，保留发色。",
+      "selections": {
+        "brow": [
+          "MU_BROW_LINEAR"
+        ],
+        "eye_shadow": [
+          "MU_SHADOW_SILVER"
+        ],
+        "eyeliner": [
+          "MU_LINER_UP"
+        ],
+        "lashes": [
+          "MU_LASH_OUTER"
+        ],
+        "blush": [
+          "MU_BLUSH_DUST"
+        ],
+        "lip_color": [
+          "MU_LIPS_ROSE"
+        ],
+        "lip_finish": [
+          "MU_FINISH_GLOSS"
+        ],
+        "face_art": [
+          "MU_ART_SILVER"
+        ],
+        "hair_form": [
+          "HA_FORM_HIGH"
+        ],
+        "hair_part": [
+          "HA_PART_BACK"
+        ],
+        "hair_texture": [
+          "HA_TEX_PIECY"
+        ]
+      },
+      "custom_values": {}
+    },
+    {
+      "id": "MS_FLASH",
+      "name": "直闪水亮唇",
+      "category": "复古网感",
+      "core_combination": "裸杏面颊、浆果唇心亮膜与松软发束。",
+      "visual_effect": "直闪下唇心亮点小而清楚，妆面没有整体镜面反光。",
+      "recommended_usage": "适合近距离直闪肖像。是否采用直闪由灯光与相机设置决定。",
+      "usage_tips": "换薄润唇质可弱化反光，仍可沿用浆果色。",
+      "selections": {
+        "brow": [
+          "MU_BROW_FEATHER"
+        ],
+        "eye_shadow": [
+          "MU_SHADOW_TAUPE"
+        ],
+        "eyeliner": [
+          "MU_LINER_SOFT"
+        ],
+        "lashes": [
+          "MU_LASH_SEPARATED"
+        ],
+        "blush": [
+          "MU_BLUSH_PEACH"
+        ],
+        "lip_color": [
+          "MU_LIPS_BERRY"
+        ],
+        "lip_finish": [
+          "MU_FINISH_GLOSS"
+        ],
+        "hair_form": [
+          "HA_FORM_S_WAVE"
+        ],
+        "hair_part": [
+          "HA_PART_CURTAIN"
+        ],
+        "hair_texture": [
+          "HA_TEX_PIECY"
+        ]
+      },
+      "custom_values": {}
+    },
+    {
+      "id": "MS_VAMP",
+      "name": "暗红浪漫",
+      "category": "幻想艺术",
+      "core_combination": "酒红外眼晕染、暗酒红哑唇、复古发波。",
+      "visual_effect": "外角酒红可辨，高颧玫色与近黑樱桃形成三处同色系。",
+      "recommended_usage": "Vamp Romantic 半身或三分之二侧脸，暗调交给布光。",
+      "usage_tips": "发色只在明确许可时改变，可切到原设定。",
+      "selections": {
+        "brow": [
+          "MU_BROW_SOFT_ARC"
+        ],
+        "eye_shadow": [
+          "MU_SHADOW_WINE"
+        ],
+        "eyeliner": [
+          "MU_LINER_WING"
+        ],
+        "lashes": [
+          "MU_LASH_OUTER"
+        ],
+        "blush": [
+          "MU_BLUSH_PLUM"
+        ],
+        "lip_color": [
+          "MU_LIPS_WINE"
+        ],
+        "lip_finish": [
+          "MU_FINISH_MATTE"
+        ],
+        "hair_form": [
+          "HA_FORM_RETRO"
+        ],
+        "hair_part": [
+          "HA_PART_DEEP"
+        ],
+        "hair_color": [
+          "HA_COLOR_WINE"
+        ]
+      },
+      "custom_values": {}
+    },
+    {
+      "id": "MS_CELESTIAL",
+      "name": "超凡天光",
+      "category": "幻想艺术",
+      "core_combination": "上睑冰银、颞部星点与轻盈半束。",
+      "visual_effect": "贴饰大小有序，银闪只在所选位置出现。",
+      "recommended_usage": "Extra Celestial 的中近景与半身，整体天光由现有摄影参数控制。",
+      "usage_tips": "三枚星点可清除或指定另一侧，发色默认沿用。",
+      "selections": {
+        "brow": [
+          "MU_BROW_FEATHER"
+        ],
+        "eye_shadow": [
+          "MU_SHADOW_SILVER"
+        ],
+        "eyeliner": [
+          "MU_LINER_TIGHT"
+        ],
+        "lashes": [
+          "MU_LASH_SEPARATED"
+        ],
+        "blush": [
+          "MU_BLUSH_PINK"
+        ],
+        "lip_color": [
+          "MU_LIPS_ROSE"
+        ],
+        "lip_finish": [
+          "MU_FINISH_BALM"
+        ],
+        "face_art": [
+          "MU_ART_STARS"
+        ],
+        "hair_form": [
+          "HA_FORM_HALF"
+        ],
+        "hair_part": [
+          "HA_PART_CENTER"
+        ],
+        "hair_texture": [
+          "HA_TEX_AIR"
+        ]
+      },
+      "custom_values": {}
+    },
+    {
+      "id": "MS_PASTEL",
+      "name": "粉彩哥特",
+      "category": "幻想艺术",
+      "core_combination": "淡紫上眼与深梅外角，双侧低束和雾紫渐变。",
+      "visual_effect": "浅紫和暗梅分别占内外位置，单侧淡紫妆线与原眼褶之间保留间隙。",
+      "recommended_usage": "适合服装画面已有粉彩与暗色呼应的半身写真。",
+      "usage_tips": "清除渐变可以只做眼唇。固定发饰请另选。",
+      "selections": {
+        "brow": [
+          "MU_BROW_LINEAR"
+        ],
+        "eye_shadow": [
+          "MU_SHADOW_PLUM"
+        ],
+        "eyeliner": [
+          "MU_LINER_WING"
+        ],
+        "lashes": [
+          "MU_LASH_SPIKE"
+        ],
+        "blush": [
+          "MU_BLUSH_PLUM"
+        ],
+        "lip_color": [
+          "MU_LIPS_MAUVE"
+        ],
+        "lip_finish": [
+          "MU_FINISH_MATTE"
+        ],
+        "face_art": [
+          "MU_ART_LILAC"
+        ],
+        "hair_form": [
+          "HA_FORM_TWIN"
+        ],
+        "hair_part": [
+          "HA_PART_BLUNT"
+        ],
+        "hair_color": [
+          "HA_COLOR_LILAC"
+        ]
+      },
+      "custom_values": {}
+    },
+    {
+      "id": "MS_SUGAR",
+      "name": "瓷糖釉珠",
+      "category": "幻想艺术",
+      "core_combination": "粉杏与莓红，颧侧只有两枚瓷糖釉珠。",
+      "visual_effect": "珠体的边缘、体积和接触影可见，周围皮肤保持原质感。",
+      "recommended_usage": "Sugar Rot 真人半身加独立近景，饰面范围可在近景核对。",
+      "usage_tips": "可清除釉珠，只采用柔甜眼唇与半束。",
+      "selections": {
+        "brow": [
+          "MU_BROW_SOFT_ARC"
+        ],
+        "eye_shadow": [
+          "MU_SHADOW_PINK"
+        ],
+        "eyeliner": [
+          "MU_LINER_UP"
+        ],
+        "lashes": [
+          "MU_LASH_OUTER"
+        ],
+        "blush": [
+          "MU_BLUSH_PINK"
+        ],
+        "lip_color": [
+          "MU_LIPS_BERRY"
+        ],
+        "lip_finish": [
+          "MU_FINISH_GLOSS"
+        ],
+        "face_art": [
+          "MU_ART_PEARLS"
+        ],
+        "hair_form": [
+          "HA_FORM_HALF"
+        ],
+        "hair_part": [
+          "HA_PART_WISPY"
+        ],
+        "hair_texture": [
+          "HA_TEX_WISPS"
+        ]
+      },
+      "custom_values": {}
+    },
+    {
+      "id": "MS_SAINT",
+      "name": "堕落圣像",
+      "category": "幻想艺术",
+      "core_combination": "冰银上眼、单侧短泪线，低髻和酒红唇。",
+      "visual_effect": "平面的冷灰泪线与缎面暗红唇各占局部。",
+      "recommended_usage": "适合暗氛围人物近景，后续可按拍摄作品选已授权饰件。",
+      "usage_tips": "泪线可替换外颧碎金箔。",
+      "selections": {
+        "brow": [
+          "MU_BROW_THIN_ARC"
+        ],
+        "eye_shadow": [
+          "MU_SHADOW_SILVER"
+        ],
+        "eyeliner": [
+          "MU_LINER_SOFT"
+        ],
+        "lashes": [
+          "MU_LASH_SEPARATED"
+        ],
+        "blush": [
+          "MU_BLUSH_DUST"
+        ],
+        "lip_color": [
+          "MU_LIPS_WINE"
+        ],
+        "lip_finish": [
+          "MU_FINISH_SATIN"
+        ],
+        "face_art": [
+          "MU_ART_TEAR"
+        ],
+        "hair_form": [
+          "HA_FORM_BUN"
+        ],
+        "hair_part": [
+          "HA_PART_CENTER"
+        ]
+      },
+      "custom_values": {}
+    },
+    {
+      "id": "MS_WILD",
+      "name": "野性林地",
+      "category": "幻想艺术",
+      "core_combination": "苔棕眼窝、轻微枝线彩绘与侧编辫。",
+      "visual_effect": "轮廓中的细碎鬓发、颧侧小枝线在半身近景可见。",
+      "recommended_usage": "Wilderkind 的轻量真人幻想造型，适合保留自然肌理。",
+      "usage_tips": "枝线可换一点碎金箔或留空。",
+      "selections": {
+        "brow": [
+          "MU_BROW_UP"
+        ],
+        "eye_shadow": [
+          "MU_SHADOW_OLIVE"
+        ],
+        "eyeliner": [
+          "MU_LINER_SOFT"
+        ],
+        "lashes": [
+          "MU_LASH_SEPARATED"
+        ],
+        "blush": [
+          "MU_BLUSH_DUST"
+        ],
+        "lip_color": [
+          "MU_LIPS_ROSE"
+        ],
+        "lip_finish": [
+          "MU_FINISH_BALM"
+        ],
+        "face_art": [
+          "MU_ART_MOSS"
+        ],
+        "hair_form": [
+          "HA_FORM_BRAID"
+        ],
+        "hair_part": [
+          "HA_PART_CENTER"
+        ],
+        "hair_texture": [
+          "HA_TEX_WISPS"
+        ]
+      },
+      "custom_values": {}
+    },
+    {
+      "id": "MS_ANIME",
+      "name": "动漫角色真人妆",
+      "category": "角色还原",
+      "core_combination": "角色原画明确处优先，真人眼缘、彩绘和发束可修。",
+      "visual_effect": "识别度来自具体角色的色块、记号和发型轮廓。",
+      "recommended_usage": "使用已明确角色设定的真人 Cosplay 正片或定妆照。",
+      "usage_tips": "用户可单独指定左右记号、发色与发型。",
+      "selections": {
+        "eyeliner": [
+          "MU_LINER_ROLE"
+        ],
+        "lip_color": [
+          "MU_LIPS_ROLE"
+        ],
+        "face_art": [
+          "MU_ART_ROLE"
+        ],
+        "hair_form": [
+          "HA_FORM_ROLE"
+        ],
+        "hair_color": [
+          "HA_COLOR_ROLE"
+        ]
+      },
+      "custom_values": {}
+    },
+    {
+      "id": "MS_EAST",
+      "name": "东方幻想角色",
+      "category": "角色还原",
+      "core_combination": "杏棕过渡、砖红眼尾与缎面朱唇，半束作为造型起点。",
+      "visual_effect": "红色在唇缘及外眼局部，半束扎点留给已指定的发饰。",
+      "recommended_usage": "原创东方幻想角色写真。带有文化或年代线索时用已确认角色原设。",
+      "usage_tips": "角色已有发型时切为角色原发型，发饰款式由当次确定。",
+      "selections": {
+        "brow": [
+          "MU_BROW_SOFT_ARC"
+        ],
+        "eye_shadow": [
+          "MU_SHADOW_PEACH"
+        ],
+        "eyeliner": [
+          "MU_LINER_CRIMSON"
+        ],
+        "lashes": [
+          "MU_LASH_OUTER"
+        ],
+        "blush": [
+          "MU_BLUSH_DUST"
+        ],
+        "lip_color": [
+          "MU_LIPS_BRICK"
+        ],
+        "lip_finish": [
+          "MU_FINISH_SATIN"
+        ],
+        "hair_form": [
+          "HA_FORM_HALF"
+        ],
+        "hair_part": [
+          "HA_PART_CENTER"
+        ],
+        "hair_texture": [
+          "HA_TEX_POLISHED"
+        ]
+      },
+      "custom_values": {}
+    }
+  ],
+  "validation_rules": [
+    {
+      "all": [
+        "HA_PIN_BUN",
+        "HA_FORM_LAYER"
+      ],
+      "message": "发髻侧缘固定点需要低发髻。可调整发型，或改为耳上发饰位置。"
+    },
+    {
+      "all": [
+        "HA_PIN_BUN",
+        "HA_FORM_S_WAVE"
+      ],
+      "message": "发髻侧缘固定点需要低发髻。可调整发型，或改为耳上发饰位置。"
+    },
+    {
+      "all": [
+        "HA_PIN_BUN",
+        "HA_FORM_RETRO"
+      ],
+      "message": "发髻侧缘固定点需要低发髻。可调整发型，或改为耳上发饰位置。"
+    },
+    {
+      "all": [
+        "HA_PIN_BUN",
+        "HA_FORM_BOB"
+      ],
+      "message": "发髻侧缘固定点需要低发髻。可调整发型，或改为耳上发饰位置。"
+    },
+    {
+      "all": [
+        "HA_PIN_BUN",
+        "HA_FORM_HIGH"
+      ],
+      "message": "发髻侧缘固定点需要低发髻。可调整发型，或改为耳上发饰位置。"
+    },
+    {
+      "all": [
+        "HA_PIN_BUN",
+        "HA_FORM_HALF"
+      ],
+      "message": "发髻侧缘固定点需要低发髻。可调整发型，或改为耳上发饰位置。"
+    },
+    {
+      "all": [
+        "HA_PIN_BUN",
+        "HA_FORM_TWIN"
+      ],
+      "message": "发髻侧缘固定点需要低发髻。可调整发型，或改为耳上发饰位置。"
+    },
+    {
+      "all": [
+        "HA_PIN_BUN",
+        "HA_FORM_BRAID"
+      ],
+      "message": "发髻侧缘固定点需要低发髻。可调整发型，或改为耳上发饰位置。"
+    },
+    {
+      "all": [
+        "HA_PIN_HALF",
+        "HA_FORM_LAYER"
+      ],
+      "message": "后脑束结固定点需要半束扎发。可调整发型，或改为耳上发饰位置。"
+    },
+    {
+      "all": [
+        "HA_PIN_HALF",
+        "HA_FORM_S_WAVE"
+      ],
+      "message": "后脑束结固定点需要半束扎发。可调整发型，或改为耳上发饰位置。"
+    },
+    {
+      "all": [
+        "HA_PIN_HALF",
+        "HA_FORM_RETRO"
+      ],
+      "message": "后脑束结固定点需要半束扎发。可调整发型，或改为耳上发饰位置。"
+    },
+    {
+      "all": [
+        "HA_PIN_HALF",
+        "HA_FORM_BOB"
+      ],
+      "message": "后脑束结固定点需要半束扎发。可调整发型，或改为耳上发饰位置。"
+    },
+    {
+      "all": [
+        "HA_PIN_HALF",
+        "HA_FORM_BUN"
+      ],
+      "message": "后脑束结固定点需要半束扎发。可调整发型，或改为耳上发饰位置。"
+    },
+    {
+      "all": [
+        "HA_PIN_HALF",
+        "HA_FORM_HIGH"
+      ],
+      "message": "后脑束结固定点需要半束扎发。可调整发型，或改为耳上发饰位置。"
+    },
+    {
+      "all": [
+        "HA_PIN_HALF",
+        "HA_FORM_TWIN"
+      ],
+      "message": "后脑束结固定点需要半束扎发。可调整发型，或改为耳上发饰位置。"
+    },
+    {
+      "all": [
+        "HA_PIN_HALF",
+        "HA_FORM_BRAID"
+      ],
+      "message": "后脑束结固定点需要半束扎发。可调整发型，或改为耳上发饰位置。"
+    }
+  ]
+}
