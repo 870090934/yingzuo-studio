@@ -17,7 +17,7 @@ export function Designer({p,set,active,select,notice,saved=[]}:{saved?:Palette[]
  const [op,setOp]=useState<typeof adjustments[number]>('旋转色相'),[amount,setAmount]=useState(25),[mix,setMix]=useState(presets[0].id),[importing,showImport]=useState(false),[raw,setRaw]=useState(''),[imports,setImports]=useState<ImportResult>(),[candidate,setCandidate]=useState<Palette>(),[format,setFormat]=useState('JSON');
  const partners=[...presets,...saved.filter(s=>!presets.some(p=>p.id===s.id))];const dragged=useRef(''),proportion=weights(p.colors);
  const change=(v:Color)=>set({...p,colors:p.colors.map(x=>x.id===v.id?v:x)});
- function move(id:string,dest:number){const from=p.colors.findIndex(c=>c.id===id);if(from<0||dest<0||dest>=p.colors.length)return;const colors=[...p.colors];colors.splice(dest,0,colors.splice(from,1)[0]);set({...p,colors});}
+ function move(id:string,dest:number){const from=p.colors.findIndex(c=>c.id===id);if(from<0||from===dest||dest<0||dest>=p.colors.length)return;const colors=[...p.colors];colors.splice(dest,0,colors.splice(from,1)[0]);set({...p,colors});}
  function add(copy:boolean){if(p.colors.length>=24)return;const color=copy?{...c,id:uid(),locked:false}:swatch('#808080');set({...p,colors:[...p.colors,color]});select(color.id);}
  function generate(){
   const n=Math.max(count,p.colors.reduce((n,c,i)=>c.locked?i+1:n,1)),colors=p.colors.slice(0,n);
@@ -29,7 +29,7 @@ export function Designer({p,set,active,select,notice,saved=[]}:{saved?:Palette[]
  }
  const strip=(colors:Color[])=><div className="cs-band">{colors.map(x=><i key={x.id} title={x.hex} style={{background:x.hex,flex:x.weight||.2}}/>)}</div>;
  return <div className="cs-cols cs-design-layout"><aside className="cs-design-presets"><h2>配色预设</h2><input type="search" aria-label="搜索配色预设" placeholder="搜索预设" value={search} onChange={e=>setSearch(e.target.value)}/>{presets.filter(x=>x.name.includes(search.trim())).map(x=><button className="cs-preset" key={x.id} aria-label={x.name} aria-pressed={x.id===p.id} onClick={()=>usePalette(structuredClone(x))}>{strip(x.colors)}{x.name}</button>)}</aside>
- <section><div className="cs-design-title"><h2>{p.name}</h2><select aria-label="切换配色预设" value={presets.some(x=>x.id===p.id)?p.id:''} onChange={e=>{const next=presets.find(x=>x.id===e.target.value);if(next)usePalette(structuredClone(next));}}><option value="" disabled>选择预设</option>{presets.map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</select><PastePalette adopt={usePalette}/></div><PaletteBand palette={p} selected={c.id} onChange={set} onSelect={id=>{select(id);setTool('编辑色块');setCandidate(undefined);}}/>
+ <section><div className="cs-design-title"><h2>{p.name}</h2><select aria-label="切换配色预设" value={presets.some(x=>x.id===p.id)?p.id:''} onChange={e=>{const next=presets.find(x=>x.id===e.target.value);if(next)usePalette(structuredClone(next));}}><option value="" disabled>选择预设</option>{presets.map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</select><PastePalette adopt={usePalette}/></div><PaletteBand palette={p} selected={c.id} onMove={move} onChange={set} onSelect={id=>{select(id);setTool('编辑色块');setCandidate(undefined);}}/>
  <div className="cs-tool-tabs" role="group" aria-label="配色工具">{tools.map(t=><button key={t} aria-pressed={t===tool} onClick={()=>{setTool(t);setCandidate(undefined);}}>{t}</button>)}</div>
  {tool==='编辑色块'&&<><Picker c={c} onChange={change} notice={notice}/>
  </>}

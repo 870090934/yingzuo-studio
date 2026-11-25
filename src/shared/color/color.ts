@@ -1,3 +1,4 @@
+import {sampledColorRole} from '../palette';
 export type Triple=[number,number,number];
 export type Color={id:string;hex:string;name?:string;sourcePercent?:number;legacyRole?:string;role:string;weight:number;locked:boolean;alpha?:number;original_color?:Record<string,unknown>};
 export type Palette={id:string;name:string;version:number;colors:Color[];tags?:string[];source?:Record<string,unknown>};
@@ -27,6 +28,9 @@ export function fromPolar([h,s,x]:Triple,space:'HSV'|'HSL'){
  return toHex(v.map(n=>Math.round(clamp(n+m)*255)) as Triple);
 }
 export function swatch(hex:string):Color{return {id:uid(),hex:normalizeHex(hex),role:'辅助色',weight:1,locked:false};}
+export function sampledSwatch(sample:{hex:string;percent:number},rank:number):Color{
+ return {...swatch(sample.hex),sourcePercent:sample.percent,role:sampledColorRole(rank,...rgb(sample.hex))};
+}
 export function palette(colors:Color[],name='新配色'):Palette{return {id:uid(),version:1,name,colors,tags:[]};}
 export function readPalette(raw:unknown):Palette{
  const pending:{value:unknown;level:number}[]=[{value:raw,level:0}];let nodes=0;

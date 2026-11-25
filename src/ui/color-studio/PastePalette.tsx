@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
-import {palette,swatch,type Palette} from '../../shared/color/color';
+import {palette,sampledSwatch,type Palette} from '../../shared/color/color';
 import {fullRegion,type Analysis} from '../../shared/color/analysis';
 import {checkImage} from '../../shared/color/image-bounds';
 
@@ -21,7 +21,7 @@ export function PastePalette({adopt}:{adopt:(p:Palette)=>void}){
     if(data.error){setStatus(data.error);return;}
     const a:Analysis=data.analysis;
     if(!a.colors.length){setStatus('图片没有可提取的可见颜色');return;}
-    const colors=a.colors.map(c=>({...swatch(c.hex),sourcePercent:c.percent,weight:c.percent}));
+    const colors=a.colors.map((c,i)=>({...sampledSwatch(c,i),weight:c.percent}));
     setResult({...palette(colors,'粘贴图片配色'),source:{algorithm:a.version,region:fullRegion,sample:[a.width,a.height]}});
     setStatus('');
    };
@@ -53,7 +53,7 @@ export function PastePalette({adopt}:{adopt:(p:Palette)=>void}){
  return <div className="cs-paste-palette" ref={root}>
   <button type="button" onClick={read} title="复制图片后可直接按 Ctrl+V">粘贴图片取色</button>
   {status&&<small role="status">{status}</small>}
-  {result&&<div className="cs-paste-result"><div className="cs-band" aria-label="图片候选配色">{result.colors.map(c=><i key={c.id} style={{background:c.hex,flex:c.weight}} title={c.hex+' · '+c.sourcePercent?.toFixed(1)+'%'}/>)}</div>
+  {result&&<div className="cs-paste-result"><div className="cs-band" aria-label="图片候选配色">{result.colors.map(c=><i key={c.id} style={{background:c.hex,flex:c.weight}} title={c.role+' · '+c.hex+' · '+c.sourcePercent?.toFixed(1)+'%'}/>)}</div>
   <button type="button" onClick={()=>{adopt(result);begin();}}>采用图片配色</button><button type="button" onClick={begin}>取消</button></div>}
  </div>;
 }
