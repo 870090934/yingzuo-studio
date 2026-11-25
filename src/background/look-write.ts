@@ -112,7 +112,7 @@ export class LookWriter implements PortraitLookWriteAPI {
   const s=await this.repo.start(),h=await hostFor(this.repo.db,s);
   return {schema:2,readOnly:false,operations:['open','inspect','dispatch','check'],creationKey:s.creationKey,
    pending:(s.pending??[]).map(({creationKey,requestId,action})=>({creationKey,requestId,action})),context:h.context,looks:h.entries.map(e=>e.summary),capabilities:owners,stopReason:h.stopReason,
-   features:{persistentReceipts:true,undo:true,lookGeneration:false}};
+   features:{persistentReceipts:true,undo:true,lookGeneration:false,history:true,settleMissing:true}};
  }
  async inspect(choice:InspectChoice){
   const s=await this.repo.start(),h=await hostFor(this.repo.db,s);
@@ -124,7 +124,20 @@ export class LookWriter implements PortraitLookWriteAPI {
   }
   return i;
  }
- async check(creationKey:string,requestId:string):Promise<Outcome>{
+ async history(creationKey:string){
+  const state=await this.repo.current();
+  if(!state||state.creationKey!==creationKey)throw Error('当前草稿已变化，请刷新后读取回执');
+  // Always return the immutable archive. Undo is available only with a valid live context.
+  let h:LookHost|undefined;
+  try{h=await hostFor(this.repo.db,state);}catch{/* Unavailable libraries do not erase receipts. */}
+  const rows=state.journal.filter(e=>e.receipt.creationKey===creationKey).map(e=>({
+   ...e.receipt,canUndo:!!h&&h.entries.some(r=>same(r.summary.id,e.receipt.look.id)&&r.summary.revision===e.receipt.look.revision)&&canReverse(state,e,h)
+  }));
+  return {creationKey,receipts:rows};
+ }
+ async check(creationKey:string,requestId:string,settleMissing=false):Promise<Outcome>{
+  if(!creationKey||typeof creationKey!=='string'||!requestId||typeof requestId!=='string'||requestId.length>160)throw Error('原操作查询键无效');
+  if(settleMissing)return this.repo.settleMissing(creationKey,requestId);
   const s=await this.repo.current(),pending=s?.pending?.some(p=>p.creationKey===creationKey&&p.requestId===requestId)??false;return (s&&storedOutcome(s,{creationKey,requestId})?.outcome)??
    {creationKey,requestId,state:'unknown',pending,reason:{code:'RESULT_UNKNOWN',message:'尚未查到原操作回执',keys:[]}};
  }
@@ -135,7 +148,7 @@ export class LookWriter implements PortraitLookWriteAPI {
   if(!op||!['apply','undo'].includes(op.action)||typeof op.requestId!=='string'||!op.requestId||op.requestId.length>160||
      typeof op.creationKey!=='string'||typeof (op.action==='apply'?op.approval:op.receiptId)!=='string')throw Error('人像风格写请求无效');
   const signature=await digest(op),{state:s,claimed}=await this.repo.register(op,signature),base={creationKey:op.creationKey,requestId:op.requestId};
-  const replay=(old:NonNullable<ReturnType<typeof storedOutcome>>):Outcome=>old.signature===signature?old.outcome:
+  const replay=(old:NonNullable<ReturnType<typeof storedOutcome>>):Outcome=>(old.signature===signature||old.signature==='not-received')?old.outcome:
    {...base,state:'blocked',reason:{code:'REQUEST_MISMATCH',message:'同一请求编号已用于另一操作',keys:[]}};
   const previous=storedOutcome(s,op);if(previous)return replay(previous);
   const matches=(p:{creationKey:string;requestId:string})=>p.creationKey===op.creationKey&&p.requestId===op.requestId;
@@ -158,8 +171,10 @@ export class LookWriter implements PortraitLookWriteAPI {
    }}]);
    return outcome;
   }catch(e){
-   if(!(e instanceof Rejected))throw e; // I/O failures may have unknown outcomes. Query the original request.
-   const outcome:Outcome={...base,state:e.code==='STALE_PLAN'?'expired':'blocked',reason:{code:e.code,message:e.message,keys:[]}};
+   // The dispatch transaction has settled. Record a rejection only if a reread in
+   // the same write transaction finds no committed outcome for this request.
+   const failure=e instanceof Rejected?e:new Rejected('STALE_PLAN','原操作未提交，请重新预览');
+   const outcome:Outcome={...base,state:failure.code==='STALE_PLAN'?'expired':'blocked',reason:{code:failure.code,message:failure.message,keys:[]}};
    const row=await this.repo.db.mutate('meta',lookDraftId,row=>{
     const live=row!.value as Ledger;live.pending=live.pending.filter(p=>!matches(p));if(!storedOutcome(live,op))live.results.push({signature,outcome});return row!;
    });
