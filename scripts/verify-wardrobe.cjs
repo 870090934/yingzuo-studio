@@ -50,7 +50,10 @@ async function run(){
   await fs.cp(path.join(root,'dist/extension'),dir,{recursive:true});
   const mf=path.join(dir,'manifest.json'),manifest=JSON.parse(await fs.readFile(mf));manifest.permissions=manifest.permissions.filter(p=>p!=='nativeMessaging');manifest.host_permissions=[];manifest.content_scripts=[];
   await fs.writeFile(mf,JSON.stringify(manifest));const bg=path.join(dir,manifest.background.service_worker);
-  await fs.writeFile(bg,'('+installCapture.toString()+')();\n'+await fs.readFile(bg,'utf8'));
+  const background=await fs.readFile(bg,'utf8');
+  evidence.extensionVersion=manifest.version;
+  evidence.backgroundSha256=sha(background);
+  await fs.writeFile(bg,'('+installCapture.toString()+')();\n'+background);
   await launch();
   const [sample,identity,decompose,white,result]=await page.evaluate(()=>['#148','#d50','#578','#eee','#f70'].map(color=>{
    const canvas=document.createElement('canvas');
@@ -148,7 +151,14 @@ async function run(){
   await select('快捷组合预设',first.wardrobe.preset);
 
   assert.match(await preview(),/长绒束/);
-  evidence.cases.push('长短预览、逐件编辑、锁色换预设、收藏持久化、采用重开、保留手写配方与画质块',
+  await page.setViewportSize({width:820,height:800});
+  const nav=panel.getByRole('navigation',{name:'配置器区域导航'});
+  for(const [name,heading] of [['参数配置','参数配置'],['正文预览','提示词预览']]){
+   await button(nav,name).click();
+   assert.equal(await page.evaluate(()=>document.activeElement?.textContent),heading);
+  }
+  evidence.cases.push('窄窗区域导航能定位参数和正文',
+   '长短预览、逐件编辑、锁色换预设、收藏持久化、采用重开、保留手写配方与画质块',
    '真实扩展后台经本地 Native Messaging 捕获最终正文、附件顺序及作品快照，外搭、颈饰和整块均可移除');
   if(outputDir)await fs.writeFile(path.join(outputDir,'wardrobe-receipt.json'),JSON.stringify(evidence,null,2));
   console.log(JSON.stringify(evidence,null,2));

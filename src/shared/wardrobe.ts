@@ -118,7 +118,7 @@ export function previewWardrobe(choice:Choice,compact=false){
  if(result.text){
   const boundaries=compact
    ?'只控制服饰。保持身份、妆发、身材、动作、场景、相机与原照明，饰件留在指定位置。'
-   :'服饰参数仅作用于指定衣件或饰件。沿用当前确认的人物身份、妆发、身体比例、姿态、场景、相机和照明；按原动作呈现织物的受力、垂坠和遮挡。饰件依指定部位、数量和形制呈现。';
+   :'服饰参数仅作用于指定衣件或饰件。沿用当前确认的人物身份、妆发、身体比例、姿态、场景、相机和照明。按原动作呈现织物的受力、垂坠和遮挡。饰件依指定部位、数量和形制呈现。';
   result.text+='\n'+boundaries;
  }
  return result;
