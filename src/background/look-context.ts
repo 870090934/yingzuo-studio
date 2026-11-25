@@ -22,7 +22,7 @@ function referencePlan(inputs:GenerationInputs,source:string|undefined,identity:
  return plan;
 }
 
-export async function readLookContext(db:Store, storage:Pick<chrome.storage.StorageArea,'get'>){
+export async function readLookContext(db:Store, storage:{get(keys:string[]):Promise<Record<string,unknown>>}, identity?:{creationKey:string;revision:number}){
  const [local,templates,libraries]=await Promise.all([
   storage.get(['draft','prefs','colorRevision']), db.all('templates'),
   readOwners(async id=>(await db.get('meta','parameter-library:'+id))?.value as SavedParameters|undefined)
@@ -31,8 +31,8 @@ export async function readLookContext(db:Store, storage:Pick<chrome.storage.Stor
  const q=prefs.quick, inputs=normalizeGenerationInputs(draft.inputs??q.inputs,q.mode);
  const card=q.characterId?await db.get('cards',q.characterId):undefined;
  const cardRef=card&&!card.deletedAt&&inputs.identity?{id:card.id,revision:String(card.updatedAt)}:null;
- const creationKey=workerSession+'/'+await digest([cardRef,draft.sourceId??null]);
- const draftRevision=await digest([draft,local.colorRevision,q]);
+ const creationKey=identity?.creationKey??workerSession+'/'+await digest([cardRef,draft.sourceId??null]);
+ const draftRevision=identity?String(identity.revision):await digest([draft,local.colorRevision,q]);
  const context:Context={workspaceId:'local',creationKey,name:'当前工作台草稿',draftRevision,basis:'',
   shot:{id:creationKey+'/single',revision:draftRevision},person:null,references:[],
   locks:owners.flatMap(o=>libraries[o].locks.map(v=>o+'/'+v)),
