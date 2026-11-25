@@ -24,6 +24,7 @@ function Get-ExtensionId([string]$key){
 }
 function Test-PackageFiles([string]$folder){
   Assert-Directory $folder
+  $folder=(Get-Item -LiteralPath $folder -Force).FullName
   $pending=New-Object 'System.Collections.Generic.Stack[string]'
   $pending.Push($folder)
   $count=0
