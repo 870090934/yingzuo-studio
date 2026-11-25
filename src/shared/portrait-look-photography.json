@@ -1,0 +1,1077 @@
+{
+  "researchCommit": "718f1c5f2f3df6cb249e53c6e2e21a663ec39b2f",
+  "cards": [
+    {
+      "id": "PL-F02-03",
+      "revision": "1",
+      "name": "自然窗光纪实",
+      "description": "把可辨的生活动作放在一条方向能追溯的窗光里。脸、手、桌沿和实际窗边共同指向同一在场时刻，微小阴影解释物件如何接触。主体清楚而环境保有功能线索，视线可以离开相机。相比清透美妆，这个方案允许窗侧与背光侧不对称，不靠正面均光或白墙去除生活信息。名称是映作的拍摄方式说明。",
+      "scene": "家中餐桌、工作位、临窗书店、自然日常肖像",
+      "category": "portrait",
+      "availability": "available",
+      "limitation": "请到对应专业配置器单独设置：自然窗光。妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+      "modules": {
+        "camera_variation": [
+          {
+            "variableId": "focal_length",
+            "optionIds": [
+              "F08"
+            ]
+          },
+          {
+            "variableId": "shot_size",
+            "optionIds": [
+              "S09"
+            ]
+          },
+          {
+            "variableId": "height",
+            "optionIds": [
+              "H07"
+            ]
+          },
+          {
+            "variableId": "depth_of_field",
+            "optionIds": [
+              "P05"
+            ]
+          }
+        ],
+        "lighting": [
+          {
+            "variableId": "SD",
+            "optionIds": [
+              "SD07"
+            ]
+          }
+        ],
+        "skin_surface": [
+          {
+            "variableId": "texture",
+            "optionIds": [
+              "TX03"
+            ]
+          }
+        ],
+        "image_quality": [
+          {
+            "variableId": "sharpness",
+            "optionIds": [
+              "SH03"
+            ]
+          }
+        ],
+        "photographic_color": [
+          {
+            "variableId": "PC_H01_SKIN_POLICY",
+            "optionIds": [
+              "PC_H01_SKIN_POLICY_BASE"
+            ]
+          }
+        ]
+      },
+      "expression": {
+        "full": "用当前人物、妆服和已选道具拍窗边半身。35mm 等效眼平，保留窗、桌和手的接触。光从实际窗侧落入，暗侧保自然回反和接触影。用中等景深让空间仍可解释，保基础肤色与原生肌理。",
+        "short": "35mm 眼平半身，中等景深；保原身份、妆服、窗位和桌边动作。窗侧单向亮，手与物的接触影可辨。"
+      },
+      "illustrations": [],
+      "offerBodyPreservation": false
+    },
+    {
+      "id": "PL-F03-01",
+      "revision": "1",
+      "name": "夜间直闪 CCD",
+      "description": "用夜间近轴直闪塑造近亮远暗，再由成像层表现早期 CCD 常见的局部亮端截断和暗部细噪。先读人物，再发现距离衰减与背后仍有一两处环境色点。环境色保留现场逻辑。相邻千禧自拍以自拍距离及手持透视为核心，而本方案的必要证据是单灯物理方向与明暗迅速衰减。名称描述模拟路径。",
+      "scene": "夜街、聚会门口、室内暗墙前的单人抓拍",
+      "category": "portrait",
+      "availability": "available",
+      "limitation": "请到对应专业配置器单独设置：相机直闪、硬光。妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+      "modules": {
+        "camera_variation": [
+          {
+            "variableId": "focal_length",
+            "optionIds": [
+              "F08"
+            ]
+          },
+          {
+            "variableId": "shot_size",
+            "optionIds": [
+              "S10"
+            ]
+          }
+        ],
+        "skin_surface": [
+          {
+            "variableId": "texture",
+            "optionIds": [
+              "TX03"
+            ]
+          }
+        ],
+        "image_quality": [
+          {
+            "variableId": "sensor",
+            "optionIds": [
+              "SE03"
+            ]
+          },
+          {
+            "variableId": "highlights",
+            "optionIds": [
+              "HI05"
+            ]
+          },
+          {
+            "variableId": "noise",
+            "optionIds": [
+              "DN08"
+            ]
+          }
+        ],
+        "photographic_color": [
+          {
+            "variableId": "PC_H01_SKIN_POLICY",
+            "optionIds": [
+              "PC_H01_SKIN_POLICY_BASE"
+            ]
+          }
+        ]
+      },
+      "expression": {
+        "full": "保留当前身份、原妆服、姿态和锁定背景色。以 35mm 等效中近景拍夜间人物，使用已绑定的单一近轴硬直闪，近亮远暗，鼻下及近墙的影与该灯一致。成像模拟消费 CCD 的局部高光截断和暗部细噪，保留眼眉、肤色及衣料。",
+        "short": "35mm 中近景夜拍，已确认单一近轴硬直闪，近亮远暗；CCD 局部高光截断和暗部细噪。保原身份、妆服、姿态、肤色与背景锁。"
+      },
+      "illustrations": [],
+      "offerBodyPreservation": false
+    },
+    {
+      "id": "PL-F07-01",
+      "revision": "1",
+      "name": "角色高级棚拍",
+      "description": "让真实角色正片第一眼读到原衣装廓形、胸针、袖层与选定道具，第二眼读人物的角色表演。用标准全身视角把外套下摆、鞋、饰件和手势连续留在一个空间，光照对不同材质提供清晰差别。近邻动漫动作正片偏重瞬间姿态，这里以构造与道具稳定性为识别核心。名称是映作的角色摄影用途。",
+      "scene": "指定角色 Cosplay 棚拍、服装工艺记录、道具与姿态正片",
+      "category": "portrait",
+      "availability": "available",
+      "limitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+      "modules": {
+        "camera_variation": [
+          {
+            "variableId": "focal_length",
+            "optionIds": [
+              "F10"
+            ]
+          },
+          {
+            "variableId": "shot_size",
+            "optionIds": [
+              "S05"
+            ]
+          },
+          {
+            "variableId": "depth_of_field",
+            "optionIds": [
+              "P05"
+            ]
+          }
+        ],
+        "lighting": [
+          {
+            "variableId": "CR",
+            "optionIds": [
+              "CR02"
+            ]
+          },
+          {
+            "variableId": "SR",
+            "optionIds": [
+              "SR08"
+            ]
+          }
+        ],
+        "skin_surface": [
+          {
+            "variableId": "texture",
+            "optionIds": [
+              "TX03"
+            ]
+          }
+        ],
+        "image_quality": [
+          {
+            "variableId": "highlights",
+            "optionIds": [
+              "HI01"
+            ]
+          }
+        ],
+        "photographic_color": [
+          {
+            "variableId": "PC_H01_SKIN_POLICY",
+            "optionIds": [
+              "PC_H01_SKIN_POLICY_BASE"
+            ]
+          }
+        ]
+      },
+      "expression": {
+        "full": "指定角色棚拍，以 50mm 等效全身保留 A 的身份、比例和原妆服。原眼妆、头饰原位、燕尾外套原廓形、双层袖口、单枚圆胸针、胸针在左襟原位、折叠扇原形、A 右手持握。沿已有光向照清材质，只沿用已确认的抬腕。其他服装与道具保持当前绑定。",
+        "short": "50mm 全身，保 A 原脸和比例。保原眼妆、头饰原位、燕尾外套原廓形、双层袖口、单枚圆胸针、胸针在左襟原位、折叠扇原形、A 右手持握。仅沿用确认抬腕。"
+      },
+      "illustrations": [],
+      "offerBodyPreservation": false
+    },
+    {
+      "id": "PL-F08-01",
+      "revision": "1",
+      "name": "油画式摄影肖像",
+      "description": "让人像的侧光、衣料转折和低彩背景呈现油画式体积，同时保留真实拍摄感。先读脸颊亮到暗的连续体面，再读肩部与手部在光下的折线。背景质感只作为实景或平滑暗面来源。一旦出现可见笔触、颜料叠层或纹理迁移到皮肤，就是另一套媒介转译。名称描述视觉参照与摄影方法。",
+      "scene": "人物卡艺术正片、古典妆服摄影、棚内单幅肖像",
+      "category": "portrait",
+      "availability": "available",
+      "limitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+      "modules": {
+        "camera_variation": [
+          {
+            "variableId": "focal_length",
+            "optionIds": [
+              "F13"
+            ]
+          },
+          {
+            "variableId": "shot_size",
+            "optionIds": [
+              "S10"
+            ]
+          },
+          {
+            "variableId": "height",
+            "optionIds": [
+              "H07"
+            ]
+          },
+          {
+            "variableId": "depth_of_field",
+            "optionIds": [
+              "P04"
+            ]
+          }
+        ],
+        "lighting": [
+          {
+            "variableId": "CR",
+            "optionIds": [
+              "CR03"
+            ]
+          }
+        ],
+        "skin_surface": [
+          {
+            "variableId": "texture",
+            "optionIds": [
+              "TX03"
+            ]
+          }
+        ],
+        "image_quality": [
+          {
+            "variableId": "highlights",
+            "optionIds": [
+              "HI03"
+            ]
+          },
+          {
+            "variableId": "sharpness",
+            "optionIds": [
+              "SH03"
+            ]
+          }
+        ],
+        "photographic_color": [
+          {
+            "variableId": "PC_H01_SKIN_POLICY",
+            "optionIds": [
+              "PC_H01_SKIN_POLICY_BASE"
+            ]
+          }
+        ]
+      },
+      "expression": {
+        "full": "用当前人物和既定衣装拍 85mm 等效眼平中近景。沿已确认的侧上柔光塑造脸颊亮暗和肩部衣褶，肤色、发丝和衣纹保持摄影细节。暗背景压低存在感，亮部采用连续滚降，不引入笔触或画布到人物。",
+        "short": "85mm 眼平中近景，沿原侧光保脸颊体面和衣领折光，亮部柔和滚降。保原身份、妆服、体态和肤色，维持摄影纹理。"
+      },
+      "illustrations": [],
+      "offerBodyPreservation": false
+    },
+    {
+      "id": "PL-F01-02",
+      "revision": "1",
+      "name": "极简廓形时装",
+      "description": "第一眼辨认衣服的外轮廓，第二眼才看面部与材质。用较长镜位和平整无缝背景保持肩宽、下摆和负空间的比例，并在脚边留下承重线。与高级时尚主视觉相比，人物眼神不必压过服装剪影。这个名称是映作用于选片的拍摄术语，适用于轮廓而非细节主导的款式。",
+      "scene": "长外套、连体衣、结构裙装的型录",
+      "category": "portrait",
+      "availability": "available",
+      "limitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+      "modules": {
+        "camera_variation": [
+          {
+            "variableId": "focal_length",
+            "optionIds": [
+              "F12"
+            ]
+          },
+          {
+            "variableId": "shot_size",
+            "optionIds": [
+              "S05"
+            ]
+          },
+          {
+            "variableId": "composition",
+            "optionIds": [
+              "C06"
+            ]
+          },
+          {
+            "variableId": "depth_of_field",
+            "optionIds": [
+              "P05"
+            ]
+          }
+        ],
+        "lighting": [
+          {
+            "variableId": "CR",
+            "optionIds": [
+              "CR02"
+            ]
+          }
+        ],
+        "skin_surface": [
+          {
+            "variableId": "texture",
+            "optionIds": [
+              "TX03"
+            ]
+          }
+        ],
+        "image_quality": [
+          {
+            "variableId": "sharpness",
+            "optionIds": [
+              "SH03"
+            ]
+          }
+        ],
+        "photographic_color": [
+          {
+            "variableId": "PC_C03_VALUE_SEP",
+            "optionIds": [
+              "PC_C03_VALUE_SEP_CLEAR"
+            ]
+          },
+          {
+            "variableId": "PC_H01_SKIN_POLICY",
+            "optionIds": [
+              "PC_H01_SKIN_POLICY_BASE"
+            ]
+          }
+        ]
+      },
+      "expression": {
+        "full": "70mm 全身，把两侧空面留给衣装剪影，脚边接触影清楚。绒面与缝线保真实。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。",
+        "short": "70mm 全身，连续留白凸显原衣装剪影和接触影。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。"
+      },
+      "illustrations": [],
+      "offerBodyPreservation": false
+    },
+    {
+      "id": "PL-F01-03",
+      "revision": "1",
+      "name": "奢华商业美妆",
+      "description": "在头肩或面部景别里呈现可检查的妆面与珠宝，而不是一味高亮。脸上宽软高光保有细孔，金属或宝石只有小而清晰的亮点。观察顺序由眼唇转至饰件，不把肤纹拉到和饰件锐度相同。它是映作针对商用美妆底图的工作命名，不对应某个品牌或固定妆容。",
+      "scene": "底妆、唇彩、珠宝或美甲单品试拍",
+      "category": "portrait",
+      "availability": "available",
+      "limitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+      "modules": {
+        "camera_variation": [
+          {
+            "variableId": "focal_length",
+            "optionIds": [
+              "F13"
+            ]
+          },
+          {
+            "variableId": "shot_size",
+            "optionIds": [
+              "S11"
+            ]
+          },
+          {
+            "variableId": "depth_of_field",
+            "optionIds": [
+              "P04"
+            ]
+          }
+        ],
+        "lighting": [
+          {
+            "variableId": "SR",
+            "optionIds": [
+              "SR08"
+            ]
+          }
+        ],
+        "skin_surface": [
+          {
+            "variableId": "texture",
+            "optionIds": [
+              "TX02"
+            ]
+          },
+          {
+            "variableId": "pores",
+            "optionIds": [
+              "PO05"
+            ]
+          }
+        ],
+        "image_quality": [
+          {
+            "variableId": "highlights",
+            "optionIds": [
+              "HI01"
+            ]
+          },
+          {
+            "variableId": "sharpness",
+            "optionIds": [
+              "SH03"
+            ]
+          }
+        ],
+        "photographic_color": [
+          {
+            "variableId": "PC_H01_SKIN_POLICY",
+            "optionIds": [
+              "PC_H01_SKIN_POLICY_BASE"
+            ]
+          }
+        ]
+      },
+      "expression": {
+        "full": "85mm 头肩，柔主光在颊部形成宽亮区，既有饰件反光小且保细节。展示真实毛孔和原眼唇妆。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。",
+        "short": "85mm 头肩，颊宽亮、饰件小高光，保原眼唇妆与真实细孔。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。"
+      },
+      "illustrations": [],
+      "offerBodyPreservation": false
+    },
+    {
+      "id": "PL-F01-04",
+      "revision": "1",
+      "name": "硬光雕塑时装",
+      "description": "让硬光投影参与剪裁构图。额头、指关节和衣装折线出现成组的亮面与清晰影缘，影子落在已有背景上形成第二组几何。脸深处必须还有灰度。与极简廓形的被动负空间相比，这一条的空画面里有可追溯投影。它是映作对摄影布光和形体组织的组合说明。",
+      "scene": "有造型结构的外套与高剪裁单幅",
+      "category": "portrait",
+      "availability": "partial",
+      "limitation": "请到对应专业配置器单独设置：裸灯硬光、硬光。妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+      "modules": {
+        "camera_variation": [
+          {
+            "variableId": "focal_length",
+            "optionIds": [
+              "F10"
+            ]
+          },
+          {
+            "variableId": "shot_size",
+            "optionIds": [
+              "S06"
+            ]
+          }
+        ],
+        "lighting": [
+          {
+            "variableId": "SD",
+            "optionIds": [
+              "SD05"
+            ]
+          },
+          {
+            "variableId": "CR",
+            "optionIds": [
+              "CR03"
+            ]
+          }
+        ],
+        "skin_surface": [
+          {
+            "variableId": "texture",
+            "optionIds": [
+              "TX03"
+            ]
+          }
+        ],
+        "image_quality": [
+          {
+            "variableId": "microcontrast",
+            "optionIds": [
+              "MC03"
+            ]
+          },
+          {
+            "variableId": "sharpness",
+            "optionIds": [
+              "SH03"
+            ]
+          }
+        ],
+        "photographic_color": [
+          {
+            "variableId": "PC_H01_SKIN_POLICY",
+            "optionIds": [
+              "PC_H01_SKIN_POLICY_BASE"
+            ]
+          }
+        ]
+      },
+      "expression": {
+        "full": "50mm 七分身，专业硬主光在现有墙面投出可追溯的清晰阴影，亮面读剪裁，暗面保灰度。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。",
+        "short": "50mm 七分身；同向硬主光、清晰墙影与衣褶。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。"
+      },
+      "illustrations": [],
+      "offerBodyPreservation": false
+    },
+    {
+      "id": "PL-F01-05",
+      "revision": "1",
+      "name": "高级柔光棚拍",
+      "description": "让干净棚面和包裹性柔光服务于真实肖像。观众先读双眼，再读脸颊和下颌的连续过渡，锁定衣装轻轻退后。与奢华商业美妆相比，不需饰件的明亮窄高光，也不追求极小景深的唇眼裁切。风格立足影棚主辅关系和真实皮肤，是映作的工作名称。",
+      "scene": "个人肖像、商业形象照、人物卡摄影",
+      "category": "portrait",
+      "availability": "available",
+      "limitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+      "modules": {
+        "camera_variation": [
+          {
+            "variableId": "focal_length",
+            "optionIds": [
+              "F13"
+            ]
+          },
+          {
+            "variableId": "shot_size",
+            "optionIds": [
+              "S10"
+            ]
+          },
+          {
+            "variableId": "depth_of_field",
+            "optionIds": [
+              "P04"
+            ]
+          }
+        ],
+        "lighting": [
+          {
+            "variableId": "CR",
+            "optionIds": [
+              "CR02"
+            ]
+          },
+          {
+            "variableId": "SR",
+            "optionIds": [
+              "SR03"
+            ]
+          }
+        ],
+        "skin_surface": [
+          {
+            "variableId": "texture",
+            "optionIds": [
+              "TX03"
+            ]
+          }
+        ],
+        "image_quality": [
+          {
+            "variableId": "microcontrast",
+            "optionIds": [
+              "MC02"
+            ]
+          },
+          {
+            "variableId": "sharpness",
+            "optionIds": [
+              "SH03"
+            ]
+          }
+        ],
+        "photographic_color": [
+          {
+            "variableId": "PC_H01_SKIN_POLICY",
+            "optionIds": [
+              "PC_H01_SKIN_POLICY_BASE"
+            ]
+          }
+        ]
+      },
+      "expression": {
+        "full": "85mm 中近景，已有大面柔光包裹面颊，眼睛清楚，衣领与脸部保有同一自然深度。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。",
+        "short": "85mm 柔光棚拍；脸有浅暗边、眼清楚、自然肌理。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。"
+      },
+      "illustrations": [],
+      "offerBodyPreservation": false
+    },
+    {
+      "id": "PL-F01-06",
+      "revision": "1",
+      "name": "当代街头时装",
+      "description": "把街头作为服装的真实使用空间。人物与经过的路面、立柱和橱窗保持接触及穿行关系，动作有方向，衣料在动作瞬间仍清楚。比手机随手抓拍更强调服装阅读和建筑秩序，拍摄机位有意选择，宽视角只为交代街景。名称是映作用于当代时装选片的说明。",
+      "scene": "街道、店面外、交通节点的时装正片",
+      "category": "portrait",
+      "availability": "available",
+      "limitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+      "modules": {
+        "camera_variation": [
+          {
+            "variableId": "focal_length",
+            "optionIds": [
+              "F08"
+            ]
+          },
+          {
+            "variableId": "shot_size",
+            "optionIds": [
+              "S07"
+            ]
+          },
+          {
+            "variableId": "depth_of_field",
+            "optionIds": [
+              "P05"
+            ]
+          },
+          {
+            "variableId": "composition",
+            "optionIds": [
+              "C02"
+            ]
+          }
+        ],
+        "lighting": [
+          {
+            "variableId": "SD",
+            "optionIds": [
+              "SD07"
+            ]
+          }
+        ],
+        "skin_surface": [
+          {
+            "variableId": "texture",
+            "optionIds": [
+              "TX03"
+            ]
+          }
+        ],
+        "image_quality": [
+          {
+            "variableId": "sharpness",
+            "optionIds": [
+              "SH03"
+            ]
+          }
+        ],
+        "photographic_color": [
+          {
+            "variableId": "PC_H01_SKIN_POLICY",
+            "optionIds": [
+              "PC_H01_SKIN_POLICY_BASE"
+            ]
+          }
+        ]
+      },
+      "expression": {
+        "full": "35mm 中全景，人物穿行与路面、立柱和橱窗相连。一侧留行进空间，剪裁和鞋接地可见。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。",
+        "short": "35mm 街头中全景，留动线，读原剪裁与着地脚。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。"
+      },
+      "illustrations": [],
+      "offerBodyPreservation": false
+    },
+    {
+      "id": "PL-F02-01",
+      "revision": "1",
+      "name": "韩系清透写真",
+      "description": "让已确认人物的皮肤、眼睛和近脸发丝在清楚但不硬的光线里可辨。画面明亮的主要原因是浅色背景与宽的渐变光，肌肤仍保区域色差。与自然窗光纪实相比，边角的生活动作和房间信息减少，脸和肩成为近距离阅读重点。韩系是通行造型语境，映作用名不规定面部族群或比例。",
+      "scene": "轻妆写真、人物卡近景、社交图",
+      "category": "portrait",
+      "availability": "available",
+      "limitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+      "modules": {
+        "camera_variation": [
+          {
+            "variableId": "focal_length",
+            "optionIds": [
+              "F11"
+            ]
+          },
+          {
+            "variableId": "shot_size",
+            "optionIds": [
+              "S11"
+            ]
+          },
+          {
+            "variableId": "depth_of_field",
+            "optionIds": [
+              "P04"
+            ]
+          }
+        ],
+        "lighting": [
+          {
+            "variableId": "CR",
+            "optionIds": [
+              "CR02"
+            ]
+          },
+          {
+            "variableId": "SR",
+            "optionIds": [
+              "SR03"
+            ]
+          }
+        ],
+        "skin_surface": [
+          {
+            "variableId": "texture",
+            "optionIds": [
+              "TX02"
+            ]
+          }
+        ],
+        "image_quality": [
+          {
+            "variableId": "microcontrast",
+            "optionIds": [
+              "MC02"
+            ]
+          }
+        ],
+        "photographic_color": [
+          {
+            "variableId": "PC_H01_SKIN_POLICY",
+            "optionIds": [
+              "PC_H01_SKIN_POLICY_BASE"
+            ]
+          }
+        ]
+      },
+      "expression": {
+        "full": "58mm 眼平头肩，浅背景与颊部形成淡明度差，宽柔亮面保眼眉清晰和自然肤色。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。",
+        "short": "58mm 清透头肩，宽柔亮区、眼眉清楚、浅色背景。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。"
+      },
+      "illustrations": [],
+      "offerBodyPreservation": false
+    },
+    {
+      "id": "PL-F02-02",
+      "revision": "1",
+      "name": "柔甜纯欲写真",
+      "description": "以成年人物的亲近感、柔软衣料和略偏侧的视点组织柔甜肖像。先读表情，再读附近的手与衣料收边，背景只保支持性的暖亮面。与清透写真相比，环境仍带可辨生活尺度，偏近的相机位置由当前动作决定。名称是当代写真用语，柔甜程度由使用者决定，不预设身体或暴露尺度。",
+      "scene": "居家沙发、窗边、床边坐椅的成人生活写真",
+      "category": "portrait",
+      "availability": "available",
+      "limitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+      "modules": {
+        "camera_variation": [
+          {
+            "variableId": "focal_length",
+            "optionIds": [
+              "F10"
+            ]
+          },
+          {
+            "variableId": "shot_size",
+            "optionIds": [
+              "S09"
+            ]
+          },
+          {
+            "variableId": "depth_of_field",
+            "optionIds": [
+              "P03"
+            ]
+          }
+        ],
+        "lighting": [
+          {
+            "variableId": "CR",
+            "optionIds": [
+              "CR02"
+            ]
+          }
+        ],
+        "skin_surface": [
+          {
+            "variableId": "texture",
+            "optionIds": [
+              "TX02"
+            ]
+          }
+        ],
+        "image_quality": [
+          {
+            "variableId": "microcontrast",
+            "optionIds": [
+              "MC02"
+            ]
+          }
+        ],
+        "photographic_color": [
+          {
+            "variableId": "PC_H01_SKIN_POLICY",
+            "optionIds": [
+              "PC_H01_SKIN_POLICY_BASE"
+            ]
+          }
+        ]
+      },
+      "expression": {
+        "full": "成年人物 50mm 半身，侧窗柔光，神情和手部动作亲近自然。背景留一处真实布料或家具线。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。",
+        "short": "成年 50mm 半身，侧窗柔光，手和衣料互动自然。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。"
+      },
+      "illustrations": [],
+      "offerBodyPreservation": false
+    },
+    {
+      "id": "PL-F02-04",
+      "revision": "1",
+      "name": "手机随手抓拍",
+      "description": "保留手机手持轻偏和眼前空间的连续性，画面像是先发生动作、相机随后抓到，而非完整布置后才按快门。人物表情或眼神比衣装剪裁更先被读。短距广角的前景可以略大但面部不变形，数字处理克制。近邻千禧数码自拍强化自拍距离或早期响应，这里允许当代手机的正常自动曝光。",
+      "scene": "门口、街上、吃饭前或离席的随手单人抓拍",
+      "category": "portrait",
+      "availability": "available",
+      "limitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+      "modules": {
+        "camera_variation": [
+          {
+            "variableId": "focal_length",
+            "optionIds": [
+              "F07"
+            ]
+          },
+          {
+            "variableId": "shot_size",
+            "optionIds": [
+              "S10"
+            ]
+          },
+          {
+            "variableId": "composition",
+            "optionIds": [
+              "C12"
+            ]
+          },
+          {
+            "variableId": "depth_of_field",
+            "optionIds": [
+              "P09"
+            ]
+          }
+        ],
+        "skin_surface": [
+          {
+            "variableId": "texture",
+            "optionIds": [
+              "TX03"
+            ]
+          }
+        ],
+        "image_quality": [
+          {
+            "variableId": "compression",
+            "optionIds": [
+              "JC03"
+            ]
+          },
+          {
+            "variableId": "highlights",
+            "optionIds": [
+              "HI02"
+            ]
+          }
+        ],
+        "photographic_color": [
+          {
+            "variableId": "PC_H01_SKIN_POLICY",
+            "optionIds": [
+              "PC_H01_SKIN_POLICY_BASE"
+            ]
+          }
+        ]
+      },
+      "expression": {
+        "full": "28mm 手机式中近抓拍，动作自然发生，背景保持手机自然景深，测光照顾脸部。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。",
+        "short": "28mm 手持中近，稍偏构图、手机自然景深。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。"
+      },
+      "illustrations": [],
+      "offerBodyPreservation": false
+    },
+    {
+      "id": "PL-F02-05",
+      "revision": "1",
+      "name": "清爽海岸写真",
+      "description": "海岸条件作用于人物姿态、头发和材质而非抽象青色滤镜。首先读海风拉动的头发和衣缘，再读水面亮带及海天明暗距离。区别于普通街头时装，人物行动由真实海岸线及风决定，衣装与户外日光保持关系。清爽海岸为映作描述名，Surf Crush 仅留检索词，不声称有固定行业定义。",
+      "scene": "海边、高岸步道、岸边运动休闲写真",
+      "category": "portrait",
+      "availability": "available",
+      "limitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+      "modules": {
+        "camera_variation": [
+          {
+            "variableId": "focal_length",
+            "optionIds": [
+              "F08"
+            ]
+          },
+          {
+            "variableId": "shot_size",
+            "optionIds": [
+              "S07"
+            ]
+          },
+          {
+            "variableId": "depth_of_field",
+            "optionIds": [
+              "P06"
+            ]
+          }
+        ],
+        "lighting": [
+          {
+            "variableId": "SR",
+            "optionIds": [
+              "SR08"
+            ]
+          }
+        ],
+        "skin_surface": [
+          {
+            "variableId": "texture",
+            "optionIds": [
+              "TX03"
+            ]
+          }
+        ],
+        "image_quality": [
+          {
+            "variableId": "highlights",
+            "optionIds": [
+              "HI01"
+            ]
+          },
+          {
+            "variableId": "sharpness",
+            "optionIds": [
+              "SH03"
+            ]
+          }
+        ],
+        "photographic_color": [
+          {
+            "variableId": "PC_H01_SKIN_POLICY",
+            "optionIds": [
+              "PC_H01_SKIN_POLICY_BASE"
+            ]
+          }
+        ]
+      },
+      "expression": {
+        "full": "35mm 中全身，沿原日光记录风推发和衣缘，水面高光与脸部各自保层。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。",
+        "short": "35mm 海岸，风发衣缘同向，海天亮带有层。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。"
+      },
+      "illustrations": [],
+      "offerBodyPreservation": false
+    },
+    {
+      "id": "PL-F02-06",
+      "revision": "1",
+      "name": "私房氛围写真",
+      "description": "让成年人物和真实室内的近距离关系成为主体。软光从可追溯窗面或台灯落在眼、手与布面，留家具边和身体支点。区别于柔甜写真，取景和关系更克制，允许暗面与生活环境占一定比例，色彩不必粉暖。私房是作品语境，服装、动作和内容尺度由使用者当次决定。",
+      "scene": "成人室内生活写真、床边坐姿和沙发人像",
+      "category": "portrait",
+      "availability": "available",
+      "limitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+      "modules": {
+        "camera_variation": [
+          {
+            "variableId": "focal_length",
+            "optionIds": [
+              "F10"
+            ]
+          },
+          {
+            "variableId": "shot_size",
+            "optionIds": [
+              "S09"
+            ]
+          },
+          {
+            "variableId": "depth_of_field",
+            "optionIds": [
+              "P04"
+            ]
+          }
+        ],
+        "lighting": [
+          {
+            "variableId": "CR",
+            "optionIds": [
+              "CR03"
+            ]
+          },
+          {
+            "variableId": "SD",
+            "optionIds": [
+              "SD07"
+            ]
+          }
+        ],
+        "skin_surface": [
+          {
+            "variableId": "texture",
+            "optionIds": [
+              "TX03"
+            ]
+          }
+        ],
+        "image_quality": [
+          {
+            "variableId": "noise",
+            "optionIds": [
+              "DN02"
+            ]
+          }
+        ],
+        "photographic_color": [
+          {
+            "variableId": "PC_H01_SKIN_POLICY",
+            "optionIds": [
+              "PC_H01_SKIN_POLICY_BASE"
+            ]
+          }
+        ]
+      },
+      "expression": {
+        "full": "成年人物 50mm 室内半身，已确认侧光和明确支点，暗面留生活布纹。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。",
+        "short": "成年室内 50mm 半身；侧光、真实身体支点与布面暗纹。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。"
+      },
+      "illustrations": [],
+      "offerBodyPreservation": false
+    }
+  ]
+}

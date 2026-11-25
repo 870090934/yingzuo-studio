@@ -187,7 +187,7 @@ test('BC: authoritative history survives a retired suggestion, unavailable libra
  const lib=JSON.parse(JSON.stringify(builtinLibraries.camera_variation).replaceAll('"R02"','"R02_custom"'));
  const config=initialConfig(lib);config.library=lib;
  await db.put('meta',{id:'parameter-library:camera_variation',value:{id:'camera_variation',version:1,config}});
- assert.equal((await api.open()).looks.length,8);
+ assert.equal((await api.open()).looks.length,22);
  assert.equal((await api.inspect(base)).stopReason?.code,'STALE_PLAN');
  assert.deepEqual((await api.history(base.creationKey)).receipts,[{...original,canUndo:false}]);
  const s=(await repo.current())!;await repo.set({prefs:{...s.prefs,quick:{...s.prefs.quick,characterId:''}}});

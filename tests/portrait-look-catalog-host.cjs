@@ -120,6 +120,19 @@ async function run(){
         }
       }
     }
+    const additions=directory.looks.filter(look=>look.id.startsWith('PL-'));
+    assert.equal(directory.looks.length,22);
+    assert.equal(new Set(additions.map(look=>look.id)).size,14);
+    for(const look of additions){
+      await choose(look);
+      assert.equal(look.availability,look.id==='PL-F01-04'?'partial':'available',look.title);
+      const view=await inspect(look);
+      assert(view.differences.some(row=>row.owner==='camera_variation'&&row.state==='available'),look.id);
+      assert(!view.differences.some(row=>row.owner==='female_body'),look.id);
+      assert.deepEqual(look.referenceAssetIds,[]);
+      assert(look.brief.full&&look.brief.short);
+    }
+    evidence.cases.push({case:'新增摄影卡实际目录与逐卡预览',ids:additions.map(look=>look.id)});
     assert.deepEqual([...seen].sort(),Object.keys(owners).sort());
     assert(bodyGate,'无女性身材模板时，至少有一条身材建议会显示阻断原因');
     evidence.cases.push({case:'正式八套、三类、六个专业模块',looks:looks.map(look=>({

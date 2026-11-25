@@ -2,6 +2,7 @@ import {blank, effective, preview, validateChoice, type Choice, type Library} fr
 import {blockRatio} from '../shared/camera-ratio';
 import {builtinLibraries, validateSavedParameters, type SavedParameters} from '../shared/parameter-catalog';
 import legacySpecs from '../shared/portrait-look-catalog.json';
+import photography from '../shared/portrait-look-photography.json';
 import formalSpecs from '../shared/portrait-look-content.json';
 import type {ParameterBlock} from '../shared/parameter-blocks';
 import type {LookSummary, Owner, OwnerRef} from '../shared/portrait-look';
@@ -78,7 +79,7 @@ export function catalog(libs:Libraries):Entry[]{
  const entries:Entry[]=[{archived:true,summary:{...legacyLook(versions),title:legacy.title,category:legacy.category,
   description:legacy.description,referenceAssetIds:[]},modules:Object.fromEntries(Object.entries(legacy.modules)
   .map(([id,selections])=>[id,{selections,custom_values:{}}]))}];
- for(const spec of formalSpecs){
+ for(const spec of [...formalSpecs,...photography.cards]){
   const kind=spec.category;
   if(kind!=='portrait'&&kind!=='technique'&&kind!=='layout')throw Error('未知风格类别');
   const modules:Entry['modules']={},unavailable:string[]=[];
@@ -89,11 +90,11 @@ export function catalog(libs:Libraries):Entry[]{
   for(const [owner,rows] of Object.entries(spec.modules)){
    add(owner as Owner,{selections:Object.fromEntries(rows.map((row:{variableId:string;optionIds:string[]})=>[row.variableId,row.optionIds])),custom_values:{}});
   }
-  if(kind!=='layout')add('female_body',{selections:{physics:['PH08','PH09']},custom_values:{}});
+  if(kind!=='layout'&&(!('offerBodyPreservation' in spec)||spec.offerBodyPreservation))add('female_body',{selections:{physics:['PH08','PH09']},custom_values:{}});
   entries.push({modules,summary:{id:spec.id,revision:[spec.revision,...versions.map(ref=>ref.libraryDigest)].join('.'),
    title:spec.name,description:spec.description,referenceAssetIds:[],catalogKind:kind,
    category:{portrait:'人像摄影',layout:'相册版式',technique:'局部艺术技法'}[kind],
-   availability:kind==='layout'?'reference':unavailable.length||kind==='technique'?'partial':'available',
+   availability:kind==='layout'?'reference':unavailable.length||spec.availability==='partial'?'partial':'available',
    limitation:[spec.limitation,unavailable.length?'当前自定义专业库缺少兼容参数：'+unavailable.join('、'):''].filter(Boolean).join(' '),
    brief:{full:spec.expression.full,short:spec.expression.short},scenarios:[spec.scene],illustrations:spec.illustrations}});
  }

@@ -517,7 +517,10 @@ test('workbench saves one additional prompt, switches whole recipes and returns 
   await p.click('[aria-label="使用生图附加提示词"]');
   await p.select('[aria-label="本次生图配方"]','');await p.click('[aria-label="生成"]');
   const manual=p.calls.filter(c=>c.op==='job.create').at(-1).request;assert.equal(manual.prompt,'本次画面要求');assert.equal(manual.inputs.generationRecipeId,undefined);assert.equal(manual.inputs.useExtraPrompt,undefined);
-  await p.click('[aria-label="编辑生图附加提示词"]');assert.equal(p.query('[aria-label="生图附加提示词正文"]').value,'单独保存的附加词');
+  const editExtra='[aria-label="编辑生图附加提示词"]';
+  for(let tick=0;p.query(editExtra).disabled&&tick<200;tick++)await new Promise(resolve=>setTimeout(resolve,10));
+  assert.equal(p.query(editExtra).disabled,false);
+  await p.click(editExtra);assert.equal(p.query('[aria-label="生图附加提示词正文"]').value,'单独保存的附加词');
  }finally{await p.close();}
 });
 test('checkbox attaches the latest panel text for generation and one-click without replacing the selected recipe',async()=>{

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { preview, validateChoice } from '../src/shared/configurator';
 import { builtinLibraries } from '../src/shared/parameter-catalog';
+import photography from '../src/shared/portrait-look-photography.json';
 import content from '../src/shared/portrait-look-content.json';
 
 type ModuleChoice = { variableId: string; optionIds: string[] };
@@ -48,11 +49,8 @@ test('the first eight entries preserve the three output types and separate visua
   }
 });
 
-test('every adoptable selection exists in the stock owner library and emits in both preview modes', () => {
-  let ownerGroups = 0;
-  let variableRows = 0;
-  let optionRefs = 0;
-  for (const card of content) {
+function verifyModules(card:{id:string;modules:Partial<Record<string,ModuleChoice[]>>}) {
+    let ownerGroups=0,variableRows=0,optionRefs=0;
     for (const [owner, rows] of Object.entries<ModuleChoice[] | undefined>(card.modules)) {
       const lib = builtinLibraries[owner];
       assert.ok(lib, owner);
@@ -81,10 +79,28 @@ test('every adoptable selection exists in the stock owner library and emits in b
       optionRefs += selected.length;
     }
 
+    return {ownerGroups,variableRows,optionRefs};
+}
+
+test('every adoptable selection exists in the stock owner library and emits in both preview modes', () => {
+  let ownerGroups=0,variableRows=0,optionRefs=0;
+  for(const card of content){
+    const counts=verifyModules(card);
+    ownerGroups+=counts.ownerGroups;
+    variableRows+=counts.variableRows;
+    optionRefs+=counts.optionRefs;
     for (const { owner, variableId, optionIds } of card.manualChoices ?? []) {
       assert.ok(builtinLibraries[owner]);
       validateChoice(builtinLibraries[owner], { selections: { [variableId]: optionIds }, custom_values: {} });
     }
   }
   assert.deepEqual({ ownerGroups, variableRows, optionRefs }, { ownerGroups: 35, variableRows: 87, optionRefs: 89 });
+});
+
+test('photography research batches compile only adoptable global choices in both modes',()=>{
+  assert.equal(photography.cards.length,14);
+  for(const card of photography.cards){
+    assert.ok(verifyModules(card).ownerGroups>0);
+    assert.equal(card.offerBodyPreservation,false);
+  }
 });

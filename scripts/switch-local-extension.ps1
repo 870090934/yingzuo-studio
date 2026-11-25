@@ -24,14 +24,20 @@ function Get-ExtensionId([string]$key){
 }
 function Test-PackageFiles([string]$folder){
   Assert-Directory $folder
-  $files=@(Get-ChildItem -LiteralPath $folder -Force)
-  if(!$files.Count -or $files.Count -ne @($info.extensionFiles.PSObject.Properties).Count){return $false}
-  foreach($file in $files){
-    $expected=$info.extensionFiles.PSObject.Properties[$file.Name]
-    if(!$expected -or $file.PSIsContainer -or ($file.Attributes -band [IO.FileAttributes]::ReparsePoint)){return $false}
-    if((Get-FileHash -Algorithm SHA256 -LiteralPath $file.FullName).Hash -ne $expected.Value){return $false}
+  $pending=New-Object 'System.Collections.Generic.Stack[string]'
+  $pending.Push($folder)
+  $count=0
+  while($pending.Count){
+    foreach($file in (Get-ChildItem -LiteralPath ($pending.Pop()) -Force)){
+      if($file.Attributes -band [IO.FileAttributes]::ReparsePoint){return $false}
+      if($file.PSIsContainer){$pending.Push($file.FullName);continue}
+      $relative=$file.FullName.Substring($folder.Length+1).Replace('\','/')
+      $expected=$info.extensionFiles.PSObject.Properties[$relative]
+      if(!$expected -or (Get-FileHash -Algorithm SHA256 -LiteralPath $file.FullName).Hash -ne $expected.Value){return $false}
+      $count++
+    }
   }
-  return $true
+  return $count -gt 0 -and $count -eq @($info.extensionFiles.PSObject.Properties).Count
 }
 Assert-Directory $root
 $live=Join-Path $root 'extension'
