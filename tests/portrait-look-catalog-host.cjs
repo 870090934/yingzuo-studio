@@ -85,10 +85,12 @@ async function run(){
       await choose(look);
       assert(look.description&&look.scenarios?.length,look.id);
       await feature.getByText('适用场景',{exact:true}).waitFor();
-      for(const illustration of look.illustrations??[]){
+      assert.equal(look.illustrations?.length,1,look.id);
+      for(const illustration of look.illustrations){
         const img=feature.getByRole('img',{name:illustration.alt,exact:true});
         await img.scrollIntoViewIfNeeded();
         await page.waitForFunction(alt=>[...document.images].some(image=>image.alt===alt&&image.complete&&image.naturalWidth>0),illustration.alt);
+        assert.match(illustration.caption,/^视觉原理示意/);
       }
       if(look.availability==='reference'){
         await modes.getByText('仅供参考，无生成正文',{exact:true}).waitFor();
@@ -128,6 +130,7 @@ async function run(){
     assert.equal(await entries.count(),1);
     await category.selectOption({label:'全部分类'});
     assert(check,'至少一个摄影参数可以单独采用');
+    assert.deepEqual(check.choice.attachments.map(item=>item.asset.id),[asset.id]);
     await choose(check.look);
     await panel.getByRole('checkbox',{name:owners[check.row.owner]+' '+check.row.name,exact:true}).check();
     await modes.getByText('候选正文',{exact:true}).waitFor();

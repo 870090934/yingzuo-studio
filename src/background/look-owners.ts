@@ -95,7 +95,7 @@ export function catalog(libs:Libraries):Entry[]{
    category:{portrait:'人像摄影',layout:'相册版式',technique:'局部艺术技法'}[kind],
    availability:kind==='layout'?'reference':unavailable.length||kind==='technique'?'partial':'available',
    limitation:[spec.limitation,unavailable.length?'当前自定义专业库缺少兼容参数：'+unavailable.join('、'):''].filter(Boolean).join(' '),
-   brief:{full:spec.expression.full,short:spec.expression.short},scenarios:[spec.scene]}});
+   brief:{full:spec.expression.full,short:spec.expression.short},scenarios:[spec.scene],illustrations:spec.illustrations}});
  }
  return entries;
 }

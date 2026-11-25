@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import type {Difference} from '../src/shared/portrait-look';
+import type {Difference,LookSummary} from '../src/shared/portrait-look';
 import {confirmationRows} from '../src/ui/portrait-look/operation-display';
 import {groupDifferencesByOwner} from '../src/ui/portrait-look/read-only';
-import {catalogAvailability,catalogCategory,catalogIllustrationPath,isReferenceLook,type CatalogLook} from '../src/ui/portrait-look/catalog-display';
+import {catalogAvailability,catalogCategory,catalogIllustrationPath,isReferenceLook} from '../src/ui/portrait-look/catalog-display';
 import {belongsToRequest,forgetRecoveryKey,readRecoveryKeys,rememberRecoveryKey} from '../src/ui/portrait-look/operation-requests';
 
 const camera:Difference={
@@ -27,9 +27,9 @@ test('owner sections keep the complete parameter group and its derived changes t
 });
 
 test('catalog distinguishes technique and layout from portrait and accepts only packaged illustrations',()=>{
-  const base:CatalogLook={id:'PS13',revision:'1',title:'千禧相册贴纸肖像',category:'视觉参考',description:'相册版式',referenceAssetIds:[]};
-  const layout:CatalogLook={...base,catalogKind:'layout',availability:'reference'};
-  const technique:CatalogLook={...base,catalogKind:'technique',availability:'partial'};
+  const base:LookSummary={id:'PS13',revision:'1',title:'千禧相册贴纸肖像',category:'视觉参考',description:'相册版式',referenceAssetIds:[]};
+  const layout:LookSummary={...base,catalogKind:'layout',availability:'reference'};
+  const technique:LookSummary={...base,catalogKind:'technique',availability:'partial'};
   assert.equal(catalogCategory(base),'视觉参考');
   assert.equal(catalogCategory(layout),'相册版式');
   assert.equal(catalogCategory(technique),'局部艺术技法');

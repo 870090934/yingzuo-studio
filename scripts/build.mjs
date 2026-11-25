@@ -23,6 +23,7 @@ await build({entryPoints:['src/content/index.ts'],outfile:'dist/extension/conten
 await build({entryPoints:['src/ui/main.tsx'],outfile:'dist/extension/ui.js',bundle:true,platform:'browser',target:'chrome120',define:{'process.env.NODE_ENV':'"production"'},minify:true});
 await build({entryPoints:['src/ui/color-studio/worker.ts'],outfile:'dist/extension/color-worker.js',bundle:true,format:'iife',platform:'browser',target:'chrome120'});
 await copyFile('src/ui/index.html','dist/extension/index.html');
+await cp('src/ui/portrait-look/figures','dist/extension/portrait-look/figures',{recursive:true});
 
 }
 await build({entryPoints:['native/host.ts'],outfile:'dist/native/host.cjs',bundle:true,platform:'node',format:'cjs',target:'node24',external:['sharp']});

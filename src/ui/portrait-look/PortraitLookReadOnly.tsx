@@ -10,7 +10,7 @@ import {useLookHistory} from './use-look-history';
 import {useLookOperations} from './use-look-operations';
 import type {LookWrites} from './write-client';
 import type {WriteDirectory} from '../../shared/portrait-look-b';
-import {catalogAvailability,catalogCategory,catalogIllustrationPath,isReferenceLook,type CatalogLook} from './catalog-display';
+import {catalogAvailability,catalogCategory,catalogIllustrationPath,isReferenceLook} from './catalog-display';
 
 const stateNames: Record<Difference['state'],string> = {
   available:'可预览', locked:'已锁定', conflict:'有冲突', permission:'需授权', unsupported:'不可用', adopted:'已在草稿中',
@@ -20,7 +20,7 @@ const bodyLabels: Record<Inspection['bodyState'],string> = {
 };
 
 function StyleCatalog({catalog, chosen, onChoose, heading}: {
-  catalog: readonly CatalogLook[]; chosen?: string; onChoose:(id:string)=>void; heading:RefObject<HTMLHeadingElement|null>;
+  catalog: readonly LookSummary[]; chosen?: string; onChoose:(id:string)=>void; heading:RefObject<HTMLHeadingElement|null>;
 }) {
   const [query,setQuery] = useState('');
   const [category,setCategory] = useState('');
@@ -57,7 +57,7 @@ function StyleCatalog({catalog, chosen, onChoose, heading}: {
   </aside>;
 }
 
-function StyleDetails({look}: {look: CatalogLook}) {
+function StyleDetails({look}: {look: LookSummary}) {
   const illustrations=(look.illustrations??[]).filter(image=>catalogIllustrationPath(image.src));
   const hasIllustrations=illustrations.length>0||look.referenceAssetIds.length>0;
   return <div className={hasIllustrations?'pl-feature':'pl-feature without-reference'}>
