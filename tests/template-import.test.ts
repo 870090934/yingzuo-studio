@@ -1,0 +1,34 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import 'fake-indexeddb/auto';
+import {previewTemplateImport} from '../src/ui/template-import';
+import {hasLocalAdoption,requireLocalAdoption,saveColor} from '../src/background/color-studio';
+import {Store} from '../src/background/store';
+import {makeAsset} from '../src/shared/color/assets';
+import {palette,swatch} from '../src/shared/color/color';
+import {builtinLibraries} from '../src/shared/parameter-catalog';
+import {blank} from '../src/shared/configurator';
+import {NATURAL_BODY_TEMPLATE} from '../src/shared/defaults';
+import type {Template} from '../src/shared/types';
+
+test('historical single-template JSON retains exact frozen text and palette for read-only review',async()=>{
+ const db=new Store();
+ const lib=builtinLibraries.photographic_color;
+ const p=palette([swatch('#AABBCC')]);
+ const saved=await saveColor(db,makeAsset('导入测试色板',{kind:'palette',palette:p}));
+ const adoption={assetId:saved.id,revision:saved.revision,palette:p};
+ const module={id:'photographic_color',libraryVersion:lib.version,preset:'',choice:{...blank(),adoptedPalette:adoption},text:'原始模块冻结提示词'};
+ const t:Template={...NATURAL_BODY_TEMPLATE,kind:'generation',instruction:'原始整套冻结提示词',photography:{schema:1,modules:[module]}};
+ const read=(template=t)=>previewTemplateImport(JSON.stringify({format:'portrait-studio-template',schema:1,template}),async()=>builtinLibraries,a=>hasLocalAdoption(db,a));
+ assert.deepEqual(await read(),{mode:'editable',template:t});
+ await saveColor(db,saved);
+ assert.deepEqual(await read(),{mode:'read-only',template:t});
+ await assert.rejects(requireLocalAdoption(db,adoption),/没有匹配/);
+ const missing={...t,photography:{schema:1 as const,modules:[{...module,choice:{...module.choice,adoptedPalette:{...adoption,assetId:'absent-palette'}}}]}};
+ assert.deepEqual(await read(missing),{mode:'read-only',template:missing});
+ await assert.rejects(requireLocalAdoption(db,missing.photography.modules[0].choice.adoptedPalette),/没有匹配/);
+ const textOnly={...t,photography:undefined};
+ const {photography,...serialized}=textOnly;
+ assert.deepEqual(await read(textOnly),{mode:'editable',template:serialized});
+ await assert.rejects(read({...t,photography:{schema:1,modules:[{...module,choice:{...module.choice,adoptedPalette:{...adoption,revision:0}}}]}}),/有效资产版本/);
+});

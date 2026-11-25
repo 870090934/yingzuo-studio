@@ -47,24 +47,30 @@ export class JobManager {
  async create(request:CreateRequest,frozen?:Snapshot):Promise<Job[]> {
   return this.enqueueRequests([{request:clone(request),frozen:frozen&&clone(frozen)}]);
  }
+ async createCaptured(request:CreateRequest,snapshot:Snapshot):Promise<Job[]>{
+  return this.enqueueRequests([{request:clone(request),frozen:clone(snapshot),validateAdoption:true}]);
+ }
  async continueMany(requests:CreateRequest[]):Promise<Job[]>{
   if(!Array.isArray(requests)||!requests.length||!requests[0]?.parentCreationId||requests.some(req=>req?.kind!=='generate'||req.operation!=='create'||req.parentCreationId!==requests[0].parentCreationId))throw new Error('请选择同一作品的继续创作方案');
   return this.enqueueRequests(requests.map(request=>({request:clone(request)})));
  }
- private enqueueRequests(entries:{request:CreateRequest;frozen?:Snapshot}[]):Promise<Job[]>{
+ private enqueueRequests(entries:{request:CreateRequest;frozen?:Snapshot;validateAdoption?:boolean}[]):Promise<Job[]>{
   const run=this.submission.then(()=>this.createInner(entries));this.submission=run.catch(()=>{});return run;
  }
  async freezePreparation(request:CreateRequest,outputs:PreparationKind[],generateAfter:boolean):Promise<PreparationPlan>{
   const [cards,templates,prefs,creations]=await Promise.all([this.db.all('cards'),this.db.all('templates'),this.preferences(),this.db.all('creations')]);
   const plan=preparationPlan(clone(request),outputs,generateAfter,cards,templates,prefs,creations);
-  await requireLocalAdoption(this.db,plan.generation?.generationRecipe?.photographicColor?.choice.adoptedPalette);
+  if(plan.generation)await this.validateEffectiveAdoption(plan.generation);
   return plan;
  }
  async prepare(request:CreateRequest,outputs:PreparationKind[],generateAfter:boolean,frozen?:PreparationPlan):Promise<Job[]>{
   const req=clone(request),selection=clone(outputs),held=frozen&&clone(frozen);
   const work=this.submission.then(async()=>{
    const plan=held??await this.freezePreparation(req,selection,generateAfter);
-   if(plan.generation)await this.freezePalette(plan.generation);
+   if(plan.generation){
+    if(held)await this.validateEffectiveAdoption(plan.generation);
+    await this.freezePalette(plan.generation);
+   }
    const refs=new Set(plan.preparations.flatMap(p=>snapshotReferences(p.snapshot)));
    if(plan.generation)for(const id of snapshotReferences(plan.generation))refs.add(id);
    for(const id of refs)if(!await this.db.get('images',id))throw new Error('参考图片已丢失，请重新选择或从备份恢复');
@@ -86,19 +92,24 @@ export class JobManager {
    await this.db.write(out.map(value=>({table:'jobs',value})));this.onChange();void this.pump();return out;
   });this.submission=work.catch(()=>{});return work;
  }
+ private async validateEffectiveAdoption(snapshot:Snapshot){
+  const explicit=snapshot.inputs?.parameters?.find(block=>block.id==='photographic_color');
+  const palette=explicit?explicit.adoptedPalette:snapshot.generationRecipe?.photographicColor?.choice.adoptedPalette;
+  await requireLocalAdoption(this.db,palette);
+ }
  private async freezePalette(snapshot:Snapshot){
   if(snapshot.inputs?.usePalette&&snapshot.sourceId&&!snapshot.palette&&!snapshot.preparation)snapshot.palette=await sourcePalette(this.db,snapshot.sourceId);
  }
- private async createInner(entries:{request:CreateRequest;frozen?:Snapshot}[]):Promise<Job[]>{
+ private async createInner(entries:{request:CreateRequest;frozen?:Snapshot;validateAdoption?:boolean}[]):Promise<Job[]>{
   const [cards,templates,creations,prefs,jobs]=await Promise.all([this.db.all('cards'),this.db.all('templates'),this.db.all('creations'),this.preferences(),this.db.all('jobs')]);
   const added:Job[]=[],result:Job[]=[];
   // Freeze and validate every plan before the single queue transaction.
-  for(const {request:req,frozen} of entries){
+  for(const {request:req,frozen,validateAdoption} of entries){
    let snapshot:Snapshot;let target:CharacterCard|undefined;
    if(req.kind==='character'){target=cards.find(c=>c.id===req.characterId&&!c.deletedAt);if(!target)throw new Error('请先保存人物卡与源照片');snapshot={...cardSnapshot(target),provider:req.provider??prefs.quick.provider??'codex'};if(snapshot.provider==='evolink')snapshot.evolink=evolinkOptions(req.evolink??prefs.evolink);}
    else if(req.kind==='decompose'||req.kind==='white'||req.kind==='sketch')snapshot=frozen??preparationPlan(req,[req.kind],false,cards,templates,prefs,creations).preparations[0].snapshot;
    else snapshot=frozen??makeSnapshot(req,cards,templates,prefs,creations);
-   if(!frozen)await requireLocalAdoption(this.db,snapshot.generationRecipe?.photographicColor?.choice.adoptedPalette);
+   if(!frozen||validateAdoption)await this.validateEffectiveAdoption(snapshot);
    if(req.kind==='generate'||req.kind==='quick')await this.freezePalette(snapshot);
    if(!['codex','chatgpt','evolink'].includes(snapshot.provider??'codex'))throw new Error('生成通道无效');
    const refs=new Set((req.kind==='reverse'?[snapshot.sourceId]:snapshot.inputs||snapshot.preparation?snapshotReferences(snapshot):[snapshot.sourceId,snapshot.initialSourceId,...snapshot.identity?.referenceIds??[],...snapshot.modificationReferences?.map(r=>r.assetId)??[]]).filter(Boolean) as string[]);

@@ -25,8 +25,11 @@ export async function saveColor(db:Store,asset:StudioAsset){
  })).value);
 }
 
-export async function requireLocalAdoption(db:Store,a?:AdoptedPalette){
- if(!a)return;
+export async function hasLocalAdoption(db:Store,a:AdoptedPalette){
  const row=await db.get('meta',prefix+a.assetId);
- if(!matchesAdoption(row?decodeAsset(row.value):undefined,a))throw Error('本机色库没有匹配的采用版本，请从摄影色彩配置器重新确认色板');
+ return matchesAdoption(row?decodeAsset(row.value):undefined,a);
+}
+
+export async function requireLocalAdoption(db:Store,a?:AdoptedPalette){
+ if(a&&!(await hasLocalAdoption(db,a)))throw Error('本机色库没有匹配的采用版本，请从摄影色彩配置器重新确认色板');
 }

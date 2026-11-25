@@ -1,4 +1,4 @@
-import {requireLocalAdoption} from './color-studio';
+import {hasLocalAdoption,requireLocalAdoption} from './color-studio';
 import {approvedLibraries,checkPhotographyBatch,checkModule} from '../shared/photography-registry';
 import {listParameterLibraries} from './parameter-upgrade';
 import {validateChoice} from '../shared/configurator';
@@ -145,6 +145,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  case 'studio.colors.open':studioOpening=(studioOpening??Promise.resolve()).catch(()=>{}).then(()=>showColorStudio(typeof m.sourceId==='string'?m.sourceId:undefined));await studioOpening;return true;
  case 'studio.colors.originals':{const originals={...((await store.get('meta','colorStudio:v2:before-migration'))?.value as Record<string,unknown>??{})};for(const row of await store.all('meta'))if(row.id.startsWith('colorStudio:v2:legacy:'))originals[row.id.slice('colorStudio:v2:legacy:'.length)]=(row.value as {original:unknown}).original;return Object.values(originals);}
  case 'studio.colors.sources':{const creations=new Map((await store.all('creations')).map(c=>[c.id,c]));return (await store.all('assets')).filter(a=>!a.deletedAt).map(a=>({id:a.id,name:a.name,createdAt:a.createdAt,collection:a.collection,tags:a.tags,character:creations.get(a.creationId??'')?.snapshot.identity?.name}));}
+ case 'studio.colors.matchesAdoption':return hasLocalAdoption(store,m.adoptedPalette);
  case 'studio.colors.checkAdoption':await requireLocalAdoption(store,m.adoptedPalette);return true;
  case 'studio.colors.list':await migrateFavorites(store,(await prefs()).favoritePalettes??[]);return listColors(store);
  case 'studio.colors.save':return saveColor(store,m.asset);
@@ -195,7 +196,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
    request={...current,kind:'generate',sourceId:'awaiting-capture',inputs,prompt};plan=await jobs.freezePreparation(request,outputs,m.action==='pipeline');
   }
   if(m.action==='reverse'||m.action==='quick'){const current=await currentCaptureOptions(target,m.action,available);const [cards,templates,p,creations]=await Promise.all([store.all('cards'),store.all('templates'),prefs(),store.all('creations')]);frozen=makeSnapshot({...current,kind:m.action,sourceId:'awaiting-capture'},cards,templates,p,creations);}
-  const blob=m.dataUrl?blobFromDataUrl(m.dataUrl):await fetchImage(m.url);const id=await add(blob,m.name||'网页样片',m.url,sender.tab?.url,m.action!=='collect');if(m.action==='collect'){await store.mutate('assets',id,a=>({...a!,favorite:true}));await broadcast();}if(frozen)await jobs.create({kind:m.action,sourceId:id},{...frozen,sourceId:id,initialSourceId:id});if(plan){for(const prep of plan.preparations){prep.snapshot.sourceId=id;prep.snapshot.initialSourceId=id;}if(plan.generation){plan.generation.sourceId=id;plan.generation.initialSourceId=id;}const expected=(await chrome.storage.local.get('draft')).draft??{};const prepared=await jobs.prepare({...request!,sourceId:id},plan.outputs,m.action==='pipeline',plan);if(await drafts.bindPreparationJobs(id,prepared,expected))await broadcast();}return {sourceId:id};}
+  const blob=m.dataUrl?blobFromDataUrl(m.dataUrl):await fetchImage(m.url);const id=await add(blob,m.name||'网页样片',m.url,sender.tab?.url,m.action!=='collect');if(m.action==='collect'){await store.mutate('assets',id,a=>({...a!,favorite:true}));await broadcast();}if(frozen)await jobs.createCaptured({kind:m.action,sourceId:id},{...frozen,sourceId:id,initialSourceId:id});if(plan){for(const prep of plan.preparations){prep.snapshot.sourceId=id;prep.snapshot.initialSourceId=id;}if(plan.generation){plan.generation.sourceId=id;plan.generation.initialSourceId=id;}const expected=(await chrome.storage.local.get('draft')).draft??{};const prepared=await jobs.prepare({...request!,sourceId:id},plan.outputs,m.action==='pipeline',plan);if(await drafts.bindPreparationJobs(id,prepared,expected))await broadcast();}return {sourceId:id};}
  case 'content.screenshot':{
   const tab=sender.tab;if(!tab?.id)throw new Error('找不到截图页面');const live=await chrome.tabs.get(tab.id);if(!live.active)throw new Error('请保持截图页面在前台');
   const r=m.rect;if(!r||![r.x,r.y,r.width,r.height,m.viewportWidth,m.viewportHeight].every(Number.isFinite)||r.width<8||r.height<8||r.x<0||r.y<0||r.x+r.width>m.viewportWidth+1||r.y+r.height>m.viewportHeight+1)throw new Error('截图选区无效');
@@ -231,6 +232,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  case 'card.trash':{const c=await store.get('cards',m.id);if(c){c.deletedAt=m.restore?undefined:Date.now();await store.put('cards',c);const p=await prefs();if(!m.restore&&p.quick.characterId===c.id){p.quick.characterId='';await savePrefs(p);}}await broadcast();return true;}
  case 'template.save':{
   const v=m.template as Template;validateTemplate(v,v.photography?approvedLibraries(await listParameterLibraries(store)):undefined);const old=v.id?await store.get('templates',v.id):undefined;
+  for(const module of v.photography?.modules??[])await requireLocalAdoption(store,module.choice.adoptedPalette);
   const t:Template={id:old?.id??uid(),kind:v.kind,name:v.name.trim().slice(0,80),category:String(v.category??'自定义').slice(0,60),description:String(v.description??'').slice(0,1000),instruction:v.instruction,preserve:v.preserve.map(String).slice(0,30),change:v.change.map(String).slice(0,30),variables:v.variables.map(x=>({key:String(x.key).slice(0,80),required:!!x.required,defaultValue:String(x.defaultValue??'').slice(0,4000)})).slice(0,30),mode:v.mode,count:v.count,ratio:v.ratio,batch:v.batch??'variants',identityStrategy:v.identityStrategy,version:(old?.version??0)+1,sortOrder:old?.sortOrder??Date.now(),isDefault:!!v.isDefault,createdAt:old?.createdAt??Date.now(),updatedAt:Date.now()};
   if(v.photography)t.photography=structuredClone(v.photography);
   if(v.preserveFrom!==undefined){t.preserveFrom=normalizePreserveSelection(v.preserveFrom);t.preserve=[...t.preserveFrom.identity,...t.preserveFrom.reference];}

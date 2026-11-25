@@ -4,6 +4,9 @@ import {build} from 'esbuild';
 import {Window} from 'happy-dom';
 import type {AppState,Creation,Job,Template} from '../src/shared/types';
 import {DEFAULT_PREFS,DEFAULT_TEMPLATES} from '../src/shared/defaults';
+import {builtinLibraries} from '../src/shared/parameter-catalog';
+import {blank} from '../src/shared/configurator';
+import {palette,swatch} from '../src/shared/color/color';
 
 async function page(body:string,initialState:unknown={},url='https://extension.test/'){
  // Evaluate only this repository's React components in an in-memory DOM. No browser, website or model is used.
@@ -11,7 +14,7 @@ async function page(body:string,initialState:unknown={},url='https://extension.t
  const w=new Window({url,settings:{enableJavaScriptEvaluation:true,suppressInsecureJavaScriptEnvironmentWarning:true,disableJavaScriptFileLoading:true,disableCSSFileLoading:true,disableIframePageLoading:true}});
  const intervals=new Map<ReturnType<typeof w.setInterval>,number>();const nativeInterval=w.setInterval.bind(w),nativeClearInterval=w.clearInterval.bind(w);Object.assign(w,{setInterval:(callback:()=>void,delay:number)=>{const id=nativeInterval(callback,delay);intervals.set(id,delay);return id;},clearInterval:(id:ReturnType<typeof w.setInterval>)=>{intervals.delete(id);nativeClearInterval(id);}});
  const calls:any[]=[];const listeners=new Set<(m:any,s?:any,r?:(v:any)=>void)=>void>();let state=initialState;let uploadGate:Promise<void>|undefined;let releaseUpload:undefined|(()=>void);let jobGate:Promise<void>|undefined;let releaseJob:undefined|(()=>void);let jobResponse:unknown[]=[];
- Object.assign(w,{console,structuredClone,__state:initialState,chrome:{runtime:{id:'unit-test',getManifest:()=>({version:'test'}),onMessage:{addListener:(fn:any)=>listeners.add(fn),removeListener:(fn:any)=>listeners.delete(fn)},sendMessage:async(message:any)=>{calls.push(JSON.parse(JSON.stringify(message)));if(message.op==='state')return {ok:true,data:state};if(message.op==='parameters.list')return {ok:true,data:[]};if(message.op==='asset.add'){await uploadGate;const id='uploaded-'+calls.filter(c=>c.op==='asset.add').length;const current=state as AppState;if(current.assets)state={...current,assets:[...current.assets,{id,name:message.name,kind:'source',mime:'image/png',width:1,height:1,size:1,createdAt:1,favorite:false,tags:[],collection:''}]};return {ok:true,data:{id}};}if(message.op==='asset.palette')return {ok:true,data:[{hex:'#773344',role:'主色',percent:100}]};if(message.op==='asset.get')return {ok:true,data:{url:'data:image/png;base64,AA=='}};if(message.op==='prefs.save'&&(state as AppState).prefs){
+ Object.assign(w,{console,structuredClone,__state:initialState,chrome:{runtime:{id:'unit-test',getManifest:()=>({version:'test'}),onMessage:{addListener:(fn:any)=>listeners.add(fn),removeListener:(fn:any)=>listeners.delete(fn)},sendMessage:async(message:any)=>{calls.push(JSON.parse(JSON.stringify(message)));if(message.op==='state')return {ok:true,data:state};if(message.op==='parameters.list')return {ok:true,data:[]};if(message.op==='studio.colors.matchesAdoption')return {ok:true,data:false};if(message.op==='asset.add'){await uploadGate;const id='uploaded-'+calls.filter(c=>c.op==='asset.add').length;const current=state as AppState;if(current.assets)state={...current,assets:[...current.assets,{id,name:message.name,kind:'source',mime:'image/png',width:1,height:1,size:1,createdAt:1,favorite:false,tags:[],collection:''}]};return {ok:true,data:{id}};}if(message.op==='asset.palette')return {ok:true,data:[{hex:'#773344',role:'主色',percent:100}]};if(message.op==='asset.get')return {ok:true,data:{url:'data:image/png;base64,AA=='}};if(message.op==='prefs.save'&&(state as AppState).prefs){
  const current=state as AppState,patch=message.prefs??{};
  const saved={...current.prefs,...patch,quick:{...current.prefs.quick,...patch.quick},panels:{...current.prefs.panels,...patch.panels}};
  state={...current,prefs:saved};
@@ -1048,5 +1051,24 @@ test('parameter help toggles a single panel independently of the toolbar explana
   }
   await p.click(notes);
   assert.equal(p.w.document.querySelectorAll('.vc-notes').length,0);
+ }finally{await p.close();}
+});
+
+test('historical JSON import exposes only read-only text when its local adoption is absent',async()=>{
+ const state=stateFixture(),lib=builtinLibraries.photographic_color;
+ const template={...state.templates[1],kind:'generation',name:'历史色彩方案',instruction:'冻结正文，照原样保留。',photography:{schema:1,modules:[{id:lib.library_id,libraryVersion:lib.version,preset:'',text:'冻结的色彩模块',choice:{...blank(),adoptedPalette:{assetId:'missing-synthetic',revision:1,palette:palette([swatch('#1F425A')])}}}]}};
+ const p=await page(`import {Templates} from './src/ui/Templates';createRoot(document.getElementById('root')!).render(<Templates state={window.__state} initialKind="generation" notify={()=>{}} onUseRecipe={()=>{throw Error('只读方案不得应用')}}/>);`,state);
+ try{
+  const input=p.query('input[type="file"]');
+  const file=new p.w.File([JSON.stringify({format:'portrait-studio-template',schema:1,template})],'历史方案.json',{type:'application/json'});
+  Object.defineProperty(input,'files',{configurable:true,value:[file]});
+  input.dispatchEvent(new p.w.Event('change',{bubbles:true}));await p.settle();await p.settle();
+  assert.match(p.query('[role="status"]').textContent,/待复核/);
+  const fields=[...p.w.document.querySelectorAll('textarea')];
+  assert.deepEqual(fields.map(x=>x.value),[template.instruction,'冻结的色彩模块']);
+  assert.ok(fields.every(x=>x.readOnly));
+  assert.deepEqual([...p.w.document.querySelectorAll('button')].map(x=>x.textContent?.trim()),['返回生图配方库']);
+  assert.equal(p.calls.filter(c=>c.op==='studio.colors.matchesAdoption').length,1);
+  assert.equal(p.calls.some(c=>c.op==='template.save'||c.op.startsWith('job.')),false);
  }finally{await p.close();}
 });

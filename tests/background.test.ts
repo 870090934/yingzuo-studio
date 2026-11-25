@@ -129,10 +129,15 @@ test('fresh use of a foreign or outdated photography palette stops before queuin
  for(const adopted of [{...valid,assetId:'external-palette'},{...valid,revision:valid.revision+1}]){
   assert.equal((await send('studio.colors.checkAdoption',{adoptedPalette:adopted})).ok,false);
   const choice={...blank(),adoptedPalette:adopted},row={id:l.library_id,libraryVersion:l.version,preset:'',choice,text:'已采用色板'};
-  const saved=await send('template.save',{template:{...DEFAULT_TEMPLATES[0],kind:'generation',id:'',isDefault:false,name:'导入方案',instruction:row.text,photography:{schema:1,modules:[row]}}});
-  assert.ok(saved.ok,saved.error);
+  const proposed={...DEFAULT_TEMPLATES[0],kind:'generation' as const,id:'',isDefault:false,name:'导入方案',instruction:row.text,photography:{schema:1 as const,modules:[row]}};
+  assert.equal((await send('studio.colors.matchesAdoption',{adoptedPalette:adopted})).data,false);
+  const saved=await send('template.save',{template:proposed});
+  assert.equal(saved.ok,false);assert.match(saved.error,/色板|色库/);
+  // A historical backup can retain the stale snapshot even though an editable save is rejected.
+  const historical={...proposed,id:'archive-'+adopted.assetId+'-'+adopted.revision};
+  await store.put('templates',historical);
   const before=(await store.all('jobs')).length;
-  const result=await send('job.create',{request:{kind:'generate',mode:'prompt',prompt:'桌面上的玻璃杯',inputs:{identity:false,source:false,recipe:true,generationRecipeId:saved.data.id,includePanelPrompt:true}}});
+  const result=await send('job.create',{request:{kind:'generate',mode:'prompt',prompt:'桌面上的玻璃杯',inputs:{identity:false,source:false,recipe:true,generationRecipeId:historical.id,includePanelPrompt:true}}});
   assert.equal(result.ok,false);assert.match(result.error,/色板|色库/);assert.equal((await store.all('jobs')).length,before);
  }
 });

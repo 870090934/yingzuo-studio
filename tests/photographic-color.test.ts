@@ -126,3 +126,23 @@ test('using a saved color-only recipe requires independent subject and freezes t
  assert.equal(generationPrompt(next).split('修改后的色彩').length,2);
  c.adoptedPalette.palette.colors[0].hex='#000000';assert.match(generationPrompt(first),/#1982B3/);
 });
+
+test('opposing unified temperatures warn, while intentional subject/environment separation survives locked preset switching',()=>{
+ const tone='PC_A01_TONE',thermal='PC_C02_THERMAL';
+ const route=(global:string,assignment:string)=>({...blank(),selections:{
+  [tone]:['PC_A01_TONE_'+global],[thermal]:['PC_C02_THERMAL_'+assignment],
+ }});
+ for(const [global,unified,split] of [
+  ['COOL','WARM_UNIFIED','WARM_SUBJECT_COOL_ENV'],
+  ['WARM','COOL_UNIFIED','COOL_SUBJECT_WARM_ENV'],
+ ]){
+  assert.match(preview(lib,route(global,unified)).issues.join(' '),/总体色调与统一冷暖方向相反/);
+  const assigned=route(global,split);
+  assert.deepEqual(preview(lib,assigned).issues,[]);
+  const switched=retainLockedFields(lib,assigned,route(global,unified),[thermal]);
+  assert.deepEqual(switched.selections[thermal],assigned.selections[thermal]);
+  const splitMeaning=lib.variables.find(v=>v.id===thermal)!.options.find(o=>o.id===assigned.selections[thermal][0])!.semantic!.phrase;
+  assert.ok(preview(lib,switched,true,[thermal]).text.includes(splitMeaning.replace(/[。；，、]+$/u,'')));
+  assert.deepEqual(preview(lib,switched).issues,[]);
+ }
+});
