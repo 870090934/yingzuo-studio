@@ -1,3 +1,5 @@
+import {draftSignature} from '../shared/draft-comparison';
+import type {ParameterBlock} from '../shared/parameter-blocks';
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import type {AppState,Batch,Creation,Job,Mode,ModificationReference,PreserveSelection,Provider,Ratio,Template,GenerationInputs,PreparationKind,WorkbenchDraft} from '../shared/types';
 import {ACTIVE_STATUSES,identitySnapshot,renderTemplate,validateTemplate} from '../shared/domain';
@@ -32,14 +34,14 @@ import {ReferencePicker,referenceLabels,type ReferenceSlot} from './ReferencePic
 
 type JobOrigin={id:string;fromQueue?:boolean};
 import {VerticalConfigurator} from './VerticalConfigurator';
-type DialogState={kind:'parameters';id:string}|{kind:'structure';id?:string;fromJob?:JobOrigin}|{kind:'extra-prompt';enableOnSave:boolean}|{kind:'characters'}|{kind:'templates';initialKind?:Template['kind'];template?:Template}|{kind:'assets';select?:boolean;view?:string}|{kind:'reference';slot:ReferenceSlot}|{kind:'settings'}|{kind:'queue'}|({kind:'job'}&JobOrigin)|{kind:'asset';id:string;fromJob?:JobOrigin}|{kind:'continue';creation:Creation;modify?:boolean};
+type DialogState={kind:'parameters';id:string;expected:string}|{kind:'structure';id?:string;fromJob?:JobOrigin}|{kind:'extra-prompt';enableOnSave:boolean}|{kind:'characters'}|{kind:'templates';initialKind?:Template['kind'];template?:Template}|{kind:'assets';select?:boolean;view?:string}|{kind:'reference';slot:ReferenceSlot}|{kind:'settings'}|{kind:'queue'}|({kind:'job'}&JobOrigin)|{kind:'asset';id:string;fromJob?:JobOrigin}|{kind:'continue';creation:Creation;modify?:boolean};
 type Toast={id:number;text:string;error:boolean};
 type WorkbenchAction='prepare'|'generate'|'pipeline';
 type DraftValue=WorkbenchDraft & {prompt:string};
 type RequirementValues={preserveFrom:PreserveSelection;preserveOptions:PreserveSelection;modifications:string;modificationReferences:ModificationReference[]};
 type ControlValues={provider:Provider;mode:Mode;ratio:Ratio;count:number;batch:Batch;variables:Record<string,string>};
 const normalizeDraft=(draft:AppState['draft']):DraftValue=>({sourceId:draft.sourceId||undefined,prompt:draft.prompt||'',...(draft.promptSourceId?{promptSourceId:draft.promptSourceId}:{}),...(draft.inputs?{inputs:normalizeGenerationInputs(draft.inputs)}:{}),...(draft.outputs?{outputs:normalizeOutputs(draft.outputs)}:{}),...(draft.preparationJobs?{preparationJobs:normalizePreparationJobs(draft.preparationJobs)}:{})});
-const sameDraft=(a:DraftValue|undefined,b:DraftValue|undefined)=>!!a&&!!b&&JSON.stringify(a)===JSON.stringify(b);
+const sameDraft=(a:DraftValue|undefined,b:DraftValue|undefined)=>!!a&&!!b&&draftSignature(a)===draftSignature(b);
 const embedded=new URLSearchParams(location.search).get('embedded')==='1';
 const standalone=new URLSearchParams(location.search).get('standalone')==='1'&&window.top===window;
 const workbenchTarget=standalone?'standalone':new URLSearchParams(location.search).get('token');
@@ -50,6 +52,7 @@ export function App(){return <ImagePreviewProvider><Workbench/></ImagePreviewPro
 function Workbench(){
  const [provider,setProvider]=useState<Provider>('codex');const [state,setState]=useState<AppState>();const [loadError,setLoadError]=useState('');const [dialog,setDialog]=useState<DialogState>();const [toasts,setToasts]=useState<Toast[]>([]);const [prompt,setPrompt]=useState('');const [mode,setMode]=useState<Mode>('reference');const [ratio,setRatio]=useState<Ratio>('3:4');const [count,setCount]=useState(1);const [batch,setBatch]=useState<Batch>('variants');const [variables,setVariables]=useState<Record<string,string>>({});const [preserveFrom,setPreserveFrom]=useState<PreserveSelection>(emptyPreserveSelection);const [preserveOptions,setPreserveOptions]=useState<PreserveSelection>(()=>preserveOptionsFor(emptyPreserveSelection()));const [modifications,setModifications]=useState('');const [modificationReferences,setModificationReferences]=useState<ModificationReference[]>([]);const [modificationUploading,setModificationUploading]=useState(false);const [savedRequirements,setSavedRequirements]=useState('');const [busy,setBusy]=useState('');const [dragging,setDragging]=useState(false);const [collapsed,setCollapsed]=useState(false);const [galleryFavorites,setGalleryFavorites]=useState(false);const [queueExpanded,setQueueExpanded]=useState(false);const [queueFilter,setQueueFilter]=useState<'all'|'attention'>('all');const [mobilePanel,setMobilePanel]=useState<'gallery'|'queue'>();
  const requirements={preserveFrom,preserveOptions,modifications:modifications.trim(),modificationReferences:modificationReferences.map(reference=>({...reference,instruction:reference.instruction.trim()}))};const requirementsKey=JSON.stringify(requirements);
+ const [photographicUndo,setPhotographicUndo]=useState<{before?:ParameterBlock;after:ParameterBlock;source?:string;character:string}>();
  const [colorSession,setColorSession]=useState<{sourceId?:string;extract?:boolean;scheme?:string;page:'配色设计'|'图片分析'|'摄影调色'}>();
  const [savedSelections,setSavedSelections]=useState('');const [draftSaveStatus,setDraftSaveStatus]=useState('草稿已保存');const [draftConflict,setDraftConflict]=useState(false);const [viewActive,setViewActive]=useState(true);const viewEpoch=useRef(0);
  const localDraft=useRef<DraftValue>({prompt:''});const confirmedDraft=useRef<DraftValue|undefined>(undefined);const remoteDraft=useRef<DraftValue|undefined>(undefined);const writingDraft=useRef<DraftValue|undefined>(undefined);const draftDirty=useRef(false);const conflictRef=useRef(false);const suspended=useRef(false);const saveTimer=useRef<number|undefined>(undefined);const saveChain=useRef<Promise<boolean>>(Promise.resolve(true));
@@ -155,16 +158,36 @@ function Workbench(){
   await refresh();if(isCurrent())setDialog(undefined);notify(slot==='source'?'已保存样片选择':referenceLabels[slot]+'已添加并勾选');
  });}
  function openColor(sourceId?:string,page:'配色设计'|'图片分析'|'摄影调色'='配色设计',extract=false){setColorSession(current=>current??{sourceId,page,extract});}
- function colorVersion(s:AppState,d:DraftValue){return JSON.stringify([d,s.prefs.quick.characterId,s.cards.filter(c=>c.id===s.prefs.quick.characterId||d.inputs?.additionalCardIds?.includes(c.id)).map(c=>[c.id,c.updatedAt,c.deletedAt]),s.templates.filter(t=>t.id===d.inputs?.generationRecipeId).map(t=>[t.id,t.version,t.deletedAt]),baseReferences({...s,draft:d},controlsRef.current.mode),controlsRef.current.mode]);}
+ function colorVersion(s:AppState,d:DraftValue){return draftSignature([d,s.prefs.quick.characterId,s.cards.filter(c=>c.id===s.prefs.quick.characterId||d.inputs?.additionalCardIds?.includes(c.id)).map(c=>[c.id,c.updatedAt,c.deletedAt]),s.templates.filter(t=>t.id===d.inputs?.generationRecipeId).map(t=>[t.id,t.version,t.deletedAt]),baseReferences({...s,draft:d},controlsRef.current.mode),controlsRef.current.mode])!;}
  const commitColor:CreationHost['commit']=async(block,append,expected)=>{
   if(!await flushDraft())throw Error('草稿已发生冲突，请先核对工作台草稿');
   const latest=await getState(),old=normalizeDraft(latest.draft);
   if(colorVersion(latest,old)!==expected||colorVersion(stateRef.current!,localDraft.current)!==expected)throw Error('人物或草稿已更新，请重新预览');
-  const next=applyCreativeColor(old,currentInputs(),block,append);
+  const inputs=currentInputs(),previous=inputs.parameters?.find(b=>b.id===block.id);
+  const next=applyCreativeColor(old,inputs,block,append);
   const saved=await rpc<{saved:boolean;draft:WorkbenchDraft}>('draft.save',{...next,expectedDraft:old,expectedCharacter:latest.prefs.quick.characterId});
   if(!saved.saved)throw Error('草稿版本已变化，请重新预览');
+  if(block.id==='photographic_color'){
+   const after=saved.draft.inputs?.parameters?.find(b=>b.id===block.id);
+   if(draftSignature(previous)!==draftSignature(after))setPhotographicUndo(after&&!append?{before:previous,after,source:saved.draft.sourceId,character:latest.prefs.quick.characterId}:undefined);
+  }
   adoptDraft(normalizeDraft(saved.draft));await refresh();
  };
+ function openParameters(id:string){
+  if(stateRef.current)setDialog({kind:'parameters',id,expected:colorVersion(stateRef.current,localDraft.current)});
+ }
+ async function undoPhotographic(){
+  const entry=photographicUndo;
+  if(!entry)return;
+  if(!await flushDraft())throw Error('草稿已变化，请先核对草稿');
+  const latest=await getState(),old=normalizeDraft(latest.draft);
+  const parameters=old.inputs?.parameters??[],active=parameters.find(b=>b.id==='photographic_color');
+  if(latest.prefs.quick.characterId!==entry.character||old.sourceId!==entry.source||draftSignature(active)!==draftSignature(entry.after))throw Error('色彩设置或创作对象已变化，请重新预览');
+  const blocks=parameters.flatMap(b=>b.id!=='photographic_color'?[b]:entry.before?[entry.before]:[]);
+  const saved=await rpc<{saved:boolean;draft:WorkbenchDraft}>('draft.save',{...old,inputs:{...old.inputs,parameters:blocks},expectedDraft:old,expectedCharacter:entry.character});
+  if(!saved.saved)throw Error('草稿版本已变化，请重新核对');
+  setPhotographicUndo(undefined);adoptDraft(normalizeDraft(saved.draft));await refresh();notify('已撤销摄影色彩应用');
+ }
  function currentInputs():GenerationInputs{return inputSelection(localDraft.current.inputs,mode,stateRef.current);}
  async function useSavedRecipe(id:string){
   await refresh();
@@ -240,6 +263,8 @@ function Workbench(){
   if(modificationUploading)return '修改参考图上传中；仍可先确认输出';
   const visual=baseReferences(current,mode);
   const upcomingInput=kind==='pipeline'&&outputs.some(output=>output!=='reverse'||!inputs.generationRecipeId);
+  if(!visual.length&&recipe?.photography?.modules.length===1&&recipe.photography.modules[0].id==='photographic_color'&&!(inputs.includePanelPrompt&&promptRef.current.trim())&&!inputs.bodyTemplateId&&!extraPrompt&&!modifications.trim()&&!upcomingInput)return '摄影色彩方案需要勾选主面板主体提示词或参考图';
+  if(!visual.length&&inputs.parameters?.some(b=>b.id==='photographic_color')&&!(inputs.recipe&&sceneText.trim())&&!inputs.bodyTemplateId&&!extraPrompt&&!modifications.trim()&&!upcomingInput)return '请填写拍摄主体或勾选参考图';
   if(!visual.length&&!(inputs.recipe&&sceneText.trim())&&!inputs.bodyTemplateId&&!inputs.parameters?.length&&!extraPrompt&&!modifications.trim()&&!upcomingInput)return '至少选择一项有效参考或填写画面配方';
   return modificationError(modifications,modificationReferences,visual);
  }
@@ -335,11 +360,13 @@ function Workbench(){
   <Field label="继续创作"><select aria-label="选择作品继续创作" value="" onChange={event=>{const parent=state.creations.find(record=>record.id===event.target.value);if(parent)openContinue(parent);}}><option value="">选择已有作品…</option>{continuationWorks.map(asset=><option key={asset.id} value={asset.creationId}>{asset.name} · {dateLabel(asset.createdAt)}</option>)}</select></Field>
  </div>
  <div className="parameter-launch">
-  <button className="button small" disabled={!!busy} onClick={()=>setDialog({kind:'parameters',id:'female_body'})}>身材参数</button>
-  <button className="button small" disabled={!!busy} onClick={()=>setDialog({kind:'parameters',id:'camera_variation'})}>镜头方案</button>
-  <button className="button small" disabled={!!busy} onClick={()=>setDialog({kind:'parameters',id:'lighting'})}>光影方案</button>
-  <button className="button small" disabled={!!busy} onClick={()=>setDialog({kind:'parameters',id:'skin_surface'})}>肤质参数</button>
-  <button className="button small" disabled={!!busy} onClick={()=>setDialog({kind:'parameters',id:'image_quality'})}>画质参数</button>
+  <button className="button small" disabled={!!busy} onClick={()=>openParameters('female_body')}>身材参数</button>
+  <button className="button small" disabled={!!busy} onClick={()=>openParameters('camera_variation')}>镜头方案</button>
+  <button className="button small" disabled={!!busy} onClick={()=>openParameters('lighting')}>光影方案</button>
+  <button className="button small" disabled={!!busy} onClick={()=>openParameters('skin_surface')}>肤质参数</button>
+  <button className="button small" disabled={!!busy} onClick={()=>openParameters('photographic_color')}>摄影色彩</button>
+  <button className="button small" disabled={!!busy} onClick={()=>openParameters('image_quality')}>画质参数</button>
+  {photographicUndo&&<button className="text-button" onClick={()=>void undoPhotographic().catch(e=>notify(e.message,true))}>撤销摄影色彩应用</button>}
   {currentInputs().parameters?.map(b=><button key={b.id} className="text-button" aria-label={'移除'+b.name} onClick={()=>changeInputs({parameters:currentInputs().parameters?.filter(x=>x.id!==b.id)})}>{b.name} ×</button>)}
  </div>
  <PreserveEditor compact value={preserveFrom} options={preserveOptions} onChange={value=>changeRequirements({preserveFrom:value})} onOptionsChange={value=>changeRequirements({preserveOptions:value})} disabled={!!busy} mode={mode} identityEnabled={currentInputs().identity}/>
@@ -401,7 +428,10 @@ function Workbench(){
  </main><div className="workspace-footnote"><span>映作 · 为同一个主角，留住不同的瞬间。</span><span>本机资料 · v{extensionVersion()}</span></div>
  {colorSession&&<StudioDialog initialScheme={colorSession.scheme} extractOnLoad={colorSession.extract} sourceId={colorSession.sourceId} initialPage={colorSession.page} creation={{version:colorVersion(state,localDraft.current),caption:'当前创作 · '+(currentInputs().identity?state.cards.find(c=>c.id===state.prefs.quick.characterId)?.name||'无人物卡':'无人物卡')+' · 已选参考 '+baseReferences(state,mode).length+' 张 · '+(state.templates.find(t=>t.id===currentInputs().generationRecipeId)?.name||'当前画面配方'),commit:commitColor}} initialPalette={currentInputs().parameters?.find(b=>b.id==='design_palette')?.designPalette} initialRecipe={currentInputs().parameters?.find(b=>b.id==='color_grading')?.gradingRecipe} onClose={()=>setColorSession(undefined)}/>}
  {dialog&&<Modal title={dialog.kind==='parameters'?'提示词参数配置器':dialog.kind==='structure'?'画面结构分析':dialog.kind==='extra-prompt'?'固定附加提示词':dialog.kind==='reference'?`添加${referenceLabels[dialog.slot]}`:dialog.kind==='characters'?'人物卡':dialog.kind==='templates'?'方案库':dialog.kind==='assets'?(dialog.view?'作品与创作记录':'资产库'):dialog.kind==='settings'?'工作台设置':dialog.kind==='queue'?'任务中心':dialog.kind==='job'?'任务详情':dialog.kind==='continue'?dialog.modify?'修改这张':'继续创作':'作品与创作记录'} wide={dialog.kind!=='queue'&&dialog.kind!=='extra-prompt'} onClose={()=>{if(dialog.kind==='structure'&&dialog.fromJob)openJob(dialog.fromJob.id,dialog.fromJob.fromQueue);else if(dialog.kind==='assets'&&dialog.view)setDialog({...dialog,view:undefined});else if(dialog.kind!=='extra-prompt'||busyRef.current!=='save-extra-prompt')setDialog(undefined);}}>
-  {dialog.kind==='parameters'?<VerticalConfigurator initialId={dialog.id} activeBlocks={currentInputs().parameters} notify={notify} onApply={(block,append)=>{
+  {dialog.kind==='parameters'?<VerticalConfigurator initialId={dialog.id} activeBlocks={currentInputs().parameters} notify={notify} onApply={async(block,append)=>{
+   if(block.id==='photographic_color'){
+    await commitColor(block,append,dialog.expected);notify(append?'摄影色彩已追加到正文':'已应用摄影色彩');setDialog(undefined);return;
+   }
    const inputs=currentInputs(),parameters=(inputs.parameters??[]).filter(x=>x.id!==block.id);
    if(append){const text=[promptRef.current,block.text].filter(Boolean).join('\n\n');if(text.length>48000)throw Error('追加后超过主提示词长度限制');changeLocalDraft({...localDraft.current,prompt:text,promptSourceId:undefined,inputs:{...inputs,parameters,recipe:true,...(inputs.generationRecipeId?{includePanelPrompt:true}:{})}});}
    else changeInputs({parameters:[...parameters,block],...(block.id==='female_body'?{bodyTemplateId:undefined}:{})});

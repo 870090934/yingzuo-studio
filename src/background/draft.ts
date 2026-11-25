@@ -1,3 +1,4 @@
+import {draftSignature} from '../shared/draft-comparison';
 import {parseVisualResult} from '../shared/visual-analysis';
 import type {Job,WorkbenchDraft as Draft} from '../shared/types';
 import {normalizeGenerationInputs,normalizeOutputs,normalizePreparationJobs} from '../shared/preparation';
@@ -9,8 +10,8 @@ export class DraftStore{
  save(value:Draft,expected?:Draft):Promise<{saved:boolean;draft:Draft}>{
   const run=this.pending.then(async()=>{
    const current=normalize((await this.storage.get('draft')).draft),next=normalize(value);
-   if(JSON.stringify(current)===JSON.stringify(next))return {saved:true,draft:current};
-   if(expected!==undefined){const base=normalize(expected);if((current.sourceId??'')!==(base.sourceId??'')||(current.prompt??'')!==(base.prompt??'')||(current.promptSourceId??'')!==(base.promptSourceId??'')||JSON.stringify(current.inputs)!==JSON.stringify(base.inputs)||JSON.stringify(current.outputs)!==JSON.stringify(base.outputs)||JSON.stringify(current.preparationJobs)!==JSON.stringify(base.preparationJobs))return {saved:false,draft:current};}
+   if(draftSignature(current)===draftSignature(next))return {saved:true,draft:current};
+   if(expected!==undefined){const base=normalize(expected);if((current.sourceId??'')!==(base.sourceId??'')||(current.prompt??'')!==(base.prompt??'')||(current.promptSourceId??'')!==(base.promptSourceId??'')||draftSignature(current.inputs)!==draftSignature(base.inputs)||draftSignature(current.outputs)!==draftSignature(base.outputs)||draftSignature(current.preparationJobs)!==draftSignature(base.preparationJobs))return {saved:false,draft:current};}
    const sourceChanged=current.sourceId!==next.sourceId;
    if(!sourceChanged&&Object.keys(value).every(key=>key==='sourceId'))return {saved:true,draft:current};
    if(value.prompt===undefined&&(!sourceChanged||!current.promptSourceId)){next.prompt=current.prompt;next.promptSourceId=current.promptSourceId;}

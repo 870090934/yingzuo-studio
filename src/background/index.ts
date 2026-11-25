@@ -1,3 +1,4 @@
+import {approvedLibraries,checkPhotographyBatch,checkModule} from '../shared/photography-registry';
 import {listParameterLibraries} from './parameter-upgrade';
 import {validateChoice} from '../shared/configurator';
 import {retainLockedFields} from '../shared/parameter-locks';
@@ -149,12 +150,12 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  case 'studio.colors.delete':return store.deleteColorRevision(m.id,m.revision);
  case 'parameters.list':return listParameterLibraries(store);
  case 'parameters.applyChoices':{
-  const changes=m.changes as {id:string;version:number;choice:import('../shared/configurator').Choice;preset:string}[];
-  if(!Array.isArray(changes)||!changes.length||changes.length>5||new Set(changes.map(row=>row.id)).size!==changes.length)throw Error('参数变更无效');
+  const changes=m.changes as {id:string;version:number;libraryVersion:string;choice:import('../shared/configurator').Choice;preset:string}[];
+  checkPhotographyBatch(changes,builtinLibraries);
   await store.write(changes.map(row=>({table:'meta',id:'parameter-library:'+row.id,update:current=>{
    const record=current?.value as import('../shared/parameter-catalog').SavedParameters|undefined;
    if(!record||record.version!==row.version)throw Error('配置器已变更，请重新预览');
-   const lib=record.config.library??builtinLibraries[row.id];const choice=retainLockedFields(lib,record.config.choice,row.choice,record.config.lockedVariables);
+   const lib=record.config.library??builtinLibraries[row.id];checkModule(row,lib);const choice=retainLockedFields(lib,record.config.choice,row.choice,record.config.lockedVariables);
    const next={...record,version:record.version+1,config:{...record.config,preset:row.preset,choice}};validateSavedParameters(next);return {...current,value:next};
   }})));return true;
  }
@@ -226,9 +227,9 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  case 'card.confirm':{const c=await store.mutate('cards',m.id,c=>{if(!c)throw new Error('找不到人物卡');const v=c.versions.find(v=>v.id===m.versionId);if(!v)throw new Error('找不到人物版本');v.confirmed=true;return {...c,activeVersionId:v.id,referenceAssetIds:[v.assetId],updatedAt:Date.now()};});await broadcast();return c;}
  case 'card.trash':{const c=await store.get('cards',m.id);if(c){c.deletedAt=m.restore?undefined:Date.now();await store.put('cards',c);const p=await prefs();if(!m.restore&&p.quick.characterId===c.id){p.quick.characterId='';await savePrefs(p);}}await broadcast();return true;}
  case 'template.save':{
-  const v=m.template as Template;validateTemplate(v);const old=v.id?await store.get('templates',v.id):undefined;
+  const v=m.template as Template;validateTemplate(v,v.photography?approvedLibraries(await listParameterLibraries(store)):undefined);const old=v.id?await store.get('templates',v.id):undefined;
   const t:Template={id:old?.id??uid(),kind:v.kind,name:v.name.trim().slice(0,80),category:String(v.category??'自定义').slice(0,60),description:String(v.description??'').slice(0,1000),instruction:v.instruction,preserve:v.preserve.map(String).slice(0,30),change:v.change.map(String).slice(0,30),variables:v.variables.map(x=>({key:String(x.key).slice(0,80),required:!!x.required,defaultValue:String(x.defaultValue??'').slice(0,4000)})).slice(0,30),mode:v.mode,count:v.count,ratio:v.ratio,batch:v.batch??'variants',identityStrategy:v.identityStrategy,version:(old?.version??0)+1,sortOrder:old?.sortOrder??Date.now(),isDefault:!!v.isDefault,createdAt:old?.createdAt??Date.now(),updatedAt:Date.now()};
-  if(v.photography){const rows=await listParameterLibraries(store);for(const module of v.photography.modules){const lib=rows.find(row=>row.id===module.id)?.config.library??builtinLibraries[module.id];validateChoice(lib,module.choice);}t.photography=structuredClone(v.photography);}
+  if(v.photography)t.photography=structuredClone(v.photography);
   if(v.preserveFrom!==undefined){t.preserveFrom=normalizePreserveSelection(v.preserveFrom);t.preserve=[...t.preserveFrom.identity,...t.preserveFrom.reference];}
   if(old&&old.kind!==v.kind)throw new Error('方案类型已变化，请重新打开');
   if(t.kind==='generation'||t.kind==='body'){

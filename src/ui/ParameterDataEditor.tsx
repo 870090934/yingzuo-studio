@@ -19,6 +19,7 @@ export function ParameterDataEditor({lib,onSave,notify}:{lib:Library;onSave:(lib
     if(edit.fresh)next.variables.push(t);else next.variables[next.variables.findIndex(v=>v.id===key)]=t;
    }else if(v){
     const o:Option={...(!edit.fresh?option:{}),id:edit.id,name:edit.name,prompt:edit.prompt,short_prompt:edit.short,slot:edit.slot||undefined};
+    if(option?.semantic&&!edit.fresh)o.semantic={...option.semantic,...(edit.short.trim()&&edit.short!==option.short_prompt?{phrase:edit.short,editedShort:true}:{}),...(edit.prompt!==option.prompt?{editedFull:true}:{})};
     updateCover(o,edit.image);
     if(edit.fresh)v.options.push(o);else v.options[v.options.findIndex(o=>o.id===oid)]=o;
    }

@@ -39,7 +39,7 @@ export interface TemplateVariable { key: string; required: boolean; defaultValue
 export interface PreserveSelection { identity: string[]; reference: string[] }
 export interface ModificationReference { assetId: string; instruction: string }
 export interface Template {
-  photography?:{schema:1;modules:{id:string;libraryVersion:string;preset:string;choice:import('./configurator').Choice}[]};
+  photography?:{schema:1;modules:import('./photography-registry').ModuleSelection[]};
   id: string; kind: 'reverse' | 'continue' | 'generation' | 'body'; name: string; description: string; category: string;
   instruction: string; preserve: string[]; change: string[]; variables: TemplateVariable[];
   preserveFrom?: PreserveSelection;
@@ -58,7 +58,7 @@ export interface Snapshot {
   generationExtraPrompt?: string;
   panelPrompt?: string;
   bodyTemplate?: Pick<Template,'id'|'name'|'version'|'instruction'>;
-  generationRecipe?: Pick<Template,'id'|'name'|'version'>;
+  generationRecipe?: Pick<Template,'id'|'name'|'version'>&{photographicColor?:import('./photography-registry').ModuleSelection};
   mode: Mode; ratio: Ratio; count: number; batch: Batch; prompt: string;
   sourceId?: string; initialSourceId?: string; identity?: IdentitySnapshot;
   template?: Template; reverseTemplate?: Template; variables: Record<string,string>;

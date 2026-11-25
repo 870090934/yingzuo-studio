@@ -1,3 +1,4 @@
+import {validatePhotography,type PhotographyRegistry} from './photography-registry';
 import {ANALYSIS_FORMAT,ANALYSIS_RESPONSE} from './visual-analysis';
 import {EVOLINK_MODELS,evolinkOptions} from './evolink';
 import type { CharacterCard, Creation, CreateRequest, IdentitySnapshot, Mode, Preferences, Snapshot, Template } from './types';
@@ -40,8 +41,11 @@ export function renderTemplate(t:Template,values:Record<string,string>):string {
     return value;
   });
 }
-export function validateTemplate(t:Template):void {
-  if(t.photography){const p=t.photography;if(t.kind!=='generation'||p.schema!==1||!Array.isArray(p.modules)||!p.modules.length||p.modules.length>5||new Set(p.modules.map(m=>m.id)).size!==p.modules.length||p.modules.some(m=>!['lighting','image_quality','skin_surface','camera_variation','female_body'].includes(m.id)||typeof m.libraryVersion!=='string'||typeof m.preset!=='string'||!m.choice?.selections||!m.choice?.custom_values))throw Error('摄影组合快照无效');}
+export function validateTemplate(t:Template,registry?:PhotographyRegistry):void {
+  if(t.photography){
+    if(t.kind!=='generation')throw Error('摄影组合仅适用于生图方案');
+    validatePhotography(t.photography,registry);
+  }
   if(!t.name?.trim()||!t.instruction?.trim()) throw new Error('请填写方案名称和指令');
   if(!['reverse','continue','generation','body'].includes(t.kind)||!['prompt','reference'].includes(t.mode)) throw new Error('方案类型或生图模式无效');
   if(t.instruction.length>(t.kind==='generation'?MAX_PROMPT_LENGTH:24000)) throw new Error('方案指令过长');
@@ -106,7 +110,14 @@ export function makeSnapshot(req:CreateRequest,cards:CharacterCard[],templates:T
   }
   const variables=clone(req.variables??((req.kind==='quick'||req.kind==='reverse')?prefs.quick.variables:{}));
   const additions=template&&inputs?.recipe!==false?renderTemplate(template,variables):'';
-  const prompt=editing||analysisOnly||inputs?.recipe===false?'':recipe?recipe.instruction:[parent?`前作画面基线（可按本次要求调整）：\n${creationContext(parent)}`:'',additions?`本次创作方案：\n${additions}`:'',req.prompt].filter(Boolean).join('\n\n');
+  const recipeColor=recipe?.photography?.modules.find(m=>m.id==='photographic_color');
+  const modules=recipe?.photography?.modules??[];
+  // Only separate generated module text when its frozen composition is still intact.
+  // A manually edited recipe retains its literal instruction.
+  const composed=!!recipeColor&&modules.every(m=>typeof m.text==='string')&&recipe!.instruction===modules.map(m=>m.text).filter(Boolean).join('\n');
+  const explicitColor=inputs?.parameters?.some(b=>b.id==='photographic_color');
+  const recipeText=composed&&explicitColor?modules.filter(m=>m.id!=='photographic_color').map(m=>m.text).filter(Boolean).join('\n'):recipe?.instruction;
+  const prompt=editing||analysisOnly||inputs?.recipe===false?'':recipe?(recipeText||((inputs?.includePanelPrompt&&req.prompt)||'')):[parent?`前作画面基线（可按本次要求调整）：\n${creationContext(parent)}`:'',additions?`本次创作方案：\n${additions}`:'',req.prompt].filter(Boolean).join('\n\n');
   const count=editing||analysisOnly?1:req.count??template?.count??prefs.quick.count;
   if(!Number.isInteger(count)||count<1||count>6) throw new Error('每次请选择1–6张');
   const mode=editing?'reference':req.mode??template?.mode??parent?.snapshot.mode??prefs.quick.mode;
@@ -142,7 +153,9 @@ export function makeSnapshot(req:CreateRequest,cards:CharacterCard[],templates:T
   if(generationExtraPrompt)snapshot.generationExtraPrompt=generationExtraPrompt;
   if(recipe&&inputs?.includePanelPrompt&&req.prompt?.trim())snapshot.panelPrompt=req.prompt.trim();
   if(body)snapshot.bodyTemplate={id:body.id,name:body.name,version:body.version,instruction:body.instruction};
-  if(recipe)snapshot.generationRecipe={id:recipe.id,name:recipe.name,version:recipe.version};
+  if(recipe)snapshot.generationRecipe={id:recipe.id,name:recipe.name,version:recipe.version,...(recipeColor&&!explicitColor?{photographicColor:clone(recipeColor)}:{})};
+  if(req.kind==='generate'&&recipeColor&&modules.length===1&&!snapshotReferences(snapshot).length&&
+     !snapshot.panelPrompt&&!modifications&&!body&&!generationExtraPrompt)throw Error('摄影色彩方案需要拍摄主体，请填写并勾选主面板提示词或选择参考图');
   if(req.kind==='generate'&&!editing&&inputs&&!prompt.trim()&&!snapshotReferences(snapshot).length&&!modifications&&!body&&!generationExtraPrompt)throw new Error('请选择至少一项有效生成参考，或填写修改要求');
   if(!analysisOnly&&inputs&&preserveFrom.reference.length&&!inputs.source&&!inputs.decompose&&!inputs.white&&!inputs.sketch&&(!inputs.recipe||!prompt.trim())&&!generationExtraPrompt)throw new Error('保留参考图内容需要勾选样片、加工图片或有效配方');
   if(req.kind!=='reverse'&&snapshot.evolink){

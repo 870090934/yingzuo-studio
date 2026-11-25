@@ -4,7 +4,7 @@ import {ReferenceEditor} from './ParameterReference';
 import {helpLabels,matchesHelp,optionHelp,presetHelp,variableHelp,type HelpKey,type HelpText} from '../shared/parameter-help';
 
 type Target={kind:'variable'|'option'|'preset';id:string;variable?:string};
-type HelpItem=HelpText&Illustrated&{id:string;name:string;prompt?:string;short_prompt?:string};
+type HelpItem={semantic?:import('../shared/color/photographic').ColorMeaning}&HelpText&Illustrated&{id:string;name:string;prompt?:string;short_prompt?:string};
 type Props={lib:Library;save:(lib:Library)=>void;notify:(text:string,error?:boolean)=>void};
 type EditKey=HelpKey|'prompt'|'short_prompt';
 const labels={...helpLabels,prompt:'完整提示词',short_prompt:'精简提示词'};
@@ -20,7 +20,12 @@ function ItemDetails({lib,target,save,notify}:Props&{target:Target}){
  function commit(){
   if(!draft)return;
   if(target.kind==='option'&&!draft.prompt?.trim()){notify('请填写完整提示词',true);return;}
-  const next=structuredClone(lib);Object.assign(find(next,target)!,draft);save(next);setDraft(null);
+  const next=structuredClone(lib),edited=find(next,target)!;
+  if(edited.semantic){
+   if(draft.short_prompt?.trim()&&draft.short_prompt!==edited.short_prompt){edited.semantic.phrase=draft.short_prompt;edited.semantic.editedShort=true;}
+   if(draft.prompt!==edited.prompt)edited.semantic.editedFull=true;
+  }
+  Object.assign(edited,draft);save(next);setDraft(null);
  }
  return <div className="pc-info-card"><strong>{item.id} · {item.name}</strong>
  {target.kind!=='variable'&&<ReferenceEditor images={referencesOf(item)} notify={notify} onSave={images=>{
