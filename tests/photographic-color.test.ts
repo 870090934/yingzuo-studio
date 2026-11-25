@@ -3,7 +3,7 @@ import 'fake-indexeddb/auto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {blank,fromPreset,initialConfig,preview,readLibrary,validateChoice} from '../src/shared/configurator';
-import {builtinLibraries} from '../src/shared/parameter-catalog';
+import {builtinLibraries,photographyLibraries,workspaceParameterLibraries} from '../src/shared/parameter-catalog';
 import {retainLockedFields} from '../src/shared/parameter-locks';
 import {validatePhotography,maxPhotographyBytes} from '../src/shared/photography-registry';
 import {parameterBlocks} from '../src/shared/parameter-blocks';
@@ -15,7 +15,7 @@ import {exportBackup,importBackup} from '../src/background/backup';
 import {Store} from '../src/background/store';
 
 const lib=builtinLibraries.photographic_color;
-const rows=Object.values(builtinLibraries).map(l=>({id:l.library_id,libraryVersion:l.version,preset:initialConfig(l).preset,choice:initialConfig(l).choice}));
+const rows=Object.values(photographyLibraries).map(l=>({id:l.library_id,libraryVersion:l.version,preset:initialConfig(l).preset,choice:initialConfig(l).choice}));
 test('48 photography and art choices round-trip with separate editable scoped outputs',()=>{
  const restored=readLibrary(JSON.parse(JSON.stringify(lib)));
  assert.deepEqual(['photography','art_color'].map(c=>restored.presets.filter(p=>p.category===c).length),[24,24]);
@@ -58,7 +58,11 @@ test('module plans validate a single, the original five, six and a future approv
  const plan=(modules:typeof rows)=>({schema:1,modules});
  validatePhotography(plan(rows.filter(r=>r.id!=='photographic_color')));validatePhotography(plan(rows));
  const seventh={...lib,library_id:'future'},next={...rows.at(-1)!,id:'future',libraryVersion:lib.version,choice:blank()};
- validatePhotography(plan([...rows,next]),{...builtinLibraries,future:seventh});validatePhotography(plan([rows[0]]));
+ validatePhotography(plan([...rows,next]),{...photographyLibraries,future:seventh});validatePhotography(plan([rows[0]]));
+ for(const id of ['makeup_styling','wardrobe_styling']){
+  const specialist=workspaceParameterLibraries[id];
+  assert.throws(()=>validatePhotography(plan([{...next,id,libraryVersion:specialist.version,choice:initialConfig(specialist).choice}])),/未知或重复模块/);
+ }
  for(const invalid of [[rows[0],rows[0]],[next],[{...rows[0],libraryVersion:'obsolete'}],[{...rows[0],choice:{...blank(),selections:{unknown:['bad']}}}],[{...rows[0],choice:{...blank(),supplement:'色'.repeat(Math.ceil(maxPhotographyBytes/3))}}]])assert.throws(()=>validatePhotography(plan(invalid)));
 });
 test('explicit adoption freezes the palette and selected block independently of reference images',()=>{

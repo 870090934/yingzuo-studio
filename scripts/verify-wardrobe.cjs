@@ -87,6 +87,14 @@ async function run(){
   await select('快捷组合预设','WA_P_SATIN');
   assert.match(await preview(),/方领.*自然腰/);
   assert.match(await preview(),/双层白珍珠项链/);
+  const wardrobePreview=await preview();
+  await select('参数库','makeup_styling');
+  assert.equal(await preview(),'');
+  await select('快捷组合预设','MS_RED');
+  const makeupPreview=await preview();
+  assert.match(makeupPreview,/唇色：/);
+  await select('参数库','wardrobe_styling');
+  assert.equal(await preview(),wardrobePreview);
   const lock=button(panel,'锁定连体衣装固有色');
   await lock.click();
   await select('快捷组合预设','WA_P_BIAS');
@@ -127,13 +135,22 @@ async function run(){
   await select('外搭款式','WA_OUTER_NONE');
   await select('颈饰','WA_NECK_NONE');
   await apply();
-  const active=await current(),now=await state();
+  const active=await current();
+  await button(page,'妆造方案').click();
+  await panel.waitFor();
+  assert.equal(await preview(),makeupPreview);
+  await apply();
+  const makeup=await wait(async()=> (await state()).draft.inputs.parameters.find(b=>b.id==='makeup_styling'));
+  assert.equal(makeup.text,makeupPreview);
+  const now=await state();
+  assert.deepEqual(await current(),active);
   assert.equal(now.draft.prompt,scene);
   assert.deepEqual(now.draft.inputs.parameters.find(b=>b.id===preserve.id),preserve);
   await button(page,'生成').click();
   const final=await wait(async()=> (await state()).jobs.find(j=>j.status==='done'));
   const capture=await get('capture:'+final.nativeId);
-  assert.ok(capture.prompt.includes(active.text));
+  assert.equal(capture.prompt.split(active.text).length,2);
+  assert.equal(capture.prompt.split(makeup.text).length,2);
   assert.match(capture.prompt,/拆解图.*不采用其人物身份/);
   assert.match(capture.prompt,/人物原照.*核心面部特征/);
   assert.doesNotMatch(capture.prompt,/皮草|珍珠|双肩半披肩/);
@@ -143,8 +160,33 @@ async function run(){
   assert.deepEqual(work.actualReferenceIds,[outfit.id,face.id]);
   assert.deepEqual(work.snapshot.inputs.parameters.find(b=>b.id===active.id),active);
   assert.ok(work.effectivePrompt.endsWith(capture.prompt));
+
+  const name=(await state()).assets.find(asset=>asset.id===work.assetId).name;
+  const makeupRecord=async()=> (await rpc('parameters.list')).find(record=>record.id==='makeup_styling');
+  const beforeLocalMakeup=await makeupRecord();
+  await button(page,'查看作品：'+name).click();
+  await button(page,'修改这张').click();
+  await button(page,'选择局部妆造').click();
+  const localEdit=page.getByRole('region',{name:'局部妆造配置'});
+  const localPreview=localEdit.getByRole('textbox',{name:'参数提示词预览'});
+  assert.equal(await localPreview.inputValue(),'');
+  assert.ok(await localEdit.getByRole('combobox',{name:'参数库',exact:true}).isDisabled());
+  await localEdit.getByRole('combobox',{name:'唇色',exact:true}).selectOption('MU_LIPS_WINE');
+  const localMakeup=await localPreview.inputValue();
+  await button(localEdit,'用于这次局部修改').click();
+  await button(page,'生成局部修改版本').click();
+  const editedJob=await wait(async()=> (await state()).jobs.find(job=>job.id!==final.id&&job.status==='done'));
+  const edited=await get('capture:'+editedJob.nativeId);
+  assert.ok(edited.prompt.includes(localMakeup));
+  assert.doesNotMatch(edited.prompt,/旧书店|墨绿色|连体衣装款式|工作台/);
+  assert.deepEqual(edited.images,[{key:key(result),role:'source'}]);
+  assert.deepEqual((await state()).draft.inputs.parameters,now.draft.inputs.parameters);
+  assert.deepEqual(await makeupRecord(),beforeLocalMakeup);
+  await button(page,'关闭').click();
+
   await button(page,'移除服装与配饰').click();
   await wait(async()=> !(await current()));
+  assert.deepEqual((await state()).draft.inputs.parameters.find(b=>b.id===makeup.id),makeup);
   assert.deepEqual((await state()).creations.find(item=>item.jobId===final.id).snapshot.inputs.parameters.find(b=>b.id===active.id),active);
   await open();
   assert.equal(await preview(),'');
@@ -157,7 +199,9 @@ async function run(){
    await button(nav,name).click();
    assert.equal(await page.evaluate(()=>document.activeElement?.textContent),heading);
   }
-  evidence.cases.push('窄窗区域导航能定位参数和正文',
+  evidence.cases.push('妆造与服装同窗切换保留各自编辑，独立采用并在同一生成请求中各出现一次',
+   '有妆造和服装的作品局部改唇色时仅使用其底图，工作台和全局妆造设置不变',
+   '窄窗区域导航能定位参数和正文',
    '长短预览、逐件编辑、锁色换预设、收藏持久化、采用重开、保留手写配方与画质块',
    '真实扩展后台经本地 Native Messaging 捕获最终正文、附件顺序及作品快照，外搭、颈饰和整块均可移除');
   if(outputDir)await fs.writeFile(path.join(outputDir,'wardrobe-receipt.json'),JSON.stringify(evidence,null,2));

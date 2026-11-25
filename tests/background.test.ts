@@ -104,11 +104,24 @@ test('explicit wide layout restores both original side panels without changing t
 });
 
 test('photography plan writes all modules atomically and rejects stale or invalid choices',async()=>{
- const {builtinLibraries}=await import('../src/shared/parameter-catalog');
+ const {photographyLibraries,workspaceParameterLibraries}=await import('../src/shared/parameter-catalog');
+ const {initialConfig}=await import('../src/shared/configurator');
  const list=async()=>{const response=await send('parameters.list');assert.ok(response.ok);return response.data as import('../src/shared/parameter-catalog').SavedParameters[];};
- const initial=await list(),records=initial.filter(r=>Object.hasOwn(builtinLibraries,r.id));
- const changes=records.map(r=>({id:r.id,version:r.version,libraryVersion:(r.config.library??builtinLibraries[r.id]).version,choice:r.config.choice,preset:r.config.preset}));
+ const initial=await list(),records=initial.filter(r=>Object.hasOwn(photographyLibraries,r.id));
+ assert.equal(records.length,6);
+ const changes=records.map(r=>({id:r.id,version:r.version,libraryVersion:(r.config.library??photographyLibraries[r.id]).version,choice:r.config.choice,preset:r.config.preset}));
  const sendPlan=(batch:typeof changes)=>send('parameters.applyChoices',{changes:batch});
+ for(const id of ['makeup_styling','wardrobe_styling']){
+  const lib=workspaceParameterLibraries[id],record=initial.find(item=>item.id===id);
+  const {choice,preset}=record?.config??initialConfig(lib);
+  const specialist={id,version:record?.version??0,libraryVersion:lib.version,choice,preset};
+  for(const batch of [[specialist],[changes[0],specialist]]){
+   const refused=await sendPlan(batch);
+   assert.equal(refused.ok,false);
+   assert.match(refused.error,/未知或重复模块/);
+   assert.deepEqual(await list(),initial);
+  }
+ }
  for(const second of [{...changes[1],version:changes[1].version+1},{...changes[1],libraryVersion:'obsolete'},{...changes[1],choice:{selections:{unknown:['bad']},custom_values:{}}}]){
   assert.equal((await sendPlan([changes[0],second])).ok,false);assert.deepEqual(await list(),initial);
  }

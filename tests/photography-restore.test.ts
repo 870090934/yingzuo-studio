@@ -10,7 +10,7 @@ import {palette,swatch} from '../src/shared/color/color';
 import {DEFAULT_PREFS,DEFAULT_TEMPLATES} from '../src/shared/defaults';
 import {makeSnapshot,validateTemplate} from '../src/shared/domain';
 import {preparationPlan} from '../src/shared/preparation-snapshot';
-import {builtinLibraries,type SavedParameters} from '../src/shared/parameter-catalog';
+import {builtinLibraries,photographyLibraries,type SavedParameters} from '../src/shared/parameter-catalog';
 import {approvedLibraries,type ModuleSelection} from '../src/shared/photography-registry';
 import type {CreateRequest,Job,Template} from '../src/shared/types';
 
@@ -183,7 +183,7 @@ test('a single template with a missing or changed adopted palette preserves the 
 test('old five-module plans still apply and stale known choices remain readable without blocking other records',async()=>{
  const a=store(),b=store();
  try{
-  const original=plan(Object.keys(builtinLibraries).filter(id=>id!==color.library_id).map(moduleChoice));
+  const original=plan(Object.keys(photographyLibraries).filter(id=>id!==color.library_id).map(moduleChoice));
   await a.put('templates',original);
   const stale=plan([moduleChoice(color.library_id)]);stale.id='archived';
   stale.photography!.modules[0].choice.selections[color.variables[0].id]=['REMOVED_OPTION'];
