@@ -122,7 +122,8 @@ test('P1-04 + 06: both shots actually freeze, each gets scoped grants, ordered i
   }
   const c=scene();c.grants=[permit(c)];const tx=new Ledger(c);
   for(const k of Object.keys(c.grants[0])){
-    c.grants=[permit(c)];delete c.grants[0][k];reject('missing grant '+k,()=>tx.ticket('V05.graphite','CH'),/grant/);
+    const isolated=scene(),incomplete=permit(isolated);delete incomplete[k];
+    isolated.grants=[incomplete];reject('missing grant '+k,()=>new Ledger(isolated).ticket('V05.graphite','CH'),/grant/);
   }
   c.grants=[permit(c)];
   adopt(tx,[['V05.graphite','CH']],'host-grant');

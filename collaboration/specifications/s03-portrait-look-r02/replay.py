@@ -14,6 +14,7 @@ BASE = "d075f5ebf83e23a1887d1062baecc12f3f3c5cb0"
 S02 = "7e9314bf03709e67e10840bdcd463c700659fbdc"
 D1 = "ec6053fd46be75c6bec06ba4e148fc126cb7bf32"
 RESEARCH = "3f8535401c8d29a5f4bc64cc6a45514f9aae8c30"
+PREVIOUS = "662426a103f421d110790c3d79ba3de4331ea929"
 RESEARCH_ROOT = "collaboration/specifications/s03-art-direction/portrait-first/research-first8"
 
 
@@ -49,12 +50,20 @@ if __name__ == "__main__":
             file.write(b"\n" + (HERE / "audit/r02-counterexamples.inc.mjs").read_bytes())
         replay(path, path / "replay.test.mjs", path / "legacy.json", {"PORTRAIT_RED": str(path / "red.json")})
         assert (path / "legacy.json").read_bytes() == (path / "replay-evidence.json").read_bytes()
-        replay(path, HERE / "r03.test.mjs", path / "green.json", {})
+        prior = path / "prior"
+        prior.mkdir()
+        for name in ["contract.mjs", "owners.mjs", "grant-key.mjs", "r03.fixture.mjs", "r03.test.mjs"]:
+            (prior / name).write_bytes(git("show", PREVIOUS + ":" + (HERE / name).relative_to(ROOT).as_posix()))
+        (prior / "followup.test.mjs").write_bytes((HERE / "followup.test.mjs").read_bytes())
+        replay(path, prior / "r03.test.mjs", path / "green.json", {})
+        replay(path, prior / "followup.test.mjs", path / "followup-red.json", {"PORTRAIT_COUNTEREXAMPLE":"yes"})
+        replay(path, HERE / "r03.test.mjs", path / "followup-regression.json", {})
+        replay(path, HERE / "followup.test.mjs", path / "followup-green.json", {"PORTRAIT_COUNTEREXAMPLE":"no"})
         replay(path, HERE / "research-baseline.test.mjs", path / "research-check.json", {"PORTRAIT_RESEARCH_SHA": RESEARCH})
-        for name in ["red", "green", "research-check"]:
+        for name in ["red", "green", "research-check", "followup-red", "followup-green", "followup-regression"]:
             data = (path / (name + ".json")).read_bytes()
             target = HERE / "audit" / (name + ".json")
-            if args.record:
+            if args.record and name.startswith("followup-"):
                 target.write_bytes(data)
             elif data != target.read_bytes().replace(b"\r\n", b"\n"):
                 raise SystemExit("Evidence drift: " + name)

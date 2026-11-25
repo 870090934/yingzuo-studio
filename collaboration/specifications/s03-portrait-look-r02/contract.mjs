@@ -1,5 +1,5 @@
 import {randomUUID} from 'node:crypto';
-import {compile,resolve,must,ref,hash,revision} from './owners.mjs';
+import {compile,recoverBlock,resolve,must,ref,hash,revision} from './owners.mjs';
 
 const clone=structuredClone;
 const same=(a,b)=>hash(a)===hash(b);
@@ -8,7 +8,7 @@ const intersect=(a,b)=>a.scope.some(t=>t==='*'||b.scope.includes('*')||b.scope.i
 
 function inspectText(ctx,rows){
   const edits=rows.flatMap(r=>r.claims);
-  for(const text of [ctx.handwritten,...ctx.blocks.map(b=>b.text)].filter(Boolean)){
+  for(const text of [ctx.handwritten].filter(Boolean)){
     if(/中性(?:色彩|色调)|不要冷青|不(?:要|加).*调色/u.test(text))
       must(!edits.includes('output.hue'),'handwritten-or-block-hue');
     // For arbitrary prose the host must have reviewed these exact bytes, never the Look author.
@@ -27,7 +27,21 @@ function validate(ctx,values){
     return r;
   });
   for(const [i,r] of rows.entries())for(const other of rows.slice(i+1))must(!intersect(r,other),'semantic-conflict');
-  inspectText(ctx,rows);
+  const existing=[];
+  for(const b of ctx.blocks){
+    // A content-reviewed neutral constraint is also checked against the final hue.
+    if(/^(?:全图|画面)?(?:保持|保留|采用)中性(?:色调|色彩)(?:[，,]\s*(?:不要|避免)(?:冷青|偏色|调色))?[。！]?$/u.test(b.text)){
+      must(!rows.some(r=>r.claims.includes('output.hue')),'handwritten-or-block-hue');
+      existing.push({scope:['*'],claims:['output.hue']});
+      continue;
+    }
+    existing.push(...recoverBlock(ctx,b));
+  }
+  inspectText(ctx,[...rows,...existing.filter(row=>row.ticket)]);
+  for(const [i,row] of existing.entries()){
+    for(const other of [...existing.slice(i+1),...rows])
+      must(!intersect(row,other),'semantic-conflict:existing-block');
+  }
   return compile(ctx,rows);
 }
 function editAllowed(ctx,ticket){
@@ -45,14 +59,23 @@ function derived(ctx,view){return {'task.ratio':view.full.ratio,...view.full.der
 // Only the host constructs this instance. Incoming messages are tickets or confirmation IDs.
 // Original owner state and later owner writes participate in the same monotonic generations.
 export class Ledger{
-  #values={};#generations={};#serial=0;#plans=new Map();#requests=new Map();#confirmed;
+  #values={};#generations={};#serial=0;#footprints=new Map();#lastDerived;#acceptedProfile;#plans=new Map();#requests=new Map();#confirmed;
   constructor(ctx){this.ctx=ctx;
     for(const t of ctx.initial){
       const r=resolve(ctx,t.option,t.target);
       must(same(r.ticket,t)&&!Object.hasOwn(this.#values,r.key),'owner-state');
-      this.#values[r.key]=clone(t);
+      this.#values[r.key]=clone(t);this.#footprints.set(r.key,{claims:r.claims,scope:r.scope});
     }
+    if(ctx.initial.length)this.#lastDerived=derived(ctx,validate(ctx,this.#values));
   }
+  #oldEdit(key,ticket){
+    if(!ticket)return;
+    const a=ticket.address;
+    must(a.project===this.ctx.project&&a.draft===this.ctx.draft&&a.shot===this.ctx.shot,'old-context');
+    const footprint=this.#footprints.get(key);
+    must(footprint&&!this.ctx.locks.some(lock=>intersect(lock,footprint)),'locked-effect');
+  }
+  occupied(){return clone(this.#values);}
   get revision(){return this.#serial;}
   ticket(option,target){return clone(resolve(this.ctx,option,target).ticket);}
   basis(){return hash([this.ctx,this.#serial,this.#values]);}
@@ -65,24 +88,37 @@ export class Ledger{
   preview(tickets=[],removeKeys=[]){
     const before=this.#values,next=clone(before),seen=new Set();
     for(const key of removeKeys){
-      must(Object.hasOwn(next,key),'unknown-removal');editAllowed(this.ctx,before[key]);delete next[key];
+      must(Object.hasOwn(next,key),'unknown-removal');this.#oldEdit(key,before[key]);delete next[key];
     }
     for(const t of tickets){
       const r=resolve(this.ctx,t.option,t.target);
       must(same(t,r.ticket),'forged-or-stale-ticket');must(!seen.has(r.key),'choose-one');seen.add(r.key);
       editAllowed(this.ctx,t);next[r.key]=clone(r.ticket);
     }
-    const prior=validate(this.ctx,before),render=validate(this.ctx,next);
+    const render=validate(this.ctx,next);
+    // Keep old occupied addresses and previously accepted derived values available
+    // for CAS even if that authority can no longer compile a send plan.
+    const prior=this.#lastDerived??derived(this.ctx,validate(this.ctx,before));
     const changes=diff(before,next).map(d=>({...d,action:d.before?(d.after?'replace':'remove'):'add'}));
-    const impacts=diff(derived(this.ctx,prior),derived(this.ctx,render));
+    for(const d of changes)this.#oldEdit(d.key,d.before);
+    const impacts=diff(prior,derived(this.ctx,render));
     const confirmations=[...changes,...impacts].map(d=>hash(d));
-    const reconfirm=!changes.length&&this.#confirmed!==undefined&&this.#confirmed!==this.#stamp(render);
+    if(this.ctx.protection.revision>1&&this.#acceptedProfile!==hash(this.ctx.protection))
+      confirmations.push(hash(['confirm-wardrobe',this.ctx.protection]));
+    const reconfirm=!changes.length&&(this.#confirmed!==undefined||this.ctx.protection.revision>1||this.ctx.cardSelections?.length)&&this.#confirmed!==this.#stamp(render);
     if(reconfirm)confirmations.push(hash(['reconfirm',this.#stamp(render)]));
     const plan={id:randomUUID(),basis:this.basis(),existing:clone(before),changes,impacts,confirmations,reconfirm,
       selectedMode:this.ctx.mode,render,previous:prior};
     this.#plans.set(plan.id,clone(plan));return clone(plan);
   }
-  #commit(next,changes){
+  #commit(next,changes,render){
+    for(const d of changes){
+      if(d.after){
+        const r=resolve(this.ctx,d.after.option,d.after.target);
+        this.#footprints.set(d.key,{claims:r.claims,scope:r.scope});
+      }else this.#footprints.delete(d.key);
+    }
+    this.#lastDerived=clone(derived(this.ctx,render));
     this.#values=next;this.#serial++;
     return changes.map(d=>({...d,generation:this.#generations[d.key]=(this.#generations[d.key]??0)+1}));
   }
@@ -93,11 +129,12 @@ export class Ledger{
       must((p.changes.length||p.reconfirm)&&same(confirmations,p.confirmations),'confirm-every-difference');
       const next=clone(this.#values);
       for(const d of p.changes){
-        editAllowed(this.ctx,d.before);editAllowed(this.ctx,d.after);
+        this.#oldEdit(d.key,d.before);editAllowed(this.ctx,d.after);
         if(d.after)next[d.key]=d.after;else delete next[d.key];
       }
       const checked=validate(this.ctx,next);must(same(checked,p.render),'render-drift');
-      const changes=this.#commit(next,p.changes);
+      const changes=this.#commit(next,p.changes,checked);
+      this.#acceptedProfile=hash(this.ctx.protection);
       this.#confirmed=this.#stamp(checked);
       return {op:'apply',look:clone(this.ctx.look),epoch:this.ctx.epoch,shot:this.ctx.shot,changes,impacts:p.impacts,
         revision:this.revision,selectedMode:p.selectedMode,bodyDigest:hash(checked[p.selectedMode].text)};
@@ -117,7 +154,7 @@ export class Ledger{
       const sameContext=this.#confirmed===this.#stamp(before);
       const reverse=diff(derived(this.ctx,before),derived(this.ctx,after));
       must(same(reverse,r.impacts.map(d=>({key:d.key,before:d.after,after:d.before}))),'undo-derived-conflict');
-      const changes=this.#commit(next,diff(this.#values,next));
+      const changes=this.#commit(next,diff(this.#values,next),after);
       this.#confirmed=sameContext?this.#stamp(after):'awaiting-reconfirmation';
       return {op:'undo',original,revision:this.revision,changes,impacts:reverse};
     });
@@ -125,7 +162,7 @@ export class Ledger{
   freeze(){
     must(['full','short'].includes(this.ctx.mode)&&revision(this.ctx.shotRev),'freeze-mode');
     const render=validate(this.ctx,this.#values);
-    must(this.#confirmed===undefined||this.#confirmed===this.#stamp(render),'reconfirm-final-plan');
+    must((this.#confirmed===undefined&&this.ctx.protection.revision===1&&!(this.ctx.cardSelections?.length))||this.#confirmed===this.#stamp(render),'reconfirm-final-plan');
     const sent=render[this.ctx.mode];
     return clone({schema:3,required:['portrait-look.r03'],look:this.ctx.look,project:this.ctx.project,
       draft:this.ctx.draft,draftBasis:this.basis(),revision:this.revision,epoch:this.ctx.epoch,shot:this.ctx.shot,shotRev:this.ctx.shotRev,

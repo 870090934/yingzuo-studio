@@ -1,3 +1,4 @@
+import {bindHost} from './host-authority.mjs';
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {libs,art,S02,D1,hash,libraryDigests} from './owners.mjs';
@@ -6,7 +7,17 @@ import {libs,art,S02,D1,hash,libraryDigests} from './owners.mjs';
 const delta=JSON.parse(readFileSync(join(process.env.PORTRAIT_FIXTURE_ROOT,'research.json')));
 const profile=delta.protections.profiles.find(p=>p.id==='COS-WARDROBE');
 export const factKeys=profile.anchors.map(a=>a.key);
-export function scene(shot='S1'){
+
+// Construct the trusted revision directly from fixed #24 bytes and the host's
+// shot/subject binding, before any draft view or mutable fact cache exists.
+function wardrobeArchive(shot){
+  const bindings=profile.anchors.map(a=>({
+    key:a.key,text:a.key==='cos.prop.folding-shape'?a.phrase+'（折扇）':a.phrase,
+    person:'A',personRev:4,wardrobeRev:2,shot,shotRev:3,source:a.src.sourceId,sourceRev:a.src.revision
+  }));
+  return {id:profile.id,revision:1,person:'A',wardrobeRev:2,shot,shotRev:3,bindings};
+}
+export function scene(shot='S1',hostEditor){
   const cards=['A','B'].map(id=>({id:'card-'+id,name:'合成角色'+id,description:'',tags:[],sourceIds:['ref-'+id],
     mainSourceId:'ref-'+id,referenceAssetIds:['ref-'+id],versions:[],createdAt:1,updatedAt:2}));
   const ctx={project:'studio',draft:'draft-1',draftRevision:1,epoch:1,shot,shotRev:3,channel:'codex',mode:'full',
@@ -31,14 +42,15 @@ export function scene(shot='S1'){
     ctx.assets[asset]={rev:3,card:card.id,bytes,content,rights:[use]};
     ctx.selected.push({...use,index:i+1});
   }
-  for(const a of profile.anchors){
-    const source=a.src.sourceId,sourceRev=a.src.revision;
-    ctx.sources[source]={person:'A',shot,rev:sourceRev};
-    const text=a.key==='cos.prop.folding-shape'?a.phrase+'（折扇）':a.phrase;
-    const f={key:a.key,text,person:'A',personRev:4,wardrobeRev:2,shot,shotRev:3,source,sourceRev};
-    ctx.requiredFacts.push(structuredClone(f));ctx.facts[f.key]=f;
+  const archive=wardrobeArchive(shot);
+  const publish=bindHost(ctx,archive);
+  ctx.protection=structuredClone(archive);
+  ctx.requiredFacts=structuredClone(archive.bindings);
+  for(const f of archive.bindings){
+    ctx.facts[f.key]=structuredClone(f);
+    ctx.sources[f.source]={person:f.person,shot,rev:f.sourceRev};
   }
-  ctx.protection={id:profile.id,revision:1,person:'A',wardrobeRev:2,shot,shotRev:3,bindings:structuredClone(ctx.requiredFacts)};
+  if(hostEditor)hostEditor.publishProfile=publish;
   return ctx;
 }
 

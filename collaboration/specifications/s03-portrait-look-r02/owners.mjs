@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {currentGrant,currentProfile} from './host-authority.mjs';
 import {exactGrant,ledgerCoordinates} from './grant-key.mjs';
 import {createHash} from 'node:crypto';
 
@@ -74,10 +75,10 @@ export function resolve(ctx,option,target){
       authorization={...address,card:parent.card,cardRev:parent.cardRev,wardrobeRev:parent.wardrobeRev,
         channel:ctx.channel,epoch:ctx.epoch,draftRevision:ctx.draftRevision,owner,option,operation};
       const request=ledgerCoordinates(authorization);
-      const grants=ctx.grants.filter(g=>ref(g.grantId)&&revision(g.grantRev)&&g.status==='active'
+      const grants=ctx.grants.filter(g=>currentGrant(ctx,g)&&ref(g.grantId)&&revision(g.grantRev)&&g.status==='active'
         &&g.project===ctx.project&&g.layerId===node.layerId&&g.layerRev===layer.rev);
       const decision=exactGrant(request,[request],grants.map(record=>({...ledgerCoordinates(record),record})));
-      must(decision.grant,'grant:'+decision.reason);
+      must(decision.grant,'grant-stale-authority:'+decision.reason);
       authorization=decision.grant.record;
     }
   }else{
@@ -96,7 +97,7 @@ export function resolve(ctx,option,target){
   return {ticket,key:JSON.stringify(Object.values(address)),claims,scope,authorization};
 }
 
-export function attachments(ctx,snap){
+export function attachments(ctx,snap,text){
   must(snap.provider===ctx.channel,'snapshot-channel');
   const actual=[];
   function add(asset,role,purposes,target,card=null){
@@ -109,8 +110,23 @@ export function attachments(ctx,snap){
     must(a.rights.some(r=>hash(r)===hash({...expected,index:undefined})),'asset-rights');
     actual.push(expected);
   }
-  if(snap.inputs.white)for(const id of [snap.inputs.whiteId,...snap.inputs.extraWhiteIds??[]])
-    add(id,'white',['pose','body-layout','scene','clothing','lighting'],'frame');
+  if(snap.inputs.white){
+    const header='逐图用途：\n', start=text.indexOf(header);
+    must(start>=0,'missing-role-text');
+    const lines=text.slice(start+header.length).split('\n');
+    const offset=snap.identity?.referenceIds?.length?0:1;
+    for(const [i,id] of [snap.inputs.whiteId,...snap.inputs.extraWhiteIds??[]].entries()){
+      const slot=actual.length+1;
+      const line=lines[offset+slot-1];
+      const prefix=i===0?'是白模图，用于':'也是白模参考，仅参考对应';
+      const labels=i===0?[['姿势','pose'],['身体布局','body-layout'],['场景','scene'],['构图','composition'],['服装','clothing'],['光照','lighting']]:
+        [['姿态','pose'],['空间','space'],['服装','clothing'],['光照','lighting']];
+      const phrase=labels.slice(0,-1).map(([word])=>word).join('、')+'与'+labels.at(-1)[0];
+      const expected='第'+slot+'张图'+prefix+phrase+(i===0?'参考；':'。');
+      must(line?.startsWith(expected),'unmapped-white-instruction');
+      add(id,'white',labels.map(([,purpose])=>purpose),'frame');
+    }
+  }
   for(const identity of [snap.identity,...snap.additionalIdentities??[]].filter(Boolean)){
     const bindings=Object.entries(ctx.targets).filter(([,n])=>n.shot===ctx.shot && n.kind==='person'&&n.card===identity.cardId);
     must(bindings.length===1,'identity-binding');
@@ -137,7 +153,8 @@ export function clothing(ctx){
 function sameProfile(ctx){
   const p=ctx.protection;
   if(!p||!ref(p.id)||!revision(p.revision)||p.shot!==ctx.shot||p.shotRev!==ctx.shotRev)return false;
-  return hash(p.bindings)===hash(ctx.requiredFacts)&&ctx.requiredFacts.every(f=>f.person===p.person&&f.wardrobeRev===p.wardrobeRev);
+  const authoritative=currentProfile(ctx);
+  return !!authoritative && hash(authoritative)===hash(p) && hash(p.bindings)===hash(ctx.requiredFacts)&&ctx.requiredFacts.every(f=>f.person===p.person&&f.wardrobeRev===p.wardrobeRev);
 }
 
 export function verifyFacts(required,actual,text){
@@ -159,6 +176,56 @@ export function emittedOptions(text){
       return false;
     });
   }).map(([id])=>id);
+}
+
+// Rebuild a legacy block with its pinned owner. Matching some words cannot
+// license additional prose, custom values, unknown variables or mixed scopes.
+export function recoverBlock(ctx,block){
+  const ids=emittedOptions(block.text);
+  const rows=[];
+  for(const id of ids){
+    const [owner,, ,kind]=semantics[id];
+    const candidates=Object.keys(ctx.targets).filter(target=>ctx.targets[target].kind===kind &&
+      block.id===(['camera_variation','female_body'].includes(owner)?owner:owner+'-'+target));
+    must(candidates.length===1,'rebuild-owner-block');
+    rows.push(resolve(ctx,id,candidates[0]));
+  }
+  must(rows.length>0&&new Set(rows.map(r=>r.ticket.owner)).size===1,'rebuild-owner-block');
+  const owner=rows[0].ticket.owner,choice=blank();
+  let fields=choice.selections;
+  if(owner==='lighting'){choice.layers=[{enabled:true,selections:{},custom_values:{}}];fields=choice.layers[0].selections;}
+  for(const {ticket:t} of rows)(fields[t.variable]??=[]).push(t.option);
+  must([false,true].some(compact=>{
+    const result=preview(libs[owner],choice,compact);
+    return !result.issues.length&&result.text===block.text;
+  }),'rebuild-owner-block');
+  return rows;
+}
+
+function projectIdentities(ctx,snap){
+  const selections=ctx.cardSelections??[];
+  const used=new Set();
+  for(const id of [snap.identity,...snap.additionalIdentities??[]].filter(Boolean)){
+    const target=Object.entries(ctx.targets).find(([,p])=>p.kind==='person'&&p.card===id.cardId&&p.shot===ctx.shot);
+    must(target,'identity-binding');
+    const [instance,p]=target,card=ctx.cards.find(c=>c.id===id.cardId);
+    const facts=[];
+    for(const choice of selections.filter(x=>x.person===instance)){
+      must(choice.shot===ctx.shot&&choice.shotRev===ctx.shotRev&&choice.draft===ctx.draft&&choice.epoch===ctx.epoch&&
+        choice.card===card.id&&choice.cardRev===p.cardRev&&choice.cardContent===p.cardContent&&choice.personRev===p.rev,
+        'stale-identity-selection');
+      const fact=card.portraitFacts?.[choice.attribute];
+      must(['肤色','肤质','身材','发型','妆容'].includes(choice.attribute)&&ref(fact)&&hash(fact)===choice.valueDigest,
+        'identity-attribute');
+      facts.push(choice.attribute+'：'+fact);used.add(choice);
+    }
+    id.description='人物卡用于面部身份结构（基础脸型、五官比例和正侧轮廓）。'+
+      (facts.length?'本镜明确选用的附加属性：'+facts.join('；'):'其他外观依本镜创作要求。');
+  }
+  must(used.size===selections.length,'unbound-identity-selection');
+  // Broad keep switches would reintroduce card-wide appearance. Only per-person
+  // fact selections above can contribute that text to this offline adapter.
+  must(!(snap.preserveFrom?.identity??[]).some(x=>!['人物','五官'].includes(x)),'select-card-attribute-per-person');
 }
 
 export function compile(ctx,rows){
@@ -195,8 +262,10 @@ export function compile(ctx,rows){
     const factLines=facts.map(f=>f.person+' · '+f.text);
     const prompt=[ctx.handwritten,...factLines].filter(Boolean).join('\n');
     const req={...ctx.request,prompt,inputs:{...ctx.request.inputs,parameters:blocks}};
-    const snap=makeSnapshot(req,ctx.cards,[],DEFAULT_PREFS,[]),text=generationPrompt(snap);
-    const refs=attachments(ctx,snap);
+    const snap=makeSnapshot(req,ctx.cards,[],DEFAULT_PREFS,[]);
+    projectIdentities(ctx,snap);
+    const text=generationPrompt(snap);
+    const refs=attachments(ctx,snap,text);
     must(!ctx.handwritten||text.includes(ctx.handwritten),'handwritten-lost');
     for(const b of blocks)must(text.includes(b.text),'owner-text-lost');
     const activeIds=rows.map(r=>r.ticket.option);
