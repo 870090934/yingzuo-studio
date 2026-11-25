@@ -3,7 +3,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {store} from '../src/background/store';
 import {native} from '../src/background/native';
-import {DEFAULT_PREFS} from '../src/shared/defaults';
+import {DEFAULT_PREFS,DEFAULT_TEMPLATES} from '../src/shared/defaults';
 const PNG='iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAADElEQVQImWP4z8AAAAMBAQCc479ZAAAAAElFTkSuQmCC';
 let listener:(m:any,s:any,r:(v:any)=>void)=>unknown;
 let activated:(info:any)=>Promise<void>,updated:(id:number,info:any,tab:any)=>Promise<void>,action:(tab:any)=>Promise<void>;
@@ -101,4 +101,38 @@ test('explicit wide layout restores both original side panels without changing t
  local.prefs.panels={gallery:false,queue:false};const draft={sourceId:'keep-source',prompt:'未修改的配方'};local.draft={...draft};
  const sender={id:'testextension',url:'https://example.test',frameId:0,tab:{id:80,windowId:8,url:'https://example.test'}};
  const result=await send('content.overlay',{patch:{layout:'wide'}},sender);assert.equal(result.ok,true);assert.equal(result.data.layout,'wide');assert.deepEqual(local.prefs.panels,{gallery:true,queue:true});assert.deepEqual(local.draft,draft);
+});
+
+test('photography plan writes all modules atomically and rejects stale or invalid choices',async()=>{
+ const {builtinLibraries}=await import('../src/shared/parameter-catalog');
+ const list=async()=>{const response=await send('parameters.list');assert.ok(response.ok);return response.data as import('../src/shared/parameter-catalog').SavedParameters[];};
+ const initial=await list(),records=initial.filter(r=>Object.hasOwn(builtinLibraries,r.id));
+ const changes=records.map(r=>({id:r.id,version:r.version,libraryVersion:(r.config.library??builtinLibraries[r.id]).version,choice:r.config.choice,preset:r.config.preset}));
+ const sendPlan=(batch:typeof changes)=>send('parameters.applyChoices',{changes:batch});
+ for(const second of [{...changes[1],version:changes[1].version+1},{...changes[1],libraryVersion:'obsolete'},{...changes[1],choice:{selections:{unknown:['bad']},custom_values:{}}}]){
+  assert.equal((await sendPlan([changes[0],second])).ok,false);assert.deepEqual(await list(),initial);
+ }
+ assert.ok((await sendPlan(changes)).ok);
+ const after=await list();for(const change of changes)assert.equal(after.find(r=>r.id===change.id)?.version,change.version+1);
+ assert.equal((await sendPlan(changes)).ok,false);assert.deepEqual(await list(),after);
+});
+
+test('fresh use of a foreign or outdated photography palette stops before queuing a generation',async()=>{
+ const {blank}=await import('../src/shared/configurator');
+ const {builtinLibraries}=await import('../src/shared/parameter-catalog');
+ const {palette,swatch}=await import('../src/shared/color/color');
+ const {makeAsset}=await import('../src/shared/color/assets');
+ const l=builtinLibraries.photographic_color,p=palette([swatch('#FACE05')]);
+ const asset=(await send('studio.colors.save',{asset:makeAsset('测试色板',{kind:'palette',palette:p})})).data;
+ const valid={assetId:asset.id,revision:asset.revision,palette:asset.data.palette};
+ assert.ok((await send('studio.colors.checkAdoption',{adoptedPalette:valid})).ok);
+ for(const adopted of [{...valid,assetId:'external-palette'},{...valid,revision:valid.revision+1}]){
+  assert.equal((await send('studio.colors.checkAdoption',{adoptedPalette:adopted})).ok,false);
+  const choice={...blank(),adoptedPalette:adopted},row={id:l.library_id,libraryVersion:l.version,preset:'',choice,text:'已采用色板'};
+  const saved=await send('template.save',{template:{...DEFAULT_TEMPLATES[0],kind:'generation',id:'',isDefault:false,name:'导入方案',instruction:row.text,photography:{schema:1,modules:[row]}}});
+  assert.ok(saved.ok,saved.error);
+  const before=(await store.all('jobs')).length;
+  const result=await send('job.create',{request:{kind:'generate',mode:'prompt',prompt:'桌面上的玻璃杯',inputs:{identity:false,source:false,recipe:true,generationRecipeId:saved.data.id,includePanelPrompt:true}}});
+  assert.equal(result.ok,false);assert.match(result.error,/色板|色库/);assert.equal((await store.all('jobs')).length,before);
+ }
 });
