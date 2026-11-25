@@ -1,9 +1,10 @@
+import {readStoryboardPlan} from '../shared/storyboard';
 import {draftSignature} from '../shared/draft-comparison';
 import {parseVisualResult} from '../shared/visual-analysis';
 import type {Job,WorkbenchDraft as Draft} from '../shared/types';
 import {normalizeGenerationInputs,normalizeOutputs,normalizePreparationJobs} from '../shared/preparation';
 type StorageArea={get:(key:string)=>Promise<Record<string,any>>;set:(value:Record<string,unknown>)=>Promise<unknown>};
-const normalize=(d:Draft|undefined):Draft=>({sourceId:typeof d?.sourceId==='string'&&d.sourceId?d.sourceId:undefined,prompt:typeof d?.prompt==='string'?d.prompt.slice(0,48000):undefined,...(typeof d?.promptSourceId==='string'&&d.promptSourceId?{promptSourceId:d.promptSourceId}:{}),...(d?.inputs===undefined?{}:{inputs:normalizeGenerationInputs(d.inputs)}),...(d?.outputs===undefined?{}:{outputs:normalizeOutputs(d.outputs)}),...(d?.preparationJobs===undefined?{}:{preparationJobs:normalizePreparationJobs(d.preparationJobs)})});
+const normalize=(d:Draft|undefined):Draft=>({...(d?.storyboard===undefined?{}:{storyboard:readStoryboardPlan(d.storyboard)}),...(d?.batch==='series'||d?.batch==='variants'?{batch:d.batch}:{}),sourceId:typeof d?.sourceId==='string'&&d.sourceId?d.sourceId:undefined,prompt:typeof d?.prompt==='string'?d.prompt.slice(0,48000):undefined,...(typeof d?.promptSourceId==='string'&&d.promptSourceId?{promptSourceId:d.promptSourceId}:{}),...(d?.inputs===undefined?{}:{inputs:normalizeGenerationInputs(d.inputs)}),...(d?.outputs===undefined?{}:{outputs:normalizeOutputs(d.outputs)}),...(d?.preparationJobs===undefined?{}:{preparationJobs:normalizePreparationJobs(d.preparationJobs)})});
 export class DraftStore{
  private pending:Promise<unknown>=Promise.resolve();
  constructor(private storage:StorageArea){}
@@ -20,7 +21,9 @@ export class DraftStore{
    const current=normalize((await this.storage.get('draft')).draft),next=normalize(value);
    if(color&&colorRevision!==color.expectedRevision)return {saved:false,draft:current,colorRevision};
    if(!color&&draftSignature(current)===draftSignature(next))return {saved:true,draft:current,colorRevision};
-   if(expected!==undefined){const base=normalize(expected);if((current.sourceId??'')!==(base.sourceId??'')||(current.prompt??'')!==(base.prompt??'')||(current.promptSourceId??'')!==(base.promptSourceId??'')||draftSignature(current.inputs)!==draftSignature(base.inputs)||draftSignature(current.outputs)!==draftSignature(base.outputs)||draftSignature(current.preparationJobs)!==draftSignature(base.preparationJobs))return {saved:false,draft:current,colorRevision};}
+   if(expected!==undefined){const base=normalize(expected);if((current.sourceId??'')!==(base.sourceId??'')||(current.prompt??'')!==(base.prompt??'')||(current.promptSourceId??'')!==(base.promptSourceId??'')||draftSignature(current.inputs)!==draftSignature(base.inputs)||draftSignature(current.outputs)!==draftSignature(base.outputs)||draftSignature(current.preparationJobs)!==draftSignature(base.preparationJobs)||draftSignature(current.storyboard)!==draftSignature(base.storyboard)||current.batch!==base.batch)return {saved:false,draft:current,colorRevision};}
+   if(expected===undefined&&value.storyboard===undefined)next.storyboard=current.storyboard;
+   if(expected===undefined&&value.batch===undefined)next.batch=current.batch;
    const sourceChanged=current.sourceId!==next.sourceId;
    if(!sourceChanged&&Object.keys(value).every(key=>key==='sourceId'))return {saved:true,draft:current,colorRevision};
    if(value.prompt===undefined&&(!sourceChanged||!current.promptSourceId)){next.prompt=current.prompt;next.promptSourceId=current.promptSourceId;}

@@ -263,7 +263,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  }
  case 'asset.add':return {id:await add(blobFromDataUrl(m.dataUrl),m.name||'本地样片',undefined,undefined,m.setDraft!==false)};
  case 'asset.get':{const a=await store.get('images',m.id);if(!a)throw new Error('找不到图片');return {url:await dataUrl(m.thumbnail?a.thumb:a.blob)};}
- case 'draft.save':{const result=await drafts.save({sourceId:m.sourceId,prompt:m.prompt,promptSourceId:m.promptSourceId,inputs:m.inputs,outputs:m.outputs,preparationJobs:m.preparationJobs},m.expectedDraft,typeof m.expectedColorRevision==='string'?{expectedRevision:m.expectedColorRevision,apply:m.colorAction==='apply'}:undefined,m.expectedCharacter);if(result.saved)await broadcast();return result;}
+ case 'draft.save':{const result=await drafts.save({sourceId:m.sourceId,prompt:m.prompt,promptSourceId:m.promptSourceId,inputs:m.inputs,outputs:m.outputs,preparationJobs:m.preparationJobs,storyboard:m.storyboard,batch:m.batch},m.expectedDraft,typeof m.expectedColorRevision==='string'?{expectedRevision:m.expectedColorRevision,apply:m.colorAction==='apply'}:undefined,m.expectedCharacter);if(result.saved)await broadcast();return result;}
  case 'asset.update':{
   if(!Array.isArray(m.ids)||m.ids.length>1000)throw new Error('请选择有效图片');for(const id of m.ids){const a=await store.get('assets',id);if(!a)continue;const patch=m.patch??{};if(typeof patch.favorite==='boolean')a.favorite=patch.favorite;if(typeof patch.collection==='string')a.collection=patch.collection.slice(0,100);if(Array.isArray(patch.tags))a.tags=patch.tags.filter((t:unknown)=>typeof t==='string').slice(0,30);if('deletedAt'in patch)a.deletedAt=patch.deletedAt?Date.now():undefined;await store.put('assets',a);}await broadcast();return true;
  }
@@ -318,6 +318,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
   if(m.schema!==1)throw Error('人像风格生成接口版本不可用');
   return drafts.serialize(async()=>(await planLookGeneration(workbench,m.request))?.preview??null);
  }
+ case 'storyboard.preview':return enqueueCurrent([m.request],()=>jobs.storyboardPreview(m.request));
  case 'job.create':{
   if(m.lookBinding!==undefined)return drafts.serialize(async()=>{
    const plan=await planLookGeneration(workbench,m.request);
@@ -331,6 +332,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  case 'job.regenerate':{
   const c=await store.get('creations',m.creationId);if(!c)throw new Error('找不到原作品');
   const snapshot=structuredClone(c.snapshot);
+  if(snapshot.storyboard)return jobs.create({kind:'generate',forceNew:true},{...snapshot,parentCreationId:c.id});
   if(snapshot.frozenLook)return jobs.create({kind:'generate',forceNew:true},snapshot);
   // Older reverse-then-generate jobs retained the unused generic recipe in their metadata.
   if(snapshot.template?.photography&&!snapshot.generationRecipe){
