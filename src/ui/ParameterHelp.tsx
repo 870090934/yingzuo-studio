@@ -5,7 +5,7 @@ import {helpLabels,matchesHelp,optionHelp,presetHelp,variableHelp,type HelpKey,t
 
 type Target={kind:'variable'|'option'|'preset';id:string;variable?:string};
 type HelpItem={semantic?:import('../shared/color/photographic').ColorMeaning}&HelpText&Illustrated&{id:string;name:string;prompt?:string;short_prompt?:string};
-type Props={lib:Library;save:(lib:Library)=>void;notify:(text:string,error?:boolean)=>void};
+type Props={lib:Library;save?:(lib:Library)=>void;notify:(text:string,error?:boolean)=>void};
 type EditKey=HelpKey|'prompt'|'short_prompt';
 const labels={...helpLabels,prompt:'完整提示词',short_prompt:'精简提示词'};
 function find(lib:Library,target:Target):HelpItem|undefined{
@@ -16,9 +16,9 @@ function find(lib:Library,target:Target):HelpItem|undefined{
 function ItemDetails({lib,target,save,notify}:Props&{target:Target}){
  const item=find(lib,target),[draft,setDraft]=useState<Partial<Record<EditKey,string>>|null>(null);
  if(!item)return null;
- const keys:EditKey[]=target.kind==='option'?[...optionHelp,'usage_tips','prompt','short_prompt']:target.kind==='preset'?presetHelp:variableHelp;
+ const keys:EditKey[]=target.kind==='option'?[...optionHelp,'usage_tips','prompt','short_prompt']:target.kind==='preset'?[...presetHelp,'usage_tips']:variableHelp;
  function commit(){
-  if(!draft)return;
+  if(!draft||!save)return;
   if(target.kind==='option'&&!draft.prompt?.trim()){notify('请填写完整提示词',true);return;}
   const next=structuredClone(lib),edited=find(next,target)!;
   if(edited.semantic){
@@ -28,14 +28,14 @@ function ItemDetails({lib,target,save,notify}:Props&{target:Target}){
   Object.assign(edited,draft);save(next);setDraft(null);
  }
  return <div className="pc-info-card"><strong>{item.id} · {item.name}</strong>
- {target.kind!=='variable'&&<ReferenceEditor images={referencesOf(item)} notify={notify} onSave={images=>{
+ {save&&target.kind!=='variable'&&<ReferenceEditor images={referencesOf(item)} notify={notify} onSave={images=>{
   const next=structuredClone(lib),record=find(next,target)!;
   record.reference_images=images;record.preview_image=images[0]?.src;save(next);
  }}/>}
  {draft?<div className="pc-info-edit">{keys.map(k=><label key={k}>{labels[k]}<textarea rows={2} aria-label={labels[k]} value={draft[k]??''} onChange={e=>setDraft({...draft,[k]:e.target.value})}/></label>)}</div>:
  <dl>{keys.filter(k=>item[k]).map(k=><div key={k}><dt>{labels[k]}</dt><dd>{item[k]}</dd></div>)}</dl>}
  <div className="actions">{draft?<><button className="button small" onClick={commit}>保存说明</button><button onClick={()=>setDraft(null)}>取消编辑</button></>:
- <button className="text-button" onClick={()=>setDraft(Object.fromEntries(keys.map(k=>[k,item[k]??''])))}>编辑{target.kind==='option'?'参数':'说明'}</button>}
+ save&&<button className="text-button" onClick={()=>setDraft(Object.fromEntries(keys.map(k=>[k,item[k]??''])))}>编辑{target.kind==='option'?'参数':'说明'}</button>}
  {target.kind==='option'&&<button className="text-button" onClick={()=>navigator.clipboard.writeText(draft?.prompt??item.prompt??'').then(()=>notify('已复制该参数的完整提示词'),e=>notify(e.message,true))}>复制完整提示词</button>}</div></div>;
 }
 
@@ -89,8 +89,8 @@ export function LibraryHelp(props:Props){
  return <section className="pc-library-help"><h3>参数帮助</h3><input type="search" aria-label="搜索参数说明" placeholder="搜索编号、用途、注意事项或指南" value={query} onChange={e=>{setQuery(e.target.value);setTarget(null);}}/>
  {query.trim()&&<><small>{hits.length} 条参数与预设结果</small><div className="pc-help-hits">{hits.map(h=><button key={h.target.kind+h.target.id} onClick={()=>setTarget(h.target)}>{h.item.id} · {h.item.name}</button>)}</div></>}
  {target&&<ItemDetails key={target.kind+target.id} {...props} target={target}/>}
- <div className="pc-heading"><h4>使用指南</h4>{!editing&&<button className="text-button" onClick={()=>{setEditing(true);setGuide(guideText);}}>编辑指南</button>}</div>
- {editing?<><textarea aria-label="指南正文" value={guide} rows={12} onChange={e=>setGuide(e.target.value)}/><div className="actions"><button onClick={()=>{save({...lib,parameter_guide:guide});setEditing(false);}}>保存指南</button><button onClick={()=>setEditing(false)}>取消编辑</button></div></>:<GuideText text={guideSections}/>}
+ <div className="pc-heading"><h4>使用指南</h4>{save&&!editing&&<button className="text-button" onClick={()=>{setEditing(true);setGuide(guideText);}}>编辑指南</button>}</div>
+ {editing?<><textarea aria-label="指南正文" value={guide} rows={12} onChange={e=>setGuide(e.target.value)}/><div className="actions"><button onClick={()=>{save?.({...lib,parameter_guide:guide});setEditing(false);}}>保存指南</button><button onClick={()=>setEditing(false)}>取消编辑</button></div></>:<GuideText text={guideSections}/>}
  </section>;
 }
 export function PresetHelp(props:Props&{id:string}){
