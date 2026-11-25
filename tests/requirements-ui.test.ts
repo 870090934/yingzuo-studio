@@ -506,6 +506,10 @@ test('workbench saves one additional prompt, switches whole recipes and returns 
   for(const selected of [a,b]){
    await p.select('[aria-label="本次生图配方"]',selected.id);
    await p.click('[aria-label="生成"]');
+   // The workbench remains busy until the post-submit refresh completes.
+   const readySelector='[aria-label="使用生图附加提示词"]';
+   for(let tick=0;p.query(readySelector).disabled&&tick<200;tick++)await new Promise(resolve=>setTimeout(resolve,10));
+   assert.equal(p.query(readySelector).disabled,false);
    const req=p.calls.filter(c=>c.op==='job.create').at(-1).request;
    assert.equal(req.inputs.generationRecipeId,selected.id);assert.equal(req.inputs.useExtraPrompt,true);assert.equal(req.prompt,'');
    assert.equal(p.query('[aria-label="创作提示词"]').value,'本次画面要求');
