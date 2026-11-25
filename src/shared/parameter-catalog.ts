@@ -4,6 +4,7 @@ import skin from './parameter-libraries/skin.json';
 import body from './parameter-libraries/female-body.json';
 import camera from './parameter-libraries/camera.json';
 import quality from './parameter-libraries/image-quality.json';
+import {wardrobeLibrary} from './wardrobe';
 import {readLibrary,validateChoice,type ConfigState,type Library,type Rule} from './configurator';
 
 const cameraRules:Rule[]=[];
@@ -22,6 +23,9 @@ const bodies=categorize(body.presets,{'运动体态':['BODY09','BODY10','BODY15'
 const shots=categorize(camera.presets,{'环境与空间':['CAM01','CAM02','CAM15','CAM18'],'人像与纪实':['CAM03','CAM04','CAM05','CAM06','CAM07','CAM08','CAM13','CAM14'],'机位与构图':['CAM09','CAM10','CAM11','CAM12','CAM16','CAM17']});
 export const builtinLibraries:Record<string,Library>=Object.fromEntries([readLibrary(lighting),readLibrary(skin),readLibrary({...body,presets:bodies,default_preset:'BODY01'}),readLibrary({...camera,presets:shots,validation_rules:cameraRules}),readLibrary(quality),readLibrary(photographicColor)].map(l=>[l.library_id,l]));
 
+// Manual specialist configurations are available in the workbench independently of Photography/Look owners.
+export const workspaceParameterLibraries={...builtinLibraries,[wardrobeLibrary.library_id]:wardrobeLibrary};
+
 export interface SavedParameters {id:string;version:number;config:ConfigState}
 // Adapter fields implement package rules and keep their saved IDs without adding numbered groups.
 const auxiliaryParents:Record<string,Record<string,string>>={
@@ -39,7 +43,7 @@ export function parameterGroups(lib:Library){
 export function validateSavedParameters(record:SavedParameters){
  const {id,version,config}=record;
  if(!Number.isSafeInteger(version)||version<0||!config||!Array.isArray(config.favorites)||!config.favorites.every(s=>typeof s==='string')||typeof config.compact!=='boolean'||typeof config.cards!=='boolean'||typeof config.preset!=='string')throw Error('参数配置记录无效');
- const lib=config.library?readLibrary(config.library):builtinLibraries[id];
+ const lib=config.library?readLibrary(config.library):workspaceParameterLibraries[id];
  if(!lib||lib.library_id!==id)throw Error('参数库编号无效');
  if(config.lockedVariables!==undefined&&(!Array.isArray(config.lockedVariables)||!config.lockedVariables.every(key=>lib.variables.some(v=>v.id===key))))throw Error('参数锁定记录无效');
  validateChoice(lib,config.choice);

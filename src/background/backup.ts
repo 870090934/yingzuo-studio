@@ -5,7 +5,7 @@ import {validateRecipe} from '../shared/color/grading';
 import {validateBinding} from '../shared/color/mapping';
 import {lookDraftId,type Ledger} from './look-draft';
 import {draftSignature} from '../shared/draft-comparison';
-import {builtinLibraries,validateSavedParameters,type SavedParameters} from '../shared/parameter-catalog';
+import {builtinLibraries,workspaceParameterLibraries,validateSavedParameters,type SavedParameters} from '../shared/parameter-catalog';
 import {prefix as colorPrefix,legacyPrefix,encodeAsset,decodeAsset,designJSON,validateAsset,type StudioAsset} from '../shared/color/assets';
 import {listColors} from './color-studio';
 import {validatePalette} from '../shared/palette';
@@ -283,7 +283,7 @@ async function prepareParameterRestore(db:Store,m:Manifest,policy:'keep'|'copy',
   for(const preset of record.config.library?.presets??[])await remapAdoption(preset);
   let next=record;
   if(existing){
-   const id='lib-'+uid(),lib=record.config.library??builtinLibraries[record.id];
+   const id='lib-'+uid(),lib=record.config.library??workspaceParameterLibraries[record.id];
    next={...record,id,config:{...record.config,library:{...lib,source_library_id:lib.source_library_id??lib.library_id,library_id:id,name:lib.name+'（副本）'}}};
   }
   ops.push({table:'meta',value:{id:libraryPrefix+next.id,value:next}});
