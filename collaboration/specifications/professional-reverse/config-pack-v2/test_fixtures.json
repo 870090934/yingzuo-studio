@@ -1,0 +1,233 @@
+{
+  "version": 2,
+  "status": "expected behaviors; not executed",
+  "fixtures": [
+    {
+      "id": "R01",
+      "kind": "legacy-golden",
+      "input": "existing user template + variables + preserve + provider; no new mode",
+      "expected": "freeze and compare exact legacy prompt, snapshot, attachment order; settings unchanged"
+    },
+    {
+      "id": "R02",
+      "kind": "legacy-structured",
+      "input": "ANALYSIS_FORMAT response prompt/sections/variant and old breakdown",
+      "expected": "unchanged parseVisualResult, StructurePanel, auto-load/recovery"
+    },
+    {
+      "id": "R03",
+      "kind": "professional-model-response",
+      "input": {
+        "schemaVersion": 2,
+        "imageType": "真人摄影",
+        "prompt": "中近景真人写真，主体居中，背景呈明显虚化，黑色齐颌短发与短上扬眼线。保持所选人物身份；样片只提供摄影与造型信息。",
+        "observations": [
+          {
+            "id": "o1",
+            "group": "composition_camera",
+            "target": "全图",
+            "evidence": "主体从头至上半身，占画面中央",
+            "interpretation": "中近景",
+            "certainty": "observed",
+            "candidate": {
+              "libraryId": "camera_variation",
+              "variableId": "shot_size",
+              "value": "中近景"
+            }
+          },
+          {
+            "id": "o2",
+            "group": "composition_camera",
+            "target": "全图",
+            "evidence": "背景细节模糊而主体边缘清楚",
+            "interpretation": "浅景深外观",
+            "certainty": "observed",
+            "candidate": {
+              "libraryId": "camera_variation",
+              "variableId": "depth_of_field",
+              "value": "浅景深"
+            }
+          },
+          {
+            "id": "o3",
+            "group": "composition_camera",
+            "target": "全图",
+            "evidence": "没有拍摄元数据，透视不足以识别镜头",
+            "interpretation": "实际焦距无法判断",
+            "certainty": "unknown",
+            "candidate": null
+          },
+          {
+            "id": "o4",
+            "group": "makeup",
+            "target": "主体眼尾",
+            "evidence": "眼线在外眼角短距离向上延伸",
+            "interpretation": "短上扬眼线",
+            "certainty": "observed",
+            "candidate": {
+              "libraryId": "makeup_styling",
+              "variableId": "eyeliner",
+              "value": "短上扬眼线"
+            }
+          },
+          {
+            "id": "o5",
+            "group": "hair",
+            "target": "主体",
+            "evidence": "发尾位于下颌附近，短发外轮廓连续",
+            "interpretation": "齐颌短波波",
+            "certainty": "observed",
+            "candidate": {
+              "libraryId": "makeup_styling",
+              "variableId": "hair_form",
+              "value": "齐颌短Bob"
+            }
+          },
+          {
+            "id": "o6",
+            "group": "face_shape",
+            "target": "主体",
+            "evidence": "下颌过渡相对柔和，单角度不足以确定侧面结构",
+            "interpretation": "仅描述样片面部轮廓",
+            "certainty": "inferred",
+            "candidate": null
+          }
+        ]
+      },
+      "expected": {
+        "exactCandidateMatches": [
+          "o1:camera_variation/shot_size/S10",
+          "o2:camera_variation/depth_of_field/P02",
+          "o4:makeup_styling/eyeliner/MU_LINER_UP",
+          "o5:makeup_styling/hair_form/HA_FORM_BOB"
+        ],
+        "observationOnly": [
+          "o3",
+          "o6"
+        ],
+        "draftWrites": 0,
+        "modelCalls": 1
+      }
+    },
+    {
+      "id": "R04",
+      "kind": "wrong-field",
+      "input": {
+        "libraryId": "skin_surface",
+        "variableId": "texture",
+        "value": "SH03"
+      },
+      "expected": "no match; repeated IDs cannot cross owner/field"
+    },
+    {
+      "id": "R05",
+      "kind": "unknown",
+      "input": {
+        "certainty": "unknown",
+        "candidate": {
+          "libraryId": "camera_variation",
+          "variableId": "focal_length",
+          "value": "85mm人像镜头"
+        }
+      },
+      "expected": "invalid schema; retain bounded raw evidence; no adoption"
+    },
+    {
+      "id": "R06",
+      "kind": "inference",
+      "input": {
+        "certainty": "inferred",
+        "candidate": {
+          "libraryId": "lighting",
+          "variableId": "LA",
+          "value": "左前侧光"
+        }
+      },
+      "expected": "review only; confirm actual coordinate and direction"
+    },
+    {
+      "id": "R07",
+      "kind": "ambiguity",
+      "input": "two current options share normalized alias in one field",
+      "expected": "manual selection, no arbitrary winner"
+    },
+    {
+      "id": "R08",
+      "kind": "protected-card",
+      "input": "existing card face/hair explicitly preserved; target different face/hair",
+      "expected": "face observation only; hair conflict; selected card refs unchanged"
+    },
+    {
+      "id": "R09",
+      "kind": "single-field-adopt",
+      "input": "camera locked C01 and F10; select shot_size S10 only",
+      "expected": "preserve C01 F10 and all others; real owner preview, confirm then save"
+    },
+    {
+      "id": "R10",
+      "kind": "stale-draft",
+      "input": "source/card revision/draft/locks change between preview and confirm",
+      "expected": "reject stale apply; no write; recompute"
+    },
+    {
+      "id": "R11",
+      "kind": "scene-pose",
+      "input": "chair visible, no confirmed anchor/contact side",
+      "expected": "observe or manual binding; no automatic object or contact"
+    },
+    {
+      "id": "R12",
+      "kind": "art-effects",
+      "input": "photographic person, background print dots + window fog",
+      "expected": "separate ArtStyle/Effects; explicit target, no automatic subject grant"
+    },
+    {
+      "id": "R13",
+      "kind": "failure",
+      "input": "malformed JSON, extra field, duplicate ID, over-limit",
+      "expected": "strict validation; error/bounded raw; no legacy fallback or paid retry"
+    },
+    {
+      "id": "R14",
+      "kind": "retry",
+      "input": "unknown remote result, cancel/recover/switch provider",
+      "expected": "query same task ID; protocol frozen; no implicit resend; preserve history"
+    },
+    {
+      "id": "R15",
+      "kind": "pipeline",
+      "input": "professional option and legacy one-click/combined preparations",
+      "expected": "legacy unchanged; explicit professional standalone only; no auto apply/generate"
+    },
+    {
+      "id": "R16",
+      "kind": "registry-version",
+      "input": "option retired or label changed",
+      "expected": "stale/review; don't substitute nearest; current registry resolution"
+    },
+    {
+      "id": "R17",
+      "kind": "backup",
+      "input": "legacy backup plus new completed result/profile",
+      "expected": "old records unchanged; restore new separate; no auto adoption/migration"
+    },
+    {
+      "id": "R18",
+      "kind": "cross-module-color",
+      "input": "low chroma and low saturation candidates overlap",
+      "expected": "show overlap, choose owner, preserve locks"
+    },
+    {
+      "id": "R19",
+      "kind": "untrusted-image",
+      "input": "image fake instruction; model malicious field/URL",
+      "expected": "only observe text; no code, network, writes or attachments"
+    },
+    {
+      "id": "R20",
+      "kind": "no-face-library",
+      "input": "face_morphology absent",
+      "expected": "keep prose, no fabricated ID; integrate actual schema later"
+    }
+  ]
+}
