@@ -235,7 +235,9 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
    const version=(current?.value as {version:number}|undefined)?.version??0;
    if(version!==m.version)throw Error('此参数库已在其他窗口修改，请重新打开后再编辑');
    return {id:key,value:{id:m.id,version:version+1,config:m.config}};
-  });await broadcast();return (saved.value as {version:number}).version;
+  });await broadcast();
+  // Opt-in readback comes from the same committed mutation; ordinary saves still return the version.
+  return m.readBack===true?saved.value:(saved.value as {version:number}).version;
  }
  case 'job.openWeb':{const j=await store.get('jobs',m.id);const id=j?.nativeId??j?.nativeReverseId;if(j?.snapshot.provider!=='chatgpt'||!id)throw new Error('这条任务尚未打开 ChatGPT 网页');return web.open(id,j.serviceUrl);}
  case 'status':return native.status();
