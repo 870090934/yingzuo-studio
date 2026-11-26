@@ -1,4 +1,5 @@
 import {ProfessionalReverseAdoption} from './professional-reverse-adoption';
+import {createInstalledAgent,isTrustedAgentPage} from './installed-agent';
 import {snapshotArtNeedsApproval} from '../shared/art-style/recipe';
 import {faceDesignSource} from '../shared/face-morphology';
 import {planLookGeneration} from './look-generation';
@@ -36,6 +37,7 @@ import type {PreparationPlan} from '../shared/preparation-snapshot';
 import type {OverlayPatch} from '../shared/overlay';
 import type {AppState,AssetMeta,CharacterCard,Preferences,Template,CreateRequest,WorkbenchDraft} from '../shared/types';
 const workbench=new LookDraft(store,chrome.storage.local);
+const installedAgent=createInstalledAgent(store,()=>workbench.get(['draft','prefs']));
 const lookWriter=new LookWriter(workbench);
 async function prefs():Promise<Preferences>{return preferencesWithDefaults((await workbench.get('prefs')).prefs as Partial<Preferences> | undefined);}
 async function savePrefs(p:Preferences|((current:Preferences)=>Preferences)){
@@ -164,6 +166,13 @@ async function showColorStudio(sourceId?:string){
 }
 async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  await ready;if(String(m.op).startsWith('web.'))return web.handle(m,sender);if(!await authorized(m,sender))throw new Error('请求来源无效');
+ if(String(m.op).startsWith('agent.')){
+  if(!isTrustedAgentPage(sender))throw Error('创作助手需要在独立工作台中打开');
+  if(m.op==='agent.budget')return jobs.previewBudget(m.request);
+  const result=await installedAgent.handle(m,sender);
+  if(m.op==='agent.confirm'&&result&&typeof result==='object'&&'ok' in result&&result.ok)await broadcast();
+  return result;
+ }
  switch(m.op){
  case 'portraitLook.history':case 'portraitLook.check':case 'portraitLook.dispatch':case 'portraitLook.open':case 'portraitLook.inspect':{
   if(m.schema===2){
