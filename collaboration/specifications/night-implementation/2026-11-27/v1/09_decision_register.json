@@ -33,15 +33,19 @@
       "id": "P05",
       "task": "N4",
       "question": "统一诊断 UI 与 CONFIRM 是否阻止生成的默认策略",
-      "status": "PENDING",
-      "default": "preserve existing production behavior; no irreversible change"
+      "status": "PARTIAL_APPROVED_DIRECTION",
+      "default": "preserve existing production behavior; no irreversible change",
+      "approved": "语义/艺术审核归未来AR且可选不阻断；保留真实宿主硬校验；不建独立语义诊断器",
+      "remaining": "未来交互细节另期"
     },
     {
       "id": "P06",
       "task": "AR",
       "question": "只读导演原型是否立项及建议粒度",
-      "status": "PENDING",
-      "default": "preserve existing production behavior; no irreversible change"
+      "status": "DEFERRED_BY_OWNER",
+      "default": "preserve existing production behavior; no irreversible change",
+      "approved": "先专业模块与接口预留，后独立导演专项",
+      "remaining": "运行原型、面板、提示词、工具及接入方案另包确认"
     },
     {
       "id": "P07",

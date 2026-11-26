@@ -1,6 +1,6 @@
 {
   "kind": "CANDIDATE_NOT_REGISTERED",
-  "version": "1",
+  "version": "1.1",
   "references": {
     "X": "复用 #76 schemas/character-assets.schema.json 与 content-package.schema.json；不得用此摘要替换原 schema",
     "AR": "复用 #80 concept_tool_contract.json",
@@ -57,21 +57,23 @@
     ]
   },
   "diagnostics": {
-    "operations": [
-      "read_diagnostics",
-      "propose_resolution"
+    "stage": "DEFERRED_AGENT_KNOWLEDGE",
+    "hostHardChecks": [
+      "identity/parameter locks",
+      "explicit invalid references",
+      "actual revision/CAS",
+      "permission",
+      "selected inputs"
     ],
-    "levels": [
-      "BLOCK",
-      "CONFIRM",
-      "WARN"
+    "semanticReview": "optional future AR; never blocks generation solely by model judgment",
+    "classification": [
+      "HOST_EXISTING",
+      "HOST_GAP",
+      "AGENT_SEMANTIC",
+      "UNKNOWN"
     ],
-    "output": [
-      "issues",
-      "coverage",
-      "unknowns"
-    ],
-    "dedupe": "phenomenon+scope+actual binding",
+    "source": "N4 #77 24 rules / 56 cases",
+    "registered": false,
     "agentWrite": false
   },
   "director": {
@@ -92,7 +94,16 @@
     ],
     "apply": "existing UI only",
     "generate": "explicit user action only",
-    "registered": false
+    "registered": false,
+    "stage": "DEFERRED_SEPARATE_PROJECT",
+    "transportCandidates": [
+      "MCP tool facade",
+      "web adapter",
+      "API adapter",
+      "Codex adapter"
+    ],
+    "transportStatus": "NOT_APPROVED_FOR_IMPLEMENTATION",
+    "pureReadWarning": "LookWriter.open/inspect not proven pure; no side effects allowed"
   },
   "writeGate": {
     "existingHostCAS": [
