@@ -21,3 +21,9 @@ export function qualityContextWarnings(ids:string[],blocks:ParameterBlock[]){
   issues.push(messages.find(r=>r.when==='AF04 and shallow depth of field')!.message);
  return issues;
 }
+
+export function digitalNoiseAdvice(effectiveCodes: readonly string[]): string | undefined {
+ if (effectiveCodes.includes('DN05') && effectiveCodes.includes('NR05')) {
+  return '已选强烈高感噪点和强降噪。若想保留明显的数码噪点，可以降低降噪强度，也可以保留当前组合。';
+ }
+}

@@ -26,7 +26,7 @@ import {downloadBlob,rpc} from './api';
 import {Field} from './common';
 import {ParameterDataEditor} from './ParameterDataEditor';
 import {activeField,referencesOf,selectAttribute,updateCover} from '../shared/configurator';
-import {matchQualityDevice,qualityContextWarnings} from '../shared/image-quality';
+import {digitalNoiseAdvice,matchQualityDevice,qualityContextWarnings} from '../shared/image-quality';
 import {applySuggestedFields,FACE_ID,KEEP_FACE} from '../shared/face-morphology';
 import type {Values} from '../shared/configurator';
 import {adoptedSkinMakeup,chooseMakeupPreset,makeupLibraryId,type MakeupPresetScope} from '../shared/makeup-styling';
@@ -124,6 +124,7 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
  const activeSkin=makeupLibrary?activeBlocks.find(block=>block.id==='skin_surface'):undefined;
  const skinMakeup=activeSkin&&adoptedSkinMakeup(workspaceParameterLibraries.skin_surface,activeSkin);
  const activeMakeup=makeupLibrary?activeBlocks.find(block=>block.id===makeupLibraryId):undefined;
+ const noiseAdvice=qualityLibrary?digitalNoiseAdvice(result.codes):undefined;
  if(qualityLibrary)result.issues.push(...qualityContextWarnings(result.codes,activeBlocks));
  const helpProps={lib,notify,save:temporary?undefined:(library:Library)=>update({library:readLibrary(library)})};
  const selected=lib.presets.find(p=>p.id===state.preset);
@@ -457,6 +458,7 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
  {activeMakeup&&<details><summary>工作台当前采用的正文</summary><textarea aria-label="当前采用妆造正文" rows={5} readOnly value={activeMakeup.text}/></details>}
  {colorUndo?.id===id&&choice===colorUndo.after&&<button className="text-button" onClick={()=>{update({choice:colorUndo.before});setColorUndo(undefined);}}>撤销色彩应用</button>}{wardrobeMode?<WardrobeOverview choice={choice}/>:colorLibrary||makeupLibrary||sceneMode||visualEffectsMode?<details><summary>已选参数编号 · {result.codes.length}</summary><small className="pc-codes">{result.codes.join(' · ')}</small></details>:<small className="pc-codes">{(poseLibrary?result.codes.map(code=>lib.variables.flatMap(v=>v.options).find(option=>option.id===code)?.name??code):result.codes).join(' · ')||'尚未选择参数'}</small>}<textarea aria-label="参数提示词预览" rows={11} readOnly value={protectedFace?KEEP_FACE:result.text}/>
  {scenePoseWarning&&<p role="status" className="pc-warning">{scenePoseWarning}。应用场景后，生成前需处理此依赖。</p>}
+ {noiseAdvice&&<p className="pc-warning" role="status">{noiseAdvice}</p>}
  {result.issues.map(m=><p className="pc-warning" key={m}>{m}</p>)}{result.missing.length>0&&<p className="pc-warning" role={poseLibrary||sceneMode||visualEffectsMode?'status':undefined}>{poseLibrary||sceneMode||visualEffectsMode?result.missing.join('。'):'请填写'+result.missing.join('、')}</p>}
  <div className="actions"><button className="button small" disabled={!protectedFace&&!result.text} onClick={()=>navigator.clipboard.writeText(protectedFace?KEEP_FACE:result.text).then(()=>notify('已复制提示词'),e=>notify(e.message,true))}>复制提示词</button>
  {!temporary&&<button className="button small" disabled={visualEffectsMode&&!result.text} onClick={openSave}>保存组合</button>}

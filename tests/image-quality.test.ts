@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {builtinLibraries,parameterGroups} from '../src/shared/parameter-catalog';
 import {blank,fromPreset,preview,randomChoice,readLibrary,selectAttribute,validateChoice} from '../src/shared/configurator';
-import {matchQualityDevice,qualityContextWarnings} from '../src/shared/image-quality';
+import {digitalNoiseAdvice,matchQualityDevice,qualityContextWarnings} from '../src/shared/image-quality';
 import {retainLockedFields} from '../src/shared/parameter-locks';
 import {parameterBlocks} from '../src/shared/parameter-blocks';
 
@@ -46,4 +46,20 @@ test('device matching and photographic warnings preserve explicit choices',()=>{
  const blocks=parameterBlocks([{id:'camera_variation',name:'镜头',text:'浅景深',optionIds:['P02']},{id:'lighting',name:'光影',text:'直闪',optionIds:['LS04']}])!;
  assert.equal(qualityContextWarnings(['AF04','HI06'],blocks).length,1);
  assert.ok(qualityContextWarnings(['HI06'],[]).length);
+});
+
+test('A11 shows optional advice only for the effective strong digital noise and denoise pair',()=>{
+ const choice=blank();
+ choice.selections={noise:['DN05'],denoise:['NR05'],grain:['FG07'],iso:['IS08']};
+ for(const compact of [false,true]){
+  const result=preview(lib,choice,compact);
+  assert.match(digitalNoiseAdvice(result.codes)!,/保留当前组合/);
+  assert.doesNotMatch(result.text,/可以降低降噪强度/);
+  assert.deepEqual(result.issues,[]);
+ }
+ for(const codes of [['FG07','NR05'],['IS08','NR05'],['DN05','NR03'],['DN03','NR05']]){
+  assert.equal(digitalNoiseAdvice(codes),undefined);
+ }
+ choice.custom_values.noise='后期叠加颗粒';
+ assert.equal(digitalNoiseAdvice(preview(lib,choice).codes),undefined);
 });
