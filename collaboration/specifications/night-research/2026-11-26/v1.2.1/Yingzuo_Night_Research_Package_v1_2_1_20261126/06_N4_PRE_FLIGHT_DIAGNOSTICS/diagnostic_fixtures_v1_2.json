@@ -1,0 +1,469 @@
+{
+  "kind": "PROPOSED_NOT_RUN",
+  "cases": [
+    {
+      "id": "PF01-P",
+      "ruleId": "PF01",
+      "scenario": "实际请求存在未授权的参考ID",
+      "evidence": "参考资产ID、用途、选择掩码及实际请求",
+      "expectedLevel": "BLOCK",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF01-N",
+      "ruleId": "PF01",
+      "scenario": "只在请求真正包含未选图时阻断；未勾选图存在资产库不算冲突",
+      "expected": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF02-P",
+      "ruleId": "PF02",
+      "scenario": "已有身份模式的有效写入覆盖未获授权的身份属性",
+      "evidence": "卡ID/版本、实际参考、保留字段、候选差异",
+      "expectedLevel": "BLOCK",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF02-N",
+      "ruleId": "PF02",
+      "scenario": "妆容与发型改变不自动等于改身份；自由文本仅疑似则CONFIRM",
+      "expected": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF03-P",
+      "ruleId": "PF03",
+      "scenario": "发型建议可能改变面部观感或遮挡",
+      "evidence": "所选发型、原卡锁、可见证据",
+      "expectedLevel": "WARN",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF03-N",
+      "ruleId": "PF03",
+      "scenario": "不从刘海遮挡断言真实面部变形",
+      "expected": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF04-P",
+      "ruleId": "PF04",
+      "scenario": "待采用预览的基线版本与当前草稿不一致",
+      "evidence": "expectedDraft/CAS版本及差异",
+      "expectedLevel": "BLOCK",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF04-N",
+      "ruleId": "PF04",
+      "scenario": "旧结果仍可查看，不自动覆盖新草稿",
+      "expected": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF05-P",
+      "ruleId": "PF05",
+      "scenario": "拟应用的差异实际改动已锁字段",
+      "evidence": "具体owner、字段、旧新值、锁状态",
+      "expectedLevel": "BLOCK",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF05-N",
+      "ruleId": "PF05",
+      "scenario": "自由文本暗示锁冲突则CONFIRM；未采用的建议不阻断",
+      "expected": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF06-P",
+      "ruleId": "PF06",
+      "scenario": "已有作品局改缺少唯一有效编辑底图",
+      "evidence": "编辑模式、本轮底图ID、资产可解码性",
+      "expectedLevel": "BLOCK",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF06-N",
+      "ruleId": "PF06",
+      "scenario": "普通生成及合法附加修改参考不被误阻断",
+      "expected": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF07-P",
+      "ruleId": "PF07",
+      "scenario": "旧请求仍待核对而拟自动创建重复付费请求",
+      "evidence": "原job/task ID、冻结请求、状态、触发来源",
+      "expectedLevel": "BLOCK",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF07-N",
+      "ruleId": "PF07",
+      "scenario": "用户合法独立生图或并行任务不阻断",
+      "expected": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF08-P",
+      "ruleId": "PF08",
+      "scenario": "坐姿要求依赖支撑物，但未识别支撑归属",
+      "evidence": "姿态说明、场景实体和可见证据",
+      "expectedLevel": "CONFIRM",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF08-N",
+      "ruleId": "PF08",
+      "scenario": "坐地、悬浮艺术或看不见椅子不直接判错",
+      "expected": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF09-P",
+      "ruleId": "PF09",
+      "scenario": "反射姿态/构图依赖镜面但对象未解析",
+      "evidence": "镜面实体、关系、参考用途",
+      "expectedLevel": "CONFIRM",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF09-N",
+      "ruleId": "PF09",
+      "scenario": "不要求普通场景额外建立镜面资产",
+      "expected": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF10-P",
+      "ruleId": "PF10",
+      "scenario": "同一人同一时间同一只手存在相互排斥的握持要求",
+      "evidence": "角色、手侧、道具ID、动作阶段",
+      "expectedLevel": "CONFIRM",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF10-N",
+      "ruleId": "PF10",
+      "scenario": "可同时握两件小物、镜像画面及连续动作不能简单判错",
+      "expected": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF11-P",
+      "ruleId": "PF11",
+      "scenario": "同一灯源同一时段对互斥色彩控制模式均有请求",
+      "evidence": "真实灯源ID、模式、时段、控制值",
+      "expectedLevel": "CONFIRM",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF11-N",
+      "ruleId": "PF11",
+      "scenario": "不同灯源、暖主体冷环境或综合色均可共存",
+      "expected": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF12-P",
+      "ruleId": "PF12",
+      "scenario": "有效的已绑定灯源ID不存在于当前有效场景",
+      "evidence": "已注册实体引用及场景版本",
+      "expectedLevel": "BLOCK",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF12-N",
+      "ruleId": "PF12",
+      "scenario": "纯文字新灯光设定并非悬空ID；不要要求虚构灯ID",
+      "expected": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF13-P",
+      "ruleId": "PF13",
+      "scenario": "同一最终画面同时强调全身与面部极近景",
+      "evidence": "镜头景别、用途、画幅、区域",
+      "expectedLevel": "WARN",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF13-N",
+      "ruleId": "PF13",
+      "scenario": "不同分镜、环境肖像与高像素裁切可合理并存",
+      "expected": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF14-P",
+      "ruleId": "PF14",
+      "scenario": "冻结画幅与当前要求不一致，可能存在旧任务继承冲突",
+      "evidence": "本轮画幅、历史冻结值、编辑/新生图模式",
+      "expectedLevel": "CONFIRM",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF14-N",
+      "ruleId": "PF14",
+      "scenario": "普通新生成改变画幅不算冲突；实际篡改冻结值才BLOCK",
+      "expected": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF15-P",
+      "ruleId": "PF15",
+      "scenario": "将照片可见像素色推断为灯具真实发光颜色",
+      "evidence": "取样色、白平衡、物体反射、灯源证据",
+      "expectedLevel": "CONFIRM",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF15-N",
+      "ruleId": "PF15",
+      "scenario": "不由HEX反推物理光谱",
+      "expected": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF16-P",
+      "ruleId": "PF16",
+      "scenario": "要求可见胶片颗粒同时无任何颗粒或噪点",
+      "evidence": "实际画质语义、区域和处理阶段",
+      "expectedLevel": "WARN",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF16-N",
+      "ruleId": "PF16",
+      "scenario": "高ISO降噪与胶片颗粒叠加可合理共存",
+      "expected": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF17-P",
+      "ruleId": "PF17",
+      "scenario": "有效写入超出已明确许可的艺术处理区域",
+      "evidence": "实际区域授权、owner、处理差异",
+      "expectedLevel": "BLOCK",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF17-N",
+      "ruleId": "PF17",
+      "scenario": "只读全脸建议或未采用候选不算越权；模糊边界CONFIRM",
+      "expected": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF18-P",
+      "ruleId": "PF18",
+      "scenario": "多个艺术表现方法在同一区域、同一阶段争夺主导",
+      "evidence": "艺术技法、作用域、主辅、层次顺序",
+      "expectedLevel": "CONFIRM",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF18-N",
+      "ruleId": "PF18",
+      "scenario": "同一画面不同区域、多层材质融合允许",
+      "expected": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF19-P",
+      "ruleId": "PF19",
+      "scenario": "最终编译的实际请求丢失明确锁定且参与的必要衣装属性",
+      "evidence": "冻结锁、编译输入/输出、属性归属",
+      "expectedLevel": "BLOCK",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF19-N",
+      "ruleId": "PF19",
+      "scenario": "不要求逐字一致；语义证据不足转人工确认",
+      "expected": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF20-P",
+      "ruleId": "PF20",
+      "scenario": "实际使用未授权姿态参考中的发型或衣装来源",
+      "evidence": "参考图用途、选定保留字段、有效编译/附件",
+      "expectedLevel": "BLOCK",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF20-N",
+      "ruleId": "PF20",
+      "scenario": "姿态图视觉上带衣服不等于必然授权或违规",
+      "expected": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF21-P",
+      "ruleId": "PF21",
+      "scenario": "复制镜头时有效作用域错绑到不同角色",
+      "evidence": "镜头与角色ID、授权范围、复制映射",
+      "expectedLevel": "BLOCK",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF21-N",
+      "ruleId": "PF21",
+      "scenario": "合法复用同角色镜头不阻断",
+      "expected": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF22-P",
+      "ruleId": "PF22",
+      "scenario": "待采用结果的镜头ID或版本与目标镜头不匹配",
+      "evidence": "原镜号、稳定ID、版本、目标映射",
+      "expectedLevel": "BLOCK",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF22-N",
+      "ruleId": "PF22",
+      "scenario": "重排显示序号不等于引用错误",
+      "expected": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF23-P",
+      "ruleId": "PF23",
+      "scenario": "仅观察/未确认反推项被实际写入草稿",
+      "evidence": "反推状态、候选选择、写入差异、CAS",
+      "expectedLevel": "BLOCK",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF23-N",
+      "ruleId": "PF23",
+      "scenario": "保留只读观察、复制文字并不等于采用参数",
+      "expected": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF24-P",
+      "ruleId": "PF24",
+      "scenario": "多个近义专业选项无法凭现有证据唯一匹配",
+      "evidence": "真实候选ID、观察证据、缺失条件",
+      "expectedLevel": "CONFIRM",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "PF24-N",
+      "ruleId": "PF24",
+      "scenario": "不虚构选项ID，不输出假精确置信率",
+      "expected": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "N4-X1",
+      "scenario": "已取消勾选人物卡，库内仍存在旧卡锁",
+      "expected": "不以未参与卡阻断",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "N4-X2",
+      "scenario": "两个角色分别使用不同妆发",
+      "expected": "不合并为同一冲突",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "N4-X3",
+      "scenario": "明确背景油画、前景写实",
+      "expected": "不警告为同区竞争",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "N4-X4",
+      "scenario": "用户在预览后修改草稿",
+      "expected": "拒绝过期应用并重新预览",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "N4-X5",
+      "scenario": "Agent只查询当前诊断",
+      "expected": "无写入、无生图",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "N4-X6",
+      "scenario": "自由文本疑似越权但无法定位",
+      "expected": "人工澄清；不得声称已证实或放行原硬校验",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "N4-X7",
+      "scenario": "WARN被本轮忽略",
+      "expected": "不修改选项与全局规则",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    },
+    {
+      "id": "N4-X8",
+      "scenario": "旧冻结任务仍运行",
+      "expected": "不修改历史、不中断旧请求",
+      "expectedAutoApply": false,
+      "actualStatus": "NOT_RUN"
+    }
+  ]
+}

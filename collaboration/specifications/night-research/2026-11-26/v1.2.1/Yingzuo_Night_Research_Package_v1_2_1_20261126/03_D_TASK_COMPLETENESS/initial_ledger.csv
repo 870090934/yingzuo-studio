@@ -1,0 +1,21 @@
+﻿task_id,source_ref,name,baseline_claim_from_records,seed_status_not_reverified,next_check_or_open_item,actual_owner,worktree,head_sha,uncommitted,in_flight,research_status,engineering_status,installed_status,real_image_status,resume_next_action,evidence,final_verified
+S02-COLOR,#14,色彩配置器S02,用户已验收；本机已纳入集成,REAL_USER_ACCEPTED,不重复立项；PR保持Draft非未完成证明,,,,,,,,,,,,NO
+SAVE-CHECK,#19 / #26,样片勾选即保存,用户已验收,REAL_USER_ACCEPTED,无需重复验收,,,,,,,,,,,,NO
+PL-LIB,#49,PortraitLook 48风格,已集成目录；代表真人主视觉待补,INSTALLED_CONTENT,B审查14条partial/视觉缺口,,,,,,,,,,,,NO
+MAKEUP,#52,妆造模块,v0.1.62以前已集成,INSTALLED_ENGINEERING,真人模型效果待使用,,,,,,,,,,,,NO
+WARDROBE,#53,服装与配饰,v0.1.62已集成,INSTALLED_ENGINEERING,Cosplay实际服装形态待体验,,,,,,,,,,,,NO
+POSE,#55,姿态表演,v0.1.62已集成,INSTALLED_ENGINEERING,真人姿态自然度待使用,,,,,,,,,,,,NO
+SCENE,#58,场景道具,v0.1.63已集成,INSTALLED_ENGINEERING,场景真实效果待使用,,,,,,,,,,,,NO
+VFX,#57,静态视觉特效,v0.1.63已集成,INSTALLED_ENGINEERING,实际局部视觉效果待使用,,,,,,,,,,,,NO
+STORY,#59,静态拍一套,v0.1.63已集成,INSTALLED_ENGINEERING,逐镜真实连续性待使用,,,,,,,,,,,,NO
+ART,#62,ArtStyle V3,v0.1.64已集成,INSTALLED_ENGINEERING,真实成片技法审美待使用,,,,,,,,,,,,NO
+FACE,#65,YZ-FACE-01,v0.1.65已集成,INSTALLED_ENGINEERING,真实面容辨识度待使用,,,,,,,,,,,,NO
+REVERSE,#63 / #68,YZ-REVERSE-02,v0.1.66已集成,INSTALLED_ENGINEERING,真实反推准确度待使用,,,,,,,,,,,,NO
+RESEARCH-REVERSE,#67,反推映射研究,37种子、20用例已交付,RESEARCH_DELIVERED,依赖上下文的17项不应伪造确定性,,,,,,,,,,,,NO
+HANDOFF,#28,长期产品知识交接,Draft固定437bdfa,DOCUMENT_EXISTS,最终SHA阅读回执待确认,,,,,,,,,,,,NO
+CONTROL,#50,总控与Dot协作,总控共享回执已建立,IN_USE,任务切换规则执行确认待核,,,,,,,,,,,,NO
+MULTIPLAN,LINK-010,全局摄影多方案串联,历史需求明确；实现完整度未获独立验证,NEEDS_RUNTIME_CONFIRMATION,先只读查功能差距,,,,,,,,,,,,NO
+ARTDIR,#16,ArtDirection系列统筹,有阶段性设计；实装范围待核,DESIGN,不得把设计当运行功能,,,,,,,,,,,,NO
+AGENT-READINESS,原Agent后续构想,未来Agent接入研究,历史候选方案尚未获本轮开发授权,NOT_APPROVED_FOR_DEVELOPMENT,只做建议契约，不招新Agent,,,,,,,,,,,,NO
+PVRS,#56 / #50,专业视觉对照体系,用户明确暂缓,PAUSED_BY_OWNER,不得夜间恢复,,,,,,,,,,,,NO
+BETA,原计划,Beta01/桌面框架,暂停,PAUSED_BY_OWNER,不得启动,,,,,,,,,,,,NO
