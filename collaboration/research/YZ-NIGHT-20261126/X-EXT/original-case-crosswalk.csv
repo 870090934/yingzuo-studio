@@ -1,0 +1,52 @@
+original_id,domain,original_result_required,original_product_status,xext_ids,relation,scope_note
+X01,已有人物卡,旧卡有效、不强制迁移,NOT_RUN,,RETAINED_ONLY,既有卡及配置位读用原 X 证据；本轮未改变或验证人物资产入口。
+X02,已有人物卡,不可称完整三视组或自动参与生图,NOT_RUN,,RETAINED_ONLY,既有卡及配置位读用原 X 证据；本轮未改变或验证人物资产入口。
+X03,全身三视,必须三张独立来源，非拼版裁切,NOT_RUN,,RETAINED_ONLY,独立三槽、授权及附件仍待 P03；本轮只研究内容扩展。
+X04,全身三视,历史组不变，新组只更新侧面引用,NOT_RUN,XEXT06,CROSS_REFERENCED,仅复用冻结或只读边界；对应全身、逐镜、生成和 Agent 功能仍未执行。
+X05,全身三视,阻断错误主体或需显式重新绑定,NOT_RUN,,RETAINED_ONLY,独立三槽、授权及附件仍待 P03；本轮只研究内容扩展。
+X06,全身三视,不会隐式增加身体参考附件,NOT_RUN,,RETAINED_ONLY,独立三槽、授权及附件仍待 P03；本轮只研究内容扩展。
+X07,全身三视,明确提示限制或要求缩减，不静默丢图,NOT_RUN,,RETAINED_ONLY,独立三槽、授权及附件仍待 P03；本轮只研究内容扩展。
+X08,身材方案,本次可选，不永久锁定所有作品,NOT_RUN,,RETAINED_ONLY,保持身材和身份来源边界；未执行体型、尺寸判断或身体资产流程。
+X09,身材方案,不会改变默认面部身份或被锁身材,NOT_RUN,,RETAINED_ONLY,保持身材和身份来源边界；未执行体型、尺寸判断或身体资产流程。
+X10,身材方案,不得无依据输出精确物理尺寸,NOT_RUN,,RETAINED_ONLY,保持身材和身份来源边界；未执行体型、尺寸判断或身体资产流程。
+X11,角色造型,换造型不换脸，参考仅按本次选用,NOT_RUN,XEXT02,CROSS_REFERENCED,仅交叉复用所涉兼容、锁、授权或内容保存边界；保持原案产品状态。
+X12,角色造型,五官结构与轮廓保持,NOT_RUN,XEXT02,CROSS_REFERENCED,仅交叉复用所涉兼容、锁、授权或内容保存边界；保持原案产品状态。
+X13,角色造型,胸针和上装不被连带覆盖,NOT_RUN,,RETAINED_ONLY,当前三例不改衣件绑定；角色造型的采用需另行验证。
+X14,衣件锚定,件数及所属衣件、侧别不静默变化,NOT_RUN,,RETAINED_ONLY,服装、侧别与可见性沿旧 X；当前没有新的衣件或镜头写入。
+X15,衣件锚定,保留已确认数量，未知背面不可臆造细节,NOT_RUN,,RETAINED_ONLY,服装、侧别与可见性沿旧 X；当前没有新的衣件或镜头写入。
+X16,饰件绑定,发饰附着关系待确认，不创造新妆发锁,NOT_RUN,XEXT02,CROSS_REFERENCED,仅交叉复用所涉兼容、锁、授权或内容保存边界；保持原案产品状态。
+X17,道具绑定,被现有目标校验阻断或提示绑定,NOT_RUN,XEXT03,CROSS_REFERENCED,仅交叉复用所涉兼容、锁、授权或内容保存边界；保持原案产品状态。
+X18,内容扩展,内置ID不被覆盖；复制ID稳定,NOT_RUN,XEXT05,CROSS_REFERENCED,仅交叉复用所涉兼容、锁、授权或内容保存边界；保持原案产品状态。
+X19,内容扩展,预览差异、保留旧版本与历史引用,NOT_RUN,XEXT01 XEXT05 XEXT06 XEXT08,CROSS_REFERENCED,仅交叉复用所涉兼容、锁、授权或内容保存边界；保持原案产品状态。
+X20,内容扩展,只读未映射，不自动执行新模块,NOT_RUN,XEXT02 XEXT04 XEXT07,CROSS_REFERENCED,仅交叉复用所涉兼容、锁、授权或内容保存边界；保持原案产品状态。
+X21,内容扩展,保持人工待处理，不伪造选项,NOT_RUN,XEXT02 XEXT03 XEXT04,CROSS_REFERENCED,仅交叉复用所涉兼容、锁、授权或内容保存边界；保持原案产品状态。
+X22,内容扩展,拒绝无效值或可执行脚本,NOT_RUN,XEXT05 XEXT07,CROSS_REFERENCED,仅交叉复用所涉兼容、锁、授权或内容保存边界；保持原案产品状态。
+X23,内容扩展,显示与发送权限分离，不自动联网抓取,NOT_RUN,XEXT07,CROSS_REFERENCED,仅交叉复用所涉兼容、锁、授权或内容保存边界；保持原案产品状态。
+X24,跨方案,显示冲突与精确变化，不暗中覆盖,NOT_RUN,XEXT01 XEXT08,CROSS_REFERENCED,仅交叉复用所涉兼容、锁、授权或内容保存边界；保持原案产品状态。
+X25,跨方案,锁优先且冲突列出,NOT_RUN,XEXT01,CROSS_REFERENCED,仅交叉复用所涉兼容、锁、授权或内容保存边界；保持原案产品状态。
+X26,跨方案,拒绝旧版本，允许重新比较,NOT_RUN,XEXT01 XEXT06 XEXT08,CROSS_REFERENCED,仅交叉复用所涉兼容、锁、授权或内容保存边界；保持原案产品状态。
+X27,系列写真,独立冻结，每镜选择明确可追溯,NOT_RUN,XEXT06,CROSS_REFERENCED,仅复用冻结或只读边界；对应全身、逐镜、生成和 Agent 功能仍未执行。
+X28,系列写真,只移除指定镜，历史有效,NOT_RUN,XEXT06,CROSS_REFERENCED,仅复用冻结或只读边界；对应全身、逐镜、生成和 Agent 功能仍未执行。
+X29,备份迁移,旧记录完整，新增字段可选,NOT_RUN,XEXT06 XEXT08,CROSS_REFERENCED,仅交叉复用所涉兼容、锁、授权或内容保存边界；保持原案产品状态。
+X30,备份迁移,引用失配明确提示，不偷偷丢失身份素材,NOT_RUN,XEXT05 XEXT06 XEXT08,CROSS_REFERENCED,仅交叉复用所涉兼容、锁、授权或内容保存边界；保持原案产品状态。
+X31,删除撤销,历史快照可读，失效引用明确可见,NOT_RUN,XEXT06 XEXT08,CROSS_REFERENCED,仅交叉复用所涉兼容、锁、授权或内容保存边界；保持原案产品状态。
+X32,Agent工具,无确认不可写入人物卡与任务,NOT_RUN,XEXT07,CROSS_REFERENCED,仅复用冻结或只读边界；对应全身、逐镜、生成和 Agent 功能仍未执行。
+X33,Agent工具,不入队，不暗中收费,NOT_RUN,XEXT07,CROSS_REFERENCED,仅复用冻结或只读边界；对应全身、逐镜、生成和 Agent 功能仍未执行。
+X34,人物多选,不应误改另一角色,NOT_RUN,,RETAINED_ONLY,保持多主体各自的资料和锁；本轮不验证多角色造型采用。
+X35,真实效果,离线测试不能宣称姿态/身材真实一致性已达标,NOT_RUN,,RETAINED_ONLY,没有真实生成、图片或视觉验收；仅可看离线正文。
+PE-01,人物卡,上限内新增显示并选中,NOT_RUN,,RETAINED_ONLY,原 PreserveEditor 标签与上限证据继续引用；当前未重跑标签管理。
+PE-02,人物卡,标签名和本次选中值同步更新,NOT_RUN,,RETAINED_ONLY,原 PreserveEditor 标签与上限证据继续引用；当前未重跑标签管理。
+PE-03,参考图,从选项与当前选择中去除,NOT_RUN,,RETAINED_ONLY,源标签的增删沿旧路径，本次未改 UI 或重跑。
+PE-04,人物卡+参考图,显示来源冲突阻止有效采用,NOT_RUN,,RETAINED_ONLY,原来源冲突机制不变；当前未跑新标签交互。
+PE-05,人物卡,拒绝超出30标签限制,NOT_RUN,,RETAINED_ONLY,原 PreserveEditor 标签与上限证据继续引用；当前未重跑标签管理。
+PE-06,人物卡,拒绝并说明长度限制,NOT_RUN,,RETAINED_ONLY,原 PreserveEditor 标签与上限证据继续引用；当前未重跑标签管理。
+PE-07,人物卡,发型几何不变，发色按本次修改,NOT_RUN,XEXT02,CROSS_REFERENCED,仅交叉复用所涉兼容、锁、授权或内容保存边界；保持原案产品状态。
+PE-08,人物卡,用户指定衣件锚点和侧别,NOT_RUN,,RETAINED_ONLY,原 PreserveEditor 标签与上限证据继续引用；当前未重跑标签管理。
+PE-09,内容扩展,稳定attributeId不变，旧快照不被修改,NOT_RUN,XEXT05 XEXT06 XEXT08,CROSS_REFERENCED,仅交叉复用所涉兼容、锁、授权或内容保存边界；保持原案产品状态。
+PE-10,内容扩展,仍能只读展示原来源和属性,NOT_RUN,XEXT06 XEXT08,CROSS_REFERENCED,仅交叉复用所涉兼容、锁、授权或内容保存边界；保持原案产品状态。
+PE-11,角色卡,仅改变已明确选择的妆服和饰件,NOT_RUN,XEXT02,CROSS_REFERENCED,仅交叉复用所涉兼容、锁、授权或内容保存边界；保持原案产品状态。
+PE-12,角色卡,三张独立ID并逐张确认,NOT_RUN,,RETAINED_ONLY,三张独立身份资产的流程仍待 P03，不进入本轮。
+PE-13,角色卡,来源冲突显示人工确认,NOT_RUN,XEXT02,CROSS_REFERENCED,仅交叉复用所涉兼容、锁、授权或内容保存边界；保持原案产品状态。
+PE-14,内容扩展,仅文字/待映射，不提交编译,NOT_RUN,XEXT02 XEXT03 XEXT04,CROSS_REFERENCED,仅交叉复用所涉兼容、锁、授权或内容保存边界；保持原案产品状态。
+PE-15,内容扩展,明确比较差异且拒绝暗中覆盖,NOT_RUN,XEXT01 XEXT03 XEXT08,CROSS_REFERENCED,仅交叉复用所涉兼容、锁、授权或内容保存边界；保持原案产品状态。
+PE-16,Agent建议,先显示建议，用户确认后才采用,NOT_RUN,XEXT07,CROSS_REFERENCED,仅复用冻结或只读边界；对应全身、逐镜、生成和 Agent 功能仍未执行。

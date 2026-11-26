@@ -1,0 +1,972 @@
+[
+  {
+    "id": "XEXT01",
+    "label": "真实双库方案的原始库版本不适配旧 schema",
+    "expected": false,
+    "value": {
+      "schemaVersion": "yz-x-content-proposal-1",
+      "packageId": "user.x-ext-fixture",
+      "packageVersion": "1.0.0",
+      "title": "X-EXT 研究合成包",
+      "origin": {
+        "sourceKind": "user",
+        "issuerId": "yingzuo-research",
+        "licenseNote": "合成数据，仅映作私库研究"
+      },
+      "compatibility": {
+        "minimumAppVersion": "0.1.67",
+        "definitions": [
+          {
+            "ownerId": "camera_variation",
+            "definitionVersion": "1.0.0",
+            "definitionDigest": "7fbd3b7072687d1d35de24cea76fa3c3265a567e0d345fa54e12e0fde16a2d0a"
+          },
+          {
+            "ownerId": "image_quality",
+            "definitionVersion": "2.0",
+            "definitionDigest": "27d6cade52e5f2c2f6ba3cf6912b9c5f467230b4323b92b3157e7614fb80b452"
+          }
+        ]
+      },
+      "dependencies": [],
+      "entries": [
+        {
+          "kind": "composition-ref",
+          "entryId": "photo-composition",
+          "title": "自然光头肩人像摄影组合",
+          "schemeRef": {
+            "schemeId": "xext-photo-fixture",
+            "revision": 1,
+            "digest": "a8a8e69efc94885bd26b645f2588a01c54f89202a82c4703cfb612ef4b2ae271"
+          },
+          "requestedOwners": [
+            "camera_variation",
+            "image_quality"
+          ]
+        }
+      ],
+      "exportScope": "text-and-references"
+    }
+  },
+  {
+    "id": "XEXT01",
+    "label": "同一合成方案只请求可无损表示的镜头库",
+    "expected": true,
+    "value": {
+      "schemaVersion": "yz-x-content-proposal-1",
+      "packageId": "user.x-ext-fixture",
+      "packageVersion": "1.0.0",
+      "title": "X-EXT 研究合成包",
+      "origin": {
+        "sourceKind": "user",
+        "issuerId": "yingzuo-research",
+        "licenseNote": "合成数据，仅映作私库研究"
+      },
+      "compatibility": {
+        "minimumAppVersion": "0.1.67",
+        "definitions": [
+          {
+            "ownerId": "camera_variation",
+            "definitionVersion": "1.0.0",
+            "definitionDigest": "7fbd3b7072687d1d35de24cea76fa3c3265a567e0d345fa54e12e0fde16a2d0a"
+          }
+        ]
+      },
+      "dependencies": [],
+      "entries": [
+        {
+          "kind": "composition-ref",
+          "entryId": "photo-composition",
+          "title": "自然光头肩人像摄影组合",
+          "schemeRef": {
+            "schemeId": "xext-photo-fixture",
+            "revision": 1,
+            "digest": "a8a8e69efc94885bd26b645f2588a01c54f89202a82c4703cfb612ef4b2ae271"
+          },
+          "requestedOwners": [
+            "camera_variation"
+          ]
+        }
+      ],
+      "exportScope": "text-and-references"
+    }
+  },
+  {
+    "id": "XEXT02",
+    "label": "引用已注册眼线与分缝",
+    "expected": true,
+    "value": {
+      "schemaVersion": "yz-x-content-proposal-1",
+      "packageId": "user.x-ext-fixture",
+      "packageVersion": "1.0.0",
+      "title": "X-EXT 研究合成包",
+      "origin": {
+        "sourceKind": "user",
+        "issuerId": "yingzuo-research",
+        "licenseNote": "合成数据，仅映作私库研究"
+      },
+      "compatibility": {
+        "minimumAppVersion": "0.1.67",
+        "definitions": [
+          {
+            "ownerId": "makeup_styling",
+            "definitionVersion": "1.0.0",
+            "definitionDigest": "4410ba162ebdf71d485707fa28964f2b3e0d75d5d1f72593acea465715ea3619"
+          }
+        ]
+      },
+      "dependencies": [],
+      "entries": [
+        {
+          "kind": "owner-preset",
+          "entryId": "makeup-registered",
+          "title": "低饱和赤陶短眼线与侧分妆发",
+          "definition": {
+            "ownerId": "makeup_styling",
+            "definitionVersion": "1.0.0",
+            "definitionDigest": "4410ba162ebdf71d485707fa28964f2b3e0d75d5d1f72593acea465715ea3619"
+          },
+          "choices": [
+            {
+              "kind": "options",
+              "variableId": "eyeliner",
+              "optionIds": [
+                "MU_LINER_SOFT"
+              ]
+            },
+            {
+              "kind": "options",
+              "variableId": "hair_part",
+              "optionIds": [
+                "HA_PART_DEEP"
+              ]
+            }
+          ]
+        }
+      ],
+      "exportScope": "text-and-references"
+    }
+  },
+  {
+    "id": "XEXT02",
+    "label": "引用仅本地存在的选项，形状通过但注册查找失败",
+    "expected": true,
+    "value": {
+      "schemaVersion": "yz-x-content-proposal-1",
+      "packageId": "user.x-ext-fixture",
+      "packageVersion": "1.0.0",
+      "title": "X-EXT 研究合成包",
+      "origin": {
+        "sourceKind": "user",
+        "issuerId": "yingzuo-research",
+        "licenseNote": "合成数据，仅映作私库研究"
+      },
+      "compatibility": {
+        "minimumAppVersion": "0.1.67",
+        "definitions": [
+          {
+            "ownerId": "makeup_styling",
+            "definitionVersion": "1.0.0",
+            "definitionDigest": "4410ba162ebdf71d485707fa28964f2b3e0d75d5d1f72593acea465715ea3619"
+          }
+        ]
+      },
+      "dependencies": [],
+      "entries": [
+        {
+          "kind": "owner-preset",
+          "entryId": "makeup-local-only",
+          "title": "低饱和赤陶短眼线与侧分妆发",
+          "definition": {
+            "ownerId": "makeup_styling",
+            "definitionVersion": "1.0.0",
+            "definitionDigest": "4410ba162ebdf71d485707fa28964f2b3e0d75d5d1f72593acea465715ea3619"
+          },
+          "choices": [
+            {
+              "kind": "options",
+              "variableId": "eyeliner",
+              "optionIds": [
+                "XEXT_FIX_LINER_TERRACOTTA"
+              ]
+            },
+            {
+              "kind": "options",
+              "variableId": "hair_part",
+              "optionIds": [
+                "HA_PART_DEEP"
+              ]
+            }
+          ]
+        }
+      ],
+      "exportScope": "text-and-references"
+    }
+  },
+  {
+    "id": "XEXT03",
+    "label": "已注册坐姿及文本支撑用途",
+    "expected": true,
+    "value": {
+      "schemaVersion": "yz-x-content-proposal-1",
+      "packageId": "user.x-ext-fixture",
+      "packageVersion": "1.0.0",
+      "title": "X-EXT 研究合成包",
+      "origin": {
+        "sourceKind": "user",
+        "issuerId": "yingzuo-research",
+        "licenseNote": "合成数据，仅映作私库研究"
+      },
+      "compatibility": {
+        "minimumAppVersion": "0.1.67",
+        "definitions": [
+          {
+            "ownerId": "pose_expression",
+            "definitionVersion": "1.0.0",
+            "definitionDigest": "dff2be3b0c66509ba2d440f01ce11fedae21af26487cede01847c9cb21c8f43a"
+          }
+        ]
+      },
+      "dependencies": [],
+      "entries": [
+        {
+          "kind": "owner-preset",
+          "entryId": "pose-sitting",
+          "title": "矮凳坐姿与稳定承重",
+          "definition": {
+            "ownerId": "pose_expression",
+            "definitionVersion": "1.0.0",
+            "definitionDigest": "dff2be3b0c66509ba2d440f01ce11fedae21af26487cede01847c9cb21c8f43a"
+          },
+          "choices": [
+            {
+              "kind": "options",
+              "variableId": "base",
+              "optionIds": [
+                "PE_BASE_SIT"
+              ]
+            },
+            {
+              "kind": "options",
+              "variableId": "weight",
+              "optionIds": [
+                "PE_WEIGHT_SEAT"
+              ]
+            },
+            {
+              "kind": "options",
+              "variableId": "pose_source",
+              "optionIds": [
+                "PE_SOURCE_RECIPE"
+              ]
+            },
+            {
+              "kind": "options",
+              "variableId": "head_turn",
+              "optionIds": [
+                "PE_HEAD_LEFT"
+              ]
+            },
+            {
+              "kind": "custom-text",
+              "variableId": "support_target",
+              "value": "画面配方已确认的稳固矮凳坐面"
+            }
+          ]
+        }
+      ],
+      "exportScope": "text-and-references"
+    }
+  },
+  {
+    "id": "XEXT04",
+    "label": "未知 owner 结构可读",
+    "expected": true,
+    "value": {
+      "schemaVersion": "yz-x-content-proposal-1",
+      "packageId": "user.x-ext-fixture",
+      "packageVersion": "1.0.0",
+      "title": "X-EXT 研究合成包",
+      "origin": {
+        "sourceKind": "user",
+        "issuerId": "yingzuo-research",
+        "licenseNote": "合成数据，仅映作私库研究"
+      },
+      "compatibility": {
+        "minimumAppVersion": "0.1.67",
+        "definitions": [
+          {
+            "ownerId": "research_unknown_owner",
+            "definitionVersion": "1.0.0",
+            "definitionDigest": "4410ba162ebdf71d485707fa28964f2b3e0d75d5d1f72593acea465715ea3619"
+          }
+        ]
+      },
+      "dependencies": [],
+      "entries": [
+        {
+          "kind": "owner-preset",
+          "entryId": "makeup-registered",
+          "title": "低饱和赤陶短眼线与侧分妆发",
+          "definition": {
+            "ownerId": "research_unknown_owner",
+            "definitionVersion": "1.0.0",
+            "definitionDigest": "4410ba162ebdf71d485707fa28964f2b3e0d75d5d1f72593acea465715ea3619"
+          },
+          "choices": [
+            {
+              "kind": "options",
+              "variableId": "eyeliner",
+              "optionIds": [
+                "MU_LINER_SOFT"
+              ]
+            },
+            {
+              "kind": "options",
+              "variableId": "hair_part",
+              "optionIds": [
+                "HA_PART_DEEP"
+              ]
+            }
+          ]
+        }
+      ],
+      "exportScope": "text-and-references"
+    }
+  },
+  {
+    "id": "XEXT04",
+    "label": "未知字段结构可读但宿主拒绝",
+    "expected": true,
+    "value": {
+      "schemaVersion": "yz-x-content-proposal-1",
+      "packageId": "user.x-ext-fixture",
+      "packageVersion": "1.0.0",
+      "title": "X-EXT 研究合成包",
+      "origin": {
+        "sourceKind": "user",
+        "issuerId": "yingzuo-research",
+        "licenseNote": "合成数据，仅映作私库研究"
+      },
+      "compatibility": {
+        "minimumAppVersion": "0.1.67",
+        "definitions": [
+          {
+            "ownerId": "makeup_styling",
+            "definitionVersion": "1.0.0",
+            "definitionDigest": "4410ba162ebdf71d485707fa28964f2b3e0d75d5d1f72593acea465715ea3619"
+          },
+          {
+            "ownerId": "pose_expression",
+            "definitionVersion": "1.0.0",
+            "definitionDigest": "dff2be3b0c66509ba2d440f01ce11fedae21af26487cede01847c9cb21c8f43a"
+          }
+        ]
+      },
+      "dependencies": [],
+      "entries": [
+        {
+          "kind": "owner-preset",
+          "entryId": "makeup-registered",
+          "title": "低饱和赤陶短眼线与侧分妆发",
+          "definition": {
+            "ownerId": "makeup_styling",
+            "definitionVersion": "1.0.0",
+            "definitionDigest": "4410ba162ebdf71d485707fa28964f2b3e0d75d5d1f72593acea465715ea3619"
+          },
+          "choices": [
+            {
+              "kind": "options",
+              "variableId": "research_unknown_field",
+              "optionIds": [
+                "MU_LINER_SOFT"
+              ]
+            }
+          ]
+        }
+      ],
+      "exportScope": "text-and-references"
+    }
+  },
+  {
+    "id": "XEXT05",
+    "label": "同条目 ID 不同内容绕过结构 uniqueItems",
+    "expected": true,
+    "value": {
+      "schemaVersion": "yz-x-content-proposal-1",
+      "packageId": "user.x-ext-fixture",
+      "packageVersion": "1.0.0",
+      "title": "X-EXT 研究合成包",
+      "origin": {
+        "sourceKind": "user",
+        "issuerId": "yingzuo-research",
+        "licenseNote": "合成数据，仅映作私库研究"
+      },
+      "compatibility": {
+        "minimumAppVersion": "0.1.67",
+        "definitions": [
+          {
+            "ownerId": "makeup_styling",
+            "definitionVersion": "1.0.0",
+            "definitionDigest": "4410ba162ebdf71d485707fa28964f2b3e0d75d5d1f72593acea465715ea3619"
+          },
+          {
+            "ownerId": "pose_expression",
+            "definitionVersion": "1.0.0",
+            "definitionDigest": "dff2be3b0c66509ba2d440f01ce11fedae21af26487cede01847c9cb21c8f43a"
+          }
+        ]
+      },
+      "dependencies": [],
+      "entries": [
+        {
+          "kind": "owner-preset",
+          "entryId": "makeup-registered",
+          "title": "低饱和赤陶短眼线与侧分妆发",
+          "definition": {
+            "ownerId": "makeup_styling",
+            "definitionVersion": "1.0.0",
+            "definitionDigest": "4410ba162ebdf71d485707fa28964f2b3e0d75d5d1f72593acea465715ea3619"
+          },
+          "choices": [
+            {
+              "kind": "options",
+              "variableId": "eyeliner",
+              "optionIds": [
+                "MU_LINER_SOFT"
+              ]
+            },
+            {
+              "kind": "options",
+              "variableId": "hair_part",
+              "optionIds": [
+                "HA_PART_DEEP"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "owner-preset",
+          "entryId": "makeup-registered",
+          "title": "同 ID 但内容不同",
+          "definition": {
+            "ownerId": "makeup_styling",
+            "definitionVersion": "1.0.0",
+            "definitionDigest": "4410ba162ebdf71d485707fa28964f2b3e0d75d5d1f72593acea465715ea3619"
+          },
+          "choices": [
+            {
+              "kind": "options",
+              "variableId": "eyeliner",
+              "optionIds": [
+                "MU_LINER_SOFT"
+              ]
+            },
+            {
+              "kind": "options",
+              "variableId": "hair_part",
+              "optionIds": [
+                "HA_PART_DEEP"
+              ]
+            }
+          ]
+        }
+      ],
+      "exportScope": "text-and-references"
+    }
+  },
+  {
+    "id": "XEXT05",
+    "label": "合法形状中的缺失依赖",
+    "expected": true,
+    "value": {
+      "schemaVersion": "yz-x-content-proposal-1",
+      "packageId": "user.x-ext-fixture",
+      "packageVersion": "1.0.0",
+      "title": "X-EXT 研究合成包",
+      "origin": {
+        "sourceKind": "user",
+        "issuerId": "yingzuo-research",
+        "licenseNote": "合成数据，仅映作私库研究"
+      },
+      "compatibility": {
+        "minimumAppVersion": "0.1.67",
+        "definitions": [
+          {
+            "ownerId": "makeup_styling",
+            "definitionVersion": "1.0.0",
+            "definitionDigest": "4410ba162ebdf71d485707fa28964f2b3e0d75d5d1f72593acea465715ea3619"
+          },
+          {
+            "ownerId": "pose_expression",
+            "definitionVersion": "1.0.0",
+            "definitionDigest": "dff2be3b0c66509ba2d440f01ce11fedae21af26487cede01847c9cb21c8f43a"
+          }
+        ]
+      },
+      "dependencies": [
+        {
+          "packageId": "user.fixture-missing",
+          "packageVersion": "1.0.0",
+          "packageDigest": "d75c8adfa61894312be6990cded1c54c2429b716a59791619ca97144cc81bf32"
+        }
+      ],
+      "entries": [
+        {
+          "kind": "owner-preset",
+          "entryId": "makeup-registered",
+          "title": "低饱和赤陶短眼线与侧分妆发",
+          "definition": {
+            "ownerId": "makeup_styling",
+            "definitionVersion": "1.0.0",
+            "definitionDigest": "4410ba162ebdf71d485707fa28964f2b3e0d75d5d1f72593acea465715ea3619"
+          },
+          "choices": [
+            {
+              "kind": "options",
+              "variableId": "eyeliner",
+              "optionIds": [
+                "MU_LINER_SOFT"
+              ]
+            },
+            {
+              "kind": "options",
+              "variableId": "hair_part",
+              "optionIds": [
+                "HA_PART_DEEP"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "owner-preset",
+          "entryId": "pose-sitting",
+          "title": "矮凳坐姿与稳定承重",
+          "definition": {
+            "ownerId": "pose_expression",
+            "definitionVersion": "1.0.0",
+            "definitionDigest": "dff2be3b0c66509ba2d440f01ce11fedae21af26487cede01847c9cb21c8f43a"
+          },
+          "choices": [
+            {
+              "kind": "options",
+              "variableId": "base",
+              "optionIds": [
+                "PE_BASE_SIT"
+              ]
+            },
+            {
+              "kind": "options",
+              "variableId": "weight",
+              "optionIds": [
+                "PE_WEIGHT_SEAT"
+              ]
+            },
+            {
+              "kind": "options",
+              "variableId": "pose_source",
+              "optionIds": [
+                "PE_SOURCE_RECIPE"
+              ]
+            },
+            {
+              "kind": "options",
+              "variableId": "head_turn",
+              "optionIds": [
+                "PE_HEAD_LEFT"
+              ]
+            },
+            {
+              "kind": "custom-text",
+              "variableId": "support_target",
+              "value": "画面配方已确认的稳固矮凳坐面"
+            }
+          ]
+        }
+      ],
+      "exportScope": "text-and-references"
+    }
+  },
+  {
+    "id": "XEXT07",
+    "label": "已知声明式合成包正对照",
+    "expected": true,
+    "value": {
+      "schemaVersion": "yz-x-content-proposal-1",
+      "packageId": "user.x-ext-fixture",
+      "packageVersion": "1.0.0",
+      "title": "X-EXT 研究合成包",
+      "origin": {
+        "sourceKind": "user",
+        "issuerId": "yingzuo-research",
+        "licenseNote": "合成数据，仅映作私库研究"
+      },
+      "compatibility": {
+        "minimumAppVersion": "0.1.67",
+        "definitions": [
+          {
+            "ownerId": "makeup_styling",
+            "definitionVersion": "1.0.0",
+            "definitionDigest": "4410ba162ebdf71d485707fa28964f2b3e0d75d5d1f72593acea465715ea3619"
+          },
+          {
+            "ownerId": "pose_expression",
+            "definitionVersion": "1.0.0",
+            "definitionDigest": "dff2be3b0c66509ba2d440f01ce11fedae21af26487cede01847c9cb21c8f43a"
+          }
+        ]
+      },
+      "dependencies": [],
+      "entries": [
+        {
+          "kind": "owner-preset",
+          "entryId": "makeup-registered",
+          "title": "低饱和赤陶短眼线与侧分妆发",
+          "definition": {
+            "ownerId": "makeup_styling",
+            "definitionVersion": "1.0.0",
+            "definitionDigest": "4410ba162ebdf71d485707fa28964f2b3e0d75d5d1f72593acea465715ea3619"
+          },
+          "choices": [
+            {
+              "kind": "options",
+              "variableId": "eyeliner",
+              "optionIds": [
+                "MU_LINER_SOFT"
+              ]
+            },
+            {
+              "kind": "options",
+              "variableId": "hair_part",
+              "optionIds": [
+                "HA_PART_DEEP"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "owner-preset",
+          "entryId": "pose-sitting",
+          "title": "矮凳坐姿与稳定承重",
+          "definition": {
+            "ownerId": "pose_expression",
+            "definitionVersion": "1.0.0",
+            "definitionDigest": "dff2be3b0c66509ba2d440f01ce11fedae21af26487cede01847c9cb21c8f43a"
+          },
+          "choices": [
+            {
+              "kind": "options",
+              "variableId": "base",
+              "optionIds": [
+                "PE_BASE_SIT"
+              ]
+            },
+            {
+              "kind": "options",
+              "variableId": "weight",
+              "optionIds": [
+                "PE_WEIGHT_SEAT"
+              ]
+            },
+            {
+              "kind": "options",
+              "variableId": "pose_source",
+              "optionIds": [
+                "PE_SOURCE_RECIPE"
+              ]
+            },
+            {
+              "kind": "options",
+              "variableId": "head_turn",
+              "optionIds": [
+                "PE_HEAD_LEFT"
+              ]
+            },
+            {
+              "kind": "custom-text",
+              "variableId": "support_target",
+              "value": "画面配方已确认的稳固矮凳坐面"
+            }
+          ]
+        }
+      ],
+      "exportScope": "text-and-references"
+    }
+  },
+  {
+    "id": "XEXT07",
+    "label": "条目执行字段超出白名单",
+    "expected": false,
+    "value": {
+      "schemaVersion": "yz-x-content-proposal-1",
+      "packageId": "user.x-ext-fixture",
+      "packageVersion": "1.0.0",
+      "title": "X-EXT 研究合成包",
+      "origin": {
+        "sourceKind": "user",
+        "issuerId": "yingzuo-research",
+        "licenseNote": "合成数据，仅映作私库研究"
+      },
+      "compatibility": {
+        "minimumAppVersion": "0.1.67",
+        "definitions": [
+          {
+            "ownerId": "makeup_styling",
+            "definitionVersion": "1.0.0",
+            "definitionDigest": "4410ba162ebdf71d485707fa28964f2b3e0d75d5d1f72593acea465715ea3619"
+          },
+          {
+            "ownerId": "pose_expression",
+            "definitionVersion": "1.0.0",
+            "definitionDigest": "dff2be3b0c66509ba2d440f01ce11fedae21af26487cede01847c9cb21c8f43a"
+          }
+        ]
+      },
+      "dependencies": [],
+      "entries": [
+        {
+          "kind": "owner-preset",
+          "entryId": "makeup-registered",
+          "title": "低饱和赤陶短眼线与侧分妆发",
+          "definition": {
+            "ownerId": "makeup_styling",
+            "definitionVersion": "1.0.0",
+            "definitionDigest": "4410ba162ebdf71d485707fa28964f2b3e0d75d5d1f72593acea465715ea3619"
+          },
+          "choices": [
+            {
+              "kind": "options",
+              "variableId": "eyeliner",
+              "optionIds": [
+                "MU_LINER_SOFT"
+              ]
+            },
+            {
+              "kind": "options",
+              "variableId": "hair_part",
+              "optionIds": [
+                "HA_PART_DEEP"
+              ]
+            }
+          ],
+          "execution": "INERT_NEGATIVE_FIXTURE"
+        }
+      ],
+      "exportScope": "text-and-references"
+    }
+  },
+  {
+    "id": "XEXT07",
+    "label": "外部路径字段超出白名单",
+    "expected": false,
+    "value": {
+      "schemaVersion": "yz-x-content-proposal-1",
+      "packageId": "user.x-ext-fixture",
+      "packageVersion": "1.0.0",
+      "title": "X-EXT 研究合成包",
+      "origin": {
+        "sourceKind": "user",
+        "issuerId": "yingzuo-research",
+        "licenseNote": "合成数据，仅映作私库研究"
+      },
+      "compatibility": {
+        "minimumAppVersion": "0.1.67",
+        "definitions": [
+          {
+            "ownerId": "makeup_styling",
+            "definitionVersion": "1.0.0",
+            "definitionDigest": "4410ba162ebdf71d485707fa28964f2b3e0d75d5d1f72593acea465715ea3619"
+          },
+          {
+            "ownerId": "pose_expression",
+            "definitionVersion": "1.0.0",
+            "definitionDigest": "dff2be3b0c66509ba2d440f01ce11fedae21af26487cede01847c9cb21c8f43a"
+          }
+        ]
+      },
+      "dependencies": [],
+      "entries": [
+        {
+          "kind": "owner-preset",
+          "entryId": "makeup-registered",
+          "title": "低饱和赤陶短眼线与侧分妆发",
+          "definition": {
+            "ownerId": "makeup_styling",
+            "definitionVersion": "1.0.0",
+            "definitionDigest": "4410ba162ebdf71d485707fa28964f2b3e0d75d5d1f72593acea465715ea3619"
+          },
+          "choices": [
+            {
+              "kind": "options",
+              "variableId": "eyeliner",
+              "optionIds": [
+                "MU_LINER_SOFT"
+              ]
+            },
+            {
+              "kind": "options",
+              "variableId": "hair_part",
+              "optionIds": [
+                "HA_PART_DEEP"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "owner-preset",
+          "entryId": "pose-sitting",
+          "title": "矮凳坐姿与稳定承重",
+          "definition": {
+            "ownerId": "pose_expression",
+            "definitionVersion": "1.0.0",
+            "definitionDigest": "dff2be3b0c66509ba2d440f01ce11fedae21af26487cede01847c9cb21c8f43a"
+          },
+          "choices": [
+            {
+              "kind": "options",
+              "variableId": "base",
+              "optionIds": [
+                "PE_BASE_SIT"
+              ]
+            },
+            {
+              "kind": "options",
+              "variableId": "weight",
+              "optionIds": [
+                "PE_WEIGHT_SEAT"
+              ]
+            },
+            {
+              "kind": "options",
+              "variableId": "pose_source",
+              "optionIds": [
+                "PE_SOURCE_RECIPE"
+              ]
+            },
+            {
+              "kind": "options",
+              "variableId": "head_turn",
+              "optionIds": [
+                "PE_HEAD_LEFT"
+              ]
+            },
+            {
+              "kind": "custom-text",
+              "variableId": "support_target",
+              "value": "画面配方已确认的稳固矮凳坐面"
+            }
+          ]
+        }
+      ],
+      "exportScope": "text-and-references",
+      "artifactPath": "INERT_PATH_FIXTURE"
+    }
+  },
+  {
+    "id": "XEXT07",
+    "label": "凭据字段超出白名单",
+    "expected": false,
+    "value": {
+      "schemaVersion": "yz-x-content-proposal-1",
+      "packageId": "user.x-ext-fixture",
+      "packageVersion": "1.0.0",
+      "title": "X-EXT 研究合成包",
+      "origin": {
+        "sourceKind": "user",
+        "issuerId": "yingzuo-research",
+        "licenseNote": "合成数据，仅映作私库研究"
+      },
+      "compatibility": {
+        "minimumAppVersion": "0.1.67",
+        "definitions": [
+          {
+            "ownerId": "makeup_styling",
+            "definitionVersion": "1.0.0",
+            "definitionDigest": "4410ba162ebdf71d485707fa28964f2b3e0d75d5d1f72593acea465715ea3619"
+          },
+          {
+            "ownerId": "pose_expression",
+            "definitionVersion": "1.0.0",
+            "definitionDigest": "dff2be3b0c66509ba2d440f01ce11fedae21af26487cede01847c9cb21c8f43a"
+          }
+        ]
+      },
+      "dependencies": [],
+      "entries": [
+        {
+          "kind": "owner-preset",
+          "entryId": "makeup-registered",
+          "title": "低饱和赤陶短眼线与侧分妆发",
+          "definition": {
+            "ownerId": "makeup_styling",
+            "definitionVersion": "1.0.0",
+            "definitionDigest": "4410ba162ebdf71d485707fa28964f2b3e0d75d5d1f72593acea465715ea3619"
+          },
+          "choices": [
+            {
+              "kind": "options",
+              "variableId": "eyeliner",
+              "optionIds": [
+                "MU_LINER_SOFT"
+              ]
+            },
+            {
+              "kind": "options",
+              "variableId": "hair_part",
+              "optionIds": [
+                "HA_PART_DEEP"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "owner-preset",
+          "entryId": "pose-sitting",
+          "title": "矮凳坐姿与稳定承重",
+          "definition": {
+            "ownerId": "pose_expression",
+            "definitionVersion": "1.0.0",
+            "definitionDigest": "dff2be3b0c66509ba2d440f01ce11fedae21af26487cede01847c9cb21c8f43a"
+          },
+          "choices": [
+            {
+              "kind": "options",
+              "variableId": "base",
+              "optionIds": [
+                "PE_BASE_SIT"
+              ]
+            },
+            {
+              "kind": "options",
+              "variableId": "weight",
+              "optionIds": [
+                "PE_WEIGHT_SEAT"
+              ]
+            },
+            {
+              "kind": "options",
+              "variableId": "pose_source",
+              "optionIds": [
+                "PE_SOURCE_RECIPE"
+              ]
+            },
+            {
+              "kind": "options",
+              "variableId": "head_turn",
+              "optionIds": [
+                "PE_HEAD_LEFT"
+              ]
+            },
+            {
+              "kind": "custom-text",
+              "variableId": "support_target",
+              "value": "画面配方已确认的稳固矮凳坐面"
+            }
+          ]
+        }
+      ],
+      "exportScope": "text-and-references",
+      "accessToken": "INERT_TOKEN_FIXTURE"
+    }
+  }
+]

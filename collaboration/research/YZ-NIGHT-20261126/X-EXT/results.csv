@@ -1,0 +1,9 @@
+id,scope,previous_cases,fixture,actual,evidence_level,offline_status,product_status,remaining
+XEXT01,摄影组合,X19 X24 X25 X26 PE-15,实际镜头与画质两库组合的长短编译，保留镜头锁及重排灯层 LC 锁,原 schema 拒绝画质定义版本 2.0；仅镜头请求通过形状；配置器案例通过,ACTUAL_OWNER_FUNCTIONS_AND_SCHEMA,EXPECTED_OUTCOME_REPRODUCED,NOT_RUN,L2双库定义版本BLOCKED_MAPPING
+XEXT02,妆造候选,X11 X12 X16 X20 X21 PE-07 PE-11 PE-13 PE-14,实际妆造定义新增本地眼线选项和预设，分别验证分缝隔离及发色锁,长短保眼型，已有选项包形状通过；局部新 ID 的包形状通过而标准库拒绝,ACTUAL_OWNER_FUNCTIONS_AND_SCHEMA,EXPECTED_OUTCOME_REPRODUCED,NOT_RUN,L2本地新增定义和角色锚点BLOCKED_MAPPING
+XEXT03,姿态预设,X17 X21 PE-14 PE-15,已注册坐姿、坐骨承重、配方来源与文本支撑用途,保留转头锁；去掉支撑/配方或设原姿态锁各有实际缺项；不产生对象 ID,ACTUAL_OWNER_FUNCTIONS_AND_SCHEMA,EXPECTED_OUTCOME_REPRODUCED,NOT_RUN,场景实例与正式采用NOT_RUN
+XEXT04,未知归属或字段,X20 X21 PE-14,未知 owner/字段的候选形状各自对照,结构通过；实际注册无 owner，宿主拒绝未知字段,ACTUAL_OWNER_FUNCTIONS_AND_SCHEMA,EXPECTED_OUTCOME_REPRODUCED,NOT_RUN,未知owner BLOCKED_MAPPING
+XEXT05,重复 ID 与依赖,X18 X19 X22 X30 PE-09,同 ID 异内容和未入索引的依赖正反对照,原 schema 分别形状通过，研究索引识别冲突；现用宿主拒绝重复选项与摄影模块,HOST_AND_RESEARCH_INDEX_AND_SCHEMA,EXPECTED_OUTCOME_REPRODUCED,NOT_RUN,正式包依赖闭包BLOCKED_MAPPING
+XEXT06,旧版本与引用删除,X04 X19 X26 X27 X28 X29 X30 X31 PE-09 PE-10,隔离备份含旧任务 v1 与当前模板 v2，独立探针比对已删除选项,旧任务正文可精确回读；新选择拒绝缺失选项或过期定义，候选闭包将旧引用标保护,ACTUAL_BACKUP_AND_RESEARCH_INDEX,EXPECTED_OUTCOME_REPRODUCED,NOT_RUN,生产包删除保护BLOCKED_MAPPING
+XEXT07,执行与权限边界,X20 X22 X23 X32 X33 PE-16,固定结构对照以及惰性执行、外部路径、凭据命名字段,正常声明结构通过，三类额外字段拒绝，脚本不执行这些值,PINNED_SCHEMA_ONLY,EXPECTED_OUTCOME_REPRODUCED,NOT_RUN,产品权限及真实导入NOT_RUN
+XEXT08,说明散列与回退,X19 X24 X26 X29 X30 X31 PE-09 PE-10 PE-15,实际编译、Look整库摘要、单方案可移植备份和隔离冲突恢复,帮助改动前后正文一致但摘要变化；另存副本保旧注册项，语义冲突回退零写入,ACTUAL_OWNER_AND_BACKUP,EXPECTED_OUTCOME_REPRODUCED,NOT_RUN,P08、正式包撤销及旧草稿采用仍待决定
