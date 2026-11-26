@@ -1,0 +1,55 @@
+{
+  "kind": "X_SUPPLEMENT_NOT_NEW_SCHEMA",
+  "reuse": {
+    "pr": 76,
+    "sha": "9d91384d71f63654e3a3b76e92fd40abb9f998ae",
+    "path": "collaboration/research/YZ-NIGHT-20261126/X/schemas/content-package.schema.json"
+  },
+  "levels": [
+    {
+      "id": "L1",
+      "scope": "existing registered owner options/presets",
+      "write": "existing owner UI after explicit confirmation"
+    },
+    {
+      "id": "L2",
+      "scope": "declarative content package",
+      "write": "candidate; requires actual adapter and approval"
+    },
+    {
+      "id": "L3",
+      "scope": "new module or behavior",
+      "write": "separate engineering approval"
+    }
+  ],
+  "requiredEvidence": [
+    "actualOwner",
+    "fieldType",
+    "stableId",
+    "definitionVersion",
+    "definitionDigest",
+    "origin",
+    "license",
+    "dependencies",
+    "compatibility",
+    "readOnlyMetadata"
+  ],
+  "validation": [
+    "schema",
+    "semanticOwnerMapping",
+    "permissions",
+    "locks",
+    "revision",
+    "referenceClosure",
+    "previewDiff"
+  ],
+  "forbidden": [
+    "executableCode",
+    "arbitraryPaths",
+    "credentials",
+    "unknownOwnerAutoRegister",
+    "overwriteFrozenHistory",
+    "silentLatestSubstitution"
+  ],
+  "pending": "P01–04/P08 and migration authorization remain"
+}

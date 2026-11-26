@@ -1,0 +1,78 @@
+{
+  "kind": "RESEARCH_BASELINE_NOT_RUNTIME",
+  "ref": "1fb343f3b7f1e7a120f19ea91281453c54169df5",
+  "source": "src/shared/evolink.ts; AGENTS.md",
+  "profiles": [
+    {
+      "provider": "EvoLink",
+      "model": "doubao-seedream-5.5",
+      "maxImages": 10,
+      "maxImageBytes": 20971520,
+      "resolutions": [
+        "1K",
+        "1.5K",
+        "2K"
+      ],
+      "localChecks": {
+        "codePoints": 32000,
+        "utf8Bytes": 60000
+      },
+      "serverTextLimit": {
+        "value": 4000,
+        "unit": "token",
+        "status": "PROJECT_DOCUMENTED_SERVER_CHECK_REVERIFY"
+      },
+      "tokenizer": "UNKNOWN"
+    },
+    {
+      "provider": "EvoLink",
+      "model": "gpt-image-2",
+      "maxImages": 16,
+      "maxImageBytes": 20971520,
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "localChecks": {
+        "codePoints": 32000,
+        "utf8Bytes": 60000
+      },
+      "serverTextLimit": {
+        "status": "UNKNOWN"
+      }
+    },
+    {
+      "provider": "EvoLink",
+      "model": "doubao-seedream-4.5",
+      "maxImages": 14,
+      "maxImageBytes": 10485760,
+      "resolutions": [
+        "2K",
+        "4K"
+      ],
+      "localChecks": {
+        "codePoints": 2000,
+        "utf8Bytes": 60000
+      },
+      "serverTextLimit": {
+        "status": "REVERIFY"
+      }
+    },
+    {
+      "provider": "ChatGPT web",
+      "model": "actual selection",
+      "serverTextLimit": {
+        "status": "UNKNOWN"
+      }
+    },
+    {
+      "provider": "Codex",
+      "model": "actual selection",
+      "serverTextLimit": {
+        "status": "UNKNOWN"
+      }
+    }
+  ],
+  "note": "客户端上限不是服务端上限，不当作有效理解长度；基线默认值和AGENTS历史默认存在差异，保持当前实际用户偏好，另查来源，不擅自修订。"
+}
