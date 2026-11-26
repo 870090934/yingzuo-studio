@@ -68,8 +68,9 @@ async function variant(name, sha, version) {
   const key = (await readFile(path.join(src,'extension-public-key.txt'),'utf8')).trim();
   const actualId=digest(Buffer.from(key,'base64')).slice(0,32).replace(/./g,d=>String.fromCharCode(97+parseInt(d,16)));
   if (id !== actualId) throw Error('扩展 ID 不匹配');
+  const worker='workbench-'+name+'-'+sha.slice(0,16);
   const manifest={manifest_version:3,name:'映作 · 隔离验收工作台',version,key,
-    permissions:['storage','unlimitedStorage'],background:{service_worker:'background.js',type:'module'},
+    permissions:['storage','unlimitedStorage'],background:{service_worker:worker+'.js',type:'module'},
     action:{default_title:'打开映作隔离工作台'},options_page:'index.html',
     content_security_policy:{extension_pages:"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self'; connect-src 'self' blob: data:; object-src 'none'; frame-src 'none'"}};
   const bridge=path.join(repo,'scripts','isolated-candidate-bridge.mjs');
@@ -84,7 +85,7 @@ async function variant(name, sha, version) {
       return {contents,loader:'ts',resolveDir:path.dirname(args.path)};
     });
   }};
-  const result=await build({absWorkingDir:src,entryPoints:{background:'src/background/index.ts',ui:'src/ui/main.tsx','color-worker':'src/ui/color-studio/worker.ts'},
+  const result=await build({absWorkingDir:src,entryPoints:{[worker]:'src/background/index.ts',ui:'src/ui/main.tsx','color-worker':'src/ui/color-studio/worker.ts'},
     outdir:dest,bundle:true,platform:'browser',format:'esm',target:'chrome120',jsx:'automatic',minify:true,metafile:true,plugins:[isolate],
     nodePaths:[path.join(repo,'node_modules')],define:{'process.env.NODE_ENV':'"production"',__CHATGPT_PROJECT_URL__:'""',__CHATGPT_CONVERSATION_URL__:'""'}});
   for (const file of Object.keys(result.metafile.inputs)) {
