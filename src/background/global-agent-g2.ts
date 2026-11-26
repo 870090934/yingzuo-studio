@@ -49,6 +49,7 @@ async function readRecords(store:IDBObjectStore,edits:readonly Edit[],a:AgentAut
  const draft=draftRow?.value as Ledger;
  if(draft?.schema!==2||!draft.draft.inputs&&!draft.prefs?.quick?.inputs)reject('BLOCKED_MAPPING');
  if(draft.creationKey!==a.creationKey)reject('STALE');
+ if(draft.draft.storyboard)reject('BLOCKED_MAPPING');
  if(draft.pending.length||Object.values(draft.keys).some(k=>owners.includes(k.owner as MappedOwner)))reject('BLOCKED_MAPPING');
  const map=new Map<MappedOwner,SavedParameters>();
  owners.forEach((id,i)=>{
@@ -74,6 +75,7 @@ function stage(records:Records,edits:readonly Edit[],excluded:readonly string[],
   const lib=record.config.library??photographyLibraries[owner],locks=record.config.lockedVariables??[];
   const data={lib,locks,saved:record.config.choice},index=blocks.findIndex(b=>b.id===owner),block=blocks[index];
   const active=recoverChoice(data,block);if(!active)reject('BLOCKED_MAPPING');
+  if(owner==='camera_variation'&&block?.ratio&&block.ratio!==draft.prefs.quick.ratio)reject('BLOCKED_MAPPING');
   const editor=structuredClone(record.config.choice);
   const compact=block?compileOwner(data,active,false).block.text!==block.text:record.config.compact;
   for(const e of edits.filter(e=>e.owner===owner)){
@@ -85,6 +87,7 @@ function stage(records:Records,edits:readonly Edit[],excluded:readonly string[],
    if([a,b].some(f=>f.custom_values[e.field]||f.colors?.[e.field]))reject('BLOCKED_MAPPING');
    const diff:DiffRow={...e,before:[...(effective(lib,a)[e.field]??[])],editorBefore:[...(effective(lib,b)[e.field]??[])],
     after:[e.optionId],ownerRevision:record.version,libraryVersion:lib.version};
+   if(record.config.preset)diff.editorPreset={before:record.config.preset,after:''};
    a.selections[e.field]=[e.optionId];b.selections[e.field]=[e.optionId];rows.push(diff);
   }
   // Reuse M13 ID/colour binding validation even for a global edit with existing lamps.
@@ -153,7 +156,8 @@ export function createAgentTransactions(db:IDBDatabase,getAuthority:()=>AgentAut
     const receipt:TransactionReceipt={...next.preview,operationId:r.operationId,creationKey,
      committedDraftRevision:next.draft.revision,ownerRevisions:Object.fromEntries(next.updates.map(v=>[v.id,v.version]))};
     const writes=[...next.updates.map(row=>({id:ownerKey(row.id),value:row})),{id:lookDraftId,value:next.draft}];
-    await Promise.all([...writes.map(row=>request(store.put(row))),request(store.add({id:key,value:receipt}))]);
+    for(const row of writes)await request(store.put(row));
+    await request(store.add({id:key,value:receipt}));
     const verified=await Promise.all([...writes.map(w=>w.id),key].map(k=>request(store.get(k))));
     if(!equal(verified.map(v=>v?.value),[...writes.map(w=>w.value),receipt]))reject('INTERRUPTED');
     checkApproval(r,a);return receipt;

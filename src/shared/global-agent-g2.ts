@@ -11,7 +11,7 @@ export interface AgentAuthority {
 export interface PlanApproval {token:string;operationId:string}
 export interface DiffRow extends Edit {
  before:string[];after:string[];editorBefore:string[];ownerRevision:number;libraryVersion:string;
- ratio?:{before:string;after:string};
+ ratio?:{before:string;after:string}; editorPreset?:{before:string;after:''};
 }
 export interface TransactionPreview {
  token:string;planId:string;planRevision:number;draftRevision:number;rows:DiffRow[];excluded:string[];warnings:string[];
