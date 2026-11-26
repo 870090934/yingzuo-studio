@@ -85,7 +85,7 @@ async function variant(name, sha, version) {
     });
   }};
   const result=await build({absWorkingDir:src,entryPoints:{background:'src/background/index.ts',ui:'src/ui/main.tsx','color-worker':'src/ui/color-studio/worker.ts'},
-    outdir:dest,bundle:true,platform:'browser',format:'esm',target:'chrome120',minify:true,metafile:true,plugins:[isolate],
+    outdir:dest,bundle:true,platform:'browser',format:'esm',target:'chrome120',jsx:'automatic',minify:true,metafile:true,plugins:[isolate],
     nodePaths:[path.join(repo,'node_modules')],define:{'process.env.NODE_ENV':'"production"',__CHATGPT_PROJECT_URL__:'""',__CHATGPT_CONVERSATION_URL__:'""'}});
   for (const file of Object.keys(result.metafile.inputs)) {
     if (/(?:^|\/)(?:native|tests|collaboration\/verification)\/|src\/background\/(native|chatgpt|evolink)\.ts$|(?:^|\/)(?:fixture|synthetic)(?:[.-]|\/)|src\/ui\/global-creative-agent\/adapter\.ts$/.test(file.replaceAll('\\','/'))) throw Error('隔离构建包含非产品依赖：'+file);
