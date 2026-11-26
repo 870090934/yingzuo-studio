@@ -1,0 +1,84 @@
+{
+  "kind": "RESEARCH_ONLY_NOT_REGISTERED",
+  "version": "AR-20261126",
+  "registered": false,
+  "readOperations": [
+    "describe",
+    "propose",
+    "validate"
+  ],
+  "agentWrites": false,
+  "agentEnqueue": false,
+  "binding": {
+    "requiredWhenApplicable": [
+      "scope of existing host preview",
+      "subject instance + identity revision",
+      "owner + library version + variable + option",
+      "stable layer/object instance",
+      "shot ID + plan revision",
+      "region + authorization revision",
+      "reference selection + purpose + permission",
+      "asset/package version + digest"
+    ],
+    "ordinaryDraft": "Use actual expectedDraft semantics. A general public draft revision is unavailable.",
+    "missing": "UNKNOWN; exclude from adoptable differences"
+  },
+  "operations": [
+    {
+      "verb": "describe",
+      "permission": "只读",
+      "input": "authorizedScope, requestedOwner, shotId?",
+      "output": "owner/version, effective option IDs, locks with source, selected asset role metadata, unknowns",
+      "onFailureOrBoundary": "仅返回当前授权视图内字段。缺包／旧版本缺检出时展示缺失，不取最新替代。",
+      "evidence": "X F16/F19，M LINK-007/010",
+      "callableByAgentNow": false
+    },
+    {
+      "verb": "propose",
+      "permission": "只读",
+      "input": "observationRevision, caseId, shotId, intent, ownerVersion",
+      "output": "diff[] with before/after, targetInstance/region, owner, evidence, requiredConfirmations",
+      "onFailureOrBoundary": "同字段多个选项按拍摄镜号分开；同名物件、未知 owner、无实物依据的背面均保留 unknown。",
+      "evidence": "B 逐项、X F12/F13/F14",
+      "callableByAgentNow": false
+    },
+    {
+      "verb": "validate",
+      "permission": "只读",
+      "input": "diff[], current authorized scope and revisions",
+      "output": "issues[{ruleId,level,scope,evidence,coverage}], unknowns[], validForPreviewOnly",
+      "onFailureOrBoundary": "使用可用的原 owner 纯校验；绑定过期、实例重排、证据不足时返回受影响项的状态。既有校验成功不扩大授权。",
+      "evidence": "N4 read_diagnostics / propose_resolution，PF04/05/08/19",
+      "callableByAgentNow": false
+    },
+    {
+      "verb": "apply",
+      "permission": "只供用户在现有界面执行",
+      "input": "fresh host preview, itemized user confirmation, host-specific expected state",
+      "output": "actual host receipt or stale refusal",
+      "onFailureOrBoundary": "没有代理写方法。草稿 expectedDraft、Look 及配置器记录各按实际版本机制核对；过期则保留用户草稿并重新预览。",
+      "evidence": "M LINK-007/008，N4 apply_via_existing_ui",
+      "callableByAgentNow": false
+    },
+    {
+      "verb": "generate",
+      "permission": "只供用户在现有界面另行发起",
+      "input": "explicit user action, exact selected inputs, actual channel conditions",
+      "output": "existing job ID, frozen snapshot, subsequent original job status",
+      "onFailureOrBoundary": "读取建议不创建任务。未知结果仅按既有 ID 核对。费用、模型、附件和最终操作按原通道。",
+      "evidence": "N4 PF01/07；jobs.ts",
+      "callableByAgentNow": false
+    }
+  ],
+  "noGo": [
+    "auto apply or unlock",
+    "identity or appearance override",
+    "read unselected references or pixels",
+    "issue person/region transformation grants",
+    "invent missing asset versions or install packages",
+    "rewrite history or substitute latest revision",
+    "automatic generation, charge or retry",
+    "deployment, release, merge, deletion",
+    "silently convert a series into a contact sheet"
+  ]
+}

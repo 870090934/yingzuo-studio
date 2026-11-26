@@ -1,0 +1,391 @@
+[
+  {
+    "caseId": "AR01",
+    "name": "雨夜便利店直闪",
+    "intent": "雨夜便利店，韩系冷感，近轴直闪，一位略疲惫的人物，竖幅 3:4。",
+    "mode": "single",
+    "scene": "室内货架尽端与冷藏柜分出两层。闪光照亮前景脸和衣料，柜灯保留在人物身后；潮湿玻璃只在斜角处反光。",
+    "performance": "视线越过镜头，肩略沉；以眼下明暗表现疲惫，保持已选人物脸和原衣。",
+    "candidates": [
+      {
+        "coordinate": "F03-01",
+        "owner": "camera_variation",
+        "variable": "focal_length",
+        "option": "F08"
+      },
+      {
+        "coordinate": "F03-01",
+        "owner": "image_quality",
+        "variable": "sensor",
+        "option": "SE03"
+      },
+      {
+        "coordinate": "F03-01",
+        "owner": "image_quality",
+        "variable": "highlights",
+        "option": "HI05"
+      },
+      {
+        "coordinate": "F03-01",
+        "owner": "image_quality",
+        "variable": "noise",
+        "option": "DN08"
+      },
+      {
+        "coordinate": "F03-01",
+        "owner": "skin_surface",
+        "variable": "texture",
+        "option": "TX03"
+      },
+      {
+        "coordinate": "F03-01",
+        "owner": "photographic_color",
+        "variable": "PC_H01_SKIN_POLICY",
+        "option": "PC_H01_SKIN_POLICY_BASE"
+      }
+    ],
+    "ownerNotes": [
+      "lighting 手动确认闪光与柜灯的独立位置，HI05 仅控制成像截断",
+      "scene_styling 确认人在店内或玻璃外，冷色仅给环境",
+      "pose_expression 确认疲惫表演与可见眼神"
+    ],
+    "questions": [
+      "确认拍摄侧、颗粒强弱、本次人物参考与勾选用途"
+    ],
+    "locks": [
+      "已选人的身份、基础肤色及衣装"
+    ],
+    "pf": [
+      "PF01",
+      "PF16"
+    ],
+    "criteria": [
+      "冷环境与人物肤色可分；脸部近轴投影短，玻璃反射避开眼睛",
+      "同景同色改成侧向窗光，脸侧出现长渐变，属于另一布光"
+    ],
+    "shots": [
+      {
+        "id": "AR01-S01",
+        "purpose": "主肖像",
+        "camera": "35mm 中近景，镜头与人物同高",
+        "performance": "收下颌少许，眼睛看向柜旁",
+        "focus": "闪光前后景衰减与原衣纹理"
+      }
+    ],
+    "referenceAssetIds": [],
+    "autoApply": false
+  },
+  {
+    "caseId": "AR02",
+    "name": "巨窗粉房九镜",
+    "intent": "粉房只有一张沙发和一扇巨窗。保持同一房间、同一人和衣装，让柔梦感随空白面积增加而变得不安。",
+    "mode": "series",
+    "scene": "固定窗在人物左侧，沙发与窗台为尺度参照。粉色来自墙面反射；脸部肤色与窗外亮部保持层次。",
+    "performance": "姿态只在明确允许的镜头变化；窗、沙发和地墙交线的位置关系全组锁定。",
+    "candidates": [
+      {
+        "coordinate": "F05-01",
+        "owner": "camera_variation",
+        "variable": "composition",
+        "option": "C14"
+      },
+      {
+        "coordinate": "F05-01",
+        "owner": "camera_variation",
+        "variable": "depth_of_field",
+        "option": "P07"
+      },
+      {
+        "coordinate": "F05-01",
+        "owner": "image_quality",
+        "variable": "microcontrast",
+        "option": "MC02"
+      },
+      {
+        "coordinate": "F05-01",
+        "owner": "photographic_color",
+        "variable": "PC_H01_SKIN_POLICY",
+        "option": "PC_H01_SKIN_POLICY_BASE"
+      }
+    ],
+    "ownerNotes": [
+      "scene_styling 持有窗、沙发及其尺度关系；storyboard 持有镜序",
+      "lighting 确认宽面入射与反射；art_style 仅作可选局部建议，本例保持摄影",
+      "参照 F05-02 巨窗柔梦；本次以 F05-01 空房尺度为主，不将两套整体覆盖"
+    ],
+    "questions": [
+      "是否计划九张独立照片、哪些镜头可换姿态与景别",
+      "沙发移除时坐姿须重绑；窗部处理若为自由文字，先核对底图"
+    ],
+    "locks": [
+      "同一人物与既定衣装",
+      "窗框、沙发、地墙交线的相对位置"
+    ],
+    "pf": [
+      "PF08",
+      "PF09",
+      "PF21",
+      "PF22"
+    ],
+    "criteria": [
+      "即使人物缩到画面边缘，沙发宽度仍能读出房间尺度；粉墙不把脸染成同一色块",
+      "保持粉色和巨窗但将人物填满九镜并抹掉尺度物，失去阈限空间效果"
+    ],
+    "shots": [
+      {
+        "id": "AR02-S01",
+        "purpose": "建立空间",
+        "camera": "远景正对墙角",
+        "performance": "站于沙发侧",
+        "focus": "窗和沙发的比例"
+      },
+      {
+        "id": "AR02-S02",
+        "purpose": "确认窗位",
+        "camera": "从房门低机位远摄",
+        "performance": "背对镜头",
+        "focus": "窗与地板的高度"
+      },
+      {
+        "id": "AR02-S03",
+        "purpose": "建立人物",
+        "camera": "平视中景",
+        "performance": "站在窗的内侧",
+        "focus": "肤色和墙面反射"
+      },
+      {
+        "id": "AR02-S04",
+        "purpose": "接近座位",
+        "camera": "从窗向门侧拍",
+        "performance": "手靠椅背",
+        "focus": "手与靠背接触"
+      },
+      {
+        "id": "AR02-S05",
+        "purpose": "落座",
+        "camera": "正面全身",
+        "performance": "明确已绑定沙发后落座",
+        "focus": "足底与坐垫高度"
+      },
+      {
+        "id": "AR02-S06",
+        "purpose": "停顿",
+        "camera": "侧面近景",
+        "performance": "低头停住",
+        "focus": "窗光在面部的宽度"
+      },
+      {
+        "id": "AR02-S07",
+        "purpose": "负空间",
+        "camera": "从门框向内取远景",
+        "performance": "独坐画面边缘",
+        "focus": "空白墙与人体的比例"
+      },
+      {
+        "id": "AR02-S08",
+        "purpose": "反望",
+        "camera": "沙发端平视中景",
+        "performance": "视线回到窗边",
+        "focus": "目光与窗的位置"
+      },
+      {
+        "id": "AR02-S09",
+        "purpose": "离场前",
+        "camera": "同首镜远景",
+        "performance": "起身停在沙发前",
+        "focus": "空间锚点首尾对应"
+      }
+    ],
+    "referenceAssetIds": [],
+    "autoApply": false
+  },
+  {
+    "caseId": "AR03",
+    "name": "商业棚拍六镜",
+    "intent": "同一套雕塑廓形服装做六镜商品摄影，用同料在柔光与硬光下的差别说明裁片和材质。",
+    "mode": "series",
+    "scene": "锁定底色、剪裁、背景与相机白平衡。前后两镜只换画面重点，其余按相同机位进行柔硬成对对照。",
+    "performance": "保留肩线、腰线、衣摆比例和扣位。未有材质资料时以实物可见的表面作描述。",
+    "candidates": [
+      {
+        "coordinate": "F01-01",
+        "owner": "image_quality",
+        "variable": "sharpness",
+        "option": "SH03"
+      },
+      {
+        "coordinate": "F01-04",
+        "owner": "lighting",
+        "variable": "SD",
+        "option": "SD05"
+      },
+      {
+        "coordinate": "F01-04",
+        "owner": "lighting",
+        "variable": "CR",
+        "option": "CR03"
+      },
+      {
+        "coordinate": "F01-05",
+        "owner": "lighting",
+        "variable": "CR",
+        "option": "CR02"
+      },
+      {
+        "coordinate": "F01-05",
+        "owner": "lighting",
+        "variable": "SR",
+        "option": "SR03"
+      }
+    ],
+    "ownerNotes": [
+      "wardrobe_styling 确认裁片和实物材质；image_quality 维持同一锐度",
+      "同一灯位的软硬变化分别提议给不同镜头，绝不在同一层叠选两个 CR 值",
+      "M 方案若含重排灯层，停在比较页，人工确认每个灯实例和锁"
+    ],
+    "questions": [
+      "是否六镜同一衣装、哪一对允许改变光质、是否锁服装实物色"
+    ],
+    "locks": [
+      "同一裁片轮廓、扣位、衣料固有色",
+      "所有镜头保持相同服装修订"
+    ],
+    "pf": [
+      "PF05",
+      "PF11",
+      "PF12",
+      "PF14"
+    ],
+    "criteria": [
+      "相同机位能看出投影边缘宽度差异；硬光下织向与折线可辨，柔光下仍能分出裁片接缝",
+      "靠换衣或整体大幅改色制造六镜差异即失去商品对照意义"
+    ],
+    "shots": [
+      {
+        "id": "AR03-S01",
+        "purpose": "主轮廓",
+        "camera": "正面全身",
+        "performance": "双臂离躯干少许",
+        "focus": "肩线与衣摆"
+      },
+      {
+        "id": "AR03-S02",
+        "purpose": "侧廓形",
+        "camera": "侧面全身",
+        "performance": "维持同一站姿",
+        "focus": "后片和前片叠合"
+      },
+      {
+        "id": "AR03-S03",
+        "purpose": "柔光织面",
+        "camera": "平视中近景",
+        "performance": "维持定姿",
+        "focus": "面料连续明暗",
+        "proposedLightContrast": "CR02"
+      },
+      {
+        "id": "AR03-S04",
+        "purpose": "硬光织面",
+        "camera": "与上一镜同机位",
+        "performance": "保持姿势",
+        "focus": "同一区域的投影边缘",
+        "proposedLightContrast": "CR03"
+      },
+      {
+        "id": "AR03-S05",
+        "purpose": "柔光细节",
+        "camera": "近摄同一接缝",
+        "performance": "手避开接缝",
+        "focus": "走线与反射带",
+        "proposedLightContrast": "CR02"
+      },
+      {
+        "id": "AR03-S06",
+        "purpose": "硬光细节",
+        "camera": "同上一镜固定机位",
+        "performance": "手仍在原处",
+        "focus": "硬光掠过纤维的局部对比",
+        "proposedLightContrast": "CR03"
+      }
+    ],
+    "referenceAssetIds": [],
+    "autoApply": false
+  },
+  {
+    "caseId": "AR04",
+    "name": "指定角色正侧背",
+    "intent": "给指定真人角色拍正、侧、背三镜。双层袖口及主体左胸徽章来自本例委托；背部缺资料时记为未知。",
+    "mode": "series",
+    "scene": "中性棚景与固定灯位、不变机距及全身边界，让转身改变可见范围。侧面方向按主体自身标记。",
+    "performance": "三镜保持身份、徽章佩戴点与数量、袖口叠层。背面自然遮挡左胸徽章；绝不把它移到背部补可见性。",
+    "candidates": [
+      {
+        "coordinate": "F07-01",
+        "owner": "camera_variation",
+        "variable": "focal_length",
+        "option": "F10"
+      },
+      {
+        "coordinate": "F07-01",
+        "owner": "camera_variation",
+        "variable": "shot_size",
+        "option": "S05"
+      },
+      {
+        "coordinate": "F07-01",
+        "owner": "image_quality",
+        "variable": "highlights",
+        "option": "HI01"
+      }
+    ],
+    "ownerNotes": [
+      "wardrobe_styling 持有两层袖口和主体左胸徽章；makeup_styling 仅确认原妆发",
+      "pose_expression 持有转身方向和手位；身份取自用户明确选中的人物卡修订",
+      "B 中 A 右手折扇为研究示例，本委托未指定折扇；X 的独立全身组是候选数据模型，不等于已确认素材"
+    ],
+    "questions": [
+      "谁是本次人物、来源与用途是否获准、选择哪一侧、未见背部是否留空或补授权参考"
+    ],
+    "locks": [
+      "当前人物/卡修订",
+      "双层袖口",
+      "主体左胸一枚徽章及既定道具数量"
+    ],
+    "pf": [
+      "PF01",
+      "PF02",
+      "PF10",
+      "PF19",
+      "PF21"
+    ],
+    "criteria": [
+      "三镜均能核对一致袖口结构；徽章在正面和可见侧保持佩戴点，背面保留遮挡",
+      "将胸针贴到镜头左侧或把示例折扇自动加入人物都判错"
+    ],
+    "shots": [
+      {
+        "id": "AR04-S01",
+        "purpose": "正面",
+        "camera": "平视全身正面",
+        "performance": "自然站立，袖口可见",
+        "focus": "主体左胸徽章与双层袖口"
+      },
+      {
+        "id": "AR04-S02",
+        "purpose": "侧面",
+        "camera": "同机距主体左侧面",
+        "performance": "沿同一轴转身",
+        "focus": "袖口叠层及徽章侧向遮挡"
+      },
+      {
+        "id": "AR04-S03",
+        "purpose": "背面",
+        "camera": "同机距背面",
+        "performance": "背向镜头站立",
+        "focus": "袖口和已确认的背部轮廓"
+      }
+    ],
+    "referenceAssetIds": [],
+    "autoApply": false
+  }
+]
