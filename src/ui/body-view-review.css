@@ -1,0 +1,11 @@
+.body-view-review{min-width:0;display:grid;gap:12px}
+.body-view-review>button{justify-self:start}
+.body-view-review h3{margin:0;color:#765e53;font-size:15px}
+.body-view-review>p{margin:0;line-height:1.6;overflow-wrap:anywhere}
+.body-view-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.body-view-slot{min-width:0;margin:0;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fdf9f7;display:grid;align-content:start;gap:8px}
+.body-view-slot legend{padding:0 4px;color:#765e53;font-weight:700}
+.body-view-slot img{width:100%;height:142px;object-fit:contain;background:#f3eee9;border-radius:7px}
+.body-view-slot .field{margin:0;min-width:0}
+.body-view-slot .actions{gap:6px}
+.body-view-slot .muted{overflow-wrap:anywhere}
