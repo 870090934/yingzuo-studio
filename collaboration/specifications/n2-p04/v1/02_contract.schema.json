@@ -1,0 +1,529 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "P04-B 实施候选，待批准。结构校验须配合 04_runtime_mapping 与权限、修订、锁、引用闭包；不得作为运行数据直接导入。",
+  "title": "N2 角色事实及逐镜记录候选",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "scope",
+    "person",
+    "plan",
+    "factSet",
+    "observations",
+    "shotControls"
+  ],
+  "properties": {
+    "contract": {
+      "const": "n2-character-facts-v1"
+    },
+    "scope": {
+      "const": "plan-one-selected-person"
+    },
+    "person": {
+      "$ref": "#/$defs/person"
+    },
+    "plan": {
+      "$ref": "#/$defs/plan"
+    },
+    "factSet": {
+      "$ref": "#/$defs/factSet"
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/observation"
+      },
+      "maxItems": 256
+    },
+    "shotControls": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/shotControl"
+      },
+      "maxItems": 60
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,100}$"
+    },
+    "rev": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "person": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cardId",
+        "cardUpdatedAt",
+        "selectedIdentityDigest"
+      ],
+      "properties": {
+        "cardId": {
+          "$ref": "#/$defs/id"
+        },
+        "cardUpdatedAt": {
+          "$ref": "#/$defs/rev"
+        },
+        "selectedFaceVersionId": {
+          "$ref": "#/$defs/id"
+        },
+        "selectedIdentityDigest": {
+          "$ref": "#/$defs/digest"
+        }
+      }
+    },
+    "plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "planId",
+        "planRevision"
+      ],
+      "properties": {
+        "planId": {
+          "$ref": "#/$defs/id"
+        },
+        "planRevision": {
+          "$ref": "#/$defs/rev"
+        }
+      }
+    },
+    "shot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "planId",
+        "planRevision",
+        "shotId"
+      ],
+      "properties": {
+        "planId": {
+          "$ref": "#/$defs/id"
+        },
+        "planRevision": {
+          "$ref": "#/$defs/rev"
+        },
+        "shotId": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "setRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "revision",
+        "digest",
+        "contract",
+        "usePolicy"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "$ref": "#/$defs/rev"
+        },
+        "digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "contract": {
+          "const": "n2-character-facts-v1"
+        },
+        "usePolicy": {
+          "const": "confirmed-and-purpose-authorized-only"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "choiceDigest",
+        "ownerVersion",
+        "fieldId",
+        "optionId",
+        "capturedFromDraft"
+      ],
+      "properties": {
+        "kind": {
+          "const": "adopted-owner-block"
+        },
+        "choiceDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "ownerVersion": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "fieldId": {
+          "enum": [
+            "wa_outer_trim",
+            "wa_chest",
+            "wa_neck",
+            "wa_prop"
+          ]
+        },
+        "optionId": {
+          "enum": [
+            "WA_OUTER_TRIM_CUFF",
+            "WA_CHEST_ROUND",
+            "WA_CHEST_GLAZE",
+            "WA_NECK_PEARL",
+            "WA_PROP_FOLDING_FAN"
+          ]
+        },
+        "capturedFromDraft": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "revision"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "revision": {
+              "$ref": "#/$defs/rev"
+            }
+          }
+        }
+      }
+    },
+    "entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "side"
+      ],
+      "properties": {
+        "value": {
+          "type": "string",
+          "maxLength": 120,
+          "minLength": 1
+        },
+        "side": {
+          "enum": [
+            "left",
+            "right",
+            "both",
+            "center",
+            "unknown"
+          ]
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "layers": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "method",
+        "permission"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "pending",
+            "confirmed"
+          ]
+        },
+        "method": {
+          "const": "manual"
+        },
+        "permission": {
+          "enum": [
+            "inspect-only",
+            "shot-adopt"
+          ]
+        },
+        "decisionId": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "fact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "factId",
+        "cardId",
+        "owner",
+        "fieldSource",
+        "semantic",
+        "confirmation",
+        "locked"
+      ],
+      "properties": {
+        "factId": {
+          "$ref": "#/$defs/id"
+        },
+        "cardId": {
+          "$ref": "#/$defs/id"
+        },
+        "owner": {
+          "const": "wardrobe_styling"
+        },
+        "fieldSource": {
+          "$ref": "#/$defs/source"
+        },
+        "semantic": {
+          "$ref": "#/$defs/entity"
+        },
+        "confirmation": {
+          "$ref": "#/$defs/decision"
+        },
+        "locked": {
+          "type": "boolean"
+        }
+      }
+    },
+    "factSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ref",
+        "facts"
+      ],
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/setRef"
+        },
+        "facts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/fact"
+          },
+          "maxItems": 64
+        }
+      }
+    },
+    "evidence": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "assetId",
+            "assetRevision",
+            "authorizationRevision",
+            "purpose"
+          ],
+          "properties": {
+            "kind": {
+              "const": "authorized-reference"
+            },
+            "assetId": {
+              "$ref": "#/$defs/id"
+            },
+            "assetRevision": {
+              "$ref": "#/$defs/digest"
+            },
+            "authorizationRevision": {
+              "$ref": "#/$defs/rev"
+            },
+            "purpose": {
+              "const": "inspect-wardrobe"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "creationId",
+            "creationRevision",
+            "assetId",
+            "authorizationRevision",
+            "purpose"
+          ],
+          "properties": {
+            "kind": {
+              "const": "frozen-result"
+            },
+            "creationId": {
+              "$ref": "#/$defs/id"
+            },
+            "creationRevision": {
+              "$ref": "#/$defs/digest"
+            },
+            "assetId": {
+              "$ref": "#/$defs/id"
+            },
+            "authorizationRevision": {
+              "$ref": "#/$defs/rev"
+            },
+            "purpose": {
+              "const": "inspect-wardrobe"
+            }
+          }
+        }
+      ]
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observationId",
+        "shot",
+        "factId",
+        "factSetRevision",
+        "status"
+      ],
+      "properties": {
+        "observationId": {
+          "$ref": "#/$defs/id"
+        },
+        "shot": {
+          "$ref": "#/$defs/shot"
+        },
+        "factId": {
+          "$ref": "#/$defs/id"
+        },
+        "factSetRevision": {
+          "$ref": "#/$defs/rev"
+        },
+        "status": {
+          "enum": [
+            "visible",
+            "occluded",
+            "out_of_frame",
+            "unknown"
+          ]
+        },
+        "basis": {
+          "$ref": "#/$defs/evidence"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "visible",
+                  "occluded",
+                  "out_of_frame"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "basis"
+            ]
+          }
+        }
+      ]
+    },
+    "shotControl": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "controlId",
+        "shot",
+        "factId",
+        "factSetRevision",
+        "kind",
+        "removing",
+        "authorization"
+      ],
+      "properties": {
+        "controlId": {
+          "$ref": "#/$defs/id"
+        },
+        "shot": {
+          "$ref": "#/$defs/shot"
+        },
+        "factId": {
+          "$ref": "#/$defs/id"
+        },
+        "factSetRevision": {
+          "$ref": "#/$defs/rev"
+        },
+        "kind": {
+          "const": "explicit-remove"
+        },
+        "removing": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "owner",
+            "fieldId",
+            "oldOption",
+            "newOption"
+          ],
+          "properties": {
+            "owner": {
+              "const": "wardrobe_styling"
+            },
+            "fieldId": {
+              "const": "wa_chest"
+            },
+            "oldOption": {
+              "enum": [
+                "WA_CHEST_ROUND",
+                "WA_CHEST_GLAZE"
+              ]
+            },
+            "newOption": {
+              "const": "WA_CHEST_NONE"
+            }
+          }
+        },
+        "authorization": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "decisionId",
+            "draftRevision",
+            "choiceDigest",
+            "userConfirmed"
+          ],
+          "properties": {
+            "decisionId": {
+              "$ref": "#/$defs/id"
+            },
+            "draftRevision": {
+              "$ref": "#/$defs/rev"
+            },
+            "choiceDigest": {
+              "$ref": "#/$defs/digest"
+            },
+            "userConfirmed": {
+              "const": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

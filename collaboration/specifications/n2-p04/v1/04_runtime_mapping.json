@@ -1,0 +1,219 @@
+{
+  "status": "HOST_REVIEW_REQUIRED",
+  "baselines": {
+    "installed": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+    "offlineJoint": "81fd564dfb815d5b5f3ecb886a67d74540bf3383",
+    "offlineImplementation": "86a52f64ad14c106370b8a600a54294bb88aa116"
+  },
+  "governance": {
+    "ownerDecision": "P04 PENDING",
+    "excludedCandidate": "babd0f857e25b749d4241e817fde6f4682fbd501",
+    "productionImplementation": false
+  },
+  "mappings": [
+    {
+      "id": "N2M01",
+      "domain": "person",
+      "present": [
+        "src/shared/types.ts CharacterCard/IdentitySnapshot",
+        "src/shared/domain.ts identitySnapshot / snapshotReferences",
+        "src/background/index.ts card.save"
+      ],
+      "keys": [
+        "CharacterCard.id",
+        "updatedAt",
+        "referenceAssetIds",
+        "IdentitySnapshot.cardId",
+        "IdentitySnapshot.versionId?"
+      ],
+      "scope": ".67 与 #103；人物版本只取实际选中的确认三视图；选原照时可无版本",
+      "status": "HOST_EXISTING",
+      "gap": "跨作品历史没有稳定统一身份修订，可捕获当前选中身份摘要作本地锚，旧值不可追填"
+    },
+    {
+      "id": "N2M02",
+      "domain": "owner and locks",
+      "present": [
+        "src/shared/parameter-catalog.ts workspaceParameterLibraries",
+        "src/shared/wardrobe.ts readWardrobeAdoption/makeWardrobeBlock/changeWardrobeField",
+        "src/shared/parameter-blocks.ts ParameterBlock.wardrobe"
+      ],
+      "keys": [
+        "wardrobe_styling",
+        "wardrobe.version",
+        "wardrobe.choice",
+        "wardrobe.locks",
+        "wa_outer_trim",
+        "wa_chest",
+        "wa_neck",
+        "wa_prop"
+      ],
+      "scope": ".67 与 #103；手动采用块，非自动写回 owner",
+      "status": "HOST_EXISTING",
+      "gap": "已确认人/镜/版本的事实登记层未注册；旧版本及自定义文字需各自判断"
+    },
+    {
+      "id": "N2M03",
+      "domain": "storyboard and preview",
+      "present": [
+        "src/ui/App.tsx openStoryboard/previewStoryboard",
+        "src/ui/Storyboard.tsx StoryboardEditor",
+        "src/shared/storyboard.ts readStoryboardPlan/readFrozenStoryboard/freezeStoryboard",
+        "src/background/index.ts storyboard.preview",
+        "src/background/jobs.ts storyboardPreview"
+      ],
+      "keys": [
+        "planId",
+        "revision",
+        "shot.id",
+        "position",
+        "StoryboardBrief.facts.look",
+        "StoryboardShot.exceptions.look"
+      ],
+      "scope": ".67 与 #103；共享 look 为整段文字，分镜支持一名主体",
+      "status": "HOST_EXISTING",
+      "gap": "没有逐事实可见与控制字段；现有 omit 仅省略文字或参考，不能代表移除"
+    },
+    {
+      "id": "N2M04",
+      "domain": "explicit single shot removal",
+      "present": [
+        "src/shared/parameter-libraries/wardrobe-styling.json wa_chest",
+        "src/shared/wardrobe.ts changeWardrobeField/makeWardrobeBlock",
+        "src/shared/domain.ts makeStoryboardSnapshots/makeSnapshot"
+      ],
+      "keys": [
+        "wa_chest",
+        "WA_CHEST_ROUND",
+        "WA_CHEST_GLAZE",
+        "WA_CHEST_NONE",
+        "inheritStoryboardParameters"
+      ],
+      "scope": ".67 与 #103；原库实际选项和方法已有，逐镜挂接尚无",
+      "status": "HOST_GAP_APPROVAL_REQUIRED",
+      "gap": "确认具体审批、输入修订/宿主锁、实际本镜编译与未授权局改的优先级"
+    },
+    {
+      "id": "N2M05",
+      "domain": "draft, queue, history",
+      "present": [
+        "src/background/draft.ts DraftStore.save",
+        "src/background/look-draft.ts lookDraftId",
+        "src/background/index.ts draft.save/job.create/job.regenerate",
+        "src/background/jobs.ts JobManager",
+        "src/shared/types.ts WorkbenchDraft/Snapshot/Creation"
+      ],
+      "keys": [
+        "expectedDraft",
+        "expectedCharacter",
+        "portraitLook:workbench:v2",
+        "planId/revision/shot.id",
+        "effectivePrompt"
+      ],
+      "scope": ".67 与 #103；现有冻结及恢复宿主",
+      "status": "HOST_EXISTING",
+      "gap": "可选事实和逐镜观察没有保存读回链；expectedCharacter 比较卡 ID，新增场合还要在宿主入口校真实修订"
+    },
+    {
+      "id": "N2M06",
+      "domain": "backup",
+      "present": [
+        "src/background/backup.ts exportBackup/readBackup/importBackup",
+        "src/background/store.ts TABLES"
+      ],
+      "keys": [
+        "copy",
+        "keep",
+        "cards",
+        "assets",
+        "jobs",
+        "creations",
+        "meta"
+      ],
+      "scope": ".67 与 #103；已有回退证据只覆盖原格式和旧字段",
+      "status": "HOST_GAP_APPROVAL_REQUIRED",
+      "gap": "明确选择导出范围，新字段校验与 remap；回退备份隔离和写兼容尚待验"
+    },
+    {
+      "id": "N2M07",
+      "domain": "side and contact",
+      "present": [
+        "src/shared/pose-expression.ts POSE_LIBRARY_ID",
+        "src/shared/scene-styling.ts SceneTargets/scenePoseIssue"
+      ],
+      "keys": [
+        "PE_L_HAND_GRIP",
+        "PE_R_HAND_GRIP",
+        "left_hand_target",
+        "right_hand_target",
+        "poseSceneTargets"
+      ],
+      "scope": ".67 与 #103；仅显式场景锚可作结构证据",
+      "status": "HOST_EXISTING",
+      "gap": "角色随身物与动作时段没有稳定映射，保持 BLOCKED_MAPPING；PF10 自由语义属后续可选 Agent"
+    },
+    {
+      "id": "N2M08",
+      "domain": "X and Look",
+      "present": [
+        "src/background/look-owners.ts owners",
+        "X #76 schemas/character-assets.schema.json $defs.factSetRef",
+        "X-EXT #89 lifecycle"
+      ],
+      "keys": [
+        "camera_variation",
+        "photographic_color",
+        "lighting",
+        "skin_surface",
+        "female_body",
+        "image_quality",
+        "factSetRef"
+      ],
+      "scope": "自动写回六库与草稿服装不同，X 只读引用为另一候选",
+      "status": "BLOCKED_MAPPING",
+      "gap": "未获 P01–04 批准，与 X 仅对齐候选 id/revision/digest/contract/usePolicy，未接跨计划事实库"
+    },
+    {
+      "id": "N2M09",
+      "domain": "global agent readonly",
+      "present": [
+        "#103 src/background/global-agent.ts readonlyAgentReader/createAgentSession",
+        "#103 src/shared/global-agent.ts ReadRequests/ReadOutputs"
+      ],
+      "keys": [
+        "read_context",
+        "read_storyboard",
+        "read_history",
+        "search_cards",
+        "scopeRevision"
+      ],
+      "scope": "仅 #103；已授权人与镜头读取摘要，非资产全文。read_context locks 来自保存配置",
+      "status": "HOST_EXISTING_READ_SUMMARIES",
+      "gap": "现有投影无事实或可见性，未注册 read_character_facts 等操作；不要添加 G2/G3 权限或用 LookWriter.open/inspect"
+    },
+    {
+      "id": "N2M10",
+      "domain": "visibility and fact store",
+      "present": [],
+      "keys": [
+        "n2-character-facts-v1",
+        "visible",
+        "occluded",
+        "out_of_frame",
+        "unknown",
+        "explicit-remove"
+      ],
+      "scope": "候选合同；两个基线均无正式注册，审批前不接写入",
+      "status": "BLOCKED_MAPPING",
+      "gap": "P04 存储、证据权限、位图/派生数据、操作范围与实际导出闭包待对应 owner 核对"
+    }
+  ],
+  "invariants": [
+    "单一已选卡；fact.cardId、计划地址、实际修订、允许用途都需在宿主读回。未选引用不能进观察视图或请求。",
+    "factId 在事实集唯一，(planId,shotId,factId,revision) 的当前观察唯一，by-shot 控制只按真实稳定键应用。同名、同序号及自由文本不建立引用。",
+    "optionId 须属于真实 fieldId；semantic 是允许的 owner 映射，不从自由文字自动确认。确认和采用需独立真实确认凭证，不能信任客户端布尔。",
+    "schema 仅校形状；宿主检查实际锁、基线值、预览权限、选择摘要、地址存活和允许用途，再进入原事务。候选错误限制在附加动作。",
+    "旧证据查不到返回 unknown。明确本镜移除只能是用户授权操作状态。不得将观察记录或无记录当移除，不下发观察、权限凭证、摘要或未选图。",
+    "业务摘要以宿主 canonical 序列化计算。当前引用对实际本地 ID 校验。备份 copy 如有 ID 重映射，需重建映射后的引用摘要并保留原来源/历史编译，失败零写入。"
+  ]
+}
