@@ -1,0 +1,58 @@
+{
+  "base": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+  "source": "8b36233395c14604fdb1643c3962e277638d422a",
+  "verdicts": {
+    "AR01": "PASS_OFFLINE",
+    "AR06": "PASS_OFFLINE",
+    "AR07/08": "PASS_OFFLINE",
+    "AR09/10": "PASS_OFFLINE",
+    "AR11/12/precheck": "PASS_OFFLINE",
+    "AR13/14": "PASS_OFFLINE",
+    "scope/plan": "PASS_OFFLINE",
+    "AR18": "PASS_OFFLINE",
+    "AR19/20/25/26/facade": "PASS_OFFLINE",
+    "AR17/18/21/22/offline-transport": "PASS_OFFLINE"
+  },
+  "registry": [
+    "lighting",
+    "skin_surface",
+    "female_body",
+    "camera_variation",
+    "image_quality",
+    "photographic_color",
+    "makeup_styling",
+    "pose_expression",
+    "face_morphology",
+    "wardrobe_styling",
+    "scene_styling",
+    "visual_effects"
+  ],
+  "lookOwners": [
+    "lighting",
+    "skin_surface",
+    "female_body",
+    "camera_variation",
+    "image_quality",
+    "photographic_color"
+  ],
+  "candidate": {
+    "writeTransactions": 0,
+    "assetMetaReads": [
+      "chosen",
+      "chosen"
+    ],
+    "jobCount": 0,
+    "ledgerCreated": false,
+    "applyApprovals": 0,
+    "transport": "none"
+  },
+  "controls": {
+    "schema1ReadsReferenceMetadata": true,
+    "schema1Writes": 0,
+    "writerOpenCreatedLedger": true,
+    "writerInspectIssuedApproval": true,
+    "missingSettlementAddedResults": 1,
+    "staleSaveRejected": true,
+    "jobsAfterControls": 0
+  }
+}
