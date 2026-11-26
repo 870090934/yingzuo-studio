@@ -1,0 +1,52 @@
+{
+  "kind": "X_EXT_SYNTHETIC_RESEARCH_ONLY",
+  "baseline": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+  "source": "X-EXT 固定包 #87，沿 #76 与 #72。条件、说明和新增选项文字为本次原创合成夹具。",
+  "license": "本研究自撰文本和合成数据获准在映作私库内用于研究复跑。引用的已有库内容沿原资产归属，不授予外部传播或真实素材调用权限。",
+  "samples": [
+    {
+      "id": "XEXT01",
+      "title": "自然光头肩人像摄影组合",
+      "host": "Template.photography，另以模板正文使用。组合写回限现有六库。",
+      "modules": [
+        {"owner": "camera_variation", "choices": {"focal_length": ["F13"], "shot_size": ["S11"], "height": ["H07"]}},
+        {"owner": "image_quality", "choices": {"sharpness": ["SH03"]}}
+      ],
+      "manual": "自然光取自用户明确给出的场景和当前光照，组合不创建灯层。85 mm 是镜头语言，不能据此推断实际焦距、距离或成片效果。",
+      "guidance": "适合普通头肩像，眼平给稳定对视感，自然锐度避免硬描边。先核眼平和取景范围，再看细发边缘。",
+      "protect": ["独立锁定的焦距", "当前人物身份", "已选参考", "源方案冻结正文"],
+      "negative": "锁定焦距原值时仍尝试写入候选焦距；原 schema 不能无损编码 image_quality 2.0。"
+    },
+    {
+      "id": "XEXT02",
+      "title": "低饱和赤陶短眼线与侧分妆发",
+      "host": "makeup_styling，妆容与发型分别采用，肤质与几何保持所属库。",
+      "owner": "makeup_styling",
+      "choices": {"eyeliner": ["XEXT_FIX_LINER_TERRACOTTA"], "hair_part": ["HA_PART_DEEP"]},
+      "localOption": {
+        "field": "eyeliner",
+        "id": "XEXT_FIX_LINER_TERRACOTTA",
+        "name": "低饱和赤陶短线",
+        "prompt": "上睫根铺一条低饱和赤陶细线，外眼角短收，边缘柔净。沿原眼裂与眼尾角度贴合，不改眼型。",
+        "short_prompt": "低饱和赤陶细眼线，外眼角短收，保原眼型。"
+      },
+      "packageExistingChoice": {"eyeliner": ["MU_LINER_SOFT"], "hair_part": ["HA_PART_DEEP"]},
+      "manual": "眼线沿现有眼裂，已采用肤质仍由 skin_surface；发饰实体和旧发束挂点均需单独确认。",
+      "guidance": "适合有柔和主光的头肩像。赤陶哑细线与眼尾短收负责轮廓，避免把化妆看成抬高眼尾结构。",
+      "protect": ["眼型", "底层肤色和纹理", "面部身份", "已锁发色", "妆容单独采用时的原分缝"],
+      "negative": "跨 owner 改写眼部几何；将只存在于隔离本地库的新选项当作跨库通用项。"
+    },
+    {
+      "id": "XEXT03",
+      "title": "矮凳坐姿与稳定承重",
+      "host": "pose_expression 及现有逐图姿态来源、接触与姿态锁校验。",
+      "owner": "pose_expression",
+      "choices": {"base": ["PE_BASE_SIT"], "weight": ["PE_WEIGHT_SEAT"], "pose_source": ["PE_SOURCE_RECIPE"], "head_turn": ["PE_HEAD_LEFT"]},
+      "custom": {"support_target": "画面配方已确认的稳固矮凳坐面"},
+      "manual": "配方需勾选且有正文；坐面确实存在、可承重并确认接触位置。此例的文字只有支撑用途，不模拟真实对象实例绑定。",
+      "guidance": "适合单人有坐面的室内写照。以坐骨受力和足底为判断依据，头部转向可单独选取，不改机位。",
+      "protect": ["原姿态锁", "已锁转头选择", "机位", "独立场景对象", "身份"],
+      "negative": "缺支撑位置或配方未参与时不得声称预设可直接采用；不能把文字坐凳当作对象 ID。"
+    }
+  ]
+}
