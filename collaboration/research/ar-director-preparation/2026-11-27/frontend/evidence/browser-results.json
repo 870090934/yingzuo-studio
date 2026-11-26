@@ -1,0 +1,35 @@
+{
+  "browser": "148.0.7778.96",
+  "kind": "OFFLINE_PROTOTYPE_ONLY",
+  "checks": [
+    "AR22/23/25 + Keyboard: disconnected workbench, panel focus return, independent entry",
+    "AR02/06/07/12/25/26: explicit scope, text is inert, allowlisted selection, one owner, cancel and confirm",
+    "AR03/11/14: nine shot IDs, stale locally and at confirm, explicit host refusal",
+    "AR04/05/08/09/13: independent shot adoption, typed RGB, unknown backs, nonblocking text",
+    "AR21/22/23: disconnect, no auto retry, collapse during read, cancel, discard late other shot, manual retry"
+  ],
+  "viewports": [
+    {
+      "width": 375,
+      "scrollWidth": 375,
+      "stacked": true
+    },
+    {
+      "width": 570,
+      "scrollWidth": 570,
+      "stacked": true
+    },
+    {
+      "width": 900,
+      "scrollWidth": 900,
+      "stacked": false
+    },
+    {
+      "width": 1280,
+      "scrollWidth": 1280,
+      "stacked": false
+    }
+  ],
+  "httpOrWsRequests": 0,
+  "pageErrors": 0
+}
