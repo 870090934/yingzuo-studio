@@ -76,6 +76,9 @@ export interface Snapshot {
   continuationPrompt?: string;
   faceEdit?: import('./face-morphology').FaceEdit;
   faceIdentityProtected?: true;
+  /** New generation snapshots use selected photos and preserve fields, without sending free-form card descriptions.
+      Older snapshots omit this flag so their frozen instructions can still be compiled verbatim. */
+  omitCardDescription?: true;
 }
 export type JobStatus = 'queued' | 'loading' | 'reversing' | 'generating' | 'done' | 'failed' | 'cancelled' | 'interrupted';
 export type ProgressPhase = 'loading' | 'reversing' | 'generating' | 'saving';

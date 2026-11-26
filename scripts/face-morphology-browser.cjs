@@ -15,6 +15,11 @@ function installCapture(){
    if(m.op==='status')return {connected:true};
    if(m.op==='upload')return {complete:true,received:m.total};
    if(m.op==='submit'){
+    if(m.kind==='reverse'){
+     jobOutputs.set(m.jobId,null);
+     await local.set({['capture:'+m.jobId]:m});
+     return {state:'running'};
+    }
     const {outputs}=await local.get('outputs');
     const output=outputs[jobOutputs.size];
     if(!output)throw Error('test fixture has no output left');
@@ -22,7 +27,11 @@ function installCapture(){
     await local.set({['capture:'+m.jobId]:{...m,outputKey:output.meta.key}});
     return {state:'running'};
    }
-   if(m.op==='query')return {state:'done',outputs:[jobOutputs.get(m.jobId)]};
+   if(m.op==='query'&&m.jobId==='legacy-synthetic-attempt'){
+    await local.set({'legacy-attempt-checked':true});
+    return {state:'failed',error:'旧合成尝试已确认失败'};
+   }
+   if(m.op==='query')return jobOutputs.get(m.jobId)===null?{state:'done',text:'隔离反推合成配方'}:{state:'done',outputs:[jobOutputs.get(m.jobId)]};
    if(m.op==='download'){
     const {outputs}=await local.get('outputs');
     const output=outputs.find(item=>item.meta.key===m.key);
@@ -60,7 +69,8 @@ async function run(){
  }
  async function generate(buttonName,label,count=1){
   const known=new Set((await state()).jobs.map(job=>job.id));
-  await button(buttonName).click();
+  if(typeof buttonName==='function')await buttonName();
+  else await button(buttonName).click();
   const {jobs,creations}=await wait(async()=>{
    const current=await state();
    const jobs=current.jobs.filter(j=>!known.has(j.id));
@@ -115,13 +125,14 @@ async function run(){
   const extensionId=(await fs.readFile(path.join(root,'extension-id.txt'),'utf8')).trim();
   await page.goto('chrome-extension://'+extensionId+'/index.html?standalone=1');
   await button('面部形态').waitFor();
-  const images=await page.evaluate(()=>Array.from({length:16},(_,index)=>{
+  const images=await page.evaluate(()=>Array.from({length:22},(_,index)=>{
    const canvas=document.createElement('canvas');canvas.width=32;canvas.height=24;
    const g=canvas.getContext('2d');g.fillStyle='hsl('+index*21+' 75% 48%)';g.fillRect(0,0,32,24);
    return canvas.toDataURL();
   }));
   const old=await rpc('asset.add',{dataUrl:images[0],name:'既有人物原照',setDraft:false});
-  const existing=await rpc('card.save',{card:{name:'既有卡',sourceIds:[old.id],mainSourceId:old.id}});
+  const oldDescription='肤色必须深铜色；肤质：细干纹；重度磨皮；发型必须高马尾；发色：银灰';
+  const existing=await rpc('card.save',{card:{name:'既有卡',description:oldDescription,sourceIds:[old.id],mainSourceId:old.id}});
   await page.evaluate(outputs=>chrome.storage.local.set({outputs}),images.slice(2).map(png));
   await rpc('prefs.save',{prefs:{quick:{characterId:existing.id,provider:'codex',mode:'prompt',count:1,batch:'variants'}}});
   await rpc('draft.save',{prompt:'时尚编辑写真工作台历史配方',inputs:{source:false,identity:true,recipe:true,decompose:false,white:false}});
@@ -262,8 +273,105 @@ async function run(){
   assert.doesNotMatch(localized.captured.prompt,/时尚编辑写真工作台历史配方|已确认人物三视图|上睑褶皱：/);
   assert.deepEqual((await state()).cards.find(c=>c.id===confirmed.id),confirmed);
 
+  await button('关闭').click();
+  const draft=(await state()).draft;
+  const skin={id:'skin_surface',name:'肤质',text:'原生纹理 TX03'};
+  await rpc('draft.save',{...draft,inputs:{...draft.inputs,identity:true,parameters:[...draft.inputs.parameters??[],skin]}});
+  await rpc('prefs.save',{prefs:{quick:{characterId:existing.id,preserveFrom:{identity:['人物'],reference:[]}}}});
+  await page.reload();
+  const [identityOnly]=await generate('生成','a03-identity-only');
+  assert.deepEqual(identityOnly.captured.images,[{key:png(images[0]).meta.key,role:'identity'}]);
+  assert.match(identityOnly.captured.prompt,/原生纹理 TX03/);
+  assert.doesNotMatch(identityOnly.captured.prompt,/深铜色|细干纹|重度磨皮|高马尾|银灰/);
+  assert.equal(identityOnly.creation.snapshot.identity.description,oldDescription);
+  await button('人物卡保留：发型').click();
+  await button('编辑标签').click();
+  await page.getByLabel('新增人物卡保留标签',{exact:true}).fill('肤色');
+  await button('添加人物卡保留标签').click();
+  await button('完成编辑').click();
+  const [explicit]=await generate('生成','n2-19-explicit-purpose');
+  assert.deepEqual(explicit.captured.images,identityOnly.captured.images);
+  assert.match(explicit.captured.prompt,/保留人物卡：人物、发型、肤色/);
+  assert.match(explicit.captured.prompt,/严格取自第1张人物参考/);
+  assert.doesNotMatch(explicit.captured.prompt,/深铜色|细干纹|重度磨皮|高马尾|银灰/);
+
+  const secondPhoto=await rpc('asset.add',{dataUrl:images[1],name:'附加人物合成原照',setDraft:false});
+  const second=await rpc('card.save',{card:{name:'附加合成卡',description:'肤色必须青绿；发型：利落短发',
+   sourceIds:[secondPhoto.id],mainSourceId:secondPhoto.id,referenceAssetIds:[secondPhoto.id]}});
+  const scopedRequest={kind:'generate',mode:'prompt',provider:'codex',forceNew:true,characterId:existing.id,
+   prompt:'合成摄影检验',inputs:{identity:true,source:false,recipe:true,decompose:false,white:false,parameters:[skin]},
+   preserveFrom:{identity:['人物','发型','肤色'],reference:[]}};
+  const [multiple]=await generate(()=>rpc('job.create',{request:{...scopedRequest,
+   inputs:{...scopedRequest.inputs,additionalCardIds:[second.id]}}}),'a03-additional-card');
+  assert.deepEqual(multiple.captured.images,[...identityOnly.captured.images,{key:png(images[1]).meta.key,role:'identity'}]);
+  assert.match(multiple.captured.prompt,/第2至2张图专属于人物2「附加合成卡」/);
+  assert.match(multiple.captured.prompt,/原生纹理 TX03/);
+  assert.doesNotMatch(multiple.captured.prompt,/深铜色|高马尾|重度磨皮|青绿|利落短发/);
+  assert.equal(multiple.creation.snapshot.additionalIdentities[0].description,second.description);
+
+  const emptyCard=await rpc('card.save',{card:{name:'明确空选合成卡',description:'不应进入请求',
+   sourceIds:[secondPhoto.id],mainSourceId:secondPhoto.id,referenceAssetIds:[]}});
+  const knownJobs=(await state()).jobs.map(job=>job.id).sort();
+  await assert.rejects(()=>rpc('job.create',{request:{...scopedRequest,characterId:emptyCard.id}}),/至少选择一张/);
+  assert.deepEqual((await state()).jobs.map(job=>job.id).sort(),knownJobs);
+  captures['a03-explicit-empty']={enqueued:false,cardId:emptyCard.id};
+
+  const [continued]=await generate(()=>rpc('job.create',{request:{...scopedRequest,characterId:second.id,
+   parentCreationId:identityOnly.creation.id}}),'a03-frozen-parent');
+  assert.equal(continued.creation.snapshot.identity.cardId,existing.id);
+  assert.deepEqual(continued.captured.images,identityOnly.captured.images);
+  assert.doesNotMatch(continued.captured.prompt,/深铜色|高马尾|重度磨皮|青绿|利落短发/);
+
+  const oldSnapshot=structuredClone(identityOnly.creation.snapshot);
+  delete oldSnapshot.omitCardDescription;
+  const oldPrompt=identityOnly.captured.prompt.replace('画面配方：','人物描述（辅助）：'+oldDescription+'\n画面配方：');
+  const legacyJob={...identityOnly.job,id:'legacy-synthetic-job',groupId:'legacy-synthetic-group',
+   nativeId:'legacy-synthetic-attempt',status:'failed',resultIds:[],snapshot:oldSnapshot,effectivePrompt:oldPrompt};
+  await page.evaluate(job=>new Promise((resolve,reject)=>{
+   const request=indexedDB.open('portrait-studio-v1');
+   request.onerror=()=>reject(request.error);
+   request.onsuccess=()=>{
+    const database=request.result;
+    const tx=database.transaction('jobs','readwrite');
+    tx.objectStore('jobs').put(job);
+    tx.oncomplete=()=>{database.close();resolve();};
+    tx.onerror=()=>{database.close();reject(tx.error);};
+   };
+  }),legacyJob);
+  await rpc('job.retry',{id:legacyJob.id});
+  const retried=await wait(async()=>{
+   const job=(await state()).jobs.find(item=>item.id===legacyJob.id);
+   if(job&&(job.status==='failed'||job.status==='interrupted')&&job.nativeId!==legacyJob.nativeId)throw Error(job.error);
+   return job?.status==='done'&&job;
+  });
+  const retryCapture=await page.evaluate(async id=>(await chrome.storage.local.get(id))[id],'capture:'+retried.nativeId);
+  assert.equal(retryCapture.prompt,oldPrompt);
+  assert.deepEqual(retryCapture.images,identityOnly.captured.images);
+  assert.deepEqual(retried.snapshot,oldSnapshot);
+  assert.equal(await page.evaluate(async()=>(await chrome.storage.local.get('legacy-attempt-checked'))['legacy-attempt-checked']),true);
+  captures['a03-old-retry']={oldAttempt:legacyJob.nativeId,oldAttemptChecked:true,job:retried,captured:retryCapture};
+
+  await select('当前人物卡','');
+  const [unselected]=await generate('生成','n2-19-no-card');
+  assert.deepEqual(unselected.captured.images,[]);
+  assert.doesNotMatch(unselected.captured.prompt,/深铜色|细干纹|重度磨皮|高马尾|银灰/);
+  const added=await rpc('asset.add',{dataUrl:images[1],name:'反推合成样片',setDraft:false});
+  const [reverse]=await rpc('job.create',{request:{kind:'reverse',sourceId:added.id,mode:'reference',characterId:existing.id,provider:'codex',forceNew:true,
+   preserveFrom:{identity:['人物','发型'],reference:[]},inputs:{identity:true,source:true,recipe:true,decompose:false,white:false}}});
+  const finishedReverse=await wait(async()=>{
+   const job=(await state()).jobs.find(j=>j.id===reverse.id);
+   if(job?.status==='failed')throw Error(job.error);
+   return job?.status==='done'&&job;
+  });
+  const reverseRequest=await page.evaluate(async id=>(await chrome.storage.local.get(id))[id],'capture:'+finishedReverse.nativeReverseId);
+  assert.deepEqual(reverseRequest.images,[{key:png(images[1]).meta.key,role:'source'}]);
+  assert.match(reverseRequest.prompt,/保留人物卡：人物、发型/);
+  assert.doesNotMatch(reverseRequest.prompt,/深铜色|细干纹|重度磨皮|高马尾|银灰/);
+  assert.equal(finishedReverse.reversePrompt,'隔离反推合成配方');
+  assert.deepEqual((await state()).cards.find(c=>c.id===existing.id),existing);
+  captures['legacy-reverse']={job:finishedReverse,captured:reverseRequest};
+
   if(process.env.FACE_NARROW_SCREENSHOT){
-   await button('关闭').click();
    await page.setViewportSize({width:520,height:830});
    await openCandidates();
    await page.screenshot({path:process.env.FACE_NARROW_SCREENSHOT});
