@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>映作 · 导演侧栏研究</title>
+  <link rel="stylesheet" href="prototype.css">
+  <script defer src="fixtures.js"></script>
+  <script defer src="prototype.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div><p class="eyebrow">映作 · AR-PREP</p><h1>导演侧栏研究</h1></div>
+    <p>离线原型 · 全部数据与回执均为合成示例</p>
+  </header>
+  <main id="layout" class="layout">
+    <section class="workbench panel" aria-labelledby="workbench-title">
+      <div class="heading-row">
+        <h2 id="workbench-title" tabindex="-1">示意工作台</h2>
+        <button id="open-director" aria-controls="director" aria-expanded="false">展开导演侧栏</button>
+      </div>
+      <div class="inputs">
+        <div class="control-field"><label for="case">研究案例</label><select id="case"></select></div>
+        <div class="control-field"><label for="shot">当前镜头</label><select id="shot"></select></div>
+      </div>
+      <p id="shot-note" class="secondary"></p>
+      <div class="control-field"><label for="draft">当前草稿</label><textarea id="draft" rows="4">在当前场景拍摄，保留用户写入的正文。</textarea></div>
+      <p id="draft-version" class="secondary"></p>
+      <section aria-labelledby="adopted-title">
+        <h3 id="adopted-title">已采用的示意参数</h3>
+        <ul id="adopted"></ul>
+      </section>
+      <div class="job">
+        <button id="generate" type="button">工作台生成入口（示意）</button>
+        <span id="job">既有合成任务 J-01 · 处理中</span>
+      </div>
+      <p id="host-status" role="status"></p>
+    </section>
+    <aside id="director" class="director panel" aria-labelledby="director-title" hidden>
+      <div class="heading-row">
+        <h2 id="director-title" tabindex="-1">创作导演</h2>
+        <button id="collapse" type="button">收起侧栏</button>
+      </div>
+      <p id="connection" class="flag"></p>
+      <p id="context" class="secondary"></p>
+      <details id="scope-details">
+        <summary>本轮可用信息</summary>
+        <ul id="scope"></ul>
+      </details>
+      <div class="controls">
+        <button id="connect" type="button">连接合成通道</button>
+        <button id="back-workbench" type="button">返回工作台</button>
+      </div>
+      <form id="request" class="request">
+        <div class="control-field"><label for="intent">创作意图（可选）</label><textarea id="intent" rows="2" placeholder="可以按当前研究案例查看建议"></textarea></div>
+        <div class="controls">
+          <button id="ask" type="submit">查看合成建议</button>
+          <button id="cancel-reply" type="button" hidden>取消回复</button>
+        </div>
+      </form>
+      <p id="status" class="feedback" role="status"></p>
+      <section id="proposal" aria-labelledby="proposal-title" hidden>
+        <h3 id="proposal-title" tabindex="-1">建议与差异</h3>
+        <p id="proposal-note" class="secondary"></p>
+        <div id="cards"></div>
+        <div class="controls footer">
+          <p id="selection" role="status"></p>
+          <button id="review" type="button">打开所选模块确认</button>
+        </div>
+      </section>
+      <details class="lab">
+        <summary>离线情境控制</summary>
+        <div class="control-field"><label for="reply-mode">下次合成回复</label>
+          <select id="reply-mode"><option value="normal">正常</option><option value="slow">延迟</option><option value="error">读取失败</option></select>
+        </div>
+        <div class="control-field"><label for="host-mode">下次示意宿主确认</label>
+          <select id="host-mode"><option value="normal">正常</option><option value="stale">另一窗口先保存</option><option value="error">宿主拒绝</option></select>
+        </div>
+      </details>
+    </aside>
+  </main>
+  <dialog id="confirmation" aria-labelledby="confirmation-title" aria-describedby="confirmation-note">
+    <h2 id="confirmation-title">确认所选差异（模拟宿主）</h2>
+    <p id="confirmation-note"></p>
+    <ul id="confirmation-items"></ul>
+    <div class="controls">
+      <button type="button" id="cancel-apply" autofocus>取消采用</button>
+      <button type="button" id="confirm">确认采用到示意草稿</button>
+    </div>
+  </dialog>
+</body>
+</html>
