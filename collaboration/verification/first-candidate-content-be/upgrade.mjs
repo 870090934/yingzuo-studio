@@ -32,7 +32,7 @@ for(const id of ['PL-F07-01','PL-F07-02','PS25','PS37','PS43','PS31']){
     const legacy={prefs,draft:{prompt:'本镜保留左手持握与六角胸针。',inputs:{identity:true,source:false,recipe:true,white:false,decompose:false}},colorRevision:'original'};
     const local={get:async()=>structuredClone(legacy),set:async()=>{throw Error('Unexpected legacy write');}};
     await db.put('cards',{id:'character',name:'合成测试人物',createdAt:1,updatedAt:2,versions:[],tags:[],description:'',sourceIds:['ref'],mainSourceId:'ref'});
-    const blob=new Blob([Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jC1sAAAAASUVORK5CYII=','base64')],{type:'image/png'});
+    const blob=new Blob([Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGOor68HAAL+AX66JXAlAAAAAElFTkSuQmCC','base64')],{type:'image/png'});
     await db.saveAsset({id:'ref',kind:'portrait',name:'合成测试像素',mime:'image/png',width:1,height:1,size:blob.size,createdAt:1,collection:'',favorite:false,tags:[],blob,thumb:blob});
     const r1=new R1Draft(db,local), oldWriter=new R1Writer(r1);
     const directory=await oldWriter.open(), look=directory.looks.find(l=>l.id===id);
@@ -59,6 +59,9 @@ for(const id of ['PL-F07-01','PL-F07-02','PS25','PS37','PS43','PS31']){
     const job=await restored.get('jobs','old-job'), frozen=original.preview.frozen;
     assert.deepEqual(JSON.parse(JSON.stringify(job.snapshot)),JSON.parse(JSON.stringify(original.snapshot)));
     await verifyFrozenSend(job.snapshot,frozen.selectedText);
+    const restoredWriter=new LookWriter(new LookDraft(restored,local));
+    const restoredReceipt=(await restoredWriter.history(args.creationKey)).receipts.find(r=>r.id===applied.receiptId);
+    assert.equal(restoredReceipt.canUndo,false);
     const pictures=await frozenImageBlobs(restored,frozen);
     assert.equal(pictures.length,1);assert.deepEqual(frozen.attachments.map(a=>a.asset.id),['ref']);
     assert.deepEqual(Buffer.from(await pictures[0].arrayBuffer()),Buffer.from(await blob.arrayBuffer()));
@@ -83,7 +86,7 @@ for(const id of ['PL-F07-01','PL-F07-02','PS25','PS37','PS43','PS31']){
       secondUndo=repeated.state;
       assert.equal(await planLookGeneration(repo,{...request,inputs:(await repo.current()).draft.inputs}),null);
     }
-    result.push({id,negatives,concurrency,secondUndo,sourceRevision:look.revision,currentRevision:current.revision,oldPreview:stale.stopReason?.code??'ok',newPreview:fresh.stopReason?.code??'ok',
+    result.push({id,negatives,concurrency,secondUndo,restoredCanUndo:restoredReceipt.canUndo,sourceRevision:look.revision,currentRevision:current.revision,oldPreview:stale.stopReason?.code??'ok',newPreview:fresh.stopReason?.code??'ok',
       frozenFromBackup:'matches snapshot, text and attachment bytes',activeDraft:active,oldReceiptCanUndo:receipt.canUndo,undoOutcome:undo.state,undoReason:undo.reason?.code??null});
     await reopened.close();
   }finally{await db.close();await restored.close();}

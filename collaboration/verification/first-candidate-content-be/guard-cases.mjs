@@ -15,6 +15,8 @@ export async function guardCases({db,repo,writer,request,receiptId,oldApproval})
     const s=structuredClone(original);
     fn(s);await db.put('meta',{id:lookDraftId,value:s});
   }
+  const variable=builtinLibraries.image_quality.variables.find(v=>v.id===JSON.parse(key).at(-1));
+  const sibling=variable.options.find(o=>!row(original).after.optionIds.includes(o.id)).id;
   const attempted=async(caseId)=>{
     const before=await repo.current();
     let generated,reason;
@@ -31,7 +33,7 @@ export async function guardCases({db,repo,writer,request,receiptId,oldApproval})
     ['missing-approval-record',s=>{delete entry(s).confirmed;}],
     ['foreign-receipt-origin',s=>{s.keys[key].origin.receiptId='unknown-receipt';}],
     ['wrong-operation-generation',s=>{s.keys[key].generation+=':superseded';}],
-    ['wrong-option-same-owner',s=>{row(s).after.optionIds=['unapproved-fixture-option'];}],
+    ['wrong-option-same-owner',s=>{row(s).after.optionIds=[sibling];}],
     ['wrong-effective-key',s=>{row(s).effectiveKey=JSON.stringify(['other-target']);}],
     ['different-attachment',s=>{entry(s).confirmed.attachments[0].asset.id='not-this-selected-image';}],
   ];
