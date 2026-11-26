@@ -1,0 +1,134 @@
+{
+  "status": "PROPOSED_PENDING_FIXED_MAIN_PACKAGE_READBACK",
+  "source": {
+    "authorization": "https://github.com/870090934/yingzuo-studio/pull/50#issuecomment-7204843174",
+    "baseline": "81fd564dfb815d5b5f3ecb886a67d74540bf3383",
+    "installedBaseline": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+    "keyboardFix": "3905d874f933f1baa572794055b75266bc64b1c9",
+    "researchM": "1a42274b1c38973d41b35f1beb02bb4dfd8bdd20",
+    "m13Integrated": "a9d786540016101ad805b064baeb49a3254864b2",
+    "decisionSource": "91d9edc22c42a516d3371b16f54f6fa386e85cff"
+  },
+  "phase": [
+    "freeze_addendum",
+    "readback_fixed_main_package",
+    "implement_in_owned_worktree",
+    "verify_same_package_in_isolated_profile",
+    "handoff"
+  ],
+  "workbench": {
+    "entry": "src/ui/main.tsx -> App -> Workbench",
+    "surfaces": [
+      "standalone",
+      "embedded_return_to_standalone_only"
+    ],
+    "mountPoints": 1,
+    "initialState": "collapsed",
+    "trust": [
+      "sender",
+      "session",
+      "persisted_draft_revision",
+      "selected_reference_purpose",
+      "identity_version",
+      "plan_version"
+    ],
+    "unsupportedSurface": "reason_and_return_to_existing_workbench",
+    "syntheticOnlyDependenciesExcluded": [
+      "src/background/global-agent-g3-fixture.ts",
+      "src/background/global-agent-synthetic.ts",
+      "collaboration/verification/"
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "local_conversation",
+      "state": "requires_production_scope_rpc",
+      "requires": [
+        "minimal_local_projection",
+        "expiry",
+        "revision",
+        "revocation"
+      ]
+    },
+    {
+      "id": "configuration_preview_and_apply",
+      "state": "requires_bound_approval_and_real_owner_mapping",
+      "evidencedIsolatedOwners": [
+        "camera_variation",
+        "lighting"
+      ],
+      "defaults": {
+        "autowrite": false,
+        "autoResubmit": false
+      }
+    },
+    {
+      "id": "bounded_task_control",
+      "state": "blocked_unless_trusted_runtime_and_budget_proven",
+      "defaults": {
+        "remoteGrant": false,
+        "extraAttempts": 0,
+        "autoFallback": false,
+        "autoResubmit": false
+      }
+    },
+    {
+      "id": "browser_restart_resume",
+      "state": "not_mapped"
+    },
+    {
+      "id": "generic_create_asset",
+      "state": "not_mapped"
+    },
+    {
+      "id": "supplier_cancel",
+      "state": "not_verified"
+    }
+  ],
+  "photography": {
+    "authoritativeRegistry": "photographyConfiguratorIds",
+    "owners": [
+      "camera_variation",
+      "photographic_color",
+      "lighting",
+      "skin_surface",
+      "female_body",
+      "image_quality"
+    ],
+    "existingDestinations": [
+      "saved_photography_recipe",
+      "selected_saved_configurators",
+      "current_recipe_selection"
+    ],
+    "stableLightInstancesAlreadyIntegrated": true,
+    "decisions": {
+      "P01": "pending_cross_owner_draft_scope",
+      "P02": "pending_historical_version_checkout_and_editable_restore"
+    }
+  },
+  "verification": {
+    "distribution": "isolated_install_candidate",
+    "baseline": "read-only audit",
+    "candidate": "not_run",
+    "sizes": [
+      320,
+      375,
+      570,
+      1024,
+      1440
+    ],
+    "mainOwns": [
+      "packaging",
+      "isolated_fixture_transport_setup",
+      "install_manifest_hash_and_rollback"
+    ],
+    "reserved": [
+      "real_accounts",
+      "payment",
+      "current_install_overwrite",
+      "personal_data_external_transfer",
+      "schema_migration_without_approval",
+      "publish"
+    ]
+  }
+}
