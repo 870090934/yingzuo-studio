@@ -1,0 +1,299 @@
+[
+  {
+    "id": "formal-fan",
+    "synthetic": true,
+    "revision": "fixture-formal-r1",
+    "facts": [
+      {
+        "id": "formal-coat",
+        "key": "wardrobe.silhouette",
+        "owner": "wardrobe_styling",
+        "value": "前短后长双衣尾燕尾外套",
+        "source": "synthetic-formal-note",
+        "evidence": "TEXT_CONFIRMED",
+        "confirmation": "CONFIRMED",
+        "locked": true
+      },
+      {
+        "id": "formal-cuffs",
+        "key": "wardrobe.sleeveLayers",
+        "owner": "wardrobe_styling",
+        "value": "左右手腕各两层袖口",
+        "source": "synthetic-formal-note",
+        "evidence": "TEXT_CONFIRMED",
+        "confirmation": "CONFIRMED",
+        "locked": true
+      },
+      {
+        "id": "formal-pin",
+        "key": "accessory.attachmentPoint",
+        "owner": "wardrobe_styling",
+        "value": {
+          "entity": "圆胸针",
+          "count": 1,
+          "subjectSide": "LEFT",
+          "anchor": "胸襟"
+        },
+        "source": "synthetic-formal-note",
+        "evidence": "TEXT_CONFIRMED",
+        "confirmation": "CONFIRMED",
+        "locked": true
+      },
+      {
+        "id": "formal-fan",
+        "key": "prop.personal",
+        "owner": "wardrobe_styling",
+        "value": {
+          "entity": "折扇",
+          "count": 1,
+          "shape": "弧形扇边与扇骨"
+        },
+        "source": "synthetic-formal-note",
+        "evidence": "TEXT_CONFIRMED",
+        "confirmation": "CONFIRMED",
+        "locked": true
+      },
+      {
+        "id": "formal-grip",
+        "key": "pose.handContact",
+        "owner": "pose_expression",
+        "value": {
+          "entityId": "formal-fan",
+          "hand": "RIGHT",
+          "contact": "GRIP"
+        },
+        "source": "synthetic-formal-note",
+        "evidence": "TEXT_CONFIRMED",
+        "confirmation": "CONFIRMED",
+        "locked": true
+      }
+    ],
+    "observations": [
+      {
+        "shot": "wide",
+        "factId": "formal-pin",
+        "visibility": "VISIBLE",
+        "basis": "合成说明中正面左襟入画"
+      },
+      {
+        "shot": "side",
+        "factId": "formal-pin",
+        "visibility": "NOT_VISIBLE",
+        "basis": "合成说明指定上臂遮挡"
+      },
+      {
+        "shot": "mirror",
+        "factId": "formal-pin",
+        "visibility": "VISIBLE",
+        "basis": "合成说明指定左襟重新显露"
+      }
+    ],
+    "conflict": {
+      "incoming": "双手插兜",
+      "existing": "formal-grip",
+      "review": "NEEDS_CONFIRMATION",
+      "allowedDecisions": [
+        "保留右手持扇，左手插兜",
+        "经确认后为同一把折扇指定可行放置位置"
+      ]
+    }
+  },
+  {
+    "id": "emerald-pearls",
+    "synthetic": true,
+    "revision": "fixture-emerald-r1",
+    "facts": [
+      {
+        "id": "emerald-cut",
+        "key": "wardrobe.silhouette",
+        "owner": "wardrobe_styling",
+        "value": "收腰连衣裙",
+        "source": "synthetic-emerald-note",
+        "evidence": "TEXT_CONFIRMED",
+        "confirmation": "CONFIRMED",
+        "locked": true
+      },
+      {
+        "id": "emerald-body-color",
+        "key": "wardrobe.intrinsicColor",
+        "owner": "wardrobe_styling",
+        "value": "裙身墨绿",
+        "source": "synthetic-emerald-note",
+        "evidence": "TEXT_CONFIRMED",
+        "confirmation": "CONFIRMED",
+        "locked": true
+      },
+      {
+        "id": "emerald-white-wrap",
+        "key": "wardrobe.intrinsicColor",
+        "owner": "wardrobe_styling",
+        "value": "外披固有色中性白",
+        "source": "synthetic-emerald-note",
+        "evidence": "TEXT_CONFIRMED",
+        "confirmation": "CONFIRMED",
+        "locked": true
+      },
+      {
+        "id": "emerald-pearls",
+        "key": "accessory.formAndCount",
+        "owner": "wardrobe_styling",
+        "value": {
+          "pieceCount": 1,
+          "strandCount": 2,
+          "anchors": [
+            "颈根",
+            "锁骨"
+          ]
+        },
+        "source": "synthetic-emerald-note",
+        "evidence": "TEXT_CONFIRMED",
+        "confirmation": "CONFIRMED",
+        "locked": true
+      }
+    ],
+    "scopedChange": {
+      "allowed": [
+        "wardrobe.material"
+      ],
+      "target": "emerald-white-wrap",
+      "instruction": "只允许外披面料转译",
+      "observation": "冷光可改变画面显色"
+    }
+  },
+  {
+    "id": "badge-pauldron",
+    "synthetic": true,
+    "revision": "fixture-badge-r1",
+    "facts": [
+      {
+        "id": "badge-entity",
+        "key": "accessory.formAndCount",
+        "owner": "wardrobe_styling",
+        "value": 1,
+        "source": "synthetic-badge-note",
+        "evidence": "TEXT_CONFIRMED",
+        "confirmation": "CONFIRMED",
+        "locked": true
+      },
+      {
+        "id": "badge-emission",
+        "key": "accessory.emblemEmission",
+        "owner": "wardrobe_styling",
+        "value": "徽章自身边缘亮线",
+        "source": "synthetic-badge-note",
+        "evidence": "TEXT_CONFIRMED",
+        "confirmation": "CONFIRMED",
+        "locked": true
+      },
+      {
+        "id": "badge-halo",
+        "key": "effects.emissionAndAura",
+        "owner": "visual_effects",
+        "value": "允许胸前局部轻弱光晕",
+        "source": "synthetic-shot-note",
+        "evidence": "TEXT_CONFIRMED",
+        "confirmation": "CONFIRMED",
+        "locked": false
+      },
+      {
+        "id": "badge-pauldron-layers",
+        "key": "accessory.formAndCount",
+        "owner": "wardrobe_styling",
+        "value": "两层肩甲",
+        "source": "synthetic-badge-note",
+        "evidence": "TEXT_CONFIRMED",
+        "confirmation": "CONFIRMED",
+        "locked": true
+      },
+      {
+        "id": "badge-carried",
+        "key": "prop.personal",
+        "owner": "wardrobe_styling",
+        "value": "一只无尖刃的金属数据盒",
+        "source": "synthetic-badge-note",
+        "evidence": "TEXT_CONFIRMED",
+        "confirmation": "CONFIRMED",
+        "locked": true
+      },
+      {
+        "id": "badge-back-joint",
+        "key": "wardrobe.joinery",
+        "owner": "wardrobe_styling",
+        "value": null,
+        "source": "synthetic-front-only",
+        "evidence": "UNKNOWN",
+        "confirmation": "UNCONFIRMED",
+        "locked": false
+      }
+    ]
+  },
+  {
+    "id": "eastern-knot",
+    "synthetic": true,
+    "revision": "fixture-eastern-r1",
+    "facts": [
+      {
+        "id": "eastern-cross",
+        "key": "wardrobe.fastening",
+        "owner": "wardrobe_styling",
+        "value": "交襟斜合",
+        "source": "synthetic-eastern-note",
+        "evidence": "TEXT_CONFIRMED",
+        "confirmation": "CONFIRMED",
+        "locked": true
+      },
+      {
+        "id": "eastern-knot-side",
+        "key": "accessory.attachmentPoint",
+        "owner": "wardrobe_styling",
+        "value": "主体左侧",
+        "source": "synthetic-eastern-note",
+        "evidence": "TEXT_CONFIRMED",
+        "confirmation": "CONFIRMED",
+        "locked": true
+      },
+      {
+        "id": "eastern-headpiece",
+        "key": "accessory.hairpieceEntity",
+        "owner": "wardrobe_styling",
+        "value": "单枚短簪",
+        "source": "synthetic-eastern-note",
+        "evidence": "TEXT_CONFIRMED",
+        "confirmation": "CONFIRMED",
+        "locked": true
+      },
+      {
+        "id": "eastern-hair-anchor",
+        "key": "hair.attachmentPoint",
+        "owner": "makeup_styling",
+        "value": "左侧耳后与发髻边缘接合的既有插入点",
+        "source": "synthetic-eastern-note",
+        "evidence": "TEXT_CONFIRMED",
+        "confirmation": "CONFIRMED",
+        "locked": true
+      }
+    ],
+    "scopedChange": {
+      "allowed": [
+        "wardrobe.material"
+      ],
+      "target": "eastern-cross",
+      "instruction": "仅在已指定交襟衣片做面料转译"
+    },
+    "referenceRoles": [
+      {
+        "id": "background-only",
+        "allow": [
+          "scene.background"
+        ],
+        "conflictsWith": "eastern-knot-side"
+      }
+    ],
+    "proposal": {
+      "status": "SUGGESTION",
+      "source": "concept-style",
+      "target": "eastern-headpiece",
+      "canWrite": []
+    }
+  }
+]

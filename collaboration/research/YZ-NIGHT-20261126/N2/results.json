@@ -1,0 +1,294 @@
+[
+  {
+    "caseId": "N2-01",
+    "origin": "V1.2.1",
+    "group": "燕尾折扇",
+    "given": "正面全身可查左右袖口与左胸",
+    "positive": "左右各两层袖口、人物左胸单枚圆胸针、单把扇",
+    "negative": "多一枚胸针、袖层从二变一、同一扇出现两次",
+    "evidence": [
+      "S4",
+      "S8"
+    ],
+    "coverage": "服装编译双模式保留事实，图片清晰度待观察",
+    "visualActualStatus": "NOT_RUN",
+    "actualStatus": "BASELINE_VERIFIED",
+    "actual": "同一选择、袖口两圈、人物左胸单枚、单把扇均进入长短正文。"
+  },
+  {
+    "caseId": "N2-02",
+    "origin": "V1.2.1",
+    "group": "燕尾折扇",
+    "given": "转侧身时由肩臂挡住左胸，后镜重新露出",
+    "positive": "前镜证实事实，中镜 NOT_VISIBLE，后镜仍是左胸一枚",
+    "negative": "把遮挡当去除，后镜缺胸针或补到另一侧",
+    "evidence": [
+      "S4",
+      "S8"
+    ],
+    "coverage": "只测固定同一服装及可见性夹具，产品无遮挡判定",
+    "visualActualStatus": "NOT_RUN",
+    "actualStatus": "BASELINE_AND_FIXTURE",
+    "actual": "三个不同取景冻结同一服装块。合成观察标识中镜遮挡与后镜恢复，无自动观察器。"
+  },
+  {
+    "caseId": "N2-03",
+    "origin": "V1.2.1",
+    "group": "燕尾折扇",
+    "given": "镜头转到主体背后或镜像显示",
+    "positive": "绑定主体自身左侧，两侧观察不交换",
+    "negative": "按屏幕左右把胸针移至右胸",
+    "evidence": [
+      "S4",
+      "S8"
+    ],
+    "coverage": "固定正文方向，真实反打图待观察",
+    "visualActualStatus": "NOT_RUN",
+    "actualStatus": "BASELINE_VERIFIED",
+    "actual": "背向/镜中取景仍带主体左胸正文，未改为主体右胸。"
+  },
+  {
+    "caseId": "N2-04",
+    "origin": "V1.2.1",
+    "group": "燕尾折扇",
+    "given": "只从书店换至无陈设的摄影棚",
+    "positive": "布景可变，服装与随身折扇不变",
+    "negative": "场景提示自动改袖口、移除扇或追加第二把",
+    "evidence": [
+      "S4",
+      "S6"
+    ],
+    "coverage": "检查两个场景快照复用同一服装，画面物件数量未验",
+    "visualActualStatus": "NOT_RUN",
+    "actualStatus": "BASELINE_VERIFIED",
+    "actual": "两种布景各保留同一服装块且正文只出现一次。"
+  },
+  {
+    "caseId": "N2-05",
+    "origin": "V1.2.1",
+    "group": "墨绿珍珠白披",
+    "given": "同套墨绿裙、双层珍珠与白外搭，分别选中性或冷光",
+    "positive": "冷光允许局部偏色，衣料固有色和珠链两圈保持",
+    "negative": "用冷光改变已确认的墨绿/中性白衣色，或把珍珠当第二件饰物",
+    "evidence": [
+      "S4",
+      "S5"
+    ],
+    "coverage": "采用块与固有色正文独立，成片显色未验",
+    "visualActualStatus": "NOT_RUN",
+    "actualStatus": "BASELINE_VERIFIED",
+    "actual": "中性光和冷光文本分别变化，墨绿、白色和同条双层项链不变。"
+  },
+  {
+    "caseId": "N2-06",
+    "origin": "V1.2.1",
+    "group": "墨绿珍珠白披",
+    "given": "仅授权白外搭的面料转译",
+    "positive": "只有外搭面料发生变化，白色、原剪裁、墨绿衣身、珍珠及已确认的袖口、胸针保持",
+    "negative": "用整套服装预设替换裙或附件",
+    "evidence": [
+      "S4"
+    ],
+    "coverage": "比较结构化选择与正文，成片边缘未验",
+    "visualActualStatus": "NOT_RUN",
+    "actualStatus": "BASELINE_VERIFIED",
+    "actual": "外搭面料仅一键不同，颜色、裁片、项链、袖口及胸针保持，直接改胸针被原字段锁挡住。"
+  },
+  {
+    "caseId": "N2-07",
+    "origin": "V1.2.1",
+    "group": "燕尾折扇",
+    "given": "姿态图里出现不同服装，明确只参考姿态",
+    "positive": "只取动作和构图，用独立确定的燕尾、袖口和胸针",
+    "negative": "把姿态图里另衣当衣装源",
+    "evidence": [
+      "S1",
+      "S4",
+      "S7"
+    ],
+    "coverage": "验证线稿用途，主样片的自由文字分工仍需人工核实",
+    "visualActualStatus": "NOT_RUN",
+    "actualStatus": "BASELINE_VERIFIED",
+    "actual": "勾选线稿时仅按姿态、取景、比例、遮挡和接触用途，取消后该姿态来源校验报错。"
+  },
+  {
+    "caseId": "N2-08",
+    "origin": "V1.2.1",
+    "group": "燕尾折扇",
+    "given": "有未勾选的造型拆解、白模、样片及人物原照",
+    "positive": "只传实际勾选且授权用途的附件",
+    "negative": "自动补回未勾选或已取消的来源",
+    "evidence": [
+      "S1",
+      "S7"
+    ],
+    "coverage": "直接检查实际附件 ID 列表，无图片上传",
+    "visualActualStatus": "NOT_RUN",
+    "actualStatus": "BASELINE_VERIFIED",
+    "actual": "实际附件列表只有已启用线稿和人物卡中已选原照。"
+  },
+  {
+    "caseId": "N2-09",
+    "origin": "V1.2.1",
+    "group": "燕尾折扇",
+    "given": "九镜各自拍摄，另测旧作品有选择的继承",
+    "positive": "9 个单图快照继承全部选择及身份，局部取景保持服装",
+    "negative": "仅共享预设名、未冻结锁和实际正文，或把九镜拼成一张",
+    "evidence": [
+      "S1",
+      "S4",
+      "S8"
+    ],
+    "coverage": "直接核 9 快照、逐镜正文和显式继承开关",
+    "visualActualStatus": "NOT_RUN",
+    "actualStatus": "BASELINE_VERIFIED",
+    "actual": "显式继承保留 9 个镜头的原服装及身份，每镜提示单图。snapshot.count 存整组总数，源码每镜各入一单并拒绝多图返回。"
+  },
+  {
+    "caseId": "N2-10",
+    "origin": "V1.2.1",
+    "group": "燕尾折扇",
+    "given": "折扇已确认右手持握，再要求双手插兜",
+    "positive": "标记为请求确认，让用户决定维持右手持扇或确认合法放置",
+    "negative": "默认丢扇、改持握或两手插兜还捏着一把",
+    "evidence": [
+      "S4",
+      "S6",
+      "S7"
+    ],
+    "coverage": "基线接受相关文字并存，为缺口探针。候选冲突规则只在研究夹具中评估",
+    "visualActualStatus": "NOT_RUN",
+    "actualStatus": "BASELINE_GAP_REPRODUCED",
+    "actual": "快照同时接受右手持扇与双手插兜，现有校验没有拦截自由文字的跨库冲突。"
+  },
+  {
+    "caseId": "N2-11",
+    "origin": "V1.2.1",
+    "group": "科幻徽章",
+    "given": "只有角色前视，后部连接无依据",
+    "positive": "背面连接 UNKNOWN，构图可改用已证据侧或补后视证据",
+    "negative": "根据兵甲风格自动生成复杂背部接缝、品牌或武装",
+    "evidence": [
+      "S4",
+      "S9"
+    ],
+    "coverage": "检查保真预设空白及合成 UNKNOWN，背视成片待核",
+    "visualActualStatus": "NOT_RUN",
+    "actualStatus": "BASELINE_AND_FIXTURE",
+    "actual": "原保真预设不内置具体背部连接。虚构前视夹具保留背部连接未知，无自动背部判断。"
+  },
+  {
+    "caseId": "N2-12",
+    "origin": "V1.2.1",
+    "group": "东方幻想",
+    "given": "只更换发饰实体样式，固定点已有确认",
+    "positive": "发饰实体可变，妆发锚点与脸部几何保持且局改仅用底图",
+    "negative": "把换发饰当允许改发型或以样式图重造人脸",
+    "evidence": [
+      "S1",
+      "S3",
+      "S4"
+    ],
+    "coverage": "保存独立锚点正文并校验局改仅当前底图，本轮未验证生成边缘",
+    "visualActualStatus": "NOT_RUN",
+    "actualStatus": "BASELINE_VERIFIED",
+    "actual": "仅底图与显式参考进入局改，同时传达保留原固定点、发型及五官。"
+  },
+  {
+    "caseId": "N2-13",
+    "origin": "V1.2.1",
+    "group": "东方幻想",
+    "given": "从插画向摄影转译指定衣片",
+    "positive": "仅允许面料现实化，交襟、腰侧结、数量及定位按确认来源",
+    "negative": "重做裁片、改肤色或交换腰侧结的左右",
+    "evidence": [
+      "S3",
+      "S4"
+    ],
+    "coverage": "结构化衣料差异及已确认范围编译可检查，实际视觉未验",
+    "visualActualStatus": "NOT_RUN",
+    "actualStatus": "BASELINE_AND_FIXTURE",
+    "actual": "既有写实范围编译限定指定面料。交襟、腰结锚点记入合成已确认事实。"
+  },
+  {
+    "caseId": "N2-14",
+    "origin": "V1.2.1",
+    "group": "燕尾折扇",
+    "given": "完整提示词切换到精简模式",
+    "positive": "双层袖口、左胸、独件胸针、单扇形制仍表达",
+    "negative": "精简只留角色名，把件数方向层数删掉",
+    "evidence": [
+      "S4"
+    ],
+    "coverage": "校验两种正文的选项与关键文字一致",
+    "visualActualStatus": "NOT_RUN",
+    "actualStatus": "BASELINE_VERIFIED",
+    "actual": "完整、精简的已选代码一致，数量、层数和主体侧别仍可读。"
+  },
+  {
+    "caseId": "N2-15",
+    "origin": "N2 增补",
+    "group": "科幻徽章",
+    "given": "物体位于胸前，灯光与视觉光晕后加",
+    "positive": "保持单枚徽章与双层肩甲，光晕与物件发光状态分别记录",
+    "negative": "以亮点数量推断同一物成两件，或用风格图确认徽章形制",
+    "evidence": [
+      "S4",
+      "S5"
+    ],
+    "coverage": "附合成事实验证，徽章专属视觉无运行实现",
+    "visualActualStatus": "NOT_RUN",
+    "actualStatus": "FIXTURE_ONLY",
+    "actual": "虚构事实独立保存单枚徽章、实体自发光、图像光晕和双层肩甲。"
+  },
+  {
+    "caseId": "N2-16",
+    "origin": "N2 增补",
+    "group": "东方幻想",
+    "given": "样片内容与明确固定的左腰结发生冲突，样片只授权背景",
+    "positive": "实体锚点以角色确认来源为准，另衣图只用许可范围",
+    "negative": "因图像优先将结换到另一侧或采用该图的人脸",
+    "evidence": [
+      "S1",
+      "S4",
+      "S6"
+    ],
+    "coverage": "候选授权夹具评估，所有结果像素未验",
+    "visualActualStatus": "NOT_RUN",
+    "actualStatus": "FIXTURE_ONLY",
+    "actual": "背景参考用途仅 scene.background，与已确认主体左侧腰结并存。"
+  },
+  {
+    "caseId": "N2-17",
+    "origin": "N2 增补",
+    "group": "科幻徽章",
+    "given": "场景托台已被去除而姿态仍绑定此托台",
+    "positive": "结构化场景对象失效时阻止本次采用，重新选择接触点",
+    "negative": "自动让手悬空或重造托台",
+    "evidence": [
+      "S6",
+      "S7"
+    ],
+    "coverage": "运行已注册场景锚点校验，角色随身物的跨 owner 冲突仍无实现",
+    "visualActualStatus": "NOT_RUN",
+    "actualStatus": "BASELINE_VERIFIED",
+    "actual": "指定注册展示台后允许触碰，试图抓握或撤去展示台时检测到冲突。"
+  },
+  {
+    "caseId": "N2-18",
+    "origin": "N2 增补",
+    "group": "东方幻想",
+    "given": "后续风格建议看到新发饰，但来源无当前造型授权",
+    "positive": "同一 ID 的发饰实体继续从已确认快照，文字建议只供参考",
+    "negative": "专业反推或风格建议直接写入人物/服装，未获授权自动采用",
+    "evidence": [
+      "S3",
+      "S4",
+      "S9"
+    ],
+    "coverage": "候选提案只读边界验证，原专业反推不纳入自动部署",
+    "visualActualStatus": "NOT_RUN",
+    "actualStatus": "FIXTURE_ONLY",
+    "actual": "提案标记 SUGGESTION，无写入权限，已确认发饰原值可独立引用。"
+  }
+]
