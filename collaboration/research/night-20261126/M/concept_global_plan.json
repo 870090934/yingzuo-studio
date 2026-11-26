@@ -1,0 +1,74 @@
+{
+  "_kind": "DESIGN_PROPOSAL_NOT_RUNTIME_SCHEMA",
+  "_purpose": "供 X 和 AR 只读咨询；不得视为正式字段、可调用 RPC 或存储格式",
+  "runtimeBaseline": "1fb343f3b7f1e7a120f19ea91281453c54169df5",
+  "control": {
+    "writeAllowed": false,
+    "canAutoGenerate": false,
+    "applyPolicy": "CURRENT_EXISTING_USER_UI_AND_FRESH_CONFIRMATION_ONLY"
+  },
+  "example": {
+    "fixtureOnly": true,
+    "viewKind": "savedPhotographyTemplate",
+    "title": "夜雨霓虹写真（合成研究样例）",
+    "source": {
+      "templateId": "synthetic-template",
+      "templateVersion": 12,
+      "availability": "CURRENT_VERSION_ONLY",
+      "oldVersionReadback": "JOB_FROZEN_CONTEXT_WHEN_AVAILABLE"
+    },
+    "runtimeSurfaces": [
+      {"surface": "configurationWriteback", "scope": "selectedRegisteredPhotographyOwners", "mutatesCurrentDraft": false},
+      {"surface": "workbenchRecipe", "scope": "selectedFullRecipeBody", "mutatesCurrentDraft": true},
+      {"surface": "workbenchModuleSelection", "scope": "proposalOnly", "implemented": false}
+    ],
+    "ownerObservations": [
+      {
+        "ownerId": "camera_variation",
+        "recordedFrom": "template.photography.modules",
+        "libraryVersion": null,
+        "referencedPresetId": null,
+        "state": "NEEDS_CURRENT_REGISTRY_RESOLUTION",
+        "origin": "SAVED_TEMPLATE"
+      },
+      {
+        "ownerId": "photographic_color",
+        "recordedFrom": "template.photography.modules",
+        "libraryVersion": null,
+        "referencedPresetId": null,
+        "state": "NEEDS_LOCAL_PALETTE_REVISION_CHECK",
+        "origin": "SAVED_TEMPLATE"
+      },
+      {
+        "ownerId": "lighting",
+        "recordedFrom": "template.photography.modules",
+        "state": "NEEDS_STABLE_INSTANCE_BINDING",
+        "targetLayerId": null,
+        "origin": "SAVED_TEMPLATE",
+        "preserveLockedInstance": "RESEARCH_REQUIREMENT",
+        "limitation": "v0.1.66 组合保锁不能保证灯层 ID 对齐，见 M13"
+      }
+    ],
+    "draftContext": {
+      "ordinaryDraftRevision": null,
+      "lookLedgerKeyAndRevision": null,
+      "inspectionBinding": "Local expectedDraft / color revision / character checks are scope-specific",
+      "assetUsageChange": "NONE_PROPOSED",
+      "protected": ["characterIdentity", "wardrobeLocks", "handwrittenBody", "unselectedOwners", "existingReferenceRoles"]
+    },
+    "frozenHistory": {
+      "templateReference": "job.snapshot.generationRecipe.id + version",
+      "bodyEvidence": "job.snapshot.prompt and recorded effective prompt when available",
+      "separatelyAdoptedOwnerValues": "job.snapshot.inputs.parameters",
+      "lookEvidence": "job.snapshot.frozenLook when present",
+      "guaranteesAllTemplateChoicesReopen": false
+    }
+  },
+  "consumerNotes": [
+    "库版本、选项和实例 ID 仅使用受支持来源实际解析的结果；null 表示未提供，不默认为已有绑定。",
+    "必须将读取到的已有数据、计算后的当前有效值、可写性和历史冻结事实分别标注。",
+    "若记录或图源失效，仅显示可获得的历史内容与阻断原因；禁止用名称、位置或正文推断缺失身份。",
+    "组合记录本身不携带人物或源图，因此建议接口也不得默认重绑参考用途。",
+    "X 的资产扩展和 N2 的角色事实可分别引用同一角色版本；本样例没有引入角色事实 schema。"
+  ]
+}

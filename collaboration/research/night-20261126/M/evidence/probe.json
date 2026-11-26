@@ -1,0 +1,109 @@
+{
+  "kind": "isolated_production_helpers",
+  "remoteModelRequests": 0,
+  "results": [
+    {
+      "caseId": "M01",
+      "observed": {
+        "owners": [
+          "lighting",
+          "skin_surface",
+          "female_body",
+          "camera_variation",
+          "image_quality",
+          "photographic_color"
+        ],
+        "eightOwnersRejected": true,
+        "oldLibraryRevisionRejected": true,
+        "savedRowFields": [
+          "choice",
+          "id",
+          "libraryVersion",
+          "preset",
+          "text"
+        ]
+      }
+    },
+    {
+      "caseId": "M07",
+      "observed": {
+        "sameTarget": "lamp-A",
+        "newMode": "LC13",
+        "kelvinCleared": true,
+        "neighborUnchanged": true,
+        "kelvinLockProtects": true
+      }
+    },
+    {
+      "caseId": "M13",
+      "observed": {
+        "directMapFollowsId": true,
+        "missingTargetNoChange": true,
+        "lockedCombinationAfterReorder": {
+          "receivingLayer": "lamp-B",
+          "storedBindingTarget": "lamp-A",
+          "acceptedByChoiceValidator": true
+        }
+      }
+    },
+    {
+      "caseId": "M03",
+      "observed": {
+        "editedOwner": "design_palette",
+        "preserved": [
+          "wardrobe_styling",
+          "makeup_styling",
+          "skin_surface",
+          "source",
+          "identity",
+          "prompt"
+        ]
+      }
+    },
+    {
+      "caseId": "M04",
+      "observed": {
+        "individualColorAdoptionPreservesLockedWardrobe": true,
+        "wardrobeCombinationOwnerRegistered": false
+      }
+    },
+    {
+      "caseId": "M08",
+      "observed": {
+        "frozenTemplateVersion": 12,
+        "compiledRecipeAndHandwritten": true,
+        "photoModuleChoicesPromotedToDraftBlocks": false,
+        "independentReferenceOrder": [
+          "synthetic-sample",
+          "synthetic-face"
+        ],
+        "missingRecipeRejected": true
+      }
+    },
+    {
+      "caseId": "M09",
+      "observed": {
+        "independentShots": 3,
+        "keepsFrozenExceptionAndExplicitMask": true,
+        "sharesSelectedRecipeText": true
+      }
+    },
+    {
+      "caseId": "M10",
+      "observed": {
+        "inheritsFrozenIdentity": true,
+        "usesHistoricalContext": true,
+        "reopensCombinationAsEditableModules": false,
+        "originalUntouched": true
+      }
+    },
+    {
+      "caseId": "M14",
+      "observed": {
+        "frozenBodyTemplate": 1,
+        "keepsCardFace": true,
+        "cardUnchanged": true
+      }
+    }
+  ]
+}

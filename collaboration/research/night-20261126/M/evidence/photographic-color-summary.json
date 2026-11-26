@@ -1,0 +1,33 @@
+{
+  "source": "scripts/verify-photographic-color.cjs",
+  "browser": "148.0.7778.96",
+  "status": "passed",
+  "cases": 48,
+  "nativeMessaging": false,
+  "originalReportSHA256": "8ccdfabe7df828634e66f90d85658eedf45c54f1d33d7d89ca768b910a0030c6",
+  "uiBundleSha256": "030ddd306211abb0445100bc0f313d4db85015c30856fbc9ab87b37db5569d99",
+  "backgroundBundleSha256": "555919b666b07df748f869687a7c9c60b26bd21b5d891c48cf7190666a288f5e",
+  "pageErrors": [],
+  "checks": [
+    "30 groups, 37 variables, 24+24 categories, ID search",
+    "All custom variants reopened after browser restart; no pre-adoption asset or draft mutations",
+    "Saved and reapplied five original modules and six including photographic color through Color Studio",
+    "stale record rejected atomically",
+    "unknown module rejected atomically",
+    "duplicate module rejected atomically",
+    "byte budget rejected atomically",
+    "ABA: removed and recreated the identical block in B; old receipt rejected with current draft CAS",
+    "B re-applied identical color without removal, then separately replaced a color; old receipts retired",
+    "Source and character each changed away and back; both old revisions rejected",
+    "Delayed real successful undo reply: two clicks caused one RPC, later handwriting persisted and only the target color reverted",
+    "B changed draft after A read it and before worker CAS; rejected write retained remote text and color",
+    "Same-domain local removal during delayed successful undo retained the local conflict and allowed explicit load of the saved version",
+    "Removing photographic color in a second window retires the stale undo button and retains the handwritten prompt",
+    "A second real workbench window edited the draft; stale color apply rejected, latest text and previous block retained",
+    "Actual workbench block rejected by the background after revision change and deletion; zero submitted jobs",
+    "Single external JSON showed readonly frozen text, no implicit writes; explicit re-adoption created a new local ID and saved a copy",
+    "ZIP-restored stale modules are readonly and rejected by workbench selection, set-default, ordinary enqueue and one-click preparation",
+    "An ambiguous edited color recipe rejects ordinary enqueue and the entire preparation group, with zero queued jobs",
+    "Explicit adoption and cancellation; palette asset revision and weight snapshot; apply/replace/undo; handwritten draft preserved; zero generation jobs"
+  ]
+}
