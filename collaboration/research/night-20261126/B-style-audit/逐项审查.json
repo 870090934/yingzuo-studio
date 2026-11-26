@@ -1,0 +1,5365 @@
+[
+  {
+    "coord": "F01-01",
+    "displayId": "PS01",
+    "name": "高级时尚单主视觉",
+    "researchTitle": "高级时尚主视觉",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready",
+    "runtimeAvailability": "available",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "脸与肩线连成主体，原肩形和翻领线完整。",
+      "肩线外侧至画幅边沿保有一块连通的低信息留白，轮廓有稳定明度差。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F01-02",
+        "controlledContrast": "拉远至整身并把眼神读点转到下摆外线"
+      },
+      {
+        "coord": "F01-05",
+        "controlledContrast": "纵向留白仍在，若宽柔脸光成为主读点则近柔光棚拍"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。拉远至整身并把眼神读点转到下摆外线。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F13"
+        ],
+        "shot_size": [
+          "S09"
+        ],
+        "height": [
+          "H07"
+        ],
+        "depth_of_field": [
+          "P04"
+        ]
+      },
+      "photographic_color": {
+        "PC_C03_VALUE_SEP": [
+          "PC_C03_VALUE_SEP_CLEAR"
+        ],
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      },
+      "lighting": {
+        "CR": [
+          "CR02"
+        ],
+        "SR": [
+          "SR02"
+        ]
+      },
+      "image_quality": {
+        "sharpness": [
+          "SH03"
+        ],
+        "microcontrast": [
+          "MC03"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ],
+        "pores": [
+          "PO02",
+          "PO05"
+        ]
+      },
+      "female_body": {
+        "physics": [
+          "PH08",
+          "PH09"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "可采用单镜摄影参数。留白与背景结构需在当前构图中确认，刊头和文字由后续版式负责。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "短文保原妆服与肤色，却省去刊头等文字外置；复制短文需另带文字许可。",
+    "researchFailureCue": "脸先被衣服高光抢读时下调饰件反光或压背景；画面边缘切断留白时先改构图而非加虚化。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "眼平单人半身时装单幅，肩线与留白分界连贯。",
+      "checkPositions": "定位眼鼻与翻领清晰度、肩外至画边的连续背景。"
+    },
+    "figures": [
+      {
+        "src": "portrait-look/figures/ps01.webp",
+        "role": "原创原理示意",
+        "modelInput": false
+      }
+    ],
+    "researchSourceIds": [
+      "P01",
+      "NIKON-PORTRAIT"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P2",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f01-01.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-content.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": [
+        "image_quality/microcontrast/MC03",
+        "skin_surface/pores/PO02",
+        "skin_surface/pores/PO05"
+      ]
+    },
+    "evidenceSelector": {
+      "rows.id": "PS01"
+    }
+  },
+  {
+    "coord": "F01-02",
+    "displayId": "PL-F01-02",
+    "name": "极简廓形时装",
+    "researchTitle": "极简廓形时装",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready",
+    "runtimeAvailability": "available",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "肩、袖、腰与下摆外线可顺着空面一直读到鞋。",
+      "主体两侧负空间连续，不被强对比道具切断。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F01-01",
+        "controlledContrast": "同衣装收至半身，眼神与肩领成为主读点"
+      },
+      {
+        "coord": "F01-04",
+        "controlledContrast": "不变姿态，只收小主光面积使墙影转硬，才接近雕塑时装"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同衣装收至半身，眼神与肩领成为主读点。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F12"
+        ],
+        "shot_size": [
+          "S05"
+        ],
+        "composition": [
+          "C06"
+        ],
+        "depth_of_field": [
+          "P05"
+        ]
+      },
+      "lighting": {
+        "CR": [
+          "CR02"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "sharpness": [
+          "SH03"
+        ]
+      },
+      "photographic_color": {
+        "PC_C03_VALUE_SEP": [
+          "PC_C03_VALUE_SEP_CLEAR"
+        ],
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "两版保留全身、留白与脚影；短文省缝线细节，衣摆轮廓仍可判。",
+    "researchFailureCue": "下摆遮鞋导致轮廓断开时改相机距离，禁止拉长腿补构图。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "候选主图为单人全身，简洁连续背景。",
+      "checkPositions": "定位肩袖边界和下摆脚边。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "P01",
+      "NIKON-PORTRAIT"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P3",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f01-02.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F01-02"
+    }
+  },
+  {
+    "coord": "F01-03",
+    "displayId": "PL-F01-03",
+    "name": "奢华商业美妆",
+    "researchTitle": "奢华商业美妆",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready",
+    "runtimeAvailability": "available",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "颊上宽高光仍有纹理，鼻尖和唇峰不过曝。",
+      "珠宝高光小而集中，皮肤亮区和金属反射有明显尺度差。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F01-05",
+        "controlledContrast": "同一张脸放宽取景，减小饰件窄高光的存在感"
+      },
+      {
+        "coord": "F01-01",
+        "controlledContrast": "移焦至肩线衣领并让连续空域承担读序"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同一张脸放宽取景，减小饰件窄高光的存在感。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F13"
+        ],
+        "shot_size": [
+          "S11"
+        ],
+        "depth_of_field": [
+          "P04"
+        ]
+      },
+      "lighting": {
+        "SR": [
+          "SR08"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX02"
+        ],
+        "pores": [
+          "PO05"
+        ]
+      },
+      "image_quality": {
+        "highlights": [
+          "HI01"
+        ],
+        "sharpness": [
+          "SH03"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "两版都能检查颊面宽亮与饰件小亮点；用同一饰件检测缩小后是否仍可辨。",
+    "researchFailureCue": "皮肤发塑料时保留纹理并减修饰；眼与唇不能自动重画。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "真人头肩，皮肤和现有饰件均清楚。",
+      "checkPositions": "看颧侧宽亮区和金属小高光。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "PROFOTO-BEAUTY",
+      "NIKON-PORTRAIT"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P3",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f01-03.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F01-03"
+    }
+  },
+  {
+    "coord": "F01-04",
+    "displayId": "PL-F01-04",
+    "name": "硬光雕塑时装",
+    "researchTitle": "硬光雕塑时装",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready-partial",
+    "runtimeAvailability": "partial",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "身上和墙上的影缘均清晰、方向相容。",
+      "亮面塑造衣料折线，暗面仍能辨认身体轮廓。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F01-02",
+        "controlledContrast": "保持衣服轮廓与墙距，放大光源直至墙影软化"
+      },
+      {
+        "coord": "F01-05",
+        "controlledContrast": "同灯轴比较墙影和鼻影边缘，柔光应有连续半影"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。保持衣服轮廓与墙距，放大光源直至墙影软化。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F10"
+        ],
+        "shot_size": [
+          "S06"
+        ]
+      },
+      "lighting": {
+        "SD": [
+          "SD05"
+        ],
+        "CR": [
+          "CR03"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "microcontrast": [
+          "MC03"
+        ],
+        "sharpness": [
+          "SH03"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [
+      {
+        "owner": "lighting",
+        "variable": "LS",
+        "options": [
+          "LS06"
+        ],
+        "scope": "当前已确认的具体光源实例；缺绑定则回光影编辑器",
+        "method": "manual-in-owner"
+      },
+      {
+        "owner": "lighting",
+        "variable": "LH",
+        "options": [
+          "LH02"
+        ],
+        "scope": "同一已确认光源实例；保持该灯源所选 LS 与原方向",
+        "method": "manual-in-owner"
+      }
+    ],
+    "runtimeLimitation": "硬主灯仍需当前真实光源实例绑定。 请到对应专业配置器单独设置：裸灯硬光、硬光。 妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "短文保硬墙影但省暗面灰度和“现有墙面”；灯、墙已确认才有可重复的对照。",
+    "researchFailureCue": "阴影发死黑应降低光比，不全幅抬亮丢投影。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "至少有一截清楚墙面与全身上段同框。",
+      "checkPositions": "同时观察袖口硬影和背景投影方向。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "PROFOTO-HARD",
+      "P01"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P2",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f01-04.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F01-04"
+    }
+  },
+  {
+    "coord": "F01-05",
+    "displayId": "PL-F01-05",
+    "name": "高级柔光棚拍",
+    "researchTitle": "高级柔光棚拍",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready",
+    "runtimeAvailability": "available",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "面颊宽亮区到下颌阴影过渡平滑，有可读脸部体积。",
+      "眼部有明确焦点，肤理仍完整，鼻梁不存在一条重锐化白边。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F01-03",
+        "controlledContrast": "在同一大面光下收紧面部、分离珠宝小高光"
+      },
+      {
+        "coord": "F01-04",
+        "controlledContrast": "仅缩小光源视尺寸，颊影、墙影变清晰"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。在同一大面光下收紧面部、分离珠宝小高光。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F13"
+        ],
+        "shot_size": [
+          "S10"
+        ],
+        "depth_of_field": [
+          "P04"
+        ]
+      },
+      "lighting": {
+        "CR": [
+          "CR02"
+        ],
+        "SR": [
+          "SR03"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "microcontrast": [
+          "MC02"
+        ],
+        "sharpness": [
+          "SH03"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "短文保眼与肤理，未带衣领和脸同一自然深度；检查焦面而非仅加柔化。",
+    "researchFailureCue": "改成无阴影磨皮无从辨识时调主辅比，保 TX03。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "棚内单幅中近景，干净而有皮肤纹理。",
+      "checkPositions": "检查鼻影和暗侧脸颊梯度。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "NIKON-PORTRAIT",
+      "PROFOTO-ART"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P3",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f01-05.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F01-05"
+    }
+  },
+  {
+    "coord": "F01-06",
+    "displayId": "PL-F01-06",
+    "name": "当代街头时装",
+    "researchTitle": "当代街头时装",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready",
+    "runtimeAvailability": "available",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "人物动线和街道方向可解释，脚踏路面。",
+      "服装主要剪裁在动态中仍清楚，建筑竖线提供场景秩序。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F01-02",
+        "controlledContrast": "固定衣装和路面，停止行进，回到两侧连续空面读廓形"
+      },
+      {
+        "coord": "F01-01",
+        "controlledContrast": "固定背景，收至眼神肩领并取消行进留位"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。固定衣装和路面，停止行进，回到两侧连续空面读廓形。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F08"
+        ],
+        "shot_size": [
+          "S07"
+        ],
+        "depth_of_field": [
+          "P05"
+        ],
+        "composition": [
+          "C02"
+        ]
+      },
+      "lighting": {
+        "SD": [
+          "SD07"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "sharpness": [
+          "SH03"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "长短均保剪裁和落脚；短文弱化立柱与街道关系，勿凭“街头”添店招。",
+    "researchFailureCue": "街景抢主体时减少背景亮点，保持现场标识许可。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "单人街头时装中全景，建筑线与衣装同时清楚。",
+      "checkPositions": "衣摆和着地脚为观察点。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "NIKON-PORTRAIT",
+      "P01"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P3",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f01-06.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F01-06"
+    }
+  },
+  {
+    "coord": "F02-01",
+    "displayId": "PL-F02-01",
+    "name": "韩系清透写真",
+    "researchTitle": "韩系清透写真",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready",
+    "runtimeAvailability": "available",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "眼眉边缘清楚，浅色背景和脸仍有轮廓区分。",
+      "颊部无青灰染色，肤理在近景仍呈细孔与色差。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F02-02",
+        "controlledContrast": "同人物引入手与衣料互动，放宽环境，改变阅读重心"
+      },
+      {
+        "coord": "F02-03",
+        "controlledContrast": "同窗撤前向补光，留侧影与桌手接触"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同人物引入手与衣料互动，放宽环境，改变阅读重心。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F11"
+        ],
+        "shot_size": [
+          "S11"
+        ],
+        "depth_of_field": [
+          "P04"
+        ]
+      },
+      "lighting": {
+        "CR": [
+          "CR02"
+        ],
+        "SR": [
+          "SR03"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX02"
+        ]
+      },
+      "image_quality": {
+        "microcontrast": [
+          "MC02"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "两版均保浅背景和眼眉，短版省去颊面与背景明度差；白墙同亮须单查。",
+    "researchFailureCue": "若统一同类脸或全脸变粉，保留原人物与肤色锁并去掉风格化妆词。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "自然人物头肩，浅背景、清晰眼眉和颊部纹理并存。",
+      "checkPositions": "检查眼角和面颊的连续肤色。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "NIKON-PORTRAIT",
+      "NIKON-WINDOW"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P3",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f02-01.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F02-01"
+    }
+  },
+  {
+    "coord": "F02-02",
+    "displayId": "PL-F02-02",
+    "name": "柔甜纯欲写真",
+    "researchTitle": "柔甜纯欲写真",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready",
+    "runtimeAvailability": "available",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "眼神和放松的手在同一阅读区，身体没有广角拉伸。",
+      "宽亮颊面及衣料缓慢过渡，生活背景保一处材质线索。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F02-01",
+        "controlledContrast": "同衣装收成头肩、减手势与生活接触"
+      },
+      {
+        "coord": "F02-06",
+        "controlledContrast": "保持同一室内，降低暗侧填光，使支点和暗纹主导"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同衣装收成头肩、减手势与生活接触。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F10"
+        ],
+        "shot_size": [
+          "S09"
+        ],
+        "depth_of_field": [
+          "P03"
+        ]
+      },
+      "lighting": {
+        "CR": [
+          "CR02"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX02"
+        ]
+      },
+      "image_quality": {
+        "microcontrast": [
+          "MC02"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "两版都限定成年；短文省家具线，应保手与已存在材质的关系。",
+    "researchFailureCue": "衣料被默认改薄或紧身时恢复原衣装并取消额外动作建议。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "已同意当次范围的成年单半身。",
+      "checkPositions": "手与织物接触和眼神清晰度。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "NIKON-WINDOW",
+      "NIKON-PORTRAIT"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P3",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f02-02.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F02-02"
+    }
+  },
+  {
+    "coord": "F02-03",
+    "displayId": "PL-F02-03",
+    "name": "自然窗光纪实",
+    "researchTitle": "自然窗光纪实",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready",
+    "runtimeAvailability": "available",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "窗侧亮、背窗侧暗，鼻下影和桌缘接触影同向合理。",
+      "手的动作依附真实道具，窗、桌与人物的距离可从半身景辨认。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F02-01",
+        "controlledContrast": "同窗改宽正补，撤掉桌沿与手的叙事焦点"
+      },
+      {
+        "coord": "F02-06",
+        "controlledContrast": "同室内靠近机位，改以肩肘支点和暗布读序"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同窗改宽正补，撤掉桌沿与手的叙事焦点。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F08"
+        ],
+        "shot_size": [
+          "S09"
+        ],
+        "height": [
+          "H07"
+        ],
+        "depth_of_field": [
+          "P05"
+        ]
+      },
+      "lighting": {
+        "SD": [
+          "SD07"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "sharpness": [
+          "SH03"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [
+      {
+        "owner": "lighting",
+        "variable": "LS",
+        "options": [
+          "LS03"
+        ],
+        "scope": "当前已确认的具体光源实例；缺绑定则回光影编辑器",
+        "method": "manual-in-owner"
+      }
+    ],
+    "runtimeLimitation": "请到对应专业配置器单独设置：自然窗光。 妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "两版均写窗位、桌边动作；孤立人像无窗桌时不可把简报当场景事实。",
+    "researchFailureCue": "窗拍成无方向白面时减少正补光；道具悬空时先回到接触动作配方，不加强清晰度掩盖错误。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "单幅窗边半身，真实接触动作，两侧阴影符合窗位。",
+      "checkPositions": "标记脸颊亮暗交界与手扶道具的压影。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "NIKON-WINDOW",
+      "R02-S03"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P2",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f02-03.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F02-03"
+    }
+  },
+  {
+    "coord": "F02-04",
+    "displayId": "PL-F02-04",
+    "name": "手机随手抓拍",
+    "researchTitle": "手机随手抓拍",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready",
+    "runtimeAvailability": "available",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "主要动作瞬间清楚，构图略偏仍有合理空间。",
+      "背景保手机式自然清晰范围，边缘无强人像抠像断面。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F02-03",
+        "controlledContrast": "固定动作与窗，把轻偏手持改稳定机位、突出可定位窗光"
+      },
+      {
+        "coord": "F02-02",
+        "controlledContrast": "保持人和地点，把瞬时偏构图改成有准备的手衣互动"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。固定动作与窗，把轻偏手持改稳定机位、突出可定位窗光。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F07"
+        ],
+        "shot_size": [
+          "S10"
+        ],
+        "composition": [
+          "C12"
+        ],
+        "depth_of_field": [
+          "P09"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "compression": [
+          "JC03"
+        ],
+        "highlights": [
+          "HI02"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "短版保手机景深，额外写“稍偏构图”，长版未明说；按实际画幅确认。",
+    "researchFailureCue": "AI 人像打成抠像景深时恢复 P09，若广角拉脸让主体离边并后移。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "真实生活动作截帧感的单幅手机照片。",
+      "checkPositions": "观察画面边缘脸部比例和背景轮廓。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "APPLE-CAMERA",
+      "NIKON-PORTRAIT"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P3",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f02-04.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F02-04"
+    }
+  },
+  {
+    "coord": "F02-05",
+    "displayId": "PL-F02-05",
+    "name": "清爽海岸写真",
+    "researchTitle": "清爽海岸写真",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready",
+    "runtimeAvailability": "available",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "发尾、衣缘轻向同一风向移动，身体有合理落脚。",
+      "海面与天空亮度有层次，皮肤没有由海青带来的全身色偏。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F02-04",
+        "controlledContrast": "同岸边同人物改随机偏构图，使动作抢过地平线"
+      },
+      {
+        "coord": "F02-03",
+        "controlledContrast": "在同一临海窗口保持动作，只让窗侧影和手物联系取代风向读点"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同岸边同人物改随机偏构图，使动作抢过地平线。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F08"
+        ],
+        "shot_size": [
+          "S07"
+        ],
+        "depth_of_field": [
+          "P06"
+        ]
+      },
+      "lighting": {
+        "SR": [
+          "SR08"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "highlights": [
+          "HI01"
+        ],
+        "sharpness": [
+          "SH03"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "短文保风向和海天，省中全景、原日光；原装和肤色锁仍须独立保留。",
+    "researchFailureCue": "若自动把皮肤染海青，取消整体色相；用已有海景颜色而不改人物肤色。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "真实海岸单人照片，有风向和落脚。",
+      "checkPositions": "定位发梢方向和海面高光。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "NIKON-PORTRAIT",
+      "APPLE-CAMERA"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P3",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f02-05.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F02-05"
+    }
+  },
+  {
+    "coord": "F02-06",
+    "displayId": "PL-F02-06",
+    "name": "私房氛围写真",
+    "researchTitle": "私房氛围写真",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready",
+    "runtimeAvailability": "available",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "手肘和肩背有实际支撑，视点亲近但不改变比例。",
+      "光从可定位的单侧来，暗部留布料与家具接缝。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F02-02",
+        "controlledContrast": "同房间、同姿态提高暗侧填光，改突出手与衣料互动"
+      },
+      {
+        "coord": "F02-03",
+        "controlledContrast": "固定支点放宽视点纳入窗、桌和日常动作"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同房间、同姿态提高暗侧填光，改突出手与衣料互动。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F10"
+        ],
+        "shot_size": [
+          "S09"
+        ],
+        "depth_of_field": [
+          "P04"
+        ]
+      },
+      "lighting": {
+        "CR": [
+          "CR03"
+        ],
+        "SD": [
+          "SD07"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "noise": [
+          "DN02"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "两版均保成年、侧光、支点和暗面材质；道具需已有。",
+    "researchFailureCue": "把私房理解为换衣和身体变形时先恢复来源绑定再采用取景。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "同意的成年室内摄影，光线与空间联系自然。",
+      "checkPositions": "检查手肘接触、脸与家具阴影。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "NIKON-WINDOW",
+      "NIKON-PORTRAIT"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P3",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f02-06.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F02-06"
+    }
+  },
+  {
+    "coord": "F03-01",
+    "displayId": "PL-F03-01",
+    "name": "夜间直闪 CCD",
+    "researchTitle": "夜间直闪 CCD",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready",
+    "runtimeAvailability": "available",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "近处人物显著亮于远景，鼻下及邻近墙影都能追溯至一个近轴光源。",
+      "亮面少数高光有边界截断，暗部细噪主要出现在低照区，眼眉仍清楚。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F03-02",
+        "controlledContrast": "同夜景同衣，改变拍摄者与手臂视点，保住光色"
+      },
+      {
+        "coord": "F03-05",
+        "controlledContrast": "同构图只把近轴闪改成有方向的造型硬闪，比较鼻影与墙影相对方位"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同夜景同衣，改变拍摄者与手臂视点，保住光色。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F08"
+        ],
+        "shot_size": [
+          "S10"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "sensor": [
+          "SE03"
+        ],
+        "highlights": [
+          "HI05"
+        ],
+        "noise": [
+          "DN08"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [
+      {
+        "owner": "lighting",
+        "variable": "LS",
+        "options": [
+          "LS04"
+        ],
+        "scope": "当前已确认的具体光源实例；缺绑定则回光影编辑器",
+        "method": "manual-in-owner"
+      },
+      {
+        "owner": "lighting",
+        "variable": "LH",
+        "options": [
+          "LH02"
+        ],
+        "scope": "同一已确认光源实例；保持该灯源所选 LS 与原方向",
+        "method": "manual-in-owner"
+      }
+    ],
+    "runtimeLimitation": "请到对应专业配置器单独设置：相机直闪、硬光。 同一目标 highlights 只允许一项，HI05／HI06 同时选必须拒绝。 未绑定近闪灯时仅提供手动设置，可采用的画质不签发光源。 妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "长短均写已确认的单一近轴闪、近亮远暗与局部截断；曝光响应只表示外观。",
+    "researchFailureCue": "如果出现第二方向的硬影，回 Lighting 删除未确认灯位；如果脸像涂脏，降低噪点并保原生皮肤。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "同一张近闪夜景既见鼻下投影又见远景衰减，记录成像模拟来源。",
+      "checkPositions": "标脸部少数高光和远景暗噪点；不附相框贴片。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "R02-S01",
+      "R02-S02"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P2",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f03-01.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F03-01"
+    }
+  },
+  {
+    "coord": "F03-02",
+    "displayId": "PL-F03-02",
+    "name": "千禧数码自拍",
+    "researchTitle": "千禧数码自拍",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready",
+    "runtimeAvailability": "available",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "头肩与前伸手的距离关系符合自拍，没有手因为广角占满画面。",
+      "亮部较早受到动态范围限制，但环境仍清楚，照片内无相纸边或贴片。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F03-01",
+        "controlledContrast": "同人同夜景将本人持机换为第三者近轴闪，辨手臂透视"
+      },
+      {
+        "coord": "F03-05",
+        "controlledContrast": "锁定主体衣装，仅从自拍臂距退至能看剪裁与墙影的视点"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同人同夜景将本人持机换为第三者近轴闪，辨手臂透视。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F09"
+        ],
+        "shot_size": [
+          "S10"
+        ],
+        "composition": [
+          "C13"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "dynamic_range": [
+          "DR02"
+        ],
+        "compression": [
+          "JC04"
+        ],
+        "noise": [
+          "DN08"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "长短都有自拍视点；40mm 等效未必给出相同透视，需另看实际持机距离。",
+    "researchFailureCue": "身体变形时退持机/裁取而不改头身比；不要用相册边框代替成像。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "无贴片的独立数码自拍照片。",
+      "checkPositions": "检查前伸手、人物及背景的透视关系和亮部截断。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "R02-S01",
+      "APPLE-CAMERA"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P3",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f03-02.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F03-02"
+    }
+  },
+  {
+    "coord": "F03-03",
+    "displayId": "PL-F03-03",
+    "name": "日系负片胶片",
+    "researchTitle": "日系负片胶片",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready",
+    "runtimeAvailability": "available",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "白衣或天空亮度逐渐收拢，仍能看到薄亮处的层次。",
+      "颗粒细而不呈彩噪，肤色与周围色保持自然差异。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F03-04",
+        "controlledContrast": "同场地保肤色与衣料，把均匀日光过渡改成冷暖空间分区"
+      },
+      {
+        "coord": "F03-06",
+        "controlledContrast": "保持同一明度及颗粒，只退出彩色，检验色相与灰阶的分别"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同场地保肤色与衣料，把均匀日光过渡改成冷暖空间分区。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F10"
+        ],
+        "shot_size": [
+          "S09"
+        ],
+        "depth_of_field": [
+          "P05"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "sensor": [
+          "SE05"
+        ],
+        "highlights": [
+          "HI03"
+        ],
+        "grain": [
+          "FG03"
+        ],
+        "microcontrast": [
+          "MC02"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "两版保留负片亮端、细颗粒；“胶片”不可理解为已证明实物底片。",
+    "researchFailureCue": "粗颗粒掩眼时减颗粒强度并保当前锐度。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "真实自然光中景，白面高光与细颗粒可定位。",
+      "checkPositions": "看白衣亮区以及脸侧颗粒是否均匀克制。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "FUJI-NEG",
+      "KODAK-PORTRA"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P3",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f03-03.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F03-03"
+    }
+  },
+  {
+    "coord": "F03-04",
+    "displayId": "PL-F03-04",
+    "name": "港风夜色人像",
+    "researchTitle": "港风夜色人像",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready",
+    "runtimeAvailability": "available",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "暖面与冷远景有空间来源及接缝，不能整脸混成彩虹。",
+      "暗部衣料可辨，街灯亮端渐roll不直截。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F03-01",
+        "controlledContrast": "同人同街保持色系，将侧灯改近轴光，比较亮部滚降和近远衰减"
+      },
+      {
+        "coord": "F03-03",
+        "controlledContrast": "保相同衣装和负片响应，撤远景冷暖分区，比夜色纵深"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同人同街保持色系，将侧灯改近轴光，比较亮部滚降和近远衰减。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F10"
+        ],
+        "shot_size": [
+          "S10"
+        ],
+        "depth_of_field": [
+          "P04"
+        ]
+      },
+      "lighting": {
+        "CR": [
+          "CR03"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "sensor": [
+          "SE05"
+        ],
+        "highlights": [
+          "HI03"
+        ],
+        "grain": [
+          "FG04"
+        ],
+        "blacks": [
+          "BL03"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "短文中“夜街/原灯点”仍在，冷暖位置和人灯动机压缩；避免仅靠夜景辨风格。",
+    "researchFailureCue": "统一霓虹滤镜压改肤色时回保色条，先确保物理光源可定位。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "真人夜色肖像，街灯来源和浅暗处仍可读。",
+      "checkPositions": "看脸部侧亮与后灯位置，区别 CCD 的轴向影。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "P03",
+      "KODAK-PORTRA",
+      "NIKON-WINDOW"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P2",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f03-04.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F03-04"
+    }
+  },
+  {
+    "coord": "F03-05",
+    "displayId": "PL-F03-05",
+    "name": "复古时装闪光",
+    "researchTitle": "复古时装闪光",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready-partial",
+    "runtimeAvailability": "partial",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "硬闪影缘与服装褶反射处同向且衣料仍能读。",
+      "背景受控，影缘以外有可读黑位，网噪不覆盖衣纹。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F03-01",
+        "controlledContrast": "同人衣墙只改闪光离轴程度，看鼻侧与衣褶高光方向"
+      },
+      {
+        "coord": "F03-04",
+        "controlledContrast": "保夜色与服装，令背景实景灯点取代造型墙影"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同人衣墙只改闪光离轴程度，看鼻侧与衣褶高光方向。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F10"
+        ],
+        "shot_size": [
+          "S06"
+        ]
+      },
+      "lighting": {
+        "SD": [
+          "SD05"
+        ],
+        "SR": [
+          "SR08"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "highlights": [
+          "HI03"
+        ],
+        "grain": [
+          "FG03"
+        ],
+        "sharpness": [
+          "SH03"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [
+      {
+        "owner": "lighting",
+        "variable": "LS",
+        "options": [
+          "LS06"
+        ],
+        "scope": "当前已确认的具体光源实例；缺绑定则回光影编辑器",
+        "method": "manual-in-owner"
+      }
+    ],
+    "runtimeLimitation": "硬闪灯实例回 Lighting 手动确认。 请到对应专业配置器单独设置：裸灯硬光。 妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "长版说轻复古胶片过渡，短版说细颗粒；不能用颗粒替代硬闪的方向证据。",
+    "researchFailureCue": "近处过曝扩大至整脸时减闪强和反光，避免高光再叠加描述。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "单人受控商业照片，背景清晰短影。",
+      "checkPositions": "对照衣摆折射与墙影，暗侧仍见衣料。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "R02-S02",
+      "PROFOTO-HARD"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P2",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f03-05.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F03-05"
+    }
+  },
+  {
+    "coord": "F03-06",
+    "displayId": "PL-F03-06",
+    "name": "黑白银盐肖像",
+    "researchTitle": "黑白银盐肖像",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready",
+    "runtimeAvailability": "available",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "黑衣和背景有灰阶差，脸在中间调可见纹理。",
+      "颗粒非彩噪，亮脸与最暗部的细节都有层。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F03-03",
+        "controlledContrast": "同造型同光维持滚降与细颗粒，只恢复彩色"
+      },
+      {
+        "coord": "F03-05",
+        "controlledContrast": "同灰阶固定配色，仅将造型侧光改为硬闪墙影"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同造型同光维持滚降与细颗粒，只恢复彩色。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F13"
+        ],
+        "shot_size": [
+          "S11"
+        ]
+      },
+      "lighting": {
+        "CR": [
+          "CR03"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "sensor": [
+          "SE07"
+        ],
+        "color_science": [
+          "CS14"
+        ],
+        "grain": [
+          "FG08"
+        ],
+        "blacks": [
+          "BL03"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "若肤色或衣装锁包括成片颜色，CS14/SE07 必须取消或由使用者独立改锁。 妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "短版省去黑白需明确选择；当前服装固有色锁与黑白冲突时须拒绝。",
+    "researchFailureCue": "先处理光比与黑位，不能靠全局强对比制造银盐效果。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "有真实黑白工序或明确模拟标记的单人照片。",
+      "checkPositions": "比对颊的中灰与深背景、暗衣之间的分离。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "ILFORD-HP5",
+      "NIKON-PORTRAIT"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P2",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f03-06.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F03-06"
+    }
+  },
+  {
+    "coord": "F04-01",
+    "displayId": "PS07",
+    "name": "孤立人物剧照",
+    "researchTitle": "孤立人物剧照",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready",
+    "runtimeAvailability": "available",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "人物偏离中心，一段连续空域从人物连到已有叙事落点。",
+      "前后空间遮挡、脚下接触影和光池的方向均可解释。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F04-02",
+        "controlledContrast": "同房间同动作，保落点但让近处物体遮住中景，改读三层"
+      },
+      {
+        "coord": "F04-04",
+        "controlledContrast": "保持取景，只降低照度并改以面部动机光为读点"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同房间同动作，保落点但让近处物体遮住中景，改读三层。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F08"
+        ],
+        "shot_size": [
+          "S04"
+        ],
+        "height": [
+          "H07"
+        ],
+        "depth_of_field": [
+          "P06"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      },
+      "lighting": {
+        "CR": [
+          "CR03"
+        ],
+        "SD": [
+          "SD02",
+          "SD07"
+        ]
+      },
+      "image_quality": {
+        "sharpness": [
+          "SH03"
+        ],
+        "microcontrast": [
+          "MC02"
+        ],
+        "noise": [
+          "DN02"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ],
+        "pores": [
+          "PO05"
+        ],
+        "retouch": [
+          "RT01"
+        ]
+      },
+      "female_body": {
+        "physics": [
+          "PH08",
+          "PH09"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "可采用单镜摄影参数。已有门洞、光池或视线由当前场景和姿态提供。冷暖关系随已确认环境保留。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "短文保妆服和接触影，省原身份与原环境冷暖；这两项仍依赖卡和色锁。",
+    "researchFailureCue": "如果门与多个灯都抢戏，移除一个叙事线索或降低次要亮点，不添加海报黑边。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "单人剧照，门框或光池为唯一画外线索。",
+      "checkPositions": "检查空域连通性、人物与地面相接及落点。"
+    },
+    "figures": [
+      {
+        "src": "portrait-look/figures/ps07.webp",
+        "role": "原创原理示意",
+        "modelInput": false
+      }
+    ],
+    "researchSourceIds": [
+      "P03",
+      "P04"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P2",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f04-01.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-content.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": [
+        "image_quality/noise/DN02",
+        "image_quality/sharpness/SH03",
+        "skin_surface/pores/PO05",
+        "skin_surface/retouch/RT01"
+      ]
+    },
+    "evidenceSelector": {
+      "rows.id": "PS07"
+    }
+  },
+  {
+    "coord": "F04-02",
+    "displayId": "PL-F04-02",
+    "name": "戏剧性层景肖像",
+    "researchTitle": "戏剧性层景肖像",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready",
+    "runtimeAvailability": "available",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "前景确实遮到中景的一部分且方向一致，不能像漂浮框。",
+      "人物眼或姿态清晰，后景层的光或透视可见。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F04-01",
+        "controlledContrast": "同场移动机位让遮挡出幅，突出已有门洞这个落点"
+      },
+      {
+        "coord": "F04-03",
+        "controlledContrast": "固定人物和构图，把真实遮挡换成镜面内成像，看几何是否反转"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同场移动机位让遮挡出幅，突出已有门洞这个落点。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F10"
+        ],
+        "shot_size": [
+          "S07"
+        ],
+        "composition": [
+          "C10"
+        ],
+        "depth_of_field": [
+          "P05"
+        ]
+      },
+      "lighting": {
+        "SD": [
+          "SD07"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "sharpness": [
+          "SH03"
+        ]
+      },
+      "photographic_color": {
+        "PC_C03_VALUE_SEP": [
+          "PC_C03_VALUE_SEP_CLEAR"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "长短都要求实体遮边，短文省各层接触影；不能用平面遮罩冒充近物。",
+    "researchFailureCue": "前景遮脸无法读身份时调整机位而非补一张脸。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "一张由真实门框或前景分层的剧照。",
+      "checkPositions": "定位前景遮挡边和后层收束。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "P03",
+      "P04"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P3",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f04-02.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F04-02"
+    }
+  },
+  {
+    "coord": "F04-03",
+    "displayId": "PL-F04-03",
+    "name": "悬疑倒影人像",
+    "researchTitle": "悬疑倒影人像",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready-partial",
+    "runtimeAvailability": "partial",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "镜面有物理边界，照面内只出现同一个人的结构与左右映射。",
+      "实像与反射视线、高度与前后尺度能够对应。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F04-02",
+        "controlledContrast": "同镜同人移机让反射出幅，仅保实体遮挡"
+      },
+      {
+        "coord": "F04-06",
+        "controlledContrast": "不动灯色，移角让镜像退为不完整亮缘，核对第二人形是否消失"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同镜同人移机让反射出幅，仅保实体遮挡。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F10"
+        ],
+        "shot_size": [
+          "S10"
+        ],
+        "depth_of_field": [
+          "P06"
+        ],
+        "composition": [
+          "C09"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "highlights": [
+          "HI01"
+        ],
+        "sharpness": [
+          "SH03"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "六库只保证摄影建议，需要用户提供镜面几何，未接入自动镜面编辑。 妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "两版保留唯一人物与真镜框；短文没写姿态须匹配，检查左右映射和饰件侧别。",
+    "researchFailureCue": "生成第二个人时改用已确认的镜面关系说明，不把反射单独绑定人物。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "同一人和完整可解释镜面的一张单幅。",
+      "checkPositions": "检查镜边、左右饰件与镜内肩线。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "P03",
+      "NIKON-PORTRAIT"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P2",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f04-03.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F04-03"
+    }
+  },
+  {
+    "coord": "F04-04",
+    "displayId": "PL-F04-04",
+    "name": "低照度暗调电影",
+    "researchTitle": "低照度暗调电影",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready",
+    "runtimeAvailability": "available",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "面部亮点和侧影由同一动机光确定。",
+      "主要暗部仍有物料和接触边，非全黑轮廓。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F04-01",
+        "controlledContrast": "同场用一处已有亮点引出人物视线，单纯低照不等于叙事孤立"
+      },
+      {
+        "coord": "F04-05",
+        "controlledContrast": "同脸同光向放大已有亮边的扩散，眼部焦点不动"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同场用一处已有亮点引出人物视线，单纯低照不等于叙事孤立。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F11"
+        ],
+        "shot_size": [
+          "S10"
+        ]
+      },
+      "lighting": {
+        "CR": [
+          "CR04"
+        ],
+        "SD": [
+          "SD03"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "blacks": [
+          "BL03"
+        ],
+        "highlights": [
+          "HI02"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "短文保单动机光与暗部可读，省实际眼鼻受光；不要把黑位压死当达标。",
+    "researchFailureCue": "如果眼不可辨，先调整补光或黑位，不全局提亮场景。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "一张真实暗调人物剧照，显出动机灯与灰阶。",
+      "checkPositions": "定位鼻下及深色衣料暗折。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "ASC-SHADOW",
+      "NIKON-WINDOW"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P3",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f04-04.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F04-04"
+    }
+  },
+  {
+    "coord": "F04-05",
+    "displayId": "PL-F04-05",
+    "name": "浪漫电影柔光",
+    "researchTitle": "浪漫电影柔光",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready",
+    "runtimeAvailability": "available",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "漫射仅使亮边过渡变宽，主体双眼仍清楚。",
+      "人物与背景有物理远近，柔光不跨越复杂配件轮廓。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F04-06",
+        "controlledContrast": "同脸同光，改变为局部玻璃反光，比较光晕是否有独立表面"
+      },
+      {
+        "coord": "F04-04",
+        "controlledContrast": "同机位减少扩散，面部转折改由局部动机光承担"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同脸同光，改变为局部玻璃反光，比较光晕是否有独立表面。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F12"
+        ],
+        "shot_size": [
+          "S09"
+        ],
+        "depth_of_field": [
+          "P03"
+        ]
+      },
+      "lighting": {
+        "SR": [
+          "SR03"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "diffusion": [
+          "DF03"
+        ],
+        "sharpness": [
+          "SH03"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "短文保眼与原衣料，省去场景接触和“仅扩展已有亮边”；看柔化是否越界。",
+    "researchFailureCue": "脸糊时减扩散，调整真实光比而非纹理磨皮。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "主图为单人自然场景中的有源柔光摄影。",
+      "checkPositions": "检查亮边扩散范围与眼眉/发际边缘。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "ASC-SHADOW",
+      "PROFOTO-ART"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P2",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f04-05.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F04-05"
+    }
+  },
+  {
+    "coord": "F04-06",
+    "displayId": "PL-F04-06",
+    "name": "回忆感电影肖像",
+    "researchTitle": "回忆感电影肖像",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready-partial",
+    "runtimeAvailability": "partial",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "眼与常用身份结构稳定，反光只在少数亮缘或画外侧。",
+      "亮部有轻微滚降或光晕，仍可辨原动作及场景拍摄方向。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F04-05",
+        "controlledContrast": "保场景与眼部焦点，去玻璃反光只留侧逆亮边扩散"
+      },
+      {
+        "coord": "F04-03",
+        "controlledContrast": "同人同玻璃转角至镜像读得出完整对应；回忆款只留边缘亮带"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。保场景与眼部焦点，去玻璃反光只留侧逆亮边扩散。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F10"
+        ],
+        "shot_size": [
+          "S10"
+        ],
+        "depth_of_field": [
+          "P04"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "diffusion": [
+          "DF02"
+        ],
+        "highlights": [
+          "HI04"
+        ],
+        "sharpness": [
+          "SH03"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "真实反射通过场景和机位设置；无自动额外图层。 妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "短版保单人和边缘，省“真实窗反光”，不能据此新建第二曝光层。",
+    "researchFailureCue": "出现另一张脸先撤叠影语义，回已有透明介质设计。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "独立拍摄的轻反射人像，屏蔽反光覆盖眼位。",
+      "checkPositions": "看眼与反光重叠是否低，亮带归属是否合理。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "NIKON-DOUBLE",
+      "ASC-SHADOW"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P2",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f04-06.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F04-06"
+    }
+  },
+  {
+    "coord": "F05-01",
+    "displayId": "PS19",
+    "name": "阈限空房间肖像",
+    "researchTitle": "阈限空房间肖像",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready",
+    "runtimeAvailability": "available",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "单人占幅较小，层次仍能由人物与门槛的尺度关系判断。",
+      "重复缝、墙角及地面接触影有连续透视，空域不靠雾和广泛失焦产生。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F05-06",
+        "controlledContrast": "同一空廊换到中轴，让重复节拍压过大片静止空面"
+      },
+      {
+        "coord": "F05-02",
+        "controlledContrast": "同房同人把读点移至巨窗和连续窗光，空白不靠压黑或加雾"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同一空廊换到中轴，让重复节拍压过大片静止空面。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F07"
+        ],
+        "shot_size": [
+          "S04"
+        ],
+        "height": [
+          "H07"
+        ],
+        "depth_of_field": [
+          "P07"
+        ],
+        "composition": [
+          "C14"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      },
+      "lighting": {
+        "CR": [
+          "CR02"
+        ],
+        "SD": [
+          "SD07"
+        ]
+      },
+      "image_quality": {
+        "sharpness": [
+          "SH03"
+        ],
+        "microcontrast": [
+          "MC02"
+        ],
+        "diffusion": [
+          "DF01"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ],
+        "pores": [
+          "PO05"
+        ],
+        "retouch": [
+          "RT01"
+        ]
+      },
+      "female_body": {
+        "physics": [
+          "PH08",
+          "PH09"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "可采用单镜摄影参数。门槛、墙面或重复结构由当前场景提供，既有色彩锁继续有效。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "短文保几何及接触影，省身份、妆服、底色与均匀漫射；确认已有空房后使用。",
+    "researchFailureCue": "出现人物拉伸就后移或换 35mm；墙线过度散焦改深景深，并避免自动生成用途明显的标牌。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "环境全景，先读重复墙缝、后读尺度人物。",
+      "checkPositions": "检查门槛与人物比例、地面接触影。"
+    },
+    "figures": [
+      {
+        "src": "portrait-look/figures/ps19.webp",
+        "role": "原创原理示意",
+        "modelInput": false
+      }
+    ],
+    "researchSourceIds": [
+      "P08",
+      "LOC-EMPTY"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P2",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f05-01.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-content.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": [
+        "image_quality/sharpness/SH03",
+        "lighting/CR/CR02",
+        "skin_surface/pores/PO05",
+        "skin_surface/retouch/RT01"
+      ]
+    },
+    "evidenceSelector": {
+      "rows.id": "PS19"
+    }
+  },
+  {
+    "coord": "F05-02",
+    "displayId": "PL-F05-02",
+    "name": "巨窗柔梦肖像",
+    "researchTitle": "巨窗柔梦肖像",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready-partial",
+    "runtimeAvailability": "partial",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "窗框高度和人物比例形成清楚的大尺度。",
+      "侧窗亮带在地面连续，轮廓柔和但眼和服装无白雾。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F05-01",
+        "controlledContrast": "固定窗与人，降低窗带方向性，重复墙缝优先"
+      },
+      {
+        "coord": "F05-03",
+        "controlledContrast": "同房同机位保持正常窗人尺度，只让一个获准非人物件比例异常"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。固定窗与人，降低窗带方向性，重复墙缝优先。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F08"
+        ],
+        "shot_size": [
+          "S04"
+        ],
+        "composition": [
+          "C09"
+        ],
+        "depth_of_field": [
+          "P06"
+        ]
+      },
+      "lighting": {
+        "CR": [
+          "CR02"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "highlights": [
+          "HI03"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [
+      {
+        "owner": "lighting",
+        "variable": "LS",
+        "options": [
+          "LS03"
+        ],
+        "scope": "当前已确认的具体光源实例；缺绑定则回光影编辑器",
+        "method": "manual-in-owner"
+      }
+    ],
+    "runtimeLimitation": "窗或窗口建筑不可由当前 Look 自动创建。 请到对应专业配置器单独设置：自然窗光。 妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "短文保窗框、尺度和地面亮带，省原窗来源及衣发无雾；显式核窗实例。",
+    "researchFailureCue": "背景自动换成另一扇窗时回锁定场景；亮面无细节时减少高光溢出。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "真人与巨大窗同幅、有真实入射光的单张主视觉。",
+      "checkPositions": "检查窗框相对高度和带光脚边。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "NIKON-WINDOW",
+      "LOC-EMPTY"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P2",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f05-02.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F05-02"
+    }
+  },
+  {
+    "coord": "F05-03",
+    "displayId": "PL-F05-03",
+    "name": "空间尺度错位",
+    "researchTitle": "空间尺度错位",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready-partial",
+    "runtimeAvailability": "partial",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "目标非人物件明显异于正常比例，脚和影呈现真实尺度。",
+      "衣装、肘膝和五官与原主体一致，无透视拉长替代复杂空间。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F05-02",
+        "controlledContrast": "同布景正常比例的大窗替换异常物体的相对尺度，人体不动"
+      },
+      {
+        "coord": "F05-06",
+        "controlledContrast": "同房同比例，把异常物恢复正常，用门框节拍制造陌生"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同布景正常比例的大窗替换异常物体的相对尺度，人体不动。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F08"
+        ],
+        "shot_size": [
+          "S04"
+        ],
+        "depth_of_field": [
+          "P07"
+        ],
+        "composition": [
+          "C14"
+        ]
+      },
+      "lighting": {
+        "SD": [
+          "SD07"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "sharpness": [
+          "SH03"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "对象大小编辑需要手动场景或后期操作，当前六库只采用摄影底图。 妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "短文“大物异尺度”省“已确认”；尤其不可放大身体来满足尺度差。",
+    "researchFailureCue": "若变形落到人物，撤销尺度指令，仅选装置实际目标。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "带确定非人物装置的实拍或有来源授权合成效果。",
+      "checkPositions": "检查人物尺度和大物阴影接触。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "LOC-EMPTY",
+      "P08"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P2",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f05-03.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F05-03"
+    }
+  },
+  {
+    "coord": "F05-04",
+    "displayId": "PL-F05-04",
+    "name": "迷幻光学梦境",
+    "researchTitle": "迷幻光学梦境",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready-partial",
+    "runtimeAvailability": "partial",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "同一脸在中央完整，异常只在一侧边缘或既有亮点。",
+      "亮点柔化或折射有物理位置，不像全幅彩色滤镜。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F05-05",
+        "controlledContrast": "同光同景把局部折射换为背景实点光，人物边缘不再折移"
+      },
+      {
+        "coord": "F05-02",
+        "controlledContrast": "同窗同脸取消边缘光学体，只由连续窗带制造柔梦"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同光同景把局部折射换为背景实点光，人物边缘不再折移。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F11"
+        ],
+        "shot_size": [
+          "S11"
+        ],
+        "depth_of_field": [
+          "P04"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "halo": [
+          "HB05"
+        ],
+        "diffusion": [
+          "DF03"
+        ],
+        "sharpness": [
+          "SH03"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "独立折射体和遮罩无当前自动适配，通过实际景片和机位处理。 妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "两版保脸，短版省去亮缘/透明体“已确认”；不得凭文字加玻璃或新脸。",
+    "researchFailureCue": "出现重复人脸即去额外叠影；以真实透明体位置代替全幅效果。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "一张真人摄影，明确一处光学边界。",
+      "checkPositions": "看边缘异常起止及双眼清晰。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "NIKON-DOUBLE",
+      "ASC-SHADOW"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P2",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f05-04.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F05-04"
+    }
+  },
+  {
+    "coord": "F05-05",
+    "displayId": "PL-F05-05",
+    "name": "超凡天光",
+    "researchTitle": "超凡天光",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready",
+    "runtimeAvailability": "available",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "背景点光有近远大小差异，密度不覆盖五官。",
+      "发肩亮缘有真实方向，亮点和面部主体各有层次。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F05-04",
+        "controlledContrast": "固定光色，将远景点光改为单侧透明体折射"
+      },
+      {
+        "coord": "F05-02",
+        "controlledContrast": "固定场景，只让方向性的窗带取代离散远光，比较近远层次"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。固定光色，将远景点光改为单侧透明体折射。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F10"
+        ],
+        "shot_size": [
+          "S06"
+        ],
+        "depth_of_field": [
+          "P03"
+        ]
+      },
+      "lighting": {
+        "SR": [
+          "SR06"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "halo": [
+          "HB08"
+        ],
+        "highlights": [
+          "HI03"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "短文保顶侧光与人物后方亮点，省“已有”；“可用”不能代替灯层确认。",
+    "researchFailureCue": "全身发白时减扩散；没有真实散点则先准备场景，不在脸上补星图。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "真人有真灯位和空间点光的幻想摄影。",
+      "checkPositions": "看发肩亮缘和背景散点的深度。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "GETTY-LUMEN",
+      "PROFOTO-ART"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P2",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f05-05.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F05-05"
+    }
+  },
+  {
+    "coord": "F05-06",
+    "displayId": "PL-F05-06",
+    "name": "诡丽静止梦境",
+    "researchTitle": "诡丽静止梦境",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready",
+    "runtimeAvailability": "available",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "至少三道真实线性重复边界形成轴向空间。",
+      "人物只有一位，在画幅有稳定接触点且未成为第二个重复形状。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F05-01",
+        "controlledContrast": "同走廊离开中轴，留连续大空面，降低门洞节拍"
+      },
+      {
+        "coord": "F05-03",
+        "controlledContrast": "保持同轴不动，只改一个已确认道具的尺度，其他仍正常"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同走廊离开中轴，留连续大空面，降低门洞节拍。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F07"
+        ],
+        "shot_size": [
+          "S04"
+        ],
+        "composition": [
+          "C07"
+        ],
+        "depth_of_field": [
+          "P07"
+        ]
+      },
+      "lighting": {
+        "SD": [
+          "SD07"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "diffusion": [
+          "DF01"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "短文保重复门框和单人，完整才明确不能重复人物；计数与落脚应共同检查。",
+    "researchFailureCue": "走廊循环换成重复身体时，撤拼贴和镜像语义回真实空间。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "原实景真人单幅，看重复结构，不要求任何复合特效。",
+      "checkPositions": "标注三条边界与脚底关系。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "P08",
+      "LOC-EMPTY"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P3",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f05-06.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F05-06"
+    }
+  },
+  {
+    "coord": "F06-01",
+    "displayId": "PL-F06-01",
+    "name": "吸血鬼浪漫",
+    "researchTitle": "吸血鬼浪漫",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready",
+    "runtimeAvailability": "available",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "暗色衣料仍分层，有限酒红与肤色之间无全幅强染。",
+      "小高光落在真实配件，眼部保一个明确读点。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F06-03",
+        "controlledContrast": "同服装与背景，改变已有粉彩面的读序，比较酒红点缀与暗色大形"
+      },
+      {
+        "coord": "F06-05",
+        "controlledContrast": "保暗红与肤色，只让已有背后光形在中轴集中"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同服装与背景，改变已有粉彩面的读序，比较酒红点缀与暗色大形。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F13"
+        ],
+        "shot_size": [
+          "S10"
+        ]
+      },
+      "lighting": {
+        "CR": [
+          "CR04"
+        ],
+        "SR": [
+          "SR02"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "blacks": [
+          "BL03"
+        ],
+        "sharpness": [
+          "SH03"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "短文保酒红有限、暗衣有层，省“限当前衣物或背景”；别新增红唇或染肤。",
+    "researchFailureCue": "全图变红先撤全局色词，回已确认证据；需要真实暗红物件才显示。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "成年真人没采用夸张重染或伤效的暗黑照片。",
+      "checkPositions": "定位酒红所在和最暗织物的分层。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "MET-COSTUME",
+      "PROFOTO-HARD"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P2",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f06-01.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F06-01"
+    }
+  },
+  {
+    "coord": "F06-02",
+    "displayId": "PS25",
+    "name": "瓷糖恋人",
+    "researchTitle": "瓷糖恋人",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready-partial",
+    "runtimeAvailability": "partial",
+    "productKind": "technique",
+    "sourceVisualCriteria": [
+      "全身保留真实皮肤、原衣形和饰件位置。",
+      "局部饰件出现顺曲面亮带，细裂与霜粒收在非皮肤饰面边缘。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F06-03",
+        "controlledContrast": "原人原衣原色，只移除既有饰件薄釉亮带和霜粒，看是否仅剩粉暗色块"
+      },
+      {
+        "coord": "F06-04",
+        "controlledContrast": "同一构图，移焦至已存在的独立硬质道具，人体皮肤持续真实"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。原人原衣原色，只移除既有饰件薄釉亮带和霜粒，看是否仅剩粉暗色块。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F10"
+        ],
+        "shot_size": [
+          "S05"
+        ],
+        "depth_of_field": [
+          "P04"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      },
+      "lighting": {
+        "CR": [
+          "CR02"
+        ],
+        "SR": [
+          "SR08"
+        ]
+      },
+      "image_quality": {
+        "sharpness": [
+          "SH03"
+        ],
+        "microcontrast": [
+          "MC03"
+        ],
+        "noise": [
+          "DN01"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX02"
+        ]
+      },
+      "female_body": {
+        "physics": [
+          "PH08",
+          "PH09"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "当前可采用摄影底图的参数。薄釉、细裂和糖霜只供非皮肤饰件参考，人体、妆发、衣装与道具由各自来源确认。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "产品长短都是摄影底与分镜检查；均未写 #49 局部釉层许可。独立给简报时须带 limitation，不能按“瓷”改皮肤。",
+    "researchFailureCue": "脸上出现裂纹先撤掉材质层并检查对象绑定，不靠补写负向词掩盖。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "全身照片展示饰件位置与真实皮肤，另独立近景校验 XS。",
+      "checkPositions": "标记材质亮带与细裂起止，避免任何皮肤重叠。"
+    },
+    "figures": [
+      {
+        "src": "portrait-look/figures/ps25.webp",
+        "role": "原创原理示意",
+        "modelInput": false
+      },
+      {
+        "src": "portrait-look/figures/met-guan-glaze.webp",
+        "role": "馆藏工艺/画法参考",
+        "modelInput": false
+      }
+    ],
+    "researchSourceIds": [
+      "P09",
+      "P11"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P1",
+    "rubric": {
+      "视觉可区分度": 1,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f06-02.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-content.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": [
+        "camera_variation/depth_of_field/P04",
+        "image_quality/microcontrast/MC03",
+        "image_quality/noise/DN01"
+      ]
+    },
+    "evidenceSelector": {
+      "rows.id": "PS25"
+    }
+  },
+  {
+    "coord": "F06-03",
+    "displayId": "PL-F06-03",
+    "name": "粉彩哥特",
+    "researchTitle": "粉彩哥特",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready",
+    "runtimeAvailability": "available",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "至少一块粉彩色面与清楚暗形同幅，彼此不糊。",
+      "皮肤真实，黑色与粉彩交界有可读衣纹。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F06-02",
+        "controlledContrast": "同色同饰件，在获准饰面加入曲面釉光；粉与黑交界不变"
+      },
+      {
+        "coord": "F06-01",
+        "controlledContrast": "同衣服压低粉彩面、突出有限酒红和暗衣纹理，勿换衣辨风格"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同色同饰件，在获准饰面加入曲面釉光；粉与黑交界不变。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F11"
+        ],
+        "shot_size": [
+          "S06"
+        ],
+        "depth_of_field": [
+          "P05"
+        ]
+      },
+      "lighting": {
+        "CR": [
+          "CR02"
+        ],
+        "SR": [
+          "SR08"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "sharpness": [
+          "SH03"
+        ]
+      },
+      "photographic_color": {
+        "PC_C03_VALUE_SEP": [
+          "PC_C03_VALUE_SEP_CLEAR"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "短文省“当前”粉暗布置，若衣色被锁不可为构成粉彩色面改衣。",
+    "researchFailureCue": "全幅变紫时撤整体偏色，重新按实际服装区域审视。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "真人衣装体现已确认的两种色面，独立主图无贴片。",
+      "checkPositions": "标两种明度/色度，黑饰件边不消失。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "MET-COSTUME",
+      "PROFOTO-BEAUTY"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P2",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f06-03.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F06-03"
+    }
+  },
+  {
+    "coord": "F06-04",
+    "displayId": "PL-F06-04",
+    "name": "诡甜娃娃写真",
+    "researchTitle": "诡甜娃娃写真",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready",
+    "runtimeAvailability": "available",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "人物的眼、皮肤和关节保持真实成年人特征。",
+      "道具材质或僵直方向与人物柔性动作不同，二者边界明确。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F06-02",
+        "controlledContrast": "同人物与配件，将读点从既有娃娃的刚性改为饰件表面亮带"
+      },
+      {
+        "coord": "F06-03",
+        "controlledContrast": "同配色消弱道具硬度与手的接触，只读暗形及粉彩块"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同人物与配件，将读点从既有娃娃的刚性改为饰件表面亮带。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F10"
+        ],
+        "shot_size": [
+          "S09"
+        ],
+        "depth_of_field": [
+          "P05"
+        ]
+      },
+      "lighting": {
+        "SR": [
+          "SR07"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "sharpness": [
+          "SH03"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "两版都写成年；短文省“已确认”与手接触，禁止凭短文多添道具或改人体关节。",
+    "researchFailureCue": "画面把真人幼龄化或硬化时删除娃娃面部语义，仅保物件属性。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "有确权道具和成年人像的独立照片。",
+      "checkPositions": "检查成年五官、关节和物件接触。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "MET-COSTUME",
+      "NIKON-PORTRAIT"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P2",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f06-04.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F06-04"
+    }
+  },
+  {
+    "coord": "F06-05",
+    "displayId": "PL-F06-05",
+    "name": "堕落圣像",
+    "researchTitle": "堕落圣像",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready",
+    "runtimeAvailability": "available",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "颈肩在画面中轴稳定，背后亮形独立且不贴覆头发。",
+      "暗衣与光轮保持边界离散，主体脸仍有细节。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F06-01",
+        "controlledContrast": "同人同暗衣与场地，使背后亮形退出中轴，只留局部眼饰亮点"
+      },
+      {
+        "coord": "F06-03",
+        "controlledContrast": "同布景将重点移至粉暗色面，保原装并消弱中轴光形"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同人同暗衣与场地，使背后亮形退出中轴，只留局部眼饰亮点。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F12"
+        ],
+        "shot_size": [
+          "S10"
+        ],
+        "composition": [
+          "C07"
+        ]
+      },
+      "lighting": {
+        "CR": [
+          "CR04"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "highlights": [
+          "HI03"
+        ],
+        "blacks": [
+          "BL03"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "短文仍要求确认亮形，省暗边细节；检查亮形与后脑是否黏合。",
+    "researchFailureCue": "亮形被加成图纹时还原原实际装置；无装置不假装已装配。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "单人和真实背后亮装置的独立照片。",
+      "checkPositions": "检查光轮与头发有空间距离，暗部仍读衣装。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "GETTY-HALO",
+      "GETTY-LUMEN",
+      "PROFOTO-ART"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P3",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f06-05.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F06-05"
+    }
+  },
+  {
+    "coord": "F06-06",
+    "displayId": "PL-F06-06",
+    "name": "野性精灵幻想",
+    "researchTitle": "野性精灵幻想",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready",
+    "runtimeAvailability": "available",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "天然纤维、枝叶和服装有独立纹理，不长到身体皮肤。",
+      "人脸和衣装在真实环境光下可读，枝叶有对应投影与遮挡。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F06-04",
+        "controlledContrast": "同一人造型和道具把纤维/叶片自然遮挡换成刚性物与手的对比"
+      },
+      {
+        "coord": "F06-01",
+        "controlledContrast": "保人衣原色改暗场局部照明，比较环境遮挡与暗衣小高光"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同一人造型和道具把纤维/叶片自然遮挡换成刚性物与手的对比。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F10"
+        ],
+        "shot_size": [
+          "S07"
+        ],
+        "depth_of_field": [
+          "P05"
+        ]
+      },
+      "lighting": {
+        "SD": [
+          "SD02",
+          "SD07"
+        ],
+        "SR": [
+          "SR07"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "sharpness": [
+          "SH03"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "长短均分开纤维和皮肤，短文省同源投影；不能借风格加耳角、改肤。",
+    "researchFailureCue": "脸被植物纹理覆盖先缩回对象范围，保人物皮肤。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "真实自然环境、人脸、原装饰自然共处。",
+      "checkPositions": "定位衣料纤维和枝叶遮挡。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "MET-WILD",
+      "NIKON-WINDOW"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P2",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f06-06.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F06-06"
+    }
+  },
+  {
+    "coord": "F07-01",
+    "displayId": "PL-F07-01",
+    "name": "角色高级棚拍",
+    "researchTitle": "角色高级棚拍",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready",
+    "runtimeAvailability": "available",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "鞋、衣摆、袖口到手持道具均未被画缘截断；原服装结构完整。",
+      "胸针数量、形状、位置与持握人/手侧均对应服装和道具来源。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F07-02",
+        "controlledContrast": "同一角色原事实，改半身和既有角色手势，只改识别的读序"
+      },
+      {
+        "coord": "F07-04",
+        "controlledContrast": "同衣同物，保持全形，在侧光下改读织物与发饰的不同反射"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同一角色原事实，改半身和既有角色手势，只改识别的读序。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F10"
+        ],
+        "shot_size": [
+          "S05"
+        ],
+        "depth_of_field": [
+          "P05"
+        ]
+      },
+      "lighting": {
+        "CR": [
+          "CR02"
+        ],
+        "SR": [
+          "SR08"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "highlights": [
+          "HI01"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "固定示例两版都保双袖口、左襟单胸针、右手扇；换任一角色仍出现 A/燕尾/折扇即不适合套用。",
+    "researchFailureCue": "任一关键锚在两模式消失都需重新确认，不能用泛称原妆服替代。真实角色不得套用本合成例中的服装内容。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "独立真人全身正片，已授权原创角色，结构锚都可见。",
+      "checkPositions": "检查燕尾下摆和双层袖口、左襟胸针与右手折扇；近景需要独立拍。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "R02-S04",
+      "NIKON-PORTRAIT"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P1",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f07-01.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F07-01"
+    }
+  },
+  {
+    "coord": "F07-02",
+    "displayId": "PL-F07-02",
+    "name": "动漫角色真人正片",
+    "researchTitle": "动漫角色真人正片",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready",
+    "runtimeAvailability": "available",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "角色识别来自已确认姿态和现有装扮，睫毛与肤质是摄影。",
+      "衣装结构与配饰持握在露脸近景仍正确。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F07-01",
+        "controlledContrast": "同人同衣同持具，改全身静态并把服装结构移为第一焦点"
+      },
+      {
+        "coord": "F07-03",
+        "controlledContrast": "不换角色，只放宽机位、加强持具与场地的接触叙事"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同人同衣同持具，改全身静态并把服装结构移为第一焦点。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F11"
+        ],
+        "shot_size": [
+          "S09"
+        ],
+        "depth_of_field": [
+          "P05"
+        ]
+      },
+      "lighting": {
+        "CR": [
+          "CR02"
+        ],
+        "SR": [
+          "SR08"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "sharpness": [
+          "SH03"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "长版标“合成例”，短版照列 A 右手和折扇却省此限定。应标示示例与当前角色的绑定来源。",
+    "researchFailureCue": "任何服饰锚点丢失则回确认的绑定，不靠角色名补写。合成例不用于其他角色。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "合法原创角色的真人正片，表演和衣装都可辨。",
+      "checkPositions": "查真实眼鼻口、袖口、胸针和持握。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "R02-S04",
+      "NIKON-PORTRAIT"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P1",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 0,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f07-02.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F07-02"
+    }
+  },
+  {
+    "coord": "F07-03",
+    "displayId": "PL-F07-03",
+    "name": "游戏角色电影写真",
+    "researchTitle": "游戏角色电影写真",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready",
+    "runtimeAvailability": "available",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "足部或手上的道具接触可追溯，装甲/衣袖随原结构自然变形。",
+      "背景线、照明和人物站位解释同一世界观场景。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F07-05",
+        "controlledContrast": "同装具同场，让已确认彩灯的局部反射取代动作线"
+      },
+      {
+        "coord": "F07-01",
+        "controlledContrast": "同角色静止收场，以全身和衣装锚点做第一读点"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同装具同场，让已确认彩灯的局部反射取代动作线。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F08"
+        ],
+        "shot_size": [
+          "S07"
+        ],
+        "depth_of_field": [
+          "P06"
+        ]
+      },
+      "lighting": {
+        "CR": [
+          "CR03"
+        ],
+        "SD": [
+          "SD07"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "sharpness": [
+          "SH03"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "两版保原持具与接触，短文省可定位场景灯；不可通过补甲或新武器提高识别度。",
+    "researchFailureCue": "生成无授权徽记或角色道具时移除虚构细节并保原结构。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "一张有实物场景的真人单角色，权利明确。",
+      "checkPositions": "检查道具持握与地形/灯源布局。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "R02-S04",
+      "VA-ARMOUR",
+      "ASC-SHADOW"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P2",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f07-03.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F07-03"
+    }
+  },
+  {
+    "coord": "F07-04",
+    "displayId": "PL-F07-04",
+    "name": "东方幻想角色",
+    "researchTitle": "东方幻想角色",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready",
+    "runtimeAvailability": "available",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "领型、袖制和腰际承重符合已给原衣装；没有新纹样。",
+      "发饰与面料在同一光源下反射不同，往后有实景尺度。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F07-06",
+        "controlledContrast": "同衣同领袖，改用较暗动机光及角色与实物互动，地域标签不动"
+      },
+      {
+        "coord": "F07-01",
+        "controlledContrast": "同服装退为全身正棚，比较完整外形与织物反射是否仍可区分"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同衣同领袖，改用较暗动机光及角色与实物互动，地域标签不动。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F10"
+        ],
+        "shot_size": [
+          "S07"
+        ],
+        "depth_of_field": [
+          "P05"
+        ]
+      },
+      "lighting": {
+        "SR": [
+          "SR07"
+        ],
+        "SD": [
+          "SD07"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "sharpness": [
+          "SH03"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "长短均保原领袖、发饰及接地，短文省地域来源；馆藏袍服不能覆盖角色原设。",
+    "researchFailureCue": "随机混入异地纹样时删模糊服饰泛称，回源衣装。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "经授权的原创真人造型，提供衣料结构和实景。",
+      "checkPositions": "标原领袖结构、其中一处织料反光。"
+    },
+    "figures": [
+      {
+        "src": "portrait-look/figures/met-dragon-robe.webp",
+        "role": "馆藏工艺/画法参考",
+        "modelInput": false
+      }
+    ],
+    "researchSourceIds": [
+      "R02-S04",
+      "MET-ROBE"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P2",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f07-04.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F07-04"
+    }
+  },
+  {
+    "coord": "F07-05",
+    "displayId": "PL-F07-05",
+    "name": "科幻赛博角色",
+    "researchTitle": "科幻赛博角色",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready-partial",
+    "runtimeAvailability": "partial",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "两处亮带可以追溯具体光源，皮肤与背景没有同色全平染。",
+      "原有装具连接和角色标志清楚，部位没有凭空长出。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F07-03",
+        "controlledContrast": "同装具同景，将彩光关掉，只留运动线和动作支点"
+      },
+      {
+        "coord": "F07-01",
+        "controlledContrast": "不动衣装和标志，改全身均匀棚光，看彩反射是否局限到实际表面"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同装具同景，将彩光关掉，只留运动线和动作支点。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F10"
+        ],
+        "shot_size": [
+          "S10"
+        ]
+      },
+      "lighting": {
+        "CR": [
+          "CR03"
+        ],
+        "SR": [
+          "SR08"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "highlights": [
+          "HI02"
+        ],
+        "sharpness": [
+          "SH03"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [
+      {
+        "owner": "lighting",
+        "variable": "LS",
+        "options": [
+          "LS09"
+        ],
+        "scope": "当前已确认的具体光源实例；缺绑定则回光影编辑器",
+        "method": "manual-in-owner"
+      }
+    ],
+    "runtimeLimitation": "真实灯层须原编辑器独立绑定；不自动新增灯。 请到对应专业配置器单独设置：RGB灯管。 妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "短文保灯位与装具，未明确主光与背景灯不同实例。不可为两色自动造灯。",
+    "researchFailureCue": "全脸青紫时降低彩溢和主光比例，不重染固有肤色。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "有真实灯源定位的真人角色照片。",
+      "checkPositions": "检查每个反射的物理方向与原角色标记。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "R02-S04",
+      "PROFOTO-GELS"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P2",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f07-05.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F07-05"
+    }
+  },
+  {
+    "coord": "F07-06",
+    "displayId": "PL-F07-06",
+    "name": "古典奇幻角色",
+    "researchTitle": "古典奇幻角色",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready",
+    "runtimeAvailability": "available",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "原衣领、扣件和饰物结构清楚，材质反射各自成立。",
+      "角色和实物存在逻辑联系，手和身体有对应影。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F07-04",
+        "controlledContrast": "同形制饰件不换装，改变光向与读点，让纤维侧光取代接触叙事"
+      },
+      {
+        "coord": "F07-03",
+        "controlledContrast": "同角色、道具和灯色，放远机位强化行进方向与场景纵深"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同形制饰件不换装，改变光向与读点，让纤维侧光取代接触叙事。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F12"
+        ],
+        "shot_size": [
+          "S09"
+        ],
+        "depth_of_field": [
+          "P04"
+        ]
+      },
+      "lighting": {
+        "CR": [
+          "CR03"
+        ],
+        "SR": [
+          "SR07"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "blacks": [
+          "BL03"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "两版保现装与接触；短文“接触合理”少了手物对象，未绑定时留白。",
+    "researchFailureCue": "若漫射抹掉金属及皮革差异，恢复材质自适应并保护光位。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "权利清楚的真人原创古典角色片。",
+      "checkPositions": "查领扣、金属/皮革的反射及道具握位。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "R02-S04",
+      "VA-ARMOUR",
+      "PROFOTO-ART"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P3",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f07-06.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F07-06"
+    }
+  },
+  {
+    "coord": "F08-01",
+    "displayId": "PL-F08-01",
+    "name": "油画式摄影肖像",
+    "researchTitle": "油画式摄影肖像",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready",
+    "runtimeAvailability": "available",
+    "productKind": "portrait",
+    "sourceVisualCriteria": [
+      "脸颊亮中暗过渡完整，暗侧保留细节而非死黑。",
+      "衣领与衣褶有连续亮线和暗折，眼、发丝、皮肤仍是摄影纹理。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F08-06",
+        "controlledContrast": "同照片同光向，仅在另获准局部显示罩染笔势；摄影质感仍见发丝"
+      },
+      {
+        "coord": "F08-04",
+        "controlledContrast": "不换光，改在获准背景加有起落笔的线端；摄影款无纸痕"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同照片同光向，仅在另获准局部显示罩染笔势；摄影质感仍见发丝。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F13"
+        ],
+        "shot_size": [
+          "S10"
+        ],
+        "height": [
+          "H07"
+        ],
+        "depth_of_field": [
+          "P04"
+        ]
+      },
+      "lighting": {
+        "CR": [
+          "CR03"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "highlights": [
+          "HI03"
+        ],
+        "sharpness": [
+          "SH03"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "短文明确维持摄影纹理，完整明确禁止笔触进入人物。可作检验油画摄影与转绘的底图。",
+    "researchFailureCue": "暗面堵死时先改光比或反光；皮肤出现油漆感时恢复 TX03，地点与布景按当前输入。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "真人中近景，光学过渡接近古典肖像构图，无被涂抹的皮肤。",
+      "checkPositions": "同时检查颊部过渡与肩领纤维。"
+    },
+    "figures": [
+      {
+        "src": "portrait-look/figures/nga-rembrandt-1659.webp",
+        "role": "馆藏工艺/画法参考",
+        "modelInput": false
+      }
+    ],
+    "researchSourceIds": [
+      "PROFOTO-ART",
+      "NGA-REMBRANDT"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P3",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f08-01.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F08-01"
+    }
+  },
+  {
+    "coord": "F08-02",
+    "displayId": "PS31",
+    "name": "写实人物与丝印背景",
+    "researchTitle": "写实人物与丝印背景",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready-partial",
+    "runtimeAvailability": "partial",
+    "productKind": "technique",
+    "sourceVisualCriteria": [
+      "肩缘、发际、前景物未进入网点，呈连续摄影。",
+      "背景为等径圆点，点距变化形成可读密度，靠主体停边。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F08-04",
+        "controlledContrast": "同原图同选区同色，用有起落的线替换规则圆点，查肩发边缘"
+      },
+      {
+        "coord": "F08-03",
+        "controlledContrast": "同底图维持脸清楚，仅加入单独来源的第二曝光轮廓，网点不参与"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同原图同选区同色，用有起落的线替换规则圆点，查肩发边缘。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F10"
+        ],
+        "shot_size": [
+          "S09"
+        ],
+        "height": [
+          "H07"
+        ],
+        "depth_of_field": [
+          "P05"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      },
+      "lighting": {
+        "CR": [
+          "CR02"
+        ],
+        "SD": [
+          "SD02"
+        ]
+      },
+      "image_quality": {
+        "sharpness": [
+          "SH03"
+        ],
+        "noise": [
+          "DN01"
+        ],
+        "diffusion": [
+          "DF01"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ],
+        "pores": [
+          "PO05"
+        ],
+        "retouch": [
+          "RT01"
+        ]
+      },
+      "female_body": {
+        "physics": [
+          "PH08",
+          "PH09"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "当前可采用摄影底图的参数。丝印适用范围为指定背景叶区，现行目录不自动采用 D1 或写人物区域。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "长短只拍摄影底，叶区在限制栏。#49 等径变距与当前 ArtStyle 的点径差不同，工艺需择一或另标。",
+    "researchFailureCue": "墨层落在皮肤或衣物时撤销整组局部效果并重绑背景。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "拍真人半身做独立底图。只有已有合法媒介适配时制作实际对照成片。",
+      "checkPositions": "近看网点密度和原生肩缘，盲审仍控制同底。"
+    },
+    "figures": [
+      {
+        "src": "portrait-look/figures/ps31.webp",
+        "role": "原创原理示意",
+        "modelInput": false
+      }
+    ],
+    "researchSourceIds": [
+      "P12",
+      "P13"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P1",
+    "rubric": {
+      "视觉可区分度": 1,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f08-02.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-content.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": [
+        "camera_variation/height/H07",
+        "image_quality/diffusion/DF01",
+        "lighting/CR/CR02",
+        "skin_surface/pores/PO05",
+        "skin_surface/retouch/RT01"
+      ]
+    },
+    "evidenceSelector": {
+      "rows.id": "PS31"
+    }
+  },
+  {
+    "coord": "F08-03",
+    "displayId": "PL-F08-03",
+    "name": "双重曝光摄影",
+    "researchTitle": "双重曝光摄影",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready-partial",
+    "runtimeAvailability": "partial",
+    "productKind": "technique",
+    "sourceVisualCriteria": [
+      "摄影人脸与单一辅助层可分别认出。",
+      "叠区以现有外缘或暗部定位，不新增独立人脸，不跨已保护五官。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F08-04",
+        "controlledContrast": "同作用区与底图，抽去第二可识曝光轮廓，保单独手工线"
+      },
+      {
+        "coord": "F08-02",
+        "controlledContrast": "同范围换成点阵密度层，检验第二幅影像是否仍能辨读"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同作用区与底图，抽去第二可识曝光轮廓，保单独手工线。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F13"
+        ],
+        "shot_size": [
+          "S11"
+        ],
+        "depth_of_field": [
+          "P04"
+        ]
+      },
+      "lighting": {
+        "CR": [
+          "CR03"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "blacks": [
+          "BL03"
+        ],
+        "sharpness": [
+          "SH03"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "当前 Look 不自动导入或混合第二曝光。 妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "短文保独立曝光、眼与原道具，却省“独立确认”；二次曝光来源和区域须随行。",
+    "researchFailureCue": "叠成人脸替换时收紧叶区且撤另一人物来源。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "一张完整主图及独立授权辅助曝光，目标和分工明确。",
+      "checkPositions": "看叠层边界和眼周未受影响区。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "NIKON-DOUBLE",
+      "NIKON-PORTRAIT"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P2",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f08-03.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F08-03"
+    }
+  },
+  {
+    "coord": "F08-04",
+    "displayId": "PL-F08-04",
+    "name": "摄影与手绘混合",
+    "researchTitle": "摄影与手绘混合",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready-partial",
+    "runtimeAvailability": "partial",
+    "productKind": "technique",
+    "sourceVisualCriteria": [
+      "可见独立线条的起落笔和宽度变化；面部与衣装仍保摄影。",
+      "新画法边界与图层可辨，缺省不进入人物皮肤。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F08-02",
+        "controlledContrast": "同背景同颜色，只将有方向的人工笔线换为印版点阵"
+      },
+      {
+        "coord": "F08-05",
+        "controlledContrast": "同底图，图面独立线与授权角色局部的轮廓薄色分开辨读"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同背景同颜色，只将有方向的人工笔线换为印版点阵。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F11"
+        ],
+        "shot_size": [
+          "S09"
+        ],
+        "composition": [
+          "C02"
+        ],
+        "depth_of_field": [
+          "P05"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ]
+      },
+      "image_quality": {
+        "sharpness": [
+          "SH03"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "图层选择和手绘编辑尚未由当前六库运行，摄影底可选。 妆服、姿态及场景建议供拍摄参考，沿用当前确认设置。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "两版都限获准背景或物件，短文仍保摄影人物；现有手绘技法不自动得到人物范围。",
+    "researchFailureCue": "线遮眼或衣饰时撤销该图层并查当前的实际 Leaf。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "一张真实底片，另附拥有展示许可的原始手绘，并存留接合局部。",
+      "checkPositions": "看线条起收笔、人物边界干净。"
+    },
+    "figures": [],
+    "researchSourceIds": [
+      "MET-DRAW",
+      "P13"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P2",
+    "rubric": {
+      "视觉可区分度": 2,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f08-04.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-photography.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": []
+    },
+    "evidenceSelector": {
+      "rows.id": "PL-F08-04"
+    }
+  },
+  {
+    "coord": "F08-05",
+    "displayId": "PS37",
+    "name": "韩漫半写实肖像",
+    "researchTitle": "韩漫半写实肖像",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready-partial",
+    "runtimeAvailability": "partial",
+    "productKind": "technique",
+    "sourceVisualCriteria": [
+      "选段细轮廓和面颊薄铺色面可定位到具体叶区。",
+      "眼鼻口、脸型、妆服和未许可皮肤仍为原摄影结构。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F08-04",
+        "controlledContrast": "同底图在独立画面边缘加线，移除角色局部获准描线薄铺"
+      },
+      {
+        "coord": "F08-06",
+        "controlledContrast": "同一合法小区把数字薄铺和线端换成罩染与体积笔势，其余不动"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同底图在独立画面边缘加线，移除角色局部获准描线薄铺。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F10"
+        ],
+        "shot_size": [
+          "S05"
+        ],
+        "height": [
+          "H07"
+        ],
+        "depth_of_field": [
+          "P04"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      },
+      "lighting": {
+        "CR": [
+          "CR02"
+        ],
+        "SD": [
+          "SD02"
+        ]
+      },
+      "image_quality": {
+        "sharpness": [
+          "SH03"
+        ],
+        "noise": [
+          "DN01"
+        ],
+        "diffusion": [
+          "DF01"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ],
+        "pores": [
+          "PO05"
+        ],
+        "retouch": [
+          "RT01"
+        ]
+      },
+      "female_body": {
+        "physics": [
+          "PH08",
+          "PH09"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "当前可采用全身摄影底图的参数。HA、CH、G 分叶区验证前只供预览说明，整人转绘尚未验证。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "实际长短皆摄影底；85mm 是另镜建议。脸、妆服和体态仍保留，作用叶区/授权在限制栏。",
+    "researchFailureCue": "旧卡、他人、其他属性或同属性替代 option 不可借用范围，撤权或换卡均停。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "摄影底和独立经许可的局部效果。全人物成片缺少验证应先留空。",
+      "checkPositions": "定位外颊柔转和未绘眼鼻口。"
+    },
+    "figures": [
+      {
+        "src": "portrait-look/figures/ps37.webp",
+        "role": "原创原理示意",
+        "modelInput": false
+      }
+    ],
+    "researchSourceIds": [
+      "P15",
+      "MET-DRAW"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P1",
+    "rubric": {
+      "视觉可区分度": 1,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f08-05.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-content.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [],
+      "runtimeOnly": [
+        "camera_variation/height/H07",
+        "image_quality/noise/DN01",
+        "lighting/CR/CR02",
+        "skin_surface/pores/PO05",
+        "skin_surface/retouch/RT01"
+      ]
+    },
+    "evidenceSelector": {
+      "rows.id": "PS37"
+    }
+  },
+  {
+    "coord": "F08-06",
+    "displayId": "PS43",
+    "name": "古典油画肖像",
+    "researchTitle": "古典油画肖像",
+    "actual_status": "OFFLINE_REVIEWED",
+    "evidence_quality": "offline_compilation",
+    "researchStatus": "content-ready-partial",
+    "runtimeAvailability": "partial",
+    "productKind": "technique",
+    "sourceVisualCriteria": [
+      "颊面获准位置的透明叠层不抹掉底层明暗，笔势顺局部体积。",
+      "原人物未授权部位仍可读；画布边界与人物区各自独立。"
+    ],
+    "twoWithinFamily": [
+      {
+        "coord": "F08-01",
+        "controlledContrast": "同人同光撤去获准叶区罩染/画布，只保脸部调子与衣褶"
+      },
+      {
+        "coord": "F08-05",
+        "controlledContrast": "同合法边界，把顺体积罩染替换为薄色和轮廓线，不用换脸辨认"
+      }
+    ],
+    "sameSetupNegative": "保持人物、装束、地点与原配色。同人同光撤去获准叶区罩染/画布，只保脸部调子与衣褶。此时不可只凭原风格名判为正例。",
+    "ownersAndOptions": {
+      "camera_variation": {
+        "focal_length": [
+          "F10"
+        ],
+        "shot_size": [
+          "S05"
+        ],
+        "height": [
+          "H07"
+        ],
+        "depth_of_field": [
+          "P04"
+        ]
+      },
+      "photographic_color": {
+        "PC_H01_SKIN_POLICY": [
+          "PC_H01_SKIN_POLICY_BASE"
+        ]
+      },
+      "lighting": {
+        "CR": [
+          "CR03"
+        ],
+        "SD": [
+          "SD02"
+        ]
+      },
+      "image_quality": {
+        "sharpness": [
+          "SH03"
+        ],
+        "noise": [
+          "DN01"
+        ],
+        "diffusion": [
+          "DF01"
+        ]
+      },
+      "skin_surface": {
+        "texture": [
+          "TX03"
+        ],
+        "retouch": [
+          "RT01"
+        ]
+      },
+      "female_body": {
+        "physics": [
+          "PH08",
+          "PH09"
+        ]
+      }
+    },
+    "manualResearchFields": [],
+    "runtimeLimitation": "当前可采用摄影底图的参数。人物局部罩染需要独立授权，背景画布走独立范围，整人转绘尚未验证。",
+    "protectionContext": [
+      "当前面部身份结构",
+      "既定妆容和肤色",
+      "原服装结构及饰品锚点",
+      "已确认姿态、场景与色彩锁",
+      "现有身材比例及当前参考用途"
+    ],
+    "longShortAssessment": "简版只写保原脸妆服肤色，略去 85mm 独立检查和后续媒介确认；全人转绘无证。",
+    "researchFailureCue": "皮肤被刷成塑料或整人焕面时撤媒介影响，核对具体叶区的授权和原底。",
+    "sourceIntent": {
+      "status": "pending",
+      "use": "catalog-display",
+      "photoBrief": "独立真人摄影底及获准局部成片，若全幅转绘未实测不标达标。",
+      "checkPositions": "局部对照透明罩染、衣领笔势和画布边缘。"
+    },
+    "figures": [
+      {
+        "src": "portrait-look/figures/ps43.webp",
+        "role": "原创原理示意",
+        "modelInput": false
+      },
+      {
+        "src": "portrait-look/figures/nga-rembrandt-1659.webp",
+        "role": "馆藏工艺/画法参考",
+        "modelInput": false
+      }
+    ],
+    "researchSourceIds": [
+      "P16",
+      "P18",
+      "NGA-REMBRANDT"
+    ],
+    "realModelStatus": "NOT_RUN",
+    "improvementPriority": "P1",
+    "rubric": {
+      "视觉可区分度": 1,
+      "工程归属": 2,
+      "手动简报长短一致": 1,
+      "人物衣装保护": 1,
+      "来源与视觉真实性": 1
+    },
+    "evidence": [
+      "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/styles/f08-06.md",
+      "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/portrait-look-content.json",
+      "evidence/本地编译.json"
+    ],
+    "deltaFromResearchExcludingOptionalBody": {
+      "researchOnly": [
+        "image_quality/highlights/HI01"
+      ],
+      "runtimeOnly": [
+        "camera_variation/depth_of_field/P04",
+        "camera_variation/height/H07",
+        "image_quality/diffusion/DF01",
+        "image_quality/noise/DN01",
+        "lighting/SD/SD02",
+        "skin_surface/retouch/RT01"
+      ]
+    },
+    "evidenceSelector": {
+      "rows.id": "PS43"
+    }
+  }
+]
