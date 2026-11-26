@@ -45,6 +45,28 @@ test('only the exact confirmed scope and asset versions can enqueue; duplicate s
  f.setScope(g.scope);assert.equal(unwrap(await f.host.read(f.taskId)).attempts[0].jobId,id);
  await f.db.close();
 });
+test('revocation after durable enqueue prevents local handoff and spends no units',async()=>{
+ const {f,g}=await setup();
+ f.approve(g);
+ // Pause the second authoritative plan read (immediately before submit), after the first prepared enqueue.
+ const originalGet=f.db.get.bind(f.db);
+ let arrived!:()=>void,release!:()=>void;
+ const atBoundary=new Promise<void>(r=>{arrived=r}),gate=new Promise<void>(r=>{release=r});
+ f.db.get=async <K extends Parameters<typeof originalGet>[0]>(table:K,id:string)=>{
+  if(table==='images'&&(await f.db.all('jobs')).some(j=>j.nativeId)){
+   arrived();await gate;
+  }
+  return originalGet(table,id);
+ };
+ await f.host.start(f.taskId);await atBoundary;
+ f.revoke();release();
+ let view=unwrap(await f.host.read(f.taskId));
+ for(let i=0;i<100&&view.attempts[0].status!=='failed';i++){
+  await delay(10);view=unwrap(await f.host.read(f.taskId));
+ }
+ assert.equal(view.attempts[0].status,'failed');assert.equal(view.submittedUnits,0);
+ assert.equal(f.events.filter(e=>e.kind==='submit').length,0);await f.db.close();
+});
 test('missing synthetic quote and edited identity bytes require a new preview',async()=>{
  const f=await createG3Fixture({count:1,unitCost:null});
  assert.deepEqual(await f.host.prepare(),{ok:false,reason:'BLOCKED_MAPPING'});await f.db.close();

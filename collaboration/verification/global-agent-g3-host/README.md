@@ -21,6 +21,8 @@
 
 **首次红项与修正。** 第一次 Chromium 重放停在 `bounded → host.prepare()`，结果为 `BLOCKED_MAPPING`。原编译器在 `src/shared/domain.ts` 采用 `count = storyboard.total`，九镜冻结的每条快照均记总数 9。G3 早期断言要求快照 count 等于 1，误拒了真实九镜。现以原编译器总镜数校验快照，每镜的独立作业和单张输出由原队列保证。相同九镜输入已通过；机器记录见本目录 browser-results.json。
 
+**事务与授权回归。** 隔离存储回归还在任务持久入队后、通道提交前暂停一次真实调用链并撤回授权。队列保留原任务，通道提交次数与已用合成单位均为 0。另一次在写入同一事务时主动触发失败，任务和账本均回滚。运行 `node --import tsx --test tests/global-agent-g3*.test.ts` 可复现此组用例。保留的预算是批准的上界，`submittedUnits` 记录交给合成通道的计量；真实供应商账单需要对应通道回执。
+
 **复现。** 在工作树根目录使用 Node 24、已安装的依赖和 Playwright Chromium。输出参数可指定到临时位置，便于保留已提交的原始回执。
 
 ~~~powershell
