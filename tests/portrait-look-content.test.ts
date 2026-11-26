@@ -104,3 +104,30 @@ test('photography research batches compile only adoptable global choices in both
     assert.equal(card.offerBodyPreservation,false);
   }
 });
+
+test('role briefs preserve the current commission without supplying a fixture character or prop', () => {
+  for (const id of ['PL-F07-01', 'PL-F07-02']) {
+    const card = photography.cards.find(item => item.id === id)!;
+    assert.equal(card.revision, '2');
+    for (const body of [card.expression.full, card.expression.short]) {
+      for (const fact of ['身份', '衣装', '数量', '佩戴位置', '持握人', '手侧']) assert.ok(body.includes(fact), id + ' / ' + fact);
+      assert.doesNotMatch(body, /燕尾|胸针|袖口|折扇|折叠扇|抬腕|\bA\b/);
+    }
+  }
+});
+
+test('manual technique briefs retain local scope and permission in both versions', () => {
+  const terms: Record<string, string[]> = {
+    PS25: ['参考', '获准', '非皮肤饰件', '85mm'],
+    PS31: ['另行采用', '指定背景叶区', '面积覆盖率', '收净'],
+    PS37: ['参考', '逐叶区', '逐效果授权', '发块', '外颊', '衣身', '85mm'],
+    PS43: ['参考', '逐叶区', '逐效果授权', '画布', '背景', '85mm'],
+  };
+  for (const [id, required] of Object.entries(terms)) {
+    const card = content.find(item => item.id === id)!;
+    assert.equal(card.revision, '2');
+    for (const body of [card.expression.full, card.expression.short]) {
+      for (const word of required) assert.ok(body.includes(word), id + ' / ' + word);
+    }
+  }
+});
