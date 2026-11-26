@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "yz-x-content-proposal-1",
+  "packageId": "user.synthetic-editorial",
+  "packageVersion": "1.2.0",
+  "title": "静态棚拍方案示例",
+  "origin": {
+    "sourceKind": "user",
+    "issuerId": "fixture-author",
+    "licenseNote": "合成研究样例，摘要为占位"
+  },
+  "compatibility": {
+    "minimumAppVersion": "0.1.66",
+    "definitions": [
+      {
+        "ownerId": "makeup_styling",
+        "definitionVersion": "1.0.0",
+        "definitionDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "ownerId": "wardrobe_styling",
+        "definitionVersion": "1.0.0",
+        "definitionDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      }
+    ]
+  },
+  "dependencies": [],
+  "entries": [
+    {
+      "kind": "owner-preset",
+      "entryId": "soft-eye",
+      "title": "柔化眼线",
+      "definition": {
+        "ownerId": "makeup_styling",
+        "definitionVersion": "1.0.0",
+        "definitionDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "choices": [
+        {
+          "kind": "options",
+          "variableId": "eyeliner",
+          "optionIds": [
+            "MU_LINER_SOFT"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "composition-ref",
+      "entryId": "reference-global-scheme",
+      "title": "摄影组合引用示意",
+      "schemeRef": {
+        "schemeId": "fixture-link-scheme",
+        "revision": 1,
+        "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "requestedOwners": [
+        "camera_variation",
+        "photographic_color"
+      ]
+    },
+    {
+      "kind": "reference-note",
+      "entryId": "lighting-note",
+      "title": "光线文字卡",
+      "text": "背景明暗随本镜灯光计划。",
+      "effect": "display-only"
+    }
+  ],
+  "exportScope": "text-and-references"
+}

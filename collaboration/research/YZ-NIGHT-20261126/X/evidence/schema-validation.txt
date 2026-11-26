@@ -1,0 +1,30 @@
+PowerShell 7.6.9 on Windows. Baseline 1fb343f3b7f1e7a120f19ea91281453c54169df5. Research fixtures only.
+SHAPE PASS content sample expected=True
+SHAPE PASS character sample expected=True
+SHAPE PASS optional legacy extension sections omitted expected=True
+SHAPE PASS partial set keeps a single unconfirmed front expected=True
+SHAPE PASS version is explicit expected=False
+SHAPE PASS builtin namespace and origin mismatch expected=False
+SHAPE PASS script field outside schema expected=False
+SHAPE PASS network image address outside schema expected=False
+SHAPE PASS missing owner definition version expected=False
+SHAPE PASS two identical option selections expected=False
+SHAPE PASS display-only note cannot compile expected=False
+SHAPE PASS scheme ref must include revision expected=False
+SHAPE PASS confirmed set missing back expected=False
+SHAPE PASS duplicate direction, distinct otherwise expected=False
+SHAPE PASS side missing recorded handedness expected=False
+SHAPE PASS back cannot claim side field expected=False
+SHAPE PASS confirmed image missing review receipt expected=False
+SHAPE PASS proposal cannot satisfy group confirmation expected=False
+SHAPE PASS cropped sheet is not separate provenance expected=False
+SHAPE PASS body images are off by default expected=False
+SHAPE PASS look does not auto-apply expected=False
+SHAPE PASS hand contact needs the object expected=False
+SHAPE PASS shot binding cannot silently target two shots expected=False
+SHAPE PASS hair anchor cannot use arbitrary placement type expected=False
+SHAPE TOTAL accepted=4 rejected=20
+SHAPE PASS unknown owner is structurally readable expected=True
+SHAPE PASS different outputs may still be the same image bytes expected=True
+SHAPE PASS cross-card binding needs an external subject graph expected=True
+BOUNDARY 3 shape passes require separate application validation. Application and model NOT_RUN.
