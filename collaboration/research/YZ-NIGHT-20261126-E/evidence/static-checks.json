@@ -1,0 +1,344 @@
+{
+  "sourceSha": "1fb343f3b7f1e7a120f19ea91281453c54169df5",
+  "packageSha": "397caba527ed6292c025d077a9ddbbd24eac5792",
+  "styleSha": "01da7c7efb63e892bb26aae012ffdea54a67e7a9",
+  "total": 2819,
+  "byType": {
+    "archived_look": 1,
+    "artFamilies": 8,
+    "artFusions": 3,
+    "artModes": 4,
+    "artOption": 64,
+    "artPreset": 12,
+    "artVariables": 34,
+    "color_seed": 12,
+    "entrypoint": 20,
+    "layout_reference": 1,
+    "library_guide": 12,
+    "option": 1868,
+    "portrait_look": 48,
+    "preset": 306,
+    "research_reference": 48,
+    "scene_anchor": 38,
+    "storyboard_preset": 4,
+    "storyboard_seed_shot": 21,
+    "variable": 315
+  },
+  "byStatus": {
+    "DRAFTED": 226,
+    "NOT_APPLICABLE": 49,
+    "NOT_STARTED": 2544
+  },
+  "byLibrary": {
+    "lighting": {
+      "variables": 28,
+      "options": 209,
+      "presets": 36
+    },
+    "skin_surface": {
+      "variables": 24,
+      "options": 182,
+      "presets": 27
+    },
+    "female_body": {
+      "variables": 15,
+      "options": 117,
+      "presets": 20
+    },
+    "camera_variation": {
+      "variables": 9,
+      "options": 114,
+      "presets": 18
+    },
+    "image_quality": {
+      "variables": 56,
+      "options": 299,
+      "presets": 42
+    },
+    "photographic_color": {
+      "variables": 37,
+      "options": 199,
+      "presets": 48
+    },
+    "makeup_styling": {
+      "variables": 14,
+      "options": 85,
+      "presets": 17
+    },
+    "pose_expression": {
+      "variables": 27,
+      "options": 130,
+      "presets": 30
+    },
+    "face_morphology": {
+      "variables": 51,
+      "options": 157,
+      "presets": 8
+    },
+    "wardrobe_styling": {
+      "variables": 27,
+      "options": 193,
+      "presets": 14
+    },
+    "scene_styling": {
+      "variables": 16,
+      "options": 116,
+      "presets": 21
+    },
+    "visual_effects": {
+      "variables": 11,
+      "options": 67,
+      "presets": 25
+    }
+  },
+  "staticAssertions": {
+    "productionPathsUnchanged": true,
+    "styleCoordinates48To48": 48,
+    "patchCount": 226,
+    "proofs": {
+      "camera_variation": {
+        "choices": 133,
+        "comparisons": 266,
+        "previewHash": "bcf5ebbbbf7f7540e3e7d1ae7b951450e6bcc65fdca4fc688654652888837396",
+        "nonHelpStructureIdentical": true,
+        "originalLibraryDigest": "7fbd3b7072687d1d35de24cea76fa3c3265a567e0d345fa54e12e0fde16a2d0a",
+        "candidateLibraryDigest": "9c3f0387e001f3d9ebb41813a9e93f574b247c66dc5434b478bd583168a64289"
+      },
+      "image_quality": {
+        "choices": 342,
+        "comparisons": 684,
+        "previewHash": "0a1714db2f5914250f3fdb8e07cf8c98ab3d8e267b17521d22af9541c95243b0",
+        "nonHelpStructureIdentical": true,
+        "originalLibraryDigest": "27d6cade52e5f2c2f6ba3cf6912b9c5f467230b4323b92b3157e7614fb80b452",
+        "candidateLibraryDigest": "a6083f0f6c605888546186aaf2ed42b803de527c16a366b0f631849d8abaf559"
+      },
+      "makeup_styling": {
+        "choices": 103,
+        "comparisons": 206,
+        "previewHash": "14a88b6510c876c91cfe59d94078bffa72e9b80624393955ee4efe89598bff70",
+        "nonHelpStructureIdentical": true,
+        "originalLibraryDigest": "4410ba162ebdf71d485707fa28964f2b3e0d75d5d1f72593acea465715ea3619",
+        "candidateLibraryDigest": "d500f61c93a5391199a9285fb804ba428eda44c40be2312d50c7c845c7e613cd"
+      },
+      "lighting": {
+        "choices": 246,
+        "comparisons": 492,
+        "previewHash": "230bb39fcaa9928622f1c7273a5959496e5f586c0cac23d1009315855b2723b2",
+        "nonHelpStructureIdentical": true,
+        "originalLibraryDigest": "15431d62d1e83b4cb15c9b569f6c5537719326113b4b40acd8ed7302765f5448",
+        "candidateLibraryDigest": "3aaf442775cff9eb5cc805c245eedae2006ead92629c70e141f30e203e823a32"
+      },
+      "search": {
+        "probe": "投影弯曲",
+        "before": false,
+        "candidate": true,
+        "scope": "实际 matchesHelp 函数，界面未运行"
+      }
+    },
+    "lookProofs": {
+      "src/shared/portrait-look-content.json": {
+        "patchCount": 8,
+        "modulesExpressionAvailabilityAndOtherFieldsIdentical": true
+      },
+      "src/shared/portrait-look-photography.json": {
+        "patchCount": 41,
+        "modulesExpressionAvailabilityAndOtherFieldsIdentical": true
+      },
+      "src/shared/portrait-look-catalog.json": {
+        "patchCount": 0,
+        "modulesExpressionAvailabilityAndOtherFieldsIdentical": true
+      }
+    },
+    "ratioObserved": {
+      "R01": "1:1",
+      "R02": "3:4",
+      "R03": "auto",
+      "R04": "auto",
+      "R05": "9:16",
+      "R06": "4:3",
+      "R07": "auto",
+      "R08": "16:9",
+      "R09": "auto",
+      "R10": "auto",
+      "R11": "auto"
+    },
+    "availableStyles": {
+      "available": 34,
+      "reference": 1,
+      "partial": 14
+    }
+  },
+  "comparedToLiveInstall": false,
+  "realBrowserUi": "NOT_RUN",
+  "remoteModel": "NOT_RUN",
+  "fixtureResults": [
+    {
+      "id": "E01",
+      "scenario": "原说明仅重复prompt",
+      "expected": "必须重写为可见效果与选用条件",
+      "actualStatus": "NOT_RUN",
+      "notes": "此交付只运行 evidence/static-checks.json 中的实测断言。夹具未逐项执行。"
+    },
+    {
+      "id": "E02",
+      "scenario": "变量定义与选项含义混淆",
+      "expected": "拆分控制维度及具体选项",
+      "actualStatus": "NOT_RUN",
+      "notes": "此交付只运行 evidence/static-checks.json 中的实测断言。夹具未逐项执行。"
+    },
+    {
+      "id": "E03",
+      "scenario": "自定义说明使用未注册选项",
+      "expected": "标待核对，不虚构ID",
+      "actualStatus": "NOT_RUN",
+      "notes": "此交付只运行 evidence/static-checks.json 中的实测断言。夹具未逐项执行。"
+    },
+    {
+      "id": "E04",
+      "scenario": "全库当前HEAD多出新字段",
+      "expected": "纳入账本，不固定旧分母",
+      "actualStatus": "NOT_RUN",
+      "notes": "此交付只运行 evidence/static-checks.json 中的实测断言。夹具未逐项执行。"
+    },
+    {
+      "id": "E05",
+      "scenario": "已有说明字段齐全但空泛",
+      "expected": "同样返工",
+      "actualStatus": "NOT_RUN",
+      "notes": "此交付只运行 evidence/static-checks.json 中的实测断言。夹具未逐项执行。"
+    },
+    {
+      "id": "E06",
+      "scenario": "修改prompt或short_prompt",
+      "expected": "白名单拒绝",
+      "actualStatus": "NOT_RUN",
+      "notes": "此交付只运行 evidence/static-checks.json 中的实测断言。夹具未逐项执行。"
+    },
+    {
+      "id": "E07",
+      "scenario": "改稳定ID/默认选择/规则",
+      "expected": "拒绝并转owner",
+      "actualStatus": "NOT_RUN",
+      "notes": "此交付只运行 evidence/static-checks.json 中的实测断言。夹具未逐项执行。"
+    },
+    {
+      "id": "E08",
+      "scenario": "说明内暗示人物卡换脸",
+      "expected": "退回，身份规则不改变",
+      "actualStatus": "NOT_RUN",
+      "notes": "此交付只运行 evidence/static-checks.json 中的实测断言。夹具未逐项执行。"
+    },
+    {
+      "id": "E09",
+      "scenario": "术语专业但无白话解释",
+      "expected": "退回",
+      "actualStatus": "NOT_RUN",
+      "notes": "此交付只运行 evidence/static-checks.json 中的实测断言。夹具未逐项执行。"
+    },
+    {
+      "id": "E10",
+      "scenario": "预设说明写入不存在的搭配",
+      "expected": "退回并核对真实selections",
+      "actualStatus": "NOT_RUN",
+      "notes": "此交付只运行 evidence/static-checks.json 中的实测断言。夹具未逐项执行。"
+    },
+    {
+      "id": "E11",
+      "scenario": "多选项只有词名不同",
+      "expected": "补相邻差异",
+      "actualStatus": "NOT_RUN",
+      "notes": "此交付只运行 evidence/static-checks.json 中的实测断言。夹具未逐项执行。"
+    },
+    {
+      "id": "E12",
+      "scenario": "说明称某模型一定生成某效果",
+      "expected": "改为视觉倾向、注明限制",
+      "actualStatus": "NOT_RUN",
+      "notes": "此交付只运行 evidence/static-checks.json 中的实测断言。夹具未逐项执行。"
+    },
+    {
+      "id": "E13",
+      "scenario": "同一对象说明开关前后配置变化",
+      "expected": "报UI缺口",
+      "actualStatus": "NOT_RUN",
+      "notes": "此交付只运行 evidence/static-checks.json 中的实测断言。夹具未逐项执行。"
+    },
+    {
+      "id": "E14",
+      "scenario": "旧作品快照被批量改写",
+      "expected": "拒绝",
+      "actualStatus": "NOT_RUN",
+      "notes": "此交付只运行 evidence/static-checks.json 中的实测断言。夹具未逐项执行。"
+    },
+    {
+      "id": "E15",
+      "scenario": "用户自定义库被批量覆盖",
+      "expected": "拒绝",
+      "actualStatus": "NOT_RUN",
+      "notes": "此交付只运行 evidence/static-checks.json 中的实测断言。夹具未逐项执行。"
+    },
+    {
+      "id": "E16",
+      "scenario": "BLOCK被文案改成建议",
+      "expected": "拒绝",
+      "actualStatus": "NOT_RUN",
+      "notes": "此交付只运行 evidence/static-checks.json 中的实测断言。夹具未逐项执行。"
+    },
+    {
+      "id": "E17",
+      "scenario": "WARN文案强制改设置",
+      "expected": "拒绝",
+      "actualStatus": "NOT_RUN",
+      "notes": "此交付只运行 evidence/static-checks.json 中的实测断言。夹具未逐项执行。"
+    },
+    {
+      "id": "E18",
+      "scenario": "无现成帮助入口的专用owner",
+      "expected": "记录差距，不能自造运行API",
+      "actualStatus": "NOT_RUN",
+      "notes": "此交付只运行 evidence/static-checks.json 中的实测断言。夹具未逐项执行。"
+    },
+    {
+      "id": "E19",
+      "scenario": "真实风格仅有候选未注册",
+      "expected": "标提案，不能写成现功能",
+      "actualStatus": "NOT_RUN",
+      "notes": "此交付只运行 evidence/static-checks.json 中的实测断言。夹具未逐项执行。"
+    },
+    {
+      "id": "E20",
+      "scenario": "搜索结果与新说明不匹配",
+      "expected": "由owner复测",
+      "actualStatus": "NOT_RUN",
+      "notes": "此交付只运行 evidence/static-checks.json 中的实测断言。夹具未逐项执行。"
+    },
+    {
+      "id": "E21",
+      "scenario": "来源不足的技术推断",
+      "expected": "标OWNER_REVIEW",
+      "actualStatus": "NOT_RUN",
+      "notes": "此交付只运行 evidence/static-checks.json 中的实测断言。夹具未逐项执行。"
+    },
+    {
+      "id": "E22",
+      "scenario": "已有功能与原文矛盾",
+      "expected": "保存证据，交专业owner",
+      "actualStatus": "NOT_RUN",
+      "notes": "此交付只运行 evidence/static-checks.json 中的实测断言。夹具未逐项执行。"
+    },
+    {
+      "id": "E23",
+      "scenario": "存在未审查对象",
+      "expected": "不得声称全库完成",
+      "actualStatus": "NOT_RUN",
+      "notes": "此交付只运行 evidence/static-checks.json 中的实测断言。夹具未逐项执行。"
+    },
+    {
+      "id": "E24",
+      "scenario": "未实测成片",
+      "expected": "只标文案/离线验收",
+      "actualStatus": "NOT_RUN",
+      "notes": "此交付只运行 evidence/static-checks.json 中的实测断言。夹具未逐项执行。"
+    }
+  ]
+}

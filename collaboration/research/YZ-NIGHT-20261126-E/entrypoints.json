@@ -1,0 +1,22 @@
+[
+{"batch":"E4","owner":"色彩工作室","scope":"color_studio","type":"entrypoint","id":"design","label":"配色设计","file":"src/ui/color-studio/Studio.tsx","pointer":"tabs; Designer","entry":"src/ui/color-studio/Designer.tsx"},
+{"batch":"E4","owner":"色彩工作室","scope":"color_studio","type":"entrypoint","id":"analysis","label":"图片分析","file":"src/ui/color-studio/Studio.tsx","pointer":"tabs; Photo.onAnalysis","entry":"src/ui/color-studio/Photo.tsx"},
+{"batch":"E4","owner":"色彩工作室","scope":"color_studio","type":"entrypoint","id":"grading","label":"摄影调色","file":"src/ui/color-studio/Studio.tsx","pointer":"tabs; Photo.grading","entry":"src/ui/color-studio/GradeControls.tsx"},
+{"batch":"E4","owner":"色彩工作室","scope":"color_studio","type":"entrypoint","id":"assets","label":"我的色库","file":"src/ui/color-studio/Studio.tsx","pointer":"assetKind; tab","entry":"src/ui/color-studio/Studio.tsx"},
+{"batch":"E4","owner":"色彩工作室","scope":"color_studio","type":"entrypoint","id":"adoption","label":"色彩应用","file":"src/ui/color-studio/Studio.tsx","pointer":"CreationBar; tab","entry":"src/ui/color-studio/CreationBar.tsx"},
+{"batch":"E4","owner":"摄影组合","scope":"color_studio","type":"entrypoint","id":"link-plan","label":"摄影组合保存与采用","file":"src/ui/color-studio/LinkPanel.tsx","pointer":"savePlan; previewChanges","entry":"src/ui/color-studio/LinkPanel.tsx"},
+{"batch":"E4","owner":"专业反推","scope":"professional_reverse","type":"entrypoint","id":"analysis-result","label":"专业反推结果和证据","file":"src/ui/professional-reverse/Result.tsx","pointer":"Result","entry":"src/shared/professional-reverse.ts"},
+{"batch":"E4","owner":"专业反推","scope":"professional_reverse","type":"entrypoint","id":"adopt","label":"复核与采用候选","file":"src/background/professional-reverse-adoption.ts","pointer":"专业反推采用","entry":"src/ui/professional-reverse/Result.tsx"},
+{"batch":"E4","owner":"分镜","scope":"storyboard","type":"entrypoint","id":"plan","label":"主题与逐镜例外","file":"src/ui/Storyboard.tsx","pointer":"Storyboard","entry":"src/shared/storyboard.ts"},
+{"batch":"E4","owner":"人物卡","scope":"character_card","type":"entrypoint","id":"identity","label":"人物卡独立身份参考与版本","file":"src/shared/domain.ts","pointer":"IdentitySnapshot","entry":"src/shared/types.ts"},
+{"batch":"E4","owner":"场景","scope":"scene_styling","type":"entrypoint","id":"object-contacts","label":"道具与姿态接触","file":"src/ui/SceneControls.tsx","pointer":"PoseSceneTargetPicker","entry":"src/shared/scene-styling.ts"},
+{"batch":"E4","owner":"视觉效果","scope":"visual_effects","type":"entrypoint","id":"target-guide","label":"视觉效果作用区","file":"src/ui/VisualEffectsGuide.tsx","pointer":"VisualEffectsGuide","entry":"src/shared/visual-effects.ts"},
+{"batch":"E4","owner":"艺术技法","scope":"art_style","type":"entrypoint","id":"art-adopt","label":"技法预览与应用","file":"src/ui/ArtStyleEditor.tsx","pointer":"ArtStyleEditor","entry":"src/shared/art-style/recipe.ts"},
+{"batch":"E4","owner":"人像风格","scope":"portrait_look","type":"entrypoint","id":"look-adopt","label":"人像风格差异预览、采用及回执","file":"src/ui/portrait-look/PortraitLookReadOnly.tsx","pointer":"人像风格 · 采用与回执","entry":"src/ui/portrait-look/PortraitLookReadOnly.tsx"},
+{"batch":"E5","owner":"前端","scope":"parameter_help","type":"entrypoint","id":"global-switch","label":"显示参数讲解开关","file":"src/ui/VerticalConfigurator.tsx","pointer":"photography.showParameterNotes","entry":"src/ui/VerticalConfigurator.tsx"},
+{"batch":"E5","owner":"前端","scope":"parameter_help","type":"entrypoint","id":"variable-details","label":"变量与选项折叠","file":"src/ui/ParameterHelp.tsx","pointer":"VariableHelp; ItemDetails","entry":"src/ui/VerticalConfigurator.tsx"},
+{"batch":"E5","owner":"前端","scope":"parameter_help","type":"entrypoint","id":"preset-details","label":"预设说明","file":"src/ui/ParameterHelp.tsx","pointer":"PresetHelp","entry":"src/ui/VerticalConfigurator.tsx"},
+{"batch":"E5","owner":"前端","scope":"parameter_help","type":"entrypoint","id":"help-search","label":"参数帮助搜索与指南","file":"src/ui/ParameterHelp.tsx","pointer":"LibraryHelp","entry":"src/shared/parameter-help.ts"},
+{"batch":"E5","owner":"前端","scope":"parameter_help","type":"entrypoint","id":"help-edit","label":"说明和提示词共用的编辑卡","file":"src/ui/ParameterHelp.tsx","pointer":"ItemDetails.commit","entry":"src/ui/VerticalConfigurator.tsx"},
+{"batch":"E5","owner":"主开发","scope":"parameter_help","type":"entrypoint","id":"preserve-sources","label":"保留标签的双来源","file":"src/ui/PreserveEditor.tsx","pointer":"PreserveEditor","entry":"src/shared/requirements.ts"}
+]
