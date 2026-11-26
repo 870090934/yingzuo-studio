@@ -1,0 +1,2 @@
+# 研究来源及证据边界
+沿用 V1 已查来源：Farkas 等，古典面部比例与样本变异 https://pubmed.ncbi.nlm.nih.gov/3883374/ ；Khoshab 等，比例跨群体研究 https://doi.org/10.1093/asj/sjab339 ；现代数字摄影面部透视失真 https://pubmed.ncbi.nlm.nih.gov/37543968/ ；自拍鼻部投影 https://pmc.ncbi.nlm.nih.gov/articles/PMC5876805/ 。这些支持比例变异与摄影限制，不逐项证明审美方案。参数、预设及搭配是原创设计种子，非临床标准、非真实成片验证，需 Agent 逐项补证。妆造编号依据仓库固定 77b7426e6e87de874b55924a9fe6a77134c88783 src/shared/parameter-libraries/makeup-styling.json。本次未新增视觉参考或收费调用；如补 VSC 静态资料须记录原条目、许可、适用边界；不能将风格素材当解剖证据。

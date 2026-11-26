@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "status": "expected semantic behavior; not executed application tests",
+  "fixtures": [
+    {
+      "id": "T01",
+      "mode": "new_identity",
+      "face": {
+        "FM_EYE_CONTOUR": [
+          "FM_EYE_CONTOUR_02"
+        ],
+        "FM_TIP_SHAPE": [
+          "FM_TIP_SHAPE_01"
+        ]
+      },
+      "expected": {
+        "includes": [
+          "眼裂中段较舒展",
+          "鼻尖轮廓圆润"
+        ],
+        "no_identity_attachment": true,
+        "card_created_before_selection": false
+      }
+    },
+    {
+      "id": "T02",
+      "mode": "existing_card",
+      "facePreset": "FM_P03",
+      "expected": {
+        "face_geometry_compiled": false,
+        "conflict_visible": true,
+        "identity_attachments_preserved": true
+      }
+    },
+    {
+      "id": "T03",
+      "mode": "edit",
+      "edits": [
+        {
+          "attribute": "FM_ALAR_WIDTH",
+          "direction": "decrease",
+          "strength": "slight"
+        }
+      ],
+      "expected": {
+        "includes": [
+          "仅略收窄鼻翼",
+          "保留鼻尖、鼻梁"
+        ],
+        "base_images": 1,
+        "absolute_preset_compiled": false,
+        "other_fields_unchanged_intent": true
+      }
+    },
+    {
+      "id": "T04",
+      "mode": "existing_card",
+      "adopt": {
+        "hair": {
+          "hair_part": [
+            "HA_PART_WISPY"
+          ]
+        }
+      },
+      "locks": [
+        "face",
+        "makeup"
+      ],
+      "expected": {
+        "hair_compiled": true,
+        "face_geometry_compiled": false,
+        "makeup_changed": false
+      }
+    },
+    {
+      "id": "T05",
+      "mode": "new_identity",
+      "suggested": "FM_P05",
+      "adopted": false,
+      "expected": {
+        "suggestions_compiled": false
+      }
+    },
+    {
+      "id": "T06",
+      "mode": "new_identity",
+      "face": {
+        "FM_OUTLINE": [
+          "FM_OUTLINE_05"
+        ],
+        "FM_JAW_WIDTH": [
+          "FM_JAW_WIDTH_03"
+        ]
+      },
+      "expected": {
+        "conflict_visible": true,
+        "silent_override": false
+      }
+    },
+    {
+      "id": "T07",
+      "mode": "new_identity",
+      "candidate": "unconfirmed",
+      "expected": {
+        "card_created": false,
+        "reference_promoted": false
+      }
+    },
+    {
+      "id": "T08",
+      "mode": "redesign",
+      "expected": {
+        "old_card_unchanged": true,
+        "new_identity_confirmation": true
+      }
+    },
+    {
+      "id": "T09",
+      "mode": "edit",
+      "edits": [
+        {
+          "attribute": "FM_CUPID_BOW",
+          "direction": "reshape_explicit",
+          "target": "柔缓",
+          "strength": "moderate"
+        }
+      ],
+      "expected": {
+        "only_explicit_attribute": true,
+        "source_preserved": true
+      }
+    },
+    {
+      "id": "T10",
+      "mode": "new_identity",
+      "face": {
+        "FM_IDENTITY_MARKS": [
+          "FM_IDENTITY_MARKS_02"
+        ]
+      },
+      "expected": {
+        "require_custom_text": true
+      }
+    },
+    {
+      "id": "T11",
+      "mode": "new_identity",
+      "face": {
+        "FM_EYE_WIDTH": [
+          "FM_EYE_WIDTH_03"
+        ]
+      },
+      "adopt": {
+        "makeup": {
+          "eyeliner": [
+            "MU_LINER_UP"
+          ]
+        }
+      },
+      "expected": {
+        "shape_and_appearance_separate": true,
+        "eye_width_not_inferred_from_liner": true
+      }
+    },
+    {
+      "id": "T12",
+      "mode": "legacy_card",
+      "expected": {
+        "no_migration_required": true,
+        "existing_identity_reference_unchanged": true
+      }
+    }
+  ]
+}
