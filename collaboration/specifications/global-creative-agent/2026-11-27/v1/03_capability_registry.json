@@ -1,0 +1,87 @@
+{
+  "kind": "IMPLEMENTATION_CONTRACT_CANDIDATE",
+  "version": 1,
+  "required": [
+    "capabilityId",
+    "owner",
+    "description",
+    "operations",
+    "inputSchema",
+    "outputSchema",
+    "scopeRequirements",
+    "revisionBindings",
+    "sideEffects",
+    "authorizationLevel",
+    "availability",
+    "adapterVersion",
+    "errorCodes",
+    "testEvidence"
+  ],
+  "operations": [
+    "discover",
+    "read",
+    "propose",
+    "apply",
+    "execute",
+    "review"
+  ],
+  "domains": [
+    {
+      "id": "professional_libraries",
+      "host": "registered workspace/Look/ArtStyle owners",
+      "status": "VERIFY_ACTUAL_MAPPING",
+      "default": "discover; read only permitted scope",
+      "write": "only mapped owner via trusted authorization"
+    },
+    {
+      "id": "assets",
+      "host": "cards, references, creations, versions, custom assets",
+      "status": "VERIFY_ACTUAL_MAPPING",
+      "default": "discover; read only permitted scope",
+      "write": "only mapped owner via trusted authorization"
+    },
+    {
+      "id": "workbench",
+      "host": "drafts, prompts, inputs, outputs, storyboard",
+      "status": "VERIFY_ACTUAL_MAPPING",
+      "default": "discover; read only permitted scope",
+      "write": "only mapped owner via trusted authorization"
+    },
+    {
+      "id": "preparation",
+      "host": "reverse, breakdown, white model; preserve originals",
+      "status": "VERIFY_ACTUAL_MAPPING",
+      "default": "discover; read only permitted scope",
+      "write": "only mapped owner via trusted authorization"
+    },
+    {
+      "id": "jobs",
+      "host": "generate, status, cancel, reconcile",
+      "status": "VERIFY_ACTUAL_MAPPING",
+      "default": "discover; read only permitted scope",
+      "write": "only mapped owner via trusted authorization"
+    },
+    {
+      "id": "history",
+      "host": "existing creations, frozen snapshots, continuation and modification",
+      "status": "VERIFY_ACTUAL_MAPPING",
+      "default": "discover; read only permitted scope",
+      "write": "only mapped owner via trusted authorization"
+    },
+    {
+      "id": "plans",
+      "host": "saved schemes and custom packages",
+      "status": "VERIFY_ACTUAL_MAPPING",
+      "default": "discover; read only permitted scope",
+      "write": "only mapped owner via trusted authorization"
+    },
+    {
+      "id": "help_settings",
+      "host": "help and allowlisted reversible settings",
+      "status": "VERIFY_ACTUAL_MAPPING",
+      "default": "discover; read only permitted scope",
+      "write": "only mapped owner via trusted authorization"
+    }
+  ],
+  "unknown": "BLOCKED_MAPPING; do not fabricate option/asset/version or allow generic RPC"
+}

@@ -1,0 +1,194 @@
+{
+  "kind": "PROPOSED_IMPLEMENTATION_CONTRACT",
+  "trust": "host validates every call; model cannot issue authority",
+  "read": [
+    {
+      "id": "list_capabilities",
+      "input": [
+        "sessionRef"
+      ],
+      "output": [
+        "availableCapabilities",
+        "missingMappings"
+      ]
+    },
+    {
+      "id": "read_context",
+      "input": [
+        "scopeRef",
+        "owners",
+        "shotIds"
+      ],
+      "output": [
+        "actualValues",
+        "locks",
+        "revisions"
+      ]
+    },
+    {
+      "id": "search_assets",
+      "input": [
+        "scopeRef",
+        "query",
+        "types",
+        "page"
+      ],
+      "output": [
+        "permittedMetadata",
+        "cursor"
+      ]
+    },
+    {
+      "id": "read_asset",
+      "input": [
+        "scopeRef",
+        "assetRef",
+        "purpose"
+      ],
+      "output": [
+        "authorizedProjection"
+      ]
+    },
+    {
+      "id": "search_library",
+      "input": [
+        "scopeRef",
+        "owner",
+        "query"
+      ],
+      "output": [
+        "actualOptions",
+        "version"
+      ]
+    },
+    {
+      "id": "read_storyboard",
+      "input": [
+        "scopeRef",
+        "planRef"
+      ],
+      "output": [
+        "sharedFacts",
+        "shots",
+        "revision"
+      ]
+    },
+    {
+      "id": "read_task",
+      "input": [
+        "scopeRef",
+        "jobId"
+      ],
+      "output": [
+        "actualStatus",
+        "receipt"
+      ]
+    }
+  ],
+  "propose": [
+    {
+      "id": "compile_plan",
+      "input": [
+        "scopeRef",
+        "intent",
+        "candidateChanges"
+      ],
+      "output": [
+        "planId",
+        "diff",
+        "dependencies",
+        "unknowns",
+        "budgetEstimate"
+      ]
+    },
+    {
+      "id": "validate_plan",
+      "input": [
+        "planId",
+        "expectedBindings"
+      ],
+      "output": [
+        "hostErrors",
+        "warnings",
+        "coverage"
+      ]
+    }
+  ],
+  "write": [
+    {
+      "id": "apply_plan",
+      "authority": "trusted scope-bound user intent receipt",
+      "input": [
+        "planId",
+        "approvalRef",
+        "expectedBindings",
+        "operationId"
+      ],
+      "output": [
+        "status",
+        "actualDiff",
+        "receipt",
+        "remainingIssues"
+      ]
+    },
+    {
+      "id": "start_creative_task",
+      "authority": "explicit bounded task grant",
+      "input": [
+        "planId",
+        "grantRef",
+        "operationId"
+      ],
+      "output": [
+        "taskId",
+        "jobIds",
+        "receipt"
+      ]
+    },
+    {
+      "id": "cancel_creative_task",
+      "authority": "own authorized task",
+      "input": [
+        "taskId",
+        "grantRef"
+      ],
+      "output": [
+        "actualCancellationStatus"
+      ]
+    },
+    {
+      "id": "save_new_asset",
+      "authority": "explicit creation intent",
+      "input": [
+        "assetRef",
+        "grantRef",
+        "operationId"
+      ],
+      "output": [
+        "newAssetId",
+        "revision"
+      ]
+    }
+  ],
+  "forbidden": [
+    "arbitrary RPC",
+    "shell",
+    "read credentials",
+    "approval issuance by model",
+    "bypass locks",
+    "auto select hidden assets",
+    "automatic spend outside grant",
+    "delete or overwrite historical asset"
+  ],
+  "errors": [
+    "DENIED",
+    "STALE",
+    "LOCKED",
+    "UNKNOWN",
+    "BLOCKED_MAPPING",
+    "CONFLICT",
+    "BUDGET_EXCEEDED",
+    "INTERRUPTED",
+    "PARTIAL_NEEDS_RECOVERY"
+  ]
+}

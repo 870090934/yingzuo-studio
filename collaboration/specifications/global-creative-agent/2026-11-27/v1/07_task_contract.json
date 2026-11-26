@@ -1,0 +1,69 @@
+{
+  "kind": "BOUNDED_TASK_IMPLEMENTATION",
+  "grant": {
+    "required": [
+      "taskId",
+      "scopeRef",
+      "planRef",
+      "authorizedAssetRefs",
+      "allowedActions",
+      "modelChannel",
+      "maxOutputs",
+      "maxAttempts",
+      "maxExtraOutputs",
+      "costCeilingOrExplicitNoCostPermission",
+      "expiresAt"
+    ],
+    "defaults": {
+      "maxExtraOutputs": 0,
+      "paidCallsWithoutExplicitGrant": false,
+      "autoRetryUnknown": false
+    },
+    "notes": "预算值由用户或已明确保存的授权设定；不可猜测。已有手动生图通道偏好不重置。"
+  },
+  "states": [
+    "DRAFT",
+    "NEEDS_AUTH",
+    "READY",
+    "APPLYING",
+    "APPLIED",
+    "QUEUED",
+    "GENERATING",
+    "REVIEWING",
+    "NEEDS_DECISION",
+    "REVISION_READY",
+    "COMPLETED",
+    "CANCEL_REQUESTED",
+    "CANCELLED",
+    "INTERRUPTED",
+    "UNKNOWN",
+    "FAILED"
+  ],
+  "invariants": [
+    "durable operation and job IDs",
+    "freeze exact selected assets, identity revision, prompt, model and per-shot inputs",
+    "single images independently generated",
+    "reconcile original task before any retry",
+    "no retry if unknown outcome",
+    "count every attempt and actual charge; stop if cap/estimate unknown",
+    "visual review only actual decodable authorized output",
+    "retry only explicit failed or reviewed result and within remaining grant",
+    "do not conflate agent stop with remote cancellation",
+    "no silent fallback channel",
+    "host readback before success"
+  ],
+  "review": {
+    "required": [
+      "actualImageRef",
+      "shotId",
+      "planCriteria",
+      "observableEvidence",
+      "uncertainties",
+      "decision"
+    ],
+    "optional": [
+      "revisionProposal"
+    ],
+    "notAllowed": "claim to see absent image, treat aesthetic preference as hard runtime gate"
+  }
+}

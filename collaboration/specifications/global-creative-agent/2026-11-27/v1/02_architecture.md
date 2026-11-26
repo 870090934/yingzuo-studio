@@ -1,0 +1,4 @@
+# 工程架构与实际宿主映射
+一个产品 Agent、一个对话编排器、一套知识与工具契约；工具执行在映作受信宿主，不把任意 RPC 暴露给外部模型。各 owner 是真实数据和写入的权威。新增候选组件：能力 registry、最小 scope 投影、资产检索适配、计划/差异编译、跨 owner 事务协调、任务授权与执行账本、通道适配、对话侧栏。命名和落盘文件由主开发核实后登记。
+复用 .67：src/shared/parameter-catalog.ts（12 工作台库与 6 Look owner 非同一集合）；src/background/index.ts 消息信任边界；LookDraft/LookWriter/readLookContext（schema2 open/inspect/check 带副作用，不作纯读；schema1 读取过宽）；DraftStore.save expectedDraft、expectedColorRevision/expectedCharacter；parameters.applyChoices 的版本核验；专业反推现行 preview/apply；parameter-locks 的稳定实例及 RGB 实值；storyboard.ts 的稳定镜号；jobs.ts 队列冻结、恢复、取消、核对。实际源码和签名逐项复核，非直接透传。
+G0 读包+查重+基线+原任务断点；登记全模块能力清单及实际读/写入口、版本、scope、失败语义、依赖。G1 实现独立可测的 registry、最小纯读投影、知识和资产元数据查询、意图结构与会话状态、合成通道；不读非授权像素，不写旧数据。G2 逐 owner 映射并实现整套应用协调器，先离线跨模块事务及 UI，再集成真实宿主；不能原子化的路径不得假报成功。G3 有界自主执行接现有 JobManager、分镜和预算、原 ID 核对；模型/通道真实验证按许可。G4 联合工程验收、视觉报告、负责人验收后再批准安装/发布。每门独立固定 PR、测试日志及已知缺口，未通过不跨门。G1 可与现有核心开发并行；G2/G3 涉及尚未成熟 owner、X/PB 未决项时先隔离适配和测试，不把候选 schema 导入生产；等待依赖而非阻断其他已映射模块。
