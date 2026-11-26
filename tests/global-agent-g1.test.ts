@@ -61,6 +61,7 @@ test('GA07/08/10 metadata discovery, duplicate labels, exact revision export onl
  scope.assets.syntheticExport=[items[1]];scope.revision++;
  const outbound=await syntheticTurn(session,{userText:'分析'},[items[1]]);
  assert.ok(outbound.ok);assert.deepEqual(outbound.data.metadata,[items[1]]);
+ assert.match(outbound.data.system,/映作全局智能创作助手/);assert.ok(!outbound.data.system.includes('同名参考'));
  await db.put('assets',asset('b','改名'));
  denied(await session.read({tool:'read_asset',assetRef:items[1],purpose:'synthetic-export'}),'STALE');
 });
