@@ -1,5 +1,6 @@
 import {blank, fromPreset, original, preview, readLibrary, validateChoice, type Choice} from './configurator';
 import type {ParameterBlock} from './parameter-blocks';
+import {sceneAnchors,type SceneAdoption} from './scene-styling';
 import catalog from './parameter-libraries/visual-effects.json';
 
 export const VISUAL_EFFECTS_ID = 'visual_effects';
@@ -79,6 +80,98 @@ export function clearChangedVisualEffectTarget(previous: Choice, next: Choice, l
   delete next.custom_values.target;
 }
 
+export interface EffectSceneSelection {
+  field: 'opening' | 'reflection';
+  anchorId: string;
+  localScope?: string;
+  compact: boolean;
+}
+
+export interface EffectSceneBinding extends EffectSceneSelection {
+  schemaVersion: 1;
+  scope: 'adopted_scene';
+  instanceId: string;
+  label: string;
+}
+
+const eligibleSceneAnchors = {opening: ['W01', 'W02'], reflection: ['M01', 'M04']};
+
+export function readEffectSceneSelection(value: unknown): EffectSceneSelection {
+  const item = value as Partial<EffectSceneSelection> | null;
+  if (!item || (item.field !== 'opening' && item.field !== 'reflection') ||
+      typeof item.anchorId !== 'string' || !eligibleSceneAnchors[item.field].includes(item.anchorId) ||
+      typeof item.compact !== 'boolean' ||
+      (item.localScope !== undefined && (typeof item.localScope !== 'string' || item.localScope.length > 240))) {
+    throw Error('视觉特效场景选择无效');
+  }
+  const localScope = item.localScope?.trim();
+  return {field: item.field, anchorId: item.anchorId, compact: item.compact, ...(localScope ? {localScope} : {})};
+}
+
+export function readEffectSceneBinding(value: unknown): EffectSceneBinding {
+  const selection = readEffectSceneSelection(value);
+  const item = value as Partial<EffectSceneBinding>;
+  if (item.schemaVersion !== 1 || item.scope !== 'adopted_scene' ||
+      typeof item.instanceId !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(item.instanceId) ||
+      typeof item.label !== 'string' || !item.label.trim() || item.label.length > 160) {
+    throw Error('视觉特效场景绑定无效');
+  }
+  return {...selection, schemaVersion: 1, scope: 'adopted_scene', instanceId: item.instanceId, label: item.label};
+}
+
+export function effectSceneField(choice: Choice): EffectSceneSelection['field'] | undefined {
+  const effect = selected(choice, 'effect');
+  const region = selected(choice, 'region');
+  if (effect === 'window_mist' && region === 'window') return 'opening';
+  if (effect === 'reflection_mismatch' && region === 'object') return 'reflection';
+}
+
+export function effectSceneCandidates(choice: Choice, scene?: SceneAdoption) {
+  const field = effectSceneField(choice);
+  if (!field) return [];
+  return sceneAnchors(scene?.choice).filter(anchor => anchor.field === field && eligibleSceneAnchors[field].includes(anchor.id));
+}
+
+export function effectSceneTargetText(anchor: {name: string; position: string}, localScope?: string) {
+  return [anchor.name, anchor.position, localScope?.trim()].filter(Boolean).join('，');
+}
+
+export function effectSceneIssue(block?: ParameterBlock, scene?: SceneAdoption) {
+  const binding = block?.effectSceneBinding;
+  if (!binding) return;
+  if (scene?.hostInstances?.some(host => host.instanceId === binding.instanceId &&
+      host.field === binding.field && host.anchorId === binding.anchorId) && block.lookChoice &&
+      effectSceneCandidates(block.lookChoice, scene).some(anchor => anchor.id === binding.anchorId)) return;
+  return '视觉特效绑定的「' + binding.label + '」已不适用于当前场景。请重新选择物件、切回文字或移除此特效';
+}
+
+export function adoptEffectScene(block: ParameterBlock, scene: SceneAdoption, selection: EffectSceneSelection): ParameterBlock {
+  const choice = block.lookChoice;
+  const anchor = choice && effectSceneCandidates(choice, scene).find(item => item.id === selection.anchorId && item.field === selection.field);
+  const host = scene.hostInstances?.find(item => item.field === selection.field && item.anchorId === selection.anchorId);
+  if (!choice || !anchor || !host) throw Error('场景物件已变化，请重新打开视觉特效后选择');
+  const binding: EffectSceneBinding = {...selection, schemaVersion: 1, scope: 'adopted_scene', instanceId: host.instanceId, label: anchor.name};
+  return compileBoundEffect(choice, binding, anchor);
+}
+
+function compileBoundEffect(choice: Choice, binding: EffectSceneBinding, anchor: {name: string; position: string}) {
+  const effective = fromPreset(choice);
+  delete effective.selections.target;
+  delete effective.custom_values.target;
+  // Display wording is derived from the resolved scene, never persisted as a second target.
+  return {...makeVisualEffectBlock(effective, binding.compact, effectSceneTargetText(anchor, binding.localScope)),
+    effectSceneBinding: binding};
+}
+
+export function effectTextForScene(block: ParameterBlock, scene?: SceneAdoption): string {
+  const binding = block.effectSceneBinding;
+  if (!binding) return block.text;
+  const issue = effectSceneIssue(block, scene);
+  if (issue) throw Error(issue);
+  const anchor = effectSceneCandidates(block.lookChoice!, scene).find(item => item.id === binding.anchorId)!;
+  return compileBoundEffect(block.lookChoice!, binding, anchor).text;
+}
+
 function effectiveVisualEffectChoice(choice: Choice): Choice {
   return {
     selections: Object.fromEntries(Object.entries(choice.selections)
@@ -90,13 +183,13 @@ function effectiveVisualEffectChoice(choice: Choice): Choice {
   };
 }
 
-export function previewVisualEffects(choice: Choice, compact = false) {
+export function previewVisualEffects(choice: Choice, compact = false, sceneTarget?: string) {
   const effect = selected(choice, 'effect');
   if (!effect) return {...preview(visualEffectsLibrary, blank(), compact), missing: []};
   const region = selected(choice, 'region');
   const depth = selected(choice, 'depth');
   const strength = selected(choice, 'strength');
-  const target = choice.custom_values.target?.trim();
+  const target = sceneTarget ?? choice.custom_values.target?.trim();
   const missing: string[] = [];
   if (!region) missing.push('请选择本次作用区域');
   if (!depth) missing.push('请选择效果的空间层');
@@ -118,6 +211,7 @@ export function previewVisualEffects(choice: Choice, compact = false) {
   if (missing.length) return {text: '', codes: [], issues: [], missing};
 
   const active = effectiveVisualEffectChoice(choice);
+  if (sceneTarget) active.custom_values.target = sceneTarget;
   const level = strength === 'strong' ? 2 : strength === 'medium_strength' ? 1 : 0;
   const family = familyByEffect[effect as keyof typeof familyByEffect];
   if (!family) return {text: '', codes: [], issues: [], missing: ['当前效果选项不受此版本支持']};
@@ -130,13 +224,14 @@ export function previewVisualEffects(choice: Choice, compact = false) {
     },
   } : visualEffectsLibrary;
   const result = preview(library, active, compact);
+  if (sceneTarget) result.text += '\n仅在已绑定物件入镜且可见的部分表现此效果，保留构图和遮挡关系。';
   result.codes = result.codes.filter(code => code !== '可见强度·自定义').concat(strength!);
   return result;
 }
 
-export function makeVisualEffectBlock(choice: Choice, compact: boolean): ParameterBlock {
+export function makeVisualEffectBlock(choice: Choice, compact: boolean, sceneTarget?: string): ParameterBlock {
   validateChoice(visualEffectsLibrary, choice);
-  const result = previewVisualEffects(choice, compact);
+  const result = previewVisualEffects(choice, compact, sceneTarget);
   if (!result.text || result.missing.length) throw Error(result.missing.join('。') || '请先选择有效的视觉特效');
   const optionIds = result.codes.filter(code => !code.includes('·'));
   return {id: VISUAL_EFFECTS_ID, name: visualEffectsLibrary.name, text: result.text, optionIds, lookChoice: effectiveVisualEffectChoice(choice)};
@@ -145,5 +240,5 @@ export function makeVisualEffectBlock(choice: Choice, compact: boolean): Paramet
 export function visualEffectEditorState(block?: ParameterBlock) {
   if (!block?.lookChoice) return {choice: blank(), compact: false, preset: ''};
   const choice = fromPreset(block.lookChoice);
-  return {choice, compact: previewVisualEffects(choice, true).text === block.text, preset: ''};
+  return {choice, compact: block.effectSceneBinding?.compact ?? (previewVisualEffects(choice, true).text === block.text), preset: ''};
 }

@@ -94,13 +94,27 @@ export class LookDraft {
   const s=await this.current();if(!s)return this.legacy.get(keys);
   return Object.fromEntries((typeof keys==='string'?[keys]:keys).map(k=>[k,s[k as keyof LocalValues]]));
  }
- async set(patch:Partial<LocalValues>, guards:Parameters<Store['write']>[0]=[]){
+ async setDraftIfCurrent(patch:Partial<LocalValues>,draft:WorkbenchDraft|undefined,character?:string){
+  return this.set(patch,[],{draft,character});
+ }
+ async set(patch:Partial<LocalValues>, guards:Parameters<Store['write']>[0]=[],
+     expected?:{draft:WorkbenchDraft|undefined;character?:string}){
+  const verifyExpected=(draft:WorkbenchDraft|undefined,prefs?:Preferences)=>{
+   if(!expected)return;
+   if(!same(draft,expected.draft)||expected.character!==undefined&&(prefs?.quick?.characterId??'')!==expected.character)
+    throw Error('草稿或人物已变化，请重新打开专业配置');
+  };
   const observed=await this.current();
-  if(!observed){if(guards.length)throw Error('草稿已变化，请重新预览');await this.legacy.set(patch);return;}
+  if(!observed){
+   if(guards.length)throw Error('草稿已变化，请重新预览');
+   if(expected){const live=await this.legacy.get(['draft','prefs']);verifyExpected(live.draft,live.prefs);}
+   await this.legacy.set(patch);return;
+  }
   const changedBlocks=!same(effectiveBlocks(observed),effectiveBlocks({...observed,...patch}));
   const libraries=changedBlocks?await readOwners(async id=>(await this.db.get('meta','parameter-library:'+id))?.value as SavedParameters|undefined):undefined;
   const update=(row:{id:string;value:unknown}|undefined)=>{
    const old=row!.value as Ledger;
+   verifyExpected(old.draft,old.prefs);
    if(observed.creationKey!==old.creationKey||observed.revision!==old.revision)throw Error('草稿已变化，请读取新版本');
    const next={...old,...patch};
    if(Object.entries(patch).every(([key,value])=>same(old[key as keyof LocalValues],value)))return row!;
