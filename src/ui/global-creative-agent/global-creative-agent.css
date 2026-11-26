@@ -1,4 +1,15 @@
 .creative-agent { min-inline-size: 0; }
+.workbench-creative-agent { margin-block-end: .85rem; }
+.workbench-creative-agent .creative-agent-panel { margin-block-start: .45rem; }
+.creative-agent-task-gate { display:grid; gap:.35rem; justify-items:start; }
+.creative-budget { display:grid; gap:.65rem; justify-items:start; min-width:0; overflow-wrap:anywhere; }
+.creative-budget-list { width:100%; min-width:0; display:grid; gap:.65rem; padding-inline-start:1.35rem; }
+.creative-budget-list details { min-width:0; }
+.creative-budget-list summary { cursor:pointer; }
+.creative-budget-measures { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap:.35rem; }
+.creative-budget-measures div { min-width:0; padding:.3rem .4rem; background:#f8f5f2; }
+.creative-budget-measures dd { margin:0; }
+.creative-budget button[aria-disabled="true"] { opacity:.6; cursor:wait; }
 .creative-agent-panel {
   min-inline-size: 0;
   max-inline-size: 36rem;

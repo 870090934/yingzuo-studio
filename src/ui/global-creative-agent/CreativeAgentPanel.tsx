@@ -1,14 +1,15 @@
 import {useEffect,useId,useLayoutEffect,useRef,useState} from 'react';
-import type {FormEvent} from 'react';
+import type {FormEvent,ReactNode} from 'react';
 import {Conversation} from './Conversation';
 import {PlanTransactionReview,type ActivePlanTransaction} from './PlanTransactionReview';
-import {LocalCreativeTask,type TaskAvailability} from './LocalCreativeTask';
-import type {Page,ReadResult} from '../../shared/global-agent';
+import type {DiscussionPlan,Page,ReadResult} from '../../shared/global-agent';
 import {statusText,type Scope,type AgentSessionView,type AgentConversationPort,type AssetView,
   type AssetSearchTarget,type CapabilityView,type ConversationEntry} from './view';
 import './global-creative-agent.css';
 
-type Props = {session:AgentSessionView; port:AgentConversationPort; transaction?:ActivePlanTransaction; task?:TaskAvailability};
+type Props = {session:AgentSessionView; port:AgentConversationPort; transaction?:ActivePlanTransaction;
+  task?:{plan:DiscussionPlan;render(offered:boolean,session:AgentSessionView):ReactNode};
+  onExpand?:()=>void; sessionControls?:ReactNode};
 type RequestKind = 'turn'|'capabilities'|'assets';
 type Request = Scope & {id:number};
 type TranscriptEntry = Scope & ConversationEntry;
@@ -17,7 +18,7 @@ type VisibleRead<T> = Scope & {data:T};
 function sameSession(a:Scope,b:Scope){return a.sessionId===b.sessionId;}
 function sameScope(a:Scope,b:Scope){return sameSession(a,b)&&a.scopeRevision===b.scopeRevision;}
 
-export function CreativeAgentPanel({session,port,transaction,task}:Props){
+export function CreativeAgentPanel({session,port,transaction,task,onExpand,sessionControls}:Props){
   const regionId=useId(),titleId=useId(),inputId=useId(),queryId=useId(),targetId=useId();
   const opener=useRef<HTMLButtonElement>(null),title=useRef<HTMLHeadingElement>(null);
   const history=useRef<HTMLDivElement>(null);
@@ -60,7 +61,7 @@ export function CreativeAgentPanel({session,port,transaction,task}:Props){
     }
   },[session]);
   useEffect(()=>()=>{active.current=undefined;},[]);
-  const visible=entries.filter(item=>sameSession(item,session)&&(item.role==='user'||sameScope(item,session)));
+  const visible=entries.filter(item=>sameSession(item,session)&&(item.role==='user'||!session.stale&&sameScope(item,session)));
   const offered=!!transaction&&visible.some(item=>item.role==='agent'&&item.reply.state==='configuration'
     &&item.reply.planRef?.id===transaction.plan.id&&item.reply.planRef.revision===transaction.plan.revision);
   const taskOffered=!!task&&visible.some(item=>item.role==='agent'&&item.reply.state==='needs-authorization'
@@ -73,7 +74,7 @@ export function CreativeAgentPanel({session,port,transaction,task}:Props){
     if(expanded){
       setExpanded(false);
       opener.current?.focus();
-    }else setExpanded(true);
+    }else{setExpanded(true);onExpand?.();}
   }
   useLayoutEffect(()=>{if(expanded)title.current?.focus();},[expanded]);
 
@@ -135,7 +136,8 @@ export function CreativeAgentPanel({session,port,transaction,task}:Props){
         <h2 ref={title} id={titleId} tabIndex={-1}>创作助手</h2>
         <button type="button" className="button" onClick={toggle}>收起侧栏</button>
       </header>
-      <p className="creative-agent-scope">{session.connected?'本地合成会话':'未连接 · 工作台可继续使用'} · {session.scopeLabel}</p>
+      <p className="creative-agent-scope">{session.connected?session.connectionLabel??'本地合成会话':'未连接 · 工作台可继续使用'} · {session.scopeLabel}</p>
+      {sessionControls}
       <details className="creative-agent-capabilities">
         <summary>当前范围与能力</summary>
         <p>能力列表仅说明已知入口，查看具体数据仍需当前范围授权。</p>
@@ -174,7 +176,7 @@ export function CreativeAgentPanel({session,port,transaction,task}:Props){
       }}>
         <Conversation entries={visible}/>
         {transaction&&<PlanTransactionReview {...transaction} offered={offered} session={session}/>}
-        {task&&<LocalCreativeTask task={task} offered={taskOffered} session={session}/>}
+        {task?.render(taskOffered,session)}
       </div>
       <p role="status" className="creative-agent-status">{working==='turn'?'正在等待本地回复…':working?'正在读取当前范围…':notice}</p>
       <form onSubmit={submit} className="creative-agent-composer">

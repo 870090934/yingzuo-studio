@@ -40,7 +40,7 @@ import type {Page,ReadResult,Status} from '../../shared/global-agent';
 
 
 export type Scope = Pick<ReadResult<unknown>,'sessionId'|'scopeRevision'>;
-export type AgentSessionView = Scope & {connected:boolean; scopeLabel:string};
+export type AgentSessionView = Scope & {connected:boolean; scopeLabel:string;connectionLabel?:string;stale?:boolean};
 export type AssetSearchTarget = 'images'|'cards';
 export type AgentConversationPort = {
   discuss(text:string):Promise<ReadResult<CreativeAgentReply>>;

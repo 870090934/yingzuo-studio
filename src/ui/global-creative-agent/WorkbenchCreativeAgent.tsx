@@ -1,0 +1,127 @@
+import {useLayoutEffect,useRef,useState} from 'react';
+import type {AgentSession,Discussion,ReadResult} from '../../shared/global-agent';
+import type {AgentTransactions} from '../../shared/global-agent-g2';
+import type {InstalledAgentCalls,InstalledAgentOpen} from '../../shared/installed-agent';
+import {rpc} from '../api';
+import {CreativeAgentPanel} from './CreativeAgentPanel';
+import {conversationPort} from './conversationPort';
+
+type PlanChoice={id:string;version:number;name:string};
+type Connection={session:InstalledAgentOpen;binding:string};
+const generationReason='助手生成暂不可用。当前没有可验证的报价及隔离通道。';
+
+export function WorkbenchCreativeAgent({plans,contextKey,prepare,focusGeneration}:{
+  plans:readonly PlanChoice[];contextKey:string;prepare():Promise<void>;focusGeneration():void;
+}){
+  const [connection,setConnection]=useState<Connection>();
+  const [choice,setChoice]=useState('');
+  const [catalogue,setCatalogue]=useState(false);
+  const [pending,setPending]=useState(false);
+  const [notice,setNotice]=useState('');
+  const [disconnected,setDisconnected]=useState(false);
+  const plan=plans.find(item=>item.id===choice);
+  const binding=JSON.stringify([contextKey,catalogue,plan?.id,plan?.version]);
+  const current=useRef(binding);
+  const inFlight=useRef<object|undefined>(undefined);
+  const session=connection?.session;
+  const stale=!!session&&connection?.binding!==binding;
+  const connected=!!session&&!stale&&!disconnected&&!pending;
+
+  useLayoutEffect(()=>{current.current=binding;},[binding]);
+  useLayoutEffect(()=>()=>{inFlight.current=undefined;},[]);
+
+  async function connect(){
+    if(inFlight.current)return;
+    const attempt={};
+    inFlight.current=attempt;
+    setNotice('');
+    setPending(true);
+    try{
+      await prepare();
+      const captured=current.current;
+      if(inFlight.current!==attempt)return;
+      const opened=await rpc<InstalledAgentOpen>('agent.open',{
+        ...(catalogue?{catalogue:true}:{}),...(plan?{planId:plan.id}:{}),
+      });
+      if(inFlight.current!==attempt)return;
+      if(current.current!==captured){
+        void rpc('agent.close',{sessionId:opened.sessionId}).catch(()=>{});
+        setNotice('建立会话时工作台已变化，请重新连接。');
+        return;
+      }
+      setConnection({session:opened,binding:captured});
+      setDisconnected(false);
+      if(plan&&!opened.plan)setNotice('此摄影组合暂时没有可采用的配置。可继续讨论或查看原方案。');
+    }catch(error){
+      if(inFlight.current===attempt){
+        setDisconnected(true);
+        setNotice(error instanceof Error?error.message:'无法连接本地创作助手。');
+      }
+    }finally{
+      if(inFlight.current===attempt){inFlight.current=undefined;setPending(false);}
+    }
+  }
+
+  async function close(){
+    if(!session||inFlight.current)return;
+    const request={};
+    inFlight.current=request;
+    setPending(true);
+    try{
+      const closed=await rpc<InstalledAgentCalls['agent.close']['result']>('agent.close',{sessionId:session.sessionId});
+      if(inFlight.current!==request)return;
+      setConnection(undefined);
+      setNotice(closed===true?'已结束本地会话。':'原会话已不可用。');
+    }catch(error){
+      if(inFlight.current===request)setNotice(error instanceof Error?error.message:'无法结束本地会话。');
+    }finally{
+      if(inFlight.current===request){inFlight.current=undefined;setPending(false);}
+    }
+  }
+
+  const sessionId=session?.sessionId??'';
+  const read:AgentSession['read']=request=>rpc('agent.read',{sessionId,request});
+  const port=conversationPort(read,({userText})=>rpc<ReadResult<Discussion>>('agent.discuss',{sessionId,userText}),{
+    transactionPlan:session?.canApply?session.plan:undefined,
+    consultationText:'已识别为咨询。当前使用映作本地规则，可查看已获授权的范围与能力。',
+  });
+  const transaction=session?.canApply&&session.plan?{plan:session.plan,canCheck:!disconnected&&!pending,port:{
+    preview:(_plan,excluded)=>rpc<Awaited<ReturnType<AgentTransactions['preview']>>>('agent.preview',{sessionId,excluded}),
+    confirm:({token,operationId})=>rpc<Awaited<ReturnType<AgentTransactions['apply']>>>('agent.confirm',{sessionId,token,operationId}),
+    check:operationId=>rpc<Awaited<ReturnType<AgentTransactions['check']>>>('agent.check',{sessionId,operationId}),
+  }} satisfies import('./PlanTransactionReview').ActivePlanTransaction:undefined;
+
+  return <div className="workbench-creative-agent">
+    <CreativeAgentPanel session={{sessionId,scopeRevision:session?.scopeRevision??0,connected,stale,
+      scopeLabel:session?'已保存工作台 · 范围 '+session.scopeRevision:'当前工作台',connectionLabel:'本地规则'}}
+      port={port} transaction={transaction} onExpand={()=>{if(!session&&!pending)void connect();}}
+      sessionControls={<>
+        <div className="creative-agent-composer">
+          {plans.length>0?<label>摄影组合<select value={plan?.id??''} disabled={pending} onChange={event=>setChoice(event.target.value)}>
+            <option value="">沿用当前生图配方</option>
+            {plans.map(item=><option key={item.id} value={item.id}>{item.name} · v{item.version}</option>)}
+          </select></label>:<p>方案库还没有可供选择的摄影组合。</p>}
+          <label><input type="checkbox" checked={catalogue} disabled={pending}
+            onChange={event=>setCatalogue(event.target.checked)}/> 允许本次会话搜索本地目录元数据</label>
+        </div>
+        {stale&&<p role="status">工作台内容或所选范围已变化，请重新连接。</p>}
+        {notice&&<p role="status">{notice}</p>}
+        <div className="creative-agent-actions">
+          <button type="button" className="button" disabled={pending} onClick={()=>void connect()}>
+            {pending?'正在处理会话…':connected?'更新本地会话':'连接本地助手'}
+          </button>
+          {session&&<button type="button" className="button" disabled={pending} onClick={()=>void close()}>结束本地会话</button>}
+        </div>
+        {connected&&session?.planName&&<p>当前方案 {session.planName} · v{session.plan?.revision}</p>}
+        {connected&&!!session?.unsupported.length&&<details>
+          <summary>当前方案有 {session.unsupported.length} 项需在原配置器处理</summary>
+          <ul>{session.unsupported.map((id,index)=><li key={id+':'+index}>{id}</li>)}</ul>
+        </details>}
+        {connected&&session?.plan&&!session.canApply&&<p role="status">本会话可讨论该方案。当前草稿或配置缺少可写映射。</p>}
+        {connected&&session?.generation==='BLOCKED_MAPPING'&&<div className="creative-agent-task-gate">
+          <p role="status">{generationReason}</p>
+          <button type="button" className="text-button" onClick={focusGeneration}>查看工作台原生成入口</button>
+        </div>}
+      </>}/>
+  </div>;
+}
