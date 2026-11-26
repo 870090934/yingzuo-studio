@@ -1,10 +1,21 @@
-import {builtinLibraries, photographyLibraries, type SavedParameters} from '../shared/parameter-catalog';
+import {builtinLibraries, photographyLibraries, workspaceParameterLibraries, type SavedParameters} from '../shared/parameter-catalog';
 import {initialConfig,readLibrary,type Library} from '../shared/configurator';
 import {type HelpText,type HelpKey,variableHelp,optionHelp,presetHelp} from '../shared/parameter-help';
 import legacyLights from '../shared/parameter-libraries/legacy-lighting-prompts.json';
 import {checkModule,checkPhotographyBatch} from '../shared/photography-registry';
 import type {Template} from '../shared/types';
 import type {Store} from './store';
+
+// Only registered workbench owners can provide selectable parameters.
+export async function currentProfessionalLibraries(store:Store):Promise<Record<string,Library>>{
+ const entries=await Promise.all(Object.entries(workspaceParameterLibraries).map(async ([id,builtin])=>{
+  const row=await store.get('meta','parameter-library:'+id);
+  const library=(row?.value as SavedParameters|undefined)?.config.library??builtin;
+  if(library.library_id!==id)throw Error('专业参数库与当前注册项不一致，请检查库配置');
+  return [id,library] as const;
+ }));
+ return Object.fromEntries(entries);
+}
 
 export async function checkCurrentPhotography(store:Store,template?:Template){
  const plan=template?.photography;

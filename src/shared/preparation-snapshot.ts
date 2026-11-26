@@ -7,6 +7,7 @@ export interface PreparationPlan {outputs:PreparationKind[];preparations:{kind:P
 /** The content revision is stable across restarts and changes whenever the saved body changes. */
 function instructionVersion(text:string):number{let hash=2166136261;for(const c of text)hash=Math.imul(hash^c.charCodeAt(0),16777619);return hash>>>0;}
 export function preparationPlan(req:CreateRequest,selection:unknown,generateAfter:boolean,cards:CharacterCard[],templates:Template[],prefs:Preferences,creations:Creation[]):PreparationPlan {
+ if(req.reverseMode!==undefined)throw Error('专业参数反推请使用独立单图分析入口');
  const outputs=normalizeOutputs(selection);if(!outputs.length)throw new Error('请至少选择一项加工输出');
  if(!req.sourceId)throw new Error('请先选择要加工的样片');
  const provider=req.provider??prefs.quick.provider??'codex';if(!['codex','chatgpt','evolink'].includes(provider))throw new Error('生成通道无效');

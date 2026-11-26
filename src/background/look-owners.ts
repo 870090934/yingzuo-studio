@@ -29,7 +29,7 @@ export async function readOwners(get:(id:Owner)=>Promise<SavedParameters|undefin
  return Object.fromEntries(pairs) as Libraries;
 }
 
-export function compileOwner(data:OwnerData,c:Choice,compact:boolean){
+export function compileOwner(data:Pick<OwnerData,'lib'|'locks'>,c:Choice,compact:boolean){
  validateChoice(data.lib,c);
  const out=preview(data.lib,c,compact,data.locks);
  const keys=new Set(data.lib.variables.flatMap(v=>v.options.map(o=>o.id)));
@@ -43,7 +43,7 @@ export function compileOwner(data:OwnerData,c:Choice,compact:boolean){
 }
 
 // Rehydrate only when the actual editor output matches, including derived snapshot fields.
-export function recoverChoice(data:OwnerData,block?:ParameterBlock):Choice|undefined {
+export function recoverChoice(data:Pick<OwnerData,'lib'|'locks'|'saved'>,block?:ParameterBlock):Choice|undefined {
  if(!block)return blank();
  if(block.id!==data.lib.library_id||block.name!==data.lib.name)return;
  if(block.presetId&&!data.lib.presets.some(p=>p.id===block.presetId))return;

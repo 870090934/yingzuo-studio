@@ -94,12 +94,12 @@ export class LookDraft {
   const s=await this.current();if(!s)return this.legacy.get(keys);
   return Object.fromEntries((typeof keys==='string'?[keys]:keys).map(k=>[k,s[k as keyof LocalValues]]));
  }
- async set(patch:Partial<LocalValues>){
+ async set(patch:Partial<LocalValues>, guards:Parameters<Store['write']>[0]=[]){
   const observed=await this.current();
-  if(!observed){await this.legacy.set(patch);return;}
+  if(!observed){if(guards.length)throw Error('草稿已变化，请重新预览');await this.legacy.set(patch);return;}
   const changedBlocks=!same(effectiveBlocks(observed),effectiveBlocks({...observed,...patch}));
   const libraries=changedBlocks?await readOwners(async id=>(await this.db.get('meta','parameter-library:'+id))?.value as SavedParameters|undefined):undefined;
-  await this.db.mutate('meta',lookDraftId,row=>{
+  const update=(row:{id:string;value:unknown}|undefined)=>{
    const old=row!.value as Ledger;
    if(observed.creationKey!==old.creationKey||observed.revision!==old.revision)throw Error('草稿已变化，请读取新版本');
    const next={...old,...patch};
@@ -124,7 +124,9 @@ export class LookDraft {
     }
    }
    return {id:lookDraftId,value:next};
-  });
+  };
+  if(guards.length)await this.db.write([...guards,{table:'meta',id:lookDraftId,update}]);
+  else await this.db.mutate('meta',lookDraftId,update);
  }
  async guardGeneration(request?:CreateRequest,preparation=false){
   if(request?.parentCreationId&&(await this.db.get('creations',request.parentCreationId))?.snapshot.frozenLook&&request.operation!=='edit')

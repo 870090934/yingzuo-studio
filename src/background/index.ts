@@ -1,3 +1,4 @@
+import {ProfessionalReverseAdoption} from './professional-reverse-adoption';
 import {snapshotArtNeedsApproval} from '../shared/art-style/recipe';
 import {planLookGeneration} from './look-generation';
 import {same,LookDraft} from './look-draft';
@@ -61,6 +62,7 @@ const portraitLook=createLookAPI(()=>readLookContext(store,workbench));
 const tokens=new Map<number,string>();
 const overlays=new OverlayStateStore(chrome.storage.local,chrome.storage.session);
 const drafts=new DraftStore(workbench);
+const professionalReverse=new ProfessionalReverseAdoption(workbench);
 function enqueueCurrent<T>(requests:CreateRequest[],run:()=>Promise<T>,preparation=false){
   if(!requests.length)return run(); // A preparation-only job never consumes a Look or locks the editor.
   return drafts.serialize(async()=>{
@@ -318,6 +320,11 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  case 'portraitLook.generationPreview':{
   if(m.schema!==1)throw Error('人像风格生成接口版本不可用');
   return drafts.serialize(async()=>(await planLookGeneration(workbench,m.request))?.preview??null);
+ }
+ case 'professionalReverse.preview':return drafts.serialize(()=>professionalReverse.preview({jobId:m.jobId,selected:m.selected}));
+ case 'professionalReverse.apply':{
+  const result=await drafts.serialize(()=>professionalReverse.confirm({jobId:m.jobId,selected:m.selected,token:m.token}));
+  await broadcast();return result;
  }
  case 'storyboard.preview':return enqueueCurrent([m.request],()=>jobs.storyboardPreview(m.request));
  case 'job.create':{

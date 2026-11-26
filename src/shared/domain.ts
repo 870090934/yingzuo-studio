@@ -1,4 +1,6 @@
 import {validatePhotography,type PhotographyRegistry} from './photography-registry';
+import {makeProfessionalProfile,professionalInstruction,readProfessionalProfile} from './professional-reverse';
+import type {Library} from './configurator';
 import {ANALYSIS_FORMAT,ANALYSIS_RESPONSE} from './visual-analysis';
 import {EVOLINK_MODELS,evolinkOptions} from './evolink';
 import type { CharacterCard, Creation, CreateRequest, GenerationInputs, IdentitySnapshot, Mode, Preferences, Snapshot, Template } from './types';
@@ -20,7 +22,7 @@ export function selectReferences(v:{mode:Mode;operation?:'create'|'edit';sourceI
   return [...(v.mode==='reference'&&v.sourceId?[v.sourceId]:[]),...(v.operation==='edit'?[]:new Set(v.identityIds||[])),...new Set(v.modificationIds||[])];
 }
 export function snapshotReferences(s:Snapshot):string[]{
- if(s.preparation)return s.sourceId?[s.sourceId]:[];
+ if(s.professionalReverse||s.preparation)return s.sourceId?[s.sourceId]:[];
  if(s.inputs&&s.operation!=='edit')return [...(s.inputs.source&&s.sourceId?[s.sourceId,...s.inputs.extraSourceIds??[]]:[]),...(s.inputs.decompose&&s.inputs.decomposeId?[s.inputs.decomposeId,...s.inputs.extraDecomposeIds??[]]:[]),...(s.inputs.white&&s.inputs.whiteId?[s.inputs.whiteId,...s.inputs.extraWhiteIds??[]]:[]),...(s.inputs.sketch&&s.inputs.sketchId?[s.inputs.sketchId]:[]),...(s.inputs.identity?[...new Set(s.identity?.referenceIds??[]),...s.additionalIdentities?.flatMap(card=>card.referenceIds)??[]]:[]),...new Set(s.modificationReferences?.map(r=>r.assetId)??[])];
  return selectReferences({mode:s.mode,operation:s.operation,sourceId:s.sourceId,identityIds:[...s.identity?.referenceIds??[],...s.additionalIdentities?.flatMap(c=>c.referenceIds)??[]],modificationIds:s.modificationReferences?.map(r=>r.assetId)});
 }
@@ -113,9 +115,21 @@ export function makeStoryboardSnapshots(req:CreateRequest,cards:CharacterCard[],
   catch(error){throw Error('第 '+storyboard.position+' 镜：'+(error as Error).message);}
  });
 }
-export function makeSnapshot(req:CreateRequest,cards:CharacterCard[],templates:Template[],prefs:Preferences,creations:Creation[],options:{ignoreGenericInstruction?:boolean;storyboard?:FrozenStoryboardShot}={}):Snapshot {
+export function makeSnapshot(req:CreateRequest,cards:CharacterCard[],templates:Template[],prefs:Preferences,creations:Creation[],options:{ignoreGenericInstruction?:boolean;storyboard?:FrozenStoryboardShot;professionalLibraries?:Record<string,Library>}={}):Snapshot {
   const imageProvider=req.provider??prefs.quick.provider??'codex';
   const provider=req.kind==='reverse'?(prefs.quick.reverseProvider??imageProvider):imageProvider;if(!['codex','chatgpt','evolink'].includes(provider))throw new Error('生成通道无效');
+  if(req.reverseMode!==undefined){
+    if(req.reverseMode!=='professional'||req.kind!=='reverse'||req.storyboard!==undefined||req.parentCreationId||req.operation==='edit')throw Error('专业参数反推仅支持独立单图分析');
+    if(typeof req.sourceId!=='string'||!req.sourceId)throw Error('请先选择要反推的主样片');
+    const preserveFrom=normalizePreserveSelection(req.preserveFrom??prefs.quick.preserveFrom??legacyPreserveSelection(req.preserve));
+    validatePreserveSelection(preserveFrom);
+    const professionalReverse=makeProfessionalProfile(preserveFrom.identity,options.professionalLibraries);
+    const snapshot:Snapshot={reverseMode:'professional',professionalReverse,provider,mode:'reference',ratio:'auto',count:1,batch:'variants',
+      sourceId:req.sourceId,initialSourceId:req.sourceId,prompt:'',variables:{},preserve:[],preserveFrom,
+      ...(provider==='evolink'?{reverseModel:'gemini-4-neon',evolink:evolinkOptions(req.evolink??prefs.evolink)}:{})};
+    reversePrompt(snapshot);
+    return snapshot;
+  }
   const analysisOnly=req.kind==='reverse';
   const parent=req.parentCreationId?creations.find(c=>c.id===req.parentCreationId):undefined;
   if(req.parentCreationId&&!parent) throw new Error('找不到要继续创作的作品');
@@ -269,6 +283,10 @@ export function makeSnapshot(req:CreateRequest,cards:CharacterCard[],templates:T
   return snapshot;
 }
 export function reversePrompt(snapshot:Snapshot):string {
+  if(snapshot.reverseMode!==undefined||snapshot.professionalReverse!==undefined){
+    if(snapshot.reverseMode!=='professional')throw Error('专业反推模式标记无效');
+    return checkedPrompt(professionalInstruction(readProfessionalProfile(snapshot.professionalReverse)));
+  }
   if(snapshot.preparation?.kind==='reverse')return checkedPrompt(snapshot.preparation.instruction);
   const from=effectivePreserveSelection(snapshot.preserveFrom??legacyPreserveSelection(snapshot.preserve),snapshot.inputs?.identity!==false);
   const identityInstruction=snapshot.inputs?.identity===false?'本次不使用人物卡。直接描述样片中真实可见的人物与画面要素，不预留人物卡替换要求，不猜测未提供的人物信息。':`当前创作${snapshot.identity?'已选人物卡，人物身份另由参考照片决定':from.identity.length?'人物卡待选择；人物相关要求只记录为后续生图约束':'未指定人物卡'}。\n保留人物卡：${from.identity.join('、')||'无额外指定'}。这些属性在生成阶段取自人物卡，不要把样片相应属性写成必须复刻的目标，也不要猜测未提供的人物卡细节；可写“以人物卡为准”。`;
@@ -366,5 +384,5 @@ export function cardSnapshot(card:CharacterCard):Snapshot {
   return {mode:'prompt',ratio:'16:9',count:1,batch:'variants',prompt:CHARACTER_RECIPE,identity:{cardId:card.id,name:card.name,referenceIds:[...card.sourceIds],description:card.description},variables:{},preserve:['人物']};
 }
 export function jobFingerprint(kind:string,s:Snapshot):string {
-  return JSON.stringify({kind,storyboard:s.storyboard,frozenLook:s.frozenLook,editArtStyle:s.editArtStyle,reverseModel:s.reverseModel,inputs:s.inputs,additionalIdentities:s.additionalIdentities,palette:s.palette,preparation:s.preparation,provider:s.provider??'codex',evolink:s.provider==='evolink'?s.evolink:undefined,operation:s.operation,source:s.sourceId,identity:s.identity,mode:s.mode,ratio:s.ratio,count:s.count,batch:s.batch,prompt:s.prompt,generationRecipe:s.generationRecipe&&{...s.generationRecipe,photography:undefined},bodyTemplate:s.bodyTemplate,panelPrompt:s.panelPrompt,generationExtraPrompt:s.generationExtraPrompt,template:s.template,reverse:s.reverseTemplate,variables:s.variables,parent:s.parentCreationId,preserve:s.preserve,preserveFrom:s.preserveFrom,modifications:s.modifications,modificationReferences:s.modificationReferences});
+  return JSON.stringify({kind,reverseMode:s.reverseMode,professionalReverse:s.professionalReverse,storyboard:s.storyboard,frozenLook:s.frozenLook,editArtStyle:s.editArtStyle,reverseModel:s.reverseModel,inputs:s.inputs,additionalIdentities:s.additionalIdentities,palette:s.palette,preparation:s.preparation,provider:s.provider??'codex',evolink:s.provider==='evolink'?s.evolink:undefined,operation:s.operation,source:s.sourceId,identity:s.identity,mode:s.mode,ratio:s.ratio,count:s.count,batch:s.batch,prompt:s.prompt,generationRecipe:s.generationRecipe&&{...s.generationRecipe,photography:undefined},bodyTemplate:s.bodyTemplate,panelPrompt:s.panelPrompt,generationExtraPrompt:s.generationExtraPrompt,template:s.template,reverse:s.reverseTemplate,variables:s.variables,parent:s.parentCreationId,preserve:s.preserve,preserveFrom:s.preserveFrom,modifications:s.modifications,modificationReferences:s.modificationReferences});
 }

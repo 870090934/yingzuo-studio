@@ -1,3 +1,4 @@
+import {parseProfessionalResult,readProfessionalProfile} from '../shared/professional-reverse';
 import {approvedLibraries,checkModule,checkPhotographyBatch,paletteReviewNote,photographyReviewNote,type ModuleSelection,type PhotographyRegistry} from '../shared/photography-registry';
 import {blank,original,type Fields,type Library} from '../shared/configurator';
 import {matchesAdoption,validateAdoption,type AdoptedPalette} from '../shared/color/photographic';
@@ -106,6 +107,10 @@ function validReplacedRecipe(entry:Job|Creation,original?:Template){
 }
 export function cleanPrefs(v:Partial<Preferences>|undefined):Preferences {
  const p=structuredClone(DEFAULT_PREFS);if(!v)return p;
+ if(v.reverseMode!==undefined){
+  if(v.reverseMode!=='legacy'&&v.reverseMode!=='professional')throw Error('反推方式无效');
+  p.reverseMode=v.reverseMode;
+ }
  if(Array.isArray(v.structureNotes))p.structureNotes=v.structureNotes.filter(item=>typeof item?.value==='string'&&typeof item.label==='string');
  if(v.paletteMode)p.paletteMode=true;
  if(v.defaultPalette&&p.paletteMode)p.defaultPalette=true;
@@ -197,6 +202,16 @@ function validateManifest(m:Manifest):void {
  const templatesById=new Map(m.templates.map(t=>[t.id,t]));
  for(const entry of [...m.jobs,...m.creations]){
   const s=entry.snapshot;
+  if(s.reverseMode!==undefined||s.professionalReverse!==undefined){
+   if(s.reverseMode!=='professional'||!('kind' in entry)||entry.kind!=='reverse'||s.professionalReverse===undefined)
+    throw Error('专业反推快照与任务不匹配');
+   const permitted=new Set(['reverseMode','professionalReverse','provider','reverseModel','evolink','sourceId','initialSourceId','mode','ratio','count','batch','prompt','variables','preserve','preserveFrom']);
+   if(Object.entries(s).some(([key,value])=>value!==undefined&&!permitted.has(key))||!s.sourceId||s.initialSourceId!==s.sourceId||
+      s.mode!=='reference'||s.ratio!=='auto'||s.count!==1||s.batch!=='variants'||s.prompt!==''||!sameData(s.variables,{})||!sameData(s.preserve,[])||
+      (s.provider==='evolink'?s.reverseModel!=='gemini-4-neon':s.reverseModel!==undefined))
+    throw Error('专业反推快照含无效的来源或参数');
+   readProfessionalProfile(s.professionalReverse);
+  }
   if(s.storyboard!==undefined){
    const shot=readFrozenStoryboard(s.storyboard);
    if(s.batch!=='series'||s.operation==='edit'||s.preparation||s.frozenLook||!s.inputs||!storyboardRatios.includes(s.ratio)||s.count!==shot.total||
@@ -227,6 +242,15 @@ function validateManifest(m:Manifest):void {
  for(const j of m.jobs){if(!['queued','loading','reversing','generating','done','failed','cancelled','interrupted'].includes(j.status))throw new Error('任务状态无效');j.resultIds.forEach(requireAsset);}
  for(const j of m.jobs){
   if(!['reverse','generate','quick','character','decompose','white','sketch'].includes(j.kind))throw new Error('加工任务类型无效');
+  if(j.snapshot.reverseMode==='professional'){
+   if(j.nativeId||j.resultIds.length||j.dependencies||j.preparationKey||j.reversePrompt!==undefined||j.analysis!==undefined)
+    throw Error('专业反推任务混入其他流程记录');
+   if(j.professionalRaw!==undefined&&(typeof j.professionalRaw!=='string'||j.professionalRaw.length>48000))
+    throw Error('专业反推原始返回无效');
+   if(j.professionalResult!==undefined&&(!j.professionalRaw||!sameData(j.professionalResult,parseProfessionalResult(j.professionalRaw))))
+    throw Error('专业反推结果与原始返回不符');
+   if(j.status==='done'&&!j.professionalResult)throw Error('专业反推任务缺少有效的独立结果');
+  }else if(j.professionalRaw!==undefined||j.professionalResult!==undefined)throw Error('专业反推结果缺少冻结模式');
   if(j.snapshot.preparation&&j.snapshot.preparation.kind!==j.kind)throw new Error('加工任务类型与快照不匹配');
   if(j.dependencies!==undefined){
    if(j.kind!=='generate'||!Array.isArray(j.dependencies)||j.dependencies.length<1||j.dependencies.length>3||new Set(j.dependencies.map(d=>d.kind)).size!==j.dependencies.length||new Set(j.dependencies.map(d=>d.jobId)).size!==j.dependencies.length)throw new Error('加工依赖引用无效');

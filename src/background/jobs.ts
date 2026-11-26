@@ -1,7 +1,8 @@
-import {checkCurrentPhotography} from './parameter-upgrade';
+import {checkCurrentPhotography,currentProfessionalLibraries} from './parameter-upgrade';
 import {adoptionGuard,requireLocalAdoption} from './color-studio';
 import {evolinkOptions} from '../shared/evolink';
 import {sourcePalette} from './palette';
+import {parseProfessionalResult} from '../shared/professional-reverse';
 import {applyReverseResult} from '../shared/visual-analysis';
 import {Store} from './store';
 import type {CharacterCard,CreateRequest,Creation,Job,NativeImage,NativeJob,Preferences,PreparationKind,Provider,Snapshot,Template} from '../shared/types';
@@ -33,6 +34,14 @@ function scenePrompt(job:Job):string {
 function storyboardJobKey(snapshot:Snapshot):string {
  const shot=snapshot.storyboard!;
  return shot.planId+'/'+shot.shot.id;
+}
+function receiveReverse(job:Job,text:string|undefined){
+ if(job.snapshot.reverseMode==='professional'){
+  // Even an invalid reply belongs to this attempt. Keep a bounded copy for readback.
+  job.professionalRaw=typeof text==='string'?text.slice(0,48000):'';
+  if(text&&text.length>48000)throw Error('专业反推原始返回超过 48000 字，已保留开头供检查');
+  job.professionalResult=parseProfessionalResult(text??'');
+ }else applyReverseResult(job,text);
 }
 class CancelledJobError extends Error {}
 class InvalidImageResultError extends Error {}
@@ -116,6 +125,7 @@ export class JobManager {
   const req=clone(request),selection=clone(outputs),held=frozen&&clone(frozen);
   const work=this.submission.then(async()=>{
    const plan=held??await this.freezePreparation(req,selection,generateAfter);
+   if(req.reverseMode!==undefined||plan.preparations.some(p=>p.snapshot.reverseMode)||plan.generation?.reverseMode)throw Error('专业反推结果不能作为一键加工依赖');
    const adoption=activeAdoption(plan.generation);
    const guards=await this.photographyGuards(plan.generation,!!held&&!plan.generation?.generationRecipe?.photography);
    if(held)await requireLocalAdoption(this.db,adoption);
@@ -151,11 +161,14 @@ export class JobManager {
   // Freeze and validate every plan before the single queue transaction.
   for(const {request:req,frozen,guards:bindingGuards} of entries){
    if(bindingGuards)guards.push(...bindingGuards);
+   if((req.reverseMode!==undefined&&(req.kind!=='reverse'||req.reverseMode!=='professional'||frozen))||
+      (frozen&&(frozen.reverseMode!==undefined||frozen.professionalReverse!==undefined)))throw Error('专业参数反推请直接提交当前主样片');
    if(req.storyboard!==undefined&&frozen)throw Error('静态分镜和人像风格冻结不能同时提交');
    const plans=req.storyboard===undefined?undefined:makeStoryboardSnapshots(req,cards,templates,prefs,creations);
    let snapshot:Snapshot;let target:CharacterCard|undefined;
    if(req.kind==='character'){target=cards.find(c=>c.id===req.characterId&&!c.deletedAt);if(!target)throw new Error('请先保存人物卡与源照片');snapshot={...cardSnapshot(target),provider:req.provider??prefs.quick.provider??'codex'};if(snapshot.provider==='evolink')snapshot.evolink=evolinkOptions(req.evolink??prefs.evolink);}
    else if(req.kind==='decompose'||req.kind==='white'||req.kind==='sketch')snapshot=frozen??preparationPlan(req,[req.kind],false,cards,templates,prefs,creations).preparations[0].snapshot;
+   else if(req.reverseMode==='professional')snapshot=makeSnapshot(req,cards,templates,prefs,creations,{professionalLibraries:await currentProfessionalLibraries(this.db)});
    else snapshot=frozen??plans?.[0]??makeSnapshot(req,cards,templates,prefs,creations);
    const generation=req.kind==='generate'||req.kind==='quick';
    if(generation)guards.push(...await this.photographyGuards(snapshot,!!frozen&&!snapshot.generationRecipe?.photography));
@@ -191,6 +204,11 @@ export class JobManager {
     }
     continue;
    }
+   if(snapshot.reverseMode==='professional'){
+    const unknown=jobs.find(job=>job.status==='interrupted'&&job.snapshot.reverseMode==='professional'&&
+      job.snapshot.provider===snapshot.provider&&job.snapshot.sourceId===snapshot.sourceId);
+    if(unknown){result.push(unknown);continue;}
+   }
    if(!req.forceNew){const existing=jobs.find(j=>ACTIVE_STATUSES.has(j.status)&&jobFingerprint(j.kind,j.snapshot)===jobFingerprint(req.kind,snapshot));if(existing){result.push(...jobs.filter(j=>j.groupId===existing.groupId).sort((a,b)=>a.index-b.index));continue;}}
    const groupId=uid(),count=req.kind==='reverse'||snapshot.storyboard?1:snapshot.count,now=Date.now();const out:Job[]=[];
    for(let index=0;index<count;index++)out.push({id:uid(),groupId,kind:req.kind,status:'queued',stage:'排队等待',snapshot:clone(snapshot),index:snapshot.storyboard?snapshot.storyboard.position-1:index,createdAt:now,updatedAt:now,queuedAt:now,resultIds:[],characterTargetId:target?.id});
@@ -204,14 +222,24 @@ export class JobManager {
   const pending=this.cancellations.get(id);if(pending)return pending;
   const work=Promise.resolve().then(()=>this.cancelInner(id)).finally(()=>this.cancellations.delete(id));this.cancellations.set(id,work);void work.finally(()=>this.pump()).catch(()=>{});return work;
  }
- private async cancelInner(id:string):Promise<void>{const j=await this.db.get('jobs',id);if(!j||!ACTIVE_STATUSES.has(j.status)&&j.status!=='interrupted')return;this.cancelling.add(id);j.stage='正在取消，等待通道确认';await this.save(j);const nativeId=j.nativeId??j.nativeReverseId;if(nativeId){try{const remote=await this.connection(j).cancel(nativeId);if(remote.evolinkReceipt)j.evolinkReceipt=remote.evolinkReceipt;if(remote.state==='done'){this.cancelUncertain.delete(id);if(j.nativeId){await this.finish(j,remote);return;}applyReverseResult(j,remote.text);}else if(remote.state!=='cancelled')throw new Error(remote.error||'生成通道未确认取消，请先核对结果');}catch(e){this.cancelUncertain.add(id);j.status='interrupted';j.stage='取消结果未知，请重新核对';j.error=(e as Error).message;await this.save(j);return;}}this.cancelUncertain.delete(id);j.status='cancelled';j.stage='已取消';j.error=undefined;j.waitingForService=false;await this.save(j);this.onChange();}
+ private async settleProfessionalReply(job:Job,remote:NativeJob):Promise<boolean>{
+  if(job.snapshot.reverseMode!=='professional'||remote.state!=='done')return false;
+  try{
+   receiveReverse(job,remote.text);
+   job.status='done';job.stage='专业反推完成';job.error=undefined;
+  }catch(error){
+   job.status='failed';job.stage='专业反推返回格式无效';job.error=(error as Error).message;
+  }
+  job.waitingForService=false;await this.save(job);return true;
+ }
+ private async cancelInner(id:string):Promise<void>{const j=await this.db.get('jobs',id);if(!j||!ACTIVE_STATUSES.has(j.status)&&j.status!=='interrupted')return;this.cancelling.add(id);j.stage='正在取消，等待通道确认';await this.save(j);const nativeId=j.nativeId??j.nativeReverseId;if(nativeId){try{const remote=await this.connection(j).cancel(nativeId);if(remote.evolinkReceipt)j.evolinkReceipt=remote.evolinkReceipt;if(remote.state==='done'){this.cancelUncertain.delete(id);if(await this.settleProfessionalReply(j,remote))return;if(j.nativeId){await this.finish(j,remote);return;}applyReverseResult(j,remote.text);}else if(remote.state!=='cancelled')throw new Error(remote.error||'生成通道未确认取消，请先核对结果');}catch(e){this.cancelUncertain.add(id);j.status='interrupted';j.stage='取消结果未知，请重新核对';j.error=(e as Error).message;await this.save(j);return;}}this.cancelUncertain.delete(id);j.status='cancelled';j.stage='已取消';j.error=undefined;j.waitingForService=false;await this.save(j);this.onChange();}
  async retry(id:string):Promise<void>{
   await this.executions.get(id);
   const j=await this.db.get('jobs',id);if(!j)throw new Error('找不到任务');if(!['failed','cancelled'].includes(j.status))throw new Error('请先核对中断任务，或等待当前任务结束');
   if(j.importedArtStyle&&snapshotArtNeedsApproval(j.snapshot))throw Error('恢复的艺术转译任务只可核对原请求。要再次生成，请在工作台重新确认范围');
   if(j.dependencies?.length&&!j.dependenciesResolved){const snapshot=await this.dependencySnapshot(j);if(!snapshot)throw new Error('本轮加工尚未完成，请等待全部依赖结果');j.snapshot=snapshot;j.dependenciesResolved=true;}
   const previousId=j.nativeId??j.nativeReverseId;
-  if(previousId){try{const remote=await this.connection(j).query(previousId);if(remote.state==='done'){if(j.nativeId){if(await this.recoverCompletedImage(j,remote))return;}else applyReverseResult(j,remote.text);}if(['running','queued','interrupted'].includes(remote.state)){j.status='interrupted';j.stage='原任务需先核对';await this.save(j);throw new Error('原任务状态未确认，请先核对');}}catch(e){j.status='interrupted';j.stage='原任务未核对，请检查连接';await this.save(j);throw e;}}
+  if(previousId){try{const remote=await this.connection(j).query(previousId);if(remote.state==='done'){if(await this.settleProfessionalReply(j,remote))return;if(j.nativeId){if(await this.recoverCompletedImage(j,remote))return;}else applyReverseResult(j,remote.text);}if(['running','queued','interrupted'].includes(remote.state)){j.status='interrupted';j.stage='原任务需先核对';await this.save(j);throw new Error('原任务状态未确认，请先核对');}}catch(e){j.status='interrupted';j.stage='原任务未核对，请检查连接';await this.save(j);throw e;}}
   if(j.snapshot.provider==='evolink'){j.snapshot.evolink=evolinkOptions(j.snapshot.evolink);if((j.kind==='reverse'||j.kind==='quick')&&!j.reversePrompt)j.snapshot.reverseModel='gemini-4-neon';}
   this.cancelling.delete(id);j.status='queued';j.stage='重新排队';j.error=undefined;j.nativeId=undefined;j.evolinkReceipt=undefined;j.manualReverseRetry=j.kind==='quick'&&!j.reversePrompt;if(!j.reversePrompt)j.nativeReverseId=undefined;await this.save(j);void this.pump();
  }
@@ -240,7 +268,7 @@ export class JobManager {
   if(remote.state==='done'){
    try{
     if(j.nativeId)await this.finish(j,remote);
-    else{if(!remote.text?.trim())throw new Error('反推没有返回有效提示词');applyReverseResult(j,remote.text);if(j.kind==='reverse'){j.status='done';j.stage='反推完成';}else{j.status='failed';j.stage='反推已恢复，可从生图阶段重试';}await this.save(j);}
+    else{if(!j.snapshot.reverseMode&&!remote.text?.trim())throw new Error('反推没有返回有效提示词');receiveReverse(j,remote.text);if(j.kind==='reverse'){j.status='done';j.stage='反推完成';}else{j.status='failed';j.stage='反推已恢复，可从生图阶段重试';}await this.save(j);}
    }catch(error){await this.fail(j,error);}
   }else if(remote.state==='running'||remote.state==='queued'){j.status=j.nativeId?'generating':'reversing';j.stage=remote.stage;await this.save(j);this.track(id,this.resume(j,j.nativeId?'generate':'reverse'));}
   else{j.status=remote.state==='interrupted'?'interrupted':remote.state==='cancelled'?'cancelled':'failed';j.stage=remote.state==='interrupted'?(remote.stage||'原任务结果待核对'):'已核对，可手动重试';j.error=remote.error;j.serviceUrl=remote.serviceUrl??j.serviceUrl;await this.save(j);}
@@ -255,7 +283,7 @@ export class JobManager {
    if((j.snapshot.provider??'codex')===provider)throw new Error('请选择另一生成通道');
    const previous=(await this.db.all('jobs')).find(x=>x.retryOf===id&&x.snapshot.provider===provider&&ACTIVE_STATUSES.has(x.status));if(previous)return [previous];
    const oldId=j.nativeId??j.nativeReverseId;
-   if(oldId){const remote=await this.connection(j).query(oldId);if(remote.state==='done'){if(j.nativeId){if(await this.recoverCompletedImage(j,remote))return [];}else applyReverseResult(j,remote.text);}else if(!['failed','cancelled'].includes(remote.state)){j.status='interrupted';j.stage='原任务需先核对';await this.save(j);throw new Error('原任务结果尚未确认，请先核对');}}
+   if(oldId){const remote=await this.connection(j).query(oldId);if(remote.state==='done'){if(await this.settleProfessionalReply(j,remote))return [j];if(j.nativeId){if(await this.recoverCompletedImage(j,remote))return [];}else applyReverseResult(j,remote.text);}else if(!['failed','cancelled'].includes(remote.state)){j.status='interrupted';j.stage='原任务需先核对';await this.save(j);throw new Error('原任务结果尚未确认，请先核对');}}
    const now=Date.now();const next:Job={id:uid(),groupId:j.snapshot.storyboard?j.groupId:uid(),retryOf:id,kind:j.kind,status:'queued',stage:'换用'+(provider==='chatgpt'?'ChatGPT 网页':provider==='evolink'?'EvoLink API':'Codex')+'，等待启动',snapshot:{...clone(j.snapshot),provider,reverseModel:provider==='evolink'&&(j.kind==='reverse'||j.kind==='quick')?'gemini-4-neon':undefined,evolink:provider==='evolink'?evolinkOptions((await this.preferences()).evolink):undefined},dependencies:clone(j.dependencies),dependenciesResolved:j.dependenciesResolved,index:j.index,createdAt:now,updatedAt:now,queuedAt:now,resultIds:[],reversePrompt:j.reversePrompt,analysis:j.analysis,characterTargetId:j.characterTargetId};
    const ops:Parameters<Store['write']>[0]=[{table:'jobs',value:next}];
    if(j.snapshot.preparation)for(const dependent of await this.db.all('jobs'))if(dependent.dependencies?.some(d=>d.jobId===id)&&!dependent.dependenciesResolved&&!dependent.nativeId){
@@ -264,14 +292,14 @@ export class JobManager {
    await this.db.write(ops);this.onChange();void this.pump();return [next];
   });this.submission=work.catch(()=>{});return work;
  }
- private async resume(j:Job,kind:'generate'|'reverse'){try{const r=await this.wait(j,kind==='generate'?j.nativeId!:j.nativeReverseId!);if(kind==='generate')await this.finish(j,r);else{if(!r.text?.trim())throw new Error('反推没有返回有效提示词');applyReverseResult(j,r.text);if(j.kind==='reverse'){j.status='done';j.stage='反推完成';}else{j.status='failed';j.stage='反推已恢复，点击重试继续生图';}await this.save(j);}}catch(e){await this.fail(j,e);}}
+ private async resume(j:Job,kind:'generate'|'reverse'){try{const r=await this.wait(j,kind==='generate'?j.nativeId!:j.nativeReverseId!);if(kind==='generate')await this.finish(j,r);else{if(!j.snapshot.reverseMode&&!r.text?.trim())throw new Error('反推没有返回有效提示词');receiveReverse(j,r.text);if(j.kind==='reverse'){j.status='done';j.stage='反推完成';}else{j.status='failed';j.stage='反推已恢复，点击重试继续生图';}await this.save(j);}}catch(e){await this.fail(j,e);}}
  private track(id:string,work:Promise<void>){this.active.add(id);const done=work.finally(()=>{this.active.delete(id);this.executions.delete(id);this.cancelling.delete(id);void this.pump();});this.executions.set(id,done);void done.catch(()=>{});}
  /** Bind only these durable job IDs; never search for a previous source's latest result. */
  private async dependencySnapshot(j:Job):Promise<Snapshot|undefined>{
   const snapshot=clone(j.snapshot);if(!j.dependencies?.length||j.dependenciesResolved)return snapshot;
   const dependencies=await Promise.all(j.dependencies.map(async dep=>({dep,job:await this.db.get('jobs',dep.jobId)})));
   for(const {dep,job} of dependencies){
-   if(!job||job.kind!==dep.kind||job.snapshot.sourceId!==snapshot.sourceId||!job.snapshot.preparation)throw new Error(`${preparationNames[dep.kind]}加工依赖已丢失或来源不匹配，请重新创建本轮任务`);
+   if(!job||job.kind!==dep.kind||job.snapshot.sourceId!==snapshot.sourceId||!job.snapshot.preparation||job.snapshot.reverseMode)throw new Error(`${preparationNames[dep.kind]}加工依赖已丢失或来源不匹配，请重新创建本轮任务`);
    if(['failed','cancelled','interrupted'].includes(job.status))throw new Error(`${preparationNames[dep.kind]}加工${job.status==='failed'?'失败':job.status==='cancelled'?'已取消':'结果待核对'}，最终生成已停止；请先处理该加工任务，再手动重试最终生成`);
   }
   if(dependencies.some(({job})=>job!.status!=='done'))return undefined;
@@ -335,9 +363,9 @@ export class JobManager {
  private async execute(j:Job){
   try{
    j.status='loading';j.stage='读取参考图片';j.waitingForService=false;j.manualReverseRetry=false;await this.save(j);await this.checkCancelled(j);
-   if((j.kind==='reverse'||j.kind==='quick')&&!j.reversePrompt){
-    const siblings=(await this.db.all('jobs')).filter(s=>s.groupId===j.groupId&&s.reversePrompt);if(siblings.length){j.reversePrompt=siblings[0].reversePrompt;j.analysis=siblings[0].analysis;}
-    else{const prompt=reversePrompt(j.snapshot);const refs=await this.images(j,[j.snapshot.sourceId!],j.snapshot.sourceId);await this.checkCancelled(j);j.nativeReverseId=uid();j.status='reversing';j.stage='正在反推图片';await this.save(j);await this.checkCancelled(j);await this.connection(j).submit(j.nativeReverseId,'reverse',prompt,refs,j.snapshot.ratio);if(this.cancelling.has(j.id))await this.connection(j).cancel(j.nativeReverseId);const r=await this.wait(j,j.nativeReverseId);if(!r.text?.trim())throw new Error('反推没有返回有效提示词');applyReverseResult(j,r.text);await this.save(j);void this.pump();}
+   if((j.kind==='reverse'||j.kind==='quick')&&!(j.snapshot.reverseMode?j.professionalResult:j.reversePrompt)){
+    const siblings=j.snapshot.reverseMode?[]:(await this.db.all('jobs')).filter(s=>s.groupId===j.groupId&&!s.snapshot.reverseMode&&s.reversePrompt);if(siblings.length){j.reversePrompt=siblings[0].reversePrompt;j.analysis=siblings[0].analysis;}
+    else{const prompt=reversePrompt(j.snapshot);const refs=await this.images(j,[j.snapshot.sourceId!],j.snapshot.sourceId);await this.checkCancelled(j);j.nativeReverseId=uid();j.status='reversing';j.stage='正在反推图片';await this.save(j);await this.checkCancelled(j);await this.connection(j).submit(j.nativeReverseId,'reverse',prompt,refs,j.snapshot.ratio);if(this.cancelling.has(j.id))await this.connection(j).cancel(j.nativeReverseId);const r=await this.wait(j,j.nativeReverseId);if(!j.snapshot.reverseMode&&!r.text?.trim())throw new Error('反推没有返回有效提示词');receiveReverse(j,r.text);await this.save(j);void this.pump();}
    }
    if(j.kind==='reverse'){j.status='done';j.stage='反推完成';await this.save(j);return;}
    await this.checkCancelled(j);
@@ -351,7 +379,7 @@ export class JobManager {
    await this.finish(j,await this.wait(j,j.nativeId));
   }catch(e){await this.fail(j,e);}
  }
- private async fail(j:Job,error:unknown){await this.cancellations.get(j.id);const message=(error as Error).message;const current=await this.db.get('jobs',j.id);if(current?.status==='done')return;if(this.cancelUncertain.has(j.id)){j.status='interrupted';j.stage='取消结果未知，请重新核对';j.error=current?.error??message;}else if(error instanceof CancelledJobError||current?.status==='cancelled'||this.cancelling.has(j.id)){j.status='cancelled';j.stage='已取消';j.error=undefined;j.waitingForService=false;}else{const uncertain=/待核对|断开|超时|中断|disconnected|port closed|exited/i.test(message);j.status=uncertain?'interrupted':'failed';j.stage=uncertain?'执行状态待核对':'执行失败';j.error=message;}await this.save(j);}
+ private async fail(j:Job,error:unknown){await this.cancellations.get(j.id);const message=(error as Error).message;const current=await this.db.get('jobs',j.id);if(current?.status==='done'||current?.status==='failed'&&current.snapshot.reverseMode==='professional'&&current.professionalRaw!==undefined)return;if(this.cancelUncertain.has(j.id)){j.status='interrupted';j.stage='取消结果未知，请重新核对';j.error=current?.error??message;}else if(error instanceof CancelledJobError||current?.status==='cancelled'||this.cancelling.has(j.id)){j.status='cancelled';j.stage='已取消';j.error=undefined;j.waitingForService=false;}else{const uncertain=/待核对|断开|超时|中断|disconnected|port closed|exited/i.test(message);j.status=uncertain?'interrupted':'failed';j.stage=uncertain?'执行状态待核对':'执行失败';j.error=message;}await this.save(j);}
  private finish(j:Job,r:NativeJob):Promise<void>{const ongoing=this.finishing.get(j.id);if(ongoing)return ongoing;const work=this.finishInner(j,r).finally(()=>this.finishing.delete(j.id));this.finishing.set(j.id,work);return work;}
  private async recoverCompletedImage(j:Job,r:NativeJob):Promise<boolean>{
   try{await this.finish(j,r);return true;}catch(error){

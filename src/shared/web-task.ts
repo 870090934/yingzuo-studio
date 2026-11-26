@@ -4,7 +4,7 @@ export interface WebTask {job:NativeJob;phase:WebPhase;prompt:string;images:Nati
 export interface WebSession {id:string;name:string;tabId?:number;url?:string;documentId?:string;activeId?:string;lastTurnId?:string;draftId?:string;queue:string[];projectUrl?:string;explicit?:boolean}
 export interface WebPool {version:1;sessions:WebSession[]}
 export const webMarker=(id:string)=>`[映作任务 ${id}]`;
-export function webPrompt(input:{id:string;kind:'reverse'|'generate';prompt:string;ratio:string}){return `映作自动生成\n本条是独立任务，只使用本条附件和要求；不要沿用历史任务的人物、服装、场景或输出图片。\n${input.kind==='generate'?'请使用 ChatGPT 的图片生成功能，直接生成并返回一张图片。':'请分析附件图片，只返回中文画面配方，不要生成图片。'}\n画幅：${input.ratio}。\n${input.prompt}\n\n${webMarker(input.id)}`;}
+export function webPrompt(input:{id:string;kind:'reverse'|'generate';prompt:string;ratio:string}){return `映作自动生成\n本条是独立任务，只使用本条附件和要求；不要沿用历史任务的人物、服装、场景或输出图片。\n${input.kind==='generate'?'请使用 ChatGPT 的图片生成功能，直接生成并返回一张图片。':input.prompt.startsWith('【映作专业参数反推 V2】')?'请分析附件图片，仅返回本次要求的专业参数 JSON。':'请分析附件图片，只返回中文画面配方，不要生成图片。'}\n画幅：${input.ratio}。\n${input.prompt}\n\n${webMarker(input.id)}`;}
 const PROJECT_PATH=/^\/g\/(g-p-[a-f0-9]{32})(?:-[a-zA-Z0-9-]+)?\/(project|c\/[a-zA-Z0-9-]+)$/;
 function publicUrl(value:string){try{const u=new URL(value);return u.origin==='https://chatgpt.com'&&!u.username&&!u.password?u:undefined;}catch{return undefined;}}
 export function projectId(value:string):string|undefined{return publicUrl(value)?.pathname.match(PROJECT_PATH)?.[1];}

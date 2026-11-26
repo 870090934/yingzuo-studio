@@ -53,7 +53,7 @@ export class DraftStore{
 export async function recoverVisualResults(db:import('./store').Store,drafts:DraftStore,current?:Draft){
  const updates=[];
  for(const job of await db.all('jobs')){
-  if(!job.reversePrompt||job.analysis)continue;
+  if(job.snapshot.reverseMode||job.snapshot.professionalReverse||!job.reversePrompt||job.analysis)continue;
   const original=job.reversePrompt,result=parseVisualResult(original);
   if(!result)continue;
   updates.push({table:'jobs' as const,id:job.id,update:(record:Job|undefined)=>
