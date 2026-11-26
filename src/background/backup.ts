@@ -219,6 +219,7 @@ function validateManifest(m:Manifest):void {
     throw Error('专业反推人物保护与冻结规则不一致');
   }
   if(s.faceIdentityProtected!==undefined&&(s.faceIdentityProtected!==true||s.operation==='edit'||!s.identity?.referenceIds.length||s.inputs?.identity===false))throw Error('面部身份保护快照无效');
+  if(s.omitCardDescription!==undefined&&(s.omitCardDescription!==true||s.faceIdentityProtected!==true))throw Error('人物卡描述用途快照无效');
   if(s.faceEdit!==undefined){
    if(s.operation!=='edit'||s.storyboard||s.preparation)throw Error('面部调整快照无效');
    s.faceEdit=readFaceEdit(s.faceEdit);
