@@ -4,6 +4,7 @@ import {App} from './App';
 import './styles.css';
 import './professional-reverse/professional-reverse.css';
 import './storyboard.css';
+import './body-view-review.css';
 import './color-studio/studio.css';
 import './vertical-configurator.css';
 import './scene-controls.css';
