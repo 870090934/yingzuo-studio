@@ -102,8 +102,13 @@ function discussText(input:DiscussionInput,plan:DiscussionPlan|undefined):Discus
  if(/[？?]|如果|假如|只解释|先讨论|是什么意思/.test(text))return advice;
  if(clauses.some(c=>/^(?:按.{0,40}?(?:方案|套)|请|帮我|现在|直接)*\s*(?:直接)?(?:生成|出图|出片)/.test(c)))
   return {intent:'needs_auth',state:'NEEDS_AUTH',...(plan?{plan:{...plan}}:{})};
- if(clauses.some(c=>/^(请|帮我|把|按|配置).{0,80}(?:配置好|配好|应用方案)|^配置好/.test(c)))
-  return plan?{intent:'apply_request',state:'PREVIEW_ONLY',plan:{...plan}}:{intent:'clarify_plan',state:'DISCUSSING'};
+ if(clauses.some(c=>/^(请|帮我|把|按|配置).{0,80}(?:配置好|配好|应用方案)|^配置好/.test(c))){
+  const ambiguous=/另[一外]|其他|别的|新方案|新的一套|第[一二三四五六七八九十\d]+套|换一套/.test(text);
+  const mentionsPlan=/(?:方案|那套|这套|这版)/.test(text);
+  const pointsToCurrent=/(?:刚才|当前|刚讨论|这套|这版|上述|上面)/.test(text);
+  return plan&&!ambiguous&&(!mentionsPlan||pointsToCurrent)
+   ?{intent:'apply_request',state:'PREVIEW_ONLY',plan:{...plan}}:{intent:'clarify_plan',state:'DISCUSSING'};
+ }
  return advice;
 }
 export function createAgentSession(db:AgentReader,getScope:()=>AgentScope|undefined,
