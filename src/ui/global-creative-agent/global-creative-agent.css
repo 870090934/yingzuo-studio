@@ -67,6 +67,15 @@
   border-radius: 6px;
 }
 .creative-agent-status:empty { display: none; }
+.creative-agent-tx,.creative-agent-tx-receipt,.creative-agent-tx-diff,.creative-agent-tx-diff section { display:grid; gap:.45rem; }
+.creative-agent-tx,.creative-agent-tx-receipt { border:1px solid var(--line,#e6ded7); border-radius:8px; background:white; padding:.6rem; }
+.creative-agent-tx fieldset { display:grid; gap:.4rem; min-inline-size:0; border:1px solid var(--line,#e6ded7); border-radius:5px; }
+.creative-agent-tx fieldset label { display:flex; gap:.4rem; align-items:start; }
+.creative-agent-tx-dialog { box-sizing:border-box; width:min(36rem,calc(100vw - 1.5rem)); max-height:calc(100dvh - 1.5rem);
+  overflow:auto; overflow-wrap:anywhere; color:#342d29; background:white; border:1px solid #a99d95; border-radius:8px; padding:.85rem; }
+.creative-agent-tx-dialog::backdrop { background:#30272470; }
+.creative-agent-tx-dialog .creative-agent-actions { margin-top:.8rem; }
+.creative-agent-tx-dialog :is(h3,h4,p,dd) { margin:0; }
 @media (max-width: 480px) {
   .creative-agent-panel { padding: .7rem; }
   .creative-agent-difference dl { grid-template-columns: minmax(0,1fr); }
