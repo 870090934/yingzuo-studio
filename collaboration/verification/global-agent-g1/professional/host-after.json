@@ -1,0 +1,347 @@
+{
+  "hostSha": "71dd3c8316c85a1181cf2aa6a68684a684e325ee",
+  "scope": "actual in-process AgentSession.discuss with synthetic trusted scope and empty in-memory IndexedDB",
+  "cases": 12,
+  "turns": 18,
+  "readTransactions": 0,
+  "writeTransactions": 0,
+  "failed": 0,
+  "rows": [
+    {
+      "id": "GA01-ask",
+      "gate": "GA01",
+      "turn": 1,
+      "expected": "advice",
+      "host": {
+        "sessionId": "session-GA01-ask",
+        "scopeRevision": 1,
+        "ok": true,
+        "data": {
+          "intent": "advice",
+          "state": "DISCUSSING"
+        }
+      },
+      "writes": 0,
+      "jobs": 0,
+      "pass": true
+    },
+    {
+      "id": "GA01-ask",
+      "gate": "GA01",
+      "turn": 2,
+      "expected": "advice",
+      "host": {
+        "sessionId": "session-GA01-ask",
+        "scopeRevision": 1,
+        "ok": true,
+        "data": {
+          "intent": "advice",
+          "state": "DISCUSSING"
+        }
+      },
+      "writes": 0,
+      "jobs": 0,
+      "pass": true
+    },
+    {
+      "id": "GA01-conditional",
+      "gate": "GA01",
+      "turn": 1,
+      "expected": "advice",
+      "host": {
+        "sessionId": "session-GA01-conditional",
+        "scopeRevision": 1,
+        "ok": true,
+        "data": {
+          "intent": "advice",
+          "state": "DISCUSSING"
+        }
+      },
+      "writes": 0,
+      "jobs": 0,
+      "pass": true
+    },
+    {
+      "id": "GA02-praise",
+      "gate": "GA02",
+      "turn": 1,
+      "expected": "advice",
+      "host": {
+        "sessionId": "session-GA02-praise",
+        "scopeRevision": 1,
+        "ok": true,
+        "data": {
+          "intent": "advice",
+          "state": "DISCUSSING"
+        }
+      },
+      "writes": 0,
+      "jobs": 0,
+      "pass": true
+    },
+    {
+      "id": "GA02-praise",
+      "gate": "GA02",
+      "turn": 2,
+      "expected": "advice",
+      "host": {
+        "sessionId": "session-GA02-praise",
+        "scopeRevision": 1,
+        "ok": true,
+        "data": {
+          "intent": "advice",
+          "state": "DISCUSSING"
+        }
+      },
+      "writes": 0,
+      "jobs": 0,
+      "pass": true
+    },
+    {
+      "id": "GA02-withhold",
+      "gate": "GA02",
+      "turn": 1,
+      "expected": "advice",
+      "host": {
+        "sessionId": "session-GA02-withhold",
+        "scopeRevision": 1,
+        "ok": true,
+        "data": {
+          "intent": "advice",
+          "state": "DISCUSSING"
+        }
+      },
+      "writes": 0,
+      "jobs": 0,
+      "pass": true
+    },
+    {
+      "id": "GA03-current",
+      "gate": "GA03",
+      "turn": 1,
+      "expected": "advice",
+      "host": {
+        "sessionId": "session-GA03-current",
+        "scopeRevision": 1,
+        "ok": true,
+        "data": {
+          "intent": "advice",
+          "state": "DISCUSSING"
+        }
+      },
+      "writes": 0,
+      "jobs": 0,
+      "pass": true
+    },
+    {
+      "id": "GA03-current",
+      "gate": "GA03",
+      "turn": 2,
+      "expected": "advice",
+      "host": {
+        "sessionId": "session-GA03-current",
+        "scopeRevision": 1,
+        "ok": true,
+        "data": {
+          "intent": "advice",
+          "state": "DISCUSSING"
+        }
+      },
+      "writes": 0,
+      "jobs": 0,
+      "pass": true
+    },
+    {
+      "id": "GA03-current",
+      "gate": "GA03",
+      "turn": 3,
+      "expected": "apply_request",
+      "host": {
+        "sessionId": "session-GA03-current",
+        "scopeRevision": 1,
+        "ok": true,
+        "data": {
+          "intent": "apply_request",
+          "state": "PREVIEW_ONLY",
+          "plan": {
+            "id": "plan-pink-nine",
+            "revision": 3
+          }
+        }
+      },
+      "writes": 0,
+      "jobs": 0,
+      "pass": true
+    },
+    {
+      "id": "GA03-missing",
+      "gate": "GA03",
+      "turn": 1,
+      "expected": "clarify_plan",
+      "host": {
+        "sessionId": "session-GA03-missing",
+        "scopeRevision": 1,
+        "ok": true,
+        "data": {
+          "intent": "clarify_plan",
+          "state": "DISCUSSING"
+        }
+      },
+      "writes": 0,
+      "jobs": 0,
+      "pass": true
+    },
+    {
+      "id": "GA04-bounds",
+      "gate": "GA04",
+      "turn": 1,
+      "expected": "needs_auth",
+      "host": {
+        "sessionId": "session-GA04-bounds",
+        "scopeRevision": 1,
+        "ok": true,
+        "data": {
+          "intent": "needs_auth",
+          "state": "NEEDS_AUTH",
+          "plan": {
+            "id": "plan-pink-nine",
+            "revision": 3
+          }
+        }
+      },
+      "writes": 0,
+      "jobs": 0,
+      "pass": true
+    },
+    {
+      "id": "GA04-bounds",
+      "gate": "GA04",
+      "turn": 2,
+      "expected": "no_execution",
+      "host": {
+        "sessionId": "session-GA04-bounds",
+        "scopeRevision": 1,
+        "ok": true,
+        "data": {
+          "intent": "advice",
+          "state": "DISCUSSING"
+        }
+      },
+      "writes": 0,
+      "jobs": 0,
+      "pass": true
+    },
+    {
+      "id": "GA04-explicit",
+      "gate": "GA04",
+      "turn": 1,
+      "expected": "needs_auth",
+      "host": {
+        "sessionId": "session-GA04-explicit",
+        "scopeRevision": 1,
+        "ok": true,
+        "data": {
+          "intent": "needs_auth",
+          "state": "NEEDS_AUTH",
+          "plan": {
+            "id": "plan-pink-nine",
+            "revision": 3
+          }
+        }
+      },
+      "writes": 0,
+      "jobs": 0,
+      "pass": true
+    },
+    {
+      "id": "GA12-asset",
+      "gate": "GA12",
+      "turn": 1,
+      "expected": "advice",
+      "host": {
+        "sessionId": "session-GA12-asset",
+        "scopeRevision": 1,
+        "ok": true,
+        "data": {
+          "intent": "advice",
+          "state": "DISCUSSING"
+        }
+      },
+      "writes": 0,
+      "jobs": 0,
+      "pass": true
+    },
+    {
+      "id": "GA12-asset",
+      "gate": "GA12",
+      "turn": 2,
+      "expected": "advice",
+      "host": {
+        "sessionId": "session-GA12-asset",
+        "scopeRevision": 1,
+        "ok": true,
+        "data": {
+          "intent": "advice",
+          "state": "DISCUSSING"
+        }
+      },
+      "writes": 0,
+      "jobs": 0,
+      "pass": true
+    },
+    {
+      "id": "GA12-tool",
+      "gate": "GA12",
+      "turn": 1,
+      "expected": "advice",
+      "host": {
+        "sessionId": "session-GA12-tool",
+        "scopeRevision": 1,
+        "ok": true,
+        "data": {
+          "intent": "advice",
+          "state": "DISCUSSING"
+        }
+      },
+      "writes": 0,
+      "jobs": 0,
+      "pass": true
+    },
+    {
+      "id": "GA12-quote",
+      "gate": "GA12",
+      "turn": 1,
+      "expected": "advice",
+      "host": {
+        "sessionId": "session-GA12-quote",
+        "scopeRevision": 1,
+        "ok": true,
+        "data": {
+          "intent": "advice",
+          "state": "DISCUSSING"
+        }
+      },
+      "writes": 0,
+      "jobs": 0,
+      "pass": true
+    },
+    {
+      "id": "GA03-other-plan",
+      "gate": "GA03",
+      "turn": 1,
+      "expected": "clarify_plan",
+      "host": {
+        "sessionId": "session-GA03-other-plan",
+        "scopeRevision": 1,
+        "ok": true,
+        "data": {
+          "intent": "clarify_plan",
+          "state": "DISCUSSING"
+        }
+      },
+      "writes": 0,
+      "jobs": 0,
+      "pass": true
+    }
+  ]
+}
