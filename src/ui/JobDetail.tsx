@@ -2,7 +2,7 @@ import {ArtStyleRecord} from './ArtStyleRecord';
 import {StoryboardRecord} from './Storyboard';
 import {LookFreezeDetails} from './portrait-look/LookFreezeDetails';
 import {useEffect,useRef,useState} from 'react';
-import type {AppState} from '../shared/types';
+import type {AppState,Job} from '../shared/types';
 import {ACTIVE_STATUSES} from '../shared/domain';
 import {legacyPreserveSelection,normalizePreserveSelection} from '../shared/requirements';
 import {AssetImage,Empty,Icon,ImageButton} from './common';
@@ -11,16 +11,20 @@ import {dateLabel,rpc} from './api';
 import {modeLabel} from './Controls';
 import {JobProgress} from './JobProgress';
 import {providerName} from './ProviderSwitch';
-import {jobKindNames,jobPictures,jobStatusNames} from './jobDetails';
+import {jobDisplayName,jobKindNames,jobPictures,jobStatusNames} from './jobDetails';
 import {EVOLINK_MODELS,EVOLINK_DASHBOARD} from '../shared/evolink';
+import {professionalJob,professionalResult} from './professional-reverse/client';
+import {ProfessionalReverseResult} from './professional-reverse/Result';
 
-type Props={state:AppState;jobId:string;notify:(text:string,error?:boolean)=>void;onStructure?:()=>void;onAsset:(id:string)=>void};
-export function JobDetail({state,jobId,notify,onAsset,onStructure}:Props){
+type Props={state:AppState;jobId:string;notify:(text:string,error?:boolean)=>void;onStructure?:()=>void;onAsset:(id:string)=>void;
+ prepareProfessionalDraft:()=>Promise<void>;onProfessionalApplied:()=>Promise<void>;onUseProfessionalPrompt:(job:Job,before:string)=>Promise<void>};
+export function JobDetail({state,jobId,notify,onAsset,onStructure,prepareProfessionalDraft,onProfessionalApplied,onUseProfessionalPrompt}:Props){
  const job=state.jobs.find(item=>item.id===jobId);const [selected,setSelected]=useState<string>();const [busy,setBusy]=useState(false);const root=useRef<HTMLDivElement>(null);const preview=useImagePreview();
  useEffect(()=>{const scroller=root.current?.closest<HTMLElement>('.modal-body');if(scroller)scroller.scrollTop=0;},[jobId]);
  if(!job)return <Empty icon="queue" title="这条任务已不在记录中">返回队列查看其他任务。</Empty>;
  const s=job.snapshot,pictures=jobPictures(job),current=pictures.find(p=>`${p.label}:${p.id}`===selected)??pictures[0],asset=state.assets.find(item=>item.id===current?.id);
  const preserve=normalizePreserveSelection(s.preserveFrom??legacyPreserveSelection(s.preserve));const reverseOnly=job.kind==='reverse';const active=ACTIVE_STATUSES.has(job.status);
+ const professional=professionalJob(job),{professionalResult:result,professionalRaw}=professional?professionalResult(job):{};
  async function copy(text:string){try{await navigator.clipboard.writeText(text);notify('提示词已复制');}catch(e){notify((e as Error).message,true);}}
  async function openWeb(){try{await rpc('job.openWeb',{id:jobId});}catch(e){notify((e as Error).message,true);}}
  async function control(op:'job.cancel'|'job.reconcile'|'job.retry'){setBusy(true);try{await rpc(op,{id:jobId});}catch(e){notify((e as Error).message,true);}finally{setBusy(false);}}
@@ -32,7 +36,7 @@ export function JobDetail({state,jobId,notify,onAsset,onStructure}:Props){
    {pictures.length>0&&<div className="job-reference-list" aria-label="任务图片">{pictures.map(picture=><ImageButton key={`${picture.label}:${picture.id}`} className="job-reference-button" aria-label={`查看${picture.label}`} aria-pressed={picture===current} onClick={()=>setSelected(`${picture.label}:${picture.id}`)}><AssetImage id={picture.id} alt={picture.label}/><span>{picture.label}</span></ImageButton>)}</div>}
   </div>
   <div className="detail-copy">
-   <div className="detail-title"><div><span className="eyebrow">{jobKindNames[job.kind]} / {dateLabel(job.createdAt)}</span><h3>{s.identity?.name||state.assets.find(item=>item.id===s.sourceId)?.name||jobKindNames[job.kind]}</h3></div></div>
+   <div className="detail-title"><div><span className="eyebrow">{jobDisplayName(job)} / {dateLabel(job.createdAt)}</span><h3>{s.identity?.name||state.assets.find(item=>item.id===s.sourceId)?.name||jobDisplayName(job)}</h3></div></div>
    <section className={`job-detail-status ${job.status}`} aria-label="任务执行状态"><div className={`job-stage ${job.status}`}><span className={active?'status-pulse':'status-dot'}/><strong>{jobStatusNames[job.status]}</strong></div><p>{job.stage}</p><JobProgress job={job}/><div className="actions">{s.provider==='chatgpt'&&(job.nativeId||job.nativeReverseId)&&<button className="button small" onClick={()=>void openWeb()}>查看任务网页</button>}{(active||job.status==='interrupted')&&<button className="button small danger-text" aria-label="取消此任务" disabled={busy} onClick={()=>void control('job.cancel')}>取消此任务</button>}{job.status==='interrupted'&&<button className="button small" disabled={busy} onClick={()=>void control('job.reconcile')}>核对原任务</button>}{s.storyboard&&['failed','cancelled'].includes(job.status)&&<button className="button small" disabled={busy} onClick={()=>void control('job.retry')}>重试本镜</button>}</div>{job.error&&<div className="job-detail-error"><strong>失败或中断原因</strong><p>{job.error}</p></div>}</section>
    <LookFreezeDetails frozen={s.frozenLook}/>
    <ArtStyleRecord snapshot={s}/>
@@ -49,6 +53,13 @@ export function JobDetail({state,jobId,notify,onAsset,onStructure}:Props){
    {!reverseOnly&&!s.preparation&&promptSection(s.generationRecipe?`生图配方 · ${s.generationRecipe.name}（v${s.generationRecipe.version}）`:'提交的画面配方',s.prompt)}
    {!reverseOnly&&s.inputs?.includePanelPrompt&&promptSection('主面板提示词（补充细节）',s.panelPrompt)}
    {!reverseOnly&&s.inputs?.useExtraPrompt&&promptSection('生图附加提示词',s.generationExtraPrompt)}
+   {result&&job.status==='done'&&<ProfessionalReverseResult key={job.id} jobId={job.id} result={result}
+    currentSource={!!s.sourceId&&state.draft.sourceId===s.sourceId} currentPrompt={state.draft.prompt??''}
+    prepareDraft={prepareProfessionalDraft} onApplied={onProfessionalApplied}
+    onUsePrompt={before=>onUseProfessionalPrompt(job,before)} notify={notify}/>}
+   {professionalRaw&&!result&&job.status==='failed'&&<details className="job-template-record">
+    <summary>查看本次原始分析响应</summary>{promptSection('原始分析响应',professionalRaw)}
+   </details>}
    {promptSection('反推结果',job.reversePrompt)}{job.analysis&&onStructure&&<button className="button small" onClick={onStructure}>查看画面结构</button>}
    {!reverseOnly&&promptSection('生图指令（任务记录）',job.effectivePrompt)}
    {s.reverseTemplate&&<details className="job-template-record"><summary>查看当时的反推方案</summary>{promptSection('反推方案指令',s.reverseTemplate.instruction)}</details>}

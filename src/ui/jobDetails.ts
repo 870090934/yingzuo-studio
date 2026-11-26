@@ -1,7 +1,9 @@
 import type {Job} from '../shared/types';
+import {professionalJob} from './professional-reverse/client';
 
 export const jobStatusNames:Record<Job['status'],string>={queued:'排队',loading:'读取图片',reversing:'反推中',generating:'生成中',done:'已完成',failed:'失败',cancelled:'已取消',interrupted:'待核对'};
 export const jobKindNames:Record<Job['kind'],string>={reverse:'图片反推',decompose:'造型拆解',white:'白模参考',sketch:'线稿参考',generate:'图片创作',quick:'反推并生成',character:'人物三视图'};
+export const jobDisplayName=(job:Job)=>professionalJob(job)?'专业参数反推':jobKindNames[job.kind];
 export type JobPicture={id:string;label:string;result?:boolean;instruction?:string};
 
 /** These are the frozen request's pictures, not a claim that every input reached the provider. */
