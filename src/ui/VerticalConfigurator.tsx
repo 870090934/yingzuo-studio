@@ -14,7 +14,7 @@ import {POSE_LIBRARY_ID,clearChangedPoseTarget,pickPosePreset,poseTargetRequired
 import {retainLockedFields} from '../shared/parameter-locks';
 
 import {changeCoordinates} from '../shared/light-position';
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useMemo,useRef,useState} from 'react';
 import {workspaceParameterLibraries,parameterGroups} from '../shared/parameter-catalog';
 import {changeWardrobeField,makeWardrobeBlock,mergeWardrobePreset,previewWardrobe,wardrobeEditorState,wardrobeFieldVisible,wardrobeLibrary,wardrobeOptionVisible,WARDROBE_ID} from '../shared/wardrobe';
 import {WardrobeOverview,WardrobeReferences} from './WardrobePreview';
@@ -106,7 +106,11 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
  const poseLibrary=(lib.source_library_id??id)===POSE_LIBRARY_ID;
  const visualEffectsMode=(lib.source_library_id??id)===VISUAL_EFFECTS_ID;
  const adoptedEffect=visualEffectsMode?activeBlocks.find(block=>block.id===VISUAL_EFFECTS_ID):undefined;
- const {choice}=state,values=effective(lib,choice);
+ const lightingLayers=lib.repeat?.kind==='lighting';
+ const choice=useMemo(()=>lightingLayers&&state.choice.layers?.some(layer=>!layer.instanceId)
+  ?{...state.choice,layers:state.choice.layers.map(layer=>layer.instanceId?layer:{...layer,instanceId:crypto.randomUUID()})}
+  :state.choice,[lightingLayers,state.choice]);
+ const values=effective(lib,choice);
  const posePreview=poseLibrary?previewPose(lib,choice,state.compact,poseReference?.context):undefined;
  const result=sceneMode?previewScene(choice,state.compact):wardrobeMode?previewWardrobe(choice,state.compact):posePreview??(visualEffectsMode?previewVisualEffects(choice,state.compact):preview(lib,choice,state.compact,state.lockedVariables));
  const activePoseTargets:SceneTargets=posePreview?Object.fromEntries(sceneTargetKeys.flatMap(key=>{
@@ -159,7 +163,7 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
   return wardrobeMode?{...next,...wardrobeEditorState(),library:next.library??lib}:next;
  }
  function update(patch:Partial<ConfigState>){
-  const next={...state,...patch};
+  const next={...state,choice,...patch};
   if(sceneMode){
    setSceneDraft(wardrobeSettings(next));
    if(patch.library||patch.favorites||patch.cards!==undefined)updateAt(id,globalSettings(next));
@@ -219,7 +223,8 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
    clearChangedVisualEffectTarget(choice,next,state.lockedVariables);
   }
   if(qualityLibrary&&v.id==='device'&&ids.length===1)matchQualityDevice(lib,next,ids[0],state.lockedVariables??[]);
-  update({choice:retainLockedFields(lib,choice,next,state.lockedVariables),...(qualityLibrary&&!selected?.custom?{preset:''}:{})});
+  try{update({choice:retainLockedFields(lib,choice,next,state.lockedVariables),...(qualityLibrary&&!selected?.custom?{preset:''}:{})});}
+  catch(e){notify((e as Error).message,true);}
  }
  function openSave(){
   if(saveOpen){nameInput.current?.focus();return;}
@@ -236,7 +241,7 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
   setSaving(true);
   try{
    const library=readLibrary({...lib,presets:[p,...lib.presets.filter(x=>x.id!==p.id)]});
-   const next={...state,library,preset:p.id,favorites:[...new Set([...state.favorites,p.id])]};
+   const next={...state,choice,library,preset:p.id,favorites:[...new Set([...state.favorites,p.id])]};
    const settings=globalSettings(next);
    await persist(id,settings);setRecords(all=>({...all,[id]:settings}));
    if(wardrobeMode)setWardrobeDraft(wardrobeSettings(next));
@@ -289,7 +294,8 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
  }
  function replaceLayer(index:number,layer:Layer){
   const layers=[...choice.layers??[]];layers[index]=layer;
-  update({choice:retainLockedFields(lib,choice,{...choice,layers},state.lockedVariables)});
+  try{update({choice:retainLockedFields(lib,choice,{...choice,layers},state.lockedVariables)});}
+  catch(e){notify((e as Error).message,true);}
  }
  function changeLayers(index:number,action:'copy'|'up'|'down'|'remove'){
   const layers=[...choice.layers??[]];
@@ -385,7 +391,10 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
   setSaveOpen(false);setName('');
  }}>{wardrobeMode||sceneMode||adoptedEffect?'恢复本次已应用设定':visualEffectsMode?'清空未锁定项':'全部重置'}</button>
  <button type="button" className="button small" aria-expanded={showHelp} onClick={()=>setShowHelp(open=>!open)}>{showHelp?'关闭参数帮助':'参数帮助'}</button>
- {!faceLibrary&&!makeupSection&&!wardrobeMode&&!poseLibrary&&!sceneMode&&!visualEffectsMode&&<button className="button small" onClick={()=>{setSaveOpen(false);let c=randomChoice(lib);for(let i=0;i<24&&preview(lib,c).issues.length;i++)c=randomChoice(lib);update({choice:retainLockedFields(lib,choice,c,state.lockedVariables),preset:''});setName('');}}>随机组合</button>}
+ {!faceLibrary&&!makeupSection&&!wardrobeMode&&!poseLibrary&&!sceneMode&&!visualEffectsMode&&<button className="button small" onClick={()=>{
+  try{setSaveOpen(false);let c=randomChoice(lib);for(let i=0;i<24&&preview(lib,c).issues.length;i++)c=randomChoice(lib);update({choice:retainLockedFields(lib,choice,c,state.lockedVariables),preset:''});setName('');}
+  catch(e){notify((e as Error).message,true);}
+ }}>随机组合</button>}
  {!temporary&&!wardrobeMode&&!sceneMode&&!visualEffectsMode&&<><button className="text-button" onClick={()=>picker.current?.click()}>导入 JSON</button><input ref={picker} type="file" accept=".json,application/json" hidden onChange={e=>{const f=e.target.files?.[0];if(f)void importFile(f);e.target.value='';}}/>
  <button className="text-button" onClick={()=>downloadBlob(new Blob([JSON.stringify(lib,null,2)],{type:'application/json'}),lib.name+'.json')}>导出 JSON</button></>}</div></header>
  <nav ref={navigation} className="vc-navigation" aria-label="配置器区域导航">
@@ -433,10 +442,10 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
  {poseLibrary&&poseReference&&<PoseReferenceContext {...poseReference} active={activeBlocks.find(block=>block.id===POSE_LIBRARY_ID)}/>}
  {lib.repeat&&<section className="vc-layers"><h3>{lib.repeat.kind==='skin'?'体表材质层':'光源列表'}</h3>
  {lockedLighting&&<p>已锁定原图光影。切换照明模式后可调整灯具。</p>}
- {(choice.layers??[]).map((l,i)=><div key={i} className="actions vc-layer-actions"><strong>{lib.repeat!.label} {i+1}</strong>
+ {(choice.layers??[]).map((l,i)=><div key={lightingLayers?l.instanceId:i} className="actions vc-layer-actions"><strong>{lib.repeat!.label} {i+1}</strong>
  <label><input type="checkbox" disabled={!!lockedLighting} checked={l.enabled} onChange={e=>replaceLayer(i,{...l,enabled:e.target.checked})}/>启用</label>
  <button onClick={()=>changeLayers(i,'up')} disabled={!!lockedLighting||!i}>上移</button><button onClick={()=>changeLayers(i,'down')} disabled={!!lockedLighting||i===(choice.layers?.length??0)-1}>下移</button><button disabled={!!lockedLighting} onClick={()=>changeLayers(i,'copy')}>复制</button><button disabled={!!lockedLighting} onClick={()=>changeLayers(i,'remove')}>移除</button></div>)}
- <button className="button small" disabled={!!lockedLighting} onClick={()=>update({choice:{...choice,layers:[...choice.layers??[],{...blank(),enabled:true}]}})}>添加{lib.repeat.label}</button>
+ <button className="button small" disabled={!!lockedLighting} onClick={()=>update({choice:{...choice,layers:[...choice.layers??[],{...blank(),enabled:true,...(lightingLayers?{instanceId:crypto.randomUUID()}: {})}]}})}>添加{lib.repeat.label}</button>
  </section>}
  {faceLibrary&&<Field label="搜索面部参数"><input value={faceQuery} onChange={e=>setFaceQuery(e.target.value)} placeholder="可搜索部位、定义或选项"/></Field>}
  <fieldset className="face-config-fields" disabled={!!protectedFace}>
