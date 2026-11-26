@@ -94,8 +94,11 @@ test('grading wheels, HSL bands, RGB curves, feathered selection and protected r
  s.protect={...s.protect,hue:15,width:30,amount:1,sMin:0,sMax:1,lMin:0,lMax:1};assert.deepEqual(grade(input,2,1,s),input);
 });
 test('lighting preset and explicit design palette retain snapshots, unmapped objects and locks',()=>{
- const lib=builtinLibraries.lighting,c=initialConfig(lib).choice,target=colorTargets(lib,c)[0];
+ const lib=builtinLibraries.lighting,c=initialConfig(lib).choice;
+ for(const [index,light] of c.layers!.entries())light.instanceId='current-light-'+index;
+ const target=colorTargets(lib,c)[0];
  const n=applyColors(lib,c,[],p,{[target.target_id]:p.colors[1].id,unregistered:p.colors[0].id});
- const locked=retainLockedFields(lib,n,fromPreset(lib.presets[1]),['LC']);assert.deepEqual(locked.layers![0].colors?.rgb,n.layers![0].colors?.rgb);
+ const incoming={...fromPreset(lib.presets[1]),layers:structuredClone(c.layers)};
+ const locked=retainLockedFields(lib,n,incoming,['LC']);assert.deepEqual(locked.layers![0].colors?.rgb,n.layers![0].colors?.rgb);
  const copied=structuredClone(p);const blocks=parameterBlocks([{id:'design_palette',name:'蓝红',text:paletteText(copied),designPalette:copied}]);copied.colors[0].hex='#FFFFFF';assert.equal(blocks![0].designPalette!.colors[0].hex,'#FF0000');assert.equal(parameterBlocks(undefined),undefined);
 });
