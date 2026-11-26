@@ -1,0 +1,11 @@
+* { box-sizing:border-box; }
+body { margin:0; background:#f8f4ef; color:#342d29; font:14px/1.6 system-ui,sans-serif; }
+body header:not(.creative-agent-header),.ga-fixture-grid { padding:1rem; max-width:1280px; margin-inline:auto; }
+h1,h2,p { margin:0; }
+.ga-fixture-grid { display:grid; gap:1rem; grid-template-columns:minmax(0,1fr) minmax(20rem,34rem); align-items:start; }
+.ga-fixture-host { display:grid; gap:.8rem; border-radius:12px; padding:1rem; background:white; min-inline-size:0; }
+.ga-fixture-host textarea { width:100%; font:inherit; padding:.4rem; }
+.fixture-actions { display:flex; flex-wrap:wrap; gap:.35rem; margin-block:.5rem; }
+button { font:inherit; color:inherit; background:white; border:1px solid #a9968c; border-radius:6px; padding:.35rem .6rem; }
+button:disabled { background:#f0ebe7; color:#62554f; }
+@media (max-width:799px) { .ga-fixture-grid { grid-template-columns:minmax(0,1fr); } }

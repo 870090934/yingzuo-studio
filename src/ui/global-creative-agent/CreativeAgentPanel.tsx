@@ -1,0 +1,185 @@
+import {useEffect,useId,useLayoutEffect,useRef,useState} from 'react';
+import type {FormEvent} from 'react';
+import {Conversation} from './Conversation';
+import type {Page,ReadResult} from '../../shared/global-agent';
+import {statusText,type Scope,type AgentSessionView,type AgentConversationPort,type AssetView,
+  type AssetSearchTarget,type CapabilityView,type ConversationEntry} from './view';
+import './global-creative-agent.css';
+
+type Props = {session:AgentSessionView; port:AgentConversationPort};
+type RequestKind = 'turn'|'capabilities'|'assets';
+type Request = Scope & {id:number};
+type TranscriptEntry = Scope & ConversationEntry;
+type VisibleRead<T> = Scope & {data:T};
+
+function sameSession(a:Scope,b:Scope){return a.sessionId===b.sessionId;}
+function sameScope(a:Scope,b:Scope){return sameSession(a,b)&&a.scopeRevision===b.scopeRevision;}
+
+export function CreativeAgentPanel({session,port}:Props){
+  const regionId=useId(),titleId=useId(),inputId=useId(),queryId=useId(),targetId=useId();
+  const opener=useRef<HTMLButtonElement>(null),title=useRef<HTMLHeadingElement>(null);
+  const history=useRef<HTMLDivElement>(null);
+  const keepAtEnd=useRef(true);
+  const active=useRef<Request|undefined>(undefined);
+  const nextNumber=useRef(0);
+  const latest=useRef(session);
+  const [expanded,setExpanded]=useState(false);
+  const [input,setInput]=useState('');
+  const [entries,setEntries]=useState<TranscriptEntry[]>([]);
+  const [query,setQuery]=useState('');
+  const [assetTarget,setAssetTarget]=useState<AssetSearchTarget>('images');
+  const [assets,setAssets]=useState<VisibleRead<Page<AssetView>&{query:string;target:AssetSearchTarget}>>();
+  const [capabilities,setCapabilities]=useState<VisibleRead<CapabilityView[]>>();
+  const [working,setWorking]=useState<RequestKind>();
+  const [notice,setNotice]=useState('');
+
+  useLayoutEffect(()=>{
+    const previous=latest.current;
+    latest.current=session;
+    if(!sameSession(previous,session)){
+      setInput('');
+      setEntries([]);
+      setQuery('');
+    }else if(!sameScope(previous,session)){
+      setEntries(items=>items.filter(item=>item.role==='user'));
+    }
+    if(!sameScope(previous,session)){
+      active.current=undefined;
+      setWorking(undefined);
+      setCapabilities(undefined);
+      setAssets(undefined);
+      setNotice('授权范围已变化，旧助手结果已隐藏。');
+    }else if(previous.connected&&!session.connected){
+      active.current=undefined;
+      setWorking(undefined);
+      setNotice('本地会话已断开。恢复连接后可主动继续。');
+    }else if(!previous.connected&&session.connected){
+      setNotice('本地会话已恢复，可继续发送。');
+    }
+  },[session]);
+  useEffect(()=>()=>{active.current=undefined;},[]);
+  const visible=entries.filter(item=>sameSession(item,session)&&(item.role==='user'||sameScope(item,session)));
+  useLayoutEffect(()=>{
+    if(expanded&&keepAtEnd.current&&history.current)history.current.scrollTop=history.current.scrollHeight;
+  },[visible.length,expanded]);
+
+  function toggle(){
+    if(expanded){
+      setExpanded(false);
+      opener.current?.focus();
+    }else setExpanded(true);
+  }
+  useLayoutEffect(()=>{if(expanded)title.current?.focus();},[expanded]);
+
+  async function request<T>(kind:RequestKind,read:(token:Request)=>Promise<ReadResult<T>>,receive:(data:T,token:Request)=>void){
+    if(active.current||!session.connected)return;
+    const token:Request={sessionId:session.sessionId,scopeRevision:session.scopeRevision,id:++nextNumber.current};
+    active.current=token;
+    setWorking(kind);
+    setNotice('');
+    const isCurrent=()=>active.current===token&&latest.current.connected&&sameScope(latest.current,token);
+    try{
+      const result=await read(token);
+      if(!isCurrent())return;
+      if(!sameSession(token,result)||result.ok&&!sameScope(token,result)){setNotice(statusText.STALE);return;}
+      if(!result.ok){setNotice(statusText[result.code]);return;}
+      receive(result.data,token);
+    }catch{
+      if(isCurrent())setNotice('本地请求未能完成。可按当前范围重新发起。');
+    }finally{
+      if(active.current===token){active.current=undefined;setWorking(undefined);}
+    }
+  }
+  function send(){
+    const text=input.trim();
+    if(!text||active.current||!session.connected)return;
+    keepAtEnd.current=true;
+    setInput('');
+    void request('turn',token=>{
+      setEntries(items=>[...items,{...token,id:'user-'+token.id,role:'user',text}]);
+      return port.discuss(text);
+    },(reply,token)=>setEntries(items=>[...items,{...token,id:'agent-'+token.id,role:'agent',reply}]));
+  }
+  function search(target:AssetSearchTarget,text:string,page?:number){
+    if(active.current||!session.connected)return;
+    setAssets(undefined);
+    void request('assets',()=>port.searchAssets(target,text,page),(data,token)=>setAssets({...token,data:{...data,query:text,target}}));
+  }
+  function submit(event:FormEvent){
+    event.preventDefault();
+    send();
+  }
+  function stop(){
+    if(!active.current)return;
+    active.current=undefined;
+    setWorking(undefined);
+    setNotice('已停止等待本轮回复。迟到的结果将丢弃。');
+  }
+
+  return <section className="creative-agent">
+    <button ref={opener} type="button" className="button" aria-expanded={expanded} aria-controls={regionId} onClick={toggle}>
+      {expanded?'收起创作助手':'展开创作助手'}
+    </button>
+    <aside id={regionId} aria-labelledby={titleId} hidden={!expanded} className="creative-agent-panel" onKeyDown={event=>{
+      if(event.key==='Escape'&&!event.nativeEvent.isComposing){event.preventDefault();event.stopPropagation();toggle();}
+    }}>
+      <header className="creative-agent-header">
+        <h2 ref={title} id={titleId} tabIndex={-1}>创作助手</h2>
+        <button type="button" className="button" onClick={toggle}>收起侧栏</button>
+      </header>
+      <p className="creative-agent-scope">{session.connected?'本地合成会话':'未连接 · 工作台可继续使用'} · {session.scopeLabel}</p>
+      <details className="creative-agent-capabilities">
+        <summary>当前范围与能力</summary>
+        <p>能力列表仅说明已知入口，查看具体数据仍需当前范围授权。</p>
+        <button type="button" className="button" onClick={()=>void request('capabilities',()=>port.readCapabilities(),
+          (data,token)=>setCapabilities({...token,data}))} disabled={!session.connected||!!working}>读取能力</button>
+        {capabilities&&sameScope(capabilities,session)&&<ul>{capabilities.data.map(item=>
+          <li key={item.id}>{item.name} · {item.availability}</li>
+        )}</ul>}
+      </details>
+      <details className="creative-agent-capabilities">
+        <summary>查询授权资产</summary>
+        <form className="creative-agent-composer" onSubmit={event=>{event.preventDefault();if(query.trim())search(assetTarget,query.trim());}}>
+          <label htmlFor={targetId}>资产类型</label>
+          <select id={targetId} value={assetTarget} disabled={!!working} onChange={event=>{
+            setAssetTarget(event.target.value==='cards'?'cards':'images');
+            setAssets(undefined);
+          }}><option value="images">图片与作品</option><option value="cards">人物卡</option></select>
+          <label htmlFor={queryId}>名称、类型或标签</label>
+          <input id={queryId} type="search" value={query} maxLength={200} onChange={event=>setQuery(event.target.value)}/>
+          <div><button type="submit" className="button" disabled={!session.connected||!!working||!query.trim()}>搜索资产</button></div>
+        </form>
+        {assets&&sameScope(assets,session)&&<>
+          {assets.data.items.length===0?<p>当前范围没有匹配的资产。</p>:<ul aria-label="资产结果">
+            {assets.data.items.map(asset=><li key={asset.key}><strong>{asset.name}</strong>
+              <div>{asset.type} · {asset.detail}</div><div>版本 {asset.revision}</div>
+            </li>)}
+          </ul>}
+          <p>检索结果未加入生成参考。</p>
+          {assets.data.nextPage!==null&&<button type="button" className="button" disabled={!session.connected||!!working}
+            onClick={()=>search(assets.data.target,assets.data.query,assets.data.nextPage!)}>下一页资产</button>}
+        </>}
+      </details>
+      <div ref={history} className="creative-agent-history" role="log" aria-label="会话记录" onScroll={event=>{
+        const area=event.currentTarget;
+        keepAtEnd.current=area.scrollHeight-area.clientHeight-area.scrollTop<24;
+      }}>
+        <Conversation entries={visible}/>
+      </div>
+      <p role="status" className="creative-agent-status">{working==='turn'?'正在等待本地回复…':working?'正在读取当前范围…':notice}</p>
+      <form onSubmit={submit} className="creative-agent-composer">
+        <label htmlFor={inputId}>创作消息</label>
+        <textarea id={inputId} rows={2} value={input} maxLength={12000} onChange={event=>setInput(event.target.value)} onKeyDown={event=>{
+          if(event.key==='Enter'&&event.ctrlKey&&!event.nativeEvent.isComposing&&input.trim()){
+            event.preventDefault();
+            send();
+          }
+        }}/>
+        <div className="creative-agent-actions">
+          <button className="button" type="submit" disabled={!session.connected||!!working||!input.trim()}>发送</button>
+          {working&&<button className="button" type="button" onClick={stop}>停止等待</button>}
+        </div>
+      </form>
+    </aside>
+  </section>;
+}
