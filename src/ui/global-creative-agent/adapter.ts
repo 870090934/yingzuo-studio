@@ -14,7 +14,8 @@ function map<T,U>(value:ReadResult<T>,convert:(data:T)=>U):ReadResult<U>{
 // plan reference and scope before showing any sample rows.
 export type SyntheticPlan = Scope & {ref:DiscussionPlan; presentation:PlanView};
 type Discuss = (input:DiscussionInput)=>ReadResult<Discussion>|Promise<ReadResult<Discussion>>;
-export function createCreativeAgentPort(agent:AgentSession,synthetic?:SyntheticPlan,discuss:Discuss=input=>agent.discuss(input)):AgentConversationPort{
+export function createCreativeAgentPort(agent:AgentSession,synthetic?:SyntheticPlan,discuss:Discuss=input=>agent.discuss(input),
+  transactionPlan?:DiscussionPlan):AgentConversationPort{
   return {
     async readCapabilities(){
       return map(await agent.read({tool:'list_capabilities'}),items=>items.map(item=>({
@@ -40,7 +41,9 @@ export function createCreativeAgentPort(agent:AgentSession,synthetic?:SyntheticP
               +(reference?' 关联 '+reference+'。':''),plan:preview};
           case 'apply_request':
             return {state:'configuration',text:'已识别配置请求。'+(reference?' 关联 '+reference+'。':'')
-              +(preview?' 可展开合成差异。':' 宿主已返回方案引用，整套差异待映射（BLOCKED_MAPPING）。'),plan:preview};
+              +(preview?' 可展开合成差异。':transactionPlan&&transactionPlan.id===plan?.id&&transactionPlan.revision===plan.revision
+                ?' 请预检并一次确认所选差异。':' 宿主已返回方案引用，整套差异待映射（BLOCKED_MAPPING）。'),
+              plan:preview,planRef:plan};
           case 'clarify_plan':
             return {state:'discussion',text:'本轮还没有可确定的方案，请先明确要配置的方案。'};
           case 'advice':

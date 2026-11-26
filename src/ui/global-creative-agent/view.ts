@@ -31,6 +31,7 @@ export type CreativeAgentReply = {
   text: string;
   state: 'discussion' | 'configuration' | 'needs-authorization';
   plan?: PlanView;
+  planRef?: {id:string;revision:number};
 };
 export type ConversationEntry =
   | {id: string; role: 'user'; text: string}
