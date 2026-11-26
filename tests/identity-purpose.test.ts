@@ -7,6 +7,7 @@ import {DEFAULT_PREFS,DEFAULT_TEMPLATES} from '../src/shared/defaults';
 import {JobManager} from '../src/background/jobs';
 import {verifyFrozenSend} from '../src/background/look-generation';
 import {Store} from '../src/background/store';
+import {exportBackup,importBackup} from '../src/background/backup';
 import type {NativeClient} from '../src/background/native';
 import type {CharacterCard,CreateRequest,Creation,Job,Snapshot} from '../src/shared/types';
 
@@ -32,6 +33,40 @@ function legacySnapshot(){
  Reflect.deleteProperty(old,'omitCardDescription');
  return old;
 }
+
+test('backup restores both generations of frozen card text and their actual attachments',async()=>{
+ const source=new Store('purpose-export-'+crypto.randomUUID());
+ const target=new Store('purpose-import-'+crypto.randomUUID());
+ try{
+  await source.seed();
+  for(const id of [...primary.sourceIds,'portrait',...additional.sourceIds]){
+   const blob=new Blob([id],{type:'image/png'});
+   await source.saveAsset({id,kind:'source',name:id,mime:'image/png',width:1,height:1,size:blob.size,
+    createdAt:1,favorite:false,tags:[],collection:'',blob,thumb:blob});
+  }
+  await source.put('cards',primary);
+  await source.put('cards',additional);
+  const current=snapshot({inputs:{...inputs,additionalCardIds:[additional.id]}});
+  const old=structuredClone(current);
+  delete old.omitCardDescription;
+  for(const [id,frozen] of [['current',current],['old',old]] as const){
+   await source.put('jobs',{id,groupId:id,kind:'generate',status:'failed',stage:'fixture',
+    snapshot:frozen,index:0,createdAt:1,updatedAt:1,resultIds:[]});
+  }
+  await importBackup(target,await exportBackup(source,DEFAULT_PREFS),'keep');
+  for(const [id,frozen] of [['current',current],['old',old]] as const){
+   const restored=(await target.get('jobs',id))!.snapshot;
+   assert.equal(Object.hasOwn(restored,'omitCardDescription'),id==='current');
+   assert.equal(restored.omitCardDescription,frozen.omitCardDescription);
+   assert.equal(generationPrompt(restored),generationPrompt(frozen));
+   assert.equal(oldWords.test(generationPrompt(restored)),id==='old');
+   assert.deepEqual(snapshotReferences(restored),['face-selected','face-additional']);
+  }
+ }finally{
+  await source.close();
+  await target.close();
+ }
+});
 
 test('R05 new identity-only request keeps its actual photo and independent skin setting',()=>{
  const current=snapshot();
