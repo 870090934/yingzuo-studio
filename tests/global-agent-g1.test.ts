@@ -32,6 +32,7 @@ test('GA01–04/12 same session discusses, binds only a host plan, never takes a
  assert.deepEqual(turn('帮我把刚才那套配置好，先不要出图。'),{intent:'apply_request',state:'PREVIEW_ONLY',plan:scope.plan});
  for(const text of ['帮我把另一套方案配置好。','把电影方案配置好','请把第二套配置好'])assert.deepEqual(turn(text),{intent:'clarify_plan',state:'DISCUSSING'});
  assert.equal(turn('按刚才的方案直接生成九张。').state,'NEEDS_AUTH');
+ assert.equal(turn('按刚才方案直接出九张，最多额外重做两张，费用不超过我确认的预算').state,'NEEDS_AUTH');
  assert.equal(turn('先别生成，也不要配置。').intent,'advice');
  denied(await session.read({tool:'apply_plan'} as never),'BLOCKED_MAPPING');
 });

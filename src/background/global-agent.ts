@@ -102,7 +102,7 @@ function discussText(input:DiscussionInput,plan:DiscussionPlan|undefined):Discus
  const clauses=text.split(/[，,。；;！!]/).filter(c=>c&&!/不[要用]|先别|无需|不要|别再/.test(c));
  const advice:Discussion={intent:'advice',state:'DISCUSSING'};
  if(/[？?]|如果|假如|只解释|先讨论|是什么意思/.test(text))return advice;
- if(clauses.some(c=>/^(?:按.{0,40}?(?:方案|套)|请|帮我|现在|直接)*\s*(?:直接)?(?:生成|出图|出片)/.test(c)))
+ if(clauses.some(c=>/^(?:按.{0,40}?(?:方案|套)|请|帮我|现在|直接)*\s*(?:直接)?(?:生成|出图|出片|出\s*[零一两二三四五六七八九十百\d]+\s*张)/.test(c)))
   return {intent:'needs_auth',state:'NEEDS_AUTH',...(plan?{plan:{...plan}}:{})};
  if(clauses.some(c=>/^(请|帮我|把|按|配置).{0,80}(?:配置好|配好|应用方案)|^配置好/.test(c))){
   const ambiguous=/另[一外]|其他|别的|新方案|新的一套|第[一二三四五六七八九十\d]+套|换一套/.test(text);
