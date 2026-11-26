@@ -1,0 +1,203 @@
+{
+  "kind": "SYNTHETIC_CONTRACT_FIXTURES",
+  "status": "NOT_RUN",
+  "dataNote": "全部 ID、时间及摘要仅为合成占位。可通过形状审查；宿主须提供实际稳定引用与摘要。本包不发请求。",
+  "positive": {
+    "contract": "n2-character-facts-v1",
+    "scope": "plan-one-selected-person",
+    "person": {
+      "cardId": "fictional-role-a",
+      "cardUpdatedAt": 1795770000000,
+      "selectedFaceVersionId": "fictional-confirmed-face-r1",
+      "selectedIdentityDigest": "1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "plan": {
+      "planId": "plan-synthetic",
+      "planRevision": 3
+    },
+    "factSet": {
+      "ref": {
+        "id": "facts-a",
+        "revision": 1,
+        "digest": "3333333333333333333333333333333333333333333333333333333333333333",
+        "contract": "n2-character-facts-v1",
+        "usePolicy": "confirmed-and-purpose-authorized-only"
+      },
+      "facts": [
+        {
+          "factId": "brooch-left",
+          "cardId": "fictional-role-a",
+          "owner": "wardrobe_styling",
+          "fieldSource": {
+            "kind": "adopted-owner-block",
+            "choiceDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+            "ownerVersion": "1.0.0",
+            "fieldId": "wa_chest",
+            "optionId": "WA_CHEST_ROUND",
+            "capturedFromDraft": {
+              "id": "draft-synthetic-1",
+              "revision": 6
+            }
+          },
+          "semantic": {
+            "value": "圆胸针",
+            "side": "left",
+            "quantity": 1
+          },
+          "confirmation": {
+            "state": "confirmed",
+            "method": "manual",
+            "permission": "shot-adopt",
+            "decisionId": "confirm-brooch"
+          },
+          "locked": false
+        },
+        {
+          "factId": "fan-one",
+          "cardId": "fictional-role-a",
+          "owner": "wardrobe_styling",
+          "fieldSource": {
+            "kind": "adopted-owner-block",
+            "choiceDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+            "ownerVersion": "1.0.0",
+            "fieldId": "wa_prop",
+            "optionId": "WA_PROP_FOLDING_FAN",
+            "capturedFromDraft": {
+              "id": "draft-synthetic-1",
+              "revision": 6
+            }
+          },
+          "semantic": {
+            "value": "折扇",
+            "side": "unknown",
+            "quantity": 1
+          },
+          "confirmation": {
+            "state": "confirmed",
+            "method": "manual",
+            "permission": "inspect-only",
+            "decisionId": "confirm-fan"
+          },
+          "locked": true
+        }
+      ]
+    },
+    "observations": [
+      {
+        "observationId": "obs-front",
+        "shot": {
+          "planId": "plan-synthetic",
+          "planRevision": 3,
+          "shotId": "near-01"
+        },
+        "factId": "brooch-left",
+        "factSetRevision": 1,
+        "status": "visible",
+        "basis": {
+          "kind": "authorized-reference",
+          "assetId": "test-front",
+          "assetRevision": "4444444444444444444444444444444444444444444444444444444444444444",
+          "authorizationRevision": 2,
+          "purpose": "inspect-wardrobe"
+        }
+      },
+      {
+        "observationId": "obs-side",
+        "shot": {
+          "planId": "plan-synthetic",
+          "planRevision": 3,
+          "shotId": "side-02"
+        },
+        "factId": "brooch-left",
+        "factSetRevision": 1,
+        "status": "occluded",
+        "basis": {
+          "kind": "frozen-result",
+          "creationId": "test-creation-side",
+          "creationRevision": "5555555555555555555555555555555555555555555555555555555555555555",
+          "assetId": "test-result-side",
+          "authorizationRevision": 2,
+          "purpose": "inspect-wardrobe"
+        }
+      },
+      {
+        "observationId": "obs-back",
+        "shot": {
+          "planId": "plan-synthetic",
+          "planRevision": 3,
+          "shotId": "high-03"
+        },
+        "factId": "fan-one",
+        "factSetRevision": 1,
+        "status": "unknown"
+      }
+    ],
+    "shotControls": [
+      {
+        "controlId": "shot-removal-04",
+        "shot": {
+          "planId": "plan-synthetic",
+          "planRevision": 3,
+          "shotId": "detail-04"
+        },
+        "factId": "brooch-left",
+        "factSetRevision": 1,
+        "kind": "explicit-remove",
+        "removing": {
+          "owner": "wardrobe_styling",
+          "fieldId": "wa_chest",
+          "oldOption": "WA_CHEST_ROUND",
+          "newOption": "WA_CHEST_NONE"
+        },
+        "authorization": {
+          "decisionId": "review-diff-04",
+          "draftRevision": 6,
+          "choiceDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+          "userConfirmed": true
+        }
+      }
+    ]
+  },
+  "negative": [
+    {
+      "caseId": "P04-05",
+      "operation": {
+        "path": "observations[0].status",
+        "changeTo": "removed"
+      },
+      "expected": "结构拒绝；角色事实始终保留，删除只能来自明确操作。"
+    },
+    {
+      "caseId": "P04-07",
+      "operation": {
+        "path": "factSet.facts[0].locked",
+        "changeTo": true
+      },
+      "expected": "结构可读；宿主拒绝本镜去除。先由原 owner 明确解锁并重新确认。"
+    },
+    {
+      "caseId": "P04-10",
+      "operation": {
+        "path": "facts subject",
+        "changeTo": "fictional-role-b"
+      },
+      "expected": "宿主拒绝把 A 的锚绑定 B；同名不构成地址。"
+    },
+    {
+      "caseId": "P04-11",
+      "operation": {
+        "path": "shotControls[0].shot.planRevision",
+        "changeTo": 2
+      },
+      "expected": "宿主以 revision 拒绝过期附加操作；用户重新预览。"
+    },
+    {
+      "caseId": "P04-13",
+      "operation": {
+        "path": "observations[0].basis.assetId",
+        "changeTo": "test-unselected"
+      },
+      "expected": "宿主拒绝用于当前观察权益；附件列表不变。"
+    }
+  ]
+}
