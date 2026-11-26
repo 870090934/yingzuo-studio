@@ -1,0 +1,2 @@
+# YZ-FACE-01 面部形态专业配置包 V1.0
+增量交付，原 #61 两份指导及专项提示词仍有效。46 个候选字段、139 个选项、8 个可拆预设、8 个跨库建议、12 个测试用例。F16 属于模式与保护规则，不混入解剖字段。此包是研究/开发输入而非已注册运行时库；已有实现优先做差异映射，ID 为建议稳定编号，禁止覆盖已发布 ID。先读 AGENTS、REVIEW_PROTOCOL、两份指导和本包，再继续相关实现。正式采用前核对当前 HEAD 与 schema。无真实生图验收，不新增付费调用。文件：library.json、presets.json、rules.json、prompt_template.md、parameter_guide.md、configurator_requirements.md、integration_guide.md、agent_prompt.md、agent_config.md、test_fixtures.json、sources.md。

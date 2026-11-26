@@ -1,0 +1,277 @@
+{
+  "version": 1,
+  "precedence": [
+    "mode",
+    "identity_and_explicit_locks",
+    "explicit_user_edits",
+    "explicit_adopted_options",
+    "suggestions_never_compiled"
+  ],
+  "modes": {
+    "new_identity": {
+      "absolute": true,
+      "reference": "explicit",
+      "requires_confirmation": true
+    },
+    "no_card": {
+      "absolute": true
+    },
+    "existing_card": {
+      "absolute": false,
+      "default": "preserve identity",
+      "conflict": "block face-changing selections; use new identity workflow if intended"
+    },
+    "edit": {
+      "absolute": false,
+      "source": "single current base image",
+      "requires_explicit_attribute_direction_strength": true,
+      "default": "preserve all others"
+    },
+    "redesign": {
+      "absolute": true,
+      "default": "new candidate; never overwrite existing card"
+    }
+  },
+  "relative_edit": {
+    "directions": [
+      "increase",
+      "decrease",
+      "reshape_explicit",
+      "preserve"
+    ],
+    "strengths": [
+      "slight",
+      "moderate",
+      "substantial"
+    ],
+    "default": "unset; no edit",
+    "allowed_by_attribute": "Agent must map direction semantically; e.g. width narrow/widen, curve flatten/round, no generic increase on categorical shape",
+    "identity_marks": "preserve unless specifically authorized",
+    "nonselected": "omit absolute values; preserve source attributes"
+  },
+  "dependencies": [
+    {
+      "fields": [
+        "FM_OUTLINE",
+        "FM_FOREHEAD_WIDTH",
+        "FM_CHEEKBONE_WIDTH",
+        "FM_JAW_WIDTH"
+      ],
+      "action": "warn if contradictory; explicit user choices win only after resolution"
+    },
+    {
+      "fields": [
+        "FM_LOWER_THIRD",
+        "FM_CHIN_LENGTH",
+        "FM_PHILTRUM_LENGTH"
+      ],
+      "action": "warn about coupled proportion; never silently change others"
+    },
+    {
+      "fields": [
+        "FM_PROFILE_RELIEF",
+        "FM_NASAL_ROOT",
+        "FM_TIP_PROJECTION",
+        "FM_CHIN_PROJECTION"
+      ],
+      "action": "overall intent subordinate to explicit axes"
+    },
+    {
+      "fields": [
+        "FM_IDENTITY_MARKS"
+      ],
+      "action": "custom requires concrete text; no default marks"
+    }
+  ],
+  "external_owners": {
+    "makeup": "appearance, eyebrows, eyeliner, hair",
+    "skin": "color texture gloss",
+    "pose": "expression gaze eyelid opening",
+    "body": "head-body ratio",
+    "camera": "projection",
+    "lighting": "shadows"
+  },
+  "adoption": {
+    "suggestion_only": true,
+    "separate_sections": [
+      "face",
+      "makeup",
+      "hair"
+    ],
+    "locked_values_preserved": true,
+    "replace_only_selected": true,
+    "keep_other_sections": true
+  },
+  "makeup_links": [
+    {
+      "face_preset": "FM_P01",
+      "makeup": {
+        "brow": [
+          "MU_BROW_FEATHER"
+        ],
+        "eye_shadow": [
+          "MU_SHADOW_TAUPE"
+        ],
+        "eyeliner": [
+          "MU_LINER_TIGHT"
+        ],
+        "lip_color": [
+          "MU_LIPS_ROSE"
+        ]
+      },
+      "hair": {
+        "hair_form": [
+          "HA_FORM_LAYER"
+        ],
+        "hair_texture": [
+          "HA_TEX_AIR"
+        ]
+      }
+    },
+    {
+      "face_preset": "FM_P02",
+      "makeup": {
+        "brow": [
+          "MU_BROW_SOFT_ARC"
+        ],
+        "blush": [
+          "MU_BLUSH_PEACH"
+        ],
+        "lip_color": [
+          "MU_LIPS_PINK"
+        ]
+      },
+      "hair": {
+        "hair_form": [
+          "HA_FORM_S_WAVE"
+        ],
+        "hair_part": [
+          "HA_PART_CURTAIN"
+        ]
+      }
+    },
+    {
+      "face_preset": "FM_P03",
+      "makeup": {
+        "eyeliner": [
+          "MU_LINER_UP"
+        ],
+        "lashes": [
+          "MU_LASH_SEPARATED"
+        ],
+        "blush": [
+          "MU_BLUSH_PINK"
+        ],
+        "lip_finish": [
+          "MU_FINISH_SATIN"
+        ]
+      },
+      "hair": {
+        "hair_form": [
+          "HA_FORM_BOB"
+        ],
+        "hair_part": [
+          "HA_PART_WISPY"
+        ]
+      }
+    },
+    {
+      "face_preset": "FM_P04",
+      "makeup": {
+        "brow": [
+          "MU_BROW_LINEAR"
+        ],
+        "eye_shadow": [
+          "MU_SHADOW_COOL"
+        ],
+        "lip_color": [
+          "MU_LIPS_MAUVE"
+        ]
+      },
+      "hair": {
+        "hair_part": [
+          "HA_PART_CENTER"
+        ],
+        "hair_texture": [
+          "HA_TEX_POLISHED"
+        ]
+      }
+    },
+    {
+      "face_preset": "FM_P05",
+      "makeup": {
+        "brow": [
+          "MU_BROW_UP"
+        ],
+        "blush": [
+          "MU_BLUSH_PLUM"
+        ],
+        "contour": [
+          "MU_CONTOUR_PEARL"
+        ]
+      },
+      "hair": {
+        "hair_form": [
+          "HA_FORM_BUN"
+        ],
+        "hair_part": [
+          "HA_PART_BACK"
+        ]
+      }
+    },
+    {
+      "face_preset": "FM_P06",
+      "makeup": {
+        "brow": [
+          "MU_BROW_SOFT_ARC"
+        ],
+        "lip_color": [
+          "MU_LIPS_ROSE"
+        ],
+        "lip_finish": [
+          "MU_FINISH_BALM"
+        ]
+      },
+      "hair": {
+        "hair_form": [
+          "HA_FORM_HALF"
+        ],
+        "hair_texture": [
+          "HA_TEX_WISPS"
+        ]
+      }
+    },
+    {
+      "face_preset": "FM_P07",
+      "makeup": {
+        "contour": [
+          "MU_CONTOUR_NOSE"
+        ],
+        "eyeliner": [
+          "MU_LINER_SOFT"
+        ]
+      },
+      "hair": {
+        "hair_part": [
+          "HA_PART_DEEP"
+        ]
+      }
+    },
+    {
+      "face_preset": "FM_P08",
+      "makeup": {
+        "eyeliner": [
+          "MU_LINER_GRAPHIC"
+        ],
+        "lip_color": [
+          "MU_LIPS_BERRY"
+        ]
+      },
+      "hair": {
+        "hair_texture": [
+          "HA_TEX_PIECY"
+        ]
+      }
+    }
+  ]
+}
