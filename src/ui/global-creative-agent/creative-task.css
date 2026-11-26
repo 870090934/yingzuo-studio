@@ -11,5 +11,6 @@
 .creative-task-shots { margin-block:.4rem; padding-inline-start:1.2rem; }
 .creative-task-shots > li { padding-block:.35rem; border-block-start:1px solid var(--line,#e6ded7); }
 .creative-task-evidence { margin-block:.35rem; font-size:.9rem; }
+.creative-task button[aria-disabled="true"] { cursor:wait; opacity:.6; }
 .creative-task-dialog .creative-task-limits { margin-block:.55rem; }
 @media(max-width:420px){.creative-task-limits{grid-template-columns:minmax(0,1fr);}}
