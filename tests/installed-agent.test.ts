@@ -5,6 +5,7 @@ import {createInstalledAgent,isTrustedAgentPage} from '../src/background/install
 import {Store} from '../src/background/store';
 import {createG2Fixture} from '../collaboration/verification/global-agent-g2-host/fixture';
 import {DEFAULT_TEMPLATES} from '../src/shared/defaults';
+import {DEFAULT_PREFS} from '../src/shared/defaults';
 import {photographyLibraries} from '../src/shared/parameter-catalog';
 import {lookDraftId,type Ledger} from '../src/background/look-draft';
 import type {Template} from '../src/shared/types';
@@ -63,5 +64,32 @@ test('saved template content or reference mask changed after preview invalidates
  await store.mutate('meta',lookDraftId,row=>{const d=row!.value as Ledger;d.draft.inputs!.identity=!d.draft.inputs!.identity;d.revision++;return row!;});
  assert.equal((await run('read',{sessionId:a.sessionId,request:{tool:'search_cards',query:''}})).code,'STALE');
  assert.equal((await store.all('meta')).filter(x=>x.id.startsWith('global-agent:g2:')).length,0);
+});
+test('legacy workbench selection exposes scoped metadata, identical names stay distinct, and reconnection revokes the prior document session',async()=>{
+ const store=new Store('legacy-agent-'+crypto.randomUUID());
+ const prefs=structuredClone(DEFAULT_PREFS);prefs.quick.characterId='person-a';
+ const draft={sourceId:'selected',inputs:{source:true,identity:true,recipe:false,white:false,decompose:false}};
+ const card={id:'person-a',name:'同名',tags:[],description:'私有原文',sourceIds:['portrait-a'],mainSourceId:'portrait-a',versions:[],referenceAssetIds:['portrait-a'],createdAt:1,updatedAt:7};
+ await store.put('cards',card);await store.put('cards',{...card,id:'person-b'});
+ for(const id of ['selected','portrait-a','unselected'])await store.put('assets',{
+  id,kind:'source',name:'同名',mime:'image/png',width:5,height:5,size:2,createdAt:1,favorite:false,tags:[],collection:''
+ });
+ const installed=createInstalledAgent(store,async()=>({prefs,draft}));
+ const run=(op:string,args:Record<string,unknown>={}):Promise<any>=>installed.handle({op:'agent.'+op,...args},sender());
+ const first=await run('open'),search={tool:'search_assets',query:'同名'};
+ const found=await run('read',{sessionId:first.sessionId,request:search});
+ assert.deepEqual(found.data.items.map((a:any)=>a.id),['portrait-a','selected']);
+ assert.equal(new Set(found.data.items.map((a:any)=>a.revision)).size,2);
+ const characters=await run('read',{sessionId:first.sessionId,request:{tool:'search_cards',query:'同名'}});
+ assert.deepEqual(characters.data.items,[{name:'同名',id:'person-a',revision:'7',activeVersionId:undefined}]);
+ draft.inputs.identity=false;draft.inputs.source=false;
+ assert.equal((await run('read',{sessionId:first.sessionId,request:search})).code,'STALE');
+ const second=await run('open',{catalogue:true});
+ assert.equal((await run('read',{sessionId:first.sessionId,request:search})).code,'DENIED');
+ const all=await run('read',{sessionId:second.sessionId,request:search});
+ assert.equal(all.data.items.length,3);
+ const restricted=await run('read',{sessionId:second.sessionId,request:{tool:'read_asset',assetRef:all.data.items[0],purpose:'synthetic-export'}});
+ assert.equal(restricted.code,'DENIED');
+ assert.deepEqual((await run('read',{sessionId:second.sessionId,request:{tool:'search_cards',query:''}})).data.items,[]);
 });
 
