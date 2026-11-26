@@ -1,0 +1,816 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "characterId",
+    "identityRevision",
+    "faceReferences",
+    "policy"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "yz-x-character-assets-proposal-1"
+    },
+    "characterId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+    },
+    "identityRevision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "faceReferences": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/faceRef"
+      },
+      "minItems": 0,
+      "maxItems": 5,
+      "uniqueItems": true
+    },
+    "bodyViewSets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/viewSet"
+      },
+      "minItems": 0,
+      "maxItems": 60,
+      "uniqueItems": true
+    },
+    "bodyProfiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "profileId",
+          "revision",
+          "description"
+        ],
+        "properties": {
+          "profileId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1500
+          },
+          "viewSet": {
+            "$ref": "#/$defs/recordRef"
+          },
+          "existingBodyTemplate": {
+            "$ref": "#/$defs/recordRef"
+          }
+        }
+      },
+      "minItems": 0,
+      "maxItems": 60,
+      "uniqueItems": true
+    },
+    "looks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "lookId",
+          "revision",
+          "title",
+          "modules",
+          "bindings"
+        ],
+        "properties": {
+          "lookId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "modules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/ownerRef"
+            },
+            "minItems": 0,
+            "maxItems": 24,
+            "uniqueItems": true
+          },
+          "bindings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/binding"
+            },
+            "minItems": 0,
+            "maxItems": 50,
+            "uniqueItems": true
+          },
+          "factSet": {
+            "$ref": "#/$defs/factSetRef"
+          }
+        }
+      },
+      "minItems": 0,
+      "maxItems": 100,
+      "uniqueItems": true
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "autoSendBody",
+        "autoApplyLook",
+        "faceProtection"
+      ],
+      "properties": {
+        "autoSendBody": {
+          "const": false
+        },
+        "autoApplyLook": {
+          "const": false
+        },
+        "faceProtection": {
+          "const": "selected-identity-only"
+        }
+      }
+    }
+  },
+  "title": "映作 X 人物附属资产候选 1",
+  "description": "独立来源、权利与修订图由采用前语义校验处理。旧面部三联继续按原类型读取。",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ownerRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ownerId",
+        "definitionVersion",
+        "definitionDigest",
+        "entryId",
+        "entryVersion",
+        "entryDigest"
+      ],
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+        },
+        "definitionVersion": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})$"
+        },
+        "definitionDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "entryId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+        },
+        "entryVersion": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})$"
+        },
+        "entryDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "faceRef": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "assetId"
+          ],
+          "properties": {
+            "kind": {
+              "const": "selected-original"
+            },
+            "assetId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "assetId",
+            "versionId"
+          ],
+          "properties": {
+            "kind": {
+              "const": "confirmed-face-version"
+            },
+            "assetId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+            },
+            "versionId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+            }
+          }
+        }
+      ]
+    },
+    "viewOrigin": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "jobId",
+            "outputId"
+          ],
+          "properties": {
+            "kind": {
+              "const": "separate-job"
+            },
+            "jobId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+            },
+            "outputId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "captureId",
+            "importReceiptId"
+          ],
+          "properties": {
+            "kind": {
+              "const": "individual-capture"
+            },
+            "captureId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+            },
+            "importReceiptId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+            }
+          }
+        }
+      ]
+    },
+    "view": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slot",
+        "assetId",
+        "imageSha256",
+        "origin",
+        "basisDigest",
+        "review"
+      ],
+      "properties": {
+        "slot": {
+          "enum": [
+            "front",
+            "side",
+            "back"
+          ]
+        },
+        "side": {
+          "enum": [
+            "left",
+            "right"
+          ]
+        },
+        "assetId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+        },
+        "imageSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "origin": {
+          "$ref": "#/$defs/viewOrigin"
+        },
+        "basisDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "review": {
+          "enum": [
+            "proposed",
+            "confirmed",
+            "rejected"
+          ]
+        },
+        "reviewReceiptId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "slot": {
+                "const": "side"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "side"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "side"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "review": {
+                "const": "confirmed"
+              }
+            },
+            "required": [
+              "review"
+            ]
+          },
+          "then": {
+            "required": [
+              "reviewReceiptId"
+            ]
+          }
+        }
+      ]
+    },
+    "viewSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "setId",
+        "revision",
+        "status",
+        "basis",
+        "views"
+      ],
+      "properties": {
+        "setId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "previousRevision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "partial",
+            "confirmed",
+            "retired"
+          ]
+        },
+        "basis": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "identityRevision",
+            "bodyBasisDigest",
+            "identitySelectionDigest"
+          ],
+          "properties": {
+            "identityRevision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "bodyProfile": {
+              "$ref": "#/$defs/recordRef"
+            },
+            "outfit": {
+              "$ref": "#/$defs/ownerRef"
+            },
+            "bodyBasisDigest": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "identitySelectionDigest": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        "views": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/view"
+          },
+          "minItems": 0,
+          "maxItems": 3,
+          "uniqueItems": true
+        }
+      },
+      "allOf": [
+        {
+          "properties": {
+            "views": {
+              "contains": {
+                "properties": {
+                  "slot": {
+                    "const": "front"
+                  }
+                },
+                "required": [
+                  "slot"
+                ]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "views": {
+              "contains": {
+                "properties": {
+                  "slot": {
+                    "const": "side"
+                  }
+                },
+                "required": [
+                  "slot"
+                ]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "views": {
+              "contains": {
+                "properties": {
+                  "slot": {
+                    "const": "back"
+                  }
+                },
+                "required": [
+                  "slot"
+                ]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "confirmed"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "views": {
+                "minItems": 3,
+                "items": {
+                  "properties": {
+                    "review": {
+                      "const": "confirmed"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "recordRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "revision",
+        "digest"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "anchor": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "garmentId",
+            "panelId",
+            "side"
+          ],
+          "properties": {
+            "kind": {
+              "const": "garment-panel"
+            },
+            "garmentId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+            },
+            "panelId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+            },
+            "side": {
+              "enum": [
+                "left",
+                "right",
+                "center"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "hairstyleId",
+            "zoneId",
+            "side"
+          ],
+          "properties": {
+            "kind": {
+              "const": "hair-zone"
+            },
+            "hairstyleId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+            },
+            "zoneId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+            },
+            "side": {
+              "enum": [
+                "left",
+                "right",
+                "center"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "subjectId",
+            "regionId",
+            "side"
+          ],
+          "properties": {
+            "kind": {
+              "const": "body-region"
+            },
+            "subjectId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+            },
+            "regionId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+            },
+            "side": {
+              "enum": [
+                "left",
+                "right",
+                "center",
+                "bilateral"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "objectId",
+            "hand",
+            "contactId"
+          ],
+          "properties": {
+            "kind": {
+              "const": "hand-contact"
+            },
+            "objectId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+            },
+            "hand": {
+              "enum": [
+                "left",
+                "right"
+              ]
+            },
+            "contactId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+            }
+          }
+        }
+      ]
+    },
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bindingId",
+        "subjectId",
+        "itemId",
+        "entityOwnerId",
+        "placementOwnerId",
+        "anchor",
+        "scope",
+        "quantity"
+      ],
+      "properties": {
+        "bindingId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+        },
+        "subjectId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+        },
+        "itemId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+        },
+        "entityOwnerId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+        },
+        "placementOwnerId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+        },
+        "anchor": {
+          "$ref": "#/$defs/anchor"
+        },
+        "scope": {
+          "enum": [
+            "look",
+            "shot",
+            "explicit-series"
+          ]
+        },
+        "shotIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+          },
+          "minItems": 1,
+          "maxItems": 24,
+          "uniqueItems": true
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "scope": {
+                "enum": [
+                  "shot",
+                  "explicit-series"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "shotIds"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "shotIds"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "scope": {
+                "const": "shot"
+              }
+            },
+            "required": [
+              "scope"
+            ]
+          },
+          "then": {
+            "properties": {
+              "shotIds": {
+                "maxItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "factSetRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "revision",
+        "digest",
+        "contract",
+        "usePolicy"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "contract": {
+          "const": "n2-character-facts-v1"
+        },
+        "usePolicy": {
+          "const": "confirmed-and-purpose-authorized-only"
+        }
+      },
+      "description": "只读引用 N2 语义的本地事实集。解析时另查确认、授权用途和来源修订。引用本身不授予权限。"
+    }
+  }
+}

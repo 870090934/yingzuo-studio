@@ -1,0 +1,165 @@
+{
+  "schemaVersion": "yz-x-character-assets-proposal-1",
+  "characterId": "fixture-person-01",
+  "identityRevision": 3,
+  "faceReferences": [
+    {
+      "kind": "confirmed-face-version",
+      "assetId": "fixture-face-triptych",
+      "versionId": "fixture-face-v3"
+    }
+  ],
+  "bodyViewSets": [
+    {
+      "setId": "fixture-set",
+      "revision": 1,
+      "status": "confirmed",
+      "basis": {
+        "identityRevision": 3,
+        "bodyBasisDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "identitySelectionDigest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "views": [
+        {
+          "slot": "front",
+          "assetId": "fixture-image-front",
+          "imageSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "origin": {
+            "kind": "separate-job",
+            "jobId": "fixture-job-front",
+            "outputId": "fixture-output-front"
+          },
+          "basisDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "review": "confirmed",
+          "reviewReceiptId": "fixture-review-front"
+        },
+        {
+          "slot": "side",
+          "side": "right",
+          "assetId": "fixture-image-side",
+          "imageSha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "origin": {
+            "kind": "separate-job",
+            "jobId": "fixture-job-side",
+            "outputId": "fixture-output-side"
+          },
+          "basisDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "review": "confirmed",
+          "reviewReceiptId": "fixture-review-side"
+        },
+        {
+          "slot": "back",
+          "assetId": "fixture-image-back",
+          "imageSha256": "3333333333333333333333333333333333333333333333333333333333333333",
+          "origin": {
+            "kind": "individual-capture",
+            "captureId": "fixture-capture-back",
+            "importReceiptId": "fixture-import-back"
+          },
+          "basisDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "review": "confirmed",
+          "reviewReceiptId": "fixture-review-back"
+        }
+      ]
+    }
+  ],
+  "bodyProfiles": [
+    {
+      "profileId": "fixture-proportions",
+      "revision": 1,
+      "description": "站姿中性，仅记录相对身体比例。",
+      "viewSet": {
+        "id": "fixture-set",
+        "revision": 1,
+        "digest": "5555555555555555555555555555555555555555555555555555555555555555"
+      }
+    }
+  ],
+  "looks": [
+    {
+      "lookId": "fixture-look-a",
+      "revision": 1,
+      "title": "角色甲造型",
+      "modules": [
+        {
+          "ownerId": "makeup_styling",
+          "definitionVersion": "1.0.0",
+          "definitionDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "entryId": "soft-eye",
+          "entryVersion": "1.2.0",
+          "entryDigest": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "ownerId": "wardrobe_styling",
+          "definitionVersion": "1.0.0",
+          "definitionDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "entryId": "front-jacket",
+          "entryVersion": "1.2.0",
+          "entryDigest": "1111111111111111111111111111111111111111111111111111111111111111"
+        }
+      ],
+      "bindings": [
+        {
+          "bindingId": "fixture-brooch",
+          "subjectId": "fixture-subject-a",
+          "itemId": "fixture-pin",
+          "entityOwnerId": "wardrobe_styling",
+          "placementOwnerId": "wardrobe_styling",
+          "anchor": {
+            "kind": "garment-panel",
+            "garmentId": "fixture-jacket",
+            "panelId": "front-panel",
+            "side": "left"
+          },
+          "scope": "look",
+          "quantity": 1
+        },
+        {
+          "bindingId": "fixture-hair-pin",
+          "subjectId": "fixture-subject-a",
+          "itemId": "fixture-hair-pin",
+          "entityOwnerId": "wardrobe_styling",
+          "placementOwnerId": "makeup_styling",
+          "anchor": {
+            "kind": "hair-zone",
+            "hairstyleId": "fixture-low-bun",
+            "zoneId": "bun-side",
+            "side": "right"
+          },
+          "scope": "look",
+          "quantity": 1
+        },
+        {
+          "bindingId": "fixture-fan",
+          "subjectId": "fixture-subject-a",
+          "itemId": "fixture-folding-fan",
+          "entityOwnerId": "scene_styling",
+          "placementOwnerId": "pose_expression",
+          "anchor": {
+            "kind": "hand-contact",
+            "objectId": "fixture-prop-folding-fan",
+            "hand": "right",
+            "contactId": "handle-grip"
+          },
+          "scope": "shot",
+          "shotIds": [
+            "fixture-shot-02"
+          ],
+          "quantity": 1
+        }
+      ],
+      "factSet": {
+        "id": "fixture-n2-fact-set",
+        "revision": 2,
+        "digest": "7777777777777777777777777777777777777777777777777777777777777777",
+        "contract": "n2-character-facts-v1",
+        "usePolicy": "confirmed-and-purpose-authorized-only"
+      }
+    }
+  ],
+  "policy": {
+    "autoSendBody": false,
+    "autoApplyLook": false,
+    "faceProtection": "selected-identity-only"
+  }
+}

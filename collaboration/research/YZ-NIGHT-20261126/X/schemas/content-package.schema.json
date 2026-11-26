@@ -1,0 +1,433 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "packageId",
+    "packageVersion",
+    "title",
+    "origin",
+    "compatibility",
+    "dependencies",
+    "entries",
+    "exportScope"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "yz-x-content-proposal-1"
+    },
+    "packageId": {
+      "type": "string",
+      "pattern": "^(user|organization|builtin)\\.[a-z0-9][a-z0-9._-]{1,90}$"
+    },
+    "packageVersion": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "origin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceKind",
+        "issuerId"
+      ],
+      "properties": {
+        "sourceKind": {
+          "enum": [
+            "user",
+            "organization",
+            "builtin"
+          ]
+        },
+        "issuerId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+        },
+        "licenseNote": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "minimumAppVersion",
+        "definitions"
+      ],
+      "properties": {
+        "minimumAppVersion": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})$"
+        },
+        "definitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/definition"
+          },
+          "minItems": 1,
+          "maxItems": 40,
+          "uniqueItems": true
+        }
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/dependency"
+      },
+      "minItems": 0,
+      "maxItems": 40,
+      "uniqueItems": true
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entry"
+      },
+      "minItems": 1,
+      "maxItems": 50,
+      "uniqueItems": true
+    },
+    "exportScope": {
+      "const": "text-and-references"
+    }
+  },
+  "title": "映作 X 声明式内容包候选 1",
+  "description": "只用于研究校验。通过结构校验后仍需来源、owner 适配、锁与权限检查。",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "origin": {
+            "properties": {
+              "sourceKind": {
+                "const": "user"
+              }
+            },
+            "required": [
+              "sourceKind"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "packageId": {
+            "pattern": "^user\\."
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "origin": {
+            "properties": {
+              "sourceKind": {
+                "const": "organization"
+              }
+            },
+            "required": [
+              "sourceKind"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "packageId": {
+            "pattern": "^organization\\."
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "origin": {
+            "properties": {
+              "sourceKind": {
+                "const": "builtin"
+              }
+            },
+            "required": [
+              "sourceKind"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "packageId": {
+            "pattern": "^builtin\\."
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "definition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ownerId",
+        "definitionVersion",
+        "definitionDigest"
+      ],
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+        },
+        "definitionVersion": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})$"
+        },
+        "definitionDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "packageId",
+        "packageVersion",
+        "packageDigest"
+      ],
+      "properties": {
+        "packageId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+        },
+        "packageVersion": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})$"
+        },
+        "packageDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "moduleChoice": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "variableId",
+            "optionIds"
+          ],
+          "properties": {
+            "kind": {
+              "const": "options"
+            },
+            "variableId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+            },
+            "optionIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+              },
+              "minItems": 1,
+              "maxItems": 36,
+              "uniqueItems": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "variableId",
+            "value"
+          ],
+          "properties": {
+            "kind": {
+              "const": "custom-text"
+            },
+            "variableId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1500
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "variableId",
+            "value"
+          ],
+          "properties": {
+            "kind": {
+              "const": "custom-number"
+            },
+            "variableId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+            },
+            "value": {
+              "type": "number"
+            }
+          }
+        }
+      ]
+    },
+    "entry": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "entryId",
+            "title",
+            "definition",
+            "choices"
+          ],
+          "properties": {
+            "kind": {
+              "const": "owner-preset"
+            },
+            "entryId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "definition": {
+              "$ref": "#/$defs/definition"
+            },
+            "choices": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/moduleChoice"
+              },
+              "minItems": 1,
+              "maxItems": 80,
+              "uniqueItems": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "entryId",
+            "title",
+            "schemeRef",
+            "requestedOwners"
+          ],
+          "properties": {
+            "kind": {
+              "const": "composition-ref"
+            },
+            "entryId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "schemeRef": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "schemeId",
+                "revision",
+                "digest"
+              ],
+              "properties": {
+                "schemeId": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+                },
+                "revision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "digest": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            },
+            "requestedOwners": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+              },
+              "minItems": 1,
+              "maxItems": 20,
+              "uniqueItems": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "entryId",
+            "title",
+            "text",
+            "effect"
+          ],
+          "properties": {
+            "kind": {
+              "const": "reference-note"
+            },
+            "entryId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1500
+            },
+            "effect": {
+              "const": "display-only"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
