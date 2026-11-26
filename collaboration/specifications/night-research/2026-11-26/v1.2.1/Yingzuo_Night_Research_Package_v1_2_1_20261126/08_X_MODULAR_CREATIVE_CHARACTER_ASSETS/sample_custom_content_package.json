@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "proposal-content-v1",
+  "packageId": "user.yingzuo-example-portraitset",
+  "title": "夜间氛围自定义摄影方案（测试示意）",
+  "packageVersion": "1.0.0",
+  "sourceKind": "user",
+  "provenance": {
+    "createdBy": "fixture-only",
+    "sourceType": "original-research",
+    "licenseNote": "原创JSON示意，不包含用户照片或真实预设注册"
+  },
+  "compatibility": {
+    "requiresExistingOwners": [
+      "camera_variation",
+      "photographic_color",
+      "makeup_styling",
+      "pose_expression"
+    ],
+    "minimumAppVersion": "REQUIRES_IMPLEMENTATION"
+  },
+  "modules": [
+    {
+      "entryId": "night-shoot-camera",
+      "owner": "camera_variation",
+      "kind": "reference-only",
+      "title": "夜间街拍镜头意图",
+      "selections": [],
+      "customText": {
+        "intent": "中近景、自然倾斜、仅作为研究输入，实际字段ID须从运行时注册表选取"
+      },
+      "safety": {
+        "suggestOnly": true,
+        "requiresUserConfirmation": true,
+        "neverAuthorizeIdentityChange": true
+      }
+    },
+    {
+      "entryId": "night-shoot-color",
+      "owner": "photographic_color",
+      "kind": "reference-only",
+      "title": "冷暖混合色彩意图",
+      "selections": [],
+      "customText": {
+        "intent": "暗部压低但保留皮肤层次；不把像素色反推为独立光源"
+      },
+      "safety": {
+        "suggestOnly": true,
+        "requiresUserConfirmation": true,
+        "neverAuthorizeIdentityChange": true
+      }
+    },
+    {
+      "entryId": "night-shoot-makeup",
+      "owner": "makeup_styling",
+      "kind": "reference-only",
+      "title": "用户自定义妆造方案草稿",
+      "selections": [],
+      "customText": {
+        "intent": "沿用当前面部身份，仅调整明确选择的眼妆唇妆"
+      },
+      "safety": {
+        "suggestOnly": true,
+        "requiresUserConfirmation": true,
+        "neverAuthorizeIdentityChange": true
+      }
+    },
+    {
+      "entryId": "night-shoot-pose",
+      "owner": "pose_expression",
+      "kind": "reference-only",
+      "title": "指定动作草稿",
+      "selections": [],
+      "customText": {
+        "intent": "站姿微侧身，未确认的手持物不自动增加"
+      },
+      "safety": {
+        "suggestOnly": true,
+        "requiresUserConfirmation": true,
+        "neverAuthorizeIdentityChange": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Yingzuo Proposed Safe Content Package v0.1",
+  "description": "DESIGN PROPOSAL ONLY. Not a registered runtime format.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "packageId",
+    "title",
+    "packageVersion",
+    "sourceKind",
+    "modules",
+    "provenance"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "proposal-content-v1"
+    },
+    "packageId": {
+      "type": "string",
+      "pattern": "^(user|builtin|organization)\\.[A-Za-z0-9._-]{2,100}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "packageVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "sourceKind": {
+      "enum": [
+        "builtin",
+        "user",
+        "imported"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "createdBy",
+        "sourceType"
+      ],
+      "properties": {
+        "createdBy": {
+          "type": "string"
+        },
+        "sourceType": {
+          "enum": [
+            "manual",
+            "adapted",
+            "original-research"
+          ]
+        },
+        "licenseNote": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "modules": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+        "$ref": "#/$defs/moduleEntry"
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "properties": {
+        "requiresExistingOwners": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "minimumAppVersion": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "moduleEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entryId",
+        "owner",
+        "kind",
+        "title",
+        "selections"
+      ],
+      "properties": {
+        "entryId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9._-]{3,120}$"
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 2
+        },
+        "kind": {
+          "enum": [
+            "preset",
+            "composition",
+            "reference-only"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 120,
+          "minLength": 1
+        },
+        "selections": {
+          "type": "array",
+          "maxItems": 80,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "variableId",
+              "optionId"
+            ],
+            "properties": {
+              "variableId": {
+                "type": "string"
+              },
+              "optionId": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "customText": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "maxLength": 1500
+          }
+        },
+        "safety": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "suggestOnly": {
+              "type": "boolean"
+            },
+            "requiresUserConfirmation": {
+              "type": "boolean"
+            },
+            "neverAuthorizeIdentityChange": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

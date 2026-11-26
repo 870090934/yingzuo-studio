@@ -1,0 +1,31 @@
+{
+  "_kind": "DESIGN_PROPOSAL_NOT_RUNTIME_SCHEMA",
+  "subject": "current-draft-example",
+  "draftRevision": "MUST_COMPARE_CURRENT_VERSION",
+  "blocking": [
+    {
+      "rule": "PF04",
+      "evidence": "用户预览时revision=5，当前=6（合成）",
+      "message": "草稿已经更新，请重新预览差异再应用",
+      "suggestedAction": "RE_PREVIEW",
+      "autoApply": false
+    }
+  ],
+  "warnings": [
+    {
+      "rule": "PF16",
+      "evidence": "当前画质同时请求高颗粒与全无噪点（文字假设）",
+      "message": "两个成像目标可能互相抵消，是否保留胶片颗粒？",
+      "suggestedAction": "ASK_USER",
+      "autoApply": false
+    }
+  ],
+  "suggestions": [
+    {
+      "rule": "PF13",
+      "message": "如果重点是全身服装，考虑扩大景别；不改变当前设置",
+      "autoApply": false
+    }
+  ],
+  "launchModel": false
+}

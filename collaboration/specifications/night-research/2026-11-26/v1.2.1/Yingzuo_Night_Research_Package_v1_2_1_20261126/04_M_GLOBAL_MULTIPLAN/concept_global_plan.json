@@ -1,0 +1,43 @@
+{
+  "_kind": "DESIGN_PROPOSAL_NOT_RUNTIME_SCHEMA",
+  "_source": "ColorStudio_R02 LINK-010",
+  "planId": "concept-rain-night-001",
+  "title": "夜雨霓虹写真（示例）",
+  "sourceRevision": "UNVERIFIED_CURRENT_RUNTIME",
+  "selectedOwners": [
+    "camera_variation",
+    "photographic_color",
+    "lighting"
+  ],
+  "snapshots": [
+    {
+      "owner": "camera_variation",
+      "actual_optionIds": "MUST_RESOLVE_RUNTIME",
+      "valueRole": "proposed_only"
+    },
+    {
+      "owner": "photographic_color",
+      "actual_optionIds": "MUST_RESOLVE_RUNTIME",
+      "valueRole": "proposed_only"
+    },
+    {
+      "owner": "lighting",
+      "lightInstanceId": "MUST_BIND_EXISTING_INSTANCE",
+      "actual_optionIds": "MUST_RESOLVE_RUNTIME",
+      "valueRole": "proposed_only"
+    }
+  ],
+  "protectedFields": [
+    "character_face_geometry",
+    "user_locked_wardrobe",
+    "handwritten_prompt"
+  ],
+  "apply": "PREVIEW_DIFF_THEN_USER_CONFIRM_ONLY",
+  "writeSafety": "current CAS + existing owner adapters",
+  "autoGenerate": false,
+  "notes": [
+    "不得视为真实schema",
+    "不得插入未注册选项",
+    "没有用户确认和最新版本不执行"
+  ]
+}

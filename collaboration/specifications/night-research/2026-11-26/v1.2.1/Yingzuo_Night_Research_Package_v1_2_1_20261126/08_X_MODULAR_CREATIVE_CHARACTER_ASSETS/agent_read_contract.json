@@ -1,0 +1,60 @@
+{
+  "status": "DESIGN_PROPOSAL_ONLY",
+  "title": "Proposed modular assets read/proposal tools",
+  "tools": [
+    {
+      "name": "describe_module_schema",
+      "access": "read-only",
+      "args": [
+        "owner",
+        "version?"
+      ],
+      "result": "supported keys, ownership and allowed options"
+    },
+    {
+      "name": "list_user_content_packs",
+      "access": "read-only",
+      "args": [
+        "owner?",
+        "scope?"
+      ],
+      "result": "versioned package IDs and provenance"
+    },
+    {
+      "name": "describe_character_asset_slots",
+      "access": "read-only",
+      "args": [
+        "characterId",
+        "revision?"
+      ],
+      "result": "face, body views, looks, bindings and confirmation statuses, no blobs by default"
+    },
+    {
+      "name": "propose_module_composition",
+      "access": "proposal-only",
+      "args": [
+        "intent",
+        "selectedCharacterId?",
+        "selectedAssetIds?"
+      ],
+      "result": "proposed owner selections with provenance and unknown/unsupported flags"
+    },
+    {
+      "name": "validate_composition_dry_run",
+      "access": "read-only",
+      "args": [
+        "proposalId",
+        "draftRevision"
+      ],
+      "result": "per-owner differences, conflicts, CAS hints, invalid refs, cost hint"
+    }
+  ],
+  "forbidden_without_explicit_user_confirmation": [
+    "write_user_character",
+    "bind_reference_image_to_generation",
+    "modify_locked_owner",
+    "start_paid_generation",
+    "install_untrusted_plugin",
+    "merge_or_publish"
+  ]
+}

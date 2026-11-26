@@ -1,0 +1,242 @@
+[
+  {
+    "ruleId": "PF01",
+    "category": "reference",
+    "scenario": "使用了未勾选的身份图",
+    "proposedSeverity": "BLOCK",
+    "existingMechanismToLocate": "existing authorization",
+    "status": "DESIGN_PROPOSAL_NOT_A_RUNTIME_RULE",
+    "runtimeCoverage": "UNVERIFIED",
+    "actualEvidence": ""
+  },
+  {
+    "ruleId": "PF02",
+    "category": "identity",
+    "scenario": "已卡身份被风格预设覆盖",
+    "proposedSeverity": "BLOCK",
+    "existingMechanismToLocate": "identity protection",
+    "status": "DESIGN_PROPOSAL_NOT_A_RUNTIME_RULE",
+    "runtimeCoverage": "UNVERIFIED",
+    "actualEvidence": ""
+  },
+  {
+    "ruleId": "PF03",
+    "category": "identity",
+    "scenario": "更换刘海导致面部结构连带改变",
+    "proposedSeverity": "WARN",
+    "existingMechanismToLocate": "cross-owner integrity",
+    "status": "DESIGN_PROPOSAL_NOT_A_RUNTIME_RULE",
+    "runtimeCoverage": "UNVERIFIED",
+    "actualEvidence": ""
+  },
+  {
+    "ruleId": "PF04",
+    "category": "draft",
+    "scenario": "采用预览所绑定草稿版本已过期",
+    "proposedSeverity": "BLOCK",
+    "existingMechanismToLocate": "CAS",
+    "status": "DESIGN_PROPOSAL_NOT_A_RUNTIME_RULE",
+    "runtimeCoverage": "UNVERIFIED",
+    "actualEvidence": ""
+  },
+  {
+    "ruleId": "PF05",
+    "category": "draft",
+    "scenario": "锁定字段拟被新方案覆盖",
+    "proposedSeverity": "BLOCK",
+    "existingMechanismToLocate": "locks",
+    "status": "DESIGN_PROPOSAL_NOT_A_RUNTIME_RULE",
+    "runtimeCoverage": "UNVERIFIED",
+    "actualEvidence": ""
+  },
+  {
+    "ruleId": "PF06",
+    "category": "attachments",
+    "scenario": "当前作品编辑没有唯一底图",
+    "proposedSeverity": "BLOCK",
+    "existingMechanismToLocate": "edit base",
+    "status": "DESIGN_PROPOSAL_NOT_A_RUNTIME_RULE",
+    "runtimeCoverage": "UNVERIFIED",
+    "actualEvidence": ""
+  },
+  {
+    "ruleId": "PF07",
+    "category": "jobs",
+    "scenario": "未知状态任务被重复提交为新收费请求",
+    "proposedSeverity": "BLOCK",
+    "existingMechanismToLocate": "job recovery",
+    "status": "DESIGN_PROPOSAL_NOT_A_RUNTIME_RULE",
+    "runtimeCoverage": "UNVERIFIED",
+    "actualEvidence": ""
+  },
+  {
+    "ruleId": "PF08",
+    "category": "scene",
+    "scenario": "指定坐姿但无承重对象",
+    "proposedSeverity": "NEEDS_USER_CONFIRMATION",
+    "existingMechanismToLocate": "scene pose",
+    "status": "DESIGN_PROPOSAL_NOT_A_RUNTIME_RULE",
+    "runtimeCoverage": "UNVERIFIED",
+    "actualEvidence": ""
+  },
+  {
+    "ruleId": "PF09",
+    "category": "scene",
+    "scenario": "镜中倒影要求但未绑定镜面对象",
+    "proposedSeverity": "NEEDS_USER_CONFIRMATION",
+    "existingMechanismToLocate": "scene VFX",
+    "status": "DESIGN_PROPOSAL_NOT_A_RUNTIME_RULE",
+    "runtimeCoverage": "UNVERIFIED",
+    "actualEvidence": ""
+  },
+  {
+    "ruleId": "PF10",
+    "category": "pose",
+    "scenario": "左右手与道具握持说明矛盾",
+    "proposedSeverity": "WARN",
+    "existingMechanismToLocate": "pose prop",
+    "status": "DESIGN_PROPOSAL_NOT_A_RUNTIME_RULE",
+    "runtimeCoverage": "UNVERIFIED",
+    "actualEvidence": ""
+  },
+  {
+    "ruleId": "PF11",
+    "category": "lighting",
+    "scenario": "同一灯具RGB与色温模式相斥",
+    "proposedSeverity": "WARN",
+    "existingMechanismToLocate": "lighting",
+    "status": "DESIGN_PROPOSAL_NOT_A_RUNTIME_RULE",
+    "runtimeCoverage": "UNVERIFIED",
+    "actualEvidence": ""
+  },
+  {
+    "ruleId": "PF12",
+    "category": "lighting",
+    "scenario": "灯源ID不在当前场景",
+    "proposedSeverity": "BLOCK",
+    "existingMechanismToLocate": "lighting source",
+    "status": "DESIGN_PROPOSAL_NOT_A_RUNTIME_RULE",
+    "runtimeCoverage": "UNVERIFIED",
+    "actualEvidence": ""
+  },
+  {
+    "ruleId": "PF13",
+    "category": "camera",
+    "scenario": "全身构图与人脸极致近景冲突",
+    "proposedSeverity": "WARN",
+    "existingMechanismToLocate": "camera",
+    "status": "DESIGN_PROPOSAL_NOT_A_RUNTIME_RULE",
+    "runtimeCoverage": "UNVERIFIED",
+    "actualEvidence": ""
+  },
+  {
+    "ruleId": "PF14",
+    "category": "camera",
+    "scenario": "要求画幅与冻结真实画幅不一致",
+    "proposedSeverity": "WARN",
+    "existingMechanismToLocate": "camera format",
+    "status": "DESIGN_PROPOSAL_NOT_A_RUNTIME_RULE",
+    "runtimeCoverage": "UNVERIFIED",
+    "actualEvidence": ""
+  },
+  {
+    "ruleId": "PF15",
+    "category": "color",
+    "scenario": "像素HEX当成灯光实体色自动推断",
+    "proposedSeverity": "NEEDS_USER_CONFIRMATION",
+    "existingMechanismToLocate": "color source",
+    "status": "DESIGN_PROPOSAL_NOT_A_RUNTIME_RULE",
+    "runtimeCoverage": "UNVERIFIED",
+    "actualEvidence": ""
+  },
+  {
+    "ruleId": "PF16",
+    "category": "quality",
+    "scenario": "极端高ISO颗粒与无噪点要求冲突",
+    "proposedSeverity": "WARN",
+    "existingMechanismToLocate": "image quality",
+    "status": "DESIGN_PROPOSAL_NOT_A_RUNTIME_RULE",
+    "runtimeCoverage": "UNVERIFIED",
+    "actualEvidence": ""
+  },
+  {
+    "ruleId": "PF17",
+    "category": "art",
+    "scenario": "只授权背景却提出全脸石墨处理",
+    "proposedSeverity": "BLOCK",
+    "existingMechanismToLocate": "art grant",
+    "status": "DESIGN_PROPOSAL_NOT_A_RUNTIME_RULE",
+    "runtimeCoverage": "UNVERIFIED",
+    "actualEvidence": ""
+  },
+  {
+    "ruleId": "PF18",
+    "category": "art",
+    "scenario": "多个艺术画法对同一区域争夺归属",
+    "proposedSeverity": "NEEDS_USER_CONFIRMATION",
+    "existingMechanismToLocate": "art conflict",
+    "status": "DESIGN_PROPOSAL_NOT_A_RUNTIME_RULE",
+    "runtimeCoverage": "UNVERIFIED",
+    "actualEvidence": ""
+  },
+  {
+    "ruleId": "PF19",
+    "category": "wardrobe",
+    "scenario": "已锁袖口数量在精简正文丢失",
+    "proposedSeverity": "BLOCK",
+    "existingMechanismToLocate": "cosplay",
+    "status": "DESIGN_PROPOSAL_NOT_A_RUNTIME_RULE",
+    "runtimeCoverage": "UNVERIFIED",
+    "actualEvidence": ""
+  },
+  {
+    "ruleId": "PF20",
+    "category": "wardrobe",
+    "scenario": "头发/衣装来自不相关姿态参考",
+    "proposedSeverity": "BLOCK",
+    "existingMechanismToLocate": "reference role",
+    "status": "DESIGN_PROPOSAL_NOT_A_RUNTIME_RULE",
+    "runtimeCoverage": "UNVERIFIED",
+    "actualEvidence": ""
+  },
+  {
+    "ruleId": "PF21",
+    "category": "storyboard",
+    "scenario": "镜头复制错误复用角色区域授权",
+    "proposedSeverity": "BLOCK",
+    "existingMechanismToLocate": "shot grant",
+    "status": "DESIGN_PROPOSAL_NOT_A_RUNTIME_RULE",
+    "runtimeCoverage": "UNVERIFIED",
+    "actualEvidence": ""
+  },
+  {
+    "ruleId": "PF22",
+    "category": "storyboard",
+    "scenario": "旧镜号对应错误新镜头",
+    "proposedSeverity": "BLOCK",
+    "existingMechanismToLocate": "shot ID",
+    "status": "DESIGN_PROPOSAL_NOT_A_RUNTIME_RULE",
+    "runtimeCoverage": "UNVERIFIED",
+    "actualEvidence": ""
+  },
+  {
+    "ruleId": "PF23",
+    "category": "reverse",
+    "scenario": "专业反推待观察值被自动写入草稿",
+    "proposedSeverity": "BLOCK",
+    "existingMechanismToLocate": "reverse adoption",
+    "status": "DESIGN_PROPOSAL_NOT_A_RUNTIME_RULE",
+    "runtimeCoverage": "UNVERIFIED",
+    "actualEvidence": ""
+  },
+  {
+    "ruleId": "PF24",
+    "category": "reverse",
+    "scenario": "多个同义候选歧义被选成唯一选项",
+    "proposedSeverity": "NEEDS_USER_CONFIRMATION",
+    "existingMechanismToLocate": "reverse match",
+    "status": "DESIGN_PROPOSAL_NOT_A_RUNTIME_RULE",
+    "runtimeCoverage": "UNVERIFIED",
+    "actualEvidence": ""
+  }
+]

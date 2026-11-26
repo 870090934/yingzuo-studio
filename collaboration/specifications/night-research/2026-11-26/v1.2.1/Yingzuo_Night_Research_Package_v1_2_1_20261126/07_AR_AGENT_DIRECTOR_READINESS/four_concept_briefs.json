@@ -1,0 +1,86 @@
+[
+  {
+    "caseId": "AR01",
+    "intent": "雨夜便利店，韩系冷感，夜间CCD直闪，人物略显疲惫，3:4独立单张",
+    "ownerCandidates": [
+      "camera_variation",
+      "lighting",
+      "photographic_color",
+      "image_quality",
+      "scene_styling",
+      "pose_expression"
+    ],
+    "protect": [
+      "selected_face_identity",
+      "explicit_outfit"
+    ],
+    "needsUserConfirmation": [
+      "场景内/窗外视角",
+      "是否要明显颗粒",
+      "指定人物参考"
+    ],
+    "autoApply": false
+  },
+  {
+    "caseId": "AR02",
+    "intent": "空旷粉色房间，巨窗，孤立沙发，柔梦且不安的九镜同场景写真",
+    "ownerCandidates": [
+      "scene_styling",
+      "storyboard",
+      "camera_variation",
+      "lighting",
+      "art_style"
+    ],
+    "protect": [
+      "room_geometry",
+      "same_character",
+      "outfit_by_user"
+    ],
+    "needsUserConfirmation": [
+      "是否实际生成九张独立图片",
+      "允许哪些镜头改变姿态与景别"
+    ],
+    "autoApply": false
+  },
+  {
+    "caseId": "AR03",
+    "intent": "极简商业时装棚拍，雕塑廓形，柔与硬光对照，6镜不同衣料质感",
+    "ownerCandidates": [
+      "portrait_look",
+      "wardrobe_styling",
+      "lighting",
+      "image_quality",
+      "storyboard"
+    ],
+    "protect": [
+      "garment_cut",
+      "color_owner"
+    ],
+    "needsUserConfirmation": [
+      "每镜是否更换光线",
+      "是否保持同一服装"
+    ],
+    "autoApply": false
+  },
+  {
+    "caseId": "AR04",
+    "intent": "指定角色真人Cosplay，保持双层袖口与左胸徽章，正/侧/背分镜",
+    "ownerCandidates": [
+      "wardrobe_styling",
+      "makeup_styling",
+      "pose_expression",
+      "storyboard",
+      "identity"
+    ],
+    "protect": [
+      "face_identity",
+      "costume_structure",
+      "prop_counts"
+    ],
+    "needsUserConfirmation": [
+      "未见背面结构如何处理",
+      "角色源素材授权范围"
+    ],
+    "autoApply": false
+  }
+]
