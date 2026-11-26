@@ -1,0 +1,104 @@
+{
+  "kind": "PROPOSED_NOT_REGISTERED",
+  "version": "1",
+  "permission": "read_and_propose_only",
+  "tools": [
+    {
+      "name": "describe_context",
+      "input": [
+        "scopeRef",
+        "requestedOwners",
+        "shotId?"
+      ],
+      "output": [
+        "selectedInputs",
+        "locks",
+        "effectiveValues",
+        "versionBindings",
+        "unknowns"
+      ]
+    },
+    {
+      "name": "search_professional_library",
+      "input": [
+        "scopeRef",
+        "owner",
+        "query"
+      ],
+      "output": [
+        "actualOwner",
+        "libraryVersion",
+        "options",
+        "descriptions",
+        "limits"
+      ]
+    },
+    {
+      "name": "describe_selected_assets",
+      "input": [
+        "scopeRef",
+        "assetRole"
+      ],
+      "output": [
+        "authorizedMetadata",
+        "purpose",
+        "revision",
+        "unknowns"
+      ]
+    },
+    {
+      "name": "describe_storyboard",
+      "input": [
+        "scopeRef",
+        "planRef"
+      ],
+      "output": [
+        "shotIds",
+        "sharedFacts",
+        "exceptions",
+        "revision"
+      ]
+    },
+    {
+      "name": "validate_candidate_readonly",
+      "input": [
+        "scopeRef",
+        "proposal"
+      ],
+      "output": [
+        "hostIssues",
+        "coverage",
+        "unknowns"
+      ]
+    }
+  ],
+  "proposal": {
+    "required": [
+      "proposalId",
+      "sourceScope",
+      "owner",
+      "before",
+      "after",
+      "evidence",
+      "versionBindings",
+      "intent",
+      "expectedEffect",
+      "unknowns",
+      "requiredConfirmations"
+    ],
+    "address": [
+      "actualOwner",
+      "variableId",
+      "optionId OR typedValue",
+      "instanceId if relevant",
+      "shotId if relevant",
+      "authorizationRevision"
+    ]
+  },
+  "hostApply": "existing trusted UI only; explicit itemized confirmation and host-specific CAS",
+  "hostGenerate": "separate user action",
+  "noAgentWrites": true,
+  "noAgentEnqueue": true,
+  "unavailable": "UNKNOWN or BLOCKED_MAPPING",
+  "pureRead": "LookWriter.open/inspect schema2 may initialize ledger or issue approval; cannot expose as pure read without proof"
+}

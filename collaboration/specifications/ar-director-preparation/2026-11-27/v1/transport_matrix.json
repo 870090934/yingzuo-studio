@@ -1,0 +1,62 @@
+{
+  "kind": "RESEARCH_CANDIDATES_NOT_IMPLEMENTATION",
+  "shared": [
+    "director prompt",
+    "knowledge",
+    "scope",
+    "proposal schema",
+    "host permission enforcement",
+    "session isolation"
+  ],
+  "channels": [
+    {
+      "id": "web",
+      "candidate": "user-authorized ChatGPT web dialogue, supported integration only",
+      "verify": [
+        "supported structured response",
+        "context attachment permissions",
+        "session continuity",
+        "tool access actual capability",
+        "platform terms"
+      ],
+      "fallback": "text suggestion only; no assumption of local MCP access"
+    },
+    {
+      "id": "api",
+      "candidate": "supported model API or Agent SDK",
+      "verify": [
+        "official tool calling and schema",
+        "vision support",
+        "cost and credentials handling",
+        "streaming cancellation",
+        "MCP support transport and authorization"
+      ],
+      "fallback": "non-tool mode only when explicitly selected and disclosed"
+    },
+    {
+      "id": "codex",
+      "candidate": "existing Native Bridge + supported Codex App Server/SDK",
+      "verify": [
+        "separate product director session",
+        "supported tool registration and structured results",
+        "least privilege",
+        "no shell/file broad access",
+        "cancel only own session"
+      ],
+      "fallback": "no reuse of dev Agent conversation or global configuration"
+    }
+  ],
+  "mcp": {
+    "purpose": "optional standardized facade over host read capabilities, not a model execution channel",
+    "verify": [
+      "official supported transport",
+      "authentication/scope",
+      "pure read side effects",
+      "tool schemas",
+      "untrusted input handling"
+    ],
+    "status": "CANDIDATE"
+  },
+  "recommendation": "compare documented support, reliability, tool capability, latency, cost and privacy; select first implementation after findings, no automatic fallback",
+  "current": "no director channel connected or tested"
+}
