@@ -9,6 +9,7 @@ import './vertical-configurator.css';
 import './scene-controls.css';
 import './art-style.css';
 import './face-morphology.css';
+import './global-creative-agent/global-creative-agent.css';
 import './portrait-look/portrait-look.css';
 import './portrait-look/operations.css';
 

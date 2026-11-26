@@ -5,7 +5,6 @@ import {PlanTransactionReview,type ActivePlanTransaction} from './PlanTransactio
 import type {DiscussionPlan,Page,ReadResult} from '../../shared/global-agent';
 import {statusText,type Scope,type AgentSessionView,type AgentConversationPort,type AssetView,
   type AssetSearchTarget,type CapabilityView,type ConversationEntry} from './view';
-import './global-creative-agent.css';
 
 type Props = {session:AgentSessionView; port:AgentConversationPort; transaction?:ActivePlanTransaction;
   task?:{plan:DiscussionPlan;render(offered:boolean,session:AgentSessionView):ReactNode};

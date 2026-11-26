@@ -1,3 +1,4 @@
+import '../../../src/ui/global-creative-agent/global-creative-agent.css';
 import {useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {createAgentSession,readonlyAgentReader} from '../../../src/background/global-agent';
