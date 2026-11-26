@@ -150,6 +150,33 @@ async function run(){
       assert.deepEqual(look.referenceAssetIds,[]);
       assert(look.brief.full&&look.brief.short);
     }
+    const revisedIds=['PL-F07-01','PL-F07-02','PS25','PS31','PS37','PS43'];
+    for(const id of revisedIds){
+      const look=directory.looks.find(item=>item.id===id);
+      assert.match(look.revision,/^2\./);
+      await choose(look);
+      const brief=feature.locator('details').filter({has:page.getByText('拍摄简报 · 手动参考',{exact:true})});
+      if(!await brief.evaluate(el=>el.open))await brief.locator('summary').click();
+      for(const body of [look.brief.full,look.brief.short]){
+        await brief.getByText(body,{exact:true}).waitFor();
+        assert.doesNotMatch(body,/折叠扇原形|A 右手|燕尾外套|左襟原位/);
+      }
+      const old=await inspect({...look,revision:look.revision.replace(/^2\./,'1.')});
+      assert.equal(old.stopReason?.code,'STALE_PLAN');
+      assert(!old.approval);
+      const pending=await inspect(look);
+      const camera=pending.differences.find(row=>row.owner==='camera_variation'&&row.state==='available');
+      assert.ok(camera,id);
+      const candidate=await inspect(look,[camera.id]);
+      assert.ok(candidate.approval);
+      for(const body of [candidate.full,candidate.short]){
+        for(const fact of anchors)assert.ok(body.includes(fact),id+' / '+fact);
+        assert(!body.includes(look.brief.short)&&!body.includes(look.brief.full));
+        assert.doesNotMatch(body,/A 右手|折叠扇原形|局部罩染|另行采用丝印|外颊薄色|薄釉/);
+      }
+      assert.deepEqual(candidate.attachments.map(item=>item.asset.id),[asset.id]);
+    }
+    evidence.cases.push({case:'六张手动简报两版、旧修订预览拒绝、当前左手道具与唯一附件',ids:revisedIds});
     evidence.cases.push({case:'逐卡预览和角色保护',ids:additions.map(look=>look.id)});
     const familyCards=directory.looks.filter(look=>look.family);
     if(familyCards.length){
