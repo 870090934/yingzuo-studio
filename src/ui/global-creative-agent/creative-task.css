@@ -1,0 +1,15 @@
+.creative-task,.creative-task-shots,.creative-task-evidence {
+  display:grid; gap:.5rem; min-inline-size:0; overflow-wrap:anywhere;
+}
+.creative-task {
+  border:1px solid var(--line,#e6ded7); border-radius:8px; background:white; padding:.65rem;
+}
+.creative-task-limits { margin:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.35rem; }
+.creative-task-limits > div { background:#f8f5f2; padding:.3rem .4rem; min-inline-size:0; }
+.creative-task-limits dt { color:#595049; font-size:.85rem; }
+.creative-task-limits dd { margin:0; }
+.creative-task-shots { margin-block:.4rem; padding-inline-start:1.2rem; }
+.creative-task-shots > li { padding-block:.35rem; border-block-start:1px solid var(--line,#e6ded7); }
+.creative-task-evidence { margin-block:.35rem; font-size:.9rem; }
+.creative-task-dialog .creative-task-limits { margin-block:.55rem; }
+@media(max-width:420px){.creative-task-limits{grid-template-columns:minmax(0,1fr);}}

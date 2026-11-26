@@ -2,12 +2,13 @@ import {useEffect,useId,useLayoutEffect,useRef,useState} from 'react';
 import type {FormEvent} from 'react';
 import {Conversation} from './Conversation';
 import {PlanTransactionReview,type ActivePlanTransaction} from './PlanTransactionReview';
+import {LocalCreativeTask,type TaskAvailability} from './LocalCreativeTask';
 import type {Page,ReadResult} from '../../shared/global-agent';
 import {statusText,type Scope,type AgentSessionView,type AgentConversationPort,type AssetView,
   type AssetSearchTarget,type CapabilityView,type ConversationEntry} from './view';
 import './global-creative-agent.css';
 
-type Props = {session:AgentSessionView; port:AgentConversationPort; transaction?:ActivePlanTransaction};
+type Props = {session:AgentSessionView; port:AgentConversationPort; transaction?:ActivePlanTransaction; task?:TaskAvailability};
 type RequestKind = 'turn'|'capabilities'|'assets';
 type Request = Scope & {id:number};
 type TranscriptEntry = Scope & ConversationEntry;
@@ -16,7 +17,7 @@ type VisibleRead<T> = Scope & {data:T};
 function sameSession(a:Scope,b:Scope){return a.sessionId===b.sessionId;}
 function sameScope(a:Scope,b:Scope){return sameSession(a,b)&&a.scopeRevision===b.scopeRevision;}
 
-export function CreativeAgentPanel({session,port,transaction}:Props){
+export function CreativeAgentPanel({session,port,transaction,task}:Props){
   const regionId=useId(),titleId=useId(),inputId=useId(),queryId=useId(),targetId=useId();
   const opener=useRef<HTMLButtonElement>(null),title=useRef<HTMLHeadingElement>(null);
   const history=useRef<HTMLDivElement>(null);
@@ -62,6 +63,8 @@ export function CreativeAgentPanel({session,port,transaction}:Props){
   const visible=entries.filter(item=>sameSession(item,session)&&(item.role==='user'||sameScope(item,session)));
   const offered=!!transaction&&visible.some(item=>item.role==='agent'&&item.reply.state==='configuration'
     &&item.reply.planRef?.id===transaction.plan.id&&item.reply.planRef.revision===transaction.plan.revision);
+  const taskOffered=!!task&&visible.some(item=>item.role==='agent'&&item.reply.state==='needs-authorization'
+    &&item.reply.planRef?.id===task.plan.id&&item.reply.planRef.revision===task.plan.revision);
   useLayoutEffect(()=>{
     if(expanded&&keepAtEnd.current&&history.current)history.current.scrollTop=history.current.scrollHeight;
   },[visible.length,expanded]);
@@ -171,6 +174,7 @@ export function CreativeAgentPanel({session,port,transaction}:Props){
       }}>
         <Conversation entries={visible}/>
         {transaction&&<PlanTransactionReview {...transaction} offered={offered} session={session}/>}
+        {task&&<LocalCreativeTask task={task} offered={taskOffered} session={session}/>}
       </div>
       <p role="status" className="creative-agent-status">{working==='turn'?'正在等待本地回复…':working?'正在读取当前范围…':notice}</p>
       <form onSubmit={submit} className="creative-agent-composer">

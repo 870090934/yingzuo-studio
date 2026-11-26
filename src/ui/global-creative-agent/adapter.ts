@@ -15,7 +15,7 @@ function map<T,U>(value:ReadResult<T>,convert:(data:T)=>U):ReadResult<U>{
 export type SyntheticPlan = Scope & {ref:DiscussionPlan; presentation:PlanView};
 type Discuss = (input:DiscussionInput)=>ReadResult<Discussion>|Promise<ReadResult<Discussion>>;
 export function createCreativeAgentPort(agent:AgentSession,synthetic?:SyntheticPlan,discuss:Discuss=input=>agent.discuss(input),
-  transactionPlan?:DiscussionPlan):AgentConversationPort{
+  transactionPlan?:DiscussionPlan,taskPlan?:DiscussionPlan):AgentConversationPort{
   return {
     async readCapabilities(){
       return map(await agent.read({tool:'list_capabilities'}),items=>items.map(item=>({
@@ -37,8 +37,10 @@ export function createCreativeAgentPort(agent:AgentSession,synthetic?:SyntheticP
           &&synthetic.ref.id===plan?.id&&synthetic.ref.revision===plan.revision?synthetic.presentation:undefined;
         switch(result.intent){
           case 'needs_auth':
-            return {state:'needs-authorization',text:'这项生成请求需要任务授权。数量、参考、费用和返工上限须由宿主核对。G1 未提交作业。'
-              +(reference?' 关联 '+reference+'。':''),plan:preview};
+            return {state:'needs-authorization',text:'这项生成请求需要任务授权。数量、参考、费用和返工上限须由宿主核对。尚未提交作业。'
+              +(reference?' 关联 '+reference+'。':'')
+              +(taskPlan&&taskPlan.id===plan?.id&&taskPlan.revision===plan.revision?' 可查看本地任务授权范围。':''),
+              plan:preview,planRef:plan};
           case 'apply_request':
             return {state:'configuration',text:'已识别配置请求。'+(reference?' 关联 '+reference+'。':'')
               +(preview?' 可展开合成差异。':transactionPlan&&transactionPlan.id===plan?.id&&transactionPlan.revision===plan.revision
