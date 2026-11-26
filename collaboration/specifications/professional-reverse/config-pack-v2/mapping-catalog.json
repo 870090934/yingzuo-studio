@@ -1,0 +1,1785 @@
+{
+  "version": 2,
+  "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d",
+  "status": "research mapping seeds; not runtime registry; no automatic adoption",
+  "registry": [
+    {
+      "libraryId": "camera_variation",
+      "source": "src/shared/parameter-libraries/camera.json",
+      "fields": [
+        {
+          "id": "focal_length",
+          "name": "镜头焦距",
+          "optionCount": 17
+        },
+        {
+          "id": "shot_size",
+          "name": "拍摄景别",
+          "optionCount": 15
+        },
+        {
+          "id": "distance",
+          "name": "拍摄距离",
+          "optionCount": 12
+        },
+        {
+          "id": "height",
+          "name": "机位高度",
+          "optionCount": 11
+        },
+        {
+          "id": "direction",
+          "name": "拍摄方向",
+          "optionCount": 10
+        },
+        {
+          "id": "tilt",
+          "name": "俯仰角度",
+          "optionCount": 12
+        },
+        {
+          "id": "composition",
+          "name": "画面构图",
+          "optionCount": 15
+        },
+        {
+          "id": "depth_of_field",
+          "name": "光圈与景深",
+          "optionCount": 11
+        },
+        {
+          "id": "aspect_ratio",
+          "name": "画幅比例",
+          "optionCount": 11
+        }
+      ],
+      "usage": "read current registered library; no duplicate options"
+    },
+    {
+      "libraryId": "lighting",
+      "source": "src/shared/parameter-libraries/lighting.json",
+      "fields": [
+        {
+          "id": "LM",
+          "name": "照明模式",
+          "optionCount": 10
+        },
+        {
+          "id": "EL",
+          "name": "环境照度",
+          "optionCount": 7
+        },
+        {
+          "id": "LS",
+          "name": "光源类型",
+          "optionCount": 20
+        },
+        {
+          "id": "LR",
+          "name": "光源用途",
+          "optionCount": 8
+        },
+        {
+          "id": "LA",
+          "name": "水平灯位",
+          "optionCount": 10
+        },
+        {
+          "id": "LV",
+          "name": "垂直灯位",
+          "optionCount": 7
+        },
+        {
+          "id": "LD",
+          "name": "光源距离",
+          "optionCount": 8
+        },
+        {
+          "id": "LZ",
+          "name": "光源尺寸",
+          "optionCount": 8
+        },
+        {
+          "id": "LH",
+          "name": "光线软硬",
+          "optionCount": 7
+        },
+        {
+          "id": "LI",
+          "name": "光源强度",
+          "optionCount": 9
+        },
+        {
+          "id": "LK",
+          "name": "光源色温",
+          "optionCount": 13
+        },
+        {
+          "id": "LC",
+          "name": "光源颜色",
+          "optionCount": 15
+        },
+        {
+          "id": "LB",
+          "name": "光束范围",
+          "optionCount": 8
+        },
+        {
+          "id": "CR",
+          "name": "人物光比",
+          "optionCount": 6
+        },
+        {
+          "id": "BG",
+          "name": "背景光比",
+          "optionCount": 9
+        },
+        {
+          "id": "SD",
+          "name": "阴影表现",
+          "optionCount": 10
+        },
+        {
+          "id": "SR",
+          "name": "皮肤高光",
+          "optionCount": 8
+        },
+        {
+          "id": "RB",
+          "name": "环境反射光",
+          "optionCount": 9
+        },
+        {
+          "id": "MA",
+          "name": "布光附件",
+          "optionCount": 12
+        },
+        {
+          "id": "FX",
+          "name": "空间光效",
+          "optionCount": 10
+        },
+        {
+          "id": "LP",
+          "name": "光影物理约束",
+          "optionCount": 12
+        },
+        {
+          "id": "background_ev",
+          "name": "背景曝光补偿",
+          "optionCount": 0
+        },
+        {
+          "id": "subject_heading",
+          "name": "人物朝向",
+          "optionCount": 0
+        },
+        {
+          "id": "camera_heading",
+          "name": "相机方位",
+          "optionCount": 0
+        },
+        {
+          "id": "coordinate",
+          "name": "灯位坐标系",
+          "optionCount": 3
+        },
+        {
+          "id": "rgb",
+          "name": "RGB 灯色",
+          "optionCount": 0
+        },
+        {
+          "id": "saturation",
+          "name": "颜色饱和度",
+          "optionCount": 0
+        },
+        {
+          "id": "target",
+          "name": "照明目标区域",
+          "optionCount": 0
+        }
+      ],
+      "usage": "read current registered library; no duplicate options"
+    },
+    {
+      "libraryId": "skin_surface",
+      "source": "src/shared/parameter-libraries/skin.json",
+      "fields": [
+        {
+          "id": "color",
+          "name": "基础肤色",
+          "optionCount": 9
+        },
+        {
+          "id": "undertone",
+          "name": "肤色底调",
+          "optionCount": 8
+        },
+        {
+          "id": "evenness",
+          "name": "肤色均匀度",
+          "optionCount": 7
+        },
+        {
+          "id": "texture",
+          "name": "皮肤纹理",
+          "optionCount": 5
+        },
+        {
+          "id": "pores",
+          "name": "毛孔表现",
+          "optionCount": 5
+        },
+        {
+          "id": "vellus",
+          "name": "细微汗毛",
+          "optionCount": 5
+        },
+        {
+          "id": "sheen",
+          "name": "皮肤光泽",
+          "optionCount": 8
+        },
+        {
+          "id": "highlights",
+          "name": "局部高光",
+          "optionCount": 9
+        },
+        {
+          "id": "scatter",
+          "name": "皮肤通透感",
+          "optionCount": 5
+        },
+        {
+          "id": "firmness",
+          "name": "皮肤紧致度",
+          "optionCount": 6
+        },
+        {
+          "id": "details",
+          "name": "皮肤自然细节",
+          "optionCount": 10
+        },
+        {
+          "id": "makeup",
+          "name": "底妆质感",
+          "optionCount": 8
+        },
+        {
+          "id": "retouch",
+          "name": "皮肤修饰程度",
+          "optionCount": 6
+        },
+        {
+          "id": "material",
+          "name": "体表覆盖材质",
+          "optionCount": 24
+        },
+        {
+          "id": "area",
+          "name": "材质覆盖面积",
+          "optionCount": 7
+        },
+        {
+          "id": "thickness",
+          "name": "材质覆盖厚度",
+          "optionCount": 5
+        },
+        {
+          "id": "location",
+          "name": "材质覆盖位置",
+          "optionCount": 10
+        },
+        {
+          "id": "distribution",
+          "name": "材质分布形态",
+          "optionCount": 9
+        },
+        {
+          "id": "physical",
+          "name": "材质物理特性",
+          "optionCount": 12
+        },
+        {
+          "id": "hair",
+          "name": "头发湿润状态",
+          "optionCount": 6
+        },
+        {
+          "id": "clothes",
+          "name": "衣物湿润状态",
+          "optionCount": 8
+        },
+        {
+          "id": "constraints",
+          "name": "皮肤物理特性",
+          "optionCount": 10
+        },
+        {
+          "id": "custom_region",
+          "name": "指定区域",
+          "optionCount": 0
+        },
+        {
+          "id": "material_color",
+          "name": "自定义材质颜色",
+          "optionCount": 0
+        }
+      ],
+      "usage": "read current registered library; no duplicate options"
+    },
+    {
+      "libraryId": "female_body",
+      "source": "src/shared/parameter-libraries/female-body.json",
+      "fields": [
+        {
+          "id": "base_type",
+          "name": "基础体型",
+          "optionCount": 10
+        },
+        {
+          "id": "height",
+          "name": "身高体态",
+          "optionCount": 6
+        },
+        {
+          "id": "frame",
+          "name": "骨架大小",
+          "optionCount": 6
+        },
+        {
+          "id": "head_ratio",
+          "name": "头身比例",
+          "optionCount": 6
+        },
+        {
+          "id": "torso",
+          "name": "躯干比例",
+          "optionCount": 8
+        },
+        {
+          "id": "shoulders",
+          "name": "肩背形态",
+          "optionCount": 10
+        },
+        {
+          "id": "bust",
+          "name": "胸部体量",
+          "optionCount": 7
+        },
+        {
+          "id": "waist",
+          "name": "腰腹形态",
+          "optionCount": 10
+        },
+        {
+          "id": "hips",
+          "name": "髋部形态",
+          "optionCount": 7
+        },
+        {
+          "id": "glutes",
+          "name": "臀部形态",
+          "optionCount": 6
+        },
+        {
+          "id": "legs",
+          "name": "腿部形态",
+          "optionCount": 10
+        },
+        {
+          "id": "arms",
+          "name": "手臂形态",
+          "optionCount": 6
+        },
+        {
+          "id": "soft_tissue",
+          "name": "软组织分布",
+          "optionCount": 10
+        },
+        {
+          "id": "training",
+          "name": "肌肉训练程度",
+          "optionCount": 6
+        },
+        {
+          "id": "physics",
+          "name": "身体物理特性",
+          "optionCount": 9
+        }
+      ],
+      "usage": "read current registered library; no duplicate options"
+    },
+    {
+      "libraryId": "image_quality",
+      "source": "src/shared/parameter-libraries/image-quality.json",
+      "fields": [
+        {
+          "id": "device",
+          "name": "成像设备",
+          "optionCount": 20
+        },
+        {
+          "id": "sensor",
+          "name": "感光介质",
+          "optionCount": 9
+        },
+        {
+          "id": "era",
+          "name": "成像年代",
+          "optionCount": 9
+        },
+        {
+          "id": "resolution",
+          "name": "图像解析力",
+          "optionCount": 8
+        },
+        {
+          "id": "sharpness",
+          "name": "图像锐度",
+          "optionCount": 6
+        },
+        {
+          "id": "microcontrast",
+          "name": "微反差",
+          "optionCount": 6
+        },
+        {
+          "id": "exposure",
+          "name": "曝光补偿",
+          "optionCount": 15
+        },
+        {
+          "id": "iso",
+          "name": "感光度ISO",
+          "optionCount": 12
+        },
+        {
+          "id": "shutter",
+          "name": "快门速度",
+          "optionCount": 12
+        },
+        {
+          "id": "dynamic_range",
+          "name": "动态范围",
+          "optionCount": 5
+        },
+        {
+          "id": "highlights",
+          "name": "高光表现",
+          "optionCount": 8
+        },
+        {
+          "id": "blacks",
+          "name": "暗部表现",
+          "optionCount": 9
+        },
+        {
+          "id": "white_balance",
+          "name": "白平衡",
+          "optionCount": 10
+        },
+        {
+          "id": "color_science",
+          "name": "色彩科学",
+          "optionCount": 18
+        },
+        {
+          "id": "saturation",
+          "name": "色彩饱和度",
+          "optionCount": 10
+        },
+        {
+          "id": "contrast",
+          "name": "色调对比度",
+          "optionCount": 8
+        },
+        {
+          "id": "grading",
+          "name": "色彩分级",
+          "optionCount": 10
+        },
+        {
+          "id": "noise",
+          "name": "数字噪点",
+          "optionCount": 11
+        },
+        {
+          "id": "grain",
+          "name": "胶片颗粒",
+          "optionCount": 10
+        },
+        {
+          "id": "denoise",
+          "name": "降噪程度",
+          "optionCount": 8
+        },
+        {
+          "id": "diffusion",
+          "name": "光学柔化",
+          "optionCount": 6
+        },
+        {
+          "id": "diffusion_strength",
+          "name": "柔化强度",
+          "optionCount": 7
+        },
+        {
+          "id": "halo",
+          "name": "光晕效果",
+          "optionCount": 9
+        },
+        {
+          "id": "defects",
+          "name": "镜头光学缺陷",
+          "optionCount": 12
+        },
+        {
+          "id": "focus",
+          "name": "对焦状态",
+          "optionCount": 10
+        },
+        {
+          "id": "motion",
+          "name": "动态模糊",
+          "optionCount": 6
+        },
+        {
+          "id": "computational",
+          "name": "计算摄影",
+          "optionCount": 11
+        },
+        {
+          "id": "compression",
+          "name": "图像压缩",
+          "optionCount": 10
+        },
+        {
+          "id": "post",
+          "name": "后期处理程度",
+          "optionCount": 12
+        },
+        {
+          "id": "constraints",
+          "name": "成像真实性约束",
+          "optionCount": 12
+        },
+        {
+          "id": "white_balance_kelvin",
+          "name": "自定义白平衡色温",
+          "optionCount": 0
+        },
+        {
+          "id": "white_balance_tint",
+          "name": "白平衡色调偏移",
+          "optionCount": 0
+        },
+        {
+          "id": "grading_shadow_hue",
+          "name": "阴影色相",
+          "optionCount": 0
+        },
+        {
+          "id": "grading_shadow_strength",
+          "name": "阴影分级强度",
+          "optionCount": 0
+        },
+        {
+          "id": "grading_shadow_brightness",
+          "name": "阴影亮度",
+          "optionCount": 0
+        },
+        {
+          "id": "grading_midtone_hue",
+          "name": "中间调色相",
+          "optionCount": 0
+        },
+        {
+          "id": "grading_midtone_strength",
+          "name": "中间调分级强度",
+          "optionCount": 0
+        },
+        {
+          "id": "grading_midtone_brightness",
+          "name": "中间调亮度",
+          "optionCount": 0
+        },
+        {
+          "id": "grading_highlight_hue",
+          "name": "高光色相",
+          "optionCount": 0
+        },
+        {
+          "id": "grading_highlight_strength",
+          "name": "高光分级强度",
+          "optionCount": 0
+        },
+        {
+          "id": "grading_highlight_brightness",
+          "name": "高光亮度",
+          "optionCount": 0
+        },
+        {
+          "id": "noise_strength",
+          "name": "数字噪点强度",
+          "optionCount": 0
+        },
+        {
+          "id": "grain_strength",
+          "name": "胶片颗粒强度",
+          "optionCount": 0
+        },
+        {
+          "id": "grain_size",
+          "name": "胶片颗粒大小",
+          "optionCount": 0
+        },
+        {
+          "id": "halo_strength",
+          "name": "光晕效果强度",
+          "optionCount": 0
+        },
+        {
+          "id": "defects_OD01_strength",
+          "name": "轻微暗角强度",
+          "optionCount": 0
+        },
+        {
+          "id": "defects_OD02_strength",
+          "name": "明显暗角强度",
+          "optionCount": 0
+        },
+        {
+          "id": "defects_OD03_strength",
+          "name": "横向色散强度",
+          "optionCount": 0
+        },
+        {
+          "id": "defects_OD04_strength",
+          "name": "轴向色散强度",
+          "optionCount": 0
+        },
+        {
+          "id": "defects_OD05_strength",
+          "name": "边缘解析力下降强度",
+          "optionCount": 0
+        },
+        {
+          "id": "defects_OD06_strength",
+          "name": "场曲强度",
+          "optionCount": 0
+        },
+        {
+          "id": "defects_OD07_strength",
+          "name": "轻微桶形畸变强度",
+          "optionCount": 0
+        },
+        {
+          "id": "defects_OD08_strength",
+          "name": "枕形畸变强度",
+          "optionCount": 0
+        },
+        {
+          "id": "defects_OD09_strength",
+          "name": "镜头油污强度",
+          "optionCount": 0
+        },
+        {
+          "id": "defects_OD10_strength",
+          "name": "镜头水滴强度",
+          "optionCount": 0
+        },
+        {
+          "id": "defects_OD11_strength",
+          "name": "镜头灰尘强度",
+          "optionCount": 0
+        }
+      ],
+      "usage": "read current registered library; no duplicate options"
+    },
+    {
+      "libraryId": "photographic_color",
+      "source": "src/shared/parameter-libraries/photographic-color.json",
+      "fields": [
+        {
+          "id": "PC_A01_TONE",
+          "name": "总体色调",
+          "optionCount": 4
+        },
+        {
+          "id": "PC_A01_HUE_BIAS",
+          "name": "主导色相倾向",
+          "optionCount": 20
+        },
+        {
+          "id": "PC_A02_MOOD",
+          "name": "色彩情绪",
+          "optionCount": 5
+        },
+        {
+          "id": "PC_A02_MOOD_BLEND",
+          "name": "情绪组合",
+          "optionCount": 3
+        },
+        {
+          "id": "PC_A03_INTENSITY",
+          "name": "整体风格强度",
+          "optionCount": 3
+        },
+        {
+          "id": "PC_A04_NATURALISM",
+          "name": "自然度",
+          "optionCount": 4
+        },
+        {
+          "id": "PC_B01_STRUCTURE",
+          "name": "主导色结构",
+          "optionCount": 3
+        },
+        {
+          "id": "PC_B02_ROLES",
+          "name": "辅助和点缀角色",
+          "optionCount": 8
+        },
+        {
+          "id": "PC_B03_HARMONY",
+          "name": "色相关系",
+          "optionCount": 5
+        },
+        {
+          "id": "PC_B04_DISTRIBUTION",
+          "name": "视觉面积与注意力策略",
+          "optionCount": 3
+        },
+        {
+          "id": "PC_B05_HIERARCHY",
+          "name": "色彩焦点层级",
+          "optionCount": 3
+        },
+        {
+          "id": "PC_C01_HUE_REL",
+          "name": "色相变化关系",
+          "optionCount": 3
+        },
+        {
+          "id": "PC_C02_THERMAL",
+          "name": "主体与环境冷暖",
+          "optionCount": 5
+        },
+        {
+          "id": "PC_C03_VALUE",
+          "name": "总体明度结构",
+          "optionCount": 5
+        },
+        {
+          "id": "PC_C03_VALUE_SEP",
+          "name": "明度分离",
+          "optionCount": 3
+        },
+        {
+          "id": "PC_C04_CHROMA",
+          "name": "总体彩度",
+          "optionCount": 6
+        },
+        {
+          "id": "PC_C04_DISTRIBUTION",
+          "name": "彩度分布",
+          "optionCount": 4
+        },
+        {
+          "id": "PC_C05_CONTRAST",
+          "name": "综合色彩对比策略",
+          "optionCount": 5
+        },
+        {
+          "id": "PC_D01_OBJECT_MAP",
+          "name": "对象固有色分配策略",
+          "optionCount": 4
+        },
+        {
+          "id": "PC_D02_SPATIAL",
+          "name": "空间色彩组织",
+          "optionCount": 4
+        },
+        {
+          "id": "PC_D03_SEPARATION",
+          "name": "主体分离方式",
+          "optionCount": 5
+        },
+        {
+          "id": "PC_D04_FOCUS",
+          "name": "视觉色彩焦点",
+          "optionCount": 4
+        },
+        {
+          "id": "PC_D05_RHYTHM",
+          "name": "色彩呼应",
+          "optionCount": 3
+        },
+        {
+          "id": "PC_E01_CLARITY",
+          "name": "纯净与灰调",
+          "optionCount": 5
+        },
+        {
+          "id": "PC_E02_TRANSITION",
+          "name": "色彩过渡",
+          "optionCount": 4
+        },
+        {
+          "id": "PC_E03_MATERIAL",
+          "name": "材质呈色策略",
+          "optionCount": 4
+        },
+        {
+          "id": "PC_E04_EXPERIMENTAL",
+          "name": "艺术色彩异常",
+          "optionCount": 4
+        },
+        {
+          "id": "PC_F01_STYLE",
+          "name": "摄影色彩类别",
+          "optionCount": 5
+        },
+        {
+          "id": "PC_F02_TONAL",
+          "name": "影调色彩关系",
+          "optionCount": 39
+        },
+        {
+          "id": "PC_F03_BLEND",
+          "name": "风格融合策略",
+          "optionCount": 3
+        },
+        {
+          "id": "PC_G01_INHERIT",
+          "name": "参考图色彩继承模式",
+          "optionCount": 4
+        },
+        {
+          "id": "PC_G02_LINK",
+          "name": "联动策略",
+          "optionCount": 3
+        },
+        {
+          "id": "PC_H01_PRESERVE",
+          "name": "色彩保护",
+          "optionCount": 4
+        },
+        {
+          "id": "PC_H02_OUTPUT",
+          "name": "输出模式",
+          "optionCount": 3
+        },
+        {
+          "id": "PC_C02_TRANSITION",
+          "name": "冷暖过渡边界",
+          "optionCount": 3
+        },
+        {
+          "id": "PC_D01_COLOR_LAYER",
+          "name": "颜色作用层级",
+          "optionCount": 3
+        },
+        {
+          "id": "PC_H01_SKIN_POLICY",
+          "name": "肤色保护策略",
+          "optionCount": 3
+        }
+      ],
+      "usage": "read current registered library; no duplicate options"
+    },
+    {
+      "libraryId": "makeup_styling",
+      "source": "src/shared/parameter-libraries/makeup-styling.json",
+      "fields": [
+        {
+          "id": "brow",
+          "name": "眉妆",
+          "optionCount": 5
+        },
+        {
+          "id": "eye_shadow",
+          "name": "眼影",
+          "optionCount": 9
+        },
+        {
+          "id": "eyeliner",
+          "name": "眼线",
+          "optionCount": 7
+        },
+        {
+          "id": "lashes",
+          "name": "睫毛",
+          "optionCount": 4
+        },
+        {
+          "id": "blush",
+          "name": "腮红",
+          "optionCount": 5
+        },
+        {
+          "id": "contour",
+          "name": "局部修饰",
+          "optionCount": 3
+        },
+        {
+          "id": "lip_color",
+          "name": "唇色",
+          "optionCount": 8
+        },
+        {
+          "id": "lip_finish",
+          "name": "唇部质地",
+          "optionCount": 5
+        },
+        {
+          "id": "face_art",
+          "name": "面部彩绘与饰面",
+          "optionCount": 8
+        },
+        {
+          "id": "hair_form",
+          "name": "发型轮廓",
+          "optionCount": 10
+        },
+        {
+          "id": "hair_part",
+          "name": "分缝与刘海",
+          "optionCount": 6
+        },
+        {
+          "id": "hair_texture",
+          "name": "发丝造型",
+          "optionCount": 4
+        },
+        {
+          "id": "hair_color",
+          "name": "发色",
+          "optionCount": 7
+        },
+        {
+          "id": "hair_accessory",
+          "name": "发饰固定位置",
+          "optionCount": 4
+        }
+      ],
+      "usage": "read current registered library; no duplicate options"
+    },
+    {
+      "libraryId": "wardrobe_styling",
+      "source": "src/shared/parameter-libraries/wardrobe-styling.json",
+      "fields": [
+        {
+          "id": "wa_dress",
+          "name": "连体衣装款式",
+          "optionCount": 6
+        },
+        {
+          "id": "wa_dress_fabric",
+          "name": "连体衣装面料",
+          "optionCount": 14
+        },
+        {
+          "id": "wa_dress_color",
+          "name": "连体衣装固有色",
+          "optionCount": 12
+        },
+        {
+          "id": "wa_dress_trim",
+          "name": "连体衣装纹样与细节",
+          "optionCount": 7
+        },
+        {
+          "id": "wa_top",
+          "name": "上装款式",
+          "optionCount": 5
+        },
+        {
+          "id": "wa_top_fabric",
+          "name": "上装面料",
+          "optionCount": 14
+        },
+        {
+          "id": "wa_top_color",
+          "name": "上装固有色",
+          "optionCount": 12
+        },
+        {
+          "id": "wa_top_trim",
+          "name": "上装纹样与细节",
+          "optionCount": 7
+        },
+        {
+          "id": "wa_bottom",
+          "name": "下装款式",
+          "optionCount": 6
+        },
+        {
+          "id": "wa_bottom_fabric",
+          "name": "下装面料",
+          "optionCount": 14
+        },
+        {
+          "id": "wa_bottom_color",
+          "name": "下装固有色",
+          "optionCount": 12
+        },
+        {
+          "id": "wa_bottom_trim",
+          "name": "下装纹样与细节",
+          "optionCount": 7
+        },
+        {
+          "id": "wa_outer",
+          "name": "外搭款式",
+          "optionCount": 8
+        },
+        {
+          "id": "wa_outer_fabric",
+          "name": "外搭面料",
+          "optionCount": 14
+        },
+        {
+          "id": "wa_outer_color",
+          "name": "外搭固有色",
+          "optionCount": 12
+        },
+        {
+          "id": "wa_outer_trim",
+          "name": "外搭纹样与细节",
+          "optionCount": 7
+        },
+        {
+          "id": "wa_inner",
+          "name": "可见打底",
+          "optionCount": 3
+        },
+        {
+          "id": "wa_shoes",
+          "name": "鞋履",
+          "optionCount": 6
+        },
+        {
+          "id": "wa_socks",
+          "name": "袜类",
+          "optionCount": 3
+        },
+        {
+          "id": "wa_ear",
+          "name": "耳饰",
+          "optionCount": 3
+        },
+        {
+          "id": "wa_neck",
+          "name": "颈饰",
+          "optionCount": 4
+        },
+        {
+          "id": "wa_chest",
+          "name": "胸针",
+          "optionCount": 3
+        },
+        {
+          "id": "wa_waist",
+          "name": "腰饰",
+          "optionCount": 3
+        },
+        {
+          "id": "wa_hand",
+          "name": "手部饰件",
+          "optionCount": 3
+        },
+        {
+          "id": "wa_prop",
+          "name": "随身道具",
+          "optionCount": 3
+        },
+        {
+          "id": "wa_headpiece",
+          "name": "发饰实体",
+          "optionCount": 3
+        },
+        {
+          "id": "wa_reference",
+          "name": "角色衣装保真",
+          "optionCount": 2
+        }
+      ],
+      "usage": "read current registered library; no duplicate options"
+    },
+    {
+      "libraryId": "pose_expression",
+      "source": "src/shared/parameter-libraries/pose-expression.json",
+      "fields": [
+        {
+          "id": "pose_source",
+          "name": "身体姿态来源",
+          "optionCount": 4
+        },
+        {
+          "id": "direction_frame",
+          "name": "方向说明",
+          "optionCount": 1
+        },
+        {
+          "id": "base",
+          "name": "姿态基型",
+          "optionCount": 9
+        },
+        {
+          "id": "weight",
+          "name": "主承重",
+          "optionCount": 7
+        },
+        {
+          "id": "support_contact",
+          "name": "次支撑与接触",
+          "optionCount": 5
+        },
+        {
+          "id": "support_target",
+          "name": "已确认支撑物",
+          "optionCount": 0
+        },
+        {
+          "id": "torso",
+          "name": "躯干朝向与弧度",
+          "optionCount": 5
+        },
+        {
+          "id": "shoulders",
+          "name": "肩颈",
+          "optionCount": 3
+        },
+        {
+          "id": "head_turn",
+          "name": "头部转向",
+          "optionCount": 5
+        },
+        {
+          "id": "head_pitch",
+          "name": "头部俯仰与侧倾",
+          "optionCount": 5
+        },
+        {
+          "id": "left_leg",
+          "name": "左腿与膝",
+          "optionCount": 8
+        },
+        {
+          "id": "left_foot",
+          "name": "左脚接地与朝向",
+          "optionCount": 5
+        },
+        {
+          "id": "left_arm",
+          "name": "左臂与肘",
+          "optionCount": 5
+        },
+        {
+          "id": "left_hand",
+          "name": "左手手势",
+          "optionCount": 9
+        },
+        {
+          "id": "left_hand_target",
+          "name": "已确认左手接触物",
+          "optionCount": 0
+        },
+        {
+          "id": "right_leg",
+          "name": "右腿与膝",
+          "optionCount": 8
+        },
+        {
+          "id": "right_foot",
+          "name": "右脚接地与朝向",
+          "optionCount": 5
+        },
+        {
+          "id": "right_arm",
+          "name": "右臂与肘",
+          "optionCount": 5
+        },
+        {
+          "id": "right_hand",
+          "name": "右手手势",
+          "optionCount": 9
+        },
+        {
+          "id": "right_hand_target",
+          "name": "已确认右手接触物",
+          "optionCount": 0
+        },
+        {
+          "id": "hands_relation",
+          "name": "双手相互关系",
+          "optionCount": 3
+        },
+        {
+          "id": "gaze",
+          "name": "视线目标",
+          "optionCount": 6
+        },
+        {
+          "id": "eyes",
+          "name": "眼睑与眉眼",
+          "optionCount": 5
+        },
+        {
+          "id": "mouth",
+          "name": "嘴唇与嘴角",
+          "optionCount": 6
+        },
+        {
+          "id": "moment",
+          "name": "捕捉时刻",
+          "optionCount": 4
+        },
+        {
+          "id": "acting",
+          "name": "表演意图",
+          "optionCount": 5
+        },
+        {
+          "id": "contact_response",
+          "name": "衣料与头发响应",
+          "optionCount": 3
+        }
+      ],
+      "usage": "read current registered library; no duplicate options"
+    },
+    {
+      "libraryId": "visual_effects",
+      "source": "src/shared/parameter-libraries/visual-effects.json",
+      "fields": [
+        {
+          "id": "effect",
+          "name": "效果",
+          "optionCount": 25
+        },
+        {
+          "id": "region",
+          "name": "作用区域",
+          "optionCount": 7
+        },
+        {
+          "id": "target",
+          "name": "已有对象或获准部位",
+          "optionCount": 0
+        },
+        {
+          "id": "depth",
+          "name": "空间层",
+          "optionCount": 5
+        },
+        {
+          "id": "shape",
+          "name": "形态与分布",
+          "optionCount": 9
+        },
+        {
+          "id": "scale",
+          "name": "相对尺度",
+          "optionCount": 3
+        },
+        {
+          "id": "strength",
+          "name": "可见强度",
+          "optionCount": 3
+        },
+        {
+          "id": "edge",
+          "name": "边缘与透度",
+          "optionCount": 5
+        },
+        {
+          "id": "appearance",
+          "name": "元素固有外观",
+          "optionCount": 8
+        },
+        {
+          "id": "interaction",
+          "name": "现有照明关系",
+          "optionCount": 2
+        },
+        {
+          "id": "protection",
+          "name": "附加保护",
+          "optionCount": 0
+        }
+      ],
+      "usage": "read current registered library; no duplicate options"
+    }
+  ],
+  "entries": [
+    {
+      "libraryId": "camera_variation",
+      "variableId": "shot_size",
+      "optionId": "S10",
+      "label": "中近景",
+      "aliases": [
+        "中近景",
+        "近中景"
+      ],
+      "criteria": "主体可见身体范围",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    },
+    {
+      "libraryId": "camera_variation",
+      "variableId": "shot_size",
+      "optionId": "S11",
+      "label": "头肩近景",
+      "aliases": [
+        "头肩近景"
+      ],
+      "criteria": "头肩占主要范围",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    },
+    {
+      "libraryId": "camera_variation",
+      "variableId": "shot_size",
+      "optionId": "S05",
+      "label": "标准全身景",
+      "aliases": [
+        "标准全身景",
+        "全身景"
+      ],
+      "criteria": "头脚均可见",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    },
+    {
+      "libraryId": "camera_variation",
+      "variableId": "height",
+      "optionId": "H07",
+      "label": "眼平机位",
+      "aliases": [
+        "眼平机位"
+      ],
+      "criteria": "近似眼位；仅观感建议",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    },
+    {
+      "libraryId": "camera_variation",
+      "variableId": "tilt",
+      "optionId": "T07",
+      "label": "轻微仰拍",
+      "aliases": [
+        "轻微仰拍"
+      ],
+      "criteria": "近似仰视投影，非精确角度",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    },
+    {
+      "libraryId": "camera_variation",
+      "variableId": "tilt",
+      "optionId": "T02",
+      "label": "轻微俯拍",
+      "aliases": [
+        "轻微俯拍"
+      ],
+      "criteria": "近似俯视投影，非精确角度",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    },
+    {
+      "libraryId": "camera_variation",
+      "variableId": "composition",
+      "optionId": "C01",
+      "label": "中心构图",
+      "aliases": [
+        "中心构图",
+        "主体居中"
+      ],
+      "criteria": "主视觉居中",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    },
+    {
+      "libraryId": "camera_variation",
+      "variableId": "composition",
+      "optionId": "C04",
+      "label": "上部留白",
+      "aliases": [
+        "上部留白"
+      ],
+      "criteria": "主体上方连续负空间",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    },
+    {
+      "libraryId": "camera_variation",
+      "variableId": "depth_of_field",
+      "optionId": "P02",
+      "label": "浅景深",
+      "aliases": [
+        "浅景深"
+      ],
+      "criteria": "主体清晰背景虚化；非实际光圈",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    },
+    {
+      "libraryId": "lighting",
+      "variableId": "LA",
+      "optionId": "LA02",
+      "label": "左前侧光",
+      "aliases": [
+        "左前侧光"
+      ],
+      "criteria": "受光与投影支持；核对坐标与镜像",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    },
+    {
+      "libraryId": "lighting",
+      "variableId": "LA",
+      "optionId": "LA04",
+      "label": "左侧光",
+      "aliases": [
+        "左侧光"
+      ],
+      "criteria": "相对受光；非真实灯架",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    },
+    {
+      "libraryId": "lighting",
+      "variableId": "LH",
+      "optionId": "LH05",
+      "label": "柔光",
+      "aliases": [
+        "柔光"
+      ],
+      "criteria": "阴影边缘过渡宽",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    },
+    {
+      "libraryId": "lighting",
+      "variableId": "SD",
+      "optionId": "SD02",
+      "label": "自然阴影",
+      "aliases": [
+        "自然阴影"
+      ],
+      "criteria": "阴影体积与遮挡连续",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    },
+    {
+      "libraryId": "lighting",
+      "variableId": "FX",
+      "optionId": "FX01",
+      "label": "窗框投影",
+      "aliases": [
+        "窗框投影"
+      ],
+      "criteria": "重复窗格光影落在真实表面",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    },
+    {
+      "libraryId": "skin_surface",
+      "variableId": "texture",
+      "optionId": "TX02",
+      "label": "自然细腻",
+      "aliases": [
+        "自然细腻"
+      ],
+      "criteria": "足够景别的表面细节",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    },
+    {
+      "libraryId": "skin_surface",
+      "variableId": "pores",
+      "optionId": "PO02",
+      "label": "自然细腻毛孔",
+      "aliases": [
+        "自然细腻毛孔"
+      ],
+      "criteria": "分辨率足够且确实可见",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    },
+    {
+      "libraryId": "skin_surface",
+      "variableId": "sheen",
+      "optionId": "SH03",
+      "label": "自然微光肌",
+      "aliases": [
+        "自然微光肌"
+      ],
+      "criteria": "柔和小面积反光",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    },
+    {
+      "libraryId": "skin_surface",
+      "variableId": "evenness",
+      "optionId": "EV02",
+      "label": "自然均匀",
+      "aliases": [
+        "自然均匀"
+      ],
+      "criteria": "可见均匀度，非真实健康",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    },
+    {
+      "libraryId": "female_body",
+      "variableId": "base_type",
+      "optionId": "BT03",
+      "label": "自然匀称型",
+      "aliases": [
+        "自然匀称型"
+      ],
+      "criteria": "整体轮廓足够可见；审核外观",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    },
+    {
+      "libraryId": "female_body",
+      "variableId": "waist",
+      "optionId": "WA02",
+      "label": "自然收腰",
+      "aliases": [
+        "自然收腰"
+      ],
+      "criteria": "可见腰部轮廓；非真实尺寸",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    },
+    {
+      "libraryId": "image_quality",
+      "variableId": "sharpness",
+      "optionId": "SH03",
+      "label": "自然光学锐度",
+      "aliases": [
+        "自然光学锐度"
+      ],
+      "criteria": "边缘清晰度观感；非设备证明",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    },
+    {
+      "libraryId": "image_quality",
+      "variableId": "grain",
+      "optionId": "FG04",
+      "label": "自然35mm颗粒",
+      "aliases": [
+        "自然35mm颗粒"
+      ],
+      "criteria": "仅外观近似；非真实35mm",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    },
+    {
+      "libraryId": "image_quality",
+      "variableId": "saturation",
+      "optionId": "SA03",
+      "label": "明显低饱和",
+      "aliases": [
+        "明显低饱和"
+      ],
+      "criteria": "相对颜色强度；与色彩裁决",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    },
+    {
+      "libraryId": "photographic_color",
+      "variableId": "PC_C04_CHROMA",
+      "optionId": "PC_C04_CHROMA_LOW",
+      "label": "低彩度",
+      "aliases": [
+        "低彩度",
+        "整体低彩度"
+      ],
+      "criteria": "可见彩度关系",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    },
+    {
+      "libraryId": "photographic_color",
+      "variableId": "PC_C02_TRANSITION",
+      "optionId": "PC_C02_TRANSITION_SOFT",
+      "label": "柔和融合",
+      "aliases": [
+        "柔和融合"
+      ],
+      "criteria": "冷暖过渡；非真实灯位",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    },
+    {
+      "libraryId": "makeup_styling",
+      "variableId": "eyeliner",
+      "optionId": "MU_LINER_UP",
+      "label": "短上扬眼尾",
+      "aliases": [
+        "短上扬眼尾",
+        "短上扬眼线"
+      ],
+      "criteria": "眼线实际延伸",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    },
+    {
+      "libraryId": "makeup_styling",
+      "variableId": "lashes",
+      "optionId": "MU_LASH_SEPARATED",
+      "label": "自然分根",
+      "aliases": [
+        "自然分根"
+      ],
+      "criteria": "睫毛分束可见",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    },
+    {
+      "libraryId": "makeup_styling",
+      "variableId": "lip_color",
+      "optionId": "MU_LIPS_ROSE",
+      "label": "低饱和裸玫瑰",
+      "aliases": [
+        "低饱和裸玫瑰"
+      ],
+      "criteria": "可见呈色，非商品",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    },
+    {
+      "libraryId": "makeup_styling",
+      "variableId": "hair_form",
+      "optionId": "HA_FORM_BOB",
+      "label": "齐颌短波波",
+      "aliases": [
+        "齐颌短波波",
+        "齐颌短Bob",
+        "齐颌短bob"
+      ],
+      "criteria": "发尾约下颌且轮廓明确",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    },
+    {
+      "libraryId": "makeup_styling",
+      "variableId": "hair_color",
+      "optionId": "HA_COLOR_DARK",
+      "label": "自然黑棕",
+      "aliases": [
+        "自然黑棕"
+      ],
+      "criteria": "受光偏色与固有色分离",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    },
+    {
+      "libraryId": "wardrobe_styling",
+      "variableId": "wa_outer",
+      "optionId": "WA_OUTER_CARDI",
+      "label": "开襟针织外套",
+      "aliases": [
+        "开襟针织外套"
+      ],
+      "criteria": "衣物结构及针织外观",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    },
+    {
+      "libraryId": "wardrobe_styling",
+      "variableId": "wa_outer_color",
+      "optionId": "WA_OUTER_COLOR_ROSE",
+      "label": "低饱和玫红",
+      "aliases": [
+        "低饱和玫红"
+      ],
+      "criteria": "明确衣件与固有色",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    },
+    {
+      "libraryId": "pose_expression",
+      "variableId": "base",
+      "optionId": "PE_BASE_STAND",
+      "label": "自然站立",
+      "aliases": [
+        "自然站立"
+      ],
+      "criteria": "支撑关系可见",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    },
+    {
+      "libraryId": "pose_expression",
+      "variableId": "mouth",
+      "optionId": "PE_MOUTH_SMILE",
+      "label": "闭唇微笑",
+      "aliases": [
+        "闭唇微笑"
+      ],
+      "criteria": "动态表情，非唇形",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    },
+    {
+      "libraryId": "pose_expression",
+      "variableId": "eyes",
+      "optionId": "PE_EYES_RELAX",
+      "label": "自然睁眼",
+      "aliases": [
+        "自然睁眼"
+      ],
+      "criteria": "当前表情，非静态解剖",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    },
+    {
+      "libraryId": "visual_effects",
+      "variableId": "effect",
+      "optionId": "window_mist",
+      "label": "窗后薄雾",
+      "aliases": [
+        "窗后薄雾"
+      ],
+      "criteria": "窗后介质明确；非全图柔焦",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    },
+    {
+      "libraryId": "visual_effects",
+      "variableId": "region",
+      "optionId": "window",
+      "label": "现有窗区",
+      "aliases": [
+        "现有窗区"
+      ],
+      "criteria": "效果对象语义，须真实绑定",
+      "baseline": "c1d03c1410fe48c99f9146c1ad06572309ba626d"
+    }
+  ],
+  "specialAdapters": [
+    {
+      "libraryId": "scene_styling",
+      "source": "src/shared/parameter-libraries/scene-styling.ts",
+      "examples": [
+        {
+          "variableId": "type",
+          "optionId": "T_STUDIO",
+          "label": "摄影棚"
+        },
+        {
+          "variableId": "type",
+          "optionId": "T_HOME",
+          "label": "居住室内"
+        }
+      ],
+      "policy": "only visible scene type; confirm objects and dimensions separately via actual adapter"
+    },
+    {
+      "libraryId": "art_style",
+      "source": "src/shared/art-style/catalog.ts; src/shared/art-style/recipe.ts",
+      "examples": [
+        {
+          "presetId": "screenprint",
+          "variableId": "V25",
+          "optionId": "dots",
+          "scope": "background"
+        }
+      ],
+      "policy": "suggestion only until actual ArtChoice and scope/authorization confirmed"
+    },
+    {
+      "libraryId": "face_morphology",
+      "source": "YZ-FACE-01 / #61; absent in baseline",
+      "policy": "observation only until registered; actual IDs then; existing identity never overwritten"
+    }
+  ],
+  "normalization": {
+    "allowed": [
+      "trim",
+      "Unicode NFKC",
+      "Latin lowercase",
+      "collapse whitespace"
+    ],
+    "no": [
+      "strip modifiers",
+      "fuzzy auto-accept",
+      "substring alias match",
+      "global option ID lookup",
+      "infer exact equipment"
+    ]
+  }
+}

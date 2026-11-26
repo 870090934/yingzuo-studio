@@ -1,0 +1,11 @@
+# 依据与边界
+
+用户确认双模式，保留原版。基准 v0.1.64 `c1d03c1410fe48c99f9146c1ad06572309ba626d`。原创工程与专业研究；不读取或改写用户本机保存的自定义模板。
+
+- [visual-analysis.ts](https://github.com/870090934/yingzuo-studio/blob/c1d03c1410fe48c99f9146c1ad06572309ba626d/src/shared/visual-analysis.ts)、[domain.ts](https://github.com/870090934/yingzuo-studio/blob/c1d03c1410fe48c99f9146c1ad06572309ba626d/src/shared/domain.ts)、[types.ts](https://github.com/870090934/yingzuo-studio/blob/c1d03c1410fe48c99f9146c1ad06572309ba626d/src/shared/types.ts)
+- [App.tsx](https://github.com/870090934/yingzuo-studio/blob/c1d03c1410fe48c99f9146c1ad06572309ba626d/src/ui/App.tsx)、[VisualAnalysis.tsx](https://github.com/870090934/yingzuo-studio/blob/c1d03c1410fe48c99f9146c1ad06572309ba626d/src/ui/VisualAnalysis.tsx)、[JobDetail.tsx](https://github.com/870090934/yingzuo-studio/blob/c1d03c1410fe48c99f9146c1ad06572309ba626d/src/ui/JobDetail.tsx)
+- [jobs.ts](https://github.com/870090934/yingzuo-studio/blob/c1d03c1410fe48c99f9146c1ad06572309ba626d/src/background/jobs.ts)、[draft.ts](https://github.com/870090934/yingzuo-studio/blob/c1d03c1410fe48c99f9146c1ad06572309ba626d/src/background/draft.ts)、[preferences.ts](https://github.com/870090934/yingzuo-studio/blob/c1d03c1410fe48c99f9146c1ad06572309ba626d/src/background/preferences.ts)
+- [parameter-catalog.ts](https://github.com/870090934/yingzuo-studio/blob/c1d03c1410fe48c99f9146c1ad06572309ba626d/src/shared/parameter-catalog.ts)、[参数库目录](https://github.com/870090934/yingzuo-studio/tree/c1d03c1410fe48c99f9146c1ad06572309ba626d/src/shared/parameter-libraries)、[art-style](https://github.com/870090934/yingzuo-studio/tree/c1d03c1410fe48c99f9146c1ad06572309ba626d/src/shared/art-style)、[parameter-blocks.ts](https://github.com/870090934/yingzuo-studio/blob/c1d03c1410fe48c99f9146c1ad06572309ba626d/src/shared/parameter-blocks.ts)
+- [#50 协作入口](https://github.com/870090934/yingzuo-studio/pull/50#issuecomment-7176364902)、[#61 面部形态](https://github.com/870090934/yingzuo-studio/pull/61)、[#62 ArtStyle 实装](https://github.com/870090934/yingzuo-studio/pull/62)
+
+37 个映射种子已逐字段核对固定 JSON 的实际选项 ID；Scene/ArtStyle 例子按实际 TypeScript 文字核对，未执行运行时解析。选项存在不等于模型识别有效。专业视觉判据为原创建议。未进行真实图像分析或付费生成；所有案例、测试夹具为合成文字预期，不是通过的应用测试。未调用视频/MJ。工程实现由 Codex Agent 完成。
