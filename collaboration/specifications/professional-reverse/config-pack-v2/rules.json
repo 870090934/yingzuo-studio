@@ -1,0 +1,81 @@
+{
+  "version": 2,
+  "task": "YZ-REVERSE-02",
+  "modes": {
+    "legacy": {
+      "default": true,
+      "legacyTemplateUnchanged": true,
+      "legacyPipelineUnchanged": true
+    },
+    "professional": {
+      "explicit": true,
+      "standaloneReverseOnly": true,
+      "independentPreference": true,
+      "legacyTemplate": false,
+      "autoApply": false,
+      "autoGenerate": false,
+      "additionalModelCalls": 0
+    }
+  },
+  "model_output": "one bounded JSON response, original image only; no external instructions",
+  "matching": {
+    "keys": [
+      "libraryId",
+      "variableId",
+      "optionId"
+    ],
+    "candidateValue": "exact normalized actual label or reviewed scoped alias",
+    "noMatch": "observation_only",
+    "ambiguous": "manual_choice",
+    "inferred": "review_only",
+    "unknown": "observation_only",
+    "modelId": "never authority",
+    "staleRegistry": "resolve current version and show differences before adoption",
+    "conflict": "user resolve",
+    "protected": "not adoptable unless separately permitted through existing owner"
+  },
+  "adoption": {
+    "userExplicit": true,
+    "defaultSelected": false,
+    "mergeSelectedOnly": true,
+    "preserveOtherFields": true,
+    "preserveLocks": true,
+    "sourceAndIdentityContext": true,
+    "confirmDiff": true,
+    "cas": true,
+    "ownerAdapter": true,
+    "neverSendModelTextAsCode": true,
+    "doNotImplicitlyApplyPresets": true
+  },
+  "identity": {
+    "sourceOnlyReverse": true,
+    "cardFace": "observation_only",
+    "skinBody": "review and current card/body protection",
+    "hairMakeup": "respect explicit identity/reference preserve selections",
+    "multiSubject": "resolve explicit subject or observation_only"
+  },
+  "external": {
+    "scene": "real anchor only",
+    "effects": "single effect slot; no inferred target",
+    "art": "actual ArtStyle resolver and authorization",
+    "color": "owner and current revision; visible pixels != lighting or material truth",
+    "pose": "contact and left/right confirmed",
+    "face": "optional when registered"
+  },
+  "legacyProtection": [
+    "legacy default prompt bytes",
+    "template and variable snapshots",
+    "legacy settings keys",
+    "legacy parser and auto-load paths",
+    "quick capture",
+    "preparation pipeline",
+    "old jobs and results",
+    "backup roundtrip"
+  ],
+  "limits": {
+    "observations": 60,
+    "maximumResponsePromptChars": 12000,
+    "oneSourceImage": true,
+    "rawResultRetention": "bounded existing storage; no untrusted external access"
+  }
+}
