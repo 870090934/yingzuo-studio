@@ -1,10 +1,16 @@
 import {blank, fromPreset, original, preview, validateChoice, type Choice, type ConfigState, type Preset} from './configurator';
 import {retainLockedFields} from './parameter-locks';
-import {sceneLibrary, sceneName, SCENE_ID, SCENE_VERSION, sceneObjects, type SceneContact, type SceneObject} from './parameter-libraries/scene-styling';
+import {sceneLibrary, sceneName, SCENE_ID, SCENE_VERSION, sceneObjectFields, sceneObjects, type SceneContact, type SceneObject} from './parameter-libraries/scene-styling';
 import type {ParameterBlock} from './parameter-blocks';
 import type {GenerationInputs, PreserveSelection} from './types';
 
 export {sceneLibrary, sceneName, SCENE_ID, SCENE_VERSION};
+
+export interface SceneHostInstance {
+  instanceId: string;
+  field: SceneObject['field'];
+  anchorId: string;
+}
 
 export interface SceneAdoption {
   version: string;
@@ -12,6 +18,7 @@ export interface SceneAdoption {
   locks: string[];
   compact: boolean;
   preset: string;
+  hostInstances?: SceneHostInstance[];
 }
 
 export function readSceneAdoption(value: unknown): SceneAdoption {
@@ -28,8 +35,9 @@ export function readSceneAdoption(value: unknown): SceneAdoption {
   const choice = {selections, custom_values, ...(supplement ? {supplement} : {})};
   validateChoice(sceneLibrary, choice);
   if (Object.values(custom_values).some(text => text.length > 800)) throw Error('单项场景说明过长');
+  const hostInstances = record.hostInstances === undefined ? undefined : readSceneHostInstances(record.hostInstances, choice);
   return {version: record.version, choice: fromPreset(choice), locks: [...new Set(record.locks)],
-    compact: record.compact, preset: record.preset};
+    compact: record.compact, preset: record.preset, ...(hostInstances === undefined ? {} : {hostInstances})};
 }
 
 export function previewScene(choice: Choice, compact: boolean) {
@@ -66,6 +74,35 @@ export function applyScenePreset(preset: Preset, state: Pick<ConfigState, 'choic
 export function sceneAnchors(choice?: Choice) {
   return [...sceneObjects].flatMap(([optionId, object]) =>
     !choice?.custom_values[object.field]?.trim() && choice?.selections[object.field]?.includes(optionId) ? [object] : []);
+}
+
+const sceneInstanceId = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+
+function readSceneHostInstances(value: unknown, choice: Choice): SceneHostInstance[] {
+  const anchors = sceneAnchors(choice);
+  if (!Array.isArray(value) || value.length > sceneObjectFields.length) throw Error('场景物件实例记录无效');
+  const ids = new Set<string>();
+  const fields = new Set<SceneHostInstance['field']>();
+  return value.map((entry: unknown) => {
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) throw Error('场景物件实例记录无效');
+    const {instanceId, field, anchorId} = entry as Partial<SceneHostInstance>;
+    if (typeof instanceId !== 'string' || !sceneInstanceId.test(instanceId) || ids.has(instanceId) ||
+        !field || fields.has(field) || typeof anchorId !== 'string' ||
+        !anchors.some(anchor => anchor.field === field && anchor.id === anchorId))
+      throw Error('场景物件实例记录无效');
+    ids.add(instanceId);
+    fields.add(field);
+    return {instanceId, field, anchorId};
+  });
+}
+
+/** Resolve IDs for a committed adoption from the previous scene confirmed by the draft store. */
+export function reconcileSceneHosts(next: SceneAdoption, previous?: SceneAdoption): SceneAdoption {
+  const hostInstances = sceneAnchors(next.choice).map(({field, id: anchorId}) => {
+    const retained = previous?.hostInstances?.find(host => host.field === field && host.anchorId === anchorId);
+    return {field, anchorId, instanceId: retained?.instanceId ?? crypto.randomUUID()};
+  });
+  return {...next, hostInstances};
 }
 
 export interface SceneContext {
