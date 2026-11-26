@@ -10,6 +10,7 @@ import type {CharacterCard,CreateRequest,Creation,Job,NativeImage,NativeJob,Pref
 import {frozenImageBlobs,verifyFrozenSend} from './look-generation';
 import {ACTIVE_STATUSES,assertNoPreviousPhotographyColor,cardSnapshot,clone,creationContext,generationPrompt,generationScene,jobFingerprint,makeSnapshot,makeStoryboardSnapshots,reversePrompt,snapshotReferences,uid} from '../shared/domain';
 import {storyboardDirection,type StoryboardPreview} from '../shared/storyboard';
+import {assertWardrobePoseCompatibility} from '../shared/wardrobe-pose-conflict';
 import {generationEnvelope} from '../shared/generation-envelope';
 import type {NativeClient} from './native';
 import {preparationNames} from '../shared/preparation';
@@ -130,6 +131,7 @@ export class JobManager {
   const work=this.submission.then(async()=>{
    const plan=held??await this.freezePreparation(req,selection,generateAfter);
    if(req.reverseMode!==undefined||plan.preparations.some(p=>p.snapshot.reverseMode)||plan.generation?.reverseMode)throw Error('专业反推结果不能作为一键加工依赖');
+   if(held&&plan.generation)assertWardrobePoseCompatibility(plan.generation);
    const adoption=activeAdoption(plan.generation);
    const guards=await this.photographyGuards(plan.generation,!!held&&!plan.generation?.generationRecipe?.photography);
    if(held)await requireLocalAdoption(this.db,adoption);
@@ -175,6 +177,7 @@ export class JobManager {
    else if(req.reverseMode==='professional')snapshot=makeSnapshot(req,cards,templates,prefs,creations,{professionalLibraries:await currentProfessionalLibraries(this.db)});
    else snapshot=frozen??plans?.[0]??makeSnapshot(req,cards,templates,prefs,creations);
    const generation=req.kind==='generate'||req.kind==='quick';
+   if(generation&&frozen)assertWardrobePoseCompatibility(snapshot);
    if(generation)guards.push(...await this.photographyGuards(snapshot,!!frozen&&!snapshot.generationRecipe?.photography));
    const adoption=generation?activeAdoption(snapshot):undefined;
    await requireLocalAdoption(this.db,adoption);

@@ -13,6 +13,7 @@ import {ART_STYLE_ID} from './art-style/catalog';
 import {artNeedsApproval,makeArtRequestBlock,type ArtContext} from './art-style/recipe';
 import {parameterBlocks} from './parameter-blocks';
 import {scenePoseIssue,sceneReferenceIssue,SCENE_ID} from './scene-styling';
+import {assertWardrobePoseCompatibility} from './wardrobe-pose-conflict';
 import {freezeStoryboard,readStoryboardPlan,storyboardDirection,storyboardFormat,storyboardInputs,type FrozenStoryboardShot} from './storyboard';
 import {FACE_ID,FACE_CANDIDATE_ID,faceCandidateBlock,faceBlockForIdentity,faceEditText,readFaceEdit} from './face-morphology';
 export const uid = () => crypto.randomUUID();
@@ -294,6 +295,7 @@ export function makeSnapshot(req:CreateRequest,cards:CharacterCard[],templates:T
    if(req.kind!=='reverse'&&snapshotReferences(snapshot).length>MAX_VISUAL_INPUTS)throw new Error(`当前生图最多接收${MAX_VISUAL_INPUTS}张参考图片（画面、人物与修改图合计），请减少修改参考图`);
   if(!['auto','1:1','3:4','4:3','16:9','9:16'].includes(snapshot.ratio))throw new Error('画幅无效');
   if(req.kind==='reverse'||req.kind==='quick')reversePrompt(snapshot);
+  if(req.kind==='generate'||req.kind==='quick')assertWardrobePoseCompatibility(snapshot);
   if(req.kind==='generate')generationPrompt(snapshot,generationScene(snapshot));
   return snapshot;
 }
