@@ -1,0 +1,34 @@
+✔ GA15/23/24 confirmed batch is atomic, read back and discoverable after reopening; concurrent duplicate sends get one receipt (15.2093ms)
+✔ GA16/20 omitted unsupported owner stays untouched; an included unsupported target rejects whole preview (4.6482ms)
+✔ GA17/19 all targets and authorization rechecked at commit, reject without overwriting another window (6.8048ms)
+✔ GA18 layer edits follow a stable ID despite opposite editor/draft ordering and preserve locked RGB (8.2063ms)
+✔ GA21/22 actual IDB abort after first queued put leaves all rows and concurrent edits intact (3.717ms)
+✔ GA15/21 trusted approval withdrawn during the local transaction aborts all writes (2.5148ms)
+✔ GA25 real optical conflict yields a warning, never a synthetic semantic lock (3.3894ms)
+✔ GA23/25 operation ID cannot bind to another preview; handwritten art direction remains verbatim (2.6573ms)
+✔ existing custom reverse exact prompt and fingerprint stay byte-identical (6.2504ms)
+✔ codex independently analyzes only one main image and retains a separate result (27.2399ms)
+✔ chatgpt independently analyzes only one main image and retains a separate result (29.381ms)
+✔ evolink independently analyzes only one main image and retains a separate result (15.3005ms)
+✔ malformed professional replies keep raw evidence and never become a paid fallback, a quick dependency or a legacy prompt (17.2457ms)
+✔ unknown professional attempt survives restart; repeated action and reconciliation reuse its original native job (30.8403ms)
+✔ backup validates the independent profile/result together and restores alongside old jobs (47.7944ms)
+✔ card binding and preservation freeze locally; changing identity masks or card revision changes the fingerprint (30.8366ms)
+✔ late result on cancellation is parsed by the frozen professional mode (2.1382ms)
+✔ explicit switch after confirmed failure uses the original profile and exactly one submit on the new channel (40.2085ms)
+✔ R03: reviewed response resolves four field-scoped options and two observations (1.9195ms)
+✔ R04/06/07/16: same-field equality, ambiguity, physical quantities and registry changes (2.7793ms)
+✔ R05/13/19: malformed, extra, empty, oversized and unknown candidates fail with no legacy fallback (1.0978ms)
+✔ profile freezes bounded readable field index, independent preference and explicit preserve labels (2.6886ms)
+✔ standalone reverse ignores incomplete generation inputs and does not require selected character photos (2.7325ms)
+✔ standalone reverse may record pending character requirements without silently switching their source (0.3315ms)
+✔ standalone reverse transmits only the uploaded sample and stops after receiving a recipe (22.4261ms)
+✔ reverse and generate runs both stages automatically and passes only mode-specific generation images (13.945ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 694.5773
