@@ -13,6 +13,7 @@ import {ART_STYLE_ID} from './art-style/catalog';
 import {artNeedsApproval,makeArtRequestBlock,type ArtContext} from './art-style/recipe';
 import {parameterBlocks} from './parameter-blocks';
 import {scenePoseIssue,sceneReferenceIssue,SCENE_ID} from './scene-styling';
+import {effectSceneIssue,effectTextForScene,VISUAL_EFFECTS_ID} from './visual-effects';
 import {freezeStoryboard,readStoryboardPlan,storyboardDirection,storyboardFormat,storyboardInputs,type FrozenStoryboardShot} from './storyboard';
 import {FACE_ID,FACE_CANDIDATE_ID,faceCandidateBlock,faceBlockForIdentity,faceEditText,readFaceEdit} from './face-morphology';
 export const uid = () => crypto.randomUUID();
@@ -151,15 +152,30 @@ export function makeSnapshot(req:CreateRequest,cards:CharacterCard[],templates:T
   let inputs=!editing&&requestInputs!==undefined?normalizeGenerationInputs(requestInputs,req.mode??prefs.quick.mode):undefined;
   if(storyboard){
    inputs??=normalizeGenerationInputs(undefined,req.mode??prefs.quick.mode);
+   const own=inputs.parameters??[];
+   let inherited:typeof own=[];
    if(parent&&req.inheritStoryboardParameters){
-    const own=inputs.parameters??[];
-    const inherited=(parent.snapshot.inputs?.parameters??[]).filter(b=>
-     b.id!==ART_STYLE_ID&&!own.some(p=>p.id===b.id)&&(!b.bodySubject||templateStrategy!=='selected'&&b.bodySubject.cardId===parent.snapshot.identity?.cardId));
+    const parentBlocks=parent.snapshot.inputs?.parameters??[];
+    const parentHasBoundEffect=parentBlocks.some(b=>b.effectSceneBinding);
+    inherited=parentBlocks.filter(b=>
+     b.id!==ART_STYLE_ID&&!own.some(p=>p.id===b.id)&&
+     (!parentHasBoundEffect||req.inheritSceneEffectBinding===true||b.id!==SCENE_ID&&b.id!==VISUAL_EFFECTS_ID)&&
+     (!b.bodySubject||templateStrategy!=='selected'&&b.bodySubject.cardId===parent.snapshot.identity?.cardId));
     if(inherited.length)inputs.parameters=[...inherited,...own];
    }
    inputs=storyboardInputs(inputs,storyboard.shot);
+   const effect=inputs.parameters?.find(b=>b.id===VISUAL_EFFECTS_ID);
+   const scene=inputs.parameters?.find(b=>b.id===SCENE_ID);
+   if(effect?.effectSceneBinding&&scene&&inherited.includes(effect)!==inherited.includes(scene))
+    throw Error('视觉特效与场景来自不同的采用记录。请选择同源场景与特效，重新绑定，或取消本镜特效');
   }
   if(inputs&&req.kind!=='generate'&&req.kind!=='quick'){delete inputs.parameters;delete inputs.bodyTemplateId;delete inputs.useExtraPrompt;delete inputs.generationRecipeId;delete inputs.includePanelPrompt;}
+  const boundEffect=inputs?.parameters?.find(b=>b.effectSceneBinding);
+  if(boundEffect&&inputs?.parameters){
+   const scene=inputs.parameters.find(b=>b.id===SCENE_ID)?.scene;
+   const text=effectTextForScene(boundEffect,scene);
+   inputs.parameters=inputs.parameters.map(b=>b===boundEffect?{...b,text}:b);
+  }
   if(inputs){if(prefs.paletteMode&&req.sourceId&&!editing&&!analysisOnly){inputs.usePalette??=!!prefs.defaultPalette;}else delete inputs.usePalette;}
   if(inputs){
    for(const [role,field] of [['decompose','extraDecomposeIds'],['white','extraWhiteIds']] as const){
@@ -368,6 +384,8 @@ export function renderGenerationPrompt(snapshot:Snapshot,prompt=snapshot.prompt,
     hasRecipe:!!snapshot.prompt.trim(),preserve:from});
    if(issue)throw Error(issue);
   }
+  const effectIssue=effectSceneIssue(blocks.find(block=>block.id===VISUAL_EFFECTS_ID),scene);
+  if(effectIssue)throw Error(effectIssue);
   const pose=blocks.find(block=>block.id===POSE_LIBRARY_ID);
   if(pose){
    const issue=poseReferenceIssue(pose.optionIds??[],{inputs:snapshot.inputs,sourceId:snapshot.sourceId,

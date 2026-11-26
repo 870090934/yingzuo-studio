@@ -186,9 +186,9 @@ async function run() {
     assert.equal(active(adopted).lookChoice.custom_values.target,'透视图中原 W01 窗内');
     receipt.cases.push('Missing object, locked strength, independent preview, display-only image, favorite persistence and narrow layout');
 
-    async function generate(name) {
+    async function generate(action) {
       const previous = new Set((await state()).jobs.map(job=>job.id));
-      await button(page,name).click();
+      await (typeof action==='function'?action():button(page,action).click());
       const job = await waitFor(async()=>{
         const next = (await state()).jobs.find(job=>!previous.has(job.id));
         if (next?.status==='failed') throw Error(next.error);
@@ -271,8 +271,105 @@ async function run() {
       await rpc('backup.release',{token:archived.token});
       await rpc('backup.release',{token:incoming.token});
     }
+    await button(modal,'关闭').click();
+    const scene = draft=>draft.inputs?.parameters?.find(block=>block.id==='scene_styling');
+    async function adoptScene(preset) {
+      await button(page,'场景布景与道具').click();
+      await pick(preset);
+      await apply.click();
+      await modal.waitFor({state:'hidden'});
+    }
+    async function adoptBinding(effect,anchor,scope,compact) {
+      await launch.click();
+      await pick(effect);
+      await field(modal,'特效目标方式').selectOption('scene');
+      await field(modal,'已采用场景物件').selectOption(anchor);
+      await input(modal,'物件内作用范围').fill(scope);
+      await button(modal,compact?'精简':'完整').click();
+      const text = await preview();
+      assert.match(text,/已绑定物件入镜且可见/);
+      await apply.click();
+      await modal.waitFor({state:'hidden'});
+      return text;
+    }
+    await adoptScene('SCP_PINK');
+    const windowText = await adoptBinding('VFX01','W01','窗框内侧下半部',false);
+    const windowDraft = (await state()).draft;
+    const windowBinding = active(windowDraft).effectSceneBinding;
+    assert.equal(windowBinding.instanceId,scene(windowDraft).scene.hostInstances.find(host=>host.anchorId==='W01').instanceId);
+    assert(!active(windowDraft).lookChoice.custom_values.target);
+    const windowWork = await generate('生成');
+    assert(windowWork.capture.prompt.includes(windowText));
+    assert.match(windowWork.capture.prompt,/窗框内侧下半部[\s\S]*脸、手/);
+    assert.deepEqual(windowWork.capture.images,[{key:sha(bytes(images[0])),role:'source'}]);
+    assert.deepEqual(windowWork.work.snapshot.inputs.parameters.find(block=>block.id===effectId).effectSceneBinding,windowBinding);
+
+    const shot = (id,camera,omitAdoptedEffect) => ({id,purpose:'合成验证',camera,performance:'原坐姿',focus:'脸',
+      continuity:'同一画幅',omit:[],exceptions:{},...(omitAdoptedEffect?{omitAdoptedEffect:true}:{})});
+    const planning = {schema:1,id:'visual-binding-plan',revision:1,
+      brief:{name:'两镜效果对照',theme:'原粉房与人物',facts:{effect:{text:'共享薄雾',locked:false}},ratioLocked:false},
+      shots:[shot('visible','窗区入镜',false),shot('omitted','不显示窗区特效',true)]};
+    const request = {kind:'generate',provider:'codex',mode:'reference',batch:'series',sourceId:source.id,prompt:manual,
+      storyboard:planning,inputs:windowDraft.inputs};
+    const visible = await rpc('storyboard.preview',{request});
+    assert(visible[0].full.includes(windowText));
+    assert.doesNotMatch(visible[1].full,/窗框内侧下半部|已绑定物件/);
+    await adoptScene('SCP_FITTING');
+    const invalid = (await state()).draft;
+    const count = (await state()).jobs.length;
+    assert.equal(scene(invalid).scene.hostInstances.some(host=>host.anchorId==='W01'),false);
+    assert(await button(page,'生成').isDisabled());
+    await assert.rejects(()=>rpc('job.create',{request:{...request,inputs:invalid.inputs}}),/第 1 镜.*重新选择物件/);
+    assert.equal((await state()).jobs.length,count);
+    const omittedShot = await rpc('storyboard.preview',{request:{...request,inputs:invalid.inputs,storyboardShotIds:['omitted']}});
+    assert.equal(omittedShot[0].shotId,'omitted');
+    assert.doesNotMatch(omittedShot[0].full,/窗框内侧下半部|已绑定物件/);
+    const omittedWork = await generate(()=>rpc('job.create',{request:{...request,inputs:invalid.inputs,storyboardShotIds:['omitted']}}));
+    assert.equal(omittedWork.job.snapshot.storyboard.shot.id,'omitted');
+    assert.doesNotMatch(omittedWork.capture.prompt,/窗框内侧下半部|已绑定物件/);
+
+    const mirrorText = await adoptBinding('VFX25','M01','穿衣镜内右下角',true);
+    const mirror = await generate('生成');
+    assert(mirror.capture.prompt.includes(mirrorText));
+    assert.match(mirror.capture.prompt,/穿衣镜内右下角[\s\S]*脸手/);
+    assert.deepEqual(mirror.capture.images,windowWork.capture.images);
+    await button(page,'场景布景与道具').click();
+    await button(modal,'移除本次场景布景与道具').click();
+    await modal.waitFor({state:'hidden'});
+    assert(await button(page,'生成').isDisabled());
+    await launch.click();
+    await field(modal,'特效目标方式').selectOption('text');
+    await input(modal,'已有对象或获准部位').fill('M01 原镜面，作为自由文字');
+    await apply.click();
+    await modal.waitFor({state:'hidden'});
+    const legacyMirror = await generate('生成');
+    assert.match(legacyMirror.capture.prompt,/M01 原镜面，作为自由文字/);
+    assert.equal(active((await state()).draft).effectSceneBinding,undefined);
+    const frozenWindow = (await state()).creations.find(row=>row.id===windowWork.work.id);
+    assert.deepEqual(active({inputs:frozenWindow.snapshot.inputs}).effectSceneBinding,windowBinding);
+    await button(page,'打开完整资产库').click();
+    const assetLibrary=page.getByRole('dialog',{name:'资产库',exact:true});
+    await assetLibrary.locator('article[data-asset-id="'+frozenWindow.assetId+'"] button.image-button').click();
+    const artwork=page.getByRole('dialog',{name:'作品与创作记录',exact:true});
+    await button(artwork,'继续创作').click();
+    const continuation=page.getByRole('dialog',{name:'继续创作',exact:true});
+    await button(continuation,'从这张作品拍一套').click();
+    await continuation.getByRole('button',{name:/剪裁与垂坠/}).click();
+    const optIn=continuation.getByRole('checkbox',{name:'沿用原作场景及特效绑定'});
+    assert.equal(await optIn.isChecked(),false);
+    const continued=continuation.getByRole('region',{name:'有效预览'});
+    await button(continuation,'预览本镜').click();
+    await continued.waitFor();
+    await button(continued,'完整发送正文').click();
+    assert.doesNotMatch(await continued.locator('pre').innerText(),/窗框内侧下半部/);
+    await optIn.check();
+    await button(continuation,'预览本镜').click();
+    await continued.waitFor();
+    await button(continued,'完整发送正文').click();
+    assert.match(await continued.locator('pre').innerText(),/窗框内侧下半部/);
     assert.deepEqual(errors,[]);
     receipt.cases.push('Removal from next request, frozen album record preserved and verified in backup copy');
+    receipt.cases.push('Explicit W01/M01 via picker, scene removal, stale preview and queue rejection, per-shot omission, text recovery and explicit continuation');
     const describe = (result,effectText) => ({
       ratio:result.capture.ratio, images:result.capture.images, effectText,
     });
@@ -280,6 +377,9 @@ async function run() {
       normal:describe(normal,short),
       edit:describe(edited,editText),
       cleared:describe(plain,''),
+      boundWindow:describe(windowWork,windowText),
+      boundMirror:describe(mirror,mirrorText),
+      unboundMirror:describe(legacyMirror,active((await state()).draft).text),
     };
     if (out) await fs.writeFile(path.join(out,'capture.json'),JSON.stringify(receipt,null,2)+'\n');
     console.log(JSON.stringify(receipt,null,2));

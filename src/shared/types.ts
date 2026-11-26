@@ -154,6 +154,7 @@ export interface CreateRequest {
   storyboard?:import('./storyboard').StoryboardPlan;
   storyboardShotIds?:string[];
   inheritStoryboardParameters?:boolean;
+  inheritSceneEffectBinding?:boolean;
   evolink?: import('./evolink').EvolinkOptions;
   provider?: Provider;
   inputs?: GenerationInputs;

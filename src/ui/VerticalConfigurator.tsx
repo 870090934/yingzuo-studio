@@ -7,7 +7,7 @@ import {applyColors,clearColor,colorTargets} from '../shared/color/mapping';
 import {VariableHelp,LibraryHelp,PresetHelp,ParameterNotes} from './ParameterHelp';
 import {matchesHelp} from '../shared/parameter-help';
 import {ParameterReference} from './ParameterReference';
-import {visualEffectTargetChanged,visualEffectUsesTarget,clearChangedVisualEffectTarget,makeVisualEffectBlock,previewVisualEffects,visualEffectEditorState,visualEffectFieldVisible,VISUAL_EFFECTS_ID} from '../shared/visual-effects';
+import {effectSceneCandidates,effectSceneField,effectSceneTargetText,visualEffectTargetChanged,visualEffectUsesTarget,clearChangedVisualEffectTarget,makeVisualEffectBlock,previewVisualEffects,visualEffectEditorState,visualEffectFieldVisible,VISUAL_EFFECTS_ID,type EffectSceneSelection} from '../shared/visual-effects';
 import {VisualEffectsGuide} from './VisualEffectsGuide';
 import {PoseReferenceContext,type PoseReferenceProps} from './PoseReferenceContext';
 import {POSE_LIBRARY_ID,clearChangedPoseTarget,pickPosePreset,poseTargetRequired,previewPose} from '../shared/pose-expression';
@@ -33,7 +33,7 @@ import {adoptedSkinMakeup,chooseMakeupPreset,makeupLibraryId,type MakeupPresetSc
 import {makeupReferences} from './makeup-references';
 
 type Saved={id:string;version:number;config:ConfigState};
-type Props={initialId:string;activeBlocks?:ParameterBlock[];temporary?:boolean;makeupSection?:Exclude<MakeupPresetScope,'all'>;applyLabel?:string;suggestedParameters?:Values;faceIdentityProtected?:boolean;wardrobeSourceReady?:boolean;poseReference?:PoseReferenceProps;sceneContext?:SceneContext;onRemoveScene?:()=>Promise<void>;notify:(text:string,error?:boolean)=>void;onApply:(block:ParameterBlock,append:boolean)=>Promise<void>|void};
+type Props={initialId:string;activeBlocks?:ParameterBlock[];temporary?:boolean;makeupSection?:Exclude<MakeupPresetScope,'all'>;applyLabel?:string;suggestedParameters?:Values;faceIdentityProtected?:boolean;wardrobeSourceReady?:boolean;poseReference?:PoseReferenceProps;sceneContext?:SceneContext;onRemoveScene?:()=>Promise<void>;notify:(text:string,error?:boolean)=>void;onApply:(block:ParameterBlock,append:boolean,sceneSelection?:EffectSceneSelection)=>Promise<void>|void};
 let pendingSave=Promise.resolve();
 const categories=(l:Library,p:Preset)=>(l.source_library_id??l.library_id)==='photographic_color'&&p.category==='photography'?'真实摄影':(l.source_library_id??l.library_id)==='photographic_color'&&p.category==='art_color'?'艺术美学':p.category||(p.custom?'我的预设':l.name);
 function cleanChoice(lib:Library,c:Choice):Choice{
@@ -52,6 +52,11 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
  const [makeupScope,setMakeupScope]=useState<MakeupPresetScope>('all');
  const [sceneScope,setSceneScope]=useState('');
  const adoptedScene=activeBlocks.find(block=>block.id===SCENE_ID);
+ const adoptedEffectRef=useRef(activeBlocks.find(block=>block.id===VISUAL_EFFECTS_ID));
+ const originalBinding=temporary?undefined:adoptedEffectRef.current?.effectSceneBinding;
+ const [bindEffect,setBindEffect]=useState(!!originalBinding);
+ const [effectHost,setEffectHost]=useState<(Pick<EffectSceneSelection,'field'|'anchorId'>&{instanceId?:string})|undefined>(originalBinding);
+ const [effectScope,setEffectScope]=useState(originalBinding?.localScope??'');
  const adoptedPose=activeBlocks.find(block=>block.id===POSE_LIBRARY_ID);
  const [sceneDraft,setSceneDraft]=useState(()=>sceneEditorState(adoptedScene?.scene));
  const [poseTargets,setPoseTargets]=useState<SceneTargets>(()=>adoptedPose?.poseSceneTargets??{});
@@ -89,6 +94,11 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
    const editing=initialId===VISUAL_EFFECTS_ID?visualEffectEditorState(activeBlocks.find(block=>block.id===initialId)):{choice:blank(),preset:''};
    data[initialId]={...initialConfig(library??workspaceParameterLibraries[initialId]),library,...editing};
   }
+  const frozenEffect=adoptedEffectRef.current;
+  if(!temporary&&frozenEffect?.effectSceneBinding){
+   data[VISUAL_EFFECTS_ID]={...(data[VISUAL_EFFECTS_ID]??initialConfig(workspaceParameterLibraries[VISUAL_EFFECTS_ID])),
+    ...visualEffectEditorState(frozenEffect)};
+  }
   const frozenPose=adoptedPoseRef.current;
   if(frozenPose?.poseSceneTargets&&frozenPose.lookChoice){
    data[POSE_LIBRARY_ID]={...(data[POSE_LIBRARY_ID]??initialConfig(workspaceParameterLibraries[POSE_LIBRARY_ID])),choice:frozenPose.lookChoice,preset:''};
@@ -112,7 +122,18 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
   :state.choice,[lightingLayers,state.choice]);
  const values=effective(lib,choice);
  const posePreview=poseLibrary?previewPose(lib,choice,state.compact,poseReference?.context):undefined;
- const result=sceneMode?previewScene(choice,state.compact):wardrobeMode?previewWardrobe(choice,state.compact):posePreview??(visualEffectsMode?previewVisualEffects(choice,state.compact):preview(lib,choice,state.compact,state.lockedVariables));
+ const sceneBindingAvailable=visualEffectsMode&&!temporary&&effectSceneField(choice);
+ const candidateHosts=sceneBindingAvailable?effectSceneCandidates(choice,adoptedScene?.scene):[];
+ const activeHost=bindEffect&&effectHost&&candidateHosts.find(anchor=>
+  anchor.id===effectHost.anchorId&&anchor.field===effectHost.field&&
+  adoptedScene?.scene?.hostInstances?.find(host=>host.anchorId===anchor.id&&host.field===anchor.field)?.instanceId===effectHost.instanceId);
+ const boundTarget=activeHost?effectSceneTargetText(activeHost,effectScope):undefined;
+ const result=sceneMode?previewScene(choice,state.compact):wardrobeMode?previewWardrobe(choice,state.compact):posePreview??(visualEffectsMode?previewVisualEffects(choice,state.compact,boundTarget):preview(lib,choice,state.compact,state.lockedVariables));
+ if(sceneBindingAvailable&&bindEffect&&!activeHost){
+  result.text='';
+  result.missing=result.missing.filter(item=>item!=='请写明现有对象或本次获准部位');
+  result.missing.push(effectHost?'绑定的场景物件已不适用。请重新选择或切回文字':'请选择已采用的场景物件，或使用文字描述');
+ }
  const activePoseTargets:SceneTargets=posePreview?Object.fromEntries(sceneTargetKeys.flatMap(key=>{
   const binding=poseTargets[key];return binding&&poseTargetRequired(key,posePreview.codes)&&posePreview.choice.custom_values[key]?.trim()?[[key,binding]]:[];
  })):{};
@@ -189,15 +210,19 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
    if(visualEffectsMode){
     if(lockedVisualEffectTarget(next))throw Error('切换到另一效果或作用区前，请解锁并重新确认对象');
     clearChangedVisualEffectTarget(incoming,next,state.lockedVariables);
+    if(!state.lockedVariables?.includes('target'))resetEffectScene();
    }
    if(poseLibrary)setPoseTargets(previous=>Object.fromEntries(Object.entries(previous).filter(([key])=>
     state.lockedVariables?.includes(key)||next.custom_values[key]===choice.custom_values[key]&&!Object.hasOwn(p.custom_values,key))));
    setSaveOpen(false);update({choice:next,preset:p.id});setName(p.name);setCat(p.category??'');setPresetImage(p.preview_image??'');
   }catch(e){notify((e as Error).message,true);}
  }
+ function resetEffectScene(){
+  setBindEffect(false);setEffectHost(undefined);setEffectScope('');
+ }
  function lockedVisualEffectTarget(next:Choice){
-  return state.lockedVariables?.includes('target')&&choice.custom_values.target?.trim()&&
-   visualEffectUsesTarget(next)&&visualEffectTargetChanged(choice,next);
+  return state.lockedVariables?.includes('target')&&visualEffectTargetChanged(choice,next)&&
+   (!!effectHost&&bindEffect||!!choice.custom_values.target?.trim()&&visualEffectUsesTarget(next));
  }
  function setField(v:Variable,ids:string[],custom?:string,sceneBinding?:SceneTargets[SceneTargetKey]){
   if(wardrobeMode){
@@ -221,6 +246,7 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
     notify('切换到另一效果或作用区前，请解锁并重新确认对象',true);return;
    }
    clearChangedVisualEffectTarget(choice,next,state.lockedVariables);
+   if(visualEffectTargetChanged(choice,next)&&!state.lockedVariables?.includes('target'))resetEffectScene();
   }
   if(qualityLibrary&&v.id==='device'&&ids.length===1)matchQualityDevice(lib,next,ids[0],state.lockedVariables??[]);
   try{update({choice:retainLockedFields(lib,choice,next,state.lockedVariables),...(qualityLibrary&&!selected?.custom?{preset:''}:{})});}
@@ -283,7 +309,9 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
     return;
    }
    if(visualEffectsMode){
-    setSaving(true);await onApply(makeVisualEffectBlock(choice,state.compact),false);return;
+    const selection=boundTarget&&activeHost&&sceneBindingAvailable?
+     {anchorId:activeHost.id,field:sceneBindingAvailable,localScope:effectScope,compact:state.compact}:undefined;
+    setSaving(true);await onApply(makeVisualEffectBlock(choice,state.compact,boundTarget),false,selection);return;
    }
    if(result.issues.length&&!window.confirm(result.issues.join('\n')+'\n仍使用这组参数？'))return;
    const blockId=lib.source_library_id??id;
@@ -333,7 +361,22 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
   <fieldset disabled={locked||parentLocked||layer?.enabled===false||(!!layer&&!!lockedLighting)}>
   {poseLibrary&&sceneTargetKeys.includes(v.id as SceneTargetKey)&&<PoseSceneTargetPicker choice={adoptedScene?.scene?.choice} target={v.id as SceneTargetKey} codes={result.codes}
     binding={poseTargets[v.id as SceneTargetKey]} onSelect={object=>setField(v,[],object?object.id+' '+object.name+(object.point?'（'+object.point+'）':''):'',object&&{id:object.id,name:object.name})}/>}
-  {free?(input??<input aria-label={v.name} value={current.custom_values[v.id]??''} onChange={e=>assign(v,[],e.target.value)} maxLength={visualEffectsMode?240:undefined} placeholder={poseLibrary?'写明既有物件和实际接触点':undefined}/>):<select aria-label={v.name} value={mode} onChange={e=>{
+  {sceneBindingAvailable&&v.id==='target'&&<>
+   <Field label="特效目标方式"><select value={bindEffect?'scene':'text'} onChange={e=>{
+    assign(v,[],undefined);
+    if(e.target.value==='scene'){setBindEffect(true);setEffectHost(undefined);setEffectScope('');}
+    else resetEffectScene();
+   }}><option value="text">文字描述</option><option value="scene">绑定已采用场景物件</option></select></Field>
+   {bindEffect&&<>
+    <Field label="已采用场景物件"><select value={activeHost?activeHost.id:''} onChange={e=>{
+     const anchor=candidateHosts.find(item=>item.id===e.target.value);
+     setEffectHost(anchor?{anchorId:anchor.id,field:sceneBindingAvailable,instanceId:adoptedScene?.scene?.hostInstances?.find(host=>
+      host.anchorId===anchor.id&&host.field===anchor.field)?.instanceId}:undefined);
+    }}><option value="">选择物件</option>{candidateHosts.map(anchor=><option key={anchor.id} value={anchor.id}>{anchor.name} · {anchor.position}</option>)}</select></Field>
+    <Field label="物件内作用范围"><input value={effectScope} maxLength={240} onChange={e=>setEffectScope(e.target.value)}/></Field>
+   </>}
+  </>}
+  {free?(sceneBindingAvailable&&v.id==='target'&&bindEffect?null:input??<input aria-label={v.name} value={current.custom_values[v.id]??''} onChange={e=>assign(v,[],e.target.value)} maxLength={visualEffectsMode?240:undefined} placeholder={poseLibrary?'写明既有物件和实际接触点':undefined}/>):<select aria-label={v.name} value={mode} onChange={e=>{
    const value=e.target.value;if(value==='custom')assign(v,[],'');else if(value==='selected')assign(v,v.options.slice(0,1).map(o=>o.id));else assign(v,value?[value]:[]);
   }}><option value="">不指定</option><option value={original}>沿用原设定</option>{multi?<option value="selected">选择属性</option>:optionItems.map(o=><option key={o.id} value={o.id}>{simpleLabels?o.name:o.id+' ｜ '+o.name}</option>)}{v.allow_custom&&<option value="custom">自定义</option>}</select>}
   {!free&&custom&&numeric&&input}
@@ -384,6 +427,10 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
     notify('恢复另一效果或作用区前，请先解锁对象',true);return;
    }
    clearChangedVisualEffectTarget(restored.choice,next,state.lockedVariables);
+   if(!state.lockedVariables?.includes('target')){
+    resetEffectScene();
+    if(originalBinding){setBindEffect(true);setEffectHost(originalBinding);setEffectScope(originalBinding.localScope??'');}
+   }
    update({...restored,choice:next});
   }
   else if(sceneMode)setSceneDraft(sceneEditorState(adoptedScene?.scene));

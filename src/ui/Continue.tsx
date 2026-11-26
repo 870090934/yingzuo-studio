@@ -40,6 +40,9 @@ export function Continue({state,creation,modify=false,notify,onClose}:Props){
  const [storyboard,setStoryboard]=useState<StoryboardPlan>();
  const [editStoryboard,setEditStoryboard]=useState(false);
  const [inheritParameters,setInheritParameters]=useState(true);
+ const [confirmedEffectSource,setConfirmedEffectSource]=useState<string>();
+ const originalEffect=creation.snapshot.inputs?.parameters?.find(block=>block.id===VISUAL_EFFECTS_ID);
+ const inheritEffectBinding=inheritParameters&&confirmedEffectSource===creation.id;
  const activeStoryboard=!modify&&recipe.batch==='series'?storyboard:undefined;
  const totalCount=(activeStoryboard?.shots.length??recipe.count)+additional.reduce((sum,item)=>sum+item.template.count,0);
  function toggleAdditional(template:Template,checked:boolean){
@@ -98,7 +101,7 @@ export function Continue({state,creation,modify=false,notify,onClose}:Props){
      prompt:[extra.trim(),colorText].filter(Boolean).join('\n'),preserveFrom:selected,preserve:[...new Set([...selected.identity,...selected.reference])],
      modifications,modificationReferences,referenceChoice,count:template.count,mode:template.mode,ratio:template.ratio,batch:template.batch??'variants',
      ...(template.identityStrategy==='selected'?{characterId}:{}),
-     ...(index===0&&activeStoryboard?{storyboard:activeStoryboard,storyboardShotIds:shotId?[shotId]:undefined,inheritStoryboardParameters:inheritParameters}:{})};
+     ...(index===0&&activeStoryboard?{storyboard:activeStoryboard,storyboardShotIds:shotId?[shotId]:undefined,inheritStoryboardParameters:inheritParameters,...(inheritEffectBinding?{inheritSceneEffectBinding:true}:{})}:{})};
    }catch(reason){throw new Error(template.name+'：'+(reason as Error).message);}
   });
  }
@@ -157,13 +160,17 @@ export function Continue({state,creation,modify=false,notify,onClose}:Props){
    <div className="form-grid"><Field label="画幅"><RatioSelect value={recipe.ratio} onChange={ratio=>update({ratio})}/></Field><Field label="张数">{activeStoryboard?<span className="storyboard-count">{activeStoryboard.shots.length} 张</span>:<CountSelect value={recipe.count} onChange={count=>update({count})}/>}</Field></div>
    <button className="button small storyboard-launch" disabled={busy||uploading} onClick={()=>{update({batch:'series'});setEditStoryboard(v=>!v);}}>{editStoryboard&&batch==='series'?'收起分镜':activeStoryboard?'编辑分镜 · '+activeStoryboard.shots.length+' 镜':'从这张作品拍一套'}</button>
    {editStoryboard&&batch==='series'&&<>
-    <label className="check"><input type="checkbox" checked={inheritParameters} onChange={e=>setInheritParameters(e.target.checked)}/>沿用原作已采用的专业参数</label>
+    <label className="check"><input type="checkbox" checked={inheritParameters} onChange={e=>{
+     setInheritParameters(e.target.checked);if(!e.target.checked)setConfirmedEffectSource(undefined);
+    }}/>沿用原作已采用的专业参数</label>
+    {originalEffect?.effectSceneBinding&&<label className="check"><input type="checkbox" disabled={!inheritParameters||busy||uploading}
+     checked={inheritEffectBinding} onChange={e=>setConfirmedEffectSource(e.target.checked?creation.id:undefined)}/>沿用原作场景及特效绑定</label>}
     <StoryboardEditor value={storyboard} onChange={setStoryboard} onPreview={previewStoryboard} onShoot={id=>void submit(id)}
      assets={state.assets} jobs={state.jobs} disabled={busy||uploading}
      identityName={recipe.identityStrategy==='inherit'?creation.snapshot.identity?.name:recipe.identityStrategy==='selected'?selectedCard?.name:undefined}
-     hasAdoptedEffect={inheritParameters&&creation.snapshot.inputs?.parameters?.some(block=>block.id===VISUAL_EFFECTS_ID)}
+     hasAdoptedEffect={inheritParameters&&!!originalEffect&&(!originalEffect.effectSceneBinding||inheritEffectBinding)}
      activeRefs={[...(mode==='reference'?['source'] as const:[]),...(modificationReferences.length?['modification'] as const:[])]}
-     contextKey={draftSignature([recipe,values,preserveFrom,extra,colorText,characterId,referenceChoice,inheritParameters,modifications,modificationReferences])??''}/>
+     contextKey={draftSignature([recipe,values,preserveFrom,extra,colorText,characterId,referenceChoice,inheritParameters,inheritEffectBinding,modifications,modificationReferences])??''}/>
    </>}
    {templates.some(t=>t.id!==recipe.id)&&<fieldset className="continue-extra-plans" disabled={busy||uploading}>
     <legend>同时生成其他方案</legend>
