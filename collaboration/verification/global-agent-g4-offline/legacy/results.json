@@ -1,0 +1,197 @@
+{
+  "browser": "148.0.7778.96",
+  "source": "Original Chromium extension plus synthetic native peer",
+  "base": "3d6a613b536c8d60d61469df50d05799184b3759",
+  "inputs": {
+    "face-raw.json": {
+      "bytes": 285052,
+      "sha256": "19c2b18b0e2aa7e6aa76b277715e8b61505552e1bca57b2c9eef345add031889"
+    },
+    "face.log": {
+      "bytes": 501,
+      "sha256": "3efd4d6f0a32e7ff5ddaf9f9009d18de16915d40f539a3b3c7ded3eb38a577ca"
+    },
+    "pose/capture.json": {
+      "bytes": 1480,
+      "sha256": "66cdf3ffaf53e7e053cb24b24d1559f0652a00995429daf554977a8e84b9fdb5"
+    },
+    "pose.log": {
+      "bytes": 1503,
+      "sha256": "a0642b36f5f5db848ee5bd5b1934cfb497509c254dcc44b7ed4e75c35ba72dd9"
+    },
+    "story/offline-browser-report.json": {
+      "bytes": 907,
+      "sha256": "f0272c7c30299b7e3efd07c97e2cf0a931bb568cacdfdbfc5a9c6d00e9fe313c"
+    },
+    "story.log": {
+      "bytes": 955,
+      "sha256": "8648cab49254df7270d68ac805d7acdc6e6f05ba695c202b667c4307dfe8ee5f"
+    },
+    "build.log": {
+      "bytes": 135,
+      "sha256": "94379825001c56e11082a415be442df4a489c636097c0779e1d79e9b64cb3dd0"
+    }
+  },
+  "reverse": {
+    "jobId": "b0a4d2b3-9be1-4afb-8958-bc1cc190037b",
+    "originalId": "255a9004-7917-44e7-9c98-8faa9ea8ff1a",
+    "status": "done",
+    "op": "submit",
+    "kind": "reverse",
+    "ratio": "3:4",
+    "images": [
+      {
+        "key": "942e846b19c215e0e0e325f2a88515a635a4932309ee1890c056056fa36a30c4",
+        "role": "source"
+      }
+    ],
+    "promptSha256": "d643fca6c54cfde74f44f3cdae5f36786dfb69e0a4380fa2d76873fae506492a",
+    "reversePrompt": "隔离反推合成配方",
+    "resultAssetIds": []
+  },
+  "whiteThenGenerate": {
+    "ratio": "3:4",
+    "optionIds": [
+      "PE_SOURCE_WHITE",
+      "PE_GAZE_LENS"
+    ],
+    "imageHashes": [
+      "d74b2f4d664e8a8ede5f7898041dd0d743eced23e995341b9f852ad66dcde293",
+      "f77888de063298c242a33aa31cb7df6d3df813dbebc9b5e834ad52b94d15eb89"
+    ],
+    "outputHash": "8f0dec767e0bd8236c7ea08445883d49637893a10522b017b962aa82b1bd5746",
+    "effectivePose": "以下为单个人物的姿态与表演要求。标准选项中的左右为人物自身左右。只对明确选中的属性作局部改变，其他姿态、表情和接触沿用本次有效来源。\n身体姿态来源：以本次勾选的主白模作为身体姿态、肢体和可见接触的基线，局部改动以本栏明确参数为准。白模无五官时依据其他已选来源落实表情\n视线目标：双眼自然对准拍摄镜头，保留本次头向、眼睑和嘴部设定\n人物身份、固定身体轮廓与比例、衣装结构和镜头取景分别遵循各自已选设置。",
+    "referenceCount": 2
+  },
+  "edit": {
+    "baseCreationId": "336b68ff-97c5-458b-bcdf-3050b98e4e49",
+    "baseImageHash": "ad6be47b68de85f75532a1b86cfa03da0a83db33a47a4f5a8acec0c5d8547a26",
+    "jobId": "523c6a0d-263a-4206-94e1-b49525508a1f",
+    "originalId": "07fcec1c-7ddd-4847-920c-a6977a22c1d4",
+    "status": "done",
+    "op": "submit",
+    "kind": "generate",
+    "ratio": "3:4",
+    "images": [
+      {
+        "key": "ad6be47b68de85f75532a1b86cfa03da0a83db33a47a4f5a8acec0c5d8547a26",
+        "role": "source"
+      }
+    ],
+    "promptSha256": "e4e16c9a6e869fca6e5aa4abb222c63979d1d43ba5fdaf0e8909115ea2c22154",
+    "assetId": "2fdb6e20-6623-479e-b031-28ae29588ed5",
+    "parentCreation": "336b68ff-97c5-458b-bcdf-3050b98e4e49",
+    "actualReferences": [
+      "049c66e6-c973-4a6d-b193-be6d685f0021"
+    ],
+    "identityCardId": "7d056fa5-ad56-4038-997d-667695dcd49d",
+    "resultAssetIds": [
+      "2fdb6e20-6623-479e-b031-28ae29588ed5"
+    ]
+  },
+  "continue": {
+    "parentCreationId": "cee128a5-71c1-44c1-a167-77e3314f5d3f",
+    "parentImages": [
+      {
+        "key": "a319876a51f9ea41aada8746bee4cb253322ff216711e2743aecddcdab3e5d84",
+        "role": "identity"
+      }
+    ],
+    "parentIdentityCardId": "34783e9f-d395-4f75-9c3c-783049452b8c",
+    "jobId": "0d7134fc-04f0-4abf-a65d-ec560a001b71",
+    "originalId": "738d69e0-aae8-41fb-846a-fb0ebc8caf74",
+    "status": "done",
+    "op": "submit",
+    "kind": "generate",
+    "ratio": "3:4",
+    "images": [
+      {
+        "key": "a319876a51f9ea41aada8746bee4cb253322ff216711e2743aecddcdab3e5d84",
+        "role": "identity"
+      }
+    ],
+    "promptSha256": "36d0b4a4e140611358cb3a1d95637b2660e804ff0a76b4058d442e8572dbb30c",
+    "assetId": "c648118a-07b6-4c8a-b29d-8de7e1d486cb",
+    "parentCreation": "cee128a5-71c1-44c1-a167-77e3314f5d3f",
+    "actualReferences": [
+      "53c7d6cb-59e2-463e-8e01-00ec65173880"
+    ],
+    "identityCardId": "34783e9f-d395-4f75-9c3c-783049452b8c",
+    "resultAssetIds": [
+      "c648118a-07b6-4c8a-b29d-8de7e1d486cb"
+    ]
+  },
+  "storyboardUi": {
+    "browser": "148.0.7778.96",
+    "previewed": [
+      9,
+      6
+    ],
+    "submitted": 3,
+    "recovered": 1,
+    "creations": 3,
+    "sceneAndEffect": [
+      {
+        "position": 1,
+        "scene": true,
+        "effect": false,
+        "referenceRoles": [
+          "source",
+          "source",
+          "identity"
+        ]
+      },
+      {
+        "position": 2,
+        "scene": true,
+        "effect": false,
+        "referenceRoles": [
+          "source",
+          "identity"
+        ]
+      },
+      {
+        "position": 3,
+        "scene": true,
+        "effect": true,
+        "referenceRoles": [
+          "source",
+          "source",
+          "identity"
+        ]
+      }
+    ],
+    "checks": [
+      "预设、删除、调序、独立改写、参考取消、保存与重载",
+      "每镜正文、画幅、真实附件顺序、独立入队与成片回收",
+      "结果未知只核对原任务",
+      "工作台之外从作品进入六镜与原身份预览"
+    ]
+  },
+  "faceAssertions": [
+    "candidate",
+    "hair-only",
+    "liner-only",
+    "two-standalone-candidates",
+    "candidate-purpose-reference",
+    "triptych",
+    "cards",
+    "workbench-no-card",
+    "workbench-existing-card",
+    "local-single-base",
+    "a03-identity-only",
+    "n2-19-explicit-purpose",
+    "a03-additional-card",
+    "a03-explicit-empty",
+    "a03-frozen-parent",
+    "a03-old-retry",
+    "n2-19-no-card",
+    "legacy-reverse"
+  ],
+  "poseAssertions": [
+    "stand, seat, lock, gesture, contact gating, thumbnail, no adoption on browse",
+    "custom favorite reload, narrow navigation, white-only pose baseline, recheck after deselection, actual prompt and reference capture, album recovery",
+    "remove pose, keep manual recipe and other owners, ordinary generation unchanged",
+    "backup export and copy restore retain the frozen pose and saved custom preset"
+  ]
+}
