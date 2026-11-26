@@ -225,12 +225,24 @@ test('N2-17: a real registered prop anchor rejects stale or incompatible contact
   assert.match(scenePoseIssue(target, c, ['PE_R_HAND_REST'])!, /已不在当前场景/);
 });
 
-test('N2 evidence metadata joins all 18 cases to cited source groups', () => {
+test('N2-19: baseline gap reproduced when legacy card description includes other role attributes', () => {
+  const legacy: CharacterCard = {...card, description: '虚构旧卡限制：肤色必须青绿，发型必须高马尾'};
+  const identityOnly = {...request, preserveFrom: {identity: ['人物'], reference: []}};
+  const selected = makeSnapshot(identityOnly, [legacy], [], prefs, []);
+  assert.deepEqual(selected.preserveFrom?.identity, ['人物']);
+  assert.deepEqual(snapshotReferences(selected), ['face-selected']);
+  assert.match(generationPrompt(selected), /人物描述（辅助）：虚构旧卡限制：肤色必须青绿，发型必须高马尾/);
+  const unchecked = makeSnapshot({...identityOnly, inputs: {...request.inputs!, identity: false}}, [legacy], [], prefs, []);
+  assert.deepEqual(snapshotReferences(unchecked), []);
+  assert.doesNotMatch(generationPrompt(unchecked), /虚构旧卡限制/);
+});
+
+test('N2 evidence metadata joins all 19 cases to cited source groups', () => {
   const facts = file('facts.json');
   const results = file('results.json');
   assert.equal(facts.fields.length, 29);
   assert.equal(new Set(facts.fields.map(x => x.key)).size, facts.fields.length);
-  assert.equal(results.length, 18);
+  assert.equal(results.length, 19);
   assert.equal(results.filter(x => x.origin === 'V1.2.1').length, 14);
   for (const entry of [...facts.fields, ...results]) {
     assert.equal(entry.evidence.every(id => Object.hasOwn(facts.sourceEvidence, id)), true);

@@ -290,5 +290,21 @@
     "visualActualStatus": "NOT_RUN",
     "actualStatus": "FIXTURE_ONLY",
     "actual": "提案标记 SUGGESTION，无写入权限，已确认发饰原值可独立引用。"
+  },
+  {
+    "caseId": "N2-19",
+    "origin": "N2 增补",
+    "group": "角色身份",
+    "given": "仅启用人物身份，旧卡人物说明含硬性的肤色和妆发文字",
+    "positive": "当前请求按明确授权读取脸部几何，旧卡其他属性需逐项授权",
+    "negative": "把人物说明的未选旧属性继续带入请求",
+    "evidence": [
+      "S1",
+      "S3"
+    ],
+    "coverage": "使用合成卡复现旧卡描述随身份进入，不读取真实人物资料",
+    "visualActualStatus": "NOT_RUN",
+    "actualStatus": "BASELINE_GAP_REPRODUCED",
+    "actual": "即使保留列表只有人物，旧卡肤色与发型描述仍随身份进入正文。关闭身份后文字和人物附件均消失。"
   }
 ]

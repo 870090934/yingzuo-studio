@@ -4,7 +4,7 @@
 
 | 事实 | 当前能力及界限 |
 | --- | --- |
-| 人物与衣装来源 | 人物卡在启用时使用当前选中的原照或已确认版本。有效身份进入请求时提示保护脸部几何。人物卡三视图为白底白衬衫的身份输入，不提供 Cosplay 衣装、背部构造或全身比例依据。现有编辑允许明确指定发型等额外保留项。 [人物卡筛选](https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/domain.ts#L25-L39) · [三视图说明](https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/defaults.ts#L23) · [身份保护与用途](https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/domain.ts#L380-L385) |
+| 人物与衣装来源 | 人物卡在启用时使用当前选中的原照或已确认版本。有效身份进入请求时提示保护脸部几何。人物卡三视图为白底白衬衫的身份输入，不提供 Cosplay 衣装、背部构造或全身比例依据。现有编辑允许明确指定发型等额外保留项。另外，旧人物卡的自由文字说明随身份进入正文，可能夹带本轮滤选之外的肤色和发型，见 N2-19。 [人物卡筛选](https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/domain.ts#L25-L39) · [三视图说明](https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/defaults.ts#L23) · [身份保护与用途](https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/domain.ts#L380-L385) |
 | 服装作用域 | 既有服装块冻结 `version,choice,locks,compact,preset,text,optionIds`。长短版本可表达主体左右、数量、双层袖口及写实材质作用域。预设和字段锁在编辑器负责值合并，不能据此推断渲染或跨库判定。 [字段更新与锁](https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/wardrobe.ts#L60-L96) · [采用与编译](https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/wardrobe.ts#L131-L159) |
 | 分镜与局改 | 静态分镜显式勾选继承时使用前作冻结块，镜头仍可调整景别。快照的 `count` 表示组照总数，队列对每个已选镜头各入一单并且单镜只收一个结果。局部改图只绑定当前底图与本次修改参考，发型及锚点保留经显式指令表达。 [分镜继承](https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/domain.ts#L144-L162) · [逐镜入队](https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/background/jobs.ts#L197-L212) · [单图回执](https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/background/jobs.ts#L408-L425) · [局改编译](https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/domain.ts#L319-L329) |
 | 同一物件与接触 | 已注册的场景道具有可引用 ID 和支撑、抓握或接触条件。缺失对象或不允许的动作会被拦截。未登记为场景对象的角色折扇与双手动作自由文本仍可能同时进入提示词，见 N2-10。 [场景对象与接触检查](https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/scene-styling.ts#L91-L140) |
@@ -24,6 +24,6 @@
 
 ## X 只读输入
 
-X 可引用已确认且权限覆盖本次用途的事实。最小读取字段采用 `factId`、属性键、所属模块、值与单位或主体侧别、来源 ID 与版本、允许的用途、确认和锁。镜头观察另关联 `factId` 和镜头 ID，包括可见性和依据。源版本变化或证据冲突时保留上次已确认值，进入人工复核。源事实写回由所属模块与明确授权共同控制。可复用的边界见 N2-08、10、11、12、15、16、17、18。
+X 可引用已确认且权限覆盖本次用途的事实。最小读取字段采用 `factId`、属性键、所属模块、值与单位或主体侧别、来源 ID 与版本、允许的用途、确认和锁。镜头观察另关联 `factId` 和镜头 ID，包括可见性和依据。源版本变化或证据冲突时保留上次已确认值，进入人工复核。源事实写回由所属模块与明确授权共同控制。可复用的边界见 N2-08、10、11、12、15、16、17、18、19。
 
 当前基线尚无统一的跨模块事实或逐镜可见性记录。通用同件绑定、随身物自由文本冲突和真实成片一致性仍待后续验证。M 负责 LINK 机制和现状核对，X 负责如何在角色卡持有、版本化和绑定上述事实。本轮研究结论仅适用于固定基线。
