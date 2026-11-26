@@ -27,7 +27,8 @@ export interface TaskView {
 }
 export interface ImageReview {
  shotId:string;jobId:string;assetId:string;width:number;height:number;
- centerRGB:number[];unknowns:string[];
+ centerRGB:number[];planCriteria:{purpose:string;focus:string;continuity:string};
+ decision:'needs-human-review';unknowns:string[];
 }
 export type TaskReason='DENIED'|'STALE'|'LIMIT'|'BLOCKED_MAPPING'|'NOT_FOUND'|'NO_IMAGE'|'UNKNOWN';
 export type TaskResult<T>={ok:true;value:T}|{ok:false;reason:TaskReason};

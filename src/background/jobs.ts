@@ -19,6 +19,9 @@ export type JobBridge=Pick<NativeClient,'upload'|'download'|'cancel'>&{
  submit(...args:[...Parameters<NativeClient['submit']>,reverseMode?:'professional']):Promise<NativeJob>;
  query(id:string,recover?:boolean):Promise<NativeJob>;
 };
+type QueueWrites = Parameters<Store['write']>[0];
+type QueueBinding = (jobs: readonly Job[]) => QueueWrites;
+type QueueEntry = {request: CreateRequest; frozen?: Snapshot; guards?: QueueWrites};
 import {makeAsset,sha256} from './images';
 const delay=(ms:number)=>new Promise(r=>setTimeout(r,ms));
 function activeAdoption(snapshot?:Snapshot){
@@ -91,12 +94,19 @@ export class JobManager {
  async createCaptured(request:CreateRequest,snapshot:Snapshot):Promise<Job[]>{
   return this.create(request,snapshot);
  }
+ /** Bind the newly allocated job IDs to their authority record in the queue transaction. */
+ createBoundShots(snapshots:readonly Snapshot[],bind:QueueBinding):Promise<Job[]>{
+  if(!snapshots.length||snapshots.some(s=>s.count!==(s.storyboard?.total??1)))throw Error('每镜需独立冻结一张图片');
+  return this.enqueueRequests(snapshots.map(snapshot=>({
+   request:{kind:'generate',forceNew:true},frozen:clone(snapshot)
+  })),bind);
+ }
  async continueMany(requests:CreateRequest[]):Promise<Job[]>{
   if(!Array.isArray(requests)||!requests.length||!requests[0]?.parentCreationId||requests.some(req=>req?.kind!=='generate'||req.operation!=='create'||req.parentCreationId!==requests[0].parentCreationId))throw new Error('请选择同一作品的继续创作方案');
   return this.enqueueRequests(requests.map(request=>({request:clone(request)})));
  }
- private enqueueRequests(entries:{request:CreateRequest;frozen?:Snapshot;guards?:Parameters<Store['write']>[0]}[]):Promise<Job[]>{
-  const run=this.submission.then(()=>this.createInner(entries));this.submission=run.catch(()=>{});return run;
+ private enqueueRequests(entries:QueueEntry[],bind?:QueueBinding):Promise<Job[]>{
+  const run=this.submission.then(()=>this.createInner(entries,bind));this.submission=run.catch(()=>{});return run;
  }
  private async photographyGuards(snapshot?:Snapshot,checkFrozen=false):Promise<Parameters<Store['write']>[0]>{
   if(!snapshot||snapshot.inputs?.recipe===false)return [];
@@ -158,7 +168,7 @@ export class JobManager {
  private async freezePalette(snapshot:Snapshot){
   if(snapshot.inputs?.usePalette&&snapshot.sourceId&&!snapshot.palette&&!snapshot.preparation)snapshot.palette=await sourcePalette(this.db,snapshot.sourceId);
  }
- private async createInner(entries:{request:CreateRequest;frozen?:Snapshot;guards?:Parameters<Store['write']>[0]}[]):Promise<Job[]>{
+ private async createInner(entries:QueueEntry[],bind?:QueueBinding):Promise<Job[]>{
   const [cards,templates,creations,prefs,jobs]=await Promise.all([this.db.all('cards'),this.db.all('templates'),this.db.all('creations'),this.preferences(),this.db.all('jobs')]);
   const added:Job[]=[],result:Job[]=[];
   const guards:Parameters<Store['write']>[0]=[];
@@ -217,6 +227,10 @@ export class JobManager {
    const groupId=uid(),count=req.kind==='reverse'||snapshot.storyboard?1:snapshot.count,now=Date.now();const out:Job[]=[];
    for(let index=0;index<count;index++)out.push({id:uid(),groupId,kind:req.kind,status:'queued',stage:'排队等待',snapshot:clone(snapshot),index:snapshot.storyboard?snapshot.storyboard.position-1:index,createdAt:now,updatedAt:now,queuedAt:now,resultIds:[],characterTargetId:target?.id});
    added.push(...out);result.push(...out);jobs.push(...out);
+  }
+  if(bind){
+   if(added.length!==entries.length||added.length!==result.length)throw Error('冻结镜头与新增任务不一致');
+   guards.push(...bind(added));
   }
   if(added.length){await this.db.write([...guards,...added.map(value=>({table:'jobs' as const,value}))]);this.onChange();void this.pump();}
   return result;
