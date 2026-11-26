@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "yz-x-content-proposal-1",
+  "packageId": "user.asset-batch-fixture",
+  "packageVersion": "1.0.0",
+  "title": "资产批三类参数合成夹具",
+  "origin": {"sourceKind":"user","issuerId":"yingzuo-fixture","licenseNote":"映作私库合成测试，允许在隔离资料中回放。无真实外部素材。"},
+  "compatibility": {
+    "minimumAppVersion":"0.1.67",
+    "definitions":[
+      {"ownerId":"camera_variation","definitionVersion":"1.0.0","definitionDigest":"7fbd3b7072687d1d35de24cea76fa3c3265a567e0d345fa54e12e0fde16a2d0a"},
+      {"ownerId":"makeup_styling","definitionVersion":"1.0.0","definitionDigest":"4410ba162ebdf71d485707fa28964f2b3e0d75d5d1f72593acea465715ea3619"},
+      {"ownerId":"pose_expression","definitionVersion":"1.0.0","definitionDigest":"dff2be3b0c66509ba2d440f01ce11fedae21af26487cede01847c9cb21c8f43a"}
+    ]
+  },
+  "dependencies": [],
+  "entries":[
+    {"kind":"owner-preset","entryId":"fixture-camera","title":"头肩眼平镜头","definition":{"ownerId":"camera_variation","definitionVersion":"1.0.0","definitionDigest":"7fbd3b7072687d1d35de24cea76fa3c3265a567e0d345fa54e12e0fde16a2d0a"},
+     "choices":[{"kind":"options","variableId":"focal_length","optionIds":["F13"]},{"kind":"options","variableId":"shot_size","optionIds":["S11"]},{"kind":"options","variableId":"height","optionIds":["H07"]}]},
+    {"kind":"owner-preset","entryId":"fixture-makeup","title":"深棕细眼线与深侧分","definition":{"ownerId":"makeup_styling","definitionVersion":"1.0.0","definitionDigest":"4410ba162ebdf71d485707fa28964f2b3e0d75d5d1f72593acea465715ea3619"},
+     "choices":[{"kind":"options","variableId":"eyeliner","optionIds":["MU_LINER_SOFT"]},{"kind":"options","variableId":"hair_part","optionIds":["HA_PART_DEEP"]},{"kind":"options","variableId":"hair_color","optionIds":["HA_COLOR_WINE"]}]},
+    {"kind":"owner-preset","entryId":"fixture-pose","title":"有坐面的独立姿态","definition":{"ownerId":"pose_expression","definitionVersion":"1.0.0","definitionDigest":"dff2be3b0c66509ba2d440f01ce11fedae21af26487cede01847c9cb21c8f43a"},
+     "choices":[{"kind":"options","variableId":"base","optionIds":["PE_BASE_SIT"]},{"kind":"options","variableId":"weight","optionIds":["PE_WEIGHT_SEAT"]},{"kind":"options","variableId":"pose_source","optionIds":["PE_SOURCE_RECIPE"]},{"kind":"custom-text","variableId":"support_target","value":"已明确纳入本次合成配方的凳面"}]},
+    {"kind":"reference-note","entryId":"fixture-note","title":"保护项","text":"这条说明仅供展示，不追加到生成正文。","effect":"display-only"}
+  ],
+  "exportScope":"text-and-references"
+}
