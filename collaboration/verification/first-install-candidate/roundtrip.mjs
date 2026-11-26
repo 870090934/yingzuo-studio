@@ -6,6 +6,7 @@ import {candidateRoot,canonical,hash,livePrograms,safeChild,verifyZip} from './a
 
 const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE||'playwright-core');
 const root=await candidateRoot(process.argv[2]), source=basename(root);
+const packagingOnly=process.argv[3]==='--packaging-rehearsal';
 const tag=new Date().toISOString().replaceAll(':','-').replaceAll('.','-');
 const profile=await safeChild(root,'profile',true);
 const evidence=await safeChild(root,'verification/roundtrip-'+tag,true);
@@ -103,8 +104,19 @@ async function stage(label,position) {
  await context.route(/^https?:/i,r=>r.abort());
  try{
   const cdp=await context.browser().newBrowserCDPSession();
-  const inventory=await cdp.send('Extensions.getExtensions');
-  const supplied=inventory.extensions.filter(e=>e.id===knownId);
+  let supplied=[];
+  const registeredBy=Date.now()+10000;
+  while(Date.now()<registeredBy){
+    supplied=(await cdp.send('Extensions.getExtensions')).extensions.filter(e=>e.id===knownId);
+    if(supplied.some(e=>e.path&&resolve(e.path)===resolve(dir)&&e.version===version&&e.enabled))break;
+    await new Promise(r=>setTimeout(r,80));
+  }
+  if(!supplied.length){
+    // Chromium's startup flags do not surface manifest validation errors.
+    let diagnostic='CDP accepted only after explicit retry';
+    try{await cdp.send('Extensions.loadUnpacked',{path:dir});}catch(error){diagnostic=String(error);}
+    throw Error('Extension not registered by normal startup: '+diagnostic);
+  }
   assert.equal(supplied.length,1);
   const ext=supplied[0];
   assert.equal(await canonical(ext.path),await canonical(dir));
@@ -142,7 +154,7 @@ async function stage(label,position) {
   const toggle=page.getByRole('button',{name:/^(?:展开|打开)?创作助手$/});
   const hasAssistant=await toggle.count()>0;
   let authorization;
-  if(label==='current'){
+  if(label==='current'&&!packagingOnly){
     await toggle.waitFor({timeout:8000});await toggle.focus();await page.keyboard.press('Enter');
     await page.getByRole('heading',{name:'创作助手',exact:true}).waitFor();
     await page.screenshot({path:join(evidence,phase+'-workbench.png')});screenshots.push(phase+'-workbench.png');
@@ -173,7 +185,7 @@ try{
  for(const [i,label] of ['previous','current','previous','current'].entries()) await stage(label,i+1);
  const after=await livePrograms();
  assert.deepEqual(before,after,'Live program changed during isolated check');
- const report={source,profile,variants:Object.fromEntries(Object.entries(artifacts).map(([label,a])=>[label,{sha:a.sha,zipSha256:a.zip,version:a.version,files:Object.keys(a.files).length}])),
+ const report={source,profile,packagingOnly,variants:Object.fromEntries(Object.entries(artifacts).map(([label,a])=>[label,{sha:a.sha,zipSha256:a.zip,version:a.version,files:Object.keys(a.files).length}])),
    beforeLivePrograms:before,afterLivePrograms:after,stages:seen,screenshots};
  await writeFile(join(evidence,'results.json'),JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify({evidence,source,liveCount:before.count,liveDigest:after.digest,stages:seen.map(v=>({phase:v.phase,version:v.version,resources:v.verifiedBrowserResources}))},null,2));

@@ -43,6 +43,9 @@ export async function livePrograms() {
     const path=await canonical(join(liveBridge,name));
     files['bridge/'+name]=hash(await readFile(path));
   }
+  await walk(join(liveBridge,'node_modules'),async(path,name)=>{
+    if(/\.(c?js|mjs|node|dll)$/i.test(name)||name.endsWith('/package.json')) files['bridge/node_modules/'+name]=hash(await readFile(path));
+  });
   assert.ok(files['extension/manifest.json']&&files['extension/background.js']&&files['extension/ui.js']);
   return {files,digest:hash(JSON.stringify(files)),count:Object.keys(files).length};
 }
