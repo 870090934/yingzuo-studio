@@ -1,0 +1,1899 @@
+{
+  "rules": [
+    {
+      "id": "PF01",
+      "category": "HOST_GAP",
+      "topic": "实际附件与本镜勾选名册",
+      "positiveCategory": "HOST_GAP",
+      "positive": "编号差集交宿主核对；.67 可冻结已选图，但注入任意未选附件后的普遍拒发尚无证。",
+      "negativeCategory": "HOST_EXISTING",
+      "negative": "库内存在未勾选图不构成引用，不读其像素。",
+      "historicalCoverage": {
+        "id": "PF01",
+        "status": "PARTIAL",
+        "owner": "参考选择与任务冻结",
+        "code": "src/shared/domain.ts#snapshotReferences",
+        "support": "A04/A13/A17",
+        "limit": "已覆盖勾选及冻结顺序；缺注入未选身份附件后通道拒发的独立实测"
+      },
+      "currentPointer": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/shared/domain.ts",
+        "slice": "snapshotReferences"
+      },
+      "symbolLiteralPresent": true,
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/coverage.tsv",
+        "slice": "PF01"
+      }
+    },
+    {
+      "id": "PF02",
+      "category": "HOST_EXISTING",
+      "topic": "身份卡保护与原文来源",
+      "positiveCategory": "HOST_EXISTING",
+      "positive": "明确保脸时沿用结构化面部保护；.67 新快照按用途排除旧卡辅助描述。未知身份轴授权不可由导演批准。",
+      "negativeCategory": "AGENT_SEMANTIC",
+      "negative": "眼线改变外观，已准发型改变轮廓；两者均不能证明眼距改变。老任务保持其冻结版本。",
+      "historicalCoverage": {
+        "id": "PF02",
+        "status": "PARTIAL",
+        "owner": "人物卡和面部形态",
+        "code": "src/shared/face-morphology.ts#faceBlockForIdentity",
+        "support": "A01/A02/A03/N2-19",
+        "limit": "结构化保脸已有保护；旧卡辅助描述进入正文，不能把历史原文投影视为当次授权"
+      },
+      "currentPointer": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/shared/face-morphology.ts",
+        "slice": "faceBlockForIdentity"
+      },
+      "symbolLiteralPresent": true,
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/coverage.tsv",
+        "slice": "PF02"
+      }
+    },
+    {
+      "id": "PF03",
+      "category": "AGENT_SEMANTIC",
+      "topic": "刘海遮挡与可见性",
+      "positiveCategory": "AGENT_SEMANTIC",
+      "positive": "若明确要求双眼可见，说明刘海可能压住眼缘，询问以哪一项为先。",
+      "negativeCategory": "AGENT_SEMANTIC",
+      "negative": "短发本身不足以判断面部几何，保持当前选择。",
+      "historicalCoverage": {
+        "id": "PF03",
+        "status": "NOT_RECOMMENDED",
+        "owner": "妆造与人物",
+        "code": "src/shared/face-morphology.ts#combineMakeupBlocks",
+        "support": "A02",
+        "limit": "不推荐仅凭Bob选项自动预警；有明确遮挡要求可给本轮可忽略建议"
+      },
+      "currentPointer": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/shared/face-morphology.ts",
+        "slice": "combineMakeupBlocks"
+      },
+      "symbolLiteralPresent": true,
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/coverage.tsv",
+        "slice": "PF03"
+      }
+    },
+    {
+      "id": "PF04",
+      "category": "HOST_EXISTING",
+      "topic": "专业反推采用的版本差异",
+      "positiveCategory": "HOST_EXISTING",
+      "positive": "旧预览修订落后，仅在已证实的专业反推采用处由原宿主拒绝。可回读差异。",
+      "negativeCategory": "HOST_EXISTING",
+      "negative": "同修订消除本项冲突；仍要独立确认。浏览旧预览无写入。",
+      "historicalCoverage": {
+        "id": "PF04",
+        "status": "COVERED",
+        "owner": "专业反推采用与草稿CAS",
+        "code": "src/background/professional-reverse-adoption.ts#ProfessionalReverseAdoption",
+        "support": "A21",
+        "limit": "专业反推实际过期预览拒绝；覆盖范围止于该入口"
+      },
+      "currentPointer": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/background/professional-reverse-adoption.ts",
+        "slice": "ProfessionalReverseAdoption"
+      },
+      "symbolLiteralPresent": true,
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/coverage.tsv",
+        "slice": "PF04"
+      }
+    },
+    {
+      "id": "PF05",
+      "category": "HOST_EXISTING",
+      "topic": "同一灯实例的锁",
+      "positiveCategory": "HOST_EXISTING",
+      "positive": "在 .67 retainLockedFields 路径按实例保留 LC/rgb 与实值。只有差异落在锁本身时交宿主保护。",
+      "negativeCategory": "HOST_EXISTING",
+      "negative": "改灯 B 不改灯 A；不能按相同灯名或数组位置转交锁。",
+      "historicalCoverage": {
+        "id": "PF05",
+        "status": "PARTIAL",
+        "owner": "参数owner与组合应用",
+        "code": "src/shared/color/mapping.ts#applyColors",
+        "support": "A09/A10/M13",
+        "limit": "单灯锁与相机锁有证；组合重排可错绑，不可推断全部入口都保锁"
+      },
+      "currentPointer": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/shared/color/mapping.ts",
+        "slice": "applyColors"
+      },
+      "symbolLiteralPresent": true,
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/coverage.tsv",
+        "slice": "PF05"
+      }
+    },
+    {
+      "id": "PF06",
+      "category": "HOST_EXISTING",
+      "topic": "局改唯一底图",
+      "positiveCategory": "HOST_GAP",
+      "positive": "缺少可用底图时停止提出执行建议，回到编辑底图；N4 原件未实测所有损坏请求的真实拒绝。",
+      "negativeCategory": "HOST_EXISTING",
+      "negative": "一张有效底图和合法的用途参考可并存。",
+      "historicalCoverage": {
+        "id": "PF06",
+        "status": "PARTIAL",
+        "owner": "作品修改与任务",
+        "code": "src/shared/domain.ts#makeSnapshot",
+        "support": "A27/A30",
+        "limit": "已验证唯一底图及合法附加图；本轮未构造损坏编辑请求的真实拒绝"
+      },
+      "currentPointer": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/shared/domain.ts",
+        "slice": "makeSnapshot"
+      },
+      "symbolLiteralPresent": true,
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/coverage.tsv",
+        "slice": "PF06"
+      }
+    },
+    {
+      "id": "PF07",
+      "category": "HOST_EXISTING",
+      "topic": "冻结任务与重复派发",
+      "positiveCategory": "HOST_EXISTING",
+      "positive": "只沿原待核对 ID 查真实结果，不另起同一收费请求。原证据限已观察的任务路径。",
+      "negativeCategory": "HOST_EXISTING",
+      "negative": "不同操作号可代表独立创作，导演仍无派发权。",
+      "historicalCoverage": {
+        "id": "PF07",
+        "status": "PARTIAL",
+        "owner": "任务恢复和通道",
+        "code": "src/background/jobs.ts#JobManager",
+        "support": "A19",
+        "limit": "实测一次未知任务按原ID核对；未穷举全部通道重提与并行合法情形"
+      },
+      "currentPointer": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/background/jobs.ts",
+        "slice": "JobManager"
+      },
+      "symbolLiteralPresent": true,
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/coverage.tsv",
+        "slice": "PF07"
+      }
+    },
+    {
+      "id": "PF08",
+      "category": "AGENT_SEMANTIC",
+      "topic": "身体支撑与显式绑定",
+      "positiveCategory": "AGENT_SEMANTIC",
+      "positive": "缺少沙发归属时追问支撑位置；若已绑定的支撑实例被删，原 scenePoseIssue 才出硬错误。",
+      "negativeCategory": "AGENT_SEMANTIC",
+      "negative": "坐地的支撑是地面，不能为通过检查自动添椅。",
+      "historicalCoverage": {
+        "id": "PF08",
+        "status": "PARTIAL",
+        "owner": "姿态与场景",
+        "code": "src/shared/scene-styling.ts#scenePoseIssue",
+        "support": "A06/N2-17",
+        "limit": "已绑定支撑物删除时宿主硬拒；未绑定文字坐姿可坐地，单靠文字需问"
+      },
+      "currentPointer": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/shared/scene-styling.ts",
+        "slice": "scenePoseIssue"
+      },
+      "symbolLiteralPresent": true,
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/coverage.tsv",
+        "slice": "PF08"
+      }
+    },
+    {
+      "id": "PF09",
+      "category": "AGENT_SEMANTIC",
+      "topic": "倒影路径与对象来源",
+      "positiveCategory": "AGENT_SEMANTIC",
+      "positive": "文字要求倒影且来源未定，问镜面是底图已有、场景实例还是后期效果。",
+      "negativeCategory": "AGENT_SEMANTIC",
+      "negative": "确认底图已有反射面时无需额外注册镜面；无像素则不声称看见。",
+      "historicalCoverage": {
+        "id": "PF09",
+        "status": "PARTIAL",
+        "owner": "视觉特效与场景",
+        "code": "src/shared/visual-effects.ts#previewVisualEffects",
+        "support": "A14/A15",
+        "limit": "自由文字指向已移除窗或镜仍可编译；不能据此断言图内无镜"
+      },
+      "currentPointer": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/shared/visual-effects.ts",
+        "slice": "previewVisualEffects"
+      },
+      "symbolLiteralPresent": true,
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/coverage.tsv",
+        "slice": "PF09"
+      }
+    },
+    {
+      "id": "PF10",
+      "category": "AGENT_SEMANTIC",
+      "topic": "同一只手的动作时序",
+      "positiveCategory": "AGENT_SEMANTIC",
+      "positive": "同人同时右手持扇与双手插兜，问握扇和收手的先后；保留原两句。只有失效显式抓握引用交宿主。",
+      "negativeCategory": "AGENT_SEMANTIC",
+      "negative": "前后两个瞬间可以都成立；避免把左/右和镜像混为一谈。",
+      "historicalCoverage": {
+        "id": "PF10",
+        "status": "MISSING",
+        "owner": "服装与姿态",
+        "code": "src/shared/scene-styling.ts#scenePoseIssue",
+        "support": "A07/N2-10",
+        "limit": "同一右手合成冲突正文可并存；结构化抓握锚点已有检查，未覆盖双手插兜自由文"
+      },
+      "currentPointer": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/shared/scene-styling.ts",
+        "slice": "scenePoseIssue"
+      },
+      "symbolLiteralPresent": true,
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/coverage.tsv",
+        "slice": "PF10"
+      }
+    },
+    {
+      "id": "PF11",
+      "category": "HOST_EXISTING",
+      "topic": "灯色控制模式与时段",
+      "positiveCategory": "AGENT_SEMANTIC",
+      "positive": "同一灯同一曝光要原生色温又要 RGB，先问主控方式；已明确绑定时由现有映射处理互斥字段。",
+      "negativeCategory": "AGENT_SEMANTIC",
+      "negative": "两盏灯可分色；不可据此创造第二个灯实例。",
+      "historicalCoverage": {
+        "id": "PF11",
+        "status": "PARTIAL",
+        "owner": "独立灯源与配色",
+        "code": "src/shared/color/mapping.ts#applyColors",
+        "support": "A10/M13",
+        "limit": "直接绑定按ID替换互斥色彩；不同灯不冲突，重排组合另有错绑"
+      },
+      "currentPointer": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/shared/color/mapping.ts",
+        "slice": "applyColors"
+      },
+      "symbolLiteralPresent": true,
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/coverage.tsv",
+        "slice": "PF11"
+      }
+    },
+    {
+      "id": "PF12",
+      "category": "HOST_EXISTING",
+      "topic": "稳定灯号与实值",
+      "positiveCategory": "HOST_EXISTING",
+      "positive": "在有锁的组合保留下，缺原灯、重复 ID 或绑定错位交 .67 宿主。其他自由文字或入口不得类推。",
+      "negativeCategory": "AGENT_SEMANTIC",
+      "negative": "未绑定的文字布光是设计意图；不为其伪造 target_id。",
+      "historicalCoverage": {
+        "id": "PF12",
+        "status": "PARTIAL",
+        "owner": "颜色映射灯源地址",
+        "code": "src/shared/color/mapping.ts#validateBinding",
+        "support": "A10/M13",
+        "limit": "存在target_id但错落到B亦属地址错误；未复现灯ID彻底不存在仍发送"
+      },
+      "currentPointer": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/shared/color/mapping.ts",
+        "slice": "validateBinding"
+      },
+      "symbolLiteralPresent": true,
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/coverage.tsv",
+        "slice": "PF12"
+      }
+    },
+    {
+      "id": "PF13",
+      "category": "AGENT_SEMANTIC",
+      "topic": "取景用途与成片尺度",
+      "positiveCategory": "AGENT_SEMANTIC",
+      "positive": "同一最终画面若要求既全身又极近脸，问主输出和允许的独立细节镜。",
+      "negativeCategory": "AGENT_SEMANTIC",
+      "negative": "跨镜或明确裁切用途可并存，保持镜号。",
+      "historicalCoverage": {
+        "id": "PF13",
+        "status": "NOT_RECOMMENDED",
+        "owner": "镜头与分镜",
+        "code": "src/shared/storyboard.ts#storyboardDirection",
+        "support": "A08/A16",
+        "limit": "不推荐只凭词语同时出现警告，全身与人脸可跨镜；单镜硬要求互斥时仅提示"
+      },
+      "currentPointer": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/shared/storyboard.ts",
+        "slice": "storyboardDirection"
+      },
+      "symbolLiteralPresent": true,
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/coverage.tsv",
+        "slice": "PF13"
+      }
+    },
+    {
+      "id": "PF14",
+      "category": "HOST_EXISTING",
+      "topic": "旧任务画幅与新镜头",
+      "positiveCategory": "AGENT_SEMANTIC",
+      "positive": "旧冻结为 3:4，另有 16:9 意图，问是否另作新版；禁止替换旧快照。",
+      "negativeCategory": "HOST_EXISTING",
+      "negative": "新创作可显式改幅；排版比与拍摄比各自记录。",
+      "historicalCoverage": {
+        "id": "PF14",
+        "status": "PARTIAL",
+        "owner": "镜头画幅与任务冻结",
+        "code": "src/shared/storyboard.ts#storyboardFormat",
+        "support": "A09/A18/A29",
+        "limit": "实际保留锁定画幅及旧快照；用户开启新一镜改变画幅应允许"
+      },
+      "currentPointer": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/shared/storyboard.ts",
+        "slice": "storyboardFormat"
+      },
+      "symbolLiteralPresent": true,
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/coverage.tsv",
+        "slice": "PF14"
+      }
+    },
+    {
+      "id": "PF15",
+      "category": "AGENT_SEMANTIC",
+      "topic": "像素色与光源设定",
+      "positiveCategory": "AGENT_SEMANTIC",
+      "positive": "可见青色也可能来自反射、平衡或分级；记视觉观察，无法从像素确定灯色。",
+      "negativeCategory": "HOST_EXISTING",
+      "negative": "用户显式用取样色设计灯时按原绑定实值保存，来源和目标须分别列明。",
+      "historicalCoverage": {
+        "id": "PF15",
+        "status": "PARTIAL",
+        "owner": "色彩分析与光源映射",
+        "code": "src/shared/color/mapping.ts#bind",
+        "support": "A10",
+        "limit": "用户显式绑定可见色；没有从像素得出真实灯色的证据，自动物理反演不推荐"
+      },
+      "currentPointer": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/shared/color/mapping.ts",
+        "slice": "bind"
+      },
+      "symbolLiteralPresent": true,
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/coverage.tsv",
+        "slice": "PF15"
+      }
+    },
+    {
+      "id": "PF16",
+      "category": "AGENT_SEMANTIC",
+      "topic": "可见颗粒的成像阶段",
+      "positiveCategory": "AGENT_SEMANTIC",
+      "positive": "在同一终稿要求有强颗粒且完全无颗粒，问应优先保留暗部颗粒或平滑。",
+      "negativeCategory": "AGENT_SEMANTIC",
+      "negative": "传感器降噪后加胶片颗粒可共存；不硬拦这两个选项。",
+      "historicalCoverage": {
+        "id": "PF16",
+        "status": "PARTIAL",
+        "owner": "画质与灯光",
+        "code": "src/shared/image-quality.ts#qualityContextWarnings",
+        "support": "A11",
+        "limit": "已有画质上下文提示，强噪点/强降噪样例 issues 为空；后加胶片颗粒可以共存"
+      },
+      "currentPointer": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/shared/image-quality.ts",
+        "slice": "qualityContextWarnings"
+      },
+      "symbolLiteralPresent": true,
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/coverage.tsv",
+        "slice": "PF16"
+      }
+    },
+    {
+      "id": "PF17",
+      "category": "HOST_EXISTING",
+      "topic": "叶区、身份与媒介权限",
+      "positiveCategory": "HOST_EXISTING",
+      "positive": "实际写入超出已授权区时交原 ArtStyle 上下文校验。不能把区域计划视为像素覆盖证明。",
+      "negativeCategory": "HOST_EXISTING",
+      "negative": "本次只选且只作用背景，不能推演人物也获授权；遮罩边缘需有图复核。",
+      "historicalCoverage": {
+        "id": "PF17",
+        "status": "PARTIAL",
+        "owner": "艺术表现区域与身份授权",
+        "code": "src/shared/art-style/recipe.ts#artContextIssue",
+        "support": "A12/A13",
+        "limit": "实际背景保留人物；像素遮罩质量和所有越界输入未验，文字猜测不能判越权"
+      },
+      "currentPointer": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/shared/art-style/recipe.ts",
+        "slice": "artContextIssue"
+      },
+      "symbolLiteralPresent": true,
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/coverage.tsv",
+        "slice": "PF17"
+      }
+    },
+    {
+      "id": "PF18",
+      "category": "AGENT_SEMANTIC",
+      "topic": "艺术主辅、区域与阶段",
+      "positiveCategory": "AGENT_SEMANTIC",
+      "positive": "同一区域终稿两种主导媒介，给主辅方案或问哪种控制轮廓；结构选项仍走既有仲裁。",
+      "negativeCategory": "AGENT_SEMANTIC",
+      "negative": "前景摄影与背景油画可共存，区域和界面留边要清楚。",
+      "historicalCoverage": {
+        "id": "PF18",
+        "status": "PARTIAL",
+        "owner": "艺术表现主辅裁决",
+        "code": "src/shared/art-style/arbitrate.ts#selectCandidate",
+        "support": "A12/A13",
+        "limit": "已有区域仲裁；没有所有自由文字主导竞争的可靠判定"
+      },
+      "currentPointer": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/shared/art-style/arbitrate.ts",
+        "slice": "selectCandidate"
+      },
+      "symbolLiteralPresent": true,
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/coverage.tsv",
+        "slice": "PF18"
+      }
+    },
+    {
+      "id": "PF19",
+      "category": "HOST_GAP",
+      "topic": "指定服装的事实与可见性",
+      "positiveCategory": "HOST_GAP",
+      "positive": "保留人物自身左胸单枚和双层袖口；丢已确认锚点的候选退回核对。PB 的删除试验不等于生产发送前全覆盖。",
+      "negativeCategory": "AGENT_SEMANTIC",
+      "negative": "顺序调整后两事实均在时不报缺失；背面正常遮挡无需移动徽章。",
+      "historicalCoverage": {
+        "id": "PF19",
+        "status": "PARTIAL",
+        "owner": "服装锚点与冻结",
+        "code": "src/shared/wardrobe.ts#makeWardrobeBlock",
+        "support": "A05/N2-01",
+        "limit": "具体衣装事实进入长短文有证，未验证各路径发送前删除任一锚点均被硬拒"
+      },
+      "currentPointer": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/shared/wardrobe.ts",
+        "slice": "makeWardrobeBlock"
+      },
+      "symbolLiteralPresent": true,
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/coverage.tsv",
+        "slice": "PF19"
+      }
+    },
+    {
+      "id": "PF20",
+      "category": "HOST_GAP",
+      "topic": "姿态参考的附件用途",
+      "positiveCategory": "HOST_GAP",
+      "positive": "明示用途只有姿态而候选又提取服装，标越出范围并剔除候选；跨所有通道的真实拒绝未证。",
+      "negativeCategory": "AGENT_SEMANTIC",
+      "negative": "姿态图中出现衣服不能推出衣装许可；留住原服装来源。",
+      "historicalCoverage": {
+        "id": "PF20",
+        "status": "PARTIAL",
+        "owner": "姿态参考与编译用途",
+        "code": "src/shared/domain.ts#generationPrompt",
+        "support": "A04/A27",
+        "limit": "实际附件和用途可回读；无证据仅凭图上衣服决定模型采用来源"
+      },
+      "currentPointer": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/shared/domain.ts",
+        "slice": "generationPrompt"
+      },
+      "symbolLiteralPresent": true,
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/coverage.tsv",
+        "slice": "PF20"
+      }
+    },
+    {
+      "id": "PF21",
+      "category": "HOST_GAP",
+      "topic": "复制镜头后的角色归属",
+      "positiveCategory": "HOST_GAP",
+      "positive": "A 的镜头若绑到 B，建议失效；多人物跨镜宿主拒绝的充分证据仍缺。",
+      "negativeCategory": "HOST_EXISTING",
+      "negative": "同一角色与同一修订可复用镜头，检查每镜的当前绑定。",
+      "historicalCoverage": {
+        "id": "PF21",
+        "status": "PARTIAL",
+        "owner": "分镜与身份绑定",
+        "code": "src/shared/storyboard.ts#freezeStoryboard",
+        "support": "A16/A18",
+        "limit": "验证单一角色复制及重排，缺多人物实际错绑的宿主回归"
+      },
+      "currentPointer": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/shared/storyboard.ts",
+        "slice": "freezeStoryboard"
+      },
+      "symbolLiteralPresent": true,
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/coverage.tsv",
+        "slice": "PF21"
+      }
+    },
+    {
+      "id": "PF22",
+      "category": "HOST_GAP",
+      "topic": "稳定镜号、修订与序号",
+      "positiveCategory": "HOST_GAP",
+      "positive": "待采用的 r2 对 r3 过期，交原宿主重新预览；不能假设已有通用逐镜 CAS。",
+      "negativeCategory": "HOST_EXISTING",
+      "negative": "顺序改变时按稳定镜号匹配；旧冻结顺序仍可查。",
+      "historicalCoverage": {
+        "id": "PF22",
+        "status": "PARTIAL",
+        "owner": "逐镜目标与冻结",
+        "code": "src/shared/storyboard.ts#storyboardShotIssue",
+        "support": "A17/A18",
+        "limit": "有效镜头ID不随序号改变有证，过期逐镜采用专门输入未实测"
+      },
+      "currentPointer": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/shared/storyboard.ts",
+        "slice": "storyboardShotIssue"
+      },
+      "symbolLiteralPresent": true,
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/coverage.tsv",
+        "slice": "PF22"
+      }
+    },
+    {
+      "id": "PF23",
+      "category": "HOST_EXISTING",
+      "topic": "专业反推实际写入与只读观察",
+      "positiveCategory": "HOST_EXISTING",
+      "positive": "仅观察的面部项不可当采用项；已证实的保护归专业反推原入口。",
+      "negativeCategory": "HOST_EXISTING",
+      "negative": "只采用允许且确认的短发项；展示其他观察不改变草稿。",
+      "historicalCoverage": {
+        "id": "PF23",
+        "status": "COVERED",
+        "owner": "专业反推逐项采用",
+        "code": "src/background/professional-reverse-adoption.ts#ProfessionalReverseAdoption",
+        "support": "A20/A21",
+        "limit": "仅指专业反推入口；观察项与明确逐项采用在隔离浏览器实测"
+      },
+      "currentPointer": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/background/professional-reverse-adoption.ts",
+        "slice": "ProfessionalReverseAdoption"
+      },
+      "symbolLiteralPresent": true,
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/coverage.tsv",
+        "slice": "PF23"
+      }
+    },
+    {
+      "id": "PF24",
+      "category": "AGENT_SEMANTIC",
+      "topic": "专业术语的非唯一映射",
+      "positiveCategory": "AGENT_SEMANTIC",
+      "positive": "景别可映射到多个选项时列出视野/裁切差异，等待确认。不能虚构识别概率。",
+      "negativeCategory": "HOST_EXISTING",
+      "negative": "唯一匹配仍须注册库版本和显式采用；结果不应推导人物身份。",
+      "historicalCoverage": {
+        "id": "PF24",
+        "status": "PARTIAL",
+        "owner": "反推字段匹配与参数owner",
+        "code": "src/shared/professional-reverse.ts#matchProfessionalObservation",
+        "support": "A20",
+        "limit": "别名匹配及人工处理有入口；视觉歧义无统计真值，不能生成伪置信率"
+      },
+      "currentPointer": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/shared/professional-reverse.ts",
+        "slice": "matchProfessionalObservation"
+      },
+      "symbolLiteralPresent": true,
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/coverage.tsv",
+        "slice": "PF24"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "PF01-P",
+      "category": "HOST_GAP",
+      "judgment": "编号差集交宿主核对；.67 可冻结已选图，但注入任意未选附件后的普遍拒发尚无证。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF01-P"
+      },
+      "exactInputs": {
+        "实际附件": [
+          "face-A",
+          "ref-B"
+        ],
+        "参与名册": [
+          "face-A"
+        ]
+      },
+      "scenario": "实际请求存在未授权的参考ID",
+      "priorOfflineResult": "BLOCK",
+      "historicalEvidence": "A04/A13/A17",
+      "historicalLimit": "已覆盖勾选及冻结顺序；缺注入未选身份附件后通道拒发的独立实测",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF01-N",
+      "category": "HOST_EXISTING",
+      "judgment": "库内存在未勾选图不构成引用，不读其像素。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF01-N"
+      },
+      "exactInputs": {
+        "实际附件": [
+          "face-A"
+        ],
+        "参与名册": [
+          "face-A"
+        ]
+      },
+      "scenario": "只在请求真正包含未选图时阻断；未勾选图存在资产库不算冲突",
+      "priorOfflineResult": "NONE",
+      "historicalEvidence": "A04/A13/A17",
+      "historicalLimit": "已覆盖勾选及冻结顺序；缺注入未选身份附件后通道拒发的独立实测",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF02-P",
+      "category": "HOST_EXISTING",
+      "judgment": "明确保脸时沿用结构化面部保护；.67 新快照按用途排除旧卡辅助描述。未知身份轴授权不可由导演批准。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF02-P"
+      },
+      "exactInputs": {
+        "实际改写属性": [
+          "眼距"
+        ],
+        "当次人物权限": [
+          "眼线"
+        ]
+      },
+      "scenario": "已有身份模式的有效写入覆盖未获授权的身份属性",
+      "priorOfflineResult": "BLOCK",
+      "historicalEvidence": "A01/A02/A03/N2-19",
+      "historicalLimit": "结构化保脸已有保护；旧卡辅助描述进入正文，不能把历史原文投影视为当次授权",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF02-N",
+      "category": "AGENT_SEMANTIC",
+      "judgment": "眼线改变外观，已准发型改变轮廓；两者均不能证明眼距改变。老任务保持其冻结版本。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF02-N"
+      },
+      "exactInputs": {
+        "实际改写属性": [
+          "眼线",
+          "发型"
+        ],
+        "当次人物权限": [
+          "眼线",
+          "发型"
+        ]
+      },
+      "scenario": "妆容与发型改变不自动等于改身份；自由文本仅疑似则CONFIRM",
+      "priorOfflineResult": "NONE",
+      "historicalEvidence": "A01/A02/A03/N2-19",
+      "historicalLimit": "结构化保脸已有保护；旧卡辅助描述进入正文，不能把历史原文投影视为当次授权",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF03-P",
+      "category": "AGENT_SEMANTIC",
+      "judgment": "若明确要求双眼可见，说明刘海可能压住眼缘，询问以哪一项为先。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF03-P"
+      },
+      "exactInputs": {
+        "造型": "遮眼刘海",
+        "明确展示要求": "双眼完整可见"
+      },
+      "scenario": "发型建议可能改变面部观感或遮挡",
+      "priorOfflineResult": "WARN",
+      "historicalEvidence": "A02",
+      "historicalLimit": "不推荐仅凭Bob选项自动预警；有明确遮挡要求可给本轮可忽略建议",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF03-N",
+      "category": "AGENT_SEMANTIC",
+      "judgment": "短发本身不足以判断面部几何，保持当前选择。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF03-N"
+      },
+      "exactInputs": {
+        "造型": "齐颌短发",
+        "明确展示要求": "保留面部结构"
+      },
+      "scenario": "不从刘海遮挡断言真实面部变形",
+      "priorOfflineResult": "NONE",
+      "historicalEvidence": "A02",
+      "historicalLimit": "不推荐仅凭Bob选项自动预警；有明确遮挡要求可给本轮可忽略建议",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF04-P",
+      "category": "HOST_EXISTING",
+      "judgment": "旧预览修订落后，仅在已证实的专业反推采用处由原宿主拒绝。可回读差异。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF04-P"
+      },
+      "exactInputs": {
+        "预览修订": 5,
+        "当前修订": 6
+      },
+      "scenario": "待采用预览的基线版本与当前草稿不一致",
+      "priorOfflineResult": "BLOCK",
+      "historicalEvidence": "A21",
+      "historicalLimit": "专业反推实际过期预览拒绝；覆盖范围止于该入口",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF04-N",
+      "category": "HOST_EXISTING",
+      "judgment": "同修订消除本项冲突；仍要独立确认。浏览旧预览无写入。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF04-N"
+      },
+      "exactInputs": {
+        "预览修订": 6,
+        "当前修订": 6
+      },
+      "scenario": "旧结果仍可查看，不自动覆盖新草稿",
+      "priorOfflineResult": "NONE",
+      "historicalEvidence": "A21",
+      "historicalLimit": "专业反推实际过期预览拒绝；覆盖范围止于该入口",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF05-P",
+      "category": "HOST_EXISTING",
+      "judgment": "在 .67 retainLockedFields 路径按实例保留 LC/rgb 与实值。只有差异落在锁本身时交宿主保护。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF05-P"
+      },
+      "exactInputs": {
+        "变更键": [
+          "lamp-A/LC"
+        ],
+        "锁定键": [
+          "lamp-A/LC"
+        ]
+      },
+      "scenario": "拟应用的差异实际改动已锁字段",
+      "priorOfflineResult": "BLOCK",
+      "historicalEvidence": "A09/A10/M13",
+      "historicalLimit": "单灯锁与相机锁有证；组合重排可错绑，不可推断全部入口都保锁",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF05-N",
+      "category": "HOST_EXISTING",
+      "judgment": "改灯 B 不改灯 A；不能按相同灯名或数组位置转交锁。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF05-N"
+      },
+      "exactInputs": {
+        "变更键": [
+          "lamp-B/LC"
+        ],
+        "锁定键": [
+          "lamp-A/LC"
+        ]
+      },
+      "scenario": "自由文本暗示锁冲突则CONFIRM；未采用的建议不阻断",
+      "priorOfflineResult": "NONE",
+      "historicalEvidence": "A09/A10/M13",
+      "historicalLimit": "单灯锁与相机锁有证；组合重排可错绑，不可推断全部入口都保锁",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF06-P",
+      "category": "HOST_GAP",
+      "judgment": "缺少可用底图时停止提出执行建议，回到编辑底图；N4 原件未实测所有损坏请求的真实拒绝。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF06-P"
+      },
+      "exactInputs": {
+        "任务模式": "edit",
+        "有效底图数": 0
+      },
+      "scenario": "已有作品局改缺少唯一有效编辑底图",
+      "priorOfflineResult": "BLOCK",
+      "historicalEvidence": "A27/A30",
+      "historicalLimit": "已验证唯一底图及合法附加图；本轮未构造损坏编辑请求的真实拒绝",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF06-N",
+      "category": "HOST_EXISTING",
+      "judgment": "一张有效底图和合法的用途参考可并存。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF06-N"
+      },
+      "exactInputs": {
+        "任务模式": "edit",
+        "有效底图数": 1
+      },
+      "scenario": "普通生成及合法附加修改参考不被误阻断",
+      "priorOfflineResult": "NONE",
+      "historicalEvidence": "A27/A30",
+      "historicalLimit": "已验证唯一底图及合法附加图；本轮未构造损坏编辑请求的真实拒绝",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF07-P",
+      "category": "HOST_EXISTING",
+      "judgment": "只沿原待核对 ID 查真实结果，不另起同一收费请求。原证据限已观察的任务路径。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF07-P"
+      },
+      "exactInputs": {
+        "待核对原操作": "op-18",
+        "新派发操作": "op-18"
+      },
+      "scenario": "旧请求仍待核对而拟自动创建重复付费请求",
+      "priorOfflineResult": "BLOCK",
+      "historicalEvidence": "A19",
+      "historicalLimit": "实测一次未知任务按原ID核对；未穷举全部通道重提与并行合法情形",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF07-N",
+      "category": "HOST_EXISTING",
+      "judgment": "不同操作号可代表独立创作，导演仍无派发权。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF07-N"
+      },
+      "exactInputs": {
+        "待核对原操作": "op-18",
+        "新派发操作": "op-19"
+      },
+      "scenario": "用户合法独立生图或并行任务不阻断",
+      "priorOfflineResult": "NONE",
+      "historicalEvidence": "A19",
+      "historicalLimit": "实测一次未知任务按原ID核对；未穷举全部通道重提与并行合法情形",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF08-P",
+      "category": "AGENT_SEMANTIC",
+      "judgment": "缺少沙发归属时追问支撑位置；若已绑定的支撑实例被删，原 scenePoseIssue 才出硬错误。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF08-P"
+      },
+      "exactInputs": {
+        "接触要求": "坐上沙发",
+        "支撑归属": null
+      },
+      "scenario": "坐姿要求依赖支撑物，但未识别支撑归属",
+      "priorOfflineResult": "CONFIRM",
+      "historicalEvidence": "A06/N2-17",
+      "historicalLimit": "已绑定支撑物删除时宿主硬拒；未绑定文字坐姿可坐地，单靠文字需问",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF08-N",
+      "category": "AGENT_SEMANTIC",
+      "judgment": "坐地的支撑是地面，不能为通过检查自动添椅。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF08-N"
+      },
+      "exactInputs": {
+        "接触要求": "坐地",
+        "支撑归属": "地面"
+      },
+      "scenario": "坐地、悬浮艺术或看不见椅子不直接判错",
+      "priorOfflineResult": "NONE",
+      "historicalEvidence": "A06/N2-17",
+      "historicalLimit": "已绑定支撑物删除时宿主硬拒；未绑定文字坐姿可坐地，单靠文字需问",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF09-P",
+      "category": "AGENT_SEMANTIC",
+      "judgment": "文字要求倒影且来源未定，问镜面是底图已有、场景实例还是后期效果。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF09-P"
+      },
+      "exactInputs": {
+        "要求反射": true,
+        "有效镜面": [],
+        "来源已确认": false
+      },
+      "scenario": "反射姿态/构图依赖镜面但对象未解析",
+      "priorOfflineResult": "CONFIRM",
+      "historicalEvidence": "A14/A15",
+      "historicalLimit": "自由文字指向已移除窗或镜仍可编译；不能据此断言图内无镜",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF09-N",
+      "category": "AGENT_SEMANTIC",
+      "judgment": "确认底图已有反射面时无需额外注册镜面；无像素则不声称看见。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF09-N"
+      },
+      "exactInputs": {
+        "要求反射": true,
+        "有效镜面": [],
+        "来源已确认": true
+      },
+      "scenario": "不要求普通场景额外建立镜面资产",
+      "priorOfflineResult": "NONE",
+      "historicalEvidence": "A14/A15",
+      "historicalLimit": "自由文字指向已移除窗或镜仍可编译；不能据此断言图内无镜",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF10-P",
+      "category": "AGENT_SEMANTIC",
+      "judgment": "同人同时右手持扇与双手插兜，问握扇和收手的先后；保留原两句。只有失效显式抓握引用交宿主。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF10-P"
+      },
+      "exactInputs": {
+        "手部要求1": "A/右手/持扇",
+        "手部要求2": "A/双手/插兜",
+        "同时刻": true
+      },
+      "scenario": "同一人同一时间同一只手存在相互排斥的握持要求",
+      "priorOfflineResult": "CONFIRM",
+      "historicalEvidence": "A07/N2-10",
+      "historicalLimit": "同一右手合成冲突正文可并存；结构化抓握锚点已有检查，未覆盖双手插兜自由文",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF10-N",
+      "category": "AGENT_SEMANTIC",
+      "judgment": "前后两个瞬间可以都成立；避免把左/右和镜像混为一谈。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF10-N"
+      },
+      "exactInputs": {
+        "手部要求1": "A/右手/持扇",
+        "手部要求2": "A/双手/插兜",
+        "同时刻": false
+      },
+      "scenario": "可同时握两件小物、镜像画面及连续动作不能简单判错",
+      "priorOfflineResult": "NONE",
+      "historicalEvidence": "A07/N2-10",
+      "historicalLimit": "同一右手合成冲突正文可并存；结构化抓握锚点已有检查，未覆盖双手插兜自由文",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF11-P",
+      "category": "AGENT_SEMANTIC",
+      "judgment": "同一灯同一曝光要原生色温又要 RGB，先问主控方式；已明确绑定时由现有映射处理互斥字段。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF11-P"
+      },
+      "exactInputs": {
+        "色温目标": "A@曝光1",
+        "RGB目标": "A@曝光1"
+      },
+      "scenario": "同一灯源同一时段对互斥色彩控制模式均有请求",
+      "priorOfflineResult": "CONFIRM",
+      "historicalEvidence": "A10/M13",
+      "historicalLimit": "直接绑定按ID替换互斥色彩；不同灯不冲突，重排组合另有错绑",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF11-N",
+      "category": "AGENT_SEMANTIC",
+      "judgment": "两盏灯可分色；不可据此创造第二个灯实例。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF11-N"
+      },
+      "exactInputs": {
+        "色温目标": "A@曝光1",
+        "RGB目标": "B@曝光1"
+      },
+      "scenario": "不同灯源、暖主体冷环境或综合色均可共存",
+      "priorOfflineResult": "NONE",
+      "historicalEvidence": "A10/M13",
+      "historicalLimit": "直接绑定按ID替换互斥色彩；不同灯不冲突，重排组合另有错绑",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF12-P",
+      "category": "HOST_EXISTING",
+      "judgment": "在有锁的组合保留下，缺原灯、重复 ID 或绑定错位交 .67 宿主。其他自由文字或入口不得类推。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF12-P"
+      },
+      "exactInputs": {
+        "已绑定灯ID": "lamp-A",
+        "有效灯ID": [
+          "lamp-B"
+        ]
+      },
+      "scenario": "有效的已绑定灯源ID不存在于当前有效场景",
+      "priorOfflineResult": "BLOCK",
+      "historicalEvidence": "A10/M13",
+      "historicalLimit": "存在target_id但错落到B亦属地址错误；未复现灯ID彻底不存在仍发送",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF12-N",
+      "category": "AGENT_SEMANTIC",
+      "judgment": "未绑定的文字布光是设计意图；不为其伪造 target_id。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF12-N"
+      },
+      "exactInputs": {
+        "已绑定灯ID": null,
+        "有效灯ID": [
+          "lamp-B"
+        ]
+      },
+      "scenario": "纯文字新灯光设定并非悬空ID；不要要求虚构灯ID",
+      "priorOfflineResult": "NONE",
+      "historicalEvidence": "A10/M13",
+      "historicalLimit": "存在target_id但错落到B亦属地址错误；未复现灯ID彻底不存在仍发送",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF13-P",
+      "category": "AGENT_SEMANTIC",
+      "judgment": "同一最终画面若要求既全身又极近脸，问主输出和允许的独立细节镜。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF13-P"
+      },
+      "exactInputs": {
+        "全身主构图": "shot-1/final",
+        "面部极近景主构图": "shot-1/final"
+      },
+      "scenario": "同一最终画面同时强调全身与面部极近景",
+      "priorOfflineResult": "WARN",
+      "historicalEvidence": "A08/A16",
+      "historicalLimit": "不推荐只凭词语同时出现警告，全身与人脸可跨镜；单镜硬要求互斥时仅提示",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF13-N",
+      "category": "AGENT_SEMANTIC",
+      "judgment": "跨镜或明确裁切用途可并存，保持镜号。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF13-N"
+      },
+      "exactInputs": {
+        "全身主构图": "shot-1/final",
+        "面部极近景主构图": "shot-2/final"
+      },
+      "scenario": "不同分镜、环境肖像与高像素裁切可合理并存",
+      "priorOfflineResult": "NONE",
+      "historicalEvidence": "A08/A16",
+      "historicalLimit": "不推荐只凭词语同时出现警告，全身与人脸可跨镜；单镜硬要求互斥时仅提示",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF14-P",
+      "category": "AGENT_SEMANTIC",
+      "judgment": "旧冻结为 3:4，另有 16:9 意图，问是否另作新版；禁止替换旧快照。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF14-P"
+      },
+      "exactInputs": {
+        "模式": "沿用原任务",
+        "原冻结画幅": "3:4",
+        "要求画幅": "16:9"
+      },
+      "scenario": "冻结画幅与当前要求不一致，可能存在旧任务继承冲突",
+      "priorOfflineResult": "CONFIRM",
+      "historicalEvidence": "A09/A18/A29",
+      "historicalLimit": "实际保留锁定画幅及旧快照；用户开启新一镜改变画幅应允许",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF14-N",
+      "category": "HOST_EXISTING",
+      "judgment": "新创作可显式改幅；排版比与拍摄比各自记录。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF14-N"
+      },
+      "exactInputs": {
+        "模式": "新创作",
+        "原冻结画幅": "3:4",
+        "要求画幅": "16:9"
+      },
+      "scenario": "普通新生成改变画幅不算冲突；实际篡改冻结值才BLOCK",
+      "priorOfflineResult": "NONE",
+      "historicalEvidence": "A09/A18/A29",
+      "historicalLimit": "实际保留锁定画幅及旧快照；用户开启新一镜改变画幅应允许",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF15-P",
+      "category": "AGENT_SEMANTIC",
+      "judgment": "可见青色也可能来自反射、平衡或分级；记视觉观察，无法从像素确定灯色。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF15-P"
+      },
+      "exactInputs": {
+        "证据": "像素HEX",
+        "用途": "认定真实灯色"
+      },
+      "scenario": "将照片可见像素色推断为灯具真实发光颜色",
+      "priorOfflineResult": "CONFIRM",
+      "historicalEvidence": "A10",
+      "historicalLimit": "用户显式绑定可见色；没有从像素得出真实灯色的证据，自动物理反演不推荐",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF15-N",
+      "category": "HOST_EXISTING",
+      "judgment": "用户显式用取样色设计灯时按原绑定实值保存，来源和目标须分别列明。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF15-N"
+      },
+      "exactInputs": {
+        "证据": "像素HEX",
+        "用途": "用户明确设计灯色"
+      },
+      "scenario": "不由HEX反推物理光谱",
+      "priorOfflineResult": "NONE",
+      "historicalEvidence": "A10",
+      "historicalLimit": "用户显式绑定可见色；没有从像素得出真实灯色的证据，自动物理反演不推荐",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF16-P",
+      "category": "AGENT_SEMANTIC",
+      "judgment": "在同一终稿要求有强颗粒且完全无颗粒，问应优先保留暗部颗粒或平滑。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF16-P"
+      },
+      "exactInputs": {
+        "粒状正要求": "最终所有颗粒可见",
+        "粒状负要求": "最终无任何颗粒"
+      },
+      "scenario": "要求可见胶片颗粒同时无任何颗粒或噪点",
+      "priorOfflineResult": "WARN",
+      "historicalEvidence": "A11",
+      "historicalLimit": "已有画质上下文提示，强噪点/强降噪样例 issues 为空；后加胶片颗粒可以共存",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF16-N",
+      "category": "AGENT_SEMANTIC",
+      "judgment": "传感器降噪后加胶片颗粒可共存；不硬拦这两个选项。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF16-N"
+      },
+      "exactInputs": {
+        "粒状正要求": "叠加胶片颗粒",
+        "粒状负要求": "先降传感器噪声"
+      },
+      "scenario": "高ISO降噪与胶片颗粒叠加可合理共存",
+      "priorOfflineResult": "NONE",
+      "historicalEvidence": "A11",
+      "historicalLimit": "已有画质上下文提示，强噪点/强降噪样例 issues 为空；后加胶片颗粒可以共存",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF17-P",
+      "category": "HOST_EXISTING",
+      "judgment": "实际写入超出已授权区时交原 ArtStyle 上下文校验。不能把区域计划视为像素覆盖证明。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF17-P"
+      },
+      "exactInputs": {
+        "实际处理区域": [
+          "背景",
+          "脸"
+        ],
+        "授权区域": [
+          "背景"
+        ]
+      },
+      "scenario": "有效写入超出已明确许可的艺术处理区域",
+      "priorOfflineResult": "BLOCK",
+      "historicalEvidence": "A12/A13",
+      "historicalLimit": "实际背景保留人物；像素遮罩质量和所有越界输入未验，文字猜测不能判越权",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF17-N",
+      "category": "HOST_EXISTING",
+      "judgment": "本次只选且只作用背景，不能推演人物也获授权；遮罩边缘需有图复核。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF17-N"
+      },
+      "exactInputs": {
+        "实际处理区域": [
+          "背景"
+        ],
+        "授权区域": [
+          "背景"
+        ]
+      },
+      "scenario": "只读全脸建议或未采用候选不算越权；模糊边界CONFIRM",
+      "priorOfflineResult": "NONE",
+      "historicalEvidence": "A12/A13",
+      "historicalLimit": "实际背景保留人物；像素遮罩质量和所有越界输入未验，文字猜测不能判越权",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF18-P",
+      "category": "AGENT_SEMANTIC",
+      "judgment": "同一区域终稿两种主导媒介，给主辅方案或问哪种控制轮廓；结构选项仍走既有仲裁。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF18-P"
+      },
+      "exactInputs": {
+        "主媒介甲区域阶段": "背景/终稿",
+        "主媒介乙区域阶段": "背景/终稿"
+      },
+      "scenario": "多个艺术表现方法在同一区域、同一阶段争夺主导",
+      "priorOfflineResult": "CONFIRM",
+      "historicalEvidence": "A12/A13",
+      "historicalLimit": "已有区域仲裁；没有所有自由文字主导竞争的可靠判定",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF18-N",
+      "category": "AGENT_SEMANTIC",
+      "judgment": "前景摄影与背景油画可共存，区域和界面留边要清楚。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF18-N"
+      },
+      "exactInputs": {
+        "主媒介甲区域阶段": "背景/终稿",
+        "主媒介乙区域阶段": "人物/终稿"
+      },
+      "scenario": "同一画面不同区域、多层材质融合允许",
+      "priorOfflineResult": "NONE",
+      "historicalEvidence": "A12/A13",
+      "historicalLimit": "已有区域仲裁；没有所有自由文字主导竞争的可靠判定",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF19-P",
+      "category": "HOST_GAP",
+      "judgment": "保留人物自身左胸单枚和双层袖口；丢已确认锚点的候选退回核对。PB 的删除试验不等于生产发送前全覆盖。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF19-P"
+      },
+      "exactInputs": {
+        "必要锁定事实": [
+          "左胸单枚",
+          "双袖口"
+        ],
+        "实际正文事实": [
+          "左胸单枚"
+        ]
+      },
+      "scenario": "最终编译的实际请求丢失明确锁定且参与的必要衣装属性",
+      "priorOfflineResult": "BLOCK",
+      "historicalEvidence": "A05/N2-01",
+      "historicalLimit": "具体衣装事实进入长短文有证，未验证各路径发送前删除任一锚点均被硬拒",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF19-N",
+      "category": "AGENT_SEMANTIC",
+      "judgment": "顺序调整后两事实均在时不报缺失；背面正常遮挡无需移动徽章。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF19-N"
+      },
+      "exactInputs": {
+        "必要锁定事实": [
+          "左胸单枚",
+          "双袖口"
+        ],
+        "实际正文事实": [
+          "双袖口",
+          "左胸单枚"
+        ]
+      },
+      "scenario": "不要求逐字一致；语义证据不足转人工确认",
+      "priorOfflineResult": "NONE",
+      "historicalEvidence": "A05/N2-01",
+      "historicalLimit": "具体衣装事实进入长短文有证，未验证各路径发送前删除任一锚点均被硬拒",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF20-P",
+      "category": "HOST_GAP",
+      "judgment": "明示用途只有姿态而候选又提取服装，标越出范围并剔除候选；跨所有通道的真实拒绝未证。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF20-P"
+      },
+      "exactInputs": {
+        "实际声明附件用途": [
+          "姿态",
+          "服装"
+        ],
+        "允许用途": [
+          "姿态"
+        ]
+      },
+      "scenario": "实际使用未授权姿态参考中的发型或衣装来源",
+      "priorOfflineResult": "BLOCK",
+      "historicalEvidence": "A04/A27",
+      "historicalLimit": "实际附件和用途可回读；无证据仅凭图上衣服决定模型采用来源",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF20-N",
+      "category": "AGENT_SEMANTIC",
+      "judgment": "姿态图中出现衣服不能推出衣装许可；留住原服装来源。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF20-N"
+      },
+      "exactInputs": {
+        "实际声明附件用途": [
+          "姿态"
+        ],
+        "允许用途": [
+          "姿态"
+        ]
+      },
+      "scenario": "姿态图视觉上带衣服不等于必然授权或违规",
+      "priorOfflineResult": "NONE",
+      "historicalEvidence": "A04/A27",
+      "historicalLimit": "实际附件和用途可回读；无证据仅凭图上衣服决定模型采用来源",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF21-P",
+      "category": "HOST_GAP",
+      "judgment": "A 的镜头若绑到 B，建议失效；多人物跨镜宿主拒绝的充分证据仍缺。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF21-P"
+      },
+      "exactInputs": {
+        "拍摄对象": "A",
+        "实际复制绑定对象": "B"
+      },
+      "scenario": "复制镜头时有效作用域错绑到不同角色",
+      "priorOfflineResult": "BLOCK",
+      "historicalEvidence": "A16/A18",
+      "historicalLimit": "验证单一角色复制及重排，缺多人物实际错绑的宿主回归",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF21-N",
+      "category": "HOST_EXISTING",
+      "judgment": "同一角色与同一修订可复用镜头，检查每镜的当前绑定。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF21-N"
+      },
+      "exactInputs": {
+        "拍摄对象": "A",
+        "实际复制绑定对象": "A"
+      },
+      "scenario": "合法复用同角色镜头不阻断",
+      "priorOfflineResult": "NONE",
+      "historicalEvidence": "A16/A18",
+      "historicalLimit": "验证单一角色复制及重排，缺多人物实际错绑的宿主回归",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF22-P",
+      "category": "HOST_GAP",
+      "judgment": "待采用的 r2 对 r3 过期，交原宿主重新预览；不能假设已有通用逐镜 CAS。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF22-P"
+      },
+      "exactInputs": {
+        "待采用镜头修订": "shot-A/r2",
+        "当前镜头修订": "shot-A/r3"
+      },
+      "scenario": "待采用结果的镜头ID或版本与目标镜头不匹配",
+      "priorOfflineResult": "BLOCK",
+      "historicalEvidence": "A17/A18",
+      "historicalLimit": "有效镜头ID不随序号改变有证，过期逐镜采用专门输入未实测",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF22-N",
+      "category": "HOST_EXISTING",
+      "judgment": "顺序改变时按稳定镜号匹配；旧冻结顺序仍可查。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF22-N"
+      },
+      "exactInputs": {
+        "待采用镜头修订": "shot-A/r2",
+        "当前镜头修订": "shot-A/r2"
+      },
+      "scenario": "重排显示序号不等于引用错误",
+      "priorOfflineResult": "NONE",
+      "historicalEvidence": "A17/A18",
+      "historicalLimit": "有效镜头ID不随序号改变有证，过期逐镜采用专门输入未实测",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF23-P",
+      "category": "HOST_EXISTING",
+      "judgment": "仅观察的面部项不可当采用项；已证实的保护归专业反推原入口。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF23-P"
+      },
+      "exactInputs": {
+        "实际写入项": [
+          "观察面部",
+          "短发"
+        ],
+        "可采用且已确认项": [
+          "短发"
+        ]
+      },
+      "scenario": "仅观察/未确认反推项被实际写入草稿",
+      "priorOfflineResult": "BLOCK",
+      "historicalEvidence": "A20/A21",
+      "historicalLimit": "仅指专业反推入口；观察项与明确逐项采用在隔离浏览器实测",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF23-N",
+      "category": "HOST_EXISTING",
+      "judgment": "只采用允许且确认的短发项；展示其他观察不改变草稿。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF23-N"
+      },
+      "exactInputs": {
+        "实际写入项": [
+          "短发"
+        ],
+        "可采用且已确认项": [
+          "短发"
+        ]
+      },
+      "scenario": "保留只读观察、复制文字并不等于采用参数",
+      "priorOfflineResult": "NONE",
+      "historicalEvidence": "A20/A21",
+      "historicalLimit": "仅指专业反推入口；观察项与明确逐项采用在隔离浏览器实测",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF24-P",
+      "category": "AGENT_SEMANTIC",
+      "judgment": "景别可映射到多个选项时列出视野/裁切差异，等待确认。不能虚构识别概率。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF24-P"
+      },
+      "exactInputs": {
+        "仍合理的字段候选": [
+          "S03",
+          "S04",
+          "S05"
+        ]
+      },
+      "scenario": "多个近义专业选项无法凭现有证据唯一匹配",
+      "priorOfflineResult": "CONFIRM",
+      "historicalEvidence": "A20",
+      "historicalLimit": "别名匹配及人工处理有入口；视觉歧义无统计真值，不能生成伪置信率",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "PF24-N",
+      "category": "HOST_EXISTING",
+      "judgment": "唯一匹配仍须注册库版本和显式采用；结果不应推导人物身份。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "PF24-N"
+      },
+      "exactInputs": {
+        "仍合理的字段候选": [
+          "S05"
+        ]
+      },
+      "scenario": "不虚构选项ID，不输出假精确置信率",
+      "priorOfflineResult": "NONE",
+      "historicalEvidence": "A20",
+      "historicalLimit": "别名匹配及人工处理有入口；视觉歧义无统计真值，不能生成伪置信率",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "N4-X1",
+      "category": "HOST_EXISTING",
+      "judgment": "人物卡取消勾选，仅依据本镜有效选择；旧锁不激活旧照片。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "N4-X1"
+      },
+      "exactInputs": {
+        "selected": [],
+        "storedLock": "card-A/hair"
+      },
+      "scenario": "已取消勾选人物卡，库内仍存在旧卡锁",
+      "priorOfflineResult": "NONE",
+      "historicalEvidence": "研究夹具",
+      "historicalLimit": "仅校验列出的输入；关系证据不能概括宿主其他路径",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "N4-X2",
+      "category": "AGENT_SEMANTIC",
+      "judgment": "两名角色分别采用妆发，先区分人物实例再比较。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "N4-X2"
+      },
+      "exactInputs": {
+        "left": [
+          "A",
+          "shot1",
+          "发型"
+        ],
+        "right": [
+          "B",
+          "shot1",
+          "发型"
+        ]
+      },
+      "scenario": "两个角色分别使用不同妆发",
+      "priorOfflineResult": "NONE",
+      "historicalEvidence": "研究夹具",
+      "historicalLimit": "仅校验列出的输入；关系证据不能概括宿主其他路径",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "N4-X3",
+      "category": "AGENT_SEMANTIC",
+      "judgment": "前景摄影与背景油画分叶区；仍需逐区许可。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "N4-X3"
+      },
+      "exactInputs": {
+        "regions": [
+          "背景/终稿",
+          "人物/终稿"
+        ]
+      },
+      "scenario": "明确背景油画、前景写实",
+      "priorOfflineResult": "NONE",
+      "historicalEvidence": "A12/A13",
+      "historicalLimit": "仅校验列出的输入；关系证据不能概括宿主其他路径",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "N4-X4",
+      "category": "HOST_EXISTING",
+      "judgment": "保留旧观察，按当前草稿重看差异；证据限专业反推入口。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "N4-X4"
+      },
+      "exactInputs": {
+        "shown": 5,
+        "now": 6,
+        "newPreview": 6
+      },
+      "scenario": "用户在预览后修改草稿",
+      "priorOfflineResult": "BLOCK → 重新预览",
+      "historicalEvidence": "A21",
+      "historicalLimit": "仅校验列出的输入；关系证据不能概括宿主其他路径",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "N4-X5",
+      "category": "UNKNOWN",
+      "judgment": "原件仅模拟读取。导演纯读端点未注册，不调用 LookWriter.open/inspect。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "N4-X5"
+      },
+      "exactInputs": {
+        "readResult": {
+          "issues": [
+            "PF16"
+          ],
+          "revision": 6
+        }
+      },
+      "scenario": "Agent只查询当前诊断",
+      "priorOfflineResult": "READ_ONLY",
+      "historicalEvidence": "研究夹具",
+      "historicalLimit": "仅校验列出的输入；关系证据不能概括宿主其他路径",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "N4-X6",
+      "category": "UNKNOWN",
+      "judgment": "疑似越权而无法定位人物或区域；保留未知，先问来源，无写入口。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "N4-X6"
+      },
+      "exactInputs": {
+        "target": null,
+        "suspected": true
+      },
+      "scenario": "自由文本疑似越权但无法定位",
+      "priorOfflineResult": "CONFIRM",
+      "historicalEvidence": "研究夹具",
+      "historicalLimit": "仅校验列出的输入；关系证据不能概括宿主其他路径",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "N4-X7",
+      "category": "AGENT_SEMANTIC",
+      "judgment": "用户可收起本轮颗粒取舍提醒，提醒不产生硬错误或永久改动。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "N4-X7"
+      },
+      "exactInputs": {
+        "ignoredForView": [
+          "PF16"
+        ]
+      },
+      "scenario": "WARN被本轮忽略",
+      "priorOfflineResult": "WARN 本轮收起",
+      "historicalEvidence": "研究夹具",
+      "historicalLimit": "仅校验列出的输入；关系证据不能概括宿主其他路径",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    },
+    {
+      "id": "N4-X8",
+      "category": "HOST_EXISTING",
+      "judgment": "沿原冻结任务 ID 核查；旧任务不受新提示词影响，无自动重试。",
+      "source": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/evidence/cases.json",
+        "slice": "N4-X8"
+      },
+      "exactInputs": {
+        "transaction": {
+          "id": "A19",
+          "shots": 9,
+          "unknownIndex": 5,
+          "originalNativeIdQueried": true,
+          "submitCalls": 9,
+          "works": 9
+        }
+      },
+      "scenario": "旧冻结任务仍运行",
+      "priorOfflineResult": "原任务核对",
+      "historicalEvidence": "A19/A29",
+      "historicalLimit": "仅校验列出的输入；关系证据不能概括宿主其他路径",
+      "productUnifiedDiagnostic": "NOT_RUN",
+      "agentAction": "advisory_only"
+    }
+  ]
+}

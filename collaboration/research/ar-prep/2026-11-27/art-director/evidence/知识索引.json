@@ -1,0 +1,408 @@
+{
+  "baseline": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+  "index": [
+    {
+      "domain": "身份及面部",
+      "libraries": [
+        "face_morphology"
+      ],
+      "scope": "人物卡修订、身份参与及属性授权",
+      "guidance": "区分面部结构、妆容与光影；勾选用途决定是否进入正文。",
+      "path": "src/shared/face-morphology.ts",
+      "anchor": "PF02",
+      "authority": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/coverage.tsv",
+        "slice": "PF02"
+      },
+      "host": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/shared/face-morphology.ts",
+        "slice": "身份及面部"
+      },
+      "versions": {
+        "face_morphology": "1.0.0"
+      },
+      "special": null
+    },
+    {
+      "domain": "身材/肤质",
+      "libraries": [
+        "female_body",
+        "skin_surface"
+      ],
+      "scope": "选中的人物及本镜采用项",
+      "guidance": "拍摄角度影响透视；肤质的微观起伏随景别和对焦变化；不可由风格自动改体型。",
+      "path": "src/shared/parameter-catalog.ts",
+      "anchor": "PB06",
+      "authority": {
+        "rev": "48b35e5a461bb25b3c923275eb97cd26aa0981dd",
+        "path": "collaboration/research/prompt-budget-01/visual-semantics/evidence/逐项证据.json",
+        "slice": "PB06"
+      },
+      "host": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/shared/parameter-catalog.ts",
+        "slice": "身材/肤质"
+      },
+      "versions": {
+        "female_body": "1.0.0",
+        "skin_surface": "2.0"
+      },
+      "special": null
+    },
+    {
+      "domain": "妆发",
+      "libraries": [
+        "makeup_styling"
+      ],
+      "scope": "原妆发与本轮可动区域",
+      "guidance": "刘海可遮挡眼睛；遮挡和五官几何分别判断。",
+      "path": "src/shared/makeup-styling.ts",
+      "anchor": "PF03",
+      "authority": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/coverage.tsv",
+        "slice": "PF03"
+      },
+      "host": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/shared/makeup-styling.ts",
+        "slice": "妆发"
+      },
+      "versions": {
+        "makeup_styling": "1.0.0"
+      },
+      "special": null
+    },
+    {
+      "domain": "服装配饰",
+      "libraries": [
+        "wardrobe_styling"
+      ],
+      "scope": "衣装修订、主体侧别与镜头可见性",
+      "guidance": "锁定双层袖口和主体左胸徽章；背面遮挡不改变事实。",
+      "path": "src/shared/wardrobe.ts",
+      "anchor": "AR04",
+      "authority": {
+        "rev": "738c03c4ccf3481d3d0391c62fc218784922cf08",
+        "path": "collaboration/research/night-20261126/AR/四例.json",
+        "slice": "AR04"
+      },
+      "host": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/shared/wardrobe.ts",
+        "slice": "服装配饰"
+      },
+      "versions": {
+        "wardrobe_styling": "1.0.0"
+      },
+      "special": null
+    },
+    {
+      "domain": "姿态",
+      "libraries": [
+        "pose_expression"
+      ],
+      "scope": "人物、手、时刻与接触实例",
+      "guidance": "手握道具与插兜先确定时刻；仅显式接触绑定交宿主校验。",
+      "path": "src/shared/pose-expression.ts",
+      "anchor": "PF10",
+      "authority": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/coverage.tsv",
+        "slice": "PF10"
+      },
+      "host": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/shared/pose-expression.ts",
+        "slice": "姿态"
+      },
+      "versions": {
+        "pose_expression": "1.0.0"
+      },
+      "special": null
+    },
+    {
+      "domain": "场景道具",
+      "libraries": [
+        "scene_styling"
+      ],
+      "scope": "人物与实物支撑、稳定对象引用",
+      "guidance": "落座依赖沙发与人之间的承重和接触；名称不能替代对象绑定。",
+      "path": "src/shared/scene-styling.ts",
+      "anchor": "PF08",
+      "authority": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/coverage.tsv",
+        "slice": "PF08"
+      },
+      "host": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/shared/scene-styling.ts",
+        "slice": "场景道具"
+      },
+      "versions": {
+        "scene_styling": "1.0.0"
+      },
+      "special": null
+    },
+    {
+      "domain": "镜头构图",
+      "libraries": [
+        "camera_variation"
+      ],
+      "scope": "镜头 ID、画幅及景别锁",
+      "guidance": "远景用窗与沙发定尺度；镜头距离决定透视，近景承担局部检查。",
+      "path": "src/shared/storyboard.ts",
+      "anchor": "PB09",
+      "authority": {
+        "rev": "48b35e5a461bb25b3c923275eb97cd26aa0981dd",
+        "path": "collaboration/research/prompt-budget-01/visual-semantics/evidence/逐项证据.json",
+        "slice": "PB09"
+      },
+      "host": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/shared/storyboard.ts",
+        "slice": "镜头构图"
+      },
+      "versions": {
+        "camera_variation": "1.0.0"
+      },
+      "special": null
+    },
+    {
+      "domain": "灯光",
+      "libraries": [
+        "lighting"
+      ],
+      "scope": "稳定灯 ID、有效模式、RGB 实值与锁",
+      "guidance": "同灯同曝光核对 RGB/色温互斥；人物光比与半影宽度分别评价。",
+      "path": "src/shared/parameter-locks.ts",
+      "anchor": "PF11",
+      "authority": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/coverage.tsv",
+        "slice": "PF11"
+      },
+      "host": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/shared/parameter-locks.ts",
+        "slice": "灯光"
+      },
+      "versions": {
+        "lighting": "1.0"
+      },
+      "special": null
+    },
+    {
+      "domain": "色彩",
+      "libraries": [
+        "photographic_color"
+      ],
+      "scope": "颜色来源、目标层、实物色与肤色",
+      "guidance": "冷环境与基础肤色分开；像素取样可作设计值，不能反算发光光谱。",
+      "path": "src/shared/color/mapping.ts",
+      "anchor": "PF15",
+      "authority": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/coverage.tsv",
+        "slice": "PF15"
+      },
+      "host": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/shared/color/mapping.ts",
+        "slice": "色彩"
+      },
+      "versions": {
+        "photographic_color": "1.0.0-s02"
+      },
+      "special": null
+    },
+    {
+      "domain": "画质",
+      "libraries": [
+        "image_quality"
+      ],
+      "scope": "最终用途与成像阶段",
+      "guidance": "底噪和后期胶片颗粒可分别控制；高光截断不代表闪光位置。",
+      "path": "src/shared/image-quality.ts",
+      "anchor": "PF16",
+      "authority": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/coverage.tsv",
+        "slice": "PF16"
+      },
+      "host": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/shared/image-quality.ts",
+        "slice": "画质"
+      },
+      "versions": {
+        "image_quality": "2.0"
+      },
+      "special": null
+    },
+    {
+      "domain": "摄影风格",
+      "libraries": [],
+      "scope": "真实目录修订、已确认选项及手动条件",
+      "guidance": "PS31 的摄影底与背景丝印权限分开；PS13 是输出相册版式。",
+      "path": "src/background/look-owners.ts",
+      "anchor": "PB06",
+      "authority": {
+        "rev": "48b35e5a461bb25b3c923275eb97cd26aa0981dd",
+        "path": "collaboration/research/prompt-budget-01/visual-semantics/evidence/逐项证据.json",
+        "slice": "PB06"
+      },
+      "host": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/background/look-owners.ts",
+        "slice": "摄影风格"
+      },
+      "versions": {},
+      "special": {
+        "route": "独立宿主；版本随所引代码提交，仅作来源索引"
+      }
+    },
+    {
+      "domain": "艺术表现",
+      "libraries": [],
+      "scope": "叶区、人物卡修订、属性/操作、通道的适用授权",
+      "guidance": "区域主辅、转译和文字许可分别核对；背景工艺不能蔓延到五官。",
+      "path": "src/shared/art-style/recipe.ts",
+      "anchor": "PF17",
+      "authority": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/coverage.tsv",
+        "slice": "PF17"
+      },
+      "host": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/shared/art-style/recipe.ts",
+        "slice": "艺术表现"
+      },
+      "versions": {},
+      "special": {
+        "owner": "art_style",
+        "version": "1.0.0",
+        "route": "专用区域选择器"
+      }
+    },
+    {
+      "domain": "特效",
+      "libraries": [
+        "visual_effects"
+      ],
+      "scope": "底图是否有实际载体、目标是实例还是文字",
+      "guidance": "窗雾、镜面反射要有画面依据，文本标签不足以证明对象已经删除。",
+      "path": "src/shared/visual-effects.ts",
+      "anchor": "PF09",
+      "authority": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/coverage.tsv",
+        "slice": "PF09"
+      },
+      "host": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/shared/visual-effects.ts",
+        "slice": "特效"
+      },
+      "versions": {
+        "visual_effects": "1.0.0"
+      },
+      "special": null
+    },
+    {
+      "domain": "分镜",
+      "libraries": [],
+      "scope": "计划版本、稳定镜号、共享锁及本镜例外",
+      "guidance": "正侧背共享衣物事实，各镜单独冻结；剪裁不能代替独立输出。",
+      "path": "src/shared/storyboard.ts",
+      "anchor": "AR02",
+      "authority": {
+        "rev": "738c03c4ccf3481d3d0391c62fc218784922cf08",
+        "path": "collaboration/research/night-20261126/AR/四例.json",
+        "slice": "AR02"
+      },
+      "host": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/shared/storyboard.ts",
+        "slice": "分镜"
+      },
+      "versions": {},
+      "special": {
+        "route": "独立宿主；版本随所引代码提交，仅作来源索引"
+      }
+    },
+    {
+      "domain": "反推",
+      "libraries": [],
+      "scope": "选中单图、已确认观察、当前宿主入口",
+      "guidance": "观察多个相近景别时保留候选；不可把相似度当精确测量。",
+      "path": "src/shared/professional-reverse.ts",
+      "anchor": "PF24",
+      "authority": {
+        "rev": "14725b3f6fe5888cabbdc3e90907b280d73ab8e1",
+        "path": "collaboration/research/night-20261126/N4/coverage.tsv",
+        "slice": "PF24"
+      },
+      "host": {
+        "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+        "path": "src/shared/professional-reverse.ts",
+        "slice": "反推"
+      },
+      "versions": {},
+      "special": {
+        "route": "独立宿主；版本随所引代码提交，仅作来源索引"
+      }
+    }
+  ],
+  "companions": [
+    {
+      "name": "B",
+      "use": "48 套的历史限制、真实摄影底与手动技法",
+      "location": {
+        "rev": "bf21ce4fa83e2b7366d0725e562422ce7ee24ed2",
+        "path": "collaboration/research/night-20261126/B-style-audit/逐项审查.json",
+        "slice": "48 套的历史限制、真实摄影底与手动技法"
+      }
+    },
+    {
+      "name": "X",
+      "use": "展示权、模型输入权与实例包数据为独立判断",
+      "location": {
+        "rev": "9d91384d71f63654e3a3b76e92fd40abb9f998ae",
+        "path": "collaboration/research/YZ-NIGHT-20261126/X/architecture.md",
+        "slice": "展示权、模型输入权与实例包数据为独立判断"
+      }
+    },
+    {
+      "name": "M",
+      "use": "LINK-001 至 LINK-010，旧方案与版本限制",
+      "location": {
+        "rev": "1a42274b1c38973d41b35f1beb02bb4dfd8bdd20",
+        "path": "collaboration/research/night-20261126/M/link_status.md",
+        "slice": "LINK-001 至 LINK-010，旧方案与版本限制"
+      }
+    },
+    {
+      "name": "PB-VA",
+      "use": "仅据获准的实际图像做独立观察",
+      "location": {
+        "rev": "164b246deb924aeb4bacba6f478896eb7b97b12a",
+        "path": "collaboration/specifications/next-research/2026-11-27/v1/04_visual_acceptance.md",
+        "slice": "仅据获准的实际图像做独立观察"
+      }
+    },
+    {
+      "name": "PB 联合定稿",
+      "use": "复用最终长短稿与角色保护",
+      "location": {
+        "rev": "48b35e5a461bb25b3c923275eb97cd26aa0981dd",
+        "path": "collaboration/research/prompt-budget-01/visual-semantics/evidence/逐项证据.json",
+        "slice": "PB06/07/09"
+      }
+    }
+  ]
+}

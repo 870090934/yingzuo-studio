@@ -1,0 +1,262 @@
+{
+  "rules": [
+    {
+      "id": "PF01",
+      "category": "HOST_GAP",
+      "topic": "实际附件与本镜勾选名册",
+      "positiveCategory": "HOST_GAP",
+      "positive": "编号差集交宿主核对；.67 可冻结已选图，但注入任意未选附件后的普遍拒发尚无证。",
+      "negativeCategory": "HOST_EXISTING",
+      "negative": "库内存在未勾选图不构成引用，不读其像素。"
+    },
+    {
+      "id": "PF02",
+      "category": "HOST_EXISTING",
+      "topic": "身份卡保护与原文来源",
+      "positiveCategory": "HOST_EXISTING",
+      "positive": "明确保脸时沿用结构化面部保护；.67 新快照按用途排除旧卡辅助描述。未知身份轴授权不可由导演批准。",
+      "negativeCategory": "AGENT_SEMANTIC",
+      "negative": "眼线改变外观，已准发型改变轮廓；两者均不能证明眼距改变。老任务保持其冻结版本。"
+    },
+    {
+      "id": "PF03",
+      "category": "AGENT_SEMANTIC",
+      "topic": "刘海遮挡与可见性",
+      "positiveCategory": "AGENT_SEMANTIC",
+      "positive": "若明确要求双眼可见，说明刘海可能压住眼缘，询问以哪一项为先。",
+      "negativeCategory": "AGENT_SEMANTIC",
+      "negative": "短发本身不足以判断面部几何，保持当前选择。"
+    },
+    {
+      "id": "PF04",
+      "category": "HOST_EXISTING",
+      "topic": "专业反推采用的版本差异",
+      "positiveCategory": "HOST_EXISTING",
+      "positive": "旧预览修订落后，仅在已证实的专业反推采用处由原宿主拒绝。可回读差异。",
+      "negativeCategory": "HOST_EXISTING",
+      "negative": "同修订消除本项冲突；仍要独立确认。浏览旧预览无写入。"
+    },
+    {
+      "id": "PF05",
+      "category": "HOST_EXISTING",
+      "topic": "同一灯实例的锁",
+      "positiveCategory": "HOST_EXISTING",
+      "positive": "在 .67 retainLockedFields 路径按实例保留 LC/rgb 与实值。只有差异落在锁本身时交宿主保护。",
+      "negativeCategory": "HOST_EXISTING",
+      "negative": "改灯 B 不改灯 A；不能按相同灯名或数组位置转交锁。"
+    },
+    {
+      "id": "PF06",
+      "category": "HOST_EXISTING",
+      "topic": "局改唯一底图",
+      "positiveCategory": "HOST_GAP",
+      "positive": "缺少可用底图时停止提出执行建议，回到编辑底图；N4 原件未实测所有损坏请求的真实拒绝。",
+      "negativeCategory": "HOST_EXISTING",
+      "negative": "一张有效底图和合法的用途参考可并存。"
+    },
+    {
+      "id": "PF07",
+      "category": "HOST_EXISTING",
+      "topic": "冻结任务与重复派发",
+      "positiveCategory": "HOST_EXISTING",
+      "positive": "只沿原待核对 ID 查真实结果，不另起同一收费请求。原证据限已观察的任务路径。",
+      "negativeCategory": "HOST_EXISTING",
+      "negative": "不同操作号可代表独立创作，导演仍无派发权。"
+    },
+    {
+      "id": "PF08",
+      "category": "AGENT_SEMANTIC",
+      "topic": "身体支撑与显式绑定",
+      "positiveCategory": "AGENT_SEMANTIC",
+      "positive": "缺少沙发归属时追问支撑位置；若已绑定的支撑实例被删，原 scenePoseIssue 才出硬错误。",
+      "negativeCategory": "AGENT_SEMANTIC",
+      "negative": "坐地的支撑是地面，不能为通过检查自动添椅。"
+    },
+    {
+      "id": "PF09",
+      "category": "AGENT_SEMANTIC",
+      "topic": "倒影路径与对象来源",
+      "positiveCategory": "AGENT_SEMANTIC",
+      "positive": "文字要求倒影且来源未定，问镜面是底图已有、场景实例还是后期效果。",
+      "negativeCategory": "AGENT_SEMANTIC",
+      "negative": "确认底图已有反射面时无需额外注册镜面；无像素则不声称看见。"
+    },
+    {
+      "id": "PF10",
+      "category": "AGENT_SEMANTIC",
+      "topic": "同一只手的动作时序",
+      "positiveCategory": "AGENT_SEMANTIC",
+      "positive": "同人同时右手持扇与双手插兜，问握扇和收手的先后；保留原两句。只有失效显式抓握引用交宿主。",
+      "negativeCategory": "AGENT_SEMANTIC",
+      "negative": "前后两个瞬间可以都成立；避免把左/右和镜像混为一谈。"
+    },
+    {
+      "id": "PF11",
+      "category": "HOST_EXISTING",
+      "topic": "灯色控制模式与时段",
+      "positiveCategory": "AGENT_SEMANTIC",
+      "positive": "同一灯同一曝光要原生色温又要 RGB，先问主控方式；已明确绑定时由现有映射处理互斥字段。",
+      "negativeCategory": "AGENT_SEMANTIC",
+      "negative": "两盏灯可分色；不可据此创造第二个灯实例。"
+    },
+    {
+      "id": "PF12",
+      "category": "HOST_EXISTING",
+      "topic": "稳定灯号与实值",
+      "positiveCategory": "HOST_EXISTING",
+      "positive": "在有锁的组合保留下，缺原灯、重复 ID 或绑定错位交 .67 宿主。其他自由文字或入口不得类推。",
+      "negativeCategory": "AGENT_SEMANTIC",
+      "negative": "未绑定的文字布光是设计意图；不为其伪造 target_id。"
+    },
+    {
+      "id": "PF13",
+      "category": "AGENT_SEMANTIC",
+      "topic": "取景用途与成片尺度",
+      "positiveCategory": "AGENT_SEMANTIC",
+      "positive": "同一最终画面若要求既全身又极近脸，问主输出和允许的独立细节镜。",
+      "negativeCategory": "AGENT_SEMANTIC",
+      "negative": "跨镜或明确裁切用途可并存，保持镜号。"
+    },
+    {
+      "id": "PF14",
+      "category": "HOST_EXISTING",
+      "topic": "旧任务画幅与新镜头",
+      "positiveCategory": "AGENT_SEMANTIC",
+      "positive": "旧冻结为 3:4，另有 16:9 意图，问是否另作新版；禁止替换旧快照。",
+      "negativeCategory": "HOST_EXISTING",
+      "negative": "新创作可显式改幅；排版比与拍摄比各自记录。"
+    },
+    {
+      "id": "PF15",
+      "category": "AGENT_SEMANTIC",
+      "topic": "像素色与光源设定",
+      "positiveCategory": "AGENT_SEMANTIC",
+      "positive": "可见青色也可能来自反射、平衡或分级；记视觉观察，无法从像素确定灯色。",
+      "negativeCategory": "HOST_EXISTING",
+      "negative": "用户显式用取样色设计灯时按原绑定实值保存，来源和目标须分别列明。"
+    },
+    {
+      "id": "PF16",
+      "category": "AGENT_SEMANTIC",
+      "topic": "可见颗粒的成像阶段",
+      "positiveCategory": "AGENT_SEMANTIC",
+      "positive": "在同一终稿要求有强颗粒且完全无颗粒，问应优先保留暗部颗粒或平滑。",
+      "negativeCategory": "AGENT_SEMANTIC",
+      "negative": "传感器降噪后加胶片颗粒可共存；不硬拦这两个选项。"
+    },
+    {
+      "id": "PF17",
+      "category": "HOST_EXISTING",
+      "topic": "叶区、身份与媒介权限",
+      "positiveCategory": "HOST_EXISTING",
+      "positive": "实际写入超出已授权区时交原 ArtStyle 上下文校验。不能把区域计划视为像素覆盖证明。",
+      "negativeCategory": "HOST_EXISTING",
+      "negative": "本次只选且只作用背景，不能推演人物也获授权；遮罩边缘需有图复核。"
+    },
+    {
+      "id": "PF18",
+      "category": "AGENT_SEMANTIC",
+      "topic": "艺术主辅、区域与阶段",
+      "positiveCategory": "AGENT_SEMANTIC",
+      "positive": "同一区域终稿两种主导媒介，给主辅方案或问哪种控制轮廓；结构选项仍走既有仲裁。",
+      "negativeCategory": "AGENT_SEMANTIC",
+      "negative": "前景摄影与背景油画可共存，区域和界面留边要清楚。"
+    },
+    {
+      "id": "PF19",
+      "category": "HOST_GAP",
+      "topic": "指定服装的事实与可见性",
+      "positiveCategory": "HOST_GAP",
+      "positive": "保留人物自身左胸单枚和双层袖口；丢已确认锚点的候选退回核对。PB 的删除试验不等于生产发送前全覆盖。",
+      "negativeCategory": "AGENT_SEMANTIC",
+      "negative": "顺序调整后两事实均在时不报缺失；背面正常遮挡无需移动徽章。"
+    },
+    {
+      "id": "PF20",
+      "category": "HOST_GAP",
+      "topic": "姿态参考的附件用途",
+      "positiveCategory": "HOST_GAP",
+      "positive": "明示用途只有姿态而候选又提取服装，标越出范围并剔除候选；跨所有通道的真实拒绝未证。",
+      "negativeCategory": "AGENT_SEMANTIC",
+      "negative": "姿态图中出现衣服不能推出衣装许可；留住原服装来源。"
+    },
+    {
+      "id": "PF21",
+      "category": "HOST_GAP",
+      "topic": "复制镜头后的角色归属",
+      "positiveCategory": "HOST_GAP",
+      "positive": "A 的镜头若绑到 B，建议失效；多人物跨镜宿主拒绝的充分证据仍缺。",
+      "negativeCategory": "HOST_EXISTING",
+      "negative": "同一角色与同一修订可复用镜头，检查每镜的当前绑定。"
+    },
+    {
+      "id": "PF22",
+      "category": "HOST_GAP",
+      "topic": "稳定镜号、修订与序号",
+      "positiveCategory": "HOST_GAP",
+      "positive": "待采用的 r2 对 r3 过期，交原宿主重新预览；不能假设已有通用逐镜 CAS。",
+      "negativeCategory": "HOST_EXISTING",
+      "negative": "顺序改变时按稳定镜号匹配；旧冻结顺序仍可查。"
+    },
+    {
+      "id": "PF23",
+      "category": "HOST_EXISTING",
+      "topic": "专业反推实际写入与只读观察",
+      "positiveCategory": "HOST_EXISTING",
+      "positive": "仅观察的面部项不可当采用项；已证实的保护归专业反推原入口。",
+      "negativeCategory": "HOST_EXISTING",
+      "negative": "只采用允许且确认的短发项；展示其他观察不改变草稿。"
+    },
+    {
+      "id": "PF24",
+      "category": "AGENT_SEMANTIC",
+      "topic": "专业术语的非唯一映射",
+      "positiveCategory": "AGENT_SEMANTIC",
+      "positive": "景别可映射到多个选项时列出视野/裁切差异，等待确认。不能虚构识别概率。",
+      "negativeCategory": "HOST_EXISTING",
+      "negative": "唯一匹配仍须注册库版本和显式采用；结果不应推导人物身份。"
+    }
+  ],
+  "additional": [
+    {
+      "id": "N4-X1",
+      "category": "HOST_EXISTING",
+      "judgment": "人物卡取消勾选，仅依据本镜有效选择；旧锁不激活旧照片。"
+    },
+    {
+      "id": "N4-X2",
+      "category": "AGENT_SEMANTIC",
+      "judgment": "两名角色分别采用妆发，先区分人物实例再比较。"
+    },
+    {
+      "id": "N4-X3",
+      "category": "AGENT_SEMANTIC",
+      "judgment": "前景摄影与背景油画分叶区；仍需逐区许可。"
+    },
+    {
+      "id": "N4-X4",
+      "category": "HOST_EXISTING",
+      "judgment": "保留旧观察，按当前草稿重看差异；证据限专业反推入口。"
+    },
+    {
+      "id": "N4-X5",
+      "category": "UNKNOWN",
+      "judgment": "原件仅模拟读取。导演纯读端点未注册，不调用 LookWriter.open/inspect。"
+    },
+    {
+      "id": "N4-X6",
+      "category": "UNKNOWN",
+      "judgment": "疑似越权而无法定位人物或区域；保留未知，先问来源，无写入口。"
+    },
+    {
+      "id": "N4-X7",
+      "category": "AGENT_SEMANTIC",
+      "judgment": "用户可收起本轮颗粒取舍提醒，提醒不产生硬错误或永久改动。"
+    },
+    {
+      "id": "N4-X8",
+      "category": "HOST_EXISTING",
+      "judgment": "沿原冻结任务 ID 核查；旧任务不受新提示词影响，无自动重试。"
+    }
+  ]
+}
