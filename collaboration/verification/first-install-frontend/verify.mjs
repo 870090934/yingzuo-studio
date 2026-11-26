@@ -295,6 +295,46 @@ try{
     assert.equal(await action('展开创作助手').evaluate(el=>document.activeElement===el),true);
   }
   results.GA40='五种宽度键盘进入与退出，焦点返回原入口，助手未引入横向溢出';
+  if(process.argv.includes('--active-look')){
+    const prior=(await ask('state')).draft;
+    await ask('prefs.save',{prefs:{quick:{provider:'codex',count:1,batch:'variants'}}});
+    assert.equal((await ask('draft.save',{...prior,expectedDraft:prior,prompt:body,
+      inputs:{source:true,identity:true,recipe:true,decompose:false,white:false}})).saved,true);
+    const directory=await ask('portraitLook.open',{schema:2});
+    const look=directory.looks.find(item=>item.id.toUpperCase()==='PS01');
+    assert.ok(look);
+    const choice={creationKey:directory.creationKey,look:{id:look.id,revision:look.revision},mode:'short',picked:[]};
+    const inspection=await ask('portraitLook.inspect',{schema:2,choice});
+    const row=inspection.differences.find(item=>item.source==='selection'&&item.owner==='camera_variation'&&!item.reason);
+    assert.ok(row);
+    const chosen=await ask('portraitLook.inspect',{schema:2,choice:{...choice,picked:[row.id]}});
+    assert.ok(chosen.approval);
+    const adoption=await ask('portraitLook.dispatch',{schema:2,operation:{creationKey:directory.creationKey,
+      action:'apply',requestId:crypto.randomUUID(),approval:chosen.approval}});
+    assert.equal(adoption.state,'applied');
+    await page.reload();
+    await page.evaluate(()=>{
+      const original=chrome.runtime.sendMessage.bind(chrome.runtime);
+      chrome.runtime.sendMessage=async(message,...args)=>{
+        const reply=await original(message,...args);
+        if(message?.op==='agent.budget')window.__lookBudget={request:message.request,reply};
+        return reply;
+      };
+    });
+    await action('核对提示词与参考预算').press('Enter');
+    await action('核对本次输入',budget).press('Enter');
+    await budget.getByText(/已核对本地上限/).waitFor();
+    const trace=await page.evaluate(()=>window.__lookBudget);
+    const frozen=(await ask('portraitLook.generationPreview',{schema:1,request:trace.request})).frozen;
+    const [rowBudget]=trace.reply.data;
+    assert.ok(frozen.receiptIds.includes(adoption.receiptId));
+    assert.equal(rowBudget.promptDigest,hash(Buffer.from(frozen.channelText,'utf8')));
+    assert.equal(rowBudget.ratio,frozen.ratio);
+    assert.deepEqual(rowBudget.orderedImages.map(item=>item.assetId),frozen.attachments.map(item=>item.asset.id));
+    assert.equal((await ask('state')).jobs.length,0);
+    await page.screenshot({path:join(evidence,'已采用Look冻结预算.png'),animations:'disabled'});
+    results.PBActiveLook='PS01 已采用后，正常工作台预算的包装正文散列、画幅和逐图顺序与原生成确认的冻结数据一致；零作业';
+  }
   assert.deepEqual(external,[]);
   assert.deepEqual(errors,[]);
   report.status='PASS';
