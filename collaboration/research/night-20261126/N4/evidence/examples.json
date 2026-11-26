@@ -1,0 +1,315 @@
+[
+  {
+    "source": "A03+N2-19",
+    "interpretation": "离线示例文案",
+    "issues": [
+      {
+        "ruleId": "PF02",
+        "level": "CONFIRM",
+        "subtype": "旧卡描述来源",
+        "scope": "本镜/人物A/皮肤/最终正文",
+        "evidence": [
+          "人物描述（辅助）：旧卡肤色必须为深铜色，肤质必须重度磨皮。",
+          [
+            [
+              "skin_surface",
+              [
+                "TX03"
+              ]
+            ]
+          ],
+          "即使保留列表只有人物，旧卡肤色与发型描述仍随身份进入正文。关闭身份后文字和人物附件均消失。"
+        ],
+        "draftRevision": "research-view-r1/A03+N2-19",
+        "coverage": "PARTIAL",
+        "message": "当前只用卡片保留人物，但旧卡的肤色和磨皮描述仍在发送正文里。",
+        "choices": [
+          "展开原文与 TX03",
+          "返回工作台调整本次输入",
+          "暂缓生成并保留草稿"
+        ],
+        "autoApply": false
+      }
+    ],
+    "coverage": {
+      "currentHost": "结构化保脸已有保护；旧卡辅助描述进入正文，不能把历史原文投影视为当次授权"
+    },
+    "unknowns": [
+      "当前版本没有按字段剥离这段旧卡原文；像素效果未知"
+    ]
+  },
+  {
+    "source": "A11",
+    "interpretation": "离线示例文案",
+    "issues": [
+      {
+        "ruleId": "PF16",
+        "level": "WARN",
+        "subtype": "视觉取舍",
+        "scope": "本镜/全幅/成像及后期",
+        "evidence": [
+          "数字噪点：数字噪点采用强烈高感噪点，与设备、曝光及实际拍摄条件协调。",
+          "胶片颗粒：胶片颗粒采用高感胶片颗粒，与设备、曝光及实际拍摄条件协调。",
+          "降噪程度：降噪程度采用强降噪，与设备、曝光及实际拍摄条件协调。",
+          {
+            "existingIssues": []
+          }
+        ],
+        "draftRevision": "research-view-r1/A11",
+        "coverage": "PARTIAL",
+        "message": "这次同时要求强烈高感噪点和强降噪。希望优先保留哪种质感？",
+        "choices": [
+          "保留当前选择",
+          "打开画质查看噪点和降噪",
+          "仅本轮收起"
+        ],
+        "autoApply": false
+      }
+    ],
+    "coverage": {
+      "currentHost": "已有画质上下文提示，强噪点/强降噪样例 issues 为空；后加胶片颗粒可以共存"
+    },
+    "unknowns": [
+      "胶片颗粒可在降噪后添加；无法从文字判断最终像素"
+    ]
+  },
+  {
+    "source": "A14",
+    "interpretation": "离线示例文案",
+    "issues": [
+      {
+        "ruleId": "PF09",
+        "level": "CONFIRM",
+        "subtype": "特效文字目标；窗为同类扩展对照",
+        "scope": "本镜/视觉特效/W01 超大白窗",
+        "evidence": [
+          {
+            "remaining": [
+              "S01"
+            ],
+            "compiledTarget": "W01 超大白窗"
+          }
+        ],
+        "draftRevision": "research-view-r1/A14",
+        "coverage": "PARTIAL",
+        "message": "场景列表已移除这扇窗，窗雾仍引用原名称。",
+        "choices": [
+          "确认底图中已有该物件",
+          "打开特效重新指定对象",
+          "返回继续编辑"
+        ],
+        "autoApply": false
+      }
+    ],
+    "coverage": {
+      "currentHost": "自由文字指向已移除窗或镜仍可编译；不能据此断言图内无镜"
+    },
+    "unknowns": [
+      "自由文字没有结构化外键，无法判断底图中的窗是否存在"
+    ]
+  },
+  {
+    "source": "A15",
+    "interpretation": "离线示例文案",
+    "issues": [
+      {
+        "ruleId": "PF09",
+        "level": "CONFIRM",
+        "subtype": "特效文字目标",
+        "scope": "本镜/视觉特效/M01 矩形穿衣镜",
+        "evidence": [
+          {
+            "remaining": [
+              "O08",
+              "S02",
+              "A01"
+            ],
+            "compiledTarget": "M01 矩形穿衣镜"
+          }
+        ],
+        "draftRevision": "research-view-r1/A15",
+        "coverage": "PARTIAL",
+        "message": "场景列表已移除这面镜子，倒影特效仍引用原名称。",
+        "choices": [
+          "确认底图中已有该物件",
+          "打开特效重新指定对象",
+          "返回继续编辑"
+        ],
+        "autoApply": false
+      }
+    ],
+    "coverage": {
+      "currentHost": "自由文字指向已移除窗或镜仍可编译；不能据此断言图内无镜"
+    },
+    "unknowns": [
+      "自由文字没有结构化外键，无法判断底图中的镜是否存在"
+    ]
+  },
+  {
+    "source": "A06",
+    "interpretation": "离线示例文案",
+    "issues": [
+      {
+        "ruleId": "PF08",
+        "level": "BLOCK",
+        "subtype": "宿主结构化引用错误；关联规则用于导航",
+        "scope": "本镜/姿态/坐姿支撑",
+        "evidence": [
+          "奶油粉低背双人沙发",
+          "PE_BASE_SIT",
+          "Error: 身体支撑「奶油粉低背双人沙发」已不在当前场景。请恢复该物件，或在姿态配置器重新指定接触或取消该动作"
+        ],
+        "draftRevision": "research-view-r1/A06",
+        "coverage": "PARTIAL",
+        "message": "身体支撑「奶油粉低背双人沙发」已不在当前场景。请恢复该物件，或在姿态配置器重新指定接触或取消该动作",
+        "choices": [
+          "返回场景恢复原物件",
+          "在姿态中重选接触对象",
+          "保留草稿稍后处理"
+        ],
+        "autoApply": false
+      }
+    ],
+    "coverage": {
+      "currentHost": "已绑定支撑物删除时宿主硬拒；未绑定文字坐姿可坐地，单靠文字需问"
+    },
+    "unknowns": [
+      "此门禁仅适用于已显式绑定的物件"
+    ]
+  },
+  {
+    "source": "A07",
+    "interpretation": "离线示例文案",
+    "issues": [
+      {
+        "ruleId": "PF10",
+        "level": "BLOCK",
+        "subtype": "宿主结构化引用错误；关联规则用于导航",
+        "scope": "本镜/姿态/右手抓握",
+        "evidence": [
+          "素色折扇",
+          "PE_R_HAND_GRIP",
+          "Error: 右手接触「素色折扇」已不在当前场景。请恢复该物件，或在姿态配置器重新指定接触或取消该动作"
+        ],
+        "draftRevision": "research-view-r1/A07",
+        "coverage": "MISSING",
+        "message": "右手接触「素色折扇」已不在当前场景。请恢复该物件，或在姿态配置器重新指定接触或取消该动作",
+        "choices": [
+          "返回场景恢复原物件",
+          "在姿态中重选接触对象",
+          "保留草稿稍后处理"
+        ],
+        "autoApply": false
+      }
+    ],
+    "coverage": {
+      "currentHost": "同一右手合成冲突正文可并存；结构化抓握锚点已有检查，未覆盖双手插兜自由文"
+    },
+    "unknowns": [
+      "此门禁仅适用于已显式绑定的物件"
+    ]
+  },
+  {
+    "source": "A21",
+    "interpretation": "离线示例文案",
+    "issues": [
+      {
+        "ruleId": "PF04",
+        "level": "BLOCK",
+        "subtype": "宿主拒绝旧预览",
+        "scope": "专业反推/当前草稿/逐项采用",
+        "evidence": [
+          {
+            "staleRejected": true,
+            "explicitFieldAdoption": true
+          }
+        ],
+        "draftRevision": "research-view-r1/A21",
+        "coverage": "COVERED",
+        "message": "预览后草稿有了新编辑。重新核对差异后再采用。",
+        "choices": [
+          "重新读取草稿并预览",
+          "只看原任务",
+          "返回保留现有编辑"
+        ],
+        "autoApply": false
+      }
+    ],
+    "coverage": {
+      "currentHost": "专业反推实际过期预览拒绝；覆盖范围止于该入口"
+    },
+    "unknowns": [
+      "原捕获未记录数值修订号"
+    ]
+  },
+  {
+    "source": "M13+A10",
+    "interpretation": "离线示例文案",
+    "issues": [
+      {
+        "ruleId": "PF05",
+        "level": "CONFIRM",
+        "subtype": "绑定错位已观测；缺宿主拦截",
+        "scope": "组合采用/灯A与灯B/颜色",
+        "evidence": [
+          {
+            "caseId": "M13",
+            "finding": "GAP_REPRODUCED",
+            "acceptedAndStored": true,
+            "actualLayer": "lamp-B",
+            "bindingTarget": "lamp-A"
+          },
+          {
+            "directLampLock": true
+          }
+        ],
+        "draftRevision": "research-view-r1/M13+A10",
+        "coverage": "PARTIAL",
+        "message": "灯的顺序变了。组合记录指向灯 A，保存值却落在灯 B。先核对两盏灯。",
+        "choices": [
+          "分别打开两盏灯比较",
+          "取消本次组合并返回",
+          "按灯 ID 重新选择"
+        ],
+        "autoApply": false
+      }
+    ],
+    "coverage": {
+      "currentHost": "单灯锁与相机锁有证；组合重排可错绑，不可推断全部入口都保锁"
+    },
+    "unknowns": [
+      "未验证一般组合中自动修复错位；不是灯已删除"
+    ]
+  },
+  {
+    "source": "N2-10+A07",
+    "interpretation": "离线示例文案",
+    "issues": [
+      {
+        "ruleId": "PF10",
+        "level": "CONFIRM",
+        "subtype": "跨库同镜动作",
+        "scope": "同镜/一个人物/右手/姿态及服装",
+        "evidence": [
+          "快照同时接受右手持扇与双手插兜，现有校验没有拦截自由文字的跨库冲突。",
+          "指定注册展示台后允许触碰，试图抓握或撤去展示台时检测到冲突。"
+        ],
+        "draftRevision": "research-view-r1/N2-10+A07",
+        "coverage": "MISSING",
+        "message": "右手持扇和双手插兜都进入本镜正文。这是同一瞬间，还是前后两个动作？",
+        "choices": [
+          "保留扇子并调整右手动作",
+          "说明动作先后",
+          "返回查看两处原文"
+        ],
+        "autoApply": false
+      }
+    ],
+    "coverage": {
+      "currentHost": "同一右手合成冲突正文可并存；结构化抓握锚点已有检查，未覆盖双手插兜自由文"
+    },
+    "unknowns": [
+      "只从文字无法判断动态时序，已绑定道具缺失另走宿主门禁"
+    ]
+  }
+]

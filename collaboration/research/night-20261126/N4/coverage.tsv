@@ -1,0 +1,25 @@
+rule	coverage	owner	code	support	boundary
+PF01	PARTIAL	参考选择与任务冻结	src/shared/domain.ts#snapshotReferences	A04/A13/A17	已覆盖勾选及冻结顺序；缺注入未选身份附件后通道拒发的独立实测
+PF02	PARTIAL	人物卡和面部形态	src/shared/face-morphology.ts#faceBlockForIdentity	A01/A02/A03/N2-19	结构化保脸已有保护；旧卡辅助描述进入正文，不能把历史原文投影视为当次授权
+PF03	NOT_RECOMMENDED	妆造与人物	src/shared/face-morphology.ts#combineMakeupBlocks	A02	不推荐仅凭Bob选项自动预警；有明确遮挡要求可给本轮可忽略建议
+PF04	COVERED	专业反推采用与草稿CAS	src/background/professional-reverse-adoption.ts#ProfessionalReverseAdoption	A21	专业反推实际过期预览拒绝；覆盖范围止于该入口
+PF05	PARTIAL	参数owner与组合应用	src/shared/color/mapping.ts#applyColors	A09/A10/M13	单灯锁与相机锁有证；组合重排可错绑，不可推断全部入口都保锁
+PF06	PARTIAL	作品修改与任务	src/shared/domain.ts#makeSnapshot	A27/A30	已验证唯一底图及合法附加图；本轮未构造损坏编辑请求的真实拒绝
+PF07	PARTIAL	任务恢复和通道	src/background/jobs.ts#JobManager	A19	实测一次未知任务按原ID核对；未穷举全部通道重提与并行合法情形
+PF08	PARTIAL	姿态与场景	src/shared/scene-styling.ts#scenePoseIssue	A06/N2-17	已绑定支撑物删除时宿主硬拒；未绑定文字坐姿可坐地，单靠文字需问
+PF09	PARTIAL	视觉特效与场景	src/shared/visual-effects.ts#previewVisualEffects	A14/A15	自由文字指向已移除窗或镜仍可编译；不能据此断言图内无镜
+PF10	MISSING	服装与姿态	src/shared/scene-styling.ts#scenePoseIssue	A07/N2-10	同一右手合成冲突正文可并存；结构化抓握锚点已有检查，未覆盖双手插兜自由文
+PF11	PARTIAL	独立灯源与配色	src/shared/color/mapping.ts#applyColors	A10/M13	直接绑定按ID替换互斥色彩；不同灯不冲突，重排组合另有错绑
+PF12	PARTIAL	颜色映射灯源地址	src/shared/color/mapping.ts#validateBinding	A10/M13	存在target_id但错落到B亦属地址错误；未复现灯ID彻底不存在仍发送
+PF13	NOT_RECOMMENDED	镜头与分镜	src/shared/storyboard.ts#storyboardDirection	A08/A16	不推荐只凭词语同时出现警告，全身与人脸可跨镜；单镜硬要求互斥时仅提示
+PF14	PARTIAL	镜头画幅与任务冻结	src/shared/storyboard.ts#storyboardFormat	A09/A18/A29	实际保留锁定画幅及旧快照；用户开启新一镜改变画幅应允许
+PF15	PARTIAL	色彩分析与光源映射	src/shared/color/mapping.ts#bind	A10	用户显式绑定可见色；没有从像素得出真实灯色的证据，自动物理反演不推荐
+PF16	PARTIAL	画质与灯光	src/shared/image-quality.ts#qualityContextWarnings	A11	已有画质上下文提示，强噪点/强降噪样例 issues 为空；后加胶片颗粒可以共存
+PF17	PARTIAL	艺术表现区域与身份授权	src/shared/art-style/recipe.ts#artContextIssue	A12/A13	实际背景保留人物；像素遮罩质量和所有越界输入未验，文字猜测不能判越权
+PF18	PARTIAL	艺术表现主辅裁决	src/shared/art-style/arbitrate.ts#selectCandidate	A12/A13	已有区域仲裁；没有所有自由文字主导竞争的可靠判定
+PF19	PARTIAL	服装锚点与冻结	src/shared/wardrobe.ts#makeWardrobeBlock	A05/N2-01	具体衣装事实进入长短文有证，未验证各路径发送前删除任一锚点均被硬拒
+PF20	PARTIAL	姿态参考与编译用途	src/shared/domain.ts#generationPrompt	A04/A27	实际附件和用途可回读；无证据仅凭图上衣服决定模型采用来源
+PF21	PARTIAL	分镜与身份绑定	src/shared/storyboard.ts#freezeStoryboard	A16/A18	验证单一角色复制及重排，缺多人物实际错绑的宿主回归
+PF22	PARTIAL	逐镜目标与冻结	src/shared/storyboard.ts#storyboardShotIssue	A17/A18	有效镜头ID不随序号改变有证，过期逐镜采用专门输入未实测
+PF23	COVERED	专业反推逐项采用	src/background/professional-reverse-adoption.ts#ProfessionalReverseAdoption	A20/A21	仅指专业反推入口；观察项与明确逐项采用在隔离浏览器实测
+PF24	PARTIAL	反推字段匹配与参数owner	src/shared/professional-reverse.ts#matchProfessionalObservation	A20	别名匹配及人工处理有入口；视觉歧义无统计真值，不能生成伪置信率

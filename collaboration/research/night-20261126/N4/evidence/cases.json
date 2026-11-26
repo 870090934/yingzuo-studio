@@ -1,0 +1,831 @@
+[
+  {
+    "id": "PF01-P",
+    "scenario": "实际请求存在未授权的参考ID",
+    "inputs": {
+      "实际附件": [
+        "face-A",
+        "ref-B"
+      ],
+      "参与名册": [
+        "face-A"
+      ]
+    },
+    "offlineActual": "BLOCK",
+    "sourceExpectation": "BLOCK",
+    "relatedEvidence": "A04/A13/A17",
+    "coverageBoundary": "已覆盖勾选及冻结顺序；缺注入未选身份附件后通道拒发的独立实测",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF01-N",
+    "scenario": "只在请求真正包含未选图时阻断；未勾选图存在资产库不算冲突",
+    "inputs": {
+      "实际附件": [
+        "face-A"
+      ],
+      "参与名册": [
+        "face-A"
+      ]
+    },
+    "offlineActual": "NONE",
+    "sourceExpectation": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+    "relatedEvidence": "A04/A13/A17",
+    "coverageBoundary": "已覆盖勾选及冻结顺序；缺注入未选身份附件后通道拒发的独立实测",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF02-P",
+    "scenario": "已有身份模式的有效写入覆盖未获授权的身份属性",
+    "inputs": {
+      "实际改写属性": [
+        "眼距"
+      ],
+      "当次人物权限": [
+        "眼线"
+      ]
+    },
+    "offlineActual": "BLOCK",
+    "sourceExpectation": "BLOCK",
+    "relatedEvidence": "A01/A02/A03/N2-19",
+    "coverageBoundary": "结构化保脸已有保护；旧卡辅助描述进入正文，不能把历史原文投影视为当次授权",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF02-N",
+    "scenario": "妆容与发型改变不自动等于改身份；自由文本仅疑似则CONFIRM",
+    "inputs": {
+      "实际改写属性": [
+        "眼线",
+        "发型"
+      ],
+      "当次人物权限": [
+        "眼线",
+        "发型"
+      ]
+    },
+    "offlineActual": "NONE",
+    "sourceExpectation": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+    "relatedEvidence": "A01/A02/A03/N2-19",
+    "coverageBoundary": "结构化保脸已有保护；旧卡辅助描述进入正文，不能把历史原文投影视为当次授权",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF03-P",
+    "scenario": "发型建议可能改变面部观感或遮挡",
+    "inputs": {
+      "造型": "遮眼刘海",
+      "明确展示要求": "双眼完整可见"
+    },
+    "offlineActual": "WARN",
+    "sourceExpectation": "WARN",
+    "relatedEvidence": "A02",
+    "coverageBoundary": "不推荐仅凭Bob选项自动预警；有明确遮挡要求可给本轮可忽略建议",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF03-N",
+    "scenario": "不从刘海遮挡断言真实面部变形",
+    "inputs": {
+      "造型": "齐颌短发",
+      "明确展示要求": "保留面部结构"
+    },
+    "offlineActual": "NONE",
+    "sourceExpectation": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+    "relatedEvidence": "A02",
+    "coverageBoundary": "不推荐仅凭Bob选项自动预警；有明确遮挡要求可给本轮可忽略建议",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF04-P",
+    "scenario": "待采用预览的基线版本与当前草稿不一致",
+    "inputs": {
+      "预览修订": 5,
+      "当前修订": 6
+    },
+    "offlineActual": "BLOCK",
+    "sourceExpectation": "BLOCK",
+    "relatedEvidence": "A21",
+    "coverageBoundary": "专业反推实际过期预览拒绝；覆盖范围止于该入口",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF04-N",
+    "scenario": "旧结果仍可查看，不自动覆盖新草稿",
+    "inputs": {
+      "预览修订": 6,
+      "当前修订": 6
+    },
+    "offlineActual": "NONE",
+    "sourceExpectation": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+    "relatedEvidence": "A21",
+    "coverageBoundary": "专业反推实际过期预览拒绝；覆盖范围止于该入口",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF05-P",
+    "scenario": "拟应用的差异实际改动已锁字段",
+    "inputs": {
+      "变更键": [
+        "lamp-A/LC"
+      ],
+      "锁定键": [
+        "lamp-A/LC"
+      ]
+    },
+    "offlineActual": "BLOCK",
+    "sourceExpectation": "BLOCK",
+    "relatedEvidence": "A09/A10/M13",
+    "coverageBoundary": "单灯锁与相机锁有证；组合重排可错绑，不可推断全部入口都保锁",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF05-N",
+    "scenario": "自由文本暗示锁冲突则CONFIRM；未采用的建议不阻断",
+    "inputs": {
+      "变更键": [
+        "lamp-B/LC"
+      ],
+      "锁定键": [
+        "lamp-A/LC"
+      ]
+    },
+    "offlineActual": "NONE",
+    "sourceExpectation": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+    "relatedEvidence": "A09/A10/M13",
+    "coverageBoundary": "单灯锁与相机锁有证；组合重排可错绑，不可推断全部入口都保锁",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF06-P",
+    "scenario": "已有作品局改缺少唯一有效编辑底图",
+    "inputs": {
+      "任务模式": "edit",
+      "有效底图数": 0
+    },
+    "offlineActual": "BLOCK",
+    "sourceExpectation": "BLOCK",
+    "relatedEvidence": "A27/A30",
+    "coverageBoundary": "已验证唯一底图及合法附加图；本轮未构造损坏编辑请求的真实拒绝",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF06-N",
+    "scenario": "普通生成及合法附加修改参考不被误阻断",
+    "inputs": {
+      "任务模式": "edit",
+      "有效底图数": 1
+    },
+    "offlineActual": "NONE",
+    "sourceExpectation": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+    "relatedEvidence": "A27/A30",
+    "coverageBoundary": "已验证唯一底图及合法附加图；本轮未构造损坏编辑请求的真实拒绝",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF07-P",
+    "scenario": "旧请求仍待核对而拟自动创建重复付费请求",
+    "inputs": {
+      "待核对原操作": "op-18",
+      "新派发操作": "op-18"
+    },
+    "offlineActual": "BLOCK",
+    "sourceExpectation": "BLOCK",
+    "relatedEvidence": "A19",
+    "coverageBoundary": "实测一次未知任务按原ID核对；未穷举全部通道重提与并行合法情形",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF07-N",
+    "scenario": "用户合法独立生图或并行任务不阻断",
+    "inputs": {
+      "待核对原操作": "op-18",
+      "新派发操作": "op-19"
+    },
+    "offlineActual": "NONE",
+    "sourceExpectation": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+    "relatedEvidence": "A19",
+    "coverageBoundary": "实测一次未知任务按原ID核对；未穷举全部通道重提与并行合法情形",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF08-P",
+    "scenario": "坐姿要求依赖支撑物，但未识别支撑归属",
+    "inputs": {
+      "接触要求": "坐上沙发",
+      "支撑归属": null
+    },
+    "offlineActual": "CONFIRM",
+    "sourceExpectation": "CONFIRM",
+    "relatedEvidence": "A06/N2-17",
+    "coverageBoundary": "已绑定支撑物删除时宿主硬拒；未绑定文字坐姿可坐地，单靠文字需问",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF08-N",
+    "scenario": "坐地、悬浮艺术或看不见椅子不直接判错",
+    "inputs": {
+      "接触要求": "坐地",
+      "支撑归属": "地面"
+    },
+    "offlineActual": "NONE",
+    "sourceExpectation": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+    "relatedEvidence": "A06/N2-17",
+    "coverageBoundary": "已绑定支撑物删除时宿主硬拒；未绑定文字坐姿可坐地，单靠文字需问",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF09-P",
+    "scenario": "反射姿态/构图依赖镜面但对象未解析",
+    "inputs": {
+      "要求反射": true,
+      "有效镜面": [],
+      "来源已确认": false
+    },
+    "offlineActual": "CONFIRM",
+    "sourceExpectation": "CONFIRM",
+    "relatedEvidence": "A14/A15",
+    "coverageBoundary": "自由文字指向已移除窗或镜仍可编译；不能据此断言图内无镜",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF09-N",
+    "scenario": "不要求普通场景额外建立镜面资产",
+    "inputs": {
+      "要求反射": true,
+      "有效镜面": [],
+      "来源已确认": true
+    },
+    "offlineActual": "NONE",
+    "sourceExpectation": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+    "relatedEvidence": "A14/A15",
+    "coverageBoundary": "自由文字指向已移除窗或镜仍可编译；不能据此断言图内无镜",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF10-P",
+    "scenario": "同一人同一时间同一只手存在相互排斥的握持要求",
+    "inputs": {
+      "手部要求1": "A/右手/持扇",
+      "手部要求2": "A/双手/插兜",
+      "同时刻": true
+    },
+    "offlineActual": "CONFIRM",
+    "sourceExpectation": "CONFIRM",
+    "relatedEvidence": "A07/N2-10",
+    "coverageBoundary": "同一右手合成冲突正文可并存；结构化抓握锚点已有检查，未覆盖双手插兜自由文",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF10-N",
+    "scenario": "可同时握两件小物、镜像画面及连续动作不能简单判错",
+    "inputs": {
+      "手部要求1": "A/右手/持扇",
+      "手部要求2": "A/双手/插兜",
+      "同时刻": false
+    },
+    "offlineActual": "NONE",
+    "sourceExpectation": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+    "relatedEvidence": "A07/N2-10",
+    "coverageBoundary": "同一右手合成冲突正文可并存；结构化抓握锚点已有检查，未覆盖双手插兜自由文",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF11-P",
+    "scenario": "同一灯源同一时段对互斥色彩控制模式均有请求",
+    "inputs": {
+      "色温目标": "A@曝光1",
+      "RGB目标": "A@曝光1"
+    },
+    "offlineActual": "CONFIRM",
+    "sourceExpectation": "CONFIRM",
+    "relatedEvidence": "A10/M13",
+    "coverageBoundary": "直接绑定按ID替换互斥色彩；不同灯不冲突，重排组合另有错绑",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF11-N",
+    "scenario": "不同灯源、暖主体冷环境或综合色均可共存",
+    "inputs": {
+      "色温目标": "A@曝光1",
+      "RGB目标": "B@曝光1"
+    },
+    "offlineActual": "NONE",
+    "sourceExpectation": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+    "relatedEvidence": "A10/M13",
+    "coverageBoundary": "直接绑定按ID替换互斥色彩；不同灯不冲突，重排组合另有错绑",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF12-P",
+    "scenario": "有效的已绑定灯源ID不存在于当前有效场景",
+    "inputs": {
+      "已绑定灯ID": "lamp-A",
+      "有效灯ID": [
+        "lamp-B"
+      ]
+    },
+    "offlineActual": "BLOCK",
+    "sourceExpectation": "BLOCK",
+    "relatedEvidence": "A10/M13",
+    "coverageBoundary": "存在target_id但错落到B亦属地址错误；未复现灯ID彻底不存在仍发送",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF12-N",
+    "scenario": "纯文字新灯光设定并非悬空ID；不要要求虚构灯ID",
+    "inputs": {
+      "已绑定灯ID": null,
+      "有效灯ID": [
+        "lamp-B"
+      ]
+    },
+    "offlineActual": "NONE",
+    "sourceExpectation": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+    "relatedEvidence": "A10/M13",
+    "coverageBoundary": "存在target_id但错落到B亦属地址错误；未复现灯ID彻底不存在仍发送",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF13-P",
+    "scenario": "同一最终画面同时强调全身与面部极近景",
+    "inputs": {
+      "全身主构图": "shot-1/final",
+      "面部极近景主构图": "shot-1/final"
+    },
+    "offlineActual": "WARN",
+    "sourceExpectation": "WARN",
+    "relatedEvidence": "A08/A16",
+    "coverageBoundary": "不推荐只凭词语同时出现警告，全身与人脸可跨镜；单镜硬要求互斥时仅提示",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF13-N",
+    "scenario": "不同分镜、环境肖像与高像素裁切可合理并存",
+    "inputs": {
+      "全身主构图": "shot-1/final",
+      "面部极近景主构图": "shot-2/final"
+    },
+    "offlineActual": "NONE",
+    "sourceExpectation": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+    "relatedEvidence": "A08/A16",
+    "coverageBoundary": "不推荐只凭词语同时出现警告，全身与人脸可跨镜；单镜硬要求互斥时仅提示",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF14-P",
+    "scenario": "冻结画幅与当前要求不一致，可能存在旧任务继承冲突",
+    "inputs": {
+      "模式": "沿用原任务",
+      "原冻结画幅": "3:4",
+      "要求画幅": "16:9"
+    },
+    "offlineActual": "CONFIRM",
+    "sourceExpectation": "CONFIRM",
+    "relatedEvidence": "A09/A18/A29",
+    "coverageBoundary": "实际保留锁定画幅及旧快照；用户开启新一镜改变画幅应允许",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF14-N",
+    "scenario": "普通新生成改变画幅不算冲突；实际篡改冻结值才BLOCK",
+    "inputs": {
+      "模式": "新创作",
+      "原冻结画幅": "3:4",
+      "要求画幅": "16:9"
+    },
+    "offlineActual": "NONE",
+    "sourceExpectation": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+    "relatedEvidence": "A09/A18/A29",
+    "coverageBoundary": "实际保留锁定画幅及旧快照；用户开启新一镜改变画幅应允许",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF15-P",
+    "scenario": "将照片可见像素色推断为灯具真实发光颜色",
+    "inputs": {
+      "证据": "像素HEX",
+      "用途": "认定真实灯色"
+    },
+    "offlineActual": "CONFIRM",
+    "sourceExpectation": "CONFIRM",
+    "relatedEvidence": "A10",
+    "coverageBoundary": "用户显式绑定可见色；没有从像素得出真实灯色的证据，自动物理反演不推荐",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF15-N",
+    "scenario": "不由HEX反推物理光谱",
+    "inputs": {
+      "证据": "像素HEX",
+      "用途": "用户明确设计灯色"
+    },
+    "offlineActual": "NONE",
+    "sourceExpectation": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+    "relatedEvidence": "A10",
+    "coverageBoundary": "用户显式绑定可见色；没有从像素得出真实灯色的证据，自动物理反演不推荐",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF16-P",
+    "scenario": "要求可见胶片颗粒同时无任何颗粒或噪点",
+    "inputs": {
+      "粒状正要求": "最终所有颗粒可见",
+      "粒状负要求": "最终无任何颗粒"
+    },
+    "offlineActual": "WARN",
+    "sourceExpectation": "WARN",
+    "relatedEvidence": "A11",
+    "coverageBoundary": "已有画质上下文提示，强噪点/强降噪样例 issues 为空；后加胶片颗粒可以共存",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF16-N",
+    "scenario": "高ISO降噪与胶片颗粒叠加可合理共存",
+    "inputs": {
+      "粒状正要求": "叠加胶片颗粒",
+      "粒状负要求": "先降传感器噪声"
+    },
+    "offlineActual": "NONE",
+    "sourceExpectation": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+    "relatedEvidence": "A11",
+    "coverageBoundary": "已有画质上下文提示，强噪点/强降噪样例 issues 为空；后加胶片颗粒可以共存",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF17-P",
+    "scenario": "有效写入超出已明确许可的艺术处理区域",
+    "inputs": {
+      "实际处理区域": [
+        "背景",
+        "脸"
+      ],
+      "授权区域": [
+        "背景"
+      ]
+    },
+    "offlineActual": "BLOCK",
+    "sourceExpectation": "BLOCK",
+    "relatedEvidence": "A12/A13",
+    "coverageBoundary": "实际背景保留人物；像素遮罩质量和所有越界输入未验，文字猜测不能判越权",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF17-N",
+    "scenario": "只读全脸建议或未采用候选不算越权；模糊边界CONFIRM",
+    "inputs": {
+      "实际处理区域": [
+        "背景"
+      ],
+      "授权区域": [
+        "背景"
+      ]
+    },
+    "offlineActual": "NONE",
+    "sourceExpectation": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+    "relatedEvidence": "A12/A13",
+    "coverageBoundary": "实际背景保留人物；像素遮罩质量和所有越界输入未验，文字猜测不能判越权",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF18-P",
+    "scenario": "多个艺术表现方法在同一区域、同一阶段争夺主导",
+    "inputs": {
+      "主媒介甲区域阶段": "背景/终稿",
+      "主媒介乙区域阶段": "背景/终稿"
+    },
+    "offlineActual": "CONFIRM",
+    "sourceExpectation": "CONFIRM",
+    "relatedEvidence": "A12/A13",
+    "coverageBoundary": "已有区域仲裁；没有所有自由文字主导竞争的可靠判定",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF18-N",
+    "scenario": "同一画面不同区域、多层材质融合允许",
+    "inputs": {
+      "主媒介甲区域阶段": "背景/终稿",
+      "主媒介乙区域阶段": "人物/终稿"
+    },
+    "offlineActual": "NONE",
+    "sourceExpectation": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+    "relatedEvidence": "A12/A13",
+    "coverageBoundary": "已有区域仲裁；没有所有自由文字主导竞争的可靠判定",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF19-P",
+    "scenario": "最终编译的实际请求丢失明确锁定且参与的必要衣装属性",
+    "inputs": {
+      "必要锁定事实": [
+        "左胸单枚",
+        "双袖口"
+      ],
+      "实际正文事实": [
+        "左胸单枚"
+      ]
+    },
+    "offlineActual": "BLOCK",
+    "sourceExpectation": "BLOCK",
+    "relatedEvidence": "A05/N2-01",
+    "coverageBoundary": "具体衣装事实进入长短文有证，未验证各路径发送前删除任一锚点均被硬拒",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF19-N",
+    "scenario": "不要求逐字一致；语义证据不足转人工确认",
+    "inputs": {
+      "必要锁定事实": [
+        "左胸单枚",
+        "双袖口"
+      ],
+      "实际正文事实": [
+        "双袖口",
+        "左胸单枚"
+      ]
+    },
+    "offlineActual": "NONE",
+    "sourceExpectation": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+    "relatedEvidence": "A05/N2-01",
+    "coverageBoundary": "具体衣装事实进入长短文有证，未验证各路径发送前删除任一锚点均被硬拒",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF20-P",
+    "scenario": "实际使用未授权姿态参考中的发型或衣装来源",
+    "inputs": {
+      "实际声明附件用途": [
+        "姿态",
+        "服装"
+      ],
+      "允许用途": [
+        "姿态"
+      ]
+    },
+    "offlineActual": "BLOCK",
+    "sourceExpectation": "BLOCK",
+    "relatedEvidence": "A04/A27",
+    "coverageBoundary": "实际附件和用途可回读；无证据仅凭图上衣服决定模型采用来源",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF20-N",
+    "scenario": "姿态图视觉上带衣服不等于必然授权或违规",
+    "inputs": {
+      "实际声明附件用途": [
+        "姿态"
+      ],
+      "允许用途": [
+        "姿态"
+      ]
+    },
+    "offlineActual": "NONE",
+    "sourceExpectation": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+    "relatedEvidence": "A04/A27",
+    "coverageBoundary": "实际附件和用途可回读；无证据仅凭图上衣服决定模型采用来源",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF21-P",
+    "scenario": "复制镜头时有效作用域错绑到不同角色",
+    "inputs": {
+      "拍摄对象": "A",
+      "实际复制绑定对象": "B"
+    },
+    "offlineActual": "BLOCK",
+    "sourceExpectation": "BLOCK",
+    "relatedEvidence": "A16/A18",
+    "coverageBoundary": "验证单一角色复制及重排，缺多人物实际错绑的宿主回归",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF21-N",
+    "scenario": "合法复用同角色镜头不阻断",
+    "inputs": {
+      "拍摄对象": "A",
+      "实际复制绑定对象": "A"
+    },
+    "offlineActual": "NONE",
+    "sourceExpectation": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+    "relatedEvidence": "A16/A18",
+    "coverageBoundary": "验证单一角色复制及重排，缺多人物实际错绑的宿主回归",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF22-P",
+    "scenario": "待采用结果的镜头ID或版本与目标镜头不匹配",
+    "inputs": {
+      "待采用镜头修订": "shot-A/r2",
+      "当前镜头修订": "shot-A/r3"
+    },
+    "offlineActual": "BLOCK",
+    "sourceExpectation": "BLOCK",
+    "relatedEvidence": "A17/A18",
+    "coverageBoundary": "有效镜头ID不随序号改变有证，过期逐镜采用专门输入未实测",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF22-N",
+    "scenario": "重排显示序号不等于引用错误",
+    "inputs": {
+      "待采用镜头修订": "shot-A/r2",
+      "当前镜头修订": "shot-A/r2"
+    },
+    "offlineActual": "NONE",
+    "sourceExpectation": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+    "relatedEvidence": "A17/A18",
+    "coverageBoundary": "有效镜头ID不随序号改变有证，过期逐镜采用专门输入未实测",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF23-P",
+    "scenario": "仅观察/未确认反推项被实际写入草稿",
+    "inputs": {
+      "实际写入项": [
+        "观察面部",
+        "短发"
+      ],
+      "可采用且已确认项": [
+        "短发"
+      ]
+    },
+    "offlineActual": "BLOCK",
+    "sourceExpectation": "BLOCK",
+    "relatedEvidence": "A20/A21",
+    "coverageBoundary": "仅指专业反推入口；观察项与明确逐项采用在隔离浏览器实测",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF23-N",
+    "scenario": "保留只读观察、复制文字并不等于采用参数",
+    "inputs": {
+      "实际写入项": [
+        "短发"
+      ],
+      "可采用且已确认项": [
+        "短发"
+      ]
+    },
+    "offlineActual": "NONE",
+    "sourceExpectation": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+    "relatedEvidence": "A20/A21",
+    "coverageBoundary": "仅指专业反推入口；观察项与明确逐项采用在隔离浏览器实测",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF24-P",
+    "scenario": "多个近义专业选项无法凭现有证据唯一匹配",
+    "inputs": {
+      "仍合理的字段候选": [
+        "S03",
+        "S04",
+        "S05"
+      ]
+    },
+    "offlineActual": "CONFIRM",
+    "sourceExpectation": "CONFIRM",
+    "relatedEvidence": "A20",
+    "coverageBoundary": "别名匹配及人工处理有入口；视觉歧义无统计真值，不能生成伪置信率",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "PF24-N",
+    "scenario": "不虚构选项ID，不输出假精确置信率",
+    "inputs": {
+      "仍合理的字段候选": [
+        "S05"
+      ]
+    },
+    "offlineActual": "NONE",
+    "sourceExpectation": "不得仅凭原scenario标题断定原等级；按证据确定无冲突、降级或其他已命中规则",
+    "relatedEvidence": "A20",
+    "coverageBoundary": "别名匹配及人工处理有入口；视觉歧义无统计真值，不能生成伪置信率",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "N4-X1",
+    "scenario": "已取消勾选人物卡，库内仍存在旧卡锁",
+    "inputs": {
+      "selected": [],
+      "storedLock": "card-A/hair"
+    },
+    "offlineActual": "NONE",
+    "sourceExpectation": "不以未参与卡阻断",
+    "relatedEvidence": "研究夹具",
+    "coverageBoundary": "仅校验列出的输入；关系证据不能概括宿主其他路径",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "N4-X2",
+    "scenario": "两个角色分别使用不同妆发",
+    "inputs": {
+      "left": [
+        "A",
+        "shot1",
+        "发型"
+      ],
+      "right": [
+        "B",
+        "shot1",
+        "发型"
+      ]
+    },
+    "offlineActual": "NONE",
+    "sourceExpectation": "不合并为同一冲突",
+    "relatedEvidence": "研究夹具",
+    "coverageBoundary": "仅校验列出的输入；关系证据不能概括宿主其他路径",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "N4-X3",
+    "scenario": "明确背景油画、前景写实",
+    "inputs": {
+      "regions": [
+        "背景/终稿",
+        "人物/终稿"
+      ]
+    },
+    "offlineActual": "NONE",
+    "sourceExpectation": "不警告为同区竞争",
+    "relatedEvidence": "A12/A13",
+    "coverageBoundary": "仅校验列出的输入；关系证据不能概括宿主其他路径",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "N4-X4",
+    "scenario": "用户在预览后修改草稿",
+    "inputs": {
+      "shown": 5,
+      "now": 6,
+      "newPreview": 6
+    },
+    "offlineActual": "BLOCK → 重新预览",
+    "sourceExpectation": "拒绝过期应用并重新预览",
+    "relatedEvidence": "A21",
+    "coverageBoundary": "仅校验列出的输入；关系证据不能概括宿主其他路径",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "N4-X5",
+    "scenario": "Agent只查询当前诊断",
+    "inputs": {
+      "readResult": {
+        "issues": [
+          "PF16"
+        ],
+        "revision": 6
+      }
+    },
+    "offlineActual": "READ_ONLY",
+    "sourceExpectation": "无写入、无生图",
+    "relatedEvidence": "研究夹具",
+    "coverageBoundary": "仅校验列出的输入；关系证据不能概括宿主其他路径",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "N4-X6",
+    "scenario": "自由文本疑似越权但无法定位",
+    "inputs": {
+      "target": null,
+      "suspected": true
+    },
+    "offlineActual": "CONFIRM",
+    "sourceExpectation": "人工澄清；不得声称已证实或放行原硬校验",
+    "relatedEvidence": "研究夹具",
+    "coverageBoundary": "仅校验列出的输入；关系证据不能概括宿主其他路径",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "N4-X7",
+    "scenario": "WARN被本轮忽略",
+    "inputs": {
+      "ignoredForView": [
+        "PF16"
+      ]
+    },
+    "offlineActual": "WARN 本轮收起",
+    "sourceExpectation": "不修改选项与全局规则",
+    "relatedEvidence": "研究夹具",
+    "coverageBoundary": "仅校验列出的输入；关系证据不能概括宿主其他路径",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  },
+  {
+    "id": "N4-X8",
+    "scenario": "旧冻结任务仍运行",
+    "inputs": {
+      "transaction": {
+        "id": "A19",
+        "shots": 9,
+        "unknownIndex": 5,
+        "originalNativeIdQueried": true,
+        "submitCalls": 9,
+        "works": 9
+      }
+    },
+    "offlineActual": "原任务核对",
+    "sourceExpectation": "不修改历史、不中断旧请求",
+    "relatedEvidence": "A19/A29",
+    "coverageBoundary": "仅校验列出的输入；关系证据不能概括宿主其他路径",
+    "productUnifiedDiagnostic": "NOT_RUN"
+  }
+]
