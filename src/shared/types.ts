@@ -71,6 +71,7 @@ export interface Snapshot {
   modifications?: string; modificationReferences?: ModificationReference[];
   continuationPrompt?: string;
   faceEdit?: import('./face-morphology').FaceEdit;
+  faceIdentityProtected?: true;
 }
 export type JobStatus = 'queued' | 'loading' | 'reversing' | 'generating' | 'done' | 'failed' | 'cancelled' | 'interrupted';
 export type ProgressPhase = 'loading' | 'reversing' | 'generating' | 'saving';

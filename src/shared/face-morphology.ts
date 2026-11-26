@@ -1,9 +1,12 @@
 import {parameterBlocks,type ParameterBlock} from './parameter-blocks';
 import type {Creation,Snapshot} from './types';
+import {fromPreset,type Choice,type Library,type Values} from './configurator';
+import {retainLockedFields} from './parameter-locks';
+import suggestions from './parameter-libraries/face-morphology-links.json';
 
 export const FACE_ID='face_morphology';
 export const FACE_CANDIDATE_ID='face_candidate';
-const KEEP_FACE='沿用本次实际选中的人物身份参考，保留基础脸型、五官结构、正侧轮廓与自然识别特征。妆发、表情、镜头和照明按本次已采用的条件执行。';
+export const KEEP_FACE='沿用本次实际选中的人物身份参考，保留基础脸型、五官结构、正侧轮廓与自然识别特征。妆发、表情、镜头和照明按本次已采用的条件执行。';
 const candidateDirection='设计一位成年虚构人物，仅生成一张可作为原照的独立写真。正脸或轻微四分之三角度，双眼及全脸轮廓清楚，表情自然平静，照明均匀可读，背景简洁，正常人像透视。已选参考只按明确注明的用途取材，脸部身份独立设计。';
 export const faceCandidateBlock:ParameterBlock={id:FACE_CANDIDATE_ID,name:'人物卡候选原照',text:candidateDirection};
 export function isFaceCandidate(s:Snapshot):boolean{
@@ -11,6 +14,18 @@ export function isFaceCandidate(s:Snapshot):boolean{
 }
 export function faceBlockForIdentity(block:ParameterBlock):ParameterBlock{
  return {id:FACE_ID,name:block.name,text:KEEP_FACE};
+}
+export const faceStylingSuggestions=suggestions;
+export function applySuggestedFields(lib:Library,choice:Choice,selections:Values,locked:string[]=[]):Choice{
+ const next=fromPreset(choice);
+ for(const [key,ids] of Object.entries(selections)){
+  const field=lib.variables.find(v=>v.id===key);
+  if(!field||!ids.length||ids.some(id=>!field.options.some(o=>o.id===id)))throw Error('搭配建议参数已不可用，请直接选用库中参数');
+  next.selections[key]=[...ids];
+  delete next.custom_values[key];
+  if(next.colors)delete next.colors[key];
+ }
+ return retainLockedFields(lib,choice,next,locked);
 }
 export function combineMakeupBlocks(blocks:ParameterBlock[]):ParameterBlock|undefined{
  if(!blocks.length)return;
@@ -47,7 +62,15 @@ export const faceEditFields={
 } as const;
 export type FaceEditField=keyof typeof faceEditFields;
 export const faceEditStrengths={light:'轻微',medium:'适度',strong:'明显'} as const;
-export type FaceEditChange={field:FaceEditField;direction:'less'|'more';strength:keyof typeof faceEditStrengths};
+export type FaceEditDirection='less'|'more'|'soften'|'define';
+export type FaceEditChange={field:FaceEditField;direction:FaceEditDirection;strength:keyof typeof faceEditStrengths};
+export function faceEditDirections(field:FaceEditField):{value:FaceEditDirection;label:string}[]{
+ const labels=faceEditFields[field];
+ return field==='cupid_bow'?[{value:'soften',label:labels.less},{value:'define',label:labels.more}]:[{value:'less',label:labels.less},{value:'more',label:labels.more}];
+}
+export function faceEditDirectionText(change:FaceEditChange):string{
+ return faceEditDirections(change.field).find(row=>row.value===change.direction)?.label??faceEditFields[change.field][change.direction==='more'?'more':'less'];
+}
 export type FaceEdit={subject:string;changes:FaceEditChange[]};
 export function readFaceEdit(value:unknown):FaceEdit|undefined{
  if(value===undefined)return;
@@ -55,7 +78,7 @@ export function readFaceEdit(value:unknown):FaceEdit|undefined{
  if(!row||typeof row.subject!=='string'||!row.subject.trim()||row.subject.length>100||/[\r\n]/.test(row.subject)||!Array.isArray(row.changes)||row.changes.length<1||row.changes.length>4)throw Error('局部面部调整需要一个明确人物及 1–4 个部位');
  const checked=new Set<FaceEditField>();
  const changes=row.changes.map(change=>{
-  if(!change||!Object.hasOwn(faceEditFields,change.field)||checked.has(change.field)||!['less','more'].includes(change.direction)||!Object.hasOwn(faceEditStrengths,change.strength))throw Error('面部调整部位、方向或幅度无效');
+  if(!change||!Object.hasOwn(faceEditFields,change.field)||checked.has(change.field)||!faceEditDirections(change.field).some(row=>row.value===change.direction)&&!(change.field==='cupid_bow'&&['less','more'].includes(change.direction))||!Object.hasOwn(faceEditStrengths,change.strength))throw Error('面部调整部位、方向或幅度无效');
   checked.add(change.field);
   return {field:change.field,direction:change.direction,strength:change.strength};
  });
@@ -67,7 +90,7 @@ export function faceEditText(edit:FaceEdit):string{
  const rows=edit.changes.map(change=>{
   const field=faceEditFields[change.field];
   const keep=field.keep.split('、').filter(v=>!selected.has(sibling[v]));
-  return field.name+'：'+faceEditStrengths[change.strength]+field[change.direction]+'。'+(keep.length?'在其余保护范围内保留'+keep.join('、')+'。':'');
+  return field.name+'：'+faceEditStrengths[change.strength]+faceEditDirectionText(change)+'。'+(keep.length?'在其余保护范围内保留'+keep.join('、')+'。':'');
  });
- return '本次仅对底图中「'+edit.subject+'」的下列面部结构做有限变化。该描述只用于定位目标。有多张脸且无法唯一定位时，保留所有人物的原结构。其余人物及未选面部结构保持原样。\n'+rows.join('\n');
+ return '本次仅对底图中「'+edit.subject+'」的下列面部结构做有限变化。该描述只用于定位目标。有多张脸且无法唯一定位时，保留所有人物的原结构。其余人物及未选面部结构保持原样。相邻妆面、发型与肤质默认保留，本次明确点名的外观变化按其各自范围执行。\n'+rows.join('\n');
 }

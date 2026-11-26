@@ -198,6 +198,7 @@ function validateManifest(m:Manifest):void {
  const templatesById=new Map(m.templates.map(t=>[t.id,t]));
  for(const entry of [...m.jobs,...m.creations]){
   const s=entry.snapshot;
+  if(s.faceIdentityProtected!==undefined&&(s.faceIdentityProtected!==true||s.operation==='edit'||!s.identity?.referenceIds.length||s.inputs?.identity===false))throw Error('面部身份保护快照无效');
   if(s.faceEdit!==undefined){
    if(s.operation!=='edit'||s.storyboard||s.preparation)throw Error('面部调整快照无效');
    s.faceEdit=readFaceEdit(s.faceEdit);

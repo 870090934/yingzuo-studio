@@ -285,7 +285,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
    if(v.id||v.sourceIds.length!==1||v.mainSourceId!==m.faceDesignAssetId)throw Error('选中的候选需作为新人物卡唯一主原照');
    const asset=await store.get('assets',v.mainSourceId);
    const creation=asset?.creationId&&await store.get('creations',asset.creationId);
-   if(asset?.kind!=='result'||asset.deletedAt||!creation||creation.assetId!==asset.id)throw Error('这张候选作品已不可用，请重新选择');
+   if(asset?.kind!=='result'||asset.deletedAt||!creation||creation.snapshot.preparation||creation.assetId!==asset.id)throw Error('这张候选作品已不可用，请重新选择');
    faceDesign=faceDesignSource(creation);
   }
   const c:CharacterCard={...(faceDesign?{faceDesign}:{}),id:old?.id??uid(),name:v.name.trim().slice(0,80),tags:Array.isArray(v.tags)?v.tags.filter((s:unknown)=>typeof s==='string').slice(0,20):[],description:String(v.description??'').slice(0,4000),sourceIds:v.sourceIds,mainSourceId:v.mainSourceId,versions:old?.versions??[],activeVersionId:old?.activeVersionId,referenceAssetIds:v.referenceAssetIds===undefined?old?.referenceAssetIds:[...v.referenceAssetIds],createdAt:old?.createdAt??Date.now(),updatedAt:Date.now()};const saved=await store.mutate('cards',c.id,current=>{
