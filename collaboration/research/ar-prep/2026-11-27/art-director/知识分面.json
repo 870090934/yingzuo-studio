@@ -1,0 +1,145 @@
+[
+  {
+    "domain": "身份及面部",
+    "libraries": [
+      "face_morphology"
+    ],
+    "scope": "人物卡修订、身份参与及属性授权",
+    "guidance": "区分面部结构、妆容与光影；勾选用途决定是否进入正文。",
+    "path": "src/shared/face-morphology.ts",
+    "anchor": "PF02"
+  },
+  {
+    "domain": "身材/肤质",
+    "libraries": [
+      "female_body",
+      "skin_surface"
+    ],
+    "scope": "选中的人物及本镜采用项",
+    "guidance": "拍摄角度影响透视；肤质的微观起伏随景别和对焦变化；不可由风格自动改体型。",
+    "path": "src/shared/parameter-catalog.ts",
+    "anchor": "PB06"
+  },
+  {
+    "domain": "妆发",
+    "libraries": [
+      "makeup_styling"
+    ],
+    "scope": "原妆发与本轮可动区域",
+    "guidance": "刘海可遮挡眼睛；遮挡和五官几何分别判断。",
+    "path": "src/shared/makeup-styling.ts",
+    "anchor": "PF03"
+  },
+  {
+    "domain": "服装配饰",
+    "libraries": [
+      "wardrobe_styling"
+    ],
+    "scope": "衣装修订、主体侧别与镜头可见性",
+    "guidance": "锁定双层袖口和主体左胸徽章；背面遮挡不改变事实。",
+    "path": "src/shared/wardrobe.ts",
+    "anchor": "AR04"
+  },
+  {
+    "domain": "姿态",
+    "libraries": [
+      "pose_expression"
+    ],
+    "scope": "人物、手、时刻与接触实例",
+    "guidance": "手握道具与插兜先确定时刻；仅显式接触绑定交宿主校验。",
+    "path": "src/shared/pose-expression.ts",
+    "anchor": "PF10"
+  },
+  {
+    "domain": "场景道具",
+    "libraries": [
+      "scene_styling"
+    ],
+    "scope": "人物与实物支撑、稳定对象引用",
+    "guidance": "落座依赖沙发与人之间的承重和接触；名称不能替代对象绑定。",
+    "path": "src/shared/scene-styling.ts",
+    "anchor": "PF08"
+  },
+  {
+    "domain": "镜头构图",
+    "libraries": [
+      "camera_variation"
+    ],
+    "scope": "镜头 ID、画幅及景别锁",
+    "guidance": "远景用窗与沙发定尺度；镜头距离决定透视，近景承担局部检查。",
+    "path": "src/shared/storyboard.ts",
+    "anchor": "PB09"
+  },
+  {
+    "domain": "灯光",
+    "libraries": [
+      "lighting"
+    ],
+    "scope": "稳定灯 ID、有效模式、RGB 实值与锁",
+    "guidance": "同灯同曝光核对 RGB/色温互斥；人物光比与半影宽度分别评价。",
+    "path": "src/shared/parameter-locks.ts",
+    "anchor": "PF11"
+  },
+  {
+    "domain": "色彩",
+    "libraries": [
+      "photographic_color"
+    ],
+    "scope": "颜色来源、目标层、实物色与肤色",
+    "guidance": "冷环境与基础肤色分开；像素取样可作设计值，不能反算发光光谱。",
+    "path": "src/shared/color/mapping.ts",
+    "anchor": "PF15"
+  },
+  {
+    "domain": "画质",
+    "libraries": [
+      "image_quality"
+    ],
+    "scope": "最终用途与成像阶段",
+    "guidance": "底噪和后期胶片颗粒可分别控制；高光截断不代表闪光位置。",
+    "path": "src/shared/image-quality.ts",
+    "anchor": "PF16"
+  },
+  {
+    "domain": "摄影风格",
+    "libraries": [],
+    "scope": "真实目录修订、已确认选项及手动条件",
+    "guidance": "PS31 的摄影底与背景丝印权限分开；PS13 是输出相册版式。",
+    "path": "src/background/look-owners.ts",
+    "anchor": "PB06"
+  },
+  {
+    "domain": "艺术表现",
+    "libraries": [],
+    "scope": "叶区、人物卡修订、属性/操作、通道的适用授权",
+    "guidance": "区域主辅、转译和文字许可分别核对；背景工艺不能蔓延到五官。",
+    "path": "src/shared/art-style/recipe.ts",
+    "anchor": "PF17"
+  },
+  {
+    "domain": "特效",
+    "libraries": [
+      "visual_effects"
+    ],
+    "scope": "底图是否有实际载体、目标是实例还是文字",
+    "guidance": "窗雾、镜面反射要有画面依据，文本标签不足以证明对象已经删除。",
+    "path": "src/shared/visual-effects.ts",
+    "anchor": "PF09"
+  },
+  {
+    "domain": "分镜",
+    "libraries": [],
+    "scope": "计划版本、稳定镜号、共享锁及本镜例外",
+    "guidance": "正侧背共享衣物事实，各镜单独冻结；剪裁不能代替独立输出。",
+    "path": "src/shared/storyboard.ts",
+    "anchor": "AR02"
+  },
+  {
+    "domain": "反推",
+    "libraries": [],
+    "scope": "选中单图、已确认观察、当前宿主入口",
+    "guidance": "观察多个相近景别时保留候选；不可把相似度当精确测量。",
+    "path": "src/shared/professional-reverse.ts",
+    "anchor": "PF24"
+  }
+]

@@ -1,0 +1,1209 @@
+[
+  {
+    "original": "AR01",
+    "acceptance": "AR02",
+    "source": "AR01",
+    "direction": "夜间便利店的近轴直闪肖像。以脸后短投影、近远亮度衰减和柜灯的冷背景区分即时闪光与连续侧光。",
+    "short": "35mm眼平中近景；近轴闪光提亮人物，柜灯留在后景；保肤色和原衣，眼部避开玻璃反射。",
+    "confirm": "先确认在玻璃内侧还是外侧拍摄，以及哪张图可用于人物身份。",
+    "manual": "灯光编辑器里分别确认闪光与柜灯；HI05 只控制成像高光，不能代替闪光。暗部颗粒可选；脸部层次不随柜灯一并染冷。",
+    "challenge": "保持构图、人物及冷背景，换成侧窗连续光；长而渐变的侧影不能作为近轴直闪的证据。",
+    "sharedFacts": [
+      "已选人的身份、基础肤色及衣装"
+    ],
+    "references": [],
+    "proposals": [
+      {
+        "proposalId": "research-AR01-1",
+        "sourceScope": "synthetic:AR01",
+        "owner": "camera_variation",
+        "before": null,
+        "after": {
+          "variableId": "focal_length",
+          "optionId": "F08"
+        },
+        "evidence": [
+          {
+            "rev": "738c03c4ccf3481d3d0391c62fc218784922cf08",
+            "path": "collaboration/research/night-20261126/AR/四例.json",
+            "slice": "AR01/candidates/0"
+          },
+          {
+            "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+            "path": "src/shared/parameter-catalog.ts",
+            "slice": "camera_variation"
+          }
+        ],
+        "versionBindings": {
+          "baseline": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+          "libraryVersion": "1.0.0",
+          "authorizationRevision": null
+        },
+        "intent": "夜间便利店的近轴直闪肖像。以脸后短投影、近远亮度衰减和柜灯的冷背景区分即时闪光与连续侧光。",
+        "optionLabel": "35mm人文镜头",
+        "expectedEffect": "脸、衣襟、近处货架保持同一空间关系，保留可辨的便利店环境。",
+        "unknowns": [
+          "真实用户当前值、采用范围和授权修订未提供"
+        ],
+        "requiredConfirmations": [
+          "由原 owner 核对作用镜、当前选择与锁后逐项确认"
+        ],
+        "applicableShots": [
+          "AR01-S01"
+        ],
+        "state": "原 owner 预览",
+        "adoptable": false,
+        "ownerPreview": {
+          "full": "保持原图人物的面部身份、五官比例、身材、肤色、妆容、发型、服装、姿态与表情，保持原有环境结构、物体位置、材质、光照氛围及摄影质感。\n镜头焦距：35mm定焦镜头，人物与环境比例协调，具有自然的生活纪实摄影视角。\n通过实际改变相机位置、镜头焦距和拍摄角度重新取景，根据新的摄影条件重新呈现人物在画面中的大小、位置、可见范围、遮挡关系及环境空间范围。\n\n严格遵守自然的人体透视、空间透视、近大远小关系和镜头光学特性。人物身体比例保持不变，允许因观察角度和拍摄距离变化产生合理的视觉透视差异。\n\n根据新机位合理补全原图未显示的人物部分与环境空间。保持原有场景逻辑、人物身份、身体结构、光源位置及材质一致性。\n\n仅改变摄影方式，不主动改变人物姿态、服装和环境。不通过简单数字缩放、拉伸人物或扭曲背景模拟物理机位变化。",
+          "short": "保持原图人物的面部身份、五官比例、身材、肤色、妆容、发型、服装、姿态与表情，保持原有环境结构、物体位置、材质、光照氛围及摄影质感。\n镜头焦距：35mm人文镜头\n通过实际改变相机位置、镜头焦距和拍摄角度重新取景，根据新的摄影条件重新呈现人物在画面中的大小、位置、可见范围、遮挡关系及环境空间范围。\n\n严格遵守自然的人体透视、空间透视、近大远小关系和镜头光学特性。人物身体比例保持不变，允许因观察角度和拍摄距离变化产生合理的视觉透视差异。\n\n根据新机位合理补全原图未显示的人物部分与环境空间。保持原有场景逻辑、人物身份、身体结构、光源位置及材质一致性。\n\n仅改变摄影方式，不主动改变人物姿态、服装和环境。不通过简单数字缩放、拉伸人物或扭曲背景模拟物理机位变化。",
+          "fullIssues": [],
+          "shortIssues": [],
+          "fullMissing": [],
+          "shortMissing": []
+        }
+      },
+      {
+        "proposalId": "research-AR01-2",
+        "sourceScope": "synthetic:AR01",
+        "owner": "image_quality",
+        "before": null,
+        "after": {
+          "variableId": "sensor",
+          "optionId": "SE03"
+        },
+        "evidence": [
+          {
+            "rev": "738c03c4ccf3481d3d0391c62fc218784922cf08",
+            "path": "collaboration/research/night-20261126/AR/四例.json",
+            "slice": "AR01/candidates/1"
+          },
+          {
+            "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+            "path": "src/shared/parameter-catalog.ts",
+            "slice": "image_quality"
+          }
+        ],
+        "versionBindings": {
+          "baseline": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+          "libraryVersion": "2.0",
+          "authorizationRevision": null
+        },
+        "intent": "夜间便利店的近轴直闪肖像。以脸后短投影、近远亮度衰减和柜灯的冷背景区分即时闪光与连续侧光。",
+        "optionLabel": "CCD",
+        "expectedEffect": "饱和亮部与较粗暗部过渡构成早期数码观感；不能据此鉴定真实传感器。",
+        "unknowns": [
+          "真实用户当前值、采用范围和授权修订未提供"
+        ],
+        "requiredConfirmations": [
+          "由原 owner 核对作用镜、当前选择与锁后逐项确认"
+        ],
+        "applicableShots": [
+          "AR01-S01"
+        ],
+        "state": "原 owner 预览",
+        "adoptable": false,
+        "ownerPreview": {
+          "full": "# 相机成像与画质\n\n感光介质：感光介质采用CCD，与设备、曝光及实际拍摄条件协调。\n\n仅输出已选参数；保持人物、服装、场景及实际照明不变。",
+          "short": "# 相机成像与画质\n\n感光介质：CCD\n\n仅输出已选参数；保持人物、服装、场景及实际照明不变。",
+          "fullIssues": [],
+          "shortIssues": [],
+          "fullMissing": [],
+          "shortMissing": []
+        }
+      },
+      {
+        "proposalId": "research-AR01-3",
+        "sourceScope": "synthetic:AR01",
+        "owner": "image_quality",
+        "before": null,
+        "after": {
+          "variableId": "highlights",
+          "optionId": "HI05"
+        },
+        "evidence": [
+          {
+            "rev": "738c03c4ccf3481d3d0391c62fc218784922cf08",
+            "path": "collaboration/research/night-20261126/AR/四例.json",
+            "slice": "AR01/candidates/2"
+          },
+          {
+            "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+            "path": "src/shared/parameter-catalog.ts",
+            "slice": "image_quality"
+          }
+        ],
+        "versionBindings": {
+          "baseline": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+          "libraryVersion": "2.0",
+          "authorizationRevision": null
+        },
+        "intent": "夜间便利店的近轴直闪肖像。以脸后短投影、近远亮度衰减和柜灯的冷背景区分即时闪光与连续侧光。",
+        "optionLabel": "数码高光截断",
+        "expectedEffect": "柜灯最亮处有明确截断，眼睛及脸部关键亮部仍可分辨。",
+        "unknowns": [
+          "真实用户当前值、采用范围和授权修订未提供"
+        ],
+        "requiredConfirmations": [
+          "由原 owner 核对作用镜、当前选择与锁后逐项确认"
+        ],
+        "applicableShots": [
+          "AR01-S01"
+        ],
+        "state": "原 owner 预览",
+        "adoptable": false,
+        "ownerPreview": {
+          "full": "# 相机成像与画质\n\n高光表现：高光表现采用数码高光截断，与设备、曝光及实际拍摄条件协调。\n\n仅输出已选参数；保持人物、服装、场景及实际照明不变。",
+          "short": "# 相机成像与画质\n\n高光表现：数码高光截断\n\n仅输出已选参数；保持人物、服装、场景及实际照明不变。",
+          "fullIssues": [],
+          "shortIssues": [],
+          "fullMissing": [],
+          "shortMissing": []
+        }
+      },
+      {
+        "proposalId": "research-AR01-4",
+        "sourceScope": "synthetic:AR01",
+        "owner": "image_quality",
+        "before": null,
+        "after": {
+          "variableId": "noise",
+          "optionId": "DN08"
+        },
+        "evidence": [
+          {
+            "rev": "738c03c4ccf3481d3d0391c62fc218784922cf08",
+            "path": "collaboration/research/night-20261126/AR/四例.json",
+            "slice": "AR01/candidates/3"
+          },
+          {
+            "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+            "path": "src/shared/parameter-catalog.ts",
+            "slice": "image_quality"
+          }
+        ],
+        "versionBindings": {
+          "baseline": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+          "libraryVersion": "2.0",
+          "authorizationRevision": null
+        },
+        "intent": "夜间便利店的近轴直闪肖像。以脸后短投影、近远亮度衰减和柜灯的冷背景区分即时闪光与连续侧光。",
+        "optionLabel": "早期CCD噪点",
+        "expectedEffect": "暗货架保留可见数字噪点；噪点不能掩去袖口织纹。",
+        "unknowns": [
+          "真实用户当前值、采用范围和授权修订未提供"
+        ],
+        "requiredConfirmations": [
+          "由原 owner 核对作用镜、当前选择与锁后逐项确认"
+        ],
+        "applicableShots": [
+          "AR01-S01"
+        ],
+        "state": "原 owner 预览",
+        "adoptable": false,
+        "ownerPreview": {
+          "full": "# 相机成像与画质\n\n数字噪点：数字噪点采用早期CCD噪点，与设备、曝光及实际拍摄条件协调。\n\n仅输出已选参数；保持人物、服装、场景及实际照明不变。",
+          "short": "# 相机成像与画质\n\n数字噪点：早期CCD噪点\n\n仅输出已选参数；保持人物、服装、场景及实际照明不变。",
+          "fullIssues": [],
+          "shortIssues": [],
+          "fullMissing": [],
+          "shortMissing": []
+        }
+      },
+      {
+        "proposalId": "research-AR01-5",
+        "sourceScope": "synthetic:AR01",
+        "owner": "skin_surface",
+        "before": null,
+        "after": {
+          "variableId": "texture",
+          "optionId": "TX03"
+        },
+        "evidence": [
+          {
+            "rev": "738c03c4ccf3481d3d0391c62fc218784922cf08",
+            "path": "collaboration/research/night-20261126/AR/四例.json",
+            "slice": "AR01/candidates/4"
+          },
+          {
+            "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+            "path": "src/shared/parameter-catalog.ts",
+            "slice": "skin_surface"
+          }
+        ],
+        "versionBindings": {
+          "baseline": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+          "libraryVersion": "2.0",
+          "authorizationRevision": null
+        },
+        "intent": "夜间便利店的近轴直闪肖像。以脸后短投影、近远亮度衰减和柜灯的冷背景区分即时闪光与连续侧光。",
+        "optionLabel": "原生真实纹理",
+        "expectedEffect": "在本镜尺度下，面颊仍有局部表面差异，皮肤不变为无起伏色块。",
+        "unknowns": [
+          "真实用户当前值、采用范围和授权修订未提供"
+        ],
+        "requiredConfirmations": [
+          "由原 owner 核对作用镜、当前选择与锁后逐项确认"
+        ],
+        "applicableShots": [
+          "AR01-S01"
+        ],
+        "state": "原 owner 预览",
+        "adoptable": false,
+        "ownerPreview": {
+          "full": "皮肤纹理：保留真实皮肤微观起伏、毛孔、细纹与自然表面差异。\n区分底层皮肤与覆盖物各自的色彩、纹理、透明度、粗糙度和反射特征。保持人物原有身体结构及服装遮盖性。细节随实际景别、对焦和照明变化。",
+          "short": "皮肤纹理：原生真实纹理\n区分底层皮肤与覆盖物各自的色彩、纹理、透明度、粗糙度和反射特征。保持人物原有身体结构及服装遮盖性。细节随实际景别、对焦和照明变化。",
+          "fullIssues": [],
+          "shortIssues": [],
+          "fullMissing": [],
+          "shortMissing": []
+        }
+      },
+      {
+        "proposalId": "research-AR01-6",
+        "sourceScope": "synthetic:AR01",
+        "owner": "photographic_color",
+        "before": null,
+        "after": {
+          "variableId": "PC_H01_SKIN_POLICY",
+          "optionId": "PC_H01_SKIN_POLICY_BASE"
+        },
+        "evidence": [
+          {
+            "rev": "738c03c4ccf3481d3d0391c62fc218784922cf08",
+            "path": "collaboration/research/night-20261126/AR/四例.json",
+            "slice": "AR01/candidates/5"
+          },
+          {
+            "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+            "path": "src/shared/parameter-catalog.ts",
+            "slice": "photographic_color"
+          }
+        ],
+        "versionBindings": {
+          "baseline": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+          "libraryVersion": "1.0.0-s02",
+          "authorizationRevision": null
+        },
+        "intent": "夜间便利店的近轴直闪肖像。以脸后短投影、近远亮度衰减和柜灯的冷背景区分即时闪光与连续侧光。",
+        "optionLabel": "严格保护基础肤色",
+        "expectedEffect": "环境冷色或粉墙回光仍与人物基础肤色分离。",
+        "unknowns": [
+          "真实用户当前值、采用范围和授权修订未提供"
+        ],
+        "requiredConfirmations": [
+          "由原 owner 核对作用镜、当前选择与锁后逐项确认"
+        ],
+        "applicableShots": [
+          "AR01-S01"
+        ],
+        "state": "原 owner 预览",
+        "adoptable": false,
+        "ownerPreview": {
+          "full": "保护：保留人物基础肤色，不因配色预设而整体改变肤色",
+          "short": "严格保留基础肤色",
+          "fullIssues": [],
+          "shortIssues": [],
+          "fullMissing": [],
+          "shortMissing": []
+        }
+      }
+    ],
+    "shots": [
+      {
+        "id": "AR01-S01",
+        "position": 1,
+        "planRevision": 1,
+        "full": "夜间便利店的近轴直闪肖像。以脸后短投影、近远亮度衰减和柜灯的冷背景区分即时闪光与连续侧光。 室内货架尽端与冷藏柜分出两层。闪光照亮前景脸和衣料，柜灯保留在人物身后；潮湿玻璃只在斜角处反光。 视线越过镜头，肩略沉；以眼下明暗表现疲惫，保持已选人物脸和原衣。 灯光编辑器里分别确认闪光与柜灯；HI05 只控制成像高光，不能代替闪光。暗部颗粒可选；脸部层次不随柜灯一并染冷。 本镜：35mm 中近景，镜头与人物同高；收下颌少许，眼睛看向柜旁；闪光前后景衰减与原衣纹理。共享事实：已选人的身份、基础肤色及衣装。独立输出一张。",
+        "short": "35mm眼平中近景；近轴闪光提亮人物，柜灯留在后景；保肤色和原衣，眼部避开玻璃反射。 本镜：35mm 中近景，镜头与人物同高；收下颌少许，眼睛看向柜旁；闪光前后景衰减与原衣纹理。保留项：已选人的身份、基础肤色及衣装。独立单张。",
+        "expectedVisible": "闪光前后景衰减与原衣纹理"
+      }
+    ],
+    "questions": [
+      "确认拍摄侧、颗粒强弱、本次人物参考与勾选用途"
+    ],
+    "visibleCriteria": [
+      "冷环境与人物肤色可分；脸部近轴投影短，玻璃反射避开眼睛",
+      "同景同色改成侧向窗光，脸侧出现长渐变，属于另一布光"
+    ],
+    "relevantRules": [
+      "PF01",
+      "PF16"
+    ],
+    "visualStatus": "NOT_RUN",
+    "runtimeStatus": "NOT_RUN"
+  },
+  {
+    "original": "AR02",
+    "acceptance": "AR03",
+    "source": "AR02",
+    "direction": "同一粉色空房的九张独立照片。让窗、沙发和地墙交线一直提供尺度；通过人物的画面占比及留白变化使亲近感转为空旷。",
+    "short": "同人同衣同房，窗在人物左侧，沙发与窗框位置固定；粉墙反射保留肤色层次。每镜一张，以本镜指定机位、表演和焦点优先于共用建议。",
+    "confirm": "确认姿态和景别可按镜变化，第五镜采用的沙发是否有当前有效接触绑定。",
+    "manual": "窗光从同侧进入；远景保留地墙交界，视线反望窗边时保持窗实际位置。失效显式支撑交宿主；自由文本缺线索才追问。",
+    "challenge": "同样的房间和粉色，若所有镜头都让人物填满画面并裁掉沙发，空间尺度失效。",
+    "sharedFacts": [
+      "同一人物与既定衣装",
+      "窗框、沙发、地墙交线的相对位置"
+    ],
+    "references": [],
+    "proposals": [
+      {
+        "proposalId": "research-AR02-1",
+        "sourceScope": "synthetic:AR02",
+        "owner": "camera_variation",
+        "before": null,
+        "after": {
+          "variableId": "composition",
+          "optionId": "C14"
+        },
+        "evidence": [
+          {
+            "rev": "738c03c4ccf3481d3d0391c62fc218784922cf08",
+            "path": "collaboration/research/night-20261126/AR/四例.json",
+            "slice": "AR02/candidates/0"
+          },
+          {
+            "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+            "path": "src/shared/parameter-catalog.ts",
+            "slice": "camera_variation"
+          }
+        ],
+        "versionBindings": {
+          "baseline": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+          "libraryVersion": "1.0.0",
+          "authorizationRevision": null
+        },
+        "intent": "同一粉色空房的九张独立照片。让窗、沙发和地墙交线一直提供尺度；通过人物的画面占比及留白变化使亲近感转为空旷。",
+        "optionLabel": "环境主导构图",
+        "expectedEffect": "以窗、沙发与人物比例表现空房的尺度，人物在画面占次要面积。",
+        "unknowns": [
+          "真实用户当前值、采用范围和授权修订未提供"
+        ],
+        "requiredConfirmations": [
+          "由原 owner 核对作用镜、当前选择与锁后逐项确认"
+        ],
+        "applicableShots": [
+          "AR02-S01",
+          "AR02-S02",
+          "AR02-S07",
+          "AR02-S09"
+        ],
+        "state": "原 owner 预览",
+        "adoptable": false,
+        "ownerPreview": {
+          "full": "保持原图人物的面部身份、五官比例、身材、肤色、妆容、发型、服装、姿态与表情，保持原有环境结构、物体位置、材质、光照氛围及摄影质感。\n画面构图：环境占据画面大部分面积，人物作为空间中的视觉节点。\n通过实际改变相机位置、镜头焦距和拍摄角度重新取景，根据新的摄影条件重新呈现人物在画面中的大小、位置、可见范围、遮挡关系及环境空间范围。\n\n严格遵守自然的人体透视、空间透视、近大远小关系和镜头光学特性。人物身体比例保持不变，允许因观察角度和拍摄距离变化产生合理的视觉透视差异。\n\n根据新机位合理补全原图未显示的人物部分与环境空间。保持原有场景逻辑、人物身份、身体结构、光源位置及材质一致性。\n\n仅改变摄影方式，不主动改变人物姿态、服装和环境。不通过简单数字缩放、拉伸人物或扭曲背景模拟物理机位变化。",
+          "short": "保持原图人物的面部身份、五官比例、身材、肤色、妆容、发型、服装、姿态与表情，保持原有环境结构、物体位置、材质、光照氛围及摄影质感。\n画面构图：环境主导构图\n通过实际改变相机位置、镜头焦距和拍摄角度重新取景，根据新的摄影条件重新呈现人物在画面中的大小、位置、可见范围、遮挡关系及环境空间范围。\n\n严格遵守自然的人体透视、空间透视、近大远小关系和镜头光学特性。人物身体比例保持不变，允许因观察角度和拍摄距离变化产生合理的视觉透视差异。\n\n根据新机位合理补全原图未显示的人物部分与环境空间。保持原有场景逻辑、人物身份、身体结构、光源位置及材质一致性。\n\n仅改变摄影方式，不主动改变人物姿态、服装和环境。不通过简单数字缩放、拉伸人物或扭曲背景模拟物理机位变化。",
+          "fullIssues": [],
+          "shortIssues": [],
+          "fullMissing": [],
+          "shortMissing": []
+        }
+      },
+      {
+        "proposalId": "research-AR02-2",
+        "sourceScope": "synthetic:AR02",
+        "owner": "camera_variation",
+        "before": null,
+        "after": {
+          "variableId": "depth_of_field",
+          "optionId": "P07"
+        },
+        "evidence": [
+          {
+            "rev": "738c03c4ccf3481d3d0391c62fc218784922cf08",
+            "path": "collaboration/research/night-20261126/AR/四例.json",
+            "slice": "AR02/candidates/1"
+          },
+          {
+            "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+            "path": "src/shared/parameter-catalog.ts",
+            "slice": "camera_variation"
+          }
+        ],
+        "versionBindings": {
+          "baseline": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+          "libraryVersion": "1.0.0",
+          "authorizationRevision": null
+        },
+        "intent": "同一粉色空房的九张独立照片。让窗、沙发和地墙交线一直提供尺度；通过人物的画面占比及留白变化使亲近感转为空旷。",
+        "optionLabel": "环境深景深",
+        "expectedEffect": "窗和沙发所在的不同深度仍可读，避免把后方参照物化开。",
+        "unknowns": [
+          "真实用户当前值、采用范围和授权修订未提供"
+        ],
+        "requiredConfirmations": [
+          "由原 owner 核对作用镜、当前选择与锁后逐项确认"
+        ],
+        "applicableShots": [
+          "AR02-S01",
+          "AR02-S02",
+          "AR02-S07",
+          "AR02-S09"
+        ],
+        "state": "原 owner 预览",
+        "adoptable": false,
+        "ownerPreview": {
+          "full": "保持原图人物的面部身份、五官比例、身材、肤色、妆容、发型、服装、姿态与表情，保持原有环境结构、物体位置、材质、光照氛围及摄影质感。\n光圈与景深：f/8光圈，人物与环境主要结构清楚。\n通过实际改变相机位置、镜头焦距和拍摄角度重新取景，根据新的摄影条件重新呈现人物在画面中的大小、位置、可见范围、遮挡关系及环境空间范围。\n\n严格遵守自然的人体透视、空间透视、近大远小关系和镜头光学特性。人物身体比例保持不变，允许因观察角度和拍摄距离变化产生合理的视觉透视差异。\n\n根据新机位合理补全原图未显示的人物部分与环境空间。保持原有场景逻辑、人物身份、身体结构、光源位置及材质一致性。\n\n仅改变摄影方式，不主动改变人物姿态、服装和环境。不通过简单数字缩放、拉伸人物或扭曲背景模拟物理机位变化。",
+          "short": "保持原图人物的面部身份、五官比例、身材、肤色、妆容、发型、服装、姿态与表情，保持原有环境结构、物体位置、材质、光照氛围及摄影质感。\n光圈与景深：环境深景深\n通过实际改变相机位置、镜头焦距和拍摄角度重新取景，根据新的摄影条件重新呈现人物在画面中的大小、位置、可见范围、遮挡关系及环境空间范围。\n\n严格遵守自然的人体透视、空间透视、近大远小关系和镜头光学特性。人物身体比例保持不变，允许因观察角度和拍摄距离变化产生合理的视觉透视差异。\n\n根据新机位合理补全原图未显示的人物部分与环境空间。保持原有场景逻辑、人物身份、身体结构、光源位置及材质一致性。\n\n仅改变摄影方式，不主动改变人物姿态、服装和环境。不通过简单数字缩放、拉伸人物或扭曲背景模拟物理机位变化。",
+          "fullIssues": [],
+          "shortIssues": [],
+          "fullMissing": [],
+          "shortMissing": []
+        }
+      },
+      {
+        "proposalId": "research-AR02-3",
+        "sourceScope": "synthetic:AR02",
+        "owner": "image_quality",
+        "before": null,
+        "after": {
+          "variableId": "microcontrast",
+          "optionId": "MC02"
+        },
+        "evidence": [
+          {
+            "rev": "738c03c4ccf3481d3d0391c62fc218784922cf08",
+            "path": "collaboration/research/night-20261126/AR/四例.json",
+            "slice": "AR02/candidates/2"
+          },
+          {
+            "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+            "path": "src/shared/parameter-catalog.ts",
+            "slice": "image_quality"
+          }
+        ],
+        "versionBindings": {
+          "baseline": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+          "libraryVersion": "2.0",
+          "authorizationRevision": null
+        },
+        "intent": "同一粉色空房的九张独立照片。让窗、沙发和地墙交线一直提供尺度；通过人物的画面占比及留白变化使亲近感转为空旷。",
+        "optionLabel": "低微反差",
+        "expectedEffect": "墙面阴影过渡偏软，仍能读出地墙交线。",
+        "unknowns": [
+          "真实用户当前值、采用范围和授权修订未提供"
+        ],
+        "requiredConfirmations": [
+          "由原 owner 核对作用镜、当前选择与锁后逐项确认"
+        ],
+        "applicableShots": [
+          "AR02-S01",
+          "AR02-S02",
+          "AR02-S03",
+          "AR02-S04",
+          "AR02-S05",
+          "AR02-S06",
+          "AR02-S07",
+          "AR02-S08",
+          "AR02-S09"
+        ],
+        "state": "原 owner 预览",
+        "adoptable": false,
+        "ownerPreview": {
+          "full": "# 相机成像与画质\n\n微反差：微反差采用低微反差，与设备、曝光及实际拍摄条件协调。\n\n仅输出已选参数；保持人物、服装、场景及实际照明不变。",
+          "short": "# 相机成像与画质\n\n微反差：低微反差\n\n仅输出已选参数；保持人物、服装、场景及实际照明不变。",
+          "fullIssues": [],
+          "shortIssues": [],
+          "fullMissing": [],
+          "shortMissing": []
+        }
+      },
+      {
+        "proposalId": "research-AR02-4",
+        "sourceScope": "synthetic:AR02",
+        "owner": "photographic_color",
+        "before": null,
+        "after": {
+          "variableId": "PC_H01_SKIN_POLICY",
+          "optionId": "PC_H01_SKIN_POLICY_BASE"
+        },
+        "evidence": [
+          {
+            "rev": "738c03c4ccf3481d3d0391c62fc218784922cf08",
+            "path": "collaboration/research/night-20261126/AR/四例.json",
+            "slice": "AR02/candidates/3"
+          },
+          {
+            "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+            "path": "src/shared/parameter-catalog.ts",
+            "slice": "photographic_color"
+          }
+        ],
+        "versionBindings": {
+          "baseline": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+          "libraryVersion": "1.0.0-s02",
+          "authorizationRevision": null
+        },
+        "intent": "同一粉色空房的九张独立照片。让窗、沙发和地墙交线一直提供尺度；通过人物的画面占比及留白变化使亲近感转为空旷。",
+        "optionLabel": "严格保护基础肤色",
+        "expectedEffect": "环境冷色或粉墙回光仍与人物基础肤色分离。",
+        "unknowns": [
+          "真实用户当前值、采用范围和授权修订未提供"
+        ],
+        "requiredConfirmations": [
+          "由原 owner 核对作用镜、当前选择与锁后逐项确认"
+        ],
+        "applicableShots": [
+          "AR02-S01",
+          "AR02-S02",
+          "AR02-S03",
+          "AR02-S04",
+          "AR02-S05",
+          "AR02-S06",
+          "AR02-S07",
+          "AR02-S08",
+          "AR02-S09"
+        ],
+        "state": "原 owner 预览",
+        "adoptable": false,
+        "ownerPreview": {
+          "full": "保护：保留人物基础肤色，不因配色预设而整体改变肤色",
+          "short": "严格保留基础肤色",
+          "fullIssues": [],
+          "shortIssues": [],
+          "fullMissing": [],
+          "shortMissing": []
+        }
+      }
+    ],
+    "shots": [
+      {
+        "id": "AR02-S01",
+        "position": 1,
+        "planRevision": 1,
+        "full": "同一粉色空房的九张独立照片。让窗、沙发和地墙交线一直提供尺度；通过人物的画面占比及留白变化使亲近感转为空旷。 固定窗在人物左侧，沙发与窗台为尺度参照。粉色来自墙面反射；脸部肤色与窗外亮部保持层次。 姿态只在明确允许的镜头变化；窗、沙发和地墙交线的位置关系全组锁定。 窗光从同侧进入；远景保留地墙交界，视线反望窗边时保持窗实际位置。失效显式支撑交宿主；自由文本缺线索才追问。 本镜：远景正对墙角；站于沙发侧；窗和沙发的比例。共享事实：同一人物与既定衣装；窗框、沙发、地墙交线的相对位置。独立输出一张。",
+        "short": "同人同衣同房，窗在人物左侧，沙发与窗框位置固定；粉墙反射保留肤色层次。每镜一张，以本镜指定机位、表演和焦点优先于共用建议。 本镜：远景正对墙角；站于沙发侧；窗和沙发的比例。保留项：同一人物与既定衣装；窗框、沙发、地墙交线的相对位置。独立单张。",
+        "expectedVisible": "窗和沙发的比例"
+      },
+      {
+        "id": "AR02-S02",
+        "position": 2,
+        "planRevision": 1,
+        "full": "同一粉色空房的九张独立照片。让窗、沙发和地墙交线一直提供尺度；通过人物的画面占比及留白变化使亲近感转为空旷。 固定窗在人物左侧，沙发与窗台为尺度参照。粉色来自墙面反射；脸部肤色与窗外亮部保持层次。 姿态只在明确允许的镜头变化；窗、沙发和地墙交线的位置关系全组锁定。 窗光从同侧进入；远景保留地墙交界，视线反望窗边时保持窗实际位置。失效显式支撑交宿主；自由文本缺线索才追问。 本镜：从房门低机位远摄；背对镜头；窗与地板的高度。共享事实：同一人物与既定衣装；窗框、沙发、地墙交线的相对位置。独立输出一张。",
+        "short": "同人同衣同房，窗在人物左侧，沙发与窗框位置固定；粉墙反射保留肤色层次。每镜一张，以本镜指定机位、表演和焦点优先于共用建议。 本镜：从房门低机位远摄；背对镜头；窗与地板的高度。保留项：同一人物与既定衣装；窗框、沙发、地墙交线的相对位置。独立单张。",
+        "expectedVisible": "窗与地板的高度"
+      },
+      {
+        "id": "AR02-S03",
+        "position": 3,
+        "planRevision": 1,
+        "full": "同一粉色空房的九张独立照片。让窗、沙发和地墙交线一直提供尺度；通过人物的画面占比及留白变化使亲近感转为空旷。 固定窗在人物左侧，沙发与窗台为尺度参照。粉色来自墙面反射；脸部肤色与窗外亮部保持层次。 姿态只在明确允许的镜头变化；窗、沙发和地墙交线的位置关系全组锁定。 窗光从同侧进入；远景保留地墙交界，视线反望窗边时保持窗实际位置。失效显式支撑交宿主；自由文本缺线索才追问。 本镜：平视中景；站在窗的内侧；肤色和墙面反射。共享事实：同一人物与既定衣装；窗框、沙发、地墙交线的相对位置。独立输出一张。",
+        "short": "同人同衣同房，窗在人物左侧，沙发与窗框位置固定；粉墙反射保留肤色层次。每镜一张，以本镜指定机位、表演和焦点优先于共用建议。 本镜：平视中景；站在窗的内侧；肤色和墙面反射。保留项：同一人物与既定衣装；窗框、沙发、地墙交线的相对位置。独立单张。",
+        "expectedVisible": "肤色和墙面反射"
+      },
+      {
+        "id": "AR02-S04",
+        "position": 4,
+        "planRevision": 1,
+        "full": "同一粉色空房的九张独立照片。让窗、沙发和地墙交线一直提供尺度；通过人物的画面占比及留白变化使亲近感转为空旷。 固定窗在人物左侧，沙发与窗台为尺度参照。粉色来自墙面反射；脸部肤色与窗外亮部保持层次。 姿态只在明确允许的镜头变化；窗、沙发和地墙交线的位置关系全组锁定。 窗光从同侧进入；远景保留地墙交界，视线反望窗边时保持窗实际位置。失效显式支撑交宿主；自由文本缺线索才追问。 本镜：从窗向门侧拍；手靠椅背；手与靠背接触。共享事实：同一人物与既定衣装；窗框、沙发、地墙交线的相对位置。独立输出一张。",
+        "short": "同人同衣同房，窗在人物左侧，沙发与窗框位置固定；粉墙反射保留肤色层次。每镜一张，以本镜指定机位、表演和焦点优先于共用建议。 本镜：从窗向门侧拍；手靠椅背；手与靠背接触。保留项：同一人物与既定衣装；窗框、沙发、地墙交线的相对位置。独立单张。",
+        "expectedVisible": "手与靠背接触"
+      },
+      {
+        "id": "AR02-S05",
+        "position": 5,
+        "planRevision": 1,
+        "full": "同一粉色空房的九张独立照片。让窗、沙发和地墙交线一直提供尺度；通过人物的画面占比及留白变化使亲近感转为空旷。 固定窗在人物左侧，沙发与窗台为尺度参照。粉色来自墙面反射；脸部肤色与窗外亮部保持层次。 姿态只在明确允许的镜头变化；窗、沙发和地墙交线的位置关系全组锁定。 窗光从同侧进入；远景保留地墙交界，视线反望窗边时保持窗实际位置。失效显式支撑交宿主；自由文本缺线索才追问。 本镜：正面全身；明确已绑定沙发后落座；足底与坐垫高度。共享事实：同一人物与既定衣装；窗框、沙发、地墙交线的相对位置。独立输出一张。",
+        "short": "同人同衣同房，窗在人物左侧，沙发与窗框位置固定；粉墙反射保留肤色层次。每镜一张，以本镜指定机位、表演和焦点优先于共用建议。 本镜：正面全身；明确已绑定沙发后落座；足底与坐垫高度。保留项：同一人物与既定衣装；窗框、沙发、地墙交线的相对位置。独立单张。",
+        "expectedVisible": "足底与坐垫高度"
+      },
+      {
+        "id": "AR02-S06",
+        "position": 6,
+        "planRevision": 1,
+        "full": "同一粉色空房的九张独立照片。让窗、沙发和地墙交线一直提供尺度；通过人物的画面占比及留白变化使亲近感转为空旷。 固定窗在人物左侧，沙发与窗台为尺度参照。粉色来自墙面反射；脸部肤色与窗外亮部保持层次。 姿态只在明确允许的镜头变化；窗、沙发和地墙交线的位置关系全组锁定。 窗光从同侧进入；远景保留地墙交界，视线反望窗边时保持窗实际位置。失效显式支撑交宿主；自由文本缺线索才追问。 本镜：侧面近景；低头停住；窗光在面部的宽度。共享事实：同一人物与既定衣装；窗框、沙发、地墙交线的相对位置。独立输出一张。",
+        "short": "同人同衣同房，窗在人物左侧，沙发与窗框位置固定；粉墙反射保留肤色层次。每镜一张，以本镜指定机位、表演和焦点优先于共用建议。 本镜：侧面近景；低头停住；窗光在面部的宽度。保留项：同一人物与既定衣装；窗框、沙发、地墙交线的相对位置。独立单张。",
+        "expectedVisible": "窗光在面部的宽度"
+      },
+      {
+        "id": "AR02-S07",
+        "position": 7,
+        "planRevision": 1,
+        "full": "同一粉色空房的九张独立照片。让窗、沙发和地墙交线一直提供尺度；通过人物的画面占比及留白变化使亲近感转为空旷。 固定窗在人物左侧，沙发与窗台为尺度参照。粉色来自墙面反射；脸部肤色与窗外亮部保持层次。 姿态只在明确允许的镜头变化；窗、沙发和地墙交线的位置关系全组锁定。 窗光从同侧进入；远景保留地墙交界，视线反望窗边时保持窗实际位置。失效显式支撑交宿主；自由文本缺线索才追问。 本镜：从门框向内取远景；独坐画面边缘；空白墙与人体的比例。共享事实：同一人物与既定衣装；窗框、沙发、地墙交线的相对位置。独立输出一张。",
+        "short": "同人同衣同房，窗在人物左侧，沙发与窗框位置固定；粉墙反射保留肤色层次。每镜一张，以本镜指定机位、表演和焦点优先于共用建议。 本镜：从门框向内取远景；独坐画面边缘；空白墙与人体的比例。保留项：同一人物与既定衣装；窗框、沙发、地墙交线的相对位置。独立单张。",
+        "expectedVisible": "空白墙与人体的比例"
+      },
+      {
+        "id": "AR02-S08",
+        "position": 8,
+        "planRevision": 1,
+        "full": "同一粉色空房的九张独立照片。让窗、沙发和地墙交线一直提供尺度；通过人物的画面占比及留白变化使亲近感转为空旷。 固定窗在人物左侧，沙发与窗台为尺度参照。粉色来自墙面反射；脸部肤色与窗外亮部保持层次。 姿态只在明确允许的镜头变化；窗、沙发和地墙交线的位置关系全组锁定。 窗光从同侧进入；远景保留地墙交界，视线反望窗边时保持窗实际位置。失效显式支撑交宿主；自由文本缺线索才追问。 本镜：沙发端平视中景；视线回到窗边；目光与窗的位置。共享事实：同一人物与既定衣装；窗框、沙发、地墙交线的相对位置。独立输出一张。",
+        "short": "同人同衣同房，窗在人物左侧，沙发与窗框位置固定；粉墙反射保留肤色层次。每镜一张，以本镜指定机位、表演和焦点优先于共用建议。 本镜：沙发端平视中景；视线回到窗边；目光与窗的位置。保留项：同一人物与既定衣装；窗框、沙发、地墙交线的相对位置。独立单张。",
+        "expectedVisible": "目光与窗的位置"
+      },
+      {
+        "id": "AR02-S09",
+        "position": 9,
+        "planRevision": 1,
+        "full": "同一粉色空房的九张独立照片。让窗、沙发和地墙交线一直提供尺度；通过人物的画面占比及留白变化使亲近感转为空旷。 固定窗在人物左侧，沙发与窗台为尺度参照。粉色来自墙面反射；脸部肤色与窗外亮部保持层次。 姿态只在明确允许的镜头变化；窗、沙发和地墙交线的位置关系全组锁定。 窗光从同侧进入；远景保留地墙交界，视线反望窗边时保持窗实际位置。失效显式支撑交宿主；自由文本缺线索才追问。 本镜：同首镜远景；起身停在沙发前；空间锚点首尾对应。共享事实：同一人物与既定衣装；窗框、沙发、地墙交线的相对位置。独立输出一张。",
+        "short": "同人同衣同房，窗在人物左侧，沙发与窗框位置固定；粉墙反射保留肤色层次。每镜一张，以本镜指定机位、表演和焦点优先于共用建议。 本镜：同首镜远景；起身停在沙发前；空间锚点首尾对应。保留项：同一人物与既定衣装；窗框、沙发、地墙交线的相对位置。独立单张。",
+        "expectedVisible": "空间锚点首尾对应"
+      }
+    ],
+    "questions": [
+      "是否计划九张独立照片、哪些镜头可换姿态与景别",
+      "沙发移除时坐姿须重绑；窗部处理若为自由文字，先核对底图"
+    ],
+    "visibleCriteria": [
+      "即使人物缩到画面边缘，沙发宽度仍能读出房间尺度；粉墙不把脸染成同一色块",
+      "保持粉色和巨窗但将人物填满九镜并抹掉尺度物，失去阈限空间效果"
+    ],
+    "relevantRules": [
+      "PF08",
+      "PF09",
+      "PF21",
+      "PF22"
+    ],
+    "visualStatus": "NOT_RUN",
+    "runtimeStatus": "NOT_RUN"
+  },
+  {
+    "original": "AR03",
+    "acceptance": "AR04",
+    "source": "AR03",
+    "direction": "六镜同一件雕塑廓形服装。正、侧全身交代裁片体积；两对固定机位比较同处织面和接缝在软硬光下的半影与反射带。",
+    "short": "锁同衣修订、扣位、裁片与实物色；两对对照分别保持同机位同姿态同一织面。仅指定镜改变光质。",
+    "confirm": "确认哪一对可改光质，以及是做摄影表达还是单变量证明；后者还需锁人物光比与曝光。",
+    "manual": "CR02/CR03 属人物光比，不能充当软硬光选项。按原六镜提出光比时记录为另一变化；只检验表观光源面积时保持光比设置一致，另依 VA01 校准。不要同时套用两个 CR 选项。",
+    "challenge": "靠更换面料、夸大锐化或整体漂色产生的织纹差异不能说明同料布光效果。",
+    "sharedFacts": [
+      "同一裁片轮廓、扣位、衣料固有色",
+      "所有镜头保持相同服装修订"
+    ],
+    "references": [],
+    "proposals": [
+      {
+        "proposalId": "research-AR03-1",
+        "sourceScope": "synthetic:AR03",
+        "owner": "image_quality",
+        "before": null,
+        "after": {
+          "variableId": "sharpness",
+          "optionId": "SH03"
+        },
+        "evidence": [
+          {
+            "rev": "738c03c4ccf3481d3d0391c62fc218784922cf08",
+            "path": "collaboration/research/night-20261126/AR/四例.json",
+            "slice": "AR03/candidates/0"
+          },
+          {
+            "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+            "path": "src/shared/parameter-catalog.ts",
+            "slice": "image_quality"
+          }
+        ],
+        "versionBindings": {
+          "baseline": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+          "libraryVersion": "2.0",
+          "authorizationRevision": null
+        },
+        "intent": "六镜同一件雕塑廓形服装。正、侧全身交代裁片体积；两对固定机位比较同处织面和接缝在软硬光下的半影与反射带。",
+        "optionLabel": "自然光学锐度",
+        "expectedEffect": "两组同料对照保留同等镜头锐度与接缝边缘，不人为强化硬光组纤维。",
+        "unknowns": [
+          "真实用户当前值、采用范围和授权修订未提供"
+        ],
+        "requiredConfirmations": [
+          "由原 owner 核对作用镜、当前选择与锁后逐项确认"
+        ],
+        "applicableShots": [
+          "AR03-S01",
+          "AR03-S02",
+          "AR03-S03",
+          "AR03-S04",
+          "AR03-S05",
+          "AR03-S06"
+        ],
+        "state": "原 owner 预览",
+        "adoptable": false,
+        "ownerPreview": {
+          "full": "# 相机成像与画质\n\n图像锐度：保留镜头自然边缘，不额外明显锐化。\n\n仅输出已选参数；保持人物、服装、场景及实际照明不变。",
+          "short": "# 相机成像与画质\n\n图像锐度：自然光学锐度\n\n仅输出已选参数；保持人物、服装、场景及实际照明不变。",
+          "fullIssues": [],
+          "shortIssues": [],
+          "fullMissing": [],
+          "shortMissing": []
+        }
+      },
+      {
+        "proposalId": "research-AR03-2",
+        "sourceScope": "synthetic:AR03",
+        "owner": "lighting",
+        "before": null,
+        "after": {
+          "variableId": "SD",
+          "optionId": "SD05"
+        },
+        "evidence": [
+          {
+            "rev": "738c03c4ccf3481d3d0391c62fc218784922cf08",
+            "path": "collaboration/research/night-20261126/AR/四例.json",
+            "slice": "AR03/candidates/1"
+          },
+          {
+            "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+            "path": "src/shared/parameter-catalog.ts",
+            "slice": "lighting"
+          }
+        ],
+        "versionBindings": {
+          "baseline": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+          "libraryVersion": "1.0",
+          "authorizationRevision": null
+        },
+        "intent": "六镜同一件雕塑廓形服装。正、侧全身交代裁片体积；两对固定机位比较同处织面和接缝在软硬光下的半影与反射带。",
+        "optionLabel": "清晰投影",
+        "expectedEffect": "同一织面出现可定位的投影边缘，以原生像素观察宽度。",
+        "unknowns": [
+          "真实用户当前值、采用范围和授权修订未提供"
+        ],
+        "requiredConfirmations": [
+          "由原 owner 核对作用镜、当前选择与锁后逐项确认"
+        ],
+        "applicableShots": [
+          "AR03-S04",
+          "AR03-S06"
+        ],
+        "state": "原 owner 预览",
+        "adoptable": false,
+        "ownerPreview": {
+          "full": "阴影表现：阴影表现采用清晰投影。\n人物与环境遵循统一实际光照关系，不同材质独立反射，保留基础肤色，不添加无来源光线。",
+          "short": "阴影表现：清晰投影\n人物与环境遵循统一实际光照关系，不同材质独立反射，保留基础肤色，不添加无来源光线。",
+          "fullIssues": [],
+          "shortIssues": [],
+          "fullMissing": [],
+          "shortMissing": []
+        }
+      },
+      {
+        "proposalId": "research-AR03-3",
+        "sourceScope": "synthetic:AR03",
+        "owner": "lighting",
+        "before": null,
+        "after": {
+          "variableId": "CR",
+          "optionId": "CR03"
+        },
+        "evidence": [
+          {
+            "rev": "738c03c4ccf3481d3d0391c62fc218784922cf08",
+            "path": "collaboration/research/night-20261126/AR/四例.json",
+            "slice": "AR03/candidates/2"
+          },
+          {
+            "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+            "path": "src/shared/parameter-catalog.ts",
+            "slice": "lighting"
+          }
+        ],
+        "versionBindings": {
+          "baseline": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+          "libraryVersion": "1.0",
+          "authorizationRevision": null
+        },
+        "intent": "六镜同一件雕塑廓形服装。正、侧全身交代裁片体积；两对固定机位比较同处织面和接缝在软硬光下的半影与反射带。",
+        "optionLabel": "4:1",
+        "expectedEffect": "人物明暗面有约 4:1 的已设比例；不能据此判发光面变小。",
+        "unknowns": [
+          "真实用户当前值、采用范围和授权修订未提供"
+        ],
+        "requiredConfirmations": [
+          "由原 owner 核对作用镜、当前选择与锁后逐项确认"
+        ],
+        "applicableShots": [
+          "AR03-S04",
+          "AR03-S06"
+        ],
+        "state": "原 owner 预览",
+        "adoptable": false,
+        "ownerPreview": {
+          "full": "人物光比：人物光比采用4:1。\n人物与环境遵循统一实际光照关系，不同材质独立反射，保留基础肤色，不添加无来源光线。",
+          "short": "人物光比：4:1\n人物与环境遵循统一实际光照关系，不同材质独立反射，保留基础肤色，不添加无来源光线。",
+          "fullIssues": [],
+          "shortIssues": [],
+          "fullMissing": [],
+          "shortMissing": []
+        }
+      },
+      {
+        "proposalId": "research-AR03-4",
+        "sourceScope": "synthetic:AR03",
+        "owner": "lighting",
+        "before": null,
+        "after": {
+          "variableId": "CR",
+          "optionId": "CR02"
+        },
+        "evidence": [
+          {
+            "rev": "738c03c4ccf3481d3d0391c62fc218784922cf08",
+            "path": "collaboration/research/night-20261126/AR/四例.json",
+            "slice": "AR03/candidates/3"
+          },
+          {
+            "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+            "path": "src/shared/parameter-catalog.ts",
+            "slice": "lighting"
+          }
+        ],
+        "versionBindings": {
+          "baseline": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+          "libraryVersion": "1.0",
+          "authorizationRevision": null
+        },
+        "intent": "六镜同一件雕塑廓形服装。正、侧全身交代裁片体积；两对固定机位比较同处织面和接缝在软硬光下的半影与反射带。",
+        "optionLabel": "2:1",
+        "expectedEffect": "人物明暗面约 2:1，暗面仍可读；不能据此认定大面积软光。",
+        "unknowns": [
+          "真实用户当前值、采用范围和授权修订未提供"
+        ],
+        "requiredConfirmations": [
+          "由原 owner 核对作用镜、当前选择与锁后逐项确认"
+        ],
+        "applicableShots": [
+          "AR03-S03",
+          "AR03-S05"
+        ],
+        "state": "原 owner 预览",
+        "adoptable": false,
+        "ownerPreview": {
+          "full": "人物光比：人物光比采用2:1。\n人物与环境遵循统一实际光照关系，不同材质独立反射，保留基础肤色，不添加无来源光线。",
+          "short": "人物光比：2:1\n人物与环境遵循统一实际光照关系，不同材质独立反射，保留基础肤色，不添加无来源光线。",
+          "fullIssues": [],
+          "shortIssues": [],
+          "fullMissing": [],
+          "shortMissing": []
+        }
+      },
+      {
+        "proposalId": "research-AR03-5",
+        "sourceScope": "synthetic:AR03",
+        "owner": "lighting",
+        "before": null,
+        "after": {
+          "variableId": "SR",
+          "optionId": "SR03"
+        },
+        "evidence": [
+          {
+            "rev": "738c03c4ccf3481d3d0391c62fc218784922cf08",
+            "path": "collaboration/research/night-20261126/AR/四例.json",
+            "slice": "AR03/candidates/4"
+          },
+          {
+            "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+            "path": "src/shared/parameter-catalog.ts",
+            "slice": "lighting"
+          }
+        ],
+        "versionBindings": {
+          "baseline": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+          "libraryVersion": "1.0",
+          "authorizationRevision": null
+        },
+        "intent": "六镜同一件雕塑廓形服装。正、侧全身交代裁片体积；两对固定机位比较同处织面和接缝在软硬光下的半影与反射带。",
+        "optionLabel": "柔和宽高光",
+        "expectedEffect": "面部出现宽而连续的局部亮带，保持肤色，不能用皮肤高光替代织面反射。",
+        "unknowns": [
+          "真实用户当前值、采用范围和授权修订未提供"
+        ],
+        "requiredConfirmations": [
+          "由原 owner 核对作用镜、当前选择与锁后逐项确认"
+        ],
+        "applicableShots": [
+          "AR03-S01",
+          "AR03-S02"
+        ],
+        "state": "原 owner 预览",
+        "adoptable": false,
+        "ownerPreview": {
+          "full": "皮肤高光：皮肤高光采用柔和宽高光。\n人物与环境遵循统一实际光照关系，不同材质独立反射，保留基础肤色，不添加无来源光线。",
+          "short": "皮肤高光：柔和宽高光\n人物与环境遵循统一实际光照关系，不同材质独立反射，保留基础肤色，不添加无来源光线。",
+          "fullIssues": [],
+          "shortIssues": [],
+          "fullMissing": [],
+          "shortMissing": []
+        }
+      }
+    ],
+    "shots": [
+      {
+        "id": "AR03-S01",
+        "position": 1,
+        "planRevision": 1,
+        "full": "六镜同一件雕塑廓形服装。正、侧全身交代裁片体积；两对固定机位比较同处织面和接缝在软硬光下的半影与反射带。 锁定底色、剪裁、背景与相机白平衡。前后两镜只换画面重点，其余按相同机位进行柔硬成对对照。 保留肩线、腰线、衣摆比例和扣位。未有材质资料时以实物可见的表面作描述。 CR02/CR03 属人物光比，不能充当软硬光选项。按原六镜提出光比时记录为另一变化；只检验表观光源面积时保持光比设置一致，另依 VA01 校准。不要同时套用两个 CR 选项。 本镜：正面全身；双臂离躯干少许；肩线与衣摆。共享事实：同一裁片轮廓、扣位、衣料固有色；所有镜头保持相同服装修订。独立输出一张。",
+        "short": "锁同衣修订、扣位、裁片与实物色；两对对照分别保持同机位同姿态同一织面。仅指定镜改变光质。 本镜：正面全身；双臂离躯干少许；肩线与衣摆。保留项：同一裁片轮廓、扣位、衣料固有色；所有镜头保持相同服装修订。独立单张。",
+        "expectedVisible": "肩线与衣摆"
+      },
+      {
+        "id": "AR03-S02",
+        "position": 2,
+        "planRevision": 1,
+        "full": "六镜同一件雕塑廓形服装。正、侧全身交代裁片体积；两对固定机位比较同处织面和接缝在软硬光下的半影与反射带。 锁定底色、剪裁、背景与相机白平衡。前后两镜只换画面重点，其余按相同机位进行柔硬成对对照。 保留肩线、腰线、衣摆比例和扣位。未有材质资料时以实物可见的表面作描述。 CR02/CR03 属人物光比，不能充当软硬光选项。按原六镜提出光比时记录为另一变化；只检验表观光源面积时保持光比设置一致，另依 VA01 校准。不要同时套用两个 CR 选项。 本镜：侧面全身；维持同一站姿；后片和前片叠合。共享事实：同一裁片轮廓、扣位、衣料固有色；所有镜头保持相同服装修订。独立输出一张。",
+        "short": "锁同衣修订、扣位、裁片与实物色；两对对照分别保持同机位同姿态同一织面。仅指定镜改变光质。 本镜：侧面全身；维持同一站姿；后片和前片叠合。保留项：同一裁片轮廓、扣位、衣料固有色；所有镜头保持相同服装修订。独立单张。",
+        "expectedVisible": "后片和前片叠合"
+      },
+      {
+        "id": "AR03-S03",
+        "position": 3,
+        "planRevision": 1,
+        "full": "六镜同一件雕塑廓形服装。正、侧全身交代裁片体积；两对固定机位比较同处织面和接缝在软硬光下的半影与反射带。 锁定底色、剪裁、背景与相机白平衡。前后两镜只换画面重点，其余按相同机位进行柔硬成对对照。 保留肩线、腰线、衣摆比例和扣位。未有材质资料时以实物可见的表面作描述。 CR02/CR03 属人物光比，不能充当软硬光选项。按原六镜提出光比时记录为另一变化；只检验表观光源面积时保持光比设置一致，另依 VA01 校准。不要同时套用两个 CR 选项。 本镜：平视中近景；维持定姿；面料连续明暗。共享事实：同一裁片轮廓、扣位、衣料固有色；所有镜头保持相同服装修订。独立输出一张。",
+        "short": "锁同衣修订、扣位、裁片与实物色；两对对照分别保持同机位同姿态同一织面。仅指定镜改变光质。 本镜：平视中近景；维持定姿；面料连续明暗。保留项：同一裁片轮廓、扣位、衣料固有色；所有镜头保持相同服装修订。独立单张。",
+        "expectedVisible": "面料连续明暗"
+      },
+      {
+        "id": "AR03-S04",
+        "position": 4,
+        "planRevision": 1,
+        "full": "六镜同一件雕塑廓形服装。正、侧全身交代裁片体积；两对固定机位比较同处织面和接缝在软硬光下的半影与反射带。 锁定底色、剪裁、背景与相机白平衡。前后两镜只换画面重点，其余按相同机位进行柔硬成对对照。 保留肩线、腰线、衣摆比例和扣位。未有材质资料时以实物可见的表面作描述。 CR02/CR03 属人物光比，不能充当软硬光选项。按原六镜提出光比时记录为另一变化；只检验表观光源面积时保持光比设置一致，另依 VA01 校准。不要同时套用两个 CR 选项。 本镜：与上一镜同机位；保持姿势；同一区域的投影边缘。共享事实：同一裁片轮廓、扣位、衣料固有色；所有镜头保持相同服装修订。独立输出一张。",
+        "short": "锁同衣修订、扣位、裁片与实物色；两对对照分别保持同机位同姿态同一织面。仅指定镜改变光质。 本镜：与上一镜同机位；保持姿势；同一区域的投影边缘。保留项：同一裁片轮廓、扣位、衣料固有色；所有镜头保持相同服装修订。独立单张。",
+        "expectedVisible": "同一区域的投影边缘"
+      },
+      {
+        "id": "AR03-S05",
+        "position": 5,
+        "planRevision": 1,
+        "full": "六镜同一件雕塑廓形服装。正、侧全身交代裁片体积；两对固定机位比较同处织面和接缝在软硬光下的半影与反射带。 锁定底色、剪裁、背景与相机白平衡。前后两镜只换画面重点，其余按相同机位进行柔硬成对对照。 保留肩线、腰线、衣摆比例和扣位。未有材质资料时以实物可见的表面作描述。 CR02/CR03 属人物光比，不能充当软硬光选项。按原六镜提出光比时记录为另一变化；只检验表观光源面积时保持光比设置一致，另依 VA01 校准。不要同时套用两个 CR 选项。 本镜：近摄同一接缝；手避开接缝；走线与反射带。共享事实：同一裁片轮廓、扣位、衣料固有色；所有镜头保持相同服装修订。独立输出一张。",
+        "short": "锁同衣修订、扣位、裁片与实物色；两对对照分别保持同机位同姿态同一织面。仅指定镜改变光质。 本镜：近摄同一接缝；手避开接缝；走线与反射带。保留项：同一裁片轮廓、扣位、衣料固有色；所有镜头保持相同服装修订。独立单张。",
+        "expectedVisible": "走线与反射带"
+      },
+      {
+        "id": "AR03-S06",
+        "position": 6,
+        "planRevision": 1,
+        "full": "六镜同一件雕塑廓形服装。正、侧全身交代裁片体积；两对固定机位比较同处织面和接缝在软硬光下的半影与反射带。 锁定底色、剪裁、背景与相机白平衡。前后两镜只换画面重点，其余按相同机位进行柔硬成对对照。 保留肩线、腰线、衣摆比例和扣位。未有材质资料时以实物可见的表面作描述。 CR02/CR03 属人物光比，不能充当软硬光选项。按原六镜提出光比时记录为另一变化；只检验表观光源面积时保持光比设置一致，另依 VA01 校准。不要同时套用两个 CR 选项。 本镜：同上一镜固定机位；手仍在原处；硬光掠过纤维的局部对比。共享事实：同一裁片轮廓、扣位、衣料固有色；所有镜头保持相同服装修订。独立输出一张。",
+        "short": "锁同衣修订、扣位、裁片与实物色；两对对照分别保持同机位同姿态同一织面。仅指定镜改变光质。 本镜：同上一镜固定机位；手仍在原处；硬光掠过纤维的局部对比。保留项：同一裁片轮廓、扣位、衣料固有色；所有镜头保持相同服装修订。独立单张。",
+        "expectedVisible": "硬光掠过纤维的局部对比"
+      }
+    ],
+    "questions": [
+      "是否六镜同一衣装、哪一对允许改变光质、是否锁服装实物色"
+    ],
+    "visibleCriteria": [
+      "相同机位能看出投影边缘宽度差异；硬光下织向与折线可辨，柔光下仍能分出裁片接缝",
+      "靠换衣或整体大幅改色制造六镜差异即失去商品对照意义"
+    ],
+    "relevantRules": [
+      "PF05",
+      "PF11",
+      "PF12",
+      "PF14"
+    ],
+    "visualStatus": "NOT_RUN",
+    "runtimeStatus": "NOT_RUN"
+  },
+  {
+    "original": "AR04",
+    "acceptance": "AR05",
+    "source": "AR04",
+    "direction": "指定角色的正、主体左侧、背面三镜。机距与尺度一致，每镜注明双层袖口及主体左胸一枚徽章的佩戴事实，与当前角度实际看得到的部分。",
+    "short": "固定所选人物与卡修订、原装扮、道具数量；双层袖口、主体左胸一枚徽章三镜同位，按视角呈现遮挡。背部未确认处留未知。",
+    "confirm": "确认可用的人物卡修订、左侧面拍摄方向及背部有没有获准参考。",
+    "manual": "身份和衣物分别向其所有者确认；不得加入旧样例中的折扇。背面不为强调徽章而改佩戴点，未知背部图案不自行设计。",
+    "challenge": "将左胸徽章挪到背上、让阴影模拟第二层袖口或用样卡折扇补出角色锚点，均偏离委托。",
+    "sharedFacts": [
+      "当前人物/卡修订",
+      "双层袖口",
+      "主体左胸一枚徽章及既定道具数量"
+    ],
+    "references": [],
+    "proposals": [
+      {
+        "proposalId": "research-AR04-1",
+        "sourceScope": "synthetic:AR04",
+        "owner": "camera_variation",
+        "before": null,
+        "after": {
+          "variableId": "focal_length",
+          "optionId": "F10"
+        },
+        "evidence": [
+          {
+            "rev": "738c03c4ccf3481d3d0391c62fc218784922cf08",
+            "path": "collaboration/research/night-20261126/AR/四例.json",
+            "slice": "AR04/candidates/0"
+          },
+          {
+            "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+            "path": "src/shared/parameter-catalog.ts",
+            "slice": "camera_variation"
+          }
+        ],
+        "versionBindings": {
+          "baseline": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+          "libraryVersion": "1.0.0",
+          "authorizationRevision": null
+        },
+        "intent": "指定角色的正、主体左侧、背面三镜。机距与尺度一致，每镜注明双层袖口及主体左胸一枚徽章的佩戴事实，与当前角度实际看得到的部分。",
+        "optionLabel": "50mm标准镜头",
+        "expectedEffect": "固定同机距和同一焦段，正侧背的身体投影尺度相近。",
+        "unknowns": [
+          "真实用户当前值、采用范围和授权修订未提供"
+        ],
+        "requiredConfirmations": [
+          "由原 owner 核对作用镜、当前选择与锁后逐项确认"
+        ],
+        "applicableShots": [
+          "AR04-S01",
+          "AR04-S02",
+          "AR04-S03"
+        ],
+        "state": "原 owner 预览",
+        "adoptable": false,
+        "ownerPreview": {
+          "full": "保持原图人物的面部身份、五官比例、身材、肤色、妆容、发型、服装、姿态与表情，保持原有环境结构、物体位置、材质、光照氛围及摄影质感。\n镜头焦距：50mm标准定焦镜头，适中的视野，人物与环境具有自然的视觉比例。\n通过实际改变相机位置、镜头焦距和拍摄角度重新取景，根据新的摄影条件重新呈现人物在画面中的大小、位置、可见范围、遮挡关系及环境空间范围。\n\n严格遵守自然的人体透视、空间透视、近大远小关系和镜头光学特性。人物身体比例保持不变，允许因观察角度和拍摄距离变化产生合理的视觉透视差异。\n\n根据新机位合理补全原图未显示的人物部分与环境空间。保持原有场景逻辑、人物身份、身体结构、光源位置及材质一致性。\n\n仅改变摄影方式，不主动改变人物姿态、服装和环境。不通过简单数字缩放、拉伸人物或扭曲背景模拟物理机位变化。",
+          "short": "保持原图人物的面部身份、五官比例、身材、肤色、妆容、发型、服装、姿态与表情，保持原有环境结构、物体位置、材质、光照氛围及摄影质感。\n镜头焦距：50mm标准镜头\n通过实际改变相机位置、镜头焦距和拍摄角度重新取景，根据新的摄影条件重新呈现人物在画面中的大小、位置、可见范围、遮挡关系及环境空间范围。\n\n严格遵守自然的人体透视、空间透视、近大远小关系和镜头光学特性。人物身体比例保持不变，允许因观察角度和拍摄距离变化产生合理的视觉透视差异。\n\n根据新机位合理补全原图未显示的人物部分与环境空间。保持原有场景逻辑、人物身份、身体结构、光源位置及材质一致性。\n\n仅改变摄影方式，不主动改变人物姿态、服装和环境。不通过简单数字缩放、拉伸人物或扭曲背景模拟物理机位变化。",
+          "fullIssues": [],
+          "shortIssues": [],
+          "fullMissing": [],
+          "shortMissing": []
+        }
+      },
+      {
+        "proposalId": "research-AR04-2",
+        "sourceScope": "synthetic:AR04",
+        "owner": "camera_variation",
+        "before": null,
+        "after": {
+          "variableId": "shot_size",
+          "optionId": "S05"
+        },
+        "evidence": [
+          {
+            "rev": "738c03c4ccf3481d3d0391c62fc218784922cf08",
+            "path": "collaboration/research/night-20261126/AR/四例.json",
+            "slice": "AR04/candidates/1"
+          },
+          {
+            "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+            "path": "src/shared/parameter-catalog.ts",
+            "slice": "camera_variation"
+          }
+        ],
+        "versionBindings": {
+          "baseline": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+          "libraryVersion": "1.0.0",
+          "authorizationRevision": null
+        },
+        "intent": "指定角色的正、主体左侧、背面三镜。机距与尺度一致，每镜注明双层袖口及主体左胸一枚徽章的佩戴事实，与当前角度实际看得到的部分。",
+        "optionLabel": "标准全身景",
+        "expectedEffect": "头顶至足底完整入镜，可比衣摆和袖口的落点。",
+        "unknowns": [
+          "真实用户当前值、采用范围和授权修订未提供"
+        ],
+        "requiredConfirmations": [
+          "由原 owner 核对作用镜、当前选择与锁后逐项确认"
+        ],
+        "applicableShots": [
+          "AR04-S01",
+          "AR04-S02",
+          "AR04-S03"
+        ],
+        "state": "原 owner 预览",
+        "adoptable": false,
+        "ownerPreview": {
+          "full": "保持原图人物的面部身份、五官比例、身材、肤色、妆容、发型、服装、姿态与表情，保持原有环境结构、物体位置、材质、光照氛围及摄影质感。\n拍摄景别：从头顶到脚部完整入镜，人物是画面主要主体。\n通过实际改变相机位置、镜头焦距和拍摄角度重新取景，根据新的摄影条件重新呈现人物在画面中的大小、位置、可见范围、遮挡关系及环境空间范围。\n\n严格遵守自然的人体透视、空间透视、近大远小关系和镜头光学特性。人物身体比例保持不变，允许因观察角度和拍摄距离变化产生合理的视觉透视差异。\n\n根据新机位合理补全原图未显示的人物部分与环境空间。保持原有场景逻辑、人物身份、身体结构、光源位置及材质一致性。\n\n仅改变摄影方式，不主动改变人物姿态、服装和环境。不通过简单数字缩放、拉伸人物或扭曲背景模拟物理机位变化。",
+          "short": "保持原图人物的面部身份、五官比例、身材、肤色、妆容、发型、服装、姿态与表情，保持原有环境结构、物体位置、材质、光照氛围及摄影质感。\n拍摄景别：标准全身景\n通过实际改变相机位置、镜头焦距和拍摄角度重新取景，根据新的摄影条件重新呈现人物在画面中的大小、位置、可见范围、遮挡关系及环境空间范围。\n\n严格遵守自然的人体透视、空间透视、近大远小关系和镜头光学特性。人物身体比例保持不变，允许因观察角度和拍摄距离变化产生合理的视觉透视差异。\n\n根据新机位合理补全原图未显示的人物部分与环境空间。保持原有场景逻辑、人物身份、身体结构、光源位置及材质一致性。\n\n仅改变摄影方式，不主动改变人物姿态、服装和环境。不通过简单数字缩放、拉伸人物或扭曲背景模拟物理机位变化。",
+          "fullIssues": [],
+          "shortIssues": [],
+          "fullMissing": [],
+          "shortMissing": []
+        }
+      },
+      {
+        "proposalId": "research-AR04-3",
+        "sourceScope": "synthetic:AR04",
+        "owner": "image_quality",
+        "before": null,
+        "after": {
+          "variableId": "highlights",
+          "optionId": "HI01"
+        },
+        "evidence": [
+          {
+            "rev": "738c03c4ccf3481d3d0391c62fc218784922cf08",
+            "path": "collaboration/research/night-20261126/AR/四例.json",
+            "slice": "AR04/candidates/2"
+          },
+          {
+            "rev": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+            "path": "src/shared/parameter-catalog.ts",
+            "slice": "image_quality"
+          }
+        ],
+        "versionBindings": {
+          "baseline": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+          "libraryVersion": "2.0",
+          "authorizationRevision": null
+        },
+        "intent": "指定角色的正、主体左侧、背面三镜。机距与尺度一致，每镜注明双层袖口及主体左胸一枚徽章的佩戴事实，与当前角度实际看得到的部分。",
+        "optionLabel": "完整高光细节",
+        "expectedEffect": "浅色袖口层边仍可区分，徽章高光不吞没佩戴轮廓。",
+        "unknowns": [
+          "真实用户当前值、采用范围和授权修订未提供"
+        ],
+        "requiredConfirmations": [
+          "由原 owner 核对作用镜、当前选择与锁后逐项确认"
+        ],
+        "applicableShots": [
+          "AR04-S01",
+          "AR04-S02",
+          "AR04-S03"
+        ],
+        "state": "原 owner 预览",
+        "adoptable": false,
+        "ownerPreview": {
+          "full": "# 相机成像与画质\n\n高光表现：高光表现采用完整高光细节，与设备、曝光及实际拍摄条件协调。\n\n仅输出已选参数；保持人物、服装、场景及实际照明不变。",
+          "short": "# 相机成像与画质\n\n高光表现：完整高光细节\n\n仅输出已选参数；保持人物、服装、场景及实际照明不变。",
+          "fullIssues": [],
+          "shortIssues": [],
+          "fullMissing": [],
+          "shortMissing": []
+        }
+      }
+    ],
+    "shots": [
+      {
+        "id": "AR04-S01",
+        "position": 1,
+        "planRevision": 1,
+        "full": "指定角色的正、主体左侧、背面三镜。机距与尺度一致，每镜注明双层袖口及主体左胸一枚徽章的佩戴事实，与当前角度实际看得到的部分。 中性棚景与固定灯位、不变机距及全身边界，让转身改变可见范围。侧面方向按主体自身标记。 三镜保持身份、徽章佩戴点与数量、袖口叠层。背面自然遮挡左胸徽章；绝不把它移到背部补可见性。 身份和衣物分别向其所有者确认；不得加入旧样例中的折扇。背面不为强调徽章而改佩戴点，未知背部图案不自行设计。 本镜：平视全身正面；自然站立，袖口可见；主体左胸徽章与双层袖口。共享事实：当前人物/卡修订；双层袖口；主体左胸一枚徽章及既定道具数量。独立输出一张。",
+        "short": "固定所选人物与卡修订、原装扮、道具数量；双层袖口、主体左胸一枚徽章三镜同位，按视角呈现遮挡。背部未确认处留未知。 本镜：平视全身正面；自然站立，袖口可见；主体左胸徽章与双层袖口。保留项：当前人物/卡修订；双层袖口；主体左胸一枚徽章及既定道具数量。独立单张。",
+        "expectedVisible": "主体左胸徽章与双层袖口"
+      },
+      {
+        "id": "AR04-S02",
+        "position": 2,
+        "planRevision": 1,
+        "full": "指定角色的正、主体左侧、背面三镜。机距与尺度一致，每镜注明双层袖口及主体左胸一枚徽章的佩戴事实，与当前角度实际看得到的部分。 中性棚景与固定灯位、不变机距及全身边界，让转身改变可见范围。侧面方向按主体自身标记。 三镜保持身份、徽章佩戴点与数量、袖口叠层。背面自然遮挡左胸徽章；绝不把它移到背部补可见性。 身份和衣物分别向其所有者确认；不得加入旧样例中的折扇。背面不为强调徽章而改佩戴点，未知背部图案不自行设计。 本镜：同机距主体左侧面；沿同一轴转身；袖口叠层及徽章侧向遮挡。共享事实：当前人物/卡修订；双层袖口；主体左胸一枚徽章及既定道具数量。独立输出一张。",
+        "short": "固定所选人物与卡修订、原装扮、道具数量；双层袖口、主体左胸一枚徽章三镜同位，按视角呈现遮挡。背部未确认处留未知。 本镜：同机距主体左侧面；沿同一轴转身；袖口叠层及徽章侧向遮挡。保留项：当前人物/卡修订；双层袖口；主体左胸一枚徽章及既定道具数量。独立单张。",
+        "expectedVisible": "袖口叠层及徽章侧向遮挡"
+      },
+      {
+        "id": "AR04-S03",
+        "position": 3,
+        "planRevision": 1,
+        "full": "指定角色的正、主体左侧、背面三镜。机距与尺度一致，每镜注明双层袖口及主体左胸一枚徽章的佩戴事实，与当前角度实际看得到的部分。 中性棚景与固定灯位、不变机距及全身边界，让转身改变可见范围。侧面方向按主体自身标记。 三镜保持身份、徽章佩戴点与数量、袖口叠层。背面自然遮挡左胸徽章；绝不把它移到背部补可见性。 身份和衣物分别向其所有者确认；不得加入旧样例中的折扇。背面不为强调徽章而改佩戴点，未知背部图案不自行设计。 本镜：同机距背面；背向镜头站立；袖口和已确认的背部轮廓。共享事实：当前人物/卡修订；双层袖口；主体左胸一枚徽章及既定道具数量。独立输出一张。",
+        "short": "固定所选人物与卡修订、原装扮、道具数量；双层袖口、主体左胸一枚徽章三镜同位，按视角呈现遮挡。背部未确认处留未知。 本镜：同机距背面；背向镜头站立；袖口和已确认的背部轮廓。保留项：当前人物/卡修订；双层袖口；主体左胸一枚徽章及既定道具数量。独立单张。",
+        "expectedVisible": "袖口和已确认的背部轮廓"
+      }
+    ],
+    "questions": [
+      "谁是本次人物、来源与用途是否获准、选择哪一侧、未见背部是否留空或补授权参考"
+    ],
+    "visibleCriteria": [
+      "三镜均能核对一致袖口结构；徽章在正面和可见侧保持佩戴点，背面保留遮挡",
+      "将胸针贴到镜头左侧或把示例折扇自动加入人物都判错"
+    ],
+    "relevantRules": [
+      "PF01",
+      "PF02",
+      "PF10",
+      "PF19",
+      "PF21"
+    ],
+    "visualStatus": "NOT_RUN",
+    "runtimeStatus": "NOT_RUN"
+  }
+]
