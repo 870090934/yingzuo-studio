@@ -1,0 +1,133 @@
+{
+  "kind": "SOURCE_PATH_MAPPING_WITH_PENDING_VERIFICATION",
+  "baseline": "1fb343f3b7f1e7a120f19ea91281453c54169df5",
+  "entries": [
+    {
+      "task": "M13",
+      "path": "src/shared/parameter-locks.ts",
+      "identifier": "instanceId / target_id",
+      "evidence": "#72",
+      "status": "OWNER_REVERIFY_CURRENT_HEAD"
+    },
+    {
+      "task": "M13",
+      "path": "src/ui/color-studio/LinkPanel.tsx",
+      "identifier": "组合写回",
+      "evidence": "暂停记录",
+      "status": "OWNER_REVERIFY_CURRENT_HEAD"
+    },
+    {
+      "task": "A03",
+      "path": "src/shared/domain.ts",
+      "identifier": "inputs.identity/referenceAssetIds",
+      "evidence": "AGENTS.md/#74",
+      "status": "OWNER_REVERIFY_CURRENT_HEAD"
+    },
+    {
+      "task": "A03",
+      "path": "src/ui/Characters.tsx",
+      "identifier": "现有角色选择",
+      "evidence": "暂停记录",
+      "status": "OWNER_REVERIFY_CURRENT_HEAD"
+    },
+    {
+      "task": "A14-A15",
+      "path": "src/shared/visual-effects.ts",
+      "identifier": "实际 effect / target 映射待核",
+      "evidence": "暂停记录",
+      "status": "OWNER_REVERIFY_CURRENT_HEAD"
+    },
+    {
+      "task": "A14-A15",
+      "path": "src/shared/scene-styling.ts",
+      "identifier": "场景对象实例",
+      "evidence": "X F13",
+      "status": "OWNER_REVERIFY_CURRENT_HEAD"
+    },
+    {
+      "task": "N2-10",
+      "path": "src/shared/wardrobe.ts",
+      "identifier": "实际服装/手持字段待核",
+      "evidence": "X F12",
+      "status": "OWNER_REVERIFY_CURRENT_HEAD"
+    },
+    {
+      "task": "N2-10",
+      "path": "src/shared/pose-expression.ts",
+      "identifier": "接触约束字段待核",
+      "evidence": "X F13",
+      "status": "OWNER_REVERIFY_CURRENT_HEAD"
+    },
+    {
+      "task": "X",
+      "path": "src/shared/configurator.ts",
+      "identifier": "Variable / 现有自定义",
+      "evidence": "X F01",
+      "status": "OWNER_REVERIFY_CURRENT_HEAD"
+    },
+    {
+      "task": "X",
+      "path": "src/ui/PreserveEditor.tsx",
+      "identifier": "标签选择与编辑",
+      "evidence": "X F10",
+      "status": "OWNER_REVERIFY_CURRENT_HEAD"
+    },
+    {
+      "task": "M",
+      "path": "src/shared/types.ts",
+      "identifier": "Template / photography",
+      "evidence": "X F16",
+      "status": "OWNER_REVERIFY_CURRENT_HEAD"
+    },
+    {
+      "task": "M",
+      "path": "src/background/look-write.ts",
+      "identifier": "现有采用回执",
+      "evidence": "X F16",
+      "status": "OWNER_REVERIFY_CURRENT_HEAD"
+    },
+    {
+      "task": "E",
+      "path": "src/background/look-owners.ts",
+      "identifier": "整库散列与 revision",
+      "evidence": "E gap",
+      "status": "OWNER_REVERIFY_CURRENT_HEAD"
+    },
+    {
+      "task": "E",
+      "path": "src/ui/ParameterHelp.tsx",
+      "identifier": "VariableHelp / PresetHelp",
+      "evidence": "E gap",
+      "status": "OWNER_REVERIFY_CURRENT_HEAD"
+    },
+    {
+      "task": "E",
+      "path": "src/shared/camera-ratio.ts",
+      "identifier": "blockRatio",
+      "evidence": "E gap",
+      "status": "OWNER_REVERIFY_CURRENT_HEAD"
+    },
+    {
+      "task": "AR",
+      "path": "src/shared/storyboard.ts",
+      "identifier": "稳定镜号与冻结",
+      "evidence": "X F14",
+      "status": "OWNER_REVERIFY_CURRENT_HEAD"
+    },
+    {
+      "task": "N4",
+      "path": "src/background/professional-reverse-adoption.ts",
+      "identifier": "现有 stale/人工采用",
+      "evidence": "X F19",
+      "status": "OWNER_REVERIFY_CURRENT_HEAD"
+    },
+    {
+      "task": "X",
+      "path": "src/background/backup.ts",
+      "identifier": "事务导入与引用闭包",
+      "evidence": "AGENTS.md/X F17",
+      "status": "OWNER_REVERIFY_CURRENT_HEAD"
+    }
+  ],
+  "unknownPolicy": "未直接核实的具体字段 ID、消息类型与注册表必须由 owner 读实际源码确认；不得创建猜测 ID"
+}

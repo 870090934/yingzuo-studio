@@ -1,0 +1,107 @@
+{
+  "kind": "CANDIDATE_NOT_REGISTERED",
+  "version": "1",
+  "references": {
+    "X": "复用 #76 schemas/character-assets.schema.json 与 content-package.schema.json；不得用此摘要替换原 schema",
+    "AR": "复用 #80 concept_tool_contract.json",
+    "N4": "复用 #77 24项规则及56案例"
+  },
+  "address": {
+    "required": [
+      "owner",
+      "libraryVersion",
+      "variableId",
+      "optionId"
+    ],
+    "whenApplicable": [
+      "instanceId",
+      "subjectId",
+      "identityRevision",
+      "shotId",
+      "region",
+      "authorizationRevision",
+      "packageVersion",
+      "digest"
+    ],
+    "missing": "UNKNOWN"
+  },
+  "asset": {
+    "candidateTypes": [
+      "fullBodyViewSet",
+      "lookSet",
+      "characterFactSet",
+      "contentPackage"
+    ],
+    "viewSlots": [
+      "front",
+      "side",
+      "back"
+    ],
+    "viewState": [
+      "missing",
+      "candidate",
+      "confirmed"
+    ],
+    "visibility": [
+      "visible",
+      "occluded",
+      "out_of_frame",
+      "removed",
+      "unknown"
+    ],
+    "autoSelect": false,
+    "requiredProvenance": [
+      "source",
+      "revision",
+      "permission"
+    ]
+  },
+  "diagnostics": {
+    "operations": [
+      "read_diagnostics",
+      "propose_resolution"
+    ],
+    "levels": [
+      "BLOCK",
+      "CONFIRM",
+      "WARN"
+    ],
+    "output": [
+      "issues",
+      "coverage",
+      "unknowns"
+    ],
+    "dedupe": "phenomenon+scope+actual binding",
+    "agentWrite": false
+  },
+  "director": {
+    "operations": [
+      "describe",
+      "propose",
+      "validate"
+    ],
+    "proposal": [
+      "owner",
+      "before",
+      "after",
+      "evidence",
+      "scope",
+      "requiredConfirmations",
+      "revision",
+      "unknowns"
+    ],
+    "apply": "existing UI only",
+    "generate": "explicit user action only",
+    "registered": false
+  },
+  "writeGate": {
+    "existingHostCAS": [
+      "expectedDraft",
+      "expectedColorRevision",
+      "expectedCharacter"
+    ],
+    "check": "按实际 owner 适用，非通用 schema",
+    "stale": "reject; preserve current data; re-preview",
+    "agentWrite": false
+  }
+}
