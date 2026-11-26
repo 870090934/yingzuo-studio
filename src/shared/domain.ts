@@ -122,10 +122,15 @@ export function makeSnapshot(req:CreateRequest,cards:CharacterCard[],templates:T
     if(req.reverseMode!=='professional'||req.kind!=='reverse'||req.storyboard!==undefined||req.parentCreationId||req.operation==='edit')throw Error('专业参数反推仅支持独立单图分析');
     if(typeof req.sourceId!=='string'||!req.sourceId)throw Error('请先选择要反推的主样片');
     const preserveFrom=normalizePreserveSelection(req.preserveFrom??prefs.quick.preserveFrom??legacyPreserveSelection(req.preserve));
+    const identityEnabled=(req.inputs??prefs.quick.inputs)?.identity!==false;
+    const cardId=req.characterId??prefs.quick.characterId;
+    const card=identityEnabled?cards.find(item=>item.id===cardId&&!item.deletedAt):undefined;
+    if(!card)preserveFrom.identity=[];
     validatePreserveSelection(preserveFrom);
     const professionalReverse=makeProfessionalProfile(preserveFrom.identity,options.professionalLibraries);
     const snapshot:Snapshot={reverseMode:'professional',professionalReverse,provider,mode:'reference',ratio:'auto',count:1,batch:'variants',
       sourceId:req.sourceId,initialSourceId:req.sourceId,prompt:'',variables:{},preserve:[],preserveFrom,
+      ...(card?{professionalSubject:{cardId:card.id,revision:card.updatedAt}}:{}),
       ...(provider==='evolink'?{reverseModel:'gemini-4-neon',evolink:evolinkOptions(req.evolink??prefs.evolink)}:{})};
     reversePrompt(snapshot);
     return snapshot;
@@ -384,5 +389,5 @@ export function cardSnapshot(card:CharacterCard):Snapshot {
   return {mode:'prompt',ratio:'16:9',count:1,batch:'variants',prompt:CHARACTER_RECIPE,identity:{cardId:card.id,name:card.name,referenceIds:[...card.sourceIds],description:card.description},variables:{},preserve:['人物']};
 }
 export function jobFingerprint(kind:string,s:Snapshot):string {
-  return JSON.stringify({kind,reverseMode:s.reverseMode,professionalReverse:s.professionalReverse,storyboard:s.storyboard,frozenLook:s.frozenLook,editArtStyle:s.editArtStyle,reverseModel:s.reverseModel,inputs:s.inputs,additionalIdentities:s.additionalIdentities,palette:s.palette,preparation:s.preparation,provider:s.provider??'codex',evolink:s.provider==='evolink'?s.evolink:undefined,operation:s.operation,source:s.sourceId,identity:s.identity,mode:s.mode,ratio:s.ratio,count:s.count,batch:s.batch,prompt:s.prompt,generationRecipe:s.generationRecipe&&{...s.generationRecipe,photography:undefined},bodyTemplate:s.bodyTemplate,panelPrompt:s.panelPrompt,generationExtraPrompt:s.generationExtraPrompt,template:s.template,reverse:s.reverseTemplate,variables:s.variables,parent:s.parentCreationId,preserve:s.preserve,preserveFrom:s.preserveFrom,modifications:s.modifications,modificationReferences:s.modificationReferences});
+  return JSON.stringify({kind,reverseMode:s.reverseMode,professionalReverse:s.professionalReverse,professionalSubject:s.professionalSubject,storyboard:s.storyboard,frozenLook:s.frozenLook,editArtStyle:s.editArtStyle,reverseModel:s.reverseModel,inputs:s.inputs,additionalIdentities:s.additionalIdentities,palette:s.palette,preparation:s.preparation,provider:s.provider??'codex',evolink:s.provider==='evolink'?s.evolink:undefined,operation:s.operation,source:s.sourceId,identity:s.identity,mode:s.mode,ratio:s.ratio,count:s.count,batch:s.batch,prompt:s.prompt,generationRecipe:s.generationRecipe&&{...s.generationRecipe,photography:undefined},bodyTemplate:s.bodyTemplate,panelPrompt:s.panelPrompt,generationExtraPrompt:s.generationExtraPrompt,template:s.template,reverse:s.reverseTemplate,variables:s.variables,parent:s.parentCreationId,preserve:s.preserve,preserveFrom:s.preserveFrom,modifications:s.modifications,modificationReferences:s.modificationReferences});
 }

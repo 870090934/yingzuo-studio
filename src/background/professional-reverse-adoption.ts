@@ -13,16 +13,16 @@ import type {Store} from './store';
 
 type Request={jobId:string;selected:string[]};
 type Status='ready'|'blocked'|'manual'|'observation';
-type Row={id:string;before:string;after:string;status:Status;reason:string;libraryId?:string;variableId?:string;optionId?:string};
+type Row={id:string;before:string;after:string;status:Status;reason:string;libraryId?:string;variableId?:string;libraryName?:string;variableName?:string;optionId?:string};
 type Checks=Parameters<Store['write']>[0];
 type OwnerState={lib:Library;locks:string[];saved?:Choice;choice?:Choice;block?:ParameterBlock;compact:boolean};
 const stale=()=>Error('专业反推预览已变化，请重新核对当前草稿、人物及参数');
 const ordinaryFields:Record<string,readonly string[]>={
  camera_variation:['shot_size','height','tilt','composition','depth_of_field'],
  lighting:['CR','SD','SR','BG','EL'],
- skin_surface:['texture','pores','vellus','sheen','details','makeup','retouch'],
+ skin_surface:['evenness','texture','pores','vellus','sheen','details','makeup','retouch'],
  image_quality:['resolution','sharpness','microcontrast','highlights','blacks','saturation','contrast','noise','grain','diffusion','halo','focus','motion','compression'],
- photographic_color:['PC_C04_CHROMA','PC_C03_VALUE','PC_C03_VALUE_SEP','PC_C05_CONTRAST','PC_E01_CLARITY'],
+ photographic_color:['PC_C04_CHROMA','PC_C03_VALUE','PC_C03_VALUE_SEP','PC_C05_CONTRAST','PC_C02_TRANSITION','PC_E01_CLARITY'],
  makeup_styling:['brow','eye_shadow','eyeliner','lashes','blush','contour','lip_color','lip_finish','face_art','hair_form','hair_part','hair_texture','hair_color'],
 };
 const overlaps:Record<string,string>={
@@ -35,6 +35,11 @@ function preservation(owner:string,id:string){
   if(id.startsWith('hair_'))return /发型|发式|发长|头发|刘海|髮型|hair/i;
   return /妆|眉妆|眼线|眼影|睫毛|腮红|唇色|唇彩|makeup|make.up/i;
  }
+ if(owner==='female_body')return /身材|体型|体态|骨架|身体比例|body/i;
+ if(owner==='wardrobe_styling')return /服装|穿着|造型|衣装|配饰|饰件|costume|outfit/i;
+ if(owner==='pose_expression')return /姿势|姿态|表演|动作|表情|pose/i;
+ if(owner==='scene_styling')return /场景|背景|布景|道具|scene/i;
+ if(owner==='visual_effects'||owner==='art_style')return /画风|画法|风格|艺术表现|特效|画面效果|style/i;
  if(owner==='skin_surface')return /皮肤|肤质|肤色|毛孔|肤理|磨皮|妆容|skin/i;
  if(owner==='camera_variation')return /景别|构图|镜头|机位|取景|景深|camera|composition|framing/i;
  if(owner==='lighting')return /布光|光影|光线|阴影|照明|高光|灯光|光照|lighting/i;
@@ -88,7 +93,11 @@ export class ProfessionalReverseAdoption{
   const card=inputs.identity&&quick.characterId?await db.get('cards',quick.characterId):undefined;
   const contextError=!source||source.deletedAt||draft.sourceId!==job.snapshot.sourceId?'请先切回此次分析所用的主样片':
    inputs.identity&&quick.characterId&&(!card||card.deletedAt)?'当前选定人物卡已失效，请先在工作台核对':'';
-  const protectedItems=[...(card&&!card.deletedAt?quick.preserveFrom?.identity??[]:[]),...(quick.preserveFrom?.reference??[])];
+  const frozen=job.snapshot.professionalSubject;
+  const bound=card&&!card.deletedAt&&frozen?.cardId===card.id&&frozen.revision===card.updatedAt;
+  const protectedItems=[...(card&&!card.deletedAt?quick.preserveFrom?.identity??[]:[]),...(bound?job.snapshot.preserveFrom?.identity??profile.preserve:[]),
+   ...(quick.preserveFrom?.reference??[]),...(job.snapshot.preserveFrom?.reference??[])];
+  const multipleSubjects=/多人|双人|两人|合影|合照|群像|团体|群体|人物[AB甲乙一二12]|左侧人物|右侧人物|第二[个名位]人物/i.test([result.imageType,...result.observations.map(o=>o.target)].join(' '));
   const libs:Record<string,Library>={...workspaceParameterLibraries},states=new Map<string,OwnerState>(),versions:Record<string,number>={};
   // Only these records can affect the match, field ownership or a colour conflict.
   const ids=new Set([...result.observations.map(o=>o.candidate?.libraryId).filter((x):x is string=>!!x),'image_quality','photographic_color']);
@@ -108,18 +117,21 @@ export class ProfessionalReverseAdoption{
   const inspectRow=(o:ProfessionalObservation):Row=>{
    const m=matchProfessionalObservation(o,profile,libs),id=m.libraryId,field=m.variableId,option=m.optionId;
    const state=id?states.get(id):undefined,v=state?.lib.variables.find(x=>x.id===field);
-   const row:Row={id:o.id,libraryId:id,variableId:field,optionId:option,before:state&&v?currentValue(state,v):'未采用',
+   const row:Row={id:o.id,libraryId:id,libraryName:state?.lib.name,variableName:v?.name,variableId:field,optionId:option,before:state&&v?currentValue(state,v):'未采用',
     after:v?.options.find(x=>x.id===option)?.name??o.candidate?.value??o.interpretation,reason:m.reason,status:'ready'};
-   if(m.status!=='matched'||!id||!field||!option||!state||!v)return note(row,m.status==='review'?'manual':'observation',m.reason);
+   if(m.status==='observation'||!id||!field)return note(row,'observation',m.reason);
    if(contextError)return note(row,'blocked',contextError);
-   if(!ordinaryFields[id]?.includes(field)||v.scope&&v.scope!=='global'||v.parent_variable)return note(row,'manual','请在'+state.lib.name+'配置器核对字段、作用范围和实际绑定');
-   if(['makeup_styling','skin_surface'].includes(id)&&(inputs.additionalCardIds?.some(x=>x!==quick.characterId)||/多人|双人|两人|合影|群像/.test(result.imageType+' '+o.target)))
+
+   if(['makeup_styling','skin_surface','female_body','pose_expression','wardrobe_styling'].includes(id)&&(inputs.identity&&inputs.additionalCardIds?.some(x=>x!==quick.characterId)||multipleSubjects))
     return note(row,'manual','当前画面涉及多位人物，请先在原配置器确认具体对象');
    const protection=protectedItems.find(p=>preservation(id,field).test(p));
    if(protection)return note(row,'blocked','已设置保留项「'+protection+'」');
-   if(state.locks.includes(field)||state.locks.includes(v.parent_variable??''))return note(row,'blocked','此字段已在'+state.lib.name+'配置器锁定');
+   if(state&&(state.locks.includes(field)||state.locks.includes(v?.parent_variable??'')))return note(row,'blocked','此字段已在'+state.lib.name+'配置器锁定');
+   if(m.status==='review'||!state||!v||!option)return note(row,'manual',m.reason);
+   if(!ordinaryFields[id]?.includes(field)||v.scope&&v.scope!=='global'||v.parent_variable)return note(row,'manual','请在'+state.lib.name+'配置器核对字段、作用范围和实际绑定');
    if(!state.choice||state.choice.custom_values[field]?.trim()||state.choice.colors?.[field])return note(row,'manual','当前自定义内容需在原配置器核对和修改');
    if(id==='lighting'&&effective(state.lib,state.choice).LM?.includes('LM10'))return note(row,'blocked','当前草稿已锁定原布光');
+   if(option==='SA01'&&(blocks.some(b=>b.adoptedPalette||b.designPalette?.colors.some(c=>c.locked))||protectedItems.some(p=>/色|彩|衣装|服装/i.test(p))))return note(row,'blocked','黑白成像与当前色彩保留项冲突');
    const attribute=overlaps[id+'/'+field];
    if(attribute){
     for(const [address,other] of Object.entries(overlaps)){
@@ -129,7 +141,10 @@ export class ProfessionalReverseAdoption{
       return note(row,'blocked','另一专业库已采用或锁定同一属性，请在原配置器选定唯一表达');
     }
    }
-   try{merge(state,[row]);}catch(error){return note(row,'manual',(error as Error).message);}
+   try{
+    const candidate=merge(state,[row]);
+    if(v.selection_type==='multi'&&candidate.lookChoice)row.after=currentValue({...state,choice:candidate.lookChoice},v);
+   }catch(error){return note(row,'manual',(error as Error).message);}
    return row;
   }
   const rows=result.observations.map(inspectRow),chosen=rows.filter(r=>selected.has(r.id));

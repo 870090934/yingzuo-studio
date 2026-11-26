@@ -50,7 +50,7 @@ test('existing custom reverse exact prompt and fingerprint stay byte-identical',
  assert.notEqual(jobFingerprint('reverse',prof),jobFingerprint('reverse',plain));
  assert.equal(prof.reverseTemplate,undefined);assert.deepEqual(prof.variables,{});
  assert.deepEqual(snapshotReferences(prof),['source']);
- assert.match(webPrompt({id:'123',kind:'reverse',ratio:'auto',prompt:reversePrompt(prof)}),/仅返回本次要求的专业参数 JSON/);
+ assert.match(webPrompt({id:'123',kind:'reverse',ratio:'auto',reverseMode:prof.reverseMode,prompt:reversePrompt(prof)}),/仅返回本次要求的专业参数 JSON/);
  assert.throws(()=>preparationPlan(req,['reverse'],true,[],[],p,[]),/独立/);
  for(const kind of ['quick','generate'] as const)assert.throws(()=>makeSnapshot({...req,kind},[],[],p,[]),/独立/);
 });
@@ -115,5 +115,58 @@ test('backup validates the independent profile/result together and restores alon
    const files=unzipSync(bytes);const manifest=JSON.parse(strFromU8(files['manifest.json']));mutate(manifest.jobs.find((j:Job)=>j.id===job.id));files['manifest.json']=strToU8(JSON.stringify(manifest));
    await assert.rejects(readBackup(zipSync(files)),/专业反推/);
   }
+ }finally{await db.close();}
+});
+
+test('card binding and preservation freeze locally; changing identity masks or card revision changes the fingerprint',async()=>{
+ const {db,manager,p,submissions}=await environment();
+ try{
+  const card={id:'private-identity-id',name:'私有人物名',description:'绝不可附带的身份描述',tags:[],sourceIds:['source'],mainSourceId:'source',versions:[],createdAt:10,updatedAt:20};
+  await db.put('cards',card);
+  const selected={...req,characterId:card.id,preserveFrom:{identity:['发色'],reference:['服装']}};
+  const [job]=await manager.create(selected);
+  await settled(db,job.id,'done');
+  const s=job.snapshot;
+  assert.deepEqual(s.professionalSubject,{cardId:card.id,revision:20});
+  assert.deepEqual(s.professionalReverse?.preserve,['发色']);assert.deepEqual(s.preserveFrom?.reference,['服装']);
+  assert.doesNotMatch(submissions[0][2],/private-identity-id|私有人物名|绝不可附带/);assert.equal(submissions[0][3].length,1);
+  const newer=makeSnapshot(selected,[{...card,updatedAt:21}],[],p,[]);
+  const disabled=makeSnapshot({...selected,inputs:{source:true,identity:false,recipe:false,decompose:false,white:false}},[card],[],p,[]);
+  assert.notEqual(jobFingerprint('reverse',newer),jobFingerprint('reverse',s));
+  assert.equal(disabled.professionalSubject,undefined);assert.deepEqual(disabled.professionalReverse?.preserve,[]);
+  const archive=await exportBackup(db,p);await importBackup(db,archive,'copy');
+  const copy=(await db.all('jobs')).find(j=>j.id!==job.id)!;
+  assert.notEqual(copy.snapshot.professionalSubject?.cardId,card.id);assert.equal(copy.snapshot.professionalSubject?.revision,20);
+  assert.ok(await db.get('cards',copy.snapshot.professionalSubject!.cardId));
+ }finally{await db.close();}
+});
+
+test('late result on cancellation is parsed by the frozen professional mode',async()=>{
+ const {db,manager,p}=await environment();
+ try{
+  const j:Job={id:'cancel-receipt',kind:'reverse',groupId:'g',index:0,status:'interrupted',stage:'检查原任务',snapshot:makeSnapshot(req,[],[],p,[]),
+   createdAt:1,updatedAt:1,resultIds:[],nativeReverseId:'original'};
+  await db.put('jobs',j);await manager.cancel(j.id);
+  const found=await db.get('jobs',j.id);
+  assert.equal(found?.status,'done');assert.equal(found?.professionalResult?.prompt,'独立配方');assert.equal(found?.reversePrompt,undefined);
+ }finally{await db.close();}
+});
+
+test('explicit switch after confirmed failure uses the original profile and exactly one submit on the new channel',async()=>{
+ const {db,p}=await environment();
+ try{
+  const submitted:Parameters<JobBridge['submit']>[]=[],queries:string[]=[];
+  function bridge(state:NativeJob['state']):JobBridge{
+   const reply=(id:string):NativeJob=>({id,kind:'reverse',state,createdAt:1,text:raw,stage:'离线通道',error:state==='failed'?'已确认失败':undefined});
+   return {async upload(){return 'main'},async download(){throw Error('unexpected');},async cancel(id){return reply(id);},
+    async query(id){queries.push(id);return reply(id);},async submit(...args){submitted.push(args);return reply(args[0]);}};
+  }
+  const manager=new JobManager(db,bridge('failed'),async()=>p,bridge('done'));
+  const [old]=await manager.create(req);const failed=await settled(db,old.id,'failed');assert.equal(submitted.length,1);
+  const [next]=await manager.switchProvider(old.id,'chatgpt');const job=await settled(db,next.id,'done');
+  assert.equal(submitted.length,2);assert.ok(queries.includes(failed.nativeReverseId!));
+  assert.deepEqual(next.snapshot.professionalReverse,old.snapshot.professionalReverse);
+  assert.equal(next.retryOf,old.id);assert.equal(submitted[1][6],'professional');assert.deepEqual(submitted[1][3],[{key:'main',role:'source'}]);
+  assert.equal(job.professionalResult?.prompt,'独立配方');assert.equal(job.reversePrompt,undefined);
  }finally{await db.close();}
 });

@@ -14,7 +14,10 @@ import type {NativeClient} from './native';
 import {preparationNames} from '../shared/preparation';
 import {snapshotArtNeedsApproval} from '../shared/art-style/recipe';
 import {preparationPlan,type PreparationPlan} from '../shared/preparation-snapshot';
-export type JobBridge=Pick<NativeClient,'upload'|'download'|'submit'|'cancel'>&{query(id:string,recover?:boolean):Promise<NativeJob>};
+export type JobBridge=Pick<NativeClient,'upload'|'download'|'cancel'>&{
+ submit(...args:[...Parameters<NativeClient['submit']>,reverseMode?:'professional']):Promise<NativeJob>;
+ query(id:string,recover?:boolean):Promise<NativeJob>;
+};
 import {makeAsset,sha256} from './images';
 const delay=(ms:number)=>new Promise(r=>setTimeout(r,ms));
 function activeAdoption(snapshot?:Snapshot){
@@ -360,13 +363,28 @@ export class JobManager {
    const waiting=r.state==='queued',stage=waiting?'服务端等待：'+r.stage:r.stage;if(j.stage!==stage||j.waitingForService!==waiting||j.waitingForTaskId!==r.waitingForTaskId){j.stage=stage;j.waitingForService=waiting;j.waitingForTaskId=r.waitingForTaskId;await this.save(j);}await delay(1200);
   }
  }
+ private async runReverse(j:Job){
+  if(!j.snapshot.reverseMode){
+   const sibling=(await this.db.all('jobs')).find(job=>job.groupId===j.groupId&&!job.snapshot.reverseMode&&job.reversePrompt);
+   if(sibling){j.reversePrompt=sibling.reversePrompt;j.analysis=sibling.analysis;return;}
+  }
+  const prompt=reversePrompt(j.snapshot);
+  const refs=await this.images(j,[j.snapshot.sourceId!],j.snapshot.sourceId);
+  await this.checkCancelled(j);
+  j.nativeReverseId=uid();j.status='reversing';j.stage=j.snapshot.reverseMode?'正在分析专业参数':'正在反推图片';
+  await this.save(j);await this.checkCancelled(j);
+  const bridge=this.connection(j);
+  if(j.snapshot.reverseMode)await bridge.submit(j.nativeReverseId,'reverse',prompt,refs,j.snapshot.ratio,undefined,j.snapshot.reverseMode);
+  else await bridge.submit(j.nativeReverseId,'reverse',prompt,refs,j.snapshot.ratio);
+  if(this.cancelling.has(j.id))await bridge.cancel(j.nativeReverseId);
+  const reply=await this.wait(j,j.nativeReverseId);
+  if(!j.snapshot.reverseMode&&!reply.text?.trim())throw Error('反推没有返回有效提示词');
+  receiveReverse(j,reply.text);await this.save(j);void this.pump();
+ }
  private async execute(j:Job){
   try{
    j.status='loading';j.stage='读取参考图片';j.waitingForService=false;j.manualReverseRetry=false;await this.save(j);await this.checkCancelled(j);
-   if((j.kind==='reverse'||j.kind==='quick')&&!(j.snapshot.reverseMode?j.professionalResult:j.reversePrompt)){
-    const siblings=j.snapshot.reverseMode?[]:(await this.db.all('jobs')).filter(s=>s.groupId===j.groupId&&!s.snapshot.reverseMode&&s.reversePrompt);if(siblings.length){j.reversePrompt=siblings[0].reversePrompt;j.analysis=siblings[0].analysis;}
-    else{const prompt=reversePrompt(j.snapshot);const refs=await this.images(j,[j.snapshot.sourceId!],j.snapshot.sourceId);await this.checkCancelled(j);j.nativeReverseId=uid();j.status='reversing';j.stage='正在反推图片';await this.save(j);await this.checkCancelled(j);await this.connection(j).submit(j.nativeReverseId,'reverse',prompt,refs,j.snapshot.ratio);if(this.cancelling.has(j.id))await this.connection(j).cancel(j.nativeReverseId);const r=await this.wait(j,j.nativeReverseId);if(!j.snapshot.reverseMode&&!r.text?.trim())throw new Error('反推没有返回有效提示词');receiveReverse(j,r.text);await this.save(j);void this.pump();}
-   }
+   if((j.kind==='reverse'||j.kind==='quick')&&!(j.snapshot.reverseMode?j.professionalResult:j.reversePrompt))await this.runReverse(j);
    if(j.kind==='reverse'){j.status='done';j.stage='反推完成';await this.save(j);return;}
    await this.checkCancelled(j);
    const ids=snapshotReferences(j.snapshot);

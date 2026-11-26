@@ -50,6 +50,8 @@ export interface IdentitySnapshot { cardId: string; name: string; versionId?: st
 export interface Snapshot {
   reverseMode?:'professional';
   professionalReverse?:import('./professional-reverse').ProfessionalProfile;
+  /** Local adoption binding. Never sent to a reverse channel. */
+  professionalSubject?:{cardId:string;revision:number};
   editArtStyle?:import('./parameter-blocks').ParameterBlock;
   storyboard?:import('./storyboard').FrozenStoryboardShot;
   frozenLook?:import('./portrait-look').FrozenLook;

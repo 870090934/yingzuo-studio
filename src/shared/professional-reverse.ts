@@ -71,7 +71,13 @@ export function makeProfessionalProfile(preserve:string[],libraries:Record<strin
   const supported=new Set<string>(Object.values(groups));
   for(const lib of Object.values(libraries)){
     if(!supported.has(lib.library_id)||lib.library_id==='art_style')continue;
-    const offered=lib.variables.filter(v=>v.options.length&&validId(v.id)).slice(0,80);
+    let remaining=1800;
+    const offered=lib.variables.filter(v=>{
+      if(!v.options.length||!validId(v.id))return false;
+      const cost=v.id.length+v.name.slice(0,32).length+3;
+      if(cost>remaining)return false;
+      remaining-=cost;return true;
+    }).slice(0,80);
     const variables=offered.map(v=>v.id),labels=offered.map(v=>v.name.slice(0,32));
     fields[lib.library_id]={version:lib.version,revision:libraryRevision(lib),variables,labels};
   }
@@ -126,6 +132,8 @@ export function matchProfessionalObservation(obs:ProfessionalObservation,profile
   if(!hits.length)return {...key,status:'observation',reason:'当前字段中没有精确匹配的选项'};
   if(hits.length!==1)return {...key,status:'review',reason:'多个选项名称或别名相同，请手动区分'};
   const optionId=hits[0].id;
+  const contextReview=aliases.find(a=>a.libraryId===libraryId&&a.variableId===variableId&&a.optionId===optionId)?.review;
+  if(contextReview)return {...key,optionId,status:'review',reason:contextReview};
   if(obs.certainty==='inferred'||(libraryId==='camera_variation'&&['distance','focal_length','aspect_ratio'].includes(variableId))||
     (libraryId==='camera_variation'&&variableId==='shot_size'&&val==='全身景')||
     (libraryId==='image_quality'&&['device','iso','shutter','sensor','white_balance_kelvin'].includes(variableId)))

@@ -99,3 +99,21 @@ test('a lock installed after confirm revalidation aborts the actual IndexedDB wr
  await assert.rejects(()=>confirm(p.token,'shot'),/变化/);
  assert.equal((await repo.current())!.revision,0);
 });
+test('creation-time explicit identity protections follow the same live card version; fields requiring contextual review still display their lock',async()=>{
+ const dark=obs('dark','hair','makeup_styling','hair_color','HA_COLOR_DARK');
+ const {db,repo,preview}=await setup([dark,eye]);
+ const s=await repo.start();
+ await repo.set({prefs:{...s.prefs,quick:{...s.prefs.quick,preserveFrom:{identity:[],reference:[]}}}});
+ await db.mutate('jobs','reverse',j=>({...j!,snapshot:{...j!.snapshot,professionalSubject:{cardId:'card',revision:1},preserveFrom:{identity:['发色'],reference:[]}}}));
+ const initial=await preview('dark');
+ assert.equal(initial.rows[0].status,'blocked');assert.match(initial.rows[0].reason,/发色/);
+ assert.equal(initial.rows[1].status,'ready');assert.equal(initial.rows[1].variableName,'眼线');
+ await db.mutate('cards','card',c=>({...c!,updatedAt:2}));
+ const revised=await preview();
+ assert.notEqual(revised.rows[0].status,'blocked');
+});
+test('multi-person targets never apply a global hairstyle or skin change to an unspecified subject',async()=>{
+ const {db,preview}=await setup([eye,face]);
+ await db.mutate('jobs','reverse',j=>({...j!,professionalResult:{...j!.professionalResult!,observations:[eye,{...face,target:'人物B'}]}}));
+ const p=await preview('eye');assert.equal(p.rows[0].status,'manual');assert.match(p.rows[0].reason,/多位/);
+});
