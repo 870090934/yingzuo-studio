@@ -3,7 +3,6 @@ import {workspaceParameterLibraries} from '../../shared/parameter-catalog';
 import {normalizeRuntimeError} from '../api';
 import {Modal} from '../common';
 import {professionalReverseApply,professionalReversePreview,type ProfessionalResult,type ReverseObservation,type ReverseRow} from './client';
-import './professional-reverse.css';
 
 const groups:Record<string,string>={
  image_type:'图像类型',composition_camera:'镜头与构图',lighting:'光影',skin:'肤质',body:'身材',
