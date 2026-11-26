@@ -47,6 +47,7 @@ import {portraitLookWorkspace,portraitLookWrites} from './portrait-look/write-cl
 
 type JobOrigin={id:string;fromQueue?:boolean};
 import {VerticalConfigurator} from './VerticalConfigurator';
+import {FACE_ID,KEEP_FACE} from '../shared/face-morphology';
 import {makeupLibraryId} from '../shared/makeup-styling';
 import {POSE_LIBRARY_ID,poseLockIssue,poseReferenceIssue} from '../shared/pose-expression';
 import {SCENE_ID,sceneName,scenePoseIssue,sceneReferenceIssue} from '../shared/scene-styling';
@@ -606,6 +607,7 @@ function Workbench(){
   <button className="button small" disabled={!!busy} onClick={()=>openParameters('lighting')}>光影方案</button>
   <button className="button small" disabled={!!busy} onClick={()=>openParameters('skin_surface')}>肤质参数</button>
   <button className="button small" disabled={!!busy} onClick={()=>openParameters(makeupLibraryId)}>妆造方案</button>
+  <button className="button small" disabled={!!busy} onClick={()=>openParameters(FACE_ID)}>面部形态</button>
   <button className="button small" disabled={!!busy} onClick={()=>openParameters('photographic_color')}>摄影色彩</button>
   <button className="button small" disabled={!!busy} onClick={()=>openParameters('image_quality')}>画质参数</button>
   <button className="button small" disabled={!!busy} onClick={()=>openParameters(ART_STYLE_ID)}>艺术表现</button>
@@ -620,6 +622,9 @@ function Workbench(){
  </div>
  {currentInputs().parameters?.filter(block=>block.id===SCENE_ID).map(block=><details key={block.id} className="quiet-note">
   <summary>本次场景正文</summary><textarea aria-label="工作台场景正文" rows={4} readOnly value={block.text}/>
+ </details>)}
+ {currentInputs().parameters?.filter(block=>block.id===FACE_ID).map(block=><details className="quiet-note" key={block.id}>
+  <summary>{currentCard&&currentInputs().identity?'面部形态 · 保持原人物':'本次面部形态正文'}</summary><textarea readOnly rows={4} aria-label="本次面部形态正文" value={currentCard&&currentInputs().identity?KEEP_FACE:block.text}/>
  </details>)}
  {currentInputs().parameters?.filter(block=>block.id===makeupLibraryId).map(block=><details key={block.id} className="quiet-note">
   <summary>本次妆造正文</summary><textarea aria-label="工作台妆造正文" rows={4} readOnly value={block.text}/>
@@ -743,7 +748,7 @@ function Workbench(){
    onApply={async block=>{await commitSpecialistBlock(ART_STYLE_ID,block,dialog.expected);notify('艺术表现已应用到本次生图');setDialog(undefined);}}
    onRemove={currentInputs().parameters?.some(block=>block.id===ART_STYLE_ID)?async()=>{
     await commitSpecialistBlock(ART_STYLE_ID,undefined,dialog.expected);notify('已移除本次艺术表现');setDialog(undefined);
-   }:undefined}/>:dialog.kind==='parameters'?<VerticalConfigurator initialId={dialog.id} activeBlocks={currentInputs().parameters} wardrobeSourceReady={!!(currentInputs().decompose&&currentInputs().decomposeId||currentInputs().source&&source||currentInputs().recipe&&sceneBody.trim())}
+   }:undefined}/>:dialog.kind==='parameters'?<VerticalConfigurator initialId={dialog.id} activeBlocks={currentInputs().parameters} faceIdentityProtected={!!currentCard&&currentInputs().identity} wardrobeSourceReady={!!(currentInputs().decompose&&currentInputs().decomposeId||currentInputs().source&&source||currentInputs().recipe&&sceneBody.trim())}
    sceneContext={{inputs:currentInputs(),sourceId:state.draft.sourceId,hasRecipe:!!sceneBody.trim(),preserve:preserveFrom}}
    onRemoveScene={async()=>{try{
     await commitSpecialistBlock(SCENE_ID,undefined,dialog.expected);notify('已移除本次场景布景与道具');setDialog(undefined);

@@ -27,11 +27,13 @@ import {Field} from './common';
 import {ParameterDataEditor} from './ParameterDataEditor';
 import {activeField,referencesOf,selectAttribute,updateCover} from '../shared/configurator';
 import {matchQualityDevice,qualityContextWarnings} from '../shared/image-quality';
+import {applySuggestedFields,FACE_ID,KEEP_FACE} from '../shared/face-morphology';
+import type {Values} from '../shared/configurator';
 import {adoptedSkinMakeup,chooseMakeupPreset,makeupLibraryId,type MakeupPresetScope} from '../shared/makeup-styling';
 import {makeupReferences} from './makeup-references';
 
 type Saved={id:string;version:number;config:ConfigState};
-type Props={initialId:string;activeBlocks?:ParameterBlock[];temporary?:boolean;wardrobeSourceReady?:boolean;poseReference?:PoseReferenceProps;sceneContext?:SceneContext;onRemoveScene?:()=>Promise<void>;notify:(text:string,error?:boolean)=>void;onApply:(block:ParameterBlock,append:boolean)=>Promise<void>|void};
+type Props={initialId:string;activeBlocks?:ParameterBlock[];temporary?:boolean;makeupSection?:Exclude<MakeupPresetScope,'all'>;applyLabel?:string;suggestedParameters?:Values;faceIdentityProtected?:boolean;wardrobeSourceReady?:boolean;poseReference?:PoseReferenceProps;sceneContext?:SceneContext;onRemoveScene?:()=>Promise<void>;notify:(text:string,error?:boolean)=>void;onApply:(block:ParameterBlock,append:boolean)=>Promise<void>|void};
 let pendingSave=Promise.resolve();
 const categories=(l:Library,p:Preset)=>(l.source_library_id??l.library_id)==='photographic_color'&&p.category==='photography'?'真实摄影':(l.source_library_id??l.library_id)==='photographic_color'&&p.category==='art_color'?'艺术美学':p.category||(p.custom?'我的预设':l.name);
 function cleanChoice(lib:Library,c:Choice):Choice{
@@ -43,7 +45,7 @@ function cleanChoice(lib:Library,c:Choice):Choice{
  if(c.layers)out.layers=c.layers.map(l=>({...cleanChoice(lib,l),instanceId:l.instanceId,enabled:l.enabled}));
  return out;
 }
-export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,wardrobeSourceReady,poseReference,sceneContext,onRemoveScene,notify,onApply}:Props){
+export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,makeupSection,applyLabel,suggestedParameters,faceIdentityProtected,wardrobeSourceReady,poseReference,sceneContext,onRemoveScene,notify,onApply}:Props){
  const [id,setId]=useState(initialId),[ready,setReady]=useState(false),[loadError,setLoadError]=useState('');
  const [records,setRecords]=useState<Record<string,ConfigState>>({});const versions=useRef<Record<string,number>>({});
  const [query,setQuery]=useState(''),[category,setCategory]=useState(''),[stars,setStars]=useState(false);
@@ -117,7 +119,8 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
  const colorLibrary=(lib.source_library_id??id)==='photographic_color';
  const qualityLibrary=(lib.source_library_id??id)==='image_quality';
  const makeupLibrary=(lib.source_library_id??id)===makeupLibraryId;
- const simpleLabels=makeupLibrary||wardrobeMode||sceneMode||visualEffectsMode;
+ const faceLibrary=(lib.source_library_id??id)===FACE_ID;
+ const simpleLabels=faceLibrary||makeupLibrary||wardrobeMode||sceneMode||visualEffectsMode;
  const activeSkin=makeupLibrary?activeBlocks.find(block=>block.id==='skin_surface'):undefined;
  const skinMakeup=activeSkin&&adoptedSkinMakeup(workspaceParameterLibraries.skin_surface,activeSkin);
  const activeMakeup=makeupLibrary?activeBlocks.find(block=>block.id===makeupLibraryId):undefined;
@@ -168,6 +171,7 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
  }
  function switchTo(key:string){setSaveOpen(false);setId(key);setShowHelp(false);setQuery('');setCategory('');setStars(false);setMakeupScope('all');setSceneScope('');setName('');setCat('');setPresetImage('');}
  function pick(p:Preset){
+  if(faceLibrary&&faceIdentityProtected)return;
   try{
    if(sceneMode){
     if(sceneScope&&state.lockedVariables?.includes(sceneScope))throw Error('此项已锁定，解锁后可载入对应参数');
@@ -175,7 +179,7 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
     setSaveOpen(false);update({choice:applyScenePreset(p,state,sceneScope||undefined),preset:sceneScope?'':p.id});
     return;
    }
-   const incoming=makeupLibrary?chooseMakeupPreset(lib,choice,p,makeupScope):fromPreset(p);
+   const incoming=makeupLibrary?chooseMakeupPreset(lib,choice,p,makeupSection??makeupScope):fromPreset(p);
    if(temporary)delete incoming.supplement;
    const next=wardrobeMode?mergeWardrobePreset(choice,incoming,state.lockedVariables??[]):poseLibrary?pickPosePreset(lib,choice,p,state.lockedVariables):retainLockedFields(lib,choice,incoming,state.lockedVariables);
    if(visualEffectsMode){
@@ -260,7 +264,7 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
   }catch(e){notify('导入失败：'+(e as Error).message,true);}
  }
  async function apply(append:boolean){
-  if(saving)return;
+  if(saving||faceLibrary&&faceIdentityProtected)return;
   try{
    if(!result.text||result.missing.length)return;
    if(sceneMode){
@@ -280,7 +284,7 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
    const blockId=lib.source_library_id??id;
    const options=new Set(lib.variables.flatMap(v=>v.options.map(o=>o.id)));
    const optionIds=result.codes.map(code=>code.split('·').at(-1)!).filter(code=>options.has(code));
-   setSaving(true);await onApply({...(['lighting','female_body','skin_surface','image_quality',POSE_LIBRARY_ID].includes(blockId)?{lookChoice:posePreview?.choice??structuredClone(choice)}:{}),...(choice.gradingRecipe?{gradingRecipe:choice.gradingRecipe}:{}),...(poseLibrary&&Object.keys(activePoseTargets).length?{poseSceneTargets:activePoseTargets}:{}),id:blockId,name:lib.name,text:result.text,...(colorLibrary?{libraryVersion:lib.version,presetId:state.preset||undefined}:{}),ratio:blockRatio(lib,choice),...(choice.adoptedPalette?{adoptedPalette:structuredClone(choice.adoptedPalette)}:{}),...(['camera_variation','lighting','photographic_color',makeupLibraryId,POSE_LIBRARY_ID].includes(blockId)?{optionIds:[...new Set(optionIds)]}:{})},append);
+   setSaving(true);await onApply({...(['lighting','female_body','skin_surface','image_quality',POSE_LIBRARY_ID].includes(blockId)?{lookChoice:posePreview?.choice??structuredClone(choice)}:{}),...(choice.gradingRecipe?{gradingRecipe:choice.gradingRecipe}:{}),...(poseLibrary&&Object.keys(activePoseTargets).length?{poseSceneTargets:activePoseTargets}:{}),id:blockId,name:lib.name,text:result.text,...(colorLibrary?{libraryVersion:lib.version,presetId:state.preset||undefined}:{}),ratio:blockRatio(lib,choice),...(choice.adoptedPalette?{adoptedPalette:structuredClone(choice.adoptedPalette)}:{}),...(['camera_variation','lighting','photographic_color',makeupLibraryId,FACE_ID,POSE_LIBRARY_ID].includes(blockId)?{optionIds:[...new Set(optionIds)]}:{})},append);
   }catch(e){notify((e as Error).message,true);}finally{setSaving(false);}
  }
  function replaceLayer(index:number,layer:Layer){
@@ -339,11 +343,21 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
   {info}
   </div>;
  }
- if(loadError)return <p role="alert">{loadError}</p>;if(!ready)return <p>正在读取参数库…</p>;
 
  const lockedLighting=lib.repeat?.kind==='lighting'&&!choice.custom_values.LM?.trim()&&values.LM?.includes('LM10');
 
- const layoutRows=parameterGroups(lib);
+ const previousSuggestion=useRef<Values|undefined>(undefined);
+ useEffect(()=>{
+  if(!ready||!suggestedParameters||previousSuggestion.current===suggestedParameters)return;
+  previousSuggestion.current=suggestedParameters;
+  try{update({choice:applySuggestedFields(lib,choice,suggestedParameters,state.lockedVariables),preset:''});}
+  catch(error){notify((error as Error).message,true);}
+ },[ready,suggestedParameters]);
+ const protectedFace=faceLibrary&&faceIdentityProtected;
+ const [faceQuery,setFaceQuery]=useState('');
+ const [closedGroups,setClosedGroups]=useState<string[]>([]);
+ if(loadError)return <p role="alert">{loadError}</p>;if(!ready)return <p>正在读取参数库…</p>;
+ const layoutRows=parameterGroups(lib).filter(({variable})=>(!makeupSection||(makeupSection==='hair')===variable.id.startsWith('hair_'))&&(!faceLibrary||!faceQuery.trim()||matchesHelp(variable,faceQuery)||variable.options.some(o=>matchesHelp(o,faceQuery))));
  const groups=new Map<string,typeof layoutRows>();
  for(const row of layoutRows){
   const key=colorLibrary||simpleLabels||poseLibrary?(row.variable.group??'其他参数'):'';
@@ -371,7 +385,7 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
   setSaveOpen(false);setName('');
  }}>{wardrobeMode||sceneMode||adoptedEffect?'恢复本次已应用设定':visualEffectsMode?'清空未锁定项':'全部重置'}</button>
  <button type="button" className="button small" aria-expanded={showHelp} onClick={()=>setShowHelp(open=>!open)}>{showHelp?'关闭参数帮助':'参数帮助'}</button>
- {!wardrobeMode&&!poseLibrary&&!sceneMode&&!visualEffectsMode&&<button className="button small" onClick={()=>{setSaveOpen(false);let c=randomChoice(lib);for(let i=0;i<24&&preview(lib,c).issues.length;i++)c=randomChoice(lib);update({choice:retainLockedFields(lib,choice,c,state.lockedVariables),preset:''});setName('');}}>随机组合</button>}
+ {!faceLibrary&&!makeupSection&&!wardrobeMode&&!poseLibrary&&!sceneMode&&!visualEffectsMode&&<button className="button small" onClick={()=>{setSaveOpen(false);let c=randomChoice(lib);for(let i=0;i<24&&preview(lib,c).issues.length;i++)c=randomChoice(lib);update({choice:retainLockedFields(lib,choice,c,state.lockedVariables),preset:''});setName('');}}>随机组合</button>}
  {!temporary&&!wardrobeMode&&!sceneMode&&!visualEffectsMode&&<><button className="text-button" onClick={()=>picker.current?.click()}>导入 JSON</button><input ref={picker} type="file" accept=".json,application/json" hidden onChange={e=>{const f=e.target.files?.[0];if(f)void importFile(f);e.target.value='';}}/>
  <button className="text-button" onClick={()=>downloadBlob(new Blob([JSON.stringify(lib,null,2)],{type:'application/json'}),lib.name+'.json')}>导出 JSON</button></>}</div></header>
  <nav ref={navigation} className="vc-navigation" aria-label="配置器区域导航">
@@ -381,9 +395,10 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
  </nav>
  <div className="vc-columns"><aside className="vc-sidebar" aria-label="预设管理">
  <h3 className="vc-preset-heading vc-section-heading" ref={presetHeading} tabIndex={-1}>预设目录</h3>
- <div className="vc-preset">{sceneMode&&<ScenePresetScope lib={lib} value={sceneScope} onChange={setSceneScope}/>}{makeupLibrary&&<Field label="预设载入范围"><select aria-label="预设载入范围" value={makeupScope} onChange={e=>setMakeupScope(e.target.value as MakeupPresetScope)}>
+ {faceLibrary&&faceIdentityProtected&&<p className="requirements-note">当前已勾选人物卡。实际请求会保护已选身份参考中的脸型与五官；这些面部参数可用于关闭人物卡参考后的新面孔创作。</p>}
+ <div className="vc-preset">{sceneMode&&<ScenePresetScope lib={lib} value={sceneScope} onChange={setSceneScope}/>}{makeupLibrary&&!makeupSection&&<Field label="预设载入范围"><select aria-label="预设载入范围" value={makeupScope} onChange={e=>setMakeupScope(e.target.value as MakeupPresetScope)}>
   <option value="all">整套妆造</option><option value="makeup">只载入妆容</option><option value="hair">只载入发型与发色</option>
- </select></Field>}<Field label="快捷组合预设"><select aria-label="快捷组合预设" value={state.preset} onChange={e=>{const p=lib.presets.find(p=>p.id===e.target.value);if(p)pick(p);}}>
+ </select></Field>}<Field label="快捷组合预设"><select aria-label="快捷组合预设" disabled={!!protectedFace} value={state.preset} onChange={e=>{const p=lib.presets.find(p=>p.id===e.target.value);if(p)pick(p);}}>
  <option value="" disabled>自定义组合</option>{lib.presets.map(p=><option key={p.id} value={p.id}>{simpleLabels?p.name:p.id+' ｜ '+p.name}{p.label_zh&&p.name!==p.label_zh?' · '+p.label_zh:''}</option>)}</select></Field>
  {colorLibrary&&<CandidatePalette key={id+state.preset} name={selected?.name??lib.name} colors={selected?.candidate_palette??[]} adopted={choice.adoptedPalette} busy={saving} onBusy={setSaving} onChange={adoptedPalette=>update({choice:{...choice,adoptedPalette}})} notify={notify}/>}
  {selected?.core_combination&&<p className="pc-control-content">{colorLibrary&&selected.color_intent_zh?selected.color_intent_zh:selected.core_combination}</p>}
@@ -398,7 +413,7 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
  <section className="pc-presets"><div className="pc-heading"><h3>组合预设</h3><button className="text-button" onClick={()=>update({cards:!state.cards})}>{state.cards?'列表视图':'卡片视图'}</button></div>
  <input aria-label="搜索预设" placeholder="搜索名称或编号" value={query} onChange={e=>setQuery(e.target.value)}/><div className="actions"><select aria-label="预设分类" value={category} onChange={e=>setCategory(e.target.value)}><option value="">全部分类</option>{[...new Set(lib.presets.map(p=>categories(lib,p)))].map(s=><option key={s}>{s}</option>)}</select><label><input type="checkbox" checked={stars} onChange={e=>setStars(e.target.checked)}/>收藏</label></div>
  <div className={'pc-preset-list '+(state.cards?'cards':'')}>{lib.presets.filter(p=>(!stars||state.favorites.includes(p.id))&&(!category||categories(lib,p)===category)&&(matchesHelp(p,query)||[p.label_zh,p.label_en].some(t=>t?.toLowerCase().includes(query.trim().toLowerCase())))).map(p=><div className={'pc-preset '+(state.preset===p.id?'selected':'')} key={p.id}>
- <button className="pc-preset-pick" onClick={()=>pick(p)}>{p.preview_image&&<img src={p.preview_image} alt=""/>}{!simpleLabels&&<small>{p.id}</small>}<span>{p.name}</span>{p.core_combination&&(state.preset===p.id||state.cards)&&<small className="pc-core" title={p.core_combination}>{p.core_combination}</small>}</button><button className="text-button" aria-label={'收藏 '+p.name} aria-pressed={state.favorites.includes(p.id)} onClick={()=>update({favorites:state.favorites.includes(p.id)?state.favorites.filter(x=>x!==p.id):[...state.favorites,p.id]})}>{state.favorites.includes(p.id)?'★':'☆'}</button></div>)}</div>
+ <button className="pc-preset-pick" disabled={!!protectedFace} onClick={()=>pick(p)}>{p.preview_image&&<img src={p.preview_image} alt=""/>}{!simpleLabels&&<small>{p.id}</small>}<span>{p.name}</span>{p.core_combination&&(state.preset===p.id||state.cards)&&<small className="pc-core" title={p.core_combination}>{p.core_combination}</small>}</button><button className="text-button" aria-label={'收藏 '+p.name} aria-pressed={state.favorites.includes(p.id)} onClick={()=>update({favorites:state.favorites.includes(p.id)?state.favorites.filter(x=>x!==p.id):[...state.favorites,p.id]})}>{state.favorites.includes(p.id)?'★':'☆'}</button></div>)}</div>
  {selected&&<PresetHelp key={selected.id} {...helpProps} id={selected.id}/>}</section></aside>
  <section className="vc-middle" aria-label="参数编辑"><div className="pc-heading"><h3 className="vc-section-heading" ref={parameterHeading} tabIndex={-1}>参数配置</h3></div>
  {makeupLibrary&&!temporary&&<div className="quiet-note">
@@ -423,25 +438,27 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
  <button onClick={()=>changeLayers(i,'up')} disabled={!!lockedLighting||!i}>上移</button><button onClick={()=>changeLayers(i,'down')} disabled={!!lockedLighting||i===(choice.layers?.length??0)-1}>下移</button><button disabled={!!lockedLighting} onClick={()=>changeLayers(i,'copy')}>复制</button><button disabled={!!lockedLighting} onClick={()=>changeLayers(i,'remove')}>移除</button></div>)}
  <button className="button small" disabled={!!lockedLighting} onClick={()=>update({choice:{...choice,layers:[...choice.layers??[],{...blank(),enabled:true}]}})}>添加{lib.repeat.label}</button>
  </section>}
+ {faceLibrary&&<Field label="搜索面部参数"><input value={faceQuery} onChange={e=>setFaceQuery(e.target.value)} placeholder="可搜索部位、定义或选项"/></Field>}
+ <fieldset className="face-config-fields" disabled={!!protectedFace}>
  <section className="vc-fields" aria-label="参数配置">{[...groups].map(([title,rows])=><div key={title} className="vc-variable-group">
-  {title&&<h4>{title}</h4>}
+  {title&&<h4>{faceLibrary?<button type="button" className="text-button" aria-expanded={!closedGroups.includes(title)} onClick={()=>setClosedGroups(current=>current.includes(title)?current.filter(key=>key!==title):[...current,title])}>{closedGroups.includes(title)?'▸ ':'▾ '}{title}</button>:title}</h4>}
   {(title.startsWith('G02')||title.startsWith('H02'))&&<small>仅记录策略选择，跨模块写回及外部执行尚未开放。</small>}
-  {rows.map(({variable,auxiliary})=>
+  {(!faceLibrary||!closedGroups.includes(title)||!!faceQuery.trim())&&rows.map(({variable,auxiliary})=>
   <section key={id+':'+variable.id} className="vc-variable" data-variable={variable.id}>
   {[variable,...auxiliary].filter(v=>wardrobeMode?wardrobeFieldVisible(choice,v):activeField(v,values,choice.custom_values)&&(!visualEffectsMode||visualEffectFieldVisible(choice,v.id))&&(!poseLibrary||!v.text_only||poseTargetRequired(v.id,result.codes))).map(v=><div key={v.id} className={v===variable?'vc-primary-field':'vc-aux-field'}>
    {lib.repeat&&v.scope===lib.repeat.scope?Array.from({length:Math.max(1,choice.layers?.length??0)},(_,i)=>renderVariable(v,v===variable?layoutRows.findIndex(row=>row.variable===variable):undefined,i)):renderVariable(v,!poseLibrary&&!wardrobeMode&&v===variable?layoutRows.findIndex(row=>row.variable===variable):undefined)}
   </div>)}
-  </section>)}</div>)}</section>
+  </section>)}</div>)}</section></fieldset>
  {!temporary&&!wardrobeMode&&!sceneMode&&!visualEffectsMode&&<ParameterDataEditor key={id} lib={lib} notify={notify} onSave={library=>update({library,choice:cleanChoice(library,choice),lockedVariables:state.lockedVariables?.filter(key=>library.variables.some(v=>v.id===key))})}/>}
  </section>
  <section className="pc-preview"><h3 className="vc-section-heading" ref={previewHeading} tabIndex={-1}>提示词预览</h3><div className="pc-modes">{[false,true].map(short=><button key={String(short)} aria-pressed={state.compact===short} onClick={()=>update({compact:short})}>{short?'精简':'完整'}</button>)}</div>
- {!temporary&&!visualEffectsMode&&<Field label="自定义补充要求"><textarea rows={2} value={choice.supplement??''} placeholder={makeupLibrary?'仅填写本次妆发部位的要求':'填写本次组合的额外要求'} maxLength={wardrobeMode||sceneMode?2400:undefined} onChange={e=>update({choice:{...choice,supplement:e.target.value}})}/></Field>}
+ {!temporary&&!visualEffectsMode&&!protectedFace&&<Field label="自定义补充要求"><textarea rows={2} value={choice.supplement??''} placeholder={makeupLibrary?'仅填写本次妆发部位的要求':'填写本次组合的额外要求'} maxLength={wardrobeMode||sceneMode?2400:undefined} onChange={e=>update({choice:{...choice,supplement:e.target.value}})}/></Field>}
  {adoptedEffect&&<details><summary>本次已采用的特效正文</summary><textarea aria-label="已采用的特效正文" rows={5} readOnly value={adoptedEffect.text}/></details>}
  {activeMakeup&&<details><summary>工作台当前采用的正文</summary><textarea aria-label="当前采用妆造正文" rows={5} readOnly value={activeMakeup.text}/></details>}
- {colorUndo?.id===id&&choice===colorUndo.after&&<button className="text-button" onClick={()=>{update({choice:colorUndo.before});setColorUndo(undefined);}}>撤销色彩应用</button>}{wardrobeMode?<WardrobeOverview choice={choice}/>:colorLibrary||makeupLibrary||sceneMode||visualEffectsMode?<details><summary>已选参数编号 · {result.codes.length}</summary><small className="pc-codes">{result.codes.join(' · ')}</small></details>:<small className="pc-codes">{(poseLibrary?result.codes.map(code=>lib.variables.flatMap(v=>v.options).find(option=>option.id===code)?.name??code):result.codes).join(' · ')||'尚未选择参数'}</small>}<textarea aria-label="参数提示词预览" rows={11} readOnly value={result.text}/>
+ {colorUndo?.id===id&&choice===colorUndo.after&&<button className="text-button" onClick={()=>{update({choice:colorUndo.before});setColorUndo(undefined);}}>撤销色彩应用</button>}{wardrobeMode?<WardrobeOverview choice={choice}/>:colorLibrary||makeupLibrary||sceneMode||visualEffectsMode?<details><summary>已选参数编号 · {result.codes.length}</summary><small className="pc-codes">{result.codes.join(' · ')}</small></details>:<small className="pc-codes">{(poseLibrary?result.codes.map(code=>lib.variables.flatMap(v=>v.options).find(option=>option.id===code)?.name??code):result.codes).join(' · ')||'尚未选择参数'}</small>}<textarea aria-label="参数提示词预览" rows={11} readOnly value={protectedFace?KEEP_FACE:result.text}/>
  {scenePoseWarning&&<p role="status" className="pc-warning">{scenePoseWarning}。应用场景后，生成前需处理此依赖。</p>}
  {result.issues.map(m=><p className="pc-warning" key={m}>{m}</p>)}{result.missing.length>0&&<p className="pc-warning" role={poseLibrary||sceneMode||visualEffectsMode?'status':undefined}>{poseLibrary||sceneMode||visualEffectsMode?result.missing.join('。'):'请填写'+result.missing.join('、')}</p>}
- <div className="actions"><button className="button small" disabled={!result.text} onClick={()=>navigator.clipboard.writeText(result.text).then(()=>notify('已复制提示词'),e=>notify(e.message,true))}>复制提示词</button>
+ <div className="actions"><button className="button small" disabled={!protectedFace&&!result.text} onClick={()=>navigator.clipboard.writeText(protectedFace?KEEP_FACE:result.text).then(()=>notify('已复制提示词'),e=>notify(e.message,true))}>复制提示词</button>
  {!temporary&&<button className="button small" disabled={visualEffectsMode&&!result.text} onClick={openSave}>保存组合</button>}
 </div>
  {saveOpen&&<form className="pc-save pc-save-combination" onSubmit={e=>{e.preventDefault();void savePreset(false);}}>
@@ -454,6 +471,6 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
  {selected?.custom&&<button type="button" onClick={deletePreset}>删除这个组合</button>}</details></form>}
 
  {blockRatio(lib,choice)&&<small className="pc-codes">生图画幅 · {blockRatio(lib,choice)==='auto'?'按镜头提示词取景，实际尺寸由模型决定':blockRatio(lib,choice)}</small>}
- <div className="pc-apply"><button className="primary" disabled={!result.text||!!result.missing.length} onClick={()=>apply(false)}>{temporary?'用于这次局部修改':'应用到本次生图'}</button>{!colorLibrary&&!simpleLabels&&!poseLibrary&&!temporary&&<button className="button" disabled={!result.text||!!result.missing.length} onClick={()=>apply(true)}>追加到主提示词</button>}</div>
+ <div className="pc-apply"><button className="primary" disabled={!!protectedFace||!result.text||!!result.missing.length} onClick={()=>apply(false)}>{applyLabel??(temporary?'用于这次局部修改':'应用到本次生图')}</button>{!colorLibrary&&!simpleLabels&&!poseLibrary&&!temporary&&<button className="button" disabled={!result.text||!!result.missing.length} onClick={()=>apply(true)}>追加到主提示词</button>}</div>
  </section></div></div>;
 }

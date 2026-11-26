@@ -7,6 +7,7 @@ import './color-studio/studio.css';
 import './vertical-configurator.css';
 import './scene-controls.css';
 import './art-style.css';
+import './face-morphology.css';
 import './portrait-look/portrait-look.css';
 import './portrait-look/operations.css';
 

@@ -33,6 +33,7 @@ export interface CharacterCard {
   id: string; name: string; tags: string[]; description: string; sourceIds: string[];
   mainSourceId: string; versions: CardVersion[]; activeVersionId?: string;
   referenceAssetIds?: string[];
+  faceDesign?: import('./face-morphology').FaceDesignSource;
   createdAt: number; updatedAt: number; deletedAt?: number;
 }
 export interface TemplateVariable { key: string; required: boolean; defaultValue: string }
@@ -73,6 +74,8 @@ export interface Snapshot {
   operation?: 'create' | 'edit'; preserveFrom?: PreserveSelection;
   modifications?: string; modificationReferences?: ModificationReference[];
   continuationPrompt?: string;
+  faceEdit?: import('./face-morphology').FaceEdit;
+  faceIdentityProtected?: true;
 }
 export type JobStatus = 'queued' | 'loading' | 'reversing' | 'generating' | 'done' | 'failed' | 'cancelled' | 'interrupted';
 export type ProgressPhase = 'loading' | 'reversing' | 'generating' | 'saving';
@@ -156,6 +159,7 @@ export interface CreateRequest {
   preserve?: string[]; forceNew?: boolean;
   operation?: 'create' | 'edit'; preserveFrom?: PreserveSelection;
   modifications?: string; modificationReferences?: ModificationReference[];
+  faceEdit?: import('./face-morphology').FaceEdit;
 }
 export interface NativeImage { key: string; role: 'source' | 'identity' }
 export interface NativeJob {

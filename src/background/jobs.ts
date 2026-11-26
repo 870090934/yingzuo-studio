@@ -1,3 +1,4 @@
+import {faceEditText,isFaceCandidate} from '../shared/face-morphology';
 import {checkCurrentPhotography,currentProfessionalLibraries} from './parameter-upgrade';
 import {adoptionGuard,requireLocalAdoption} from './color-studio';
 import {evolinkOptions} from '../shared/evolink';
@@ -411,9 +412,10 @@ export class JobManager {
   const latest=await this.db.get('jobs',j.id);if(latest)j.resultIds=[...new Set([...latest.resultIds,...j.resultIds])];
   if(!r.outputs?.length)throw new InvalidImageResultError('执行结束但没有返回图片，请检查本机生图能力');
   if(j.snapshot.storyboard&&r.outputs.length!==1)throw new InvalidImageResultError('每镜只接受一张独立成片，请核对原任务后重试');
+  if(isFaceCandidate(j.snapshot)&&r.outputs.length!==1)throw new InvalidImageResultError('每个候选任务只接受一张独立原照，请核对结果');
   if(j.snapshot.preparation&&r.outputs.length!==1)throw new InvalidImageResultError('加工任务必须只返回一张有效图片，请核对后重试');
   if(j.status!=='done'){j.status='generating';j.stage='正在保存图片';j.progressPhase='saving';j.waitingForService=false;await this.save(j);}
-  const base=j.snapshot.operation==='edit'?j.snapshot.modifications??'按修改参考图调整':generationScene(j.snapshot,scenePrompt(j),j.index);
+  const base=j.snapshot.operation==='edit'?([j.snapshot.modifications,j.snapshot.faceEdit&&faceEditText(j.snapshot.faceEdit)].filter(Boolean).join('\n')||'按修改参考图调整'):generationScene(j.snapshot,scenePrompt(j),j.index);
   const prompt=[base,storyboardDirection(j.snapshot,true)].filter(Boolean).join('\n\n');
   for(const output of r.outputs){
    // 下载前检查已有任务输出，防止断线核对重复写入作品。
