@@ -1,0 +1,1 @@
+原任务 YZ-REVERSE-02 的实装、回退及构建证据见 [#68](https://github.com/870090934/yingzuo-studio/pull/68#issuecomment-7179834927)。原专业反推树和安装集成树同为 1fb343f3b7f1e7a120f19ea91281453c54169df5，仅原有 extension-id.txt 换行标记，切换时无原任务在途命令。真实模型质量等待使用反馈。A 独立工作树为 D:/YingzuoStudio/worktrees/yingzuo-night-a-20261126；可由 README 的三组专用命令重放。交付后进入 N4 时只引用本目录，保留该断点。

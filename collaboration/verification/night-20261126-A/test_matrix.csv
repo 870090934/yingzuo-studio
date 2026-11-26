@@ -1,0 +1,31 @@
+case_id,domain_pair,proposed_input,expected_invariant,owner_candidates_unverified,priority,runtime_coverage,actual_status,repro_command,evidence_url,finding
+A01,identity+makeup,已选人物卡＋仅改变眼线,脸部身份引用保持；只有眼线owner变化,"face,makeup",P0,EXECUTED,PASS,tsx probe.ts,evidence/probe.json#A01,MU_LINER_UP 仅改眼线，保持 face-A 与原身份快照。
+A02,identity+hair,已有卡＋更换Bob发型,发型修改不改脸型五官,"face,makeup",P0,EXECUTED,PASS,tsx probe.ts,evidence/probe.json#A02,HA_FORM_BOB 单改齐颌短波波；身份附件与五官来源未变。
+A03,identity+skin,人物卡＋当次肤色/肤质修改,不把卡片旧肤色强制套用,"face,skin",P0,EXECUTED,FAIL,tsx probe.ts,evidence/probe.json#A03,身份保留只选「人物」，TX03 当次生效，但旧卡原文「肤质必须重度磨皮」仍作为辅助描述发出。像素结果未知。
+A04,portrait+cosplay,角色衣装＋人物卡＋服装参考,未勾选衣装参考不得进入模型附件,"wardrobe,identity",P0,EXECUTED,PASS,tsx probe.ts,evidence/probe.json#A04,本次衣装生效，关闭的样片不在附件中；全量另走 JobManager 的拆解图及身份附件捕获。
+A05,wardrobe+pose,袖口与胸针锁＋转身姿态,锁定事实不变，遮挡不误判为删除,"wardrobe,pose",P1,EXECUTED,PASS,tsx probe.ts,evidence/probe.json#A05,PE_BASE_TURN 不移除 WA_DRESS_TRIM_CUFF 或 WA_CHEST_ROUND。断言用数据库真实文案「两圈袖口及各自接缝」。
+A06,pose+scene,坐姿＋不存在的椅子,缺失锚点按当前真实规则阻断/提示,"pose,scene",P0,EXECUTED,PASS,tsx probe.ts,evidence/probe.json#A06,S01 绑定坐姿，删除支撑物后编译拒绝；未绑定座椅的自然语言不在此保证内。
+A07,pose+prop,手握折扇＋删除折扇,移除后必须拒绝失效握持,"pose,scene,wardrobe",P0,EXECUTED,PASS,tsx probe.ts,evidence/probe.json#A07,P01 绑定右手握扇，清空 prop 后编译拒绝；单凭文字提及折扇不构成锚点。
+A08,camera+body,近景＋全身腿部要求,不自动改人体比例以凑画幅,"camera,body",P1,EXECUTED,PASS,tsx probe.ts,evidence/probe.json#A08,S11 近景和 LG10、PH09 均保留，编译器明确身材与透视的归属。无成片人体测量。
+A09,camera+color,切换夜间CCD机位及调色,颜色不影响镜头锁及真实画幅,"camera,color",P1,EXECUTED,PASS,tsx probe.ts,evidence/probe.json#A09,F03-01 的 F08/S10 输入叠加锁定 F10/R02，颜色仅 H01 保肤，画幅保持3:4。验证库编译与快照，不代表自动关联主灯。
+A10,light+color,RGB彩光＋指定色温模式,仅以真实注册互斥/优先规则裁决,"lighting,color",P1,EXECUTED,PASS,tsx probe.ts,evidence/probe.json#A10,真实灯层 LK02 锁定时 RGB 写入被拦。解锁后 LC13 取色会清除 LK 并保留其余灯层。
+A11,light+quality,低照度＋高ISO颗粒/去噪,不重复互相覆盖，展示冲突,"lighting,image_quality",P1,EXECUTED,FAIL,tsx probe.ts,evidence/probe.json#A11,EL02 配合 IS08/DN05/FG07/NR05，各正文只出现一次，画质 preview.issues 为空。强保噪与强降噪需要确认，无统一组合提示。
+A12,art+color,丝印背景＋锁背景青灰,技术不改锁定颜色；主体仍写实,"art_style,color",P0,EXECUTED,PASS,tsx probe.ts,evidence/probe.json#A12,锁定 PC_A01_TONE 的自定义青灰与背景丝印块共同入文，真人保持摄影质感。验证文字与快照。
+A13,art+identity,仅背景网点＋人物参考,未经授权不得风格化面部,"art_style,identity",P0,EXECUTED,PASS,tsx probe.ts,evidence/probe.json#A13,背景丝印主体免转译且只发勾选人物图。另跑整幅转译授权失效测试。
+A14,scene+vfx,无窗场景＋指定窗缝光效,未存在目标应按真实能力提示或阻断,"scene,visual_effects",P0,EXECUTED,FAIL,tsx probe.ts,evidence/probe.json#A14,移除 W01 后，窗后薄雾 window_mist 仍引用其已不存在的文字目标。当前没有共享目标有效性检查。
+A15,scene+vfx,删除镜面＋镜面倒影特效,效果槽绑定不存在物件应失效,"scene,visual_effects",P0,EXECUTED,FAIL,tsx probe.ts,evidence/probe.json#A15,移除 M01 后，reflection_mismatch 仍引用该旧镜面。与 A14 同根但独立输入复现。
+A16,story+identity,9镜同角色＋逐镜变更姿态,同一身份不跨镜错绑,"storyboard,identity",P0,EXECUTED,PASS,tsx probe.ts,evidence/probe.json#A16,九镜逐镜冻结同一身份，仅第三镜含指定姿态。
+A17,story+reference,第三镜取消参考＋第一镜仍保留,仅目标镜取消，其他镜冻结不变,"storyboard,references",P0,EXECUTED,PASS,tsx probe.ts,evidence/probe.json#A17,仅第三镜取消样片，其余八镜的附件顺序仍是样片、人物。
+A18,story+reorder,调换镜头显示顺序,稳定shotId与历史不改变,"storyboard,history",P0,EXECUTED,PASS,tsx probe.ts,evidence/probe.json#A18,镜头重排后保持原 shot.id，先前快照顺序不变。
+A19,story+retry,第五镜结果未知,查询原任务，不新发收费请求,"storyboard,jobs",P0,EXECUTED,PASS,tsx transactions.ts,evidence/transactions.log,第五镜单独 interrupted，恢复查询原 Native ID。九镜实际 submit 9 次、作品9份。
+A20,reverse+identity,专业反推识别面部建议,现模式面部为观察，不自动写卡,"reverse,face",P0,ALREADY_COVERED_RERUN,PASS,node scripts/verify-professional-reverse.cjs,evidence/verify-professional-reverse.log,反推面部行只供观察，发型保留阻断。任务详情初始勾选为空。
+A21,reverse+CAS,反推预览期间另一窗修改草稿,旧预览不能覆盖新草稿,"reverse,draft",P0,ALREADY_COVERED_RERUN,PASS,node scripts/verify-professional-reverse.cjs,evidence/verify-professional-reverse.log,第二窗保存新文字后原预览拒绝；重新核对只写相机 S10。
+A22,reverse+legacy,切换专业模式后用旧确认输出,原模板、变量、历史仍沿旧行为,"reverse,legacy",P0,ALREADY_COVERED_RERUN,PASS,node scripts/verify-professional-reverse.cjs,evidence/verify-professional-reverse.log,专业模式下旧「确认输出」仍使用原模板和变量；独立回执写入旧字段。
+A23,makeup+wardrobe,唇色单改＋锁珠宝饰件,唇色变化不删除饰件/衣装,"makeup,wardrobe",P1,EXECUTED,PASS,tsx probe.ts,evidence/probe.json#A23,MU_LIPS_BRICK 单改唇色，切预设后仍保留锁定的 WA_CHEST_ROUND。
+A24,vfx+art,背景雾效＋丝印网点,不同owner独立控制，仅单效果槽按已实现限制,"visual_effects,art_style",P1,EXECUTED,PASS,tsx probe.ts,evidence/probe.json#A24,低位雾带 ground_mist 与背景丝印为独立模块，两者都进入编译正文。
+A25,multiplan+draft,选择性套用摄影组合＋手写正文,如果现有功能未支持则标缺口，不假设通过,"global_plan,draft",P1,EXECUTED,PASS,node plan.cjs (repo root; see README),evidence/plan.log,实点现有摄影组合，只写所选镜头配置器。未选灯光及手写正文保持。此处观测的是配置器状态，不宣称已采用到生成草稿。
+A26,multiplan+lock,组合中有被锁相机字段,不能覆盖锁；差异预览后才能应用,"global_plan,camera",P1,EXECUTED,PASS,node plan.cjs (repo root; see README),evidence/plan.log,预览前没有写回按钮；预览后草稿仍未改，确认后 S04→S10，锁定 R01 保持。
+A27,edit+source,修改这张＋多个旧图,仅当前底图和明确勾选的本次参考,"continue,references",P0,ALREADY_COVERED_RERUN,PASS,npm test,evidence/verify.log#635,作品局改实际快照仅当前图及明确的局改参考；原历史参考及原人物附件未传。
+A28,backup+history,老版本备份导入与专业反推新模块,旧历史可读，不静默迁移错误字段,"backup,reverse",P0,ALREADY_COVERED_RERUN,PASS,npm test,evidence/verify.log#493,同一备份实存旧任务及新专业反推，导入后分别读回原回执，拒绝不一致的新格式。
+A29,style+legacy,选择PR风格后另删美术块,删除目标不影响用户手写或其他冻结块,"portraitlook,art_style",P1,EXECUTED,PASS,tsx transactions.ts,evidence/transactions.log,实际采用 PS01 相机，再经草稿 CAS 移除艺术块。旧冻结仍含丝印，新冻结无丝印，采用回执、相机与手写原文保留。
+A30,identity+face-retouch,已卡作品仅改嘴唇相对形态,原身份卡及其他五官不被自动改写,"face,continue",P0,EXECUTED,PASS,tsx probe.ts,evidence/probe.json#A30,仅调整唇峰的相对形态，传当前作品唯一底图，历史身份一致，明确保留口宽、唇量与嘴角。
