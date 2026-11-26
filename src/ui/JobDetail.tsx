@@ -17,8 +17,9 @@ import {professionalJob,professionalResult} from './professional-reverse/client'
 import {ProfessionalReverseResult} from './professional-reverse/Result';
 
 type Props={state:AppState;jobId:string;notify:(text:string,error?:boolean)=>void;onStructure?:()=>void;onAsset:(id:string)=>void;
- prepareProfessionalDraft:()=>Promise<void>;onProfessionalApplied:()=>Promise<void>;onUseProfessionalPrompt:(job:Job,before:string)=>Promise<void>};
-export function JobDetail({state,jobId,notify,onAsset,onStructure,prepareProfessionalDraft,onProfessionalApplied,onUseProfessionalPrompt}:Props){
+ prepareProfessionalDraft:()=>Promise<void>;onProfessionalApplied:()=>Promise<void>;onUseProfessionalPrompt:(job:Job,before:string)=>Promise<void>;
+ onOpenProfessionalOwner:(id:string)=>void};
+export function JobDetail({state,jobId,notify,onAsset,onStructure,prepareProfessionalDraft,onProfessionalApplied,onUseProfessionalPrompt,onOpenProfessionalOwner}:Props){
  const job=state.jobs.find(item=>item.id===jobId);const [selected,setSelected]=useState<string>();const [busy,setBusy]=useState(false);const root=useRef<HTMLDivElement>(null);const preview=useImagePreview();
  useEffect(()=>{const scroller=root.current?.closest<HTMLElement>('.modal-body');if(scroller)scroller.scrollTop=0;},[jobId]);
  if(!job)return <Empty icon="queue" title="这条任务已不在记录中">返回队列查看其他任务。</Empty>;
@@ -56,7 +57,7 @@ export function JobDetail({state,jobId,notify,onAsset,onStructure,prepareProfess
    {result&&job.status==='done'&&<ProfessionalReverseResult key={job.id} jobId={job.id} result={result}
     currentSource={!!s.sourceId&&state.draft.sourceId===s.sourceId} currentPrompt={state.draft.prompt??''}
     prepareDraft={prepareProfessionalDraft} onApplied={onProfessionalApplied}
-    onUsePrompt={before=>onUseProfessionalPrompt(job,before)} notify={notify}/>}
+    onUsePrompt={before=>onUseProfessionalPrompt(job,before)} onOpenOwner={onOpenProfessionalOwner} notify={notify}/>}
    {professionalRaw&&!result&&job.status==='failed'&&<details className="job-template-record">
     <summary>查看本次原始分析响应</summary>{promptSection('原始分析响应',professionalRaw)}
    </details>}

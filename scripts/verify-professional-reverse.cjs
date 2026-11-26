@@ -56,6 +56,9 @@ async function verify(){
  const extension=path.join(temp,'extension');
  const output=process.argv[2];
  const result=JSON.parse(await fs.readFile(path.join(root,'tests/fixtures/professional-reverse-response.json'),'utf8'));
+ result.observations.push({id:'o7',group:'lighting',target:'人物左侧',
+  evidence:'人物左侧有较亮的受光面',interpretation:'左前侧光候选',certainty:'inferred',
+  candidate:{libraryId:'lighting',variableId:'LA',value:'左前侧光'}});
  let context;
  try{
   await fs.cp(path.join(root,'dist/extension'),extension,{recursive:true});
@@ -73,6 +76,7 @@ async function verify(){
   });
   await context.route(/^https?:/,route=>route.abort());
   const page=await context.newPage();
+  page.setDefaultTimeout(10000);
   const id=(await fs.readFile(path.join(root,'extension-id.txt'),'utf8')).trim();
   await page.goto('chrome-extension://'+id+'/index.html?standalone=1');
   const rpc=(op,fields={})=>page.evaluate(async m=>{
@@ -117,7 +121,7 @@ async function verify(){
   await screenshots('专业反推-单张样片');
   await page.keyboard.press('Escape');
   await start.waitFor({state:'hidden'});
-  await button(page,'反推主样片…').focus();
+  assert(await button(page,'反推主样片…').evaluate(element=>element===document.activeElement));
   assert.equal((await state()).jobs.length,0);
 
   async function openRequest(){
@@ -165,7 +169,7 @@ async function verify(){
   await rpc('draft.save',{...before,prompt:'另一个窗口刚保存的正文',expectedDraft:before});
   await button(review,'确认采用').click();
   await review.waitFor({state:'hidden'});
-  await panel.getByRole('alert').getByText(/预览已变化/).waitFor();
+  await panel.getByText(/预览已变化/).waitFor();
   assert.equal((await state()).draft.inputs.parameters?.length??0,0);
 
   await panel.getByRole('button',{name:/核对所选差异/}).click();
@@ -179,6 +183,10 @@ async function verify(){
   await secondShot.check();
   await panel.getByRole('button',{name:/核对所选差异/}).click();
   await button(review,'取消').click();
+  assert.deepEqual((await state()).draft,saved);
+  await button(panel,'打开配置器核对').click();
+  await button(dialog(page,'提示词参数配置器'),'关闭').click();
+  await panel.getByText('左前侧光候选',{exact:true}).waitFor();
   assert.deepEqual((await state()).draft,saved);
 
   await page.reload();

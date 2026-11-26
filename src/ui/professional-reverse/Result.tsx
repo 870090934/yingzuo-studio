@@ -1,5 +1,6 @@
 import {useEffect,useId,useRef,useState} from 'react';
 import {workspaceParameterLibraries} from '../../shared/parameter-catalog';
+import {ART_STYLE_ID} from '../../shared/art-style/catalog';
 import {normalizeRuntimeError} from '../api';
 import {Modal} from '../common';
 import {professionalReverseApply,professionalReversePreview,type ProfessionalResult,type ReverseObservation,type ReverseRow} from './client';
@@ -20,6 +21,7 @@ type Props={
  prepareDraft:()=>Promise<void>;
  onApplied:()=>Promise<void>;
  onUsePrompt:(before:string)=>Promise<void>;
+ onOpenOwner:(id:string)=>void;
  notify:(message:string,error?:boolean)=>void;
 };
 
@@ -32,7 +34,7 @@ function fieldName(row:ReverseRow|undefined,observation:ReverseObservation){
  return [library.name,library.variables.find(variable=>variable.id===variableId)?.name].filter(Boolean).join(' · ');
 }
 
-export function ProfessionalReverseResult({jobId,result,currentSource,currentPrompt,prepareDraft,onApplied,onUsePrompt,notify}:Props){
+export function ProfessionalReverseResult({jobId,result,currentSource,currentPrompt,prepareDraft,onApplied,onUsePrompt,onOpenOwner,notify}:Props){
  const [rows,setRows]=useState<ReverseRow[]>([]);
  const [selected,setSelected]=useState<string[]>([]);
  const [error,setError]=useState('');
@@ -121,6 +123,9 @@ export function ProfessionalReverseResult({jobId,result,currentSource,currentPro
     <h6>{groups[group]??group}</h6>
     {observations.map(observation=>{
      const row=byId.get(observation.id);
+     const owner=row?.libraryId??observation.candidate?.libraryId;
+     const canOpenOwner=owner&&row?.status==='manual'&&currentSource&&
+      (owner===ART_STYLE_ID||owner!=='face_morphology'&&Object.hasOwn(workspaceParameterLibraries,owner));
      return <article key={observation.id} className="professional-reverse-observation" data-status={row?.status}>
       <div className="section-heading">
        <strong>{observation.interpretation}</strong>
@@ -138,6 +143,9 @@ export function ProfessionalReverseResult({jobId,result,currentSource,currentPro
        onChange={event=>setSelected(ids=>event.target.checked?[...new Set([...ids,observation.id])]:ids.filter(id=>id!==observation.id))}/>
        选择采用 {fieldName(row,observation)} · {row.after}
       </label>}
+      {canOpenOwner&&<button className="text-button" disabled={busy} onClick={()=>onOpenOwner(owner)}>
+       打开配置器核对
+      </button>}
      </article>;
     })}
    </section>)}
