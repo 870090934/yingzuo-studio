@@ -1,0 +1,70 @@
+{
+  "kind": "CANDIDATE_COPY_NOT_APPLIED",
+  "referenceSha": "1fb343f3b7f1e7a120f19ea91281453c54169df5",
+  "examples": [
+    {
+      "library": "camera_variation",
+      "type": "variable",
+      "id": "focal_length",
+      "before": "控制全画幅等效焦距与视野。",
+      "patch": {
+        "control_content": "控制画面能容纳多宽的视野及取景倾向；不直接决定人物透视。",
+        "description": "焦距决定同一传感器下的视角，短焦距看见更多环境，长焦距视野更窄。",
+        "technical_notes": "近大远小主要取决于相机与人物的距离和位置；为保持同样景别而移动机位，才会改变透视关系。",
+        "usage_tips": "想让环境参与叙事时选较短焦距；想减少杂乱背景可选较长焦距并配合足够拍摄距离。"
+      }
+    },
+    {
+      "library": "camera_variation",
+      "type": "option",
+      "variable": "focal_length",
+      "id": "F01",
+      "before": "需要12mm极端超广角效果的摄影配置。",
+      "patch": {
+        "description": "非常宽的视角，适合表现环境的纵深和前景尺度；比普通广角更容易暴露边缘拉伸。",
+        "visual_effect": "当镜头贴近主体时，靠近相机的部位显得更大，背景空间延伸；位于边缘的直线和人物可能被拉长。",
+        "recommended_usage": "狭小空间环境人像、夸张前景、低机位时尚创作。",
+        "technical_notes": "人物脸靠画面边缘或离镜头太近容易变形；想自然保形应调整机位与距离，不能只改焦距。"
+      }
+    },
+    {
+      "library": "makeup_styling",
+      "type": "option",
+      "variable": "brow",
+      "id": "MU_BROW_SOFT_ARC",
+      "before": "较轻描毛流更强调连贯眉线。",
+      "patch": {
+        "description": "沿原眉骨描出柔和连续的眉峰和收细的眉尾；与逐根描画的轻描毛流相比更强调眉线整体。",
+        "visual_effect": "眉部轮廓较完整，面部线条显得柔和而有秩序，近景仍可保留边缘毛流。",
+        "recommended_usage": "柔美写真、古典造型、柔光半身肖像。",
+        "technical_notes": "改变的是眉妆而不是眉骨或眼眶；已有身份应保留面部结构。"
+      }
+    },
+    {
+      "library": "camera_variation",
+      "type": "preset",
+      "id": "CAM01",
+      "before": "适用于超广角远距离环境摄影方向的摄影。",
+      "patch": {
+        "core_combination": "18mm广角、五至六米拍摄距离、大远景和水平机位，共同把人物放在较完整的环境叙事中。",
+        "description": "用宽视野和较远机位展现人物与场景的空间关系，而不是突出脸部细节。",
+        "visual_effect": "人物在画面中占比较小，背景结构和空间纵深明显，水平机位有助于维持稳定的构图方向。",
+        "recommended_usage": "古镇街道、建筑空间、开阔环境肖像。",
+        "technical_notes": "若希望看清眼妆或衣料细节，应调整景别或另外安排近景；不必把全身、特写强行塞进同一张。"
+      }
+    },
+    {
+      "library": "image_quality",
+      "type": "option",
+      "variable": "device",
+      "id": "DV01",
+      "before": "适用于需要iPhone后置主摄表现的摄影配置。",
+      "patch": {
+        "description": "模拟现代手机后置主摄的日常数码成像倾向，而非指定真实手机拍摄。",
+        "visual_effect": "可呈现适度计算摄影、边缘清晰及日常实拍观感；实际高光、噪点、锐度仍受其他画质项和光线影响。",
+        "recommended_usage": "日常生活照、旅行随拍、社交平台风格人像。",
+        "technical_notes": "不保证复刻特定iPhone型号、HDR算法或真实EXIF；与前置自拍视角区分，实际机位另选。"
+      }
+    }
+  ]
+}

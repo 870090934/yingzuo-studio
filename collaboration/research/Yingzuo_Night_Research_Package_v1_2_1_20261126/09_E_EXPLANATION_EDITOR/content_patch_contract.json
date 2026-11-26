@@ -1,0 +1,51 @@
+{
+  "kind": "PROPOSED_REVIEW_CONTRACT_NOT_RUNTIME_API",
+  "version": "1.2",
+  "allowedFields": [
+    "control_content",
+    "description",
+    "visual_effect",
+    "recommended_usage",
+    "technical_notes",
+    "usage_tips",
+    "core_combination"
+  ],
+  "required": [
+    "sourceSha",
+    "path",
+    "owner",
+    "objectType",
+    "stableId",
+    "parentIdIfNeeded",
+    "beforeHash",
+    "fieldChanges",
+    "evidence",
+    "reviewStatus"
+  ],
+  "forbiddenChanges": [
+    "id",
+    "name",
+    "prompt",
+    "short_prompt",
+    "selections",
+    "default_preset",
+    "default_selections",
+    "validation_rules",
+    "lockedVariables",
+    "schema",
+    "references",
+    "preview_image",
+    "history"
+  ],
+  "reviewStates": [
+    "NOT_STARTED",
+    "IN_REVIEW",
+    "DRAFTED",
+    "OWNER_REVIEW",
+    "APPROVED_COPY",
+    "VERIFIED_DIFF",
+    "BLOCKED",
+    "NOT_APPLICABLE"
+  ],
+  "notes": "JSON/TS专用owner的文本位置按真实结构确认；只对原有明确help字段修改，新增字段先确认宿主支持。夜间明确分发后，允许仅在独立候选内容分支修改已确认help白名单字段或写候选补丁。正式采用、合并、安装或运行数据写入需另行授权；未送审例文不自动写回。"
+}

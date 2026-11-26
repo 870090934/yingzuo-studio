@@ -1,0 +1,100 @@
+[
+  {
+    "caseId": "N2-01",
+    "given": "正面全身",
+    "expected": "双层袖口与单胸针可辨",
+    "category": "visible",
+    "status": "PROPOSED_NOT_RUN"
+  },
+  {
+    "caseId": "N2-02",
+    "given": "转侧身胸针遮挡",
+    "expected": "NOT_VISIBLE而非MISSING",
+    "category": "occlusion",
+    "status": "PROPOSED_NOT_RUN"
+  },
+  {
+    "caseId": "N2-03",
+    "given": "反向镜头",
+    "expected": "主体左胸不被镜头左右颠倒",
+    "category": "left_right",
+    "status": "PROPOSED_NOT_RUN"
+  },
+  {
+    "caseId": "N2-04",
+    "given": "换背景",
+    "expected": "原服装和道具保持",
+    "category": "scene_change",
+    "status": "PROPOSED_NOT_RUN"
+  },
+  {
+    "caseId": "N2-05",
+    "given": "改灯光",
+    "expected": "衣服固有色不当作灯光改变",
+    "category": "lighting",
+    "status": "PROPOSED_NOT_RUN"
+  },
+  {
+    "caseId": "N2-06",
+    "given": "只换外搭面料",
+    "expected": "袖口和胸针不随之改变",
+    "category": "partial_edit",
+    "status": "PROPOSED_NOT_RUN"
+  },
+  {
+    "caseId": "N2-07",
+    "given": "参考图是姿态参考",
+    "expected": "不能从姿态参考继承另一套衣服",
+    "category": "reference_roles",
+    "status": "PROPOSED_NOT_RUN"
+  },
+  {
+    "caseId": "N2-08",
+    "given": "多张未勾选角色参考",
+    "expected": "未勾选图不参与生成",
+    "category": "authorization",
+    "status": "PROPOSED_NOT_RUN"
+  },
+  {
+    "caseId": "N2-09",
+    "given": "同角色九镜",
+    "expected": "各镜独立任务，身份和固有锚保持",
+    "category": "series",
+    "status": "PROPOSED_NOT_RUN"
+  },
+  {
+    "caseId": "N2-10",
+    "given": "姿态改为双手插兜",
+    "expected": "折扇握持要提示冲突并人工解决",
+    "category": "prop_pose_conflict",
+    "status": "PROPOSED_NOT_RUN"
+  },
+  {
+    "caseId": "N2-11",
+    "given": "正面已明确背面未知",
+    "expected": "背部结构标UNKNOWN不得编造",
+    "category": "unknown_back",
+    "status": "PROPOSED_NOT_RUN"
+  },
+  {
+    "caseId": "N2-12",
+    "given": "发饰换样式请求",
+    "expected": "只改用户明确授权的发饰，不改面部身份",
+    "category": "hair_accessory",
+    "status": "PROPOSED_NOT_RUN"
+  },
+  {
+    "caseId": "N2-13",
+    "given": "角色真人写实转译",
+    "expected": "允许面料真实化不重制裁片",
+    "category": "realistic_translation",
+    "status": "PROPOSED_NOT_RUN"
+  },
+  {
+    "caseId": "N2-14",
+    "given": "精简提示词",
+    "expected": "胸针数量与位置和袖层不丢",
+    "category": "prompt_compact",
+    "status": "PROPOSED_NOT_RUN"
+  }
+]

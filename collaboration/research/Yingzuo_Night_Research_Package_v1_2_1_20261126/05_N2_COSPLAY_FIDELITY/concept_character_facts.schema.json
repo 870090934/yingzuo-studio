@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "研究概念 schema；不是映作已注册模型。实际产品采用须对照当前owner、数据类型、合法授权。",
+  "title": "CosplayFidelityFactsResearch",
+  "type": "object",
+  "required": [
+    "status",
+    "characterRef",
+    "facts"
+  ],
+  "properties": {
+    "status": {
+      "const": "DESIGN_PROPOSAL"
+    },
+    "characterRef": {
+      "type": "string"
+    },
+    "sourceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "factId",
+          "attribute",
+          "owner",
+          "value",
+          "scope",
+          "evidenceState",
+          "permission"
+        ],
+        "properties": {
+          "factId": {
+            "type": "string"
+          },
+          "attribute": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "sourceRevision": {
+            "type": "string"
+          },
+          "evidenceState": {
+            "enum": [
+              "VISIBLE",
+              "NOT_VISIBLE",
+              "UNKNOWN",
+              "TEXT_CONFIRMED"
+            ]
+          },
+          "permission": {
+            "enum": [
+              "LOCKED",
+              "USER_EDITABLE",
+              "ASK_USER"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "shotOverrides": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "autoApply": {
+      "const": false
+    }
+  },
+  "additionalProperties": false
+}

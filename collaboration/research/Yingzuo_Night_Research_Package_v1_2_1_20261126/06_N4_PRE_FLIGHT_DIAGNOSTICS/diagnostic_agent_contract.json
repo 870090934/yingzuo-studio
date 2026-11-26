@@ -1,0 +1,69 @@
+{
+  "kind": "RESEARCH_CONCEPT_NOT_REGISTERED",
+  "version": "1.2",
+  "operations": [
+    {
+      "id": "read_diagnostics",
+      "permission": "read_only",
+      "input": [
+        "draftRevision",
+        "current authorized context"
+      ],
+      "output": [
+        "issues",
+        "coverage",
+        "unknowns"
+      ],
+      "writes": false
+    },
+    {
+      "id": "propose_resolution",
+      "permission": "read_only",
+      "input": [
+        "issueId",
+        "draftRevision",
+        "chosen option or intent"
+      ],
+      "output": [
+        "proposedDiff",
+        "affectedOwners",
+        "requiredConfirmations"
+      ],
+      "writes": false
+    },
+    {
+      "id": "apply_via_existing_ui",
+      "permission": "explicit user interaction plus existing validators/CAS",
+      "input": [
+        "fresh preview",
+        "explicit confirmed diff"
+      ],
+      "output": [
+        "actual host result"
+      ],
+      "writes": "existing authorized UI only"
+    }
+  ],
+  "issueFields": {
+    "ruleId": "stable PF id",
+    "level": "BLOCK | CONFIRM | WARN",
+    "subtype": "optional SUGGEST or evidence ambiguity",
+    "scope": "owner/entity/region/shot/stage",
+    "evidence": "actual path/field/source or clearly marked inference",
+    "draftRevision": "binding to preview",
+    "coverage": "COVERED/PARTIAL/MISSING/NOT_RECOMMENDED/UNVERIFIED",
+    "message": "plain-language explanation",
+    "choices": "read-only possible next actions",
+    "autoApply": false
+  },
+  "forbidden": [
+    "auto unlock",
+    "silent adopt",
+    "modify identity",
+    "unselected references",
+    "new paid requests",
+    "invented confidence",
+    "history rewrite"
+  ],
+  "link": "AR existing describe/propose/validate/apply boundaries"
+}

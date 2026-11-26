@@ -1,0 +1,50 @@
+{
+  "_kind": "RESEARCH_ONLY_CONCEPT_CONTRACT",
+  "notRegisteredFunctions": true,
+  "tools": [
+    {
+      "verb": "describe",
+      "purpose": "只读查看当前可用专业owner、真实schema、当前锁与版本",
+      "permission": "read_only",
+      "existingImplementation": "UNVERIFIED"
+    },
+    {
+      "verb": "propose",
+      "purpose": "提出有owner和依据的建议，不改当前工作台",
+      "permission": "research_read_only",
+      "existingImplementation": "UNVERIFIED"
+    },
+    {
+      "verb": "validate",
+      "purpose": "调用既有校验，呈现可解释诊断",
+      "permission": "read_only",
+      "existingImplementation": "UNVERIFIED"
+    },
+    {
+      "verb": "apply",
+      "purpose": "只有用户明确确认并由现有受信UI及CAS实施",
+      "permission": "requires_user_interaction",
+      "existingImplementation": "UNVERIFIED"
+    },
+    {
+      "verb": "generate",
+      "purpose": "仍走现有JobManager及模型收费授权，不授权后台自动发起",
+      "permission": "explicit_user_and_channel_authorization",
+      "existingImplementation": "NO_NEW_AGENT_ACTION"
+    }
+  ],
+  "cannotGrant": [
+    "identity_override",
+    "person_region_style",
+    "unselected_reference_access",
+    "paid_model_calls",
+    "branch_merge",
+    "filesystem_mass_delete"
+  ],
+  "dependsOn": [
+    "M global plan actual status",
+    "B reviewed style coordinates",
+    "S03 ArtDirection revisions",
+    "current schema and owners"
+  ]
+}
