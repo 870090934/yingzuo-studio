@@ -1,0 +1,33 @@
+{
+  "kind": "N4_AGENT_KNOWLEDGE_PLAN",
+  "categories": [
+    "HOST_EXISTING",
+    "HOST_GAP",
+    "AGENT_SEMANTIC",
+    "UNKNOWN"
+  ],
+  "rules": {
+    "host": "preserve proven deterministic checks; no new semantic hard gate",
+    "agent": "optional contextual suggestions, confidence and evidence, nonblocking",
+    "source": "N4 #77 original 24 rules and 56 cases must individually classify, preserve source IDs"
+  },
+  "examples": [
+    {
+      "case": "free text holding fan and hands in pockets",
+      "action": "clarify subject/time/intent; do not block or remove facts"
+    },
+    {
+      "case": "grain plus denoise",
+      "action": "distinguish stages; suggest not reject"
+    },
+    {
+      "case": "deleted explicit object binding",
+      "action": "host checks actual binding; do not infer from name"
+    },
+    {
+      "case": "locked light instance color",
+      "action": "host validates stable instance and actual value"
+    }
+  ],
+  "status": "research_only"
+}
