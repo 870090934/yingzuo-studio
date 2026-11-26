@@ -1,5 +1,6 @@
 // A real LookWriter on an isolated IndexedDB. Source r1 produces the receipt and backup before candidate code sees either.
 import 'fake-indexeddb/auto';
+import {guardCases,staleGenerationCAS} from './guard-cases.mjs';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {mkdirSync} from 'node:fs';
@@ -60,15 +61,29 @@ for(const id of ['PL-F07-01','PL-F07-02','PS25','PS37','PS43','PS31']){
     await verifyFrozenSend(job.snapshot,frozen.selectedText);
     const pictures=await frozenImageBlobs(restored,frozen);
     assert.equal(pictures.length,1);assert.deepEqual(frozen.attachments.map(a=>a.asset.id),['ref']);
-    let active;
+    assert.deepEqual(Buffer.from(await pictures[0].arrayBuffer()),Buffer.from(await blob.arrayBuffer()));
+    assert.deepEqual(fresh.stopReason,undefined);
+    if(id!=='PS31')assert.equal(stale.approval,undefined);
+    const negatives=id==='PL-F07-01'?await guardCases({db:reopened,repo,writer,request,receiptId:applied.receiptId,oldApproval:confirmed.approval}):[];
+    let active,concurrency='not-reached';
     try{
       const now=await planLookGeneration(repo,request);
       assert.ok(now);assert.equal(now.preview.frozen.selectedText,frozen.selectedText);
-      assert.equal(now.preview.frozen.look.revision,look.revision);active='original-receipt-usable';
+      for(const field of ['look','receiptIds','adopted','person','attachments','owners','full','short','selectedText','channelText']){
+        assert.deepEqual(now.preview.frozen[field],frozen[field],field);
+      }
+      await staleGenerationCAS({db:reopened,repo,request});concurrency='stale-enqueue-rejected';
+      active='original-receipt-usable';
     }catch(e){active=e.message;}
     const receipt=(await writer.history(args.creationKey)).receipts.find(r=>r.id===applied.receiptId);
     const undo=await writer.dispatch({creationKey:args.creationKey,action:'undo',receiptId:applied.receiptId,requestId:'undo-'+id});
-    result.push({id,sourceRevision:look.revision,currentRevision:current.revision,oldPreview:stale.stopReason?.code??'ok',newPreview:fresh.stopReason?.code??'ok',
+    let secondUndo=null;
+    if(undo.state==='undone'){
+      const repeated=await writer.dispatch({creationKey:args.creationKey,action:'undo',receiptId:applied.receiptId,requestId:'second-undo-'+id});
+      secondUndo=repeated.state;
+      assert.equal(await planLookGeneration(repo,{...request,inputs:(await repo.current()).draft.inputs}),null);
+    }
+    result.push({id,negatives,concurrency,secondUndo,sourceRevision:look.revision,currentRevision:current.revision,oldPreview:stale.stopReason?.code??'ok',newPreview:fresh.stopReason?.code??'ok',
       frozenFromBackup:'matches snapshot, text and attachment bytes',activeDraft:active,oldReceiptCanUndo:receipt.canUndo,undoOutcome:undo.state,undoReason:undo.reason?.code??null});
     await reopened.close();
   }finally{await db.close();await restored.close();}
@@ -77,5 +92,8 @@ console.log(JSON.stringify(result,null,2));
 for(const r of result){
   assert.equal(r.oldPreview,r.id==='PS31'?'ok':'STALE_PLAN');assert.equal(r.newPreview,'ok');
   assert.equal(r.activeDraft,'original-receipt-usable',r.id+' active draft');
+  assert.equal(r.concurrency,'stale-enqueue-rejected');
+  assert.ok(['blocked','expired'].includes(r.secondUndo));
+  assert.ok(r.negatives.every(t=>t.pass),JSON.stringify(r.negatives.filter(t=>!t.pass)));
   assert.equal(r.oldReceiptCanUndo,true,r.id+' undo eligibility');assert.equal(r.undoOutcome,'undone');
 }
