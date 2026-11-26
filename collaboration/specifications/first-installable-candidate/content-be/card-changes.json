@@ -1,0 +1,224 @@
+{
+  "schema": "content-be-installable/1",
+  "kind": "SPECIFICATION_ONLY",
+  "source": {
+    "installed": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+    "baseline": "81fd564dfb815d5b5f3ecb886a67d74540bf3383",
+    "B": "bf21ce4fa83e2b7366d0725e562422ce7ee24ed2",
+    "Bfive": "aca20b8faee291607b615c872c2a20703f7d6605",
+    "Bsix": "f9144cc207497fe07402d585512352ff1d5428b4",
+    "E": "5f6f53eaf1136850ae04bcac77dd5b5b1980ce30",
+    "PB": "48b35e5a461bb25b3c923275eb97cd26aa0981dd",
+    "policy": "91d9edc22c42a516d3371b16f54f6fa386e85cff"
+  },
+  "earlierIntegration": "7c7cdfab5f1e3ee735e5075c67023d0e7e9e389b",
+  "scope": "B five content cards and shared F07 description arbitration. Other E slots are owned separately.",
+  "cards": [
+    {
+      "id": "PL-F07-01",
+      "file": "src/shared/portrait-look-photography.json",
+      "decision": "PREPARED",
+      "revisionInInstalled": "1",
+      "revisionInEarlierIntegration": "2",
+      "revisionInCandidate": "1",
+      "plannedRevision": "2",
+      "allowedFields": [
+        "revision",
+        "description",
+        "expression"
+      ],
+      "before": {
+        "revision": "1",
+        "description": "让真实角色正片第一眼读到原衣装廓形、胸针、袖层与选定道具，第二眼读人物的角色表演。用标准全身视角把外套下摆、鞋、饰件和手势连续留在一个空间，光照对不同材质提供清晰差别。近邻动漫动作正片偏重瞬间姿态，这里以构造与道具稳定性为识别核心。名称是映作的角色摄影用途。",
+        "expression": {
+          "full": "指定角色棚拍，以 50mm 等效全身保留 A 的身份、比例和原妆服。原眼妆、头饰原位、燕尾外套原廓形、双层袖口、单枚圆胸针、胸针在左襟原位、折叠扇原形、A 右手持握。沿已有光向照清材质，只沿用已确认的抬腕。其他服装与道具保持当前绑定。",
+          "short": "50mm 全身，保 A 原脸和比例。保原眼妆、头饰原位、燕尾外套原廓形、双层袖口、单枚圆胸针、胸针在左襟原位、折叠扇原形、A 右手持握。仅沿用确认抬腕。"
+        }
+      },
+      "after": {
+        "revision": "2",
+        "description": "全身棚拍先读角色衣装的轮廓、层次和材质，再读人物表演。足部、衣摆及本次指定的随身物完整入画，用已有光向区分织物与硬质饰面。",
+        "expression": {
+          "full": "用 50mm 等效镜头拍摄当前角色全身，保留身份、身体比例和已确认的妆发、肤色与衣装。让服装结构和佩戴关系清楚入画；若本镜有指定配饰或道具，逐件保留形状、数量、佩戴位置、持握人及手侧。沿已确认的光向区分材质，只沿用本镜确认的姿态。",
+          "short": "50mm 全身，保留本镜角色身份、比例、妆发、肤色与确认姿态。按已定衣装结构取景；有指定配饰或道具时保留形状、数量、佩戴位置、持握人及手侧。"
+        }
+      },
+      "sharedDescription": {
+        "baseline": "让真实角色正片第一眼读到原衣装廓形、胸针、袖层与选定道具，第二眼读人物的角色表演。用标准全身视角把外套下摆、鞋、饰件和手势连续留在一个空间，光照对不同材质提供清晰差别。近邻动漫动作正片偏重瞬间姿态，这里以构造与道具稳定性为识别核心。名称是映作的角色摄影用途。",
+        "researchB": "全身棚拍先读角色衣装的轮廓、层次和材质，再读人物表演。足部、衣摆及本次指定的随身物完整入画，用已有光向区分织物与硬质饰面。",
+        "researchE": "用全身取景一次交代衣装下摆、鞋、饰件和道具，人物动作服务于结构阅读。适合角色设定照和服装交付。服装外形固定后，再按各处材质调整照明。",
+        "researchEExpectedOriginalHash": "39f65527051937caded72e74ce792f3b0e193eeac65fafc7627d2915e991c032",
+        "proposal": "全身棚拍先读角色衣装的轮廓、层次和材质，再读人物表演。足部、衣摆及本次指定的随身物完整入画，用已有光向区分织物与硬质饰面。",
+        "writeOwner": "B",
+        "reviewOwner": "E"
+      }
+    },
+    {
+      "id": "PL-F07-02",
+      "file": "src/shared/portrait-look-photography.json",
+      "decision": "PREPARED",
+      "revisionInInstalled": "1",
+      "revisionInEarlierIntegration": "2",
+      "revisionInCandidate": "1",
+      "plannedRevision": "2",
+      "allowedFields": [
+        "revision",
+        "description",
+        "expression"
+      ],
+      "before": {
+        "revision": "1",
+        "description": "以真人摄影复现已经确认的角色动作节拍和轮廓，不用绘线将人变成动画。先通过目光与肩手方向认出角色，再借近景读纹章、配饰和发型。与角色高级棚拍相比，允许镜头变近或角色动作变明显，前提是衣装锚和道具不变。中文名用于真人正片分类，不暗示可使用未经许可的 IP。",
+        "expression": {
+          "full": "58mm 真人半身沿已确认表演动作留位，人脸不动画化。此合成例保护原眼妆、头饰原位、燕尾外套原廓形、双层袖口、单枚圆胸针、胸针在左襟原位、折叠扇原形、A 右手持握。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。",
+          "short": "58mm 真人半身，保原眼妆、头饰原位、燕尾外套原廓形、双层袖口、单枚圆胸针、胸针在左襟原位、折叠扇原形、A 右手持握。 保当前面部身份、确认妆服及饰品、姿态、肤色、体态与色彩锁。"
+        }
+      },
+      "after": {
+        "revision": "2",
+        "description": "真人摄影以眼神、肩线和手势呈现已确认的角色动作。半身取景为动作方向留出空间，用面部和衣装的真实质感维持角色辨识度。",
+        "expression": {
+          "full": "用 58mm 等效镜头拍摄真人半身，顺着本镜已确认的目光、肩线与手势留出动作空间。保持当前人物的面部身份、肤色、比例、妆发以及衣装结构和色彩。对于已指定的配饰与道具，保留形状、数量、佩戴位置、持握人及手侧；被构图遮住的部分仍按原绑定。",
+          "short": "58mm 真人半身，沿确认动作留位。保留本镜身份、肤色、比例、妆发、衣装结构和色彩；已指定配饰道具保形状、数量、佩戴位置、持握人及手侧，遮挡处沿用原绑定。"
+        }
+      },
+      "sharedDescription": {
+        "baseline": "以真人摄影复现已经确认的角色动作节拍和轮廓，不用绘线将人变成动画。先通过目光与肩手方向认出角色，再借近景读纹章、配饰和发型。与角色高级棚拍相比，允许镜头变近或角色动作变明显，前提是衣装锚和道具不变。中文名用于真人正片分类，不暗示可使用未经许可的 IP。",
+        "researchB": "真人摄影以眼神、肩线和手势呈现已确认的角色动作。半身取景为动作方向留出空间，用面部和衣装的真实质感维持角色辨识度。",
+        "researchE": "在真人画面中抓角色的动作节拍，借肩手方向、目光与关键饰件让设定可认。适合姿态先于全套衣装介绍的角色正片。另用近景检查发型、纹样及配件位置。",
+        "researchEExpectedOriginalHash": "1c70c98a325af60683c563bdcf8a2fb4ca2b9c5dd999f9d224c80e1e1e7163a7",
+        "proposal": "真人摄影以眼神、肩线和手势呈现已确认的角色动作。半身取景为动作方向留出空间，用面部和衣装的真实质感维持角色辨识度。",
+        "writeOwner": "B",
+        "reviewOwner": "E"
+      }
+    },
+    {
+      "id": "PS25",
+      "file": "src/shared/portrait-look-content.json",
+      "decision": "PREPARED",
+      "revisionInInstalled": "1",
+      "revisionInEarlierIntegration": "2",
+      "revisionInCandidate": "1",
+      "plannedRevision": "2",
+      "allowedFields": [
+        "revision",
+        "expression"
+      ],
+      "before": {
+        "revision": "1",
+        "expression": {
+          "full": "拍摄一张保留原妆发、裙装或既定服装的人像。50mm 全身交代人物、饰件和场景，柔光保留肤色与饰件高光层次。使用已确认的饰件及原位置。要检视曲面时另选一个 85mm 单镜近景。",
+          "short": "50mm 柔光全身，保原妆服、肤色与饰件原位。饰件细节另拍 85mm。",
+          "use": "manual-brief",
+          "automatic": false
+        }
+      },
+      "after": {
+        "revision": "2",
+        "expression": {
+          "full": "以 50mm 柔光全身记录当前人物的原妆服、肤色和已确认饰件的佩戴位置，保留皮肤纹理与饰面高光。需要核对曲面时另拍 85mm 单镜。薄釉亮带、沿缘细裂与糖霜仅作工艺参考，仅限另行获准的非皮肤饰件外表。",
+          "short": "50mm 柔光全身保原妆服、肤色及饰件原位，细节可另拍 85mm。薄釉、细裂与糖霜仅参考获准的非皮肤饰件外表。",
+          "use": "manual-brief",
+          "automatic": false
+        }
+      }
+    },
+    {
+      "id": "PS37",
+      "file": "src/shared/portrait-look-content.json",
+      "decision": "PREPARED",
+      "revisionInInstalled": "1",
+      "revisionInEarlierIntegration": "2",
+      "revisionInCandidate": "1",
+      "plannedRevision": "2",
+      "allowedFields": [
+        "revision",
+        "expression"
+      ],
+      "before": {
+        "revision": "1",
+        "expression": {
+          "full": "用 50mm 眼平全身记录原人物比例、妆发、衣装和姿态，以柔光和自然阴影保留原脸体面与服装纹理。需要检查面部或衣身时另选 85mm 单镜。当前照片保持原生肤质和摄影细节。",
+          "short": "50mm 眼平全身，柔光保原脸、原妆服和体态；另用 85mm 检查细部。",
+          "use": "manual-brief",
+          "automatic": false
+        }
+      },
+      "after": {
+        "revision": "2",
+        "expression": {
+          "full": "先以 50mm 眼平全身拍摄，保留原脸结构、肤色、妆服和体态，柔光下仍看得到发束和衣纹。需要检查细部时另拍 85mm 单镜。细线沿发块轮廓选段，薄色顺外颊转面，衣身只在获准表现区描绘；这些技法仅供参考，须逐叶区、逐效果授权。",
+          "short": "50mm 全身保原脸、肤色、妆服与体态，细部可另拍 85mm。发块细线、外颊薄色和衣身描绘仅作参考，须逐叶区、逐效果授权。",
+          "use": "manual-brief",
+          "automatic": false
+        }
+      }
+    },
+    {
+      "id": "PS43",
+      "file": "src/shared/portrait-look-content.json",
+      "decision": "PREPARED",
+      "revisionInInstalled": "1",
+      "revisionInEarlierIntegration": "2",
+      "revisionInCandidate": "1",
+      "plannedRevision": "2",
+      "allowedFields": [
+        "revision",
+        "expression"
+      ],
+      "before": {
+        "revision": "1",
+        "expression": {
+          "full": "先用 50mm 拍摄眼平全身，沿已确认中性柔光方向建立脸颊与衣领的明暗层次。保持原面部结构和已定服装，保留肩、衣领和衣褶的真实转折。用 85mm 独立单镜检视局部，再决定是否进入后续媒介处理。",
+          "short": "50mm 眼平全身，沿原光向保留颊部体面和衣褶。保原脸、原妆服与肤色。",
+          "use": "manual-brief",
+          "automatic": false
+        }
+      },
+      "after": {
+        "revision": "2",
+        "expression": {
+          "full": "用 50mm 眼平全身沿既定柔光方向拍摄，保留原脸、肤色、妆服与衣褶明暗。需要检视颊面、衣领或衣身转折时另拍 85mm 单镜。透明罩染与顺形笔势只作局部参考，须逐叶区、逐效果授权；画布纹理仅参考独立确认的背景。",
+          "short": "50mm 全身保原脸、肤色、妆服与衣褶，细节可另拍 85mm。局部罩染和笔势仅作参考，须逐叶区、逐效果授权；画布限独立确认的背景。",
+          "use": "manual-brief",
+          "automatic": false
+        }
+      }
+    },
+    {
+      "id": "PS31",
+      "file": "src/shared/portrait-look-content.json",
+      "decision": "HOLD_P07",
+      "revisionInInstalled": "1",
+      "revisionInEarlierIntegration": "1",
+      "revisionInCandidate": "1",
+      "plannedRevision": "1",
+      "allowedFields": [],
+      "before": {},
+      "after": {},
+      "preserve": {
+        "description": "摄影人物和背景印版各自成立。等径圆点以疏密表现背景层次，发丝、衣服和道具边沿干净停印。",
+        "limitation": "当前可采用摄影底图的参数。丝印适用范围为指定背景叶区，现行目录不自动采用 D1 或写人物区域。",
+        "expression": {
+          "full": "先以 50mm 眼平半身和中等景深拍摄，保留人物原脸、发丝、衣料和前景道具的连续细节。背景选现有平墙，保留原光影与人物边界；让肩缘和发际清晰，便于后续处理。",
+          "short": "50mm 眼平半身，保原脸发丝、衣料、道具及背景边界，先获得清晰摄影底。",
+          "use": "manual-brief",
+          "automatic": false
+        }
+      },
+      "pendingAlternative": {
+        "id": "PS31",
+        "revision": "2",
+        "description": "人物保持连续的摄影层次。指定背景上的圆形半色调网点以局部面积覆盖率表现明暗，网点在发丝、衣缘与前景物轮廓处收净。",
+        "limitation": "本卡可采用摄影底图参数。丝印须在独立技法入口另行确认背景范围。D1 AS07 图例以近等径圆点的点距变化分层；当前 ArtStyle 默认圆网点以点径差表现明暗。",
+        "expression": {
+          "full": "用 50mm 拍摄眼平半身，以中等景深保留原脸、发丝、衣料和前景道具的摄影细节，背景墙保留既有明暗。另行采用丝印时，仅在指定背景叶区以圆形网点的局部面积覆盖率表现明暗。网点在发际、肩线与器物轮廓处收净。",
+          "short": "50mm 眼平半身保原脸、发丝、衣料和道具。另行采用丝印时，仅在指定背景叶区以圆网点的面积覆盖率表现明暗，在人物与前景边界收净。",
+          "use": "manual-brief",
+          "automatic": false
+        }
+      },
+      "approvalRequired": "P07"
+    }
+  ]
+}
