@@ -186,6 +186,15 @@ async function run() {
     assert.equal(active(adopted).lookChoice.custom_values.target,'透视图中原 W01 窗内');
     receipt.cases.push('Missing object, locked strength, independent preview, display-only image, favorite persistence and narrow layout');
 
+    async function waitJob(id){
+      const job=await waitFor(async()=>{
+        const row=(await state()).jobs.find(item=>item.id===id);
+        if(row?.status==='failed') throw Error(row.error);
+        return row?.status==='done'&&row;
+      });
+      const capture=await page.evaluate(async key=>(await chrome.storage.local.get(key))[key],'capture:'+job.nativeId);
+      return {job,capture};
+    }
     async function generate(action) {
       const previous = new Set((await state()).jobs.map(job=>job.id));
       await (typeof action==='function'?action():button(page,action).click());
@@ -306,6 +315,13 @@ async function run() {
 
     const shot = (id,camera,omitAdoptedEffect) => ({id,purpose:'合成验证',camera,performance:'原坐姿',focus:'脸',
       continuity:'同一画幅',omit:[],exceptions:{},...(omitAdoptedEffect?{omitAdoptedEffect:true}:{})});
+    const pipelineRequest={kind:'generate',provider:'codex',mode:'reference',batch:'variants',count:1,sourceId:source.id,prompt:manual,inputs:windowDraft.inputs};
+    const piped=await rpc('job.prepare',{request:pipelineRequest,outputs:['white'],generateAfter:true});
+    const prepared=await Promise.all(piped.map(job=>waitJob(job.id)));
+    assert.equal(prepared.length,2);
+    assert.doesNotMatch(prepared.find(row=>row.job.kind==='white').capture.prompt,/窗框内侧下半部|已绑定物件/);
+    assert.match(prepared.find(row=>row.job.kind==='generate').capture.prompt,/窗框内侧下半部/);
+
     const planning = {schema:1,id:'visual-binding-plan',revision:1,
       brief:{name:'两镜效果对照',theme:'原粉房与人物',facts:{effect:{text:'共享薄雾',locked:false}},ratioLocked:false},
       shots:[shot('visible','窗区入镜',false),shot('omitted','不显示窗区特效',true)]};
@@ -320,7 +336,12 @@ async function run() {
     assert.equal(scene(invalid).scene.hostInstances.some(host=>host.anchorId==='W01'),false);
     assert(await button(page,'生成').isDisabled());
     await assert.rejects(()=>rpc('job.create',{request:{...request,inputs:invalid.inputs}}),/第 1 镜.*重新选择物件/);
+    const invalidPipeline={...pipelineRequest,inputs:invalid.inputs};
+    await assert.rejects(()=>rpc('job.prepare',{request:invalidPipeline,outputs:['white'],generateAfter:true}),/重新选择物件/);
     assert.equal((await state()).jobs.length,count);
+    const pure=await rpc('job.prepare',{request:invalidPipeline,outputs:['white'],generateAfter:false});
+    assert.equal(pure.length,1);
+    assert.doesNotMatch((await waitJob(pure[0].id)).capture.prompt,/窗框内侧下半部|已绑定物件/);
     const omittedShot = await rpc('storyboard.preview',{request:{...request,inputs:invalid.inputs,storyboardShotIds:['omitted']}});
     assert.equal(omittedShot[0].shotId,'omitted');
     assert.doesNotMatch(omittedShot[0].full,/窗框内侧下半部|已绑定物件/);
@@ -370,6 +391,7 @@ async function run() {
     assert.deepEqual(errors,[]);
     receipt.cases.push('Removal from next request, frozen album record preserved and verified in backup copy');
     receipt.cases.push('Explicit W01/M01 via picker, scene removal, stale preview and queue rejection, per-shot omission, text recovery and explicit continuation');
+    receipt.cases.push('One-click local preparation and final delivery, stale binding blocks before enqueuing, pure preparation unaffected');
     const describe = (result,effectText) => ({
       ratio:result.capture.ratio, images:result.capture.images, effectText,
     });
