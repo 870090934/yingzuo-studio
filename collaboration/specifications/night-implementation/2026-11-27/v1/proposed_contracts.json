@@ -1,0 +1,118 @@
+{
+  "kind": "CANDIDATE_NOT_REGISTERED",
+  "version": "1.1",
+  "references": {
+    "X": "复用 #76 schemas/character-assets.schema.json 与 content-package.schema.json；不得用此摘要替换原 schema",
+    "AR": "复用 #80 concept_tool_contract.json",
+    "N4": "复用 #77 24项规则及56案例"
+  },
+  "address": {
+    "required": [
+      "owner",
+      "libraryVersion",
+      "variableId",
+      "optionId"
+    ],
+    "whenApplicable": [
+      "instanceId",
+      "subjectId",
+      "identityRevision",
+      "shotId",
+      "region",
+      "authorizationRevision",
+      "packageVersion",
+      "digest"
+    ],
+    "missing": "UNKNOWN"
+  },
+  "asset": {
+    "candidateTypes": [
+      "fullBodyViewSet",
+      "lookSet",
+      "characterFactSet",
+      "contentPackage"
+    ],
+    "viewSlots": [
+      "front",
+      "side",
+      "back"
+    ],
+    "viewState": [
+      "missing",
+      "candidate",
+      "confirmed"
+    ],
+    "visibility": [
+      "visible",
+      "occluded",
+      "out_of_frame",
+      "removed",
+      "unknown"
+    ],
+    "autoSelect": false,
+    "requiredProvenance": [
+      "source",
+      "revision",
+      "permission"
+    ]
+  },
+  "diagnostics": {
+    "stage": "DEFERRED_AGENT_KNOWLEDGE",
+    "hostHardChecks": [
+      "identity/parameter locks",
+      "explicit invalid references",
+      "actual revision/CAS",
+      "permission",
+      "selected inputs"
+    ],
+    "semanticReview": "optional future AR; never blocks generation solely by model judgment",
+    "classification": [
+      "HOST_EXISTING",
+      "HOST_GAP",
+      "AGENT_SEMANTIC",
+      "UNKNOWN"
+    ],
+    "source": "N4 #77 24 rules / 56 cases",
+    "registered": false,
+    "agentWrite": false
+  },
+  "director": {
+    "operations": [
+      "describe",
+      "propose",
+      "validate"
+    ],
+    "proposal": [
+      "owner",
+      "before",
+      "after",
+      "evidence",
+      "scope",
+      "requiredConfirmations",
+      "revision",
+      "unknowns"
+    ],
+    "apply": "existing UI only",
+    "generate": "explicit user action only",
+    "registered": false,
+    "stage": "DEFERRED_SEPARATE_PROJECT",
+    "transportCandidates": [
+      "MCP tool facade",
+      "web adapter",
+      "API adapter",
+      "Codex adapter"
+    ],
+    "transportStatus": "NOT_APPROVED_FOR_IMPLEMENTATION",
+    "pureReadWarning": "LookWriter.open/inspect not proven pure; no side effects allowed"
+  },
+  "writeGate": {
+    "existingHostCAS": [
+      "expectedDraft",
+      "expectedColorRevision",
+      "expectedCharacter"
+    ],
+    "check": "按实际 owner 适用，非通用 schema",
+    "stale": "reject; preserve current data; re-preview",
+    "agentWrite": false
+  }
+}

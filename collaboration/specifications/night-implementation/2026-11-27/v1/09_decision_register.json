@@ -1,0 +1,72 @@
+{
+  "status": "PENDING_PRODUCT_APPROVAL_FOR_NEW_ARCHITECTURE",
+  "decisions": [
+    {
+      "id": "P01",
+      "task": "M",
+      "question": "首版限现有六库逐项采用，是否扩至全部 owner",
+      "status": "PENDING",
+      "default": "preserve existing production behavior; no irreversible change"
+    },
+    {
+      "id": "P02",
+      "task": "M/X",
+      "question": "旧模板版本检出、从作品恢复可编辑组合的范围",
+      "status": "PENDING",
+      "default": "preserve existing production behavior; no irreversible change"
+    },
+    {
+      "id": "P03",
+      "task": "X",
+      "question": "全身独立三张参考的用途/确认/权限、资产版本与迁移策略",
+      "status": "PENDING",
+      "default": "preserve existing production behavior; no irreversible change"
+    },
+    {
+      "id": "P04",
+      "task": "N2",
+      "question": "事实与逐镜可见性持久化，跨角色/镜头规则",
+      "status": "PENDING",
+      "default": "preserve existing production behavior; no irreversible change"
+    },
+    {
+      "id": "P05",
+      "task": "N4",
+      "question": "统一诊断 UI 与 CONFIRM 是否阻止生成的默认策略",
+      "status": "PARTIAL_APPROVED_DIRECTION",
+      "default": "preserve existing production behavior; no irreversible change",
+      "approved": "语义/艺术审核归未来AR且可选不阻断；保留真实宿主硬校验；不建独立语义诊断器",
+      "remaining": "未来交互细节另期"
+    },
+    {
+      "id": "P06",
+      "task": "AR",
+      "question": "只读导演原型是否立项及建议粒度",
+      "status": "DEFERRED_BY_OWNER",
+      "default": "preserve existing production behavior; no irreversible change",
+      "approved": "先专业模块与接口预留，后独立导演专项",
+      "remaining": "运行原型、面板、提示词、工具及接入方案另包确认"
+    },
+    {
+      "id": "P07",
+      "task": "B",
+      "question": "PS31 点径与点距；保留现行语义还是另增版本",
+      "status": "PENDING",
+      "default": "preserve existing production behavior; no irreversible change"
+    },
+    {
+      "id": "P08",
+      "task": "E",
+      "question": "帮助散列与生成语义版本解耦/旧草稿迁移",
+      "status": "PENDING",
+      "default": "preserve existing production behavior; no irreversible change"
+    },
+    {
+      "id": "P09",
+      "task": "E",
+      "question": "CAM字段与画幅支持是否另立项",
+      "status": "PENDING",
+      "default": "preserve existing production behavior; no irreversible change"
+    }
+  ]
+}
