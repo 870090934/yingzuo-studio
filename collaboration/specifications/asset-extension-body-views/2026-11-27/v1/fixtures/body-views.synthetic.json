@@ -1,0 +1,54 @@
+{
+  "format": "assets-engineering-test-fixture",
+  "identity": "asset-fixture-person-not-real",
+  "design": "三个单独绘制的抽象轮廓，没有真实人物。正背服装色块及侧向仅作方向、文件与来源区分，不能证明视觉一致性。",
+  "license": "工程合成测试夹具，允许在映作私库内复跑。",
+  "images": [
+    {
+      "slot": "front",
+      "testAssetId": "asset-fixture-front",
+      "file": "body-front.png",
+      "sha256": "842c225d689d700ab538a85ce846a4e8a339d9c0d86d9e0375d40c24f269a775",
+      "mediaType": "image/png",
+      "width": 128,
+      "height": 216,
+      "source": {
+        "kind": "isolated-synthetic",
+        "captureId": "asset-fixture-capture-front"
+      },
+      "decision": "local-review-only",
+      "otherPurposes": []
+    },
+    {
+      "slot": "side",
+      "testAssetId": "asset-fixture-side",
+      "file": "body-side.png",
+      "sha256": "5184fb77a703f32fe818f24ca67910eabd6182bb0b600f3d9aea5e81ee23c333",
+      "mediaType": "image/png",
+      "width": 128,
+      "height": 216,
+      "source": {
+        "kind": "isolated-synthetic",
+        "captureId": "asset-fixture-capture-side"
+      },
+      "decision": "local-review-only",
+      "otherPurposes": [],
+      "subjectSide": "right"
+    },
+    {
+      "slot": "back",
+      "testAssetId": "asset-fixture-back",
+      "file": "body-back.png",
+      "sha256": "bbc35a39f5281790c7b543a502feb5ff7a1e640409498040d3d324281b45178f",
+      "mediaType": "image/png",
+      "width": 128,
+      "height": 216,
+      "source": {
+        "kind": "isolated-synthetic",
+        "captureId": "asset-fixture-capture-back"
+      },
+      "decision": "local-review-only",
+      "otherPurposes": []
+    }
+  ]
+}

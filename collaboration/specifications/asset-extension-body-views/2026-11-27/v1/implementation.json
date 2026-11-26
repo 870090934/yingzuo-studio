@@ -1,0 +1,80 @@
+{
+  "kind": "ENGINEERING_CONFIGURATION_NOT_RUNTIME",
+  "formatVersion": 1,
+  "workstream": "X asset extension and independent full-body references",
+  "currentInstalled": {"version":"0.1.67","ref":"codex/night-selective-20261127","sha":"3a055f6a107a3521d0fa33ff3f2b60f87009fa1d"},
+  "offlineIntegration": {"pr":103,"evidenceSha":"81fd564dfb815d5b5f3ecb886a67d74540bf3383","codeSha":"86a52f64ad14c106370b8a600a54294bb88aa116"},
+  "gate": {
+    "status":"AWAITING_FIXED_PACK_OWNER_READBACK",
+    "productionAfterOwnerReadback": ["A1","B1"],
+    "productDecisionRequired": ["B2","P02","P03","P08"],
+    "dependsOnOutsideThisPack": ["P01","P04"],
+    "requiresNewFixedPackFor": ["schema version expansion", "persistent body data", "attachment and rights binding","migration"],
+    "approvedExecutionAfterGates": ["implementation","free offline integration","isolated install and rollback"],
+    "notAuthorized": ["replace current install","paid model calls","private data use or external transfer","irreversible migration","public release"]
+  },
+  "A1": {
+    "name":"现有库内容预检及明确载入",
+    "state":"READY_FOR_READBACK",
+    "schemaRef":{"sha":"9d91384d71f63654e3a3b76e92fd40abb9f998ae","path":"collaboration/research/YZ-NIGHT-20261126/X/schemas/content-package.schema.json","schemaVersion":"yz-x-content-proposal-1"},
+    "input":{"maxBytesUtf8":262144,"maxEntries":50,"maxDependencies":40,"maxChoicesPerEntry":80,"allowUnknownKeys":false,"allowDuplicateObjectKeys":false,"allowNetwork":false,"allowedOriginSourceKindsForApply":["user","organization"],"builtinClaim":"READ_ONLY_UNLESS_HOST_VERIFIED"},
+    "entryModes":{"owner-preset":"REVIEW_THEN_EXPLICIT_SINGLE_OWNER_SAVE","composition-ref":"RESOLVE_CURRENT_EXACT_VERSION_FOR_DISPLAY","reference-note":"DISPLAY_ONLY"},
+    "comparison":{"libraryVersion":"exact raw value","definitionDigest":"SHA-256 of current normalized library via draftSignature with sorted object keys and stable arrays","settingsVersion":"owner record CAS","templateVersion":"exact current record only","locks":"preserve original via current owner rules","legacyVersionsOutsideSchema":"BLOCKED_MAPPING"},
+    "scopeByExistingOwner":{
+      "camera_variation":{"optionFields":["focal_length","shot_size","height"],"customTextFields":[]},
+      "makeup_styling":{"optionFields":["eyeliner","hair_part","hair_color"],"customTextFields":[]},
+      "pose_expression":{"optionFields":["base","weight","pose_source","head_turn"],"customTextFields":["support_target"],"maxCustomTextCodePoints":160,"requireExistingContext":true}
+    },
+    "globalBlock":["invalid structure","duplicate entryId","duplicate field address in entry","unresolvable or duplicate dependency address","unmatched definition references","untrusted builtin identity"],
+    "entryBlock":["unknown owner","unknown field","unknown choice","choice not permitted by current owner","definition version or digest mismatch","no authorized scope or all selected differences locked","incomplete pose context"],
+    "whenDependencyIndexUnavailable":"REQUIRE_EMPTY_DEPENDENCIES",
+    "acceptedFutureChangesNotImplied":["new registered owner","new option definitions from package","cross owner writes","statutory authority or asset permissions","persistent package registry","automatic generation"],
+    "writes": {
+      "review":[],
+      "explicitApply":["same owner current parameter record"],
+      "host":"parameters.save",
+      "useCapturedVersion":true,
+      "newRuntimeRpc":false,
+      "draftWrite":false,
+      "enqueue":false
+    }
+  },
+  "B1": {
+    "name":"已保存卡的临时全身独立三槽本地预审",
+    "state":"READY_FOR_READBACK",
+    "slots":["front","side","back"],
+    "side":{"requiredOnlyFor":"side","allowed":["left","right"],"orientation":"subject anatomical side"},
+    "input":{"source":"local file picker","mediaTypes":["image/png","image/jpeg","image/webp"],"maxFilesPerSlot":1,"maxBytesPerFile":20971520,"maxPixelsPerFile":64000000},
+    "basis":["cardId","cardUpdatedAt","confirmedFaceVersionIfAny","existingIdentitySelectionDigest","bodyAndWardrobeBasisDigest"],
+    "slotIdentity":["slot","subjectSideIfSide","imageSha256","dimensions","declaredIndependentSource","localReviewRecord","draftRevision"],
+    "reviewStates":["unknown","pending","locally-reviewed","rejected"],
+    "groupCompletion":"Three approved local slots on the same eligible face and body/wardrobe basis; independent files and source assessment required",
+    "identityUnavailable":"DISPLAY_PARTIAL_ONLY",
+    "authorizedPurposes":["temporary_local_display"],
+    "requireLocalRecheckOn":["slot replacement","source assessment changes","identity basis changes","draft revision conflict"],
+    "neverWrite":["card fields","asset store","workbench draft","job queue","backup","authorization ledger"],
+    "neverSend":["model image attachment","local filesystem path","remote source URL"],
+    "onClose":"abort pending reads and revoke object URLs"
+  },
+  "B2": {
+    "state":"BLOCKED_DECISION_P03",
+    "suggestedStorage":"independent immutable append-only body view revisions with a separately guarded latest pointer",
+    "revisionCoordinates":["cardId","groupId","groupRevision","bodyBasisDigest","identitySelectionDigest"],
+    "slotCoordinates":["slot","optionalSubjectSide","assetId","imageSha256","captureIdOrJobAndOutputId","sourceReceipt","reviewReceipt","permissionRevision"],
+    "separateRights":["localDisplay","specificModelSend","imageExport"],
+    "futureExplicitSendPurposes":["body_silhouette","wardrobe_structure"],
+    "mayServeFaceIdentity":false,
+    "defaultSend":false,
+    "requireReviewForUnknownIndependentOrigin":true,
+    "requiresHostMapping":["Asset lifecycle and purge references","actual attachment purpose and provider limit","explicit selection and permission CAS","backup reference closure and rollback compatibility"]
+  },
+  "legacy": {
+    "faceLayout":"upper body white shirt white background face triptych 0/45/90",
+    "unchangedCardFields":["sourceIds","mainSourceId","versions","activeVersionId","referenceAssetIds"],
+    "preserveExplicitEmptySelection":true,
+    "keepHistoricSnapshotAndEffectivePrompt":true,
+    "continueUsesFrozenParentIdentity":true,
+    "editUsesCurrentSingleBase":true,
+    "allowBackupMigration":false
+  }
+}
