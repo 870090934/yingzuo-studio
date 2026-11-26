@@ -70,19 +70,31 @@ const shapes:Record<Tool,[string[],string]>={
  search_library:[['owner','query','page?'],'LibraryPage'],read_storyboard:[['planRef'],'StoryboardProjection'],
  read_task:[['jobId'],'JobStatusProjection'],read_history:[['creationRef'],'FrozenCreationProjection']
 };
+const bindings:Record<Tool,readonly [string,string]>={
+ list_capabilities:['workspace session','session / scope revision'],
+ search_library:['registered owner allowlist','library version / saved record version'],
+ read_context:['draft + owner allowlist','creationKey / draft revision / owner record version'],
+ search_cards:['separate character ID allowlist','character.updatedAt / activeVersionId'],
+ search_assets:['selected image IDs or local catalogue grant','metadata view digest'],
+ read_asset:['local image scope + explicit exact export reference for synthetic export','metadata view digest'],
+ read_storyboard:['draft + plan + permitted shot IDs','creationKey / draft revision / plan revision'],
+ read_task:['visible local job ID allowlist','job.updatedAt'],
+ read_history:['exact frozen creation reference','frozen snapshot digest']
+};
 function registry(libs:Record<string,Library>):Capability[]{
  const rows:Capability[]=[];
  function add(domain:string,owner:string,description:string,tool?:Tool){
   const [inputSchema,outputSchema]=tool?shapes[tool]:[[],'unavailable'];
   rows.push({capabilityId:domain+'/'+owner,owner,domain,description,
    operations:tool?['discover',tool]:['discover'],inputSchema,outputSchema,
-   scopeRequirements:tool==='list_capabilities'?'session':'explicit host scope',
-   revisionBindings:'workspace/session/scope + resource revision where available',sideEffects:'none',
+   scopeRequirements:tool?bindings[tool][0]:'discover only',
+   revisionBindings:tool?bindings[tool][1]:'no mapped read',sideEffects:'none',
    authorizationLevel:tool==='list_capabilities'?'discovery':'scoped',availability:tool?'available':'BLOCKED_MAPPING',
    adapterVersion:globalAgentVersion,errorCodes:['DENIED','STALE','BLOCKED_MAPPING','UNKNOWN'],testEvidence:'GA05/GA13'});
  }
  for(const library of Object.values(libs))add('professional_libraries',library.library_id,library.name,'search_library');
  add('professional_libraries',ART_STYLE_ID,'艺术表现技法目录','search_library');
+ add('professional_libraries','portrait_look','摄影风格卡专用宿主；原 open 会建立采用账本');
  add('assets','catalogue','当前范围内的图片元数据','search_assets');
  add('assets','asset','固定版本的图片元数据','read_asset');
  add('assets','character','单独授权的人物卡目录，当前版本与同名消歧','search_cards');
@@ -91,6 +103,8 @@ function registry(libs:Record<string,Library>):Capability[]{
  add('jobs','status','已知任务的本地状态','read_task');
  add('history','creation','冻结作品的画幅和张数','read_history');
  add('preparation','preparation','反推、拆解与白模作业');
+ add('history','continue','继续创作与局部修改的执行授权');
+ add('jobs','generate','生成、取消与远端核对');
  add('plans','saved','持久方案编辑与调用');
  add('help_settings','settings','帮助与设置管理');
  return rows;
