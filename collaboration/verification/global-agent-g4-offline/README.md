@@ -1,6 +1,6 @@
 # 全局创作 Agent 的离线联合验收
 
-验收对象为 [#101 固定提交](https://github.com/870090934/yingzuo-studio/commit/3d6a613b536c8d60d61469df50d05799184b3759)。它的唯一父提交是 [#100](https://github.com/870090934/yingzuo-studio/commit/be405a68320d00c954cb79ff71082735ead40d7b)。本目录记录离线交付范围。所有计量来自合成通道；供应商费用未产生。浏览器使用临时测试资料。
+第一次在 [#101](https://github.com/870090934/yingzuo-studio/commit/3d6a613b536c8d60d61469df50d05799184b3759) 运行；它的唯一父提交是 [#100](https://github.com/870090934/yingzuo-studio/commit/be405a68320d00c954cb79ff71082735ead40d7b)。第二次在纳入 [#102 键盘焦点修复](https://github.com/870090934/yingzuo-studio/commit/3905d874f933f1baa572794055b75266bc64b1c9) 的[联合运行提交](https://github.com/870090934/yingzuo-studio/commit/86a52f64ad14c106370b8a600a54294bb88aa116)上执行。本目录记录离线交付范围。所有计量来自合成通道，浏览器使用临时测试资料。
 
 ## 同一候选上的复跑
 
@@ -23,10 +23,22 @@ node collaboration/verification/global-agent-g4-offline/replay.mjs "$env:TEMP/yi
 | 验收项 | 本次核验 |
 | --- | --- |
 | GA39 旧创作流程 | 原反推仅发送样片，白模可用于下一次生成，作品局改只用当前底图，继续创作按父作冻结身份。另从父作界面进入六镜预览。见[四项实测和原脚本命令](legacy/README.md)。 |
-| GA40 窄窗与键盘 | #101 原界面在 375、570、900、1280 像素宽度均能容纳授权框，Esc 取消恢复焦点且不入队。专项全键盘由前端独立验证。 |
+| GA40 窄窗与键盘 | #101 通过原四宽检查，但专项测试发现读取授权后焦点落到页面主体。前端在 #102 修复。主开发在联合版独立回放 112 次按键，覆盖授权、停止、断连、重连、逐镜核对及终态焦点。320、375、570 像素授权框均未横向溢出。见[前端独验](../global-creative-agent-fe-g4/README.md)及[联合实测](joint/ga40.json)。 |
 | GA41 合成备份副本升级与回退 | 在三个独立库中用 .67 与 #101 两个固定版本读写。核对原人物卡版本、图像字节、模板、任务、作品与父子关系。重复导入的 keep / copy 和损坏备份均有实际断言。详见[双版本备份验收](backup/README.md)。 |
 
 类型检查与扩展构建均成功，工程测试 677/677 通过，无失败、取消或跳过。[工程日志摘要与原文件哈希](engineering-results.json)
+
+### 修正后联合版实测
+
+主开发在同一联合工作树再次构建扩展并重跑以上六个脚本、GA39 的三套原浏览器脚本、GA40 的专项键盘脚本和 GA41 的双版本备份脚本。旧版固定为 .67，新版固定为 `86a52f64ad14c106370b8a600a54294bb88aa116`。联合版再次通过类型检查、构建和全量 677 项。原 #101 及联合版的 Node 测试各有 8 条相同类别的 React 输入控件警告；浏览器专项没有页面异常。
+
+- [G1–G3 联合复跑及原始回执摘要](joint/replay/replay-index.json)
+- [GA39 原扩展界面、生成请求和身份继承](joint/ga39.json)
+- [GA40 全键盘对话框及原作业核对](joint/ga40.json)
+- [GA41 从 .67 到联合版再退回 .67](joint/ga41.json)
+- [类型、构建与全量测试日志摘要](joint/engineering-results.json)
+
+要指定 GA41 的候选源码，在仓库根目录执行 `node collaboration/verification/global-agent-g4-offline/backup/verify.mjs "$env:TEMP/ga41.json" 86a52f64ad14c106370b8a600a54294bb88aa116`。GA39 与 GA40 的复跑步骤分别见上表两个专项说明。
 
 普通作品备份可保留 G3 已完成作业、图像和冻结快照。G2 的 Agent 操作回执、G3 的授权及预算账本都不在普通 ZIP 的导出范围。回退验证针对合成数据库副本，不能据此恢复执行权限、继续原 Agent 会话或证明 Chrome 安装已升级。
 

@@ -1,0 +1,47 @@
+{
+  "browser": "148.0.7778.96",
+  "concurrentResults": [
+    "COMMITTED",
+    "STALE"
+  ],
+  "writeBack": [
+    {
+      "owner": "camera_variation",
+      "field": "aspect_ratio",
+      "after": [
+        "R02"
+      ],
+      "ratio": {
+        "before": "1:1",
+        "after": "3:4"
+      }
+    },
+    {
+      "owner": "lighting",
+      "field": "CR",
+      "after": [
+        "CR03"
+      ]
+    }
+  ],
+  "ownerRevisions": {
+    "camera_variation": 3,
+    "lighting": 3
+  },
+  "crossWindowReceipt": true,
+  "rollback": {
+    "calls": 2,
+    "error": {
+      "ok": false,
+      "reason": "INTERRUPTED"
+    },
+    "unchanged": true,
+    "query": {
+      "ok": true,
+      "value": null
+    },
+    "jobs": 0
+  },
+  "externalRequests": 0,
+  "pageErrors": 0
+}

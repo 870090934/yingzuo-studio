@@ -10,7 +10,8 @@ import {build} from 'esbuild';
 import {unzipSync} from 'fflate';
 
 const dir=dirname(fileURLToPath(import.meta.url)),root=resolve(dir,'../../../..');
-const old='3a055f6a107a3521d0fa33ff3f2b60f87009fa1d',candidate='3d6a613b536c8d60d61469df50d05799184b3759';
+const old='3a055f6a107a3521d0fa33ff3f2b60f87009fa1d',candidate=process.argv[3]??'3d6a613b536c8d60d61469df50d05799184b3759';
+assert.match(candidate,/^[0-9a-f]{40}$/);
 const tmp=await mkdtemp(join(tmpdir(),'yingzuo-ga41-'));
 const require=createRequire(import.meta.url);
 const {chromium}=require(process.env.PLAYWRIGHT_CORE||'playwright-core');

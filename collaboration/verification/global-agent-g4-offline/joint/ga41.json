@@ -1,0 +1,142 @@
+{
+  "gate": "GA41",
+  "chromium": "148.0.7778.96",
+  "oldSource": {
+    "ref": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+    "loadedPinnedFiles": 61,
+    "backupSourceSHA256": "ada44ae828caa3ffcbbdb429bd4f2883108ebc4cdec62e073b26f4566135d0b4"
+  },
+  "candidateSource": {
+    "ref": "86a52f64ad14c106370b8a600a54294bb88aa116",
+    "loadedPinnedFiles": 82,
+    "backupSourceSHA256": "ada44ae828caa3ffcbbdb429bd4f2883108ebc4cdec62e073b26f4566135d0b4"
+  },
+  "externalRequests": 0,
+  "originalUnchanged": true,
+  "originalRecordDigest": "cad4fa66d8042eb5f1041493d404837ff19bc52c8e5e4a8a7014a9358a82491d",
+  "ordinary": {
+    "imageHashes": [
+      "2a16a5b04aa5f8a1d089af7f02044e1a665b84ed69b4192f5d791747e53b4fa7",
+      "6f0d8f40b77328dd33aa7a059d55ae6f9f78939c1d9d879a62918ac597710afc",
+      "c6712b7a7505e60e9b3ad6d9edcf88129e68783d8beb58ea19af74bb2b8ba1d8",
+      "0443e9cdd91f3c7bed0a0ab6efbd622b8247175720740ee32a65056a0ca74141",
+      "0a81c03be872fa18e83fa9dc49ff4b62a5cf81e616b22382f482e85104f8e7f7",
+      "e3a9d464534a5fc3aae7fccd831ddd07ae405841f43eacb0cd9cc50e4c9d3557"
+    ],
+    "card": {
+      "id": "person",
+      "name": "合成身份",
+      "main": "identity",
+      "selected": [
+        "identity-v2"
+      ],
+      "activeVersion": "rev2",
+      "versions": [
+        {
+          "id": "rev1",
+          "assetId": "identity",
+          "createdAt": 1,
+          "confirmed": true
+        },
+        {
+          "id": "rev2",
+          "assetId": "identity-v2",
+          "createdAt": 2,
+          "confirmed": true
+        }
+      ]
+    },
+    "template": {
+      "id": "fixture-template",
+      "version": 4,
+      "instruction": "在合成背景前靠近一步。",
+      "count": 3
+    },
+    "job": {
+      "id": "job-complete",
+      "status": "done",
+      "group": "group",
+      "originalId": "original-native-id",
+      "results": [
+        "photo"
+      ]
+    },
+    "history": {
+      "id": "finished-photo",
+      "asset": "photo",
+      "job": "job-complete",
+      "creator": "finished-photo",
+      "references": [
+        "identity-v2"
+      ],
+      "sourceVersion": "rev2",
+      "frozenText": "冻结的合成请求",
+      "frozenInput": "已确认的旧构图",
+      "oldRatio": "3:4"
+    }
+  },
+  "retainedPrefs": [
+    "person",
+    2,
+    "16:9",
+    "codex",
+    "fixture-template",
+    "professional",
+    "原稿设定"
+  ],
+  "repeatKeep": {
+    "unchanged": true,
+    "onCandidate": {
+      "assets": 0,
+      "cards": 0,
+      "templates": 0,
+      "jobs": 0,
+      "creations": 0
+    },
+    "onRollback": {
+      "assets": 0,
+      "cards": 0,
+      "templates": 0,
+      "jobs": 0,
+      "creations": 0
+    }
+  },
+  "repeatCopy": {
+    "protectedOriginal": true,
+    "linkedSeparateCopy": true,
+    "counts": {
+      "assets": 3,
+      "cards": 1,
+      "templates": 1,
+      "jobs": 1,
+      "creations": 1
+    }
+  },
+  "corrupt": {
+    "error": "备份图片校验失败：identity",
+    "existingTargetUnchanged": true
+  },
+  "ordinaryZip": {
+    "oldBytes": 16407,
+    "candidateBytes": 16407
+  },
+  "agentBoundary": {
+    "g2": {
+      "realAppliedReceiptAtSource": true,
+      "restoredOwners": [
+        "parameter-library:camera_variation",
+        "parameter-library:lighting"
+      ],
+      "restoredDraftRatio": "3:4",
+      "restoredOperationLedger": false
+    },
+    "g3": {
+      "simulatedChannelSubmissions": 1,
+      "actualJobManagerCompletions": 1,
+      "restoredImageHash": "e7c1a4ac015ef16a0bcc017d4d42638513f6e23a1900bd918ee16501f356f906",
+      "preservedOriginalJobAndChannelIds": true,
+      "restoredShot": "shot-01",
+      "restoredTaskLedger": false
+    }
+  }
+}

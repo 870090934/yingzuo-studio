@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
 const [dir,out]=process.argv.slice(2);
 if(!dir||!out) throw Error('Usage: node summarize.mjs capture-directory result.json');
 const digest=v=>createHash('sha256').update(v).digest('hex');
@@ -40,7 +41,7 @@ function project({job,creation,captured}){
    parentCreation:creation?.parentId,actualReferences:creation?.actualReferenceIds,identityCardId:creation?.snapshot.identity?.cardId,
    resultAssetIds:job.resultIds};
 }
-await writeFile(out,JSON.stringify({browser,source:'Original Chromium extension plus synthetic native peer',base:'3d6a613b536c8d60d61469df50d05799184b3759',
+await writeFile(out,JSON.stringify({browser,source:'Original Chromium extension plus synthetic native peer',base:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
  inputs:logs,reverse:project(reverse),whiteThenGenerate:pose.capture,edit:{baseCreationId:base.creation.id,baseImageHash:base.captured.outputKey,...project(edit)},
  continue:{parentCreationId:parent.creation.id,parentImages:parent.captured.images,parentIdentityCardId:parent.creation.snapshot.identity.cardId,...project(child)},
  storyboardUi:story,faceAssertions:Object.keys(captures),poseAssertions:pose.cases},null,2)+'\n');
