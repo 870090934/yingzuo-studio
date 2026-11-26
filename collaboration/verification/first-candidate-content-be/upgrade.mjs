@@ -24,8 +24,9 @@ const {exportBackup}=await old('background/backup');
 const {planLookGeneration:planR1}=await old('background/look-generation');
 const {DEFAULT_PREFS}=await old('shared/defaults');
 const result=[];
+for(const mode of (process.argv.includes('--both')?['full','short']:['full']))
 for(const id of ['PL-F07-01','PL-F07-02','PS25','PS37','PS43','PS31']){
-  const db=new R1Store('be-source-'+id), restored=new Store('be-after-'+id);
+  const db=new R1Store('be-source-'+mode+'-'+id), restored=new Store('be-after-'+mode+'-'+id);
   try{
     const prefs=structuredClone(DEFAULT_PREFS);
     Object.assign(prefs.quick,{characterId:'character',ratio:'1:1',count:1,batch:'variants',mode:'prompt'});
@@ -36,7 +37,7 @@ for(const id of ['PL-F07-01','PL-F07-02','PS25','PS37','PS43','PS31']){
     await db.saveAsset({id:'ref',kind:'portrait',name:'合成测试像素',mime:'image/png',width:1,height:1,size:blob.size,createdAt:1,collection:'',favorite:false,tags:[],blob,thumb:blob});
     const r1=new R1Draft(db,local), oldWriter=new R1Writer(r1);
     const directory=await oldWriter.open(), look=directory.looks.find(l=>l.id===id);
-    const args={creationKey:directory.creationKey,look:{id,revision:look.revision},mode:'full',picked:[]};
+    const args={creationKey:directory.creationKey,look:{id,revision:look.revision},mode,picked:[]};
     const offered=await oldWriter.inspect(args);
     const row=offered.differences.find(r=>r.owner==='image_quality'&&r.source==='selection'&&!r.reason);
     assert.ok(row,'image-quality difference '+id);
@@ -51,7 +52,7 @@ for(const id of ['PL-F07-01','PL-F07-02','PS25','PS37','PS43','PS31']){
     const bytes=await exportBackup(db,prefs);
     await importBackup(restored,bytes,'keep',true);
     // A restart reopens the same persisted workbench; archive import has separate restore semantics.
-    const reopened=new Store('be-source-'+id);
+    const reopened=new Store('be-source-'+mode+'-'+id);
     const repo=new LookDraft(reopened,local),writer=new LookWriter(repo),dir=await writer.open();
     const current=dir.looks.find(l=>l.id===id);
     const stale=await writer.inspect(args);
@@ -67,7 +68,7 @@ for(const id of ['PL-F07-01','PL-F07-02','PS25','PS37','PS43','PS31']){
     assert.deepEqual(Buffer.from(await pictures[0].arrayBuffer()),Buffer.from(await blob.arrayBuffer()));
     assert.deepEqual(fresh.stopReason,undefined);
     if(id!=='PS31')assert.equal(stale.approval,undefined);
-    const negatives=id==='PL-F07-01'?await guardCases({db:reopened,repo,writer,request,receiptId:applied.receiptId,oldApproval:confirmed.approval}):[];
+    const negatives=(id!=='PS31'&&(process.argv.includes('--both')||id==='PL-F07-01'))?await guardCases({db:reopened,repo,writer,request,receiptId:applied.receiptId,oldApproval:confirmed.approval}):[];
     let active,concurrency='not-reached';
     try{
       const now=await planLookGeneration(repo,request);
@@ -80,13 +81,20 @@ for(const id of ['PL-F07-01','PL-F07-02','PS25','PS37','PS43','PS31']){
     }catch(e){active=e.message;}
     const receipt=(await writer.history(args.creationKey)).receipts.find(r=>r.id===applied.receiptId);
     const undo=await writer.dispatch({creationKey:args.creationKey,action:'undo',receiptId:applied.receiptId,requestId:'undo-'+id});
-    let secondUndo=null;
+    let secondUndo=null,idempotent=false;
     if(undo.state==='undone'){
+      const sameRequest=await writer.dispatch({creationKey:args.creationKey,action:'undo',receiptId:applied.receiptId,requestId:'undo-'+id});
+      assert.deepEqual(sameRequest,undo);
+      const replayApply=await writer.dispatch({creationKey:args.creationKey,action:'apply',approval:confirmed.approval,requestId:'apply-'+id});
+      assert.deepEqual(replayApply,applied);
+      const h=await writer.history(args.creationKey);
+      assert.equal(h.receipts.filter(r=>r.action==='undo'&&r.reverses===applied.receiptId).length,1);
+      idempotent=true;
       const repeated=await writer.dispatch({creationKey:args.creationKey,action:'undo',receiptId:applied.receiptId,requestId:'second-undo-'+id});
       secondUndo=repeated.state;
       assert.equal(await planLookGeneration(repo,{...request,inputs:(await repo.current()).draft.inputs}),null);
     }
-    result.push({id,negatives,concurrency,secondUndo,restoredCanUndo:restoredReceipt.canUndo,sourceRevision:look.revision,currentRevision:current.revision,oldPreview:stale.stopReason?.code??'ok',newPreview:fresh.stopReason?.code??'ok',
+    result.push({id,mode,idempotent,negatives,concurrency,secondUndo,restoredCanUndo:restoredReceipt.canUndo,sourceRevision:look.revision,currentRevision:current.revision,oldPreview:stale.stopReason?.code??'ok',newPreview:fresh.stopReason?.code??'ok',
       frozenFromBackup:'matches snapshot, text and attachment bytes',activeDraft:active,oldReceiptCanUndo:receipt.canUndo,undoOutcome:undo.state,undoReason:undo.reason?.code??null});
     await reopened.close();
   }finally{await db.close();await restored.close();}
