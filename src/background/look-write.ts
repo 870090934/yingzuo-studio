@@ -5,6 +5,7 @@ import { compileOwner, digest, owners, recoverChoice, visibleLooks } from './loo
 import { inspectLook,protectedKeys,monochromeConflict } from './portrait-look';
 import { Store } from './store';
 import { normalizeGenerationInputs } from '../shared/preparation';
+import {committedCompilerRef} from './look-receipt-compat';
 import type { InspectChoice, Operation, Outcome, Reason, Receipt, Origin, Inspection } from '../shared/portrait-look';
 import type { PortraitLookWriteAPI, WriteDirectory } from '../shared/portrait-look-b';
 
@@ -31,8 +32,10 @@ export function guardedReader(db:Store,guards:Guards){
 function hostFor(db:Store,s:Ledger,guards:Guards=[]){
  return readLookContext(guardedReader(db,guards),{get:async()=>({prefs:s.prefs,draft:s.draft,colorRevision:s.colorRevision})},s);
 }
-function receipts(s:Ledger,h:LookHost){
- return s.journal.map(e=>({...e.receipt,canUndo:canReverse(s,e,h)}));
+function receipts(s:Ledger,h:LookHost|undefined){
+ return Promise.all(s.journal.filter(e=>e.receipt.creationKey===s.creationKey).map(async e=>({
+  ...e.receipt,canUndo:!!h&&canReverse(s,e,h)&&!!await committedCompilerRef(s,h,e,'undo')
+ })));
 }
 function canReverse(s:Ledger,e:Entry,h:LookHost){
  return e.receipt.action==='apply'&&!!e.confirmed&&e.contextEpoch===s.epoch&&!h.stopReason&&!!h.context.person&&
@@ -88,7 +91,7 @@ function inversePatches(s:Ledger,h:LookHost,entry:Entry):OwnerPatch[]{
 }
 // Re-run the workbench compiler with the exact blocks that dispatch would persist.
 async function previewWrite(db:Store,s:Ledger,h:LookHost,choice:InspectChoice,guards:Guards=[]){
- const i=await inspectLook(h,choice,receipts(s,h),origins(s));
+ const i=await inspectLook(h,choice,await receipts(s,h),origins(s));
  if(i.stopReason||i.bodyState!=='candidate')return i;
  for(const mode of ['full','short'] as const){
   const candidate={...s,draft:structuredClone(s.draft),prefs:structuredClone(s.prefs)};
@@ -130,9 +133,7 @@ export class LookWriter implements PortraitLookWriteAPI {
   // Always return the immutable archive. Undo is available only with a valid live context.
   let h:LookHost|undefined;
   try{h=await hostFor(this.repo.db,state);}catch{/* Unavailable libraries do not erase receipts. */}
-  const rows=state.journal.filter(e=>e.receipt.creationKey===creationKey).map(e=>({
-   ...e.receipt,canUndo:!!h&&h.entries.some(r=>same(r.summary.id,e.receipt.look.id)&&r.summary.revision===e.receipt.look.revision)&&canReverse(state,e,h)
-  }));
+  const rows=await receipts(state,h);
   return {creationKey,receipts:rows};
  }
  async check(creationKey:string,requestId:string,settleMissing=false):Promise<Outcome>{
@@ -205,7 +206,9 @@ export class LookWriter implements PortraitLookWriteAPI {
    patches=inversePatches(s,h,original);
    if(original.ownerVersions!==await digest(h.context.owners.filter(x=>patches.some(p=>p.owner===x.owner))))reject('STALE_OWNER','模块版本或锁定已变化，请重新预览');
    const old=original.receipt;
-   const currentView=await inspectLook(h,{creationKey:s.creationKey,look:old.look,mode:old.mode,picked:[]});
+   const compilerRef=await committedCompilerRef(s,h,original,'undo');
+   if(!compilerRef)reject('STALE_PLAN','原采用回执与当前专业设置不一致');
+   const currentView=await inspectLook(h,{creationKey:s.creationKey,look:compilerRef,mode:old.mode,picked:[]});
    if(currentView.stopReason)reject(currentView.stopReason.code,currentView.stopReason.message);
    for(const w of old.writes){
     if(w.difference.kind==='reconfirm')continue;
@@ -222,7 +225,7 @@ export class LookWriter implements PortraitLookWriteAPI {
    const restored=await hostFor(this.repo.db,s,guards);
    if(restored.stopReason)reject(restored.stopReason.code,restored.stopReason.message);
    for(const p of patches)if(p.before&&!recoverChoice(restored.libraries[p.owner],p.before))reject('REBUILD_OWNER','无法重建撤销目标');
-   const check=await inspectLook(restored,{creationKey:s.creationKey,look:old.look,mode:old.mode,picked:[]});
+   const check=await inspectLook(restored,{creationKey:s.creationKey,look:compilerRef,mode:old.mode,picked:[]});
    if(check.stopReason)reject(check.stopReason.code,check.stopReason.message);
    const hue=patches.find(p=>p.owner==='photographic_color')?.before;
    if(hue&&check.differences.some(d=>d.owner==='photographic_color'&&d.reason?.code==='CONFLICT'&&
