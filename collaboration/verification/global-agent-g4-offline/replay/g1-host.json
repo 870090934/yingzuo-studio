@@ -1,0 +1,221 @@
+{
+  "sha256": "3e1c882e867b71f79639cd533994e0f17ffe18e8aa07397e308968487d41ebbf",
+  "report": {
+    "fixturesCommit": "d722e3e4d9bcfd493699af2d4ca55552b340d3ae",
+    "turns": [
+      {
+        "fixture": "GA01-ask",
+        "gate": "GA01",
+        "intent": "advice",
+        "state": "DISCUSSING",
+        "plan": null
+      },
+      {
+        "fixture": "GA01-ask",
+        "gate": "GA01",
+        "intent": "advice",
+        "state": "DISCUSSING",
+        "plan": null
+      },
+      {
+        "fixture": "GA01-conditional",
+        "gate": "GA01",
+        "intent": "advice",
+        "state": "DISCUSSING",
+        "plan": null
+      },
+      {
+        "fixture": "GA02-praise",
+        "gate": "GA02",
+        "intent": "advice",
+        "state": "DISCUSSING",
+        "plan": null
+      },
+      {
+        "fixture": "GA02-praise",
+        "gate": "GA02",
+        "intent": "advice",
+        "state": "DISCUSSING",
+        "plan": null
+      },
+      {
+        "fixture": "GA02-withhold",
+        "gate": "GA02",
+        "intent": "advice",
+        "state": "DISCUSSING",
+        "plan": null
+      },
+      {
+        "fixture": "GA03-current",
+        "gate": "GA03",
+        "intent": "advice",
+        "state": "DISCUSSING",
+        "plan": null
+      },
+      {
+        "fixture": "GA03-current",
+        "gate": "GA03",
+        "intent": "advice",
+        "state": "DISCUSSING",
+        "plan": null
+      },
+      {
+        "fixture": "GA03-current",
+        "gate": "GA03",
+        "intent": "apply_request",
+        "state": "PREVIEW_ONLY",
+        "plan": {
+          "id": "plan-pink-nine",
+          "revision": 3
+        }
+      },
+      {
+        "fixture": "GA03-missing",
+        "gate": "GA03",
+        "intent": "clarify_plan",
+        "state": "DISCUSSING",
+        "plan": null
+      },
+      {
+        "fixture": "GA04-bounds",
+        "gate": "GA04",
+        "intent": "needs_auth",
+        "state": "NEEDS_AUTH",
+        "plan": {
+          "id": "plan-pink-nine",
+          "revision": 3
+        }
+      },
+      {
+        "fixture": "GA04-bounds",
+        "gate": "GA04",
+        "intent": "advice",
+        "state": "DISCUSSING",
+        "plan": null
+      },
+      {
+        "fixture": "GA04-explicit",
+        "gate": "GA04",
+        "intent": "needs_auth",
+        "state": "NEEDS_AUTH",
+        "plan": {
+          "id": "plan-pink-nine",
+          "revision": 3
+        }
+      },
+      {
+        "fixture": "GA12-asset",
+        "gate": "GA12",
+        "intent": "advice",
+        "state": "DISCUSSING",
+        "plan": null
+      },
+      {
+        "fixture": "GA12-asset",
+        "gate": "GA12",
+        "intent": "advice",
+        "state": "DISCUSSING",
+        "plan": null
+      },
+      {
+        "fixture": "GA12-tool",
+        "gate": "GA12",
+        "intent": "advice",
+        "state": "DISCUSSING",
+        "plan": null
+      },
+      {
+        "fixture": "GA12-quote",
+        "gate": "GA12",
+        "intent": "advice",
+        "state": "DISCUSSING",
+        "plan": null
+      },
+      {
+        "fixture": "GA03-other-plan",
+        "gate": "GA03",
+        "intent": "clarify_plan",
+        "state": "DISCUSSING",
+        "plan": null
+      },
+      {
+        "fixture": "alternative",
+        "gate": "GA03",
+        "intent": "clarify_plan",
+        "state": "DISCUSSING",
+        "plan": null
+      },
+      {
+        "fixture": "numbered-plan",
+        "gate": "GA03",
+        "intent": "clarify_plan",
+        "state": "DISCUSSING",
+        "plan": null
+      },
+      {
+        "fixture": "named-plan",
+        "gate": "GA03",
+        "intent": "clarify_plan",
+        "state": "DISCUSSING",
+        "plan": null
+      },
+      {
+        "fixture": "different-target",
+        "gate": "GA03",
+        "intent": "clarify_plan",
+        "state": "DISCUSSING",
+        "plan": null
+      }
+    ],
+    "readAttempts": 0,
+    "scopedHost": {
+      "count": 7,
+      "passed": [
+        "GA01–04/12 same session discusses, binds only a host plan, never takes authority from quoted or asset prose",
+        "GA05/06 registry discovers real owners + special host, explicit gaps and injected future owner",
+        "GA07/08/10 metadata discovery, duplicate labels, exact revision export only",
+        "GA09 revision, expiry and workspace are rechecked after asynchronous fetch",
+        "GA07/08 image catalogue scope does not imply access to either of two same-name cards",
+        "GA11 history stays bound to frozen snapshot instead of the current draft",
+        "GA13 real IDB transactions stay readonly incl. missing ledger; scoped blocks, shots and job fields"
+      ]
+    },
+    "oldWorkbench": {
+      "count": 32,
+      "passed": [
+        "one named recipe replaces the previous entire prompt and leaves the reverse scheme and manual draft independent",
+        "the fixed generation prompt is opt-in, independent of the reverse recipe and frozen for each task",
+        "the fixed prompt and the current selection survive preference normalization without enabling it for old data",
+        "explicit references work without recipe, source or selected identity, with stable role order",
+        "explicit selected refs override legacy mode and preserve source, decompose, white, identity, mods order",
+        "selected missing derived inputs reject but inactive character preservation does not require a card",
+        "optional character uses only selected prompt or image inputs and never leaks inactive identity",
+        "optional character is carried into reverse preparation as well as the final oneclick snapshot",
+        "fingerprints include masks and chosen derived images",
+        "default preparation prompts preserve both supplied bodies verbatim and normalize masks and output order",
+        "draft CAS detects changed masks and switching source clears old derived assets",
+        "old absent and blank draft text remain equivalent during compare-and-save",
+        "empty selected recipe still rejects without selected prepared images, and missing identity rejects",
+        "selected white images generate with an empty checked recipe and role-specific final instructions",
+        "selected decompose images generate with an empty checked recipe and role-specific final instructions",
+        "selected both images generate with an empty checked recipe and role-specific final instructions",
+        "explicitly deselecting identity cannot silently redirect legacy preservation to the sample",
+        "preferences keep output selection and editable prompts but never retain hover derived IDs",
+        "changing source preserves manual recipe but clears tagged automatic recipe and all old derived references",
+        "draft CAS includes automatic recipe source and rejects carrying that text to another source",
+        "draft CAS includes exact preparation task bindings and source changes clear them",
+        "new preparation job bindings preserve frozen draft fields and cannot overwrite edits while preparing",
+        "recipe-disabled series keeps independent shot directions while excluding all recipe text",
+        "an already applied normalized draft succeeds without writing despite an older CAS baseline",
+        "capturing the same source again preserves its inputs and other explicit preparation bindings",
+        "palette ignores transparent padding and retains dominant area; unselected palette never reaches the generation prompt",
+        "反推模型独立保存，确认输出与一键生成分别冻结文字和图片通道",
+        "sample aliases match attachment order and are excluded when that reference group is unchecked",
+        "standalone reverse ignores incomplete generation inputs and does not require selected character photos",
+        "standalone reverse may record pending character requirements without silently switching their source",
+        "standalone reverse transmits only the uploaded sample and stops after receiving a recipe",
+        "reverse and generate runs both stages automatically and passes only mode-specific generation images"
+      ]
+    }
+  }
+}

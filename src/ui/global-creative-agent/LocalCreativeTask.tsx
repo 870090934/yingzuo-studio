@@ -49,7 +49,7 @@ type Run=Review&{view?:TaskView;uncertain:boolean};
 type Pending='prepare'|'start'|'read'|'reconcile'|'cancel'|'retry'|'review';
 
 export function LocalCreativeTask({task,offered,session}:{task:TaskAvailability;offered:boolean;session:AgentSessionView}){
-  const title=useId(),heading=useRef<HTMLHeadingElement>(null);
+  const title=useId(),heading=useRef<HTMLHeadingElement>(null),readButton=useRef<HTMLButtonElement>(null);
   const binding=JSON.stringify([session.sessionId,session.scopeRevision,task.plan.id,task.plan.revision]);
   const current=useRef({binding,connected:session.connected});
   const inFlight=useRef<object|undefined>(undefined);
@@ -103,7 +103,7 @@ export function LocalCreativeTask({task,offered,session}:{task:TaskAvailability;
   }
 
   function prepare(){
-    if(task.kind!=='local'||!offered||submitted)return;
+    if(task.kind!=='local'||!offered||submitted||inFlight.current||!session.connected)return;
     setReview(undefined);
     void work('prepare',async active=>{
       const result=await task.host.prepare();
@@ -144,9 +144,10 @@ export function LocalCreativeTask({task,offered,session}:{task:TaskAvailability;
     });
   }
 
-  function update(kind:'read'|'reconcile'|'cancel'|'retry',jobId?:string){
-    if(task.kind!=='local'||!submitted)return;
+  function update(kind:'read'|'reconcile'|'cancel'|'retry',jobId?:string,control?:HTMLButtonElement){
+    if(task.kind!=='local'||!submitted||inFlight.current||!session.connected||kind==='retry'&&submitted.uncertain)return;
     const op=submitted;
+    if(kind==='cancel'&&control&&control.ownerDocument.activeElement===control)readButton.current?.focus();
     void work(kind,async active=>{
       const id=op.prepared.taskId;
       const result=kind==='read'?await task.host.read(id):kind==='cancel'?await task.host.cancel(id):
@@ -157,13 +158,18 @@ export function LocalCreativeTask({task,offered,session}:{task:TaskAvailability;
         setNotice(result.reason==='NOT_FOUND'&&op.uncertain?reasons.NOT_FOUND+' 仍需核对原任务。':reasons[result.reason]);
         return;
       }
-      if(matches(result.value,op.prepared))setRun({...op,view:result.value,uncertain:false});
-      else{setRun({...op,uncertain:true});setNotice(reasons.UNKNOWN);}
+      if(matches(result.value,op.prepared)){
+        const reconciled=kind==='reconcile'&&result.value.attempts.find(attempt=>attempt.jobId===jobId)?.status!=='interrupted';
+        if((reconciled||kind==='retry')&&control&&control.ownerDocument.activeElement===control){
+          control.closest('details')?.querySelector('summary')?.focus();
+        }
+        setRun({...op,view:result.value,uncertain:false});
+      }else{setRun({...op,uncertain:true});setNotice(reasons.UNKNOWN);}
     });
   }
 
   function reviewResult(attempt:TaskAttempt){
-    if(task.kind!=='local'||!submitted||!submitted.grant.actions.includes('review'))return;
+    if(task.kind!=='local'||!submitted||submitted.uncertain||!submitted.grant.actions.includes('review'))return;
     const id=submitted.prepared.taskId;
     void work('review',async active=>{
       const result=await task.host.review(id,attempt.jobId);
@@ -205,26 +211,26 @@ export function LocalCreativeTask({task,offered,session}:{task:TaskAvailability;
     {label:'预留合成预算',value:metered(view.reservedUnits)},
     {label:'额外返工上限',value:String(view.maxExtraOutputs)},
   ]:[];
-  const controlsDisabled=!session.connected||!!busy;
+  const disconnected=!session.connected;
   return <section className="creative-task" aria-labelledby={title}>
     <h3 id={title} ref={heading} tabIndex={-1}>本地分镜任务</h3>
     {task.kind==='text-only'?<p role="status">{task.reason}</p>:<>
-      {!submitted&&<button type="button" className="button" disabled={controlsDisabled} onClick={prepare}>读取本地任务授权范围</button>}
+      {!submitted&&<button type="button" className="button" disabled={disconnected} aria-disabled={!!busy} onClick={prepare}>读取本地任务授权范围</button>}
       {shown&&<><TaskLimits fields={grantFields(shown.prepared,shown.grant)}/>
         <details><summary>查看冻结镜头（{shown.prepared.shots.length} 镜）</summary>
           <ol className="creative-task-shots">{shown.prepared.shots.map(shot=><li key={shot.id}>
             {shot.id} · {shot.purpose} · {shot.ratio} · 已选参考 {shot.referenceIds.length}
           </li>)}</ol>
         </details>
-        <button type="button" className="button" disabled={controlsDisabled} onClick={()=>setDialog(true)}>核对并授权本地任务</button>
+        <button type="button" className="button" disabled={disconnected||!!busy} onClick={()=>setDialog(true)}>核对并授权本地任务</button>
       </>}
       {submitted&&<>
         {submitted.uncertain&&<p role="status">任务结果待核对 · 原任务号 {submitted.prepared.taskId}</p>}
         {busy==='start'&&<p role="status">正在等待原任务提交回执 · 原任务号 {submitted.prepared.taskId}</p>}
         <div className="creative-agent-actions">
-          <button type="button" className="button" disabled={controlsDisabled} onClick={()=>update('read')}>读取原任务状态</button>
-          {stopAvailable&&!view?.stopRequested&&!submitted.uncertain&&<button type="button" className="button" disabled={controlsDisabled}
-            onClick={()=>update('cancel')}>请求停止任务</button>}
+          <button ref={readButton} type="button" className="button" disabled={disconnected} aria-disabled={!!busy} onClick={()=>update('read')}>读取原任务状态</button>
+          {stopAvailable&&!view?.stopRequested&&!submitted.uncertain&&<button type="button" className="button" disabled={disconnected} aria-disabled={!!busy}
+            onClick={event=>update('cancel',undefined,event.currentTarget)}>请求停止任务</button>}
         </div>
       </>}
       {view&&<TaskReadback task={{id:view.taskId,status:taskStatus,
@@ -240,13 +246,14 @@ export function LocalCreativeTask({task,offered,session}:{task:TaskAvailability;
           ],
           evidence:evidence[attempt.jobId],
           actions:<div className="creative-agent-actions">
-            {attempt.status==='interrupted'&&<button type="button" className="button" disabled={controlsDisabled}
-              onClick={()=>update('reconcile',attempt.jobId)}>核对原作业</button>}
-            {submitted?.grant.actions.includes('review')&&<button type="button" className="button" disabled={controlsDisabled||submitted.uncertain}
+            {attempt.status==='interrupted'&&<button type="button" className="button" disabled={disconnected} aria-disabled={!!busy}
+              onClick={event=>update('reconcile',attempt.jobId,event.currentTarget)}>核对原作业</button>}
+            {submitted?.grant.actions.includes('review')&&<button type="button" className="button" disabled={disconnected||submitted.uncertain} aria-disabled={!!busy}
               onClick={()=>reviewResult(attempt)}>读取评片证据</button>}
             {attempt.status==='failed'&&view.maxExtraOutputs>0&&submitted?.grant.actions.includes('retry')&&!view.stopRequested&&
               !view.attempts.some(other=>other.shotId===attempt.shotId&&other.attempt>attempt.attempt)&&
-              <button type="button" className="button" disabled={controlsDisabled||submitted.uncertain} onClick={()=>update('retry',attempt.jobId)}>手动返工此镜</button>}
+              <button type="button" className="button" disabled={disconnected||submitted.uncertain} aria-disabled={!!busy}
+                onClick={event=>update('retry',attempt.jobId,event.currentTarget)}>手动返工此镜</button>}
           </div>,
         })),notes:view.maxExtraOutputs===0?['本次授权没有额外返工额度。']:undefined}}/>}
       {busy&&busy!=='start'&&<p role="status">正在读取宿主结果…</p>}

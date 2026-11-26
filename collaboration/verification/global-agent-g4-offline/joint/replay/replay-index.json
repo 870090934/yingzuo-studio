@@ -1,0 +1,30 @@
+{
+  "source": "86a52f64ad14c106370b8a600a54294bb88aa116",
+  "node": "v24.16.0",
+  "reports": {
+    "g1-host": {
+      "script": "collaboration/verification/global-agent-g1-host/replay.mjs",
+      "sha256": "04dcfabfc6e315b3037490e91694ed25e72b12ee240bf85e1c6059f7da358df2"
+    },
+    "g1-ui": {
+      "script": "collaboration/verification/global-creative-agent-fe-g1/verify.mjs",
+      "sha256": "0a1fc6cc949623f1f926ff4379282cca9885cb98ef7468ae5f248e2dbaa56528"
+    },
+    "g2-host": {
+      "script": "collaboration/verification/global-agent-g2-host/browser.mjs",
+      "sha256": "413a35d70a06c60086ece6c24333bfedceb4512f57294de39c91a7aac07679f6"
+    },
+    "g2-ui": {
+      "script": "collaboration/verification/global-creative-agent-fe-g2/verify.mjs",
+      "sha256": "8160b746399c9f445acd3aa0556f0e6fb38b2dc912530d31334d9f6f0292d94b"
+    },
+    "g3-host": {
+      "script": "collaboration/verification/global-agent-g3-host/browser.mjs",
+      "sha256": "70cf4db5e1a6dc0e5d88e8f88e4afef9f9bf2880ea330953610c277315be0dbe"
+    },
+    "g3-ui": {
+      "script": "collaboration/verification/global-creative-agent-fe-g3/verify.mjs",
+      "sha256": "bea7198071198318ca58d80cc3e07d17e05b93f78cf5a2e7670c154da9dfc087"
+    }
+  }
+}

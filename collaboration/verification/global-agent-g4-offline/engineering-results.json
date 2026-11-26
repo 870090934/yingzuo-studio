@@ -1,0 +1,51 @@
+{
+  "source": "3d6a613b536c8d60d61469df50d05799184b3759",
+  "node": "v24.16.0",
+  "commands": [
+    "npm run check",
+    "npm run build",
+    "node --import tsx --test --test-concurrency=2 tests/*.test.ts"
+  ],
+  "exitCodes": [
+    0,
+    0,
+    0
+  ],
+  "logs": [
+    {
+      "file": "check.log",
+      "sha256": "71e1ffa20f1e150a8623ecc6b65f78dc7b0c1b717d96aa666f4fb55bee947a6e",
+      "tail": [
+        "",
+        "> portrait-studio-chrome@0.1.67 check",
+        "> tsc --noEmit",
+        ""
+      ]
+    },
+    {
+      "file": "build.log",
+      "sha256": "94379825001c56e11082a415be442df4a489c636097c0779e1d79e9b64cb3dd0",
+      "tail": [
+        "",
+        "> portrait-studio-chrome@0.1.67 build",
+        "> node scripts/build.mjs",
+        "",
+        "构建完成。固定扩展 ID: njiggaadepdfngcneidcciogcaiacpnc"
+      ]
+    },
+    {
+      "file": "tests.log",
+      "sha256": "7a38cb2dc7e58546e4c25f6584b48be06433f6439e73ccb90535fb8211a02c19",
+      "tail": [
+        "ℹ tests 677",
+        "ℹ suites 0",
+        "ℹ pass 677",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 95517.4937"
+      ]
+    }
+  ]
+}
