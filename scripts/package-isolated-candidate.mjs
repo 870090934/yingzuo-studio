@@ -115,7 +115,7 @@ async function variant(name, sha, version) {
   return {sourceSha:sha,version,zip:name+'.zip',zipSha256:digest(zip),extensionPath:extPath,files:Object.fromEntries(Object.entries(entries).map(([k,v])=>[k,digest(v)]))};
 }
 const previous=await variant('previous',base,'0.1.67');
-const current=await variant('current',sourceSha,'0.1.67.2');
+const current=await variant('current',sourceSha,'0.1.67.3');
 await writeFile(path.join(stage,'hashes.json'),JSON.stringify({schema:1,sourceSha,extensionId:id,variants:{current,previous}},null,2)+'\n');
 await writeFile(path.join(stage,'start.ps1'),sourceFile('scripts/start-isolated-workbench.ps1'));
 for(const [file,variantName] of [['启动隔离工作台','current'],['回退到隔离旧版','previous']]){
