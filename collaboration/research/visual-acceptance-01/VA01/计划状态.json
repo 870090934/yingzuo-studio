@@ -1,0 +1,46 @@
+{
+  "taskId": "YZ-VA-01",
+  "candidateSha": null,
+  "engineer": null,
+  "professionalReviewer": null,
+  "engineeringStatus": "NOT_RUN",
+  "visualStatus": "NOT_RUN",
+  "ownerReviewStatus": "NOT_RUN",
+  "authorization": "仅准备观察指标",
+  "cases": [
+    {
+      "caseId": "VA01",
+      "controlVariables": [
+        "脸形与头向",
+        "窗外环境光及填充",
+        "主光中心和方向",
+        "灰卡曝光",
+        "妆肤与服装",
+        "镜头与取景",
+        "输出及解码设置"
+      ],
+      "changedVariables": [
+        "人物位置所见的主光发光面角宽与角高，形状及长宽比固定"
+      ],
+      "expected": "较大的表观面积对应更宽的鼻翼及颌下投影半影；分别核对光源方向和遮挡物距接收面距离。",
+      "protectedItems": [
+        "身份与姿态",
+        "肤质细节",
+        "衣装",
+        "同一场景与相机位置"
+      ],
+      "actualModel": null,
+      "effectivePromptRef": null,
+      "referenceRoles": [],
+      "outputRef": null,
+      "visibleEvidence": [],
+      "status": "NOT_RUN",
+      "confidence": null
+    }
+  ],
+  "issues": [],
+  "limitations": [
+    "未收到本次图像执行授权，本轮只准备 A/B 计划。",
+    "无实际图片、模型任务或独立审图记录。"
+  ]
+}
