@@ -1,0 +1,1178 @@
+[
+  {
+    "id": "PL-F07-01",
+    "mode": "full",
+    "idempotent": true,
+    "negatives": [
+      {
+        "caseId": "wrong-card-revision",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "expired-context",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "missing-approval-record",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "foreign-receipt-origin",
+        "generated": false,
+        "reason": "人像风格、草稿或参考已变化，请重新预览本次生成",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "wrong-operation-generation",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "wrong-option-same-owner",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "wrong-effective-key",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "different-attachment",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "other-library-digest",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "lock-adopted-variable",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "stale-preview-approval",
+        "state": "expired",
+        "pass": true
+      }
+    ],
+    "concurrency": "stale-enqueue-rejected",
+    "secondUndo": "blocked",
+    "restoredCanUndo": false,
+    "sourceRevision": "1.7fbd3b7072687d1d35de24cea76fa3c3265a567e0d345fa54e12e0fde16a2d0a.5de7798c2533b8852530e53f4429514b885cd2fcf97b4da8a9ed0b5f6ea5e776.15431d62d1e83b4cb15c9b569f6c5537719326113b4b40acd8ed7302765f5448.31e066aa824777bedfc3162a6bcfe71402901c6ff040e3144b63f32996ab97aa.32f06716c9722d06457b90c0b9d71ca96881535878f4a8f2aa8ff86f42141be4.27d6cade52e5f2c2f6ba3cf6912b9c5f467230b4323b92b3157e7614fb80b452",
+    "currentRevision": "2.7fbd3b7072687d1d35de24cea76fa3c3265a567e0d345fa54e12e0fde16a2d0a.5de7798c2533b8852530e53f4429514b885cd2fcf97b4da8a9ed0b5f6ea5e776.15431d62d1e83b4cb15c9b569f6c5537719326113b4b40acd8ed7302765f5448.31e066aa824777bedfc3162a6bcfe71402901c6ff040e3144b63f32996ab97aa.32f06716c9722d06457b90c0b9d71ca96881535878f4a8f2aa8ff86f42141be4.27d6cade52e5f2c2f6ba3cf6912b9c5f467230b4323b92b3157e7614fb80b452",
+    "oldPreview": "STALE_PLAN",
+    "newPreview": "ok",
+    "frozenFromBackup": "matches snapshot, text and attachment bytes",
+    "activeDraft": "original-receipt-usable",
+    "oldReceiptCanUndo": true,
+    "undoOutcome": "undone",
+    "undoReason": null
+  },
+  {
+    "id": "PL-F07-02",
+    "mode": "full",
+    "idempotent": true,
+    "negatives": [
+      {
+        "caseId": "wrong-card-revision",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "expired-context",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "missing-approval-record",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "foreign-receipt-origin",
+        "generated": false,
+        "reason": "人像风格、草稿或参考已变化，请重新预览本次生成",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "wrong-operation-generation",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "wrong-option-same-owner",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "wrong-effective-key",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "different-attachment",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "other-library-digest",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "lock-adopted-variable",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "stale-preview-approval",
+        "state": "expired",
+        "pass": true
+      }
+    ],
+    "concurrency": "stale-enqueue-rejected",
+    "secondUndo": "blocked",
+    "restoredCanUndo": false,
+    "sourceRevision": "1.7fbd3b7072687d1d35de24cea76fa3c3265a567e0d345fa54e12e0fde16a2d0a.5de7798c2533b8852530e53f4429514b885cd2fcf97b4da8a9ed0b5f6ea5e776.15431d62d1e83b4cb15c9b569f6c5537719326113b4b40acd8ed7302765f5448.31e066aa824777bedfc3162a6bcfe71402901c6ff040e3144b63f32996ab97aa.32f06716c9722d06457b90c0b9d71ca96881535878f4a8f2aa8ff86f42141be4.27d6cade52e5f2c2f6ba3cf6912b9c5f467230b4323b92b3157e7614fb80b452",
+    "currentRevision": "2.7fbd3b7072687d1d35de24cea76fa3c3265a567e0d345fa54e12e0fde16a2d0a.5de7798c2533b8852530e53f4429514b885cd2fcf97b4da8a9ed0b5f6ea5e776.15431d62d1e83b4cb15c9b569f6c5537719326113b4b40acd8ed7302765f5448.31e066aa824777bedfc3162a6bcfe71402901c6ff040e3144b63f32996ab97aa.32f06716c9722d06457b90c0b9d71ca96881535878f4a8f2aa8ff86f42141be4.27d6cade52e5f2c2f6ba3cf6912b9c5f467230b4323b92b3157e7614fb80b452",
+    "oldPreview": "STALE_PLAN",
+    "newPreview": "ok",
+    "frozenFromBackup": "matches snapshot, text and attachment bytes",
+    "activeDraft": "original-receipt-usable",
+    "oldReceiptCanUndo": true,
+    "undoOutcome": "undone",
+    "undoReason": null
+  },
+  {
+    "id": "PS25",
+    "mode": "full",
+    "idempotent": true,
+    "negatives": [
+      {
+        "caseId": "wrong-card-revision",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "expired-context",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "missing-approval-record",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "foreign-receipt-origin",
+        "generated": false,
+        "reason": "人像风格、草稿或参考已变化，请重新预览本次生成",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "wrong-operation-generation",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "wrong-option-same-owner",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "wrong-effective-key",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "different-attachment",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "other-library-digest",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "lock-adopted-variable",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "stale-preview-approval",
+        "state": "expired",
+        "pass": true
+      }
+    ],
+    "concurrency": "stale-enqueue-rejected",
+    "secondUndo": "blocked",
+    "restoredCanUndo": false,
+    "sourceRevision": "1.7fbd3b7072687d1d35de24cea76fa3c3265a567e0d345fa54e12e0fde16a2d0a.5de7798c2533b8852530e53f4429514b885cd2fcf97b4da8a9ed0b5f6ea5e776.15431d62d1e83b4cb15c9b569f6c5537719326113b4b40acd8ed7302765f5448.31e066aa824777bedfc3162a6bcfe71402901c6ff040e3144b63f32996ab97aa.32f06716c9722d06457b90c0b9d71ca96881535878f4a8f2aa8ff86f42141be4.27d6cade52e5f2c2f6ba3cf6912b9c5f467230b4323b92b3157e7614fb80b452",
+    "currentRevision": "2.7fbd3b7072687d1d35de24cea76fa3c3265a567e0d345fa54e12e0fde16a2d0a.5de7798c2533b8852530e53f4429514b885cd2fcf97b4da8a9ed0b5f6ea5e776.15431d62d1e83b4cb15c9b569f6c5537719326113b4b40acd8ed7302765f5448.31e066aa824777bedfc3162a6bcfe71402901c6ff040e3144b63f32996ab97aa.32f06716c9722d06457b90c0b9d71ca96881535878f4a8f2aa8ff86f42141be4.27d6cade52e5f2c2f6ba3cf6912b9c5f467230b4323b92b3157e7614fb80b452",
+    "oldPreview": "STALE_PLAN",
+    "newPreview": "ok",
+    "frozenFromBackup": "matches snapshot, text and attachment bytes",
+    "activeDraft": "original-receipt-usable",
+    "oldReceiptCanUndo": true,
+    "undoOutcome": "undone",
+    "undoReason": null
+  },
+  {
+    "id": "PS37",
+    "mode": "full",
+    "idempotent": true,
+    "negatives": [
+      {
+        "caseId": "wrong-card-revision",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "expired-context",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "missing-approval-record",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "foreign-receipt-origin",
+        "generated": false,
+        "reason": "人像风格、草稿或参考已变化，请重新预览本次生成",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "wrong-operation-generation",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "wrong-option-same-owner",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "wrong-effective-key",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "different-attachment",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "other-library-digest",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "lock-adopted-variable",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "stale-preview-approval",
+        "state": "expired",
+        "pass": true
+      }
+    ],
+    "concurrency": "stale-enqueue-rejected",
+    "secondUndo": "blocked",
+    "restoredCanUndo": false,
+    "sourceRevision": "1.7fbd3b7072687d1d35de24cea76fa3c3265a567e0d345fa54e12e0fde16a2d0a.5de7798c2533b8852530e53f4429514b885cd2fcf97b4da8a9ed0b5f6ea5e776.15431d62d1e83b4cb15c9b569f6c5537719326113b4b40acd8ed7302765f5448.31e066aa824777bedfc3162a6bcfe71402901c6ff040e3144b63f32996ab97aa.32f06716c9722d06457b90c0b9d71ca96881535878f4a8f2aa8ff86f42141be4.27d6cade52e5f2c2f6ba3cf6912b9c5f467230b4323b92b3157e7614fb80b452",
+    "currentRevision": "2.7fbd3b7072687d1d35de24cea76fa3c3265a567e0d345fa54e12e0fde16a2d0a.5de7798c2533b8852530e53f4429514b885cd2fcf97b4da8a9ed0b5f6ea5e776.15431d62d1e83b4cb15c9b569f6c5537719326113b4b40acd8ed7302765f5448.31e066aa824777bedfc3162a6bcfe71402901c6ff040e3144b63f32996ab97aa.32f06716c9722d06457b90c0b9d71ca96881535878f4a8f2aa8ff86f42141be4.27d6cade52e5f2c2f6ba3cf6912b9c5f467230b4323b92b3157e7614fb80b452",
+    "oldPreview": "STALE_PLAN",
+    "newPreview": "ok",
+    "frozenFromBackup": "matches snapshot, text and attachment bytes",
+    "activeDraft": "original-receipt-usable",
+    "oldReceiptCanUndo": true,
+    "undoOutcome": "undone",
+    "undoReason": null
+  },
+  {
+    "id": "PS43",
+    "mode": "full",
+    "idempotent": true,
+    "negatives": [
+      {
+        "caseId": "wrong-card-revision",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "expired-context",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "missing-approval-record",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "foreign-receipt-origin",
+        "generated": false,
+        "reason": "人像风格、草稿或参考已变化，请重新预览本次生成",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "wrong-operation-generation",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "wrong-option-same-owner",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "wrong-effective-key",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "different-attachment",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "other-library-digest",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "lock-adopted-variable",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "stale-preview-approval",
+        "state": "expired",
+        "pass": true
+      }
+    ],
+    "concurrency": "stale-enqueue-rejected",
+    "secondUndo": "blocked",
+    "restoredCanUndo": false,
+    "sourceRevision": "1.7fbd3b7072687d1d35de24cea76fa3c3265a567e0d345fa54e12e0fde16a2d0a.5de7798c2533b8852530e53f4429514b885cd2fcf97b4da8a9ed0b5f6ea5e776.15431d62d1e83b4cb15c9b569f6c5537719326113b4b40acd8ed7302765f5448.31e066aa824777bedfc3162a6bcfe71402901c6ff040e3144b63f32996ab97aa.32f06716c9722d06457b90c0b9d71ca96881535878f4a8f2aa8ff86f42141be4.27d6cade52e5f2c2f6ba3cf6912b9c5f467230b4323b92b3157e7614fb80b452",
+    "currentRevision": "2.7fbd3b7072687d1d35de24cea76fa3c3265a567e0d345fa54e12e0fde16a2d0a.5de7798c2533b8852530e53f4429514b885cd2fcf97b4da8a9ed0b5f6ea5e776.15431d62d1e83b4cb15c9b569f6c5537719326113b4b40acd8ed7302765f5448.31e066aa824777bedfc3162a6bcfe71402901c6ff040e3144b63f32996ab97aa.32f06716c9722d06457b90c0b9d71ca96881535878f4a8f2aa8ff86f42141be4.27d6cade52e5f2c2f6ba3cf6912b9c5f467230b4323b92b3157e7614fb80b452",
+    "oldPreview": "STALE_PLAN",
+    "newPreview": "ok",
+    "frozenFromBackup": "matches snapshot, text and attachment bytes",
+    "activeDraft": "original-receipt-usable",
+    "oldReceiptCanUndo": true,
+    "undoOutcome": "undone",
+    "undoReason": null
+  },
+  {
+    "id": "PS31",
+    "mode": "full",
+    "idempotent": true,
+    "negatives": [],
+    "concurrency": "stale-enqueue-rejected",
+    "secondUndo": "blocked",
+    "restoredCanUndo": false,
+    "sourceRevision": "1.7fbd3b7072687d1d35de24cea76fa3c3265a567e0d345fa54e12e0fde16a2d0a.5de7798c2533b8852530e53f4429514b885cd2fcf97b4da8a9ed0b5f6ea5e776.15431d62d1e83b4cb15c9b569f6c5537719326113b4b40acd8ed7302765f5448.31e066aa824777bedfc3162a6bcfe71402901c6ff040e3144b63f32996ab97aa.32f06716c9722d06457b90c0b9d71ca96881535878f4a8f2aa8ff86f42141be4.27d6cade52e5f2c2f6ba3cf6912b9c5f467230b4323b92b3157e7614fb80b452",
+    "currentRevision": "1.7fbd3b7072687d1d35de24cea76fa3c3265a567e0d345fa54e12e0fde16a2d0a.5de7798c2533b8852530e53f4429514b885cd2fcf97b4da8a9ed0b5f6ea5e776.15431d62d1e83b4cb15c9b569f6c5537719326113b4b40acd8ed7302765f5448.31e066aa824777bedfc3162a6bcfe71402901c6ff040e3144b63f32996ab97aa.32f06716c9722d06457b90c0b9d71ca96881535878f4a8f2aa8ff86f42141be4.27d6cade52e5f2c2f6ba3cf6912b9c5f467230b4323b92b3157e7614fb80b452",
+    "oldPreview": "ok",
+    "newPreview": "ok",
+    "frozenFromBackup": "matches snapshot, text and attachment bytes",
+    "activeDraft": "original-receipt-usable",
+    "oldReceiptCanUndo": true,
+    "undoOutcome": "undone",
+    "undoReason": null
+  },
+  {
+    "id": "PL-F07-01",
+    "mode": "short",
+    "idempotent": true,
+    "negatives": [
+      {
+        "caseId": "wrong-card-revision",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "expired-context",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "missing-approval-record",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "foreign-receipt-origin",
+        "generated": false,
+        "reason": "人像风格、草稿或参考已变化，请重新预览本次生成",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "wrong-operation-generation",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "wrong-option-same-owner",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "wrong-effective-key",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "different-attachment",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "other-library-digest",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "lock-adopted-variable",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "stale-preview-approval",
+        "state": "expired",
+        "pass": true
+      }
+    ],
+    "concurrency": "stale-enqueue-rejected",
+    "secondUndo": "blocked",
+    "restoredCanUndo": false,
+    "sourceRevision": "1.7fbd3b7072687d1d35de24cea76fa3c3265a567e0d345fa54e12e0fde16a2d0a.5de7798c2533b8852530e53f4429514b885cd2fcf97b4da8a9ed0b5f6ea5e776.15431d62d1e83b4cb15c9b569f6c5537719326113b4b40acd8ed7302765f5448.31e066aa824777bedfc3162a6bcfe71402901c6ff040e3144b63f32996ab97aa.32f06716c9722d06457b90c0b9d71ca96881535878f4a8f2aa8ff86f42141be4.27d6cade52e5f2c2f6ba3cf6912b9c5f467230b4323b92b3157e7614fb80b452",
+    "currentRevision": "2.7fbd3b7072687d1d35de24cea76fa3c3265a567e0d345fa54e12e0fde16a2d0a.5de7798c2533b8852530e53f4429514b885cd2fcf97b4da8a9ed0b5f6ea5e776.15431d62d1e83b4cb15c9b569f6c5537719326113b4b40acd8ed7302765f5448.31e066aa824777bedfc3162a6bcfe71402901c6ff040e3144b63f32996ab97aa.32f06716c9722d06457b90c0b9d71ca96881535878f4a8f2aa8ff86f42141be4.27d6cade52e5f2c2f6ba3cf6912b9c5f467230b4323b92b3157e7614fb80b452",
+    "oldPreview": "STALE_PLAN",
+    "newPreview": "ok",
+    "frozenFromBackup": "matches snapshot, text and attachment bytes",
+    "activeDraft": "original-receipt-usable",
+    "oldReceiptCanUndo": true,
+    "undoOutcome": "undone",
+    "undoReason": null
+  },
+  {
+    "id": "PL-F07-02",
+    "mode": "short",
+    "idempotent": true,
+    "negatives": [
+      {
+        "caseId": "wrong-card-revision",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "expired-context",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "missing-approval-record",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "foreign-receipt-origin",
+        "generated": false,
+        "reason": "人像风格、草稿或参考已变化，请重新预览本次生成",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "wrong-operation-generation",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "wrong-option-same-owner",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "wrong-effective-key",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "different-attachment",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "other-library-digest",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "lock-adopted-variable",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "stale-preview-approval",
+        "state": "expired",
+        "pass": true
+      }
+    ],
+    "concurrency": "stale-enqueue-rejected",
+    "secondUndo": "blocked",
+    "restoredCanUndo": false,
+    "sourceRevision": "1.7fbd3b7072687d1d35de24cea76fa3c3265a567e0d345fa54e12e0fde16a2d0a.5de7798c2533b8852530e53f4429514b885cd2fcf97b4da8a9ed0b5f6ea5e776.15431d62d1e83b4cb15c9b569f6c5537719326113b4b40acd8ed7302765f5448.31e066aa824777bedfc3162a6bcfe71402901c6ff040e3144b63f32996ab97aa.32f06716c9722d06457b90c0b9d71ca96881535878f4a8f2aa8ff86f42141be4.27d6cade52e5f2c2f6ba3cf6912b9c5f467230b4323b92b3157e7614fb80b452",
+    "currentRevision": "2.7fbd3b7072687d1d35de24cea76fa3c3265a567e0d345fa54e12e0fde16a2d0a.5de7798c2533b8852530e53f4429514b885cd2fcf97b4da8a9ed0b5f6ea5e776.15431d62d1e83b4cb15c9b569f6c5537719326113b4b40acd8ed7302765f5448.31e066aa824777bedfc3162a6bcfe71402901c6ff040e3144b63f32996ab97aa.32f06716c9722d06457b90c0b9d71ca96881535878f4a8f2aa8ff86f42141be4.27d6cade52e5f2c2f6ba3cf6912b9c5f467230b4323b92b3157e7614fb80b452",
+    "oldPreview": "STALE_PLAN",
+    "newPreview": "ok",
+    "frozenFromBackup": "matches snapshot, text and attachment bytes",
+    "activeDraft": "original-receipt-usable",
+    "oldReceiptCanUndo": true,
+    "undoOutcome": "undone",
+    "undoReason": null
+  },
+  {
+    "id": "PS25",
+    "mode": "short",
+    "idempotent": true,
+    "negatives": [
+      {
+        "caseId": "wrong-card-revision",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "expired-context",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "missing-approval-record",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "foreign-receipt-origin",
+        "generated": false,
+        "reason": "人像风格、草稿或参考已变化，请重新预览本次生成",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "wrong-operation-generation",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "wrong-option-same-owner",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "wrong-effective-key",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "different-attachment",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "other-library-digest",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "lock-adopted-variable",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "stale-preview-approval",
+        "state": "expired",
+        "pass": true
+      }
+    ],
+    "concurrency": "stale-enqueue-rejected",
+    "secondUndo": "blocked",
+    "restoredCanUndo": false,
+    "sourceRevision": "1.7fbd3b7072687d1d35de24cea76fa3c3265a567e0d345fa54e12e0fde16a2d0a.5de7798c2533b8852530e53f4429514b885cd2fcf97b4da8a9ed0b5f6ea5e776.15431d62d1e83b4cb15c9b569f6c5537719326113b4b40acd8ed7302765f5448.31e066aa824777bedfc3162a6bcfe71402901c6ff040e3144b63f32996ab97aa.32f06716c9722d06457b90c0b9d71ca96881535878f4a8f2aa8ff86f42141be4.27d6cade52e5f2c2f6ba3cf6912b9c5f467230b4323b92b3157e7614fb80b452",
+    "currentRevision": "2.7fbd3b7072687d1d35de24cea76fa3c3265a567e0d345fa54e12e0fde16a2d0a.5de7798c2533b8852530e53f4429514b885cd2fcf97b4da8a9ed0b5f6ea5e776.15431d62d1e83b4cb15c9b569f6c5537719326113b4b40acd8ed7302765f5448.31e066aa824777bedfc3162a6bcfe71402901c6ff040e3144b63f32996ab97aa.32f06716c9722d06457b90c0b9d71ca96881535878f4a8f2aa8ff86f42141be4.27d6cade52e5f2c2f6ba3cf6912b9c5f467230b4323b92b3157e7614fb80b452",
+    "oldPreview": "STALE_PLAN",
+    "newPreview": "ok",
+    "frozenFromBackup": "matches snapshot, text and attachment bytes",
+    "activeDraft": "original-receipt-usable",
+    "oldReceiptCanUndo": true,
+    "undoOutcome": "undone",
+    "undoReason": null
+  },
+  {
+    "id": "PS37",
+    "mode": "short",
+    "idempotent": true,
+    "negatives": [
+      {
+        "caseId": "wrong-card-revision",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "expired-context",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "missing-approval-record",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "foreign-receipt-origin",
+        "generated": false,
+        "reason": "人像风格、草稿或参考已变化，请重新预览本次生成",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "wrong-operation-generation",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "wrong-option-same-owner",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "wrong-effective-key",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "different-attachment",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "other-library-digest",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "lock-adopted-variable",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "stale-preview-approval",
+        "state": "expired",
+        "pass": true
+      }
+    ],
+    "concurrency": "stale-enqueue-rejected",
+    "secondUndo": "blocked",
+    "restoredCanUndo": false,
+    "sourceRevision": "1.7fbd3b7072687d1d35de24cea76fa3c3265a567e0d345fa54e12e0fde16a2d0a.5de7798c2533b8852530e53f4429514b885cd2fcf97b4da8a9ed0b5f6ea5e776.15431d62d1e83b4cb15c9b569f6c5537719326113b4b40acd8ed7302765f5448.31e066aa824777bedfc3162a6bcfe71402901c6ff040e3144b63f32996ab97aa.32f06716c9722d06457b90c0b9d71ca96881535878f4a8f2aa8ff86f42141be4.27d6cade52e5f2c2f6ba3cf6912b9c5f467230b4323b92b3157e7614fb80b452",
+    "currentRevision": "2.7fbd3b7072687d1d35de24cea76fa3c3265a567e0d345fa54e12e0fde16a2d0a.5de7798c2533b8852530e53f4429514b885cd2fcf97b4da8a9ed0b5f6ea5e776.15431d62d1e83b4cb15c9b569f6c5537719326113b4b40acd8ed7302765f5448.31e066aa824777bedfc3162a6bcfe71402901c6ff040e3144b63f32996ab97aa.32f06716c9722d06457b90c0b9d71ca96881535878f4a8f2aa8ff86f42141be4.27d6cade52e5f2c2f6ba3cf6912b9c5f467230b4323b92b3157e7614fb80b452",
+    "oldPreview": "STALE_PLAN",
+    "newPreview": "ok",
+    "frozenFromBackup": "matches snapshot, text and attachment bytes",
+    "activeDraft": "original-receipt-usable",
+    "oldReceiptCanUndo": true,
+    "undoOutcome": "undone",
+    "undoReason": null
+  },
+  {
+    "id": "PS43",
+    "mode": "short",
+    "idempotent": true,
+    "negatives": [
+      {
+        "caseId": "wrong-card-revision",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "expired-context",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "missing-approval-record",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "foreign-receipt-origin",
+        "generated": false,
+        "reason": "人像风格、草稿或参考已变化，请重新预览本次生成",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "wrong-operation-generation",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "wrong-option-same-owner",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "wrong-effective-key",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "different-attachment",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "other-library-digest",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "expired",
+        "rejection": "STALE_PLAN",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "lock-adopted-variable",
+        "generated": false,
+        "reason": "原采用回执与当前风格或专业设置不一致，请重新核对",
+        "undo": "blocked",
+        "rejection": "UNDO_SUPERSEDED",
+        "unchanged": true,
+        "pass": true
+      },
+      {
+        "caseId": "stale-preview-approval",
+        "state": "expired",
+        "pass": true
+      }
+    ],
+    "concurrency": "stale-enqueue-rejected",
+    "secondUndo": "blocked",
+    "restoredCanUndo": false,
+    "sourceRevision": "1.7fbd3b7072687d1d35de24cea76fa3c3265a567e0d345fa54e12e0fde16a2d0a.5de7798c2533b8852530e53f4429514b885cd2fcf97b4da8a9ed0b5f6ea5e776.15431d62d1e83b4cb15c9b569f6c5537719326113b4b40acd8ed7302765f5448.31e066aa824777bedfc3162a6bcfe71402901c6ff040e3144b63f32996ab97aa.32f06716c9722d06457b90c0b9d71ca96881535878f4a8f2aa8ff86f42141be4.27d6cade52e5f2c2f6ba3cf6912b9c5f467230b4323b92b3157e7614fb80b452",
+    "currentRevision": "2.7fbd3b7072687d1d35de24cea76fa3c3265a567e0d345fa54e12e0fde16a2d0a.5de7798c2533b8852530e53f4429514b885cd2fcf97b4da8a9ed0b5f6ea5e776.15431d62d1e83b4cb15c9b569f6c5537719326113b4b40acd8ed7302765f5448.31e066aa824777bedfc3162a6bcfe71402901c6ff040e3144b63f32996ab97aa.32f06716c9722d06457b90c0b9d71ca96881535878f4a8f2aa8ff86f42141be4.27d6cade52e5f2c2f6ba3cf6912b9c5f467230b4323b92b3157e7614fb80b452",
+    "oldPreview": "STALE_PLAN",
+    "newPreview": "ok",
+    "frozenFromBackup": "matches snapshot, text and attachment bytes",
+    "activeDraft": "original-receipt-usable",
+    "oldReceiptCanUndo": true,
+    "undoOutcome": "undone",
+    "undoReason": null
+  },
+  {
+    "id": "PS31",
+    "mode": "short",
+    "idempotent": true,
+    "negatives": [],
+    "concurrency": "stale-enqueue-rejected",
+    "secondUndo": "blocked",
+    "restoredCanUndo": false,
+    "sourceRevision": "1.7fbd3b7072687d1d35de24cea76fa3c3265a567e0d345fa54e12e0fde16a2d0a.5de7798c2533b8852530e53f4429514b885cd2fcf97b4da8a9ed0b5f6ea5e776.15431d62d1e83b4cb15c9b569f6c5537719326113b4b40acd8ed7302765f5448.31e066aa824777bedfc3162a6bcfe71402901c6ff040e3144b63f32996ab97aa.32f06716c9722d06457b90c0b9d71ca96881535878f4a8f2aa8ff86f42141be4.27d6cade52e5f2c2f6ba3cf6912b9c5f467230b4323b92b3157e7614fb80b452",
+    "currentRevision": "1.7fbd3b7072687d1d35de24cea76fa3c3265a567e0d345fa54e12e0fde16a2d0a.5de7798c2533b8852530e53f4429514b885cd2fcf97b4da8a9ed0b5f6ea5e776.15431d62d1e83b4cb15c9b569f6c5537719326113b4b40acd8ed7302765f5448.31e066aa824777bedfc3162a6bcfe71402901c6ff040e3144b63f32996ab97aa.32f06716c9722d06457b90c0b9d71ca96881535878f4a8f2aa8ff86f42141be4.27d6cade52e5f2c2f6ba3cf6912b9c5f467230b4323b92b3157e7614fb80b452",
+    "oldPreview": "ok",
+    "newPreview": "ok",
+    "frozenFromBackup": "matches snapshot, text and attachment bytes",
+    "activeDraft": "original-receipt-usable",
+    "oldReceiptCanUndo": true,
+    "undoOutcome": "undone",
+    "undoReason": null
+  }
+]

@@ -1,0 +1,109 @@
+{
+  "task": "YZ-EXPLAIN-01",
+  "stage": "SPEC_REVIEW_REQUIRED",
+  "baseline": {
+    "current": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+    "offline": "81fd564dfb815d5b5f3ecb886a67d74540bf3383",
+    "originalE": "5f6f53eaf1136850ae04bcac77dd5b5b1980ce30",
+    "bStyle": "f9144cc207497fe07402d585512352ff1d5428b4"
+  },
+  "packageParent": "collaboration/specifications/first-installable-candidate/content-be",
+  "inventory": {
+    "total": 2819,
+    "ownerReview": 226,
+    "notStarted": 2544,
+    "historical": 49,
+    "sessionDraftsOutsideFixedDelivery": 79
+  },
+  "helpFields": {
+    "variable": [
+      "control_content",
+      "description",
+      "technical_notes",
+      "usage_tips"
+    ],
+    "option": [
+      "description",
+      "visual_effect",
+      "recommended_usage",
+      "technical_notes",
+      "usage_tips"
+    ],
+    "preset": [
+      "core_combination",
+      "description",
+      "visual_effect",
+      "recommended_usage",
+      "technical_notes",
+      "usage_tips"
+    ],
+    "f07": [
+      "description"
+    ]
+  },
+  "blockedMapping": [
+    "parameter_guide",
+    "color_intent_zh",
+    "observation"
+  ],
+  "eligibility": {
+    "makeup": {
+      "registeredId": "makeup_styling",
+      "count": 9,
+      "status": "REQUIRES_OWNER_AND_WORKBENCH_ACCEPTANCE",
+      "candidateIds": [
+        "brow",
+        "MU_BROW_FEATHER",
+        "MU_BROW_SOFT_ARC",
+        "MU_BROW_LINEAR",
+        "MU_BROW_UP",
+        "MU_BROW_THIN_ARC",
+        "MS_NATURAL",
+        "MS_CLEAR",
+        "MS_ROSE"
+      ]
+    },
+    "lookDigestOwners": {
+      "ids": [
+        "camera_variation",
+        "lighting",
+        "image_quality"
+      ],
+      "count": 168,
+      "status": "P08_HOLD"
+    },
+    "otherLookCopy": {
+      "count": 47,
+      "status": "REQUIRES_OWNER_AND_OLD_RECEIPT_PROOF"
+    }
+  },
+  "f07": {
+    "ids": [
+      "PL-F07-01",
+      "PL-F07-02"
+    ],
+    "currentRevision": "1",
+    "targetRevision": "2",
+    "applyOwner": "B",
+    "useCompleteFixedBText": true,
+    "legacyECopyStatus": "SUPERSEDED_FOR_APPLY",
+    "changedNewTextNeedsNewRevision": true
+  },
+  "decisions": {
+    "P08": {
+      "status": "PENDING",
+      "recommendation": "A_PRESERVE_EXISTING_DIGEST"
+    },
+    "P09": {
+      "status": "PENDING",
+      "recommendation": "A_PRESERVE_EXISTING_RATIO_SUPPORT"
+    }
+  },
+  "acceptance": "acceptance.csv",
+  "sharedPackage": {
+    "pr": 107,
+    "sha": "44eb0942b10b1d758636271acdcdc81585172476",
+    "finalApproval": "COORDINATOR_REVIEW_REQUIRED",
+    "review": "E_F07_R2_VERBATIM_SIGNED"
+  }
+}
