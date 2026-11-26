@@ -55,7 +55,9 @@
         "unique instanceId and field in an adoption",
         "field and anchorId must match an effective catalog anchor in this scene choice",
         "existing scene without hostInstances remains valid",
-        "IDs are local opaque keys, not runtime asset IDs"
+        "IDs are local opaque keys, not runtime asset IDs",
+        "runtime computes lifecycle from CAS-confirmed previous scene; caller IDs have no authority",
+        "unapplied selection, cancel and reset allocate no ID"
       ]
     },
     "effectBinding": {
@@ -70,7 +72,8 @@
         "field": "opening | reflection",
         "anchorId": "eligible catalog ID",
         "label": "display only; bounded name from selected scene host",
-        "localScope": "optional user text; at most 240 characters"
+        "localScope": "optional user text; at most 240 characters",
+        "compact": "boolean, frozen text variant selected by user"
       },
       "invariants": [
         "only allowed on visual_effects block",
@@ -105,7 +108,7 @@
     {
       "id": "SEB-B01",
       "trigger": "explicit picker selection and adoption after verifying the current scene",
-      "outcome": "record exact host reference using current draft CAS; lazy scene initialization and effect adoption persist atomically"
+      "outcome": "single trusted background adoption branch derives IDs from CAS-confirmed current state; writes scene and binding atomically; no orphan or retired ID reuse"
     },
     {
       "id": "SEB-B02",
@@ -141,6 +144,11 @@
       "id": "SEB-B08",
       "trigger": "bound object exists but shot text indicates occlusion or out of frame",
       "outcome": "preserve binding; instruct model to show effect only in visible area; never infer invalidity or automatically widen scope"
+    },
+    {
+      "id": "SEB-B09",
+      "trigger": "user explicitly opts in to inherited structural pair in this new series; pre-existing default checkbox does not grant authority",
+      "outcome": "same trusted effective source pair only; cross-source or unproved pair is inapplicable even if UUIDs match; archived original and copy each retain their own pairs"
     }
   ],
   "surfaces": {
@@ -155,14 +163,16 @@
     "structuredOcclusion": false,
     "newPublicRPC": false,
     "newStorageTable": false,
-    "paidRequest": false
+    "paidRequest": false,
+    "committedSceneUndo": false
   },
   "compatibility": {
     "missingField": "preserve old behavior",
     "legacyInference": false,
     "indexedDbMigration": false,
-    "backup": "shape validation with frozen scope; retain relation in copy; explicit rollback from pre-upgrade backup",
+    "backup": "shape validation and frozen pair round-trip for original and copy; validate same actual provenance at inheritance merge; explicit rollback from pre-upgrade backup",
     "hardBlocking": "only invalid participating explicit structural reference",
     "agent": "optional and no automatic bind or unlock"
-  }
+  },
+  "specRevision": "1.1"
 }
