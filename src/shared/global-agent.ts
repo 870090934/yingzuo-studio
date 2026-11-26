@@ -16,6 +16,7 @@ export interface Capability {
 }
 export interface ReadRequests {
  list_capabilities:{};
+ search_cards:{query:string;page?:number};
  read_context:{owners:readonly string[]};
  search_assets:{query:string;types?:readonly AssetSummary['kind'][];page?:number};
  read_asset:{assetRef:VersionRef;purpose:'inspect'|'synthetic-export'};
@@ -28,6 +29,7 @@ export type ReadRequest = {[K in keyof ReadRequests]:{tool:K}&ReadRequests[K]}[k
 export interface Page<T> {items:T[];nextPage:number|null}
 export interface ReadOutputs {
  list_capabilities:Capability[];
+ search_cards:Page<VersionRef&{name:string;activeVersionId?:string}>;
  read_context:{draft:VersionRef; owners:{id:string;optionIds:string[];locks:string[];recordVersion:number}[]};
  search_assets:Page<AssetSummary>;
  read_asset:AssetSummary;

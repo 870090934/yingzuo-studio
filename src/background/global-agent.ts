@@ -4,7 +4,7 @@ import {globalAgentVersion} from '../shared/global-agent';
 import {ART_STYLE_ID, ART_STYLE_VERSION, artOptions} from '../shared/art-style/catalog';
 import {workspaceParameterLibraries, validateSavedParameters, type SavedParameters} from '../shared/parameter-catalog';
 import type {Library} from '../shared/configurator';
-import type {AssetMeta, Creation, Job} from '../shared/types';
+import type {AssetMeta, CharacterCard, Creation, Job} from '../shared/types';
 import {effectiveBlocks, lookDraftId, type Ledger} from './look-draft';
 import {digest} from './look-owners';
 
@@ -12,10 +12,11 @@ export interface AgentScope {
  sessionId:string; workspaceId:string; revision:number; expiresAt:number;
  owners:readonly string[]; draft?:VersionRef; storyboard?:VersionRef; shotIds:readonly string[];
  assets:{selected:readonly string[];catalogue:boolean;syntheticExport:readonly VersionRef[]};
- jobIds:readonly string[]; history:readonly VersionRef[]; plan?:DiscussionPlan;
+ cardIds?:readonly string[]; jobIds:readonly string[]; history:readonly VersionRef[]; plan?:DiscussionPlan;
 }
 export interface AgentReader {
  asset(id:string):Promise<AssetMeta|undefined>;
+ card?(id:string):Promise<CharacterCard|undefined>;
  scanAssets(visit:(asset:AssetMeta)=>boolean):Promise<void>;
  saved(owner:string):Promise<SavedParameters|undefined>;
  ledger():Promise<Ledger|undefined>;
@@ -31,7 +32,7 @@ export function readonlyAgentReader(db:IDBDatabase):AgentReader {
   });
  }
  return {
-  asset:id=>get('assets',id),job:id=>get('jobs',id),creation:id=>get('creations',id),
+  asset:id=>get('assets',id),card:id=>get('cards',id),job:id=>get('jobs',id),creation:id=>get('creations',id),
   saved:async owner=>(await get<{value:SavedParameters}>('meta','parameter-library:'+owner))?.value,
   ledger:async ()=>(await get<{value:Ledger}>('meta',lookDraftId))?.value,
   scanAssets:visit=>new Promise((resolve,reject)=>{
@@ -64,6 +65,7 @@ export async function creationRef(c:Creation):Promise<VersionRef>{
 type Tool=ReadRequest['tool'];
 const shapes:Record<Tool,[string[],string]>={
  list_capabilities:[[],'Capability[]'], read_context:[['owners'],'DraftProjection'],
+ search_cards:[['query','page?'],'Page<CardSummary>'],
  search_assets:[['query','types?','page?'],'Page<AssetSummary>'],read_asset:[['assetRef','purpose'],'AssetSummary'],
  search_library:[['owner','query','page?'],'LibraryPage'],read_storyboard:[['planRef'],'StoryboardProjection'],
  read_task:[['jobId'],'JobStatusProjection'],read_history:[['creationRef'],'FrozenCreationProjection']
@@ -83,7 +85,7 @@ function registry(libs:Record<string,Library>):Capability[]{
  add('professional_libraries',ART_STYLE_ID,'艺术表现技法目录','search_library');
  add('assets','catalogue','当前范围内的图片元数据','search_assets');
  add('assets','asset','固定版本的图片元数据','read_asset');
- add('assets','character','人物卡身份及原图需独立授权');
+ add('assets','character','单独授权的人物卡目录，当前版本与同名消歧','search_cards');
  add('workbench','draft','已保存采用编号与字段锁','read_context');
  add('workbench','storyboard','授权镜头的策划摘要','read_storyboard');
  add('jobs','status','已知任务的本地状态','read_task');
@@ -104,9 +106,9 @@ function discussText(input:DiscussionInput,plan:DiscussionPlan|undefined):Discus
   return {intent:'needs_auth',state:'NEEDS_AUTH',...(plan?{plan:{...plan}}:{})};
  if(clauses.some(c=>/^(请|帮我|把|按|配置).{0,80}(?:配置好|配好|应用方案)|^配置好/.test(c))){
   const ambiguous=/另[一外]|其他|别的|新方案|新的一套|第[一二三四五六七八九十\d]+套|换一套/.test(text);
-  const mentionsPlan=/(?:方案|那套|这套|这版)/.test(text);
+  const implicitCurrent=/^(?:请|帮我|请帮我)?(?:配置好|配好)[。！!\s]*$/.test(text);
   const pointsToCurrent=/(?:刚才|当前|刚讨论|这套|这版|上述|上面)/.test(text);
-  return plan&&!ambiguous&&(!mentionsPlan||pointsToCurrent)
+  return plan&&!ambiguous&&(implicitCurrent||pointsToCurrent)
    ?{intent:'apply_request',state:'PREVIEW_ONLY',plan:{...plan}}:{intent:'clarify_plan',state:'DISCUSSING'};
  }
  return advice;
@@ -138,6 +140,19 @@ export function createAgentSession(db:AgentReader,getScope:()=>AgentScope|undefi
  async function run(r:ReadRequest,s:AgentScope,revision:number){
   switch(r.tool){
    case 'list_capabilities':return registry(libraries);
+   case 'search_cards':{
+    if(!s.cardIds)refuse('DENIED');
+    if(!db.card)refuse('BLOCKED_MAPPING');
+    const q=needle(r.query),n=pageNumber(r.page),rows=[];
+    for(const id of [...new Set(s.cardIds)].sort()){
+     current(revision);
+     const c=await db.card(id);
+     if(!c||c.deletedAt!==undefined||![c.id,c.name,...c.tags].some(v=>v.toLowerCase().includes(q)))continue;
+     rows.push({id:c.id,name:c.name,revision:String(c.updatedAt),activeVersionId:c.activeVersionId});
+     if(rows.length>(n+1)*pageSize)break;
+    }
+    return page(rows,n);
+   }
    case 'search_library':{
     if(!s.owners.includes(r.owner))refuse('DENIED');
     const q=needle(r.query),n=pageNumber(r.page);

@@ -74,6 +74,14 @@ test('GA09 revision, expiry and workspace are rechecked after asynchronous fetch
  denied(await readAcross(()=>{scope.workspaceId='w2';}),'DENIED');
  denied(await readAcross(()=>{time=5000;}),'DENIED');
 });
+test('GA07/08 image catalogue scope does not imply access to either of two same-name cards',async()=>{
+ const {scope,db,session}=await setup();scope.assets.catalogue=true;
+ for(const id of ['c1','c2'])await db.put('cards',{id,name:'合成人物',updatedAt:2,activeVersionId:id+'-v2',tags:[],description:'private',sourceIds:[],mainSourceId:'',versions:[],createdAt:1});
+ const req={tool:'search_cards',query:'合成'} as const;
+ denied(await session.read(req),'DENIED');scope.cardIds=['c2','c1'];scope.revision++;
+ assert.deepEqual(ok(await session.read(req)).items,['c1','c2'].map(id=>({id,name:'合成人物',revision:'2',activeVersionId:id+'-v2'})));
+ assert.deepEqual(scope.assets.selected,['a']);
+});
 test('GA11 history stays bound to frozen snapshot instead of the current draft',async()=>{
  const {scope,db,session}=await setup();
  const c={id:'out',assetId:'b',jobId:'j',createdAt:1,snapshot:{ratio:'3:4',count:1,prompt:'private'},actualReferenceIds:['a']} as Creation;
