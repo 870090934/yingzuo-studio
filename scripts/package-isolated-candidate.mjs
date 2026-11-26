@@ -15,6 +15,11 @@ const git = args => execFileSync('git', ['-C', repo, ...args], {maxBuffer: 128 *
 if (process.platform !== 'win32' || !/^[a-f0-9]{40}$/.test(sourceSha ?? '') || git(['rev-parse', sourceSha+'^{commit}']).toString().trim() !== sourceSha) {
   throw Error('请在 Windows 上指定已提交的完整源码 SHA。');
 }
+const sourceFile = rel => git(['show',sourceSha+':'+rel]);
+const packScript = 'scripts/package-isolated-candidate.mjs';
+if ((await readFile(path.join(repo,packScript),'utf8')).replaceAll('\r\n','\n') !== sourceFile(packScript).toString('utf8')) {
+  throw Error('打包器与源码版本不符，请在指定提交的工作树构建。');
+}
 async function safeDir(dir, create=false) {
   const parent = path.dirname(dir);
   if (dir !== parent) await safeDir(parent);
@@ -29,6 +34,8 @@ const stage = await mkdtemp(path.join(root,'.stage-'));
 const cacheRoot = path.resolve('D:/YingzuoStudio/cache/tmp');
 await safeDir(cacheRoot);
 const temp = await mkdtemp(path.join(cacheRoot,'candidate-'));
+const bridge=path.join(temp,'isolated-candidate-bridge.mjs');
+await writeFile(bridge,sourceFile('scripts/isolated-candidate-bridge.mjs'));
 const localOps = new Set((
   'state status open.full parameters.list parameters.applyChoices parameters.save '+
   'asset.add asset.get asset.palette asset.update palette.favorite structure.collect draft.save prefs.save '+
@@ -73,7 +80,6 @@ async function variant(name, sha, version) {
     permissions:['storage','unlimitedStorage'],background:{service_worker:worker+'.js',type:'module'},
     action:{default_title:'打开映作隔离工作台'},options_page:'index.html',
     content_security_policy:{extension_pages:"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self'; connect-src 'self' blob: data:; object-src 'none'; frame-src 'none'"}};
-  const bridge=path.join(repo,'scripts','isolated-candidate-bridge.mjs');
   const isolate={name:'isolated-workbench',setup(b){
     b.onResolve({filter:/^\.\/(native|chatgpt|evolink)$/},args=>path.basename(path.dirname(args.importer))==='background'?{path:bridge}:undefined);
     b.onLoad({filter:/[\\/]src[\\/]background[\\/]index\.ts$/},async args=>{
@@ -109,9 +115,9 @@ async function variant(name, sha, version) {
   return {sourceSha:sha,version,zip:name+'.zip',zipSha256:digest(zip),extensionPath:extPath,files:Object.fromEntries(Object.entries(entries).map(([k,v])=>[k,digest(v)]))};
 }
 const previous=await variant('previous',base,'0.1.67');
-const current=await variant('current',sourceSha,'0.1.67.1');
+const current=await variant('current',sourceSha,'0.1.67.2');
 await writeFile(path.join(stage,'hashes.json'),JSON.stringify({schema:1,sourceSha,extensionId:id,variants:{current,previous}},null,2)+'\n');
-await cp(path.join(repo,'scripts','start-isolated-workbench.ps1'),path.join(stage,'start.ps1'));
+await writeFile(path.join(stage,'start.ps1'),sourceFile('scripts/start-isolated-workbench.ps1'));
 for(const [file,variantName] of [['启动隔离工作台','current'],['回退到隔离旧版','previous']]){
   await writeFile(path.join(stage,file+'.cmd'),'@echo off\r\npowershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0start.ps1" '+variantName+'\r\nif errorlevel 1 pause\r\n');
 }
