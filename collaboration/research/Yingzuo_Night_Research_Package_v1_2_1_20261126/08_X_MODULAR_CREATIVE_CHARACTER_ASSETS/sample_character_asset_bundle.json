@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "proposal-character-assets-v1",
+  "characterId": "fixture-character-01",
+  "faceIdentityRef": {
+    "legacyCharacterId": "fixture-character-01",
+    "activeFaceCardVersionId": "fixture-face-v3"
+  },
+  "bodyViewSets": [
+    {
+      "setId": "fixture-fullbody-set",
+      "revision": 1,
+      "status": "confirmed",
+      "views": [
+        {
+          "view": "front",
+          "assetId": "fixture-image-fullbody-front",
+          "sourceId": "fixture-job-front",
+          "jobId": "fixture-job-front",
+          "confirmed": true,
+          "referencePurpose": "body-proportions"
+        },
+        {
+          "view": "right-side",
+          "assetId": "fixture-image-fullbody-right-side",
+          "sourceId": "fixture-job-side",
+          "jobId": "fixture-job-side",
+          "confirmed": true,
+          "referencePurpose": "body-proportions"
+        },
+        {
+          "view": "back",
+          "assetId": "fixture-image-fullbody-back",
+          "sourceId": "fixture-job-back",
+          "jobId": "fixture-job-back",
+          "confirmed": true,
+          "referencePurpose": "body-proportions"
+        }
+      ]
+    }
+  ],
+  "bodyProfiles": [
+    {
+      "profileId": "fixture-body-proportions",
+      "version": 1,
+      "instruction": "用户确认的体型描述，仅在本次明确选择后参与，不改变面部身份",
+      "fullBodyViewSetId": "fixture-fullbody-set",
+      "autoProtect": false
+    }
+  ],
+  "looks": [
+    {
+      "lookId": "fixture-cosplay-look-a",
+      "revision": 1,
+      "title": "Cosplay造型A，结构示意",
+      "moduleRefs": [
+        {
+          "owner": "makeup_styling",
+          "presetRef": "fixture-user-makeup",
+          "version": "1.0.0"
+        },
+        {
+          "owner": "wardrobe_styling",
+          "presetRef": "fixture-user-outfit",
+          "version": "1.0.0"
+        }
+      ],
+      "bindings": [
+        {
+          "bindingId": "fixture-pin",
+          "owner": "wardrobe_styling",
+          "slot": "chest-pin-on-costume",
+          "targetRef": "fixture-outfit-jacket-front-left",
+          "side": "left",
+          "scope": "look-only",
+          "quantity": 1
+        },
+        {
+          "bindingId": "fixture-folding-fan",
+          "owner": "pose_expression",
+          "slot": "hand-held-prop-contact",
+          "targetRef": "fixture-scene-prop-fan",
+          "side": "right",
+          "scope": "shot-only",
+          "quantity": 1
+        }
+      ],
+      "autoApply": false
+    }
+  ],
+  "selectionPolicy": {
+    "bodyReferenceAutoSelect": false,
+    "lookAutoApply": false,
+    "faceIdentityDefaultProtected": true
+  }
+}

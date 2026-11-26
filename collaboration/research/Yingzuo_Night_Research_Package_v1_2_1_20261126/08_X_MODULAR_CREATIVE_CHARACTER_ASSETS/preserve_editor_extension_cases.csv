@@ -1,0 +1,17 @@
+﻿case_id,evidence_type,domain,operation,expected,notes
+PE-01,SOURCE_FACT,人物卡,新增一个标签,上限内新增显示并选中,UI静态源码核对；运行态待测
+PE-02,SOURCE_FACT,人物卡,改名已选择的发色标签,标签名和本次选中值同步更新,UI静态源码核对；运行态待测
+PE-03,SOURCE_FACT,参考图,删除一个默认标签,从选项与当前选择中去除,UI静态源码核对；持久性待测
+PE-04,SOURCE_FACT,人物卡+参考图,两个栏保留同一标签,显示来源冲突阻止有效采用,源码中有冲突校验；运行态待测
+PE-05,SOURCE_FACT,人物卡,单栏添加31个标签,拒绝超出30标签限制,源码中有数量上限
+PE-06,SOURCE_FACT,人物卡,新增超过80字标签,拒绝并说明长度限制,源码中有长度限制
+PE-07,DESIGN_PROPOSAL,人物卡,只锁发型、改发色,发型几何不变，发色按本次修改,仅设计用例，模型效果待实测
+PE-08,DESIGN_PROPOSAL,人物卡,给造型A新增胸针位置,用户指定衣件锚点和侧别,无已注册锚点则仅文字/待映射
+PE-09,DESIGN_PROPOSAL,内容扩展,改名一个已经被旧任务引用的属性,稳定attributeId不变，旧快照不被修改,需新schema或迁移规则
+PE-10,DESIGN_PROPOSAL,内容扩展,删掉项目之后回看旧照片,仍能只读展示原来源和属性,历史兼容用例
+PE-11,DESIGN_PROPOSAL,角色卡,同卡造型A/B切换,仅改变已明确选择的妆服和饰件,身份保持原脸；肤色/体型不默认继承
+PE-12,DESIGN_PROPOSAL,角色卡,新增全身正侧背图片,三张独立ID并逐张确认,未完整不能标记通过
+PE-13,DESIGN_PROPOSAL,角色卡,人物卡已有发色＋样片另一发色,来源冲突显示人工确认,不得把来源近似视为许可
+PE-14,DESIGN_PROPOSAL,内容扩展,导入无注册owner的动作字段,仅文字/待映射，不提交编译,不得执行导入代码
+PE-15,DESIGN_PROPOSAL,内容扩展,同一字段在两个方案里分别锁定不同值,明确比较差异且拒绝暗中覆盖,锁与CAS必须生效
+PE-16,DESIGN_PROPOSAL,Agent建议,Agent建议补一个新属性,先显示建议，用户确认后才采用,不得自动写角色卡或收费生成

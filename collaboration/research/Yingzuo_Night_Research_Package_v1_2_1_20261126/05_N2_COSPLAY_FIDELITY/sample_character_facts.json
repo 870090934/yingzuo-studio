@@ -1,0 +1,62 @@
+{
+  "status": "DESIGN_PROPOSAL",
+  "characterRef": "fictional-cosplay-example-01",
+  "sourceRefs": [
+    "synthetic confirmed design text; no external images"
+  ],
+  "facts": [
+    {
+      "factId": "C01",
+      "attribute": "sleeve_layers",
+      "owner": "wardrobe_styling",
+      "value": "双层袖口",
+      "scope": "both_sleeves",
+      "sourceRevision": "sample-r1",
+      "evidenceState": "TEXT_CONFIRMED",
+      "permission": "LOCKED",
+      "notes": "镜头改变不改层数"
+    },
+    {
+      "factId": "C02",
+      "attribute": "brooch_position",
+      "owner": "wardrobe_styling",
+      "value": "主体左胸一枚圆胸针",
+      "scope": "left_chest",
+      "sourceRevision": "sample-r1",
+      "evidenceState": "TEXT_CONFIRMED",
+      "permission": "LOCKED",
+      "notes": "避免镜像左右混淆"
+    },
+    {
+      "factId": "C03",
+      "attribute": "fan_count",
+      "owner": "wardrobe_styling",
+      "value": "单把折扇",
+      "scope": "hand_prop",
+      "sourceRevision": "sample-r1",
+      "evidenceState": "TEXT_CONFIRMED",
+      "permission": "LOCKED",
+      "notes": "持握点归pose"
+    },
+    {
+      "factId": "C04",
+      "attribute": "fan_grip",
+      "owner": "pose_expression",
+      "value": "右手持握，不增加第二把",
+      "scope": "right_hand",
+      "sourceRevision": "sample-r1",
+      "evidenceState": "TEXT_CONFIRMED",
+      "permission": "USER_EDITABLE",
+      "notes": "调整手位需保留道具存在"
+    }
+  ],
+  "shotOverrides": [
+    {
+      "shotId": "02",
+      "view": "side",
+      "occlusion": "left_chest_brooch",
+      "evaluation": "NOT_VISIBLE_DO_NOT_CLASSIFY_MISSING"
+    }
+  ],
+  "autoApply": false
+}

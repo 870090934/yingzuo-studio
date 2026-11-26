@@ -1,0 +1,289 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Yingzuo Proposed Character Asset Extension v0.1",
+  "description": "DESIGN PROPOSAL ONLY. New optional extension, no schema migration executed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "characterId",
+    "faceIdentityRef",
+    "bodyViewSets",
+    "looks",
+    "selectionPolicy"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "proposal-character-assets-v1"
+    },
+    "characterId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "faceIdentityRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "legacyCharacterId",
+        "activeFaceCardVersionId"
+      ],
+      "properties": {
+        "legacyCharacterId": {
+          "type": "string"
+        },
+        "activeFaceCardVersionId": {
+          "type": "string"
+        }
+      }
+    },
+    "bodyViewSets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/viewSet"
+      },
+      "maxItems": 100
+    },
+    "bodyProfiles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/bodyProfile"
+      },
+      "maxItems": 100
+    },
+    "looks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/look"
+      },
+      "maxItems": 100
+    },
+    "selectionPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bodyReferenceAutoSelect",
+        "lookAutoApply",
+        "faceIdentityDefaultProtected"
+      ],
+      "properties": {
+        "bodyReferenceAutoSelect": {
+          "const": false
+        },
+        "lookAutoApply": {
+          "const": false
+        },
+        "faceIdentityDefaultProtected": {
+          "const": true
+        }
+      }
+    }
+  },
+  "$defs": {
+    "view": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "view",
+        "assetId",
+        "sourceId",
+        "confirmed"
+      ],
+      "properties": {
+        "view": {
+          "enum": [
+            "front",
+            "left-side",
+            "right-side",
+            "back"
+          ]
+        },
+        "assetId": {
+          "type": "string"
+        },
+        "sourceId": {
+          "type": "string"
+        },
+        "jobId": {
+          "type": "string"
+        },
+        "confirmed": {
+          "type": "boolean"
+        },
+        "referencePurpose": {
+          "enum": [
+            "body-proportions",
+            "outfit-structure",
+            "general-appearance",
+            "not-selected"
+          ]
+        }
+      }
+    },
+    "viewSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "setId",
+        "revision",
+        "views",
+        "status"
+      ],
+      "properties": {
+        "setId": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "views": {
+          "type": "array",
+          "maxItems": 3,
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/view"
+          }
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "partial",
+            "confirmed"
+          ]
+        },
+        "supersedesRevision": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "bodyProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profileId",
+        "version",
+        "instruction",
+        "autoProtect"
+      ],
+      "properties": {
+        "profileId": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "instruction": {
+          "type": "string"
+        },
+        "fullBodyViewSetId": {
+          "type": "string"
+        },
+        "autoProtect": {
+          "const": false
+        }
+      }
+    },
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bindingId",
+        "owner",
+        "slot",
+        "targetRef",
+        "scope"
+      ],
+      "properties": {
+        "bindingId": {
+          "type": "string"
+        },
+        "owner": {
+          "type": "string"
+        },
+        "slot": {
+          "type": "string"
+        },
+        "targetRef": {
+          "type": "string"
+        },
+        "side": {
+          "enum": [
+            "left",
+            "right",
+            "center",
+            "not-applicable"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "look-only",
+            "shot-only",
+            "explicit-series"
+          ]
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        }
+      }
+    },
+    "look": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lookId",
+        "revision",
+        "title",
+        "moduleRefs",
+        "bindings",
+        "autoApply"
+      ],
+      "properties": {
+        "lookId": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "type": "string"
+        },
+        "moduleRefs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "owner",
+              "presetRef"
+            ],
+            "properties": {
+              "owner": {
+                "type": "string"
+              },
+              "presetRef": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "bindings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/binding"
+          }
+        },
+        "autoApply": {
+          "const": false
+        }
+      }
+    }
+  }
+}

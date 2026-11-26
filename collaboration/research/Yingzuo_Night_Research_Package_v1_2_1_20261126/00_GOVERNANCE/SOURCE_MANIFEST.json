@@ -1,0 +1,143 @@
+{
+  "status": "APPROVAL_ONLY_NOT_DISTRIBUTED",
+  "checked_at": "2026-11-26 (repository snapshot, no workstation probe)",
+  "repo": "https://github.com/870090934/yingzuo-studio",
+  "installed_version_reported": "0.1.66",
+  "integration_sha_reported": "1fb343f3b7f1e7a120f19ea91281453c54169df5",
+  "source_references": [
+    {
+      "name": "总控共享状态",
+      "url": "https://github.com/870090934/yingzuo-studio/pull/50#issuecomment-7176364902",
+      "usage": "状态源；以新回执为准"
+    },
+    {
+      "name": "任务不遗失规则",
+      "url": "https://github.com/870090934/yingzuo-studio/pull/50#issuecomment-7179608200",
+      "usage": "最新用户要求：可切换但必须完成所有任务"
+    },
+    {
+      "name": "交接长期知识",
+      "url": "https://github.com/870090934/yingzuo-studio/pull/28",
+      "usage": "最终固定437bdfa，Draft不等于代码已集成"
+    },
+    {
+      "name": "色彩创作串联 LINK-010",
+      "url": "https://github.com/870090934/yingzuo-studio/blob/dev/collaboration/specifications/ColorStudio_R02/workflow.md",
+      "usage": "跨模块快照、保存方案、差异确认；实施状态待验证"
+    },
+    {
+      "name": "S03 ArtDirection V2",
+      "url": "https://github.com/870090934/yingzuo-studio/blob/647074df7ad59f1e47136a9b0687ad5beed92222/collaboration/specifications/s03-art-direction/S03-V2-%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83.md",
+      "usage": "系列简报/继承/镜头例外，首期不批量写回"
+    },
+    {
+      "name": "人物风格完整目录",
+      "url": "https://github.com/870090934/yingzuo-studio/blob/01da7c7efb63e892bb26aae012ffdea54a67e7a9/collaboration/specifications/s03-art-direction/portrait-first/portrait-library-v1/catalog.json",
+      "usage": "实际48条研究坐标，48张主视觉 pending，14条partial"
+    },
+    {
+      "name": "专业服装及Cosplay",
+      "url": "https://github.com/870090934/yingzuo-studio/blob/5d522d3236a73ff18d474070fbd163a2b4263d33/collaboration/specifications/portrait-specialist-modules/wardrobe-styling/README.md",
+      "usage": "既有忠实还原/写实材质转译"
+    },
+    {
+      "name": "静态拍一套",
+      "url": "https://github.com/870090934/yingzuo-studio/pull/59",
+      "usage": "独立逐镜任务/镜头ID/分镜JSON"
+    },
+    {
+      "name": "专业反推V2规则",
+      "url": "https://github.com/870090934/yingzuo-studio/blob/380fe105badced48161c61e4aaca1ae55d11c758/collaboration/specifications/professional-reverse/config-pack-v2/rules.json",
+      "usage": "不自动采用、CAS及保护规则"
+    },
+    {
+      "name": "面部库工程",
+      "url": "https://github.com/870090934/yingzuo-studio/pull/65",
+      "usage": "v0.1.65已集成、真实质量待验证"
+    },
+    {
+      "name": "反推V2工程",
+      "url": "https://github.com/870090934/yingzuo-studio/pull/68",
+      "usage": "v0.1.66已集成、真实识别待验证"
+    },
+    {
+      "name": "专业反推映射",
+      "url": "https://github.com/870090934/yingzuo-studio/pull/67",
+      "usage": "37种子及20夹具，17项依赖上下文"
+    },
+    {
+      "name": "ArtStyle 工程",
+      "url": "https://github.com/870090934/yingzuo-studio/pull/62",
+      "usage": "v0.1.64已集成，真实质量待验证"
+    },
+    {
+      "name": "人物卡2026-10-31原始规格",
+      "url": "https://github.com/870090934/yingzuo-studio/blob/dev/collaboration/specifications/archive/docs/superpowers/specs/2026-10-31-人物卡插件设计.md",
+      "usage": "身份、面部三视图、模板自定义、历史版本与导入导出"
+    },
+    {
+      "name": "v0.1.66人物卡类型",
+      "url": "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/types.ts",
+      "usage": "CharacterCard/CardVersion/Template/IdentitySnapshot/生成快照真实类型"
+    },
+    {
+      "name": "v0.1.66配置器源码",
+      "url": "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/configurator.ts",
+      "usage": "ConfigState/favorites/allow_custom/注册和合法选项验证"
+    },
+    {
+      "name": "v0.1.66模块注册表",
+      "url": "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/parameter-catalog.ts",
+      "usage": "现行专业库注册与保存，非通用可执行插件机制"
+    },
+    {
+      "name": "v0.1.66人物身份快照",
+      "url": "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/domain.ts",
+      "usage": "现行已确认人脸参考的可选输入与版本/快照限制"
+    },
+    {
+      "name": "v0.1.66可编辑保留标签编辑器",
+      "url": "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/ui/PreserveEditor.tsx",
+      "usage": "新增、改名、删除、开关保留标签；两个来源栏与父级状态回调"
+    },
+    {
+      "name": "v0.1.66保留来源与校验",
+      "url": "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/shared/requirements.ts",
+      "usage": "默认标签、每栏30条/每条80字上限、来源冲突规则"
+    },
+    {
+      "name": "v0.1.66继续创作采用",
+      "url": "https://github.com/870090934/yingzuo-studio/blob/1fb343f3b7f1e7a120f19ea91281453c54169df5/src/ui/Continue.tsx",
+      "usage": "PreserveEditor在继续创作的调用、允许变化及与方案快照结合"
+    }
+  ],
+  "known_limitations": [
+    "GitHub source is not current Windows workstation probe",
+    "Agent actual load not verified",
+    "No model-based aesthetic verification",
+    "Draft PR may have implementation already integrated in installer branch; merge status is not functionality status",
+    "New X schemas, samples and tests are proposals, not deployed supported runtime data structures"
+  ],
+  "bundle_version": "1.2.1",
+  "v1_2_additions": {
+    "original_zip_sha256": "44a30027c595ad2f6479639952eaa728a2bd262c7e480ebf8a935abf9285edc1",
+    "actual_read_sha": "1fb343f3b7f1e7a120f19ea91281453c54169df5",
+    "paths": [
+      "AGENTS.md",
+      "src/shared/parameter-help.ts",
+      "src/shared/parameter-catalog.ts",
+      "src/shared/parameter-libraries/camera.json",
+      "src/shared/parameter-libraries/makeup-styling.json",
+      "src/shared/parameter-libraries/image-quality.json"
+    ],
+    "runtimeVerification": "NOT_RUN",
+    "userCreatedAgent": "映作 讲解说明",
+    "distribution": "NOT_SENT"
+  },
+  "distribution_review": {
+    "reviewed_remote_head": "1fb343f3b7f1e7a120f19ea91281453c54169df5",
+    "workstation_and_agent_load": "UNVERIFIED",
+    "original_v1_2_sha256": "e94fa531f7db8b95971acaff1651b479e53b6d53fda07932a533a3727f13b0bb",
+    "distribution": "NOT_SENT"
+  }
+}
