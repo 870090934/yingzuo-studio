@@ -11,6 +11,8 @@ import {rpc} from './api';
 import {blankTemplate} from './Templates';
 import {CountSelect,RatioSelect,VariableFields,modeLabel,variableDefaults} from './Controls';
 import {PreserveEditor,preserveError,preserveOptionsFor} from './PreserveEditor';
+import type {FaceEdit} from '../shared/face-morphology';
+import {FaceEditEditor} from './FaceEditEditor';
 import {ModificationEditor,modificationError} from './ModificationEditor';
 import type {ParameterBlock} from '../shared/parameter-blocks';
 import {artApprovalKey,artChoices,artNeedsApproval,artTargetLabel} from '../shared/art-style/recipe';
@@ -51,6 +53,7 @@ export function Continue({state,creation,modify=false,notify,onClose}:Props){
  const [preserveOptions,setPreserveOptions]=useState<PreserveSelection>(()=>preserveOptionsFor(initialPreserve));
  const [modifications,setModifications]=useState('');
  const [makeupText,setMakeupText]=useState('');
+ const [faceEdit,setFaceEdit]=useState<FaceEdit>();
  const [visualEffect,setVisualEffect]=useState<ParameterBlock>();
  const [visualEffectPanel,setVisualEffectPanel]=useState(false);
  const [editArtStyle,setEditArtStyle]=useState<ParameterBlock>();
@@ -106,9 +109,9 @@ export function Continue({state,creation,modify=false,notify,onClose}:Props){
  async function submit(shotId?:string){
   if(busy||uploading)return;setBusy(true);try{
    if(error)throw new Error(error);
-   if(modify&&!editText&&!editArtStyle&&!modificationReferences.length)throw new Error('请写下本次想修改的内容，或添加带用途的修改参考图');
+   if(modify&&!editText&&!editArtStyle&&!faceEdit&&!modificationReferences.length)throw new Error('请写下本次想修改的内容，或添加带用途的修改参考图');
    if(modify){
-    await rpc('job.create',{request:{kind:'generate',operation:'edit',parentCreationId:creation.id,referenceChoice:'current',mode:'reference',prompt:'',modifications:editText,modificationReferences,editArtStyle,...(artChoice&&artApproved?{artStyleApproval:artApprovalKey(artChoice,artContext)}:{}),preserveFrom:emptyPreserveSelection(),preserve:[],count:1,ratio:creation.snapshot.ratio,batch:'variants',forceNew:true}});
+    await rpc('job.create',{request:{kind:'generate',operation:'edit',parentCreationId:creation.id,referenceChoice:'current',mode:'reference',prompt:'',modifications:editText,modificationReferences,...(faceEdit?{faceEdit}:{}),editArtStyle,...(artChoice&&artApproved?{artStyleApproval:artApprovalKey(artChoice,artContext)}:{}),preserveFrom:emptyPreserveSelection(),preserve:[],count:1,ratio:creation.snapshot.ratio,batch:'variants',forceNew:true}});
    }else{
     const requests=requestsForContinuation(shotId);
     if(requests.length===1)await rpc('job.create',{request:requests[0]});
@@ -190,6 +193,7 @@ export function Continue({state,creation,modify=false,notify,onClose}:Props){
    {makeupText&&<><button className="text-button" disabled={busy} onClick={()=>{setMakeupText('');setMakeupPanel('closed');}}>移除局部妆造</button>
     <details><summary>本次局部妆造正文</summary><textarea aria-label="局部妆造正文" readOnly rows={4} value={makeupText}/></details></>}
   </div>}
+  {modify&&<FaceEditEditor value={faceEdit} onChange={setFaceEdit} disabled={busy||uploading}/>}
   <ModificationEditor modifications={modifications} references={modificationReferences} onChange={setModifications} onReferencesChange={setModificationReferences} baseReferenceIds={baseReferenceIds} mode={mode} disabled={busy} onUploadingChange={setUploading} localEdit={modify}/>
   <div className="actions sticky-actions"><button className="primary" aria-label={modify?'生成局部修改版本':'开始继续创作'} disabled={busy||uploading||!!error} onClick={()=>void submit()}><Icon name="spark"/>{uploading?'图片上传中…':busy?'正在提交…':modify?'生成局部修改版本':`开始继续创作 · ${additional.length?(additional.length+1)+' 套方案 · ':''}${totalCount} 张`}</button><button className="button" onClick={onClose} disabled={busy||uploading}>返回作品</button></div>
  </div></div>}
