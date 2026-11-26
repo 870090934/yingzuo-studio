@@ -3,8 +3,8 @@ import test from 'node:test';
 import {blank, fromPreset, original, validateChoice} from '../src/shared/configurator';
 import {parameterBlocks} from '../src/shared/parameter-blocks';
 import {photographyConfiguratorIds, workspaceParameterLibraries} from '../src/shared/parameter-catalog';
-import {applyScenePreset, makeSceneBlock, previewScene, readSceneTargets, sceneAnchors, sceneEditorState,
-  sceneLibrary, scenePoseIssue, sceneReferenceIssue, SCENE_ID} from '../src/shared/scene-styling';
+import {applyScenePreset, makeSceneBlock, previewScene, readSceneAdoption, readSceneTargets, reconcileSceneHosts,
+  sceneAnchors, sceneEditorState, sceneLibrary, scenePoseIssue, sceneReferenceIssue, SCENE_ID} from '../src/shared/scene-styling';
 
 const preset = (id: string) => sceneLibrary.presets.find(p => p.id === 'SCP_' + id)!;
 const pink = () => fromPreset(preset('PINK'));
@@ -88,4 +88,78 @@ test('serialized scene and linked pose retain stable identity, edited selection,
   assert.throws(()=>parameterBlocks([{...linked,id:'wardrobe_styling'}]),/只可用于姿态/);
   assert.throws(()=>parameterBlocks([{...scene,scene:{...scene.scene,locks:['unknown']}}]),/采用记录无效/);
   assert.throws(()=>readSceneTargets({unexpected:{id:'W01',name:'窗'}}),/引用无效/);
+});
+
+const sceneRecord = (choice = pink(), lockedVariables: string[] = []) =>
+  makeSceneBlock({choice,preset:'',compact:false,lockedVariables}).scene!;
+
+test('legacy scene records read without minting hosts; frozen host records round trip', () => {
+  const legacy = sceneRecord();
+  assert.deepEqual(readSceneAdoption(legacy),legacy);
+  assert.equal(Object.hasOwn(readSceneAdoption(legacy),'hostInstances'),false);
+  assert.equal(Object.hasOwn(sceneEditorState(legacy),'hostInstances'),false);
+  const committed = reconcileSceneHosts(legacy);
+  assert.deepEqual(committed.hostInstances?.map(({field,anchorId})=>[field,anchorId]),[
+    ['opening','W01'], ['primary','S01'],
+  ]);
+  assert.equal(new Set(committed.hostInstances?.map(host=>host.instanceId)).size,2);
+  const frozen = JSON.parse(JSON.stringify(committed));
+  assert.deepEqual(readSceneAdoption(frozen),committed);
+  const block = makeSceneBlock({choice:legacy.choice,preset:'',compact:false});
+  assert.deepEqual(parameterBlocks([{...block,scene:frozen}])?.[0]?.scene,committed);
+  assert.equal(legacy.hostInstances,undefined);
+});
+
+test('host identity survives resetting unapplied edits, repeated adoption, material edits, and locked preset slots', () => {
+  const previous = reconcileSceneHosts(sceneRecord(pink(),['opening']));
+  const previousWindow = previous.hostInstances!.find(host=>host.anchorId==='W01')!;
+  const local = sceneEditorState(previous);
+  local.choice.selections.opening = ['SC_REMOVE_opening'];
+  assert.equal(sceneRecord(local.choice).hostInstances,undefined);
+  const reset = sceneEditorState(previous);
+  assert.deepEqual(reset.choice,previous.choice);
+  assert.deepEqual(reconcileSceneHosts(sceneRecord(reset.choice),previous).hostInstances,previous.hostInstances);
+  reset.choice.selections.wall = ['SC_B_PLASTER'];
+  assert.deepEqual(reconcileSceneHosts(sceneRecord(reset.choice),previous).hostInstances,previous.hostInstances);
+
+  const switched = applyScenePreset(preset('FITTING'),reset);
+  const adopted = reconcileSceneHosts(sceneRecord(switched),previous);
+  assert.deepEqual(adopted.hostInstances?.find(host=>host.field==='opening'),previousWindow);
+  assert.ok(adopted.hostInstances?.some(host=>host.anchorId==='M01'));
+  assert.ok(!adopted.hostInstances?.some(host=>host.anchorId==='S01'));
+});
+
+test('remove, original, and custom override retire hosts; a supplied retired ID cannot return', () => {
+  const previous = reconcileSceneHosts(sceneRecord());
+  const originalHost = previous.hostInstances!.find(host=>host.field==='opening')!;
+  for (const selection of ['SC_REMOVE_opening',original,'SC_W01']) {
+    const choice = pink();
+    choice.selections.opening = [selection];
+    if (selection==='SC_W01') choice.custom_values.opening = '现有场所的自定义门洞';
+    const removed = reconcileSceneHosts(sceneRecord(choice),previous);
+    assert.ok(!removed.hostInstances?.some(host=>host.field==='opening'));
+    const readded = reconcileSceneHosts({...sceneRecord(),hostInstances:[originalHost]},removed);
+    assert.notEqual(readded.hostInstances?.find(host=>host.field==='opening')?.instanceId,originalHost.instanceId);
+    assert.deepEqual(readSceneAdoption(previous),previous);
+  }
+  const newScene = reconcileSceneHosts({...sceneRecord(),hostInstances:[originalHost]});
+  assert.notEqual(newScene.hostInstances?.find(host=>host.field==='opening')?.instanceId,originalHost.instanceId);
+  const window = reconcileSceneHosts(sceneRecord(fromPreset(preset('WINDOW'))),previous);
+  assert.equal(window.hostInstances?.find(host=>host.field==='opening')?.anchorId,'W02');
+  assert.notEqual(window.hostInstances?.find(host=>host.field==='opening')?.instanceId,originalHost.instanceId);
+});
+
+test('read rejects malformed or duplicate instance rows and catalog anchors outside the effective slot', () => {
+  const adopted = reconcileSceneHosts(sceneRecord());
+  const [opening,primary] = adopted.hostInstances!;
+  const fakeId = '00000000-0000-4000-8000-000000000001';
+  for (const hostInstances of [
+    null, [null], [{...opening,instanceId:'W01'}], [{...opening,field:'reflection'}],
+    [{...opening,anchorId:'W02'}], [opening,{...opening,instanceId:fakeId}],
+    [opening,{...primary,instanceId:opening.instanceId}],
+  ]) assert.throws(()=>readSceneAdoption({...adopted,hostInstances}),/场景物件实例记录无效/);
+
+  const choice = pink();
+  choice.custom_values.opening = '一个文字指定的几何开口';
+  assert.throws(()=>readSceneAdoption({...adopted,choice}),/场景物件实例记录无效/);
 });
