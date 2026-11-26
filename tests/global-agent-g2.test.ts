@@ -89,6 +89,14 @@ test('GA21/22 actual IDB abort after first queued put leaves all rows and concur
  assert.equal(unwrap(await h.check(op.operationId)),null);denied(await h.apply(op),'STALE');
  assert.equal((await read<Ledger>(f,lookDraftId)).draft.prompt,'后续编辑');
 });
+test('GA15/21 trusted approval withdrawn during the local transaction aborts all writes',async()=>{
+ const f=await createG2Fixture(),h=f.host(),p=unwrap(await h.preview(f.plan));
+ const op={token:p.token,operationId:'withdrawn'};f.approve(op);
+ const before=await f.store.all('meta'),put=IDBObjectStore.prototype.put;
+ IDBObjectStore.prototype.put=function(...args){const r=put.apply(this,args);f.approve(undefined);return r;};
+ try{denied(await h.apply(op),'DENIED');}finally{IDBObjectStore.prototype.put=put;}
+ assert.deepEqual(await f.store.all('meta'),before);assert.equal(unwrap(await h.check(op.operationId)),null);
+});
 test('GA25 real optical conflict yields a warning, never a synthetic semantic lock',async()=>{
  const f=await createG2Fixture(),h=f.host(),lib=photographyLibraries.camera_variation;
  const choice={selections:{distance:['D09'],shot_size:['S11'],focal_length:['F10']},custom_values:{}};

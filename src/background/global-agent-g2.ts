@@ -106,6 +106,10 @@ function stage(records:Records,edits:readonly Edit[],excluded:readonly string[],
 }
 interface Prepared {auth:AgentAuthority;edits:Edit[];excluded:string[];preview:TransactionPreview;basis:string}
 const basis=(records:Records)=>draftSignature([records.draft,[...records.owners]])!;
+function validAuthority(a:AgentAuthority){
+ return validId(a.workspaceId)&&validId(a.sessionId)&&validId(a.creationKey)&&validId(a.plan?.id)&&
+  Number.isSafeInteger(a.plan?.revision)&&a.plan.revision>=0&&Number.isSafeInteger(a.scopeRevision)&&a.scopeRevision>=0&&Array.isArray(a.owners);
+}
 const journalKey=(workspace:string,session:string,op:string)=>'global-agent:g2:'+JSON.stringify([workspace,session,op]);
 
 /** Isolated entry. Construct with the current workspace's existing DB and trusted UI callbacks.
@@ -117,7 +121,7 @@ export function createAgentTransactions(db:IDBDatabase,getAuthority:()=>AgentAut
  const pending=new Map<string,Prepared>();
  function authority(){
   const a=getAuthority();
-  if(!a||a.workspaceId!==workspaceId||a.sessionId!==sessionId||a.creationKey!==creationKey||
+  if(!a||!validAuthority(a)||a.workspaceId!==workspaceId||a.sessionId!==sessionId||a.creationKey!==creationKey||
    !Number.isFinite(a.expiresAt)||a.expiresAt<=clock())reject('DENIED');
   return structuredClone(a);
  }
