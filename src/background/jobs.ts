@@ -6,8 +6,10 @@ import {sourcePalette} from './palette';
 import {parseProfessionalResult} from '../shared/professional-reverse';
 import {applyReverseResult} from '../shared/visual-analysis';
 import {Store} from './store';
+import {inspectFrozenBudget,prepareBudget,requireLocalBudget,jobScene} from './prompt-budget';
+import type {ShotBudget} from '../shared/prompt-budget';
 import type {CharacterCard,CreateRequest,Creation,Job,NativeImage,NativeJob,Preferences,PreparationKind,Provider,Snapshot,Template} from '../shared/types';
-import {frozenImageBlobs,verifyFrozenSend} from './look-generation';
+import {frozenImageBlobs} from './look-generation';
 import {ACTIVE_STATUSES,assertNoPreviousPhotographyColor,cardSnapshot,clone,creationContext,generationPrompt,generationScene,jobFingerprint,makeSnapshot,makeStoryboardSnapshots,reversePrompt,snapshotReferences,uid} from '../shared/domain';
 import {storyboardDirection,type StoryboardPreview} from '../shared/storyboard';
 import {generationEnvelope} from '../shared/generation-envelope';
@@ -16,6 +18,7 @@ import {preparationNames} from '../shared/preparation';
 import {snapshotArtNeedsApproval} from '../shared/art-style/recipe';
 import {preparationPlan,type PreparationPlan} from '../shared/preparation-snapshot';
 export type JobBridge=Pick<NativeClient,'upload'|'download'|'cancel'>&{
+ prepareUpload?(blob:Blob):Promise<Blob>;
  submit(...args:[...Parameters<NativeClient['submit']>,reverseMode?:'professional']):Promise<NativeJob>;
  query(id:string,recover?:boolean):Promise<NativeJob>;
 };
@@ -32,11 +35,6 @@ function activeAdoption(snapshot?:Snapshot){
  // A reverse dependency replaces the entire generic template text before generation.
  if(!snapshot.prompt.trim())return;
  return snapshot.template?.photography?.modules.find(module=>module.id==='photographic_color')?.choice.adoptedPalette;
-}
-function scenePrompt(job:Job):string {
-  if(job.snapshot.inputs?.recipe===false)return '';
-  if(job.snapshot.generationRecipe)return job.snapshot.prompt;
-  return [job.reversePrompt,job.snapshot.prompt].filter(Boolean).join('\n\n');
 }
 function storyboardJobKey(snapshot:Snapshot):string {
  const shot=snapshot.storyboard!;
@@ -76,6 +74,19 @@ export class JobManager {
   }else{next.finishedAt=current&&!ACTIVE_STATUSES.has(current.status)?current.finishedAt??now:now;if(job.status!=='interrupted'){next.waitingForService=false;next.waitingForTaskId=undefined;}}
   return next;
  });Object.assign(job,saved);this.onChange();}
+ async previewBudget(request:CreateRequest):Promise<ShotBudget[]>{
+  if(request.kind!=='generate')throw Error('提示词预算请使用生图、分镜或作品继续创作入口');
+  const [cards,templates,prefs,creations]=await Promise.all([this.db.all('cards'),this.db.all('templates'),this.preferences(),this.db.all('creations')]);
+  const snapshots=request.storyboard?makeStoryboardSnapshots(request,cards,templates,prefs,creations,true):
+   [makeSnapshot(request,cards,templates,prefs,creations,{budgetPreview:true})];
+  const rows:ShotBudget[]=[];
+  for(const snapshot of snapshots){
+   await this.freezePalette(snapshot);
+   if(snapshot.storyboard)rows.push(await inspectFrozenBudget(this.db,snapshot));
+   else for(let index=0;index<snapshot.count;index++)rows.push(await inspectFrozenBudget(this.db,snapshot,{index}));
+  }
+  return rows;
+ }
  async storyboardPreview(request:CreateRequest):Promise<StoryboardPreview[]>{
   const [cards,templates,prefs,creations]=await Promise.all([this.db.all('cards'),this.db.all('templates'),this.preferences(),this.db.all('creations')]);
   const snapshots=makeStoryboardSnapshots(request,cards,templates,prefs,creations);
@@ -355,7 +366,7 @@ export class JobManager {
   }finally{this.pumping=false;if(this.pumpAgain){this.pumpAgain=false;void this.pump();}}
  }
  private async checkCancelled(j:Job){if(this.cancelling.has(j.id)||(await this.db.get('jobs',j.id))?.status==='cancelled')throw new Error('任务已取消');}
- private async images(j:Job,ids:string[],sourceId?:string,modificationStart=ids.length):Promise<NativeImage[]>{const out:NativeImage[]=[];
+ private async reverseImages(j:Job):Promise<NativeImage[]>{const out:NativeImage[]=[];
   if(j.snapshot.frozenLook){
    const look=j.snapshot.frozenLook,blobs=await frozenImageBlobs(this.db,look);
    for(const [i,blob] of blobs.entries()){
@@ -364,7 +375,11 @@ export class JobManager {
    }
    return out;
   }
-  for(const [index,id] of ids.entries()){const blob=(await this.db.get('images',id))?.blob;if(!blob)throw new Error('参考图已丢失');const inputs=j.snapshot.inputs,derivedStart=inputs?.source&&j.snapshot.sourceId?1+(inputs.extraSourceIds?.length??0):0,derivedEnd=derivedStart+Number(!!(inputs?.decompose&&inputs.decomposeId))+(inputs?.decompose?inputs.extraDecomposeIds?.length??0:0)+(inputs?.white?inputs.extraWhiteIds?.length??0:0)+Number(!!(inputs?.white&&inputs.whiteId))+Number(!!(inputs?.sketch&&inputs.sketchId));const derived=!!inputs&&index>=derivedStart&&index<derivedEnd;out.push({key:await this.connection(j).upload(blob),role:index<derivedStart||index===0&&id===sourceId||derived||index>=modificationStart?'source':'identity'});}return out;}
+  const image=j.snapshot.sourceId&&await this.db.get('images',j.snapshot.sourceId);
+  if(!image)throw Error('参考图已丢失');
+  await this.checkCancelled(j);
+  return [{key:await this.connection(j).upload(image.blob),role:'source'}];
+ }
  private async wait(j:Job,id:string):Promise<NativeJob>{
   while(true){
    await this.checkCancelled(j);const r=await this.connection(j).query(id);if(r.evolinkReceipt)j.evolinkReceipt=r.evolinkReceipt;
@@ -384,7 +399,7 @@ export class JobManager {
    if(sibling){j.reversePrompt=sibling.reversePrompt;j.analysis=sibling.analysis;return;}
   }
   const prompt=reversePrompt(j.snapshot);
-  const refs=await this.images(j,[j.snapshot.sourceId!],j.snapshot.sourceId);
+  const refs=await this.reverseImages(j);
   await this.checkCancelled(j);
   j.nativeReverseId=uid();j.status='reversing';j.stage=j.snapshot.reverseMode?'正在分析专业参数':'正在反推图片';
   await this.save(j);await this.checkCancelled(j);
@@ -402,12 +417,19 @@ export class JobManager {
    if((j.kind==='reverse'||j.kind==='quick')&&!(j.snapshot.reverseMode?j.professionalResult:j.reversePrompt))await this.runReverse(j);
    if(j.kind==='reverse'){j.status='done';j.stage='反推完成';await this.save(j);return;}
    await this.checkCancelled(j);
-   const ids=snapshotReferences(j.snapshot);
-   const prompt=generationScene(j.snapshot,scenePrompt(j),j.index);
-   const finalPrompt=generationPrompt(j.snapshot,prompt,j.index);await verifyFrozenSend(j.snapshot,finalPrompt);
-   const refs=await this.images(j,ids,(j.snapshot.inputs?j.snapshot.inputs.source:j.snapshot.mode==='reference')?j.snapshot.sourceId:undefined,ids.length-(j.snapshot.modificationReferences?.length??0));await this.checkCancelled(j);
-   if(j.snapshot.frozenLook&&generationEnvelope(j.snapshot.provider,finalPrompt,refs,j.snapshot.ratio)!==j.snapshot.frozenLook.channelText)throw Error('通道提交正文与冻结记录不一致，请重新预览');
-   j.nativeId=uid();j.effectivePrompt=generationEnvelope(j.snapshot.provider,finalPrompt,refs,j.snapshot.ratio,j.nativeId);j.status='generating';j.stage=j.snapshot.operation==='edit'?'正在局部修改图片':'正在生成图片';await this.save(j);
+   // Allocate the actual web marker before measuring. An unsubmitted attempt has no persisted channel ID.
+   const attemptId=uid(),bridge=this.connection(j);
+   const measured=await prepareBudget(this.db,j.snapshot,{index:j.index,reversePrompt:j.reversePrompt,attemptId},
+    bridge.prepareUpload?.bind(bridge));
+   requireLocalBudget(measured.report);
+   const finalPrompt=measured.prompt,refs:NativeImage[]=[];
+   if(j.snapshot.frozenLook&&generationEnvelope(j.snapshot.provider,finalPrompt,measured.report.orderedImages,j.snapshot.ratio)!==j.snapshot.frozenLook.channelText)throw Error('通道提交正文与冻结记录不一致，请重新预览');
+   for(const image of measured.report.orderedImages){
+    await this.checkCancelled(j);
+    refs.push({role:image.role,key:await bridge.upload(measured.blobs[image.ordinal-1]!)});
+   }
+   await this.checkCancelled(j);
+   j.nativeId=attemptId;j.effectivePrompt=measured.envelope;j.status='generating';j.stage=j.snapshot.operation==='edit'?'正在局部修改图片':'正在生成图片';await this.save(j);
    await this.checkCancelled(j);await this.connection(j).submit(j.nativeId,'generate',finalPrompt,refs,j.snapshot.ratio,j.snapshot.evolink);if(this.cancelling.has(j.id))await this.connection(j).cancel(j.nativeId);
    await this.finish(j,await this.wait(j,j.nativeId));
   }catch(e){await this.fail(j,e);}
@@ -429,7 +451,7 @@ export class JobManager {
   if(isFaceCandidate(j.snapshot)&&r.outputs.length!==1)throw new InvalidImageResultError('每个候选任务只接受一张独立原照，请核对结果');
   if(j.snapshot.preparation&&r.outputs.length!==1)throw new InvalidImageResultError('加工任务必须只返回一张有效图片，请核对后重试');
   if(j.status!=='done'){j.status='generating';j.stage='正在保存图片';j.progressPhase='saving';j.waitingForService=false;await this.save(j);}
-  const base=j.snapshot.operation==='edit'?([j.snapshot.modifications,j.snapshot.faceEdit&&faceEditText(j.snapshot.faceEdit)].filter(Boolean).join('\n')||'按修改参考图调整'):generationScene(j.snapshot,scenePrompt(j),j.index);
+  const base=j.snapshot.operation==='edit'?([j.snapshot.modifications,j.snapshot.faceEdit&&faceEditText(j.snapshot.faceEdit)].filter(Boolean).join('\n')||'按修改参考图调整'):generationScene(j.snapshot,jobScene(j.snapshot,j.reversePrompt),j.index);
   const prompt=[base,storyboardDirection(j.snapshot,true)].filter(Boolean).join('\n\n');
   for(const output of r.outputs){
    // 下载前检查已有任务输出，防止断线核对重复写入作品。

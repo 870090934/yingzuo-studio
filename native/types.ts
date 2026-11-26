@@ -1,9 +1,9 @@
-import {MAX_VISUAL_INPUTS} from '../src/shared/types.ts';
+import {MAX_VISUAL_INPUTS,LOCAL_IMAGE_BYTES} from '../src/shared/types.ts';
 export const VERSION = '0.1.9';
 export const PROTOCOL_VERSION = 1;
 export const MAX_FRAME = 1024 * 1024;
 export const CHUNK_BYTES = 192 * 1024;
-export const MAX_IMAGE_BYTES = 20 * 1024 * 1024;
+export const MAX_IMAGE_BYTES = LOCAL_IMAGE_BYTES;
 export const MAX_IMAGES = MAX_VISUAL_INPUTS;
 export type ImageMime = 'image/png' | 'image/jpeg' | 'image/webp';
 export type ImageRef = {key: string; role: 'source' | 'identity'};

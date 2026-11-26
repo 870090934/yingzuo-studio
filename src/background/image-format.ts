@@ -1,3 +1,4 @@
+import {LOCAL_IMAGE_BYTES} from '../shared/types';
 const text=(bytes:Uint8Array,start:number,end:number)=>String.fromCharCode(...bytes.subarray(start,end));
 /** File extensions and server Content-Type are hints; inspect the image bytes. */
 export function imageFormat(bytes:Uint8Array):string|undefined {
@@ -13,7 +14,7 @@ function completeContainer(bytes:Uint8Array,mime:string):boolean {
  if(mime==='image/webp')return new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength).getUint32(4,true)+8===bytes.length&&['VP8 ','VP8L','VP8X'].includes(text(bytes,12,16));
  return false;
 }
-export async function normalizeImage(blob:Blob,limit=20*1024*1024):Promise<Blob> {
+export async function normalizeImage(blob:Blob,limit=LOCAL_IMAGE_BYTES):Promise<Blob> {
  if(!blob.size||blob.size>limit)throw new Error('图片为空或超过大小限制');
  const bytes=new Uint8Array(await blob.arrayBuffer()),mime=imageFormat(bytes);if(!mime)throw new Error('无法识别图片内容，请将原图另存为 PNG、JPG 或 WebP 后重试');
  if(completeContainer(bytes,mime))return blob.type===mime?blob:new Blob([bytes],{type:mime});
