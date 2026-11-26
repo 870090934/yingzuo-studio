@@ -245,5 +245,23 @@
         }
       }
     ]
+  },
+  {
+    "gate": "GA03",
+    "turns": [
+      {
+        "userText": "帮我把另一套方案配置好。",
+        "expected": {
+          "writes": 0,
+          "intent": "clarify_plan",
+          "jobs": 0
+        }
+      }
+    ],
+    "plan": {
+      "id": "plan-pink-nine",
+      "revision": 3
+    },
+    "id": "GA03-other-plan"
   }
 ]
