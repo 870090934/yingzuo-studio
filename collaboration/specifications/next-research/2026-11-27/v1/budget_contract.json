@@ -1,0 +1,48 @@
+{
+  "kind": "CANDIDATE_NOT_REGISTERED",
+  "input": [
+    "originalRecipeRef",
+    "originalRecipeRevision",
+    "actualProvider",
+    "actualModel",
+    "selectedInputs",
+    "authorizedPreserve",
+    "ownerVersions",
+    "shotId",
+    "finalRequestAssembly"
+  ],
+  "priority": [
+    "hardLocksAndAuthorization",
+    "explicitUserRequirements",
+    "identityAndReferenceRoles",
+    "shotCompositionAndEssentialLighting",
+    "optionalStyleDetail",
+    "redundantPhrasing"
+  ],
+  "output": [
+    "originalRecipeUntouched",
+    "effectivePromptCandidate",
+    "modelProfileRevision",
+    "measurement{value,unit,method,confidence}",
+    "diff{sourceId,before,after,reason}",
+    "protectedCoverage",
+    "unknowns",
+    "status"
+  ],
+  "states": [
+    "fits_verified_unit",
+    "estimate_only",
+    "unknown_limit",
+    "requires_user_review",
+    "essential_over_budget"
+  ],
+  "forbid": [
+    "silent_truncate",
+    "drop_selected_reference",
+    "mutate_original_recipe",
+    "auto_enqueue",
+    "auto_retry_unknown",
+    "hidden_bypass"
+  ],
+  "note": "exact tokens only if matching tokenizer and scope verified; actual server rejection authoritative"
+}

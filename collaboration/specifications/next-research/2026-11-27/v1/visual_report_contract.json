@@ -1,0 +1,46 @@
+{
+  "kind": "REPORT_TEMPLATE_NOT_RUNTIME",
+  "required": [
+    "taskId",
+    "candidateSha",
+    "engineer",
+    "professionalReviewer",
+    "engineeringStatus",
+    "visualStatus",
+    "ownerReviewStatus",
+    "authorization",
+    "cases",
+    "issues",
+    "limitations"
+  ],
+  "caseFields": [
+    "caseId",
+    "controlVariables",
+    "changedVariables",
+    "expected",
+    "protectedItems",
+    "actualModel",
+    "effectivePromptRef",
+    "referenceRoles",
+    "outputRef",
+    "visibleEvidence",
+    "status",
+    "confidence"
+  ],
+  "statuses": [
+    "PASS",
+    "PARTIAL",
+    "FAIL",
+    "NOT_RUN",
+    "UNREVIEWABLE",
+    "BLOCKED_AUTH"
+  ],
+  "rules": {
+    "generationProof": "actual decodable image and matching job receipt",
+    "paidCalls": "explicit existing authorization only",
+    "privateUserMaterials": false,
+    "visualJudgment": "uncertainty required",
+    "finalApproval": "owner",
+    "automaticSoftwareFeature": false
+  }
+}
