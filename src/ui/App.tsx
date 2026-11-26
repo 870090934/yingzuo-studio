@@ -4,7 +4,7 @@ import {draftSignature} from '../shared/draft-comparison';
 import type {LookGenerationPreview} from '../shared/portrait-look';
 import {LookFreezeDetails} from './portrait-look/LookFreezeDetails';
 import type {ParameterBlock} from '../shared/parameter-blocks';
-import {VISUAL_EFFECTS_ID} from '../shared/visual-effects';
+import {effectSceneIssue,VISUAL_EFFECTS_ID,type EffectSceneSelection} from '../shared/visual-effects';
 import {ART_STYLE_ID} from '../shared/art-style/catalog';
 import {artApprovalKey,artChoices,artContextIssue,artNeedsApproval,artTargetLabel,type ArtContext} from '../shared/art-style/recipe';
 import {ArtStyleEditor} from './ArtStyleEditor';
@@ -227,14 +227,15 @@ function Workbench(){
   }
   adoptDraft(normalizeDraft(saved.draft));await refresh();
  };
- async function commitSpecialistBlock(id:string,block:ParameterBlock|undefined,expected:string){
+ async function commitSpecialistBlock(id:string,block:ParameterBlock|undefined,expected:string,sceneSelection?:EffectSceneSelection){
   if(!await flushDraft())throw Error('草稿已发生冲突，请先核对工作台草稿');
   const latest=await getState(),old=normalizeDraft(latest.draft);
   if(colorVersion(latest,old)!==expected||colorVersion(stateRef.current!,localDraft.current)!==expected)throw Error('人物或草稿已更新，请重新打开专业配置');
   const inputs=currentInputs(),parameters=(inputs.parameters??[]).filter(item=>item.id!==id);
+  const specialistAdoption=sceneSelection?{kind:'sceneEffect',selection:sceneSelection}:block?.id===SCENE_ID?{kind:'scene'}:undefined;
   const saved=await rpc<{saved:boolean;draft:WorkbenchDraft}>('draft.save',{
    ...old, inputs:{...inputs,parameters:block?[...parameters,block]:parameters}, expectedDraft:old,
-   expectedCharacter:latest.prefs.quick.characterId
+   expectedCharacter:latest.prefs.quick.characterId,...(specialistAdoption?{specialistAdoption}:{})
   });
   if(!saved.saved)throw Error('草稿版本已变化，请重新打开专业配置');
   adoptDraft(normalizeDraft(saved.draft));await refresh();
@@ -404,6 +405,8 @@ function Workbench(){
     hasRecipe:!!sceneText.trim()||upcoming&&outputs.includes('reverse'),preserve:preserveFrom});
    if(issue)return issue;
   }
+  const effectIssue=effectSceneIssue(inputs.parameters?.find(block=>block.id===VISUAL_EFFECTS_ID),scene);
+  if(effectIssue)return effectIssue;
   const poseBlock=inputs.parameters?.find(block=>block.id===POSE_LIBRARY_ID);
   if(poseBlock){
    const upcoming=kind==='pipeline';
@@ -769,9 +772,9 @@ function Workbench(){
     changeInputs({parameters:currentInputs().parameters?.filter(block=>block.id!==POSE_LIBRARY_ID)});
     if(!await flushDraft())throw Error('草稿与其他窗口有冲突，请回到工作台选择草稿');
     notify('已移除本次姿态与表演');
-   }catch(error){notify((error as Error).message,true);}}}} notify={notify} onApply={async(block,append)=>{
+   }catch(error){notify((error as Error).message,true);}}}} notify={notify} onApply={async(block,append,sceneSelection)=>{
    if(block.id===WARDROBE_ID||block.id===SCENE_ID||block.id===VISUAL_EFFECTS_ID){
-    await commitSpecialistBlock(block.id,block,dialog.expected);notify(block.name+'已应用到本次生图');setDialog(undefined);return;
+    await commitSpecialistBlock(block.id,block,dialog.expected,sceneSelection);notify(block.name+'已应用到本次生图');setDialog(undefined);return;
    }
    if(block.id==='photographic_color'){
     await commitColor(block,append,dialog.expected);notify(append?'摄影色彩已追加到正文':'已应用摄影色彩');setDialog(undefined);return;
