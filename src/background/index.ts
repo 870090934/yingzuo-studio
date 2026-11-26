@@ -1,4 +1,5 @@
 import {snapshotArtNeedsApproval} from '../shared/art-style/recipe';
+import {faceDesignSource} from '../shared/face-morphology';
 import {planLookGeneration} from './look-generation';
 import {same,LookDraft} from './look-draft';
 import {LookWriter} from './look-write';
@@ -279,7 +280,18 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
   const v=m.card;if(typeof v?.name!=='string'||!v.name.trim()||!Array.isArray(v.sourceIds)||v.sourceIds.length<1||v.sourceIds.length>5||new Set(v.sourceIds).size!==v.sourceIds.length||!v.sourceIds.includes(v.mainSourceId))throw new Error('请填写人物名称，上传1–5张照片并选择主参考');
   for(const id of v.sourceIds)if(!await store.get('images',id))throw new Error('源照片不存在');const old=v.id?await store.get('cards',v.id):undefined;
   if(v.referenceAssetIds!==undefined){const allowed=new Set([...v.sourceIds,...old?.versions.filter(x=>x.confirmed).map(x=>x.assetId)??[]]);if(!Array.isArray(v.referenceAssetIds)||v.referenceAssetIds.length>5||new Set(v.referenceAssetIds).size!==v.referenceAssetIds.length||v.referenceAssetIds.some((id:unknown)=>typeof id!=='string'||!allowed.has(id)))throw new Error('人物参考选择无效，请选择已保存原照或已确认三视图，最多5张');}
-  const c:CharacterCard={id:old?.id??uid(),name:v.name.trim().slice(0,80),tags:Array.isArray(v.tags)?v.tags.filter((s:unknown)=>typeof s==='string').slice(0,20):[],description:String(v.description??'').slice(0,4000),sourceIds:v.sourceIds,mainSourceId:v.mainSourceId,versions:old?.versions??[],activeVersionId:old?.activeVersionId,referenceAssetIds:v.referenceAssetIds===undefined?old?.referenceAssetIds:[...v.referenceAssetIds],createdAt:old?.createdAt??Date.now(),updatedAt:Date.now()};const saved=await store.mutate('cards',c.id,current=>({...c,versions:current?.versions??[],activeVersionId:current?.activeVersionId,referenceAssetIds:v.referenceAssetIds===undefined?current?.referenceAssetIds:c.referenceAssetIds}));await broadcast();return saved;
+  let faceDesign:CharacterCard['faceDesign'];
+  if(m.faceDesignAssetId!==undefined){
+   if(v.id||v.sourceIds.length!==1||v.mainSourceId!==m.faceDesignAssetId)throw Error('选中的候选需作为新人物卡唯一主原照');
+   const asset=await store.get('assets',v.mainSourceId);
+   const creation=asset?.creationId&&await store.get('creations',asset.creationId);
+   if(asset?.kind!=='result'||asset.deletedAt||!creation||creation.assetId!==asset.id)throw Error('这张候选作品已不可用，请重新选择');
+   faceDesign=faceDesignSource(creation);
+  }
+  const c:CharacterCard={...(faceDesign?{faceDesign}:{}),id:old?.id??uid(),name:v.name.trim().slice(0,80),tags:Array.isArray(v.tags)?v.tags.filter((s:unknown)=>typeof s==='string').slice(0,20):[],description:String(v.description??'').slice(0,4000),sourceIds:v.sourceIds,mainSourceId:v.mainSourceId,versions:old?.versions??[],activeVersionId:old?.activeVersionId,referenceAssetIds:v.referenceAssetIds===undefined?old?.referenceAssetIds:[...v.referenceAssetIds],createdAt:old?.createdAt??Date.now(),updatedAt:Date.now()};const saved=await store.mutate('cards',c.id,current=>{
+   const origin=c.faceDesign??current?.faceDesign;
+   return {...c,...(origin&&c.sourceIds.includes(origin.assetId)?{faceDesign:origin}:{}),versions:current?.versions??[],activeVersionId:current?.activeVersionId,referenceAssetIds:v.referenceAssetIds===undefined?current?.referenceAssetIds:c.referenceAssetIds};
+  });await broadcast();return saved;
  }
  case 'card.confirm':{const c=await store.mutate('cards',m.id,c=>{if(!c)throw new Error('找不到人物卡');const v=c.versions.find(v=>v.id===m.versionId);if(!v)throw new Error('找不到人物版本');v.confirmed=true;return {...c,activeVersionId:v.id,referenceAssetIds:[v.assetId],updatedAt:Date.now()};});await broadcast();return c;}
  case 'card.trash':{const c=await store.get('cards',m.id);if(c){c.deletedAt=m.restore?undefined:Date.now();await store.put('cards',c);const p=await prefs();if(!m.restore&&p.quick.characterId===c.id){p.quick.characterId='';await savePrefs(p);}}await broadcast();return true;}

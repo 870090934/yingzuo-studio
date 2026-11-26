@@ -1,3 +1,4 @@
+import {readFaceDesignSource,readFaceEdit} from '../shared/face-morphology';
 import {approvedLibraries,checkModule,checkPhotographyBatch,paletteReviewNote,photographyReviewNote,type ModuleSelection,type PhotographyRegistry} from '../shared/photography-registry';
 import {blank,original,type Fields,type Library} from '../shared/configurator';
 import {matchesAdoption,validateAdoption,type AdoptedPalette} from '../shared/color/photographic';
@@ -188,7 +189,7 @@ function validateManifest(m:Manifest):void {
  const assets=new Set(m.assets.map(a=>a.id)),cards=new Set(m.cards.map(c=>c.id)),creations=new Set(m.creations.map(c=>c.id));
  const requireAsset=(id:string)=>{if(!assets.has(id))throw new Error('备份存在丢失的图片引用');};
  for(const a of m.assets){if(!['source','result','portrait'].includes(a.kind)||!['image/png','image/jpeg','image/webp'].includes(a.mime)||typeof a.name!=='string'||!Array.isArray(a.tags)||a.width<=0||a.height<=0)throw new Error('图片记录无效');if(!m.images.some(i=>i.id===a.id))throw new Error('图片文件清单不完整');}
- for(const c of m.cards){if(!Array.isArray(c.sourceIds)||c.sourceIds.length<1||c.sourceIds.length>5||!Array.isArray(c.versions)||!c.sourceIds.includes(c.mainSourceId)||typeof c.name!=='string')throw new Error('人物卡记录无效');c.sourceIds.forEach(requireAsset);c.versions.forEach(v=>{if(!safeId(v.id))throw new Error('人物版本无效');requireAsset(v.assetId);});if(c.activeVersionId&&!c.versions.some(v=>v.id===c.activeVersionId&&v.confirmed))throw new Error('人物卡当前版本无效');}
+ for(const c of m.cards){if(!Array.isArray(c.sourceIds)||c.sourceIds.length<1||c.sourceIds.length>5||!Array.isArray(c.versions)||!c.sourceIds.includes(c.mainSourceId)||typeof c.name!=='string')throw new Error('人物卡记录无效');c.sourceIds.forEach(requireAsset);if(c.faceDesign!==undefined)c.faceDesign=readFaceDesignSource(c.faceDesign,c.sourceIds);c.versions.forEach(v=>{if(!safeId(v.id))throw new Error('人物版本无效');requireAsset(v.assetId);});if(c.activeVersionId&&!c.versions.some(v=>v.id===c.activeVersionId&&v.confirmed))throw new Error('人物卡当前版本无效');}
  const registry=approvedLibraries(m.parameterLibraries??[]);
  for(const t of m.templates)checkArchivedTemplate(t,registry);
  for(const c of m.cards)if(c.referenceAssetIds!==undefined){const allowed=new Set([...c.sourceIds,...c.versions.filter(v=>v.confirmed).map(v=>v.assetId)]);if(!Array.isArray(c.referenceAssetIds)||c.referenceAssetIds.length>5||new Set(c.referenceAssetIds).size!==c.referenceAssetIds.length||c.referenceAssetIds.some(id=>!allowed.has(id)))throw new Error('人物参考选择无效');}
@@ -197,6 +198,10 @@ function validateManifest(m:Manifest):void {
  const templatesById=new Map(m.templates.map(t=>[t.id,t]));
  for(const entry of [...m.jobs,...m.creations]){
   const s=entry.snapshot;
+  if(s.faceEdit!==undefined){
+   if(s.operation!=='edit'||s.storyboard||s.preparation)throw Error('面部调整快照无效');
+   s.faceEdit=readFaceEdit(s.faceEdit);
+  }
   if(s.storyboard!==undefined){
    const shot=readFrozenStoryboard(s.storyboard);
    if(s.batch!=='series'||s.operation==='edit'||s.preparation||s.frozenLook||!s.inputs||!storyboardRatios.includes(s.ratio)||s.count!==shot.total||
@@ -360,7 +365,7 @@ export async function importBackup(db:Store,bytes:Uint8Array,policy:'keep'|'copy
 
  for(const table of ['assets','cards','templates','jobs','creations'] as const){counts[table]=0;for(const v of m[table]){if(policy==='keep'&&existing[table].has(v.id))continue;let value:any={...v,id:remap(table,v.id)};
   if(table==='assets'){value.creationId=value.creationId&&remap('creations',value.creationId);const i=m.images.find(i=>i.id===v.id)!;ops.push({table:'images',value:{id:value.id,blob:new Blob([files[i.path] as BlobPart],{type:i.mime}),thumb:new Blob([files[i.thumbPath] as BlobPart],{type:'image/webp'})}});}
-  if(table==='cards'){value.sourceIds=value.sourceIds.map((id:string)=>remap('assets',id));value.mainSourceId=remap('assets',value.mainSourceId);value.referenceAssetIds=value.referenceAssetIds?.map((id:string)=>remap('assets',id));value.versions=value.versions.map((x:any)=>({...x,assetId:remap('assets',x.assetId)}));}
+  if(table==='cards'){value.sourceIds=value.sourceIds.map((id:string)=>remap('assets',id));value.mainSourceId=remap('assets',value.mainSourceId);if(value.faceDesign)value.faceDesign={...value.faceDesign,assetId:remap('assets',value.faceDesign.assetId),creationId:remap('creations',value.faceDesign.creationId)};value.referenceAssetIds=value.referenceAssetIds?.map((id:string)=>remap('assets',id));value.versions=value.versions.map((x:any)=>({...x,assetId:remap('assets',x.assetId)}));}
   if(table==='jobs'){value.preparationKey=undefined;value.dependencies=value.dependencies?.map((d:any)=>({...d,jobId:remap('jobs',d.jobId)}));value.retryOf=value.retryOf&&remap('jobs',value.retryOf);value.snapshot=snapshot(value.snapshot);value.importedArtStyle=snapshotArtNeedsApproval(value.snapshot)?true:undefined;value.resultIds=value.resultIds.map((id:string)=>remap('assets',id));value.characterTargetId=value.characterTargetId&&remap('cards',value.characterTargetId);if(policy==='copy'){if(!groups.has(value.groupId))groups.set(value.groupId,uid());value.groupId=groups.get(value.groupId);}if(['queued','loading','reversing','generating'].includes(value.status)){value.status='interrupted';value.stage='从备份恢复，需手动核对原任务；无法核对时请勿重发';}}
   if(table==='creations'){value.snapshot=snapshot(value.snapshot);value.assetId=remap('assets',value.assetId);value.jobId=remap('jobs',value.jobId);value.parentId=value.parentId&&remap('creations',value.parentId);value.actualReferenceIds=value.actualReferenceIds.map((id:string)=>remap('assets',id));}
   ops.push({table,value});counts[table]++;

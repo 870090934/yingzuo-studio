@@ -1,0 +1,971 @@
+{
+  "library_id": "face_morphology",
+  "name": "面部形态与五官",
+  "version": "1.0.0",
+  "parameter_guide": "# 面部形态与五官\n## 选择可见结构\n面型、五官和软组织体积可分别选择、锁定与清除。新面孔按正面、45°与侧面的可见特点描述。\n## 保持人物身份\n使用人物卡时，身份以已选照片为准。已有作品的结构改变在「修改这张」中指定部位、方向和幅度。\n## 搭配妆发\n面部几何、肤质、妆容、发型、表情和摄影角度各自设置。候选页支持选择三套独立条件。",
+  "template": {
+    "prefix": "以下只描述本次所选的面部结构。维持成年外观、自然解剖与未选部位的独立设定；妆发、肤质、表演和照明沿用实际选项。",
+    "suffix": ""
+  },
+  "default_selections": {
+    "outline": []
+  },
+  "variables": [
+    {
+      "id": "outline",
+      "name": "脸部轮廓",
+      "group": "整体与面部比例",
+      "description": "Facial outline",
+      "control_content": "沿两侧外缘控制上、中、下段的收放。",
+      "technical_notes": "轮廓明暗、刘海遮挡和头身比例由各自模块处理。",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": false,
+      "options": [
+        {
+          "id": "FM_OUTLINE_OVAL",
+          "name": "柔椭圆",
+          "short_prompt": "柔椭圆脸部外缘",
+          "prompt": "正面额颞、颧侧到下颌逐段圆缓收束，外缘形成连续椭圆。",
+          "description": "正面额颞、颧侧到下颌逐段圆缓收束，外缘形成连续椭圆。"
+        },
+        {
+          "id": "FM_OUTLINE_TAPER",
+          "name": "下段渐收",
+          "short_prompt": "颧侧以下逐渐收束",
+          "prompt": "正面额颞至颧侧较舒展，颧侧以下逐渐收向窄而有体积的下段。",
+          "description": "正面额颞至颧侧较舒展，颧侧以下逐渐收向窄而有体积的下段。"
+        },
+        {
+          "id": "FM_OUTLINE_RECT",
+          "name": "上下段宽度接近",
+          "short_prompt": "额颞与下段宽度接近",
+          "prompt": "正面额颞、颧侧和下段宽度较接近，侧缘走向清楚，保持自然转折。",
+          "description": "正面额颞、颧侧和下段宽度较接近，侧缘走向清楚，保持自然转折。"
+        }
+      ]
+    },
+    {
+      "id": "face_width",
+      "name": "面部宽度",
+      "group": "整体与面部比例",
+      "description": "Facial width",
+      "control_content": "只改变相对于面长的宽度。",
+      "technical_notes": "在等机位和面部朝向下比较，保留头身比例。",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": false,
+      "options": [
+        {
+          "id": "FM_WIDTH_NARROW",
+          "name": "偏窄",
+          "short_prompt": "相对面长偏窄",
+          "prompt": "正面面部较窄，头部整体尺寸、面部长短与既定五官位置保持各自设定。",
+          "description": "正面面部较窄，头部整体尺寸、面部长短与既定五官位置保持各自设定。"
+        },
+        {
+          "id": "FM_WIDTH_MID",
+          "name": "适中",
+          "short_prompt": "面宽适中",
+          "prompt": "正面面宽相对于面长居中，上下段保留正常软组织过渡。",
+          "description": "正面面宽相对于面长居中，上下段保留正常软组织过渡。"
+        },
+        {
+          "id": "FM_WIDTH_BROAD",
+          "name": "偏宽",
+          "short_prompt": "相对面长较舒展",
+          "prompt": "正面脸部横向舒展，面部长度、头身比例、镜头透视保持各自设定。",
+          "description": "正面脸部横向舒展，面部长度、头身比例、镜头透视保持各自设定。"
+        }
+      ]
+    },
+    {
+      "id": "midface_length",
+      "name": "面中长度",
+      "group": "整体与面部比例",
+      "description": "Midface length",
+      "control_content": "控制眼下至鼻底之间的纵向距离关系。",
+      "technical_notes": "高低机位与仰俯会改变其投影。",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": false,
+      "options": [
+        {
+          "id": "FM_MID_SHORT",
+          "name": "偏短",
+          "short_prompt": "眼下至鼻底偏短",
+          "prompt": "眼下沿至鼻底之间的面中纵段偏紧凑，保留鼻尖造型与已设下庭。",
+          "description": "眼下沿至鼻底之间的面中纵段偏紧凑，保留鼻尖造型与已设下庭。"
+        },
+        {
+          "id": "FM_MID_MID",
+          "name": "适中",
+          "short_prompt": "面中纵段适中",
+          "prompt": "眼下至鼻底的距离适中，与鼻底以下的下庭保持自然关系。",
+          "description": "眼下至鼻底的距离适中，与鼻底以下的下庭保持自然关系。"
+        },
+        {
+          "id": "FM_MID_LONG",
+          "name": "偏长",
+          "short_prompt": "面中相对较长",
+          "prompt": "眼下到鼻底有较长的纵向过渡，保留脸侧横宽和其余五官形态。",
+          "description": "眼下到鼻底有较长的纵向过渡，保留脸侧横宽和其余五官形态。"
+        }
+      ]
+    },
+    {
+      "id": "lower_face_length",
+      "name": "下庭长度",
+      "group": "整体与面部比例",
+      "description": "Lower facial height",
+      "control_content": "从鼻底至颏端，包含口周和颏。",
+      "technical_notes": "单独控制颏端用颏长。",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": false,
+      "options": [
+        {
+          "id": "FM_LOWER_SHORT",
+          "name": "紧凑下庭",
+          "short_prompt": "鼻底至颏端紧凑",
+          "prompt": "鼻底至颏端纵向相对紧凑，口周到颏端保持连贯体积。",
+          "description": "鼻底至颏端纵向相对紧凑，口周到颏端保持连贯体积。"
+        },
+        {
+          "id": "FM_LOWER_MID",
+          "name": "适中下庭",
+          "short_prompt": "下庭纵向适中",
+          "prompt": "鼻底、唇口与颏端之间空间适中，不强制三庭等长。",
+          "description": "鼻底、唇口与颏端之间空间适中，不强制三庭等长。"
+        },
+        {
+          "id": "FM_LOWER_LONG",
+          "name": "舒展下庭",
+          "short_prompt": "鼻底至颏端舒展",
+          "prompt": "鼻底至颏端之间纵向舒展，唇和颏保持自然过渡。",
+          "description": "鼻底至颏端之间纵向舒展，唇和颏保持自然过渡。"
+        }
+      ]
+    },
+    {
+      "id": "forehead",
+      "name": "额颞过渡",
+      "group": "额颧、下颌与颏",
+      "description": "Forehead and temple",
+      "control_content": "额侧向太阳穴过渡的轮廓。",
+      "technical_notes": "只判断可见轮廓，刘海、发际线和局部明暗保持其独立设置。",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": false,
+      "options": [
+        {
+          "id": "FM_FOREHEAD_ROUND",
+          "name": "弧面过渡",
+          "short_prompt": "额侧弧面连续",
+          "prompt": "从可见额侧向太阳穴形成较圆润的连续弧面。",
+          "description": "从可见额侧向太阳穴形成较圆润的连续弧面。"
+        },
+        {
+          "id": "FM_FOREHEAD_FLAT",
+          "name": "边界利落",
+          "short_prompt": "额颞边界较清楚",
+          "prompt": "额侧到太阳穴之间出现比较清楚的轮廓转折，仍有连贯软组织。",
+          "description": "额侧到太阳穴之间出现比较清楚的轮廓转折，仍有连贯软组织。"
+        },
+        {
+          "id": "FM_FOREHEAD_OPEN",
+          "name": "外缘平展",
+          "short_prompt": "额侧外缘平展",
+          "prompt": "额部左右外缘相对舒展，向太阳穴自然过渡，现有发际与鬓角按发型设定。",
+          "description": "额部左右外缘相对舒展，向太阳穴自然过渡，现有发际与鬓角按发型设定。"
+        }
+      ]
+    },
+    {
+      "id": "cheekbone",
+      "name": "颧部轮廓",
+      "group": "额颧、下颌与颏",
+      "description": "Zygomatic contour",
+      "control_content": "以 45° 下的颧凸起点和正面的外缘观察。",
+      "technical_notes": "颧下阴影、侧光和腮红可能放大颧部观感。",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": false,
+      "options": [
+        {
+          "id": "FM_CHEEK_LOW",
+          "name": "轻缓颧部",
+          "short_prompt": "颧部隆起轻缓",
+          "prompt": "四分之三视角的颧部抬起较轻，向太阳穴和颊侧连续过渡。",
+          "description": "四分之三视角的颧部抬起较轻，向太阳穴和颊侧连续过渡。"
+        },
+        {
+          "id": "FM_CHEEK_MID",
+          "name": "自然颧凸",
+          "short_prompt": "颧部凸起适中",
+          "prompt": "正侧可辨适度的颧部起伏，与面颊软组织自然相接。",
+          "description": "正侧可辨适度的颧部起伏，与面颊软组织自然相接。"
+        },
+        {
+          "id": "FM_CHEEK_HIGH",
+          "name": "颧部起伏清晰",
+          "short_prompt": "颧侧起伏清晰",
+          "prompt": "四分之三视角颧侧转折清楚并有自然体积，避免以凹颊或硬阴影代替结构。",
+          "description": "四分之三视角颧侧转折清楚并有自然体积，避免以凹颊或硬阴影代替结构。"
+        }
+      ]
+    },
+    {
+      "id": "cheek_volume",
+      "name": "面颊体积",
+      "group": "额颧、下颌与颏",
+      "description": "Cheek volume",
+      "control_content": "颧部下方和口侧的可见软组织体积。",
+      "technical_notes": "保留固有肤质。",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": false,
+      "options": [
+        {
+          "id": "FM_VOLUME_SLIM",
+          "name": "相对平顺",
+          "short_prompt": "面颊体积偏平顺",
+          "prompt": "颧部下方到口侧的软组织表面相对平顺，维持自然厚度。",
+          "description": "颧部下方到口侧的软组织表面相对平顺，维持自然厚度。"
+        },
+        {
+          "id": "FM_VOLUME_MID",
+          "name": "中等面颊",
+          "short_prompt": "面颊自然体积",
+          "prompt": "颧下与口侧有适中软组织体积，轮廓变化柔和。",
+          "description": "颧下与口侧有适中软组织体积，轮廓变化柔和。"
+        },
+        {
+          "id": "FM_VOLUME_FULL",
+          "name": "略饱满",
+          "short_prompt": "面颊微饱满",
+          "prompt": "颧部下方到口侧保有略饱满的自然软组织，维持成年面部比例。",
+          "description": "颧部下方到口侧保有略饱满的自然软组织，维持成年面部比例。"
+        }
+      ]
+    },
+    {
+      "id": "jaw_angle",
+      "name": "下颌线与转折",
+      "group": "额颧、下颌与颏",
+      "description": "Mandibular outline",
+      "control_content": "控制耳下转折至颏的外轮廓。",
+      "technical_notes": "保留下颌与颈部真实接合。",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": false,
+      "options": [
+        {
+          "id": "FM_JAW_SOFT",
+          "name": "柔转下颌",
+          "short_prompt": "耳下至颏圆缓过渡",
+          "prompt": "耳下到颏之间曲线连贯，转折轻柔，颈部接合自然。",
+          "description": "耳下到颏之间曲线连贯，转折轻柔，颈部接合自然。"
+        },
+        {
+          "id": "FM_JAW_MID",
+          "name": "自然分段",
+          "short_prompt": "下颌转折适中",
+          "prompt": "耳下向前下方形成适度的下颌角转折，骨相和软组织接合自然。",
+          "description": "耳下向前下方形成适度的下颌角转折，骨相和软组织接合自然。"
+        },
+        {
+          "id": "FM_JAW_DEFINED",
+          "name": "清楚下颌转折",
+          "short_prompt": "下颌线走向清楚",
+          "prompt": "耳下转折和向颏伸展的下颌线清楚可辨，保持合理软组织和颈部接合。",
+          "description": "耳下转折和向颏伸展的下颌线清楚可辨，保持合理软组织和颈部接合。"
+        }
+      ]
+    },
+    {
+      "id": "chin_length",
+      "name": "颏端长度",
+      "group": "额颧、下颌与颏",
+      "description": "Chin height",
+      "control_content": "控制下唇下方到颏端的相对长度。",
+      "technical_notes": "颏端投影可独立设置。",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": false,
+      "options": [
+        {
+          "id": "FM_CHIN_SHORT",
+          "name": "短颏",
+          "short_prompt": "下唇下方至颏端较短",
+          "prompt": "下唇下方到颏端距离相对紧凑，颏端仍具自然轮廓。",
+          "description": "下唇下方到颏端距离相对紧凑，颏端仍具自然轮廓。"
+        },
+        {
+          "id": "FM_CHIN_MID",
+          "name": "中等颏长",
+          "short_prompt": "颏长适中",
+          "prompt": "下唇下方到颏端纵向长度适中，保留唇颏沟。",
+          "description": "下唇下方到颏端纵向长度适中，保留唇颏沟。"
+        },
+        {
+          "id": "FM_CHIN_LONG",
+          "name": "长颏",
+          "short_prompt": "下唇下方至颏端较长",
+          "prompt": "下唇下方到颏端的纵向轮廓略长，保持下颌和颏端正常接合。",
+          "description": "下唇下方到颏端的纵向轮廓略长，保持下颌和颏端正常接合。"
+        }
+      ]
+    },
+    {
+      "id": "chin_projection",
+      "name": "颏部侧面投影",
+      "group": "额颧、下颌与颏",
+      "description": "Chin projection",
+      "control_content": "以侧面判断颏端前后起伏。",
+      "technical_notes": "不通过头部前伸制造颏投影。",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": false,
+      "options": [
+        {
+          "id": "FM_CHIN_PROJ_SOFT",
+          "name": "投影较浅",
+          "short_prompt": "颏端前后起伏浅",
+          "prompt": "侧面看颏端投影较浅，仍可见颏唇过渡。",
+          "description": "侧面看颏端投影较浅，仍可见颏唇过渡。"
+        },
+        {
+          "id": "FM_CHIN_PROJ_MID",
+          "name": "投影适中",
+          "short_prompt": "颏端投影适中",
+          "prompt": "侧面下唇及颏端之间形成自然的起伏关系。",
+          "description": "侧面下唇及颏端之间形成自然的起伏关系。"
+        },
+        {
+          "id": "FM_CHIN_PROJ_CLEAR",
+          "name": "投影清楚",
+          "short_prompt": "颏端侧向投影清楚",
+          "prompt": "侧面颏端前后投影较清楚，保持颏长、唇部及颈部各自设定。",
+          "description": "侧面颏端前后投影较清楚，保持颏长、唇部及颈部各自设定。"
+        }
+      ]
+    },
+    {
+      "id": "eye_length",
+      "name": "眼裂横向长度",
+      "group": "眉眼结构",
+      "description": "Palpebral fissure length",
+      "control_content": "内、外眼角间可见眼裂的横向结构。",
+      "technical_notes": "保留眼球、睁合、视线和眼线各自设置。",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": false,
+      "options": [
+        {
+          "id": "FM_EYE_COMPACT",
+          "name": "较紧凑眼裂",
+          "short_prompt": "眼裂横向紧凑",
+          "prompt": "内外眼角之间的横向距离相对紧凑，保留眼球、视线和当前开合。",
+          "description": "内外眼角之间的横向距离相对紧凑，保留眼球、视线和当前开合。"
+        },
+        {
+          "id": "FM_EYE_MID",
+          "name": "适中眼裂",
+          "short_prompt": "眼裂横向长度适中",
+          "prompt": "两眼内外角之间横向长度适中，保留眼裂开合及独立眼妆。",
+          "description": "两眼内外角之间横向长度适中，保留眼裂开合及独立眼妆。"
+        },
+        {
+          "id": "FM_EYE_LONG",
+          "name": "细长眼裂",
+          "short_prompt": "内外眼角间眼裂修长",
+          "prompt": "正面眼裂横向相对修长，眼球、眼角倾向和视线按各自要求。",
+          "description": "正面眼裂横向相对修长，眼球、眼角倾向和视线按各自要求。"
+        }
+      ]
+    },
+    {
+      "id": "eye_spacing",
+      "name": "内眼角间距",
+      "group": "眉眼结构",
+      "description": "Intercanthal spacing",
+      "control_content": "只说左右内眼角间相对关系。",
+      "technical_notes": "单人中性位置判断，眼裂长度独立。",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": false,
+      "options": [
+        {
+          "id": "FM_SPACING_NARROW",
+          "name": "间距较近",
+          "short_prompt": "内眼角间距相对紧凑",
+          "prompt": "左右内眼角横向间距相对紧凑，眼裂长度、眼妆与原姿态独立。",
+          "description": "左右内眼角横向间距相对紧凑，眼裂长度、眼妆与原姿态独立。"
+        },
+        {
+          "id": "FM_SPACING_MID",
+          "name": "间距适中",
+          "short_prompt": "内眼角间距适中",
+          "prompt": "左右内眼角之间的宽度适中，避免套用统一等分。",
+          "description": "左右内眼角之间的宽度适中，避免套用统一等分。"
+        },
+        {
+          "id": "FM_SPACING_WIDE",
+          "name": "间距舒展",
+          "short_prompt": "内眼角间距较舒展",
+          "prompt": "左右内眼角间横向相对舒展，鼻梁和眼裂形态单独设置。",
+          "description": "左右内眼角间横向相对舒展，鼻梁和眼裂形态单独设置。"
+        }
+      ]
+    },
+    {
+      "id": "eyelid_fold",
+      "name": "上睑褶皱",
+      "group": "眉眼结构",
+      "description": "Upper-lid crease",
+      "control_content": "上眼睑皮肤褶皱的可见程度。",
+      "technical_notes": "睁合、眼影和睫毛分组单独处理。",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": false,
+      "options": [
+        {
+          "id": "FM_LID_HIDDEN",
+          "name": "褶皱少露",
+          "short_prompt": "上睑褶皱较少外露",
+          "prompt": "上眼睑折线靠近睫缘或被皮肤覆盖，保留原眼角走向、开合及视线。",
+          "description": "上眼睑折线靠近睫缘或被皮肤覆盖，保留原眼角走向、开合及视线。"
+        },
+        {
+          "id": "FM_LID_SOFT",
+          "name": "浅褶皱",
+          "short_prompt": "自然浅上睑褶皱",
+          "prompt": "上睑有一道浅而柔和的自然褶皱，睫缘与眼角形状仍独立。",
+          "description": "上睑有一道浅而柔和的自然褶皱，睫缘与眼角形状仍独立。"
+        },
+        {
+          "id": "FM_LID_DEFINED",
+          "name": "折线可辨",
+          "short_prompt": "上睑折线清楚",
+          "prompt": "上睑褶皱路径较明确、边缘自然，与独立眼线及眼影同时可辨。",
+          "description": "上睑褶皱路径较明确、边缘自然，与独立眼线及眼影同时可辨。"
+        }
+      ]
+    },
+    {
+      "id": "brow_base",
+      "name": "自然眉区",
+      "group": "眉眼结构",
+      "description": "Natural brow region",
+      "control_content": "观察眉区与眉弓、上眶的距离和原生生长位置。",
+      "technical_notes": "眉妆线条和眉色归妆造。",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": false,
+      "options": [
+        {
+          "id": "FM_BROW_LOW",
+          "name": "眉区偏近上眶",
+          "short_prompt": "自然眉区较近上眶",
+          "prompt": "自然眉毛生长区相对靠近上眶，描眉方式和颜色按妆造。",
+          "description": "自然眉毛生长区相对靠近上眶，描眉方式和颜色按妆造。"
+        },
+        {
+          "id": "FM_BROW_MID",
+          "name": "距离适中",
+          "short_prompt": "眉区与上眶距离自然",
+          "prompt": "自然眉毛生长区与上眶之间保有适中距离。",
+          "description": "自然眉毛生长区与上眶之间保有适中距离。"
+        },
+        {
+          "id": "FM_BROW_OPEN",
+          "name": "眉区留白较多",
+          "short_prompt": "眉区至上眶留白较多",
+          "prompt": "自然眉区到上眶之间有相对较多的空间，眉形描画独立。",
+          "description": "自然眉区到上眶之间有相对较多的空间，眉形描画独立。"
+        }
+      ]
+    },
+    {
+      "id": "bridge_width",
+      "name": "鼻梁宽度",
+      "group": "鼻部",
+      "description": "Nasal bridge width",
+      "control_content": "鼻根下方的鼻背上段，从正面可读横宽。",
+      "technical_notes": "鼻翼、鼻尖、俯仰和修容各自独立。",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": false,
+      "options": [
+        {
+          "id": "FM_BRIDGE_NARROW",
+          "name": "较窄鼻梁",
+          "short_prompt": "鼻背上段较窄",
+          "prompt": "正面鼻背上段横向较窄，鼻翼、鼻尖和侧面投影保留独立设定。",
+          "description": "正面鼻背上段横向较窄，鼻翼、鼻尖和侧面投影保留独立设定。"
+        },
+        {
+          "id": "FM_BRIDGE_MID",
+          "name": "适中鼻梁",
+          "short_prompt": "鼻背上段横宽适中",
+          "prompt": "正面鼻背上段横向宽度适中，向鼻翼和鼻根自然过渡。",
+          "description": "正面鼻背上段横向宽度适中，向鼻翼和鼻根自然过渡。"
+        },
+        {
+          "id": "FM_BRIDGE_WIDE",
+          "name": "较宽鼻梁",
+          "short_prompt": "鼻背上段较宽",
+          "prompt": "正面鼻背上段较宽，保留鼻尖、鼻翼和侧面高度设定。",
+          "description": "正面鼻背上段较宽，保留鼻尖、鼻翼和侧面高度设定。"
+        }
+      ]
+    },
+    {
+      "id": "bridge_projection",
+      "name": "鼻背侧面走势",
+      "group": "鼻部",
+      "description": "Nasal dorsum projection",
+      "control_content": "以侧面观察鼻根过渡与鼻背投影。",
+      "technical_notes": "不能用自拍透视或鼻侧阴影代替。",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": false,
+      "options": [
+        {
+          "id": "FM_DORSUM_SOFT",
+          "name": "缓起鼻背",
+          "short_prompt": "鼻根至鼻背缓起",
+          "prompt": "侧面鼻根向鼻背缓缓过渡，保持鼻尖朝向和鼻翼。",
+          "description": "侧面鼻根向鼻背缓缓过渡，保持鼻尖朝向和鼻翼。"
+        },
+        {
+          "id": "FM_DORSUM_STRAIGHT",
+          "name": "直线鼻背",
+          "short_prompt": "鼻背走向较直",
+          "prompt": "侧面鼻背走向相对平直、投影适中，保留独立的鼻尖与鼻翼。",
+          "description": "侧面鼻背走向相对平直、投影适中，保留独立的鼻尖与鼻翼。"
+        },
+        {
+          "id": "FM_DORSUM_ARC",
+          "name": "轻弧鼻背",
+          "short_prompt": "鼻背有轻柔侧弧",
+          "prompt": "侧面鼻根到鼻背形成轻微连续弧线，保留原设鼻尖轮廓与鼻翼。",
+          "description": "侧面鼻根到鼻背形成轻微连续弧线，保留原设鼻尖轮廓与鼻翼。"
+        }
+      ]
+    },
+    {
+      "id": "alar_width",
+      "name": "鼻翼宽度",
+      "group": "鼻部",
+      "description": "Alar width",
+      "control_content": "比较两侧鼻翼外缘在正面的可见范围。",
+      "technical_notes": "保留鼻梁、鼻尖、人中和鼻孔自然遮挡。",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": false,
+      "options": [
+        {
+          "id": "FM_ALAR_NARROW",
+          "name": "鼻翼略收",
+          "short_prompt": "鼻翼轮廓横幅偏窄",
+          "prompt": "正面两侧鼻翼外缘相对收拢，鼻孔自然，保持鼻尖、鼻梁及人中。",
+          "description": "正面两侧鼻翼外缘相对收拢，鼻孔自然，保持鼻尖、鼻梁及人中。"
+        },
+        {
+          "id": "FM_ALAR_MID",
+          "name": "宽度适中",
+          "short_prompt": "鼻翼横宽适中",
+          "prompt": "两侧鼻翼外缘横宽适中，鼻孔形态和光影自然。",
+          "description": "两侧鼻翼外缘横宽适中，鼻孔形态和光影自然。"
+        },
+        {
+          "id": "FM_ALAR_WIDE",
+          "name": "鼻翼舒展",
+          "short_prompt": "鼻翼外缘较舒展",
+          "prompt": "鼻翼外缘向左右略舒展，鼻梁、鼻尖及人中保持各自设定。",
+          "description": "鼻翼外缘向左右略舒展，鼻梁、鼻尖及人中保持各自设定。"
+        }
+      ]
+    },
+    {
+      "id": "nose_tip",
+      "name": "鼻尖轮廓",
+      "group": "鼻部",
+      "description": "Nasal tip",
+      "control_content": "鼻尖体积和尖端从正侧面的转折。",
+      "technical_notes": "鼻翼与鼻背不随此选项改变。",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": false,
+      "options": [
+        {
+          "id": "FM_TIP_ROUND",
+          "name": "鼻尖圆缓",
+          "short_prompt": "鼻尖局部体积圆缓",
+          "prompt": "鼻尖正侧面的局部转折圆缓，维持自然鼻孔和独立鼻翼宽度。",
+          "description": "鼻尖正侧面的局部转折圆缓，维持自然鼻孔和独立鼻翼宽度。"
+        },
+        {
+          "id": "FM_TIP_MID",
+          "name": "自然鼻尖",
+          "short_prompt": "鼻尖体积适中",
+          "prompt": "鼻尖局部体积及轮廓适中，鼻梁、鼻翼各自成立。",
+          "description": "鼻尖局部体积及轮廓适中，鼻梁、鼻翼各自成立。"
+        },
+        {
+          "id": "FM_TIP_CLEAR",
+          "name": "轮廓清楚",
+          "short_prompt": "鼻尖轮廓清楚",
+          "prompt": "鼻尖局部边缘和前缘可辨，维持正常体积与独立鼻翼、鼻梁。",
+          "description": "鼻尖局部边缘和前缘可辨，维持正常体积与独立鼻翼、鼻梁。"
+        }
+      ]
+    },
+    {
+      "id": "oral_width",
+      "name": "口宽",
+      "group": "唇口与身份特征",
+      "description": "Mouth width",
+      "control_content": "正面中性表情时两个嘴角之间的跨度。",
+      "technical_notes": "嘴角情绪、唇色和嘴唇开合各自独立。",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": false,
+      "options": [
+        {
+          "id": "FM_MOUTH_NARROW",
+          "name": "嘴角跨度小",
+          "short_prompt": "口宽略紧凑",
+          "prompt": "两个嘴角之间跨度相对紧凑，嘴角表情与开合按表演。",
+          "description": "两个嘴角之间跨度相对紧凑，嘴角表情与开合按表演。"
+        },
+        {
+          "id": "FM_MOUTH_MID",
+          "name": "口宽适中",
+          "short_prompt": "两口角跨度适中",
+          "prompt": "中性时两口角间跨度适中，保留自然唇线与表情。",
+          "description": "中性时两口角间跨度适中，保留自然唇线与表情。"
+        },
+        {
+          "id": "FM_MOUTH_WIDE",
+          "name": "口角跨度舒展",
+          "short_prompt": "两口角间跨度舒展",
+          "prompt": "正面两口角间相对舒展，保持中性或明确指定的表情。",
+          "description": "正面两口角间相对舒展，保持中性或明确指定的表情。"
+        }
+      ]
+    },
+    {
+      "id": "lip_volume",
+      "name": "唇部体量",
+      "group": "唇口与身份特征",
+      "description": "Lip volume",
+      "control_content": "描述上下唇可见软组织的体量与关系。",
+      "technical_notes": "唇色、描边、反射和开合分别设置。",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": false,
+      "options": [
+        {
+          "id": "FM_LIP_LIGHT",
+          "name": "体量较轻薄",
+          "short_prompt": "上下唇体量较轻薄",
+          "prompt": "上下唇的可见软组织较轻薄，保留口宽、唇峰及表情。",
+          "description": "上下唇的可见软组织较轻薄，保留口宽、唇峰及表情。"
+        },
+        {
+          "id": "FM_LIP_BALANCED",
+          "name": "自然体量",
+          "short_prompt": "上下唇自然体量",
+          "prompt": "上唇与下唇均具有自然体量，保留真实唇部走势。",
+          "description": "上唇与下唇均具有自然体量，保留真实唇部走势。"
+        },
+        {
+          "id": "FM_LIP_LOWER",
+          "name": "下唇较饱满",
+          "short_prompt": "下唇体量略饱满",
+          "prompt": "下唇相对上唇有稍饱满的体量，保持两个口角及独立唇峰。",
+          "description": "下唇相对上唇有稍饱满的体量，保持两个口角及独立唇峰。"
+        }
+      ]
+    },
+    {
+      "id": "cupid_bow",
+      "name": "上唇峰轮廓",
+      "group": "唇口与身份特征",
+      "description": "Cupid’s bow",
+      "control_content": "上唇中央两个峰点和中线槽。",
+      "technical_notes": "唇妆可强调已有边缘，结构保持独立。",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": false,
+      "options": [
+        {
+          "id": "FM_BOW_SOFT",
+          "name": "峰线轻柔",
+          "short_prompt": "上唇峰线轻柔",
+          "prompt": "上唇中央峰点的转折轻柔，保留自然口宽和唇部体量。",
+          "description": "上唇中央峰点的转折轻柔，保留自然口宽和唇部体量。"
+        },
+        {
+          "id": "FM_BOW_MID",
+          "name": "中等唇峰",
+          "short_prompt": "上唇峰点清楚而柔和",
+          "prompt": "上唇中央双峰清楚，向两端口角自然减弱。",
+          "description": "上唇中央双峰清楚，向两端口角自然减弱。"
+        },
+        {
+          "id": "FM_BOW_CLEAR",
+          "name": "可辨唇峰",
+          "short_prompt": "上唇双峰线清楚",
+          "prompt": "上唇中央两处峰点与中线槽清楚可辨，保留上下唇体量与现有唇妆。",
+          "description": "上唇中央两处峰点与中线槽清楚可辨，保留上下唇体量与现有唇妆。"
+        }
+      ]
+    },
+    {
+      "id": "natural_variation",
+      "name": "细微自然差异",
+      "group": "唇口与身份特征",
+      "description": "Natural variation",
+      "control_content": "保留明确选择的形态个性。",
+      "technical_notes": "不从局部形态推断身份或性格。",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": false,
+      "options": [
+        {
+          "id": "FM_TRAIT_NATURAL",
+          "name": "细微不对称",
+          "short_prompt": "保留自然微小不对称",
+          "prompt": "左右眉眼和面颊可以有细微自然差异，维持两侧解剖连续，不做镜像对齐。",
+          "description": "左右眉眼和面颊可以有细微自然差异，维持两侧解剖连续，不做镜像对齐。"
+        },
+        {
+          "id": "FM_TRAIT_LIDS",
+          "name": "眼睑轻微差异",
+          "short_prompt": "保留眼睑微小自然差异",
+          "prompt": "两侧上睑褶皱可有轻微自然差异，保持视线协调及独立妆容。",
+          "description": "两侧上睑褶皱可有轻微自然差异，保持视线协调及独立妆容。"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "id": "FACE_NATURAL",
+      "name": "自然均衡",
+      "category": "新面孔",
+      "description": "连续的面部过渡与细微自然差异。",
+      "core_combination": "连续的面部过渡与细微自然差异。",
+      "selections": {
+        "outline": [
+          "FM_OUTLINE_OVAL"
+        ],
+        "midface_length": [
+          "FM_MID_MID"
+        ],
+        "jaw_angle": [
+          "FM_JAW_SOFT"
+        ],
+        "eye_length": [
+          "FM_EYE_MID"
+        ],
+        "alar_width": [
+          "FM_ALAR_MID"
+        ],
+        "natural_variation": [
+          "FM_TRAIT_NATURAL"
+        ]
+      },
+      "custom_values": {}
+    },
+    {
+      "id": "FACE_SOFT",
+      "name": "甜美柔和",
+      "category": "新面孔",
+      "description": "面颊体积与柔和下颌，适合成年角色近景。",
+      "core_combination": "面颊体积与柔和下颌，适合成年角色近景。",
+      "selections": {
+        "outline": [
+          "FM_OUTLINE_OVAL"
+        ],
+        "cheek_volume": [
+          "FM_VOLUME_FULL"
+        ],
+        "jaw_angle": [
+          "FM_JAW_SOFT"
+        ],
+        "eyelid_fold": [
+          "FM_LID_SOFT"
+        ],
+        "cupid_bow": [
+          "FM_BOW_SOFT"
+        ]
+      },
+      "custom_values": {}
+    },
+    {
+      "id": "FACE_DEFINED",
+      "name": "甜美浓颜",
+      "category": "新面孔",
+      "description": "紧凑面中、可辨的眼睑与唇峰。",
+      "core_combination": "紧凑面中、可辨的眼睑与唇峰。",
+      "selections": {
+        "midface_length": [
+          "FM_MID_SHORT"
+        ],
+        "cheek_volume": [
+          "FM_VOLUME_FULL"
+        ],
+        "jaw_angle": [
+          "FM_JAW_MID"
+        ],
+        "eyelid_fold": [
+          "FM_LID_DEFINED"
+        ],
+        "bridge_width": [
+          "FM_BRIDGE_MID"
+        ],
+        "cupid_bow": [
+          "FM_BOW_CLEAR"
+        ]
+      },
+      "custom_values": {}
+    },
+    {
+      "id": "FACE_CLEAR",
+      "name": "清冷疏朗",
+      "category": "新面孔",
+      "description": "修长眼裂和舒展面中，五官之间保有留白。",
+      "core_combination": "修长眼裂和舒展面中，五官之间保有留白。",
+      "selections": {
+        "outline": [
+          "FM_OUTLINE_TAPER"
+        ],
+        "midface_length": [
+          "FM_MID_LONG"
+        ],
+        "eye_length": [
+          "FM_EYE_LONG"
+        ],
+        "eye_spacing": [
+          "FM_SPACING_WIDE"
+        ],
+        "bridge_projection": [
+          "FM_DORSUM_STRAIGHT"
+        ],
+        "lip_volume": [
+          "FM_LIP_LIGHT"
+        ]
+      },
+      "custom_values": {}
+    },
+    {
+      "id": "FACE_EDITORIAL",
+      "name": "时尚骨相",
+      "category": "新面孔",
+      "description": "用颧、下颌与额侧的可见转折建立形态重心。",
+      "core_combination": "用颧、下颌与额侧的可见转折建立形态重心。",
+      "selections": {
+        "outline": [
+          "FM_OUTLINE_RECT"
+        ],
+        "forehead": [
+          "FM_FOREHEAD_FLAT"
+        ],
+        "cheekbone": [
+          "FM_CHEEK_HIGH"
+        ],
+        "jaw_angle": [
+          "FM_JAW_DEFINED"
+        ],
+        "chin_projection": [
+          "FM_CHIN_PROJ_MID"
+        ],
+        "cheek_volume": [
+          "FM_VOLUME_MID"
+        ]
+      },
+      "custom_values": {}
+    },
+    {
+      "id": "FACE_CLASSIC",
+      "name": "古典柔美",
+      "category": "新面孔",
+      "description": "额颞与下颌曲线连续，唇颏过渡柔和。",
+      "core_combination": "额颞与下颌曲线连续，唇颏过渡柔和。",
+      "selections": {
+        "outline": [
+          "FM_OUTLINE_OVAL"
+        ],
+        "forehead": [
+          "FM_FOREHEAD_ROUND"
+        ],
+        "jaw_angle": [
+          "FM_JAW_SOFT"
+        ],
+        "chin_length": [
+          "FM_CHIN_MID"
+        ],
+        "bridge_projection": [
+          "FM_DORSUM_SOFT"
+        ],
+        "cupid_bow": [
+          "FM_BOW_MID"
+        ]
+      },
+      "custom_values": {}
+    },
+    {
+      "id": "FACE_PROFILE",
+      "name": "清晰立体",
+      "category": "新面孔",
+      "description": "从侧面比较鼻背、鼻尖与颏部的相对投影。",
+      "core_combination": "从侧面比较鼻背、鼻尖与颏部的相对投影。",
+      "selections": {
+        "bridge_projection": [
+          "FM_DORSUM_ARC"
+        ],
+        "nose_tip": [
+          "FM_TIP_CLEAR"
+        ],
+        "chin_projection": [
+          "FM_CHIN_PROJ_CLEAR"
+        ],
+        "cheekbone": [
+          "FM_CHEEK_MID"
+        ]
+      },
+      "custom_values": {}
+    },
+    {
+      "id": "FACE_CHAR",
+      "name": "个性辨识",
+      "category": "新面孔",
+      "description": "眼睑有轻微差异，正侧面轮廓保有独立特征。",
+      "core_combination": "眼睑有轻微差异，正侧面轮廓保有独立特征。",
+      "selections": {
+        "outline": [
+          "FM_OUTLINE_RECT"
+        ],
+        "eye_length": [
+          "FM_EYE_COMPACT"
+        ],
+        "natural_variation": [
+          "FM_TRAIT_LIDS"
+        ],
+        "bridge_projection": [
+          "FM_DORSUM_ARC"
+        ],
+        "nose_tip": [
+          "FM_TIP_ROUND"
+        ]
+      },
+      "custom_values": {}
+    }
+  ],
+  "validation_rules": []
+}

@@ -5,6 +5,7 @@ import body from './parameter-libraries/female-body.json';
 import camera from './parameter-libraries/camera.json';
 import quality from './parameter-libraries/image-quality.json';
 import makeup from './parameter-libraries/makeup-styling.json';
+import faceMorphology from './parameter-libraries/face-morphology.json';
 import {wardrobeLibrary} from './wardrobe';
 import {visualEffectsLibrary} from './visual-effects';
 import {sceneLibrary} from './scene-styling';
@@ -31,7 +32,7 @@ export const photographyConfiguratorIds=new Set(Object.keys(photographyLibraries
 export const builtinLibraries:Record<string,Library>={...photographyLibraries,[makeup.library_id]:readLibrary(makeup),[poseExpression.library_id]:readLibrary(poseExpression)};
 
 // Manual specialist configurations are available in the workbench independently of Photography/Look owners.
-export const workspaceParameterLibraries={...builtinLibraries,[wardrobeLibrary.library_id]:wardrobeLibrary,[sceneLibrary.library_id]:sceneLibrary,[visualEffectsLibrary.library_id]:visualEffectsLibrary};
+export const workspaceParameterLibraries={...builtinLibraries,[faceMorphology.library_id]:readLibrary(faceMorphology),[wardrobeLibrary.library_id]:wardrobeLibrary,[sceneLibrary.library_id]:sceneLibrary,[visualEffectsLibrary.library_id]:visualEffectsLibrary};
 
 export interface SavedParameters {id:string;version:number;config:ConfigState}
 // Adapter fields implement package rules and keep their saved IDs without adding numbered groups.
