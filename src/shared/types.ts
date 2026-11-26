@@ -48,6 +48,7 @@ export interface Template {
 }
 export interface IdentitySnapshot { cardId: string; name: string; versionId?: string; referenceIds: string[]; description: string; portraitAssetId?:string; portraitAssetIds?:string[]; sourceAssetId?:string }
 export interface Snapshot {
+  editArtStyle?:import('./parameter-blocks').ParameterBlock;
   storyboard?:import('./storyboard').FrozenStoryboardShot;
   frozenLook?:import('./portrait-look').FrozenLook;
   reverseModel?:'gemini-4-neon';
@@ -72,6 +73,7 @@ export interface Snapshot {
 export type JobStatus = 'queued' | 'loading' | 'reversing' | 'generating' | 'done' | 'failed' | 'cancelled' | 'interrupted';
 export type ProgressPhase = 'loading' | 'reversing' | 'generating' | 'saving';
 export interface Job {
+  importedArtStyle?:true;
   analysis?:import('./visual-analysis').VisualAnalysis;
   evolinkReceipt?: import('./evolink').EvolinkReceipt;
   retryOf?: string; serviceUrl?: string;
@@ -130,6 +132,8 @@ export interface AppState {
   colorRevision?:string;
 }
 export interface CreateRequest {
+  editArtStyle?:import('./parameter-blocks').ParameterBlock;
+  artStyleApproval?:string;
   storyboard?:import('./storyboard').StoryboardPlan;
   storyboardShotIds?:string[];
   inheritStoryboardParameters?:boolean;

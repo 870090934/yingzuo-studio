@@ -11,6 +11,7 @@ import {storyboardDirection,type StoryboardPreview} from '../shared/storyboard';
 import {generationEnvelope} from '../shared/generation-envelope';
 import type {NativeClient} from './native';
 import {preparationNames} from '../shared/preparation';
+import {snapshotArtNeedsApproval} from '../shared/art-style/recipe';
 import {preparationPlan,type PreparationPlan} from '../shared/preparation-snapshot';
 export type JobBridge=Pick<NativeClient,'upload'|'download'|'submit'|'cancel'>&{query(id:string,recover?:boolean):Promise<NativeJob>};
 import {makeAsset,sha256} from './images';
@@ -207,6 +208,7 @@ export class JobManager {
  async retry(id:string):Promise<void>{
   await this.executions.get(id);
   const j=await this.db.get('jobs',id);if(!j)throw new Error('找不到任务');if(!['failed','cancelled'].includes(j.status))throw new Error('请先核对中断任务，或等待当前任务结束');
+  if(j.importedArtStyle&&snapshotArtNeedsApproval(j.snapshot))throw Error('恢复的艺术转译任务只可核对原请求。要再次生成，请在工作台重新确认范围');
   if(j.dependencies?.length&&!j.dependenciesResolved){const snapshot=await this.dependencySnapshot(j);if(!snapshot)throw new Error('本轮加工尚未完成，请等待全部依赖结果');j.snapshot=snapshot;j.dependenciesResolved=true;}
   const previousId=j.nativeId??j.nativeReverseId;
   if(previousId){try{const remote=await this.connection(j).query(previousId);if(remote.state==='done'){if(j.nativeId){if(await this.recoverCompletedImage(j,remote))return;}else applyReverseResult(j,remote.text);}if(['running','queued','interrupted'].includes(remote.state)){j.status='interrupted';j.stage='原任务需先核对';await this.save(j);throw new Error('原任务状态未确认，请先核对');}}catch(e){j.status='interrupted';j.stage='原任务未核对，请检查连接';await this.save(j);throw e;}}
@@ -248,6 +250,7 @@ export class JobManager {
   if(!['codex','chatgpt','evolink'].includes(provider))throw new Error('生成通道无效');
   const work=this.submission.then(async()=>{
    await this.executions.get(id);const j=await this.db.get('jobs',id);if(!j||j.status!=='failed')throw new Error('仅已确认失败的任务可以换通道重试；中断任务请先核对');
+   if(j.importedArtStyle&&snapshotArtNeedsApproval(j.snapshot))throw Error('恢复的艺术转译任务只可核对原请求。要再次生成，请在工作台重新确认范围');
    if(j.snapshot.frozenLook)throw Error('人像风格任务已冻结生成通道，换通道请回工作台重新预览');
    if((j.snapshot.provider??'codex')===provider)throw new Error('请选择另一生成通道');
    const previous=(await this.db.all('jobs')).find(x=>x.retryOf===id&&x.snapshot.provider===provider&&ACTIVE_STATUSES.has(x.status));if(previous)return [previous];

@@ -5,6 +5,9 @@ import type {LookGenerationPreview} from '../shared/portrait-look';
 import {LookFreezeDetails} from './portrait-look/LookFreezeDetails';
 import type {ParameterBlock} from '../shared/parameter-blocks';
 import {VISUAL_EFFECTS_ID} from '../shared/visual-effects';
+import {ART_STYLE_ID} from '../shared/art-style/catalog';
+import {artApprovalKey,artChoices,artContextIssue,artNeedsApproval,artTargetLabel,type ArtContext} from '../shared/art-style/recipe';
+import {ArtStyleEditor} from './ArtStyleEditor';
 import {WARDROBE_ID} from '../shared/wardrobe';
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import type {AppState,Batch,CreateRequest,Creation,Job,Mode,ModificationReference,PreserveSelection,Provider,Ratio,Template,GenerationInputs,PreparationKind,WorkbenchDraft} from '../shared/types';
@@ -70,6 +73,7 @@ function baseReferences(state:AppState,mode:Mode,quick=false):string[]{const inp
 
 export function App(){return <ImagePreviewProvider><Workbench/></ImagePreviewProvider>;}
 function Workbench(){
+ const [artReview,setArtReview]=useState<{kind:WorkbenchAction;shotId?:string;approval:string;targets:string[]}>();
  const [lookReview,setLookReview]=useState<{request:CreateRequest;view:LookGenerationPreview}>();
  const [provider,setProvider]=useState<Provider>('codex');const [state,setState]=useState<AppState>();const [loadError,setLoadError]=useState('');const [dialog,setDialog]=useState<DialogState>();const [toasts,setToasts]=useState<Toast[]>([]);const [prompt,setPrompt]=useState('');const [mode,setMode]=useState<Mode>('reference');const [ratio,setRatio]=useState<Ratio>('3:4');const [count,setCount]=useState(1);const [batch,setBatch]=useState<Batch>('variants');const [variables,setVariables]=useState<Record<string,string>>({});const [preserveFrom,setPreserveFrom]=useState<PreserveSelection>(emptyPreserveSelection);const [preserveOptions,setPreserveOptions]=useState<PreserveSelection>(()=>preserveOptionsFor(emptyPreserveSelection()));const [modifications,setModifications]=useState('');const [modificationReferences,setModificationReferences]=useState<ModificationReference[]>([]);const [modificationUploading,setModificationUploading]=useState(false);const [savedRequirements,setSavedRequirements]=useState('');const [busy,setBusy]=useState('');const [dragging,setDragging]=useState(false);const [collapsed,setCollapsed]=useState(false);const [galleryFavorites,setGalleryFavorites]=useState(false);const [queueExpanded,setQueueExpanded]=useState(false);const [queueFilter,setQueueFilter]=useState<'all'|'attention'>('all');const [mobilePanel,setMobilePanel]=useState<'gallery'|'queue'>();
  const requirements={preserveFrom,preserveOptions,modifications:modifications.trim(),modificationReferences:modificationReferences.map(reference=>({...reference,instruction:reference.instruction.trim()}))};const requirementsKey=JSON.stringify(requirements);
@@ -283,6 +287,16 @@ function Workbench(){
   }
  }
  function currentInputs():GenerationInputs{return inputSelection(localDraft.current.inputs,mode,stateRef.current);}
+ function artContext(current:AppState,inputs=currentInputs()):ArtContext{
+  const main=current.prefs.quick.characterId;
+  const ids=inputs.identity&&main?[...new Set([main,...inputs.additionalCardIds??[]])]:[];
+  const people=ids.flatMap(id=>{
+   const card=current.cards.find(item=>item.id===id&&!item.deletedAt);
+   try{return card?[identitySnapshot(card)]:[];}catch{return [];}
+  });
+  return {baseId:inputs.source?current.draft.sourceId:undefined,
+   scene:inputs.parameters?.find(block=>block.id===SCENE_ID)?.scene,people};
+ }
  async function useSavedRecipe(id:string){
   await refresh();
   const selected=stateRef.current?.templates.find(t=>t.id===id&&t.kind==='generation'&&!t.deletedAt);
@@ -368,6 +382,12 @@ function Workbench(){
    const resultId=inputs[`${output}Id` as const];
    if(!resultId||!job.resultIds.includes(resultId)||!current.assets.some(asset=>asset.id===resultId&&!asset.deletedAt))return `本次${label}参考尚未就位，请重新输出或手动选择参考`;
   }
+  const art=inputs.parameters?.find(block=>block.id===ART_STYLE_ID)?.artStyle;
+  if(art){
+   const issue=artContextIssue(art.choice,artContext(current,inputs));
+   if(issue)return issue;
+   if(plan&&artNeedsApproval(art.choice))return '需要确认范围的艺术转译请从单图工作台生成';
+  }
   if(plan)return modificationUploading?'修改参考图上传中':'';
   if(inputs.decompose&&!inputs.decomposeId&&!(kind==='pipeline'&&outputs.includes('decompose')))return '先输出或选择拆解参考';
   if(inputs.white&&!inputs.whiteId&&!(kind==='pipeline'&&outputs.includes('white')))return '先输出或选择白模参考';
@@ -421,10 +441,19 @@ function Workbench(){
   const [preview]=await rpc<StoryboardPreview[]>('storyboard.preview',{request:workbenchRequest('generate',current,shotId)});
   return preview;
  }
- async function submit(kind:WorkbenchAction,shotId?:string){
+ async function submit(kind:WorkbenchAction,shotId?:string,artApproval?:string){
   await perform(kind,async()=>{if(!await flushDraft())throw new Error('其他网页的草稿已更新，请先选择要使用的草稿');const current=stateRef.current;const error=actionError(kind,current,shotId);if(error||!current)throw new Error(error||'资料尚未载入');const submittedRevision=revision.current;
    const request=workbenchRequest(kind,current,shotId);
-   if(kind==='generate'&&current.lookGeneration?.active){
+   const art=kind==='prepare'?undefined:request.inputs?.parameters?.find(block=>block.id===ART_STYLE_ID)?.artStyle;
+   if(art&&artNeedsApproval(art.choice)){
+    const context=artContext(current,request.inputs);
+    const approval=artApprovalKey(art.choice,context);
+    if(approval!==artApproval){
+     setArtReview({kind,shotId,approval,targets:[...new Set(artChoices(art.choice).map(([,layer])=>artTargetLabel(layer.target)))]});return;
+    }
+    request.artStyleApproval=approval;
+   }
+   if(kind==='generate' &&current.lookGeneration?.active){
     const view=await rpc<LookGenerationPreview|null>('portraitLook.generationPreview',{schema:1,request});
     if(!view){await refresh(true);throw Error('人像风格草稿已变化，请重新点击生成');}
     setLookReview({request,view});return;
@@ -540,13 +569,14 @@ function Workbench(){
   <button className="button small" disabled={!!busy} onClick={()=>openParameters(makeupLibraryId)}>妆造方案</button>
   <button className="button small" disabled={!!busy} onClick={()=>openParameters('photographic_color')}>摄影色彩</button>
   <button className="button small" disabled={!!busy} onClick={()=>openParameters('image_quality')}>画质参数</button>
-  <button className="button small" disabled={!!busy} onClick={()=>openParameters(VISUAL_EFFECTS_ID)}>视觉特效</button>
+  <button className="button small" disabled={!!busy} onClick={()=>openParameters(ART_STYLE_ID)}>艺术表现</button>
+ <button className="button small" disabled={!!busy} onClick={()=>openParameters(VISUAL_EFFECTS_ID)}>视觉特效</button>
  <button className="button small" disabled={!!busy} onClick={()=>openParameters(WARDROBE_ID)}>服装与配饰</button>
   {photographicUndo&&!colorUndoConflict(photographicUndo,state.draft,state.prefs.quick.characterId,state.colorRevision)&&<button className="text-button" onClick={()=>void undoPhotographic().catch(e=>notify(e.message,true))}>撤销摄影色彩应用</button>}
-  {currentInputs().parameters?.map(b=><button key={b.id} className="text-button" aria-label={'移除'+b.name} disabled={b.id===VISUAL_EFFECTS_ID&&!!busy} onClick={()=>{
-   if(b.id!==VISUAL_EFFECTS_ID){changeInputs({parameters:currentInputs().parameters?.filter(x=>x.id!==b.id)});return;}
+  {currentInputs().parameters?.map(b=><button key={b.id} className="text-button" aria-label={'移除'+b.name} disabled={[VISUAL_EFFECTS_ID,ART_STYLE_ID].includes(b.id)&&!!busy} onClick={()=>{
+   if(![VISUAL_EFFECTS_ID,ART_STYLE_ID].includes(b.id)){changeInputs({parameters:currentInputs().parameters?.filter(x=>x.id!==b.id)});return;}
    const expected=colorVersion(stateRef.current!,localDraft.current);
-   void perform('remove-visual-effects',async()=>{await commitSpecialistBlock(b.id,undefined,expected);notify('已移除本次视觉特效');});
+   void perform('remove-specialist',async()=>{await commitSpecialistBlock(b.id,undefined,expected);notify('已移除本次'+b.name);});
   }}>{b.name} ×</button>)}
  </div>
  {currentInputs().parameters?.filter(block=>block.id===SCENE_ID).map(block=><details key={block.id} className="quiet-note">
@@ -614,6 +644,12 @@ function Workbench(){
  </aside>}
  </main><div className="workspace-footnote"><span>映作 · 为同一个主角，留住不同的瞬间。</span><span>本机资料 · v{extensionVersion()}</span></div>
  {colorSession&&<StudioDialog initialScheme={colorSession.scheme} extractOnLoad={colorSession.extract} sourceId={colorSession.sourceId} initialPage={colorSession.page} creation={{version:colorVersion(state,localDraft.current),caption:'当前创作 · '+(currentInputs().identity?state.cards.find(c=>c.id===state.prefs.quick.characterId)?.name||'无人物卡':'无人物卡')+' · 已选参考 '+baseReferences(state,mode).length+' 张 · '+(state.templates.find(t=>t.id===currentInputs().generationRecipeId)?.name||'当前画面配方'),commit:commitColor}} initialPalette={currentInputs().parameters?.find(b=>b.id==='design_palette')?.designPalette} initialRecipe={currentInputs().parameters?.find(b=>b.id==='color_grading')?.gradingRecipe} onClose={()=>setColorSession(undefined)}/>}
+ {artReview&&<Modal title="确认本次艺术转译" onClose={()=>setArtReview(undefined)}>
+  <p>本次采用的作用范围</p><ul>{artReview.targets.map(target=><li key={target}>{target}</li>)}</ul>
+  <p>画材和技法可改变已选范围的外观。仍保留人物身份、五官结构、妆服形制和姿态。</p>
+  <div className="actions"><button className="button" onClick={()=>setArtReview(undefined)}>返回</button>
+   <button className="button primary" onClick={()=>{const review=artReview;setArtReview(undefined);void submit(review.kind,review.shotId,review.approval);}}>确认转译并继续</button></div>
+ </Modal>}
  {lookReview&&<Modal title="确认人像风格生成" wide onClose={()=>{if(busyRef.current!=='look-generate')setLookReview(undefined);}}>
   <LookFreezeDetails frozen={lookReview.view.frozen} expanded/>
   <div className="actions sticky-actions">
@@ -621,7 +657,7 @@ function Workbench(){
    <button className="primary" type="button" disabled={!!busy} onClick={()=>void confirmLookGeneration()}>{busy==='look-generate'?'正在加入队列…':'确认生成'}</button>
   </div>
  </Modal>}
- {dialog&&<Modal key={dialog.kind==='portrait-look'?'portrait-look':'workbench'} title={dialog.kind==='storyboard'?'拍一套 · 静态摄影分镜':dialog.kind==='portrait-look'?'人像风格预览':dialog.kind==='parameters'?'提示词参数配置器':dialog.kind==='structure'?'画面结构分析':dialog.kind==='extra-prompt'?'固定附加提示词':dialog.kind==='reference'?`添加${referenceLabels[dialog.slot]}`:dialog.kind==='characters'?'人物卡':dialog.kind==='templates'?'方案库':dialog.kind==='assets'?(dialog.view?'作品与创作记录':'资产库'):dialog.kind==='settings'?'工作台设置':dialog.kind==='queue'?'任务中心':dialog.kind==='job'?'任务详情':dialog.kind==='continue'?dialog.modify?'修改这张':'继续创作':'作品与创作记录'} wide={dialog.kind!=='queue'&&dialog.kind!=='extra-prompt'} onClose={()=>{if(dialog.kind==='structure'&&dialog.fromJob)openJob(dialog.fromJob.id,dialog.fromJob.fromQueue);else if(dialog.kind==='assets'&&dialog.view)setDialog({...dialog,view:undefined});else if(dialog.kind!=='extra-prompt'||busyRef.current!=='save-extra-prompt')setDialog(undefined);}}>
+ {dialog&&<Modal key={dialog.kind==='portrait-look'?'portrait-look':'workbench'} title={dialog.kind==='storyboard'?'拍一套 · 静态摄影分镜':dialog.kind==='portrait-look'?'人像风格预览':dialog.kind==='parameters'?(dialog.id===ART_STYLE_ID?'艺术表现':'提示词参数配置器'):dialog.kind==='structure'?'画面结构分析':dialog.kind==='extra-prompt'?'固定附加提示词':dialog.kind==='reference'?`添加${referenceLabels[dialog.slot]}`:dialog.kind==='characters'?'人物卡':dialog.kind==='templates'?'方案库':dialog.kind==='assets'?(dialog.view?'作品与创作记录':'资产库'):dialog.kind==='settings'?'工作台设置':dialog.kind==='queue'?'任务中心':dialog.kind==='job'?'任务详情':dialog.kind==='continue'?dialog.modify?'修改这张':'继续创作':'作品与创作记录'} wide={dialog.kind!=='queue'&&dialog.kind!=='extra-prompt'} onClose={()=>{if(dialog.kind==='structure'&&dialog.fromJob)openJob(dialog.fromJob.id,dialog.fromJob.fromQueue);else if(dialog.kind==='assets'&&dialog.view)setDialog({...dialog,view:undefined});else if(dialog.kind!=='extra-prompt'||busyRef.current!=='save-extra-prompt')setDialog(undefined);}}>
   {dialog.kind==='storyboard'?<>
    <StoryboardEditor value={localDraft.current.storyboard} onChange={updateStoryboard} onPreview={previewStoryboard}
     onShoot={id=>void submit('generate',id)} onJob={id=>openJob(id)} jobs={state.jobs} assets={state.assets} identityName={currentInputs().identity?currentCard?.name:undefined}
@@ -636,7 +672,12 @@ function Workbench(){
   </>:dialog.kind==='portrait-look'?<PortraitLookReadOnly onOpenOwner={openParameters} service={portraitLookWorkspace} writes={portraitLookWrites} adopted={state.lookGeneration?.active} generationBlocker={generateReason}
   onDraftChanged={()=>void refresh(true)}
   unsynced={draftSaveStatus!=='草稿已保存'||controlsDirty.current||requirementsDirty.current}
-  assetNames={new Map(state.assets.map(asset=>[asset.id,asset.name]))}/>:dialog.kind==='parameters'?<VerticalConfigurator initialId={dialog.id} activeBlocks={currentInputs().parameters} wardrobeSourceReady={!!(currentInputs().decompose&&currentInputs().decomposeId||currentInputs().source&&source||currentInputs().recipe&&sceneBody.trim())}
+  assetNames={new Map(state.assets.map(asset=>[asset.id,asset.name]))}/>:dialog.kind==='parameters'&&dialog.id===ART_STYLE_ID?
+  <ArtStyleEditor adoption={currentInputs().parameters?.find(block=>block.id===ART_STYLE_ID)?.artStyle} context={artContext(state)}
+   onApply={async block=>{await commitSpecialistBlock(ART_STYLE_ID,block,dialog.expected);notify('艺术表现已应用到本次生图');setDialog(undefined);}}
+   onRemove={currentInputs().parameters?.some(block=>block.id===ART_STYLE_ID)?async()=>{
+    await commitSpecialistBlock(ART_STYLE_ID,undefined,dialog.expected);notify('已移除本次艺术表现');setDialog(undefined);
+   }:undefined}/>:dialog.kind==='parameters'?<VerticalConfigurator initialId={dialog.id} activeBlocks={currentInputs().parameters} wardrobeSourceReady={!!(currentInputs().decompose&&currentInputs().decomposeId||currentInputs().source&&source||currentInputs().recipe&&sceneBody.trim())}
    sceneContext={{inputs:currentInputs(),sourceId:state.draft.sourceId,hasRecipe:!!sceneBody.trim(),preserve:preserveFrom}}
    onRemoveScene={async()=>{try{
     await commitSpecialistBlock(SCENE_ID,undefined,dialog.expected);notify('已移除本次场景布景与道具');setDialog(undefined);

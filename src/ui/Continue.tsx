@@ -4,7 +4,7 @@ import type {StoryboardPlan,StoryboardPreview} from '../shared/storyboard';
 import {colorInheritance} from '../shared/color/inheritance';
 import {useState} from 'react';
 import type {AppState,Batch,CreateRequest,Creation,Mode,ModificationReference,PreserveSelection,Template} from '../shared/types';
-import {identitySnapshot,renderTemplate,selectReferences,validateTemplate} from '../shared/domain';
+import {artEditContext,identitySnapshot,renderTemplate,selectReferences,validateTemplate} from '../shared/domain';
 import {emptyPreserveSelection,legacyPreserveSelection,normalizePreserveSelection} from '../shared/requirements';
 import {AssetImage,Field,Icon,splitList} from './common';
 import {rpc} from './api';
@@ -13,6 +13,8 @@ import {CountSelect,RatioSelect,VariableFields,modeLabel,variableDefaults} from 
 import {PreserveEditor,preserveError,preserveOptionsFor} from './PreserveEditor';
 import {ModificationEditor,modificationError} from './ModificationEditor';
 import type {ParameterBlock} from '../shared/parameter-blocks';
+import {artApprovalKey,artChoices,artNeedsApproval,artTargetLabel} from '../shared/art-style/recipe';
+import {ArtStyleEditor} from './ArtStyleEditor';
 import {VISUAL_EFFECTS_ID} from '../shared/visual-effects';
 import {makeupLibraryId} from '../shared/makeup-styling';
 import {VerticalConfigurator} from './VerticalConfigurator';
@@ -51,6 +53,12 @@ export function Continue({state,creation,modify=false,notify,onClose}:Props){
  const [makeupText,setMakeupText]=useState('');
  const [visualEffect,setVisualEffect]=useState<ParameterBlock>();
  const [visualEffectPanel,setVisualEffectPanel]=useState(false);
+ const [editArtStyle,setEditArtStyle]=useState<ParameterBlock>();
+ const [artStylePanel,setArtStylePanel]=useState(false);
+ const [artApproved,setArtApproved]=useState(false);
+ const artContext=artEditContext(creation);
+ const artChoice=editArtStyle?.artStyle?.choice;
+ const artNeedsConsent=!!artChoice&&artNeedsApproval(artChoice);
  const [makeupPanel,setMakeupPanel]=useState<'closed'|'open'|'hidden'>('closed');
  const [modificationReferences,setModificationReferences]=useState<ModificationReference[]>([]);
  const [uploading,setUploading]=useState(false);
@@ -64,7 +72,7 @@ export function Continue({state,creation,modify=false,notify,onClose}:Props){
  const identityIds=modify||recipe.identityStrategy==='none'?[]:recipe.identityStrategy==='inherit'?creation.snapshot.identity?.referenceIds??[]:selectedIdentityIds;
  const baseReferenceIds=selectReferences({mode,sourceId,identityIds,operation:modify?'edit':'create'});
  const editText=[modifications.trim(),makeupText,visualEffect?.text,colorText].filter(Boolean).join('\n');
- const error=(!modify&&preserveError(preserveFrom))||modificationError(modify?editText:modifications,modificationReferences,baseReferenceIds);
+ const error=(!modify&&preserveError(preserveFrom))||modificationError(modify?[editText,editArtStyle?.text].filter(Boolean).join('\n'):modifications,modificationReferences,baseReferenceIds)||(modify&&artNeedsConsent&&!artApproved?'请确认作品的艺术转译范围':'');
  const effectiveRecipe=():Template=>({...recipe,preserveFrom,preserve:[...new Set([...preserveFrom.identity,...preserveFrom.reference])]});
  function update(patch:Partial<Template>){
   setRecipe(current=>({...current,...patch}));
@@ -98,9 +106,9 @@ export function Continue({state,creation,modify=false,notify,onClose}:Props){
  async function submit(shotId?:string){
   if(busy||uploading)return;setBusy(true);try{
    if(error)throw new Error(error);
-   if(modify&&!editText&&!modificationReferences.length)throw new Error('请写下本次想修改的内容，或添加带用途的修改参考图');
+   if(modify&&!editText&&!editArtStyle&&!modificationReferences.length)throw new Error('请写下本次想修改的内容，或添加带用途的修改参考图');
    if(modify){
-    await rpc('job.create',{request:{kind:'generate',operation:'edit',parentCreationId:creation.id,referenceChoice:'current',mode:'reference',prompt:'',modifications:editText,modificationReferences,preserveFrom:emptyPreserveSelection(),preserve:[],count:1,ratio:creation.snapshot.ratio,batch:'variants',forceNew:true}});
+    await rpc('job.create',{request:{kind:'generate',operation:'edit',parentCreationId:creation.id,referenceChoice:'current',mode:'reference',prompt:'',modifications:editText,modificationReferences,editArtStyle,...(artChoice&&artApproved?{artStyleApproval:artApprovalKey(artChoice,artContext)}:{}),preserveFrom:emptyPreserveSelection(),preserve:[],count:1,ratio:creation.snapshot.ratio,batch:'variants',forceNew:true}});
    }else{
     const requests=requestsForContinuation(shotId);
     if(requests.length===1)await rpc('job.create',{request:requests[0]});
@@ -121,7 +129,13 @@ export function Continue({state,creation,modify=false,notify,onClose}:Props){
    <button type="button" className="text-button" onClick={()=>setVisualEffectPanel(false)}>返回局部修改</button>
    <VerticalConfigurator initialId={VISUAL_EFFECTS_ID} temporary activeBlocks={visualEffect?[visualEffect]:[]} notify={notify} onApply={block=>{setVisualEffect(block);setVisualEffectPanel(false);}}/>
   </section>}
-  {makeupPanel!=='open'&&!visualEffectPanel&&<div className="continue-layout"><aside className="continue-reference"><AssetImage id={sourceId} full className="continue-preview" alt={modify?'本次局部修改底图':'本次创作参考'}/><span className="eyebrow">{modify?'以这张作品为底图':'从这张作品出发'}</span><h3>{state.assets.find(asset=>asset.id===creation.assetId)?.name||'选中的作品'}</h3><p className="muted">{modify?'仅修改本次指定部分，未指定区域保持当前底图不变。人物、姿势、手势和构图延续当前图。':creation.snapshot.identity?`默认继承「${creation.snapshot.identity.name}」及这张作品的人物版本。`:'这张作品未使用人物卡。'}</p>
+  {artStylePanel&&<section aria-label="作品艺术表现配置">
+   <button type="button" className="text-button" onClick={()=>setArtStylePanel(false)}>返回修改这张</button>
+   <ArtStyleEditor adoption={editArtStyle?.artStyle} context={artContext}
+    onApply={block=>{setEditArtStyle(block);setArtApproved(false);setArtStylePanel(false);}}
+    onRemove={editArtStyle?()=>{setEditArtStyle(undefined);setArtApproved(false);setArtStylePanel(false);}:undefined}/>
+  </section>}
+  {makeupPanel!=='open'&&!visualEffectPanel&&!artStylePanel&&<div className="continue-layout"><aside className="continue-reference"><AssetImage id={sourceId} full className="continue-preview" alt={modify?'本次局部修改底图':'本次创作参考'}/><span className="eyebrow">{modify?'以这张作品为底图':'从这张作品出发'}</span><h3>{state.assets.find(asset=>asset.id===creation.assetId)?.name||'选中的作品'}</h3><p className="muted">{modify?'仅修改本次指定部分，未指定区域保持当前底图不变。人物、姿势、手势和构图延续当前图。':creation.snapshot.identity?`默认继承「${creation.snapshot.identity.name}」及这张作品的人物版本。`:'这张作品未使用人物卡。'}</p>
   {!modify&&<Field label="画面参考"><select value={referenceChoice} disabled={busy||uploading} onChange={event=>setReferenceChoice(event.target.value as 'current'|'initial')}><option value="current">当前作品</option><option value="initial" disabled={!creation.snapshot.initialSourceId}>最初样片{!creation.snapshot.initialSourceId?'（无）':''}</option></select></Field>}
   {!modify&&recipe.mode==='prompt'&&<div className="quiet-note">提示词模式：画面参考不传入生图；参考图保留项来自反推描述，人物参考按下方策略继承。</div>}
   {modify&&<div className="quiet-note">只使用当前底图与本次修改附件。历史人物卡和旧配方不会作为重画要求传入。</div>}
@@ -167,6 +181,10 @@ export function Continue({state,creation,modify=false,notify,onClose}:Props){
   {modify&&<div className="actions">
    <button className="button small" disabled={busy||uploading} onClick={()=>setMakeupPanel('open')}>选择局部妆造</button>
    <button className="button small" disabled={busy||uploading} onClick={()=>setVisualEffectPanel(true)}>选择局部视觉特效</button>
+   <button className="button small" disabled={busy||uploading} onClick={()=>setArtStylePanel(true)}>选择艺术表现</button>
+   {editArtStyle&&<details><summary>本次艺术表现正文</summary><pre className="prompt-record">{editArtStyle.text}</pre></details>}
+   {artNeedsConsent&&artChoice&&<label><input type="checkbox" checked={artApproved}
+    onChange={event=>setArtApproved(event.target.checked)}/>确认本次转译 {artChoices(artChoice).map(([,layer])=>artTargetLabel(layer.target)).join('、')}，保留身份与原形体</label>}
    {visualEffect&&<><button className="text-button" disabled={busy} onClick={()=>setVisualEffect(undefined)}>移除局部视觉特效</button>
     <details><summary>本次局部特效正文</summary><textarea aria-label="局部特效正文" readOnly rows={4} value={visualEffect.text}/></details></>}
    {makeupText&&<><button className="text-button" disabled={busy} onClick={()=>{setMakeupText('');setMakeupPanel('closed');}}>移除局部妆造</button>

@@ -19,6 +19,9 @@ import {resolvePhotographyColor,snapshotReferences,uid,validateTemplate} from '.
 import {DEFAULT_PREFS} from '../shared/defaults';
 import {normalizeProjectUrl,normalizeConversationUrl} from '../shared/web-task';
 import {generationExtraPromptText,modificationText,normalizeModificationReferences,normalizePreserveSelection,validatePreserveSelection} from '../shared/requirements';
+import {ART_STYLE_ID} from '../shared/art-style/catalog';
+import {snapshotArtNeedsApproval} from '../shared/art-style/recipe';
+import {parameterBlocks} from '../shared/parameter-blocks';
 import {DEFAULT_PREPARATION_PROMPTS,generationInputMasks,normalizeGenerationInputs,normalizeOutputs} from '../shared/preparation';
 interface ImageEntry {id:string;path:string;thumbPath:string;hash:string;thumbHash:string;mime:string}
 interface Manifest {portraitLookDraft?:import('./look-draft').Ledger;colorAssets?:StudioAsset[];colorMigration?:{id:string;original:import('../shared/palette').PaletteColor[];at:number}[];parameterLibraries?:SavedParameters[];format:'portrait-studio';schema:1;createdAt:number;assets:AssetMeta[];images:ImageEntry[];cards:CharacterCard[];templates:Template[];jobs:Job[];creations:Creation[];prefs:Preferences}
@@ -213,6 +216,8 @@ function validateManifest(m:Manifest):void {
   if(s.inputs?.useExtraPrompt||s.generationExtraPrompt!==undefined){
    if(!s.inputs?.useExtraPrompt||!generationExtraPromptText(s.generationExtraPrompt)||s.preparation||s.operation==='edit')throw new Error('生图附加提示词快照无效');
   }
+  if(s.editArtStyle!==undefined&&(s.operation!=='edit'||parameterBlocks([s.editArtStyle])?.[0]?.id!==ART_STYLE_ID))
+   throw Error('作品艺术表现快照无效');
   if(s.palette!==undefined&&!validatePalette(s.palette))throw new Error('任务色卡格式无效');
   if(s.inputs){const inputs=normalizeGenerationInputs(s.inputs,s.mode);inputs.extraSourceIds?.forEach(requireAsset);inputs.extraWhiteIds?.forEach(requireAsset);inputs.extraDecomposeIds?.forEach(requireAsset);if(inputs.decomposeId)requireAsset(inputs.decomposeId);if(inputs.whiteId)requireAsset(inputs.whiteId);if(inputs.sketchId)requireAsset(inputs.sketchId);}
   if(s.preparation){const p=s.preparation;if(!['reverse','decompose','white','sketch'].includes(p.kind)||p.referencePolicy!=='source-only'||typeof p.instruction!=='string'||!p.instruction.trim()||p.instruction.length>32768||!Number.isInteger(p.version)||p.version<0||!s.sourceId||s.count!==1||s.identity||s.modificationReferences?.length)throw new Error('加工快照无效');}
@@ -356,7 +361,7 @@ export async function importBackup(db:Store,bytes:Uint8Array,policy:'keep'|'copy
  for(const table of ['assets','cards','templates','jobs','creations'] as const){counts[table]=0;for(const v of m[table]){if(policy==='keep'&&existing[table].has(v.id))continue;let value:any={...v,id:remap(table,v.id)};
   if(table==='assets'){value.creationId=value.creationId&&remap('creations',value.creationId);const i=m.images.find(i=>i.id===v.id)!;ops.push({table:'images',value:{id:value.id,blob:new Blob([files[i.path] as BlobPart],{type:i.mime}),thumb:new Blob([files[i.thumbPath] as BlobPart],{type:'image/webp'})}});}
   if(table==='cards'){value.sourceIds=value.sourceIds.map((id:string)=>remap('assets',id));value.mainSourceId=remap('assets',value.mainSourceId);value.referenceAssetIds=value.referenceAssetIds?.map((id:string)=>remap('assets',id));value.versions=value.versions.map((x:any)=>({...x,assetId:remap('assets',x.assetId)}));}
-  if(table==='jobs'){value.preparationKey=undefined;value.dependencies=value.dependencies?.map((d:any)=>({...d,jobId:remap('jobs',d.jobId)}));value.retryOf=value.retryOf&&remap('jobs',value.retryOf);value.snapshot=snapshot(value.snapshot);value.resultIds=value.resultIds.map((id:string)=>remap('assets',id));value.characterTargetId=value.characterTargetId&&remap('cards',value.characterTargetId);if(policy==='copy'){if(!groups.has(value.groupId))groups.set(value.groupId,uid());value.groupId=groups.get(value.groupId);}if(['queued','loading','reversing','generating'].includes(value.status)){value.status='interrupted';value.stage='从备份恢复，需手动核对原任务；无法核对时请勿重发';}}
+  if(table==='jobs'){value.preparationKey=undefined;value.dependencies=value.dependencies?.map((d:any)=>({...d,jobId:remap('jobs',d.jobId)}));value.retryOf=value.retryOf&&remap('jobs',value.retryOf);value.snapshot=snapshot(value.snapshot);value.importedArtStyle=snapshotArtNeedsApproval(value.snapshot)?true:undefined;value.resultIds=value.resultIds.map((id:string)=>remap('assets',id));value.characterTargetId=value.characterTargetId&&remap('cards',value.characterTargetId);if(policy==='copy'){if(!groups.has(value.groupId))groups.set(value.groupId,uid());value.groupId=groups.get(value.groupId);}if(['queued','loading','reversing','generating'].includes(value.status)){value.status='interrupted';value.stage='从备份恢复，需手动核对原任务；无法核对时请勿重发';}}
   if(table==='creations'){value.snapshot=snapshot(value.snapshot);value.assetId=remap('assets',value.assetId);value.jobId=remap('jobs',value.jobId);value.parentId=value.parentId&&remap('creations',value.parentId);value.actualReferenceIds=value.actualReferenceIds.map((id:string)=>remap('assets',id));}
   ops.push({table,value});counts[table]++;
  }}

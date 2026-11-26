@@ -1,3 +1,5 @@
+import {ART_STYLE_ID} from './art-style/catalog';
+import {makeArtStyleBlock,readArtAdoption,type ArtAdoption} from './art-style/recipe';
 import type {Choice} from './configurator';
 import {readSceneAdoption,readSceneTargets,SCENE_ID,type SceneAdoption,type SceneTargets} from './scene-styling';
 import {POSE_LIBRARY_ID} from './pose-expression';
@@ -5,7 +7,7 @@ import {readWardrobeAdoption,WARDROBE_ID,type WardrobeAdoption} from './wardrobe
 import {validateAdoption,type AdoptedPalette} from './color/photographic';
 import {readPalette,type Palette} from './color/color';
 import {validateRecipe,type Recipe} from './color/grading';
-export interface ParameterBlock{ id:string; name:string; text:string; lookChoice?:Choice; wardrobe?:WardrobeAdoption; scene?:SceneAdoption; poseSceneTargets?:SceneTargets; bodySubject?:{cardId:string;revision:string}; optionIds?:string[];libraryVersion?:string;presetId?:string;adoptedPalette?:AdoptedPalette;gradingRecipe?:Recipe;designPalette?:Palette; ratio?:'1:1'|'3:4'|'4:3'|'9:16'|'16:9'|'auto' }
+export interface ParameterBlock{ id:string; name:string; text:string; lookChoice?:Choice; artStyle?:ArtAdoption; wardrobe?:WardrobeAdoption; scene?:SceneAdoption; poseSceneTargets?:SceneTargets; bodySubject?:{cardId:string;revision:string}; optionIds?:string[];libraryVersion?:string;presetId?:string;adoptedPalette?:AdoptedPalette;gradingRecipe?:Recipe;designPalette?:Palette; ratio?:'1:1'|'3:4'|'4:3'|'9:16'|'16:9'|'auto' }
 export function parameterBlocks(value:unknown):ParameterBlock[]|undefined{
  if(value===undefined)return;
  if(!Array.isArray(value))throw Error('参数配置无效');
@@ -20,6 +22,14 @@ export function parameterBlocks(value:unknown):ParameterBlock[]|undefined{
   for(const key of ['libraryVersion','presetId'])if(b[key]!==undefined&&(b.id!=='photographic_color'||typeof b[key]!=='string'||!b[key].length||b[key].length>100))throw Error('摄影色彩来源无效');
   if(b.lookChoice!==undefined&&(!b.lookChoice||typeof b.lookChoice!=='object'||!b.lookChoice.selections||!b.lookChoice.custom_values||JSON.stringify(b.lookChoice).length>200000))throw Error('参数选择记录无效');
   if(b.bodySubject&&(b.id!=='female_body'||typeof b.bodySubject.cardId!=='string'||!b.bodySubject.cardId||typeof b.bodySubject.revision!=='string'||!b.bodySubject.revision))throw Error('身材参数适用人物无效');
+  if(b.artStyle!==undefined||b.id===ART_STYLE_ID){
+   if(b.id!==ART_STYLE_ID||b.artStyle===undefined)throw Error('艺术表现采用记录与参数库不匹配');
+   const artStyle=readArtAdoption(b.artStyle);
+   const normalized=makeArtStyleBlock(artStyle.choice);
+   if(b.text!==normalized.text||b.name!==normalized.name)throw Error('艺术表现正文与结构记录不一致');
+   seen.add(b.id);
+   return normalized;
+  }
   if(b.wardrobe!==undefined&&b.id!==WARDROBE_ID)throw Error('服装采用记录与参数库不匹配');
   const wardrobe=b.wardrobe===undefined?undefined:readWardrobeAdoption(b.wardrobe);
   if(b.scene!==undefined&&b.id!==SCENE_ID)throw Error('场景采用记录与参数库不匹配');

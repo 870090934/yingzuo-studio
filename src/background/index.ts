@@ -1,3 +1,4 @@
+import {snapshotArtNeedsApproval} from '../shared/art-style/recipe';
 import {planLookGeneration} from './look-generation';
 import {same,LookDraft} from './look-draft';
 import {LookWriter} from './look-write';
@@ -332,6 +333,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  case 'job.regenerate':{
   const c=await store.get('creations',m.creationId);if(!c)throw new Error('找不到原作品');
   const snapshot=structuredClone(c.snapshot);
+  if(snapshotArtNeedsApproval(snapshot))throw Error('需要重新确认艺术转译范围，请在工作台或「修改这张」里采用并提交');
   if(snapshot.storyboard)return jobs.create({kind:'generate',forceNew:true},{...snapshot,parentCreationId:c.id});
   if(snapshot.frozenLook)return jobs.create({kind:'generate',forceNew:true},snapshot);
   // Older reverse-then-generate jobs retained the unused generic recipe in their metadata.

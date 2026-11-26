@@ -1,3 +1,4 @@
+import {ArtStyleRecord} from './ArtStyleRecord';
 import {StoryboardRecord} from './Storyboard';
 import {LookFreezeDetails} from './portrait-look/LookFreezeDetails';
 import {useEffect,useRef,useState} from 'react';
@@ -34,6 +35,7 @@ export function JobDetail({state,jobId,notify,onAsset,onStructure}:Props){
    <div className="detail-title"><div><span className="eyebrow">{jobKindNames[job.kind]} / {dateLabel(job.createdAt)}</span><h3>{s.identity?.name||state.assets.find(item=>item.id===s.sourceId)?.name||jobKindNames[job.kind]}</h3></div></div>
    <section className={`job-detail-status ${job.status}`} aria-label="任务执行状态"><div className={`job-stage ${job.status}`}><span className={active?'status-pulse':'status-dot'}/><strong>{jobStatusNames[job.status]}</strong></div><p>{job.stage}</p><JobProgress job={job}/><div className="actions">{s.provider==='chatgpt'&&(job.nativeId||job.nativeReverseId)&&<button className="button small" onClick={()=>void openWeb()}>查看任务网页</button>}{(active||job.status==='interrupted')&&<button className="button small danger-text" aria-label="取消此任务" disabled={busy} onClick={()=>void control('job.cancel')}>取消此任务</button>}{job.status==='interrupted'&&<button className="button small" disabled={busy} onClick={()=>void control('job.reconcile')}>核对原任务</button>}{s.storyboard&&['failed','cancelled'].includes(job.status)&&<button className="button small" disabled={busy} onClick={()=>void control('job.retry')}>重试本镜</button>}</div>{job.error&&<div className="job-detail-error"><strong>失败或中断原因</strong><p>{job.error}</p></div>}</section>
    <LookFreezeDetails frozen={s.frozenLook}/>
+   <ArtStyleRecord snapshot={s}/>
    <StoryboardRecord snapshot={s} jobId={job.id} groupId={job.groupId}/>
    <section className="detail-section"><h4>任务记录</h4><p className="muted">以下内容来自这次任务保存的设置。</p><dl className="metadata"><dt>生成通道</dt><dd>{providerName(reverseOnly&&s.provider==='evolink'&&!s.reverseModel?'codex':s.provider)}</dd><dt>创建时间</dt><dd>{dateLabel(job.createdAt)}</dd>{job.startedAt!==undefined&&<><dt>开始时间</dt><dd>{dateLabel(job.startedAt)}</dd></>}{job.finishedAt!==undefined&&<><dt>结束时间</dt><dd>{dateLabel(job.finishedAt)}</dd></>}
     {s.reverseModel&&<><dt>反推模型</dt><dd>Gemini 4 Neon</dd></>}{!reverseOnly&&s.provider==='evolink'&&s.evolink&&<><dt>API 模型</dt><dd>{EVOLINK_MODELS.find(m=>m.id===s.evolink?.model)?.label??s.evolink.model} · {s.evolink.resolution}{s.evolink.model==='gpt-image-2'?` · ${{low:'快速',medium:'标准',high:'精细'}[s.evolink.quality]}`:''}</dd></>}

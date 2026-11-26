@@ -1,0 +1,30 @@
+.art-editor { display:grid; gap:12px; }
+.art-nav { display:none; gap:6px; }
+.art-layout { display:grid; grid-template-columns:minmax(125px,.85fr) minmax(225px,1.35fr) minmax(165px,1fr); gap:12px; align-items:start; }
+.art-layout > section { min-width:0; display:grid; gap:10px; }
+.art-layout label:not(.art-protect label,.art-row label) { display:grid; gap:4px; }
+.art-layout select,.art-layout input:not([type=checkbox]) { width:100%; min-width:0; }
+.art-cards,.art-layer,.art-fields { display:grid; gap:7px; }
+.art-cards { max-height:57vh; overflow-y:auto; padding-inline-end:3px; }
+.art-card { width:100%; display:grid!important; justify-items:start; text-align:left; white-space:normal; }
+.art-card[aria-pressed=true],.art-nav [aria-pressed=true] { outline:2px solid currentColor; outline-offset:-2px; }
+.art-card small { opacity:.75; }
+.art-layer { margin:0; min-width:0; padding:8px; border:1px solid var(--border, #80808060); border-radius:7px; }
+.art-fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.art-result { white-space:pre-wrap; overflow-wrap:anywhere; border-inline-start:2px solid currentColor; padding-inline-start:9px; }
+.art-note { font-size:.9em; }
+.art-protect,.art-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.art-protect label,.art-row label { display:inline-flex; align-items:center; gap:4px; }
+.art-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:4px; margin-block:8px; font-size:.86em; }
+.art-row > span { overflow-wrap:anywhere; }
+.art-row > select { grid-column:1; }
+.art-actions { justify-content:flex-end; position:sticky; bottom:0; padding-block:8px; background:var(--surface, Canvas); }
+.art-actions p { flex-basis:100%; margin:0; }
+@media (max-width:780px) {
+  .art-nav { display:flex; }
+  .art-layout { display:block; }
+  .art-layout > section { display:none; }
+  .art-layout[data-visible=catalog] [data-panel=catalog],
+  .art-layout[data-visible=edit] [data-panel=edit],
+  .art-layout[data-visible=preview] [data-panel=preview] { display:grid; }
+}
