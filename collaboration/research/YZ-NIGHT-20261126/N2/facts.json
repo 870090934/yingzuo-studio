@@ -1,0 +1,411 @@
+{
+  "status": "DESIGN_PROPOSAL",
+  "baseline": "1fb343f3b7f1e7a120f19ea91281453c54169df5",
+  "scope": "字段和观察状态用于 N2 研究与 X 只读引用",
+  "evidenceStates": {
+    "VISIBLE": "指定证据中该项可辨。独立记录来源、用途和确认。",
+    "NOT_VISIBLE": "已知该项应存在，本镜有证据表明因遮挡或出画看不见。继承原值。",
+    "UNKNOWN": "现有输入不足以判断该项或它是否可见。不得选默认值补写。",
+    "TEXT_CONFIRMED": "用户明确确认过的文字事实。单独保留逐镜观察状态。"
+  },
+  "confirmation": "可见性与确认分开。已确认范围与明确勾选仍决定能否采用。",
+  "sourceEvidence": {
+    "S1": [
+      "src/shared/domain.ts:25",
+      "src/shared/domain.ts:32",
+      "src/shared/domain.ts:209",
+      "src/shared/domain.ts:39",
+      "src/shared/domain.ts:385",
+      "src/shared/domain.ts:382",
+      "src/shared/defaults.ts:23",
+      "src/shared/face-morphology.ts:15"
+    ],
+    "S2": [
+      "src/shared/domain.ts:177",
+      "src/shared/domain.ts:356",
+      "src/shared/parameter-blocks.ts:23"
+    ],
+    "S3": [
+      "src/shared/makeup-styling.ts:7",
+      "src/shared/makeup-styling.ts:21",
+      "src/shared/parameter-libraries/makeup-styling.json:725",
+      "src/shared/domain.ts:326"
+    ],
+    "S4": [
+      "src/shared/wardrobe.ts:60",
+      "src/shared/wardrobe.ts:78",
+      "src/shared/wardrobe.ts:131",
+      "src/shared/wardrobe.ts:153",
+      "src/shared/parameter-libraries/wardrobe-styling.json:419",
+      "src/shared/parameter-libraries/wardrobe-styling.json:458",
+      "src/shared/parameter-libraries/wardrobe-styling.json:484"
+    ],
+    "S5": [
+      "src/shared/domain.ts:358",
+      "src/shared/parameter-libraries/wardrobe-styling.json:308",
+      "src/shared/visual-effects.ts:1"
+    ],
+    "S6": [
+      "src/shared/scene-styling.ts:66",
+      "src/shared/scene-styling.ts:91",
+      "src/shared/scene-styling.ts:126",
+      "src/shared/parameter-libraries/wardrobe-styling.json:458"
+    ],
+    "S7": [
+      "src/shared/pose-expression.ts:25",
+      "src/shared/pose-expression.ts:71",
+      "src/shared/pose-expression.ts:116"
+    ],
+    "S8": [
+      "src/shared/domain.ts:105",
+      "src/shared/domain.ts:154",
+      "src/shared/storyboard.ts:122",
+      "src/shared/storyboard.ts:137",
+      "src/shared/storyboard.ts:145",
+      "src/shared/storyboard.ts:158",
+      "src/background/jobs.ts:206",
+      "src/background/jobs.ts:414",
+      "src/background/jobs.ts:425"
+    ],
+    "S9": [
+      "src/shared/professional-reverse.ts:97",
+      "src/shared/professional-reverse.ts:112",
+      "src/shared/requirements.ts:4"
+    ]
+  },
+  "fields": [
+    {
+      "key": "identity.faceGeometry",
+      "owner": "人物卡 / face_morphology",
+      "meaning": "身份源所确认的脸型、五官比例、稳定识别点",
+      "sourceRequirement": "所选人物卡版本、明确的人脸局改授权",
+      "changeScope": "普通换装与转译只保留，独立面部局改限明确的轴",
+      "evidence": [
+        "S1"
+      ],
+      "exampleState": "TEXT_CONFIRMED"
+    },
+    {
+      "key": "body.proportions",
+      "owner": "female_body / 身材模板",
+      "meaning": "骨架、比例与身体轮廓",
+      "sourceRequirement": "独立身材模板或本次明确选定的身体参考",
+      "changeScope": "用户明确改身材时可变，服装折痕与视角不得改身体",
+      "evidence": [
+        "S1",
+        "S2"
+      ],
+      "exampleState": "UNKNOWN"
+    },
+    {
+      "key": "skin.factualTone",
+      "owner": "skin_surface / 当前任务",
+      "meaning": "明确选定的固有肤色与肌理",
+      "sourceRequirement": "获准肤质参考与当前肤质参数",
+      "changeScope": "物理照明可改变显色，固有肤色另行授权",
+      "evidence": [
+        "S1",
+        "S3"
+      ],
+      "exampleState": "UNKNOWN"
+    },
+    {
+      "key": "makeup.faceZones",
+      "owner": "makeup_styling",
+      "meaning": "眼唇眉、角色彩妆标记、位置与形制",
+      "sourceRequirement": "妆造快照或已确认分区文字",
+      "changeScope": "只改指定妆区，独立转译时保持脸部几何与未选区域",
+      "evidence": [
+        "S3"
+      ],
+      "exampleState": "TEXT_CONFIRMED"
+    },
+    {
+      "key": "makeup.complexionFinish",
+      "owner": "skin_surface",
+      "meaning": "全脸底妆表面质感",
+      "sourceRequirement": "明确采用的肤质参数或原作",
+      "changeScope": "按用户指定的质感更新，保留未授权肤色",
+      "evidence": [
+        "S3"
+      ],
+      "exampleState": "UNKNOWN"
+    },
+    {
+      "key": "hair.formAndColor",
+      "owner": "makeup_styling",
+      "meaning": "发型轮廓、分缝、长度及独立发色",
+      "sourceRequirement": "妆造快照或经确认发型参考",
+      "changeScope": "发色与发型分别授权，几何身份不随之变化",
+      "evidence": [
+        "S3"
+      ],
+      "exampleState": "TEXT_CONFIRMED"
+    },
+    {
+      "key": "hair.attachmentPoint",
+      "owner": "makeup_styling",
+      "meaning": "发饰锚点、人体左/右与固定位置",
+      "sourceRequirement": "确认发束节点或可识别的侧别证据",
+      "changeScope": "换实体通常保留锚点，明确挪位才改",
+      "evidence": [
+        "S3",
+        "S4"
+      ],
+      "exampleState": "UNKNOWN"
+    },
+    {
+      "key": "wardrobe.silhouette",
+      "owner": "wardrobe_styling",
+      "meaning": "衣件轮廓、裙长、前短后长及独立层次",
+      "sourceRequirement": "衣装结构简表、被授权的对应视图",
+      "changeScope": "仅明确的裁片或衣件修改可变，照明和景别不改变",
+      "evidence": [
+        "S4"
+      ],
+      "exampleState": "TEXT_CONFIRMED"
+    },
+    {
+      "key": "wardrobe.fastening",
+      "owner": "wardrobe_styling",
+      "meaning": "扣合、开襟、拉链、交襟方向",
+      "sourceRequirement": "同版正侧背有关位置证据或确认文字",
+      "changeScope": "开合状态在明确批准时按该衣件改，左右参照人物",
+      "evidence": [
+        "S4"
+      ],
+      "exampleState": "TEXT_CONFIRMED"
+    },
+    {
+      "key": "wardrobe.sleeveLayers",
+      "owner": "wardrobe_styling",
+      "meaning": "每侧袖口层数、接缝和收止",
+      "sourceRequirement": "双侧袖口细节或合成确认文字",
+      "changeScope": "材质转译与取景保持层数、结构及相对遮挡",
+      "evidence": [
+        "S4"
+      ],
+      "exampleState": "VISIBLE"
+    },
+    {
+      "key": "wardrobe.layerOrder",
+      "owner": "wardrobe_styling",
+      "meaning": "内搭、主体、外搭及配件层级",
+      "sourceRequirement": "衣装分层图或确认的衣物列表",
+      "changeScope": "只替换指名的一件，外层去除时留内层",
+      "evidence": [
+        "S4"
+      ],
+      "exampleState": "TEXT_CONFIRMED"
+    },
+    {
+      "key": "wardrobe.material",
+      "owner": "wardrobe_styling",
+      "meaning": "指定衣片表面及材质特征",
+      "sourceRequirement": "同版确认面料、现场材料记录或仅可见的视觉描述",
+      "changeScope": "写实化仅处理获准衣片的材质，光泽变化不推断纤维",
+      "evidence": [
+        "S4"
+      ],
+      "exampleState": "TEXT_CONFIRMED"
+    },
+    {
+      "key": "wardrobe.intrinsicColor",
+      "owner": "wardrobe_styling",
+      "meaning": "植入各衣片的固有色",
+      "sourceRequirement": "同版已确认色名/色样，注明观察条件",
+      "changeScope": "灯色与调色独立，改变固有色须明确授权",
+      "evidence": [
+        "S4",
+        "S5"
+      ],
+      "exampleState": "TEXT_CONFIRMED"
+    },
+    {
+      "key": "accessory.formAndCount",
+      "owner": "wardrobe_styling",
+      "meaning": "胸针、珍珠、腰结、肩甲等形态、独件数量和同件层数",
+      "sourceRequirement": "确认文字或能数清的同版局部细节",
+      "changeScope": "保留独件和层数，不因强高光、裁切而增减",
+      "evidence": [
+        "S4"
+      ],
+      "exampleState": "TEXT_CONFIRMED"
+    },
+    {
+      "key": "accessory.attachmentPoint",
+      "owner": "wardrobe_styling",
+      "meaning": "胸襟/腰侧位置与固定点",
+      "sourceRequirement": "同版细节、人物自身左/右及确认文字",
+      "changeScope": "旋转、镜头翻面或镜像显示不交换实体侧",
+      "evidence": [
+        "S4"
+      ],
+      "exampleState": "TEXT_CONFIRMED"
+    },
+    {
+      "key": "accessory.hairpieceEntity",
+      "owner": "wardrobe_styling",
+      "meaning": "发饰实体的轮廓、材质和件数",
+      "sourceRequirement": "服装实体选择或确认细节",
+      "changeScope": "只换指定实体，锚点归妆发，去除实体应人工解除留存位置建议",
+      "evidence": [
+        "S3",
+        "S4"
+      ],
+      "exampleState": "TEXT_CONFIRMED"
+    },
+    {
+      "key": "accessory.emblemEmission",
+      "owner": "wardrobe_styling",
+      "meaning": "既有徽章物体本身的发光状态，和徽章形制分开记录",
+      "sourceRequirement": "经确认的徽章设计或同版外观事实",
+      "changeScope": "照明与外加光晕不改变物体及自发光设定",
+      "evidence": [
+        "S4",
+        "S5"
+      ],
+      "exampleState": "TEXT_CONFIRMED"
+    },
+    {
+      "key": "prop.personal",
+      "owner": "wardrobe_styling",
+      "meaning": "角色自带折扇、包、金属标记件的身份/形制/件数",
+      "sourceRequirement": "同版随身物确认记录",
+      "changeScope": "只改明确单件，引用同一物而非在背景再造一件",
+      "evidence": [
+        "S4",
+        "S6"
+      ],
+      "exampleState": "TEXT_CONFIRMED"
+    },
+    {
+      "key": "prop.scene",
+      "owner": "scene_styling",
+      "meaning": "场景道具、摆放、状态、支撑面与接触条件",
+      "sourceRequirement": "已采用场景锚点或有用途的场景依据",
+      "changeScope": "由场景编辑改陈设，维持角色自带物标识与数量",
+      "evidence": [
+        "S6"
+      ],
+      "exampleState": "TEXT_CONFIRMED"
+    },
+    {
+      "key": "pose.handContact",
+      "owner": "pose_expression",
+      "meaning": "人物左/右手、握持点、朝向与接触动作",
+      "sourceRequirement": "已确认姿态文字/线稿/白模或已有场景对象引用",
+      "changeScope": "改手势只改身体动作，若与道具冲突请求人工选择",
+      "evidence": [
+        "S6",
+        "S7"
+      ],
+      "exampleState": "TEXT_CONFIRMED"
+    },
+    {
+      "key": "pose.supportAndLoad",
+      "owner": "pose_expression / scene_styling",
+      "meaning": "身体重量、动作和布料受力 / 可承重点与物件位置",
+      "sourceRequirement": "已确认支撑物的接触条件、姿态快照和画面证据",
+      "changeScope": "坐、倚等形变可依明确动作改变，衣装层结构保持",
+      "evidence": [
+        "S6",
+        "S7"
+      ],
+      "exampleState": "VISIBLE"
+    },
+    {
+      "key": "scene.layout",
+      "owner": "scene_styling",
+      "meaning": "布景、空间、摆放和场景内物件",
+      "sourceRequirement": "已采用场景快照或明确的场景参考",
+      "changeScope": "可换场景，角色衣装和人物脸保留其独立来源",
+      "evidence": [
+        "S6"
+      ],
+      "exampleState": "TEXT_CONFIRMED"
+    },
+    {
+      "key": "lighting.rendering",
+      "owner": "lighting / photographic_color",
+      "meaning": "光位、阴影、渲染显色及整体调色",
+      "sourceRequirement": "已采用灯光和色彩块",
+      "changeScope": "可改变观感，禁止据此覆盖衣料固有色或角色肤色",
+      "evidence": [
+        "S5"
+      ],
+      "exampleState": "TEXT_CONFIRMED"
+    },
+    {
+      "key": "shot.framing",
+      "owner": "camera_variation / storyboard",
+      "meaning": "机位、景别、可见范围及镜头特写焦点",
+      "sourceRequirement": "明确的逐镜分镜或镜头快照",
+      "changeScope": "更改可见部位，裁出画面的角色事实保持",
+      "evidence": [
+        "S8"
+      ],
+      "exampleState": "VISIBLE"
+    },
+    {
+      "key": "shot.visibility",
+      "owner": "人工验收，拟提供只读字段",
+      "meaning": "逐镜可见、遮挡、出画、未知及依据",
+      "sourceRequirement": "实际画面或明确的合成遮挡夹具",
+      "changeScope": "只改该镜观察结果，不授权删除已有事实",
+      "evidence": [
+        "S8",
+        "S9"
+      ],
+      "exampleState": "NOT_VISIBLE"
+    },
+    {
+      "key": "wardrobe.backGeometry",
+      "owner": "wardrobe_styling",
+      "meaning": "背部连接、纹样、扣合和未知背板",
+      "sourceRequirement": "独立后景、结构图或确认文字",
+      "changeScope": "只有正面时保留未知，若确需交付后景，先补依据或标待确认",
+      "evidence": [
+        "S4",
+        "S9"
+      ],
+      "exampleState": "UNKNOWN"
+    },
+    {
+      "key": "effects.emissionAndAura",
+      "owner": "visual_effects",
+      "meaning": "围绕已确认物体附加的画面光晕等特效",
+      "sourceRequirement": "明确采用的光效或逐镜效果许可",
+      "changeScope": "可改光晕及其可见范围，保持物件及其数量和锚点",
+      "evidence": [
+        "S4",
+        "S5"
+      ],
+      "exampleState": "TEXT_CONFIRMED"
+    },
+    {
+      "key": "scene.background",
+      "owner": "scene_styling",
+      "meaning": "在参考用途明确限于背景时允许读取的远景和布景外观",
+      "sourceRequirement": "已勾选并明确背景用途的参考",
+      "changeScope": "只落实所授权的背景，不导入人物、姿态或服装",
+      "evidence": [
+        "S1",
+        "S6"
+      ],
+      "exampleState": "TEXT_CONFIRMED"
+    },
+    {
+      "key": "wardrobe.joinery",
+      "owner": "wardrobe_styling",
+      "meaning": "衣件、肩甲和外挂饰件的具体连接，包含位置、方向与数量",
+      "sourceRequirement": "同版本连接细节或明确的结构说明",
+      "changeScope": "仅所选连接可改；后部没依据则独立标未知",
+      "evidence": [
+        "S4",
+        "S9"
+      ],
+      "exampleState": "UNKNOWN"
+    }
+  ]
+}
