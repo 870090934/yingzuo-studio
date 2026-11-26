@@ -34,7 +34,25 @@ if (-not (Test-Path -LiteralPath $profile)) { [void](New-Item -ItemType Director
 Confirm-Directory $profile
 $active = Get-CimInstance Win32_Process -Filter "Name='chrome.exe'" | Where-Object { $_.CommandLine -and $_.CommandLine.IndexOf($profile,[StringComparison]::OrdinalIgnoreCase) -ge 0 }
 if ($active) { throw 'Close the isolated Chromium window before switching versions. Your other browser may stay open.' }
+$marker = Join-Path $root 'last-variant.txt'
+if ((Test-Path -LiteralPath $marker) -and ((Get-Item -LiteralPath $marker -Force).Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'Redirected version marker.' }
+$last = if (Test-Path -LiteralPath $marker) { (Get-Content -LiteralPath $marker -Raw).Trim() }
+if ($last -ne $Variant) {
+    # Chromium can keep the previous unpacked worker registration after a version switch.
+    # Retain its cache for diagnostics. Extension data and IndexedDB use other directories.
+    $cached = [IO.Path]::GetFullPath((Join-Path $profile 'Default\Service Worker'))
+    if (Test-Path -LiteralPath $cached) {
+        Confirm-Directory $cached
+        $journal = Join-Path $root 'worker-history'
+        if (-not (Test-Path -LiteralPath $journal)) { [void](New-Item -ItemType Directory -Path $journal) }
+        Confirm-Directory $journal
+        $retained = [IO.Path]::GetFullPath((Join-Path $journal ([Guid]::NewGuid().ToString('N'))))
+        if ([IO.Path]::GetDirectoryName($retained) -ne $journal -or $cached -ne "$profile\Default\Service Worker" -or (Test-Path -LiteralPath $retained)) { throw 'Invalid worker cache paths.' }
+        Move-Item -LiteralPath $cached -Destination $retained -ErrorAction Stop
+    }
+}
 $browser = Join-Path $env:LOCALAPPDATA 'ms-playwright\chromium-1223\chrome-win64\chrome.exe'
 if (-not (Test-Path -LiteralPath $browser -PathType Leaf)) { throw 'The verified Chromium 148 executable is missing.' }
 $argsForBrowser = @("--user-data-dir=`"$profile`"", "--disable-extensions-except=`"$extension`"", "--load-extension=`"$extension`"", '--no-first-run', '--disable-sync', '--disable-background-networking', '--disable-component-update', '--disable-default-apps', '--disable-quic', '--disable-background-mode', '--proxy-server=http://127.0.0.1:9', '--proxy-bypass-list=<-loopback>', '--host-resolver-rules="MAP * ~NOTFOUND"', "chrome-extension://$($inventory.extensionId)/index.html?standalone=1")
 Start-Process -FilePath $browser -ArgumentList $argsForBrowser
+Set-Content -LiteralPath $marker -Value $Variant -Encoding ascii

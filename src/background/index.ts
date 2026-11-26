@@ -3,6 +3,7 @@ import {createInstalledAgent,isTrustedAgentPage} from './installed-agent';
 import {snapshotArtNeedsApproval} from '../shared/art-style/recipe';
 import {faceDesignSource} from '../shared/face-morphology';
 import {planLookGeneration} from './look-generation';
+import {inspectFrozenBudget} from './prompt-budget';
 import {same,LookDraft} from './look-draft';
 import {LookWriter} from './look-write';
 import {createLookAPI} from './portrait-look';
@@ -168,7 +169,10 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  await ready;if(String(m.op).startsWith('web.'))return web.handle(m,sender);if(!await authorized(m,sender))throw new Error('请求来源无效');
  if(String(m.op).startsWith('agent.')){
   if(!isTrustedAgentPage(sender))throw Error('创作助手需要在独立工作台中打开');
-  if(m.op==='agent.budget')return jobs.previewBudget(m.request);
+  if(m.op==='agent.budget'){
+   const look=await planLookGeneration(workbench,m.request);
+   return look?[await inspectFrozenBudget(store,look.snapshot)]:jobs.previewBudget(m.request);
+  }
   const result=await installedAgent.handle(m,sender);
   if(m.op==='agent.confirm'&&result&&typeof result==='object'&&'ok' in result&&result.ok)await broadcast();
   return result;
