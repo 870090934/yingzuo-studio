@@ -1,0 +1,15 @@
+case,input,expected,actual_status,observed,evidence,remaining
+M01,保存八模块快照,保存并回看相同预设及锁状态,GAP_REPRODUCED,六库在现有方案库保存且无任务或草稿写入；八库请求被真实注册校验拒绝；组合行没有锁字段,combination-chromium.json M01；probe.json M01；photographic-color-summary.json,全库方案与锁快照未实现
+M02,选择性采用相机与灯光,仅改变所选且保留衣装妆造及手写正文,PARTIAL,真实界面只更新相机与灯光配置器版本；草稿完全相同；现有配置器写回未采用到当前草稿,combination-chromium.json M02；probe.json M03,缺逐模块草稿采用
+M03,只采用色彩,不改变身份皮肤及参考用途,VERIFIED,实际应用助手仅新增配色块；原衣装妆造肤质与人物参考勾选保持；浏览器核对配色确认取消和手写正文,probe.json M03；photographic-color-summary.json,未验证模型表现
+M04,衣装固有色已锁,套用摄影方案时原衣色不变,PARTIAL,独立色彩块应用保留真实衣装锁和 Choice；衣装未注册为摄影组合模块,probe.json M04；S05,无跨模块组合衣装适配
+M05,历史方案图源或人物失效,只读或阻断失效引用,NOT_RUN,现有摄影组合没有图源或人物槽；浏览器实测仅覆盖另一路色板资产变更和删除阻断,photographic-color-summary.json；S08,待产品决定图源和人物引用契约；角色或样片归属不能从本例推断
+M06,另一窗更新草稿或配置,旧预览不能覆盖新值,VERIFIED,真实两窗防草稿覆盖；过期配置批次原子拒绝；同一模板 ID 旧版本无法覆盖现版,photographic-color-summary.json；combination-chromium.json M06,当前组合写回协议未绑定模板版本；旧版检出策略待决定
+M07,RGB 与色温冲突,按实际灯 owner 仲裁,VERIFIED,指定灯 RGB 使用 LC13 并清除该灯色温；色温锁阻止映射；邻灯不变,probe.json M07；定向回归日志,只覆盖直接映射；组合层风险另见 M13
+M08,基于组合保存配方后单张生成,仅冻结已明确采用参数,PARTIAL,实际编译冻结所选配方名版本正文与独立选中的参数和附件；没有将整套模块 Choice 提升为当前草稿块；缺配方被拒,probe.json M08；定向回归日志,本场景核到生产编译而未单独提交模型
+M09,同一配方拍一套,保留逐镜例外与独立快照,VERIFIED,组合正文与每镜范围可共同编译；不同快照固定各自角色和动作；Chrome 原有流程已捕获三镜入队及核对两组预览,probe.json M09；storyboard-browser.json,浏览器分镜与共享组合编译分别验证；未做真实成片
+M10,从历史作品继续,原作身份和任务快照不写回,PARTIAL,继续创作实际继承原作身份及历史正文；新模板改版不影响原作；既有逐镜继续可显式继承部分独立专业参数,probe.json M10；storyboard-browser.json；定向回归日志,无将旧作重新构成可编辑全局组合的入口
+M11,取消方案预览,不改变草稿和配置器,VERIFIED,真实组合预览后关闭面板；完整比较配置器和草稿相同；色彩草稿另验取消,combination-chromium.json M11；photographic-color-summary.json,无需补项
+M12,导入旧摄影组合,旧版不兼容仍可读且拒绝危险使用,VERIFIED,JSON 缺色板显示只读待复核；ZIP 过期模块方案保留正文且拒绝选用设默认及入队；已准备回归也不留孤立任务,photographic-color-summary.json；定向回归日志,真实旧用户资料未使用
+M13,灯层 ID 缺失或顺序调整,不会将颜色带到错误灯,GAP_REPRODUCED,直接映射随实例；目标消失不写；摄影组合保锁随位置导致 lamp-A 的 RGB 存到 lamp-B 且后台接受,combination-chromium.json M13；probe.json M13,待授权修复实例身份后重跑
+M14,身材自定义加身份锁,不可暗改身材面部或身份,PARTIAL,单张快照冻结本次身材模板；人物参考阻止实验面部改写文字；Look 单独核到当前人物身材限制,probe.json M14；定向回归日志,无通用多模块草稿写入；未实测真实体型重现
