@@ -54,6 +54,17 @@ async function rpc(page,message){
  return response.data;
 }
 
+async function screenshot(page,path,width,height){
+ const session=await page.context().newCDPSession(page);
+ try{
+   const data=await session.send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:true,
+     clip:{x:0,y:0,width,height,scale:1}});
+   const bytes=Buffer.from(data.data,'base64');
+   assert.equal(bytes.readUInt32BE(16),width);assert.equal(bytes.readUInt32BE(20),height);
+   await writeFile(path,bytes);
+ }finally{await session.detach();}
+}
+
 async function fixture(page){
  const clean=await rpc(page,{op:'state'});
  assert.deepEqual([clean.assets.length,clean.cards.length,clean.jobs.length,clean.creations.length],[0,0,0,0]);
@@ -157,12 +168,12 @@ async function stage(label,position) {
   if(label==='current'&&!packagingOnly){
     await toggle.waitFor({timeout:8000});await toggle.focus();await page.keyboard.press('Enter');
     await page.getByRole('heading',{name:'创作助手',exact:true}).waitFor();
-    await page.screenshot({path:join(evidence,phase+'-workbench.png')});screenshots.push(phase+'-workbench.png');
+    await page.bringToFront();await screenshot(page,join(evidence,phase+'-workbench.png'),1340,880);screenshots.push(phase+'-workbench.png');
     await page.keyboard.press('Escape');
     await toggle.waitFor();assert.equal(await toggle.evaluate(b=>b===document.activeElement),true);
     await page.setViewportSize({width:390,height:750});await toggle.focus();await page.keyboard.press('Space');
     await page.getByRole('heading',{name:'创作助手',exact:true}).waitFor();
-    await page.screenshot({path:join(evidence,phase+'-narrow.png')});screenshots.push(phase+'-narrow.png');
+    await screenshot(page,join(evidence,phase+'-narrow.png'),390,750);screenshots.push(phase+'-narrow.png');
     await page.keyboard.press('Escape');await toggle.waitFor();
     assert.equal((await rpc(page,{op:'state'})).draft.prompt,seed.text);
     const call=sessionId=>rpc(page,{op:'agent.read',sessionId,request:{tool:'list_capabilities'}});
@@ -173,7 +184,10 @@ async function stage(label,position) {
     const opened=await rpc(page,{op:'agent.open'});
     assert.ok(opened.sessionId);assert.equal(opened.generation,'BLOCKED_MAPPING');
     assert.equal((await call(opened.sessionId)).ok,true);
-    authorization={freshSessionRead:true,generation:opened.generation,priorSessionDenied:!!sessionFromFirstInstall};
+    const gate=await rpc(page,{op:'agent.taskPrepare',sessionId:opened.sessionId});
+    assert.deepEqual(gate,{ok:false,reason:'BLOCKED_MAPPING'});
+    assert.equal((await rpc(page,{op:'state'})).jobs.length,1);
+    authorization={freshSessionRead:true,generation:opened.generation,taskPrepare:gate,queued:0,priorSessionDenied:!!sessionFromFirstInstall};
     if(!sessionFromFirstInstall) sessionFromFirstInstall=opened.sessionId;
   }
   assert.deepEqual(outbound,[]);assert.deepEqual(errors,[]);

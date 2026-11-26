@@ -10,7 +10,7 @@ function Start-Process([string]$FilePath,[string[]]$ArgumentList) {
   if ($FilePath -ne $localChromium) { throw 'Unexpected candidate executable' }
   $actualProfile = ($ArgumentList | Where-Object { $_ -like '--user-data-dir=*' })
   if ($actualProfile -ne ('--user-data-dir="' + $expectedProfile + '"')) { throw 'Unexpected browser profile' }
-  $argsForProbe = @('--headless=new','--remote-debugging-port=0','--enable-automation','--enable-unsafe-extension-debugging') + $ArgumentList
+  $argsForProbe = @('--headless=new','--remote-debugging-port=0','--enable-automation','--enable-unsafe-extension-debugging','--disable-gpu','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows','--window-size=1340,880') + $ArgumentList
   $proc = Microsoft.PowerShell.Management\Start-Process -FilePath $FilePath -ArgumentList $argsForProbe -WindowStyle Hidden -PassThru
   Write-Output $proc.Id
 }
