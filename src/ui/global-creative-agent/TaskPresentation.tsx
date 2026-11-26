@@ -44,7 +44,7 @@ export function TaskGrantDialog({review,onClose,onConfirm,fallback}:{
         opener.focus({preventScroll:true});
         if(element.ownerDocument.activeElement===opener)return;
       }
-      fallback.current?.focus({preventScroll:true});
+      fallback.current?.focus();
     };
   },[fallback]);
   return <dialog ref={dialog} className="creative-agent-tx-dialog creative-task-dialog" aria-labelledby={title} onCancel={event=>{
