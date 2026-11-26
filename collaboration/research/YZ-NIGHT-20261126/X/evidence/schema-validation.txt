@@ -23,7 +23,9 @@ SHAPE PASS look does not auto-apply expected=False
 SHAPE PASS hand contact needs the object expected=False
 SHAPE PASS shot binding cannot silently target two shots expected=False
 SHAPE PASS hair anchor cannot use arbitrary placement type expected=False
-SHAPE TOTAL accepted=4 rejected=20
+SHAPE PASS fact set may only use confirmed purpose-authorized evidence expected=False
+SHAPE PASS fact set needs a pinned revision expected=False
+SHAPE TOTAL accepted=4 rejected=22
 SHAPE PASS unknown owner is structurally readable expected=True
 SHAPE PASS different outputs may still be the same image bytes expected=True
 SHAPE PASS cross-card binding needs an external subject graph expected=True

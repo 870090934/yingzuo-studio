@@ -119,7 +119,7 @@
             "uniqueItems": true
           },
           "factSet": {
-            "$ref": "#/$defs/recordRef"
+            "$ref": "#/$defs/factSetRef"
           }
         }
       },
@@ -779,6 +779,38 @@
           }
         }
       ]
+    },
+    "factSetRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "revision",
+        "digest",
+        "contract",
+        "usePolicy"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "contract": {
+          "const": "n2-character-facts-v1"
+        },
+        "usePolicy": {
+          "const": "confirmed-and-purpose-authorized-only"
+        }
+      },
+      "description": "只读引用 N2 语义的本地事实集。解析时另查确认、授权用途和来源修订。引用本身不授予权限。"
     }
   }
 }

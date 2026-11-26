@@ -47,6 +47,8 @@ Check-Fixture 'look does not auto-apply' character $false { param($d) $d.policy.
 Check-Fixture 'hand contact needs the object' character $false { param($d) [void]$d.looks[0].bindings[2].anchor.Remove('objectId') }
 Check-Fixture 'shot binding cannot silently target two shots' character $false { param($d) $d.looks[0].bindings[2].shotIds=@('shot-02','shot-03') }
 Check-Fixture 'hair anchor cannot use arbitrary placement type' character $false { param($d) $d.looks[0].bindings[1].anchor.kind='unregistered' }
+Check-Fixture 'fact set may only use confirmed purpose-authorized evidence' character $false { param($d) $d.looks[0].factSet.usePolicy='all-observed-facts' }
+Check-Fixture 'fact set needs a pinned revision' character $false { param($d) [void]$d.looks[0].factSet.Remove('revision') }
 Write-Output ('SHAPE TOTAL accepted={0} rejected={1}' -f $counts.accepted,$counts.rejected)
 
 # These model the boundary between schema and application-level checks.

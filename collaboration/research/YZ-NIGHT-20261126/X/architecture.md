@@ -26,7 +26,7 @@ flowchart TD
 
 ## 与 M 的方案存取衔接
 
-内容包的 `schemeRef` 对应现有方案 ID、模板版本和可验证摘要。模板旧版本不可检出时标记只读历史或缺绑定，继续使用原任务冻结内容。单 owner 可采用引用按 `owner + libraryVersion + presetId` 解析并检查定义版本。现有方案库支持六摄影库写回配置器，工作台当前整份配方使用单独显示。逐模块写入当前草稿与角色造型叠加均属后续范围。角色事实、衣装、妆发和全身附件仍由各 owner 授权，现有方案不提供这些角色占位。[M LINK-010 固定盘点](https://github.com/870090934/yingzuo-studio/blob/1a42274b1c38973d41b35f1beb02bb4dfd8bdd20/collaboration/research/night-20261126/M/gap_and_decision.md)
+内容包的 `schemeRef` 对应现有方案 ID、模板版本和可验证摘要。模板旧版本不可检出时标记只读历史或缺绑定，继续使用原任务冻结内容。单 owner 可采用引用按 `owner + libraryVersion + presetId` 解析并检查定义版本。现有方案库支持六摄影库写回配置器，工作台当前整份配方使用单独显示。逐模块写入当前草稿与角色造型叠加均属后续范围。角色事实、衣装、妆发和全身附件仍由各 owner 授权，现有方案不提供这些角色占位。[M 只读方案样例](https://github.com/870090934/yingzuo-studio/blob/1a42274b1c38973d41b35f1beb02bb4dfd8bdd20/collaboration/research/night-20261126/M/concept_global_plan.json) [M LINK-010 固定盘点](https://github.com/870090934/yingzuo-studio/blob/1a42274b1c38973d41b35f1beb02bb4dfd8bdd20/collaboration/research/night-20261126/M/gap_and_decision.md)
 
 M13 的隔离浏览器证据显示，顺序互换的灯层会把原 RGB 锁转到另一实例。X 的重复层地址增补 `instanceId`，应用前同时核对 owner、实例、绑定目标、锁值和草稿修订。旧层无可证实例 ID、实例已删除或 ID 重复时阻断该字段采用，提示人工重绑。可按镜使用已支持的逐镜参考掩码及历史冻结；目前仍无从旧作品打开任意可编辑全局组合的入口。[M13 浏览器捕获](https://github.com/870090934/yingzuo-studio/blob/1a42274b1c38973d41b35f1beb02bb4dfd8bdd20/collaboration/research/night-20261126/M/evidence/combination-chromium.json) [M09／M10 逐镜与继续创作](https://github.com/870090934/yingzuo-studio/blob/1a42274b1c38973d41b35f1beb02bb4dfd8bdd20/collaboration/research/night-20261126/M/results.csv)
 
@@ -64,6 +64,14 @@ M13 的隔离浏览器证据显示，顺序互换的灯层会把原 RGB 锁转�
 | 眼镜、耳饰和项链 | 既有配饰 owner 与具体身体部位或衣件 | 确认成对或单件、结构和侧别，混用主体或不匹配时要求重新绑定。 |
 | 手持折扇 | 场景对象负责道具资产，`pose_expression` 负责哪一手及接触点 | 显式绑定扇柄，另一手和场景支持面独立。镜头 02 缺对象时明示阻断或调回无持握姿态。 |
 | 镜头、灯光、色彩、媒介 | 各自原 owner | 只作用于指定镜头或主体；不得因此修改衣件结构、挂点、人物身份及本人确认的角色事实。 |
+
+### 与 N2 的角色事实衔接
+
+造型的可选 `factSet` 固定引用本地事实集 ID、修订和摘要，并标明使用 N2 语义。解析时逐条读取事实 ID、属性键、所属模块、值与单位或主体侧别、来源 ID 及版本、可用用途、确认与锁。只把已确认且获本次用途授权的事实送入候选采用。原版本无法解析或证据冲突时保留上次确认的值及来源，显示待复核。X 只持引用，实际写回仍由事实 owner 和明确授权负责。[N2 事实字典](https://github.com/870090934/yingzuo-studio/blob/b64b4f3cd01f5d0bd37691147b3414979561328a/collaboration/research/YZ-NIGHT-20261126/N2/facts.json) [N2 只读输入](https://github.com/870090934/yingzuo-studio/blob/b64b4f3cd01f5d0bd37691147b3414979561328a/collaboration/research/YZ-NIGHT-20261126/N2/gap_and_decision.md)
+
+逐镜观察单列事实 ID、镜头 ID、可见性和依据。VISIBLE 表示证据可辨，NOT_VISIBLE 表示已知存在但本镜出画或被挡，UNKNOWN 表示证据不足，TEXT_CONFIRMED 表示事先已获确认的文字，独立保存本镜观察。侧别以穿戴者为准，同时保留镜面中画面侧别。缺背面证据时让相应特征保持未知。N2-10 已用基线编译复现未登记的折扇与双手插兜可同入正文。X 对锁定右手和当前动作做占用比较，要求用户选择保留持扇或确认同一把扇子的放置点；禁止自动换手、补第二把或删件。[N2 实际结果](https://github.com/870090934/yingzuo-studio/blob/b64b4f3cd01f5d0bd37691147b3414979561328a/collaboration/research/YZ-NIGHT-20261126/N2/results.md)
+
+N2-19 同时复现旧人物说明随身份进入正文，可夹带未选肤色与发型。X 的采用契约把旧卡说明保存在只读原文栏。新的当次正文只使用明确授权并映射的事实，已有身份描述链路无需迁移或重写历史。保持现行说明原文与未来过滤规则的区别，将此项交后续实现验收。
 
 ### 来源优先级
 
