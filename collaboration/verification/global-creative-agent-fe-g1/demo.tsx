@@ -1,3 +1,4 @@
+import '../../../src/ui/global-creative-agent/global-creative-agent.css';
 import {createRoot} from 'react-dom/client';
 import {useRef,useState} from 'react';
 import {IDBFactory} from 'fake-indexeddb';

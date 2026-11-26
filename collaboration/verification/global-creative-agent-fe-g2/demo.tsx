@@ -1,3 +1,4 @@
+import '../../../src/ui/global-creative-agent/global-creative-agent.css';
 import {useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {createG2Fixture} from '../global-agent-g2-host/fixture';
