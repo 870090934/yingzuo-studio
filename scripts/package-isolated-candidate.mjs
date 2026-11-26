@@ -71,7 +71,7 @@ async function variant(name, sha, version) {
   const manifest={manifest_version:3,name:'映作 · 隔离验收工作台',version,key,
     permissions:['storage','unlimitedStorage'],background:{service_worker:'background.js',type:'module'},
     action:{default_title:'打开映作隔离工作台'},options_page:'index.html',
-    content_security_policy:{extension_pages:"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' blob: data:; object-src 'none'; frame-src 'none'"}};
+    content_security_policy:{extension_pages:"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self'; connect-src 'self' blob: data:; object-src 'none'; frame-src 'none'"}};
   const bridge=path.join(repo,'scripts','isolated-candidate-bridge.mjs');
   const isolate={name:'isolated-workbench',setup(b){
     b.onResolve({filter:/^\.\/(native|chatgpt|evolink)$/},args=>path.basename(path.dirname(args.importer))==='background'?{path:bridge}:undefined);
