@@ -1,0 +1,32 @@
+{
+  "browser": "148.0.7778.96",
+  "checks": [
+    "GA01–04: same non-writing conversation, ambiguity, scoped plan reference, dataset whole-plan details, bounded generation phrase",
+    "GA05/07/08: actual registry and missing mappings, same-name image/card results, no added references",
+    "GA09: revoked scope discards a delayed ready result; explicit re-read honors the new scope",
+    "GA14 / UI: workbench independent, no mode selector, focus restoration, collapse preserves reading, stop, disconnect and explicit recovery",
+    "GA12/13 and GA40 subset: no markup interpretation, readonly transactions, no external transport, unknown plan mapping and responsive shell"
+  ],
+  "viewports": [
+    {
+      "width": 375,
+      "scrollWidth": 375
+    },
+    {
+      "width": 570,
+      "scrollWidth": 570
+    },
+    {
+      "width": 900,
+      "scrollWidth": 900
+    },
+    {
+      "width": 1280,
+      "scrollWidth": 1280
+    }
+  ],
+  "transactionMetrics": "只读事务 6 · 写事务 0 · 对话 10",
+  "pageErrors": 0,
+  "httpOrWsRequests": 0,
+  "kind": "G1_OFFLINE_INTERFACE_WITH_REAL_HOST_ADAPTER"
+}

@@ -50,6 +50,6 @@ try{
  const result=await page.evaluate(run);
  assert.deepEqual(outside,[]);
  const evidence={gate:'GA41',chromium:browser.version(),oldSource,candidateSource,externalRequests:outside.length,...result};
- await writeFile(join(dir,'evidence.json'),JSON.stringify(evidence,null,2)+'\n');
+ await writeFile(process.argv[2]??join(tmp,'evidence.json'),JSON.stringify(evidence,null,2)+'\n');
  console.log(JSON.stringify(evidence,null,2));
 }finally{await browser.close()}
