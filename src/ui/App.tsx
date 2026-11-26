@@ -453,11 +453,18 @@ function Workbench(){
   await prepareProfessionalDraft();
   const edit=localEdit.current;
   const latest=await getState(),old=normalizeDraft(latest.draft);
-  if(old.sourceId!==sourceId||old.prompt!==before||!sameDraft(localDraft.current,old))throw Error('主样片或草稿已变化，请重新核对后载入。');
+  if(old.sourceId!==sourceId||!latest.assets.some(asset=>asset.id===sourceId&&!asset.deletedAt)||
+   old.prompt!==before||!sameDraft(localDraft.current,old)){
+   await refresh(true);
+   throw Error('主样片或草稿已变化，请重新核对后载入。');
+  }
   const saved=await rpc<{saved:boolean;draft:WorkbenchDraft}>('draft.save',{
    ...old,prompt:result.prompt,promptSourceId:sourceId,expectedDraft:old,
   });
-  if(!saved.saved)throw Error('草稿版本已变化，请重新核对后载入。');
+  if(!saved.saved){
+   await refresh(true);
+   throw Error('草稿版本已变化，请重新核对后载入。');
+  }
   if(edit===localEdit.current)adoptDraft(normalizeDraft(saved.draft));
   await refresh();
  }

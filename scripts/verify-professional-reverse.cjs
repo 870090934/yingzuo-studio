@@ -88,7 +88,7 @@ async function verify(){
   const storage=()=>page.evaluate(()=>chrome.storage.local.get(null));
   const submissions=async()=>Object.values(await storage()).filter(item=>item?.op==='submit');
   const set=data=>page.evaluate(input=>chrome.storage.local.set(input),data);
-  const screenshots=async(name)=>{if(output){await fs.mkdir(output,{recursive:true});await page.screenshot({path:path.join(output,name+'.png')});}};
+  const screenshots=async(name)=>{if(output){await fs.mkdir(output,{recursive:true});await page.screenshot({path:path.join(output,name+'.png'),animations:'disabled'});}};
   const mode=page.getByLabel('反推方式',{exact:true});
   await mode.waitFor();
   assert.equal(await mode.inputValue(),'legacy');
@@ -156,6 +156,7 @@ async function verify(){
   assert.equal(await panel.locator('[data-status="blocked"] input').count(),0);
   assert.equal((await state()).draft.prompt,'原有工作台正文');
   assert.equal((await state()).creations.length,0);
+  await panel.getByText(/已设置保留项.*发型/).scrollIntoViewIfNeeded();
   await screenshots('专业反推-证据与保护');
 
   const shot=panel.getByRole('checkbox',{name:/中近景/});
@@ -189,13 +190,26 @@ async function verify(){
   await panel.getByText('左前侧光候选',{exact:true}).waitFor();
   assert.deepEqual((await state()).draft,saved);
 
+  await button(panel,'载入完整提示词…').click();
+  const textReview=dialog(page,'确认载入完整提示词');
+  await textReview.getByText(result.prompt,{exact:true}).waitFor();
+  assert.deepEqual((await state()).draft,saved);
+  await button(textReview,'确认载入').click();
+  await panel.getByText('完整提示词已载入当前草稿',{exact:true}).waitFor();
+  assert.deepEqual((await state()).draft,{...saved,prompt:result.prompt,promptSourceId:source.id});
+
   await page.reload();
   await button(page,'查看本图专业反推任务').click();
   await panel.getByText('仅描述样片面部轮廓',{exact:true}).waitFor();
   await page.setViewportSize({width:375,height:800});
+  await button(detail,'定位专业反推结果').click();
+  assert(await panel.evaluate(element=>document.activeElement===element));
   await panel.getByText('主体从头至上半身，占画面中央',{exact:true}).waitFor();
   assert(await review.count()===0);
-  assert(await detail.evaluate(element=>element.getBoundingClientRect().width<=window.innerWidth));
+  assert(await detail.evaluate(element=>{
+   const body=element.querySelector('.modal-body');
+   return element.getBoundingClientRect().width<=window.innerWidth&&body.scrollWidth<=body.clientWidth+1;
+  }));
   await screenshots('专业反推-375窄窗');
   await button(detail,'关闭').click();
   await page.setViewportSize({width:1440,height:980});
@@ -216,9 +230,23 @@ async function verify(){
   await poll(async()=>(await state()).jobs.some(item=>item.id===legacy.id&&item.reversePrompt==='原版反推本地回执'));
   assert.equal((await submissions()).length,3);
   assert.equal((await state()).creations.length,0);
+  before=(await state()).draft;
+  await rpc('draft.save',{...before,sourceId:extra.id,prompt:'已切换样片',promptSourceId:undefined,expectedDraft:before,
+   inputs:{...before.inputs,extraSourceIds:[]}});
+  await page.reload();
+  const visibleHistory=page.getByRole('button',{name:'任务中心',exact:true});
+  if(await visibleHistory.count()===0)await button(page,'展开或收起任务队列').click();
+  await visibleHistory.click();
+  const center=dialog(page,'任务中心');
+  const history=center.locator('article.done').filter({hasText:'专业参数反推'});
+  await button(history,'查看详情').click();
+  await panel.getByText(/当前主样片已切换/).waitFor();
+  assert.equal(await button(panel,'载入完整提示词…').count(),0);
+  assert(await panel.getByRole('button',{name:/核对所选差异/}).isDisabled());
+  assert.equal(await button(panel,'复制完整提示词').count(),1);
   console.log(JSON.stringify({browser:context.browser().version(),modePersisted:true,oneImageOneSubmit:true,
    cancelledOriginalRequest:true,protectedHairAndFaceObservation:true,explicitFieldAdoption:true,staleRejected:true,
-   historyAndNarrowViewport:true,legacyCapture:true,remoteNetwork:false},null,2));
+   textRequiresConfirmation:true,historyAndNarrowViewport:true,historyWithDifferentSource:true,legacyCapture:true,remoteNetwork:false},null,2));
  }finally{
   await context?.close();
   assert.equal(path.dirname(path.resolve(temp)),path.resolve(os.tmpdir()));

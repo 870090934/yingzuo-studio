@@ -10,7 +10,7 @@
  align-items: center;
  gap: 6px;
 }
-.professional-reverse-entry label select { max-width: 100%; }
+.professional-reverse-entry label select { width: auto; max-width: 100%; }
 .professional-reverse-source {
  display: grid;
  grid-template-columns: minmax(0, 180px) minmax(0, 1fr);
@@ -36,6 +36,8 @@
  padding: 10px;
  margin-block: 6px;
 }
+.professional-reverse-observation[data-status="blocked"] .tag { background: #fff0f4; color: #a62b51; }
+.professional-reverse-observation[data-status="manual"] .tag { background: #fbf1e5; color: #865523; }
 .professional-reverse-observation .metadata,
 .professional-reverse-changes .metadata {
  grid-template-columns: max-content minmax(0, 1fr);

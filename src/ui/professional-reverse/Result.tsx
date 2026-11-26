@@ -105,7 +105,7 @@ export function ProfessionalReverseResult({jobId,result,currentSource,currentPro
   catch(reason){notify(normalizeRuntimeError(reason).message,true);}
  }
 
- return <section className="detail-section professional-reverse-result" aria-label="专业参数反推结果">
+ return <section className="detail-section professional-reverse-result" aria-label="专业参数反推结果" tabIndex={-1}>
   <h4>专业参数反推结果</h4>
   <p className="muted">{result.imageType} · {result.observations.length} 项视觉观察</p>
   <details open>
