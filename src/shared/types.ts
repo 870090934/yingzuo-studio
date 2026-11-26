@@ -2,6 +2,8 @@ export const SCHEMA_VERSION = 1;
 /** Local request budget; the upstream model may enforce a smaller limit. */
 export const MAX_VISUAL_INPUTS = 99;
 export const MAX_PROMPT_LENGTH = 32768;
+export const MAX_COMPOSITION_LENGTH = 48000;
+export const LOCAL_IMAGE_BYTES = 20*1024*1024;
 export type Mode = 'prompt' | 'reference';
 export type Provider = 'codex' | 'chatgpt' | 'evolink';
 export type Ratio = '1:1' | '3:4' | '4:3' | '9:16' | '16:9' | 'auto';
@@ -152,6 +154,7 @@ export interface CreateRequest {
   storyboard?:import('./storyboard').StoryboardPlan;
   storyboardShotIds?:string[];
   inheritStoryboardParameters?:boolean;
+  inheritSceneEffectBinding?:boolean;
   evolink?: import('./evolink').EvolinkOptions;
   provider?: Provider;
   inputs?: GenerationInputs;

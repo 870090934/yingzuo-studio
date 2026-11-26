@@ -1,0 +1,165 @@
+{
+  "frozen": {
+    "stage": "evolink-envelope",
+    "sha256": "32a7107752af87247aae8213c04976bb0fdd9a65ba23b472d61f7ee57b43160b",
+    "cardVersion": "synthetic-card-r7",
+    "orderedRefs": [
+      {
+        "assetId": "synthetic-scene",
+        "role": "source",
+        "actualByteLengthOrUnknown": 15,
+        "ordinal": 1,
+        "applicableLocalLimit": 20971520
+      },
+      {
+        "assetId": "synthetic-person",
+        "role": "identity",
+        "actualByteLengthOrUnknown": 16,
+        "ordinal": 2,
+        "applicableLocalLimit": 20971520
+      }
+    ],
+    "handFacts": [
+      "双层袖口",
+      "胸针在穿着者右襟",
+      "画面右侧仅留窗框",
+      "仅允许在背景纸面保留网点",
+      "脸、头发和衣料均保持摄影",
+      "仅压低背景亮度一档。"
+    ],
+    "oldBriefSHA": "a853a64ab324b129de8f7614ec6ad752255c1474a640645fbc9d02a291b8599f",
+    "submitted": 1,
+    "queries": 1,
+    "jobs": 1
+  },
+  "PS01": {
+    "full": "37a4124da5ce844aab2077661d385c989984ca55c4a2a5fd54188a1447564adb",
+    "short": "6c650b310a415cf068722e1c0132f67f4e590acc95efcba7c129f435583f5d48",
+    "required": [
+      "f/2.8光圈"
+    ],
+    "historicalShortMissing": [
+      "f/2.8光圈"
+    ],
+    "overflow": [
+      {
+        "stage": "compiled-prompt",
+        "unit": "utf16CodeUnits",
+        "max": 32768,
+        "actual": 42613
+      },
+      {
+        "stage": "native-request",
+        "unit": "utf16CodeUnits",
+        "max": 32768,
+        "actual": 42613
+      },
+      {
+        "stage": "evolink-envelope",
+        "unit": "unicodeCodePoints",
+        "max": 2000,
+        "actual": 42715
+      },
+      {
+        "stage": "evolink-envelope",
+        "unit": "utf8Bytes",
+        "max": 60000,
+        "actual": 123877
+      }
+    ]
+  },
+  "PS13": {
+    "full": "f88e4552e8a6c17d41cb78bd03a17091016f307cd0b9cb8b1997eed1dc9a2e4c",
+    "short": "2b447dc9610de7e7c29019c48d02c6996aaccdbc0a7d341e8ea327acc3c74c2a",
+    "required": [
+      "所有贴片避开脸、手和识别性衣装",
+      "字样仅在另有文字许可时放置"
+    ],
+    "historicalShortMissing": [
+      "所有贴片避开脸、手和识别性衣装",
+      "字样仅在另有文字许可时放置"
+    ],
+    "overflow": [
+      {
+        "stage": "evolink-envelope",
+        "unit": "unicodeCodePoints",
+        "max": 2000,
+        "actual": 10415
+      }
+    ]
+  },
+  "PS43": {
+    "full": "cc9894501dc4551d52d72d0f1b6730722a026a96e3d608c1ac5cdd207f028b39",
+    "short": "fd271d838307c16b99d529bfa82d25a43f7f7d136d78abf3be89c5284c0e1724",
+    "required": [
+      "85mm 独立单镜检视局部"
+    ],
+    "historicalShortMissing": [
+      "85mm 独立单镜检视局部"
+    ],
+    "overflow": [
+      {
+        "stage": "evolink-envelope",
+        "unit": "unicodeCodePoints",
+        "max": 2000,
+        "actual": 10315
+      }
+    ]
+  },
+  "nineShots": [
+    {
+      "id": "AR02-S01",
+      "revision": 1,
+      "digest": "bc316ea8e626b8cfb3a7dd1034783e92e7aef5c4a6960114eb5264b8835f0ebc",
+      "assertedFacts": 8
+    },
+    {
+      "id": "AR02-S02",
+      "revision": 1,
+      "digest": "edd2c6c3be623e8fcbf8c7bd9236572febdf65e016f4a734ede1d0d76975b44b",
+      "assertedFacts": 8
+    },
+    {
+      "id": "AR02-S03",
+      "revision": 1,
+      "digest": "da9baa6c830025a5c665fccaaa70a6edd2c5f61246f9fd5e11d4daafb55e8dd7",
+      "assertedFacts": 8
+    },
+    {
+      "id": "AR02-S04",
+      "revision": 1,
+      "digest": "1c86ccc028d357b8ef87534a05a92a7c71d8aa10cde665bdb8cee1673e4a7f94",
+      "assertedFacts": 8
+    },
+    {
+      "id": "AR02-S05",
+      "revision": 1,
+      "digest": "8979645f868e5df6469b79e9bfdca0e0a3e4f325c0545370356bd666539c86d0",
+      "assertedFacts": 8
+    },
+    {
+      "id": "AR02-S06",
+      "revision": 1,
+      "digest": "e769c0c3ad402a34399ac2dc63e7314d51171358aa220ea2acbee0fe69a46e0b",
+      "assertedFacts": 8
+    },
+    {
+      "id": "AR02-S07",
+      "revision": 1,
+      "digest": "ad23dcdc201cdf4dd6ef521e643b5d29a48e416669be4c9c013a7752e507447c",
+      "assertedFacts": 8
+    },
+    {
+      "id": "AR02-S08",
+      "revision": 1,
+      "digest": "02e4a9c83f656ebde2aa5c9b3beb17ac71e10b7bc1cf2a5aa43d0d87271c24e5",
+      "assertedFacts": 8
+    },
+    {
+      "id": "AR02-S09",
+      "revision": 1,
+      "digest": "ece141693a117036409099210806a1434d835541bffde1e28bcbed7a809f68c6",
+      "assertedFacts": 8
+    }
+  ]
+}

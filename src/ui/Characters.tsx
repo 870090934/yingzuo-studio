@@ -1,8 +1,9 @@
-import {useState} from 'react';
+import {useRef,useState} from 'react';
 import type {AppState,CharacterCard} from '../shared/types';
 import {AssetImage,ImageButton,Empty,Field,Icon,ImagePicker,splitList} from './common';
 import {dateLabel,exportZip,rpc,upload} from './api';
 import {FaceDesigner} from './FaceDesigner';
+import {BodyViewReview} from './BodyViewReview';
 import {CHARACTER_RECIPE} from '../shared/defaults';
 
 type Props={state:AppState;notify:(text:string,error?:boolean)=>void;onClose:()=>void};
@@ -13,6 +14,8 @@ function selectedReferences(card:Partial<CharacterCard>):string[]{
 }
 export function Characters({state,notify,onClose}:Props){
  const [edit,setEdit]=useState<Partial<CharacterCard>>();const [busy,setBusy]=useState(false);const [trash,setTrash]=useState(false);const [preview,setPreview]=useState<{cardId:string;versionId:string;assetId:string}>();
+ const [bodyReview,setBodyReview]=useState(false);
+ const bodyReviewButton=useRef<HTMLButtonElement>(null);
  const [designer,setDesigner]=useState(false);
  const [pickedOrigin,setPickedOrigin]=useState<string>();
  const perform=async(fn:()=>Promise<unknown>,message?:string)=>{setBusy(true);try{await fn();if(message)notify(message);}catch(error){notify((error as Error).message,true);}finally{setBusy(false);}};
@@ -20,7 +23,10 @@ export function Characters({state,notify,onClose}:Props){
  function toggleReference(assetId:string){if(!edit)return;const selected=selectedReferences(edit);if(!selected.includes(assetId)&&selected.length>=5){notify('人物参考最多选择 5 张，创作时还需为样片与修改附件留出额度',true);return;}setEdit({...edit,referenceAssetIds:selected.includes(assetId)?selected.filter(id=>id!==assetId):[...selected,assetId]});}
  if(preview){const card=state.cards.find(item=>item.id===preview.cardId),version=card?.versions.find(item=>item.id===preview.versionId);return <div className="version-preview"><button className="text-button" onClick={()=>setPreview(undefined)}><Icon name="back"/>返回人物卡</button><AssetImage id={preview.assetId} full className="large-preview" alt="待确认的人物三视图"/><p className="muted">请检查：同一人物、正面 / 45° / 90°、白底白衬衫、无文字和配饰。</p><p className="requirements-note">确认并使用后，创作参考只选中这张三视图；原照继续保留。可返回人物卡再点击缩略图调整。</p><div className="actions"><button className="primary" disabled={busy} onClick={()=>void perform(async()=>{const updated=await rpc<CharacterCard>('card.confirm',{id:preview.cardId,versionId:preview.versionId});setEdit(current=>current?.id===preview.cardId?{...current,versions:updated.versions,activeVersionId:updated.activeVersionId,referenceAssetIds:[preview.assetId]}:current);setPreview(undefined);},'已确认，创作参考只使用这张三视图')}><Icon name="check"/>{version?.confirmed?'仅使用这个版本':'确认并仅使用此版本'}</button><button className="button" onClick={()=>void exportZip({type:'card',id:preview.cardId},`${card?.name||'人物卡'}.zip`).catch(error=>notify(error.message,true))}><Icon name="download"/>导出人物卡</button></div></div>;}
  if(edit){
-  const saved=state.cards.find(card=>card.id===edit.id);const versions=(saved?.versions??edit.versions??[]).map(version=>edit.versions?.some(local=>local.id===version.id&&local.confirmed)?{...version,confirmed:true}:version);const selected=selectedReferences({...edit,versions});
+  const saved=state.cards.find(card=>card.id===edit.id);
+  if(bodyReview&&saved&&!saved.deletedAt)return <BodyViewReview key={saved.id} card={saved} assets={state.assets}
+   onClose={()=>{setBodyReview(false);requestAnimationFrame(()=>bodyReviewButton.current?.focus());}}/>;
+  const versions=(saved?.versions??edit.versions??[]).map(version=>edit.versions?.some(local=>local.id===version.id&&local.confirmed)?{...version,confirmed:true}:version);const selected=selectedReferences({...edit,versions});
   return <div className="card-editor"><button className="text-button" onClick={()=>{setPickedOrigin(undefined);setEdit(undefined);}}><Icon name="back"/>全部人物卡</button>
    <div className="form-grid"><Field label="人物名称"><input value={edit.name||''} onChange={event=>setEdit({...edit,name:event.target.value})} placeholder="例如：小羽 / 品牌模特" maxLength={80}/></Field><Field label="标签"><input value={(edit.tags||[]).join('，')} onChange={event=>setEdit({...edit,tags:splitList(event.target.value)})} placeholder="用逗号分隔"/></Field></div>
    <Field label="人物特征（辅助描述）" hint="照片是身份依据，文字用于补充稳定特征。"><textarea rows={2} value={edit.description||''} onChange={event=>setEdit({...edit,description:event.target.value})} placeholder="发型、稳定的面部特征等"/></Field>
@@ -30,6 +36,8 @@ export function Characters({state,notify,onClose}:Props){
    {edit.faceDesign&&<details><summary>原照的作品与面部设计记录</summary><p className="muted">作品记录 {edit.faceDesign.creationId}</p><pre className="face-preview">{edit.faceDesign.parameters.map(b=>b.name+'\n'+b.text).join('\n\n')||'这张作品没有独立专业参数记录。'}</pre></details>}
    <div className="source-grid">{edit.sourceIds?.map((id,index)=><div key={id} className={`source-tile ${selected.includes(id)?'selected':''}`}><ImageButton className="image-button character-reference-toggle" aria-label={`参与创作：原照 ${index+1}`} aria-pressed={selected.includes(id)} disabled={busy} onClick={()=>toggleReference(id)}><AssetImage id={id} alt={`人物原照 ${index+1}`}/>{selected.includes(id)&&<span className="reference-selection-mark"><Icon name="check" size={14}/>参与创作</span>}</ImageButton><div className="source-caption"><button className="text-button" disabled={busy} onClick={()=>setEdit({...edit,mainSourceId:id})}>{edit.mainSourceId===id?'✓ 主原照':'设为主原照'}</button><button className="icon-button" aria-label={`移除原照 ${index+1}`} disabled={busy} title="移除这张原照；取消参与创作请点击图片" onClick={()=>{const ids=edit.sourceIds!.filter(item=>item!==id);if(id===pickedOrigin)setPickedOrigin(undefined);setEdit({...edit,sourceIds:ids,mainSourceId:edit.mainSourceId===id?ids[0]:edit.mainSourceId,referenceAssetIds:selected.filter(item=>item!==id)});}}><Icon name="close" size={14}/></button></div></div>)}</div>
    {saved&&<><div className="section-heading"><h3>三视图版本</h3><span className="muted">确认后可点击图片开关</span></div><div className="versions">{versions.map((version,index)=><div className={`version-card ${selected.includes(version.assetId)?'selected':''}`} key={version.id}><ImageButton className="image-button character-reference-toggle" aria-label={`参与创作：三视图 ${index+1}`} aria-pressed={selected.includes(version.assetId)} disabled={busy||!version.confirmed} title={version.confirmed?'点击切换是否参与创作':'请先预览确认此版本'} onClick={()=>toggleReference(version.assetId)}><AssetImage id={version.assetId} alt={`人物三视图 ${index+1}`}/>{selected.includes(version.assetId)&&<span className="reference-selection-mark"><Icon name="check" size={14}/>参与创作</span>}</ImageButton><div className="version-card-caption"><span>{dateLabel(version.createdAt)} · {version.confirmed?'已确认':'待确认'}</span><button className="text-button" aria-label={`预览三视图 ${index+1}`} disabled={busy} onClick={()=>setPreview({cardId:saved.id,versionId:version.id,assetId:version.assetId})}>{version.confirmed?'预览':'预览并确认'}</button></div></div>)}{!versions.length&&<p className="muted">生成完成后会出现在这里，源照片始终保留。</p>}</div></>}
+   {saved&&!saved.deletedAt&&<div className="section-heading"><button ref={bodyReviewButton} type="button" className="button small" disabled={busy}
+    onClick={()=>setBodyReview(true)}>全身参考预审</button><span className="muted">正面、侧面、背面 · 本窗口临时查看</span></div>}
    {!selected.length&&<p className="requirements-error" role="alert">尚未选中创作参考。可以保存，但创作前请至少选中一张原照或已确认三视图。</p>}
    <div className="recipe-note"><Icon name="person"/><div><strong>标准人物卡 · 横向三视图</strong><p>{CHARACTER_RECIPE.split('横向三联图')[0]}</p></div></div><div className="actions"><button className="button" disabled={busy} onClick={()=>void save()}>保存人物卡</button><button className="primary" disabled={busy||!edit.sourceIds?.length} onClick={()=>void save(true)}><Icon name="spark"/>保存并制作三视图</button></div>
   </div>;

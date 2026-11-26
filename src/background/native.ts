@@ -18,6 +18,7 @@ export class NativeClient {
   return new Promise((resolve,reject)=>{try{this.connect();const id=crypto.randomUUID();const timer=setTimeout(()=>{this.pending.delete(id);reject(new Error('连接器响应超时，任务状态需核对'));},timeout);this.pending.set(id,{resolve,reject,timer});this.port!.postMessage({id,op,...args});}catch(e){reject(e);}});
  }
  async status():Promise<Connection>{try{const data=await this.request<any>('status',{},20000);this.connection={connected:true,...data};}catch(e){this.connection={connected:false,error:(e as Error).message};}this.onChange();return this.connection;}
+ readonly prepareUpload=normalizeImage;
  async upload(blob:Blob):Promise<string>{
   blob=await normalizeImage(blob);
   const bytes=new Uint8Array(await blob.arrayBuffer()),key=await sha256(bytes);if(this.uploaded.has(key))return key;

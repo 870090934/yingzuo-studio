@@ -1,0 +1,58 @@
+{
+  "source": "3bb98a674f203e473263c106b21556e8da29896f",
+  "environment": "Windows / Node v24.16.0",
+  "engineering": "npm run check and npm run build",
+  "runs": {
+    "tests-base": {
+      "tests": 687,
+      "pass": 613,
+      "fail": 74,
+      "skipped": 0,
+      "cancelled": 0,
+      "logSha256": "3a2235dcc359311dc21c62268e2bbdfdac720abf54626c12aa7172fe016c29de"
+    },
+    "tests-3056": {
+      "tests": 687,
+      "pass": 687,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "logSha256": "c8a5e982e7e823f699319ef40329b97e1516abd1f19aac5ba58d42a8a73cc46c"
+    },
+    "tests-7795": {
+      "tests": 690,
+      "pass": 690,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "logSha256": "d4b53e37a307de463e06c389ad4aac7c36de85dec3898ca09c500f4646cb614c"
+    },
+    "tests-3bb": {
+      "tests": 699,
+      "pass": 698,
+      "fail": 1,
+      "skipped": 0,
+      "cancelled": 0,
+      "logSha256": "7481c8bd3b0c35eac65143b34c5e20b4b2a793e88d7996dec7d962a33f558965"
+    },
+    "reference-isolated-3bb": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "logSha256": "eae9eab49dda3a74fd5432f1cd88e980b58f5beaeee4093f80584690525638ba"
+    },
+    "tests-3bb-serial": {
+      "tests": 699,
+      "pass": 699,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "logSha256": "c1bbe4b5cfb6ecbf0790330ddf54ee09933032b2ee6402e8f548c7a3ce32e20c"
+    }
+  },
+  "concurrentFailure": "requirements-ui.test.ts line 288: first lookup of 使用样片参考 returned null. Passed focused rerun. Exact cause unconfirmed.",
+  "initialFailure": "Component CSS was imported by an App-only esbuild harness. Moving the CSS import to UI and harness entrypoints corrected 74 compile failures.",
+  "localCapture": "Original reverse, white model, edit and continuation verified on an ordinary extension copy with a synthetic capture peer. The install ZIP has separate channel gate tests."
+}

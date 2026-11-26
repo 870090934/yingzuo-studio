@@ -1,4 +1,5 @@
 import {MAX_FRAME, CHUNK_BYTES, MAX_IMAGE_BYTES, MAX_IMAGES, PublicError, isKey, isJobId, isMime} from './types.ts';
+import {MAX_PROMPT_LENGTH} from '../src/shared/types.ts';
 import type {NativeRequest} from './types.ts';
 import {evolinkOptions} from '../src/shared/evolink.ts';
 
@@ -58,7 +59,7 @@ export function validateRequest(value: unknown): NativeRequest {
   if (r.op === 'download' && (!integer(r.offset, 0, MAX_IMAGE_BYTES) || (r.length !== undefined && !integer(r.length, 1, CHUNK_BYTES)))) throw new PublicError('下载分块参数无效。');
   if (r.op === 'submit'||r.op==='evolink.submit') {
     if (r.kind !== 'reverse' && r.kind !== 'generate') throw new PublicError('任务类型无效。');
-    if (typeof r.prompt !== 'string' || !r.prompt.trim() || r.prompt.length > 32768) throw new PublicError('提示词必须为 1–32768 个字符。');
+    if (typeof r.prompt !== 'string' || !r.prompt.trim() || r.prompt.length > MAX_PROMPT_LENGTH) throw new PublicError('提示词必须为 1–32768 个字符。');
     if (typeof r.ratio !== 'string' || !ratios.has(r.ratio)) throw new PublicError('画面比例无效。');
     if (!Array.isArray(r.images) || r.images.length > MAX_IMAGES) throw new PublicError(`一次最多使用 ${MAX_IMAGES} 张参考图片。`);
     for (const image of r.images) {

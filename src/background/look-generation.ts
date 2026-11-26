@@ -8,6 +8,7 @@ import {digest} from './look-owners';
 import {readLookContext} from './look-context';
 import {inspectLook} from './portrait-look';
 import {guardedReader} from './look-write';
+import {committedCompilerRef} from './look-receipt-compat';
 import {sha256} from './images';
 import type {Store} from './store';
 
@@ -40,7 +41,9 @@ export async function planLookGeneration(repo:LookDraft,request:CreateRequest):P
  const latest=entries.at(-1);if(!latest)return stale();
  const views=new Map<string,Awaited<ReturnType<typeof inspectLook>>>();
  for(const entry of entries){
-  const ref=entry.receipt.look,token=JSON.stringify([ref.id,ref.revision]);
+  const ref=await committedCompilerRef(state,host,entry,'generate');
+  if(!ref)throw Error('原采用回执与当前风格或专业设置不一致，请重新核对');
+  const token=JSON.stringify([entry.receipt.look.id,entry.receipt.look.revision]);
   if(!views.has(token))views.set(token,await inspectLook(host,{creationKey:state.creationKey,look:ref,mode:entry.receipt.mode,picked:[]}));
  }
  const view=views.get(JSON.stringify([latest.receipt.look.id,latest.receipt.look.revision]))!;

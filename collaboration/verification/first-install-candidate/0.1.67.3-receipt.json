@@ -1,0 +1,126 @@
+{
+  "source": "be00b1de1f8f886dd028edd428b466ad9422ba78",
+  "versions": {
+    "previous": {
+      "sha": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+      "zipSha256": "c9d13b0c720c15522845af9b004e8294d00445c1878593ad332b6f31195fcd66",
+      "version": "0.1.67",
+      "files": 47
+    },
+    "current": {
+      "sha": "be00b1de1f8f886dd028edd428b466ad9422ba78",
+      "zipSha256": "166b43852279e37f7572f68aeec0e147917d75eac11532d19ae040f15f2afac8",
+      "version": "0.1.67.3",
+      "files": 47
+    }
+  },
+  "localVerifiedFiles": 142,
+  "liveProgramHashEqual": true,
+  "phases": [
+    {
+      "phase": "1-previous",
+      "version": "0.1.67",
+      "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+      "verifiedBrowserResources": 47,
+      "browser": "148.0.7778.96"
+    },
+    {
+      "phase": "2-current",
+      "version": "0.1.67.3",
+      "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+      "verifiedBrowserResources": 47,
+      "browser": "148.0.7778.96"
+    },
+    {
+      "phase": "3-previous",
+      "version": "0.1.67",
+      "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+      "verifiedBrowserResources": 47,
+      "browser": "148.0.7778.96"
+    },
+    {
+      "phase": "4-current",
+      "version": "0.1.67.3",
+      "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+      "verifiedBrowserResources": 47,
+      "browser": "148.0.7778.96"
+    }
+  ],
+  "immutableRestoredData": true,
+  "standardBrowserCases": [
+    "A1_confirmed",
+    "A1_race",
+    "A1_twoWindows",
+    "A1_readOnly",
+    "A1_makeup",
+    "A1_pose",
+    "B1",
+    "B1_routes",
+    "B1_legacy"
+  ],
+  "explicitSaves": [
+    {
+      "op": "parameters.save",
+      "version": 2,
+      "readBack": true
+    }
+  ],
+  "temporaryURLsReleased": 3,
+  "backupImageCount": 1,
+  "standardBrowserExternalAttempts": 0,
+  "packagedWorkbenchCases": [
+    "I01",
+    "I02",
+    "I03",
+    "I04",
+    "I03Original",
+    "PB",
+    "M",
+    "PBOverflow",
+    "GA40",
+    "PBActiveLook"
+  ],
+  "packagedRuntimeBlocked": [
+    "job.create",
+    "job.prepare",
+    "job.retry",
+    "agent.taskStart"
+  ],
+  "packagedRuntimeJobCount": 0,
+  "testSummary": [
+    "ℹ tests 705",
+    "ℹ suites 0",
+    "ℹ pass 705",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ todo 0",
+    "ℹ duration_ms 143572.8098"
+  ],
+  "logDigests": [
+    {
+      "sha256": "71e1ffa20f1e150a8623ecc6b65f78dc7b0c1b717d96aa666f4fb55bee947a6e",
+      "file": "check.log"
+    },
+    {
+      "sha256": "94379825001c56e11082a415be442df4a489c636097c0779e1d79e9b64cb3dd0",
+      "file": "build.log"
+    },
+    {
+      "sha256": "5d4d733e814ae8022783f1315e2c29bda12bcc0bac05aa8da0c04c785a1e865d",
+      "file": "full.log"
+    },
+    {
+      "sha256": "512a1d2133aa733fe4d4238648b77b5de8d5d46c1d7c2130c9d83664a0749604",
+      "file": "browser-captures.json"
+    },
+    {
+      "sha256": "09353dc02a8e5498bd2d3551aed16a58afdb055bd9d74bec9b1912709fbb4b6b",
+      "file": "packaged-runtime.json"
+    },
+    {
+      "sha256": "ab41a8ee8403ac3139c4f03eb98320d7a07f3582a3eefc70598c27e3a1b0ec84",
+      "file": "browser-results.json"
+    }
+  ]
+}

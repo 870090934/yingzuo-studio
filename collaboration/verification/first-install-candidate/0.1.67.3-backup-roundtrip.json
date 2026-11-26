@@ -1,0 +1,194 @@
+{
+  "packageSha": "be00b1de1f8f886dd028edd428b466ad9422ba78",
+  "variants": {
+    "previous": {
+      "dir": "D:\\YingzuoStudio\\candidates\\be00b1de1f8f886dd028edd428b466ad9422ba78\\previous\\extension",
+      "sourceSha": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+      "version": "0.1.67",
+      "packageHash": "c9d13b0c720c15522845af9b004e8294d00445c1878593ad332b6f31195fcd66",
+      "filesVerified": 47
+    },
+    "current": {
+      "dir": "D:\\YingzuoStudio\\candidates\\be00b1de1f8f886dd028edd428b466ad9422ba78\\current\\extension",
+      "sourceSha": "be00b1de1f8f886dd028edd428b466ad9422ba78",
+      "version": "0.1.67.3",
+      "packageHash": "166b43852279e37f7572f68aeec0e147917d75eac11532d19ae040f15f2afac8",
+      "filesVerified": 47
+    }
+  },
+  "zip": [
+    {
+      "name": "01-0.1.67-original",
+      "file": "01-0.1.67-original.zip",
+      "sha256": "76245458e4126edbdef7ef736c37859d168620e8aa9d2523248e4867806ef8d4",
+      "sizes": 1349418,
+      "images": 3,
+      "cards": 2,
+      "jobs": 1
+    },
+    {
+      "name": "02-0.1.67.3-while-b1-open",
+      "file": "02-0.1.67.3-while-b1-open.zip",
+      "sha256": "55d61cd1320a1c463f7c352b7d5f5d28928aa98c053b07ce52e6f7b671b33933",
+      "sizes": 1349418,
+      "images": 3,
+      "cards": 2,
+      "jobs": 1
+    },
+    {
+      "name": "03-0.1.67.3-roundtrip",
+      "file": "03-0.1.67.3-roundtrip.zip",
+      "sha256": "4815cb8ee22e73d1794ed15b08c6c0386ace76188c473c6a1db9887551f7d4b0",
+      "sizes": 1349418,
+      "images": 3,
+      "cards": 2,
+      "jobs": 1
+    },
+    {
+      "name": "04-0.1.67-restored",
+      "file": "04-0.1.67-restored.zip",
+      "sha256": "5d3b23bcede2d1e2dcda56b3f3c4222313f779c5a22912abc579b996d7450e9b",
+      "sizes": 1349418,
+      "images": 3,
+      "cards": 2,
+      "jobs": 1
+    },
+    {
+      "name": "05-0.1.67.3-keep-and-copy",
+      "file": "05-0.1.67.3-keep-and-copy.zip",
+      "sha256": "167063f9c4b57d8689b89c49338858897f2c38439e929d7f38e82c1f637bd7be",
+      "sizes": 2677997,
+      "images": 6,
+      "cards": 4,
+      "jobs": 2
+    }
+  ],
+  "tested": [
+    "0.1.67 export",
+    "0.1.67.3 inspect/import",
+    "A1 save with old draft open",
+    "B1 open and closed archive exclusion",
+    "0.1.67.3 export",
+    "0.1.67 inspect/import/re-export",
+    "corrupt archive inspection and import rejection",
+    "occupied workspace restore rejection",
+    "keep and copy policies without overwriting the old draft"
+  ],
+  "current": {
+    "imported": {
+      "lookDraft": 1,
+      "assets": 3,
+      "cards": 2,
+      "templates": 0,
+      "jobs": 1,
+      "creations": 1
+    },
+    "configuratorVersionAfter": 3,
+    "configs": {
+      "focal_length": [
+        "F10"
+      ],
+      "shot_size": [
+        "S11"
+      ],
+      "height": [
+        "H07"
+      ],
+      "direction": [
+        "A01"
+      ]
+    },
+    "oldDraftPreserved": true,
+    "corruptRejected": true,
+    "occupiedRestoreRejected": true,
+    "transientStoreKeysUnchanged": true
+  },
+  "previous": {
+    "imported": {
+      "lookDraft": 1,
+      "assets": 3,
+      "cards": 2,
+      "templates": 0,
+      "jobs": 1,
+      "creations": 1
+    },
+    "oldDraftPreserved": true,
+    "configurator": {
+      "version": 3,
+      "selections": {
+        "focal_length": [
+          "F10"
+        ],
+        "shot_size": [
+          "S11"
+        ],
+        "height": [
+          "H07"
+        ],
+        "direction": [
+          "A01"
+        ]
+      },
+      "locks": [
+        "focal_length"
+      ]
+    }
+  },
+  "conflicts": {
+    "keep": {
+      "assets": 0,
+      "cards": 0,
+      "templates": 0,
+      "jobs": 0,
+      "creations": 0
+    },
+    "copy": {
+      "assets": 3,
+      "cards": 2,
+      "templates": 8,
+      "jobs": 1,
+      "creations": 1
+    },
+    "oldDraftPreserved": true,
+    "newCardIds": [
+      "13f545de-efa4-4f18-95bd-e07950009fd8",
+      "e8cebe34-7046-4c4e-9c4d-bc1ab681a881"
+    ],
+    "remappedIdentity": true,
+    "copiedJobId": "dd7e84ad-a633-4ec7-ad44-f4e694d007e8"
+  },
+  "excludedBodyHashes": {
+    "front": "842c225d689d700ab538a85ce846a4e8a339d9c0d86d9e0375d40c24f269a775",
+    "side": "5184fb77a703f32fe818f24ca67910eabd6182bb0b600f3d9aea5e81ee23c333",
+    "back": "bbc35a39f5281790c7b543a502feb5ff7a1e640409498040d3d324281b45178f"
+  },
+  "preserved": {
+    "cardIds": [
+      "354927ef-c788-41ea-801a-49adb49c4fd6",
+      "7ba58a28-472e-49dd-90f5-e0690e5ca85c"
+    ],
+    "confirmedVersionId": "old-face-triple-001",
+    "roundtripAssets": [
+      {
+        "id": "02731a47-f79b-446c-a6fe-483ed1dd4527",
+        "hash": "2a60d985c60f87eed06523ae0325965c5ac6176be75f95078e80fa4cadf353e5",
+        "thumbHash": "848fd243b8e55014914ccd06f2295eef93c80774eb66c0467fde1d0fbac67fea"
+      },
+      {
+        "id": "4db633ca-29e1-444c-97a1-015a470b99e5",
+        "hash": "abb181240a424b125251ef1c0390d687b797c0c2da94bb17ca39fe51c2b12778",
+        "thumbHash": "4b9f3eb058c5a4313d2094872abb81ac49f639c39df622daee040db745911f83"
+      },
+      {
+        "id": "75d16588-57a6-46a8-80e5-58947ba99c25",
+        "hash": "65644766e192a8243ac2998fb148d4e1dfa96a51127038331822fbad6047b0eb",
+        "thumbHash": "731e6f496415eefa3f0fe7c10a1025ee2ddf2c68ed34cb9b5e789e07a6503ea3"
+      }
+    ],
+    "jobId": "synthetic-old-frozen-001",
+    "creationId": "synthetic-old-creation-001",
+    "snapshotHash": "ff6179ae526818196285079e6f47cd19bec6a169b347d506fe42878983fe97cc",
+    "effectivePromptHash": "a0a1733cb0aeaa40ab352cbbf02dcce11d745fecb5353ce9c603148a368cee8a"
+  },
+  "externalAttempts": 0
+}

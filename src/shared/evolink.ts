@@ -4,6 +4,8 @@ export const EVOLINK_MODELS = [
   {id:'doubao-seedream-4.5',label:'Seedream 4.5',maxImages:14,maxImageBytes:10*1024*1024,resolutions:['2K','4K']},
 ] as const;
 export interface EvolinkOptions {model:typeof EVOLINK_MODELS[number]['id'];resolution:'1K'|'1.5K'|'2K'|'4K';quality:'low'|'medium'|'high'}
+export const EVOLINK_PROMPT_BYTES=60000;
+export const evolinkPromptCodePoints=(model:EvolinkOptions['model'])=>model==='doubao-seedream-4.5'?2000:32000;
 export const DEFAULT_EVOLINK:EvolinkOptions={model:'doubao-seedream-5.5',resolution:'2K',quality:'medium'};
 export interface EvolinkReceipt {taskId?:string;quoteId?:string;reservedCredits?:number;chargedCredits?:number;chargedUsd?:number}
 export interface EvolinkStatus {connected:boolean;reverseKeyConfigured?:boolean;version?:string;balanceCredits?:number;balanceUsd?:number;error?:string}
@@ -26,6 +28,6 @@ export function evolinkPrompt(prompt:string,images:{role:'source'|'identity'}[],
 export function evolinkInput(prompt:string,ratio:string,urls:string[],options:EvolinkOptions):Record<string,unknown> {
  const o=evolinkOptions(options),model=EVOLINK_MODELS.find(m=>m.id===o.model)!;
  if(urls.length>model.maxImages)throw new Error(`${model.label} 最多接收 ${model.maxImages} 张参考图，请减少勾选；不会自动丢弃参考图`);
- if(!prompt.trim()||[...prompt].length>(o.model==='doubao-seedream-4.5'?2000:32000)||new TextEncoder().encode(prompt).length>60000)throw new Error(`${model.label} 提示词超过长度限制，请精简或选择另一模型；未自动截断`);
+ if(!prompt.trim()||[...prompt].length>evolinkPromptCodePoints(o.model)||new TextEncoder().encode(prompt).length>EVOLINK_PROMPT_BYTES)throw new Error(`${model.label} 提示词超过长度限制，请精简或选择另一模型；未自动截断`);
  return {prompt,size:ratio,...o.model==='doubao-seedream-5.5'?{}:{n:1},...urls.length?{image_urls:urls}:{},...(o.model==='gpt-image-2'?{resolution:o.resolution,quality:o.quality,output_format:'png'}:{quality:o.resolution})};
 }

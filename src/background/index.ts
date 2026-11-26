@@ -1,7 +1,9 @@
 import {ProfessionalReverseAdoption} from './professional-reverse-adoption';
+import {createInstalledAgent,isTrustedAgentPage} from './installed-agent';
 import {snapshotArtNeedsApproval} from '../shared/art-style/recipe';
 import {faceDesignSource} from '../shared/face-morphology';
 import {planLookGeneration} from './look-generation';
+import {inspectFrozenBudget} from './prompt-budget';
 import {same,LookDraft} from './look-draft';
 import {LookWriter} from './look-write';
 import {createLookAPI} from './portrait-look';
@@ -36,6 +38,7 @@ import type {PreparationPlan} from '../shared/preparation-snapshot';
 import type {OverlayPatch} from '../shared/overlay';
 import type {AppState,AssetMeta,CharacterCard,Preferences,Template,CreateRequest,WorkbenchDraft} from '../shared/types';
 const workbench=new LookDraft(store,chrome.storage.local);
+const installedAgent=createInstalledAgent(store,()=>workbench.get(['draft','prefs']));
 const lookWriter=new LookWriter(workbench);
 async function prefs():Promise<Preferences>{return preferencesWithDefaults((await workbench.get('prefs')).prefs as Partial<Preferences> | undefined);}
 async function savePrefs(p:Preferences|((current:Preferences)=>Preferences)){
@@ -164,6 +167,16 @@ async function showColorStudio(sourceId?:string){
 }
 async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  await ready;if(String(m.op).startsWith('web.'))return web.handle(m,sender);if(!await authorized(m,sender))throw new Error('请求来源无效');
+ if(String(m.op).startsWith('agent.')){
+  if(!isTrustedAgentPage(sender))throw Error('创作助手需要在独立工作台中打开');
+  if(m.op==='agent.budget'){
+   const look=await planLookGeneration(workbench,m.request);
+   return look?[await inspectFrozenBudget(store,look.snapshot)]:jobs.previewBudget(m.request);
+  }
+  const result=await installedAgent.handle(m,sender);
+  if(m.op==='agent.confirm'&&result&&typeof result==='object'&&'ok' in result&&result.ok)await broadcast();
+  return result;
+ }
  switch(m.op){
  case 'portraitLook.history':case 'portraitLook.check':case 'portraitLook.dispatch':case 'portraitLook.open':case 'portraitLook.inspect':{
   if(m.schema===2){
@@ -226,7 +239,9 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
    const version=(current?.value as {version:number}|undefined)?.version??0;
    if(version!==m.version)throw Error('此参数库已在其他窗口修改，请重新打开后再编辑');
    return {id:key,value:{id:m.id,version:version+1,config:m.config}};
-  });await broadcast();return (saved.value as {version:number}).version;
+  });await broadcast();
+  // Opt-in readback comes from the same committed mutation; ordinary saves still return the version.
+  return m.readBack===true?saved.value:(saved.value as {version:number}).version;
  }
  case 'job.openWeb':{const j=await store.get('jobs',m.id);const id=j?.nativeId??j?.nativeReverseId;if(j?.snapshot.provider!=='chatgpt'||!id)throw new Error('这条任务尚未打开 ChatGPT 网页');return web.open(id,j.serviceUrl);}
  case 'status':return native.status();
@@ -267,7 +282,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  }
  case 'asset.add':return {id:await add(blobFromDataUrl(m.dataUrl),m.name||'本地样片',undefined,undefined,m.setDraft!==false)};
  case 'asset.get':{const a=await store.get('images',m.id);if(!a)throw new Error('找不到图片');return {url:await dataUrl(m.thumbnail?a.thumb:a.blob)};}
- case 'draft.save':{const result=await drafts.save({sourceId:m.sourceId,prompt:m.prompt,promptSourceId:m.promptSourceId,inputs:m.inputs,outputs:m.outputs,preparationJobs:m.preparationJobs,storyboard:m.storyboard,batch:m.batch},m.expectedDraft,typeof m.expectedColorRevision==='string'?{expectedRevision:m.expectedColorRevision,apply:m.colorAction==='apply'}:undefined,m.expectedCharacter);if(result.saved)await broadcast();return result;}
+ case 'draft.save':{const result=await drafts.save({sourceId:m.sourceId,prompt:m.prompt,promptSourceId:m.promptSourceId,inputs:m.inputs,outputs:m.outputs,preparationJobs:m.preparationJobs,storyboard:m.storyboard,batch:m.batch},m.expectedDraft,typeof m.expectedColorRevision==='string'?{expectedRevision:m.expectedColorRevision,apply:m.colorAction==='apply'}:undefined,m.expectedCharacter,m.specialistAdoption);if(result.saved)await broadcast();return result;}
  case 'asset.update':{
   if(!Array.isArray(m.ids)||m.ids.length>1000)throw new Error('请选择有效图片');for(const id of m.ids){const a=await store.get('assets',id);if(!a)continue;const patch=m.patch??{};if(typeof patch.favorite==='boolean')a.favorite=patch.favorite;if(typeof patch.collection==='string')a.collection=patch.collection.slice(0,100);if(Array.isArray(patch.tags))a.tags=patch.tags.filter((t:unknown)=>typeof t==='string').slice(0,30);if('deletedAt'in patch)a.deletedAt=patch.deletedAt?Date.now():undefined;await store.put('assets',a);}await broadcast();return true;
  }

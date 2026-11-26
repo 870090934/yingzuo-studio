@@ -1,4 +1,5 @@
 import {blockRatio} from '../shared/camera-ratio';
+import {draftSignature} from '../shared/draft-comparison';
 import {reconcileImportedPalettes} from '../shared/color/photographic';
 import type {StudioAsset} from '../shared/color/assets';
 import {CandidatePalette} from './CandidatePalette';
@@ -7,14 +8,14 @@ import {applyColors,clearColor,colorTargets} from '../shared/color/mapping';
 import {VariableHelp,LibraryHelp,PresetHelp,ParameterNotes} from './ParameterHelp';
 import {matchesHelp} from '../shared/parameter-help';
 import {ParameterReference} from './ParameterReference';
-import {visualEffectTargetChanged,visualEffectUsesTarget,clearChangedVisualEffectTarget,makeVisualEffectBlock,previewVisualEffects,visualEffectEditorState,visualEffectFieldVisible,VISUAL_EFFECTS_ID} from '../shared/visual-effects';
+import {effectSceneCandidates,effectSceneField,effectSceneTargetText,visualEffectTargetChanged,visualEffectUsesTarget,clearChangedVisualEffectTarget,makeVisualEffectBlock,previewVisualEffects,visualEffectEditorState,visualEffectFieldVisible,VISUAL_EFFECTS_ID,type EffectSceneSelection} from '../shared/visual-effects';
 import {VisualEffectsGuide} from './VisualEffectsGuide';
 import {PoseReferenceContext,type PoseReferenceProps} from './PoseReferenceContext';
 import {POSE_LIBRARY_ID,clearChangedPoseTarget,pickPosePreset,poseTargetRequired,previewPose} from '../shared/pose-expression';
 import {retainLockedFields} from '../shared/parameter-locks';
 
 import {changeCoordinates} from '../shared/light-position';
-import {useEffect,useMemo,useRef,useState} from 'react';
+import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {workspaceParameterLibraries,parameterGroups} from '../shared/parameter-catalog';
 import {changeWardrobeField,makeWardrobeBlock,mergeWardrobePreset,previewWardrobe,wardrobeEditorState,wardrobeFieldVisible,wardrobeLibrary,wardrobeOptionVisible,WARDROBE_ID} from '../shared/wardrobe';
 import {WardrobeOverview,WardrobeReferences} from './WardrobePreview';
@@ -31,9 +32,12 @@ import {applySuggestedFields,FACE_ID,KEEP_FACE} from '../shared/face-morphology'
 import type {Values} from '../shared/configurator';
 import {adoptedSkinMakeup,chooseMakeupPreset,makeupLibraryId,type MakeupPresetScope} from '../shared/makeup-styling';
 import {makeupReferences} from './makeup-references';
+import {isExtensionOwner,verifyExtensionContext,type ExtensionContext,type ExtensionReview} from '../shared/content-extension-review';
+import type {Template} from '../shared/types';
+import {ContentExtensionReview} from './ContentExtensionReview';
 
 type Saved={id:string;version:number;config:ConfigState};
-type Props={initialId:string;activeBlocks?:ParameterBlock[];temporary?:boolean;makeupSection?:Exclude<MakeupPresetScope,'all'>;applyLabel?:string;suggestedParameters?:Values;faceIdentityProtected?:boolean;wardrobeSourceReady?:boolean;poseReference?:PoseReferenceProps;sceneContext?:SceneContext;onRemoveScene?:()=>Promise<void>;notify:(text:string,error?:boolean)=>void;onApply:(block:ParameterBlock,append:boolean)=>Promise<void>|void};
+type Props={initialId:string;templates?:readonly Template[];activeBlocks?:ParameterBlock[];temporary?:boolean;makeupSection?:Exclude<MakeupPresetScope,'all'>;applyLabel?:string;suggestedParameters?:Values;faceIdentityProtected?:boolean;wardrobeSourceReady?:boolean;poseReference?:PoseReferenceProps;sceneContext?:SceneContext;onRemoveScene?:()=>Promise<void>;notify:(text:string,error?:boolean)=>void;onApply:(block:ParameterBlock,append:boolean,sceneSelection?:EffectSceneSelection)=>Promise<void>|void};
 let pendingSave=Promise.resolve();
 const categories=(l:Library,p:Preset)=>(l.source_library_id??l.library_id)==='photographic_color'&&p.category==='photography'?'真实摄影':(l.source_library_id??l.library_id)==='photographic_color'&&p.category==='art_color'?'艺术美学':p.category||(p.custom?'我的预设':l.name);
 function cleanChoice(lib:Library,c:Choice):Choice{
@@ -45,13 +49,21 @@ function cleanChoice(lib:Library,c:Choice):Choice{
  if(c.layers)out.layers=c.layers.map(l=>({...cleanChoice(lib,l),instanceId:l.instanceId,enabled:l.enabled}));
  return out;
 }
-export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,makeupSection,applyLabel,suggestedParameters,faceIdentityProtected,wardrobeSourceReady,poseReference,sceneContext,onRemoveScene,notify,onApply}:Props){
+export function VerticalConfigurator({initialId,templates,activeBlocks=[],temporary=false,makeupSection,applyLabel,suggestedParameters,faceIdentityProtected,wardrobeSourceReady,poseReference,sceneContext,onRemoveScene,notify,onApply}:Props){
  const [id,setId]=useState(initialId),[ready,setReady]=useState(false),[loadError,setLoadError]=useState('');
  const [records,setRecords]=useState<Record<string,ConfigState>>({});const versions=useRef<Record<string,number>>({});
  const [query,setQuery]=useState(''),[category,setCategory]=useState(''),[stars,setStars]=useState(false);
+ const [extensionOpen,setExtensionOpen]=useState(false);
+ const extensionButton=useRef<HTMLButtonElement>(null);
+ const activeExtensionContext=useRef<ExtensionContext>(null);
  const [makeupScope,setMakeupScope]=useState<MakeupPresetScope>('all');
  const [sceneScope,setSceneScope]=useState('');
  const adoptedScene=activeBlocks.find(block=>block.id===SCENE_ID);
+ const adoptedEffectRef=useRef(activeBlocks.find(block=>block.id===VISUAL_EFFECTS_ID));
+ const originalBinding=temporary?undefined:adoptedEffectRef.current?.effectSceneBinding;
+ const [bindEffect,setBindEffect]=useState(!!originalBinding);
+ const [effectHost,setEffectHost]=useState<(Pick<EffectSceneSelection,'field'|'anchorId'>&{instanceId?:string})|undefined>(originalBinding);
+ const [effectScope,setEffectScope]=useState(originalBinding?.localScope??'');
  const adoptedPose=activeBlocks.find(block=>block.id===POSE_LIBRARY_ID);
  const [sceneDraft,setSceneDraft]=useState(()=>sceneEditorState(adoptedScene?.scene));
  const [poseTargets,setPoseTargets]=useState<SceneTargets>(()=>adoptedPose?.poseSceneTargets??{});
@@ -89,6 +101,11 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
    const editing=initialId===VISUAL_EFFECTS_ID?visualEffectEditorState(activeBlocks.find(block=>block.id===initialId)):{choice:blank(),preset:''};
    data[initialId]={...initialConfig(library??workspaceParameterLibraries[initialId]),library,...editing};
   }
+  const frozenEffect=adoptedEffectRef.current;
+  if(!temporary&&frozenEffect?.effectSceneBinding){
+   data[VISUAL_EFFECTS_ID]={...(data[VISUAL_EFFECTS_ID]??initialConfig(workspaceParameterLibraries[VISUAL_EFFECTS_ID])),
+    ...visualEffectEditorState(frozenEffect)};
+  }
   const frozenPose=adoptedPoseRef.current;
   if(frozenPose?.poseSceneTargets&&frozenPose.lookChoice){
    data[POSE_LIBRARY_ID]={...(data[POSE_LIBRARY_ID]??initialConfig(workspaceParameterLibraries[POSE_LIBRARY_ID])),choice:frozenPose.lookChoice,preset:''};
@@ -112,7 +129,18 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
   :state.choice,[lightingLayers,state.choice]);
  const values=effective(lib,choice);
  const posePreview=poseLibrary?previewPose(lib,choice,state.compact,poseReference?.context):undefined;
- const result=sceneMode?previewScene(choice,state.compact):wardrobeMode?previewWardrobe(choice,state.compact):posePreview??(visualEffectsMode?previewVisualEffects(choice,state.compact):preview(lib,choice,state.compact,state.lockedVariables));
+ const sceneBindingAvailable=visualEffectsMode&&!temporary&&effectSceneField(choice);
+ const candidateHosts=sceneBindingAvailable?effectSceneCandidates(choice,adoptedScene?.scene):[];
+ const activeHost=bindEffect&&effectHost&&candidateHosts.find(anchor=>
+  anchor.id===effectHost.anchorId&&anchor.field===effectHost.field&&
+  adoptedScene?.scene?.hostInstances?.find(host=>host.anchorId===anchor.id&&host.field===anchor.field)?.instanceId===effectHost.instanceId);
+ const boundTarget=activeHost?effectSceneTargetText(activeHost,effectScope):undefined;
+ const result=sceneMode?previewScene(choice,state.compact):wardrobeMode?previewWardrobe(choice,state.compact):posePreview??(visualEffectsMode?previewVisualEffects(choice,state.compact,boundTarget):preview(lib,choice,state.compact,state.lockedVariables));
+ if(sceneBindingAvailable&&bindEffect&&!activeHost){
+  result.text='';
+  result.missing=result.missing.filter(item=>item!=='请写明现有对象或本次获准部位');
+  result.missing.push(effectHost?'绑定的场景物件已不适用。请重新选择或切回文字':'请选择已采用的场景物件，或使用文字描述');
+ }
  const activePoseTargets:SceneTargets=posePreview?Object.fromEntries(sceneTargetKeys.flatMap(key=>{
   const binding=poseTargets[key];return binding&&poseTargetRequired(key,posePreview.codes)&&posePreview.choice.custom_values[key]?.trim()?[[key,binding]]:[];
  })):{};
@@ -127,6 +155,17 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
  const simpleLabels=faceLibrary||makeupLibrary||wardrobeMode||sceneMode||visualEffectsMode;
  const activeSkin=makeupLibrary?activeBlocks.find(block=>block.id==='skin_surface'):undefined;
  const skinMakeup=activeSkin&&adoptedSkinMakeup(workspaceParameterLibraries.skin_surface,activeSkin);
+ const extensionAvailable=ready&&!temporary&&isExtensionOwner(id)&&id===lib.library_id&&!!records[id];
+ const extensionContext=extensionAvailable?{
+  owner:id,version:versions.current[id]??0,library:lib,config:{...savedState,choice},
+  makeupScope:makeupLibrary?makeupSection??makeupScope:undefined,
+  poseContext:poseLibrary?poseReference?.context:undefined,
+  hasBoundSupport:poseLibrary?!!poseTargets.support_target:undefined
+ }:undefined;
+ useLayoutEffect(()=>{
+  activeExtensionContext.current=extensionOpen?extensionContext??null:null;
+  return ()=>{activeExtensionContext.current=null;};
+ },[extensionOpen,extensionContext]);
  const activeMakeup=makeupLibrary?activeBlocks.find(block=>block.id===makeupLibraryId):undefined;
  if(qualityLibrary)result.issues.push(...qualityContextWarnings(result.codes,activeBlocks));
  const helpProps={lib,notify,save:temporary?undefined:(library:Library)=>update({library:readLibrary(library)})};
@@ -149,6 +188,22 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
   const saving=pendingSave.then(async()=>{versions.current[key]=await rpc<number>('parameters.save',{id:key,version:versions.current[key]??0,config:next});});
   pendingSave=saving.catch(()=>{});
   return saving;
+ }
+ async function adoptExtension(review:ExtensionReview){
+  // Compare the preview capture after earlier saves complete. Never replace it with the latest version.
+  const operation=pendingSave.then(async()=>{
+   const current=activeExtensionContext.current;
+   if(!current)throw Error('配置器已关闭，请重新预检');
+   verifyExtensionContext(review,{...current,version:versions.current[current.owner]??0});
+   const record=await rpc<Saved>('parameters.save',{id:review.owner,version:review.capturedVersion,config:review.next,readBack:true});
+   if(record.id!==review.owner||record.version!==review.capturedVersion+1||draftSignature(record.config)!==draftSignature(review.next))
+    throw Error('配置器保存回执不可用，请重新打开配置器核对');
+   versions.current[record.id]=record.version;
+   setRecords(previous=>({...previous,[record.id]:record.config}));
+   return record.version;
+  });
+  pendingSave=operation.then(()=>{},()=>{});
+  return operation;
  }
  function updateAt(key:string,next:ConfigState){
   setRecords(all=>({...all,[key]:next}));
@@ -189,15 +244,19 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
    if(visualEffectsMode){
     if(lockedVisualEffectTarget(next))throw Error('切换到另一效果或作用区前，请解锁并重新确认对象');
     clearChangedVisualEffectTarget(incoming,next,state.lockedVariables);
+    if(!state.lockedVariables?.includes('target'))resetEffectScene();
    }
    if(poseLibrary)setPoseTargets(previous=>Object.fromEntries(Object.entries(previous).filter(([key])=>
     state.lockedVariables?.includes(key)||next.custom_values[key]===choice.custom_values[key]&&!Object.hasOwn(p.custom_values,key))));
    setSaveOpen(false);update({choice:next,preset:p.id});setName(p.name);setCat(p.category??'');setPresetImage(p.preview_image??'');
   }catch(e){notify((e as Error).message,true);}
  }
+ function resetEffectScene(){
+  setBindEffect(false);setEffectHost(undefined);setEffectScope('');
+ }
  function lockedVisualEffectTarget(next:Choice){
-  return state.lockedVariables?.includes('target')&&choice.custom_values.target?.trim()&&
-   visualEffectUsesTarget(next)&&visualEffectTargetChanged(choice,next);
+  return state.lockedVariables?.includes('target')&&visualEffectTargetChanged(choice,next)&&
+   (!!effectHost&&bindEffect||!!choice.custom_values.target?.trim()&&visualEffectUsesTarget(next));
  }
  function setField(v:Variable,ids:string[],custom?:string,sceneBinding?:SceneTargets[SceneTargetKey]){
   if(wardrobeMode){
@@ -221,6 +280,7 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
     notify('切换到另一效果或作用区前，请解锁并重新确认对象',true);return;
    }
    clearChangedVisualEffectTarget(choice,next,state.lockedVariables);
+   if(visualEffectTargetChanged(choice,next)&&!state.lockedVariables?.includes('target'))resetEffectScene();
   }
   if(qualityLibrary&&v.id==='device'&&ids.length===1)matchQualityDevice(lib,next,ids[0],state.lockedVariables??[]);
   try{update({choice:retainLockedFields(lib,choice,next,state.lockedVariables),...(qualityLibrary&&!selected?.custom?{preset:''}:{})});}
@@ -283,7 +343,9 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
     return;
    }
    if(visualEffectsMode){
-    setSaving(true);await onApply(makeVisualEffectBlock(choice,state.compact),false);return;
+    const selection=boundTarget&&activeHost&&sceneBindingAvailable?
+     {anchorId:activeHost.id,field:sceneBindingAvailable,localScope:effectScope,compact:state.compact}:undefined;
+    setSaving(true);await onApply(makeVisualEffectBlock(choice,state.compact,boundTarget),false,selection);return;
    }
    if(result.issues.length&&!window.confirm(result.issues.join('\n')+'\n仍使用这组参数？'))return;
    const blockId=lib.source_library_id??id;
@@ -333,7 +395,22 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
   <fieldset disabled={locked||parentLocked||layer?.enabled===false||(!!layer&&!!lockedLighting)}>
   {poseLibrary&&sceneTargetKeys.includes(v.id as SceneTargetKey)&&<PoseSceneTargetPicker choice={adoptedScene?.scene?.choice} target={v.id as SceneTargetKey} codes={result.codes}
     binding={poseTargets[v.id as SceneTargetKey]} onSelect={object=>setField(v,[],object?object.id+' '+object.name+(object.point?'（'+object.point+'）':''):'',object&&{id:object.id,name:object.name})}/>}
-  {free?(input??<input aria-label={v.name} value={current.custom_values[v.id]??''} onChange={e=>assign(v,[],e.target.value)} maxLength={visualEffectsMode?240:undefined} placeholder={poseLibrary?'写明既有物件和实际接触点':undefined}/>):<select aria-label={v.name} value={mode} onChange={e=>{
+  {sceneBindingAvailable&&v.id==='target'&&<>
+   <Field label="特效目标方式"><select value={bindEffect?'scene':'text'} onChange={e=>{
+    assign(v,[],undefined);
+    if(e.target.value==='scene'){setBindEffect(true);setEffectHost(undefined);setEffectScope('');}
+    else resetEffectScene();
+   }}><option value="text">文字描述</option><option value="scene">绑定已采用场景物件</option></select></Field>
+   {bindEffect&&<>
+    <Field label="已采用场景物件"><select value={activeHost?activeHost.id:''} onChange={e=>{
+     const anchor=candidateHosts.find(item=>item.id===e.target.value);
+     setEffectHost(anchor?{anchorId:anchor.id,field:sceneBindingAvailable,instanceId:adoptedScene?.scene?.hostInstances?.find(host=>
+      host.anchorId===anchor.id&&host.field===anchor.field)?.instanceId}:undefined);
+    }}><option value="">选择物件</option>{candidateHosts.map(anchor=><option key={anchor.id} value={anchor.id}>{anchor.name} · {anchor.position}</option>)}</select></Field>
+    <Field label="物件内作用范围"><input value={effectScope} maxLength={240} onChange={e=>setEffectScope(e.target.value)}/></Field>
+   </>}
+  </>}
+  {free?(sceneBindingAvailable&&v.id==='target'&&bindEffect?null:input??<input aria-label={v.name} value={current.custom_values[v.id]??''} onChange={e=>assign(v,[],e.target.value)} maxLength={visualEffectsMode?240:undefined} placeholder={poseLibrary?'写明既有物件和实际接触点':undefined}/>):<select aria-label={v.name} value={mode} onChange={e=>{
    const value=e.target.value;if(value==='custom')assign(v,[],'');else if(value==='selected')assign(v,v.options.slice(0,1).map(o=>o.id));else assign(v,value?[value]:[]);
   }}><option value="">不指定</option><option value={original}>沿用原设定</option>{multi?<option value="selected">选择属性</option>:optionItems.map(o=><option key={o.id} value={o.id}>{simpleLabels?o.name:o.id+' ｜ '+o.name}</option>)}{v.allow_custom&&<option value="custom">自定义</option>}</select>}
   {!free&&custom&&numeric&&input}
@@ -371,6 +448,8 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
   groups.get(key)!.push(row);
  }
  const libraries={...workspaceParameterLibraries,...Object.fromEntries(Object.entries(records).filter(([,v])=>v.library).map(([k,v])=>[k,v.library!]))};
+ if(extensionOpen&&extensionContext)return <ContentExtensionReview context={extensionContext} templates={templates}
+  onSave={adoptExtension} onClose={()=>{setExtensionOpen(false);requestAnimationFrame(()=>extensionButton.current?.focus());}}/>;
  return <div className="pc-workspace vc-workspace" inert={saving} aria-busy={saving}>
  {colorTarget&&<StudioDialog targets={targets} focusTarget={colorTarget} allowRecipe={qualityLibrary&&!state.lockedVariables?.some(k=>k==='grading'||k.startsWith('grading_'))} initialRecipe={choice.gradingRecipe} initialPalette={(choice.layers?.find(l=>l.instanceId===colorTarget)?.colors?.rgb??Object.values(choice.colors??{})[0])?.palette} onApply={acceptStudio} onClose={()=>setColorTarget(undefined)}/>}
  <header className="pc-toolbar"><select aria-label="参数库" value={id} disabled={temporary} onChange={e=>switchTo(e.target.value)}>{Object.values(libraries).map(l=><option key={l.library_id} value={l.library_id}>{l.name}</option>)}</select><div className="actions">
@@ -384,6 +463,10 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
     notify('恢复另一效果或作用区前，请先解锁对象',true);return;
    }
    clearChangedVisualEffectTarget(restored.choice,next,state.lockedVariables);
+   if(!state.lockedVariables?.includes('target')){
+    resetEffectScene();
+    if(originalBinding){setBindEffect(true);setEffectHost(originalBinding);setEffectScope(originalBinding.localScope??'');}
+   }
    update({...restored,choice:next});
   }
   else if(sceneMode)setSceneDraft(sceneEditorState(adoptedScene?.scene));
@@ -396,6 +479,7 @@ export function VerticalConfigurator({initialId,activeBlocks=[],temporary=false,
   catch(e){notify((e as Error).message,true);}
  }}>随机组合</button>}
  {!temporary&&!wardrobeMode&&!sceneMode&&!visualEffectsMode&&<><button className="text-button" onClick={()=>picker.current?.click()}>导入 JSON</button><input ref={picker} type="file" accept=".json,application/json" hidden onChange={e=>{const f=e.target.files?.[0];if(f)void importFile(f);e.target.value='';}}/>
+ {extensionAvailable&&<button ref={extensionButton} type="button" className="text-button" onClick={()=>setExtensionOpen(true)}>检查内容包</button>}
  <button className="text-button" onClick={()=>downloadBlob(new Blob([JSON.stringify(lib,null,2)],{type:'application/json'}),lib.name+'.json')}>导出 JSON</button></>}</div></header>
  <nav ref={navigation} className="vc-navigation" aria-label="配置器区域导航">
   <button className="button small" type="button" onClick={()=>jumpTo(presetHeading.current)}>预设目录</button>

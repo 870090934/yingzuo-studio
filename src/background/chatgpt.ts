@@ -86,6 +86,7 @@ export class ChatGPTBridge {
  });}
  async ownsTab(id:number,url?:string){const key=(await this.db.get('meta','web-tab-'+id))?.value;if(typeof key!=='string')return false;const t=await this.task(key);return !!t&&(!url||this.matches(t,url));}
  async forgetTab(id:number){return this.locked(POOL,async()=>{const pool=await this.pool();for(const session of pool.sessions)if(session.tabId===id){session.tabId=undefined;session.documentId=undefined;}await this.db.write([{table:'meta',id:'web-tab-'+id},{table:'meta',value:{id:POOL,value:pool}}]);});}
+ readonly prepareUpload=normalizeImage;
  async upload(blob:Blob){blob=await normalizeImage(blob);const key=await sha256(new Uint8Array(await blob.arrayBuffer()));await this.db.put('meta',{id:'web-blob-'+key,value:blob});return key;}
  async download(output:{key:string;mime:string;size:number}){const blob=await this.blob(output.key);if(!blob||blob.size!==output.size||await sha256(new Uint8Array(await blob.arrayBuffer()))!==output.key)throw new Error('ChatGPT 返回图片校验失败');return blob;}
  async submit(id:string,kind:'reverse'|'generate',prompt:string,images:NativeImage[],ratio:string,_options?:import('../shared/evolink').EvolinkOptions,reverseMode?:'professional'):Promise<NativeJob>{return this.locked(POOL,async()=>{

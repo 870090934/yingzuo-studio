@@ -1,0 +1,94 @@
+{
+  "schema": "yingzuo.prompt-budget.install-candidate/1",
+  "source": "48b35e5a461bb25b3c923275eb97cd26aa0981dd",
+  "status": "specification",
+  "measure": [
+    "utf16CodeUnits",
+    "unicodeCodePoints",
+    "utf8Bytes"
+  ],
+  "outputPerShot": [
+    "shotId",
+    "selectedProvider",
+    "selectedModelOrUnknown",
+    "ratio",
+    "stage",
+    "promptDigest",
+    "measured",
+    "applicableLocalLimits",
+    "orderedImages",
+    "outcome",
+    "unknowns"
+  ],
+  "outputPerImage": [
+    "ordinal",
+    "assetId",
+    "role",
+    "actualByteLengthOrUnknown",
+    "applicableLocalLimit"
+  ],
+  "stages": [
+    {
+      "stage": "draft composition",
+      "source": "src/shared/domain.ts",
+      "limit": {
+        "unit": "utf16CodeUnits",
+        "max": 48000
+      },
+      "scope": "original composition check only"
+    },
+    {
+      "stage": "native request prompt",
+      "source": "native/protocol.ts",
+      "limit": {
+        "unit": "utf16CodeUnits",
+        "max": 32768
+      },
+      "appliesTo": "prompt as accepted by native protocol before provider wrapper",
+      "maxImages": 99,
+      "maxImageBytes": 20971520
+    },
+    {
+      "stage": "EvoLink final prompt after image roles and ratio wrapper",
+      "source": "src/shared/evolink.ts",
+      "maxUtf8Bytes": 60000,
+      "models": [
+        {
+          "model": "doubao-seedream-5.5",
+          "maxUnicodeCodePoints": 32000,
+          "maxImages": 10,
+          "maxImageBytes": 20971520
+        },
+        {
+          "model": "gpt-image-2",
+          "maxUnicodeCodePoints": 32000,
+          "maxImages": 16,
+          "maxImageBytes": 20971520
+        },
+        {
+          "model": "doubao-seedream-4.5",
+          "maxUnicodeCodePoints": 2000,
+          "maxImages": 14,
+          "maxImageBytes": 10485760
+        }
+      ]
+    },
+    {
+      "stage": "Codex / web final local message",
+      "source": "src/shared/generation-envelope.ts",
+      "report": "measure the actual wrapper including per-image roles and actual job id when present; provisional measurements must be labelled",
+      "remoteLimit": null
+    }
+  ],
+  "remoteTokenizer": null,
+  "remoteHardLimit": null,
+  "usdPerUnit": null,
+  "policies": [
+    "use existing registry and validators at runtime; values here document fixed source",
+    "inspect whole final text per image-generating shot and actual ordered attachments individually",
+    "known overflow: return limiting layer and exact unit before upload; unknown remote acceptance: indicate unknown",
+    "no automatic shortening, removal, extra call, paid probe or channel substitution",
+    "any user change to model, image list, prompt or shot invalidates stale preview; do not update frozen historical jobs",
+    "raw identity text, image bytes and private references stay on device; evidence uses synthetic inputs only"
+  ]
+}

@@ -4,11 +4,14 @@ import {App} from './App';
 import './styles.css';
 import './professional-reverse/professional-reverse.css';
 import './storyboard.css';
+import './body-view-review.css';
+import './content-extension-review.css';
 import './color-studio/studio.css';
 import './vertical-configurator.css';
 import './scene-controls.css';
 import './art-style.css';
 import './face-morphology.css';
+import './global-creative-agent/global-creative-agent.css';
 import './portrait-look/portrait-look.css';
 import './portrait-look/operations.css';
 

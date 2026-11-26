@@ -1,3 +1,4 @@
+import '../../../src/ui/global-creative-agent/global-creative-agent.css';
 import {useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {createAgentSession,readonlyAgentReader} from '../../../src/background/global-agent';
@@ -5,7 +6,7 @@ import {createG3Fixture} from '../../../src/background/global-agent-g3-fixture';
 import type {TaskGrant,TaskScope} from '../../../src/shared/global-agent-g3';
 import {CreativeAgentPanel} from '../../../src/ui/global-creative-agent/CreativeAgentPanel';
 import {createCreativeAgentPort} from '../../../src/ui/global-creative-agent/adapter';
-import type {TaskAvailability} from '../../../src/ui/global-creative-agent/LocalCreativeTask';
+import {LocalCreativeTask,type TaskAvailability} from '../../../src/ui/global-creative-agent/LocalCreativeTask';
 import {professionalNineShotCase} from './professional';
 import '../global-creative-agent-fe-g1/fixture.css';
 import './fixture.css';
@@ -101,7 +102,8 @@ function Demo({fixture,initial,db}:{fixture:Fixture;initial:Awaited<ReturnType<t
         <details><summary>隔离验收记录</summary><pre id="fixture-data">{JSON.stringify(data,null,2)}</pre></details>
       </section>
       <CreativeAgentPanel session={{sessionId:scope.sessionId,scopeRevision:scope.revision,connected,scopeLabel:'仅合成资料'}}
-        port={createCreativeAgentPort(agent,undefined,undefined,undefined,plan)} task={task}/>
+        port={createCreativeAgentPort(agent,undefined,undefined,undefined,plan)}
+        task={{plan,render:(offered,session)=><LocalCreativeTask task={task} offered={offered} session={session}/>}}/>
     </main>
   </>;
 }

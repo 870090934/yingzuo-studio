@@ -61,7 +61,8 @@ export function LinkPanel({initialScheme,kind,p,r,onPalette,onRecipe,onClose,not
   notice('已写回所选配置器');
  }
  return <section className="cs-link" aria-label={kind}><header><strong>{planMode?'摄影组合方案':'应用到配置器'}</strong><button onClick={onClose}>关闭面板</button></header><fieldset disabled={busy} onChange={()=>setChanges(undefined)}>
- {planMode?<><label>方案库<select aria-label="方案库" value={plan} onChange={e=>{setPlan(e.target.value);setSelected([]);}}><option value="">选择已有摄影组合</option>{plans.map(t=><option key={t.id} value={t.id}>{t.name} · v{t.version}</option>)}</select></label>
+ {planMode?<><p>选择性载入会写回勾选的配置器。要把整套设为本次生图配方，请在方案库点「使用这套」。</p>
+ <label>方案库<select aria-label="方案库" value={plan} onChange={e=>{setPlan(e.target.value);setSelected([]);}}><option value="">选择已有摄影组合</option>{plans.map(t=><option key={t.id} value={t.id}>{t.name} · v{t.version}</option>)}</select></label>
  {records.filter(row=>photographyConfiguratorIds.has(row.id)).map(row=><label key={row.id}><input type="checkbox" checked={selected.includes(row.id)} onChange={()=>toggle(row.id)}/>{builtinLibraries[row.id].name}{chosenPlan?.photography?.modules.some(s=>s.id===row.id)?' · 方案已包含':''}</label>)}
  <label>新方案名称<input value={name} onChange={e=>setName(e.target.value)}/></label><button onClick={()=>void act(savePlan)}>将所选当前配置保存到方案库</button></>:<>
  <label>目标配置器<select value={module} onChange={e=>{setModule(e.target.value);setPreset('');setTarget('');setMethod('仅色相');}}>{['lighting','image_quality','skin_surface'].map(id=><option key={id} value={id}>{builtinLibraries[id].name}</option>)}</select></label>
@@ -73,5 +74,10 @@ export function LinkPanel({initialScheme,kind,p,r,onPalette,onRecipe,onClose,not
  {chosen&&module==='image_quality'&&/^\d+(\.\d+)?$/.test(chosen.before)&&<button onClick={()=>onPalette(palette([swatch(fromPolar([Number(chosen.before),100,100],'HSV'))],chosen.label+' · 当前色相'))}>读取目标色相</button>}
  {chosen&&/^#[\da-f]{6}$/i.test(chosen.before)&&<button onClick={()=>onPalette(palette([swatch(chosen.before)],chosen.label))}>读取目标当前颜色</button>}</>}</>}
  <button disabled={!planMode&&!!sourceIssue} onClick={()=>{try{const rows=previewChanges();if(!rows.length)throw Error('请勾选方案中的模块');setChanges(rows);setIssue('');}catch(e){setIssue((e as Error).message);}}}>预览参数变更</button></fieldset>
- {changes&&<div className="cs-review">{changes.map(c=>{const row=records.find(d=>d.id===c.id)!,library=row.config.library??builtinLibraries[c.id];return <details key={c.id} open><summary>{library.name} · v{row.version} · 锁定 {row.config.lockedVariables?.length??0} 项</summary><small>当前</small><p>{preview(library,row.config.choice,false,row.config.lockedVariables).text}</p><small>应用后</small><p>{preview(library,c.choice,false,row.config.lockedVariables).text}</p></details>;})}<button disabled={busy} onClick={()=>void act(()=>confirmChanges(changes))}>确认写回所选配置</button></div>}{(issue||!planMode&&sourceIssue)&&<p role="alert">{issue||sourceIssue}</p>}</section>;
+ {changes&&<div className="cs-review">
+  <p>这次仅写回选中的配置器记录，当前工作台配方保持原样。</p>
+  {planMode&&chosenPlan&&<p>方案来源 {chosenPlan.name} · v{chosenPlan.version}</p>}
+  {changes.map(c=>{const row=records.find(d=>d.id===c.id)!,library=row.config.library??builtinLibraries[c.id];return <details key={c.id} open><summary>{library.name} · 记录 v{row.version} · 参数库 {c.libraryVersion} · 锁定 {row.config.lockedVariables?.length??0} 项</summary><small>当前</small><p>{preview(library,row.config.choice,false,row.config.lockedVariables).text}</p><small>应用后</small><p>{preview(library,c.choice,false,row.config.lockedVariables).text}</p></details>;})}
+  <button disabled={busy} onClick={()=>void act(()=>confirmChanges(changes))}>确认写回所选配置</button>
+ </div>}{(issue||!planMode&&sourceIssue)&&<p role="alert">{issue||sourceIssue}</p>}</section>;
 }

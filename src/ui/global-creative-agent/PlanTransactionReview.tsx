@@ -8,7 +8,7 @@ export type PlanTransactionPort = Pick<AgentTransactions,'preview'|'check'> & {
   confirm:AgentTransactions['apply'];
 };
 
-export type ActivePlanTransaction = {plan:AgentPlan;port:PlanTransactionPort};
+export type ActivePlanTransaction = {plan:AgentPlan;port:PlanTransactionPort;canCheck?:boolean};
 type Preview = {binding:string;value:TransactionPreview};
 type Operation = {binding:string;sessionId:string;approval:PlanApproval;preview:TransactionPreview}
   & ({stage:'submitting'|'unknown'}|{stage:'applied';receipt:TransactionReceipt}|{stage:'refused';reason:TxReason});
@@ -106,7 +106,7 @@ function Receipt({receipt}:{receipt:TransactionReceipt}){
   </section>;
 }
 
-export function PlanTransactionReview({plan,port,offered,session}:ActivePlanTransaction&{offered:boolean;session:AgentSessionView}){
+export function PlanTransactionReview({plan,port,canCheck,offered,session}:ActivePlanTransaction&{offered:boolean;session:AgentSessionView}){
   const title=useId();
   const heading=useRef<HTMLHeadingElement>(null);
   const binding=JSON.stringify([session.sessionId,session.scopeRevision,plan.id,plan.revision]);
@@ -137,6 +137,7 @@ export function PlanTransactionReview({plan,port,offered,session}:ActivePlanTran
   const unresolved=operation?.stage==='submitting'||operation?.stage==='unknown';
   const otherSession=operation&&operation.sessionId!==session.sessionId;
   const showOperation=operation&&!otherSession&&(unresolved||operation.binding===binding);
+  const canQuery=canCheck??session.connected;
   const canPreview=offered&&session.connected&&!action&&!unresolved&&excluded.length<plan.edits.length;
   if(!offered&&!showOperation)return null;
 
@@ -182,7 +183,7 @@ export function PlanTransactionReview({plan,port,offered,session}:ActivePlanTran
     });
   }
   function check(){
-    if(!operation||operation.stage!=='unknown'||!session.connected||session.sessionId!==operation.sessionId)return;
+    if(!operation||operation.stage!=='unknown'||!canQuery||session.sessionId!==operation.sessionId)return;
     const request=operation;
     void work('check',async current=>{
       try{
@@ -220,7 +221,7 @@ export function PlanTransactionReview({plan,port,offered,session}:ActivePlanTran
     {showOperation&&operation.stage==='submitting'&&<p role="status">正在应用，请保留原操作号 {operation.approval.operationId}。</p>}
     {showOperation&&operation.stage==='unknown'&&<>
       <p role="status">结果待核对 · 原操作号 {operation.approval.operationId}</p>
-      <button type="button" className="button" onClick={check} disabled={!session.connected||!!action||session.sessionId!==operation.sessionId}>
+      <button type="button" className="button" onClick={check} disabled={!canQuery||!!action||session.sessionId!==operation.sessionId}>
         {action==='check'?'正在核对…':'核对原操作'}
       </button>
     </>}

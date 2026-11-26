@@ -1,4 +1,5 @@
 import {draftSignature} from '../shared/draft-comparison';
+import type {Template} from '../shared/types';
 import {photographyLibraries,validateSavedParameters,type SavedParameters} from '../shared/parameter-catalog';
 import {effective,type Choice,type Fields} from '../shared/configurator';
 import {retainLockedFields} from '../shared/parameter-locks';
@@ -15,8 +16,8 @@ function request<T>(r:IDBRequest<T>):Promise<T>{
  return new Promise((resolve,fail)=>{r.onsuccess=()=>resolve(r.result);r.onerror=()=>fail(r.error);});
 }
 // Only IDB requests may be awaited inside body. Resolve to callers strictly after transaction completion.
-async function transact<T>(db:IDBDatabase,mode:IDBTransactionMode,body:(store:IDBObjectStore)=>Promise<T>):Promise<T>{
- const tx=db.transaction('meta',mode);
+async function transact<T>(db:IDBDatabase,mode:IDBTransactionMode,body:(store:IDBObjectStore)=>Promise<T>,tables:string[]=['meta']):Promise<T>{
+ const tx=db.transaction(tables,mode);
  const finished=new Promise<void>((resolve,fail)=>{tx.oncomplete=()=>resolve();tx.onabort=()=>fail(tx.error??Error('abort'));});
  try{const [value]=await Promise.all([body(tx.objectStore('meta')),finished]);return value;}
  catch(error){try{tx.abort();}catch{}await finished.catch(()=>{});throw error;}
@@ -115,10 +116,19 @@ const journalKey=(workspace:string,session:string,op:string)=>'global-agent:g2:'
 /** Isolated entry. Construct with the current workspace's existing DB and trusted UI callbacks.
  * A receiver cannot supply authority in its plan or give itself permission to apply. */
 export function createAgentTransactions(db:IDBDatabase,getAuthority:()=>AgentAuthority|undefined,
- getApproval:()=>PlanApproval|undefined,clock=Date.now):AgentTransactions{
+ getApproval:()=>PlanApproval|undefined,clock=Date.now,
+ source?:{template:Template;cards:readonly {id:string;updatedAt:number}[]}):AgentTransactions{
  const initial=getAuthority();if(!initial)reject('DENIED');
  const {workspaceId,sessionId,creationKey}=initial;
  const pending=new Map<string,Prepared>();
+ const tables=source?['meta','templates','cards']:['meta'];
+ async function checkSource(store:IDBObjectStore){
+  if(!source)return;
+  const tx=store.transaction;
+  const [template,...cards]=await Promise.all([request(tx.objectStore('templates').get(source.template.id)),
+   ...source.cards.map(card=>request(tx.objectStore('cards').get(card.id)))]);
+  if(!equal(template,source.template)||cards.some((card,i)=>!card||card.deletedAt!==undefined||card.updatedAt!==source.cards[i].updatedAt))reject('STALE');
+ }
  function authority(){
   const a=getAuthority();
   if(!a||!validAuthority(a)||a.workspaceId!==workspaceId||a.sessionId!==sessionId||a.creationKey!==creationKey||
@@ -133,9 +143,10 @@ export function createAgentTransactions(db:IDBDatabase,getAuthority:()=>AgentAut
    const a=authority(),omitted=[...excluded],edits=structuredClone(validatePlan(plan,omitted,a));
    const token=crypto.randomUUID();
    const item=await transact(db,'readonly',async store=>{
+    await checkSource(store);
     const records=await readRecords(store,edits,a),{preview}=stage(records,edits,omitted,a,token);
     return {auth:a,edits,excluded:omitted,preview,basis:basis(records)};
-   });
+   },tables);
    if(!equal(authority(),a))reject('STALE');
    if(pending.size>=32)pending.delete(pending.keys().next().value!);
    pending.set(token,item);return structuredClone(item.preview);
@@ -152,6 +163,7 @@ export function createAgentTransactions(db:IDBDatabase,getAuthority:()=>AgentAut
      return prior;
     }
     const item=pending.get(r.token);if(!item||!equal(a,item.auth))reject('STALE');
+    await checkSource(store);
     const records=await readRecords(store,item.edits,a);
     if(basis(records)!==item.basis)reject('STALE');
     const next=stage(records,item.edits,item.excluded,a,r.token);
@@ -165,7 +177,7 @@ export function createAgentTransactions(db:IDBDatabase,getAuthority:()=>AgentAut
     const verified=await Promise.all([...writes.map(w=>w.id),key].map(k=>request(store.get(k))));
     if(!equal(verified.map(v=>v?.value),[...writes.map(w=>w.value),receipt]))reject('INTERRUPTED');
     checkApproval(r,a);return receipt;
-   });
+   },tables);
   }),
   check:operationId=>result(async()=>{
    const a=authority();if(!validId(operationId))reject('DENIED');

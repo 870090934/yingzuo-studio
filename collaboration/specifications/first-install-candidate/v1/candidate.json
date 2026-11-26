@@ -1,0 +1,34 @@
+{
+  "schema": "yingzuo.install-candidate/1",
+  "source": "81fd564dfb815d5b5f3ecb886a67d74540bf3383",
+  "installedBaseline": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+  "approved": "isolated-development-and-rehearsal",
+  "versionPolicy": "assign a free four-part Chrome candidate version at build, record manifest.version, source hash and unchanged public extension key",
+  "installRoot": "D:/YingzuoStudio/candidates/<fixed-sha>/",
+  "components": [
+    "extension",
+    "dedicated-browser-profile",
+    "per-candidate-data",
+    "program-rollback",
+    "checksums",
+    "local-test-evidence"
+  ],
+  "forbiddenRoots": [
+    "D:/YingzuoStudio/runtime/installed",
+    "D:/YingzuoStudio/runtime/portrait-studio",
+    "existing Chrome profiles"
+  ],
+  "existingInstaller": "scripts/update-installed.ps1 targets current installation and is excluded",
+  "existingPackager": "scripts/package-release.mjs has path-dependent defaults; use separate candidate pack path with asserted destination",
+  "bridgePolicy": "never reuse the live host name, registry, credentials, .portrait-studio or existing service; locally verify framing if using independent peer, else report unavailable",
+  "checks": [
+    "fresh empty profile and new storage origin/profile boundary",
+    "distinct absolute canonical destinations; reject junction resolving into installed paths",
+    "candidate-only no-egress boundary and no live bridge",
+    "explicit open normal workbench from extension UI",
+    "hash live program and bridge program files before and after; only inspect program files",
+    "hash isolated ZIP and unpacked manifest/files; identify directory actually loaded and browser-reported version",
+    "rollback only isolated current-program pointer/contents to recorded prior isolated build; reopen same isolated profile, confirm baseline and synthetic assets",
+    "no real-account login, no private-data copy, no current extension refresh or installation script"
+  ]
+}
