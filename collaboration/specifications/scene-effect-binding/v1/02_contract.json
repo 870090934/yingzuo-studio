@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "task": "A14/A15",
+  "stage": "SPEC_REVIEW_REQUIRED",
+  "runtimeRegistered": false,
+  "sources": [
+    {
+      "pr": 74,
+      "sha": "97a38039cca8e92d614f3f6b02f11b14289300d0",
+      "paths": [
+        "collaboration/verification/night-20261126-A/A_result.md",
+        "collaboration/verification/night-20261126-A/probe.ts",
+        "collaboration/verification/night-20261126-A/resume_checkpoint.md"
+      ]
+    },
+    {
+      "pr": 84,
+      "sha": "91d9edc22c42a516d3371b16f54f6fa386e85cff",
+      "paths": [
+        "collaboration/specifications/night-implementation/2026-11-27/v1/10_agent_boundary.md",
+        "collaboration/specifications/night-implementation/2026-11-27/v1/02_repairs.md",
+        "collaboration/specifications/night-implementation/2026-11-27/v1/06_acceptance.csv",
+        "collaboration/specifications/night-implementation/2026-11-27/v1/07_agent_prompts.md"
+      ]
+    },
+    {
+      "pr": 58,
+      "sha": "88bf94be0bd379bb121bc06005177b90812388c8",
+      "role": "original scene owner and adopted anchor contract"
+    },
+    {
+      "pr": 103,
+      "sha": "81fd564dfb815d5b5f3ecb886a67d74540bf3383",
+      "role": "offline whole-product regression comparison"
+    }
+  ],
+  "authorization": "https://github.com/870090934/yingzuo-studio/pull/50#issuecomment-7204843174",
+  "base": {
+    "version": "0.1.67",
+    "sha": "3a055f6a107a3521d0fa33ff3f2b60f87009fa1d",
+    "ref": "codex/night-selective-20261127"
+  },
+  "fields": {
+    "sceneHosts": {
+      "owner": "scene_styling",
+      "container": "ParameterBlock.scene.hostInstances",
+      "status": "PROPOSED",
+      "type": "optional scene-local array",
+      "items": {
+        "instanceId": "opaque UUID",
+        "field": "opening | primary | secondary | prop | reflection",
+        "anchorId": "scene catalog stable ID"
+      },
+      "invariants": [
+        "unique instanceId and field in an adoption",
+        "field and anchorId must match an effective catalog anchor in this scene choice",
+        "existing scene without hostInstances remains valid",
+        "IDs are local opaque keys, not runtime asset IDs",
+        "runtime computes lifecycle from CAS-confirmed previous scene; caller IDs have no authority",
+        "unapplied selection, cancel and reset allocate no ID"
+      ]
+    },
+    "effectBinding": {
+      "owner": "visual_effects",
+      "container": "ParameterBlock.effectSceneBinding",
+      "status": "PROPOSED",
+      "type": "optional versioned object",
+      "fields": {
+        "schemaVersion": 1,
+        "scope": "adopted_scene",
+        "instanceId": "exact scene host UUID",
+        "field": "opening | reflection",
+        "anchorId": "eligible catalog ID",
+        "label": "display only; bounded name from selected scene host",
+        "localScope": "optional user text; at most 240 characters",
+        "compact": "boolean, frozen text variant selected by user"
+      },
+      "invariants": [
+        "only allowed on visual_effects block",
+        "choice retains effect, region, depth, strength and protection; free target and bound mode are mutually exclusive",
+        "one structured binding per effect block",
+        "catalog ID, role or label never substitute for an instance",
+        "invalid shape rejected; well-shaped stale draft is editable and never silently downgraded"
+      ]
+    }
+  },
+  "eligibility": [
+    {
+      "effect": "window_mist",
+      "region": "window",
+      "field": "opening",
+      "anchorIds": [
+        "W01",
+        "W02"
+      ]
+    },
+    {
+      "effect": "reflection_mismatch",
+      "region": "object",
+      "field": "reflection",
+      "anchorIds": [
+        "M01",
+        "M04"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "SEB-B01",
+      "trigger": "explicit picker selection and adoption after verifying the current scene",
+      "outcome": "single trusted background adoption branch derives IDs from CAS-confirmed current state; writes scene and binding atomically; no orphan or retired ID reuse"
+    },
+    {
+      "id": "SEB-B02",
+      "trigger": "free target, old text, catalog code in a string, photo observation, Agent text or absent binding",
+      "outcome": "preserve original text path"
+    },
+    {
+      "id": "SEB-B03",
+      "trigger": "unchanged or locked retained host",
+      "outcome": "keep instance ID; unrelated controls and framing do not change owner"
+    },
+    {
+      "id": "SEB-B04",
+      "trigger": "host removed, overwritten by custom text, or actually replaced",
+      "outcome": "retire host ID; equal catalog ID in a later adoption cannot recreate it"
+    },
+    {
+      "id": "SEB-B05",
+      "trigger": "effect enabled and bound instance does not exactly resolve in the effective scene or mismatches eligibility",
+      "outcome": "pre-dispatch recoverable invalid binding; show reselect, switch to user text, or remove; no retarget"
+    },
+    {
+      "id": "SEB-B06",
+      "trigger": "existing omitAdoptedEffect selected and allowed by existing lock",
+      "outcome": "remove effect before target validation for this shot"
+    },
+    {
+      "id": "SEB-B07",
+      "trigger": "asset edit or prior creation opened",
+      "outcome": "asset edit remains temporary text plus explicitly selected references; historical jobs read frozen inputs"
+    },
+    {
+      "id": "SEB-B08",
+      "trigger": "bound object exists but shot text indicates occlusion or out of frame",
+      "outcome": "preserve binding; instruct model to show effect only in visible area; never infer invalidity or automatically widen scope"
+    },
+    {
+      "id": "SEB-B09",
+      "trigger": "user explicitly opts in to inherited structural pair in this new series; pre-existing default checkbox does not grant authority",
+      "outcome": "same trusted effective source pair only; cross-source or unproved pair is inapplicable even if UUIDs match; archived original and copy each retain their own pairs"
+    }
+  ],
+  "surfaces": {
+    "single": true,
+    "shotSelection": true,
+    "seriesSharedScene": true,
+    "perShotOmission": true,
+    "explicitContinuationInheritance": true,
+    "analysisEffects": false,
+    "structuredEdit": false,
+    "perShotSceneInstances": false,
+    "structuredOcclusion": false,
+    "newPublicRPC": false,
+    "newStorageTable": false,
+    "paidRequest": false,
+    "committedSceneUndo": false
+  },
+  "compatibility": {
+    "missingField": "preserve old behavior",
+    "legacyInference": false,
+    "indexedDbMigration": false,
+    "backup": "shape validation and frozen pair round-trip for original and copy; validate same actual provenance at inheritance merge; explicit rollback from pre-upgrade backup",
+    "hardBlocking": "only invalid participating explicit structural reference",
+    "agent": "optional and no automatic bind or unlock"
+  },
+  "specRevision": "1.1"
+}
