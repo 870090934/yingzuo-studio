@@ -783,7 +783,7 @@ function Workbench(){
    onApply={async block=>{await commitSpecialistBlock(ART_STYLE_ID,block,dialog.expected);notify('艺术表现已应用到本次生图');setDialog(undefined);}}
    onRemove={currentInputs().parameters?.some(block=>block.id===ART_STYLE_ID)?async()=>{
     await commitSpecialistBlock(ART_STYLE_ID,undefined,dialog.expected);notify('已移除本次艺术表现');setDialog(undefined);
-   }:undefined}/>:dialog.kind==='parameters'?<VerticalConfigurator initialId={dialog.id} activeBlocks={currentInputs().parameters} faceIdentityProtected={!!currentCard&&currentInputs().identity} wardrobeSourceReady={!!(currentInputs().decompose&&currentInputs().decomposeId||currentInputs().source&&source||currentInputs().recipe&&sceneBody.trim())}
+   }:undefined}/>:dialog.kind==='parameters'?<VerticalConfigurator initialId={dialog.id} templates={state.templates} activeBlocks={currentInputs().parameters} faceIdentityProtected={!!currentCard&&currentInputs().identity} wardrobeSourceReady={!!(currentInputs().decompose&&currentInputs().decomposeId||currentInputs().source&&source||currentInputs().recipe&&sceneBody.trim())}
    sceneContext={{inputs:currentInputs(),sourceId:state.draft.sourceId,hasRecipe:!!sceneBody.trim(),preserve:preserveFrom}}
    onRemoveScene={async()=>{try{
     await commitSpecialistBlock(SCENE_ID,undefined,dialog.expected);notify('已移除本次场景布景与道具');setDialog(undefined);
