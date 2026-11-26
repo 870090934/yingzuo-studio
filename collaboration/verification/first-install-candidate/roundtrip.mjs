@@ -3,6 +3,7 @@ import {createRequire} from 'node:module';
 import {mkdir,readFile,writeFile,lstat,readdir} from 'node:fs/promises';
 import {join,basename,resolve} from 'node:path';
 import {candidateRoot,canonical,hash,livePrograms,safeChild,verifyZip} from './artifact-checks.mjs';
+import {openCandidate} from './launch.mjs';
 
 const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE||'playwright-core');
 const root=await candidateRoot(process.argv[2]), source=basename(root);
@@ -16,6 +17,10 @@ const checks=JSON.parse(await readFile(await canonical(join(root,'hashes.json'))
 assert.equal(checks.schema,1);
 assert.equal(checks.sourceSha,source);
 assert.equal(checks.extensionId,knownId);
+for(const [name,variant] of [['启动隔离工作台','current'],['回退到隔离旧版','previous']]){
+ const link=await readFile(await safeChild(root,name+'.cmd'),'utf8');
+ assert.match(link,new RegExp('^powershell\\.exe[^\\r\\n]+-File "%~dp0start\\.ps1" '+variant+'\\s*$','im'));
+}
 const before=await livePrograms();
 const artifacts={};
 for(const label of ['previous','current']){
@@ -39,7 +44,12 @@ await mkdir(profile,{recursive:true});
 await canonical(profile);
 
 async function rpc(page,message){
- const response=await page.evaluate(m=>chrome.runtime.sendMessage({portraitStudio:1,...m}),message);
+ const response=await page.evaluate(async m=>{
+   let timer;
+   const deadline=new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('后台操作超时 '+m.op)),6000);});
+   try{return await Promise.race([chrome.runtime.sendMessage({portraitStudio:1,...m}),deadline]);}
+   finally{clearTimeout(timer);}
+ },message);
  assert.ok(response?.ok,'Rejected '+message.op+': '+response?.error);
  return response.data;
 }
@@ -92,52 +102,35 @@ const seen=[],screenshots=[];
 let seed,sessionFromFirstInstall;
 async function stage(label,position) {
  const {dir,version,files}=artifacts[label], phase=position+'-'+label;
- const context=await chromium.launchPersistentContext(profile,{
-   headless:true,executablePath:process.env.CHROMIUM_PATH,viewport:{width:1340,height:880},offline:true,
-   args:['--disable-sync','--disable-background-networking','--no-first-run','--enable-unsafe-extension-debugging','--proxy-server=http://127.0.0.1:9','--proxy-bypass-list=<-loopback>',
-    '--host-resolver-rules=MAP * ~NOTFOUND','--disable-extensions-except='+dir,'--load-extension='+dir],
- });
+ const {context,browser,pid,close}=await openCandidate(chromium,root,label);
  const outbound=[],errors=[];
  context.on('request',req=>{if(/^https?:/i.test(req.url()))outbound.push(req.url());});
  const watch=p=>{p.on('websocket',socket=>outbound.push(socket.url()));p.on('pageerror',e=>errors.push(e.message));};
  context.pages().forEach(watch); context.on('page',watch);
  await context.route(/^https?:/i,r=>r.abort());
  try{
-  const cdp=await context.browser().newBrowserCDPSession();
-  let supplied=[];
-  const registeredBy=Date.now()+10000;
-  while(Date.now()<registeredBy){
-    supplied=(await cdp.send('Extensions.getExtensions')).extensions.filter(e=>e.id===knownId);
-    if(supplied.some(e=>e.path&&resolve(e.path)===resolve(dir)&&e.version===version&&e.enabled))break;
-    await new Promise(r=>setTimeout(r,80));
-  }
-  if(!supplied.length){
-    // Chromium's startup flags do not surface manifest validation errors.
-    let diagnostic='CDP accepted only after explicit retry';
-    try{await cdp.send('Extensions.loadUnpacked',{path:dir});}catch(error){diagnostic=String(error);}
-    throw Error('Extension not registered by normal startup: '+diagnostic);
-  }
+  const manager=await context.newPage();
+  await manager.goto('chrome://extensions/');
+  const supplied=await manager.evaluate(async id=>(await chrome.developerPrivate.getExtensionsInfo()).filter(item=>item.id===id).map(item=>({path:item.path,version:item.version,enabled:item.state==='ENABLED'})),knownId);
   assert.equal(supplied.length,1);
   const ext=supplied[0];
+  await manager.close();
   assert.equal(await canonical(ext.path),await canonical(dir));
   assert.equal(ext.version,version);assert.equal(ext.enabled,true);
+  // The shipped launcher opens the real extension URL directly. This also wakes a dormant MV3 worker.
+  const wanted='chrome-extension://'+knownId+'/index.html?standalone=1';
+  const limit=Date.now()+12000;
+  let startup;
+  while(!startup&&Date.now()<limit){startup=context.pages().find(p=>p.url()===wanted);if(!startup)await new Promise(r=>setTimeout(r,70));}
+  assert.ok(startup,'Actual isolated launcher did not open the workbench URL');
+  await startup.getByRole('navigation',{name:'工作台导航'}).waitFor();
+  await rpc(startup,{op:'state'});
+  const page=startup;
   const sw=context.serviceWorkers().find(w=>w.url().startsWith('chrome-extension://'+knownId+'/'))||
     await context.waitForEvent('serviceworker',{predicate:w=>w.url().startsWith('chrome-extension://'+knownId+'/'),timeout:15000});
   assert.equal(await sw.evaluate(()=>chrome.runtime.getManifest().version),version);
-  const tab=await context.newPage(),marker='data:text/html,<title>YingzuoPK'+position+'</title>';
-  await tab.goto(marker);await tab.bringToFront();
-  const tabs=(await cdp.send('Target.getTargets',{filter:[{type:'tab'}]})).targetInfos;
-  const target=tabs.find(t=>t.url===marker||t.title==='YingzuoPK'+position);
-  assert.ok(target,'Missing active browser tab target');
-  await cdp.send('Extensions.triggerAction',{id:knownId,targetId:target.targetId});
-  const wanted='chrome-extension://'+knownId+'/index.html?standalone=1';
-  const deadline=Date.now()+18000;
-  let page;
-  do{
-    page=context.pages().find(p=>p.url()===wanted);
-    if(!page)await new Promise(r=>setTimeout(r,80));
-  }while(!page&&Date.now()<deadline);
-  assert.ok(page,'Browser action did not open the real workbench');
+  assert.equal(new URL(sw.url()).pathname,'/'+await sw.evaluate(()=>chrome.runtime.getManifest().background.service_worker));
+  await page.setViewportSize({width:1340,height:880});
   await page.getByRole('navigation',{name:'工作台导航'}).waitFor();
   const loaded=await page.evaluate(async files=>{
     const actual={};
@@ -154,6 +147,13 @@ async function stage(label,position) {
   const toggle=page.getByRole('button',{name:/^(?:展开|打开)?创作助手$/});
   const hasAssistant=await toggle.count()>0;
   let authorization;
+  if(label==='previous'){
+    assert.equal(hasAssistant,false,'Baseline UI unexpectedly shows the new panel');
+    const oldHost=await page.evaluate(()=>chrome.runtime.sendMessage({portraitStudio:1,op:'agent.open'}));
+    assert.equal(oldHost?.ok,false,'Baseline service worker unexpectedly serves the new session RPC');
+    assert.match(oldHost.error,/不支持的操作/);
+    authorization={baselineRejectedSession:true};
+  }
   if(label==='current'&&!packagingOnly){
     await toggle.waitFor({timeout:8000});await toggle.focus();await page.keyboard.press('Enter');
     await page.getByRole('heading',{name:'创作助手',exact:true}).waitFor();
@@ -177,9 +177,18 @@ async function stage(label,position) {
     if(!sessionFromFirstInstall) sessionFromFirstInstall=opened.sessionId;
   }
   assert.deepEqual(outbound,[]);assert.deepEqual(errors,[]);
-  seen.push({phase,version,extensionId:knownId,loadedPath:ext.path,action:'Extensions.triggerAction',url:page.url(),hasAssistant,
-    verifiedBrowserResources:Object.keys(loaded).length,data,authorization,browser:context.browser().version(),requestAttempts:outbound,pageErrors:errors});
- }finally{await context.close();}
+  seen.push({phase,version,extensionId:knownId,loadedPath:ext.path,launcher:'start.ps1 '+label,probeBrowserPid:pid,
+    workerScript:sw.url(),action:'start.ps1 startup URL',url:page.url(),hasAssistant,
+    verifiedBrowserResources:Object.keys(loaded).length,data,authorization,browser:browser.version(),
+    networkWindow:'after debugger attachment',requestAttempts:outbound,pageErrors:errors});
+ }catch(error){
+  const workbench=context.pages().find(p=>p.url().startsWith('chrome-extension://'+knownId+'/'));
+  const workerScripts=context.serviceWorkers().map(w=>w.url());
+  const detail={phase,workerScripts,pageErrors:errors,requestAttempts:outbound,reason:String(error),
+    body:workbench?(await workbench.locator('body').innerText().catch(()=>'')).slice(0,300):null};
+  await writeFile(join(evidence,phase+'-failed.json'),JSON.stringify(detail,null,2)+'\n');
+  throw error;
+ }finally{await close();}
 }
 try{
  for(const [i,label] of ['previous','current','previous','current'].entries()) await stage(label,i+1);

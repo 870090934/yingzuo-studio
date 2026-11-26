@@ -57,13 +57,15 @@ export async function verifyZip(zip,dir) {
     if(name.endsWith('/'))continue;
     inventory[name.slice(10)]=hash(contents);
   }
-  assert.ok(inventory['manifest.json']&&inventory['background.js']&&inventory['ui.js']);
+  assert.ok(inventory['manifest.json']&&inventory['ui.js']);
   const onDisk={};
   await walk(dir,async(path,name)=>{
     onDisk[name]=hash(await readFile(path));
   });
   assert.deepEqual(onDisk,inventory,'Installed program differs from the ZIP');
   const manifest=JSON.parse(await readFile(join(dir,'manifest.json'),'utf8'));
+  assert.match(manifest.background?.service_worker??'',/^[\w.-]+\.js$/);
+  assert.ok(inventory[manifest.background.service_worker]);
   assert.ok(!manifest.permissions?.includes('nativeMessaging'),'Isolated build still allows native messaging');
   assert.equal(manifest.host_permissions?.length??0,0);
   assert.equal(manifest.optional_host_permissions?.length??0,0);
