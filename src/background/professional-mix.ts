@@ -77,5 +77,6 @@ export async function readProfessionalMix(db:Store,input:unknown,allowedOwners:R
  return {view,relations:request.scope.kind==='workbench'?professionalRelations(current,allowedOwners):[],
   workbenchRatio:request.scope.kind==='workbench'&&allowedOwners.has('camera_variation')?ledger?.prefs.quick.ratio:undefined,
   handoff:handoff&&ledger?{...handoff,expectedDraftRevision:ledger.revision,creationKey:ledger.creationKey,
-   ownerVersions:Object.fromEntries(handoff.edits.map(edit=>[edit.owner,owners.get(edit.owner)!.version]))}:undefined,draftForSave};
+   ownerVersions:Object.fromEntries(handoff.edits.map(edit=>[edit.owner,owners.get(edit.owner)!.version])),
+   observed:Object.fromEntries(view.rows.filter(row=>keys.includes(row.key)).map(row=>[row.key,{before:row.current!,editorBefore:row.editor!}]))}:undefined,draftForSave};
 }
