@@ -262,10 +262,10 @@ function ExecutionDock({dock,id}:{dock:ExperienceShellProps['dock'];id:string}){
 type FocusLater=(selector?:string,opener?:HTMLElement|null,scroll?:boolean)=>void;
 
 function surfaceContext(
-  scope:ExperienceSurfaceContext['scope'],visible:boolean,entryIntent:ExperienceEntryIntent,
+  scope:ExperienceSurfaceContext['scope'],visible:boolean,expanded:boolean,entryIntent:ExperienceEntryIntent,
   element:()=>HTMLElement|null,selector:string,onFocus:FocusLater,returnToWorkbench:()=>void,
 ):ExperienceSurfaceContext{
-  return {scope,visible,entryIntent,getScrollHost:element,restoreFocus:opener=>onFocus(selector,opener),returnToWorkbench};
+  return {scope,visible,expanded,entryIntent,getScrollHost:element,restoreFocus:opener=>onFocus(selector,opener),returnToWorkbench};
 }
 
 function HostedPage({name,active,render,intent,onFocus,returnToWorkbench}:{
@@ -273,7 +273,7 @@ function HostedPage({name,active,render,intent,onFocus,returnToWorkbench}:{
   intent:ExperienceEntryIntent;onFocus:FocusLater;returnToWorkbench():void;
 }){
   const [scrollHost,setScrollHost]=useState<HTMLDivElement|null>(null);
-  const context=useMemo(()=>surfaceContext(name,active,intent,()=>scrollHost,
+  const context=useMemo(()=>surfaceContext(name,active,false,intent,()=>scrollHost,
     '[data-yz-page-heading="'+name+'"]',onFocus,returnToWorkbench),[name,active,intent,scrollHost,onFocus,returnToWorkbench]);
   return <main hidden={!active} className="yz-x-hosted-page">
     <h1 tabIndex={-1} data-yz-page-heading={name}>{pageNames[name]}</h1>
@@ -293,8 +293,8 @@ function RegionFrame({
 }){
   const [scrollHost,setScrollHost]=useState<HTMLDivElement|null>(null);
   const frame=useRef<HTMLDivElement>(null);
-  const context=useMemo(()=>surfaceContext(region,visible,'browse',()=>scrollHost,
-    '[data-yz-heading="'+region+'"]',focusLater,returnToWorkbench),[region,visible,scrollHost,focusLater,returnToWorkbench]);
+  const context=useMemo(()=>surfaceContext(region,visible,professional,'browse',()=>scrollHost,
+    '[data-yz-heading="'+region+'"]',focusLater,returnToWorkbench),[region,visible,professional,scrollHost,focusLater,returnToWorkbench]);
   const {content,left,right}=scrollHost?slot(context):{content:null};
   const leftVisible=professional&&left!=null&&layout.leftVisible!==false;
   const rightVisible=professional&&right!=null&&layout.rightVisible!==false;
