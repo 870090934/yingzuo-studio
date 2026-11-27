@@ -18,3 +18,9 @@
 | P08 依赖、锚点与正式片 | 暂无可靠工期。跨镜成片依赖、冻结版本、原子保存和回执都还需要现有宿主能力签收，不能从原加工依赖的测试推算。 | 主开发与资产岗核调度、逐图授权、CAS／备份和能力，确定单镜候选和依赖再估。 |
 
 艺术岗另估四包各取一正一反的人工专业复核合计 1–2 小时，以收到可运行候选为条件。产品运行及真人成片、远端成本、现用安装、发布和迁移的授权沿既有登记。[艺术固定对照](https://github.com/870090934/yingzuo-studio/blob/2becb1ebe66aa2cf99b078b75661eadbef473860/collaboration/experience/professional/四包专业接入对照.md)
+
+## 资产岗交叉依赖
+
+资产／人物分包已固定在 `8b1fdd0d8d08ae80425f7114be51409f4336acfa`。整包索引可引用此提交下的三个条目，验收沿原资产岗的 `AR-` 编号。DEV-B 继续使用 B08/B11 与 B18 编号。[P03 分类处置](https://github.com/870090934/yingzuo-studio/blob/8b1fdd0d8d08ae80425f7114be51409f4336acfa/collaboration/experience/assets/P03.md) · [P10 人物卡](https://github.com/870090934/yingzuo-studio/blob/8b1fdd0d8d08ae80425f7114be51409f4336acfa/collaboration/experience/assets/P10.md) · [P11 资产与外源](https://github.com/870090934/yingzuo-studio/blob/8b1fdd0d8d08ae80425f7114be51409f4336acfa/collaboration/experience/assets/P11.md) · [AR 验收矩阵](https://github.com/870090934/yingzuo-studio/blob/8b1fdd0d8d08ae80425f7114be51409f4336acfa/collaboration/experience/assets/acceptance.csv)
+
+固定原型文件的 SHA-256 与资产岗 Chromium 148 记录一致。记录涵盖 390／1440 像素、深浅主题四组，外部请求与页面错误均为零。固定矩阵 32 项均为 `NOT_RUN`，包括 P03 十项、P10 十项、P11 十二项。资格、逐图媒体数据、正式通道和任何产品点击均取各自的工程证据。
