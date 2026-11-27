@@ -1,3 +1,4 @@
+import {readFunctionDefaults} from '../shared/function-bindings';
 import {parseProfessionalResult,readProfessionalProfile} from '../shared/professional-reverse';
 import {readFaceDesignSource,readFaceEdit} from '../shared/face-morphology';
 import {approvedLibraries,checkModule,checkPhotographyBatch,paletteReviewNote,photographyReviewNote,type ModuleSelection,type PhotographyRegistry} from '../shared/photography-registry';
@@ -118,6 +119,7 @@ export function cleanPrefs(v:Partial<Preferences>|undefined):Preferences {
  if(v.defaultPalette&&p.paletteMode)p.defaultPalette=true;
  if(Array.isArray(v.favoritePalettes))p.favoritePalettes=v.favoritePalettes.filter(validatePalette);
  p.evolink=evolinkOptions(v.evolink);
+ if(v.functionDefaults!==undefined)p.functionDefaults=readFunctionDefaults(v.functionDefaults);
  if(v.generationExtraPrompt!==undefined)p.generationExtraPrompt=generationExtraPromptText(v.generationExtraPrompt);
  if(v.chatgptProjectUrl!==undefined)p.chatgptProjectUrl=normalizeProjectUrl(v.chatgptProjectUrl);
  if(v.chatgptConversationUrl!==undefined)p.chatgptConversationUrl=normalizeConversationUrl(v.chatgptConversationUrl,p.chatgptProjectUrl);

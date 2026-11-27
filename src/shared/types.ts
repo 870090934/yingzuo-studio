@@ -51,6 +51,7 @@ export interface Template {
 }
 export interface IdentitySnapshot { cardId: string; name: string; versionId?: string; referenceIds: string[]; description: string; portraitAssetId?:string; portraitAssetIds?:string[]; sourceAssetId?:string }
 export interface Snapshot {
+  functionBinding?: import('./function-bindings').FrozenImageBinding;
   reverseMode?:'professional';
   professionalReverse?:import('./professional-reverse').ProfessionalProfile;
   /** Local adoption binding. Never sent to a reverse channel. */
@@ -123,6 +124,7 @@ export interface QuickSettings {
   modifications?: string; modificationReferences?: ModificationReference[];
 }
 export interface Preferences {
+  functionDefaults?: import('./function-bindings').FunctionDefaults;
   reverseMode?:'legacy'|'professional';
   paletteMode?:boolean; defaultPalette?:boolean;
   structureNotes?:{label:string;value:string}[];

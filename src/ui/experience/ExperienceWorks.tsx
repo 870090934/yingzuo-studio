@@ -6,6 +6,7 @@ import {FrozenPlanReview} from '../FrozenPlanReview';
 import {jobStatusNames} from '../jobDetails';
 import {RecentWorks,TaskSummary} from '../StudioRail';
 import {ExperienceTabs} from './ExperienceTabs';
+import {SeriesFinalPanel} from './SeriesFinalPanel';
 
 type WorksTab='recent'|'tasks';
 type ViewMode='single'|'pair'|'grid';
@@ -13,6 +14,7 @@ type Comparison={id:string;role:string;asset?:AssetMeta};
 
 export function ExperienceWorks({
   expanded,assets,gallery,creations,jobs,draft,favorites,onFavorites,onOpenAsset,onOpenAssets,onOpenJob,onOpenQueue,onAttention,onReviewOwner,queue,
+  formalSelection=false,
 }:{
   expanded:boolean;
   assets:AssetMeta[];
@@ -29,6 +31,7 @@ export function ExperienceWorks({
   onAttention?:()=>void;
   onReviewOwner:(id:string)=>void;
   queue:ReactNode;
+  formalSelection?:boolean;
 }) {
   const [tab,setTab]=useState<WorksTab>('recent');
   const [selectedId,setSelectedId]=useState<string>();
@@ -49,7 +52,8 @@ export function ExperienceWorks({
       </div>
       {expanded&&<div className="yz-x-works-selection">
         {selected?<WorkInspector key={selected.id} selected={selected} assets={assets} creations={creations}
-          jobs={jobs} draft={draft} onReviewOwner={onReviewOwner} showRecord={showRecord} onOpenAsset={onOpenAsset} onOpenJob={onOpenJob}/>
+          jobs={jobs} draft={draft} onReviewOwner={onReviewOwner} showRecord={showRecord} onOpenAsset={onOpenAsset} onOpenJob={onOpenJob}
+          formalSelection={formalSelection}/>
           :<p role="status">{selectedId?'所选图片已不可用。':'从最近创作选择一张图片查看。'}</p>}
       </div>}
     </div>
@@ -68,7 +72,7 @@ export function ExperienceWorks({
   </div>;
 }
 
-function WorkInspector({selected,assets,creations,jobs,draft,onOpenAsset,onOpenJob,onReviewOwner,showRecord}:{
+function WorkInspector({selected,assets,creations,jobs,draft,onOpenAsset,onOpenJob,onReviewOwner,showRecord,formalSelection}:{
   selected:AssetMeta;
   assets:AssetMeta[];
   creations:Creation[];
@@ -78,6 +82,7 @@ function WorkInspector({selected,assets,creations,jobs,draft,onOpenAsset,onOpenJ
   onOpenJob:(id:string)=>void;
   showRecord:boolean;
   onReviewOwner:(id:string)=>void;
+  formalSelection:boolean;
 }) {
   const [mode,setMode]=useState<ViewMode>('single');
   const [target,setTarget]=useState('');
@@ -136,6 +141,7 @@ function WorkInspector({selected,assets,creations,jobs,draft,onOpenAsset,onOpenJ
       </dl>:<p>没有可用的创作记录。</p>}
       {!comparisons.length&&<p>该记录没有可对照的父作品或参考图。</p>}
       {job&&<button type="button" onClick={()=>onOpenJob(job.id)}>查看原任务 · {jobStatusNames[job.status]}</button>}
+      {formalSelection&&creation?.snapshot.storyboard&&<SeriesFinalPanel creation={creation} assets={assets}/>}
       {creation&&<FrozenPlanReview creation={creation} draft={draft} assets={assets} onReviewOwner={onReviewOwner}/>}
     </aside>
   </div>;

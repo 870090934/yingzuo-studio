@@ -8,7 +8,7 @@ export type PlanTransactionPort = Pick<AgentTransactions,'preview'|'check'> & {
   confirm:AgentTransactions['apply'];
 };
 
-export type ActivePlanTransaction = {plan:AgentPlan;port:PlanTransactionPort;canCheck?:boolean};
+export type ActivePlanTransaction = {plan:AgentPlan;port:PlanTransactionPort;canCheck?:boolean;undoUnavailableReason?:string};
 type Preview = {binding:string;value:TransactionPreview};
 type Operation = {binding:string;sessionId:string;approval:PlanApproval;preview:TransactionPreview}
   & ({stage:'submitting'|'unknown'}|{stage:'applied';receipt:TransactionReceipt}|{stage:'refused';reason:TxReason});
@@ -93,11 +93,12 @@ function Confirmation({preview,cancel,commit,fallback}:{preview:TransactionPrevi
   </dialog>;
 }
 
-function Receipt({receipt}:{receipt:TransactionReceipt}){
+function Receipt({receipt,undoUnavailableReason}:{receipt:TransactionReceipt;undoUnavailableReason?:string}){
   return <section className="creative-agent-tx-receipt" aria-label="事务回执">
     <p role="status">{receipt.excluded.length?'已应用全部所选项':'整套已应用'} · {receipt.rows.length} 项</p>
     <p>方案 {receipt.planId} · 修订 {receipt.planRevision} · 草稿 r{receipt.draftRevision} → r{receipt.committedDraftRevision}</p>
     <p>原操作号 {receipt.operationId}</p>
+    {undoUnavailableReason&&<p>{undoUnavailableReason}</p>}
     {!!receipt.excluded.length&&<p>用户排除 {receipt.excluded.join('、')}</p>}
     <details><summary>查看宿主回执差异</summary><TransactionDiff rows={receipt.rows}/>
       {receipt.warnings.map((warning,index)=><p key={index}>{warning}</p>)}
@@ -106,7 +107,7 @@ function Receipt({receipt}:{receipt:TransactionReceipt}){
   </section>;
 }
 
-export function PlanTransactionReview({plan,port,canCheck,offered,session}:ActivePlanTransaction&{offered:boolean;session:AgentSessionView}){
+export function PlanTransactionReview({plan,port,canCheck,undoUnavailableReason,offered,session}:ActivePlanTransaction&{offered:boolean;session:AgentSessionView}){
   const title=useId();
   const heading=useRef<HTMLHeadingElement>(null);
   const binding=JSON.stringify([session.sessionId,session.scopeRevision,plan.id,plan.revision]);
@@ -225,7 +226,7 @@ export function PlanTransactionReview({plan,port,canCheck,offered,session}:Activ
         {action==='check'?'正在核对…':'核对原操作'}
       </button>
     </>}
-    {showOperation&&operation.stage==='applied'&&<Receipt receipt={operation.receipt}/>}
+    {showOperation&&operation.stage==='applied'&&<Receipt receipt={operation.receipt} undoUnavailableReason={undoUnavailableReason}/>}
     {showOperation&&operation.stage==='refused'&&<p role="status">应用未通过。{reasons[operation.reason]}</p>}
     {notice&&<p role="status">{notice}</p>}
     {confirming&&shown&&<Confirmation preview={shown} fallback={heading}

@@ -11,6 +11,7 @@ import {AssetImage,ImageButton,Empty,Field,Icon,ImagePicker,splitList} from './c
 import {dateLabel,downloadAsset,rpc,upload} from './api';
 import {modeLabel} from './Controls';
 import {preparationNames} from '../shared/preparation';
+import {isClassifiedAsset} from '../shared/category-reverse-actions';
 import {legacyPreserveSelection,normalizePreserveSelection} from '../shared/requirements';
 import {preparationReferences,type ImagePreparationKind} from './preparationReferences';
 
@@ -22,7 +23,7 @@ export function AssetDetail({onColor,state,assetId,notify,onContinue,onStartSeri
  const asset=state.assets.find(a=>a.id===assetId);const archived=asset&&state.creations.find(c=>c.id===asset.creationId&&c.assetId===asset.id);const creation=archived?.snapshot?archived:undefined;const [busy,setBusy]=useState(false);const [editing,setEditing]=useState(false);const [collection,setCollection]=useState(asset?.collection||'');const [tags,setTags]=useState((asset?.tags||[]).join('，'));
  async function perform(fn:()=>Promise<unknown>,message?:string){setBusy(true);try{await fn();if(message)notify?.(message);}catch(e){notify?.((e as Error).message,true);}finally{setBusy(false);}}
  if(!asset)return <Empty title="这张图片已不在资料库中">关闭预览，选择另一张图片。</Empty>;
- const classified=!!(asset as AssetMeta&{categoryReverseMaterial?:unknown}).categoryReverseMaterial;
+ const classified=isClassifiedAsset(asset);
  const parent=state.creations.find(c=>c.id===creation?.parentId);const children=creation?state.creations.filter(c=>c.parentId===creation.id):[];
  const reference=preparationReferences(state).find(item=>item.asset.id===asset.id);const referenceLabel=reference?.kind==='sketch'?'用作线稿参考':reference?.kind==='white'?'用作白模参考':'用作拆解参考';
  const preserve=creation?normalizePreserveSelection(creation.snapshot.preserveFrom??legacyPreserveSelection(creation.snapshot.preserve)):undefined;const effectivePrompt=creation?.effectivePrompt??creation?.prompt??'';
@@ -32,7 +33,7 @@ export function AssetDetail({onColor,state,assetId,notify,onContinue,onStartSeri
  if(inputs?.white&&inputs.extraWhiteIds?.includes(id))labels.push('白模');
  if(creation?.snapshot.operation!=='edit')for(const card of creation?.snapshot.additionalIdentities??[]){if(card.referenceIds.includes(id))labels.push('人物 · '+card.name);}
  if(id===creation?.snapshot.inputs?.decomposeId&&creation.snapshot.inputs.decompose)labels.push('拆解');if(id===creation?.snapshot.inputs?.whiteId&&creation.snapshot.inputs.white)labels.push('白模');if(id===creation?.snapshot.inputs?.sketchId&&creation.snapshot.inputs.sketch)labels.push('线稿');if(id===creation?.snapshot.sourceId&&(creation.snapshot.preparation||creation.snapshot.inputs?.source||!creation.snapshot.inputs&&creation.snapshot.mode==='reference'))labels.push(creation.snapshot.operation==='edit'?'底图':'画面');if(creation?.snapshot.operation!=='edit'&&creation?.snapshot.identity?.referenceIds.includes(id))labels.push('人物');if(creation?.snapshot.modificationReferences?.some(item=>item.assetId===id))labels.push('修改');return labels.join(' · ')||'参考';};
- return <div className="asset-detail"><div className="detail-image-wrap"><AssetImage id={asset.id} full className="detail-image" alt={asset.name}/><div className="image-measure">{asset.width} × {asset.height} <span>·</span> {(asset.size/1024/1024).toFixed(1)} MB</div></div><div className="detail-copy"><div className="detail-title"><div><span className="eyebrow">{creation?.snapshot.preparation?preparationNames[creation.snapshot.preparation.kind]:kindNames[asset.kind]} / {dateLabel(asset.createdAt)}</span><h3>{asset.name}</h3></div><button className={`icon-button favorite ${asset.favorite?'is-favorite':''}`} title={asset.favorite?'取消收藏':'收藏'} disabled={busy} onClick={()=>void perform(()=>rpc('asset.update',{ids:[asset.id],patch:{favorite:!asset.favorite}}))}><Icon name="heart"/></button></div><div className="actions">{reference&&<button className="primary" aria-label={referenceLabel} disabled={busy} onClick={()=>void perform(()=>onUseReference(asset.id,reference.kind))}><Icon name="check"/>{referenceLabel}</button>}{!classified&&<button className="button" disabled={busy} onClick={()=>void perform(()=>downloadAsset(asset.id,asset.name+'.'+(asset.mime.split('/')[1]||'png')))}><Icon name="download"/>下载原图</button>}{!asset.deletedAt&&<button className="button" disabled={busy} onClick={()=>onUseSource(asset.id)}>用作样片</button>}
+ return <div className="asset-detail"><div className="detail-image-wrap"><AssetImage id={asset.id} full className="detail-image" alt={asset.name}/><div className="image-measure">{asset.width} × {asset.height} <span>·</span> {(asset.size/1024/1024).toFixed(1)} MB</div></div><div className="detail-copy"><div className="detail-title"><div><span className="eyebrow">{creation?.snapshot.preparation?preparationNames[creation.snapshot.preparation.kind]:kindNames[asset.kind]} / {dateLabel(asset.createdAt)}</span><h3>{asset.name}</h3></div><button className={`icon-button favorite ${asset.favorite?'is-favorite':''}`} title={asset.favorite?'取消收藏':'收藏'} disabled={busy} onClick={()=>void perform(()=>rpc('asset.update',{ids:[asset.id],patch:{favorite:!asset.favorite}}))}><Icon name="heart"/></button></div><div className="actions">{reference&&<button className="primary" aria-label={referenceLabel} disabled={busy} onClick={()=>void perform(()=>onUseReference(asset.id,reference.kind))}><Icon name="check"/>{referenceLabel}</button>}{!classified&&<button className="button" disabled={busy} onClick={()=>void perform(()=>downloadAsset(asset.id,asset.name+'.'+(asset.mime.split('/')[1]||'png')))}><Icon name="download"/>下载原图</button>}{!asset.deletedAt&&!classified&&<button className="button" disabled={busy} onClick={()=>onUseSource(asset.id)}>用作样片</button>}
   {onStartSeries&&!asset.deletedAt&&!classified&&!reference&&(creation?!creation.snapshot.preparation:isSeriesSource(asset)&&!archived)
    &&<button type="button" className="button" disabled={busy} onClick={()=>onStartSeries(asset.id,creation)}>用这张图拍一套</button>}
  </div>
@@ -43,7 +44,7 @@ export function AssetDetail({onColor,state,assetId,notify,onContinue,onStartSeri
  {creation&&!asset.deletedAt&&<StoryboardCandidates state={state} creation={creation} onOpen={onSelect}/>}
  {(classified||reference?.kind==='white'||reference?.kind==='sketch')&&
   <div className="detail-section"><CategoryAssetTrace key={asset.id} assetId={asset.id} hasRecord={classified}/></div>}
- {onColor&&!asset.deletedAt&&<ColorEntries id={asset.id} open={onColor}/>}
+ {onColor&&!asset.deletedAt&&!classified&&<ColorEntries id={asset.id} open={onColor}/>}
  {asset.deletedAt&&<div className="notice"><Icon name="trash"/><span>此图片在回收站中</span><button className="text-button" onClick={()=>void perform(()=>rpc('asset.update',{ids:[asset.id],patch:{deletedAt:null}}),'图片已恢复')}>恢复</button></div>}
  </div></div>;
 }
@@ -91,7 +92,7 @@ function matchesFacet(facet:AssetFacet,asset:AssetMeta,creation:Creation|undefin
   case 'series':return !!creation&&!creation.snapshot.preparation&&
    (creation.snapshot.batch==='series'||!!creation.snapshot.storyboard);
   case 'references':return asset.kind==='portrait'||!!preparation||
-   !!(asset as AssetMeta&{categoryReverseMaterial?:unknown}).categoryReverseMaterial;
+   isClassifiedAsset(asset);
   case 'imports':return localSource(asset);
   case 'web':return !!(asset.sourceUrl||asset.pageUrl);
   case 'favorites':return asset.favorite;
@@ -177,6 +178,7 @@ export function Assets(props:AssetsProps){
  };
  const term=query.trim().toLowerCase();
  const assets=state.assets.filter(asset=>{
+  if(selectionMode&&isClassifiedAsset(asset))return false;
   const creation=creationFor(asset);
   const preparation=workspace?preparations.get(asset.id):undefined;
   if(!!asset.deletedAt!==trash||!(workspace?matchesFacet(facet,asset,creation,preparation):!favorites||asset.favorite))return false;
@@ -302,7 +304,7 @@ export function Assets(props:AssetsProps){
        onClick={()=>void perform(()=>rpc('asset.update',{ids:[asset.id],patch:{favorite:!asset.favorite}}))}><Icon name="heart" size={16}/></button>
       <div className="asset-caption"><strong>{asset.name}</strong>
        <span>{preparation?preparationNames[preparation]:kindNames[asset.kind]} · {asset.width}×{asset.height}</span>
-       {onColor&&!trash&&!selectionMode&&<details><summary>色彩工具</summary><ColorEntries id={asset.id} open={onColor}/></details>}
+       {onColor&&!trash&&!selectionMode&&!isClassifiedAsset(asset)&&<details><summary>色彩工具</summary><ColorEntries id={asset.id} open={onColor}/></details>}
        {selectionMode&&!trash&&<button className="button small" onClick={()=>browse?.onUseSource(asset.id)}>选作样片</button>}
       </div>
      </article>;
