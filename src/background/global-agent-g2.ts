@@ -101,7 +101,7 @@ function stage(records:Records,edits:readonly Edit[],excluded:readonly string[],
   validateSavedParameters(next);updates.push(next);
  }
  draft.draft.inputs={...(draft.draft.inputs??draft.prefs.quick.inputs)!,parameters:blocks};draft.revision++;
- const preview:TransactionPreview={token,planId:auth.plan.id,planRevision:auth.plan.revision,draftRevision:old.revision,
+ const preview:TransactionPreview={token,creationKey:auth.creationKey,planId:auth.plan.id,planRevision:auth.plan.revision,draftRevision:old.revision,
   rows,excluded:[...excluded],warnings:[...warnings]};
  return {preview,draft,updates};
 }

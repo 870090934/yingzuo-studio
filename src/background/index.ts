@@ -1,3 +1,6 @@
+import {readProfessionalMix} from './professional-mix';
+import {professionalMixReviewOperation} from '../shared/professional-mix';
+import {workspaceParameterLibraries} from '../shared/parameter-catalog';
 import {preparationChoices} from './preparation-routing';
 import {changeFunctionSettings,readSettingsReceipt} from './function-settings';
 import {EVOLINK_MODELS,evolinkOptions,probeEvolink} from '../shared/evolink';
@@ -11,6 +14,8 @@ import {readAssetImage,updateAssetMetadata} from './asset-access';
 import {saveSourceAsset} from './asset-intake';
 import {prepareAssetPurge} from './asset-retention';
 import {ProfessionalReverseAdoption} from './professional-reverse-adoption';
+import {readDirectorCatalog} from './director-profiles';
+import {directorDefinitionKey} from '../shared/director-profiles';
 import {createCodexConsult} from './codex-consult';
 import {createInstalledAgent,isTrustedAgentPage} from './installed-agent';
 import {CategoryReverseHost} from './category-reverse-runtime';
@@ -56,8 +61,26 @@ import type {PreparationPlan} from '../shared/preparation-snapshot';
 import type {OverlayPatch} from '../shared/overlay';
 import type {AppState,AssetMeta,CharacterCard,Preferences,Template,CreateRequest,WorkbenchDraft} from '../shared/types';
 const workbench=new LookDraft(store,chrome.storage.local);
-const consultCodex=createCodexConsult(native);
-const installedAgent=createInstalledAgent(store,()=>workbench.get(['draft','prefs']));
+const consultCodex=createCodexConsult(native,async()=>{
+ const catalog=await readDirectorCatalog(store),roleKey=directorDefinitionKey(catalog);
+ return {roleKey,revision:catalog.revision,model:roleKey?catalog.modelsByVersion?.[roleKey]?.reasoning??null:null};
+});
+const installedAgent=createInstalledAgent(store,()=>workbench.get(['draft','prefs']),{
+ async probeReasoning(model){
+  const result=await native.request('director.probe',{model},150000);
+  return result?.model===model&&result.isolatedText===true;
+ },
+ async probeExecution(){return (await probeEvolink(()=>native.request('evolink.status',{},150000))).connected;},
+ async advice(model,text,workflow){
+  const result=await native.request('director.advice',{model,text,workflow},150000);
+  return result?.advice;
+ },
+ async ask(model,text){
+  const reply=await native.request('director.ask',{model,text},150000);
+  if(typeof reply?.text!=='string'||!reply.text.trim()||reply.text.length>32000)throw Error('缺少有效的文字答复');
+  return reply.text;
+ }
+});
 const lookWriter=new LookWriter(workbench);
 async function prefs():Promise<Preferences>{return preferencesWithDefaults((await workbench.get('prefs')).prefs as Partial<Preferences> | undefined);}
 async function savePrefs(p:Preferences|((current:Preferences)=>Preferences)){
@@ -229,6 +252,11 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
   const result=await categoryReverseHost.handle(req);
   if(req.op==='output-read'&&result&&'categoryId' in result&&result.categoryId==='overall')return {...result,editedCopies:await categoryOverall.edits(req.outputId)};
   return result;
+ }
+ if(m.op===professionalMixReviewOperation){
+  if(!isTrustedAgentPage(sender)||Object.keys(m).some(k=>!['portraitStudio','op','request'].includes(k)))
+   throw Error('请从独立工作台核对专业混合');
+  return readProfessionalMix(store,m.request,new Set(Object.keys(workspaceParameterLibraries)));
  }
  if(String(m.op).startsWith('agent.')){
   if(!isTrustedAgentPage(sender))throw Error('创作助手需要在独立工作台中打开');

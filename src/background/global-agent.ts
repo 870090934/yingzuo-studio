@@ -10,7 +10,7 @@ import {digest} from './look-owners';
 
 export interface AgentScope {
  sessionId:string; workspaceId:string; revision:number; expiresAt:number;
- owners:readonly string[]; draft?:VersionRef; storyboard?:VersionRef; shotIds:readonly string[];
+ owners:readonly string[]; artVocabulary?:boolean; draft?:VersionRef; storyboard?:VersionRef; shotIds:readonly string[];
  assets:{selected:readonly string[];catalogue:boolean;syntheticExport:readonly VersionRef[]};
  cardIds?:readonly string[]; jobIds:readonly string[]; history:readonly VersionRef[]; plan?:DiscussionPlan;
 }
@@ -168,7 +168,7 @@ export function createAgentSession(db:AgentReader,getScope:()=>AgentScope|undefi
     return page(rows,n);
    }
    case 'search_library':{
-    if(!s.owners.includes(r.owner))refuse('DENIED');
+    if(!s.owners.includes(r.owner)&&!(r.owner===ART_STYLE_ID&&s.artVocabulary))refuse('DENIED');
     const q=needle(r.query),n=pageNumber(r.page);
     let options:{variable:string;id:string;name:string}[],version:string;
     if(r.owner===ART_STYLE_ID){
