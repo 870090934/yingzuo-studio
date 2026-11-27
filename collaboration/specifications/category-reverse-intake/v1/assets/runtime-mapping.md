@@ -4,12 +4,12 @@
 
 | 位置和实存接口 | 可以复用 | 缺口与禁止借道 |
 | --- | --- | --- |
-| `src/background/index.ts:85` `getState`；`src/ui/Assets.tsx` `AssetDetail`；`src/shared/types.ts:26` `AssetMeta`、`Creation` | 现有图片、集合、标签、收藏及详情。可在原资产入口展示已确认的分类图片。 | `getState` 目前读取整个 `assets` 表；分类待确认和仅引用不能按旧路径落到该表后只在单个页面隐藏。原下载、作样片、快照、续创等可见性及权限入口同时审计。不存在通用的文本素材实体或来源权限记录。 |
-| `src/background/index.ts:91` `add`、`:286` `asset.add`；`src/background/images.ts:5` `sha256`、`:10` `makeAsset`；`src/background/store.ts` `saveAsset` | 解码、大小、缩略图、摘要、图片与元数据分表事务。 | `setDraft:false` 仍写入可见库；`source-<hash>` 匹配的是原始字节且索引写在另一事务，未限制权利与来源，不能当新业务唯一键。实际保存授权和图文专轨需要新增记录及并发守卫。 |
+| `src/background/index.ts:85` `getState`；`src/ui/Assets.tsx` `AssetDetail`；`src/shared/types.ts:26` `AssetMeta`、`Creation` | 现有图片、集合、标签、收藏及详情。可在原资产入口展示已确认的分类图片。 | `getState` 目前读取整个 `assets` 表；分类待确认和仅引用不能按旧路径落到该表后只在单个页面隐藏。原下载、作样片、快照、续创等可见性及权限入口同时审计。不存在分类图片与必要描述的可审核关联或来源权限记录。 |
+| `src/background/index.ts:91` `add`、`:286` `asset.add`；`src/background/images.ts:5` `sha256`、`:10` `makeAsset`；`src/background/store.ts` `saveAsset` | 解码、大小、缩略图、摘要、图片与元数据分表事务。 | `setDraft:false` 仍写入可见库；`source-<hash>` 匹配的是原始字节且索引写在另一事务，未限制权利与来源，不能当新业务唯一键。实际保存授权、图与必要描述的独立记录和关联需要新增记录及并发守卫。 |
 | `src/background/jobs.ts:437–469` `finish` / `finishInner`；`applyReverseResult` / 专业回执 | 已有白模／线稿生成回收必须返回一张可解码图片，输出去重、创建记录与失败保护可作参考；专业文本有专用解析及任务记录。 | 现有处理写 `assets/images/creations/meta/jobs`，完成时图片已入库；分类路径必须分开待确认与上架。现有 `output-<jobId>-<outputKey>` 标记只防回收重复，现有 `professionalRaw/Result` 也没有任何同意入库语义。保持旧通路及确认输出不变。 |
-| `src/ui/preparationReferences.ts:8` `preparationReferences`、`src/ui/App.tsx:178` `selectReference`；`src/shared/preparation.ts:12` `normalizeGenerationInputs` | 白模、线稿已支持显式手选，现有槽为 `inputs.white/whiteId`、`inputs.sketch/sketchId`；手选只对目标栏位并解除该槽自动绑定，空闲原样片不动。 | 当前槽只接受稳定资产 ID，手选列表从已保存资产与完成加工取图。待确认及临时引用要用新分类限定作用域的解析；禁伪装普通资产 ID、禁拿历史结果自动代填。纯文字不进图槽。新 ID 若加入草稿、请求预算或附件须同查归一化、任务冻结与原上限。 |
+| `src/ui/preparationReferences.ts:8` `preparationReferences`、`src/ui/App.tsx:178` `selectReference`；`src/shared/preparation.ts:12` `normalizeGenerationInputs` | 白模、线稿已支持显式手选，现有槽为 `inputs.white/whiteId`、`inputs.sketch/sketchId`；手选只对目标栏位并解除该槽自动绑定，空闲原样片不动。 | 当前槽只接受稳定资产 ID，手选列表从已保存资产与完成加工取图。待确认及临时引用要用新分类限定作用域的解析；禁伪装普通资产 ID、禁拿历史结果自动代填。必要描述不进图槽，不单采项。新 ID 若加入草稿、请求预算或附件须同查归一化、任务冻结与原上限。 |
 | `src/background/draft.ts:46` `DraftStore.save`、`bindPreparationJobs`；`src/background/look-draft.ts:56` `start`、`:100` `set`；`src/background/store.ts:23` `Store.write` | 旧 `expectedDraft`、source 变化清理、人物锁、权威草稿版本；迁到既有权威账本后可用同一事务及守卫更新。 | legacy Chrome storage 和 IndexedDB 不能顺序拼成原子提交。不能绕开精确 source、实际稿，或调用 `parameters.list` 的升级路径来预检。两个动作、去重和确认／撤销收据需要同一已定义事务。调用保存前验证所有进入应用的 ID。 |
-| `src/background/index.ts:354` `professionalReverse.preview/apply`；`src/background/professional-reverse-adoption.ts:79` `ProfessionalReverseAdoption` | 复用来源样片、锁、owner 版本、选择项、可写／仅观察判定和草稿 CAS 的边界。实际编译只走对应 owner。 | 现有方法固定处理原 `reverseMode:'professional'`、`jobId` 与观察行，token 单次有时效，返回 `{saved:true}`。不能直接收新分类的输出或当作持久分类收据。分类文本留档不得与旧 `Job.professionalResult`、旧模板或库定义合并。 |
+| `src/background/index.ts:354` `professionalReverse.preview/apply`；`src/background/professional-reverse-adoption.ts:79` `ProfessionalReverseAdoption` | 复用来源样片、锁、owner 版本、选择项、可写／仅观察判定和草稿 CAS 的边界。实际编译只走对应 owner。 | 现有方法固定处理原 `reverseMode:'professional'`、`jobId` 与观察行，token 单次有时效，返回 `{saved:true}`。不能直接收新分类的输出或当作持久分类收据。必要描述只作证据，不与旧 `Job.professionalResult`、旧模板或库定义合并，也不作为单独素材采用。 |
 | `src/shared/domain.ts:26` `snapshotReferences`、`makeSnapshot`；`src/background/jobs.ts` 生成前检查和最终图片角色；`src/background/index.ts:292` `asset.purge` | 原输入掩码与通道预算、阶段快照、已选引用和实际附件、回收站及既有引用阻断。 | 需增加新输出实际用途、授权修订、活动草稿、已冻结用法和历史收据检查。只限制正向的新发送，历史记录保持只读。清理按闭包判断，避免撤销或软删删掉共享资产。 |
 | `src/background/index.ts:393–403` `backup.export/uploadBegin/uploadChunk/downloadChunk/release/inspect/import`；`src/background/backup.ts:140` `exportBackup`、`:173` `validateManifest`、`:274` `readBackup`、`:348` `importBackup` | 现有分块、原图和缩略图摘要、检查与导入事务、keep/copy ID 映射、权威草稿在空资料恢复。 | 全量现读取全部图片并且清单 M1 没有分类、权利与确认索引；新增闭包、短时引用是否导出、限制资产的声明及旧读者的可审核阻断。不可用旧备份功能「能导入」等同新资料保真；不得恢复时重启原任务。 |
 | `src/background/look-write.ts` 的撤销用后值、依赖和版本；`asset.update` 只改常规元数据与回收站 | 可借鉴撤销预检、活性与重放；直接使用库原有合并方法保持其他专业字段。 | 现有收据与 Look owner 范围独立，不能扩权为资产权限管理或冒用 Look 的收据主键。普通 `asset.update` 不是有权利和依赖语义的撤销。 |
@@ -20,12 +20,12 @@
 | --- | --- | --- |
 | `white` | 校验图像 | 白模参考槽。保持原线稿、拆解和主样片。 |
 | `sketch` | 校验图像 | 线稿参考槽。保持原白模、拆解和主样片。 |
-| `wardrobe` | 文字提案 | `wardrobe_styling` 可映射的衣装／配饰语义，经原确认与锁；实体缺失留观察。 |
-| `hair`、`makeup` | 各自独立文字提案 | `makeup_styling` 的原发、妆分区。发色、既有人物保留和肤质 owner 不变。 |
-| `pose` | 文字提案 | `pose_expression`，接触实际对象、侧别及保留姿态需原宿主核实，文字不建真实接触对象。 |
-| `scene`、`prop` | 各自独立文字提案 | 现有 `scene_styling` 场景与道具宿主。消歧后只指向当前确实绑定的对象，观察不授予创建实体的权限。 |
-| `lighting` | 文字提案 | `lighting`，分层灯与目标须本人在实际配置器确认。 |
-| `composition` | 文字提案 | `camera_variation` 的已登记构图字段，遮挡、拍摄设备或精确焦距不宜据此推断。 |
+| `wardrobe` | 独立图片待映射 | `wardrobe_styling` 仅约束衣装／配饰的必要描述和保留边界；图片用途待核。 |
+| `hair`、`makeup` | 各自独立图片待映射 | `makeup_styling` 的原发、妆分区只作观察归属。发色、既有人物保留和肤质 owner 不变。 |
+| `pose` | 独立图片待映射 | `pose_expression` 的实际接触对象、侧别和保留姿态需原宿主核实，文字不建接触对象。 |
+| `scene`、`prop` | 各自独立图片待映射 | `scene_styling` 的观察限于真实可辨对象，无证据不建实体，图片用途待核。 |
+| `lighting` | 独立图片待映射 | `lighting` 分层灯与目标不能从描述虚构，图片用途待核。 |
+| `composition` | 独立图片待映射 | `camera_variation` 构图语义仅作必要描述约束，不确定的设备或精确焦距留未知。 |
 
 ## 查重及证据
 

@@ -6,18 +6,20 @@
   "parentCategoryIds": ["white", "sketch", "wardrobe", "hair", "makeup", "pose", "scene", "prop", "lighting", "composition"],
   "tracks": {
     "image": {
-      "categoryIds": ["white", "sketch"],
+      "categoryIds": ["white", "sketch", "wardrobe", "hair", "makeup", "pose", "scene", "prop", "lighting", "composition"],
       "localEvidence": ["normalizedImageSha256", "mime", "width", "height"],
       "committedLibraryReferences": ["assetId"],
       "currentReferenceSlots": {"white": "inputs.whiteId", "sketch": "inputs.sketchId"},
-      "lifecycleDecision": "D1"
+      "lifecycleDecision": "D1",
+      "mappedImageHosts": ["white", "sketch"],
+      "unmappedImageHosts": ["wardrobe", "hair", "makeup", "pose", "scene", "prop", "lighting", "composition"]
     },
-    "proposal": {
-      "categoryIds": ["wardrobe", "hair", "makeup", "pose", "scene", "prop", "lighting", "composition"],
-      "localEvidence": ["outputContractVersion", "proposalDigest", "observations"],
-      "committedLibraryReferences": ["proposalEntryId"],
-      "currentReferenceTarget": "existing-owner-compiled-parameter-block",
-      "mappingDecision": "D4"
+    "descriptionEvidence": {
+      "localEvidence": ["descriptionRecordId", "outputContractVersion", "descriptionDigest", "observations"],
+      "association": ["sourceAssetId", "childJobId", "categoryId", "linkedImageOutputId-if-available"],
+      "independentlyAdoptable": false,
+      "independentlyCatalogable": false,
+      "canSubstituteForImage": false
     }
   },
   "actions": {
@@ -62,8 +64,33 @@
     "D1": "staging and reference-only lifecycle",
     "D2": "archive format and verified legacy downgrade semantics",
     "D3": "rights entry, revocation and retention",
-    "D4": "per-category owner applicability",
+    "D4": "per-category independent image capability and reference target",
     "D5": "legacy draft promotion and compound transaction"
   },
-  "nonGoals": ["new registered professional owner", "legacy reverse template write", "full-body B2 persistence", "automatic model invocation", "live installation update"]
+  "overallPromptBoundary": {
+    "mode": "independent-existing-overall-reverse",
+    "isCategory": false,
+    "allowedAlongsideCategoryImages": true,
+    "canReadSavedPromptWhenDone": true,
+    "existingSourceFields": ["job.id", "job.reversePrompt", "snapshot.sourceId", "snapshot.reverseTemplate.id/name/version-if-present"],
+    "preserveOriginalPromptAndReverseTemplate": true,
+    "workbenchWriteOnlyOnExplicitAdopt": true,
+    "historyOpenCanDispatchModel": false,
+    "inheritsCategoryDefaultIntake": false,
+    "pendingMappings": ["suppress auto-fill only for tagged panel jobs across reload", "editable saved-copy provenance and archive closure", "existing draft CAS and per-adoption undo"]
+  },
+  "classifiedPromptTrace": {
+    "purposes": ["view", "copy", "save-with-asset", "archive-export"],
+    "segmentKinds": ["originalInstruction", "submittedPrompt", "returnedDescription"],
+    "segmentAvailability": ["available", "not-returned", "legacy-missing", "unverifiable", "restricted"],
+    "identity": ["sourceAssetId", "childJobId", "categoryId", "outputId", "attempt"],
+    "segmentFields": ["segmentKind", "availability", "evidenceRef", "grantRevision", "allowedProjection-if-any"],
+    "returnedDescriptionOptional": true,
+    "estimateCountsAsSubmissionEvidence": false,
+    "safeProjectionRequiredBeforeClient": true,
+    "newModelTaskOnViewOrMissing": false,
+    "replaceMissingWithAnotherSegment": false,
+    "sharedBy": ["classified-result-row", "saved-asset-detail"]
+  },
+  "nonGoals": ["new registered professional owner", "legacy reverse template write", "full-body B2 persistence", "automatic model invocation", "live installation update", "category prompt modes", "standalone category text cataloging", "category text becoming workbench parameters"]
 }
