@@ -139,6 +139,16 @@ async function verifyHosted({ids,pngs,card}){
  assert.equal(await results.count(),41);
  assert.deepEqual(await snapshot(),before,'分类、分页、详情和筛选只读');
  await page.screenshot({path:join(run,'资产分类.png')});
+ await page.setViewportSize({width:390,height:760});
+ await category('系列').click();
+ await tile(ids[4]).getByRole('button',{name:'系列合成作品',exact:true}).click();
+ await detail.getByRole('heading',{name:/作品归档参考图/}).waitFor();
+ assert.equal(await tile(ids[4]).isVisible(),false);
+ assert.equal(await page.locator('.asset-workspace').evaluate(element=>element.scrollWidth>element.clientWidth),false);
+ await page.screenshot({path:join(run,'窄屏资产详情.png')});
+ await detail.getByRole('button',{name:'返回资产库'}).click();
+ await focus(work);
+ await page.setViewportSize({width:1250,height:790});
 
  await send('asset.update',{ids:[ids[0],ids.at(-1)],patch:{deletedAt:1}});
  await category('回收站').click();
@@ -153,7 +163,7 @@ async function verifyHosted({ids,pngs,card}){
  assert.deepEqual(afterPurge.creations,before.creations);
  assert.deepEqual(afterPurge.jobs,before.jobs);
  coverage.p11={localFacets:true,pageSize:36,independentFilters:true,archivedReference:true,
-  focusedOriginalTile:true,readOnlyBrowse:true,protectedMixedPurge:true};
+  focusedOriginalTile:true,mobileDetail:true,readOnlyBrowse:true,protectedMixedPurge:true};
 
  await nav('人物卡').click();
  await click('编辑 / 版本');
