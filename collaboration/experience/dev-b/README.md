@@ -24,3 +24,7 @@
 资产／人物分包已固定在 `8b1fdd0d8d08ae80425f7114be51409f4336acfa`。整包索引可引用此提交下的三个条目，验收沿原资产岗的 `AR-` 编号。DEV-B 继续使用 B08/B11 与 B18 编号。[P03 分类处置](https://github.com/870090934/yingzuo-studio/blob/8b1fdd0d8d08ae80425f7114be51409f4336acfa/collaboration/experience/assets/P03.md) · [P10 人物卡](https://github.com/870090934/yingzuo-studio/blob/8b1fdd0d8d08ae80425f7114be51409f4336acfa/collaboration/experience/assets/P10.md) · [P11 资产与外源](https://github.com/870090934/yingzuo-studio/blob/8b1fdd0d8d08ae80425f7114be51409f4336acfa/collaboration/experience/assets/P11.md) · [AR 验收矩阵](https://github.com/870090934/yingzuo-studio/blob/8b1fdd0d8d08ae80425f7114be51409f4336acfa/collaboration/experience/assets/acceptance.csv)
 
 固定原型文件的 SHA-256 与资产岗 Chromium 148 记录一致。记录涵盖 390／1440 像素、深浅主题四组，外部请求与页面错误均为零。固定矩阵 32 项均为 `NOT_RUN`，包括 P03 十项、P10 十项、P11 十二项。资格、逐图媒体数据、正式通道和任何产品点击均取各自的工程证据。
+
+## 统一规格 b38c2b4 回签
+
+B08、B11、P08 的既有隔离证据已对照统一规格。P08 的新补测用真实 JobManager 覆盖活动及中断镜在修订变化、重排和 forceNew 后返回旧任务，以及同组终态镜的指纹复用。新样件 7/7；全部结果只作隔离证据。共同准入缺口为可信作品／配置授权入口、同一候选两入口的纯差异实测、原 attempt 的逐附件证据及 P02/P07/P11 的实际接线。在述边界内可先评审只读切片。外发、并行流、锚点及正式片分别核准。[统一规格](https://github.com/870090934/yingzuo-studio/tree/b38c2b462de24feef23c8db26ff7324179468fae/collaboration/experience/spec) · [续审证据](../../verification/full-experience-dev-b/README.md#b38c2b4-续审复跑)

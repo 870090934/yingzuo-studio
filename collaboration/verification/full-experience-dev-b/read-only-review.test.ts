@@ -2,6 +2,7 @@ import 'fake-indexeddb/auto';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {assetSummary, readonlyAgentReader} from '../../../src/background/global-agent';
+import {JobManager, type JobBridge} from '../../../src/background/jobs';
 import {Store, TABLES} from '../../../src/background/store';
 import {DEFAULT_PREFS} from '../../../src/shared/defaults';
 import {makeStoryboardSnapshots, snapshotReferences} from '../../../src/shared/domain';
@@ -150,6 +151,9 @@ test('B11 deterministic views retain stable occurrences, locked and unknown fiel
   assert.deepEqual(compareAuthorizedProjections(current, {...candidate, fields: [...candidate.fields].reverse()}, 'all'), all);
   assert.deepEqual(compareAuthorizedProjections(current, candidate, 'configured').map(row => row.key.instanceId), ['a','b']);
   assert.deepEqual(compareAuthorizedProjections(current, candidate, 'changes').map(row => row.key.instanceId), ['a','c']);
+  assert.deepEqual(compareAuthorizedProjections(current, {...candidate, fields: [
+    ...candidate.fields, {key: lightB, value: value('blue')},
+  ]}, 'all'), all);
   assert.throws(() => compareAuthorizedProjections(current, {...candidate, targetRevision: '9'}, 'all'), /STALE/);
   assert.deepEqual(compareAuthorizedProjections(current, {...candidate, fields: [
     ...candidate.fields, {key: lightB, value: value(null)},
@@ -174,4 +178,51 @@ test('P08 plain assets and existing works keep distinct sources while selected s
   assert.equal(continuation[0].parentCreationId, parent.id);
   assert.equal(continuation[0].sourceId, parent.assetId);
   assert.deepEqual(continuation.map(snapshotReferences), [[parent.assetId], []]);
+});
+
+test('P08 reuses occupied stable shots across revisions and completed fingerprints within the active group', async () => {
+  const db = new Store('dev-b-shot-reuse-' + crypto.randomUUID());
+  const plan = board();
+  const [active, interrupted, completed] = makeStoryboardSnapshots({
+    ...sourceRequest, storyboard: plan, storyboardShotIds: plan.shots.slice(0, 3).map(shot => shot.id),
+  }, [], [], DEFAULT_PREFS, []);
+  const makeJob = (id: string, status: Job['status'], snapshot: Job['snapshot']): Job => ({
+    id, groupId: 'original-group', kind: 'generate', status, stage: status, snapshot,
+    index: snapshot.storyboard!.position - 1, createdAt: 1, updatedAt: 1, resultIds: [],
+  });
+  const inProgress = makeJob('active', 'generating', active);
+  const waiting = makeJob('interrupted', 'interrupted', interrupted);
+  const done = makeJob('completed', 'done', completed);
+  const pixel = new Blob(['synthetic-local-only'], {type: 'image/png'});
+  await db.put('images', {id: 'sample', blob: pixel, thumb: pixel});
+  for (const job of [inProgress, waiting, done]) await db.put('jobs', job);
+
+  const channelCalls: string[] = [];
+  const unexpected = (name: string) => async () => {
+    channelCalls.push(name);
+    throw Error('unexpected channel call: ' + name);
+  };
+  const connection: JobBridge = {
+    upload: unexpected('upload'), submit: unexpected('submit'), query: unexpected('query'),
+    cancel: unexpected('cancel'), download: unexpected('download'),
+  };
+  const jobs = new JobManager(db, connection, async () => DEFAULT_PREFS);
+  const [first, second, third, ...other] = plan.shots;
+  const revised = {...plan, revision: plan.revision + 1, shots: [
+    {...second, focus: '修订后的局部焦点'}, first, third, ...other,
+  ]};
+  const reused = await jobs.create({
+    ...sourceRequest, storyboard: revised, storyboardShotIds: [first.id, second.id], forceNew: true,
+  });
+  assert.deepEqual(reused, [waiting, inProgress]);
+  assert.ok(reused.every(job => job.snapshot.storyboard!.revision === plan.revision));
+
+  const sameGroup = await jobs.create({...sourceRequest, storyboard: plan, storyboardShotIds: [third.id]});
+  assert.deepEqual(sameGroup, [done]);
+
+  await assert.rejects(jobs.create({
+    ...sourceRequest, sourceId: 'missing', storyboard: revised, storyboardShotIds: [second.id], forceNew: true,
+  }), /参考图片已丢失/);
+  assert.deepEqual(await db.all('jobs'), [inProgress, done, waiting]);
+  assert.deepEqual(channelCalls, []);
 });

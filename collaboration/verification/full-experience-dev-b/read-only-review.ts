@@ -104,6 +104,14 @@ type Field = {key: Key; value: FrozenField; locked?: boolean};
 type Projection = {workspaceId: string; targetId: string; targetRevision: string; source: VersionRef; fields: readonly Field[]};
 type View = 'all' | 'configured' | 'changes';
 
+function summarizeField(fields: readonly Field[]) {
+  if (!fields.length) return {value: unknown, conflict: false};
+  const value = fields[0].value;
+  const signature = JSON.stringify(value);
+  const conflict = fields.some(field => JSON.stringify(field.value) !== signature);
+  return {value: conflict ? unknown : value, conflict};
+}
+
 export function compareAuthorizedProjections(current: Projection, candidate: Projection, view: View) {
   if (current.workspaceId !== candidate.workspaceId || current.targetId !== candidate.targetId
     || current.targetRevision !== candidate.targetRevision) throw Error('STALE');
@@ -120,12 +128,14 @@ export function compareAuthorizedProjections(current: Projection, candidate: Pro
   candidate.fields.forEach(field => add(field, 'proposed'));
   return [...fields.keys()].sort().flatMap(id => {
     const {key, existing, proposed} = fields.get(id)!;
-    const before = existing.length === 1 ? existing[0].value : unknown;
-    const after = proposed.length === 1 ? proposed[0].value : unknown;
+    const observed = summarizeField(existing);
+    const proposal = summarizeField(proposed);
+    const {value: before} = observed;
+    const {value: after} = proposal;
     const lock = existing.some(field => field.locked === true) ? 'locked'
-      : existing.length === 1 && existing[0].locked === false ? 'unlocked' : 'unknown';
+      : existing.length > 0 && existing.every(field => field.locked === false) ? 'unlocked' : 'unknown';
     const configured = existing.concat(proposed).some(field => field.value.state === 'known');
-    const status = existing.length > 1 || proposed.length > 1 ? 'conflict'
+    const status = observed.conflict || proposal.conflict ? 'conflict'
       : before.state === 'unknown' || after.state === 'unknown' ? 'unknown'
       : JSON.stringify(before.value) === JSON.stringify(after.value) ? 'same'
       : lock === 'locked' ? 'locked' : 'changed';
