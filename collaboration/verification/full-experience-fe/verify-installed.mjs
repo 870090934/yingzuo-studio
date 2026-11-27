@@ -5,6 +5,8 @@ import {mkdir,mkdtemp,readFile,realpath,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {verifySurfaces} from './verify-surfaces.mjs';
 import {verifyDirectorAdoption} from './verify-director-adoption.mjs';
+import {verifyAuditEdit} from './verify-audit-edit.mjs';
+import {verifyFormalSelection} from './verify-formal-selection.mjs';
 
 const [folder,outFolder,sha]=process.argv.slice(2);
 const strictReferenceLayout=process.argv.includes('--require-readable-references');
@@ -213,11 +215,17 @@ try{
   const directorAdoption=process.argv.includes('--director-adoption')?await verifyDirectorAdoption({
     page,send,sourceId:saved.id,out,
   }):undefined;
+  const promptAndRecipe=process.argv.includes('--protected-prompt')?await verifyAuditEdit({
+    page,send,sourceId:saved.id,out,recipe:process.argv.includes('--exact-recipe'),
+  }):undefined;
+  const formalSelection=process.argv.includes('--formal-selection')?await verifyFormalSelection({
+    page,send,out,
+  }):undefined;
   assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
   const report={sha,version:manifest.version,chromium:context.browser().version(),widths,
     navigationSampleCount:finalState.assets.length,workbenchNavigation:true,sharedCategoryReverseOpenOnly:true,draftPreserved:true,jobsUnchanged:true,
     assetAndCharacterCancelFocus:true,explicitExistingAssetPickChangedDraft:true,
-    referenceLabelOverflow,darkControlStyles,referenceWidths,surfaces,directorAdoption,
+    referenceLabelOverflow,darkControlStyles,referenceWidths,surfaces,directorAdoption,promptAndRecipe,formalSelection,
     checksums:{manifest:digest(manifestSource),worker:digest(worker),ui:digest(ui)},externalRequests:external.length,pageErrors:errors};
   await writeFile(join(out,'installed-shell.json'),JSON.stringify(report,null,2)+'\n');
   console.log(JSON.stringify(report,null,2));
