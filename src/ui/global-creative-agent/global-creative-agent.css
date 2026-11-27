@@ -78,6 +78,9 @@
   border-radius: 6px;
 }
 .creative-agent-status:empty { display: none; }
+.creative-agent-consultation button[aria-disabled="true"] { opacity: .6; }
+.creative-agent-consultation-reply { margin-block-start: .75rem; padding: .65rem; border-radius: 8px; background: #f8f5f2; }
+.creative-agent-consultation-reply .creative-agent-consultation-text { white-space: pre-wrap; }
 .creative-agent-tx,.creative-agent-tx-receipt,.creative-agent-tx-diff,.creative-agent-tx-diff section { display:grid; gap:.45rem; }
 .creative-agent-tx,.creative-agent-tx-receipt { border:1px solid var(--line,#e6ded7); border-radius:8px; background:white; padding:.6rem; }
 .creative-agent-tx fieldset { display:grid; gap:.4rem; min-inline-size:0; border:1px solid var(--line,#e6ded7); border-radius:5px; }

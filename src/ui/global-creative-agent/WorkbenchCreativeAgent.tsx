@@ -3,6 +3,7 @@ import type {AgentSession,Discussion,ReadResult} from '../../shared/global-agent
 import type {AgentTransactions} from '../../shared/global-agent-g2';
 import type {InstalledAgentCalls,InstalledAgentOpen} from '../../shared/installed-agent';
 import {rpc} from '../api';
+import {CodexConsultation} from './CodexConsultation';
 import {CreativeAgentPanel} from './CreativeAgentPanel';
 import {conversationPort} from './conversationPort';
 
@@ -111,6 +112,7 @@ export function WorkbenchCreativeAgent({plans,contextKey,prepare,focusGeneration
             {pending?'正在处理会话…':connected?'更新本地会话':'连接本地助手'}
           </button>
           {session&&<button type="button" className="button" disabled={pending} onClick={()=>void close()}>结束本地会话</button>}
+          <CodexConsultation/>
         </div>
         {connected&&session?.planName&&<p>当前方案 {session.planName} · v{session.plan?.revision}</p>}
         {connected&&!!session?.unsupported.length&&<details>
