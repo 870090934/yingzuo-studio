@@ -200,8 +200,9 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
    const material=(await store.get('meta',asset.categoryReverseMaterial.key))!.value as CategoryMaterial;
    const purpose=req.purpose??'view';if(!['view','copy','save-with-asset'].includes(purpose))throw Error('追溯用途无效');
    const parts=await categoryMaterialTrace(store,material,purpose);
-   const trace=projectCategoryTrace(null,material.outputId,material.outputRevision,purpose).map(r=>({...r,
-    status:parts[r.key]?'available':material.trace?.[r.key]?'restricted':'legacy-missing',text:parts[r.key]}));
+   const output=await categoryReverseHost.getOutput(material.outputId);
+   const trace=projectCategoryTrace(output?.trace??null,material.outputId,material.outputRevision,purpose).map(r=>({...r,
+    status:parts[r.key]?'available':material.trace?.[r.key]||r.status==='available'?'restricted':r.status,text:parts[r.key]}));
    return {outputId:material.outputId,outputRevision:material.outputRevision,sourceAssetId:material.sourceId,trace};
   }
   if(req.op.endsWith('-overall')){

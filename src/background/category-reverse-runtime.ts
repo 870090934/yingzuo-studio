@@ -160,7 +160,7 @@ export class CategoryReverseHost {
  private async replay(op:string,signature:string){requireId(op);const original=await this.read<Operation>('operation',op);if(!original)return;
   if(original.signature!==signature)throw Error('操作号已绑定其他请求');return (await this.record(original.batchId)).batch;}
  private markers(p:Preview,operationId:string,batchId:string,signature:string):Parameters<Store['write']>[0]{
-  return [{table:'meta',id:key('used',p.id),update:current=>{if(current)throw Error('预检已消费');return {id:key('used',p.id),value:operationId};}},
+  return [{table:'meta',id:key('used',p.id),update:current=>{if(current||p.expires<=Date.now())throw Error('预检已消费或过期');return {id:key('used',p.id),value:operationId};}},
    {table:'meta',id:key('operation',operationId),update:current=>{if(current)throw Error('操作已记录');return {id:key('operation',operationId),value:{operationId,batchId,signature}};}}];
  }
  async start(id:string,hash:string,op:string){
