@@ -1,0 +1,156 @@
+[
+  {
+    "id": "CR01",
+    "area": "A01",
+    "input": "库选单张再关闭",
+    "expected": "无草稿写入、子任务和调用。",
+    "status": "NOT_RUN_PRODUCT"
+  },
+  {
+    "id": "CR02",
+    "area": "A01",
+    "input": "上传本地合成图选为来源",
+    "expected": "只存用户要求导入的来源；旧主样片、默认模式与参考顺序不动。",
+    "status": "NOT_RUN_PRODUCT"
+  },
+  {
+    "id": "CR03",
+    "area": "A02",
+    "input": "重复勾白模和线稿并确认",
+    "expected": "两个 jobId、不同类别、同一来源摘要；两份独立画面，零最终生图。",
+    "status": "NOT_RUN_PRODUCT"
+  },
+  {
+    "id": "CR04",
+    "area": "A02",
+    "input": "请求包含第二张图或未知分类",
+    "expected": "建批前整体拒绝；不裁切、不部分排队。",
+    "status": "NOT_RUN_PRODUCT"
+  },
+  {
+    "id": "CR05",
+    "area": "A03",
+    "input": "合法图片与两张拼接结果",
+    "expected": "验证真实单图字节；数量错误拒绝，不从返回板裁切伪造两项。",
+    "status": "NOT_RUN_PRODUCT"
+  },
+  {
+    "id": "CR06",
+    "area": "A03",
+    "input": "衣袖被遮挡、姿态未知接触点",
+    "expected": "专属结果留缺失证据；不自动推断材质、动作或写库。",
+    "status": "NOT_RUN_PRODUCT"
+  },
+  {
+    "id": "CR07",
+    "area": "A03",
+    "input": "跨类 JSON 或虚构库键",
+    "expected": "拒绝跨类别，未知库键不提供可采用控件，保留原输出供核对。",
+    "status": "NOT_RUN_PRODUCT"
+  },
+  {
+    "id": "CR08",
+    "area": "A04",
+    "input": "两个窗口重复提交同 operationId",
+    "expected": "同 payload 返回原批子号；异 payload 拒绝，远端次数不增加。",
+    "status": "NOT_RUN_PRODUCT"
+  },
+  {
+    "id": "CR09",
+    "area": "A04",
+    "input": "三项中一项确定失败",
+    "expected": "两个成功结果仍可审阅；仅重试失败一项，记新 attemptId 与原号。",
+    "status": "NOT_RUN_PRODUCT"
+  },
+  {
+    "id": "CR10",
+    "area": "A04",
+    "input": "外呼后丢回包并重启",
+    "expected": "凭原号查询，无法证明未提交时始终不重发，保留预算占用。",
+    "status": "NOT_RUN_PRODUCT"
+  },
+  {
+    "id": "CR11",
+    "area": "A04",
+    "input": "取消与成功回包交错",
+    "expected": "未发出可取消，若原号实际完成则保留结果；历史保留取消意图。",
+    "status": "NOT_RUN_PRODUCT"
+  },
+  {
+    "id": "CR12",
+    "area": "A05",
+    "input": "成功但未确认或关闭窗",
+    "expected": "分类库和当前引用均零写；重开可审阅。",
+    "status": "NOT_RUN_PRODUCT"
+  },
+  {
+    "id": "CR13",
+    "area": "A05",
+    "input": "仅保存、仅引用或两者",
+    "expected": "分别核实分类库关系数与草稿引用数为 1/0、0/1、1/1；重复确认不翻倍。",
+    "status": "NOT_RUN_PRODUCT"
+  },
+  {
+    "id": "CR14",
+    "area": "A05",
+    "input": "关闭自动录入，未选处置",
+    "expected": "确认按钮给出可选去向，不能默认为入库或附件发送。",
+    "status": "NOT_RUN_PRODUCT"
+  },
+  {
+    "id": "CR15",
+    "area": "A06",
+    "input": "变更来源、权限或专业库修订",
+    "expected": "旧输出仍可读，未经新核对不得作用到新草稿；旧授权不扩大。",
+    "status": "NOT_RUN_PRODUCT"
+  },
+  {
+    "id": "CR16",
+    "area": "A06",
+    "input": "图片和参数同源但不同用途",
+    "expected": "不同类型及输出号，分别回读创建时版本、观察证据、授权和引用。",
+    "status": "NOT_RUN_PRODUCT"
+  },
+  {
+    "id": "CR17",
+    "area": "A07",
+    "input": "旧草稿、模板、快捷捕获和一键",
+    "expected": "原默认输出、已选附件和处理依赖不变。",
+    "status": "NOT_RUN_PRODUCT"
+  },
+  {
+    "id": "CR18",
+    "area": "A07",
+    "input": "写草稿时并发编辑或撤销",
+    "expected": "拒绝过期预览；仅撤销仍属于本次的关联，不回滚手写内容。",
+    "status": "NOT_RUN_PRODUCT"
+  },
+  {
+    "id": "CR19",
+    "area": "A07",
+    "input": "备份保留与副本导入",
+    "expected": "来源／输出／引用按映射闭包验证，旧历史正文保持，损坏包零写。",
+    "status": "NOT_RUN_PRODUCT"
+  },
+  {
+    "id": "CR20",
+    "area": "A08",
+    "input": "混合单位、无报价或多一次尝试",
+    "expected": "禁止把未知算零；列表独立展示单位，超过授权或未确认零外呼。",
+    "status": "NOT_RUN_PRODUCT"
+  },
+  {
+    "id": "CR21",
+    "area": "A08",
+    "input": "本地私图无通道授权或撤权与派发交错",
+    "expected": "拦截未交接的动作，已交接者保留真实记录，按原号核对。",
+    "status": "NOT_RUN_PRODUCT"
+  },
+  {
+    "id": "CR22",
+    "area": "A08",
+    "input": "合成图本地捕获整批",
+    "expected": "逐子项只一张相同来源；不携带人物卡、额外样片或咨询历史。",
+    "status": "NOT_RUN_PRODUCT"
+  }
+]

@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "逐分类冻结与授权计量",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "childId",
+    "provider",
+    "requestedModel",
+    "processorRevision",
+    "sourceSha256",
+    "inputImageCount",
+    "initialCalls",
+    "authorizedExtraAttempts",
+    "quote",
+    "grantRef",
+    "sendEligibility"
+  ],
+  "properties": {
+    "childId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provider": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requestedModel": {
+      "type": "string",
+      "minLength": 1
+    },
+    "processorRevision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "sourceSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "inputImageCount": {
+      "const": 1
+    },
+    "initialCalls": {
+      "const": 1
+    },
+    "authorizedExtraAttempts": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "quote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "unit",
+        "upperBound",
+        "quoteRef"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "known",
+            "unknown"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "upperBound": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "quoteRef": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "known"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "unit": {
+                "type": "string",
+                "minLength": 1
+              },
+              "upperBound": {
+                "type": "number"
+              },
+              "quoteRef": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "upperBound": {
+                "type": "null"
+              },
+              "quoteRef": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "grantRef": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sendEligibility": {
+      "enum": [
+        "offline-synthetic",
+        "awaiting-grant",
+        "blocked-capability",
+        "blocked-private-source",
+        "blocked-quote",
+        "authorized"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "sendEligibility": {
+            "const": "authorized"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "grantRef": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quote": {
+            "properties": {
+              "status": {
+                "const": "known"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

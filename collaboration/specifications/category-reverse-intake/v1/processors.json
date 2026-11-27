@@ -1,0 +1,244 @@
+{
+  "schemaVersion": "category-reverse/1.0-draft",
+  "baseline": "82ec1f7c88c88d96b453fc0f1deac2726a323784",
+  "processors": [
+    {
+      "categoryId": "white",
+      "revision": 1,
+      "result": "validated-image",
+      "sourceCount": 1,
+      "outputCount": 1,
+      "capability": "image-edit",
+      "hostJobKind": "white",
+      "deliveryStatus": "existing-image-path/new-classification-required",
+      "templateRef": "professional/templates.json#white",
+      "mayAutoApply": false
+    },
+    {
+      "categoryId": "sketch",
+      "revision": 1,
+      "result": "validated-image",
+      "sourceCount": 1,
+      "outputCount": 1,
+      "capability": "image-edit",
+      "hostJobKind": "sketch",
+      "deliveryStatus": "existing-image-path/new-classification-required",
+      "templateRef": "professional/templates.json#sketch",
+      "mayAutoApply": false
+    },
+    {
+      "categoryId": "wardrobe",
+      "revision": 1,
+      "result": "category-observations.v1",
+      "sourceCount": 1,
+      "outputCount": 1,
+      "capability": "vision-to-structured-text",
+      "hostJobKind": null,
+      "deliveryStatus": "proposed-adapter",
+      "templateRef": "professional/templates.json#wardrobe",
+      "mayAutoApply": false
+    },
+    {
+      "categoryId": "hair",
+      "revision": 1,
+      "result": "category-observations.v1",
+      "sourceCount": 1,
+      "outputCount": 1,
+      "capability": "vision-to-structured-text",
+      "hostJobKind": null,
+      "deliveryStatus": "proposed-adapter",
+      "templateRef": "professional/templates.json#hair",
+      "mayAutoApply": false
+    },
+    {
+      "categoryId": "makeup",
+      "revision": 1,
+      "result": "category-observations.v1",
+      "sourceCount": 1,
+      "outputCount": 1,
+      "capability": "vision-to-structured-text",
+      "hostJobKind": null,
+      "deliveryStatus": "proposed-adapter",
+      "templateRef": "professional/templates.json#makeup",
+      "mayAutoApply": false
+    },
+    {
+      "categoryId": "pose",
+      "revision": 1,
+      "result": "category-observations.v1",
+      "sourceCount": 1,
+      "outputCount": 1,
+      "capability": "vision-to-structured-text",
+      "hostJobKind": null,
+      "deliveryStatus": "proposed-adapter",
+      "templateRef": "professional/templates.json#pose",
+      "mayAutoApply": false
+    },
+    {
+      "categoryId": "scene",
+      "revision": 1,
+      "result": "category-observations.v1",
+      "sourceCount": 1,
+      "outputCount": 1,
+      "capability": "vision-to-structured-text",
+      "hostJobKind": null,
+      "deliveryStatus": "proposed-adapter",
+      "templateRef": "professional/templates.json#scene",
+      "mayAutoApply": false
+    },
+    {
+      "categoryId": "prop",
+      "revision": 1,
+      "result": "category-observations.v1",
+      "sourceCount": 1,
+      "outputCount": 1,
+      "capability": "vision-to-structured-text",
+      "hostJobKind": null,
+      "deliveryStatus": "proposed-adapter",
+      "templateRef": "professional/templates.json#prop",
+      "mayAutoApply": false
+    },
+    {
+      "categoryId": "lighting",
+      "revision": 1,
+      "result": "category-observations.v1",
+      "sourceCount": 1,
+      "outputCount": 1,
+      "capability": "vision-to-structured-text",
+      "hostJobKind": null,
+      "deliveryStatus": "proposed-adapter",
+      "templateRef": "professional/templates.json#lighting",
+      "mayAutoApply": false
+    },
+    {
+      "categoryId": "composition",
+      "revision": 1,
+      "result": "category-observations.v1",
+      "sourceCount": 1,
+      "outputCount": 1,
+      "capability": "vision-to-structured-text",
+      "hostJobKind": null,
+      "deliveryStatus": "proposed-adapter",
+      "templateRef": "professional/templates.json#composition",
+      "mayAutoApply": false
+    }
+  ],
+  "immutableChildSnapshot": {
+    "required": [
+      "batchId",
+      "childId",
+      "categoryId",
+      "sourceAssetId",
+      "sourceImageSha256",
+      "sourceRole",
+      "processorRevision",
+      "templateId",
+      "templateRevision",
+      "expandedPrompt",
+      "instructionDigest",
+      "provider",
+      "requestedModel",
+      "capability",
+      "outputSchema",
+      "authorizedUse",
+      "sourceSendGrant",
+      "budgetDecision",
+      "createdAt"
+    ],
+    "sourceRole": "sole-source",
+    "observedModel": "receipt-only; otherwise UNKNOWN",
+    "canonicalEncoding": "RFC 8785 UTF-8, SHA-256"
+  },
+  "operations": {
+    "preflight": {
+      "mutates": false
+    },
+    "start": {
+      "idempotency": "clientOperationId + immutable request digest",
+      "writes": [
+        "batch",
+        "children",
+        "operationReceipt"
+      ],
+      "externalCallsBeforeCommit": 0
+    },
+    "check": {
+      "mutates": "status/readback only",
+      "maySubmit": false
+    },
+    "retryOne": {
+      "requires": [
+        "confirmed-terminal-or-proven-never-submitted",
+        "new-explicit-approval",
+        "parentAttemptId",
+        "newAttemptId"
+      ],
+      "siblingSubmissions": 0
+    },
+    "accept": {
+      "requires": [
+        "outputId",
+        "outputRevision",
+        "purpose",
+        "authorization",
+        "disposition",
+        "operationId"
+      ],
+      "dispositions": [
+        "save",
+        "reference",
+        "both"
+      ],
+      "idempotency": "outputId+outputRevision+decisionOperationId"
+    }
+  },
+  "attemptStates": {
+    "planned": [
+      "queued",
+      "cancelled"
+    ],
+    "queued": [
+      "dispatching",
+      "cancelled",
+      "failed"
+    ],
+    "dispatching": [
+      "running",
+      "pendingCheck",
+      "failed"
+    ],
+    "running": [
+      "awaitingReview",
+      "failed",
+      "pendingCheck",
+      "cancelling"
+    ],
+    "cancelling": [
+      "cancelled",
+      "awaitingReview",
+      "pendingCheck",
+      "failed"
+    ],
+    "pendingCheck": [
+      "running",
+      "awaitingReview",
+      "failed",
+      "cancelled"
+    ],
+    "awaitingReview": [
+      "accepted",
+      "dismissed"
+    ],
+    "accepted": [],
+    "dismissed": [],
+    "failed": [],
+    "cancelled": []
+  },
+  "forbidden": [
+    "private-source-egress",
+    "image-cropping-as-classification",
+    "automatic-retry",
+    "silent-provider-fallback",
+    "automatic-owner-write"
+  ]
+}

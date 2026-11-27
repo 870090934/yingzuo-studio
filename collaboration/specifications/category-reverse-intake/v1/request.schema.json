@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "分类操作提案 v1：调用方只提供意图，冻结与权限由可信后台读取",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "sourceAssetId",
+        "categories"
+      ],
+      "properties": {
+        "op": {
+          "const": "preview"
+        },
+        "sourceAssetId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "white",
+              "sketch",
+              "wardrobe",
+              "hair",
+              "makeup",
+              "pose",
+              "scene",
+              "prop",
+              "lighting",
+              "composition"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 10,
+          "uniqueItems": true
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "operationId",
+        "previewId",
+        "previewDigest"
+      ],
+      "properties": {
+        "op": {
+          "const": "start"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "previewId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "previewDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "batchId",
+        "childId",
+        "attemptId"
+      ],
+      "properties": {
+        "op": {
+          "enum": [
+            "check",
+            "cancel"
+          ]
+        },
+        "batchId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "childId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attemptId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "operationId",
+        "childId",
+        "previousAttemptId",
+        "previewDigest"
+      ],
+      "properties": {
+        "op": {
+          "const": "retry-one"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "childId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "previousAttemptId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "previewDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "operationId",
+        "outputId",
+        "outputRevision",
+        "disposition",
+        "previewDigest"
+      ],
+      "properties": {
+        "op": {
+          "const": "accept"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outputId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outputRevision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "disposition": {
+          "enum": [
+            "save",
+            "reference",
+            "both"
+          ]
+        },
+        "previewDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+# 操作与回执
+
+```mermaid
+stateDiagram-v2
+  [*] --> planned
+  planned --> queued: 本批明确确认并一次落盘
+  queued --> dispatching: 排他领取尝试
+  dispatching --> running: 回读原请求
+  running --> awaitingReview: 实际输出通过类型与内容校验
+  running --> cancelling
+  cancelling --> pendingCheck: 外部取消不确定
+  dispatching --> pendingCheck: 交接不确定
+  running --> pendingCheck: 丢回包或重启
+  pendingCheck --> running: 原号仍在运行
+  pendingCheck --> awaitingReview: 原号已完成
+  pendingCheck --> failed: 权威终态失败
+  pendingCheck --> cancelled: 权威终态取消
+  awaitingReview --> accepted: 处置事务成功
+  awaitingReview --> dismissed: 明确放弃本结果
+```
+
+完整允许边见 processors.json。队列尚未交接时取消可直接落盘；交接之后只记录取消意图，回到原通道核对。供应商已完成时仍展示实际结果供确认。成功仅表示该分类结果可审阅，和用户已入库分开计数。
+
+**幂等与恢复。** 预览不排队。调用方为本批生成稳定 operationId；宿主按唯一索引在一次事务内写操作摘要、批次、全部子项。相同 ID 同内容返回原号，同 ID 异内容拒绝。两个窗口竞态只一个提交成功。分类的摘要纳入来源字节、冻结指令、分类、模型、版本与权限；选项顺序只决定显示顺序，不重复建项。每项在外呼前先持久写派发意图及原通道关联号；若通道不能按稳定键去重或核对，遇到交接窗口崩溃须停在 pendingCheck，不臆断未提交。查询及重开详情不会启动新调用。
+
+**失败后的单项重试。** 权威失败、确认取消或可证未发出才允许重试；新尝试显式关联旧尝试与新授权，保留旧快照和费用，不触碰成功兄弟。输出格式错误保留原作业为失败，不自动再请求。重试沿用旧冻结；需换图、模型或模板时建新预览。重启后分别读子项，聚合完成/失败/待核对/取消计数；部分完成可先审阅，不把整批纳入重试。接受回执丢失查询原处置号。库写入成功、草稿写入失败不应冒称“两者”成功；同存储采用原子写，不能证明跨存储原子性即禁用两者。
