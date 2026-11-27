@@ -63,6 +63,8 @@ export function ExperienceShell(props:ExperienceShellProps){
   const visibleIndices=visibleRegions.map(region=>regionOrder.indexOf(region));
   const toolsReason=blockedReason(tools.settings,tools.search,tools.notices);
   const headerReason=id+'-tools-reason';
+  const generationShortcut=props.shortcuts?.generation;
+  const generationKey=generationShortcut==='KeyG'?'Alt+Shift+G':generationShortcut==='KeyJ'?'Alt+Shift+J':undefined;
 
   useLayoutEffect(()=>{
     const container=root.current;
@@ -142,10 +144,21 @@ export function ExperienceShell(props:ExperienceShellProps){
     focusLater('[data-yz-restore="'+region+'"]');
   }
   function handleKey(event:KeyboardEvent<HTMLDivElement>){
-    if(event.key!=='Escape'||event.defaultPrevented||event.nativeEvent.isComposing||event.nativeEvent.keyCode===229||
-      !professional||page!=='workbench'||root.current?.ownerDocument.querySelector('dialog[open], [popover]:popover-open'))return;
+    if(event.defaultPrevented||event.nativeEvent.isComposing||event.nativeEvent.keyCode===229||
+      page!=='workbench'||root.current?.ownerDocument.querySelector('dialog[open], [popover]:popover-open'))return;
+    if(event.key==='Escape'&&professional){
+      event.preventDefault();
+      leaveProfessional();
+      return;
+    }
+    if(!generationKey||event.code!==generationShortcut||!event.altKey||!event.shiftKey||event.ctrlKey||event.metaKey||
+      event.repeat||!(event.target instanceof HTMLElement)||event.target.isContentEditable||
+      event.target.closest('input,textarea,select,[role="textbox"],[role="combobox"]'))return;
+    const button=root.current?.querySelector<HTMLButtonElement>('#'+CSS.escape(id+'-generate-button'));
+    if(!button||button.disabled)return;
     event.preventDefault();
-    leaveProfessional();
+    button.scrollIntoView({block:'nearest'});
+    focusVisible(button);
   }
 
   function adjust(first:number,second:number,delta:number,visible:readonly number[],frameWidth:number){
@@ -191,6 +204,15 @@ export function ExperienceShell(props:ExperienceShellProps){
             </label>)}
           </fieldset>
           {surface.toolbar}
+          {props.shortcuts&&<select aria-label="定位生成按钮的快捷键" value={props.shortcuts.generation}
+            onChange={event=>{
+              const value=event.target.value;
+              if(value==='off'||value==='KeyG'||value==='KeyJ')props.shortcuts?.setGeneration(value);
+            }}>
+            <option value="off">快捷定位生成 · 关闭</option>
+            <option value="KeyG">定位生成 · Alt+Shift+G</option>
+            <option value="KeyJ">定位生成 · Alt+Shift+J</option>
+          </select>}
           <select aria-label="布局预设" value="" onChange={event=>{
             const preset=event.target.value;
             updateLayout(scope,current=>({...current,weights:preset==='balanced'?current.weights.map(()=>1):
@@ -222,7 +244,7 @@ export function ExperienceShell(props:ExperienceShellProps){
           onSide={side=>updateLayout(region,current=>({...current,[side]:current[side]===false}),true)}
           onResize={adjust} onCommit={()=>persistLayout(region)}/>)}
       </div>
-      <ExecutionDock dock={dock} id={id}/>
+      <ExecutionDock dock={dock} id={id} generationKey={generationKey}/>
     </main>
     {hostedPages.filter(item=>mountedPages.has(item)).map(item=><HostedPage key={item} name={item}
       active={page===item} render={props.pages[item]} intent={entryPage===item?entryIntent??'browse':'browse'}
@@ -234,7 +256,7 @@ function blockedReason(...commands:(ExperienceCommand|undefined)[]){
   return [...new Set(commands.flatMap(command=>command&&!command.available?[command.reason]:[]))].join(' · ');
 }
 
-function ExecutionDock({dock,id}:{dock:ExperienceShellProps['dock'];id:string}){
+function ExecutionDock({dock,id,generationKey}:{dock:ExperienceShellProps['dock'];id:string;generationKey?:string}){
   const toolsReason=blockedReason(dock.reverse,dock.preview,dock.tasks);
   const reasons=Object.entries(dock.execution).flatMap(([key,command])=>{
     if(command.available)return [];
@@ -253,7 +275,8 @@ function ExecutionDock({dock,id}:{dock:ExperienceShellProps['dock'];id:string}){
       <div className="yz-x-actions">
         <CommandButton command={dock.execution.prepare} label={executionLabels.prepare} reasonId={id+'-exec-prepare'}/>
         <CommandButton command={dock.execution.pipeline} label={executionLabels.pipeline} reasonId={id+'-exec-pipeline'}/>
-        <CommandButton command={dock.execution.generate} label={dock.generateLabel} reasonId={id+'-exec-generate'} primary/>
+        <CommandButton command={dock.execution.generate} label={dock.generateLabel} reasonId={id+'-exec-generate'}
+          id={id+'-generate-button'} keyShortcut={generationKey} primary/>
       </div>
     </div>
   </footer>;

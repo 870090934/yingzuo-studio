@@ -5,5 +5,5 @@ export {ExperienceLibraries} from './ExperienceLibraries';
 export {ExperienceNotices,ExperienceSearch} from './ExperienceActivity';
 export type {
   ExecutionIntent,ExperienceCommand,ExperienceEntryIntent,ExperienceLayout,ExperiencePage,
-  ExperienceRegionSlot,ExperienceShellProps,ExperienceSurfaceContext,ExperienceTheme,LayoutScope,WorkbenchRegion,
+  ExperienceRegionSlot,ExperienceShellProps,ExperienceSurfaceContext,ExperienceTheme,GenerationShortcut,LayoutScope,WorkbenchRegion,
 } from './contract';
