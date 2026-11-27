@@ -288,6 +288,12 @@ test('reviewed preparation freezes only the selected model overrides and consume
  const preview=(routes:unknown,request=q)=>manager.previewPreparation(request,[...stages],false,routes);
  try{
   const basis=structuredClone(prefs);
+  const reverse={...q,reverseTemplateId:'reverse-visual-structure',variables:{'精度':'高','变体':''}};
+  const summary=await manager.previewPreparation(reverse,['reverse'],false,{});
+  assert.equal(summary.rows[0].output,'prompt+sections');
+  assert.deepEqual(summary.rows[0].variables?.map(v=>[v.key,v.value,v.from]),[['精度','高','explicit'],['变体','','explicit']]);
+  const defaults=await manager.previewPreparation({...reverse,variables:undefined},['reverse'],false,{});
+  assert.deepEqual(defaults.rows[0].variables?.map(v=>v.from),['default','default']);
   const inherited=await preview({});
   assert.deepEqual(inherited.rows.map(r=>r.binding?.level),['capability-default','capability-default','function-default']);
   await assert.rejects(preview(routing),/2000/);

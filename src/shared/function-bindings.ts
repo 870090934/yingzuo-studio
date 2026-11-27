@@ -30,7 +30,7 @@ export function readFunctionDefaults(value:unknown):FunctionDefaults{
 export function freezeImageRoute(id:ImageFunction,provider:Provider,prefs:Preferences,explicit?:EvolinkOptions){
   if(provider!=='evolink')return {};
   const configured=prefs.functionDefaults?.images[id];
-  if(!configured)return {evolink:evolinkOptions(explicit??prefs.evolink)};
+  if(!configured)return {evolink:explicit===undefined?evolinkOptions(prefs.evolink):strictImageOptions(explicit)};
   const binding:FrozenImageBinding={functionId:id,revision:prefs.functionDefaults!.revision,connectionId:'evolink',level:explicit?'explicit-stage':'function-default'};
   return {functionBinding:binding,evolink:strictImageOptions(explicit??configured)};
 }

@@ -63,6 +63,16 @@ try{
   assert.equal(Object.keys(describe.functions).length,7);assert.equal(describe.defaults.revision,3);
   const probe=await send('functionBindings.probe',{functionId:'reverse'});
   assert.deepEqual(probe,{schema:1,functionId:'reverse',connectionId:'evolink',accountStatus:'unavailable',keyConfigured:null,modelExecution:'unverified',quote:null});
+  if(!describe.durableSettingsReceipt)await send('portraitLook.open',{schema:2});
+  const original={operationId:'settings-one',functionId:'decompose',expectedRevision:3,options:{model:'gpt-image-2',resolution:'2K',quality:'high'}};
+  const saved=await send('functionBindings.save',original);
+  assert.deepEqual(await send('functionBindings.save',original),saved);
+  const undone=await send('functionBindings.undo',{operationId:'settings-inverse',undoOf:'settings-one',expectedRevision:saved.revision});
+  assert.equal(undone.current,null);
+  await p.reload();
+  assert.deepEqual(await send('functionBindings.check',{operationId:'settings-inverse'}),undone);
+  const afterUndo=(await send('functionBindings.describe')).defaults;
+  assert.deepEqual(afterUndo.images,describe.defaults.images);
   const gpt={model:'gpt-image-2',resolution:'4K',quality:'high'};
   const seed={model:'doubao-seedream-5.5',resolution:'2K',quality:'medium'};
   const template=await send('template.save',{template:{...before.templates[0],id:'',kind:'generation',name:'阶段路由合成配方',
@@ -86,9 +96,9 @@ try{
   await assert.rejects(send('job.prepare',{...command,operationId:'stale-second'}),/变化/);
   assert.equal(await send('job.checkPreparation',{operationId:'stale-second'}),null);
   const state=await send('state');assert.equal(state.jobs.length,countBefore+2);
-  assert.deepEqual(state.prefs.functionDefaults,describe.defaults);
+  assert.deepEqual(state.prefs.functionDefaults,afterUndo);
   await writeFile(join(root,'reviewed-routing.json'),JSON.stringify({probe,inputs:fields.outputs,rows:prepared.rows,receipt,
-   settingsRevision:describe.defaults.revision,replayedOriginalIds:true,staleRevisionRejected:true,
+   settingsRevision:afterUndo.revision,settingsUndoAfterReload:undone,replayedOriginalIds:true,staleRevisionRejected:true,
    actualVendorCalls:0,externalRequests:external.length,pageErrors:errors.length},null,2));
  }
  assert.deepEqual(external,[]);assert.deepEqual(errors,[]);

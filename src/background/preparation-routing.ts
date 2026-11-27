@@ -1,4 +1,4 @@
-import {resolveRecipeRoute,type RouteBinding} from '../shared/recipe-precedence';
+import {resolveRecipeContent,resolveRecipeRoute,type RouteBinding} from '../shared/recipe-precedence';
 import {draftSignature} from '../shared/draft-comparison';
 import {evolinkOptions} from '../shared/evolink';
 import {readPreparationRouting,readPreparationRoutes,strictImageOptions,type FrozenImageBinding,type PreparationImageStage} from '../shared/function-bindings';
@@ -29,8 +29,19 @@ export async function bindPreparation(plan:PreparationPlan,request:CreateRequest
  const declaration=await preparationRecipe(plan.outputs,!!plan.generation,request.reverseTemplateId,templates,prefs);
  const rows=stages.map(({id,snapshot})=>{
    const connectionId=snapshot.provider??'codex';
-   if(id==='reverse')return {stage:id,connectionId,model:snapshot.reverseModel??null,
-     output:snapshot.reverseTemplate?.instruction.includes(ANALYSIS_FORMAT)?'prompt+sections':'prompt'};
+   if(id==='reverse'){
+     const template=snapshot.reverseTemplate;
+     const variables=(template?.variables??[]).map(def=>{
+       const supplied=snapshot.variables[def.key];
+       const source:'professional-or-manual'|'explicit'=request.variables===undefined?'professional-or-manual':'explicit';
+       const selected=resolveRecipeContent([...(supplied===undefined?[]:[{level:source,value:supplied}]),
+         {level:'default',value:def.defaultValue}]);
+       if(selected.state!=='selected')throw Error('模板变量需要重新核对');
+       return {key:def.key,required:def.required,value:selected.value,from:selected.from};
+     });
+     return {stage:id,connectionId,model:snapshot.reverseModel??null,variables,
+       output:template?.instruction.includes(ANALYSIS_FORMAT)?'prompt+sections':'prompt'};
+   }
    const temporary=routing.stages?.[id],specific=policy?.stages?.[id];
    if(connectionId!=='evolink'){
      if(temporary||specific||policy?.default||request.evolink!==undefined)throw Error('所选通道没有此阶段模型适配');

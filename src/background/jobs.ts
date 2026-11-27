@@ -364,7 +364,35 @@ export class JobManager {
   }
   job.waitingForService=false;await this.save(job);return true;
  }
- private async cancelInner(id:string,expectedAttempt?:string):Promise<void>{const j=await this.db.get('jobs',id);checkAttempt(j,expectedAttempt);if(!j||!ACTIVE_STATUSES.has(j.status)&&j.status!=='interrupted')return;this.cancelling.add(id);j.stage='正在取消，等待通道确认';await this.save(j);const nativeId=j.nativeId??j.nativeReverseId;if(nativeId){try{const remote=await this.connection(j).cancel(nativeId);if(remote.evolinkReceipt)j.evolinkReceipt=remote.evolinkReceipt;if(remote.state==='done'){this.cancelUncertain.delete(id);if(await this.settleProfessionalReply(j,remote))return;if(j.nativeId){await this.finish(j,remote);return;}applyReverseResult(j,remote.text);if(j.kind==='reverse'&&j.reversePrompt){j.status='done';j.stage='反推完成';j.error=undefined;j.waitingForService=false;await this.save(j);return;}}else if(remote.state!=='cancelled')throw new Error(remote.error||'生成通道未确认取消，请先核对结果');}catch(e){this.cancelUncertain.add(id);j.status='interrupted';j.stage='取消结果未知，请重新核对';j.error=(e as Error).message;await this.save(j);return;}}this.cancelUncertain.delete(id);j.status='cancelled';j.stage='已取消';j.error=undefined;j.waitingForService=false;await this.save(j);this.onChange();}
+ private async cancelInner(id:string,expectedAttempt?:string):Promise<void>{
+  const j=await this.db.get('jobs',id);
+  checkAttempt(j,expectedAttempt);
+  if(!j||!ACTIVE_STATUSES.has(j.status)&&j.status!=='interrupted')return;
+  this.cancelling.add(id);j.stage='正在取消，等待通道确认';await this.save(j);
+  const nativeId=j.nativeId??j.nativeReverseId;
+  if(nativeId){
+   try{
+    const remote=await this.connection(j).cancel(nativeId);
+    if(remote.evolinkReceipt)j.evolinkReceipt=remote.evolinkReceipt;
+    if(remote.state==='done'){
+     this.cancelUncertain.delete(id);
+     if(await this.settleProfessionalReply(j,remote))return;
+     if(j.nativeId){await this.finish(j,remote);return;}
+     if(!remote.text?.trim())throw Error('反推没有返回有效提示词');
+     applyReverseResult(j,remote.text);
+     if(j.kind==='reverse'){
+      j.status='done';j.stage='反推完成';j.error=undefined;j.waitingForService=false;
+      await this.save(j);return;
+     }
+    }else if(remote.state!=='cancelled')throw Error(remote.error||'生成通道未确认取消，请先核对结果');
+   }catch(error){
+    this.cancelUncertain.add(id);j.status='interrupted';j.stage='取消结果未知，请重新核对';
+    j.error=(error as Error).message;await this.save(j);return;
+   }
+  }
+  this.cancelUncertain.delete(id);j.status='cancelled';j.stage='已取消';j.error=undefined;j.waitingForService=false;
+  await this.save(j);this.onChange();
+ }
  async retry(id:string):Promise<void>{
   await this.executions.get(id);
   const j=await this.db.get('jobs',id);if(!j)throw new Error('找不到任务');if(!['failed','cancelled'].includes(j.status))throw new Error('请先核对中断任务，或等待当前任务结束');
