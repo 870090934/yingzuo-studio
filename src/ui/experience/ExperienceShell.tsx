@@ -102,13 +102,14 @@ export function ExperienceShell(props:ExperienceShellProps){
     });
   },[]);
 
-  const movePage=useCallback((next:ExperiencePage)=>{
+  const movePage=useCallback((next:ExperiencePage,opener?:HTMLElement|null)=>{
     setPage(next);
     setMountedPages(current=>current.has(next)?current:new Set([...current,next]));
     props.onPageChange?.(next);
-    focusLater('[data-yz-page-heading="'+next+'"]');
+    focusLater('[data-yz-page-heading="'+next+'"]',opener);
   },[props.onPageChange,focusLater]);
   const entryPage=props.pageEntry?.page,entryIntent=props.pageEntry?.intent,entryOrigin=props.pageEntry?.origin;
+  const returnToWorkbench=useCallback(()=>movePage('workbench',entryOrigin),[movePage,entryOrigin]);
   const observedEntry=useRef<{page:ExperiencePage;intent?:ExperienceEntryIntent;origin?:HTMLElement|null}|undefined>(undefined);
   useEffect(()=>{
     const previous=observedEntry.current;
@@ -215,7 +216,7 @@ export function ExperienceShell(props:ExperienceShellProps){
           visible={page==='workbench'&&(professional?professional===region:visibleRegions.includes(region))}
           collapsed={professional?professional!==region:!visibleRegions.includes(region)}
           professional={professional===region} layout={layouts[region]} slot={regions[region]}
-          showDivider={three} divider={divider(region)} focusLater={focusLater}
+          showDivider={three} divider={divider(region)} focusLater={focusLater} returnToWorkbench={returnToWorkbench}
           canCollapse={visibleRegions.length>1}
           onMaximize={trigger=>maximize(region,trigger)} onCollapse={()=>collapse(region)}
           onSide={side=>updateLayout(region,current=>({...current,[side]:current[side]===false}),true)}
@@ -225,7 +226,7 @@ export function ExperienceShell(props:ExperienceShellProps){
     </main>
     {hostedPages.filter(item=>mountedPages.has(item)).map(item=><HostedPage key={item} name={item}
       active={page===item} render={props.pages[item]} intent={entryPage===item?entryIntent??'browse':'browse'}
-      onFocus={focusLater}/>)}
+      onFocus={focusLater} returnToWorkbench={returnToWorkbench}/>)}
   </div>;
 }
 
@@ -262,18 +263,18 @@ type FocusLater=(selector?:string,opener?:HTMLElement|null,scroll?:boolean)=>voi
 
 function surfaceContext(
   scope:ExperienceSurfaceContext['scope'],visible:boolean,entryIntent:ExperienceEntryIntent,
-  element:()=>HTMLElement|null,selector:string,onFocus:FocusLater,
+  element:()=>HTMLElement|null,selector:string,onFocus:FocusLater,returnToWorkbench:()=>void,
 ):ExperienceSurfaceContext{
-  return {scope,visible,entryIntent,getScrollHost:element,restoreFocus:opener=>onFocus(selector,opener)};
+  return {scope,visible,entryIntent,getScrollHost:element,restoreFocus:opener=>onFocus(selector,opener),returnToWorkbench};
 }
 
-function HostedPage({name,active,render,intent,onFocus}:{
+function HostedPage({name,active,render,intent,onFocus,returnToWorkbench}:{
   name:Exclude<ExperiencePage,'workbench'>;active:boolean;render(context:ExperienceSurfaceContext):ReactNode;
-  intent:ExperienceEntryIntent;onFocus:FocusLater;
+  intent:ExperienceEntryIntent;onFocus:FocusLater;returnToWorkbench():void;
 }){
   const [scrollHost,setScrollHost]=useState<HTMLDivElement|null>(null);
   const context=useMemo(()=>surfaceContext(name,active,intent,()=>scrollHost,
-    '[data-yz-page-heading="'+name+'"]',onFocus),[name,active,intent,scrollHost,onFocus]);
+    '[data-yz-page-heading="'+name+'"]',onFocus,returnToWorkbench),[name,active,intent,scrollHost,onFocus,returnToWorkbench]);
   return <main hidden={!active} className="yz-x-hosted-page">
     <h1 tabIndex={-1} data-yz-page-heading={name}>{pageNames[name]}</h1>
     <div className="yz-x-page-scroll" ref={setScrollHost}>{scrollHost&&render(context)}</div>
@@ -281,19 +282,19 @@ function HostedPage({name,active,render,intent,onFocus}:{
 }
 
 function RegionFrame({
-  id,region,visible,collapsed,professional,layout,slot,showDivider,divider,focusLater,canCollapse,
+  id,region,visible,collapsed,professional,layout,slot,showDivider,divider,focusLater,returnToWorkbench,canCollapse,
   onMaximize,onCollapse,onSide,onResize,onCommit,
 }:{
   id:string;region:WorkbenchRegion;visible:boolean;collapsed:boolean;professional:boolean;
   layout:ExperienceLayout;slot:ExperienceShellProps['regions'][WorkbenchRegion];showDivider:boolean;divider?:ReactNode;
-  focusLater:FocusLater;canCollapse:boolean;
+  focusLater:FocusLater;returnToWorkbench():void;canCollapse:boolean;
   onMaximize(trigger:HTMLElement):void;onCollapse():void;onSide(side:'leftVisible'|'rightVisible'):void;
   onResize(first:number,second:number,delta:number,visible:readonly number[],width:number):void;onCommit():void;
 }){
   const [scrollHost,setScrollHost]=useState<HTMLDivElement|null>(null);
   const frame=useRef<HTMLDivElement>(null);
   const context=useMemo(()=>surfaceContext(region,visible,'browse',()=>scrollHost,
-    '[data-yz-heading="'+region+'"]',focusLater),[region,visible,scrollHost,focusLater]);
+    '[data-yz-heading="'+region+'"]',focusLater,returnToWorkbench),[region,visible,scrollHost,focusLater,returnToWorkbench]);
   const {content,left,right}=scrollHost?slot(context):{content:null};
   const leftVisible=professional&&left!=null&&layout.leftVisible!==false;
   const rightVisible=professional&&right!=null&&layout.rightVisible!==false;

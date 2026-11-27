@@ -39,7 +39,8 @@ function Fixture(){
   bridge.changeWidth=width=>setWidth(width);
   const regions:ExperienceShellProps['regions']={
     director:()=>({content:<label>导演输入<textarea/></label>,left:<p>会话</p>,right:<p>建议</p>}),
-    references:()=>({content:<label>参考筛选<input value={filter} onChange={event=>setFilter(event.target.value)}/></label>,left:<p>来源</p>,right:<p>详情</p>}),
+    references:()=>({content:<><label>参考筛选<input value={filter} onChange={event=>setFilter(event.target.value)}/></label>
+      <button type="button" onClick={event=>setEntry({page:'assets',intent:'pickForWorkbench',origin:event.currentTarget})}>选择原素材</button></>,left:<p>来源</p>,right:<p>详情</p>}),
     config:()=>({content:<p>专业现值</p>,left:<p>方案</p>,right:<p>参数</p>}),
     editor:context=>({content:<><label>现有正文<textarea value={note} onChange={event=>setNote(event.target.value)}/></label><Probe label="编辑区域" context={context}/></>,left:<p>段落</p>,right:<p>执行预览</p>}),
     works:()=>({content:<p>原历史任务</p>,left:<p>导航</p>,right:<p>冻结</p>}),
@@ -51,7 +52,7 @@ function Fixture(){
       regions={regions} pages={{
         libraries:context=><Probe label="原专业浏览" context={context}/>,
         characters:context=><Probe label="原人物选择" context={context}/>,
-        assets:context=><Probe label="原资产选择" context={context}/>,
+        assets:context=><><Probe label="原资产选择" context={context}/><button type="button" onClick={context.returnToWorkbench}>返回创作</button></>,
       }}
       tools={{settings:command('settings'),search:{available:false,reason:'已授权索引尚未接入'}}}
       dock={{scopeText:'示例显示范围',generateLabel:mode==='series'?'拍一套':'生成',

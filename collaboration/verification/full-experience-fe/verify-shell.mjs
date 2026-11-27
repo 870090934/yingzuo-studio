@@ -87,7 +87,12 @@ try{
   assert.equal(await editor.inputValue(),'保留这段手稿');
   await page.evaluate(()=>window.experienceProof.bindAssets());
   await page.getByText('原资产选择 · pickForWorkbench · 可见').waitFor();
-  await mainNav.getByRole('button',{name:'工作台',exact:true}).click();
+  await page.getByRole('button',{name:'返回创作',exact:true}).click();
+  await page.waitForFunction(()=>document.activeElement?.dataset.yzPageHeading==='workbench');
+  await page.getByRole('button',{name:'选择原素材',exact:true}).click();
+  await page.getByText('原资产选择 · pickForWorkbench · 可见').waitFor();
+  await page.getByRole('button',{name:'返回创作',exact:true}).click();
+  await page.waitForFunction(()=>document.activeElement?.textContent==='选择原素材');
 
   const widths=[];
   for(const width of [375,570,760,970,1024,1180,1440,1600]){
@@ -128,7 +133,7 @@ try{
   assert.ok(Math.abs((await geometry()).width-widened)<4);
   assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
   const report={scope:'真实 React 外壳、isolated props 夹具，无扩展后台',chromium:browser.version(),widths,
-    technical:{fiveSpaces:true,scrollHost:true,entryIntent:true,originalFocus:true,persistentLayout:true,containerWidth:true,originalCommandCallbacks:true,noExecutionDuringNavigation:true},
+    technical:{fiveSpaces:true,scrollHost:true,entryIntent:true,originalFocus:true,returnToWorkbench:true,persistentLayout:true,containerWidth:true,originalCommandCallbacks:true,noExecutionDuringNavigation:true},
     externalRequests:external.length,errors};
   await writeFile(join(out,'shell-browser.json'),JSON.stringify(report,null,2)+'\n');
   console.log(JSON.stringify(report,null,2));
