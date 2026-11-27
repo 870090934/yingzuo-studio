@@ -1,5 +1,5 @@
-import {useId,useLayoutEffect,useRef,useState,type RefObject} from 'react';
-import type {AgentPlan,AgentTransactions,DiffRow,Edit,PlanApproval,TransactionPreview,TransactionReceipt,TxReason} from '../../shared/global-agent-g2';
+import {useId,useLayoutEffect,useRef,useState,type ReactNode,type RefObject} from 'react';
+import type {AgentPlan,AgentTransactions,DiffRow,DirectorUndoPreview,DirectorUndoReceipt,DirectorUndoTransactions,Edit,PlanApproval,TransactionPreview,TransactionReceipt,TxReason} from '../../shared/global-agent-g2';
 import {photographyLibraries} from '../../shared/parameter-catalog';
 import type {AgentSessionView} from './view';
 
@@ -8,7 +8,7 @@ export type PlanTransactionPort = Pick<AgentTransactions,'preview'|'check'> & {
   confirm:AgentTransactions['apply'];
 };
 
-export type ActivePlanTransaction = {plan:AgentPlan;port:PlanTransactionPort;canCheck?:boolean;undoUnavailableReason?:string};
+export type ActivePlanTransaction = {plan:AgentPlan;port:PlanTransactionPort;canCheck?:boolean;undo?:DirectorUndoTransactions};
 type Preview = {binding:string;value:TransactionPreview};
 type Operation = {binding:string;sessionId:string;approval:PlanApproval;preview:TransactionPreview}
   & ({stage:'submitting'|'unknown'}|{stage:'applied';receipt:TransactionReceipt}|{stage:'refused';reason:TxReason});
@@ -44,7 +44,7 @@ function matches(receipt:TransactionReceipt,operation:Operation){
     &&receipt.planId===operation.preview.planId&&receipt.planRevision===operation.preview.planRevision;
 }
 
-function TransactionDiff({rows}:{rows:readonly DiffRow[]}){
+function TransactionDiff({rows,inverse=false}:{rows:readonly DiffRow[];inverse?:boolean}){
   const groups=new Map<string,DiffRow[]>();
   for(const row of rows){
     const group=groups.get(row.owner);
@@ -55,15 +55,18 @@ function TransactionDiff({rows}:{rows:readonly DiffRow[]}){
     <h4>{ownerLabel(owner)}</h4>
     {items.map(row=><article className="creative-agent-difference" key={row.id}>
       <strong>{fieldLabel(row)}{row.instanceId?' · '+row.instanceId:''}</strong>
-      <dl><div><dt>草稿原值</dt><dd>{readValue(row.before,row)}</dd></div><div><dt>采用值</dt><dd>{readValue(row.after,row)}</dd></div></dl>
-      <p>配置器原值 {readValue(row.editorBefore,row)} · 记录 r{row.ownerRevision} · 参数库 {row.libraryVersion}</p>
-      {row.ratio&&<p>关联画幅 {row.ratio.before} → {row.ratio.after}</p>}
-      {row.editorPreset&&<p>关联配置器预设 {row.editorPreset.before} → 自定义</p>}
+      <dl><div><dt>{inverse?'当前采用值':'草稿原值'}</dt><dd>{readValue(inverse?row.after:row.before,row)}</dd></div>
+        <div><dt>{inverse?'草稿恢复值':'采用值'}</dt><dd>{readValue(inverse?row.before:row.after,row)}</dd></div></dl>
+      <p>{inverse?'配置器恢复为':'配置器原值'} {readValue(row.editorBefore,row)}{!inverse&&` · 记录 r${row.ownerRevision} · 参数库 ${row.libraryVersion}`}</p>
+      {row.ratio&&<p>关联画幅 {inverse?row.ratio.after:row.ratio.before} → {inverse?row.ratio.before:row.ratio.after}</p>}
+      {row.editorPreset&&<p>关联配置器预设 {inverse?'自定义 → '+row.editorPreset.before:row.editorPreset.before+' → 自定义'}</p>}
     </article>)}
   </section>)}</div>;
 }
 
-function Confirmation({preview,cancel,commit,fallback}:{preview:TransactionPreview;cancel:()=>void;commit:()=>void;fallback:RefObject<HTMLHeadingElement|null>}){
+function Confirmation({title,summary,confirmLabel,children,cancel,commit,fallback}:{
+  title:string;summary:string;confirmLabel:string;children:ReactNode;cancel:()=>void;commit:()=>void;fallback:RefObject<HTMLElement|null>;
+}){
   const dialog=useRef<HTMLDialogElement>(null),cancelButton=useRef<HTMLButtonElement>(null);
   const heading=useId(),description=useId();
   useLayoutEffect(()=>{
@@ -81,33 +84,137 @@ function Confirmation({preview,cancel,commit,fallback}:{preview:TransactionPrevi
   },[fallback]);
   return <dialog className="creative-agent-tx-dialog" ref={dialog} aria-labelledby={heading} aria-describedby={description}
     onCancel={event=>{event.preventDefault();event.stopPropagation();cancel();}}>
-    <h3 id={heading}>确认应用整套差异</h3>
-    <p id={description}>{preview.planId} · 草稿 r{preview.draftRevision} · 一次确认 {preview.rows.length} 项。</p>
-    {preview.excluded.length>0&&<p>已排除 {preview.excluded.join('、')}。</p>}
-    <TransactionDiff rows={preview.rows}/>
-    {preview.warnings.length>0&&<ul>{preview.warnings.map((warning,index)=><li key={index}>{warning}</li>)}</ul>}
+    <h3 id={heading}>{title}</h3>
+    <p id={description}>{summary}</p>
+    {children}
     <div className="creative-agent-actions">
       <button type="button" className="button" ref={cancelButton} onClick={cancel}>取消确认</button>
-      <button type="button" className="button" onClick={commit}>确认应用所选项</button>
+      <button type="button" className="button" onClick={commit}>{confirmLabel}</button>
     </div>
   </dialog>;
 }
 
-function Receipt({receipt,undoUnavailableReason}:{receipt:TransactionReceipt;undoUnavailableReason?:string}){
+function Receipt({receipt,children}:{receipt:TransactionReceipt;children?:ReactNode}){
   return <section className="creative-agent-tx-receipt" aria-label="事务回执">
     <p role="status">{receipt.excluded.length?'已应用全部所选项':'整套已应用'} · {receipt.rows.length} 项</p>
     <p>方案 {receipt.planId} · 修订 {receipt.planRevision} · 草稿 r{receipt.draftRevision} → r{receipt.committedDraftRevision}</p>
     <p>原操作号 {receipt.operationId}</p>
-    {undoUnavailableReason&&<p>{undoUnavailableReason}</p>}
     {!!receipt.excluded.length&&<p>用户排除 {receipt.excluded.join('、')}</p>}
     <details><summary>查看宿主回执差异</summary><TransactionDiff rows={receipt.rows}/>
       {receipt.warnings.map((warning,index)=><p key={index}>{warning}</p>)}
       {Object.entries(receipt.ownerRevisions).map(([owner,version])=><p key={owner}>{ownerLabel(owner)} · 已保存 r{version}</p>)}
     </details>
+    {children}
   </section>;
 }
 
-export function PlanTransactionReview({plan,port,canCheck,undoUnavailableReason,offered,session}:ActivePlanTransaction&{offered:boolean;session:AgentSessionView}){
+const undoReasons:Record<TxReason,string>={
+  DENIED:'当前会话无法撤销这次采用。',
+  STALE:'草稿或配置器版本已变化。请查看当前状态。',
+  LOCKED:'原采用项现已锁定，无法撤销。',
+  BLOCKED_MAPPING:'原采用项缺少可用的恢复路径。',
+  CONFLICT:'已检测到冲突，工作台保留当前值。',
+  INTERRUPTED:'撤销结果待核对。',
+};
+type UndoState = {approval:PlanApproval}&({stage:'submitting'|'unknown'}|{stage:'done';receipt:DirectorUndoReceipt});
+
+function UndoReview({receipt,port,available,fallback}:{
+  receipt:TransactionReceipt;port:DirectorUndoTransactions;available:boolean;fallback:RefObject<HTMLHeadingElement|null>;
+}){
+  const originalId=receipt.operationId;
+  const active=useRef<object|undefined>(undefined);
+  const [busy,setBusy]=useState(false);
+  const [preview,setPreview]=useState<DirectorUndoPreview>();
+  const [operation,setOperation]=useState<UndoState>();
+  const [notice,setNotice]=useState('');
+  useLayoutEffect(()=>()=>{active.current=undefined;},[]);
+  useLayoutEffect(()=>{if(!available)setPreview(undefined);},[available]);
+
+  async function run(work:(current:()=>boolean)=>Promise<void>){
+    if(!available||active.current)return;
+    const request={};
+    active.current=request;
+    setBusy(true);
+    setNotice('');
+    try{await work(()=>active.current===request);}
+    finally{if(active.current===request){active.current=undefined;setBusy(false);}}
+  }
+
+  function prepare(){
+    void run(async current=>{
+      try{
+        const result=await port.previewUndo(originalId);
+        if(!current())return;
+        if(!result.ok){setNotice(undoReasons[result.reason]);return;}
+        const {value}=result;
+        if(value.originalOperationId!==originalId||value.applied.operationId!==originalId||
+          value.applied.planId!==receipt.planId||value.applied.planRevision!==receipt.planRevision){
+          setNotice('撤销预检无法对应本次采用。');
+          return;
+        }
+        setPreview(value);
+      }catch{if(current())setNotice('读取撤销预检失败。请重新预检。');}
+    });
+  }
+
+  function matchesUndo(value:DirectorUndoReceipt,approval:PlanApproval){
+    return value.originalOperationId===originalId&&value.operationId===approval.operationId&&value.token===approval.token;
+  }
+
+  function commit(){
+    if(!preview||!available||active.current||operation)return;
+    const approval={token:preview.token,operationId:crypto.randomUUID()};
+    setPreview(undefined);
+    setOperation({approval,stage:'submitting'});
+    void run(async current=>{
+      try{
+        const result=await port.undo(originalId,approval);
+        if(!current())return;
+        if(result.ok&&matchesUndo(result.value,approval)){
+          setOperation({approval,stage:'done',receipt:result.value});
+        }else if(!result.ok&&result.reason!=='INTERRUPTED'){
+          setOperation(undefined);
+          setNotice(undoReasons[result.reason]);
+        }else setOperation({approval,stage:'unknown'});
+      }catch{if(current())setOperation({approval,stage:'unknown'});}
+    });
+  }
+
+  function check(){
+    if(operation?.stage!=='unknown')return;
+    const {approval}=operation;
+    void run(async current=>{
+      try{
+        const result=await port.checkUndo(approval.operationId);
+        if(!current())return;
+        if(!result.ok){setNotice(undoReasons[result.reason]);return;}
+        if(result.value&&matchesUndo(result.value,approval))setOperation({approval,stage:'done',receipt:result.value});
+        else setNotice(result.value?'回执无法对应原撤销。':'尚未读到原撤销回执。');
+      }catch{if(current())setNotice('本次查询失败。可再次核对同一个撤销号码。');}
+    });
+  }
+
+  return <section aria-label="本次采用的撤销">
+    {!operation&&<button type="button" className="button" disabled={!available||busy} onClick={prepare}>预检撤销本次采用</button>}
+    {operation?.stage==='submitting'&&<p role="status">正在撤销 · 撤销操作号 {operation.approval.operationId}</p>}
+    {operation?.stage==='unknown'&&<>
+      <p role="status">撤销结果待核对 · 撤销操作号 {operation.approval.operationId}</p>
+      <button type="button" className="button" disabled={!available||busy} onClick={check}>核对原撤销操作</button>
+    </>}
+    {operation?.stage==='done'&&<>
+      <p role="status">已撤销本次采用 · 草稿 r{operation.receipt.draftRevision}</p>
+      <p>撤销操作号 {operation.receipt.operationId}</p>
+    </>}
+    {notice&&<p role="status">{notice}</p>}
+    {available&&preview&&<Confirmation title="确认撤销本次采用" confirmLabel="确认撤销本次采用" fallback={fallback}
+      summary={`原操作号 ${originalId} · 恢复本次采用的 ${preview.applied.rows.length} 项。`}
+      cancel={()=>{setPreview(undefined);setNotice('已取消撤销预检。');}} commit={commit}>
+      <TransactionDiff rows={preview.applied.rows} inverse/>
+    </Confirmation>}
+  </section>;
+}
+
+export function PlanTransactionReview({plan,port,canCheck,undo,offered,session}:ActivePlanTransaction&{offered:boolean;session:AgentSessionView}){
   const title=useId();
   const heading=useRef<HTMLHeadingElement>(null);
   const binding=JSON.stringify([session.sessionId,session.scopeRevision,plan.id,plan.revision]);
@@ -226,10 +333,17 @@ export function PlanTransactionReview({plan,port,canCheck,undoUnavailableReason,
         {action==='check'?'正在核对…':'核对原操作'}
       </button>
     </>}
-    {showOperation&&operation.stage==='applied'&&<Receipt receipt={operation.receipt} undoUnavailableReason={undoUnavailableReason}/>}
+    {showOperation&&operation.stage==='applied'&&<Receipt receipt={operation.receipt}>
+      {undo&&<UndoReview key={operation.receipt.operationId} receipt={operation.receipt} port={undo} available={canQuery} fallback={heading}/>}
+    </Receipt>}
     {showOperation&&operation.stage==='refused'&&<p role="status">应用未通过。{reasons[operation.reason]}</p>}
     {notice&&<p role="status">{notice}</p>}
-    {confirming&&shown&&<Confirmation preview={shown} fallback={heading}
-      cancel={()=>{setConfirming(false);setNotice('已取消确认，未提交应用。');}} commit={commit}/>}
+    {confirming&&shown&&<Confirmation title="确认应用整套差异" confirmLabel="确认应用所选项" fallback={heading}
+      summary={`${shown.planId} · 草稿 r${shown.draftRevision} · 一次确认 ${shown.rows.length} 项。`}
+      cancel={()=>{setConfirming(false);setNotice('已取消确认，未提交应用。');}} commit={commit}>
+      {!!shown.excluded.length&&<p>已排除 {shown.excluded.join('、')}。</p>}
+      <TransactionDiff rows={shown.rows}/>
+      {!!shown.warnings.length&&<ul>{shown.warnings.map((warning,index)=><li key={index}>{warning}</li>)}</ul>}
+    </Confirmation>}
   </section>;
 }
