@@ -1,5 +1,5 @@
 import {build} from 'esbuild';
-import {cp,lstat,mkdir,readFile,realpath} from 'node:fs/promises';
+import {cp,lstat,mkdir,readFile,realpath,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 const root=path.resolve(import.meta.dirname,'..'),base=path.join(root,'dist','extension');
 if(!process.argv[2])throw Error('请指定一个尚不存在的测试副本目录');
@@ -9,6 +9,8 @@ if(!relative||(!relative.startsWith('..'+path.sep)&&!path.isAbsolute(relative)))
 try{await lstat(dest);throw Error('测试副本目录已存在');}catch(error){if(error.code!=='ENOENT')throw error;}
 await mkdir(dest);await cp(base,dest,{recursive:true});
 const manifest=JSON.parse(await readFile(path.join(dest,'manifest.json'),'utf8'));
+manifest.permissions=manifest.permissions.filter(permission=>permission!=='nativeMessaging');
+await writeFile(path.join(dest,'manifest.json'),JSON.stringify(manifest,null,2));
 await build({entryPoints:[path.join(root,'src/background/index.ts')],outfile:path.join(dest,manifest.background.service_worker),
  bundle:true,format:'esm',platform:'browser',target:'chrome120',define:{__CHATGPT_PROJECT_URL__:'""',__CHATGPT_CONVERSATION_URL__:'""'},
  plugins:[{name:'isolated-category-channel',setup(builder){builder.onResolve({filter:/^\.\/category-reverse-adapter$/},()=>({path:path.join(root,'scripts/fixtures/category-reverse-adapter.ts')}));}}]});

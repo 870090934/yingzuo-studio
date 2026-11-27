@@ -12,6 +12,7 @@ export interface ClassifiedAdapter {
  readonly unit:string;
  quote(call:ClassifiedCall):number|null;
  execute(call:ClassifiedCall,source:Blob,attemptNumber:number,attemptId:string):Promise<ClassifiedReturn>;
+ lookup?(attemptId:string):Promise<ClassifiedReturn|undefined>;
 }
 // A real channel must have its own scoped permission and verifiable quote before registration.
 export const categoryReverseAdapter:ClassifiedAdapter|undefined=undefined;
