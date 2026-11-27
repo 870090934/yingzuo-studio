@@ -141,6 +141,9 @@
 [data-experience-width="wide"] .yz-x-editor[data-expanded="true"] .yz-x-tabs { display:grid; }
 [data-experience-width="wide"] .yz-x-works-expanded { grid-template-columns:minmax(0,1fr) minmax(0,3fr); }
 [data-experience-width="wide"] .yz-x-library-categories button { flex-basis:100%;text-align:start; }
+
+.experience-activity ul { display:grid;gap:6px;padding:0;list-style:none; }
+.experience-activity ul .button { max-inline-size:100%;text-align:start;overflow-wrap:anywhere; }
 @media (forced-colors:active) {
   .yz-experience :is(button,select,a,input,textarea,summary,.yz-x-divider):focus-visible { outline-color:Highlight; }
   .yz-experience :is(button[aria-current="page"],button[aria-pressed="true"]) { border-color:Highlight; }
