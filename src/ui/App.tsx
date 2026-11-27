@@ -1,3 +1,5 @@
+import {preparationRecipe} from '../shared/preparation-recipe';
+import {RecipeAdoptionReview} from './experience/RecipeAdoptionReview';
 import {PromptLoadReview,type PromptLoadMode} from './experience/PromptLoadReview';
 import {selectWorkbenchView} from './workbench-view';
 import {StoryboardEditor} from './Storyboard';
@@ -89,6 +91,7 @@ function baseReferences(state:AppState,mode:Mode,quick=false):string[]{const inp
 
 export function App(){return <ImagePreviewProvider><Workbench/></ImagePreviewProvider>;}
 function Workbench(){
+ const [directAdoption,setDirectAdoption]=useState<{target:Template;draft:WorkbenchDraft}>();
  const [pageEntry,setPageEntry]=useState<ExperienceShellProps['pageEntry']>();
  const [experienceAsset,setExperienceAsset]=useState<string>();
  const [generationShortcut,setGenerationShortcut]=useState(readGenerationShortcut);
@@ -326,6 +329,23 @@ function Workbench(){
   return {baseId:inputs.source?current.draft.sourceId:undefined,
    scene:inputs.parameters?.find(block=>block.id===SCENE_ID)?.scene,people};
  }
+ async function useExactRecipe(identity:Pick<Template,'id'|'kind'|'version'>,expectedDraft:WorkbenchDraft){
+  await prepareProfessionalDraft();
+  const current=await getState();
+  if(draftSignature(current.draft)!==draftSignature(expectedDraft)||!sameDraft(normalizeDraft(current.draft),localDraft.current))
+   throw Error('工作台草稿已变化，请重新核对');
+  const item=current.templates.find(t=>t.id===identity.id&&t.kind===identity.kind&&t.version===identity.version&&!t.deletedAt);
+  if(!item)throw Error('方案版本已变化，请重新选择');
+  if(item.kind==='generation'){
+   if(item.photography)await validateCurrentTemplate(item);
+   const override=currentInputs().parameters?.find(b=>b.id==='photographic_color');
+   resolvePhotographyColor(item,!!override);
+  }
+  const edit=localEdit.current;
+  const result=await rpc<WorkbenchDraft>('template.adoptExact',{identity,expectedDraft});
+  if(edit===localEdit.current)adoptDraft(normalizeDraft(result));
+  setDirectAdoption(undefined);setDialog(undefined);await refresh();
+ }
  async function useSavedRecipe(id:string){
   await refresh();
   const selected=stateRef.current?.templates.find(t=>t.id===id&&t.kind==='generation'&&!t.deletedAt);
@@ -546,7 +566,7 @@ function Workbench(){
     if(!view){await refresh(true);throw Error('人像风格草稿已变化，请重新点击生成');}
     setLookReview({request,view});return;
    }
-   const jobs=await rpc<Job[]>(kind==='generate'?'job.create':'job.prepare',kind==='generate'?{request}:{request,outputs:currentOutputs(),generateAfter:kind==='pipeline'});
+   const jobs=await rpc<Job[]>(kind==='generate'?'job.create':'job.prepare',kind==='generate'?{request}:{request,outputs:currentOutputs(),generateAfter:kind==='pipeline',...(experienceWindow?{declaration:preparationRecipe(currentOutputs(),kind==='pipeline',request.reverseTemplateId,current.templates,current.prefs)}:{})});
    for(const job of jobs)if(job.kind==='reverse'||job.kind==='quick')reverseStarted.current.set(job.id,submittedRevision);
    if(kind!=='generate')await refresh(true);
    void flushDraft().catch(()=>{});notify(kind==='prepare'?'所选输出已加入队列，完成后放入配方与参考栏位':kind==='pipeline'?'一键生成已加入队列，将等待本次输出后自动生成成片':request.storyboard?'本次对应 '+jobs.length+' 镜任务，可查看各镜进度':`已加入 ${jobs.length} 张创作任务`);
@@ -753,7 +773,7 @@ function Workbench(){
  </details>)}
  <PreserveEditor compact value={preserveFrom} options={preserveOptions} onChange={value=>changeRequirements({preserveFrom:value})} onOptionsChange={value=>changeRequirements({preserveOptions:value})} disabled={!!busy} mode={mode} identityEnabled={currentInputs().identity}/>
  <div className="generation-recipe-choice">
-  <label>身材模板<select aria-label="本次身材模板" value={selectedBodyId??''} disabled={!!busy} onChange={e=>changeInputs({bodyTemplateId:e.target.value||undefined})}>
+  <label>身材模板<select aria-label="本次身材模板" value={selectedBodyId??''} disabled={!!busy} onChange={e=>{const t=bodyTemplates.find(t=>t.id===e.target.value);if(experienceWindow&&t)setDirectAdoption({target:structuredClone(t),draft:structuredClone(state.draft)});else changeInputs({bodyTemplateId:e.target.value||undefined});}}>
    <option value="">不使用身材模板</option>
    {selectedBodyId&&!bodyTemplates.some(t=>t.id===selectedBodyId)&&<option disabled value={selectedBodyId}>模板已删除，请重新选择</option>}
    {bodyTemplates.map(t=><option key={t.id} value={t.id}>{t.name}</option>)}
@@ -775,7 +795,7 @@ function Workbench(){
  const recipeControls=<>
  <div className="bar-row bar-recipes">
  <div className="generation-recipe-choice">
-  <label>生图配方<select aria-label="本次生图配方" value={selectedRecipeId??''} disabled={!!busy} onChange={e=>{const id=e.target.value,recipe=generationRecipes.find(t=>t.id===id);if(recipe?.photography)void perform('select-recipe',()=>useSavedRecipe(id));else changeInputs({recipe:true,generationRecipeId:id||undefined});}}>
+  <label>生图配方<select aria-label="本次生图配方" value={selectedRecipeId??''} disabled={!!busy} onChange={e=>{const id=e.target.value,recipe=generationRecipes.find(t=>t.id===id);if(experienceWindow&&recipe)setDirectAdoption({target:structuredClone(recipe),draft:structuredClone(state.draft)});else if(recipe?.photography)void perform('select-recipe',()=>useSavedRecipe(id));else changeInputs({recipe:true,generationRecipeId:id||undefined});}}>
    <option value="">当前反推／手写配方</option>
    {selectedRecipeId&&!selectedRecipe&&<option disabled value={selectedRecipeId}>配方已删除，请重新选择</option>}
    {generationRecipes.map(t=><option value={t.id} key={t.id}>{t.name}</option>)}
@@ -844,7 +864,7 @@ function Workbench(){
    director:()=>({content:directorContent}),
    references:()=>({content:<div className="experience-references" {...sampleDrop}>{sourceControls}{referenceInputs}</div>}),
    config:()=>({content:<>{specialistControls}{configDetails}</>}),
-   editor:context=>({content:<ExperienceEditor expanded={context.expanded} recipe={recipeEditorContent} modification={modificationEditorContent} preview={command(()=>setDialog({kind:'prompt-budget'}),pending||generateReason)}/>}),
+   editor:context=>({content:<ExperienceEditor draft={state.draft} onReviewOwner={openParameters} expanded={context.expanded} recipe={recipeEditorContent} modification={modificationEditorContent} preview={command(()=>setDialog({kind:'prompt-budget'}),pending||generateReason)}/>}),
    works:context=>({content:<ExperienceWorks formalSelection expanded={context.expanded} assets={state.assets} gallery={gallery} creations={state.creations} jobs={state.jobs} draft={state.draft} onReviewOwner={openParameters} favorites={galleryFavorites}
     onFavorites={()=>setGalleryFavorites(v=>!v)} onOpenAsset={openAsset} onOpenJob={openJob}
     onOpenAssets={()=>setPageEntry({page:'assets',intent:'browse',origin:document.activeElement as HTMLElement})}
@@ -899,6 +919,7 @@ function Workbench(){
  </main><div className="workspace-footnote"><span>映作 · 为同一个主角，留住不同的瞬间。</span><span>本机资料 · v{extensionVersion()}</span></div>
  </>}
  {colorSession&&<StudioDialog initialScheme={colorSession.scheme} extractOnLoad={colorSession.extract} sourceId={colorSession.sourceId} initialPage={colorSession.page} creation={{version:colorVersion(state,localDraft.current),caption:'当前创作 · '+(currentInputs().identity?state.cards.find(c=>c.id===state.prefs.quick.characterId)?.name||'无人物卡':'无人物卡')+' · 已选参考 '+baseReferences(state,mode).length+' 张 · '+(state.templates.find(t=>t.id===currentInputs().generationRecipeId)?.name||'当前画面配方'),commit:commitColor}} initialPalette={currentInputs().parameters?.find(b=>b.id==='design_palette')?.designPalette} initialRecipe={currentInputs().parameters?.find(b=>b.id==='color_grading')?.gradingRecipe} onClose={()=>setColorSession(undefined)}/>}
+ {directAdoption&&<RecipeAdoptionReview target={directAdoption.target} current={directAdoption.target.kind==='body'?bodyTemplates.find(t=>t.id===selectedBodyId):selectedRecipe} onCancel={()=>setDirectAdoption(undefined)} onConfirm={()=>useExactRecipe(directAdoption.target,directAdoption.draft)}/>}
  {artReview&&<Modal title="确认本次艺术转译" onClose={()=>setArtReview(undefined)}>
   <p>本次采用的作用范围</p><ul>{artReview.targets.map(target=><li key={target}>{target}</li>)}</ul>
   <p>画材和技法可改变已选范围的外观。仍保留人物身份、五官结构、妆服形制和姿态。</p>
@@ -978,7 +999,7 @@ function Workbench(){
    }
    if(block.id===POSE_LIBRARY_ID&&!await flushDraft())throw Error('草稿与其他窗口有冲突，请回到工作台选择草稿');
    notify(append?'已追加到主提示词':'已应用到本次生图');setDialog(undefined);
-  }}/>:dialog.kind==='structure'?<>{structureJob?<><label className="reverse-model-field">分析记录<select aria-label="分析记录" value={structureJob.id} onChange={e=>setDialog({...dialog,id:e.target.value})}>{structureJobs.map(job=><option key={job.id} value={job.id}>{state.assets.find(asset=>asset.id===job.snapshot.sourceId)?.name??'样片'} · {dateLabel(job.updatedAt)}</option>)}</select></label><StructurePanel prefs={state.prefs} notify={notify} analysis={structureJob.analysis}/></>:<><p role="status">还没有画面结构分析记录。上传样片，在「反推方案」里选择「画面结构反推」，勾选「反推」后点「确认输出」。完成后可在这里逐项查看。</p>{state.templates.some(template=>template.id==='reverse-visual-structure'&&!template.deletedAt)&&<button className="button" disabled={!!busy} onClick={()=>{void selectReverseScheme('reverse-visual-structure');setDialog(undefined);changeLocalDraft({...localDraft.current,outputs:[...new Set<PreparationKind>(['reverse',...currentOutputs()])]});}}>选用画面结构反推</button>}</>}</>:dialog.kind==='extra-prompt'?<GenerationExtraPromptEditor initialText={state.prefs.generationExtraPrompt??''} enableOnSave={dialog.enableOnSave} saving={busy==='save-extra-prompt'} onSave={text=>void saveGenerationExtraPrompt(text,dialog.enableOnSave)} onCancel={()=>setDialog(undefined)}/>:dialog.kind==='reference'?<ReferencePicker unifiedHistory={experienceWindow} key={dialog.slot} state={state} slot={dialog.slot} onToggleSource={toggleSample} onSelect={(ids,isCurrent,original,fromHistory)=>selectManualReference(ids,dialog.slot,isCurrent,original,fromHistory)}/>:dialog.kind==='characters'?<Characters state={state} notify={notify} onClose={()=>setDialog(undefined)}/>:dialog.kind==='templates'?<Templates initialInspection={dialog.inspection} onScheme={id=>setColorSession({page:'配色设计',scheme:id})} state={state} notify={notify} initialKind={dialog.initialKind} initialTemplate={dialog.template} onUseRecipe={useSavedRecipe} onUseBody={useBodyTemplate}/>:dialog.kind==='assets'?<Assets onColor={openColor} state={state} notify={notify} onContinue={openContinue} onStartSeries={openAssetSeries} onReviewOwner={openParameters} onUseSource={id=>void selectSource(id)} onUseReference={selectReference} selectionMode={dialog.select} view={dialog.view} onView={view=>setDialog({...dialog,view})}/>:dialog.kind==='settings'?<Settings state={state} notify={notify} onRefresh={refresh}/>:dialog.kind==='queue'?<Queue state={state} notify={notify} onAsset={openAsset} onPrompt={loadPrompt} onJob={id=>openJob(id,true)} all/>:dialog.kind==='job'?<><button className="text-button detail-back" onClick={()=>setDialog(dialog.fromQueue?{kind:'queue'}:undefined)}><Icon name="back"/>{dialog.fromQueue?'返回任务中心':'返回工作台'}</button><JobDetail onOpenProfessionalOwner={id=>openParameters(id,{id:dialog.id,fromQueue:dialog.fromQueue})} prepareProfessionalDraft={prepareProfessionalDraft} onProfessionalApplied={()=>refresh(true)} onUseProfessionalPrompt={useProfessionalPrompt} onStructure={()=>setDialog({kind:'structure',id:dialog.id,fromJob:{id:dialog.id,fromQueue:dialog.fromQueue}})} key={dialog.id} state={state} jobId={dialog.id} notify={notify} onAsset={id=>setDialog({kind:'asset',id,fromJob:{id:dialog.id,fromQueue:dialog.fromQueue}})}/></>:dialog.kind==='asset'?<>{dialog.fromJob&&<button className="text-button detail-back" aria-label="返回任务详情" onClick={()=>openJob(dialog.fromJob!.id,dialog.fromJob!.fromQueue)}><Icon name="back"/>返回任务详情</button>}<AssetDetail onColor={openColor} key={dialog.id} state={state} assetId={dialog.id} notify={notify} onContinue={openContinue} onStartSeries={openAssetSeries} onReviewOwner={openParameters} onUseSource={id=>void selectSource(id)} onUseReference={selectReference} onSelect={id=>setDialog({kind:'asset',id,fromJob:dialog.fromJob})}/></>:<Continue key={`${dialog.creation.id}-${dialog.modify}-${dialog.startSeries}`} state={state} creation={dialog.creation}
+  }}/>:dialog.kind==='structure'?<>{structureJob?<><label className="reverse-model-field">分析记录<select aria-label="分析记录" value={structureJob.id} onChange={e=>setDialog({...dialog,id:e.target.value})}>{structureJobs.map(job=><option key={job.id} value={job.id}>{state.assets.find(asset=>asset.id===job.snapshot.sourceId)?.name??'样片'} · {dateLabel(job.updatedAt)}</option>)}</select></label><StructurePanel prefs={state.prefs} notify={notify} analysis={structureJob.analysis}/></>:<><p role="status">还没有画面结构分析记录。上传样片，在「反推方案」里选择「画面结构反推」，勾选「反推」后点「确认输出」。完成后可在这里逐项查看。</p>{state.templates.some(template=>template.id==='reverse-visual-structure'&&!template.deletedAt)&&<button className="button" disabled={!!busy} onClick={()=>{void selectReverseScheme('reverse-visual-structure');setDialog(undefined);changeLocalDraft({...localDraft.current,outputs:[...new Set<PreparationKind>(['reverse',...currentOutputs()])]});}}>选用画面结构反推</button>}</>}</>:dialog.kind==='extra-prompt'?<GenerationExtraPromptEditor initialText={state.prefs.generationExtraPrompt??''} enableOnSave={dialog.enableOnSave} saving={busy==='save-extra-prompt'} onSave={text=>void saveGenerationExtraPrompt(text,dialog.enableOnSave)} onCancel={()=>setDialog(undefined)}/>:dialog.kind==='reference'?<ReferencePicker unifiedHistory={experienceWindow} key={dialog.slot} state={state} slot={dialog.slot} onToggleSource={toggleSample} onSelect={(ids,isCurrent,original,fromHistory)=>selectManualReference(ids,dialog.slot,isCurrent,original,fromHistory)}/>:dialog.kind==='characters'?<Characters state={state} notify={notify} onClose={()=>setDialog(undefined)}/>:dialog.kind==='templates'?<Templates initialInspection={dialog.inspection} onScheme={id=>setColorSession({page:'配色设计',scheme:id})} state={state} notify={notify} initialKind={dialog.initialKind} initialTemplate={dialog.template} onUseRecipe={useSavedRecipe} onUseBody={useBodyTemplate} onUseExact={experienceWindow?useExactRecipe:undefined}/>:dialog.kind==='assets'?<Assets onColor={openColor} state={state} notify={notify} onContinue={openContinue} onStartSeries={openAssetSeries} onReviewOwner={openParameters} onUseSource={id=>void selectSource(id)} onUseReference={selectReference} selectionMode={dialog.select} view={dialog.view} onView={view=>setDialog({...dialog,view})}/>:dialog.kind==='settings'?<Settings state={state} notify={notify} onRefresh={refresh}/>:dialog.kind==='queue'?<Queue state={state} notify={notify} onAsset={openAsset} onPrompt={loadPrompt} onJob={id=>openJob(id,true)} all/>:dialog.kind==='job'?<><button className="text-button detail-back" onClick={()=>setDialog(dialog.fromQueue?{kind:'queue'}:undefined)}><Icon name="back"/>{dialog.fromQueue?'返回任务中心':'返回工作台'}</button><JobDetail onOpenProfessionalOwner={id=>openParameters(id,{id:dialog.id,fromQueue:dialog.fromQueue})} prepareProfessionalDraft={prepareProfessionalDraft} onProfessionalApplied={()=>refresh(true)} onUseProfessionalPrompt={useProfessionalPrompt} onStructure={()=>setDialog({kind:'structure',id:dialog.id,fromJob:{id:dialog.id,fromQueue:dialog.fromQueue}})} key={dialog.id} state={state} jobId={dialog.id} notify={notify} onAsset={id=>setDialog({kind:'asset',id,fromJob:{id:dialog.id,fromQueue:dialog.fromQueue}})}/></>:dialog.kind==='asset'?<>{dialog.fromJob&&<button className="text-button detail-back" aria-label="返回任务详情" onClick={()=>openJob(dialog.fromJob!.id,dialog.fromJob!.fromQueue)}><Icon name="back"/>返回任务详情</button>}<AssetDetail onColor={openColor} key={dialog.id} state={state} assetId={dialog.id} notify={notify} onContinue={openContinue} onStartSeries={openAssetSeries} onReviewOwner={openParameters} onUseSource={id=>void selectSource(id)} onUseReference={selectReference} onSelect={id=>setDialog({kind:'asset',id,fromJob:dialog.fromJob})}/></>:<Continue key={`${dialog.creation.id}-${dialog.modify}-${dialog.startSeries}`} state={state} creation={dialog.creation}
   modify={dialog.modify} startSeries={dialog.startSeries} notify={notify}
   onClose={()=>dialog.startSeries?setDialog(dialog.back):openAsset(dialog.creation.assetId)}/>}
   <div className="dialog-feedback">{toastRegion}</div>
