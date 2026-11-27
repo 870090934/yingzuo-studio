@@ -29,7 +29,7 @@ templates.json 每类含 textOutput 和 imageOutput 两套专业输入及逐轨�
 
 ### 独立的整体提示词反推
 
-统一面板内可仅选整体、仅选分类，或整体加分类；includeOverallPrompt 独立于 globalMode。整体项使用当前真实模板列表、默认项、选择器、变量、反推通道与冻结版本；设备上可能有用户自定义方案，名称不硬编码。src/ui/App.tsx 中「反推方案」读取生效 reverse 模板，src/shared/domain.ts 的 makeSnapshot 和 reversePrompt 生成原快照；src/background/jobs.ts 调用原 runReverse/receiveReverse，结果沿原画面配方编辑流程确认与撤销。分类的两类结果均不自动进入画面配方。
+统一面板内可仅选整体、仅选分类，或整体加分类；includeOverallPrompt 独立于 globalMode。整体项使用当前真实模板列表、默认项、选择器、变量、反推通道与冻结版本；设备上可能有用户自定义方案，名称不硬编码。src/ui/App.tsx 中「反推方案」读取生效 reverse 模板，src/shared/domain.ts 的 makeSnapshot 和 reversePrompt 生成原快照；src/background/jobs.ts 调用原 runReverse/receiveReverse，结果拟进入原画面配方编辑器。整体正文的明确采用与精确撤销收据仍待补齐。分类的两类结果均不自动进入画面配方。
 
 原 preparationPlan 已能分别规划仅 reverse、reverse+white、reverse+sketch；这些组合已离线复跑。统一面板调用原选择器、确认后进入原编辑器、原撤销、旧草稿竞争、并选时每项只绑定本次结果，是主宿主/前端仍须验证的正常入口。按实际采用与撤销机制接入，未核对的入口须标待映射；不旁建第二个写入器。来源选择、四组分类、子任务及底部处置的界面均归主包。
 
@@ -47,7 +47,7 @@ templates.json 每类含 textOutput 和 imageOutput 两套专业输入及逐轨�
                        发型  显式：图文输出  [恢复全局]
                        白模  继承：仅图片
                        [完成，回到常规]
-底部：按用途确认本次结果的保存、引用或两者
+底部：按用途独立勾选保存资产、引用图片、采用可映射的专业参数
 ```
 
 globalMode 在 text / image / both 中单选；overrides 是稀疏映射。只要用户做了显式覆盖，即使值恰好与全局相同也持久化为覆盖。改变全局只影响继承项。退出高级选项、预检失败或暂时选不了模型均不能清覆盖。单项「恢复全局」只删除该分类的 override。未选分类不显示在高级区，不参与计划或报价。整体项永不继承分类模式。初始全局值以宿主读取的已确认偏好为准；不得把缺偏好解释为已授权付费。

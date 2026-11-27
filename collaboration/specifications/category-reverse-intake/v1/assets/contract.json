@@ -3,11 +3,26 @@
   "status": "PROPOSED_NOT_RUNTIME",
   "baseline": "82ec1f7c88c88d96b453fc0f1deac2726a323784",
   "parentRegistration": "https://github.com/870090934/yingzuo-studio/pull/50#issuecomment-7217716812",
-  "parentCategoryIds": ["white", "sketch", "wardrobe", "hair", "makeup", "pose", "scene", "prop", "lighting", "composition"],
+  "parentCategoryIds": [
+    "white",
+    "sketch",
+    "wardrobe",
+    "hair",
+    "makeup",
+    "pose",
+    "scene",
+    "prop",
+    "lighting",
+    "composition"
+  ],
   "categoryModePolicy": {
     "globalField": "globalMode",
     "overrideField": "overrides[categoryId]",
-    "modes": ["text", "image", "both"],
+    "modes": [
+      "text",
+      "image",
+      "both"
+    ],
     "advancedShowsSelectedOnly": true,
     "globalChangeUpdatesInheritedOnly": true,
     "exitPreservesOverrides": true,
@@ -16,9 +31,29 @@
     "overallField": "includeOverallPrompt"
   },
   "outputSet": {
-    "identity": ["childId", "outputSetId"],
-    "perTrackFields": ["track", "outputId", "outputRevision", "callId", "attemptId"],
-    "requestedTracksByMode": {"text": ["text"], "image": ["image"], "both": ["text", "image"]},
+    "identity": [
+      "childId",
+      "outputSetId"
+    ],
+    "perTrackFields": [
+      "track",
+      "outputId",
+      "outputRevision",
+      "callId",
+      "attemptId"
+    ],
+    "requestedTracksByMode": {
+      "text": [
+        "text"
+      ],
+      "image": [
+        "image"
+      ],
+      "both": [
+        "text",
+        "image"
+      ]
+    },
     "approvalAndReceiptsArePerTrack": true,
     "partialSuccessRetainsCompletedTracks": true,
     "retryUnknownFirstReconcilesOriginalAttempt": true,
@@ -26,62 +61,245 @@
   },
   "tracks": {
     "image": {
-      "categoryIds": ["white", "sketch", "wardrobe", "hair", "makeup", "pose", "scene", "prop", "lighting", "composition"],
-      "localEvidence": ["normalizedImageSha256", "mime", "width", "height"],
-      "committedLibraryReferences": ["assetId"],
-      "currentReferenceSlots": {"white": "inputs.whiteId", "sketch": "inputs.sketchId"},
+      "categoryIds": [
+        "white",
+        "sketch",
+        "wardrobe",
+        "hair",
+        "makeup",
+        "pose",
+        "scene",
+        "prop",
+        "lighting",
+        "composition"
+      ],
+      "localEvidence": [
+        "normalizedImageSha256",
+        "mime",
+        "width",
+        "height"
+      ],
+      "committedLibraryReferences": [
+        "assetId"
+      ],
+      "currentReferenceSlots": {
+        "white": "inputs.whiteId",
+        "sketch": "inputs.sketchId"
+      },
       "lifecycleDecision": "D1",
-      "mappedImageHosts": ["white", "sketch"],
-      "unmappedImageHosts": ["wardrobe", "hair", "makeup", "pose", "scene", "prop", "lighting", "composition"]
+      "mappedImageHosts": [
+        "white",
+        "sketch"
+      ],
+      "unmappedImageHosts": [
+        "wardrobe",
+        "hair",
+        "makeup",
+        "pose",
+        "scene",
+        "prop",
+        "lighting",
+        "composition"
+      ]
     },
     "text": {
       "origin": "verified-scoped-text-extraction",
-      "localEvidence": ["originalText", "outputContractVersion", "textDigest", "observations"],
-      "committedLibraryReferences": ["textEntryId-if-supported"],
+      "localEvidence": [
+        "originalText",
+        "outputContractVersion",
+        "textDigest",
+        "observations"
+      ],
+      "committedLibraryReferences": [
+        "textEntryId-if-supported"
+      ],
       "independentlyCatalogable": true,
-      "adoptionRequires": ["explicit confirmation", "locally verified existing owner and field mapping", "active draft revision and locks", "currentReference grant"],
+      "adoptionRequires": [
+        "explicit confirmation",
+        "locally verified existing owner and field mapping",
+        "active draft revision and locks",
+        "parameterAdopt grant"
+      ],
       "unmappedResult": "keep original text without workbench write",
       "canSubstituteForImage": false,
       "executionTraceCanSubstituteForOutput": false
     }
   },
   "actions": {
-    "save": {"libraryWrite": true, "currentReferenceWrite": false, "requiredCapabilities": ["catalogSave"]},
-    "reference": {"libraryWrite": false, "currentReferenceWrite": true, "requiredCapabilities": ["currentReference"]},
-    "save-and-reference": {"libraryWrite": true, "currentReferenceWrite": true, "requiredCapabilities": ["catalogSave", "currentReference"], "transaction": "single-output-atomic"}
+    "save": {
+      "libraryWrite": true,
+      "currentReferenceWrite": false,
+      "requiredCapabilities": [
+        "catalogSave"
+      ]
+    },
+    "reference": {
+      "libraryWrite": false,
+      "currentReferenceWrite": true,
+      "requiredCapabilities": [
+        "currentReference"
+      ]
+    },
+    "save-and-reference": {
+      "libraryWrite": true,
+      "currentReferenceWrite": true,
+      "requiredCapabilities": [
+        "catalogSave",
+        "currentReference"
+      ],
+      "transaction": "single-output-atomic"
+    }
+  },
+  "batchActions": {
+    "operations": [
+      "discover-actions",
+      "preview-actions",
+      "confirm-actions",
+      "preview-undo-actions",
+      "undo-actions"
+    ],
+    "selectionField": "selections",
+    "independentActionKeys": [
+      "saveAsset",
+      "referenceImage",
+      "adoptParameters"
+    ],
+    "rowsRequire": [
+      "outputSetId",
+      "outputId",
+      "outputRevision",
+      "track",
+      "selections"
+    ],
+    "parameterAdoptionRequiresExplicitSelectedKeys": true,
+    "allFalseWritesNothing": true,
+    "mixedActionsAllowed": true,
+    "requireAtomicityOfCommittedCombination": true,
+    "requiresNewPreviewIfSeparatingBlockedCombination": true,
+    "conflictingTargetsRequireExplicitResolution": true,
+    "legacyDispositionsReadOnly": [
+      "save",
+      "reference",
+      "save-and-reference"
+    ],
+    "targets": {
+      "referenceImage": "referenceTarget.{targetId,targetRevision}",
+      "adoptParameters": "parameterTarget.{targetId,targetRevision,keys[]}",
+      "saveAsset": "host resolves catalog collection, permission and revision; never trusts client destination"
+    },
+    "sharedEffects": {
+      "mutationGroupId": "one actual target change with all contributing actionIds and source coordinates",
+      "partialUndo": "reject incomplete group before issuing approval",
+      "alreadyPresent": "receipt with no target mutation and no authority to roll back that value"
+    }
   },
   "defaultChoice": {
     "featurePreferenceCandidate": "autoCatalogAfterConfirm",
     "initialValue": true,
-    "whenOn": "save",
+    "whenOn": "preselect-eligible-saveAsset-only",
     "whenOff": "explicit-choice",
     "requiresUserConfirmation": true,
     "automaticallySelectReference": false,
+    "automaticallyAdoptParameters": false,
     "bindsOldReversePreference": false
   },
   "candidateRecordFields": {
-    "source": ["sourceAssetId", "sourceImageSha256", "sourceOriginRef"],
-    "result": ["childId", "outputSetId", "track", "outputId", "outputRevision", "callId", "attemptId", "categoryId", "processorConfigVersion", "processorConfigDigest", "outputContractVersion", "provider", "resolvedModelOrUnknown", "completedAt", "outputDigest"],
-    "labels": ["suggestedDisplayTags", "confirmedUserTags", "catalogCategoryId"],
-    "authorization": ["grantId", "grantRevision", "approvedScopes", "decisionAt", "expiresAtIfAny", "sourceScope", "outputScope"],
-    "references": ["outputLocation", "catalogEntryIdIfAny", "targetRevisionIfAny", "targetFieldIfAny", "dependencyRefs"],
-    "confirmation": ["operationId", "requestDigest", "outputRevision", "previewDigest", "confirmedAt", "effect", "actualStoredReferences", "targetBefore", "targetAfter", "revertedAtIfAny"]
+    "source": [
+      "sourceAssetId",
+      "sourceImageSha256",
+      "sourceOriginRef"
+    ],
+    "result": [
+      "childId",
+      "outputSetId",
+      "track",
+      "outputId",
+      "outputRevision",
+      "callId",
+      "attemptId",
+      "categoryId",
+      "processorConfigVersion",
+      "processorConfigDigest",
+      "outputContractVersion",
+      "provider",
+      "resolvedModelOrUnknown",
+      "completedAt",
+      "outputDigest"
+    ],
+    "labels": [
+      "suggestedDisplayTags",
+      "confirmedUserTags",
+      "catalogCategoryId"
+    ],
+    "authorization": [
+      "grantId",
+      "grantRevision",
+      "approvedScopes",
+      "decisionAt",
+      "expiresAtIfAny",
+      "sourceScope",
+      "outputScope"
+    ],
+    "references": [
+      "outputLocation",
+      "catalogEntryIdIfAny",
+      "targetRevisionIfAny",
+      "targetFieldIfAny",
+      "dependencyRefs"
+    ],
+    "confirmation": [
+      "operationId",
+      "requestDigest",
+      "outputRevision",
+      "previewDigest",
+      "confirmedAt",
+      "effect",
+      "actualStoredReferences",
+      "targetBefore",
+      "targetAfter",
+      "revertedAtIfAny"
+    ]
   },
-  "authorizedScopes": ["localPreview", "catalogSave", "currentReference", "modelSend", "archiveExport"],
+  "authorizedScopes": [
+    "localPreview",
+    "catalogSave",
+    "currentReference",
+    "parameterAdopt",
+    "modelSend",
+    "archiveExport"
+  ],
   "scopeRules": {
     "modelMayGrantScope": false,
     "assetDigestGrantsScope": false,
     "previewOrConfirmationCanSendModel": false,
-    "grantIsRecheckedBefore": ["confirm", "modelSend", "archiveExport"],
+    "grantIsRecheckedBefore": [
+      "confirm",
+      "modelSend",
+      "archiveExport"
+    ],
     "importedGrantRemainsHistoryUntilLocalRevalidation": true
   },
-  "guardBases": ["source identity and digest", "output coordinates and digest", "rights revision", "selected action and rows", "actual draft target and revision", "owner, field locks and binding"],
+  "guardBases": [
+    "source identity and digest",
+    "output coordinates and digest",
+    "rights revision",
+    "selected action flags, rows and parameter keys",
+    "actual draft target and revision",
+    "owner, field locks and binding"
+  ],
   "deduplication": {
-    "outputCoordinate": ["childId", "outputSetId", "track", "outputId"],
+    "outputCoordinate": [
+      "childId",
+      "outputSetId",
+      "track",
+      "outputId"
+    ],
     "operationKey": "operationId",
     "requestSignatureRequired": true,
     "retryReusesOriginalReceipt": true,
-    "byteReuseDoesNotMergeRightsOrOrigin": true
+    "byteReuseDoesNotMergeRightsOrOrigin": true,
+    "sameOutputRevisionTargetPurposeAndValueMustNotReinject": true,
+    "historyReuseCanDispatchModel": false
   },
   "blockedDecisions": {
     "D1": "staging and reference-only lifecycle",
@@ -96,26 +314,119 @@
     "allowedAlongsideCategoryResults": true,
     "affectedByCategoryMode": false,
     "canReadSavedPromptWhenDone": true,
-    "existingSourceFields": ["job.id", "job.reversePrompt", "snapshot.sourceId", "snapshot.reverseTemplate.id/name/version-if-present"],
+    "existingSourceFields": [
+      "job.id",
+      "job.reversePrompt",
+      "snapshot.sourceId",
+      "snapshot.reverseTemplate.id/name/version-if-present"
+    ],
     "preserveOriginalPromptAndReverseTemplate": true,
     "workbenchWriteOnlyOnExplicitAdopt": true,
     "historyOpenCanDispatchModel": false,
     "inheritsCategoryDefaultIntake": false,
-    "pendingMappings": ["suppress auto-fill only for tagged panel jobs across reload", "editable saved-copy provenance and archive closure", "existing draft CAS and per-adoption undo"]
+    "pendingMappings": [
+      "suppress auto-fill only for tagged panel jobs across reload",
+      "editable saved-copy provenance and archive closure",
+      "existing draft CAS and per-adoption undo"
+    ]
   },
   "classifiedPromptTrace": {
-    "purposes": ["view", "copy", "save-with-asset", "archive-export"],
-    "segmentKinds": ["originalInstruction", "submittedPrompt", "returnedDescription"],
-    "segmentAvailability": ["available", "not-returned", "legacy-missing", "unverifiable", "restricted"],
-    "identity": ["sourceAssetId", "childId", "categoryId", "outputSetId", "outputId", "callId", "attemptId"],
-    "segmentFields": ["segmentKind", "availability", "evidenceRef", "grantRevision", "allowedProjection-if-any"],
+    "purposes": [
+      "view",
+      "copy",
+      "save-with-asset",
+      "archive-export"
+    ],
+    "segmentKinds": [
+      "originalInstruction",
+      "submittedPrompt",
+      "returnedDescription"
+    ],
+    "segmentAvailability": [
+      "available",
+      "not-returned",
+      "legacy-missing",
+      "unverifiable",
+      "restricted"
+    ],
+    "identity": [
+      "sourceAssetId",
+      "childId",
+      "categoryId",
+      "outputSetId",
+      "outputId",
+      "callId",
+      "attemptId"
+    ],
+    "segmentFields": [
+      "segmentKind",
+      "availability",
+      "evidenceRef",
+      "grantRevision",
+      "allowedProjection-if-any"
+    ],
     "returnedDescriptionOptional": true,
     "traceViewDoesNotCreateTextOutput": true,
     "estimateCountsAsSubmissionEvidence": false,
     "safeProjectionRequiredBeforeClient": true,
     "newModelTaskOnViewOrMissing": false,
     "replaceMissingWithAnotherSegment": false,
-    "sharedBy": ["classified-result-row", "saved-asset-detail"]
+    "sharedBy": [
+      "classified-result-row",
+      "saved-asset-detail"
+    ]
   },
-  "nonGoals": ["new registered professional owner", "legacy reverse template write", "full-body B2 persistence", "automatic model invocation", "live installation update", "treating execution traces as extracted text", "mapping categories to unregistered owners", "automatic category parameter adoption"]
+  "specialistEntry": {
+    "usesExistingOwnerAndSectionToPreselectCategory": true,
+    "extendingOwnerRegistry": false,
+    "openCanWriteOrDispatch": false,
+    "overwritesGlobalDefaultsOrActiveSelection": false
+  },
+  "nonGoals": [
+    "new registered professional owner",
+    "legacy reverse template write",
+    "full-body B2 persistence",
+    "automatic model invocation",
+    "live installation update",
+    "treating execution traces as extracted text",
+    "mapping categories to unregistered owners",
+    "automatic category parameter adoption",
+    "mixed orchestration",
+    "cross-output recommendations",
+    "unified editing"
+  ],
+  "actionSelections": {
+    "saveAsset": {
+      "selectionType": "boolean",
+      "allowedTracks": [
+        "text",
+        "image"
+      ],
+      "write": "catalog",
+      "requiredCapabilities": [
+        "catalogSave"
+      ]
+    },
+    "referenceImage": {
+      "selectionType": "boolean",
+      "allowedTracks": [
+        "image"
+      ],
+      "write": "mapped-image-reference",
+      "requiredCapabilities": [
+        "currentReference"
+      ]
+    },
+    "adoptParameters": {
+      "selectionType": "boolean",
+      "allowedTracks": [
+        "text"
+      ],
+      "write": "explicit-mapped-owner-fields",
+      "requiredCapabilities": [
+        "parameterAdopt"
+      ]
+    }
+  },
+  "actionsStatus": "Historical 20:13 labels only. Read old fixtures or prior receipts if present. New writes use actionSelections and batchActions."
 }
