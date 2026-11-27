@@ -18,3 +18,10 @@
   max-height: 38vh;
   overflow: auto;
 }
+
+.experience-host .generation-references {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 80px), 1fr));
+}
+.experience-host .generation-reference.slot-identity {
+  grid-column: 1 / -1;
+}

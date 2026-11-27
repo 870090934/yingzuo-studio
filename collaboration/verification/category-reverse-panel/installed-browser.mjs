@@ -287,6 +287,11 @@ try{
   await panel.getByRole('button',{name:'保存为样片并用作本次来源',exact:true}).click();
   await panel.getByRole('button',{name:'保存为样片并用作本次来源',exact:true}).waitFor({state:'detached'});
   await panel.getByRole('img',{name:'隔离验证本地图.png'}).waitFor();
+  // A temporary thumbnail can still be visible before the explicit save commits.
+  await page.waitForFunction(async name=>{
+    const response=await chrome.runtime.sendMessage({portraitStudio:1,op:'state'});
+    return response.ok&&response.data.assets.some(asset=>asset.name===name);
+  },'隔离验证本地图.png');
   const savedSource=await send('state');
   const saved=savedSource.assets.find(asset=>asset.name==='隔离验证本地图.png');
   assert.ok(saved&&saved.id!==id);
@@ -295,9 +300,16 @@ try{
   await panel.getByRole('button',{name:'预检调用及费用'}).click();
   await panel.getByText('离线预检通过',{exact:true}).waitFor();
   await page.screenshot({path:join(output,'explicit-source-save.png')});
+  let shell;
+  if(process.argv.includes('--shell')){
+    await page.keyboard.press('Escape');
+    await panel.waitFor({state:'detached'});
+    const {verifyHostedWorkbench}=await import('../../experience/host/P14/verify-hosted-workbench.mjs');
+    shell=await verifyHostedWorkbench(page,send,id);
+  }
   assert.deepEqual(errors,[]);
   assert.deepEqual(remote,[]);
-  const result={browser:context.browser().version(),scope:'真实独立扩展宿主 + 合成图及免费捕获通道',
+  const result={shell,browser:context.browser().version(),scope:'真实独立扩展宿主 + 合成图及免费捕获通道',
     wholeOnly:{batchId:only[0].batchId,categoryChildren:0,attempts:only[0].children[0].attempts.length},
     partial:{batchId:before.batchId,refreshSameBatch:true,originalImagePreserved:true,totalAttempts:attempts.length,
       imageAttempts:attempts.filter(attempt=>attempt.track==='image').length,textStates:attempts.filter(attempt=>attempt.track==='text').map(attempt=>attempt.state),
