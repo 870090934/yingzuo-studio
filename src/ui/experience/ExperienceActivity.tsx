@@ -24,7 +24,7 @@ export function ExperienceSearch({assets,templates,onAsset,onTemplate}:{
     match([template.name,template.category,templateLabels[template.kind]])):[];
   return <section className="experience-activity">
     <label className="field"><span className="field-label">搜索本机资产或方案</span>
-      <input type="search" value={query} onChange={event=>setQuery(event.target.value)} autoFocus/>
+      <input type="text" role="searchbox" inputMode="search" value={query} onChange={event=>setQuery(event.target.value)} autoFocus/>
     </label>
     {text?<>
       <p role="status">找到 {matchingAssets.length} 项资产、{matchingTemplates.length} 项方案</p>
