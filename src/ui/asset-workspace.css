@@ -17,9 +17,9 @@
   flex-direction: column;
   gap: 4px;
   padding: 6px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--yz-line);
   border-radius: 10px;
-  background: var(--surface, #fff);
+  background: var(--yz-panel);
 }
 
 .asset-workspace-nav button {
@@ -30,11 +30,11 @@
 
 .asset-workspace-nav button:hover,
 .asset-workspace-nav button[aria-current] {
-  background: #f8edf1;
+  background: var(--yz-selected);
 }
 
 .asset-workspace-nav button[aria-current] {
-  color: #852b4a;
+  color: var(--yz-accent);
   font-weight: 600;
 }
 
@@ -59,6 +59,27 @@
 .asset-workspace .asset-grid {
   grid-template-columns: repeat(auto-fill, minmax(min(135px, 100%), 1fr));
   gap: 12px;
+}
+
+.asset-workspace .asset-tile {
+  border-color: var(--yz-line);
+  background: var(--yz-panel);
+  color: var(--yz-ink);
+}
+
+.asset-workspace .asset-tile.selected {
+  border-color: var(--yz-accent);
+}
+
+.asset-workspace .asset-tile > .image-button,
+.asset-workspace-detail :is(.detail-image-wrap, .prompt-record) {
+  border-color: var(--yz-line);
+  background: var(--yz-well);
+}
+
+.asset-workspace :is(.asset-caption > span, .library-count),
+.asset-workspace-detail :is(.muted, .metadata dt, .metadata dd, .metadata dd small, h4, .image-measure, .prompt-record) {
+  color: var(--yz-muted);
 }
 
 .asset-workspace .asset-grid[data-layout="flow"] {
@@ -110,7 +131,7 @@
 .asset-workspace-detail {
   min-width: 0;
   padding-left: 15px;
-  border-left: 1px solid var(--line);
+  border-left: 1px solid var(--yz-line);
 }
 
 .asset-workspace-detail .asset-detail {
