@@ -1,5 +1,7 @@
 import {useId,useState,type ReactNode} from 'react';
 import type {WorkbenchDraft} from '../../shared/types';
+import {ART_STYLE_ID} from '../../shared/art-style/catalog';
+import {workspaceParameterLibraries} from '../../shared/parameter-catalog';
 import {CommandButton} from './controls';
 import type {ExperienceCommand} from './contract';
 import {ExperienceTabs} from './ExperienceTabs';
@@ -29,7 +31,8 @@ export function ExperienceEditor({expanded,recipe,modification,preview,draft,onR
             {automatic.map(block=><details key={block.id}>
               <summary>{block.name}</summary>
               <pre className="prompt-record">{block.text||'此配置没有单独记录的正文。'}</pre>
-              {onReviewOwner&&<button type="button" className="button small" onClick={()=>onReviewOwner(block.id)}>
+              {onReviewOwner&&(block.id===ART_STYLE_ID||Object.hasOwn(workspaceParameterLibraries,block.id))&&
+                <button type="button" className="button small" onClick={()=>onReviewOwner(block.id)}>
                 核对{block.name}配置
               </button>}
             </details>)}
