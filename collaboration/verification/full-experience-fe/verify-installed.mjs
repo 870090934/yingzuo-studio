@@ -213,7 +213,7 @@ try{
     localRequest:process.argv.includes('--local-request'),extended:process.argv.includes('--series-and-freeze'),
   }):undefined;
   const directorAdoption=process.argv.includes('--director-adoption')?await verifyDirectorAdoption({
-    page,send,sourceId:saved.id,out,
+    page,send,sourceId:saved.id,out,undo:process.argv.includes('--director-undo'),
   }):undefined;
   const promptAndRecipe=process.argv.includes('--protected-prompt')?await verifyAuditEdit({
     page,send,sourceId:saved.id,out,recipe:process.argv.includes('--exact-recipe'),
