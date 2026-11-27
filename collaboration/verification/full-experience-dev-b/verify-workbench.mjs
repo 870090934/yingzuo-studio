@@ -95,6 +95,21 @@ try{
   await page.getByRole('button',{name:'用这张图拍一套'}).click();
   const preset=(name)=>page.getByRole('region',{name:'静态摄影分镜',exact:true}).getByRole('button',{name:new RegExp(name)});
   await preset('窗边的安静三刻').click();
+  const shared=page.getByRole('region',{name:'共享分镜设定'});
+  const proposed='保留窗景，缩短为一段安静的清晨。';
+  await shared.getByLabel('选择共享设定文件').setInputFiles({name:'shared.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({
+    kind:'storyboard-shared',schema:1,brief:{name:'共享来源',theme:proposed,ratioLocked:false,facts:{scene:{text:'对照场景',locked:false}}},
+  }))});
+  assert.ok(await shared.getByRole('checkbox',{name:'场景与道具（已锁定）'}).isDisabled());
+  await shared.getByRole('checkbox',{name:'创作命题',exact:true}).check();
+  await shared.getByRole('button',{name:'采用所选共享设定'}).click();
+  assert.equal(await page.getByLabel('全组创作命题',{exact:true}).inputValue(),proposed);
+  const downloading=page.waitForEvent('download');
+  await shared.getByRole('button',{name:'导出共享设定'}).click();
+  const copy=JSON.parse(await readFile(await (await downloading).path(),'utf8'));
+  assert.equal(copy.kind,'storyboard-shared');
+  assert.equal(copy.brief.theme,proposed);
+  assert.equal(copy.shots,undefined);
   const select=(number)=>page.getByRole('checkbox',{name:'选择第 '+number+' 镜参与生成',exact:true});
   await select(3).check();
   await select(1).check();
@@ -130,18 +145,35 @@ try{
   assert.deepEqual(first.draft,initial.draft);
   assert.equal(first.creations.length,2);
   assert.ok(first.creations.every(creation=>creation.actualReferenceIds.join()===sourceId));
+  assert.ok(shots.every(shot=>shot.brief.theme===proposed&&shot.brief.facts.scene.locked));
+
+  await page.getByRole('button',{name:'只拍本镜',exact:true}).click();
+  let repeated;
+  for(let index=0;index<50;index++){
+    repeated=await send('state');
+    if(repeated.jobs.length===3&&repeated.jobs.every(job=>job.status==='done'))break;
+    await new Promise(wait=>setTimeout(wait,100));
+  }
+  assert.equal(repeated.jobs.length,3);
+  assert.ok(repeated.jobs.every(job=>job.status==='done'));
+  const sameShot=repeated.creations.filter(item=>item.snapshot.storyboard?.shot.id===shots[0].shot.id);
+  assert.equal(sameShot.length,2);
+  assert.notEqual(sameShot[0].jobId,sameShot[1].jobId);
 
   await page.getByRole('button',{name:'返回素材',exact:true}).click();
   await page.getByRole('button',{name:'返回资产库',exact:true}).click();
-  const artwork=first.creations[0];
+  const artwork=sameShot[0];
   await openAsset(artwork.assetId);
+  const candidates=page.getByLabel('同镜候选记录',{exact:true});
+  await candidates.getByText('同镜候选 · 2 张可核对',{exact:true}).click();
+  assert.equal(await candidates.getByRole('listitem').count(),2);
   await page.getByText('查看作品冻结方案与差异',{exact:true}).click();
   const review=page.locator('.frozen-plan-review');
   await review.getByText('P08 系列样片 · 上传状态未知 · 通道用途未知',{exact:true}).waitFor();
   await review.getByLabel('专业配置范围').selectOption('changes');
   const afterReview=await send('state');
   for(const key of ['draft','jobs','creations','assets','templates','prefs'])
-    assert.deepEqual(afterReview[key],first[key],key+' changed on review');
+    assert.deepEqual(afterReview[key],repeated[key],key+' changed on review');
 
   await page.getByRole('button',{name:'用这张图拍一套',exact:true}).click();
   await preset('窗边的安静三刻').click();
@@ -150,10 +182,10 @@ try{
   let continuation;
   for(let index=0;index<50;index++){
     continuation=await send('state');
-    if(continuation.jobs.length===3&&continuation.jobs.every(job=>job.status==='done'))break;
+    if(continuation.jobs.length===4&&continuation.jobs.every(job=>job.status==='done'))break;
     await new Promise(wait=>setTimeout(wait,100));
   }
-  assert.equal(continuation.jobs.length,3);
+  assert.equal(continuation.jobs.length,4);
   assert.ok(continuation.jobs.every(job=>job.status==='done'),JSON.stringify(continuation.jobs.map(job=>[job.status,job.error])));
   const child=continuation.jobs.find(job=>job.snapshot.parentCreationId===artwork.id);
   assert.equal(child.snapshot.sourceId,artwork.assetId);
@@ -199,6 +231,8 @@ try{
     pageErrors:errors,distinctAssetAndDraftSource:true,previewDraftAndJobsUnchanged:true,stableSelectionOnReorder:true,
     reviewStateKeys:['draft','jobs','creations','assets','templates','prefs'],recordedOwnerLockShown:true,
     linkedSceneConflictShown:true,expandedInspectorUsesSameReview:true,
+    localSharedFile:{selectedConditionApplied:true,localLockPreserved:true,exportContainsNoShot:true},
+    sequentialCandidates:sameShot.map(item=>({creationId:item.id,jobId:item.jobId})),
     sourceShots:shots.map(shot=>({position:shot.position,shotId:shot.shot.id,planId:shot.planId})),
     continuation:{position:child.snapshot.storyboard.position,parentMatches:true,sourceMatches:true},unknownTransportShown:true,
   },null,2)+'\n');
