@@ -13,6 +13,7 @@
 .storyboard-identity { padding:0 0 9px; }
 .storyboard-shots { min-width:0; position:sticky; top:0; }
 .storyboard-shots ol { padding:0; margin:0 0 8px; list-style:none; display:grid; gap:5px; max-height:470px; overflow:auto; }
+.storyboard-shots li { display:flex; align-items:center; gap:6px; }
 .storyboard-shots li button { width:100%; display:grid; grid-template-columns:auto 1fr; justify-items:start; text-align:left; column-gap:8px; white-space:normal; }
 .storyboard-shots li button[aria-pressed="true"],.storyboard-preview button[aria-pressed="true"] { outline:2px solid var(--pink); outline-offset:-2px; }
 .storyboard-shots li button span,.storyboard-shots small { font-variant-numeric:tabular-nums; opacity:.75; }
