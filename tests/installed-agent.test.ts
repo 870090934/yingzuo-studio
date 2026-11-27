@@ -120,7 +120,7 @@ test('AG-02 versioned director lanes, scoped suggestions, explicit probe and sin
  let opened=await run('open',{planId:template.id});
  const models=(op:string,data:Record<string,unknown>={},page=1)=>run('models.'+op,{sessionId:opened.sessionId,...data},page);
  const professional=await models('professional',{workflow:'series'});
- assert.equal(professional.tools.length,7);assert.match(professional.instructions,/镜号/);
+ assert.equal(professional.structuredStatus,'unbound');assert.equal(professional.tools.length,7);assert.match(professional.instructions,/镜号/);
  assert.equal((await models('professional',{workflow:'constructor'})).reason,'DENIED');
  assert.equal((await models('professional',{workflow:'series',source:'untrusted'})).reason,'DENIED');
  const vocab=await run('read',{sessionId:opened.sessionId,request:{tool:'search_library',owner:'art_style',query:'丝印'}});
@@ -159,6 +159,9 @@ test('AG-02 versioned director lanes, scoped suggestions, explicit probe and sin
   if(ok)assert.equal(result.advice.advice,'series');else assert.equal(result.reason,'INVALID_OUTPUT');
  }
  assert.equal((await store.all('jobs')).length,0);
+ assert.deepEqual((await models('discover')).verifiedResponses,['text','series']);
+ assert.equal((await models('professional',{workflow:'series'})).structuredStatus,'validated-reply');
+ assert.equal((await models('professional',{workflow:'mix'})).structuredStatus,'isolated-thread');
  const copied=await run('roles.change',{command:{action:'derive',expectedRevision:2,key:'portrait-director',profile:{name:'新导演',brief:'仅本地',facets:[]}}});
  const derived=copied.versions[0];
  await run('roles.change',{command:{action:'activate',expectedRevision:3,key:derived.id+'@1'}});

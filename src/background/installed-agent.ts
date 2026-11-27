@@ -37,7 +37,7 @@ type Session={
  id:string; key:string; expires:number; scope:AgentScope; state:Context; g1:AgentSession;
  tx?:ReturnType<typeof createAgentTransactions>; undoOps:Map<string,string>; approval?:PlanApproval; tokens:Set<string>; ops:Map<string,string>; valid:boolean;
  catalog:boolean; planId?:string; roleKey:string; roleRevision:number; facets?:string[]; models:DirectorModels; reads:Set<string>;
- evidence:{reasoning:ModelEvidence;execution:ModelEvidence}; question?:{token:string;text:string;workflow?:DirectorWorkflow;expires:number};
+ evidence:{reasoning:ModelEvidence;execution:ModelEvidence};probes:Set<keyof DirectorModels>;observedReplies:Set<'text'|DirectorWorkflow>; question?:{token:string;text:string;workflow?:DirectorWorkflow;expires:number};
 };
 
 export function isTrustedAgentPage(sender:chrome.runtime.MessageSender):boolean{
@@ -124,7 +124,7 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({}),bridge
     ...(ledger?{draft:{id:ledger.creationKey,revision:String(ledger.revision)}}:{}),...(plan?{plan:{id:plan.id,revision:plan.revision}}:{})};
    const roleKey=directorDefinitionKey(catalogState)!;
    const s:Session={roleKey,facets:custom?.facets,roleRevision:catalogState.revision,models:catalogState.modelsByVersion?.[roleKey]??unboundDirectorModels(),
-    reads:new Set(),evidence:{reasoning:'unchecked',execution:'unchecked'},id,key,expires,scope,state,catalog,planId:message.planId,valid:true,undoOps:new Map(),ops:new Map(),tokens:new Set(),g1:undefined!};
+    reads:new Set(),probes:new Set(),observedReplies:new Set(),evidence:{reasoning:'unchecked',execution:'unchecked'},id,key,expires,scope,state,catalog,planId:message.planId,valid:true,undoOps:new Map(),ops:new Map(),tokens:new Set(),g1:undefined!};
    documents.set(key,s);
    s.g1=createAgentSession(readonlyAgentReader(connection),()=>active(s)?s.scope:undefined);
    if(!custom&&ledger&&plan?.edits.length&&state.template)s.tx=createAgentTransactions(connection,()=>active(s)?{
@@ -210,7 +210,7 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({}),bridge
    if(!await roleUnchanged())return denied('STALE');
    if(action==='discover')return {ok:true,roleKey:s.roleKey,revision:s.roleRevision,bindings:{...s.models},
     reasoningModels:[...directorReasoningModels],executionModels:EVOLINK_MODELS.map(m=>m.id),
-    evidence:{...s.evidence},purposes:{read:[...s.reads],suggest:'local',apply:s.tx?'confirmed-plan':'unavailable',
+    evidence:{...s.evidence},verifiedResponses:[...s.observedReplies],purposes:{read:[...s.reads],suggest:'local',apply:s.tx?'confirmed-plan':'unavailable',
     textQuestion:s.models.reasoning?'explicit-confirmation':'unbound',imageExecution:'BLOCKED_MAPPING'},quote:null};
    const workflow=message.workflow as DirectorWorkflow|undefined;
    if(workflow!==undefined&&(typeof workflow!=='string'||!Object.hasOwn(directorProfessionalContract.workflow,workflow)))return denied('DENIED');
@@ -219,7 +219,9 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({}),bridge
     const spec=directorProfessionalContract;
     return {ok:true,workflow,roleKey:s.roleKey,contractVersion:spec.contractVersion,
      instructions:buildDirectorAdvisoryInstructions(workflow,{facets:s.facets}),outputSchema:spec.roleOutputSchema,
-     tools:spec.tools.filter(t=>s.reads.has(t.tool)),localTargets:s.tx?spec.ownerTargets:[],structuredRemote:!s.facets&&!!bridge?.advice};
+     tools:spec.tools.filter(t=>s.reads.has(t.tool)),localTargets:s.tx?spec.ownerTargets:[],structuredRemote:!s.facets&&!!bridge?.advice,
+     structuredStatus:s.facets||!bridge?.advice?'unmapped':!s.models.reasoning?'unbound':
+      s.observedReplies.has(workflow)?'validated-reply':s.evidence.reasoning==='isolated-thread'?'isolated-thread':s.evidence.reasoning};
    }
    if(action==='suggest'){
     if(!preparationImageStages.some(stage=>stage===message.stage))return denied('BLOCKED_MAPPING');
@@ -234,9 +236,11 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({}),bridge
     const lane:unknown=message.lane;
     if(lane!=='reasoning'&&lane!=='execution')return denied('DENIED');
     const model=s.models[lane];if(!model)return denied('BLOCKED_MAPPING');
-    if(lane==='reasoning')delete s.question;
+    if(s.probes.has(lane))return denied('DENIED');
+    s.probes.add(lane);s.evidence[lane]='unchecked';
+    if(lane==='reasoning'){delete s.question;s.observedReplies.clear();}
     let reachable=false;
-    try{reachable=lane==='reasoning'?await bridge.probeReasoning(s.models.reasoning!):await bridge.probeExecution();}catch{/* Public evidence only. */}
+    try{reachable=lane==='reasoning'?await bridge.probeReasoning(s.models.reasoning!):await bridge.probeExecution();}catch{/* Public evidence only. */}finally{s.probes.delete(lane);}
     if(!await roleUnchanged()||!await unchanged('signature'))return denied('STALE');
     const status=reachable?(lane==='reasoning'?'isolated-thread':'account-reachable'):'unavailable';
     s.evidence[lane]=status;return {ok:true,lane,model,status,modelExecution:'unverified',quote:null};
@@ -260,11 +264,11 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({}),bridge
      if(!await roleUnchanged()||!await unchanged('signature'))return denied('STALE');
      if(!advice||!matchesDirectorSchema(advice,directorProfessionalContract.roleOutputSchema)||
         (advice as import('../shared/installed-agent').DirectorAdvice).observations.some(o=>o.basis==='visible'))return {ok:false,reason:'INVALID_OUTPUT'};
-     return {ok:true,model,workflow:question.workflow,advice};
+     s.observedReplies.add(question.workflow);return {ok:true,model,workflow:question.workflow,advice};
     }
     const text=await bridge.ask(model,question.text);
     if(!await roleUnchanged()||!await unchanged('signature'))return denied('STALE');
-    return {ok:true,model,text};
+    s.observedReplies.add('text');return {ok:true,model,text};
    }catch{return {ok:false,reason:'UNKNOWN'};}
   }
   if(op==='agent.read'||op==='agent.discuss'){

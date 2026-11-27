@@ -17,7 +17,7 @@ export type ModelEvidence='unchecked'|'unavailable'|'isolated-thread'|'account-r
 type ModelReply<T>=({ok:true}&T)|{ok:false;reason:'DENIED'|'STALE'|'BLOCKED_MAPPING'|'UNKNOWN'|'INVALID_OUTPUT'};
 export interface DirectorModelDiscovery {
  roleKey:string;revision:number;bindings:DirectorModels;reasoningModels:readonly DirectorReasoningModel[];
- executionModels:DirectorExecutionModel[];evidence:{reasoning:ModelEvidence;execution:ModelEvidence};
+ executionModels:DirectorExecutionModel[];evidence:{reasoning:ModelEvidence;execution:ModelEvidence};verifiedResponses:('text'|DirectorWorkflow)[];
  purposes:{read:string[];suggest:'local';apply:'confirmed-plan'|'unavailable';textQuestion:'explicit-confirmation'|'unbound';imageExecution:'BLOCKED_MAPPING'};
  quote:null;
 }
@@ -30,7 +30,7 @@ export interface InstalledAgentCalls {
    lane:keyof DirectorModels;model:DirectorReasoningModel|DirectorExecutionModel;status:ModelEvidence;modelExecution:'unverified';quote:null}>};
  'agent.models.professional':{args:{sessionId:string;workflow:DirectorWorkflow};result:ModelReply<{
    workflow:DirectorWorkflow;roleKey:string;contractVersion:string;instructions:string;outputSchema:typeof directorProfessionalContract.roleOutputSchema;
-   tools:ReadonlyArray<typeof directorProfessionalContract.tools[number]>;localTargets:typeof directorProfessionalContract.ownerTargets|[];structuredRemote:boolean}>};
+   tools:ReadonlyArray<typeof directorProfessionalContract.tools[number]>;localTargets:typeof directorProfessionalContract.ownerTargets|[];structuredRemote:boolean;structuredStatus:'unmapped'|'unbound'|'validated-reply'|ModelEvidence}>};
  'agent.models.previewQuestion':{args:{sessionId:string;text:string;workflow?:DirectorWorkflow};result:ModelReply<{workflow?:DirectorWorkflow;model:DirectorReasoningModel;text:string;token:string;expires:number}>};
  'agent.models.confirmQuestion':{args:{sessionId:string;token:string};result:ModelReply<{model:DirectorReasoningModel;text:string}|{model:DirectorReasoningModel;workflow:DirectorWorkflow;advice:DirectorAdvice}>};
  'agent.open':{args:{catalogue?:boolean;planId?:string};result:InstalledAgentOpen};
