@@ -5,11 +5,73 @@
   "remoteCost": null,
   "reports": [
     {
+      "categoryId": "white",
+      "modes": [
+        "text",
+        "image",
+        "both"
+      ],
+      "textScope": "other",
+      "textMatch": "observation",
+      "textInstruction": {
+        "utf16": 455,
+        "codePoints": 455,
+        "utf8": 891,
+        "sha256": "b2929e43905c45fa75b5c012520d7e5f61d18ab388fb73a7192fc165671b3434"
+      },
+      "imageInstruction": "existing-preparation",
+      "checks": [
+        "scope",
+        "real-v2-metadata",
+        "unknown",
+        "foreign-group",
+        "extra-output-key",
+        "foreign-owner",
+        "duplicate"
+      ]
+    },
+    {
+      "categoryId": "sketch",
+      "modes": [
+        "text",
+        "image",
+        "both"
+      ],
+      "textScope": "other",
+      "textMatch": "observation",
+      "textInstruction": {
+        "utf16": 433,
+        "codePoints": 433,
+        "utf8": 825,
+        "sha256": "f5a4dfdf3acec4da8ee55de496f4c574ab0fb1030574823fcab4ef2a77914730"
+      },
+      "imageInstruction": "existing-preparation",
+      "checks": [
+        "scope",
+        "real-v2-metadata",
+        "unknown",
+        "foreign-group",
+        "extra-output-key",
+        "foreign-owner",
+        "duplicate"
+      ]
+    },
+    {
       "categoryId": "wardrobe",
-      "outputMode": "image",
-      "execution": "blocked-missing-category-image-adapter",
-      "metadataMatch": "matched",
-      "instruction": {
+      "modes": [
+        "text",
+        "image",
+        "both"
+      ],
+      "textScope": "wardrobe",
+      "textMatch": "matched",
+      "textInstruction": {
+        "utf16": 871,
+        "codePoints": 871,
+        "utf8": 1371,
+        "sha256": "2ef2bf9a8ddba874328f9258b063fbc55ca006cd99880d37b4ce9112d374c0c1"
+      },
+      "imageInstruction": {
         "utf16": 140,
         "codePoints": 140,
         "utf8": 420,
@@ -27,10 +89,20 @@
     },
     {
       "categoryId": "hair",
-      "outputMode": "image",
-      "execution": "blocked-missing-category-image-adapter",
-      "metadataMatch": "matched",
-      "instruction": {
+      "modes": [
+        "text",
+        "image",
+        "both"
+      ],
+      "textScope": "hair",
+      "textMatch": "matched",
+      "textInstruction": {
+        "utf16": 548,
+        "codePoints": 548,
+        "utf8": 1012,
+        "sha256": "12c00c861990a69f6607c3b0389678801058bc863cdf855186ce13c6fd31cc75"
+      },
+      "imageInstruction": {
         "utf16": 126,
         "codePoints": 126,
         "utf8": 378,
@@ -48,10 +120,20 @@
     },
     {
       "categoryId": "makeup",
-      "outputMode": "image",
-      "execution": "blocked-missing-category-image-adapter",
-      "metadataMatch": "matched",
-      "instruction": {
+      "modes": [
+        "text",
+        "image",
+        "both"
+      ],
+      "textScope": "makeup",
+      "textMatch": "matched",
+      "textInstruction": {
+        "utf16": 580,
+        "codePoints": 580,
+        "utf8": 1054,
+        "sha256": "7bcb33956ab4735ad38fc64642f036720ae493220dd1acc12cdb0a1cb65ee9d7"
+      },
+      "imageInstruction": {
         "utf16": 140,
         "codePoints": 140,
         "utf8": 420,
@@ -69,10 +151,20 @@
     },
     {
       "categoryId": "pose",
-      "outputMode": "image",
-      "execution": "blocked-missing-category-image-adapter",
-      "metadataMatch": "matched",
-      "instruction": {
+      "modes": [
+        "text",
+        "image",
+        "both"
+      ],
+      "textScope": "pose",
+      "textMatch": "matched",
+      "textInstruction": {
+        "utf16": 778,
+        "codePoints": 778,
+        "utf8": 1272,
+        "sha256": "05f552014e774c677981d35a6242524b7e6925f0bf62804be7c4f2b8cd8e4245"
+      },
+      "imageInstruction": {
         "utf16": 135,
         "codePoints": 135,
         "utf8": 405,
@@ -90,10 +182,20 @@
     },
     {
       "categoryId": "scene",
-      "outputMode": "image",
-      "execution": "blocked-missing-category-image-adapter",
-      "metadataMatch": "observation",
-      "instruction": {
+      "modes": [
+        "text",
+        "image",
+        "both"
+      ],
+      "textScope": "scene",
+      "textMatch": "observation",
+      "textInstruction": {
+        "utf16": 641,
+        "codePoints": 641,
+        "utf8": 1127,
+        "sha256": "e5537664df005874796aad5d2c1db52a7b831d1ddd96a8027d3860f114a6d6c9"
+      },
+      "imageInstruction": {
         "utf16": 127,
         "codePoints": 127,
         "utf8": 381,
@@ -111,10 +213,20 @@
     },
     {
       "categoryId": "prop",
-      "outputMode": "image",
-      "execution": "blocked-missing-category-image-adapter",
-      "metadataMatch": "observation",
-      "instruction": {
+      "modes": [
+        "text",
+        "image",
+        "both"
+      ],
+      "textScope": "other",
+      "textMatch": "observation",
+      "textInstruction": {
+        "utf16": 484,
+        "codePoints": 484,
+        "utf8": 978,
+        "sha256": "3e68477a81fddb81f780c2975842097bc408e6162794a5c3b50b3efa77079855"
+      },
+      "imageInstruction": {
         "utf16": 123,
         "codePoints": 123,
         "utf8": 369,
@@ -132,10 +244,20 @@
     },
     {
       "categoryId": "lighting",
-      "outputMode": "image",
-      "execution": "blocked-missing-category-image-adapter",
-      "metadataMatch": "matched",
-      "instruction": {
+      "modes": [
+        "text",
+        "image",
+        "both"
+      ],
+      "textScope": "lighting",
+      "textMatch": "matched",
+      "textInstruction": {
+        "utf16": 621,
+        "codePoints": 621,
+        "utf8": 1137,
+        "sha256": "22a5d040b346907d9073ad16a5a70ea77ef2fc44e28be4410faf594f2c4d7df3"
+      },
+      "imageInstruction": {
         "utf16": 127,
         "codePoints": 127,
         "utf8": 381,
@@ -153,10 +275,20 @@
     },
     {
       "categoryId": "composition",
-      "outputMode": "image",
-      "execution": "blocked-missing-category-image-adapter",
-      "metadataMatch": "matched",
-      "instruction": {
+      "modes": [
+        "text",
+        "image",
+        "both"
+      ],
+      "textScope": "composition_camera",
+      "textMatch": "matched",
+      "textInstruction": {
+        "utf16": 622,
+        "codePoints": 622,
+        "utf8": 1116,
+        "sha256": "14c25158e4ae70b839c98f2e946d275b14faed500ca88b8eb1b1d70068dc7971"
+      },
+      "imageInstruction": {
         "utf16": 137,
         "codePoints": 137,
         "utf8": 411,

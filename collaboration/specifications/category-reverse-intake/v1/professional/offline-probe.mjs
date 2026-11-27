@@ -17,13 +17,14 @@ assert.deepEqual(ids,contract.classification.allowedIds);
 assert.deepEqual([...new Set(contract.groups.flatMap(g=>g.categoryIds))].sort(),[...ids].sort());
 assert.equal(ids.length,10);assert.equal(spec.legacyDecompose.countsAsCategory,false);
 const reports=[];
-for(const p of spec.processors.filter(p=>p.necessaryDescription)){
-  const m=p.necessaryDescription;
-  assert.equal(p.outputMode,'image');
-  assert.ok(contract.classification.blockedImageAdapters.includes(p.categoryId));
-  assert.ok(p.template.length<=MAX_PROMPT_LENGTH);
-  // Adapter for testing existing V2 metadata compatibility only; there is no text request.
-  const envelope={schemaVersion:2,imageType:'合成观察元信息',prompt:'离线格式校验占位。',observations:m.example};
+for(const p of spec.processors){
+  const m=p.textOutput, envelope=m.example;
+  const fields=m.owner?profile.fields[m.owner].variables.filter(id=>p.categoryId==='hair'?id.startsWith('hair_'):p.categoryId==='makeup'?!id.startsWith('hair_'):true):[];
+  const textInstruction=[m.template,contract.classification.text.instruction,JSON.stringify({group:m.group,library:m.owner,fields})].join('\n');
+  assert.ok(textInstruction.length<=MAX_PROMPT_LENGTH);
+  assert.deepEqual(Object.keys(p.modes),contract.hostFields.globalMode);
+  assert.deepEqual(p.modes.both.parts,['text','image']);
+  assert.ok(p.imageOutput.templateSource||contract.classification.image.unmappedAdapters.includes(p.categoryId));
   const fit=(rows)=>{
     const out=parseProfessionalResult(JSON.stringify({...envelope,observations:rows}));
     for(const o of out.observations){
@@ -35,16 +36,16 @@ for(const p of spec.processors.filter(p=>p.necessaryDescription)){
     }
     return out;
   };
-  fit(m.example);
-  const first=m.example[0],match=matchProfessionalObservation(first,profile);
+  fit(envelope.observations);
+  const first=envelope.observations[0],match=matchProfessionalObservation(first,profile);
   if(first.candidate)assert.ok(match.optionId);
   fit([{...first,evidence:'已选图中该处被遮挡。',interpretation:'未知',certainty:'unknown',candidate:null}]);
   assert.throws(()=>fit([{...first,group:first.group==='other'?'pose':'other'}]));
   assert.throws(()=>fit([{...first,outputId:'forged-output'}]));
   assert.throws(()=>fit([{...first,candidate:{libraryId:'unknown',variableId:'other',value:'测试'}}]));
   assert.throws(()=>fit([first,first]));
-  reports.push({categoryId:p.categoryId,outputMode:'image',execution:'blocked-missing-category-image-adapter',metadataMatch:match.status,
-    instruction:metrics(p.template),checks:['scope','real-v2-metadata','unknown','foreign-group','extra-output-key','foreign-owner','duplicate']});
+  reports.push({categoryId:p.categoryId,modes:Object.keys(p.modes),textScope:m.group,textMatch:match.status,
+    textInstruction:metrics(textInstruction),imageInstruction:p.imageOutput.template?metrics(p.imageOutput.template):'existing-preparation',checks:['scope','real-v2-metadata','unknown','foreign-group','extra-output-key','foreign-owner','duplicate']});
 }
 const prefs=structuredClone(DEFAULT_PREFS);
 const template=DEFAULT_TEMPLATES.find(t=>t.kind==='reverse'&&t.id===prefs.quick.reverseTemplateId);
