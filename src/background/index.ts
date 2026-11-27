@@ -1,3 +1,5 @@
+import {saveCharacterWithSources} from './character-source-write';
+import {draftSignature} from '../shared/draft-comparison';
 import {seriesFinalRequest} from './series-final';
 import {seriesFinalOperation} from '../shared/series-final';
 import {isImageFunction,strictImageOptions} from '../shared/function-bindings';
@@ -46,7 +48,7 @@ import {currentCaptureOptions} from './quick-capture';
 import {ChatGPTBridge} from './chatgpt';
 import {preferencesWithDefaults,applyRequestedEvolinkDefault} from './preferences';
 import {markedWebEntry} from '../shared/web-task';
-import {generationInputMasks,normalizeOutputs} from '../shared/preparation';
+import {generationInputMasks,normalizeGenerationInputs,normalizeOutputs} from '../shared/preparation';
 import type {PreparationPlan} from '../shared/preparation-snapshot';
 import type {OverlayPatch} from '../shared/overlay';
 import type {AppState,AssetMeta,CharacterCard,Preferences,Template,CreateRequest,WorkbenchDraft} from '../shared/types';
@@ -375,7 +377,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
    if(asset?.kind!=='result'||asset.deletedAt||!creation||creation.snapshot.preparation||creation.assetId!==asset.id)throw Error('这张候选作品已不可用，请重新选择');
    faceDesign=faceDesignSource(creation);
   }
-  const c:CharacterCard={...(faceDesign?{faceDesign}:{}),id:old?.id??uid(),name:v.name.trim().slice(0,80),tags:Array.isArray(v.tags)?v.tags.filter((s:unknown)=>typeof s==='string').slice(0,20):[],description:String(v.description??'').slice(0,4000),sourceIds:v.sourceIds,mainSourceId:v.mainSourceId,versions:old?.versions??[],activeVersionId:old?.activeVersionId,referenceAssetIds:v.referenceAssetIds===undefined?old?.referenceAssetIds:[...v.referenceAssetIds],createdAt:old?.createdAt??Date.now(),updatedAt:Date.now()};const saved=await store.mutate('cards',c.id,current=>{
+  const c:CharacterCard={...(faceDesign?{faceDesign}:{}),id:old?.id??uid(),name:v.name.trim().slice(0,80),tags:Array.isArray(v.tags)?v.tags.filter((s:unknown)=>typeof s==='string').slice(0,20):[],description:String(v.description??'').slice(0,4000),sourceIds:v.sourceIds,mainSourceId:v.mainSourceId,versions:old?.versions??[],activeVersionId:old?.activeVersionId,referenceAssetIds:v.referenceAssetIds===undefined?old?.referenceAssetIds:[...v.referenceAssetIds],createdAt:old?.createdAt??Date.now(),updatedAt:Date.now()};const saved=await saveCharacterWithSources(store,c.id,c.sourceIds,current=>{
    const origin=c.faceDesign??current?.faceDesign;
    return {...c,...(origin&&c.sourceIds.includes(origin.assetId)?{faceDesign:origin}:{}),versions:current?.versions??[],activeVersionId:current?.activeVersionId,referenceAssetIds:v.referenceAssetIds===undefined?current?.referenceAssetIds:c.referenceAssetIds};
   });await broadcast();return saved;
@@ -412,6 +414,41 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
   const p=await prefs();setDefaultTemplate(p,t);await savePrefs(p);await broadcast();return true;
  }
  case 'template.move':{const list=(await store.all('templates')).filter(t=>!t.deletedAt).sort((a,b)=>a.sortOrder-b.sortOrder);const t=list.find(t=>t.id===m.id);if(!t)return false;const own=list.filter(x=>x.kind===t.kind);const i=own.findIndex(x=>x.id===t.id),to=i+(m.direction===-1?-1:1);if(to>=0&&to<own.length){[own[i],own[to]]=[own[to],own[i]];await store.write(own.map((value,sortOrder)=>({table:'templates',value:{...value,sortOrder}})));}await broadcast();return true;}
+ case 'template.adoptExact':{
+  if(!isTrustedAgentPage(sender))throw Error('请从独立工作台确认方案');
+  const target=m.identity;
+  if(!target||!['generation','body'].includes(target.kind)||!Number.isSafeInteger(target.version)||!m.expectedDraft)throw Error('方案采用信息不完整');
+  const draft=await drafts.serialize(async()=>{
+   const current=await workbench.get(['draft','prefs']);
+   const before:WorkbenchDraft=current.draft??{};
+   if(draftSignature(before)!==draftSignature(m.expectedDraft))throw Error('草稿已变化，请重新核对');
+   const template=await store.get('templates',target.id);
+   if(!template||template.deletedAt||template.version!==target.version||template.kind!==target.kind)throw Error('方案版本已变化，请重新选择');
+   const preferences=preferencesWithDefaults(current.prefs);
+   const inputs=normalizeGenerationInputs(before.inputs??preferences.quick.inputs,preferences.quick.mode);
+   if(!before.inputs&&!preferences.quick.characterId)inputs.identity=false;
+   if(template.kind==='body'){
+    if(inputs.parameters?.some(b=>b.id==='female_body'))throw Error('请先在原身材配置器核对并解除当前身材配置');
+    inputs.bodyTemplateId=template.id;
+   }else{
+    inputs.generationRecipeId=template.id;
+    inputs.recipe=true;
+   }
+   const after={...before,inputs};
+   const guards:Parameters<typeof store.write>[0]=[{table:'templates',id:template.id,update:(row:Template|undefined)=>{
+    if(!row||draftSignature(row)!==draftSignature(template))throw Error('方案版本已变化，请重新选择');
+   }}];
+   const override=inputs.parameters?.find(b=>b.id==='photographic_color');
+   if(template.kind==='generation'){
+    if(override?.adoptedPalette)guards.push(adoptionGuard(override.adoptedPalette));
+    else guards.push(...paletteGuards(template.photography?.modules??[]));
+   }
+   await workbench.start();
+   await workbench.set({draft:after},guards,{draft:before});
+   return after;
+  });
+  await broadcast();return draft;
+ }
  case 'template.delete':{const t=await store.get('templates',m.id);if(t){t.deletedAt=Date.now();t.isDefault=false;await store.put('templates',t);const p=await prefs();const next=(await store.all('templates')).find(x=>x.kind===t.kind&&!x.deletedAt);if(p.quick.reverseTemplateId===t.id)p.quick.reverseTemplateId=next?.id??'';if(p.defaultContinueId===t.id)p.defaultContinueId=next?.id??'';if(p.quick.inputs?.bodyTemplateId===t.id)delete p.quick.inputs.bodyTemplateId;if(p.quick.inputs?.generationRecipeId===t.id){delete p.quick.inputs.generationRecipeId;p.quick.inputs.recipe=false;}await savePrefs(p);}await broadcast();return true;}
  case 'functionBindings.save':{
   const key:unknown=m.functionId;
@@ -446,7 +483,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
   return enqueueCurrent([m.request],()=>jobs.create(m.request));
  }
  case 'job.continueMany':return enqueueCurrent(m.requests,()=>jobs.continueMany(m.requests));
- case 'job.prepare':{const expected=(await workbench.get('draft')).draft??{};const prepared=await enqueueCurrent(m.generateAfter===true?[m.request]:[],()=>jobs.prepare(m.request,normalizeOutputs(m.outputs),m.generateAfter===true),true);if(await drafts.bindPreparationJobs(m.request.sourceId,prepared,expected))await broadcast();return prepared;}
+ case 'job.prepare':{const expected=(await workbench.get('draft')).draft??{};const prepared=await enqueueCurrent(m.generateAfter===true?[m.request]:[],()=>jobs.prepare(m.request,normalizeOutputs(m.outputs),m.generateAfter===true,undefined,m.declaration),true);if(await drafts.bindPreparationJobs(m.request.sourceId,prepared,expected))await broadcast();return prepared;}
  case 'job.regenerate':{
   const c=await store.get('creations',m.creationId);if(!c)throw new Error('找不到原作品');
   const snapshot=structuredClone(c.snapshot);

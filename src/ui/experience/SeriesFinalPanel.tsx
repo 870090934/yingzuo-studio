@@ -6,13 +6,32 @@ import type {AssetMeta,Creation} from '../../shared/types';
 import {rpc} from '../api';
 import {Modal} from '../common';
 
+type PendingSelection={requestId:string;creationVersion:string};
+
+function pendingSelection(key:string):PendingSelection|undefined{
+  try{
+    const stored=JSON.parse(sessionStorage.getItem(key)??'null') as Partial<PendingSelection>|null;
+    if(stored&&typeof stored.requestId==='string'&&typeof stored.creationVersion==='string'){
+      return {requestId:stored.requestId,creationVersion:stored.creationVersion};
+    }
+  }catch{/* The current view can still recover a receipt when browser storage is unavailable. */}
+}
+
+function storePendingSelection(key:string,pending:PendingSelection|undefined,requestId:string){
+  try{
+    if(pending)sessionStorage.setItem(key,JSON.stringify(pending));
+    else if(pendingSelection(key)?.requestId===requestId)sessionStorage.removeItem(key);
+  }catch{/* Do not use extension storage to persist a temporary browser view. */}
+}
+
 export function SeriesFinalPanel({creation,assets}:{creation:Creation;assets:readonly AssetMeta[]}){
   const frozen=creation.snapshot.storyboard!;
   const scope={planId:frozen.planId,shotId:frozen.shot.id};
+  const pendingKey='yingzuo.series.final.pending.v1.'+scope.planId+'.'+scope.shotId;
   const [review,setReview]=useState<SeriesFinalReview>();
   const [preview,setPreview]=useState<SeriesFinalReview>();
   const [receipt,setReceipt]=useState<SeriesFinalReceipt>();
-  const [unknown,setUnknown]=useState<{requestId:string;creationVersion:string}>();
+  const [unknown,setUnknown]=useState(()=>pendingSelection(pendingKey));
   const [notice,setNotice]=useState('');
   const [busy,setBusy]=useState<'read'|'select'|'check'>();
   const active=useRef<object|undefined>(undefined);
@@ -46,10 +65,12 @@ export function SeriesFinalPanel({creation,assets}:{creation:Creation;assets:rea
   }
 
   async function select(bound:SeriesFinalReview){
-    if(active.current||!bound.candidate||unknown)return;
+    if(active.current||!bound.candidate||unknown||pendingSelection(pendingKey))return;
     const token={};
     const request:SeriesFinalRequest={op:'select',...scope,creationId:bound.candidate.creationId,
       creationVersion:bound.candidate.creationVersion,expectedReviewRevision:bound.reviewRevision,requestId:crypto.randomUUID()};
+    const pending={requestId:request.requestId,creationVersion:request.creationVersion};
+    storePendingSelection(pendingKey,pending,request.requestId);
     active.current=token;
     setBusy('select');
     setNotice('');
@@ -58,18 +79,20 @@ export function SeriesFinalPanel({creation,assets}:{creation:Creation;assets:rea
       const result=await rpc<SeriesFinalReceipt>(seriesFinalOperation,{request});
       if(active.current!==token)return;
       if(!matches(result,request)){
-        setUnknown(request);
+        setUnknown(pending);
         return;
       }
+      storePendingSelection(pendingKey,undefined,request.requestId);
       setReceipt(result);
       setReview({reviewRevision:result.selection.reviewRevision,candidate:bound.candidate,selection:result.selection});
     }catch(error){
       if(active.current===token){
         const message=error instanceof Error?error.message:'';
         if(['正式片或候选已变化，请重新核对后确认','找不到可用于正式片的原任务和图片','正式片请求格式无效'].includes(message)){
+          storePendingSelection(pendingKey,undefined,request.requestId);
           setReview(undefined);
           setNotice(message);
-        }else setUnknown(request);
+        }else setUnknown(pending);
       }
     }finally{
       if(active.current===token){active.current=undefined;setBusy(undefined);}
@@ -91,6 +114,7 @@ export function SeriesFinalPanel({creation,assets}:{creation:Creation;assets:rea
         return;
       }
       setReceipt(result);
+      storePendingSelection(pendingKey,undefined,unknown.requestId);
       setUnknown(undefined);
       setReview(undefined);
     }catch{
