@@ -25,3 +25,19 @@
 .experience-host .generation-reference.slot-identity {
   grid-column: 1 / -1;
 }
+.experience-host .generation-reference {
+  color: var(--yz-ink);
+  background: var(--yz-well);
+  border-color: var(--yz-edge);
+}
+.experience-host .generation-reference.selected {
+  background: var(--yz-selected);
+  border-color: var(--yz-accent);
+}
+.experience-host .generation-reference label {
+  color: var(--yz-ink);
+}
+.experience-host .generation-reference-preview {
+  background: var(--yz-raised);
+  color: var(--yz-muted);
+}

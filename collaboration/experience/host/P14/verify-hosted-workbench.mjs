@@ -73,7 +73,29 @@ export async function verifyHostedWorkbench(page,send,sourceId){
     assert.ok(slots.every(item=>item.label<=item.box+1),JSON.stringify({width,slots}));
     widths.push(width);
   }
-  return {pages:4,spaces:5,editorPreserved:true,cancelRestoredAssetTrigger:true,
+  const contrast={};
+  for(const theme of ['dark','light']){
+    await page.getByRole('combobox',{name:'界面主题'}).selectOption(theme);
+    await page.locator('[data-experience-theme="'+theme+'"]').waitFor();
+    const cards=page.locator('.experience-references .generation-reference');
+    const values=await cards.evaluateAll(items=>{
+      function luminance(color){
+        const rgb=color.match(/[.\d]+/g).slice(0,3).map(Number).map(channel=>{
+          const s=channel/255;
+          return s<=0.04045?s/12.92:((s+0.055)/1.055)**2.4;
+        });
+        return 0.2126*rgb[0]+0.7152*rgb[1]+0.0722*rgb[2];
+      }
+      return items.map(item=>{
+        const foreground=luminance(getComputedStyle(item.querySelector('label')).color);
+        const background=luminance(getComputedStyle(item).backgroundColor);
+        return (Math.max(foreground,background)+0.05)/(Math.min(foreground,background)+0.05);
+      });
+    });
+    assert.ok(values.length===5&&values.every(value=>value>=4.5),JSON.stringify({theme,values}));
+    contrast[theme]=Math.min(...values);
+  }
+  return {contrast,pages:4,spaces:5,editorPreserved:true,cancelRestoredAssetTrigger:true,
     cardPickRestoredTrigger:true,selectedCard:card.id,categoryDockZeroJobs:true,widths};
 }
 
