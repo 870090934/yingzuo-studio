@@ -188,13 +188,26 @@ try{
   await pickAsset.click();
   const item=page.locator('[data-asset-id="'+saved.id+'"]');
   await item.getByRole('button',{name:'选作样片',exact:true}).click();
-  await page.waitForFunction(()=>document.activeElement?.getAttribute('title')==='从资产库选样片');
+  try{
+    await page.waitForFunction(()=>document.activeElement?.getAttribute('title')==='从资产库选样片',null,{timeout:4500});
+  }catch(error){
+    const focus=await page.evaluate(()=>({
+      focus:document.activeElement?.outerHTML.slice(0,300),
+      tab:document.querySelector('.yz-x-nav [aria-current="page"]')?.textContent,
+      visibleToasts:[...document.querySelectorAll('.toast')].map(toast=>toast.textContent),
+    }));
+    const draft=(await send('state')).draft;
+    await page.screenshot({path:join(out,'样片选择-回焦失败.png')});
+    await writeFile(join(out,'asset-pick-focus-error.json'),JSON.stringify({focus,draft,saved:saved.id},null,2)+'\n');
+    throw error;
+  }
   const afterPick=await send('state');
   assert.equal(afterPick.draft.sourceId,saved.id);
   assert.deepEqual(afterPick.jobs,initial.jobs);
   assert.deepEqual(afterPick.creations,initial.creations);
   const surfaces=process.argv.includes('--surfaces')?await verifySurfaces({
     page,send,sourceId:saved.id,out,full:process.argv.includes('--resumed'),
+    localRequest:process.argv.includes('--local-request'),
   }):undefined;
   assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
   const report={sha,version:manifest.version,chromium:context.browser().version(),widths,

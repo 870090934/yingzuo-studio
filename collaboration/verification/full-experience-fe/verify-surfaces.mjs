@@ -77,8 +77,9 @@ async function seedLateReverse(page,sourceId){
   }),sourceId);
 }
 
-export async function verifySurfaces({page,send,sourceId,out,full}){
+export async function verifySurfaces({page,send,sourceId,out,full,localRequest}){
   const checks=[];
+  const requestSnapshots=[];
   page.setDefaultTimeout(9000);
   const button=name=>page.getByRole('button',{name,exact:true});
   const modal=name=>page.getByRole('dialog',{name,exact:true});
@@ -104,6 +105,8 @@ export async function verifySurfaces({page,send,sourceId,out,full}){
   await button('查看当前执行预检').click();
   const budget=modal('提示词与参考预算');
   await budget.waitFor();
+  await budget.getByRole('button',{name:'核对本次输入',exact:true}).click();
+  await budget.locator('.creative-budget-measures').waitFor();
   await close(budget);
   await tab('画面配方').click();
   assert.equal(await textbox.inputValue(),'P06 合成手写正文');
@@ -120,10 +123,16 @@ export async function verifySurfaces({page,send,sourceId,out,full}){
   const configurator=modal('提示词参数配置器');
   await configurator.waitFor();
   await configurator.getByText('正在读取参数库…',{exact:true}).waitFor({state:'hidden'});
-  assert.match(await configurator.innerText(),/镜头/);
+  const libraryView=(await configurator.locator('.modal-body').innerText()).trim();
+  assert.match(libraryView,/镜头/);
   await close(configurator);
   await page.screenshot({path:join(out,'专业库-镜头.png')});
   await button('返回工作台').click();
+  await button('镜头方案').click();
+  await configurator.waitFor();
+  await configurator.getByText('正在读取参数库…',{exact:true}).waitFor({state:'hidden'});
+  assert.equal((await configurator.locator('.modal-body').innerText()).trim(),libraryView);
+  await close(configurator);
   assert.equal(await textbox.inputValue(),'P06 合成手写正文');
   checks.push('P09 真库检索与空态，共用镜头配置器，取消保留草稿');
 
@@ -137,6 +146,13 @@ export async function verifySurfaces({page,send,sourceId,out,full}){
   await page.getByText('关联图片不可用',{exact:true}).waitFor();
   await button('网格').click();
   await page.getByText('归档参考 1 · P02 明确选择样片',{exact:true}).waitFor();
+  await button('作品列表').click();
+  await work.waitFor({state:'hidden'});
+  await button('冻结记录').click();
+  await page.getByRole('complementary',{name:'作品冻结记录',exact:true}).waitFor({state:'hidden'});
+  await page.getByText('归档参考 1 · P02 明确选择样片',{exact:true}).waitFor();
+  await button('作品列表').click();
+  await button('冻结记录').click();
   await page.getByRole('button',{name:/^查看原任务/}).click();
   const task=modal('任务详情');
   await task.waitFor();
@@ -146,6 +162,10 @@ export async function verifySurfaces({page,send,sourceId,out,full}){
   await detail.getByRole('button',{name:'修改这张',exact:true}).click();
   await modal('修改这张').locator('img[data-preview-asset="'+refs.workId+'"]').waitFor();
   await close(modal('修改这张'));
+  await button('查看作品详情').click();
+  await detail.getByRole('button',{name:'继续创作',exact:true}).click();
+  await modal('继续创作').locator('img[data-preview-asset="'+refs.workId+'"]').waitFor();
+  await close(modal('继续创作'));
   await page.screenshot({path:join(out,'作品检视-归档对照.png')});
   await tab('任务').click();
   await page.getByText('进行中 1 · 待核对 1',{exact:true}).waitFor();
@@ -155,7 +175,7 @@ export async function verifySurfaces({page,send,sourceId,out,full}){
   assert.equal(job.nativeId,'fixture-original-native');
   assert.equal(job.status,'interrupted');
   await keyboard.press('Escape');
-  checks.push('P07 真实库合成记录的父作和缺图、冻结归档、原任务、局改底图、隐藏进行中与待核对');
+  checks.push('P07 父作、归档及缺图，收起双侧保留对照，原任务、唯一局改底图、隐藏进行中与待核对');
 
   const dock=page.getByRole('region',{name:'全局生成控制栏'});
   await dock.getByText('配方、参考与生成设置',{exact:true}).click();
@@ -208,6 +228,30 @@ export async function verifySurfaces({page,send,sourceId,out,full}){
     await source.uncheck();
     await waitDraft('source',false);
     assert.equal(await page.getByText('样片传入设置',{exact:true}).count(),0);
+    await source.check();
+    await waitDraft('source',true);
+    async function budgetRead(){
+      await tab('执行预览').click();
+      await button('查看当前执行预检').click();
+      await budget.getByRole('button',{name:'核对本次输入',exact:true}).click();
+      const measures=budget.locator('.creative-budget-measures');
+      await measures.waitFor();
+      const attachments=budget.getByRole('list',{name:'参考图实际顺序',exact:true});
+      const result={measures:await measures.innerText(),attachments:await attachments.count()?await attachments.innerText():''};
+      await close(budget);
+      await tab('画面配方').click();
+      return result;
+    }
+    const masked=await budgetRead();
+    assert.ok(masked.attachments.includes(sourceId));
+    await textbox.fill('P13 仍然排除的长文字'.repeat(8));
+    assert.deepEqual(await budgetRead(),masked);
+    await source.uncheck();
+    await participate.check();
+    await waitDraft('recipe',true);
+    assert.equal((await budgetRead()).attachments,'');
+    await participate.uncheck();
+    await waitDraft('recipe',false);
     const referenceNames={decompose:'拆解参考',white:'白模参考',sketch:'线稿参考'};
     for(const [kind,label] of Object.entries(referenceNames)){
       await button('添加'+label).click();
@@ -221,6 +265,15 @@ export async function verifySurfaces({page,send,sourceId,out,full}){
       }
       assert.equal(await historical.count(),1);
       if(kind==='decompose'){
+        const before=(await send('state')).assets.length;
+        await picker.locator('.reference-dropzone').evaluate(zone=>{
+          const transfer=new DataTransfer();
+          transfer.items.add(new File(['拒绝不支持的类型'],'非图片.txt',{type:'text/plain'}));
+          transfer.items.add(new File([new Uint8Array([0])],'合成.png',{type:'image/png'}));
+          zone.dispatchEvent(new DragEvent('drop',{bubbles:true,cancelable:true,dataTransfer:transfer}));
+        });
+        await picker.getByText('请选择 PNG、JPG 或 WebP 图片。',{exact:true}).waitFor();
+        assert.equal((await send('state')).assets.length,before);
         await close(picker);
         assert.equal((await send('state')).draft.inputs.decomposeId,undefined);
         await button('添加'+label).click();
@@ -241,10 +294,47 @@ export async function verifySurfaces({page,send,sourceId,out,full}){
     const afterReload=(await send('state')).draft;
     assert.equal(afterReload.inputs.recipe,false);
     assert.equal(afterReload.sourceId,sourceId);
-    checks.push('P13 样片主控、手动排除、清空后重开及迟到反推保留、三类历史分源、取消零写、选择不自动发送');
+    checks.push('P13 单样片主控、本地请求预检的实际正文计量和附件、排除及清空重开、三类历史分源、取消零写、选择不自动发送');
+    checks.push('P01 三类参考共用选择器内混合格式拖放被拒绝，按非拖放入口仍可选用同栏历史图');
+
+    if(localRequest){
+      assert.ok(!page.url().includes('embedded'));
+      assert.equal((await send('state')).prefs.quick.provider??'codex','codex');
+      async function submitAndRead(known){
+        await button('生成').click();
+        await page.waitForFunction(async known=>{
+          const result=await chrome.runtime.sendMessage({portraitStudio:1,op:'state'});
+          return result.data.jobs.some(job=>!known.includes(job.id)&&job.kind==='generate');
+        },known,{timeout:8000});
+        const job=(await send('state')).jobs.find(record=>!known.includes(record.id)&&record.kind==='generate');
+        assert.equal(job.snapshot.provider??'codex','codex');
+        return job;
+      }
+      await textbox.fill('P13 排除正文的实际冻结');
+      await source.check();
+      const known=(await send('state')).jobs.map(job=>job.id);
+      const imageOnly=await submitAndRead(known);
+      assert.equal(imageOnly.snapshot.mode,'reference');
+      assert.equal(imageOnly.snapshot.inputs.source,true);
+      assert.equal(imageOnly.snapshot.inputs.recipe,false);
+      assert.equal(imageOnly.snapshot.sourceId,sourceId);
+      assert.equal(imageOnly.snapshot.prompt,'');
+      requestSnapshots.push({mode:'reference',source:true,recipe:false,frozenPromptLength:0});
+
+      await source.uncheck();
+      await participate.check();
+      await textbox.fill('P13 启用正文的实际冻结');
+      const textOnly=await submitAndRead([...known,imageOnly.id]);
+      assert.equal(textOnly.snapshot.mode,'prompt');
+      assert.equal(textOnly.snapshot.inputs.source,false);
+      assert.equal(textOnly.snapshot.inputs.recipe,true);
+      assert.equal(textOnly.snapshot.prompt,'P13 启用正文的实际冻结');
+      requestSnapshots.push({mode:'prompt',source:false,recipe:true,frozenPromptLength:textOnly.snapshot.prompt.length});
+      checks.push('P13 原生成按钮经真实 JobManager 冻结两组互反请求，仅使用断开的隔离 Codex 通道');
+    }
   }
   const end=await send('state');
-  assert.equal(end.jobs.length,full?7:6);
+  assert.equal(end.jobs.length,(full?7:6)+requestSnapshots.length);
   assert.equal(end.creations.length,2);
-  return {checks,modelDispatches:0,seed:'合成作品资产通过 asset.add 后以本机 IndexedDB 注入有血缘的隔离历史'};
+  return {checks,requestSnapshots,modelDispatches:0,seed:'合成作品资产通过 asset.add 后以本机 IndexedDB 注入有血缘的隔离历史'};
 }
