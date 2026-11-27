@@ -114,6 +114,11 @@ export function WorkbenchCreativeAgent({plans,contextKey,prepare,focusGeneration
           {session&&<button type="button" className="button" disabled={pending} onClick={()=>void close()}>结束本地会话</button>}
           <CodexConsultation/>
         </div>
+        {connected&&session?.role&&<details><summary>{session.role.name} · v{session.role.version}</summary>
+          <p>{session.role.ready?'本地只读能力已就绪':'所需本地读取能力未就绪'}</p>
+          <p>可用读取接口 · {session.role.readTools.join('、')||'无'}</p>
+          {session.role.missingTools.length>0&&<p>未映射 · {session.role.missingTools.join('、')}</p>}
+        </details>}
         {connected&&session?.planName&&<p>当前方案 {session.planName} · v{session.plan?.revision}</p>}
         {connected&&!!session?.unsupported.length&&<details>
           <summary>当前方案有 {session.unsupported.length} 项需在原配置器处理</summary>
