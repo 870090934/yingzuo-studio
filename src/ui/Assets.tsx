@@ -10,7 +10,6 @@ import {modeLabel} from './Controls';
 import {preparationNames} from '../shared/preparation';
 import {legacyPreserveSelection,normalizePreserveSelection} from '../shared/requirements';
 import {preparationReferences,type ImagePreparationKind} from './preparationReferences';
-import './asset-workspace.css';
 
 type ColorEntry=(id:string,page:'图片分析'|'摄影调色',extract?:boolean)=>void;
 function ColorEntries({id,open}:{id:string;open:ColorEntry}){return <div className="actions"><button className="button small" onClick={()=>open(id,'图片分析',true)}>提取配色</button><button className="button small" onClick={()=>open(id,'图片分析')}>色彩分析</button><button className="button small" onClick={()=>open(id,'摄影调色')}>摄影调色</button></div>;}
