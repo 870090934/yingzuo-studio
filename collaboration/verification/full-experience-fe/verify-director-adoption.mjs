@@ -158,6 +158,10 @@ async function verifyUndo({page,send,panel,receipt,originalOperation,applied,bef
   assert.deepEqual(rejected.prefs,changed.prefs);
   assert.deepEqual(rejected.jobs,changed.jobs);
   await page.screenshot({path:join(out,'导演撤销-版本已过期.png')});
+  await page.reload();
+  const editor=page.getByRole('textbox',{name:'创作提示词',exact:true});
+  await editor.waitFor();
+  assert.equal(await editor.inputValue(),changed.draft.prompt);
   return {inverseRatios:['3:4','1:1'],cancelledWithoutWrite:true,focusRestored:true,
     restoredOnlyAccepted:true,staleRejectedWithoutWrite:true,operation:attempts[0],sameIdChecks:1};
 }
