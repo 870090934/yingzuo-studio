@@ -123,7 +123,7 @@
 .yz-x-inspector dl { display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px; }
 .yz-x-inspector dd { margin:0; }
 .yz-x-editor-main,.yz-x-works-selection { min-inline-size:0; }
-.yz-x-works-expanded .studio-recent-photos { max-block-size:48dvh;overflow:auto; }
+.yz-x-works .studio-recent-photos { flex:none;block-size:clamp(180px,42dvh,440px); }
 .yz-x-inspector-heading h3 { margin:0; }
 .yz-x-work-images { display:grid;gap:8px;margin-block:10px; }
 .yz-x-work-images[data-view="pair"],.yz-x-work-images[data-view="grid"] { grid-template-columns:repeat(auto-fit,minmax(min(100%, 160px),1fr)); }

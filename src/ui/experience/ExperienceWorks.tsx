@@ -1,7 +1,8 @@
 import {useState,type ReactNode} from 'react';
 import {ACTIVE_STATUSES} from '../../shared/domain';
-import type {AssetMeta,Creation,Job} from '../../shared/types';
+import type {AssetMeta,Creation,Job,WorkbenchDraft} from '../../shared/types';
 import {AssetImage} from '../common';
+import {FrozenPlanReview} from '../FrozenPlanReview';
 import {jobStatusNames} from '../jobDetails';
 import {RecentWorks,TaskSummary} from '../StudioRail';
 import {ExperienceTabs} from './ExperienceTabs';
@@ -11,13 +12,14 @@ type ViewMode='single'|'pair'|'grid';
 type Comparison={id:string;role:string;asset?:AssetMeta};
 
 export function ExperienceWorks({
-  expanded,assets,gallery,creations,jobs,favorites,onFavorites,onOpenAsset,onOpenAssets,onOpenJob,onOpenQueue,onAttention,queue,
+  expanded,assets,gallery,creations,jobs,draft,favorites,onFavorites,onOpenAsset,onOpenAssets,onOpenJob,onOpenQueue,onAttention,onReviewOwner,queue,
 }:{
   expanded:boolean;
   assets:AssetMeta[];
   gallery:AssetMeta[];
   creations:Creation[];
   jobs:Job[];
+  draft:WorkbenchDraft;
   favorites:boolean;
   onFavorites:()=>void;
   onOpenAsset:(id:string)=>void;
@@ -25,6 +27,7 @@ export function ExperienceWorks({
   onOpenJob:(id:string)=>void;
   onOpenQueue:()=>void;
   onAttention?:()=>void;
+  onReviewOwner:(id:string)=>void;
   queue:ReactNode;
 }) {
   const [tab,setTab]=useState<WorksTab>('recent');
@@ -37,7 +40,7 @@ export function ExperienceWorks({
       onAssets={onOpenAssets} onOpen={id=>expanded?setSelectedId(id):onOpenAsset(id)}/>
     {expanded&&<div className="yz-x-works-selection">
       {selected?<WorkInspector key={selected.id} selected={selected} assets={assets} creations={creations}
-        jobs={jobs} onOpenAsset={onOpenAsset} onOpenJob={onOpenJob}/>
+        jobs={jobs} draft={draft} onOpenAsset={onOpenAsset} onOpenJob={onOpenJob} onReviewOwner={onReviewOwner}/>
         :<p role="status">{selectedId?'所选图片已不可用。':'从最近创作选择一张图片查看。'}</p>}
     </div>}
   </div>;
@@ -55,13 +58,15 @@ export function ExperienceWorks({
   </div>;
 }
 
-function WorkInspector({selected,assets,creations,jobs,onOpenAsset,onOpenJob}:{
+function WorkInspector({selected,assets,creations,jobs,draft,onOpenAsset,onOpenJob,onReviewOwner}:{
   selected:AssetMeta;
   assets:AssetMeta[];
   creations:Creation[];
   jobs:Job[];
+  draft:WorkbenchDraft;
   onOpenAsset:(id:string)=>void;
   onOpenJob:(id:string)=>void;
+  onReviewOwner:(id:string)=>void;
 }) {
   const [mode,setMode]=useState<ViewMode>('single');
   const [target,setTarget]=useState('');
@@ -70,7 +75,7 @@ function WorkInspector({selected,assets,creations,jobs,onOpenAsset,onOpenJob}:{
   const parent=creation?.parentId?creations.find(item=>item.id===creation.parentId):undefined;
   const job=creation?jobs.find(item=>item.id===creation.jobId):undefined;
   const findAsset=(id:string)=>assets.find(asset=>asset.id===id&&!asset.deletedAt);
-  const references:Comparison[]=creation?.actualReferenceIds.map((id,index)=>({
+  const references:Comparison[]=creation?.actualReferenceIds?.map((id,index)=>({
     id:'reference-'+index,role:'归档参考 '+(index+1),asset:findAsset(id),
   }))??[];
   const comparisons:Comparison[]=[
@@ -107,14 +112,15 @@ function WorkInspector({selected,assets,creations,jobs,onOpenAsset,onOpenJob}:{
     <aside className="yz-x-inspector" aria-label="作品冻结记录">
       <h4>作品冻结记录</h4>
       {creation?<dl>
-        <dt>画幅</dt><dd>{creation.snapshot.ratio}</dd>
-        <dt>生图配方</dt><dd>{creation.snapshot.generationRecipe
+        <dt>画幅</dt><dd>{creation.snapshot?.ratio??'未知'}</dd>
+        <dt>生图配方</dt><dd>{creation.snapshot?.generationRecipe
           ?creation.snapshot.generationRecipe.name+' · v'+creation.snapshot.generationRecipe.version:'未记录所存配方'}</dd>
-        <dt>作品归档参考</dt><dd>{references.length} 张</dd>
+        <dt>作品归档参考</dt><dd>{creation.actualReferenceIds?references.length+' 张':'未知'}</dd>
         <dt>通道逐图送达</dt><dd>未知</dd>
       </dl>:<p>没有可用的创作记录。</p>}
       {!comparisons.length&&<p>该记录没有可对照的父作品或参考图。</p>}
       {job&&<button type="button" onClick={()=>onOpenJob(job.id)}>查看原任务 · {jobStatusNames[job.status]}</button>}
+      {creation&&<FrozenPlanReview creation={creation} draft={draft} assets={assets} onReviewOwner={onReviewOwner}/>}
     </aside>
   </>;
 }

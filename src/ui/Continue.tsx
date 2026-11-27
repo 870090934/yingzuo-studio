@@ -21,24 +21,25 @@ import {VISUAL_EFFECTS_ID} from '../shared/visual-effects';
 import {makeupLibraryId} from '../shared/makeup-styling';
 import {VerticalConfigurator} from './VerticalConfigurator';
 
-type Props={state:AppState;creation:Creation;modify?:boolean;notify:(text:string,error?:boolean)=>void;onClose:()=>void};
+type Props={state:AppState;creation:Creation;modify?:boolean;startSeries?:boolean;notify:(text:string,error?:boolean)=>void;onClose:()=>void};
 function combinePreserve(inherited:PreserveSelection,template:Template):PreserveSelection{
  const selected=template.preserveFrom??legacyPreserveSelection(template.preserve);
  return normalizePreserveSelection({identity:[...inherited.identity,...selected.identity].filter(label=>!template.change.includes(label)),reference:[...inherited.reference,...selected.reference].filter(label=>!template.change.includes(label))});
 }
 
-export function Continue({state,creation,modify=false,notify,onClose}:Props){
+export function Continue({state,creation,modify=false,startSeries=false,notify,onClose}:Props){
  const templates=state.templates.filter(t=>t.kind==='continue'&&!t.deletedAt).sort((a,b)=>a.sortOrder-b.sortOrder);
  const original=templates.find(t=>t.id===state.prefs.defaultContinueId)||templates[0];
  const custom=():Template=>({...blankTemplate('continue'),name:'我的创作方案',mode:creation.snapshot.mode,ratio:creation.snapshot.ratio,count:creation.snapshot.count,batch:creation.snapshot.batch,identityStrategy:'inherit'});
  const initial:Template=original?{...structuredClone(original),batch:original.batch??'variants'}:custom();
+ if(startSeries&&!modify){initial.batch='series';initial.mode='reference';}
  const inherited=normalizePreserveSelection(creation.snapshot.preserveFrom??legacyPreserveSelection(creation.snapshot.preserve));
  const initialPreserve=modify?emptyPreserveSelection():combinePreserve(inherited,initial);
  const [recipe,setRecipe]=useState<Template>(initial);
  const [values,setValues]=useState<Record<string,string>>(variableDefaults(initial));
  const [additional,setAdditional]=useState<{template:Template;variables:Record<string,string>}[]>([]);
  const [storyboard,setStoryboard]=useState<StoryboardPlan>();
- const [editStoryboard,setEditStoryboard]=useState(false);
+ const [editStoryboard,setEditStoryboard]=useState(startSeries&&!modify);
  const [inheritParameters,setInheritParameters]=useState(true);
  const [confirmedEffectSource,setConfirmedEffectSource]=useState<string>();
  const originalEffect=creation.snapshot.inputs?.parameters?.find(block=>block.id===VISUAL_EFFECTS_ID);
@@ -87,10 +88,11 @@ export function Continue({state,creation,modify=false,notify,onClose}:Props){
  function choose(id:string){
   setAdditional(items=>items.filter(item=>item.template.id!==id));
   const template=templates.find(item=>item.id===id);const next:Template=template?{...structuredClone(template),batch:template.batch??'variants'}:custom();
+  if(startSeries&&batch==='series')Object.assign(next,{batch,mode});
   const nextPreserve=combinePreserve(inherited,next);setRecipe(next);setPreserveFrom(nextPreserve);setPreserveOptions(current=>preserveOptionsFor(nextPreserve,current));setValues(variableDefaults(next));setSaveName(next.name);setShowEditor(!template);
  }
- function requestsForContinuation(shotId?:string):CreateRequest[]{
-  const plans=[{template:effectiveRecipe(),variables:values},...(shotId?[]:additional)];
+ function requestsForContinuation(shotIds?:readonly string[]):CreateRequest[]{
+  const plans=[{template:effectiveRecipe(),variables:values},...(shotIds?[]:additional)];
   return plans.map(({template,variables},index):CreateRequest=>{
    try{
     validateTemplate(template);renderTemplate(template,variables);
@@ -101,26 +103,26 @@ export function Continue({state,creation,modify=false,notify,onClose}:Props){
      prompt:[extra.trim(),colorText].filter(Boolean).join('\n'),preserveFrom:selected,preserve:[...new Set([...selected.identity,...selected.reference])],
      modifications,modificationReferences,referenceChoice,count:template.count,mode:template.mode,ratio:template.ratio,batch:template.batch??'variants',
      ...(template.identityStrategy==='selected'?{characterId}:{}),
-     ...(index===0&&activeStoryboard?{storyboard:activeStoryboard,storyboardShotIds:shotId?[shotId]:undefined,inheritStoryboardParameters:inheritParameters,...(inheritEffectBinding?{inheritSceneEffectBinding:true}:{})}:{})};
+     ...(index===0&&activeStoryboard?{storyboard:activeStoryboard,storyboardShotIds:shotIds?[...shotIds]:undefined,inheritStoryboardParameters:inheritParameters,...(inheritEffectBinding?{inheritSceneEffectBinding:true}:{})}:{})};
    }catch(reason){throw new Error(template.name+'：'+(reason as Error).message);}
   });
  }
  async function previewStoryboard(shotId:string){
-  const [preview]=await rpc<StoryboardPreview[]>('storyboard.preview',{request:requestsForContinuation(shotId)[0]});
+  const [preview]=await rpc<StoryboardPreview[]>('storyboard.preview',{request:requestsForContinuation([shotId])[0]});
   return preview;
  }
- async function submit(shotId?:string){
+ async function submit(shotIds?:readonly string[]){
   if(busy||uploading)return;setBusy(true);try{
    if(error)throw new Error(error);
    if(modify&&!editText&&!editArtStyle&&!faceEdit&&!modificationReferences.length)throw new Error('请写下本次想修改的内容，或添加带用途的修改参考图');
    if(modify){
     await rpc('job.create',{request:{kind:'generate',operation:'edit',parentCreationId:creation.id,referenceChoice:'current',mode:'reference',prompt:'',modifications:editText,modificationReferences,...(faceEdit?{faceEdit}:{}),editArtStyle,...(artChoice&&artApproved?{artStyleApproval:artApprovalKey(artChoice,artContext)}:{}),preserveFrom:emptyPreserveSelection(),preserve:[],count:1,ratio:creation.snapshot.ratio,batch:'variants',forceNew:true}});
    }else{
-    const requests=requestsForContinuation(shotId);
+    const requests=requestsForContinuation(shotIds);
     if(requests.length===1)await rpc('job.create',{request:requests[0]});
     else await rpc('job.continueMany',{requests});
    }
-   notify(modify?'局部修改任务已加入队列':shotId?'本镜已加入队列':'继续创作已加入队列 · '+(additional.length+1)+' 套方案，'+totalCount+' 张');onClose();
+   notify(modify?'局部修改任务已加入队列':shotIds?'已提交 '+shotIds.length+' 镜范围，可查各镜任务':'继续创作已加入队列 · '+(additional.length+1)+' 套方案，'+totalCount+' 张');onClose();
   }catch(reason){notify((reason as Error).message,true);}finally{setBusy(false);}
  }
  async function save(copy:boolean){
@@ -165,7 +167,7 @@ export function Continue({state,creation,modify=false,notify,onClose}:Props){
     }}/>沿用原作已采用的专业参数</label>
     {originalEffect?.effectSceneBinding&&<label className="check"><input type="checkbox" disabled={!inheritParameters||busy||uploading}
      checked={inheritEffectBinding} onChange={e=>setConfirmedEffectSource(e.target.checked?creation.id:undefined)}/>沿用原作场景及特效绑定</label>}
-    <StoryboardEditor value={storyboard} onChange={setStoryboard} onPreview={previewStoryboard} onShoot={id=>void submit(id)}
+    <StoryboardEditor value={storyboard} onChange={setStoryboard} onPreview={previewStoryboard} onShoot={id=>void submit([id])} onShootSelected={ids=>void submit(ids)}
      assets={state.assets} jobs={state.jobs} disabled={busy||uploading}
      identityName={recipe.identityStrategy==='inherit'?creation.snapshot.identity?.name:recipe.identityStrategy==='selected'?selectedCard?.name:undefined}
      hasAdoptedEffect={inheritParameters&&!!originalEffect&&(!originalEffect.effectSceneBinding||inheritEffectBinding)}

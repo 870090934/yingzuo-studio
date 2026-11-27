@@ -1,5 +1,6 @@
 import {selectWorkbenchView} from './workbench-view';
 import {StoryboardEditor} from './Storyboard';
+import {SeriesFromAsset} from './SeriesFromAsset';
 import type {ShotBudget} from '../shared/prompt-budget';
 import {PromptBudgetPanel} from './global-creative-agent/PromptBudgetPanel';
 import {WorkbenchCreativeAgent} from './global-creative-agent/WorkbenchCreativeAgent';
@@ -60,7 +61,8 @@ import {FACE_ID,KEEP_FACE} from '../shared/face-morphology';
 import {makeupLibraryId} from '../shared/makeup-styling';
 import {POSE_LIBRARY_ID,poseLockIssue,poseReferenceIssue} from '../shared/pose-expression';
 import {SCENE_ID,sceneName,scenePoseIssue,sceneReferenceIssue} from '../shared/scene-styling';
-type DialogState={kind:'category-reverse'}|{kind:'prompt-budget'}|{kind:'storyboard'}|{kind:'portrait-look'}|{kind:'parameters';id:string;expected:string;fromJob?:JobOrigin}|{kind:'structure';id?:string;fromJob?:JobOrigin}|{kind:'extra-prompt';enableOnSave:boolean}|{kind:'characters'}|{kind:'search'}|{kind:'notices'}|{kind:'templates';inspection?:Pick<Template,'id'|'kind'|'version'>;initialKind?:Template['kind'];template?:Template}|{kind:'assets';select?:boolean;view?:string}|{kind:'reference';slot:ReferenceSlot}|{kind:'settings'}|{kind:'api-config'}|{kind:'queue'}|({kind:'job'}&JobOrigin)|{kind:'asset';id:string;fromJob?:JobOrigin}|{kind:'continue';creation:Creation;modify?:boolean};
+type AssetReturn={kind:'assets';select?:boolean;view?:string}|{kind:'asset';id:string;fromJob?:JobOrigin};
+type DialogState={kind:'series-source';assetId:string;back?:AssetReturn}|{kind:'category-reverse'}|{kind:'prompt-budget'}|{kind:'storyboard'}|{kind:'portrait-look'}|{kind:'parameters';id:string;expected:string;fromJob?:JobOrigin}|{kind:'structure';id?:string;fromJob?:JobOrigin}|{kind:'extra-prompt';enableOnSave:boolean}|{kind:'characters'}|{kind:'search'}|{kind:'notices'}|{kind:'templates';inspection?:Pick<Template,'id'|'kind'|'version'>;initialKind?:Template['kind'];template?:Template}|{kind:'assets';select?:boolean;view?:string}|{kind:'reference';slot:ReferenceSlot}|{kind:'settings'}|{kind:'api-config'}|{kind:'queue'}|({kind:'job'}&JobOrigin)|{kind:'asset';id:string;fromJob?:JobOrigin}|{kind:'continue';creation:Creation;modify?:boolean;startSeries?:boolean;back?:AssetReturn};
 type Toast={id:number;text:string;error:boolean};
 type WorkbenchAction='prepare'|'generate'|'pipeline';
 type DraftValue=WorkbenchDraft & {prompt:string};
@@ -91,7 +93,7 @@ function Workbench(){
  const [generationShortcut,setGenerationShortcut]=useState(readGenerationShortcut);
  const [experienceTheme,setExperienceTheme]=useState<ExperienceTheme>(readDisplayTheme);
  const [reverseSource,setReverseSource]=useState<string>();
- const [artReview,setArtReview]=useState<{kind:WorkbenchAction;shotId?:string;approval:string;targets:string[]}>();
+ const [artReview,setArtReview]=useState<{kind:WorkbenchAction;shotIds?:readonly string[];approval:string;targets:string[]}>();
  const [lookReview,setLookReview]=useState<{request:CreateRequest;view:LookGenerationPreview}>();
  const [provider,setProvider]=useState<Provider>('codex');const [state,setState]=useState<AppState>();const [loadError,setLoadError]=useState('');const [dialog,setDialog]=useState<DialogState>();const [toasts,setToasts]=useState<Toast[]>([]);const [prompt,setPrompt]=useState('');const [mode,setMode]=useState<Mode>('reference');const [ratio,setRatio]=useState<Ratio>('3:4');const [count,setCount]=useState(1);const [batch,setBatch]=useState<Batch>('variants');const [variables,setVariables]=useState<Record<string,string>>({});const [preserveFrom,setPreserveFrom]=useState<PreserveSelection>(emptyPreserveSelection);const [preserveOptions,setPreserveOptions]=useState<PreserveSelection>(()=>preserveOptionsFor(emptyPreserveSelection()));const [modifications,setModifications]=useState('');const [modificationReferences,setModificationReferences]=useState<ModificationReference[]>([]);const [modificationUploading,setModificationUploading]=useState(false);const [savedRequirements,setSavedRequirements]=useState('');const [busy,setBusy]=useState('');const [dragging,setDragging]=useState(false);const [collapsed,setCollapsed]=useState(false);const [galleryFavorites,setGalleryFavorites]=useState(false);const [queueExpanded,setQueueExpanded]=useState(false);const [queueFilter,setQueueFilter]=useState<'all'|'attention'>('all');const [mobilePanel,setMobilePanel]=useState<'gallery'|'queue'>();
  const requirements={preserveFrom,preserveOptions,modifications:modifications.trim(),modificationReferences:modificationReferences.map(reference=>({...reference,instruction:reference.instruction.trim()}))};const requirementsKey=JSON.stringify(requirements);
@@ -377,13 +379,14 @@ function Workbench(){
   changeControls({batch:'series'});
   changeLocalDraft({...localDraft.current,storyboard,batch:'series'});
  }
- function actionError(kind:WorkbenchAction,current=stateRef.current,shotId?:string):string{
+ function actionError(kind:WorkbenchAction,current=stateRef.current,shotIds?:readonly string[]):string{
   if(!current)return '资料尚未载入';const outputs=currentOutputs();const inputs=currentInputs();
   if(current.lookGeneration?.active){
    if(kind==='pipeline')return '已采用人像风格，请用「生成」确认本次单张任务';
    if(kind==='generate'&&(count!==1||batch!=='variants'))return '人像风格仅支持单张生成，请选择 1 张和「多个版本」';
   }
   const plan=activeStoryboard();
+  if(shotIds&&(!shotIds.length||!plan||shotIds.some(id=>!plan.shots.some(shot=>shot.id===id))))return '所选镜头已变化，请重新选择';
   if(kind==='pipeline'&&plan)return '分镜使用已就绪的参考。请先确认输出，再拍一套或只拍本镜。';
   if(kind!=='generate'){
    if(!outputs.length)return '先勾选反推、拆解、白模或线稿；已有参考可直接点生成';
@@ -400,7 +403,7 @@ function Workbench(){
   const preserveIssue=preserveError(effectivePreserveSelection(preserveFrom,inputs.identity));if(preserveIssue)return preserveIssue;
   if(!plan&&inputs.source&&!current.draft.sourceId)return '样片未就位，可添加样片或取消样片参考';
   for(const output of ['decompose','white','sketch'] as const){
-   if(!inputs[output]||kind==='pipeline'&&outputs.includes(output)||plan&&plan.shots.filter(shot=>!shotId||shot.id===shotId).every(shot=>shot.omit.includes(output)))continue;
+   if(!inputs[output]||kind==='pipeline'&&outputs.includes(output)||plan&&plan.shots.filter(shot=>!shotIds||shotIds.includes(shot.id)).every(shot=>shot.omit.includes(output)))continue;
    const id=localDraft.current.preparationJobs?.[output];if(!id)continue;
    const label=output==='decompose'?'拆解':output==='white'?'白模':'线稿';const job=current.jobs.find(item=>item.id===id&&item.kind===output&&item.snapshot.sourceId===current.draft.sourceId);
    if(!job)return `${label}任务已丢失，请重新输出或手动选择参考`;
@@ -453,7 +456,7 @@ function Workbench(){
   if(!visual.length&&!(inputs.recipe&&sceneText.trim())&&!inputs.bodyTemplateId&&!inputs.parameters?.length&&!extraPrompt&&!modifications.trim()&&!upcomingInput)return '至少选择一项有效参考或填写画面配方';
   return modificationError(modifications,modificationReferences,visual);
  }
- function workbenchRequest(kind:WorkbenchAction,current:AppState,shotId?:string):CreateRequest{
+ function workbenchRequest(kind:WorkbenchAction,current:AppState,shotIds?:readonly string[]):CreateRequest{
   const inputs=currentInputs(),activePreserve=effectivePreserveSelection(preserveFrom,inputs.identity);
   const usePanel=inputs.generationRecipeId?inputs.includePanelPrompt:kind!=='pipeline'||!currentOutputs().includes('reverse');
   const storyboard=kind==='generate'?activeStoryboard():undefined;
@@ -461,12 +464,12 @@ function Workbench(){
    characterId:current.prefs.quick.characterId,mode,ratio,count,batch,reverseTemplateId:current.prefs.quick.reverseTemplateId,variables,
    preserve:[...new Set([...activePreserve.identity,...activePreserve.reference])],preserveFrom:activePreserve,
    ...(kind==='prepare'?{}:{modifications,modificationReferences}),
-   ...(storyboard?{storyboard,storyboardShotIds:shotId?[shotId]:undefined}:{})};
+   ...(storyboard?{storyboard,storyboardShotIds:shotIds?[...shotIds]:undefined}:{})};
  }
  async function previewStoryboard(shotId:string){
   const current=stateRef.current;if(!current)throw Error('资料尚未载入');
-  const error=actionError('generate',current,shotId);if(error)throw Error(error);
-  const [preview]=await rpc<StoryboardPreview[]>('storyboard.preview',{request:workbenchRequest('generate',current,shotId)});
+  const error=actionError('generate',current,[shotId]);if(error)throw Error(error);
+  const [preview]=await rpc<StoryboardPreview[]>('storyboard.preview',{request:workbenchRequest('generate',current,[shotId])});
   return preview;
  }
  async function prepareProfessionalDraft(){
@@ -517,15 +520,23 @@ function Workbench(){
    setDialog(current=>current??{kind:'job',id:job.id});
   });
  }
- async function submit(kind:WorkbenchAction,shotId?:string,artApproval?:string){
-  await perform(kind,async()=>{if(!await flushDraft())throw new Error('其他网页的草稿已更新，请先选择要使用的草稿');const current=stateRef.current;const error=actionError(kind,current,shotId);if(error||!current)throw new Error(error||'资料尚未载入');const submittedRevision=revision.current;
-   const request=workbenchRequest(kind,current,shotId);
+ async function submit(kind:WorkbenchAction,shotIds?:readonly string[],artApproval?:string){
+  const expectedPlan=shotIds?activeStoryboard():undefined;
+  await perform(kind,async()=>{
+   if(!await flushDraft())throw new Error('其他网页的草稿已更新，请先选择要使用的草稿');
+   const plan=activeStoryboard();
+   if(expectedPlan&&(plan?.id!==expectedPlan.id||plan.revision!==expectedPlan.revision))throw Error('分镜版本已变化，请重新选镜');
+   const current=stateRef.current;
+   const error=actionError(kind,current,shotIds);
+   if(error||!current)throw Error(error||'资料尚未载入');
+   const submittedRevision=revision.current;
+   const request=workbenchRequest(kind,current,shotIds);
    const art=kind==='prepare'?undefined:request.inputs?.parameters?.find(block=>block.id===ART_STYLE_ID)?.artStyle;
    if(art&&artNeedsApproval(art.choice)){
     const context=artContext(current,request.inputs);
     const approval=artApprovalKey(art.choice,context);
     if(approval!==artApproval){
-     setArtReview({kind,shotId,approval,targets:[...new Set(artChoices(art.choice).map(([,layer])=>artTargetLabel(layer.target)))]});return;
+     setArtReview({kind,shotIds,approval,targets:[...new Set(artChoices(art.choice).map(([,layer])=>artTargetLabel(layer.target)))]});return;
     }
     request.artStyleApproval=approval;
    }
@@ -574,11 +585,19 @@ function Workbench(){
  async function resolveDraft(useLocal:boolean){try{const next=await getState();const incoming=normalizeDraft(next.draft);if(useLocal){confirmedDraft.current=incoming;remoteDraft.current=incoming;conflictRef.current=false;setDraftConflict(false);draftDirty.current=!sameDraft(localDraft.current,incoming);await flushDraft();}else adoptDraft(incoming);await refresh();}catch(reason){notify(normalizeRuntimeError(reason).message,true);}}
  const openContinue=(creation:Creation,modify=false)=>setDialog({kind:'continue',creation,modify});
  const openAsset=(id:string)=>setDialog({kind:'asset',id});
+ function openAssetSeries(assetId:string,creation?:Creation){
+  const back=dialog?.kind==='assets'||dialog?.kind==='asset'?dialog:undefined;
+  if(creation?.assetId===assetId&&creation.snapshot&&!creation.snapshot.preparation){
+   setDialog({kind:'continue',creation,startSeries:true,back});
+   return;
+  }
+  setDialog({kind:'series-source',assetId,back});
+ }
  const openJob=(id:string,fromQueue=false)=>setDialog({kind:'job',id,fromQueue});
  const toastRegion=<div className="toast-stack" aria-live="polite">{toasts.map(t=><div key={t.id} role={t.error?'alert':'status'} className={`toast ${t.error?'error':''}`}><Icon name={t.error?'info':'check'} size={17}/><span>{t.text}</span><button className="icon-button" aria-label="关闭提示" onClick={()=>setToasts(ts=>ts.filter(x=>x.id!==t.id))}><Icon name="close" size={14}/></button></div>)}</div>;
  const minimizeButton=<button className="icon-button minimize-workbench" aria-label={standalone?'最小化映作窗口':'最小化为悬浮按钮（任务继续运行）'} title={standalone?'最小化映作窗口':'最小化为悬浮按钮（任务继续运行）'} onClick={closeWorkbench}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>;
  const continuationWorks=useMemo(()=>{
-  const ids=new Set(state?.creations.filter(c=>!c.snapshot.preparation).map(c=>c.id));
+  const ids=new Set(state?.creations.filter(c=>c.snapshot&&!c.snapshot.preparation).map(c=>c.id));
   return state?.assets.filter(a=>!a.deletedAt&&a.creationId&&ids.has(a.creationId)).sort((a,b)=>b.createdAt-a.createdAt)??[];
  },[state?.assets,state?.creations]);
  if(collapsed)return <div className="collapsed-workbench"><div className="brand-mark"><Icon name="spark" size={26}/></div><h1>映作</h1><p>{state?.jobs.some(job=>ACTIVE_STATUSES.has(job.status))?'创作任务继续运行':'你的创作桌已收起'}</p><button className="primary" onClick={()=>{setCollapsed(false);window.dispatchEvent(new Event('focus'));}}>返回工作台<Icon name="arrow"/></button>{toastRegion}</div>;
@@ -806,7 +825,7 @@ function Workbench(){
    references:()=>({content:<div className="experience-references" {...sampleDrop}>{sourceControls}{referenceInputs}</div>}),
    config:()=>({content:<>{specialistControls}{configDetails}</>}),
    editor:context=>({content:<ExperienceEditor expanded={context.expanded} recipe={recipeEditorContent} modification={modificationEditorContent} preview={command(()=>setDialog({kind:'prompt-budget'}),pending||generateReason)}/>}),
-   works:context=>({content:<ExperienceWorks expanded={context.expanded} assets={state.assets} gallery={gallery} creations={state.creations} jobs={state.jobs} favorites={galleryFavorites}
+   works:context=>({content:<ExperienceWorks expanded={context.expanded} assets={state.assets} gallery={gallery} creations={state.creations} jobs={state.jobs} draft={state.draft} onReviewOwner={openParameters} favorites={galleryFavorites}
     onFavorites={()=>setGalleryFavorites(v=>!v)} onOpenAsset={openAsset} onOpenJob={openJob}
     onOpenAssets={()=>setPageEntry({page:'assets',intent:'browse',origin:document.activeElement as HTMLElement})}
     onOpenQueue={()=>setDialog({kind:'queue'})} onAttention={()=>setQueueFilter('attention')}
@@ -819,7 +838,7 @@ function Workbench(){
     <Characters state={state} notify={notify} onClose={context.returnToWorkbench}
      onPickForWorkbench={id=>selectCharacter(id,context.returnToWorkbench)}/></>,
    assets:context=><><button type="button" className="button" onClick={context.returnToWorkbench}>返回工作台</button>
-    <Assets surface={context} state={state} notify={notify} onColor={openColor} onContinue={openContinue}
+    <Assets surface={context} state={state} notify={notify} onColor={openColor} onContinue={openContinue} onStartSeries={openAssetSeries} onReviewOwner={openParameters}
      selectionMode={context.entryIntent==='pickForWorkbench'} view={experienceAsset} onView={setExperienceAsset}
      onUseSource={id=>void selectSource(id,context.returnToWorkbench)} onUseReference={selectReference}/></>,
   }}
@@ -864,7 +883,7 @@ function Workbench(){
   <p>本次采用的作用范围</p><ul>{artReview.targets.map(target=><li key={target}>{target}</li>)}</ul>
   <p>画材和技法可改变已选范围的外观。仍保留人物身份、五官结构、妆服形制和姿态。</p>
   <div className="actions"><button className="button" onClick={()=>setArtReview(undefined)}>返回</button>
-   <button className="button primary" onClick={()=>{const review=artReview;setArtReview(undefined);void submit(review.kind,review.shotId,review.approval);}}>确认转译并继续</button></div>
+   <button className="button primary" onClick={()=>{const review=artReview;setArtReview(undefined);void submit(review.kind,review.shotIds,review.approval);}}>确认转译并继续</button></div>
  </Modal>}
  {lookReview&&<Modal title="确认人像风格生成" wide onClose={()=>{if(busyRef.current!=='look-generate')setLookReview(undefined);}}>
   <LookFreezeDetails frozen={lookReview.view.frozen} expanded/>
@@ -885,11 +904,12 @@ function Workbench(){
     onClick={()=>void submitProfessionalReverse(reverseSource)}>{busy==='professional-reverse'?'正在提交…':'开始反推'}</button>
   </div>
  </Modal>}
- {dialog&&<Modal key={dialog.kind==='portrait-look'?'portrait-look':'workbench'} title={dialog.kind==='search'?'搜索本机资料':dialog.kind==='notices'?'任务通知':dialog.kind==='api-config'?'API 快速配置':dialog.kind==='category-reverse'?'分类反推':dialog.kind==='prompt-budget'?'提示词与参考预算':dialog.kind==='storyboard'?'拍一套 · 静态摄影分镜':dialog.kind==='portrait-look'?'人像风格预览':dialog.kind==='parameters'?(dialog.id===ART_STYLE_ID?'艺术表现':'提示词参数配置器'):dialog.kind==='structure'?'画面结构分析':dialog.kind==='extra-prompt'?'固定附加提示词':dialog.kind==='reference'?`添加${referenceLabels[dialog.slot]}`:dialog.kind==='characters'?'人物卡':dialog.kind==='templates'?'方案库':dialog.kind==='assets'?(dialog.view?'作品与创作记录':'资产库'):dialog.kind==='settings'?'工作台设置':dialog.kind==='queue'?'任务中心':dialog.kind==='job'?'任务详情':dialog.kind==='continue'?dialog.modify?'修改这张':'继续创作':'作品与创作记录'} wide={dialog.kind!=='queue'&&dialog.kind!=='extra-prompt'} onClose={()=>{if((dialog.kind==='structure'||dialog.kind==='parameters')&&dialog.fromJob)openJob(dialog.fromJob.id,dialog.fromJob.fromQueue);else if(dialog.kind==='assets'&&dialog.view)setDialog({...dialog,view:undefined});else if(dialog.kind!=='extra-prompt'||busyRef.current!=='save-extra-prompt')setDialog(undefined);}}>
+ {dialog&&<Modal key={dialog.kind==='portrait-look'?'portrait-look':'workbench'} title={dialog.kind==='search'?'搜索本机资料':dialog.kind==='notices'?'任务通知':dialog.kind==='api-config'?'API 快速配置':dialog.kind==='category-reverse'?'分类反推':dialog.kind==='prompt-budget'?'提示词与参考预算':dialog.kind==='storyboard'||dialog.kind==='series-source'||dialog.kind==='continue'&&dialog.startSeries?'拍一套 · 静态摄影分镜':dialog.kind==='portrait-look'?'人像风格预览':dialog.kind==='parameters'?(dialog.id===ART_STYLE_ID?'艺术表现':'提示词参数配置器'):dialog.kind==='structure'?'画面结构分析':dialog.kind==='extra-prompt'?'固定附加提示词':dialog.kind==='reference'?`添加${referenceLabels[dialog.slot]}`:dialog.kind==='characters'?'人物卡':dialog.kind==='templates'?'方案库':dialog.kind==='assets'?(dialog.view?'作品与创作记录':'资产库'):dialog.kind==='settings'?'工作台设置':dialog.kind==='queue'?'任务中心':dialog.kind==='job'?'任务详情':dialog.kind==='continue'?dialog.modify?'修改这张':'继续创作':'作品与创作记录'} wide={dialog.kind!=='queue'&&dialog.kind!=='extra-prompt'} onClose={()=>{if(dialog.kind==='series-source'||dialog.kind==='continue'&&dialog.startSeries)setDialog(dialog.back);else if((dialog.kind==='structure'||dialog.kind==='parameters')&&dialog.fromJob)openJob(dialog.fromJob.id,dialog.fromJob.fromQueue);else if(dialog.kind==='assets'&&dialog.view)setDialog({...dialog,view:undefined});else if(dialog.kind!=='extra-prompt'||busyRef.current!=='save-extra-prompt')setDialog(undefined);}}>
   {dialog.kind==='search'?<ExperienceSearch assets={state.assets} templates={state.templates} onAsset={openAsset}
-    onTemplate={inspection=>setDialog({kind:'templates',initialKind:inspection.kind,inspection})}/>:dialog.kind==='notices'?<ExperienceNotices jobs={state.jobs} onJob={openJob}/>:dialog.kind==='api-config'?<EvolinkSettings prefs={state.prefs} notify={notify}/>:dialog.kind==='category-reverse'?<CategoryReversePanel state={state} onDraftChanged={()=>void refresh(true)} onAssetsChanged={()=>void refresh()}/>:dialog.kind==='prompt-budget'?<PromptBudgetPanel revision={agentContextKey} read={readPromptBudget}/>:dialog.kind==='storyboard'?<>
+    onTemplate={inspection=>setDialog({kind:'templates',initialKind:inspection.kind,inspection})}/>:dialog.kind==='notices'?<ExperienceNotices jobs={state.jobs} onJob={openJob}/>:dialog.kind==='api-config'?<EvolinkSettings prefs={state.prefs} notify={notify}/>:dialog.kind==='series-source'?<SeriesFromAsset key={dialog.assetId} assetId={dialog.assetId} state={state}
+   provider={provider} ratio={ratio} notify={notify} onJob={openJob} onClose={()=>setDialog(dialog.back)}/>:dialog.kind==='category-reverse'?<CategoryReversePanel state={state} onDraftChanged={()=>void refresh(true)} onAssetsChanged={()=>void refresh()}/>:dialog.kind==='prompt-budget'?<PromptBudgetPanel revision={agentContextKey} read={readPromptBudget}/>:dialog.kind==='storyboard'?<>
    <StoryboardEditor value={localDraft.current.storyboard} onChange={updateStoryboard} onPreview={previewStoryboard}
-    onShoot={id=>void submit('generate',id)} onJob={id=>openJob(id)} jobs={state.jobs} assets={state.assets} identityName={currentInputs().identity?currentCard?.name:undefined}
+    onShoot={id=>void submit('generate',[id])} onShootSelected={ids=>void submit('generate',ids)} onJob={id=>openJob(id)} jobs={state.jobs} assets={state.assets} identityName={currentInputs().identity?currentCard?.name:undefined}
     hasAdoptedEffect={currentInputs().parameters?.some(block=>block.id===VISUAL_EFFECTS_ID)}
     activeRefs={(['source','decompose','white','sketch','modification'] as const).filter(r=>r==='modification'?modificationReferences.length:currentInputs()[r])}
     contextKey={draftSignature([currentInputs(),state.draft.sourceId,prompt,ratio,provider,state.prefs.quick.characterId,requirementsKey,state.lookGeneration?.active])??''} disabled={!!busy}/>
@@ -938,7 +958,9 @@ function Workbench(){
    }
    if(block.id===POSE_LIBRARY_ID&&!await flushDraft())throw Error('草稿与其他窗口有冲突，请回到工作台选择草稿');
    notify(append?'已追加到主提示词':'已应用到本次生图');setDialog(undefined);
-  }}/>:dialog.kind==='structure'?<>{structureJob?<><label className="reverse-model-field">分析记录<select aria-label="分析记录" value={structureJob.id} onChange={e=>setDialog({...dialog,id:e.target.value})}>{structureJobs.map(job=><option key={job.id} value={job.id}>{state.assets.find(asset=>asset.id===job.snapshot.sourceId)?.name??'样片'} · {dateLabel(job.updatedAt)}</option>)}</select></label><StructurePanel prefs={state.prefs} notify={notify} analysis={structureJob.analysis}/></>:<><p role="status">还没有画面结构分析记录。上传样片，在「反推方案」里选择「画面结构反推」，勾选「反推」后点「确认输出」。完成后可在这里逐项查看。</p>{state.templates.some(template=>template.id==='reverse-visual-structure'&&!template.deletedAt)&&<button className="button" disabled={!!busy} onClick={()=>{void selectReverseScheme('reverse-visual-structure');setDialog(undefined);changeLocalDraft({...localDraft.current,outputs:[...new Set<PreparationKind>(['reverse',...currentOutputs()])]});}}>选用画面结构反推</button>}</>}</>:dialog.kind==='extra-prompt'?<GenerationExtraPromptEditor initialText={state.prefs.generationExtraPrompt??''} enableOnSave={dialog.enableOnSave} saving={busy==='save-extra-prompt'} onSave={text=>void saveGenerationExtraPrompt(text,dialog.enableOnSave)} onCancel={()=>setDialog(undefined)}/>:dialog.kind==='reference'?<ReferencePicker unifiedHistory={experienceWindow} key={dialog.slot} state={state} slot={dialog.slot} onToggleSource={toggleSample} onSelect={(ids,isCurrent,original,fromHistory)=>selectManualReference(ids,dialog.slot,isCurrent,original,fromHistory)}/>:dialog.kind==='characters'?<Characters state={state} notify={notify} onClose={()=>setDialog(undefined)}/>:dialog.kind==='templates'?<Templates initialInspection={dialog.inspection} onScheme={id=>setColorSession({page:'配色设计',scheme:id})} state={state} notify={notify} initialKind={dialog.initialKind} initialTemplate={dialog.template} onUseRecipe={useSavedRecipe} onUseBody={useBodyTemplate}/>:dialog.kind==='assets'?<Assets onColor={openColor} state={state} notify={notify} onContinue={openContinue} onUseSource={id=>void selectSource(id)} onUseReference={selectReference} selectionMode={dialog.select} view={dialog.view} onView={view=>setDialog({...dialog,view})}/>:dialog.kind==='settings'?<Settings state={state} notify={notify} onRefresh={refresh}/>:dialog.kind==='queue'?<Queue state={state} notify={notify} onAsset={openAsset} onPrompt={loadPrompt} onJob={id=>openJob(id,true)} all/>:dialog.kind==='job'?<><button className="text-button detail-back" onClick={()=>setDialog(dialog.fromQueue?{kind:'queue'}:undefined)}><Icon name="back"/>{dialog.fromQueue?'返回任务中心':'返回工作台'}</button><JobDetail onOpenProfessionalOwner={id=>openParameters(id,{id:dialog.id,fromQueue:dialog.fromQueue})} prepareProfessionalDraft={prepareProfessionalDraft} onProfessionalApplied={()=>refresh(true)} onUseProfessionalPrompt={useProfessionalPrompt} onStructure={()=>setDialog({kind:'structure',id:dialog.id,fromJob:{id:dialog.id,fromQueue:dialog.fromQueue}})} key={dialog.id} state={state} jobId={dialog.id} notify={notify} onAsset={id=>setDialog({kind:'asset',id,fromJob:{id:dialog.id,fromQueue:dialog.fromQueue}})}/></>:dialog.kind==='asset'?<>{dialog.fromJob&&<button className="text-button detail-back" aria-label="返回任务详情" onClick={()=>openJob(dialog.fromJob!.id,dialog.fromJob!.fromQueue)}><Icon name="back"/>返回任务详情</button>}<AssetDetail onColor={openColor} key={dialog.id} state={state} assetId={dialog.id} notify={notify} onContinue={openContinue} onUseSource={id=>void selectSource(id)} onUseReference={selectReference} onSelect={id=>setDialog({kind:'asset',id,fromJob:dialog.fromJob})}/></>:<Continue key={`${dialog.creation.id}-${dialog.modify}`} state={state} creation={dialog.creation} modify={dialog.modify} notify={notify} onClose={()=>openAsset(dialog.creation.assetId)}/>}
+  }}/>:dialog.kind==='structure'?<>{structureJob?<><label className="reverse-model-field">分析记录<select aria-label="分析记录" value={structureJob.id} onChange={e=>setDialog({...dialog,id:e.target.value})}>{structureJobs.map(job=><option key={job.id} value={job.id}>{state.assets.find(asset=>asset.id===job.snapshot.sourceId)?.name??'样片'} · {dateLabel(job.updatedAt)}</option>)}</select></label><StructurePanel prefs={state.prefs} notify={notify} analysis={structureJob.analysis}/></>:<><p role="status">还没有画面结构分析记录。上传样片，在「反推方案」里选择「画面结构反推」，勾选「反推」后点「确认输出」。完成后可在这里逐项查看。</p>{state.templates.some(template=>template.id==='reverse-visual-structure'&&!template.deletedAt)&&<button className="button" disabled={!!busy} onClick={()=>{void selectReverseScheme('reverse-visual-structure');setDialog(undefined);changeLocalDraft({...localDraft.current,outputs:[...new Set<PreparationKind>(['reverse',...currentOutputs()])]});}}>选用画面结构反推</button>}</>}</>:dialog.kind==='extra-prompt'?<GenerationExtraPromptEditor initialText={state.prefs.generationExtraPrompt??''} enableOnSave={dialog.enableOnSave} saving={busy==='save-extra-prompt'} onSave={text=>void saveGenerationExtraPrompt(text,dialog.enableOnSave)} onCancel={()=>setDialog(undefined)}/>:dialog.kind==='reference'?<ReferencePicker unifiedHistory={experienceWindow} key={dialog.slot} state={state} slot={dialog.slot} onToggleSource={toggleSample} onSelect={(ids,isCurrent,original,fromHistory)=>selectManualReference(ids,dialog.slot,isCurrent,original,fromHistory)}/>:dialog.kind==='characters'?<Characters state={state} notify={notify} onClose={()=>setDialog(undefined)}/>:dialog.kind==='templates'?<Templates initialInspection={dialog.inspection} onScheme={id=>setColorSession({page:'配色设计',scheme:id})} state={state} notify={notify} initialKind={dialog.initialKind} initialTemplate={dialog.template} onUseRecipe={useSavedRecipe} onUseBody={useBodyTemplate}/>:dialog.kind==='assets'?<Assets onColor={openColor} state={state} notify={notify} onContinue={openContinue} onStartSeries={openAssetSeries} onReviewOwner={openParameters} onUseSource={id=>void selectSource(id)} onUseReference={selectReference} selectionMode={dialog.select} view={dialog.view} onView={view=>setDialog({...dialog,view})}/>:dialog.kind==='settings'?<Settings state={state} notify={notify} onRefresh={refresh}/>:dialog.kind==='queue'?<Queue state={state} notify={notify} onAsset={openAsset} onPrompt={loadPrompt} onJob={id=>openJob(id,true)} all/>:dialog.kind==='job'?<><button className="text-button detail-back" onClick={()=>setDialog(dialog.fromQueue?{kind:'queue'}:undefined)}><Icon name="back"/>{dialog.fromQueue?'返回任务中心':'返回工作台'}</button><JobDetail onOpenProfessionalOwner={id=>openParameters(id,{id:dialog.id,fromQueue:dialog.fromQueue})} prepareProfessionalDraft={prepareProfessionalDraft} onProfessionalApplied={()=>refresh(true)} onUseProfessionalPrompt={useProfessionalPrompt} onStructure={()=>setDialog({kind:'structure',id:dialog.id,fromJob:{id:dialog.id,fromQueue:dialog.fromQueue}})} key={dialog.id} state={state} jobId={dialog.id} notify={notify} onAsset={id=>setDialog({kind:'asset',id,fromJob:{id:dialog.id,fromQueue:dialog.fromQueue}})}/></>:dialog.kind==='asset'?<>{dialog.fromJob&&<button className="text-button detail-back" aria-label="返回任务详情" onClick={()=>openJob(dialog.fromJob!.id,dialog.fromJob!.fromQueue)}><Icon name="back"/>返回任务详情</button>}<AssetDetail onColor={openColor} key={dialog.id} state={state} assetId={dialog.id} notify={notify} onContinue={openContinue} onStartSeries={openAssetSeries} onReviewOwner={openParameters} onUseSource={id=>void selectSource(id)} onUseReference={selectReference} onSelect={id=>setDialog({kind:'asset',id,fromJob:dialog.fromJob})}/></>:<Continue key={`${dialog.creation.id}-${dialog.modify}-${dialog.startSeries}`} state={state} creation={dialog.creation}
+  modify={dialog.modify} startSeries={dialog.startSeries} notify={notify}
+  onClose={()=>dialog.startSeries?setDialog(dialog.back):openAsset(dialog.creation.assetId)}/>}
   <div className="dialog-feedback">{toastRegion}</div>
  </Modal>}{!dialog&&toastRegion}
  </div>;
