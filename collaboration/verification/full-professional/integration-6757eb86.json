@@ -1,0 +1,62 @@
+{
+  "workflows": [
+    {
+      "workflow": "portrait",
+      "instructionsSha256": "5cf8915f8e77b8614e4e3e5b52323ed449b5b146dba9e4c70bb5565a1206e65c",
+      "confirmedOnce": true
+    },
+    {
+      "workflow": "regional",
+      "instructionsSha256": "a842200965292af39f4edfc834a59d0fa79d6ef2e75f5bded5978fd7baa6c8cd",
+      "confirmedOnce": true
+    },
+    {
+      "workflow": "mix",
+      "instructionsSha256": "48a99db05f726023524343776529cfbd7cb86270fd4a86786427006cd6494696",
+      "confirmedOnce": true
+    },
+    {
+      "workflow": "series",
+      "instructionsSha256": "b464f88a9bdf6aef1b3c61fdc2d30231a281cd5ad5b09bd0f808c7f64ad3ba92",
+      "confirmedOnce": true
+    },
+    {
+      "workflow": "review",
+      "instructionsSha256": "15f0c558badba70421d3834682d741b4d7470cfb8589929f31156224be42e71d",
+      "confirmedOnce": true
+    }
+  ],
+  "readTools": [
+    "list_capabilities",
+    "search_cards",
+    "read_context",
+    "search_assets",
+    "read_asset",
+    "search_library",
+    "read_storyboard"
+  ],
+  "legacy": {
+    "instructionSha256": "55229779fd5d5df04fe360938e5019d41db0b4157a90bf3c4ef3de214f4a110a",
+    "explicitTextOnly": true,
+    "hasStructuredSchema": false
+  },
+  "regionalLookup": {
+    "advertised": "available",
+    "status": "available",
+    "items": 1,
+    "draftAccess": "DENIED"
+  },
+  "initialStatus": {
+    "structuredRemote": true,
+    "bindings": {
+      "reasoning": null,
+      "execution": null
+    },
+    "evidence": {
+      "reasoning": "unchecked",
+      "execution": "unchecked"
+    }
+  },
+  "noImageObservation": "INVALID_OUTPUT",
+  "jobs": 0
+}
