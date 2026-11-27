@@ -31,3 +31,8 @@
 - `status` 为 `available/same/locked/conflict/unknown/unmapped/manual`。选项给出来源 ID、版本与主辅角色。缺失值保留未知，无强度映射跳过该贡献。用 `professionalMixRows` 切换全部、已配置和差异。关联建议只引用当前已采用的场景物件关系。
 - `handoff` 仅涵盖同一现存方案修订、单 owner、未锁、已明选的字段。用它打开原 `agent.open`，对原计划算排除集，再经原 `agent.preview`。显示确认前比较原返回的草稿代次、owner 代次和逐键效果。确认、查询和撤销使用同一原会话和操作号。
 - 可生成附带精确选项及原参数库编译正文的 `draftForSave`，来源 ID 与修订记录在方案说明。用原 `template.save` 保存需单独用户动作。现有新建方式缺持续幂等键及查询回执，不能在网络结果未知后自动重发。本轮不注册新写入口。
+
+## 复验
+
+- `node --import tsx --test tests/professional-mix.test.ts` 使用真实 Store 与原 `createInstalledAgent`。覆盖同源去重、草稿／owner 修订变化、另一窗口过期、锁、手写、原回执和撤销。
+- `node --import tsx collaboration/verification/full-experience-dev-b/verify-professional-mix.mjs` 使用真实独立 Chromium 和原 IndexedDB。需要从本固定点运行 `npm run build`，并设置 `PLAYWRIGHT_CORE`、`CHROMIUM_PATH`、`TEST_SOURCE_SHA`。默认只在隔离副本中注册只读混合适配。保存、受信采用、幂等和撤销使用原实装路由。主开发登记新入口后，追加 `--registered` 复验无注入模式。
