@@ -51,3 +51,5 @@ node collaboration/verification/full-experience-fe/verify-installed.mjs <隔离�
 | API 快速配置 | 从正常生成栏打开，使用已有 EvoLink 模型偏好，实际写入后回读。连接检查保持显式入口，本轮未运行。 | 真实登录、能力及扣费均未测试。 |
 
 同源码 Node 24 类型检查、构建和定向 45/45 通过。两组本机生成任务只用于冻结快照取证，断开的 Codex 通道未发送模型请求，页面外联和异常均为零。
+
+上述范围已在 #117 固定源码 `2cc59baf8c4aa211524f9328ff95574c7be6e810` 再跑一遍，开始前逐项比较 `src/`、`scripts/` 和 npm 清单与该固定提交一致。定向覆盖同时加入资产导入与引用保护，共 53/53。Chromium 的九组结果和两笔请求快照保持一致。最新回执 SHA-256 为 `1fff0b99bdff59218122ce1f533a6d198fe5623a2f72e8b32a540cf1de94f907`。[联合候选独立回执](installed-2cc59ba.json)
