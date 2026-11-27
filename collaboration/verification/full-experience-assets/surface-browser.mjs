@@ -7,6 +7,7 @@ import {build} from 'esbuild';
 import {strFromU8,unzipSync} from 'fflate';
 
 const evidence=process.argv[2];
+const hosted=process.argv.includes('--hosted');
 assert(evidence,'提供隔离验收目录');
 await mkdir(evidence,{recursive:true});
 const root=await realpath(evidence);
@@ -23,13 +24,15 @@ await writeFile(manifestPath,JSON.stringify(manifest));
 const workerSha256=createHash('sha256').update(await readFile(join(extension,manifest.background.service_worker))).digest('hex');
 const extensionId=createHash('sha256').update(Buffer.from(manifest.key,'base64')).digest('hex').slice(0,32)
  .replace(/./g,value=>'abcdefghijklmnop'[Number.parseInt(value,16)]);
-await build({entryPoints:[join(import.meta.dirname,'fixture.tsx')],outfile:join(extension,'surface-fixture.js'),
- bundle:true,platform:'browser',target:'chrome120',define:{'process.env.NODE_ENV':'"production"'}});
-await writeFile(join(extension,'index.html'),'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><link rel="stylesheet" href="ui.css"><div id="surface"></div><script src="surface-fixture.js" defer></script></html>');
+if(!hosted){
+ await build({entryPoints:[join(import.meta.dirname,'fixture.tsx')],outfile:join(extension,'surface-fixture.js'),
+  bundle:true,platform:'browser',target:'chrome120',define:{'process.env.NODE_ENV':'"production"'}});
+ await writeFile(join(extension,'index.html'),'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><link rel="stylesheet" href="ui.css"><div id="surface"></div><script src="surface-fixture.js" defer></script></html>');
+}
 
 const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE||'playwright-core');
 const context=await chromium.launchPersistentContext(join(run,'profile'),{
- headless:true,executablePath:process.env.CHROMIUM_PATH,offline:true,viewport:{width:1000,height:790},
+ headless:true,executablePath:process.env.CHROMIUM_PATH,offline:true,viewport:{width:hosted?1250:1000,height:790},
  args:['--disable-background-networking','--disable-sync','--no-first-run','--host-resolver-rules=MAP * ~NOTFOUND',
   '--disable-extensions-except='+extension,'--load-extension='+extension]
 });
@@ -39,6 +42,7 @@ const page=await context.newPage();
 page.on('pageerror',error=>errors.push(error.message));
 const button=name=>page.getByRole('button',{name,exact:true});
 const click=name=>button(name).click();
+const nav=name=>page.getByRole('navigation',{name:'主导航'}).getByRole('button',{name,exact:true});
 async function send(op,args={}){
  const response=await page.evaluate(message=>chrome.runtime.sendMessage({portraitStudio:1,...message}),{op,...args});
  assert.equal(response?.ok,true,response?.error??op);
@@ -63,6 +67,209 @@ async function backup(scope){
   return {files:Object.keys(files).sort(),manifest:JSON.parse(strFromU8(files['manifest.json']))};
  }finally{await send('backup.release',{token});}
 }
+async function verifyHosted({ids,pngs,card}){
+ await page.evaluate(async({ids,card})=>{
+  const db=await new Promise((resolve,reject)=>{
+   const request=indexedDB.open('portrait-studio-v1');
+   request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);
+  });
+  await new Promise((resolve,reject)=>{
+   const tx=db.transaction(['assets','creations','jobs'],'readwrite');
+   const assets=tx.objectStore('assets'),creations=tx.objectStore('creations');
+   for(const [n,kind,label] of [[4,'result','系列合成作品'],[5,'result','合成白模'],[6,'source','合成网页图片'],
+    [2,'portrait','合成三视图'],[7,'result','历史合成拆解']]){
+    const read=assets.get(ids[n]);
+    read.onsuccess=()=>assets.put({...read.result,kind,name:label,
+     ...(n===4||n===5?{creationId:'host-work-'+n}:{}),
+     ...(n===6?{pageUrl:'https://source.invalid/page',sourceUrl:'https://source.invalid/image'}:{})});
+   }
+   const snapshot={mode:'prompt',ratio:'auto',count:1,prompt:'合成',variables:{},preserve:[],
+    batch:'series',additionalIdentities:[{cardId:card.id,name:card.name,referenceIds:[ids[0]],description:''}]};
+   for(const n of [4,5])creations.put({id:'host-work-'+n,assetId:ids[n],jobId:'isolated-old-record',
+    createdAt:1,snapshot:n===4?snapshot:{...snapshot,sourceId:ids[3],preparation:{kind:'white',version:1,
+     instruction:'合成',referencePolicy:'source-only'}},prompt:'合成',actualReferenceIds:[ids[0]]});
+   tx.objectStore('jobs').put({id:'legacy-decompose',groupId:'fixture',kind:'decompose',status:'done',stage:'已完成',
+    index:0,createdAt:1,updatedAt:1,resultIds:[ids[7]],snapshot:{...snapshot,sourceId:ids[3],preparation:{
+     kind:'decompose',version:1,instruction:'合成',referencePolicy:'source-only'}}});
+   tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error);
+  });
+  db.close();
+ },{ids,card});
+ await page.reload();
+ const category=name=>page.getByRole('navigation',{name:'资产分类'}).getByRole('button',{name,exact:true});
+ const tile=id=>page.locator('[data-asset-id="'+id+'"]');
+ const results=page.locator('.asset-workspace .asset-tile');
+ const search=page.getByRole('textbox',{name:'搜索资产'});
+ const view=page.getByRole('combobox',{name:'资产视图'});
+ const before=await snapshot();
+ await nav('我的资产').click();
+ await results.first().waitFor();
+ assert.equal(await results.count(),36);
+ await button('显示更多（36/41）').click();
+ assert.equal(await results.count(),41);
+ await category('本地导入').click();
+ await view.selectOption('list');
+ await search.fill('合成素材 1');
+ await category('系列').click();
+ await tile(ids[4]).waitFor();
+ assert.equal(await results.count(),1);
+ await page.getByRole('combobox',{name:'人物筛选'}).selectOption(card.id);
+ assert.equal(await results.count(),1,'已归档的附加人物可筛到');
+ const work=tile(ids[4]).getByRole('button',{name:'系列合成作品',exact:true});
+ await work.focus();
+ await page.keyboard.press('Enter');
+ const detail=page.getByRole('complementary',{name:'资产详情'});
+ await detail.getByRole('heading',{name:/作品归档参考图/}).waitFor();
+ await detail.getByText('这里显示作品归档选图。旧记录的逐张送达状态待核实。',{exact:true}).waitFor();
+ assert.equal(await tile(ids[4]).isVisible(),true,'宽屏详情保留中间结果');
+ await focus(button('返回资产库'));
+ await click('返回资产库');
+ await focus(work);
+ await category('参考').click();
+ await tile(ids[5]).waitFor();
+ assert.equal(await results.count(),3);
+ await tile(ids[7]).waitFor();
+ await category('网页采集').click();
+ assert.equal(await results.count(),1);
+ await tile(ids[6]).waitFor();
+ await category('本地导入').click();
+ assert.equal(await view.inputValue(),'list');
+ assert.equal(await search.inputValue(),'合成素材 1');
+ await category('全部资料').click();
+ assert.equal(await results.count(),41);
+ assert.deepEqual(await snapshot(),before,'分类、分页、详情和筛选只读');
+ await page.screenshot({path:join(run,'资产分类.png')});
+ await page.setViewportSize({width:390,height:760});
+ await category('系列').click();
+ await tile(ids[4]).getByRole('button',{name:'系列合成作品',exact:true}).click();
+ await detail.getByRole('heading',{name:/作品归档参考图/}).waitFor();
+ assert.equal(await tile(ids[4]).isVisible(),false);
+ assert.equal(await page.locator('.asset-workspace').evaluate(element=>element.scrollWidth>element.clientWidth),false);
+ await page.screenshot({path:join(run,'窄屏资产详情.png')});
+ await detail.getByRole('button',{name:'返回资产库'}).click();
+ await focus(work);
+ await page.setViewportSize({width:1250,height:790});
+
+ await send('asset.update',{ids:[ids[0],ids.at(-1)],patch:{deletedAt:1}});
+ await category('回收站').click();
+ await tile(ids[0]).waitFor();
+ await page.getByRole('checkbox',{name:'全选筛选结果'}).check();
+ page.once('dialog',dialog=>dialog.accept());
+ await click('永久删除');
+ await page.getByText(/已永久删除 1 张，1 张保留/).waitFor();
+ const afterPurge=await snapshot();
+ assert(afterPurge.assets.some(asset=>asset.id===ids[0]&&asset.deletedAt));
+ assert(!afterPurge.assets.some(asset=>asset.id===ids.at(-1)));
+ assert.deepEqual(afterPurge.creations,before.creations);
+ assert.deepEqual(afterPurge.jobs,before.jobs);
+ coverage.p11={localFacets:true,pageSize:36,independentFilters:true,archivedReference:true,
+  focusedOriginalTile:true,mobileDetail:true,readOnlyBrowse:true,protectedMixedPurge:true};
+
+ await nav('人物卡').click();
+ await click('编辑 / 版本');
+ await click('全身参考预审');
+ const files=page.locator('.body-view-review input[type=file]');
+ const initial=await snapshot(),oldZip=await backup({type:'card',id:card.id});
+ for(let i=0;i<3;i++)await files.nth(i).setInputFiles({name:'合成预审-'+i+'.png',mimeType:'image/png',
+  buffer:Buffer.from(pngs[i+7].split(',')[1],'base64')});
+ const bodyImages=page.locator('.body-view-review img[src^="blob:"]');
+ await page.waitForFunction(()=>document.querySelectorAll('.body-view-review img[src^="blob:"]').length===3);
+ const urls=await bodyImages.evaluateAll(images=>images.map(img=>img.src));
+ assert.deepEqual(await snapshot(),initial);
+ const duringZip=await backup({type:'card',id:card.id});
+ assert.deepEqual(duringZip.files,oldZip.files);
+ assert.deepEqual(duringZip.manifest.cards,oldZip.manifest.cards);
+ await click('返回人物卡编辑');
+ await focus(button('全身参考预审'));
+ await page.waitForFunction(urls=>urls.every(url=>!window.fixtureObjectURLs.has(url)),urls);
+ await send('card.save',{card:{...initial.cards.find(item=>item.id===card.id),referenceAssetIds:[]}});
+ await page.locator('.source-grid .source-tile').nth(1).getByRole('button',{name:'设为主原照',exact:true}).click();
+ await click('保存人物卡');
+ await page.getByText('人物卡已保存',{exact:true}).waitFor();
+ const saved=(await snapshot()).cards.find(item=>item.id===card.id);
+ assert.equal(saved.mainSourceId,ids[1]);
+ assert.deepEqual(saved.referenceAssetIds,[]);
+ assert.equal(saved.versions[0].confirmed,false);
+ await click('预览三视图 1');
+ await click('确认并仅使用此版本');
+ await page.getByText('已确认，创作参考只使用这张三视图',{exact:true}).waitFor();
+ const confirmed=(await snapshot()).cards.find(item=>item.id===card.id);
+ assert.deepEqual(confirmed.referenceAssetIds,[ids[2]]);
+ assert.equal(confirmed.mainSourceId,ids[1]);
+ assert.deepEqual((await snapshot()).jobs,before.jobs);
+ coverage.p10={existingPreviewConfirmed:true,mainSourceKeptDistinct:true,explicitEmptyRetained:true,
+  temporaryBodyUrlsReleased:3,unchangedCardZip:true,noNewJobs:true};
+
+ await nav('工作台').click();
+ const beforeReverse=await snapshot();
+ await button('分类反推').first().click();
+ const panel=page.getByRole('dialog',{name:'分类反推',exact:true});
+ await panel.getByRole('button',{name:'从资产库选择'}).click();
+ const picker=page.getByRole('dialog',{name:'选择分类反推来源'});
+ await picker.locator('[data-source-id="'+ids[2]+'"]').click();
+ await panel.getByRole('checkbox',{name:'整体提示词反推'}).check();
+ await page.keyboard.press('Escape');
+ await panel.waitFor({state:'detached'});
+ assert.deepEqual(await snapshot(),beforeReverse);
+ coverage.p03={officialEntry:true,sourceSelectThenCloseZeroWrites:true};
+
+ for(const name of ['拆解参考','线稿参考','白模参考']){
+  const opener=button('添加'+name);
+  await opener.click();
+  const history=page.getByRole('dialog',{name:'添加'+name,exact:true});
+  await history.getByRole('heading',{name:name+'历史',exact:true}).waitFor();
+  assert.equal(await history.getByRole('button',{name:'选作'+name+'：合成白模',exact:true}).count(),name==='白模参考'?1:0);
+  assert.equal(await history.getByRole('button',{name:'选作'+name+'：历史合成拆解',exact:true}).count(),name==='拆解参考'?1:0);
+  if(name==='白模参考'){
+   const source=history.getByRole('combobox',{name:'样片来源'});
+   await source.selectOption('current');
+   await history.getByText('暂无匹配的加工历史',{exact:true}).waitFor();
+   await source.selectOption('other');
+   await history.getByRole('button',{name:'选作白模参考：合成白模',exact:true}).waitFor();
+  }
+  await page.keyboard.press('Escape');
+  await history.waitFor({state:'detached'});
+  await focus(opener);
+ }
+ const sampleOpener=page.getByRole('button',{name:'从资产库选样片',exact:true});
+ await sampleOpener.click();
+ await button('返回工作台').click();
+ await focus(sampleOpener);
+ assert.deepEqual(await snapshot(),beforeReverse,'取消样片选择零写');
+
+ await click('添加白模参考');
+ await click('选作白模参考：合成白模');
+ await page.getByRole('dialog',{name:'添加白模参考',exact:true}).waitFor({state:'detached'});
+ await button('预览白模参考').waitFor();
+ assert.equal(await page.getByRole('checkbox',{name:'使用白模参考',exact:true}).isChecked(),false);
+ await page.waitForFunction(async id=>{
+  const state=await chrome.runtime.sendMessage({portraitStudio:1,op:'state'});
+  return state.data?.draft?.inputs?.whiteId===id;
+ },ids[5]);
+ const beforeContinue=await snapshot();
+ assert.equal(beforeContinue.draft.inputs.white,false);
+ assert.deepEqual(beforeContinue.jobs,beforeReverse.jobs);
+
+ await nav('我的资产').click();
+ await category('系列').click();
+ await tile(ids[4]).getByRole('button',{name:'系列合成作品',exact:true}).click();
+ await detail.getByRole('button',{name:'继续创作',exact:true}).click();
+ const continuation=page.getByRole('dialog',{name:'继续创作',exact:true});
+ await continuation.waitFor();
+ await continuation.locator('img').filter({visible:true}).first().waitFor();
+ assert.equal(await continuation.getByText('系列合成作品',{exact:true}).count(),1,'使用真实父 Creation');
+ await page.keyboard.press('Escape');
+ const priorDetail=page.getByRole('dialog',{name:'作品与创作记录',exact:true});
+ if(await priorDetail.isVisible())await page.keyboard.press('Escape');
+ await detail.getByRole('button',{name:'返回资产库'}).click();
+ await category('全部资料').click();
+ await tile(ids[3]).getByRole('button').first().click();
+ await detail.getByRole('button',{name:'用作样片',exact:true}).waitFor();
+ assert.equal(await detail.getByRole('button',{name:'继续创作',exact:true}).count(),0);
+ assert.deepEqual(await snapshot(),beforeContinue,'查看历史和继续创作取消零写');
+ coverage.p13={realWhiteHistoryTypeOnly:true,sourceFilter:true,selectedWithoutEnablingSend:true,
+  ordinaryAssetIsNotParent:true,continueUsesExistingParent:true,samplePickerCancelZeroWrites:true};
+}
 try{
  await page.addInitScript(()=>{
   const owned=new Set();
@@ -72,13 +279,13 @@ try{
   window.fixtureObjectURLs=owned;
  });
  await page.goto('chrome-extension://'+extensionId+'/index.html?standalone=1');
- await button('独立人物页').waitFor();
- const pngs=await page.evaluate(()=>Array.from({length:16},(_,index)=>{
-  const canvas=document.createElement('canvas');canvas.width=48;canvas.height=72;
+ await (hosted?nav('人物卡'):button('独立人物页')).waitFor();
+ const pngs=await page.evaluate(length=>Array.from({length},(_,index)=>{
+  const canvas=document.createElement('canvas');canvas.width=60;canvas.height=72;
   const g=canvas.getContext('2d');g.fillStyle='#416572';g.fillRect(0,0,48,72);
   g.fillStyle='#c9b2db';g.fillRect(3+index,8+index,14,30);
   return canvas.toDataURL('image/png');
- }));
+ }),hosted?41:16);
  const ids=[];
  for(let i=0;i<pngs.length;i++)ids.push((await send('asset.add',{dataUrl:pngs[i],name:'合成素材 '+(i+1),setDraft:false})).id);
  assert.equal(new Set(ids).size,pngs.length);
@@ -95,6 +302,9 @@ try{
   });
   db.close();
  },{id:card.id,versionId:ids[2]});
+ if(hosted){
+  await verifyHosted({ids,pngs,card});
+ }else{
  await click('重读隔离资料');
 
  for(const host of ['旧素材弹窗','独立素材页']){
@@ -216,10 +426,12 @@ try{
  await panel.waitFor({state:'detached'});
  assert.deepEqual(await snapshot(),beforeReverse);
  coverage.p03={existingPanel:true,existingPicker:true,openPickCancelZeroWrites:true};
+ }
  assert.deepEqual(requests,[]);
  assert.deepEqual(errors,[]);
  const result={version:manifest.version,extensionId,workerSha256,profile:run,chrome:context.browser()?.version(),
-  scope:'real extension Store and UI components in isolated legacy/inline hosts; product App shell follows later',
+  scope:hosted?'unchanged product App and real Store in an isolated offline Chromium profile':
+   'real extension Store and UI components in isolated legacy/inline hosts',
   externalRequests:requests.length,pageErrors:errors.length,coverage};
  await writeFile(join(run,'result.json'),JSON.stringify(result,null,2)+'\n');
  console.log(JSON.stringify(result));

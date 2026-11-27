@@ -1,3 +1,4 @@
+import {saveSourceAsset} from './asset-intake';
 import {prepareAssetPurge} from './asset-retention';
 import {ProfessionalReverseAdoption} from './professional-reverse-adoption';
 import {createCodexConsult} from './codex-consult';
@@ -30,7 +31,7 @@ import {store} from './store';
 import {native} from './native';
 import {JobManager} from './jobs';
 import {transfers} from './transfers';
-import {base64ToBytes,blobFromDataUrl,bytesToBase64,dataUrl,fetchImage,makeAsset,sha256} from './images';
+import {base64ToBytes,blobFromDataUrl,bytesToBase64,dataUrl,fetchImage} from './images';
 import {cleanPrefs,exportBackup,importBackup,readBackup} from './backup';
 import {uid,validateTemplate,ACTIVE_STATUSES,makeSnapshot} from '../shared/domain';
 import {normalizePreserveSelection} from '../shared/requirements';
@@ -99,10 +100,10 @@ async function visibleAssets(assets:AssetMeta[]){
  return assets.filter((_,index)=>allowed[index]);
 }
 async function add(blob:Blob,name:string,sourceUrl?:string,pageUrl?:string,setDraft=true){
- // Exact bytes from the same source reuse their asset, so repeated hover clicks deduplicate.
- const hash=await sha256(new Uint8Array(await blob.arrayBuffer()));const index=await store.get('meta',`source-${hash}`);
- if(index&&typeof index.value==='string'){const old=await store.get('assets',index.value);if(old&&!old.deletedAt){if(setDraft)await drafts.save({sourceId:old.id});await broadcast();return old.id;}}
- const a=await makeAsset(blob,name);a.sourceUrl=sourceUrl;a.pageUrl=pageUrl;await store.saveAsset(a);await store.put('meta',{id:`source-${hash}`,value:a.id});if(setDraft)await drafts.save({sourceId:a.id});await broadcast();return a.id;
+ const id=await saveSourceAsset(store,blob,name,{sourceUrl,pageUrl});
+ if(setDraft)await drafts.save({sourceId:id});
+ await broadcast();
+ return id;
 }
 async function contentSettings(sender:chrome.runtime.MessageSender){const automatic=sender.tab?.id&&(await web.ownsTab(sender.tab.id,sender.url)||markedWebEntry(sender.url??''));const p=await prefs();const card=await store.get('cards',p.quick.characterId);let site='';try{site=new URL(sender.tab?.url??sender.url??'').hostname;}catch{}return {outputs:normalizeOutputs(p.quick.outputs),inputs:generationInputMasks(p.quick.inputs,p.quick.mode),disabled:p.disabledSites.includes(site),characterName:card&&!card.deletedAt?card.name:'未选择人物',site,overlay:{...await overlays.get(sender.tab?.windowId??0),mode:'minimized',...(automatic?{enabled:false}:{})}};}
 async function tabToken(tabId:number){const cached=tokens.get(tabId);if(cached)return cached;const saved=(await chrome.storage.session.get(`token-${tabId}`))[`token-${tabId}`] as string|undefined;const existing=tokens.get(tabId);if(existing)return existing;const token=saved??uid();tokens.set(tabId,token);await chrome.storage.session.set({[`token-${tabId}`]:token});return token;}

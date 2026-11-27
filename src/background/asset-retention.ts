@@ -50,6 +50,7 @@ export async function prepareAssetPurge(db:Store,id:string,legacy:DraftContext):
  if(asset.categoryReverseMaterial)throw new Error('分类素材的来源与收据仍需保留');
 
  const resultJobIds=new Set((await db.all('jobs')).filter(job=>job.resultIds.includes(id)).map(job=>job.id));
+ let boundPreparationJobs:ReadonlySet<string>;
  const ops:Operations=[
   {table:'assets',id,update:(current:CategoryImageMeta|undefined)=>{
    if(!current?.deletedAt||current.deletedAt!==asset.deletedAt||current.creationId!==asset.creationId||
@@ -59,18 +60,21 @@ export async function prepareAssetPurge(db:Store,id:string,legacy:DraftContext):
    const authority=rows.find(row=>row.id===lookDraftId);
    const context=authority?authority.value as Ledger:legacy;
    if(!context?.prefs?.quick)throw stale();
+   boundPreparationJobs=new Set(Object.values(context.draft?.preparationJobs??{}));
    if(context.draft?.sourceId===id||inputsUse(context.draft?.inputs,id)||
       inputsUse(context.prefs.quick.inputs,id)||context.prefs.quick.modificationReferences?.some(ref=>ref.assetId===id)||
       retainedByClassified(rows,id))throw retained();
   }},
   {table:'cards',verifyAll:(cards:CharacterCard[])=>{
-   if(cards.some(card=>card.mainSourceId===id||card.sourceIds.includes(id)||
+   if(cards.some(card=>card.mainSourceId===id||card.faceDesign?.assetId===id||card.sourceIds.includes(id)||
       card.referenceAssetIds?.includes(id)||card.versions.some(version=>version.assetId===id)))throw retained();
   }},
   {table:'jobs',verifyAll:(jobs:Job[])=>{
+   // The earlier meta request and this read are ordered within the same transaction.
    const results=new Set(jobs.filter(job=>job.resultIds.includes(id)).map(job=>job.id));
    if(jobs.some(job=>snapshotUses(job.snapshot,id)||job.dependencies?.some(dep=>results.has(dep.jobId))||
-      !!asset.creationId&&job.snapshot.parentCreationId===asset.creationId))throw retained();
+      !!asset.creationId&&job.snapshot.parentCreationId===asset.creationId)||
+      [...results].some(jobId=>boundPreparationJobs.has(jobId)))throw retained();
    if([...results].some(jobId=>!resultJobIds.has(jobId)))throw stale();
   }},
   {table:'creations',verifyAll:(creations:Creation[])=>{

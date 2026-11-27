@@ -80,8 +80,8 @@ test('asset retention protects archived works, active category attempts and loca
  await assert.rejects(prepareAssetPurge(db,image.id,legacy),/分类素材/);
 });
 
-test('asset retention keeps latest job fields and rejects a new job dependency or recycle revision',async t=>{
- const {db}=await sandbox();t.after(()=>db.close());
+test('asset retention keeps latest job fields and rejects new job, draft or recycle references',async t=>{
+ const {db,workbench}=await sandbox();t.after(()=>db.close());
  await db.saveAsset({...image,kind:'result',creationId:creation.id});
  await db.write([{table:'creations',value:creation},{table:'jobs',value:job}]);
  const ops=await prepareAssetPurge(db,image.id,legacy);
@@ -90,6 +90,11 @@ test('asset retention keeps latest job fields and rejects a new job dependency o
  await assert.rejects(db.write(ops),/仍被.*引用/);
  await assertStillPresent(db);
  await db.write([{table:'jobs',id:child.id}]);
+ await workbench.start();
+ await workbench.set({draft:{preparationJobs:{white:job.id}}});
+ await assert.rejects(db.write(ops),/仍被.*引用/);
+ await assertStillPresent(db);
+ await workbench.set({draft:{}});
  await db.put('assets',{...(await db.get('assets',image.id))!,deletedAt:21});
  await assert.rejects(db.write(ops),/已变化/);
  const fresh=await prepareAssetPurge(db,image.id,legacy);
