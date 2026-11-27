@@ -106,6 +106,23 @@
               "both"
             ]
           }
+        },
+        "launchContext": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ownerId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sectionId": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "ownerId"
+          ]
         }
       },
       "allOf": [
@@ -453,46 +470,6 @@
       "additionalProperties": false,
       "required": [
         "op",
-        "operationId",
-        "outputId",
-        "outputRevision",
-        "disposition",
-        "previewDigest"
-      ],
-      "properties": {
-        "op": {
-          "const": "accept"
-        },
-        "operationId": {
-          "type": "string",
-          "minLength": 1
-        },
-        "outputId": {
-          "type": "string",
-          "minLength": 1
-        },
-        "outputRevision": {
-          "type": "integer",
-          "minimum": 1
-        },
-        "disposition": {
-          "enum": [
-            "save",
-            "reference",
-            "save-and-reference"
-          ]
-        },
-        "previewDigest": {
-          "type": "string",
-          "pattern": "^[a-f0-9]{64}$"
-        }
-      }
-    },
-    {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "op",
         "outputId",
         "outputRevision",
         "purpose",
@@ -623,36 +600,6 @@
       "required": [
         "op",
         "outputId",
-        "outputRevision",
-        "disposition"
-      ],
-      "properties": {
-        "op": {
-          "const": "preview-disposition"
-        },
-        "outputId": {
-          "type": "string",
-          "minLength": 1
-        },
-        "outputRevision": {
-          "type": "integer",
-          "minimum": 1
-        },
-        "disposition": {
-          "enum": [
-            "save",
-            "reference",
-            "save-and-reference"
-          ]
-        }
-      }
-    },
-    {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "op",
-        "outputId",
         "resultRevision"
       ],
       "properties": {
@@ -719,6 +666,268 @@
           ]
         }
       }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "preview-actions"
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "outputSetId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "outputId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "outputRevision": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "track": {
+                "enum": [
+                  "image",
+                  "text"
+                ]
+              },
+              "selections": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "saveAsset": {
+                    "type": "boolean"
+                  },
+                  "referenceImage": {
+                    "type": "boolean"
+                  },
+                  "adoptParameters": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "saveAsset",
+                  "referenceImage",
+                  "adoptParameters"
+                ]
+              },
+              "referenceTarget": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "targetId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "targetRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "targetId",
+                  "targetRevision"
+                ]
+              },
+              "parameterTarget": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "targetId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "targetRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "keys": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "required": [
+                  "targetId",
+                  "targetRevision",
+                  "keys"
+                ]
+              }
+            },
+            "required": [
+              "outputSetId",
+              "outputId",
+              "outputRevision",
+              "track",
+              "selections"
+            ],
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "selections": {
+                      "properties": {
+                        "referenceImage": {
+                          "const": true
+                        }
+                      }
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "referenceTarget"
+                  ],
+                  "properties": {
+                    "track": {
+                      "const": "image"
+                    }
+                  }
+                },
+                "else": {
+                  "not": {
+                    "required": [
+                      "referenceTarget"
+                    ]
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "selections": {
+                      "properties": {
+                        "adoptParameters": {
+                          "const": true
+                        }
+                      }
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "parameterTarget"
+                  ],
+                  "properties": {
+                    "track": {
+                      "const": "text"
+                    }
+                  }
+                },
+                "else": {
+                  "not": {
+                    "required": [
+                      "parameterTarget"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "op",
+        "rows"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "confirm-actions"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "previewId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "previewDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "op",
+        "operationId",
+        "previewId",
+        "previewDigest"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "preview-undo-actions"
+        },
+        "receiptId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actionIds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "op",
+        "receiptId",
+        "actionIds"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "undo-actions"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "receiptId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "previewId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "previewDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "op",
+        "operationId",
+        "receiptId",
+        "previewId",
+        "previewDigest"
+      ]
     }
   ]
 }

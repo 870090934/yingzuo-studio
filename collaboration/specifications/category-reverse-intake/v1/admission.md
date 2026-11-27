@@ -11,9 +11,9 @@
 |#104 · e26dca58fbcbbf079b0b5e48c70d8588b1f55efa|本地调用预算及工作台链路|
 |#113 · 82ec1f7（实装源码）|纯文字咨询无图像分析权限|
 
-**接口名称仅为本包提案。** request.schema.json 列调用参数，budget.schema.json 列内部预算输入，processors.json 列冻结字段与行为。preview 返回每类可执行性、用途、理由、展开指令摘要，短期 token 绑定版本、来源和当前授权。在 start/retry-one/accept 重新预检。未映射分类不得启动；经真实提取的分类文字可按其权限独立保存。缺少目标、用途或专业库映射时，保持原文可审阅，禁用相关写入。
+**接口名称仅为本包提案。** request.schema.json 列调用参数，budget.schema.json 列内部预算输入，processors.json 列冻结字段与行为。preview 返回每类可执行性、用途、理由、展开指令摘要，短期 token 绑定版本、来源和当前授权。派发在 start/retry-one 重新核对，分类处置走 preview-actions/confirm-actions，撤销单独预览。未映射分类不得启动；经真实提取的分类文字可按其权限独立保存。缺少目标、用途或专业库映射时，保持原文可审阅，禁用相关写入。
 
-**核对方法。** 从树根运行：
+**核对方法。** 下述命令对应 20:13 已固定规格 642d6cc1 的历史证据；20:26 修改的是实施契约，未重跑产品或工程验证。
 
 ```powershell
 node collaboration/specifications/category-reverse-intake/v1/verify.mjs
@@ -33,3 +33,5 @@ node --import tsx --test --test-concurrency=2 tests/preparation.test.ts tests/pr
 |主包契约|19 个请求／费用结构正反例，核对真实源码符号、十类标识、三段字段及处置能力。|验证输入约束。30 条 CR 和 44 条 ACI 分属两张相关矩阵，不能合计为产品通过数。|
 
 后续先用合成资料打通可复用的旧链。已证的原配方、白模与线稿入口仍需隔离旧自动回填／入库行为。其余八类图片和十类分类文字的正式派发、图文报价与权限、同存储采用/撤销以及备份往返分别按相应矩阵验收。
+
+20:26 新增 9 条 CR 与 10 条资产处置条件，均待真实产品验收。新增的动作、输入与回执见[配置指南](bidirectional.md)；固定版本 642d6cc1 的旧处置枚举仅用于理解前版资料。

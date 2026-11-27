@@ -11,7 +11,7 @@
 |整体原文及历史|Queue、JobDetail、Job.reversePrompt、analysis、冻结 template。visual-analysis.ts 可能从结构化响应取 prompt。|完整原文是该次对用户产生的整体配方全文，不等于保存供应商原始 JSON。另存结果修订需关联原 job、来源及配方；打开/放大/复制/编辑/保存均零工作台写入、零模型调用。|
 |采用与撤销|App.loadPrompt 会改变 inputs、当前来源并 saveDraft，未提供整体正文专用撤销。App.useProfessionalPrompt、ProfessionalReverseResult 有来源/差异及 CAS。摄影色彩撤销仅归其原模块。|沿用原画面配方编辑和草稿 CAS，补本次整体正文采用收据及精确撤销。只恢复仍匹配收据的目标字段；过期拒绝、保留新编辑。跨源默认只读或另存，未决定安全采用策略前禁用。|
 |预算与派发|jobs.ts 的 connection 选择冻结通道，prepareBudget 在生成链处理实际请求。src/shared/prompt-budget.ts 区分 UTF-16、UTF-8、通道和图数。|整体反推核对其实际包装；不要将生成预算直接当作视觉反推报价。本机创作助手 Codex 文字咨询不支持图像，不在本专项视觉通道内。|
-|确认、备份|Store.write、saveAsset、draft.save、parameters.save、backup.ts；#112 A1 是有版本原编辑器保存；B1 三图暂存内存|分类确认不能以 asset.add(setDraft:false) 冒充仅引用。不同存储不能证明原子时禁用“两者”。不读内存三图，不借 parameters.list 弥补分类注册。|
+|确认、备份|Store.write、saveAsset、draft.save、parameters.save、backup.ts；#112 A1 是有版本原编辑器保存；B1 三图暂存内存|分类确认不能以 asset.add(setDraft:false) 冒充仅引用。不同存储不能证明原子时禁用相关组合。不读内存三图，不借 parameters.list 弥补分类注册。|
 |恢复|jobs.ts 的 recover/reconcile/retry；Queue 与 JobDetail 展示原记录|按原通道和 attempt 查未决结果；分类指纹不是数据库唯一操作收据。需要在同一写事务内保护并发与去重。|
 
 ### 分类图的三段溯源

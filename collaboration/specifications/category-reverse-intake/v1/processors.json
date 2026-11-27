@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "category-reverse/1.0-draft",
+  "schemaVersion": "category-reverse/1.1-draft",
   "baseline": "82ec1f7c88c88d96b453fc0f1deac2726a323784",
   "processors": [
     {
@@ -331,29 +331,52 @@
       "checkTrack": true,
       "singleUse": "Consume the retry approval for the original callId/attemptId/failed track only once in the transaction."
     },
+    "preflightAfterResult": {
+      "preview-apply-overall": "compare selected result with current same-source draft",
+      "preview-undo-overall": "compare current field generation with original receipt",
+      "preview-retry-one": "bind previous call and failed track; check terminal status, route, quote and approval"
+    },
+    "previewActions": {
+      "selections": [
+        "saveAsset",
+        "referenceImage",
+        "adoptParameters"
+      ],
+      "defaultSelected": [
+        "saveAsset"
+      ],
+      "allowOptionsTogether": true,
+      "emptySelection": "inspect-only; no confirm token",
+      "authority": "resolve output coordinates, track, rights, owner and target key/revisions in host",
+      "mixedStorage": "disable batch until all selected effects are atomic"
+    },
+    "confirmActions": {
+      "key": "operationId+digest",
+      "consumeTrustedPreviewOnce": true,
+      "failedPreflightWrites": 0,
+      "receipt": "one row per output, target and action; before/after, effective keys/versions, effect, sources and actionId"
+    },
+    "undoActions": {
+      "requires": [
+        "originalReceipt",
+        "selectedActionIds",
+        "matchingPostWriteRevision",
+        "newUndoPreview"
+      ],
+      "protect": [
+        "concurrentEdits",
+        "otherSources",
+        "frozenTasks",
+        "sharedAssets"
+      ]
+    },
     "accept": {
+      "availability": "removed; retained below for historical spec comparison only, not present in request schema",
       "dispositions": [
         "save",
         "reference",
         "save-and-reference"
-      ],
-      "required": [
-        "operationId",
-        "outputId",
-        "outputRevision",
-        "previewDigest"
-      ],
-      "guards": [
-        "awaitingReview",
-        "unique output relation",
-        "authority and draft revision"
       ]
-    },
-    "preflightAfterResult": {
-      "preview-disposition": "resolve current trusted target and rights",
-      "preview-apply-overall": "compare selected result with current same-source draft",
-      "preview-undo-overall": "compare current field generation with original receipt",
-      "preview-retry-one": "bind previous call and failed track; check terminal status, route, quote and approval"
     }
   },
   "attemptStates": {
@@ -425,5 +448,8 @@
     "outputRevision",
     "callId",
     "attemptId"
-  ]
+  ],
+  "legacyCompatibility": {
+    "historicalActions": "Only decode previous labels into exactly the information they represent. No old label proves acceptance of professional parameters."
+  }
 }
