@@ -90,9 +90,12 @@ const ready=(async()=>{await applyRequestedEvolinkDefault(chrome.storage.local);
 async function getState():Promise<AppState>{
  const [assets,cards,templates,records,creations,ledger]=await Promise.all([store.all('assets'),store.all('cards'),store.all('templates'),store.all('jobs'),store.all('creations'),workbench.current()]);
  const values:Partial<Pick<AppState,'prefs'|'draft'|'colorRevision'>>=ledger??await chrome.storage.local.get(['draft','colorRevision','prefs'])??{};
- const visible=await Promise.all(assets.map(a=>!isCategoryReferenceOnly(a)&&canViewCategoryMaterialAsset(store,a)));
- return {lookGeneration:{supported:true,active:Object.values(ledger?.keys??{}).some(k=>k.origin?.kind==='look')},assets:assets.filter((_,i)=>visible[i]),cards,templates,jobs:records,creations,prefs:preferencesWithDefaults(values.prefs as Partial<Preferences>|undefined),
+ return {lookGeneration:{supported:true,active:Object.values(ledger?.keys??{}).some(k=>k.origin?.kind==='look')},assets:await visibleAssets(assets),cards,templates,jobs:records,creations,prefs:preferencesWithDefaults(values.prefs as Partial<Preferences>|undefined),
   connection:native.connection,draft:values.draft??{},colorRevision:typeof values.colorRevision==='string'?values.colorRevision:''};
+}
+async function visibleAssets(assets:AssetMeta[]){
+ const allowed=await Promise.all(assets.map(a=>!isCategoryReferenceOnly(a)&&canViewCategoryMaterialAsset(store,a)));
+ return assets.filter((_,index)=>allowed[index]);
 }
 async function add(blob:Blob,name:string,sourceUrl?:string,pageUrl?:string,setDraft=true){
  // Exact bytes from the same source reuse their asset, so repeated hover clicks deduplicate.
@@ -259,7 +262,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  case 'state':return getState();
  case 'studio.colors.open':studioOpening=(studioOpening??Promise.resolve()).catch(()=>{}).then(()=>showColorStudio(typeof m.sourceId==='string'?m.sourceId:undefined));await studioOpening;return true;
  case 'studio.colors.originals':{const originals={...((await store.get('meta','colorStudio:v2:before-migration'))?.value as Record<string,unknown>??{})};for(const row of await store.all('meta'))if(row.id.startsWith('colorStudio:v2:legacy:'))originals[row.id.slice('colorStudio:v2:legacy:'.length)]=(row.value as {original:unknown}).original;return Object.values(originals);}
- case 'studio.colors.sources':{const creations=new Map((await store.all('creations')).map(c=>[c.id,c]));return (await store.all('assets')).filter(a=>!a.deletedAt).map(a=>({id:a.id,name:a.name,createdAt:a.createdAt,collection:a.collection,tags:a.tags,character:creations.get(a.creationId??'')?.snapshot.identity?.name}));}
+ case 'studio.colors.sources':{const creations=new Map((await store.all('creations')).map(c=>[c.id,c]));return (await visibleAssets(await store.all('assets'))).filter(a=>!a.deletedAt).map(a=>({id:a.id,name:a.name,createdAt:a.createdAt,collection:a.collection,tags:a.tags,character:creations.get(a.creationId??'')?.snapshot.identity?.name}));}
  case 'studio.colors.checkAdoption':await requireLocalAdoption(store,m.adoptedPalette);return true;
  case 'studio.colors.matchesAdoption':validateAdoption(m.adoptedPalette);return hasLocalAdoption(store,m.adoptedPalette);
  case 'studio.colors.list':await migrateFavorites(store,(await prefs()).favoritePalettes??[]);return listColors(store);

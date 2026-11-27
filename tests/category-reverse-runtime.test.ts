@@ -9,6 +9,7 @@ import {LookDraft} from '../src/background/look-draft';
 import {categoryReverseAdapter as adapter} from '../scripts/fixtures/category-reverse-adapter';
 import type {CategorySelection} from '../src/shared/category-reverse-host';
 import type {ClassifiedAdapter} from '../src/background/category-reverse-adapter';
+import {CATEGORY_GROUPS} from '../src/shared/category-reverse-preview';
 
 async function setup(transport:ClassifiedAdapter|undefined=adapter){
  const db=new Store(crypto.randomUUID());await db.seed();
@@ -70,4 +71,43 @@ test('未映射生产通道、过期来源、交接未知均不能新派发',asy
  const old=await host.preview(selection);await db.mutate('assets','s',row=>({...row!,deletedAt:1}));
  await assert.rejects(host.start(old.previewId,old.previewDigest,'stale'));
  assert.equal(await host.handle({op:'query-operation',operationId:'stale'}),null);
+});
+test('未知交接仅按原尝试查回；追溯按用途返回，撤回授权后旧正文不可读',async()=>{
+ let calls=0,lookups:string[]=[];
+ const {db,selection,host}=await setup({...adapter,execute:async()=>{++calls;throw Error('模拟丢失回包');},lookup:async id=>{
+  lookups.push(id);return {state:'succeeded',charged:1,submittedPrompt:'本地捕获的发送正文',raw:JSON.stringify({prompt:'本次结果',sections:[{label:'用途',value:'离线'}]})};
+ }});
+ const p=await host.preview(selection),batch=await host.start(p.previewId,p.previewDigest,'lost'),c=batch.children[0],a=c.attempts[0];
+ const req={op:'check' as const,batchId:batch.batchId,childId:c.childId,attemptId:a.attemptId};
+ const checked=await host.handle(req);assert.ok(checked&&'children' in checked);
+ const id=checked.children[0].attempts[0].outputId!;await host.handle(req);
+ assert.equal(calls,1);assert.deepEqual(lookups,[a.attemptId]);
+ const change=(revoke=false)=>db.mutate('meta','category-reverse:grant:'+id,row=>{
+  const value=row!.value as Record<string,unknown>;return {...row!,value:{...value,grantRevision:2,revoked:revoke,traceRights:{submittedPrompt:['view']}}};
+ });
+ await change();
+ const read={op:'output-read' as const,sourceAssetId:'s',outputId:id,outputRevision:1};
+ const view=await host.handle({...read,purpose:'view'});assert.ok(view&&'trace' in view&&view.trace);assert.equal(view.trace[1].text,'本地捕获的发送正文');
+ const copy=await host.handle({...read,purpose:'copy'});assert.ok(copy&&'trace' in copy&&copy.trace);assert.equal(copy.trace[1].status,'restricted');assert.equal(copy.trace[1].text,undefined);
+ await change(true);await assert.rejects(host.handle(read),/不可读取/);
+});
+test('十类三种模式的真实宿主调度、单项回执、独立计量与来源',async()=>{
+ const {host,selection}=await setup();
+ for(const item of CATEGORY_GROUPS.flatMap(group=>group.items.map(i=>i.id))){
+  for(const mode of ['text','image','both'] as const){
+   const preview=await host.preview({...selection,categories:[item],globalMode:mode,includeOverallPrompt:false});
+   assert.equal(preview.canDispatch,true);
+   const batch=await host.start(preview.previewId,preview.previewDigest,item+'-'+mode);
+   assert.equal(batch.children.length,1);
+   const child=batch.children[0],tracks=mode==='both'?['image','text']:[mode];
+   assert.deepEqual(child.attempts.map(a=>a.track),tracks);
+   for(const a of child.attempts){
+    assert.equal(a.charged,1);
+    if(item==='wardrobe'&&a.track==='text'){assert.equal(a.state,'failed');assert.equal(a.outputId,undefined);continue;}
+    assert.equal(a.state,'succeeded');const output=await host.getOutput(a.outputId!);
+    assert.ok(output);assert.equal(output.sourceId,'s');assert.equal(output.attemptId,a.attemptId);
+    assert.equal(output.outputSetId,child.outputSetId);assert.ok(a.track==='text'?output.text:output.image?.size);
+   }
+  }
+ }
 });

@@ -115,7 +115,14 @@ export class CategoryReverseHost {
   let source:Blob;
   try{source=await this.source(frozen);}catch{await this.change(batchId,row=>{const a=this.find(row,childId,attemptId);if(a.state==='queued'){a.state='failed';a.charged=0;a.error='来源图片已变更，未派发';}});return;}
   let claimed=false;
-  await this.change(batchId,row=>{const a=this.find(row,childId,attemptId);if(a.state==='queued'){a.state='running';claimed=true;}});
+  try{
+   await this.change(batchId,row=>{const a=this.find(row,childId,attemptId);if(a.state==='queued'){a.state='running';claimed=true;}},
+    [{table:'assets',id:batch.sourceAssetId,update:current=>{if(!current||current.deletedAt)throw Error('来源已撤回');}}]);
+  }catch(e){
+   if(!(e instanceof Error)||e.message!=='来源已撤回')throw e;
+   await this.change(batchId,row=>{const a=this.find(row,childId,attemptId);if(a.state==='queued'){a.state='failed';a.charged=0;a.error=e.message;}});
+   return;
+  }
   if(!claimed)return;
   let result:ClassifiedReturn;
   try{result=await this.adapter!.execute(call,source,child.attempts.filter(a=>a.track===original.track).length,attemptId);}
