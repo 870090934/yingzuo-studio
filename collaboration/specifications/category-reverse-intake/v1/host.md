@@ -7,7 +7,7 @@
 |来源选择|src/ui/ReferencePicker.tsx、api.ts 的 upload，可库选或上传；asset.add 默认可能改变草稿|分类入口只绑定一个显式 ID；上传指定 setDraft=false。人物卡、当前勾图、上次反推缓存不自动补入。|
 |选项与确认|App.tsx 的 submitProfessionalReverse、PreparationControls，job.prepare 走 freezePreparation/JobManager.prepare|不改变 prefs.reverseMode。建立独立批请求，允许单项，先展示选中项的访问、用途、预算。确认前重读来源，不能从 UI 传冻结快照代替宿主校验。|
 |独立图像|shared/preparation-snapshot.ts 与 background/jobs.ts 的 prepare、execute、finish，原 white/sketch 各需一个有效图像输出；原 decompose 是拆解板|新增“待确认”输出归属。原 finish 已持久化 asset/creation 并写幂等 marker，不可当作尚未入库的分类暂存，也不能静默改变旧加工的保存语义。|
-|文字反推|jobs.ts 的 runReverse、receiveReverse，shared/professional-reverse.ts 的 parseProfessionalResult；专业结果有独立冻结 schema；普通反推可复用同组现有 reversePrompt|每类一份完整独立指令，响应经自身解码器；分类不能走旧同组复用逻辑或套用 V2 全图 JSON。不得从一份整体结果假拆为八次独立处理。|
+|文字反推|jobs.ts 的 runReverse、receiveReverse，shared/professional-reverse.ts 的 parseProfessionalResult；专业结果有独立冻结 schema；普通反推可复用同组现有 reversePrompt|每类一份完整独立指令，响应先用原 V2 JSON 解析器，再按分类校验 group、实际观察范围、字段、证据和候选。category-observations.v1 是宿主绑定输出与冻结来源的版本，模型正文保留 schemaVersion=2。分类不能走旧同组复用逻辑或仅凭通过 V2 外形校验即采信。不得从一份整体结果假拆为八次独立处理。|
 |通道|JobManager.connection(j) → 由快照选择的通道 → submit/query/cancel；图片和文本走不同分支|每类分别验证该通道读图、返回结构文本或返回图片的实测证据。Codex 文字咨询是纯文本；不可传图或用它代表专业视觉能力。网页操作必须保留专用标签页的去重和失联保护。|
 |持久写入|Store.write 的多表 IDB 事务、saveAsset 写 metadata 与 blob；draft CAS、professionalReverse.preview/apply、parameters.save 的版本保护|资产和引用在确认时按处置写入。应用专业参数仍由原 owner 做逐键差异与确认；保存观察不等于应用参数。确认、撤销和导入都要有原操作收据。|
 |恢复|JobManager.recover/reconcile/retry、Queue 与 JobDetail；实际 EvoLink 回执区分预留和结算|新增持久分类键、批摘要及尝试链；原准备任务的 preparationKey 不是分类账本。整批未知不触发重发。|
