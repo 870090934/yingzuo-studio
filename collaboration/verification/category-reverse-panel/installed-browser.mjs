@@ -169,6 +169,89 @@ try{
   assert.deepEqual(state.prefs,initial.prefs);
   assert.deepEqual(state.assets,initial.assets);
   assert.deepEqual(state.jobs,initial.jobs);
+  let actionEvidence;
+  if(process.argv.includes('--actions')){
+    await page.keyboard.press('Escape');
+    await panel.waitFor({state:'detached'});
+    await open();
+    await panel.getByRole('checkbox',{name:'白模',exact:true}).check();
+    await panel.getByRole('checkbox',{name:'妆容',exact:true}).check();
+    await panel.getByRole('button',{name:'高级选项',exact:true}).click();
+    await panel.getByRole('combobox',{name:'妆容输出方式'}).selectOption('text');
+    await start();
+    await complete('white','image');
+    await complete('makeup','text');
+    const actionRegion=panel.getByRole('region',{name:'分类结果处置'});
+    await panel.locator('[data-category=white]').getByRole('button',{name:'查看图片结果'}).click();
+    await panel.getByRole('button',{name:'选择处置此结果'}).click();
+    const imageRow=actionRegion.getByRole('group',{name:'白模 · 图片'});
+    const ref=imageRow.getByRole('checkbox',{name:'参考引用'});
+    await ref.check();
+    await imageRow.getByRole('combobox',{name:'参考目标'}).selectOption('white');
+    assert.equal(await imageRow.getByRole('checkbox',{name:'资产保存'}).isChecked(),true);
+    assert.equal(await imageRow.getByRole('checkbox',{name:'专业配置采用'}).isEnabled(),false);
+    await panel.locator('[data-category=makeup]').getByRole('button',{name:'查看文字结果'}).click();
+    await panel.getByRole('button',{name:'选择处置此结果'}).click();
+    const textRow=actionRegion.getByRole('group',{name:'妆容 · 文字'});
+    await textRow.getByRole('checkbox',{name:'专业配置采用'}).check();
+    await textRow.getByRole('combobox',{name:'专业目标'}).selectOption('makeup_styling');
+    await textRow.getByRole('checkbox',{name:/唇/}).check();
+    assert.equal(await textRow.getByRole('checkbox',{name:'参考引用'}).isEnabled(),false);
+    assert.deepEqual((await send('state')).draft,initial.draft);
+    await actionRegion.getByRole('button',{name:'预览所选处置差异'}).click();
+    const confirmation=page.getByRole('dialog',{name:'确认所选处置',exact:true});
+    await confirmation.waitFor();
+    assert.match(await confirmation.textContent(),/资产保存.*参考引用.*专业配置采用/s);
+    assert.deepEqual((await send('state')).draft,initial.draft);
+    await confirmation.getByRole('button',{name:'确认处置',exact:true}).click();
+    const receipt=actionRegion.getByRole('region',{name:'处置回执'});
+    await receipt.waitFor();
+    const adopted=await send('state');
+    const savedId=adopted.draft.inputs?.whiteId;
+    assert.ok(savedId);
+    assert.equal(!!adopted.draft.inputs?.white,false);
+    assert.equal(adopted.draft.prompt,initial.draft.prompt);
+    assert.ok(adopted.draft.inputs?.parameters?.some(block=>block.id==='makeup_styling'));
+    const saved=adopted.assets.find(asset=>asset.id===savedId);
+    assert.ok(saved?.categoryReverseMaterial);
+    await page.screenshot({path:join(output,'three-action-receipt.png')});
+    await page.keyboard.press('Escape');
+    await panel.waitFor({state:'detached'});
+    await page.getByRole('navigation',{name:'工作台导航'}).getByRole('button',{name:'资产',exact:true}).click();
+    const assetLibrary=page.getByRole('dialog',{name:'资产库',exact:true});
+    await assetLibrary.locator('.asset-tile').filter({hasText:saved.name}).first().getByRole('button').first().click();
+    const assetDetails=page.getByRole('dialog',{name:'作品与创作记录',exact:true});
+    await assetDetails.getByText('提示词查看',{exact:true}).click();
+    const trace=await host({op:'asset-trace',assetId:savedId,purpose:'view'});
+    assert.equal(trace.trace.length,3);
+    const segments=assetDetails.locator('.category-reverse-trace-text');
+    await assetDetails.getByRole('button',{name:'复制实际发送的模型提示词'}).waitFor();
+    const rendered=await segments.allTextContents();
+    trace.trace.forEach((part,index)=>{if(part.text)assert.equal(rendered[index],part.text);});
+    await page.screenshot({path:join(output,'saved-asset-trace.png')});
+    await page.keyboard.press('Escape');
+    await page.keyboard.press('Escape');
+    await assetDetails.waitFor({state:'detached'});
+
+    await open();
+    const history=panel.getByText('历史处置回执',{exact:true});
+    await history.click();
+    await panel.getByRole('button',{name:/查看处置回执/}).first().click();
+    await panel.getByRole('region',{name:'处置回执'}).waitFor();
+    const undoOptions=panel.getByRole('region',{name:'处置回执'}).getByRole('checkbox');
+    for(const checkbox of await undoOptions.all())await checkbox.check();
+    await panel.getByRole('button',{name:'预览撤销所选处置'}).click();
+    const undoDialog=page.getByRole('dialog',{name:'确认撤销所选处置',exact:true});
+    await undoDialog.getByRole('button',{name:'确认撤销',exact:true}).click();
+    await undoDialog.waitFor({state:'detached'});
+    await panel.getByRole('region',{name:'处置回执'}).waitFor();
+    const restored=await send('state');
+    assert.equal(restored.draft.inputs?.whiteId,initial.draft.inputs?.whiteId);
+    assert.equal(restored.draft.prompt,initial.draft.prompt);
+    assert.ok(!restored.draft.inputs?.parameters?.some(block=>block.id==='makeup_styling'));
+    actionEvidence={independentActions:true,referenceDidNotEnableSending:true,mappedOwnerAdopted:true,
+      permissionsTraceSegments:trace.trace.length,originalReceiptReopened:true,undoRestoredOnlySelectedEffects:true};
+  }
   assert.deepEqual(errors,[]);
   assert.deepEqual(remote,[]);
   const result={browser:context.browser().version(),scope:'真实独立扩展宿主 + 合成图及免费捕获通道',
@@ -176,7 +259,7 @@ try{
     partial:{batchId:before.batchId,refreshSameBatch:true,originalImagePreserved:true,totalAttempts:attempts.length,
       imageAttempts:attempts.filter(attempt=>attempt.track==='image').length,textStates:attempts.filter(attempt=>attempt.track==='text').map(attempt=>attempt.state),
       originalCharged:originalImage.charged,totalMetered:attempts.reduce((sum,attempt)=>sum+attempt.charged,0),unit:originalImage.unit},
-    ownerPreselectionAndFocus:true,imageDecoded:true,wholeOriginalRevisionPreserved:true,wholeSaveApplyUndo:true,draftAndLegacySettingsUnchanged:true,nativeMessaging:false,remoteRequests:remote.length,errors};
+    ownerPreselectionAndFocus:true,imageDecoded:true,wholeOriginalRevisionPreserved:true,wholeSaveApplyUndo:true,draftAndLegacySettingsUnchanged:true,actions:actionEvidence,nativeMessaging:false,remoteRequests:remote.length,errors};
   await writeFile(join(output,'installed-browser.json'),JSON.stringify(result,null,2)+'\n');
   console.log(JSON.stringify(result,null,2));
 }finally{await context.close();}

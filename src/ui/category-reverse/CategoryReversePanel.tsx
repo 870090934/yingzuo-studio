@@ -1,10 +1,12 @@
 import {useEffect,useId,useRef,useState} from 'react';
 import type {AppState} from '../../shared/types';
-import {CATEGORY_GROUPS,categoryReversePreview,projectCategoryTrace} from '../../shared/category-reverse-preview';
+import {CATEGORY_GROUPS,categoryReversePreview} from '../../shared/category-reverse-preview';
 import {Assets} from '../Assets';
 import {VariableFields,variableDefaults} from '../Controls';
 import {AssetImage,ImagePicker,Modal} from '../common';
 import {categoryLabels,CategoryReverseRuns,RunPrice} from './CategoryReverseRuns';
+import {CategoryTraceView} from './CategoryTraceView';
+import {CategoryReverseActions,type ActionOutput} from './CategoryReverseActions';
 import {pendingOperations,previewRequest,runOperation,type Batch,type RunPreview} from './client';
 
 type PreviewInput=Parameters<typeof categoryReversePreview>[0];
@@ -16,16 +18,6 @@ type Source =
 const modeLabels:Record<OutputMode,string>={text:'仅提示词',image:'仅图片',both:'图文输出'};
 const modes=['text','image','both'] as const;
 
-
-function MissingCategoryTrace(){
-  const segments=projectCategoryTrace(null,'',0,'view');
-  return <details>
-    <summary>提示词查看</summary>
-    <dl className="metadata category-reverse-trace">{segments.map(part=><div key={part.key}>
-      <dt>{part.label}</dt><dd>未记录</dd>
-    </div>)}</dl>
-  </details>;
-}
 
 export function CategoryReversePanel({state,presetCategories=[],onDraftChanged}:{state:AppState;presetCategories?:readonly string[];onDraftChanged:()=>void}){
   const [source,setSource]=useState<Source>();
@@ -50,6 +42,7 @@ export function CategoryReversePanel({state,presetCategories=[],onDraftChanged}:
   const [startReview,setStartReview]=useState(false);
   const [startError,setStartError]=useState('');
   const [readVersion,setReadVersion]=useState(0);
+  const [actionOutputs,setActionOutputs]=useState<ActionOutput[]>([]);
   const submitting=useRef(false);
   const advancedId=useId(),modeGroup=useId();
 
@@ -129,6 +122,7 @@ export function CategoryReversePanel({state,presetCategories=[],onDraftChanged}:
     setUploadPending(false);
     setLibraryOpen(false);
     setResultId('');
+    setActionOutputs([]);
     setMessage('');
     setChecked(undefined);
   }
@@ -260,7 +254,7 @@ export function CategoryReversePanel({state,presetCategories=[],onDraftChanged}:
         </div>
         {view==='category'?<>
           <p className="muted">暂无分类结果。</p>
-          <MissingCategoryTrace/>
+          <CategoryTraceView/>
         </>:existingResult?<>
           <p className="muted">已有整体反推 · {sourceAsset?.name}</p>
           <label className="field">
@@ -279,10 +273,14 @@ export function CategoryReversePanel({state,presetCategories=[],onDraftChanged}:
           {message&&<p role="status">{message}</p>}
         </>:<p className="muted">此来源暂无已完成的旧整体反推。</p>}
         <CategoryReverseRuns key={sourceAsset?.id??'none'} sourceAssetId={sourceAsset?.id} view={view}
-          refreshVersion={readVersion} onDraftChanged={onDraftChanged}/>
+          refreshVersion={readVersion} onDraftChanged={onDraftChanged}
+          onChooseOutput={item=>setActionOutputs(values=>values.some(value=>value.output.outputId===item.output.outputId)?values:[...values,item])}/>
       </section>
     </div>
 
+
+    {sourceAsset&&<CategoryReverseActions key={sourceAsset.id} sourceAssetId={sourceAsset.id} outputs={actionOutputs}
+      removeOutput={id=>setActionOutputs(values=>values.filter(item=>item.output.outputId!==id))} onDraftChanged={onDraftChanged}/>}
 
     <div className="category-reverse-preflight">
       <button type="button" className="primary" disabled={checking||starting} onClick={()=>void checkPlan()}>预检调用及费用</button>

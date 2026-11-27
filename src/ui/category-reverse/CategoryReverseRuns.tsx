@@ -1,7 +1,8 @@
 import {useEffect,useRef,useState} from 'react';
-import {CATEGORY_GROUPS,projectCategoryTrace} from '../../shared/category-reverse-preview';
+import {CATEGORY_GROUPS} from '../../shared/category-reverse-preview';
 import {Modal} from '../common';
 import {CategoryOverallResult} from './CategoryOverallResult';
+import {CategoryOutputTrace} from './CategoryTraceView';
 import {categoryRequest,clearPending,pendingOperations,runOperation,type Attempt,type AttemptTarget,type Batch,type Output,type RunPreview,type RunReceipt} from './client';
 
 export const categoryLabels=new Map<string,string>([
@@ -10,32 +11,6 @@ export const categoryLabels=new Map<string,string>([
 ]);
 const trackLabel={text:'文字',image:'图片'} as const;
 const statusLabel={queued:'排队',running:'执行中',failed:'失败',succeeded:'成功',cancelled:'已取消',pendingCheck:'结果待核对'} as const;
-const traceStatus={available:'可查看','legacy-missing':'未记录','not-returned':'未返回',unverifiable:'不可核实',restricted:'受限'} as const;
-
-export function CategoryOutputTrace({output,sourceAssetId}:{output:Output;sourceAssetId:string}){
-  const [notice,setNotice]=useState('');
-  async function copy(key:string){
-    setNotice('');
-    try{
-      const current=await categoryRequest<Output>({op:'output-read',outputId:output.outputId,outputRevision:output.outputRevision,sourceAssetId,purpose:'copy'});
-      const part=current.trace?.find(segment=>segment.key===key&&segment.status==='available');
-      if(!part?.text){setNotice('当前无权复制此段。');return;}
-      await navigator.clipboard.writeText(part.text);
-      setNotice('已复制此段。');
-    }catch(error){setNotice(error instanceof Error?error.message:'无法复制当前内容。');}
-  }
-  const segments=output.trace??projectCategoryTrace(null,output.outputId,output.outputRevision,'view');
-  return <details>
-    <summary>提示词查看</summary>
-    <dl className="metadata category-reverse-trace">{segments.map(part=><div key={part.key}>
-      <dt>{part.label}</dt><dd>{part.text??traceStatus[part.status]}
-        {part.text&&<button type="button" className="text-button" onClick={()=>void copy(part.key)}>复制此段</button>}
-      </dd>
-    </div>)}</dl>
-    {notice&&<p role="status">{notice}</p>}
-  </details>;
-}
-
 export function RunPrice({preview}:{preview:RunPreview}){
   return <p>本次计量 {preview.totalCost===null?'未知':preview.totalCost+' '+(preview.unit??'单位未知')}</p>;
 }
