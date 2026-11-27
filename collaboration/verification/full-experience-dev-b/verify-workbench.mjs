@@ -72,16 +72,17 @@ try{
     assert.equal(result?.ok,true,result?.error);
     return result.data;
   };
-  const image=await page.evaluate(()=>{
+  const image=(color)=>page.evaluate(background=>{
     const canvas=document.createElement('canvas');
     canvas.width=28;canvas.height=32;
     const draw=canvas.getContext('2d');
-    draw.fillStyle='#5c518a';draw.fillRect(0,0,28,32);
+    draw.fillStyle=background;draw.fillRect(0,0,28,32);
     draw.fillStyle='#deaf91';draw.fillRect(7,5,14,22);
     return canvas.toDataURL('image/png');
-  });
-  const base=await send('asset.add',{dataUrl:image,name:'P04/P08 工作台原样片'});
-  const {id:sourceId}=await send('asset.add',{dataUrl:image,name:'P08 系列样片',setDraft:false});
+  },color);
+  const base=await send('asset.add',{dataUrl:await image('#5c518a'),name:'P04/P08 工作台原样片'});
+  const {id:sourceId}=await send('asset.add',{dataUrl:await image('#44666e'),name:'P08 系列样片',setDraft:false});
+  assert.notEqual(sourceId,base.id);
   const initial=await send('state');
   assert.equal(initial.draft.sourceId,base.id);
   const navigation=page.getByRole('navigation',{name:'主导航',exact:true});
@@ -136,7 +137,7 @@ try{
   await openAsset(artwork.assetId);
   await page.getByText('查看作品冻结方案与差异',{exact:true}).click();
   const review=page.locator('.frozen-plan-review');
-  await review.getByText(/上传状态未知 · 通道用途未知/).waitFor();
+  await review.getByText('P08 系列样片 · 上传状态未知 · 通道用途未知',{exact:true}).waitFor();
   await review.getByLabel('专业配置范围').selectOption('changes');
   const afterReview=await send('state');
   for(const key of ['draft','jobs','creations','assets','templates','prefs'])
@@ -195,7 +196,7 @@ try{
   assert.deepEqual(errors,[]);
   await writeFile(join(out,'evidence.json'),JSON.stringify({
     head:process.env.TEST_SOURCE_SHA??null,chromium:context.browser()?.version()??null,offline:true,externalRequests:external,
-    pageErrors:errors,previewDraftAndJobsUnchanged:true,stableSelectionOnReorder:true,
+    pageErrors:errors,distinctAssetAndDraftSource:true,previewDraftAndJobsUnchanged:true,stableSelectionOnReorder:true,
     reviewStateKeys:['draft','jobs','creations','assets','templates','prefs'],recordedOwnerLockShown:true,
     linkedSceneConflictShown:true,expandedInspectorUsesSameReview:true,
     sourceShots:shots.map(shot=>({position:shot.position,shotId:shot.shot.id,planId:shot.planId})),
