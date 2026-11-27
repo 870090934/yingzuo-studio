@@ -11,7 +11,7 @@ export function preparationReferences(state:Pick<AppState,'assets'|'creations'|'
  for(const job of state.jobs)if(job.status==='done'&&isImagePreparation(job.kind))for(const id of job.resultIds)completed.set(id,{kind:job.kind,sourceId:job.snapshot.sourceId});
  return state.assets.flatMap(asset=>{
   if(asset.deletedAt)return [];
-  const creation=creations.get(asset.creationId??'');const kind=creation?.snapshot.preparation?.kind;
+  const creation=creations.get(asset.creationId??'');const kind=creation?.snapshot?.preparation?.kind;
   const info=creation?.assetId===asset.id&&isImagePreparation(kind)?{kind,sourceId:creation.snapshot.sourceId}:completed.get(asset.id);
   return info?[{asset,...info}]:[];
  }).sort((a,b)=>b.asset.createdAt-a.asset.createdAt);

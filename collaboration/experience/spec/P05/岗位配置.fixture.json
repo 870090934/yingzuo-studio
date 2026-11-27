@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "packId": "yingzuo-director",
+  "revision": 1,
+  "releaseState": "draft",
+  "entry": "WorkbenchCreativeAgent",
+  "requiredRole": "director",
+  "roles": [
+    {
+      "id": "director",
+      "source": "src/ui/global-creative-agent/WorkbenchCreativeAgent.tsx",
+      "tools": [
+        "agent.read",
+        "agent.discuss",
+        "agent.preview",
+        "agent.confirm",
+        "agent.check"
+      ],
+      "runtime": "existing-scoped",
+      "modes": [
+        "advice",
+        "confirmed",
+        "bounded"
+      ],
+      "permission": "host-only"
+    },
+    {
+      "id": "image-configuration",
+      "source": "src/shared/global-agent-professional/index.ts",
+      "tools": [],
+      "runtime": "knowledge-facet",
+      "output": [
+        "owner",
+        "instanceId",
+        "leafKey",
+        "observation",
+        "proposal",
+        "caveat"
+      ]
+    },
+    {
+      "id": "static-storyboard",
+      "source": "src/shared/storyboard.ts",
+      "tools": [
+        "read_storyboard"
+      ],
+      "runtime": "knowledge-facet",
+      "output": [
+        "planId",
+        "shotId",
+        "planRevision",
+        "intent",
+        "continuity",
+        "lock"
+      ]
+    },
+    {
+      "id": "recipe-advisor",
+      "source": "collaboration/experience/spec/P12/agent-tools.schema.json",
+      "tools": [],
+      "runtime": "mapping-pending",
+      "output": [
+        "recipeId",
+        "revision",
+        "scope",
+        "binding",
+        "blockers"
+      ]
+    }
+  ],
+  "inference": {
+    "binding": "explicit-compatible",
+    "executionBinding": "separate",
+    "fallback": "disabled"
+  },
+  "readiness": [
+    "authorized-context",
+    "registered-tools",
+    "compatible-inference",
+    "bound-permissions",
+    "positive-and-negative-probes"
+  ],
+  "decisions": {
+    "programFirst": true,
+    "dispatchDefault": "none",
+    "mutateDefaults": false,
+    "autoRetry": false,
+    "approveVia": "trusted-host"
+  }
+}

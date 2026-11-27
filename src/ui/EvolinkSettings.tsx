@@ -3,6 +3,7 @@ import {DEFAULT_EVOLINK,EVOLINK_MODELS,EVOLINK_DASHBOARD,evolinkInput} from '../
 import type {EvolinkOptions,EvolinkStatus} from '../shared/evolink';
 import type {Preferences} from '../shared/types';
 import {rpc} from './api';
+import {resolveRecipeRoute} from '../shared/recipe-precedence';
 export function EvolinkOptionsFields({value=DEFAULT_EVOLINK,disabled=false,onChange}:{value?:EvolinkOptions;disabled?:boolean;onChange:(value:EvolinkOptions)=>void}){
  const model=EVOLINK_MODELS.find(m=>m.id===value.model)!;
  return <div className="evolink-options"><label>生图模型<select aria-label="EvoLink 生图模型" disabled={disabled} value={value.model} onChange={e=>{const next=EVOLINK_MODELS.find(m=>m.id===e.target.value)!;onChange({...value,model:next.id,resolution:(next.resolutions as readonly string[]).includes(value.resolution)?value.resolution:next.resolutions[0]});}}>{EVOLINK_MODELS.map(m=><option key={m.id} value={m.id}>{m.label}</option>)}</select></label>
@@ -16,8 +17,11 @@ export function EvolinkSettings({prefs,notify}:{prefs:Preferences;notify:(messag
  const current=prefs.evolink??DEFAULT_EVOLINK;
  function verifyLocal(){
    try{
+     const route=resolveRecipeRoute('image',[{level:prefs.evolink?'function-default':'capability-default',model:current.model,
+       compatible:EVOLINK_MODELS.some(model=>model.id===current.model&&(model.resolutions as readonly string[]).includes(current.resolution))}]);
+     if(route.state!=='selected')throw Error('所选模型与分辨率无法用于当前生图通道');
      const sample=evolinkInput('本地配置检查','1:1',[],current);
-     setVerified({basis:JSON.stringify(current),summary:[current.model,sample.resolution??sample.quality,sample.resolution?sample.quality:undefined].filter(Boolean).join(' · ')});
+     setVerified({basis:JSON.stringify(current),summary:[route.from==='function-default'?'本机生图设置':'生图能力默认',route.model,sample.resolution??sample.quality,sample.resolution?sample.quality:undefined].filter(Boolean).join(' · ')});
    }catch(error){notify(error instanceof Error?error.message:'本地配置无效',true);}
  }
  async function save(value:EvolinkOptions){setBusy(true);try{await rpc('prefs.save',{prefs:{evolink:value}});notify('EvoLink 模型设置已保存，新任务生效');}catch(e){notify((e as Error).message,true);}finally{setBusy(false);}}
