@@ -491,15 +491,29 @@ test('Codex consultation is opt-in and sends only the current question once, lea
   assert.equal(p.query('dialog section h3').textContent,'Codex 回复');
   assert.match(p.query('dialog section').textContent,/先控制主光和补光的光比/);
   assert.equal(p.query('dialog textarea').value,'');
-  await p.input('dialog textarea','  手动核对失败场景  ');
-  p.query('dialog form').dispatchEvent(new p.w.Event('submit',{bubbles:true,cancelable:true}));
-  await p.settle();
-  resolveReply({ok:false,error:'模拟连接中断'});
-  await p.settle();await p.settle();
-  assert.equal(calls.length,2);
-  assert.match(p.query('dialog [role="alert"]').textContent,/手动重新发送/);
-  assert.equal(p.query('dialog textarea').value,'  手动核对失败场景  ');
-  assert.equal(p.w.document.querySelector('dialog section h3'),null);
+  const failure='  手动核对失败场景  ';
+  await p.input('dialog textarea',failure);
+  for(const [error,publicReason] of [
+   ['文字咨询需要 Codex 已登录 ChatGPT 帐户。',/已登录 ChatGPT/],
+   ['不支持此本机操作。',/连接器尚不支持/],
+   ['Codex 连接中断，未自动重发。',/连接已断开.*未自动重发/],
+   ['已有一次 Codex 咨询正在等待回答。',/已有一次.*在途/],
+   ['隔离候选未接模型通道，任务未发送。',/隔离候选.*尚未提交/],
+   ['连接器响应超时，任务状态需核对',/已超时.*未自动重发/],
+   ['Codex 连接中断，未自动重发。 [上游诊断原文]',/未收到可核实.*未自动重发/],
+  ] as const){
+   const previous:number=calls.length;
+   p.query('dialog form').dispatchEvent(new p.w.Event('submit',{bubbles:true,cancelable:true}));
+   await p.settle();
+   resolveReply({ok:false,error});
+   await p.settle();await p.settle();
+   assert.equal(calls.length,previous+1);
+   const message=p.query('dialog [role="alert"]').textContent;
+   assert.match(message,publicReason);
+   assert.doesNotMatch(message,/上游诊断原文/);
+   assert.equal(p.query('dialog textarea').value,failure);
+   assert.equal(p.w.document.querySelector('dialog section h3'),null);
+  }
   await p.click('dialog .modal-head button');
   assert.match(p.query('.creative-agent-history').textContent,/仅在本地规则对话中的文字/);
  }finally{resolveReply({ok:false});await p.close();}
