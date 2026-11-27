@@ -27,4 +27,8 @@ node collaboration/verification/full-experience-fe/verify-shell.mjs D:/YingzuoSt
 node collaboration/verification/full-experience-fe/verify-installed.mjs <隔离扩展目录> <独立证据目录> <联合源码完整SHA>
 ~~~
 
+### 双修复验
+
+联合树 #117 `a6371f54247d07beb4a31a10656ec6aeed0848f3` 同一隔离制品的 49 个文件逐件核对 SHA-256，扩展实读为 `0.1.67.4`，Chromium `148.0.7778.96`。以 `--require-readable-references` 追加检查 375、570、970、1024、1440px 下深浅两种主题的样片、拆解、白模和线稿参考。40 处标签全部落在各自卡片内，五档均无页面横向滚动。1440px 参考卡实际宽 102px，标签宽 60px。深色最低对比度 11.96∶1，浅色最低 13.22∶1。真实资产与人物入口取消回焦、草稿保留、显式选样片、底栏只打开原分类反推面板一并复跑。外部请求和页面错误均为零。[a6371f5 回执与制品散列](installed-a6371f5.json)
+
 脚本仅接受前端专用验收根内、已去除 Native Messaging、确认合成通道标识的副本。回执会单独记录实际脚本、worker、manifest 哈希。截图是实际扩展和合成资料，产品真实模型验收、当前个人浏览器、安装均不在这份证据中。
