@@ -11,7 +11,7 @@ import {normalizeGenerationInputs} from '../shared/preparation';
 import {workspaceParameterLibraries} from '../shared/parameter-catalog';
 import {validatePhotography} from '../shared/photography-registry';
 import type {CharacterCard,Preferences,Template,WorkbenchDraft} from '../shared/types';
-import type {AgentPlan,AgentTransactions,Edit,PlanApproval} from '../shared/global-agent-g2';
+import type {AgentPlan,Edit,PlanApproval} from '../shared/global-agent-g2';
 import type {AgentSession} from '../shared/global-agent';
 import type {Fields} from '../shared/configurator';
 import type {InstalledAgentOpen} from '../shared/installed-agent';
@@ -23,7 +23,7 @@ type Reader=()=>Promise<LocalDraft>;
 type Context=Awaited<ReturnType<typeof project>>;
 type Session={
  id:string; key:string; expires:number; scope:AgentScope; state:Context; g1:AgentSession;
- tx?:AgentTransactions; approval?:PlanApproval; tokens:Set<string>; ops:Map<string,string>; valid:boolean;
+ tx?:ReturnType<typeof createAgentTransactions>; undoOps:Map<string,string>; approval?:PlanApproval; tokens:Set<string>; ops:Map<string,string>; valid:boolean;
  catalog:boolean; planId?:string;
 };
 
@@ -109,7 +109,7 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({})){
     assets:{selected:state.selected,catalogue:catalog,syntheticExport:[]},cardIds:state.cardVersions.map(c=>c.id),jobIds:[],history:[],
     shotIds:board?.shots.map(shot=>shot.id)??[],...(board?{storyboard:{id:board.id,revision:String(board.revision)}}:{}),
     ...(ledger?{draft:{id:ledger.creationKey,revision:String(ledger.revision)}}:{}),...(plan?{plan:{id:plan.id,revision:plan.revision}}:{})};
-   const s:Session={id,key,expires,scope,state,catalog,planId:message.planId,valid:true,ops:new Map(),tokens:new Set(),g1:undefined!};
+   const s:Session={id,key,expires,scope,state,catalog,planId:message.planId,valid:true,undoOps:new Map(),ops:new Map(),tokens:new Set(),g1:undefined!};
    documents.set(key,s);
    s.g1=createAgentSession(readonlyAgentReader(connection),()=>active(s)?s.scope:undefined);
    if(!custom&&ledger&&plan?.edits.length&&state.template)s.tx=createAgentTransactions(connection,()=>active(s)?{
@@ -153,6 +153,24 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({})){
   const observed=await current();
   if(!active(s))return denied('DENIED');
   if(observed.source!==s.state.source)return denied('STALE');
+  if(op==='agent.undoCheck'){
+   if(!s.tx||!s.undoOps.has(message.operationId))return denied('DENIED');
+   return s.tx.checkUndo(message.operationId);
+  }
+  if(op==='agent.undoPreview'||op==='agent.undoConfirm'){
+   if(!s.tx||!s.ops.has(message.originalOperationId))return denied('DENIED');
+   if(op==='agent.undoPreview')return s.tx.previewUndo(message.originalOperationId);
+   if(typeof message.token!=='string'||typeof message.operationId!=='string'||!message.operationId.length||
+      message.operationId.length>128||s.approval||s.ops.has(message.operationId))return denied('DENIED');
+   const prior=s.undoOps.get(message.operationId);
+   if(prior&&prior!==message.token)return denied('DENIED');
+   const approval={token:message.token,operationId:message.operationId};s.approval=approval;
+   try{
+    const reply=await s.tx.undo(message.originalOperationId,approval);
+    if(reply.ok)s.undoOps.set(approval.operationId,approval.token);
+    return reply;
+   }finally{s.approval=undefined;}
+  }
   if(op==='agent.check'){
    if(!s.tx||!s.ops.has(message.operationId))return denied('DENIED');
    const reply=await s.tx.check(message.operationId);
@@ -184,4 +202,3 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({})){
   try{return await s.tx.apply(approval);}finally{s.approval=undefined;}
  }};
 }
-

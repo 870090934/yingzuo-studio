@@ -235,7 +235,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
    return look?[await inspectFrozenBudget(store,look.snapshot)]:jobs.previewBudget(m.request);
   }
   const result=await installedAgent.handle(m,sender);
-  if(m.op==='agent.confirm'&&result&&typeof result==='object'&&'ok' in result&&result.ok)await broadcast();
+  if((m.op==='agent.confirm'||m.op==='agent.undoConfirm')&&result&&typeof result==='object'&&'ok' in result&&result.ok)await broadcast();
   return result;
  }
  switch(m.op){
