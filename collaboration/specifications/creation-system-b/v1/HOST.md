@@ -21,6 +21,7 @@
 | 任务、结果和撤销 | `src/background/jobs.ts#JobManager`、`#job.reconcile`、`src/background/look-write.ts#LookWriter` | 采用和生成分开。回执未知只查原号。撤销按目标后值、代次、来源和当前锁，冻结作品和任务仅查看。旧 Look 撤销不能跨存储用。 |
 | 备份 | `src/background/backup.ts#exportBackup/readBackup/importBackup`，`src/shared/draft-comparison.ts#draftSignature` | 既有 ZIP/草稿比较可参照。新版本、封面、来源和关联需要实际闭包与冲突口径。copy 重映射外部关系；镜内 ID 按同源保存，拒绝跨原作／副本拼接。 |
 | 五栏及独立页 | `src/ui/main.tsx`、`App.tsx#DialogState`、`common.tsx#Modal`、`StudioRail.tsx`、`Queue.tsx`，#114 前端研究 | 一份 App 和业务态，新增顶栏仅切承载。五空间状态、第四栏编辑、第五栏检视见 [B15](B15-workspace/README.md)。前端核真路由、回焦及窄屏，业务确认和调度保持原入口。 |
+| Series Studio 和全局执行 | `App.activeStoryboard/workbenchRequest/submit`、`Continue`、`Storyboard`、`domain.makeStoryboardSnapshots`、`JobManager.createInner/finishInner` | 原「拍一套」及单镜沿旧入口，后端接受真实选镜数组。多选、候选与正式片、锚点依赖、系列方案和资产详情入口待审。[B18](B18-series-studio/README.md) · [共享底栏](B15-workspace/底部全局生成控制栏.md) |
 
 ## 请主开发与 A 资产岗共同裁决
 

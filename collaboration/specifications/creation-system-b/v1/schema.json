@@ -53,6 +53,9 @@
     },
     {
       "$ref": "#/$defs/B17"
+    },
+    {
+      "$ref": "#/$defs/B18"
     }
   ],
   "$defs": {
@@ -1689,6 +1692,599 @@
                   "$ref": "#/$defs/ExternalAssetKey"
                 }
               }
+            }
+          }
+        }
+      ]
+    },
+    "SeriesAssetSource": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "asset"
+          ],
+          "properties": {
+            "kind": {
+              "const": "asset"
+            },
+            "asset": {
+              "$ref": "#/$defs/VersionRef"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "asset",
+            "creation"
+          ],
+          "properties": {
+            "kind": {
+              "const": "creation"
+            },
+            "asset": {
+              "$ref": "#/$defs/VersionRef"
+            },
+            "creation": {
+              "$ref": "#/$defs/VersionRef"
+            }
+          }
+        }
+      ]
+    },
+    "SeriesShotSelection": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode"
+          ],
+          "properties": {
+            "mode": {
+              "const": "all"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "shotIds"
+          ],
+          "properties": {
+            "mode": {
+              "const": "selected"
+            },
+            "shotIds": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Id"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "shotId"
+          ],
+          "properties": {
+            "mode": {
+              "const": "single"
+            },
+            "shotId": {
+              "$ref": "#/$defs/Id"
+            }
+          }
+        }
+      ]
+    },
+    "SeriesSchemeMapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "strategy",
+        "mappings"
+      ],
+      "properties": {
+        "strategy": {
+          "enum": [
+            "complete_inheritance",
+            "select_source_shots",
+            "manual_mapping",
+            "agent_derivation"
+          ]
+        },
+        "mappings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "sourceShotId",
+              "targetShotId"
+            ],
+            "properties": {
+              "sourceShotId": {
+                "$ref": "#/$defs/Id"
+              },
+              "targetShotId": {
+                "$ref": "#/$defs/Id"
+              }
+            }
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "sourceShotIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "SeriesLockKey": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "level",
+            "field"
+          ],
+          "properties": {
+            "level": {
+              "const": "series"
+            },
+            "field": {
+              "$ref": "#/$defs/Key"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "level",
+            "shotId",
+            "field"
+          ],
+          "properties": {
+            "level": {
+              "const": "shot"
+            },
+            "shotId": {
+              "$ref": "#/$defs/Id"
+            },
+            "field": {
+              "$ref": "#/$defs/Key"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "level",
+            "target"
+          ],
+          "properties": {
+            "level": {
+              "const": "parameter"
+            },
+            "target": {
+              "$ref": "#/$defs/Target"
+            }
+          }
+        }
+      ]
+    },
+    "SeriesInheritance": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode"
+          ],
+          "properties": {
+            "mode": {
+              "const": "inherit"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "proposed"
+          ],
+          "properties": {
+            "mode": {
+              "const": "set"
+            },
+            "proposed": {
+              "$ref": "#/$defs/Value"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode"
+          ],
+          "properties": {
+            "mode": {
+              "const": "omit"
+            }
+          }
+        }
+      ]
+    },
+    "SeriesConsistencyRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rule",
+        "selection",
+        "objective",
+        "targetKeys"
+      ],
+      "properties": {
+        "rule": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "selection": {
+          "$ref": "#/$defs/SeriesShotSelection"
+        },
+        "objective": {
+          "enum": [
+            "strict",
+            "coordinated",
+            "free"
+          ]
+        },
+        "targetKeys": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Key"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "SeriesAnchorRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "anchor",
+        "source",
+        "selection",
+        "use"
+      ],
+      "properties": {
+        "anchor": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "source": {
+          "$ref": "#/$defs/SeriesAssetSource"
+        },
+        "selection": {
+          "$ref": "#/$defs/SeriesShotSelection"
+        },
+        "use": {
+          "enum": [
+            "identity",
+            "wardrobe",
+            "composition",
+            "lighting",
+            "pose",
+            "scene",
+            "makeup",
+            "review"
+          ]
+        }
+      }
+    },
+    "SeriesDependencyPlan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "strategy",
+        "policy",
+        "edges",
+        "anchors"
+      ],
+      "properties": {
+        "strategy": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "policy": {
+          "enum": [
+            "independent",
+            "confirmed_baseline",
+            "continuous",
+            "mixed"
+          ]
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "sourceShotId",
+              "targetShotId"
+            ],
+            "properties": {
+              "sourceShotId": {
+                "$ref": "#/$defs/Id"
+              },
+              "targetShotId": {
+                "$ref": "#/$defs/Id"
+              }
+            }
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "anchors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SeriesAnchorRef"
+          },
+          "minItems": 0
+        }
+      }
+    },
+    "SeriesOfficialSelection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "plan",
+        "reviewRevision",
+        "shotId",
+        "creation"
+      ],
+      "properties": {
+        "plan": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "reviewRevision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "shotId": {
+          "$ref": "#/$defs/Id"
+        },
+        "creation": {
+          "$ref": "#/$defs/VersionRef"
+        }
+      }
+    },
+    "B18": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "module",
+            "scope",
+            "action",
+            "source"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "const": 1
+            },
+            "module": {
+              "const": "B18"
+            },
+            "scope": {
+              "$ref": "#/$defs/Scope"
+            },
+            "action": {
+              "const": "preview_from_asset"
+            },
+            "source": {
+              "$ref": "#/$defs/SeriesAssetSource"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "module",
+            "scope",
+            "action",
+            "plan",
+            "selection",
+            "candidatesPerShot"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "const": 1
+            },
+            "module": {
+              "const": "B18"
+            },
+            "scope": {
+              "$ref": "#/$defs/Scope"
+            },
+            "action": {
+              "const": "preview_shots"
+            },
+            "plan": {
+              "$ref": "#/$defs/VersionRef"
+            },
+            "selection": {
+              "$ref": "#/$defs/SeriesShotSelection"
+            },
+            "candidatesPerShot": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "module",
+            "scope",
+            "action",
+            "plan",
+            "scheme",
+            "kind",
+            "selection",
+            "modules"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "const": 1
+            },
+            "module": {
+              "const": "B18"
+            },
+            "scope": {
+              "$ref": "#/$defs/Scope"
+            },
+            "action": {
+              "const": "preview_scheme_mapping"
+            },
+            "plan": {
+              "$ref": "#/$defs/VersionRef"
+            },
+            "scheme": {
+              "$ref": "#/$defs/VersionRef"
+            },
+            "kind": {
+              "enum": [
+                "shared",
+                "sequence"
+              ]
+            },
+            "selection": {
+              "$ref": "#/$defs/SeriesShotSelection"
+            },
+            "modules": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Key"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "mapping": {
+              "$ref": "#/$defs/SeriesSchemeMapping"
+            }
+          },
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "sequence"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "mapping"
+            ]
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "module",
+            "scope",
+            "action",
+            "plan",
+            "selection",
+            "rules",
+            "dependency"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "const": 1
+            },
+            "module": {
+              "const": "B18"
+            },
+            "scope": {
+              "$ref": "#/$defs/Scope"
+            },
+            "action": {
+              "const": "preview_consistency"
+            },
+            "plan": {
+              "$ref": "#/$defs/VersionRef"
+            },
+            "selection": {
+              "$ref": "#/$defs/SeriesShotSelection"
+            },
+            "rules": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/SeriesConsistencyRule"
+              },
+              "minItems": 0
+            },
+            "dependency": {
+              "$ref": "#/$defs/SeriesDependencyPlan"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "module",
+            "scope",
+            "action",
+            "selection"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "const": 1
+            },
+            "module": {
+              "const": "B18"
+            },
+            "scope": {
+              "$ref": "#/$defs/Scope"
+            },
+            "action": {
+              "const": "preview_official_selection"
+            },
+            "selection": {
+              "$ref": "#/$defs/SeriesOfficialSelection"
+            },
+            "previous": {
+              "$ref": "#/$defs/VersionRef"
             }
           }
         }
