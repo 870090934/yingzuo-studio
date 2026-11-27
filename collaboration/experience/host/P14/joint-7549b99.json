@@ -1,0 +1,400 @@
+{
+  "source": "7549b99efeabd35caadf666f5739570699126162",
+  "node": "v24.16.0",
+  "browser": "148.0.7778.96",
+  "tests": {
+    "passed": 793,
+    "failed": 0,
+    "skipped": 0,
+    "timingRegressionRepeats": 8
+  },
+  "zip": "D:\\YingzuoStudio\\verification\\full-experience-spec\\joint-7549b99\\program-roundtrip-JXrz1w\\candidate.zip",
+  "zipSha256": "2cbd072cf4ef35aafff34c95e83ba39f8c9da031504d6e614d65e502b352e5ba",
+  "roundtrip": {
+    "candidateZip": "2cbd072cf4ef35aafff34c95e83ba39f8c9da031504d6e614d65e502b352e5ba",
+    "fileCount": 49,
+    "previousCommit": "82ec1f7c88c88d96b453fc0f1deac2726a323784",
+    "id": "njiggaadepdfngcneidcciogcaiacpnc",
+    "launches": [
+      {
+        "variant": "previous",
+        "id": "njiggaadepdfngcneidcciogcaiacpnc",
+        "version": "0.1.67.4",
+        "worker": "background.js",
+        "workerSha": "790dc96e30948a7cf005a7f781b5f2c6eca7bcc365a5ced2090079f4470ef1e4",
+        "verifiedResources": 48,
+        "frozenPreserved": true,
+        "jobCount": 1,
+        "nativeEnabled": false,
+        "externalRequests": 0
+      },
+      {
+        "variant": "current",
+        "id": "njiggaadepdfngcneidcciogcaiacpnc",
+        "version": "0.1.67.4",
+        "worker": "background.js",
+        "workerSha": "df6bd4d464e5694b3749c717b1be7a896c684acecfb88eff8e181af6b0825e5f",
+        "verifiedResources": 48,
+        "frozenPreserved": true,
+        "jobCount": 1,
+        "nativeEnabled": false,
+        "externalRequests": 0
+      },
+      {
+        "variant": "previous",
+        "id": "njiggaadepdfngcneidcciogcaiacpnc",
+        "version": "0.1.67.4",
+        "worker": "background.js",
+        "workerSha": "790dc96e30948a7cf005a7f781b5f2c6eca7bcc365a5ced2090079f4470ef1e4",
+        "verifiedResources": 48,
+        "frozenPreserved": true,
+        "jobCount": 1,
+        "nativeEnabled": false,
+        "externalRequests": 0
+      },
+      {
+        "variant": "current",
+        "id": "njiggaadepdfngcneidcciogcaiacpnc",
+        "version": "0.1.67.4",
+        "worker": "background.js",
+        "workerSha": "df6bd4d464e5694b3749c717b1be7a896c684acecfb88eff8e181af6b0825e5f",
+        "verifiedResources": 48,
+        "frozenPreserved": true,
+        "jobCount": 1,
+        "nativeEnabled": false,
+        "externalRequests": 0
+      }
+    ]
+  },
+  "workbench": {
+    "director": {
+      "name": "P05",
+      "samePlan": "fcd9086c-297d-42bd-aa82-17fb2766a2ba",
+      "revision": 1,
+      "sameDiff": true,
+      "cancelledWithoutWrite": true,
+      "manualParagraphsRetained": true,
+      "receipt": "原操作号 fadfe445-de9c-4694-85c3-fc3b4081f7c7",
+      "undo": {
+        "inverseRatios": [
+          "3:4",
+          "1:1"
+        ],
+        "cancelledWithoutWrite": true,
+        "focusRestored": true,
+        "restoredOnlyAccepted": true,
+        "staleRejectedWithoutWrite": true,
+        "operation": {
+          "operationId": "3d4c1b1b-f190-4d00-af67-7e438089492d",
+          "originalOperationId": "fadfe445-de9c-4694-85c3-fc3b4081f7c7"
+        },
+        "sameIdChecks": 1
+      },
+      "jobsAdded": 0
+    },
+    "formal-reload": {
+      "initialRevision": 1,
+      "replacementRevision": 2,
+      "curatedWithoutMutatingWorks": true,
+      "secondWindowConflictRefused": true,
+      "lostReceiptRecovered": [
+        {
+          "op": "select",
+          "requestId": "55507bca-2638-40c3-8b9f-29f9353666d4"
+        },
+        {
+          "op": "check",
+          "requestId": "55507bca-2638-40c3-8b9f-29f9353666d4"
+        }
+      ],
+      "resumedAfterReload": true,
+      "queuedJobs": 0
+    },
+    "edit": {
+      "manualLateResultPreserved": true,
+      "exactAppend": true,
+      "concurrentChangeRefused": true,
+      "retainedWhenSourceChanged": true,
+      "recipe": {
+        "templateId": "6ae65832-2ee3-4278-8d5f-99c10366a326",
+        "version": 2,
+        "sameVersionOnBothEntries": true,
+        "olderVersionRefused": true,
+        "concurrentVersionAtCommitRefused": true,
+        "draftTextUnchanged": true
+      }
+    },
+    "base": {
+      "checks": [
+        "P06 三页签键盘切换、最大化保持同草稿、原预算面板",
+        "P09 真库检索与空态，共用镜头配置器，取消保留草稿",
+        "P07 冻结方案和归档图与双侧收起并存，未知通道证据保留，恢复后仍展开原记录",
+        "P07 父作、归档及缺图，收起双侧保留对照，原任务、唯一局改底图、隐藏进行中与待核对",
+        "API 快速配置沿原模型偏好保存，无鉴权检查、调用或费用",
+        "P02 本机搜索与任务通知均使用当前真实 AppState",
+        "P01 快捷定位默认关闭，可改键，编辑焦点不被抢占，零提交",
+        "P13 单样片主控、本地请求预检的实际正文计量和附件、排除及清空重开、三类历史分源、取消零写、选择不自动发送",
+        "P01 三类参考共用选择器内混合格式拖放被拒绝，按非拖放入口仍可选用同栏历史图",
+        "P01 工作台混合拖入有效 PNG 与无效文本，整个操作拒绝且资产与草稿均零写",
+        "P13 原生成按钮经真实 JobManager 冻结两组互反请求，仅使用断开的隔离 Codex 通道",
+        "系列重排按稳定镜头 ID 保留勾选，逐镜预览可读，仅将选中的两镜冻结到原队列"
+      ],
+      "requestSnapshots": [
+        {
+          "mode": "reference",
+          "source": true,
+          "recipe": false,
+          "frozenPromptLength": 0
+        },
+        {
+          "mode": "prompt",
+          "source": false,
+          "recipe": true,
+          "frozenPromptLength": 13
+        }
+      ],
+      "seriesSnapshots": [
+        {
+          "position": 3,
+          "revision": 2,
+          "shotId": "57b04232-de96-4185-a898-bcb00d6e9d30"
+        },
+        {
+          "position": 2,
+          "revision": 2,
+          "shotId": "722c4d67-8a71-4d54-8a63-9ba5e8ee4b02"
+        }
+      ],
+      "modelDispatches": 0,
+      "seed": "合成作品资产通过 asset.add 后以本机 IndexedDB 注入有血缘的隔离历史"
+    },
+    "zip": {
+      "seriesZip": {
+        "legacyVersion": 1,
+        "archiveVersion": 3,
+        "keptOriginalReceipt": true,
+        "copyHasSeparatePlanAndReplay": true,
+        "invalidArchiveZeroWrite": true,
+        "oldSelectionInRecycleImportable": true
+      }
+    },
+    "rights": {
+      "p11": {
+        "localFacets": true,
+        "pageSize": 36,
+        "independentFilters": true,
+        "archivedReference": true,
+        "focusedOriginalTile": true,
+        "mobileDetail": true,
+        "themeTokens": true,
+        "readOnlyBrowse": true,
+        "protectedMixedPurge": true
+      },
+      "p10": {
+        "existingPreviewConfirmed": true,
+        "mainSourceKeptDistinct": true,
+        "explicitEmptyRetained": true,
+        "temporaryBodyUrlsReleased": 3,
+        "unchangedCardZip": true,
+        "noNewJobs": true
+      },
+      "p03": {
+        "officialEntry": true,
+        "sourceSelectThenCloseZeroWrites": true
+      },
+      "retainedSeriesEntry": true,
+      "p13": {
+        "realWhiteHistoryTypeOnly": true,
+        "sourceFilter": true,
+        "selectedWithoutEnablingSend": true,
+        "ordinaryAssetIsNotParent": true,
+        "continueUsesExistingParent": true,
+        "samplePickerCancelZeroWrites": true
+      },
+      "sourceIntake": {
+        "sameSourceSameId": true,
+        "separateWebAndLocal": true,
+        "separateWebPages": true,
+        "noDraftOrJobWrite": true
+      },
+      "classifiedCardSourceDenied": true,
+      "assetRights": {
+        "ordinaryOriginalAndDownload": true,
+        "classifiedOnlyThumbnail": true,
+        "derivativesBlocked": true,
+        "hiddenOrdinaryActions": true,
+        "receiptProtected": true,
+        "revocationBlocked": true
+      }
+    }
+  },
+  "functionModels": {
+    "stages": [
+      {
+        "kind": "white",
+        "model": "gpt-image-2",
+        "resolution": "4K",
+        "binding": {
+          "functionId": "white",
+          "revision": 2,
+          "connectionId": "evolink",
+          "level": "function-default"
+        }
+      },
+      {
+        "kind": "sketch",
+        "model": "doubao-seedream-4.5",
+        "resolution": "2K",
+        "binding": {
+          "functionId": "sketch",
+          "revision": 2,
+          "connectionId": "evolink",
+          "level": "function-default"
+        }
+      }
+    ],
+    "resetRevision": 3,
+    "configurationJobsAdded": 0,
+    "oldJobsRetained": 2,
+    "externalRequests": 0,
+    "pageErrors": 0
+  },
+  "pipeline": {
+    "commit": "7549b99efeabd35caadf666f5739570699126162",
+    "browser": "148.0.7778.96",
+    "manifest": "0.1.67.4",
+    "transport": "test-only local Native bridge; real UI/worker/JobManager/IndexedDB",
+    "sourceId": "731e6f2e-f76c-4531-b83e-4c65952ab2d0",
+    "first": {
+      "job": "0d412fe0-77bc-480c-bc17-6ad7b31355f7",
+      "attempt": "a2820c16-2b88-4a76-8d09-5c0304d19eab",
+      "creation": "741cb855-4c6e-48cd-a8ef-5888c8733ca8",
+      "template": "c42296e9-9828-4adf-b322-85d7fbcc6bed",
+      "revision": 1,
+      "confirmedInVersionDialog": true,
+      "professional": "camera_variation",
+      "roles": [
+        "source"
+      ]
+    },
+    "continued": {
+      "job": "424a1114-985c-4830-be93-d0767d0e660f",
+      "attempt": "9f58560c-7c3b-4e16-a840-792ac3f08a53",
+      "creation": "fa002f2d-1897-4694-8edc-fdacaa6eed30",
+      "parent": "741cb855-4c6e-48cd-a8ef-5888c8733ca8",
+      "submits": 1,
+      "queries": 2
+    },
+    "fixedPreparation": {
+      "single": "4faec9f5-1dba-428d-a4bf-9b20730907bd",
+      "parallel": [
+        {
+          "kind": "reverse",
+          "jobId": "5fa80181-6dae-4e30-9784-8a9b6893d0d9"
+        },
+        {
+          "kind": "sketch",
+          "jobId": "cc161900-c0d0-4a61-8860-603a8086b4ec"
+        }
+      ],
+      "final": "668c0a89-e571-41fb-ae65-a18c8b759ea3",
+      "boundSketch": "95e3f869-f5c8-4eb4-8f1d-1c3c70625742",
+      "reverseTemplate": {
+        "id": "reverse-photo",
+        "revision": 1
+      }
+    },
+    "jobs": 6,
+    "creations": 5,
+    "attempts": 6,
+    "rejectedWithoutDispatch": [
+      "no-source",
+      "empty-output",
+      "source-missing",
+      "professional-entry",
+      "provider-missing",
+      "arbitrary-dag"
+    ],
+    "externalRequests": 0,
+    "pageErrors": 0,
+    "nativePermission": false,
+    "digests": {
+      "worker": "b2f01fdfffa7750e775ae8763c4a5a904776ad19f97a9024b32a558dd5eccc15",
+      "ui": "0d43d8063670cbb36274eff96f99946d14ab7e216439325073f12590f4f454cc"
+    }
+  },
+  "evidence": {
+    "suite": {
+      "path": "D:/YingzuoStudio/verification/full-experience-spec/joint-7549b99/full.log",
+      "sha256": "51e3737f11df8459c05d7ba92a18833d936ebfa96990f3f9d5e168325c14a7c7"
+    },
+    "director": {
+      "path": "D:/YingzuoStudio/verification/full-experience-fe/joint-7549b99/director/installed-shell.json",
+      "sha256": "99a3630b710b355fbed02034829c07eb30552d3154165d44c8e2c357166f6a81"
+    },
+    "formal-reload": {
+      "path": "D:/YingzuoStudio/verification/full-experience-fe/joint-7549b99/formal-reload/installed-shell.json",
+      "sha256": "8a4c59c4a3aa59ef3b23567ae66592ac49ad173ac6933b2b365738ca29d22005"
+    },
+    "edit": {
+      "path": "D:/YingzuoStudio/verification/full-experience-fe/joint-7549b99/edit/installed-shell.json",
+      "sha256": "26b1f8ef77d2e1b6e80a9627956a9f748027ce7ebb0d4f6a0350bb772dd0390f"
+    },
+    "base": {
+      "path": "D:/YingzuoStudio/verification/full-experience-fe/joint-7549b99/base/installed-shell.json",
+      "sha256": "cf77c04f4a6fdce2d111a170f21bf8ec95b5ec469dc073fa0efb8275a4dfac39"
+    },
+    "fourLaunches": {
+      "path": "D:/YingzuoStudio/verification/full-experience-spec/joint-7549b99/program-roundtrip-JXrz1w/verification.json",
+      "sha256": "512a7eb1758b28a33cabb19807e084efe61e9b45ecb42dcba991e37cc071c84c"
+    },
+    "offlinePipeline": {
+      "path": "D:/YingzuoStudio/verification/full-experience-spec/joint-7549b99/offline-loop-hPTydW/result.json",
+      "sha256": "46f313e4ef4cc2c0d2f2d2e4b672c191b8dfe0c82b465b4a323dc2fe3ee9682e"
+    },
+    "zip": {
+      "path": "D:/YingzuoStudio/verification/full-experience-assets-joint-7549b99-zip/surface-suS0wY/result.json",
+      "sha256": "a1e805be816ae807960467dd09ef9f8cd96392ab1ceab306fc6906b07b0f1f89"
+    },
+    "rights": {
+      "path": "D:/YingzuoStudio/verification/full-experience-assets-joint-7549b99-rights/surface-GumMlm/result.json",
+      "sha256": "bfa6df6c2f20664367c96bf6e26b84541f711e7a69309a1f6ca64f514489eb5a"
+    },
+    "modelBindings": {
+      "path": "D:/YingzuoStudio/verification/full-experience-fe/joint-7549b99/function-models.json",
+      "sha256": "8fc7a872ba95e9919097ba38ec6b40d0e848a94e79f154355d1a0fe94ef79ca9"
+    },
+    "timing1": {
+      "path": "D:/YingzuoStudio/verification/full-experience-spec/joint-7549b99/timing-1.log",
+      "sha256": "e18c25d47ae537b15c00db312430305022fda65b508c2f9930f448f8e3806556"
+    },
+    "timing2": {
+      "path": "D:/YingzuoStudio/verification/full-experience-spec/joint-7549b99/timing-2.log",
+      "sha256": "fdd4650999a7e85d90c27c479623107053deba73df113083b765acbe0a7064ee"
+    },
+    "timing3": {
+      "path": "D:/YingzuoStudio/verification/full-experience-spec/joint-7549b99/timing-3.log",
+      "sha256": "5fc75c475d8b4574a95ab63ffaba2bb87d33d2aaa6fa4415552f168c057e5b90"
+    },
+    "timing4": {
+      "path": "D:/YingzuoStudio/verification/full-experience-spec/joint-7549b99/timing-4.log",
+      "sha256": "4b44aab5bb3c9290d8ea7b74002db52efd4d0935783ebd7bb500badd10ff9ff6"
+    },
+    "timing5": {
+      "path": "D:/YingzuoStudio/verification/full-experience-spec/joint-7549b99/timing-5.log",
+      "sha256": "36eb80a193f1b809eca0f7cbb6f6da9356b77fe48597d989ab18116254613ef7"
+    },
+    "timing6": {
+      "path": "D:/YingzuoStudio/verification/full-experience-spec/joint-7549b99/timing-6.log",
+      "sha256": "24ffd5f224b506ef66f78297768f9a227ff3c89d0027d5de9603eebb4cb346ab"
+    },
+    "timing7": {
+      "path": "D:/YingzuoStudio/verification/full-experience-spec/joint-7549b99/timing-7.log",
+      "sha256": "1983122caaff128b77ce168e2d7ecde4b8b0b6a13a10bb0849662aae6b573a70"
+    },
+    "timing8": {
+      "path": "D:/YingzuoStudio/verification/full-experience-spec/joint-7549b99/timing-8.log",
+      "sha256": "85de32ccae27a47f4e326fb7588e42c11b6006a63d2d60f60dc909394e626770"
+    }
+  }
+}
