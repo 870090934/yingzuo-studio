@@ -1,3 +1,6 @@
+import {readProfessionalMix} from './professional-mix';
+import {professionalMixReviewOperation} from '../shared/professional-mix';
+import {workspaceParameterLibraries} from '../shared/parameter-catalog';
 import {preparationChoices} from './preparation-routing';
 import {changeFunctionSettings,readSettingsReceipt} from './function-settings';
 import {EVOLINK_MODELS,evolinkOptions,probeEvolink} from '../shared/evolink';
@@ -249,6 +252,11 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
   const result=await categoryReverseHost.handle(req);
   if(req.op==='output-read'&&result&&'categoryId' in result&&result.categoryId==='overall')return {...result,editedCopies:await categoryOverall.edits(req.outputId)};
   return result;
+ }
+ if(m.op===professionalMixReviewOperation){
+  if(!isTrustedAgentPage(sender)||Object.keys(m).some(k=>!['portraitStudio','op','request'].includes(k)))
+   throw Error('请从独立工作台核对专业混合');
+  return readProfessionalMix(store,m.request,new Set(Object.keys(workspaceParameterLibraries)));
  }
  if(String(m.op).startsWith('agent.')){
   if(!isTrustedAgentPage(sender))throw Error('创作助手需要在独立工作台中打开');

@@ -14,7 +14,7 @@ export interface DiffRow extends Edit {
  ratio?:{before:string;after:string}; editorPreset?:{before:string;after:''};
 }
 export interface TransactionPreview {
- token:string;planId:string;planRevision:number;draftRevision:number;rows:DiffRow[];excluded:string[];warnings:string[];
+ token:string;planId:string;planRevision:number;creationKey?:string;draftRevision:number;rows:DiffRow[];excluded:string[];warnings:string[];
 }
 export interface TransactionReceipt extends TransactionPreview {
  operationId:string;creationKey:string;committedDraftRevision:number;ownerRevisions:Partial<Record<MappedOwner,number>>;
