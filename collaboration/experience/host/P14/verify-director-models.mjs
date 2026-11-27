@@ -1,3 +1,4 @@
+import {verifyDirectorAdoption} from '../../../verification/full-experience-fe/verify-director-adoption.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
@@ -47,10 +48,16 @@ try{
  assert.equal(gateway.code,'DENIED');
  const after=await send('state');
  assert.deepEqual(after.prefs,before.prefs);assert.deepEqual(after.jobs,before.jobs);assert.deepEqual(after.draft,before.draft);
+ let adoption;
+ if(process.argv.includes('--adoption')){
+  const dataUrl=await page.evaluate(()=>document.createElement('canvas').toDataURL('image/png'));
+  const source=await send('asset.add',{dataUrl,name:'导演验收色块',setDraft:false});
+  adoption=await verifyDirectorAdoption({page,send,sourceId:source.id,out:root,undo:true});
+ }
  assert.deepEqual(requests,[]);assert.deepEqual(errors,[]);
  const workerHash=createHash('sha256').update(await readFile(join(extension,manifest.background.service_worker))).digest('hex');
  const report={workerHash,chromium:ctx.browser().version(),role:settings.roleKey,bindings:settings.bindings,revision:settings.revision,
    readTools:settings.purposes.read,reasoning:probe.status,execution:'unavailable',imageExecution:settings.purposes.imageExecution,
-   wrongRevisionRejected:true,otherDocumentRejected:true,settingsRetainedAfterReload:true,unchanged:['prefs','jobs','draft'],requests,errors};
+   adoption,wrongRevisionRejected:true,otherDocumentRejected:true,settingsRetainedAfterReload:true,unchanged:['prefs','jobs','draft'],requests,errors};
  await writeFile(join(root,'director-models.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report));
 }finally{await ctx.close();}
