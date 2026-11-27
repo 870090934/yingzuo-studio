@@ -8,7 +8,7 @@ import {statusText,type Scope,type AgentSessionView,type AgentConversationPort,t
 
 type Props = {session:AgentSessionView; port:AgentConversationPort; transaction?:ActivePlanTransaction;
   task?:{plan:DiscussionPlan;render(offered:boolean,session:AgentSessionView):ReactNode};
-  onExpand?:()=>void; sessionControls?:ReactNode};
+  onExpand?:()=>void; sessionControls?:ReactNode; suggestCurrentPlan?:boolean};
 type RequestKind = 'turn'|'capabilities'|'assets';
 type Request = Scope & {id:number};
 type TranscriptEntry = Scope & ConversationEntry;
@@ -17,10 +17,12 @@ type VisibleRead<T> = Scope & {data:T};
 function sameSession(a:Scope,b:Scope){return a.sessionId===b.sessionId;}
 function sameScope(a:Scope,b:Scope){return sameSession(a,b)&&a.scopeRevision===b.scopeRevision;}
 
-export function CreativeAgentPanel({session,port,transaction,task,onExpand,sessionControls}:Props){
+export function CreativeAgentPanel({session,port,transaction,task,onExpand,sessionControls,suggestCurrentPlan=false}:Props){
   const regionId=useId(),titleId=useId(),inputId=useId(),queryId=useId(),targetId=useId();
   const opener=useRef<HTMLButtonElement>(null),title=useRef<HTMLHeadingElement>(null);
   const history=useRef<HTMLDivElement>(null);
+  const transactionArea=useRef<HTMLDivElement>(null);
+  const focusTransaction=useRef(false);
   const keepAtEnd=useRef(true);
   const active=useRef<Request|undefined>(undefined);
   const nextNumber=useRef(0);
@@ -34,6 +36,7 @@ export function CreativeAgentPanel({session,port,transaction,task,onExpand,sessi
   const [capabilities,setCapabilities]=useState<VisibleRead<CapabilityView[]>>();
   const [working,setWorking]=useState<RequestKind>();
   const [notice,setNotice]=useState('');
+  const [suggestion,setSuggestion]=useState<Scope&{planId:string;planRevision:number}>();
 
   useLayoutEffect(()=>{
     const previous=latest.current;
@@ -61,13 +64,21 @@ export function CreativeAgentPanel({session,port,transaction,task,onExpand,sessi
   },[session]);
   useEffect(()=>()=>{active.current=undefined;},[]);
   const visible=entries.filter(item=>sameSession(item,session)&&(item.role==='user'||!session.stale&&sameScope(item,session)));
-  const offered=!!transaction&&visible.some(item=>item.role==='agent'&&item.reply.state==='configuration'
+  const conversationOffered=!!transaction&&visible.some(item=>item.role==='agent'&&item.reply.state==='configuration'
     &&item.reply.planRef?.id===transaction.plan.id&&item.reply.planRef.revision===transaction.plan.revision);
+  const suggestionOffered=!!transaction&&!!suggestion&&!session.stale&&sameScope(suggestion,session)
+    &&suggestion.planId===transaction.plan.id&&suggestion.planRevision===transaction.plan.revision;
+  const offered=conversationOffered||suggestionOffered;
   const taskOffered=!!task&&visible.some(item=>item.role==='agent'&&item.reply.state==='needs-authorization'
     &&item.reply.planRef?.id===task.plan.id&&item.reply.planRef.revision===task.plan.revision);
   useLayoutEffect(()=>{
     if(expanded&&keepAtEnd.current&&history.current)history.current.scrollTop=history.current.scrollHeight;
   },[visible.length,expanded]);
+  useLayoutEffect(()=>{
+    if(!offered||!focusTransaction.current)return;
+    focusTransaction.current=false;
+    transactionArea.current?.querySelector('h3')?.focus();
+  },[offered,suggestion]);
 
   function toggle(){
     if(expanded){
@@ -121,6 +132,12 @@ export function CreativeAgentPanel({session,port,transaction,task,onExpand,sessi
     setWorking(undefined);
     setNotice('已停止等待本轮回复。迟到的结果将丢弃。');
   }
+  function reviewSuggestion(){
+    if(!transaction||!session.connected||session.stale)return;
+    focusTransaction.current=true;
+    setSuggestion({sessionId:session.sessionId,scopeRevision:session.scopeRevision,
+      planId:transaction.plan.id,planRevision:transaction.plan.revision});
+  }
 
   return <section className="creative-agent">
     <button ref={opener} type="button" className="button" aria-expanded={expanded} aria-controls={regionId} onClick={toggle}>
@@ -169,12 +186,17 @@ export function CreativeAgentPanel({session,port,transaction,task,onExpand,sessi
             onClick={()=>search(assets.data.target,assets.data.query,assets.data.nextPage!)}>下一页资产</button>}
         </>}
       </details>
+      {suggestCurrentPlan&&transaction&&<section aria-label="导演建议">
+        <h3>导演建议</h3>
+        <button type="button" className="button" disabled={!session.connected||session.stale}
+          onClick={reviewSuggestion}>查看当前方案的采用差异</button>
+      </section>}
       <div ref={history} className="creative-agent-history" role="log" aria-label="会话记录" onScroll={event=>{
         const area=event.currentTarget;
         keepAtEnd.current=area.scrollHeight-area.clientHeight-area.scrollTop<24;
       }}>
         <Conversation entries={visible}/>
-        {transaction&&<PlanTransactionReview {...transaction} offered={offered} session={session}/>}
+        {transaction&&<div ref={transactionArea}><PlanTransactionReview {...transaction} offered={offered} session={session}/></div>}
         {task?.render(taskOffered,session)}
       </div>
       <p role="status" className="creative-agent-status">{working==='turn'?'正在等待本地回复…':working?'正在读取当前范围…':notice}</p>
