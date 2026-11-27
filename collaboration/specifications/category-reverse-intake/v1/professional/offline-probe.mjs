@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {DEFAULT_PREFS} from '../../../../../src/shared/defaults.ts';
+import {DEFAULT_PREFS,DEFAULT_TEMPLATES} from '../../../../../src/shared/defaults.ts';
 import {DEFAULT_PREPARATION_PROMPTS} from '../../../../../src/shared/preparation-defaults.ts';
 import {preparationPlan} from '../../../../../src/shared/preparation-snapshot.ts';
 import {makeProfessionalProfile,matchProfessionalObservation,parseProfessionalResult} from '../../../../../src/shared/professional-reverse.ts';
@@ -12,52 +12,52 @@ const contract=JSON.parse(readFileSync(new URL('./output-contract.json',import.m
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const metrics=s=>({utf16:s.length,codePoints:[...s].length,utf8:Buffer.byteLength(s),sha256:hash(s)});
 const profile=makeProfessionalProfile([]);
-function allowedFields(p){
-  if(!p.owner)return [];
-  const {variables,labels}=profile.fields[p.owner];
-  return variables.flatMap((id,i)=>{
-    if(p.categoryId==='hair'&&!id.startsWith('hair_')||p.categoryId==='makeup'&&id.startsWith('hair_'))return [];
-    return [{libraryId:p.owner,variableId:id,label:labels[i]}];
-  });
-}
-function scoped(p,raw){
-  const out=parseProfessionalResult(JSON.stringify(raw)),fields=allowedFields(p);
-  for(const o of out.observations){
-    assert.equal(o.group,p.allowedGroup);
-    if(o.candidate){
-      assert.ok(o.certainty==='observed');
-      assert.ok(fields.some(f=>f.libraryId===o.candidate.libraryId&&f.variableId===o.candidate.variableId));
-    }
-  }
-  return out;
-}
 const ids=spec.processors.map(p=>p.categoryId);
-assert.deepEqual(ids,['white','sketch','wardrobe','hair','makeup','pose','scene','prop','lighting','composition']);
-assert.equal(spec.legacyDecompose.countsAsCategory,false);
+assert.deepEqual(ids,contract.classification.allowedIds);
+assert.deepEqual([...new Set(contract.groups.flatMap(g=>g.categoryIds))].sort(),[...ids].sort());
+assert.equal(ids.length,10);assert.equal(spec.legacyDecompose.countsAsCategory,false);
 const reports=[];
-for(const p of spec.processors.filter(p=>p.outputMode==='structured_text')){
-  const fields=allowedFields(p);
-  const instruction=[p.template,...contract.instruction,JSON.stringify({group:p.allowedGroup,fields})].join('\n');
-  assert.ok(instruction.length<=MAX_PROMPT_LENGTH);
-  const ok=scoped(p,p.synthetic),observation=ok.observations[0],mutate=fn=>{
-    const next=structuredClone(ok);fn(next.observations[0]);return next;
+for(const p of spec.processors.filter(p=>p.necessaryDescription)){
+  const m=p.necessaryDescription;
+  assert.equal(p.outputMode,'image');
+  assert.ok(contract.classification.blockedImageAdapters.includes(p.categoryId));
+  assert.ok(p.template.length<=MAX_PROMPT_LENGTH);
+  // Adapter for testing existing V2 metadata compatibility only; there is no text request.
+  const envelope={schemaVersion:2,imageType:'合成观察元信息',prompt:'离线格式校验占位。',observations:m.example};
+  const fit=(rows)=>{
+    const out=parseProfessionalResult(JSON.stringify({...envelope,observations:rows}));
+    for(const o of out.observations){
+      assert.equal(o.group,m.group);
+      if(!o.candidate)continue;
+      assert.equal(o.certainty,'observed');assert.equal(o.candidate.libraryId,m.owner);
+      assert.ok(profile.fields[m.owner].variables.includes(o.candidate.variableId));
+      if(p.categoryId==='hair'||p.categoryId==='makeup')assert.equal(o.candidate.variableId.startsWith('hair_'),p.categoryId==='hair');
+    }
+    return out;
   };
-  const match=matchProfessionalObservation(observation,profile);
-  if(observation.candidate)assert.ok(match.optionId&&['matched','review'].includes(match.status));
-  else assert.equal(match.status,'observation');
-  scoped(p,mutate(o=>{o.certainty='unknown';o.evidence='来源图中此处被遮住';o.interpretation='无法辨认';o.candidate=null;}));
-  const wrongGroup=p.allowedGroup==='other'?'wardrobe':'other';
-  assert.throws(()=>scoped(p,mutate(o=>{o.group=wrongGroup;})));
-  assert.throws(()=>scoped(p,mutate(o=>{o.outputAssetId='fake-result';})));
-  assert.throws(()=>scoped(p,mutate(o=>{o.certainty='unknown';o.candidate={libraryId:'makeup_styling',variableId:'brow',value:'未知'};})));
-  assert.throws(()=>scoped(p,mutate(o=>{o.candidate={libraryId:'unregistered',variableId:'unknown',value:'测试值'};})));
-  if(p.categoryId==='hair'||p.categoryId==='makeup'){
-    assert.throws(()=>scoped(p,mutate(o=>{o.candidate={libraryId:'makeup_styling',variableId:p.categoryId==='hair'?'brow':'hair_part',value:'错区'};})));
-  }
-  assert.throws(()=>scoped(p,{...ok,observations:[observation,observation]}));
-  reports.push({categoryId:p.categoryId,outputMode:p.outputMode,syntheticMatch:match.status,optionId:match.optionId??null,
-    checks:['valid','occluded-unknown','foreign-group','extra-asset-field','unknown-with-candidate','unregistered-owner','duplicate-row',...(['hair','makeup'].includes(p.categoryId)?['sibling-scope']:[])],
-    offeredFields:fields.length,compiledInstruction:metrics(instruction),response:metrics(JSON.stringify(ok))});
+  fit(m.example);
+  const first=m.example[0],match=matchProfessionalObservation(first,profile);
+  if(first.candidate)assert.ok(match.optionId);
+  fit([{...first,evidence:'已选图中该处被遮挡。',interpretation:'未知',certainty:'unknown',candidate:null}]);
+  assert.throws(()=>fit([{...first,group:first.group==='other'?'pose':'other'}]));
+  assert.throws(()=>fit([{...first,outputId:'forged-output'}]));
+  assert.throws(()=>fit([{...first,candidate:{libraryId:'unknown',variableId:'other',value:'测试'}}]));
+  assert.throws(()=>fit([first,first]));
+  reports.push({categoryId:p.categoryId,outputMode:'image',execution:'blocked-missing-category-image-adapter',metadataMatch:match.status,
+    instruction:metrics(p.template),checks:['scope','real-v2-metadata','unknown','foreign-group','extra-output-key','foreign-owner','duplicate']});
+}
+const prefs=structuredClone(DEFAULT_PREFS);
+const template=DEFAULT_TEMPLATES.find(t=>t.kind==='reverse'&&t.id===prefs.quick.reverseTemplateId);
+assert.ok(template);
+const req={kind:'generate',sourceId:'fixture-source',reverseTemplateId:template.id};
+for(const selection of [['reverse'],['reverse','white'],['reverse','sketch']]){
+  const plan=preparationPlan(req,selection,false,[],DEFAULT_TEMPLATES,prefs,[]);
+  assert.deepEqual(plan.preparations.map(x=>x.kind).sort(),[...selection].sort());
+  const whole=plan.preparations.find(x=>x.kind==='reverse').snapshot;
+  assert.equal(whole.reverseTemplate.id,template.id);
+  assert.equal(whole.preparation.version,template.version);
+  assert.ok(!whole.reverseMode&&whole.preparation.instruction.length>0&&!plan.generation);
+  reports.push({selection,level:'existing-plan-only',templateId:template.id,version:template.version,checks:['independent-whole','existing-selected-template','no-generation']});
 }
 for(const kind of ['white','sketch','decompose']){
   const prefs=structuredClone(DEFAULT_PREFS);
