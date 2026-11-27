@@ -7,6 +7,9 @@ export interface Output {
   categoryId:string;
   outputId:string;
   outputRevision:number;
+  sourceId?:string;
+  sourceName?:string;
+  recipe?:{id:string;revision:number;name:string;variables:Record<string,string>};
   text?:string;
   imageUrl?:string;
   trace?:ReturnType<typeof projectCategoryTrace>;

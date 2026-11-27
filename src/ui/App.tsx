@@ -765,7 +765,7 @@ function Workbench(){
   </div>
  </Modal>}
  {dialog&&<Modal key={dialog.kind==='portrait-look'?'portrait-look':'workbench'} title={dialog.kind==='category-reverse'?'分类反推':dialog.kind==='prompt-budget'?'提示词与参考预算':dialog.kind==='storyboard'?'拍一套 · 静态摄影分镜':dialog.kind==='portrait-look'?'人像风格预览':dialog.kind==='parameters'?(dialog.id===ART_STYLE_ID?'艺术表现':'提示词参数配置器'):dialog.kind==='structure'?'画面结构分析':dialog.kind==='extra-prompt'?'固定附加提示词':dialog.kind==='reference'?`添加${referenceLabels[dialog.slot]}`:dialog.kind==='characters'?'人物卡':dialog.kind==='templates'?'方案库':dialog.kind==='assets'?(dialog.view?'作品与创作记录':'资产库'):dialog.kind==='settings'?'工作台设置':dialog.kind==='queue'?'任务中心':dialog.kind==='job'?'任务详情':dialog.kind==='continue'?dialog.modify?'修改这张':'继续创作':'作品与创作记录'} wide={dialog.kind!=='queue'&&dialog.kind!=='extra-prompt'} onClose={()=>{if((dialog.kind==='structure'||dialog.kind==='parameters')&&dialog.fromJob)openJob(dialog.fromJob.id,dialog.fromJob.fromQueue);else if(dialog.kind==='assets'&&dialog.view)setDialog({...dialog,view:undefined});else if(dialog.kind!=='extra-prompt'||busyRef.current!=='save-extra-prompt')setDialog(undefined);}}>
-  {dialog.kind==='category-reverse'?<CategoryReversePanel state={state} onDraftChanged={()=>void refresh(true)}/>:dialog.kind==='prompt-budget'?<PromptBudgetPanel revision={agentContextKey} read={readPromptBudget}/>:dialog.kind==='storyboard'?<>
+  {dialog.kind==='category-reverse'?<CategoryReversePanel state={state} onDraftChanged={()=>void refresh(true)} onAssetsChanged={()=>void refresh()}/>:dialog.kind==='prompt-budget'?<PromptBudgetPanel revision={agentContextKey} read={readPromptBudget}/>:dialog.kind==='storyboard'?<>
    <StoryboardEditor value={localDraft.current.storyboard} onChange={updateStoryboard} onPreview={previewStoryboard}
     onShoot={id=>void submit('generate',id)} onJob={id=>openJob(id)} jobs={state.jobs} assets={state.assets} identityName={currentInputs().identity?currentCard?.name:undefined}
     hasAdoptedEffect={currentInputs().parameters?.some(block=>block.id===VISUAL_EFFECTS_ID)}
@@ -785,7 +785,7 @@ function Workbench(){
    onRemove={currentInputs().parameters?.some(block=>block.id===ART_STYLE_ID)?async()=>{
     await commitSpecialistBlock(ART_STYLE_ID,undefined,dialog.expected);notify('已移除本次艺术表现');setDialog(undefined);
    }:undefined}/>:dialog.kind==='parameters'?<VerticalConfigurator initialId={dialog.id} templates={state.templates} activeBlocks={currentInputs().parameters} faceIdentityProtected={!!currentCard&&currentInputs().identity} wardrobeSourceReady={!!(currentInputs().decompose&&currentInputs().decomposeId||currentInputs().source&&source||currentInputs().recipe&&sceneBody.trim())}
-   renderCategoryReverse={categories=><CategoryReversePanel state={state} presetCategories={categories} onDraftChanged={()=>void refresh(true)}/>}
+   renderCategoryReverse={categories=><CategoryReversePanel state={state} presetCategories={categories} onDraftChanged={()=>void refresh(true)} onAssetsChanged={()=>void refresh()}/>}
    sceneContext={{inputs:currentInputs(),sourceId:state.draft.sourceId,hasRecipe:!!sceneBody.trim(),preserve:preserveFrom}}
    onRemoveScene={async()=>{try{
     await commitSpecialistBlock(SCENE_ID,undefined,dialog.expected);notify('已移除本次场景布景与道具');setDialog(undefined);

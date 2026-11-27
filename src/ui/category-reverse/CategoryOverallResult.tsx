@@ -84,6 +84,8 @@ export function CategoryOverallResult({output,sourceAssetId,onDraftChanged}:{out
   }
 
   return <div className="category-reverse-overall">
+    <p className="muted">冻结来源 {output.sourceName||'未记录'}{output.sourceId&&<> · 编号 <code>{output.sourceId}</code></>}</p>
+    <p className="muted">原反推配方 {output.recipe?<>{output.recipe.name} · v{output.recipe.revision} · 编号 <code>{output.recipe.id}</code></>:'未记录'}</p>
     <Field label="正文版本"><select value={version} onChange={event=>{setVersion(Number(event.target.value));setScratch(undefined);}}>
       <option value={1}>完整原文</option>
       {copies.map(copy=><option key={copy.revision} value={copy.revision}>编辑副本 v{copy.revision}</option>)}

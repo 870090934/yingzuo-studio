@@ -2,6 +2,7 @@ import {useEffect,useId,useRef,useState} from 'react';
 import type {AppState} from '../../shared/types';
 import {CATEGORY_GROUPS,categoryReversePreview} from '../../shared/category-reverse-preview';
 import {Assets} from '../Assets';
+import {upload} from '../api';
 import {VariableFields,variableDefaults} from '../Controls';
 import {AssetImage,ImagePicker,Modal} from '../common';
 import {categoryLabels,CategoryReverseRuns,RunPrice} from './CategoryReverseRuns';
@@ -12,20 +13,22 @@ import {pendingOperations,previewRequest,runOperation,type Batch,type RunPreview
 type PreviewInput=Parameters<typeof categoryReversePreview>[0];
 type OutputMode=PreviewInput['globalMode'];
 type Source =
-  | {kind:'current'|'library'|'recent';id:string}
+  | {kind:'current'|'library'|'recent'|'saved';id:string}
   | {kind:'upload';id:string;file:File};
 
 const modeLabels:Record<OutputMode,string>={text:'仅提示词',image:'仅图片',both:'图文输出'};
 const modes=['text','image','both'] as const;
 
 
-export function CategoryReversePanel({state,presetCategories=[],onDraftChanged}:{state:AppState;presetCategories?:readonly string[];onDraftChanged:()=>void}){
+export function CategoryReversePanel({state,presetCategories=[],onDraftChanged,onAssetsChanged}:{state:AppState;presetCategories?:readonly string[];onDraftChanged:()=>void;onAssetsChanged:()=>void}){
   const [source,setSource]=useState<Source>();
   const [libraryOpen,setLibraryOpen]=useState(false);
   const [fileIssue,setFileIssue]=useState('');
   const [uploadPending,setUploadPending]=useState(false);
   const [fileUrl,setFileUrl]=useState('');
   const sourceAttempt=useRef(0);
+  const savingFile=useRef(false);
+  const [fileSaving,setFileSaving]=useState(false);
   const [selected,setSelected]=useState<string[]>(()=>presetCategories.filter(id=>categoryLabels.has(id)&&id!=='overall'));
   const [globalMode,setGlobalMode]=useState<OutputMode>('image');
   const [overrides,setOverrides]=useState<Partial<Record<string,OutputMode>>>({});
@@ -142,6 +145,24 @@ export function CategoryReversePanel({state,presetCategories=[],onDraftChanged}:
     }
   }
 
+  async function saveLocalSource(){
+    if(!localFile||savingFile.current)return;
+    const attempt=++sourceAttempt.current;
+    savingFile.current=true;
+    setFileSaving(true);
+    setFileIssue('');
+    try{
+      const id=await upload(localFile,localFile.name,false);
+      if(attempt===sourceAttempt.current)chooseSource({kind:'saved',id});
+      onAssetsChanged();
+    }catch(error){
+      if(attempt===sourceAttempt.current)setFileIssue(error instanceof Error?error.message:'未能保存本地样片。');
+    }finally{
+      savingFile.current=false;
+      setFileSaving(false);
+    }
+  }
+
   function setOverride(id:string,mode:OutputMode|undefined){
     setChecked(undefined);
     setOverrides(values=>{
@@ -174,7 +195,11 @@ export function CategoryReversePanel({state,presetCategories=[],onDraftChanged}:
           <ImagePicker disabled={uploadPending} onFiles={files=>void chooseFile(files[0])}>选择本地图</ImagePicker>
           <button type="button" className="button" onClick={()=>setLibraryOpen(true)}>从资产库选择</button>
         </div>
-        {localFile&&<small className="muted">本地图仅在当前面板临时预览。</small>}
+        {localFile&&<div>
+          <small className="muted">本地图仅在当前面板临时预览。</small>
+          <button type="button" className="button small" disabled={fileSaving||uploadPending}
+            onClick={()=>void saveLocalSource()}>{fileSaving?'正在保存样片…':'保存为样片并用作本次来源'}</button>
+        </div>}
         <label className="field">
           <span className="field-label">最近成片</span>
           <select value={source?.kind==='recent'?sourceAsset?.id??'':''} disabled={!recent.length}
@@ -256,7 +281,7 @@ export function CategoryReversePanel({state,presetCategories=[],onDraftChanged}:
           <p className="muted">暂无分类结果。</p>
           <CategoryTraceView/>
         </>:existingResult?<>
-          <p className="muted">已有整体反推 · {sourceAsset?.name}</p>
+          <p className="muted">已有整体反推 · 来源编号 {existingResult.snapshot.sourceId??'未记录'}</p>
           <label className="field">
             <span className="field-label">已有反推记录</span>
             <select value={existingResult.id} onChange={event=>{setResultId(event.target.value);setMessage('');}}>

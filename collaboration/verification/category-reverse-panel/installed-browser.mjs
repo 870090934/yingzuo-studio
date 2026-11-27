@@ -98,6 +98,12 @@ try{
   await page.screenshot({path:join(output,'whole-only.png')});
   const wholeOutput=await host({op:'output-read',sourceAssetId:id,outputId:only[0].children[0].attempts[0].outputId,outputRevision:1});
   assert.equal(await panel.locator('.category-reverse-shown pre').textContent(),wholeOutput.text);
+  const frozenRecipe=initial.templates.find(template=>template.id===initial.prefs.quick.reverseTemplateId);
+  assert.equal(wholeOutput.sourceId,id);
+  assert.equal(wholeOutput.recipe.id,frozenRecipe.id);
+  assert.equal(wholeOutput.recipe.revision,frozenRecipe.version);
+  await panel.getByText('冻结来源 '+wholeOutput.sourceName,{exact:false}).waitFor();
+  await panel.getByText('原反推配方 '+frozenRecipe.name+' · v'+frozenRecipe.version,{exact:false}).waitFor();
   const edited='合成验证的正文副本。';
   await panel.getByRole('button',{name:'编辑副本',exact:true}).click();
   await panel.getByRole('textbox',{name:'编辑整体提示词副本'}).fill(edited);
@@ -252,6 +258,38 @@ try{
     actionEvidence={independentActions:true,referenceDidNotEnableSending:true,mappedOwnerAdopted:true,
       permissionsTraceSegments:trace.trace.length,originalReceiptReopened:true,undoRestoredOnlySelectedEffects:true};
   }
+  const beforeUpload=await send('state');
+  if(await panel.isVisible()){
+    await page.keyboard.press('Escape');
+    await panel.waitFor({state:'detached'});
+  }
+  await entry.click();
+  const newSource=await page.evaluate(()=>{
+    const image=document.createElement('canvas');
+    image.width=27;image.height=21;
+    const graphics=image.getContext('2d');
+    graphics.fillStyle='#397ca6';graphics.fillRect(0,0,27,21);
+    return image.toDataURL('image/png').split(',')[1];
+  });
+  await panel.locator('input[type=file]').setInputFiles({
+    name:'隔离验证本地图.png',mimeType:'image/png',buffer:Buffer.from(newSource,'base64'),
+  });
+  await panel.getByRole('img',{name:'隔离验证本地图.png'}).waitFor();
+  assert.deepEqual((await send('state')).assets,beforeUpload.assets);
+  await panel.getByRole('checkbox',{name:'整体提示词反推',exact:true}).check();
+  await panel.getByRole('button',{name:'预检调用及费用'}).click();
+  await panel.getByText('临时本地图没有持久来源编号，仅供预览。',{exact:true}).waitFor();
+  await panel.getByRole('button',{name:'保存为样片并用作本次来源',exact:true}).click();
+  await panel.getByRole('button',{name:'保存为样片并用作本次来源',exact:true}).waitFor({state:'detached'});
+  await panel.getByRole('img',{name:'隔离验证本地图.png'}).waitFor();
+  const savedSource=await send('state');
+  const saved=savedSource.assets.find(asset=>asset.name==='隔离验证本地图.png');
+  assert.ok(saved&&saved.id!==id);
+  assert.equal(savedSource.assets.length,beforeUpload.assets.length+1);
+  assert.deepEqual(savedSource.draft,beforeUpload.draft);
+  await panel.getByRole('button',{name:'预检调用及费用'}).click();
+  await panel.getByText('离线预检通过',{exact:true}).waitFor();
+  await page.screenshot({path:join(output,'explicit-source-save.png')});
   assert.deepEqual(errors,[]);
   assert.deepEqual(remote,[]);
   const result={browser:context.browser().version(),scope:'真实独立扩展宿主 + 合成图及免费捕获通道',
@@ -259,7 +297,9 @@ try{
     partial:{batchId:before.batchId,refreshSameBatch:true,originalImagePreserved:true,totalAttempts:attempts.length,
       imageAttempts:attempts.filter(attempt=>attempt.track==='image').length,textStates:attempts.filter(attempt=>attempt.track==='text').map(attempt=>attempt.state),
       originalCharged:originalImage.charged,totalMetered:attempts.reduce((sum,attempt)=>sum+attempt.charged,0),unit:originalImage.unit},
-    ownerPreselectionAndFocus:true,imageDecoded:true,wholeOriginalRevisionPreserved:true,wholeSaveApplyUndo:true,draftAndLegacySettingsUnchanged:true,actions:actionEvidence,nativeMessaging:false,remoteRequests:remote.length,errors};
+    ownerPreselectionAndFocus:true,imageDecoded:true,wholeOriginalRevisionPreserved:true,wholeSaveApplyUndo:true,
+    wholeFrozenProvenance:true,explicitUpload:{noWriteOnSelect:true,requestedSaveOnly:true,originalDraftUnchanged:true,newSourceRechecked:true},
+    draftAndLegacySettingsUnchanged:true,actions:actionEvidence,nativeMessaging:false,remoteRequests:remote.length,errors};
   await writeFile(join(output,'installed-browser.json'),JSON.stringify(result,null,2)+'\n');
   console.log(JSON.stringify(result,null,2));
 }finally{await context.close();}
