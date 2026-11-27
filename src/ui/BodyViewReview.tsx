@@ -1,4 +1,4 @@
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useId,useLayoutEffect,useRef,useState} from 'react';
 import {bodyReviewIdentity,bodyViewIssue,bodyViewSlots,isBodyReviewReady,
  type BodyReviewSlot,type BodyReviewViews,type BodyViewImage,type BodyViewSlot} from '../shared/body-view-review';
 import {draftSignature} from '../shared/draft-comparison';
@@ -52,6 +52,7 @@ export function BodyViewReview({card,assets,onClose}:{
  const [errors,setErrors]=useState<Partial<Record<BodyViewSlot,string>>>({});
  const reads=useRef(new Map<BodyViewSlot,AbortController>());
  const urls=useRef(new Map<BodyViewSlot,string>());
+ const headingId=useId();
  const heading=useRef<HTMLHeadingElement>(null);
  const identity=bodyReviewIdentity(card,assets);
  const identityKey=draftSignature([card.id,card.updatedAt,identity]);
@@ -69,9 +70,14 @@ export function BodyViewReview({card,assets,onClose}:{
    activeUrls.clear();
   };
  },[]);
- useEffect(()=>{
+ useLayoutEffect(()=>{
   for(const read of reads.current.values())read.abort();
+  for(const url of urls.current.values())URL.revokeObjectURL(url);
   reads.current.clear();
+  urls.current.clear();
+  setViews({});
+  setBasisText('');
+  setErrors({});
   setPending({});
  },[identityKey]);
 
@@ -128,9 +134,9 @@ export function BodyViewReview({card,assets,onClose}:{
   setViews(current=>Object.fromEntries(bodyViewSlots.map(slot=>[slot,current[slot]&&{...current[slot],review:undefined}])));
  }
 
- return <section className="body-view-review" aria-labelledby="body-view-heading">
+ return <section className="body-view-review" aria-labelledby={headingId}>
   <button type="button" className="text-button" onClick={onClose}>返回人物卡编辑</button>
-  <h3 id="body-view-heading" ref={heading} tabIndex={-1}>全身参考预审</h3>
+  <h3 id={headingId} ref={heading} tabIndex={-1}>全身参考预审</h3>
   <p className="muted">每张图只在本窗口展示，关闭或刷新即清除。</p>
   <p className="muted">已保存的人物依据：{card.name}{identity?(identity.versionId?' · 已选确认版':' · 已选原照'):' · 当前没有有效已选身份参考'}</p>
   <Field label="体型与衣装基准" hint="可记录三张图共用的站姿、体型及衣装条件。改动会重置已审阅状态。">

@@ -223,10 +223,10 @@ try{
     await page.screenshot({path:join(output,'three-action-receipt.png')});
     await page.keyboard.press('Escape');
     await panel.waitFor({state:'detached'});
-    await page.getByRole('navigation',{name:'工作台导航'}).getByRole('button',{name:'资产',exact:true}).click();
-    const assetLibrary=page.getByRole('dialog',{name:'资产库',exact:true});
+    await page.getByRole('navigation',{name:'主导航'}).getByRole('button',{name:'我的资产',exact:true}).click();
+    const assetLibrary=page.getByRole('main').filter({has:page.getByRole('heading',{name:'我的资产',exact:true})});
     await assetLibrary.locator('.asset-tile').filter({hasText:saved.name}).first().getByRole('button').first().click();
-    const assetDetails=page.getByRole('dialog',{name:'作品与创作记录',exact:true});
+    const assetDetails=assetLibrary;
     await assetDetails.getByText('提示词查看',{exact:true}).click();
     const trace=await host({op:'asset-trace',assetId:savedId,purpose:'view'});
     assert.equal(trace.trace.length,3);
@@ -235,22 +235,27 @@ try{
     const rendered=await segments.allTextContents();
     trace.trace.forEach((part,index)=>{if(part.text)assert.equal(rendered[index],part.text);});
     await page.screenshot({path:join(output,'saved-asset-trace.png')});
-    await page.keyboard.press('Escape');
-    await page.keyboard.press('Escape');
-    await assetDetails.waitFor({state:'detached'});
+    await assetLibrary.getByRole('button',{name:'返回资产库',exact:true}).click();
+    await assetLibrary.getByRole('button',{name:'返回工作台',exact:true}).click();
+    await assetLibrary.waitFor({state:'hidden'});
 
     await open();
     const history=panel.getByText('历史处置回执',{exact:true});
     await history.click();
     await panel.getByRole('button',{name:/查看处置回执/}).first().click();
     await panel.getByRole('region',{name:'处置回执'}).waitFor();
-    const undoOptions=panel.getByRole('region',{name:'处置回执'}).getByRole('checkbox');
+    const reopenedReceipt=panel.getByRole('region',{name:'处置回执'});
+    const priorHeading=await reopenedReceipt.getByRole('heading').innerText();
+    const undoOptions=reopenedReceipt.getByRole('checkbox');
     for(const checkbox of await undoOptions.all())await checkbox.check();
     await panel.getByRole('button',{name:'预览撤销所选处置'}).click();
     const undoDialog=page.getByRole('dialog',{name:'确认撤销所选处置',exact:true});
     await undoDialog.getByRole('button',{name:'确认撤销',exact:true}).click();
     await undoDialog.waitFor({state:'detached'});
-    await panel.getByRole('region',{name:'处置回执'}).waitFor();
+    // The old receipt remains visible while the asynchronous undo is committing.
+    await reopenedReceipt.getByRole('heading',{name:priorHeading,exact:true}).waitFor({state:'detached'});
+    await reopenedReceipt.getByRole('heading').waitFor();
+    assert.notEqual(await reopenedReceipt.getByRole('heading').innerText(),priorHeading);
     const restored=await send('state');
     assert.equal(restored.draft.inputs?.whiteId,initial.draft.inputs?.whiteId);
     assert.equal(restored.draft.prompt,initial.draft.prompt);
@@ -282,6 +287,11 @@ try{
   await panel.getByRole('button',{name:'保存为样片并用作本次来源',exact:true}).click();
   await panel.getByRole('button',{name:'保存为样片并用作本次来源',exact:true}).waitFor({state:'detached'});
   await panel.getByRole('img',{name:'隔离验证本地图.png'}).waitFor();
+  // A temporary thumbnail can still be visible before the explicit save commits.
+  await page.waitForFunction(async name=>{
+    const response=await chrome.runtime.sendMessage({portraitStudio:1,op:'state'});
+    return response.ok&&response.data.assets.some(asset=>asset.name===name);
+  },'隔离验证本地图.png');
   const savedSource=await send('state');
   const saved=savedSource.assets.find(asset=>asset.name==='隔离验证本地图.png');
   assert.ok(saved&&saved.id!==id);
@@ -290,9 +300,16 @@ try{
   await panel.getByRole('button',{name:'预检调用及费用'}).click();
   await panel.getByText('离线预检通过',{exact:true}).waitFor();
   await page.screenshot({path:join(output,'explicit-source-save.png')});
+  let shell;
+  if(process.argv.includes('--shell')){
+    await page.keyboard.press('Escape');
+    await panel.waitFor({state:'detached'});
+    const {verifyHostedWorkbench}=await import('../../experience/host/P14/verify-hosted-workbench.mjs');
+    shell=await verifyHostedWorkbench(page,send,id);
+  }
   assert.deepEqual(errors,[]);
   assert.deepEqual(remote,[]);
-  const result={browser:context.browser().version(),scope:'真实独立扩展宿主 + 合成图及免费捕获通道',
+  const result={shell,browser:context.browser().version(),scope:'真实独立扩展宿主 + 合成图及免费捕获通道',
     wholeOnly:{batchId:only[0].batchId,categoryChildren:0,attempts:only[0].children[0].attempts.length},
     partial:{batchId:before.batchId,refreshSameBatch:true,originalImagePreserved:true,totalAttempts:attempts.length,
       imageAttempts:attempts.filter(attempt=>attempt.track==='image').length,textStates:attempts.filter(attempt=>attempt.track==='text').map(attempt=>attempt.state),

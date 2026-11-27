@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "recipeId": "fixture.decompose",
+  "revision": 1,
+  "status": "draft",
+  "kind": "complete",
+  "name": "合成拆解测试稿",
+  "category": "加工",
+  "scope": [
+    "fixture.preparation"
+  ],
+  "source": {
+    "kind": "preparation-prefs",
+    "preparationKind": "decompose",
+    "originalBody": "合成拆解指令，仅供本地格式校验。",
+    "originalVersion": 2496454279,
+    "origin": "saved"
+  },
+  "instructions": {
+    "original": "合成拆解指令，仅供本地格式校验。",
+    "mode": "free-text"
+  },
+  "variables": [
+    {
+      "key": "sourceAsset",
+      "required": true,
+      "type": "asset",
+      "purposes": [
+        "analysis-source"
+      ]
+    }
+  ],
+  "capabilityKeys": [
+    "fixture.image-transform"
+  ],
+  "flow": {
+    "kind": "single",
+    "steps": [
+      {
+        "stepId": "decompose",
+        "capabilityKey": "fixture.image-transform",
+        "dependsOn": [],
+        "inputs": [
+          {
+            "port": "source",
+            "from": "variable",
+            "variableKey": "sourceAsset"
+          }
+        ],
+        "outputs": [
+          {
+            "port": "result",
+            "type": "image",
+            "parser": {
+              "id": "fixture.local-image",
+              "revision": 1
+            },
+            "schema": {
+              "id": "fixture.image-return",
+              "revision": 1
+            },
+            "assetPurpose": "dependent-output"
+          }
+        ]
+      }
+    ]
+  },
+  "agent": {
+    "discover": true,
+    "read": true,
+    "suggest": true,
+    "invoke": false
+  }
+}
