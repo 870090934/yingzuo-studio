@@ -8,6 +8,9 @@ import {strFromU8,unzipSync} from 'fflate';
 
 const evidence=process.argv[2];
 const hosted=process.argv.includes('--hosted');
+const verifyIntake=process.argv.includes('--intake');
+const captureOrigin='http://127.0.0.1:8787';
+assert(!verifyIntake||hosted,'--intake 只用于正式 App 的隔离验证');
 assert(evidence,'提供隔离验收目录');
 await mkdir(evidence,{recursive:true});
 const root=await realpath(evidence);
@@ -20,6 +23,18 @@ const manifest=JSON.parse(await readFile(manifestPath,'utf8'));
 manifest.permissions=manifest.permissions.filter(permission=>permission!=='nativeMessaging');
 manifest.host_permissions=[];
 manifest.content_scripts=[];
+if(verifyIntake){
+ manifest.host_permissions=['http://127.0.0.1/*'];
+ manifest.content_scripts=[{matches:['http://127.0.0.1/*'],js:['offline-intake-fixture.js']}];
+ await writeFile(join(extension,'offline-intake-fixture.js'),`
+  window.addEventListener('message',async event=>{
+   if(event.source!==window||event.data?.kind!=='fixture-collect')return;
+   const outcome=await chrome.runtime.sendMessage({portraitStudio:1,op:'content.capture',action:'collect',
+    url:location.origin+'/test-image.png',name:'合成网页采集',dataUrl:event.data.png});
+   window.postMessage({kind:'fixture-outcome',outcome},location.origin);
+  });
+ `);
+}
 await writeFile(manifestPath,JSON.stringify(manifest));
 const workerSha256=createHash('sha256').update(await readFile(join(extension,manifest.background.service_worker))).digest('hex');
 const extensionId=createHash('sha256').update(Buffer.from(manifest.key,'base64')).digest('hex').slice(0,32)
@@ -38,6 +53,8 @@ const context=await chromium.launchPersistentContext(join(run,'profile'),{
 });
 const requests=[],errors=[],coverage={};
 await context.route(/^https?:/i,route=>{requests.push(route.request().method());return route.abort();});
+if(verifyIntake)await context.route(captureOrigin+'/**',route=>route.fulfill({status:200,contentType:'text/html',
+ body:'<!doctype html><title>隔离网页采集夹具</title>'}));
 const page=await context.newPage();
 page.on('pageerror',error=>errors.push(error.message));
 const button=name=>page.getByRole('button',{name,exact:true});
@@ -66,6 +83,42 @@ async function backup(scope){
   const files=unzipSync(buffer);
   return {files:Object.keys(files).sort(),manifest:JSON.parse(strFromU8(files['manifest.json']))};
  }finally{await send('backup.release',{token});}
+}
+async function verifyIntakeRoutes(png,localId){
+ const before=await snapshot();
+ const web=await context.newPage();
+ try{
+  const capture=()=>web.evaluate(png=>new Promise((resolve,reject)=>{
+   const timer=setTimeout(()=>reject(Error('本地采集夹具未响应')),8000);
+   window.addEventListener('message',function receive(event){
+    if(event.source!==window||event.data?.kind!=='fixture-outcome')return;
+    window.removeEventListener('message',receive);
+    clearTimeout(timer);
+    resolve(event.data.outcome);
+   });
+   window.postMessage({kind:'fixture-collect',png},location.origin);
+  }),png);
+  await web.goto(captureOrigin+'/page-1');
+  const first=await capture(),samePageAgain=await capture();
+  await web.goto(captureOrigin+'/page-2');
+  const second=await capture();
+  for(const result of [first,samePageAgain,second])assert.equal(result?.ok,true,result?.error);
+  assert.equal(first.data.sourceId,samePageAgain.data.sourceId);
+  assert.equal(new Set([first.data.sourceId,second.data.sourceId,localId]).size,3);
+  const local=await send('asset.add',{name:'同字节本机导入',dataUrl:png,setDraft:false});
+  assert.equal(local.id,localId);
+  const after=await snapshot();
+  assert.equal(after.assets.length,before.assets.length+2);
+  for(const [index,result] of [first,second].entries()){
+   const asset=after.assets.find(asset=>asset.id===result.data.sourceId);
+   assert.equal(asset?.sourceUrl,captureOrigin+'/test-image.png');
+   assert.equal(asset?.pageUrl,captureOrigin+'/page-'+(index+1));
+   assert.equal(asset?.favorite,true);
+  }
+  assert.deepEqual(after.draft,before.draft);
+  assert.deepEqual(after.jobs,before.jobs);
+  coverage.sourceIntake={sameSourceSameId:true,separateWebAndLocal:true,separateWebPages:true,noDraftOrJobWrite:true};
+ }finally{await web.close();}
 }
 async function verifyHosted({ids,pngs,card}){
  await page.evaluate(async({ids,card})=>{
@@ -121,10 +174,10 @@ async function verifyHosted({ids,pngs,card}){
  const detail=page.getByRole('complementary',{name:'资产详情'});
  await detail.getByRole('heading',{name:/作品归档参考图/}).waitFor();
  await detail.getByText('这里显示作品归档选图。旧记录的逐张送达状态待核实。',{exact:true}).waitFor();
+ await focus(button('返回资产库'));
  await detail.getByText('查看作品冻结方案与差异',{exact:true}).click();
  await detail.getByRole('list',{name:'冻结选图及通道证据'}).getByText(/上传状态未知 · 通道用途未知/).waitFor();
  assert.equal(await tile(ids[4]).isVisible(),true,'宽屏详情保留中间结果');
- await focus(button('返回资产库'));
  await click('返回资产库');
  await focus(work);
  await category('参考').click();
@@ -320,6 +373,7 @@ try{
  },{id:card.id,versionId:ids[2]});
  if(hosted){
   await verifyHosted({ids,pngs,card});
+  if(verifyIntake)await verifyIntakeRoutes(pngs[8],ids[8]);
  }else{
  await click('重读隔离资料');
 
