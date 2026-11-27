@@ -1,3 +1,6 @@
+import {seriesFinalRequest} from './series-final';
+import {seriesFinalOperation} from '../shared/series-final';
+import {isImageFunction,strictImageOptions} from '../shared/function-bindings';
 import {isClassifiedAsset} from '../shared/category-reverse-actions';
 import {readAssetImage,updateAssetMetadata} from './asset-access';
 import {saveSourceAsset} from './asset-intake';
@@ -234,6 +237,13 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
   return result;
  }
  switch(m.op){
+ case seriesFinalOperation:{
+  if(!isTrustedAgentPage(sender)||new URL(sender.url!).searchParams.get('standalone')!=='1')
+   throw Error('请从独立工作台的作品页核对正式片');
+  const result=await seriesFinalRequest(store,m.request);
+  if(m.request.op==='select')await broadcast();
+  return result;
+ }
  case 'portraitLook.history':case 'portraitLook.check':case 'portraitLook.dispatch':case 'portraitLook.open':case 'portraitLook.inspect':{
   if(m.schema===2){
    if(m.op==='portraitLook.history')return lookWriter.history(m.creationKey);
@@ -403,7 +413,20 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  }
  case 'template.move':{const list=(await store.all('templates')).filter(t=>!t.deletedAt).sort((a,b)=>a.sortOrder-b.sortOrder);const t=list.find(t=>t.id===m.id);if(!t)return false;const own=list.filter(x=>x.kind===t.kind);const i=own.findIndex(x=>x.id===t.id),to=i+(m.direction===-1?-1:1);if(to>=0&&to<own.length){[own[i],own[to]]=[own[to],own[i]];await store.write(own.map((value,sortOrder)=>({table:'templates',value:{...value,sortOrder}})));}await broadcast();return true;}
  case 'template.delete':{const t=await store.get('templates',m.id);if(t){t.deletedAt=Date.now();t.isDefault=false;await store.put('templates',t);const p=await prefs();const next=(await store.all('templates')).find(x=>x.kind===t.kind&&!x.deletedAt);if(p.quick.reverseTemplateId===t.id)p.quick.reverseTemplateId=next?.id??'';if(p.defaultContinueId===t.id)p.defaultContinueId=next?.id??'';if(p.quick.inputs?.bodyTemplateId===t.id)delete p.quick.inputs.bodyTemplateId;if(p.quick.inputs?.generationRecipeId===t.id){delete p.quick.inputs.generationRecipeId;p.quick.inputs.recipe=false;}await savePrefs(p);}await broadcast();return true;}
- case 'prefs.save':{const patch=m.prefs??{};const p=await savePrefs(current=>({...current,...patch,quick:{...current.quick,...patch.quick},panels:{...current.panels,...patch.panels}}));await broadcast();return p;}
+ case 'functionBindings.save':{
+  const key:unknown=m.functionId;
+  if(!isImageFunction(key))throw Error('未登记的生图功能');
+  const options=m.options===null?null:strictImageOptions(m.options);
+  const saved=await savePrefs(current=>{
+   const before=current.functionDefaults??{revision:0,images:{}};
+   if(before.revision!==m.expectedRevision)throw Error('功能绑定已更新，请重新核对');
+   const images={...before.images};
+   if(options)images[key]=options;else delete images[key];
+   return {...current,functionDefaults:{revision:before.revision+1,images}};
+  });
+  await broadcast();return saved.functionDefaults;
+ }
+ case 'prefs.save':{const patch=m.prefs??{};if('functionDefaults' in patch)throw Error('请使用功能绑定设置');const p=await savePrefs(current=>({...current,...patch,quick:{...current.quick,...patch.quick},panels:{...current.panels,...patch.panels}}));await broadcast();return p;}
  case 'portraitLook.generationPreview':{
   if(m.schema!==1)throw Error('人像风格生成接口版本不可用');
   return drafts.serialize(async()=>(await planLookGeneration(workbench,m.request))?.preview??null);
