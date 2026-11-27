@@ -19,8 +19,14 @@ type Source =
 const modeLabels:Record<OutputMode,string>={text:'仅提示词',image:'仅图片',both:'图文输出'};
 const modes=['text','image','both'] as const;
 
+export interface CategoryReversePanelProps {
+ state:AppState;
+ presetCategories?:readonly string[];
+ onDraftChanged:()=>void;
+ onAssetsChanged:()=>void;
+}
 
-export function CategoryReversePanel({state,presetCategories=[],onDraftChanged,onAssetsChanged}:{state:AppState;presetCategories?:readonly string[];onDraftChanged:()=>void;onAssetsChanged:()=>void}){
+export function CategoryReversePanel({state,presetCategories=[],onDraftChanged,onAssetsChanged}:CategoryReversePanelProps){
   const [source,setSource]=useState<Source>();
   const [libraryOpen,setLibraryOpen]=useState(false);
   const [fileIssue,setFileIssue]=useState('');
@@ -48,6 +54,7 @@ export function CategoryReversePanel({state,presetCategories=[],onDraftChanged,o
   const [actionOutputs,setActionOutputs]=useState<ActionOutput[]>([]);
   const submitting=useRef(false);
   const advancedId=useId(),modeGroup=useId();
+  const sourceTitle=useId(),choicesTitle=useId(),resultsTitle=useId();
 
   const localFile=source?.kind==='upload'?source.file:undefined;
   useEffect(()=>{
@@ -186,8 +193,8 @@ export function CategoryReversePanel({state,presetCategories=[],onDraftChanged,o
   return <div className="category-reverse-panel">
     <p className="muted">按实际能力预检。只有隔离离线通道可在本面板运行测试任务。</p>
     <div className="category-reverse-grid">
-      <section aria-labelledby="category-reverse-source-title">
-        <h3 id="category-reverse-source-title">来源</h3>
+      <section aria-labelledby={sourceTitle}>
+        <h3 id={sourceTitle}>来源</h3>
         <p className="muted">每次选择一张图。</p>
         <div className="category-reverse-source-actions">
           <button type="button" className="button" aria-pressed={source?.kind==='current'&&source.id===currentAsset?.id}
@@ -215,8 +222,8 @@ export function CategoryReversePanel({state,presetCategories=[],onDraftChanged,o
         </figure>:<p className="muted">{source?'所选来源已不可用。':'尚未选择来源。'}</p>}
       </section>
 
-      <section aria-labelledby="category-reverse-choices-title">
-        <h3 id="category-reverse-choices-title">分类与输出</h3>
+      <section aria-labelledby={choicesTitle}>
+        <h3 id={choicesTitle}>分类与输出</h3>
         <label className="check">
           <input type="checkbox" checked={includeOverallPrompt} onChange={event=>{setIncludeOverallPrompt(event.target.checked);setChecked(undefined);}}/>
           整体提示词反推
@@ -271,8 +278,8 @@ export function CategoryReversePanel({state,presetCategories=[],onDraftChanged,o
         </div>
       </section>
 
-      <section aria-labelledby="category-reverse-results-title">
-        <h3 id="category-reverse-results-title">结果</h3>
+      <section aria-labelledby={resultsTitle}>
+        <h3 id={resultsTitle}>结果</h3>
         <div className="category-reverse-modes" role="group" aria-label="结果视图">
           <button type="button" className="button small" aria-pressed={view==='category'} onClick={()=>setView('category')}>分类素材</button>
           <button type="button" className="button small" aria-pressed={view==='overall'} onClick={()=>setView('overall')}>提示词结果</button>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>人物、素材与分类处置 · 体验版配置原型</title>
+<style>
+:root {
+  color-scheme: dark;
+  --canvas: #19181d; --surface: #242329; --text: #f2eff5; --muted: #c5bccd;
+  --line: #514957; --accent: #dfb2ff; --selected: #32253d; --radius: 12px;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --canvas: #f6f2f7; --surface: #fffaff; --text: #261e2b; --muted: #5a4b61;
+    --line: #cabbd0; --accent: #793b9d; --selected: #f0dbf9;
+  }
+}
+* { box-sizing: border-box }
+body { margin: 0; color: var(--text); background: var(--canvas); font: 1rem/1.55 "Segoe UI", "Microsoft YaHei", sans-serif }
+main, header { max-width: 68rem; margin: auto; padding: 1.35rem clamp(1rem, 4vw, 3rem) }
+header { padding-bottom: 0 }
+header p, .subtle, caption { color: var(--muted) }
+h1, h2, h3, p { margin: 0 0 .68rem }
+h1 { font-size: clamp(1.45rem, 4vw, 2rem) }
+h2 { font-size: 1.45rem }
+nav, .controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem }
+nav a, button, summary, input {
+  font: inherit; padding: .55rem .75rem; border: 1px solid var(--line); color: var(--text);
+  border-radius: .5rem; background: var(--surface)
+}
+nav a { text-decoration: none }
+nav a[aria-current="page"] { background: var(--selected); border-color: var(--accent) }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px }
+.page, article, details { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface) }
+.page { padding: clamp(.85rem, 3vw, 1.6rem) }
+.layout, .tiles { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)) }
+.tiles { margin: .8rem 0 }
+article, details { padding: .8rem }
+article:has([aria-pressed="true"]) { border-color: var(--accent) }
+button, summary { cursor: pointer }
+input { width: min(100%, 22rem); margin: .1rem }
+summary { margin-bottom: .5rem }
+[hidden] { display: none !important }
+ul { margin: .45rem 0; padding-inline-start: 1.3rem }
+.preview { display: block; margin-bottom: .65rem; padding: .4rem; border: 1px dashed var(--line); border-radius: .35rem; color: var(--muted); font-size: .88rem }
+table { border-collapse: collapse; width: 100%; text-align: left; overflow-wrap: anywhere }
+th, td { padding: .45rem; border-bottom: 1px solid var(--line); vertical-align: top }
+caption { text-align: left; margin-bottom: .45rem }
+</style>
+</head>
+<body>
+<header>
+ <h1>人物、素材与分类处置</h1>
+ <p>配置审核原型，使用合成条目。此页只演示导航、检索和查看，采用、派发和保存规则见各分项。</p>
+ <nav aria-label="查看分项">
+  <a href="#p10">人物卡</a>
+  <a href="#p11">我的资产</a>
+  <a href="#p03">分类反推结果</a>
+ </nav>
+</header>
+<main>
+ <section id="p10" class="page" aria-labelledby="p10-title">
+  <h2 id="p10-title" tabindex="-1">人物卡</h2>
+  <div class="layout">
+   <article><span class="preview">合成人物占位</span><h3>示例人物 A</h3><p class="subtle">主原照 A1 · 参与创作 A2 · 已确认三视图第 2 版</p>
+    <details><summary>查看原照和版本关系</summary><ul>
+     <li>原照 A1 · 制作三视图所用的主原照</li>
+     <li>原照 A2 · 已选为创作参考</li>
+     <li>第 2 版 · 已确认，当前未选作创作参考</li>
+    </ul></details>
+   </article>
+   <article><h3>全身参考预审</h3><p>原人物卡内的临时查看。退出后清理三张图片及其预审依据。</p>
+    <details><summary>查看预审视角</summary><ul><li>正面 · 头足完整</li><li>侧面 · 记录人物自身左右</li><li>背面 · 确认头、足与可见背部衣件</li></ul></details>
+    <p class="subtle">持久化全身参考、新身体或表情制作待宿主映射。</p>
+   </article>
+  </div>
+ </section>
+ <section id="p11" class="page" aria-labelledby="p11-title" hidden>
+  <h2 id="p11-title" tabindex="-1">我的资产</h2>
+  <div class="controls"><label for="asset-search">搜索本地示例</label><input id="asset-search" type="search" autocomplete="off"><p id="search-status" role="status"></p></div>
+  <div class="tiles">
+   <article data-asset="窗边 素材 本地 a100"><span class="preview">合成图片占位</span><h3>窗边</h3><p>本地素材 · A100</p><details><summary>查看引用状态</summary><p>已选素材。用途为样片参考，参与发送由本次任务单独确定。</p></details></article>
+   <article data-asset="窗边 白模 加工 a105"><span class="preview">合成图片占位</span><h3>窗边</h3><p>白模 · 加工结果 · A105</p><details><summary>查看引用状态</summary><p>可按已支持的白模槽加入原工作台。归档已选，实际上传未知。</p></details></article>
+  </div>
+  <details><summary>外部素材许可</summary><p>PoseWear · 场景 E001。所选视角的逐图用途许可待核，当前只展示目录证据。</p></details>
+ </section>
+ <section id="p03" class="page" aria-labelledby="p03-title" hidden>
+  <h2 id="p03-title" tabindex="-1">分类反推结果</h2>
+  <table>
+   <caption>同一合成来源的资产处置边界</caption>
+   <thead><tr><th scope="col">产物</th><th scope="col">存为素材</th><th scope="col">加入参考</th><th scope="col">采用参数</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">白模图片</th><td>按当前权限确认</td><td>已有保存或同批保存后可用</td><td>图片无字段目标</td></tr>
+    <tr><th scope="row">妆容文字</th><td>按当前权限确认</td><td>文字无图片槽</td><td>仅限已映射且未锁字段</td></tr>
+   </tbody>
+  </table>
+  <p>加入参考不会勾选本次发送。</p>
+  <details><summary>查看来源与历史</summary><p>原始反推指令、实际发送提示词、真实返回描述按原尝试和逐段用途展示。历史查看零模型请求。</p></details>
+  <p class="subtle">正式远端分类报价与授权待接。原整体配方和旧反推入口继续保留。</p>
+ </section>
+</main>
+<script>
+const sections = [...document.querySelectorAll('main section')];
+const links = [...document.querySelectorAll('nav a')];
+function showSection(moveFocus) {
+  const id = sections.some(section => '#' + section.id === location.hash) ? location.hash.slice(1) : 'p10';
+  for (const section of sections) section.hidden = section.id !== id;
+  for (const link of links) {
+    if (link.hash === '#' + id) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  if (moveFocus) document.querySelector('#' + id + ' h2').focus();
+}
+const search = document.querySelector('#asset-search');
+const records = [...document.querySelectorAll('[data-asset]')];
+function filterAssets() {
+  const query = search.value.trim().toLowerCase();
+  for (const record of records) record.hidden = !record.dataset.asset.includes(query);
+  const count = records.filter(record => !record.hidden).length;
+  document.querySelector('#search-status').textContent = count ? count + ' 条素材' : '无匹配素材';
+}
+search.addEventListener('input', filterAssets);
+addEventListener('hashchange', () => showSection(true));
+showSection(false);
+filterAssets();
+</script>
+</body>
+</html>
