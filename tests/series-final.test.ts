@@ -1,0 +1,122 @@
+import 'fake-indexeddb/auto';
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {applySharedStoryboard,readSharedStoryboard,sharedStoryboard,sharedStoryboardChanges} from '../src/shared/storyboard-shared';
+import {draftSignature} from '../src/shared/draft-comparison';
+import {seriesCandidates} from '../src/shared/storyboard-history';
+import {newStoryboard,storyboardPresets} from '../src/shared/storyboard-presets';
+import {freezeStoryboard} from '../src/shared/storyboard';
+import type {SeriesFinalReceipt,SeriesFinalReview} from '../src/shared/series-final';
+import type {Job,Snapshot} from '../src/shared/types';
+import {retainsSeriesFinalAsset,seriesFinalRequest} from '../src/background/series-final';
+import {Store} from '../src/background/store';
+
+function windowPlan(){return newStoryboard(storyboardPresets[0]);}
+
+test('shared storyboard imports selected conditions, protects locks and keeps shot identity',()=>{
+ const current=windowPlan();
+ const incoming=windowPlan();
+ incoming.brief.theme='新命题';
+ incoming.brief.facts.scene={text:'另一个场景',locked:false};
+ incoming.brief.facts.effect={text:'背光效果',locked:true};
+ const file=sharedStoryboard(incoming);
+ const source=readSharedStoryboard(JSON.parse(JSON.stringify({...file,shots:incoming.shots,assetId:'other'})),current);
+ assert.deepEqual(Object.keys(source),['kind','schema','brief']);
+ assert.equal(source.brief.name,'');
+ const expected=draftSignature(current)!;
+ const differences=sharedStoryboardChanges(current,source);
+ assert.equal(differences.find(item=>item.key==='scene')?.locked,true);
+ assert.throws(()=>applySharedStoryboard(current,source,['scene'],expected),/锁定/);
+ const updated=applySharedStoryboard(current,source,['theme','effect'],expected);
+ assert.equal(updated.brief.theme,'新命题');
+ assert.deepEqual(updated.brief.facts.scene,current.brief.facts.scene);
+ assert.deepEqual(updated.brief.facts.effect,{text:'背光效果',locked:false});
+ assert.equal(updated.id,current.id);
+ assert.equal(updated.revision,current.revision+1);
+ assert.deepEqual(updated.shots,current.shots);
+ assert.throws(()=>applySharedStoryboard(updated,source,['theme'],expected),/已经变化/);
+});
+
+async function fixture(){
+ const name='series-final-'+crypto.randomUUID();
+ const db=new Store(name);
+ const other=new Store(name);
+ const plan=windowPlan();
+ const [first,second]=freezeStoryboard(plan);
+ async function save(id:string,shot=first,anchor?:string){
+  const snapshot:Snapshot={mode:'reference',ratio:'3:4',count:1,batch:'series',prompt:'source',
+   variables:{},preserve:[],storyboard:shot,...(anchor?{parentCreationId:anchor}:{})};
+  const job:Job={id:'job-'+id,groupId:'group',snapshot,kind:'generate',status:'done',stage:'done',index:0,
+   createdAt:1,updatedAt:1,resultIds:['asset-'+id],nativeId:'attempt-'+id};
+  const blob=new Blob([id],{type:'image/png'});
+  await db.put('jobs',job);
+  await db.put('creations',{id,jobId:job.id,assetId:'asset-'+id,createdAt:1,snapshot,prompt:'source',actualReferenceIds:[]});
+  await db.saveAsset({id:'asset-'+id,kind:'result',name:id,mime:blob.type,width:1,height:1,size:blob.size,
+   creationId:id,createdAt:1,favorite:false,tags:[],collection:'',blob,thumb:blob});
+ }
+ await save('first');
+ await save('second');
+ await save('other-shot',second,'first');
+ const target={planId:plan.id,shotId:first.shot.id};
+ const read=(creationId?:string)=>seriesFinalRequest(db,{op:'read',...target,creationId}) as Promise<SeriesFinalReview>;
+ const select=async(creationId:string,requestId:string)=>{
+  const view=await read(creationId);
+  return {op:'select',...target,creationId,requestId,creationVersion:view.candidate!.creationVersion,
+   expectedReviewRevision:view.reviewRevision};
+ };
+ return {db,other,first,read,select,close:async()=>{await Promise.all([db.close(),other.close()]);}};
+}
+
+test('formal selection keeps original jobs and candidate ancestry, and confirms replacement against the review revision',async()=>{
+ const f=await fixture();
+ try{
+  const before={jobs:await f.db.all('jobs'),work:await f.db.all('creations'),assets:await f.db.all('assets')};
+  assert.equal(seriesCandidates(f.first,before.work,before.jobs,before.assets).length,2);
+  const start=await f.select('first','first-request');
+  const competing=await f.select('second','competing-request');
+  const result=await seriesFinalRequest(f.db,start) as SeriesFinalReceipt;
+  assert.equal(result.selection.reviewRevision,1);
+  assert.equal(result.selection.jobId,'job-first');
+  assert.deepEqual(await seriesFinalRequest(f.other,start),result);
+  await assert.rejects(seriesFinalRequest(f.other,competing),/已变化/);
+  await assert.rejects(f.read('other-shot'),/找不到/);
+  const replacement=await f.select('second','replace-request');
+  const replaced=await seriesFinalRequest(f.other,replacement) as SeriesFinalReceipt;
+  assert.equal(replaced.selection.reviewRevision,2);
+  assert.deepEqual(replaced.previousSelection,result.selection);
+  assert.equal((await f.read()).selection?.creationId,'second');
+  const rows=await f.db.all('meta');
+  assert.equal(retainsSeriesFinalAsset(rows,'asset-first'),true);
+  assert.equal(retainsSeriesFinalAsset(rows,'asset-second'),true);
+  assert.equal(retainsSeriesFinalAsset(rows,'asset-other-shot'),false);
+  assert.deepEqual(await f.db.all('jobs'),before.jobs);
+  assert.deepEqual(await f.db.all('creations'),before.work);
+  assert.deepEqual(await f.db.all('assets'),before.assets);
+  assert.deepEqual(await seriesFinalRequest(f.db,start),result);
+  assert.equal((await f.read()).selection?.creationId,'second');
+  const reverted=await seriesFinalRequest(f.db,await f.select('first','restore-original')) as SeriesFinalReceipt;
+  assert.equal(reverted.selection.reviewRevision,3);
+  assert.equal(reverted.selection.creationVersion,result.selection.creationVersion);
+ }finally{await f.close();}
+});
+
+test('formal selection permits one concurrent write and rejects an unavailable or changed candidate',async()=>{
+ const f=await fixture();
+ try{
+  const a=await f.select('first','a'),b=await f.select('second','b');
+  const race=await Promise.allSettled([seriesFinalRequest(f.db,a),seriesFinalRequest(f.other,b)]);
+  assert.equal(race.filter(item=>item.status==='fulfilled').length,1);
+  assert.equal((await f.read()).reviewRevision,1);
+  const revoked=await f.select('second','revoked');
+  const write=f.db.write.bind(f.db);
+  f.db.write=async ops=>{
+   await f.other.mutate('assets','asset-second',asset=>({...asset!,deletedAt:7}));
+   return write(ops);
+  };
+  await assert.rejects(seriesFinalRequest(f.db,revoked),/已变化/);
+  assert.equal((await f.read()).reviewRevision,1);
+  await assert.rejects(f.read('second'),/找不到/);
+  await f.other.mutate('jobs','job-first',job=>({...job!,resultIds:['asset-first','other']}));
+  await assert.rejects(f.read('first'),/找不到/);
+ }finally{await f.close();}
+});
