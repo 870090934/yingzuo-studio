@@ -224,6 +224,31 @@ try{
   const afterInspector=await send('state');
   for(const key of ['draft','jobs','creations','assets','templates','prefs'])
     assert.deepEqual(afterInspector[key],diffBaseline[key],key+' changed in the expanded work inspector');
+  let formalSelection;
+  if(process.argv.includes('--series-final-rpc')){
+    const [original,replacement]=sameShot;
+    const scope={planId:shots[0].planId,shotId:shots[0].shot.id};
+    const request=(fields)=>send('series.finalSelection',{request:{...scope,...fields}});
+    const prepare=async(creation,requestId)=>{
+      const view=await request({op:'read',creationId:creation.id});
+      return {op:'select',creationId:creation.id,creationVersion:view.candidate.creationVersion,
+        expectedReviewRevision:view.reviewRevision,requestId};
+    };
+    const startRequest=await prepare(original,'first-pick');
+    const stale=await prepare(replacement,'stale-pick');
+    const start=await request(startRequest);
+    await assert.rejects(request(stale),/已变化|重新核对/);
+    const selected=await request(await prepare(replacement,'replacement-pick'));
+    assert.deepEqual(selected.previousSelection,start.selection);
+    assert.equal(selected.selection.jobId,replacement.jobId);
+    assert.deepEqual(await request({op:'check',requestId:'first-pick'}),start);
+    assert.equal(await request({op:'check',requestId:'unrecorded'}),null);
+    assert.equal((await request({op:'read'})).selection.creationId,replacement.id);
+    const afterSelection=await send('state');
+    for(const key of ['draft','jobs','creations','assets','templates','prefs'])
+      assert.deepEqual(afterSelection[key],diffBaseline[key],key+' changed in formal selection');
+    formalSelection={first:start.selection,latest:selected.selection,originalReceiptRecovered:true};
+  }
   assert.deepEqual(external,[]);
   assert.deepEqual(errors,[]);
   await writeFile(join(out,'evidence.json'),JSON.stringify({
@@ -233,6 +258,7 @@ try{
     linkedSceneConflictShown:true,expandedInspectorUsesSameReview:true,
     localSharedFile:{selectedConditionApplied:true,localLockPreserved:true,exportContainsNoShot:true},
     sequentialCandidates:sameShot.map(item=>({creationId:item.id,jobId:item.jobId})),
+    formalSelection,
     sourceShots:shots.map(shot=>({position:shot.position,shotId:shot.shot.id,planId:shot.planId})),
     continuation:{position:child.snapshot.storyboard.position,parentMatches:true,sourceMatches:true},unknownTransportShown:true,
   },null,2)+'\n');
