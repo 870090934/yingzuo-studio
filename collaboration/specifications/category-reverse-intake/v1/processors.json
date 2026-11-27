@@ -7,170 +7,250 @@
       "group": "结构参考",
       "revision": 1,
       "sourceCount": 1,
-      "outputCount": 1,
-      "result": "validated-image",
-      "hostJobKind": "white",
-      "capability": "existing-image-path/new-classification-required",
+      "outputCount": "one per requested track",
+      "result": {
+        "image": "validated-image",
+        "text": "validated-category-description"
+      },
+      "capability": {
+        "image": "existing-image-path/new-classification-required",
+        "text": "category-specific-visual-extraction/adapter-not-registered",
+        "both": "requires explicit single-call or two-call route evidence"
+      },
       "templateRef": "professional/templates.json#white",
-      "metadataOnly": [
-        "evidence",
-        "limitations",
-        "sourceLink"
-      ],
-      "mayAutoApply": false
+      "mayAutoApply": false,
+      "imageJobKind": "white",
+      "textJobKind": null,
+      "provenanceSegments": [
+        "originalInstruction",
+        "submittedPrompt",
+        "returnedDescription"
+      ]
     },
     {
       "categoryId": "sketch",
       "group": "结构参考",
       "revision": 1,
       "sourceCount": 1,
-      "outputCount": 1,
-      "result": "validated-image",
-      "hostJobKind": "sketch",
-      "capability": "existing-image-path/new-classification-required",
+      "outputCount": "one per requested track",
+      "result": {
+        "image": "validated-image",
+        "text": "validated-category-description"
+      },
+      "capability": {
+        "image": "existing-image-path/new-classification-required",
+        "text": "category-specific-visual-extraction/adapter-not-registered",
+        "both": "requires explicit single-call or two-call route evidence"
+      },
       "templateRef": "professional/templates.json#sketch",
-      "metadataOnly": [
-        "evidence",
-        "limitations",
-        "sourceLink"
-      ],
-      "mayAutoApply": false
+      "mayAutoApply": false,
+      "imageJobKind": "sketch",
+      "textJobKind": null,
+      "provenanceSegments": [
+        "originalInstruction",
+        "submittedPrompt",
+        "returnedDescription"
+      ]
     },
     {
       "categoryId": "wardrobe",
       "group": "人物造型",
       "revision": 1,
       "sourceCount": 1,
-      "outputCount": 1,
-      "result": "validated-image",
-      "hostJobKind": null,
-      "capability": "blocked-until-independent-image-adapter-verified",
+      "outputCount": "one per requested track",
+      "result": {
+        "image": "validated-image",
+        "text": "validated-category-description"
+      },
+      "capability": {
+        "image": "blocked-until-independent-image-adapter-verified",
+        "text": "category-specific-visual-extraction/adapter-not-registered",
+        "both": "requires explicit single-call or two-call route evidence"
+      },
       "templateRef": "professional/templates.json#wardrobe",
-      "metadataOnly": [
-        "evidence",
-        "limitations",
-        "sourceLink"
-      ],
-      "mayAutoApply": false
+      "mayAutoApply": false,
+      "imageJobKind": null,
+      "textJobKind": null,
+      "provenanceSegments": [
+        "originalInstruction",
+        "submittedPrompt",
+        "returnedDescription"
+      ]
     },
     {
       "categoryId": "hair",
       "group": "人物造型",
       "revision": 1,
       "sourceCount": 1,
-      "outputCount": 1,
-      "result": "validated-image",
-      "hostJobKind": null,
-      "capability": "blocked-until-independent-image-adapter-verified",
+      "outputCount": "one per requested track",
+      "result": {
+        "image": "validated-image",
+        "text": "validated-category-description"
+      },
+      "capability": {
+        "image": "blocked-until-independent-image-adapter-verified",
+        "text": "category-specific-visual-extraction/adapter-not-registered",
+        "both": "requires explicit single-call or two-call route evidence"
+      },
       "templateRef": "professional/templates.json#hair",
-      "metadataOnly": [
-        "evidence",
-        "limitations",
-        "sourceLink"
-      ],
-      "mayAutoApply": false
+      "mayAutoApply": false,
+      "imageJobKind": null,
+      "textJobKind": null,
+      "provenanceSegments": [
+        "originalInstruction",
+        "submittedPrompt",
+        "returnedDescription"
+      ]
     },
     {
       "categoryId": "makeup",
       "group": "人物造型",
       "revision": 1,
       "sourceCount": 1,
-      "outputCount": 1,
-      "result": "validated-image",
-      "hostJobKind": null,
-      "capability": "blocked-until-independent-image-adapter-verified",
+      "outputCount": "one per requested track",
+      "result": {
+        "image": "validated-image",
+        "text": "validated-category-description"
+      },
+      "capability": {
+        "image": "blocked-until-independent-image-adapter-verified",
+        "text": "category-specific-visual-extraction/adapter-not-registered",
+        "both": "requires explicit single-call or two-call route evidence"
+      },
       "templateRef": "professional/templates.json#makeup",
-      "metadataOnly": [
-        "evidence",
-        "limitations",
-        "sourceLink"
-      ],
-      "mayAutoApply": false
+      "mayAutoApply": false,
+      "imageJobKind": null,
+      "textJobKind": null,
+      "provenanceSegments": [
+        "originalInstruction",
+        "submittedPrompt",
+        "returnedDescription"
+      ]
     },
     {
       "categoryId": "pose",
       "group": "人物演绎",
       "revision": 1,
       "sourceCount": 1,
-      "outputCount": 1,
-      "result": "validated-image",
-      "hostJobKind": null,
-      "capability": "blocked-until-independent-image-adapter-verified",
+      "outputCount": "one per requested track",
+      "result": {
+        "image": "validated-image",
+        "text": "validated-category-description"
+      },
+      "capability": {
+        "image": "blocked-until-independent-image-adapter-verified",
+        "text": "category-specific-visual-extraction/adapter-not-registered",
+        "both": "requires explicit single-call or two-call route evidence"
+      },
       "templateRef": "professional/templates.json#pose",
-      "metadataOnly": [
-        "evidence",
-        "limitations",
-        "sourceLink"
-      ],
-      "mayAutoApply": false
+      "mayAutoApply": false,
+      "imageJobKind": null,
+      "textJobKind": null,
+      "provenanceSegments": [
+        "originalInstruction",
+        "submittedPrompt",
+        "returnedDescription"
+      ]
     },
     {
       "categoryId": "scene",
       "group": "画面元素",
       "revision": 1,
       "sourceCount": 1,
-      "outputCount": 1,
-      "result": "validated-image",
-      "hostJobKind": null,
-      "capability": "blocked-until-independent-image-adapter-verified",
+      "outputCount": "one per requested track",
+      "result": {
+        "image": "validated-image",
+        "text": "validated-category-description"
+      },
+      "capability": {
+        "image": "blocked-until-independent-image-adapter-verified",
+        "text": "category-specific-visual-extraction/adapter-not-registered",
+        "both": "requires explicit single-call or two-call route evidence"
+      },
       "templateRef": "professional/templates.json#scene",
-      "metadataOnly": [
-        "evidence",
-        "limitations",
-        "sourceLink"
-      ],
-      "mayAutoApply": false
+      "mayAutoApply": false,
+      "imageJobKind": null,
+      "textJobKind": null,
+      "provenanceSegments": [
+        "originalInstruction",
+        "submittedPrompt",
+        "returnedDescription"
+      ]
     },
     {
       "categoryId": "prop",
       "group": "画面元素",
       "revision": 1,
       "sourceCount": 1,
-      "outputCount": 1,
-      "result": "validated-image",
-      "hostJobKind": null,
-      "capability": "blocked-until-independent-image-adapter-verified",
+      "outputCount": "one per requested track",
+      "result": {
+        "image": "validated-image",
+        "text": "validated-category-description"
+      },
+      "capability": {
+        "image": "blocked-until-independent-image-adapter-verified",
+        "text": "category-specific-visual-extraction/adapter-not-registered",
+        "both": "requires explicit single-call or two-call route evidence"
+      },
       "templateRef": "professional/templates.json#prop",
-      "metadataOnly": [
-        "evidence",
-        "limitations",
-        "sourceLink"
-      ],
-      "mayAutoApply": false
+      "mayAutoApply": false,
+      "imageJobKind": null,
+      "textJobKind": null,
+      "provenanceSegments": [
+        "originalInstruction",
+        "submittedPrompt",
+        "returnedDescription"
+      ]
     },
     {
       "categoryId": "lighting",
       "group": "画面元素",
       "revision": 1,
       "sourceCount": 1,
-      "outputCount": 1,
-      "result": "validated-image",
-      "hostJobKind": null,
-      "capability": "blocked-until-independent-image-adapter-verified",
+      "outputCount": "one per requested track",
+      "result": {
+        "image": "validated-image",
+        "text": "validated-category-description"
+      },
+      "capability": {
+        "image": "blocked-until-independent-image-adapter-verified",
+        "text": "category-specific-visual-extraction/adapter-not-registered",
+        "both": "requires explicit single-call or two-call route evidence"
+      },
       "templateRef": "professional/templates.json#lighting",
-      "metadataOnly": [
-        "evidence",
-        "limitations",
-        "sourceLink"
-      ],
-      "mayAutoApply": false
+      "mayAutoApply": false,
+      "imageJobKind": null,
+      "textJobKind": null,
+      "provenanceSegments": [
+        "originalInstruction",
+        "submittedPrompt",
+        "returnedDescription"
+      ]
     },
     {
       "categoryId": "composition",
       "group": "画面元素",
       "revision": 1,
       "sourceCount": 1,
-      "outputCount": 1,
-      "result": "validated-image",
-      "hostJobKind": null,
-      "capability": "blocked-until-independent-image-adapter-verified",
+      "outputCount": "one per requested track",
+      "result": {
+        "image": "validated-image",
+        "text": "validated-category-description"
+      },
+      "capability": {
+        "image": "blocked-until-independent-image-adapter-verified",
+        "text": "category-specific-visual-extraction/adapter-not-registered",
+        "both": "requires explicit single-call or two-call route evidence"
+      },
       "templateRef": "professional/templates.json#composition",
-      "metadataOnly": [
-        "evidence",
-        "limitations",
-        "sourceLink"
-      ],
-      "mayAutoApply": false
+      "mayAutoApply": false,
+      "imageJobKind": null,
+      "textJobKind": null,
+      "provenanceSegments": [
+        "originalInstruction",
+        "submittedPrompt",
+        "returnedDescription"
+      ]
     }
   ],
   "overall": {
@@ -210,7 +290,14 @@
     "provider",
     "requestedModel",
     "budgetDecision",
-    "createdAt"
+    "createdAt",
+    "requestedTracks",
+    "effectiveMode",
+    "modeOrigin",
+    "callPlan",
+    "outputSetId",
+    "sourceRevision",
+    "resolvedRecipeVariables-if-overall"
   ],
   "operations": {
     "preview": {
@@ -239,7 +326,8 @@
         "terminal-or-proven-never-sent",
         "new-approval"
       ],
-      "siblingSubmissions": 0
+      "siblingSubmissions": 0,
+      "checkTrack": true
     },
     "accept": {
       "dispositions": [
@@ -258,6 +346,12 @@
         "unique output relation",
         "authority and draft revision"
       ]
+    },
+    "preflightAfterResult": {
+      "preview-disposition": "resolve current trusted target and rights",
+      "preview-apply-overall": "compare selected result with current same-source draft",
+      "preview-undo-overall": "compare current field generation with original receipt",
+      "preview-retry-one": "bind previous call and failed track; check terminal status, route, quote and approval"
     }
   },
   "attemptStates": {
@@ -303,5 +397,31 @@
     "dismissed": [],
     "failed": [],
     "cancelled": []
-  }
+  },
+  "modePolicy": {
+    "globalMode": [
+      "text",
+      "image",
+      "both"
+    ],
+    "initialGlobalMode": "image",
+    "initialPolicy": "use saved panel preference if supported; otherwise image is a provisional UI fallback, never an approval",
+    "overrideAddress": "categoryId",
+    "resolved": "overrides[categoryId] ?? globalMode",
+    "reset": "delete override",
+    "onGlobalChange": "retain explicit overrides even if equal to old default",
+    "onPanelToggle": "retain",
+    "onDeselection": "dormant in local session, excluded from requests",
+    "overallIndependent": true
+  },
+  "outputIdentity": [
+    "batchId",
+    "childId",
+    "outputSetId",
+    "track",
+    "outputId",
+    "outputRevision",
+    "callId",
+    "attemptId"
+  ]
 }

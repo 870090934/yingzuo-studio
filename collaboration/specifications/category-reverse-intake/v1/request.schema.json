@@ -10,7 +10,9 @@
         "sourceAssetId",
         "categories",
         "includeOverallPrompt",
-        "selectedRecipe"
+        "selectedRecipe",
+        "globalMode",
+        "overrides"
       ],
       "properties": {
         "op": {
@@ -60,12 +62,50 @@
                   "minLength": 1
                 },
                 "revision": {
-                  "type": "string",
-                  "minLength": 1
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "variables": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "description": "仅面板本次显式设置的变量；宿主按真实模板修订校验键，并冻结展开后的完整值，不写全局偏好。"
                 }
               }
             }
           ]
+        },
+        "globalMode": {
+          "enum": [
+            "text",
+            "image",
+            "both"
+          ]
+        },
+        "overrides": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "white",
+              "sketch",
+              "wardrobe",
+              "hair",
+              "makeup",
+              "pose",
+              "scene",
+              "prop",
+              "lighting",
+              "composition"
+            ]
+          },
+          "additionalProperties": {
+            "enum": [
+              "text",
+              "image",
+              "both"
+            ]
+          }
         }
       },
       "allOf": [
@@ -91,6 +131,206 @@
             "properties": {
               "selectedRecipe": {
                 "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "overrides": {
+                "required": [
+                  "white"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "categories": {
+                "contains": {
+                  "const": "white"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "overrides": {
+                "required": [
+                  "sketch"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "categories": {
+                "contains": {
+                  "const": "sketch"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "overrides": {
+                "required": [
+                  "wardrobe"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "categories": {
+                "contains": {
+                  "const": "wardrobe"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "overrides": {
+                "required": [
+                  "hair"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "categories": {
+                "contains": {
+                  "const": "hair"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "overrides": {
+                "required": [
+                  "makeup"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "categories": {
+                "contains": {
+                  "const": "makeup"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "overrides": {
+                "required": [
+                  "pose"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "categories": {
+                "contains": {
+                  "const": "pose"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "overrides": {
+                "required": [
+                  "scene"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "categories": {
+                "contains": {
+                  "const": "scene"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "overrides": {
+                "required": [
+                  "prop"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "categories": {
+                "contains": {
+                  "const": "prop"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "overrides": {
+                "required": [
+                  "lighting"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "categories": {
+                "contains": {
+                  "const": "lighting"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "overrides": {
+                "required": [
+                  "composition"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "categories": {
+                "contains": {
+                  "const": "composition"
+                }
               }
             }
           }
@@ -179,7 +419,8 @@
         "operationId",
         "childId",
         "previousAttemptId",
-        "previewDigest"
+        "previewDigest",
+        "callId"
       ],
       "properties": {
         "op": {
@@ -200,6 +441,10 @@
         "previewDigest": {
           "type": "string",
           "pattern": "^[a-f0-9]{64}$"
+        },
+        "callId": {
+          "type": "string",
+          "minLength": 1
         }
       }
     },
@@ -269,13 +514,13 @@
           "enum": [
             "view",
             "copy",
-            "save"
+            "save-with-asset"
           ]
         },
         "segment": {
           "enum": [
             "originalInstruction",
-            "sentPrompt",
+            "submittedPrompt",
             "returnedDescription"
           ]
         }
@@ -369,6 +614,109 @@
         "previewDigest": {
           "type": "string",
           "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "outputId",
+        "outputRevision",
+        "disposition"
+      ],
+      "properties": {
+        "op": {
+          "const": "preview-disposition"
+        },
+        "outputId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outputRevision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "disposition": {
+          "enum": [
+            "save",
+            "reference",
+            "save-and-reference"
+          ]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "outputId",
+        "resultRevision"
+      ],
+      "properties": {
+        "op": {
+          "const": "preview-apply-overall"
+        },
+        "outputId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resultRevision": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "applyReceiptId"
+      ],
+      "properties": {
+        "op": {
+          "const": "preview-undo-overall"
+        },
+        "applyReceiptId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "childId",
+        "previousAttemptId",
+        "callId",
+        "track"
+      ],
+      "properties": {
+        "op": {
+          "const": "preview-retry-one"
+        },
+        "childId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "previousAttemptId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "callId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "track": {
+          "enum": [
+            "text",
+            "image"
+          ]
         }
       }
     }

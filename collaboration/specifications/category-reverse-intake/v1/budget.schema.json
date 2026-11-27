@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "逐分类冻结与授权计量",
+  "title": "单次实际调用的冻结参数与预算",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -15,7 +15,11 @@
     "quote",
     "grantRef",
     "sendEligibility",
-    "childKind"
+    "childKind",
+    "callId",
+    "attemptId",
+    "outputSetId",
+    "tracks"
   ],
   "properties": {
     "childId": {
@@ -133,11 +137,13 @@
               },
               "quotedAt": {
                 "type": "string",
-                "minLength": 1
+                "minLength": 1,
+                "format": "date-time"
               },
               "expiresAt": {
                 "type": "string",
-                "minLength": 1
+                "minLength": 1,
+                "format": "date-time"
               }
             }
           },
@@ -172,9 +178,33 @@
     },
     "childKind": {
       "enum": [
-        "category-image",
+        "category",
         "overall-prompt"
       ]
+    },
+    "callId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "attemptId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "outputSetId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tracks": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "text",
+          "image"
+        ]
+      }
     }
   },
   "allOf": [
@@ -198,6 +228,24 @@
                 "const": "known"
               }
             }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "childKind": {
+            "const": "overall-prompt"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "tracks": {
+            "const": [
+              "text"
+            ]
           }
         }
       }

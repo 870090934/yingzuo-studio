@@ -10,7 +10,7 @@
     "id": "CR02",
     "area": "A02",
     "input": "仅线稿、仅整体、整体＋线稿、空选",
-    "expected": "前三种分别1、1、2个独立子项；空选零排队。分类均返回独立图像。",
+    "expected": "空选零排队；仅整体一个原反推项。单分类或并选时，分类以有效模式及实际调用计划预检，整体独立。",
     "status": "NOT_RUN_PRODUCT"
   },
   {
@@ -24,14 +24,14 @@
     "id": "CR04",
     "area": "A03",
     "input": "十个分类在四组内各选一次",
-    "expected": "逐项读模板/图像能力；两条原加工路径可复用，八项无实证时各自阻断，不降级为文字。",
+    "expected": "逐类/模式/通道核对；未映射项阻断，不自动降级。两条旧加工图路径和 V2 解析器各自只证明原能力。",
     "status": "NOT_RUN_PRODUCT"
   },
   {
     "id": "CR05",
     "area": "A03",
     "input": "拼图、无字节或错误 MIME、失败回执",
-    "expected": "拒绝冒充单一分类图；不裁切；不自动加发描述请求。",
+    "expected": "只在已选择的图轨拒绝无效图；图轨不能由文字或裁切顶替。未请求文字时不额外派发。",
     "status": "NOT_RUN_PRODUCT"
   },
   {
@@ -151,6 +151,62 @@
     "area": "A08",
     "input": "合成图并选两项，以本地捕获核对",
     "expected": "同一来源字节，按任务不同指令、模型、类型和真实回执各自冻结，不附人物卡和其他样片。",
+    "status": "NOT_RUN_PRODUCT"
+  },
+  {
+    "id": "CR23",
+    "area": "A03",
+    "input": "全局 text，服装显式 image，其余继承；切高级再返回",
+    "expected": "只展示已选类的高级设置；仅服装有覆盖摘要。全局改为 both 后服装仍 image，其余变 both。",
+    "status": "NOT_RUN_PRODUCT"
+  },
+  {
+    "id": "CR24",
+    "area": "A03",
+    "input": "显式值等于全局值，后改全局，再点恢复全局",
+    "expected": "显式覆盖留存直至删除覆盖键；恢复后跟随新全局。",
+    "status": "NOT_RUN_PRODUCT"
+  },
+  {
+    "id": "CR25",
+    "area": "A03",
+    "input": "取消勾选带覆盖的类别，提交或切换高级",
+    "expected": "不展示或派发该类别；恢复勾选按明示的本会话策略恢复其覆盖。",
+    "status": "NOT_RUN_PRODUCT"
+  },
+  {
+    "id": "CR26",
+    "area": "A03",
+    "input": "仅分类文字，图中目标不可见",
+    "expected": "输出真实观察或说明无法判断；指令/执行文本、模板说明均不能充当成功文字结果。",
+    "status": "NOT_RUN_PRODUCT"
+  },
+  {
+    "id": "CR27",
+    "area": "A06",
+    "input": "双轨仅一项成功；另项未知",
+    "expected": "独立 outputId 共享 outputSetId，按各轨权限验收、保存与查询；不整组重做或将成功计为双轨。",
+    "status": "NOT_RUN_PRODUCT"
+  },
+  {
+    "id": "CR28",
+    "area": "A08",
+    "input": "双轨选择但只有图能力；或两次请求分别计费",
+    "expected": "前者提示缺口；实际一调用/两调用按有据路线和计量，分别预检、核对与确认，不暗中降级。",
+    "status": "NOT_RUN_PRODUCT"
+  },
+  {
+    "id": "CR29",
+    "area": "A05",
+    "input": "文字内容没有可验证的 owner 映射",
+    "expected": "保留原文可审阅、在有授权时保存；无参数写入。映射可用时另开差异与确认。",
+    "status": "NOT_RUN_PRODUCT"
+  },
+  {
+    "id": "CR30",
+    "area": "A03",
+    "input": "整体与分类文字都选，变更全局输出",
+    "expected": "整体始终用原配方作独立调用；分类的输出模式不改变整体任务、配方或原历史。",
     "status": "NOT_RUN_PRODUCT"
   }
 ]
