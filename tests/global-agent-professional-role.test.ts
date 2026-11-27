@@ -2,6 +2,8 @@ import 'fake-indexeddb/auto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {consultText} from '../native/consult';
+import {validateRequest} from '../native/protocol';
+import {changeDirectorCatalog} from '../src/background/director-profiles';
 import {Store} from '../src/background/store';
 import {createInstalledAgent} from '../src/background/installed-agent';
 import {buildProfessionalSystemPrompt} from '../src/shared/global-agent-professional';
@@ -69,6 +71,19 @@ test('director read bindings resolve through the installed host with the current
 
 test('the native text channel binds the frozen director instructions and submits only the explicit question', async () => {
   const question = '未提供样片，怎样判断窗光方向？';
+  const profile = {name:'系列服装核对',brief:'仅本地简报标记 D-01，逐镜保留主体左胸胸针。',facets:['服装配饰','分镜']};
+  const db = new Store('professional-native-boundary-'+crypto.randomUUID());
+  try {
+    const saved = await changeDirectorCatalog(db,{action:'derive',key:director.id,expectedRevision:0,profile});
+    const key = saved.versions[0].id+'@1';
+    const active = await changeDirectorCatalog(db,{action:'activate',key,expectedRevision:saved.revision});
+    assert.equal(active.active,key);
+    const request = {op:'codex.consult',id:'brief-is-local',text:question};
+    assert.deepEqual(validateRequest(request),request);
+    for (const extra of [{profile},{systemPrompt:profile.brief},{facets:profile.facets}]) {
+      assert.throws(()=>validateRequest({...request,...extra}));
+    }
+  } finally {await db.close();}
   const calls:string[]=[];
   type Connector = NonNullable<Parameters<typeof consultText>[3]>;
   const connect:Connector = async cwd => {
@@ -81,6 +96,7 @@ test('the native text channel binds the frozen director instructions and submits
         if (method==='account/read') return {account:{type:'chatgpt'}};
         if (method==='thread/start') {
           assert.equal(params.baseInstructions,director.systemPrompt);
+          assert.ok(!JSON.stringify(params).includes(profile.brief));
           assert.equal(typeof params.developerInstructions,'string');
           assert.match(String(params.developerInstructions),/cannot inspect a project, use tools/);
           assert.deepEqual(params.dynamicTools,[]);
