@@ -4,6 +4,8 @@ import {createRequire} from 'node:module';
 import {cp,mkdir,mkdtemp,readFile,writeFile} from 'node:fs/promises';
 import {dirname,join,resolve} from 'node:path';
 import {build} from 'esbuild';
+import {artPreset} from '../../../src/shared/art-style/catalog.ts';
+import {makeArtStyleBlock,newArtChoice,previewArtStyle} from '../../../src/shared/art-style/recipe.ts';
 
 const root=resolve(import.meta.dirname,'../../..');
 assert.match(root,/^D:\\YingzuoStudio\\worktrees\\/i);
@@ -94,6 +96,13 @@ try{
   const select=(number)=>page.getByRole('checkbox',{name:'选择第 '+number+' 镜参与生成',exact:true});
   await select(3).check();
   await select(1).check();
+  await page.getByRole('button',{name:'下移',exact:true}).click();
+  assert.equal(await select(1).isChecked(),false);
+  assert.equal(await select(2).isChecked(),true);
+  assert.equal(await select(3).isChecked(),true);
+  await page.getByRole('button',{name:'上移',exact:true}).click();
+  assert.equal(await select(1).isChecked(),true);
+  assert.equal(await select(2).isChecked(),false);
   await page.getByRole('button',{name:'预览本镜',exact:true}).click();
   await page.getByRole('region',{name:'有效预览'}).getByText(/拟用参考\s+1 张/).waitFor();
   const beforeDispatch=await send('state');
@@ -147,11 +156,29 @@ try{
   assert.equal(child.snapshot.sourceId,artwork.assetId);
   assert.equal(child.snapshot.storyboard.position,2);
   assert.deepEqual(continuation.draft,initial.draft);
+
+  const art=newArtChoice(artPreset('screenprint'),'background',{kind:'background'});
+  const locked=previewArtStyle(art).rows.find(row=>row.variable==='V25');
+  assert.ok(locked?.value);
+  art.locks[locked.key]=locked.value;
+  const artBlock=makeArtStyleBlock(art);
+  assert.equal((await send('draft.save',{...continuation.draft,expectedDraft:continuation.draft,
+    inputs:{...continuation.draft.inputs,parameters:[artBlock]}})).saved,true);
+  const diffBaseline=await send('state');
+  await page.getByText('查看作品冻结方案与差异',{exact:true}).click();
+  const owner=review.getByText(/艺术表现 · 一侧缺少记录/);
+  await owner.click();
+  await review.getByText('艺术表现锁定 · '+locked.key,{exact:true}).waitFor();
+  await review.getByText('作品：未知 · 工作台：'+locked.value,{exact:true}).waitFor();
+  const afterDiff=await send('state');
+  for(const key of ['draft','jobs','creations','assets','templates','prefs'])
+    assert.deepEqual(afterDiff[key],diffBaseline[key],key+' changed on locked comparison');
   assert.deepEqual(external,[]);
   assert.deepEqual(errors,[]);
   await writeFile(join(out,'evidence.json'),JSON.stringify({
     head:process.env.TEST_SOURCE_SHA??null,chromium:context.browser()?.version()??null,offline:true,externalRequests:external,
-    pageErrors:errors,previewWrites:0,reviewStateKeys:['draft','jobs','creations','assets','templates','prefs'],
+    pageErrors:errors,previewDraftAndJobsUnchanged:true,stableSelectionOnReorder:true,
+    reviewStateKeys:['draft','jobs','creations','assets','templates','prefs'],recordedOwnerLockShown:true,
     sourceShots:shots.map(shot=>({position:shot.position,shotId:shot.shot.id,planId:shot.planId})),
     continuation:{position:child.snapshot.storyboard.position,parentMatches:true,sourceMatches:true},unknownTransportShown:true,
   },null,2)+'\n');

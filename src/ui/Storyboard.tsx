@@ -73,6 +73,7 @@ export function StoryboardEditor({value:plan,onChange,onPreview,onShoot,onShootS
   if(dest<0||dest>=plan.shots.length)return;
   const shots=[...plan.shots];shots.splice(index,1);shots.splice(dest,0,shot);
   update({shots});
+  setSelected(shot.id);
  }
  function append(){
   if(!plan)return;

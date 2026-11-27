@@ -78,7 +78,7 @@ export function FrozenPlanReview({creation,draft,assets,onReviewOwner}:{
    const fields=[...new Set([...oldFields.keys(),...newFields.keys()])];
    const mayOpen=id===ART_STYLE_ID||Object.hasOwn(workspaceParameterLibraries,id);
    return <details key={id} className="frozen-plan-owner">
-    <summary>{before?.name??now?.name??id} · {same?'一致':before&&now?'有差异':'有侧缺少记录'}</summary>
+    <summary>{before?.name??now?.name??id} · {same?'一致':before&&now?'有差异':'一侧缺少记录'}</summary>
     {fields.length>0&&<dl className="metadata">{fields.filter(key=>show!=='changes'||oldFields.get(key)!==newFields.get(key)).map(key=>
      <div key={key}><dt>{key}</dt><dd>作品：{oldFields.get(key)??'未知'} · 工作台：{newFields.get(key)??'未知'}</dd></div>)}</dl>}
     <h5>作品记录</h5><pre className="prompt-record">{before?.text??'未知'}</pre>
