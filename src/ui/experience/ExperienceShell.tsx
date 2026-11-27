@@ -93,15 +93,21 @@ export function ExperienceShell(props:ExperienceShellProps){
   }
   const focusLater=useCallback((selector?:string,opener?:HTMLElement|null,scroll=false)=>{
     const version=++focusVersion.current;
-    requestAnimationFrame(()=>{
+    const restore=(remaining:number)=>{
       if(version!==focusVersion.current||!root.current)return;
       const selected=selector?root.current.querySelector<HTMLElement>(selector):undefined;
-      if(!focusVisible(opener)){
-        if(focusVisible(selected)){
-          if(scroll)selected?.scrollIntoView({block:'nearest'});
-        }else focusVisible(workbenchTitle.current);
+      if(focusVisible(opener))return;
+      if(focusVisible(selected)){
+        if(scroll)selected?.scrollIntoView({block:'nearest'});
+        return;
       }
-    });
+      if(remaining>0){
+        requestAnimationFrame(()=>restore(remaining-1));
+        return;
+      }
+      if(!focusVisible(workbenchTitle.current))focusVisible(root.current.querySelector('.yz-x-brand'));
+    };
+    requestAnimationFrame(()=>restore(3));
   },[]);
 
   const movePage=useCallback((next:ExperiencePage,opener?:HTMLElement|null)=>{
