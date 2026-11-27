@@ -23,9 +23,10 @@ export interface ClassifiedOutput {
  sourceId:string;sourceRevision:string;sourceName:string;attemptSource:'offline-synthetic';
  grants:Grant[];grantRevision:number;attemptId:string;callId:string;trace:CategoryTraceProjection;
  observations?:ReturnType<typeof validateCategoryText>['observations'];text?:string;image?:Blob;
+ recipe?:{id:string;revision:number;name:string;variables:Record<string,string>};
 }
 interface Frozen {
- selection:CategorySelection; sourceRevision:string; sourceName:string; calls:ClassifiedCall[]; quotes:number[]; adapterId?:string;unit?:string;
+ selection:CategorySelection; sourceRevision:string; sourceName:string; calls:ClassifiedCall[]; quotes:number[]; adapterId?:string;unit?:string;recipe?:ClassifiedOutput['recipe'];
 }
 interface Preview {id:string;digest:string;expires:number;frozen:Frozen;retry?:{batchId:string;childId:string;callId:string;previousAttemptId:string;track:CategoryTrack}}
 interface BatchRecord {batch:CategoryBatch;frozen:Frozen}
@@ -77,6 +78,9 @@ export class CategoryReverseHost {
   const prefs=await this.prefs(), templates:Template[]=selection.includeOverallPrompt?await this.db.all('templates'):[];
   if(selection.includeOverallPrompt&&!templates.some(t=>t.id===recipe?.recipeId&&t.version===recipe.revision&&t.kind==='reverse'&&!t.deletedAt))checked.issues.push('反推配方已变化，请重新选择。');
   const frozen:Frozen={selection,sourceName:source?.name??'',sourceRevision:source?await digest(source.blob):'',calls:[],quotes:[],adapterId:this.adapter?.id,unit:this.adapter?.unit};
+  const template=selection.includeOverallPrompt&&templates.find(t=>t.id===recipe?.recipeId&&t.version===recipe.revision);
+  if(template)frozen.recipe={id:template.id,revision:template.version,name:template.name,
+   variables:Object.fromEntries(template.variables.map(v=>[v.key,recipe?.variables?.[v.key]??v.defaultValue]))};
   const rows=checked.rows.map(row=>{
    const tracks:CategoryTrack[]=row.mode==='both'?['image','text']:[row.mode];
    let available=!!this.adapter;
@@ -142,7 +146,7 @@ export class CategoryReverseHost {
     if(typeof createImageBitmap==='function'){const decoded=await createImageBitmap(result.image);decoded.close();}
     output.image=result.image;
    }
-   else if(call.categoryId==='overall'){const parsed=parseVisualResult(result.raw??'');if(!result.raw?.trim()||(!parsed&&call.instruction.includes(ANALYSIS_FORMAT)))throw Error('整体反推正文无效');output.text=parsed?.prompt??result.raw;}
+   else if(call.categoryId==='overall'){const parsed=parseVisualResult(result.raw??'');if(!result.raw?.trim()||(!parsed&&call.instruction.includes(ANALYSIS_FORMAT)))throw Error('整体反推正文无效');output.text=parsed?.prompt??result.raw;output.recipe=frozen.recipe;}
    else {const parsed=validateCategoryText(call.categoryId,result.raw??'',{originalInstruction:call.instruction,submittedPrompt:result.submittedPrompt});output.text=parsed.text;output.observations=parsed.observations;}
   }catch(e){output=undefined;result={...result,state:'failed',error:e instanceof Error?e.message:'输出格式无效'};}
   await this.change(batchId,row=>{const a=this.find(row,childId,attemptId);if(a.state!=='running'&&a.state!=='pendingCheck')throw Error('原尝试已核对');
@@ -221,7 +225,7 @@ export class CategoryReverseHost {
     const src=await this.db.get('assets',record.sourceId);if(!src||src.deletedAt)throw Error('来源已失效');
     if(req.purpose==='save-with-asset'&&!record.grants.includes('catalogSave'))throw Error('没有随素材保存的权限');
     let imageUrl:string|undefined;if(record.image&&(!req.purpose||req.purpose==='view')){const reader=new FileReader();imageUrl=await new Promise<string>((resolve,reject)=>{reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(reader.error);reader.readAsDataURL(record.image!);});}
-    return {text:record.text,imageUrl,outputId:record.outputId,outputRevision:record.outputRevision,categoryId:record.categoryId,trace:projectCategoryTrace(record.trace,record.outputId,record.outputRevision,req.purpose??'view')};}
+    return {text:record.text,imageUrl,outputId:record.outputId,outputRevision:record.outputRevision,categoryId:record.categoryId,sourceId:record.sourceId,sourceName:record.sourceName,recipe:record.recipe,trace:projectCategoryTrace(record.trace,record.outputId,record.outputRevision,req.purpose??'view')};}
    default:throw Error('未知分类反推操作');
   }
  }
