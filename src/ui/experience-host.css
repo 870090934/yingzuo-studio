@@ -1,0 +1,20 @@
+.studio.experience-host {
+  display: block;
+  height: 100dvh;
+  min-height: 0;
+  max-width: none;
+  padding: 0;
+  overflow: auto;
+}
+.experience-host .yz-x-scroll :is(textarea, select, input:not([type="checkbox"]):not([type="radio"])) {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.experience-host .yz-x-scroll :is(.source-toolbar, .parameter-launch) {
+  display: flex;
+  flex-wrap: wrap;
+}
+.experience-host .yz-x-dock details[open] {
+  max-height: 38vh;
+  overflow: auto;
+}

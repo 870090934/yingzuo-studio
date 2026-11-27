@@ -223,10 +223,10 @@ try{
     await page.screenshot({path:join(output,'three-action-receipt.png')});
     await page.keyboard.press('Escape');
     await panel.waitFor({state:'detached'});
-    await page.getByRole('navigation',{name:'工作台导航'}).getByRole('button',{name:'资产',exact:true}).click();
-    const assetLibrary=page.getByRole('dialog',{name:'资产库',exact:true});
+    await page.getByRole('navigation',{name:'主导航'}).getByRole('button',{name:'我的资产',exact:true}).click();
+    const assetLibrary=page.getByRole('main').filter({has:page.getByRole('heading',{name:'我的资产',exact:true})});
     await assetLibrary.locator('.asset-tile').filter({hasText:saved.name}).first().getByRole('button').first().click();
-    const assetDetails=page.getByRole('dialog',{name:'作品与创作记录',exact:true});
+    const assetDetails=assetLibrary;
     await assetDetails.getByText('提示词查看',{exact:true}).click();
     const trace=await host({op:'asset-trace',assetId:savedId,purpose:'view'});
     assert.equal(trace.trace.length,3);
@@ -235,9 +235,9 @@ try{
     const rendered=await segments.allTextContents();
     trace.trace.forEach((part,index)=>{if(part.text)assert.equal(rendered[index],part.text);});
     await page.screenshot({path:join(output,'saved-asset-trace.png')});
-    await page.keyboard.press('Escape');
-    await page.keyboard.press('Escape');
-    await assetDetails.waitFor({state:'detached'});
+    await assetLibrary.getByRole('button',{name:'返回资产库',exact:true}).click();
+    await assetLibrary.getByRole('button',{name:'返回工作台',exact:true}).click();
+    await assetLibrary.waitFor({state:'hidden'});
 
     await open();
     const history=panel.getByText('历史处置回执',{exact:true});
