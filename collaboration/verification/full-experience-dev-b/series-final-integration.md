@@ -20,3 +20,7 @@
 ## 当前验证
 
 `node --import tsx --test tests/series-final.test.ts` 验证真实 Store 事务中的首选、替换、精确回退、两连接争用、同请求幂等、过期、归档冲突、撤回、旧资产/锚点保持。离线本地共享设定文件使用原分镜，只写被选中的已映射列，尊重目标锁和镜号；完整方案库接线仍需 P04/P08 的版本化方案宿主。
+
+用 `node --import tsx collaboration/verification/full-experience-dev-b/verify-workbench.mjs` 验证工作台先生成第 1、3 镜，终态后只拍第 1 镜并实际归档两张同镜图。已入库的共享设定在导入、预览与导出中留有正反证据。注册真实宿主 RPC 后给同一命令追加 `--series-final-rpc`，核对过期 CAS、替换、原回执查询和原数据保持。运行时使用离线合成桥。
+
+并行多候选与跨镜依赖仍未映射。现有 `job.regenerate` 的冻结请求与带 `request.storyboard` 的批量请求在 JobManager 分支不同，不能据现有稳定镜号去重验收并行候选。正式片替换仅改变评片指针，调度与锚点改绑需单独的稳定请求槽和确认。

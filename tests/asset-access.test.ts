@@ -2,11 +2,12 @@ import 'fake-indexeddb/auto';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readAssetImage,updateAssetMetadata} from '../src/background/asset-access';
+import {saveCharacterWithSources} from '../src/background/character-source-write';
 import {prepareAssetPurge} from '../src/background/asset-retention';
 import {categoryGrantId,categoryMaterialKey,type CategoryImageMeta,type CategoryMaterial,type CategoryOutputGrant} from '../src/background/category-reverse-actions';
 import {Store} from '../src/background/store';
 import {DEFAULT_PREFS} from '../src/shared/defaults';
-import type {Asset} from '../src/shared/types';
+import type {Asset,CharacterCard} from '../src/shared/types';
 
 const original=new Blob(['original'],{type:'image/png'});
 const thumbnail=new Blob(['thumbnail'],{type:'image/webp'});
@@ -94,4 +95,27 @@ test('asset metadata writers apply fields to the current row and cannot resurrec
  await updateAssetMetadata(db,[source.id],{deletedAt:null,collection:'迟到的整理'});
  assert.equal(await db.get('assets',source.id),undefined);
  assert.equal(await db.get('images',source.id),undefined);
+});
+
+test('card saves keep old sources and cannot add a classified image or persist a purged source',async t=>{
+ const db=await sandbox();t.after(()=>db.close());await classify(db);
+ const identity={...source,id:'identity-source'};
+ await db.saveAsset(identity);
+ const card:CharacterCard={id:'card',name:'合成人物',tags:[],description:'',sourceIds:[identity.id],
+  mainSourceId:identity.id,versions:[],createdAt:1,updatedAt:2,referenceAssetIds:[]};
+ await assert.rejects(saveCharacterWithSources(db,card.id,[category.id],()=>
+  ({...card,sourceIds:[category.id],mainSourceId:category.id})),/未授权作为人物原照/);
+ assert.equal(await db.get('cards',card.id),undefined);
+ const legacy={...card,id:'legacy-card',sourceIds:[category.id],mainSourceId:category.id};
+ await db.put('cards',legacy);
+ const retained=await saveCharacterWithSources(db,legacy.id,legacy.sourceIds,()=>({...legacy,name:'历史标签更新'}));
+ assert.deepEqual(retained.sourceIds,legacy.sourceIds);
+ const saved=await saveCharacterWithSources(db,card.id,card.sourceIds,()=>card);
+ assert.deepEqual(saved.referenceAssetIds,[]);
+ await updateAssetMetadata(db,[identity.id],{deletedAt:1});
+ await assert.rejects(db.write(await prepareAssetPurge(db,identity.id,{prefs:DEFAULT_PREFS})),/仍被.*引用/);
+ await db.remove('cards',card.id);
+ await db.write(await prepareAssetPurge(db,identity.id,{prefs:DEFAULT_PREFS}));
+ await assert.rejects(saveCharacterWithSources(db,card.id,card.sourceIds,()=>card),/源照片不存在/);
+ assert.equal(await db.get('cards',card.id),undefined);
 });
