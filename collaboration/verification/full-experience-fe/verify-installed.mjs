@@ -5,6 +5,7 @@ import {mkdir,mkdtemp,readFile,realpath,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 
 const [folder,outFolder,sha]=process.argv.slice(2);
+const strictReferenceLayout=process.argv.includes('--require-readable-references');
 assert.ok(folder&&outFolder&&/^[a-f0-9]{40}$/.test(sha??''),'传入隔离制品、证据目录和完整源码 SHA');
 const extension=await realpath(folder);
 const out=resolve(outFolder);
@@ -28,6 +29,24 @@ const context=await chromium.launchPersistentContext(profile,{
     '--disable-extensions-except='+extension,'--load-extension='+extension],
 });
 const external=[],errors=[];
+function measureReferenceLabels(slots){
+  const luminance=color=>color.match(/[\d.]+/g).slice(0,3).map(value=>Number(value)/255)
+    .map(value=>value<=.04045?value/12.92:((value+.055)/1.055)**2.4)
+    .reduce((sum,value,index)=>sum+value*[.2126,.7152,.0722][index],0);
+  return slots.flatMap(slot=>{
+    const label=slot.querySelector('label');
+    if(!label)return [];
+    const range=document.createRange();range.selectNodeContents(label);
+    const outer=slot.getBoundingClientRect(),inner=range.getBoundingClientRect();
+    let backdrop=label;
+    while(backdrop.parentElement&&getComputedStyle(backdrop).backgroundColor==='rgba(0, 0, 0, 0)')backdrop=backdrop.parentElement;
+    const background=getComputedStyle(backdrop).backgroundColor,foreground=getComputedStyle(label).color;
+    const colors=[luminance(background),luminance(foreground)].sort((a,b)=>b-a);
+    return [{label:label.textContent,slotWidth:Math.round(outer.width),labelWidth:Math.round(inner.width),
+      overflows:inner.left<outer.left-1||inner.right>outer.right+1,
+      contrast:Number(((colors[0]+.05)/(colors[1]+.05)).toFixed(2))}];
+  });
+}
 try{
   await context.route(/^https?:/i,route=>{external.push(new URL(route.request().url()).origin);return route.abort();});
   const page=await context.newPage();
@@ -134,16 +153,23 @@ try{
     await Promise.allSettled(animations.map(animation=>animation.finished));
   });
   await page.screenshot({path:join(out,'独立扩展-浅色五栏.png')});
-  const referenceLabelOverflow=await page.locator('.experience-references .generation-reference:not(.slot-identity)').evaluateAll(slots=>
-    slots.flatMap(slot=>{
-      const label=slot.querySelector('label');
-      if(!label)return [];
-      const range=document.createRange();range.selectNodeContents(label);
-      const outer=slot.getBoundingClientRect(),inner=range.getBoundingClientRect();
-      return inner.left<outer.left-1||inner.right>outer.right+1?[{
-        label:label.textContent,slotWidth:Math.round(outer.width),labelWidth:Math.round(inner.width),
-      }]:[];
-    }));
+  const referenceWidths=[];
+  for(const themeChoice of ['dark','light']){
+    await theme.selectOption(themeChoice);
+    await page.waitForFunction(choice=>document.querySelector('.yz-experience').dataset.experienceTheme===choice,themeChoice);
+    for(const {width} of widths){
+      await page.setViewportSize({width,height:900});
+      await page.evaluate(()=>new Promise(tick=>requestAnimationFrame(()=>requestAnimationFrame(tick))));
+      const slots=await page.locator('.experience-references .generation-reference:not(.slot-identity)').evaluateAll(measureReferenceLabels);
+      assert.equal(slots.length,4);
+      if(strictReferenceLayout)for(const slot of slots){
+        assert.equal(slot.overflows,false,JSON.stringify({themeChoice,width,...slot}));
+        assert.ok(slot.contrast>=4.5,JSON.stringify({themeChoice,width,...slot}));
+      }
+      referenceWidths.push({theme:themeChoice,width,slots});
+    }
+  }
+  const referenceLabelOverflow=referenceWidths.find(item=>item.theme==='light'&&item.width===1440).slots.filter(slot=>slot.overflows);
   const finalState=await send('state');
   assert.deepEqual(finalState.draft,initial.draft);
   assert.deepEqual(finalState.jobs,initial.jobs);
@@ -170,7 +196,7 @@ try{
   const report={sha,version:manifest.version,chromium:context.browser().version(),widths,
     navigationSampleCount:finalState.assets.length,workbenchNavigation:true,sharedCategoryReverseOpenOnly:true,draftPreserved:true,jobsUnchanged:true,
     assetAndCharacterCancelFocus:true,explicitExistingAssetPickChangedDraft:true,
-    referenceLabelOverflow,darkControlStyles,
+    referenceLabelOverflow,darkControlStyles,referenceWidths,
     checksums:{manifest:digest(manifestSource),worker:digest(worker),ui:digest(ui)},externalRequests:external.length,pageErrors:errors};
   await writeFile(join(out,'installed-shell.json'),JSON.stringify(report,null,2)+'\n');
   console.log(JSON.stringify(report,null,2));
