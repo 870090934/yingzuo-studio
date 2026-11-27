@@ -19,6 +19,7 @@ export interface ExperienceLayout {
 export interface ExperienceSurfaceContext {
   readonly scope: ExperiencePage | WorkbenchRegion;
   readonly visible: boolean;
+  readonly expanded: boolean;
   readonly entryIntent: ExperienceEntryIntent;
   /** The outer stable scroll root. Optional before mount. */
   getScrollHost(): HTMLElement | null;
