@@ -49,7 +49,11 @@ test('job.prepare is extension-only and selected derived images protect assets f
  const source=(await store.all('assets')).find(a=>a.id!=='face')!;
  const response=await send('job.prepare',{request:{kind:'generate',sourceId:source.id},outputs:['white'],generateAfter:false});assert.equal(response.ok,true);assert.equal(response.data[0].kind,'white');assert.equal((await send('job.prepare',{request:{kind:'generate',sourceId:source.id},outputs:['white'],generateAfter:false},page)).ok,false);
  await store.saveAsset({id:'derived-only',kind:'result',name:'white',mime:'image/png',width:1,height:1,size:1,createdAt:1,deletedAt:2,favorite:false,tags:[],collection:'',blob:new Blob(['x']),thumb:new Blob(['x'])});
- await send('draft.save',{sourceId:source.id,inputs:{source:false,recipe:false,identity:false,decompose:false,white:true,whiteId:'derived-only'}});const purge=await send('asset.purge',{id:'derived-only'});assert.equal(purge.ok,false);assert.match(purge.error,/引用/);
+ // Switching samples clears old preparation bindings. Select the sample first, then bind this result.
+ assert.equal((await send('draft.save',{sourceId:source.id})).ok,true);
+ const saved=await send('draft.save',{sourceId:source.id,inputs:{source:false,recipe:false,identity:false,decompose:false,white:true,whiteId:'derived-only'}});
+ assert.equal(saved.ok,true);assert.equal(local.draft.inputs.whiteId,'derived-only');
+ const purge=await send('asset.purge',{id:'derived-only'});assert.equal(purge.ok,false);assert.match(purge.error,/引用/);
 });
 test('regenerating a saved preparation retains its preparation job kind and original raw source',async()=>{
  const prep=(await store.all('jobs')).find(j=>j.kind==='white')!;
