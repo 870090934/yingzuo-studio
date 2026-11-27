@@ -3,6 +3,7 @@ import type {AgentSession,Discussion,ReadResult} from '../../shared/global-agent
 import type {AgentTransactions} from '../../shared/global-agent-g2';
 import type {InstalledAgentCalls,InstalledAgentOpen} from '../../shared/installed-agent';
 import {rpc} from '../api';
+import {DirectorProfiles} from './DirectorProfiles';
 import {CodexConsultation} from './CodexConsultation';
 import {CreativeAgentPanel} from './CreativeAgentPanel';
 import {conversationPort} from './conversationPort';
@@ -84,7 +85,7 @@ export function WorkbenchCreativeAgent({plans,contextKey,prepare,focusGeneration
   const read:AgentSession['read']=request=>rpc('agent.read',{sessionId,request});
   const port=conversationPort(read,({userText})=>rpc<ReadResult<Discussion>>('agent.discuss',{sessionId,userText}),{
     transactionPlan:session?.canApply?session.plan:undefined,
-    consultationText:'已识别为咨询。当前使用映作本地规则，可查看已获授权的范围与能力。',
+    consultationText:session?.role?.brief?[session.role.brief,...session.role.guidance??[]].join('\n\n'):'已识别为咨询。当前使用映作本地规则，可查看已获授权的范围与能力。',
   });
   const transaction=session?.canApply&&session.plan?{plan:session.plan,canCheck:!disconnected&&!pending,port:{
     preview:(_plan,excluded)=>rpc<Awaited<ReturnType<AgentTransactions['preview']>>>('agent.preview',{sessionId,excluded}),
@@ -113,9 +114,11 @@ export function WorkbenchCreativeAgent({plans,contextKey,prepare,focusGeneration
           </button>
           {session&&<button type="button" className="button" disabled={pending} onClick={()=>void close()}>结束本地会话</button>}
           <CodexConsultation/>
+          <DirectorProfiles changed={()=>{setConnection(undefined);setDisconnected(true);}}/>
         </div>
         {connected&&session?.role&&<details><summary>{session.role.name} · v{session.role.version}</summary>
           <p>{session.role.ready?'本地只读能力已就绪':'所需本地读取能力未就绪'}</p>
+          {session.role.brief&&<><h4>本地工作简报</h4><p>{session.role.brief}</p>{session.role.guidance?.map(text=><p key={text}>{text}</p>)}</>}
           <p>可用读取接口 · {session.role.readTools.join('、')||'无'}</p>
           {session.role.missingTools.length>0&&<p>未映射 · {session.role.missingTools.join('、')}</p>}
         </details>}
