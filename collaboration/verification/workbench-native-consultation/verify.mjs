@@ -91,7 +91,7 @@ try{
    report.realDialog=true;
    if(mode==='--send-once'){
      const a=randomBytes(5).toString('hex').toUpperCase(),b=randomBytes(5).toString('hex').toUpperCase(),x=randomInt(101,499),y=randomInt(501,899);
-     const question='这是合成文字联通测试。第一段 '+a+'，第二段 '+b+'，整数 '+x+' 和 '+y+'。请只回复一行，把第二段、第一段、两数之和依次用英文短横线连接。';
+     const question='这是合成文字联通测试。第一段 '+a+'，第二段 '+b+'，整数 '+x+' 和 '+y+'。请回复两行。第一行只写第二段、第一段、两数之和，依次用英文短横线连接。第二行用一句中文回答：拍单人半身照时，怎样用北窗自然光减轻眼窝阴影？';
      const expected=b+'-'+a+'-'+(x+y);
      assert(!question.includes(expected));await input.fill(question);
      // Keep a single durable dispatch boundary across process restarts and even a newly rebuilt package.
@@ -103,10 +103,15 @@ try{
        heading.waitFor({timeout:180000}).then(()=>'reply'),
        dialog.getByRole('alert').waitFor({timeout:180000}).then(()=>'reported-error')
      ]);
+     if(outcome==='reported-error')report.workbenchError=await dialog.getByRole('alert').innerText();
      assert.equal(outcome,'reply','The real UI reported a consultation error; the operation remains reserved');
      const texts=await dialog.locator('section[role="status"] .creative-agent-consultation-text').allTextContents();
-     assert.deepEqual(texts.map(t=>t.trim()),[question,expected]);
-     report.answer=expected;report.question=question;report.dispatch='verified-answer';
+     assert.equal(texts.length,2);assert.equal(texts[0],question);
+     report.question=question;report.answer=texts[1].trim();
+     const [marker,...advice]=report.answer.split(/\r?\n/);
+     assert.equal(marker.trim(),expected);assert.match(advice.join(' '),/[窗光脸面阴影眼补反射]/u);
+     await dialog.screenshot({path:path.join(root,'工作台实际回答.png')});
+     report.dispatch='verified-answer';
    }
  }
  report.after=await noPrivateInputs(page);
