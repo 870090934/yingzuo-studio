@@ -10,8 +10,10 @@ const evidence=process.argv[2];
 const hosted=process.argv.includes('--hosted');
 const verifyIntake=process.argv.includes('--intake');
 const verifyRights=process.argv.includes('--rights');
+const verifyCardRights=process.argv.includes('--card-rights');
 const captureOrigin='http://127.0.0.1:8787';
 assert(hosted||!verifyIntake&&!verifyRights,'--intake 与 --rights 只用于正式 App 的隔离验证');
+assert(!verifyCardRights||verifyRights,'--card-rights 需要同时验证资产权限');
 assert(evidence,'提供隔离验收目录');
 await mkdir(evidence,{recursive:true});
 const root=await realpath(evidence);
@@ -160,6 +162,14 @@ async function verifyRightsRoutes(sourceId,classifiedId){
   const result=await request(operation,{id:classifiedId});
   assert.equal(result.ok,false,operation);
   assert.match(result.error,reason);
+ }
+ if(verifyCardRights){
+  const result=await request('card.save',{card:{name:'禁止的分类人像',tags:[],description:'',
+   sourceIds:[classifiedId],mainSourceId:classifiedId,referenceAssetIds:[classifiedId]}});
+  assert.equal(result.ok,false);
+  assert.match(result.error,/未授权作为人物原照/);
+  assert.deepEqual((await snapshot()).cards,baseline.cards);
+  coverage.classifiedCardSourceDenied=true;
  }
  await nav('我的资产').click();
  const tile=page.locator('[data-asset-id="'+classifiedId+'"]');
