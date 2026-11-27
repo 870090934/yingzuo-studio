@@ -74,9 +74,10 @@ async function verifyHosted({ids,pngs,card}){
    request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);
   });
   await new Promise((resolve,reject)=>{
-   const tx=db.transaction(['assets','creations'],'readwrite');
+   const tx=db.transaction(['assets','creations','jobs'],'readwrite');
    const assets=tx.objectStore('assets'),creations=tx.objectStore('creations');
-   for(const [n,kind,label] of [[4,'result','系列合成作品'],[5,'result','合成白模'],[6,'source','合成网页图片'],[2,'portrait','合成三视图']]){
+   for(const [n,kind,label] of [[4,'result','系列合成作品'],[5,'result','合成白模'],[6,'source','合成网页图片'],
+    [2,'portrait','合成三视图'],[7,'result','历史合成拆解']]){
     const read=assets.get(ids[n]);
     read.onsuccess=()=>assets.put({...read.result,kind,name:label,
      ...(n===4||n===5?{creationId:'host-work-'+n}:{}),
@@ -87,6 +88,9 @@ async function verifyHosted({ids,pngs,card}){
    for(const n of [4,5])creations.put({id:'host-work-'+n,assetId:ids[n],jobId:'isolated-old-record',
     createdAt:1,snapshot:n===4?snapshot:{...snapshot,sourceId:ids[3],preparation:{kind:'white',version:1,
      instruction:'合成',referencePolicy:'source-only'}},prompt:'合成',actualReferenceIds:[ids[0]]});
+   tx.objectStore('jobs').put({id:'legacy-decompose',groupId:'fixture',kind:'decompose',status:'done',stage:'已完成',
+    index:0,createdAt:1,updatedAt:1,resultIds:[ids[7]],snapshot:{...snapshot,sourceId:ids[3],preparation:{
+     kind:'decompose',version:1,instruction:'合成',referencePolicy:'source-only'}}});
    tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error);
   });
   db.close();
@@ -123,7 +127,8 @@ async function verifyHosted({ids,pngs,card}){
  await focus(work);
  await category('参考').click();
  await tile(ids[5]).waitFor();
- assert.equal(await results.count(),2);
+ assert.equal(await results.count(),3);
+ await tile(ids[7]).waitFor();
  await category('网页采集').click();
  assert.equal(await results.count(),1);
  await tile(ids[6]).waitFor();
@@ -134,6 +139,16 @@ async function verifyHosted({ids,pngs,card}){
  assert.equal(await results.count(),41);
  assert.deepEqual(await snapshot(),before,'分类、分页、详情和筛选只读');
  await page.screenshot({path:join(run,'资产分类.png')});
+ await page.setViewportSize({width:390,height:760});
+ await category('系列').click();
+ await tile(ids[4]).getByRole('button',{name:'系列合成作品',exact:true}).click();
+ await detail.getByRole('heading',{name:/作品归档参考图/}).waitFor();
+ assert.equal(await tile(ids[4]).isVisible(),false);
+ assert.equal(await page.locator('.asset-workspace').evaluate(element=>element.scrollWidth>element.clientWidth),false);
+ await page.screenshot({path:join(run,'窄屏资产详情.png')});
+ await detail.getByRole('button',{name:'返回资产库'}).click();
+ await focus(work);
+ await page.setViewportSize({width:1250,height:790});
 
  await send('asset.update',{ids:[ids[0],ids.at(-1)],patch:{deletedAt:1}});
  await category('回收站').click();
@@ -148,7 +163,7 @@ async function verifyHosted({ids,pngs,card}){
  assert.deepEqual(afterPurge.creations,before.creations);
  assert.deepEqual(afterPurge.jobs,before.jobs);
  coverage.p11={localFacets:true,pageSize:36,independentFilters:true,archivedReference:true,
-  focusedOriginalTile:true,readOnlyBrowse:true,protectedMixedPurge:true};
+  focusedOriginalTile:true,mobileDetail:true,readOnlyBrowse:true,protectedMixedPurge:true};
 
  await nav('人物卡').click();
  await click('编辑 / 版本');
@@ -181,9 +196,9 @@ async function verifyHosted({ids,pngs,card}){
  const confirmed=(await snapshot()).cards.find(item=>item.id===card.id);
  assert.deepEqual(confirmed.referenceAssetIds,[ids[2]]);
  assert.equal(confirmed.mainSourceId,ids[1]);
- assert.equal((await snapshot()).jobs.length,0);
+ assert.deepEqual((await snapshot()).jobs,before.jobs);
  coverage.p10={existingPreviewConfirmed:true,mainSourceKeptDistinct:true,explicitEmptyRetained:true,
-  temporaryBodyUrlsReleased:3,unchangedCardZip:true,noJobs:true};
+  temporaryBodyUrlsReleased:3,unchangedCardZip:true,noNewJobs:true};
 
  await nav('工作台').click();
  const beforeReverse=await snapshot();
@@ -198,17 +213,42 @@ async function verifyHosted({ids,pngs,card}){
  assert.deepEqual(await snapshot(),beforeReverse);
  coverage.p03={officialEntry:true,sourceSelectThenCloseZeroWrites:true};
 
- const white=page.getByRole('combobox',{name:'选择白模参考',exact:true});
- const decompose=page.getByRole('combobox',{name:'选择拆解参考',exact:true});
- const sketch=page.getByRole('combobox',{name:'选择线稿参考',exact:true});
- assert.deepEqual(await white.locator('optgroup[label="历史结果"] option').evaluateAll(items=>items.map(item=>item.value)),[ids[5]]);
- assert.equal(await decompose.locator('optgroup option').count(),0);
- assert.equal(await sketch.locator('optgroup option').count(),0);
+ for(const name of ['拆解参考','线稿参考','白模参考']){
+  const opener=button('添加'+name);
+  await opener.click();
+  const history=page.getByRole('dialog',{name:'添加'+name,exact:true});
+  await history.getByRole('heading',{name:name+'历史',exact:true}).waitFor();
+  assert.equal(await history.getByRole('button',{name:'选作'+name+'：合成白模',exact:true}).count(),name==='白模参考'?1:0);
+  assert.equal(await history.getByRole('button',{name:'选作'+name+'：历史合成拆解',exact:true}).count(),name==='拆解参考'?1:0);
+  if(name==='白模参考'){
+   const source=history.getByRole('combobox',{name:'样片来源'});
+   await source.selectOption('current');
+   await history.getByText('暂无匹配的加工历史',{exact:true}).waitFor();
+   await source.selectOption('other');
+   await history.getByRole('button',{name:'选作白模参考：合成白模',exact:true}).waitFor();
+  }
+  await page.keyboard.press('Escape');
+  await history.waitFor({state:'detached'});
+  await focus(opener);
+ }
  const sampleOpener=page.getByRole('button',{name:'从资产库选样片',exact:true});
  await sampleOpener.click();
  await button('返回工作台').click();
  await focus(sampleOpener);
  assert.deepEqual(await snapshot(),beforeReverse,'取消样片选择零写');
+
+ await click('添加白模参考');
+ await click('选作白模参考：合成白模');
+ await page.getByRole('dialog',{name:'添加白模参考',exact:true}).waitFor({state:'detached'});
+ await button('预览白模参考').waitFor();
+ assert.equal(await page.getByRole('checkbox',{name:'使用白模参考',exact:true}).isChecked(),false);
+ await page.waitForFunction(async id=>{
+  const state=await chrome.runtime.sendMessage({portraitStudio:1,op:'state'});
+  return state.data?.draft?.inputs?.whiteId===id;
+ },ids[5]);
+ const beforeContinue=await snapshot();
+ assert.equal(beforeContinue.draft.inputs.white,false);
+ assert.deepEqual(beforeContinue.jobs,beforeReverse.jobs);
 
  await nav('我的资产').click();
  await category('系列').click();
@@ -226,8 +266,9 @@ async function verifyHosted({ids,pngs,card}){
  await tile(ids[3]).getByRole('button').first().click();
  await detail.getByRole('button',{name:'用作样片',exact:true}).waitFor();
  assert.equal(await detail.getByRole('button',{name:'继续创作',exact:true}).count(),0);
- assert.deepEqual(await snapshot(),beforeReverse,'查看历史和继续创作取消零写');
- coverage.p13={realWhiteHistoryTypeOnly:true,ordinaryAssetIsNotParent:true,continueUsesExistingParent:true,samplePickerCancelZeroWrites:true};
+ assert.deepEqual(await snapshot(),beforeContinue,'查看历史和继续创作取消零写');
+ coverage.p13={realWhiteHistoryTypeOnly:true,sourceFilter:true,selectedWithoutEnablingSend:true,
+  ordinaryAssetIsNotParent:true,continueUsesExistingParent:true,samplePickerCancelZeroWrites:true};
 }
 try{
  await page.addInitScript(()=>{
