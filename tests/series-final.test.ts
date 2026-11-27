@@ -86,6 +86,11 @@ test('formal selection keeps original jobs and candidate ancestry, and confirms 
   assert.deepEqual(replaced.previousSelection,result.selection);
   assert.equal((await f.read()).selection?.creationId,'second');
   const rows=await f.db.all('meta');
+  const check={op:'check',planId:start.planId,shotId:start.shotId,requestId:start.requestId};
+  assert.deepEqual(await seriesFinalRequest(f.other,check),result);
+  assert.equal(await seriesFinalRequest(f.other,{...check,shotId:'foreign-shot'}),null);
+  assert.equal(await seriesFinalRequest(f.other,{...check,requestId:'unknown'}),null);
+  assert.deepEqual(await f.db.all('meta'),rows);
   assert.equal(retainsSeriesFinalAsset(rows,'asset-first'),true);
   assert.equal(retainsSeriesFinalAsset(rows,'asset-second'),true);
   assert.equal(retainsSeriesFinalAsset(rows,'asset-other-shot'),false);
