@@ -1,3 +1,4 @@
+import {isClassifiedAsset} from '../shared/category-reverse-actions';
 import {readAssetImage,updateAssetMetadata} from './asset-access';
 import {saveSourceAsset} from './asset-intake';
 import {prepareAssetPurge} from './asset-retention';
@@ -266,7 +267,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  case 'state':return getState();
  case 'studio.colors.open':studioOpening=(studioOpening??Promise.resolve()).catch(()=>{}).then(()=>showColorStudio(typeof m.sourceId==='string'?m.sourceId:undefined));await studioOpening;return true;
  case 'studio.colors.originals':{const originals={...((await store.get('meta','colorStudio:v2:before-migration'))?.value as Record<string,unknown>??{})};for(const row of await store.all('meta'))if(row.id.startsWith('colorStudio:v2:legacy:'))originals[row.id.slice('colorStudio:v2:legacy:'.length)]=(row.value as {original:unknown}).original;return Object.values(originals);}
- case 'studio.colors.sources':{const creations=new Map((await store.all('creations')).map(c=>[c.id,c]));return (await visibleAssets(await store.all('assets'))).filter(a=>!a.deletedAt).map(a=>({id:a.id,name:a.name,createdAt:a.createdAt,collection:a.collection,tags:a.tags,character:creations.get(a.creationId??'')?.snapshot.identity?.name}));}
+ case 'studio.colors.sources':{const creations=new Map((await store.all('creations')).map(c=>[c.id,c]));return (await visibleAssets(await store.all('assets'))).filter(a=>!a.deletedAt&&!isClassifiedAsset(a)).map(a=>({id:a.id,name:a.name,createdAt:a.createdAt,collection:a.collection,tags:a.tags,character:creations.get(a.creationId??'')?.snapshot.identity?.name}));}
  case 'studio.colors.checkAdoption':await requireLocalAdoption(store,m.adoptedPalette);return true;
  case 'studio.colors.matchesAdoption':validateAdoption(m.adoptedPalette);return hasLocalAdoption(store,m.adoptedPalette);
  case 'studio.colors.list':await migrateFavorites(store,(await prefs()).favoritePalettes??[]);return listColors(store);
@@ -337,6 +338,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  }
  case 'asset.add':return {id:await add(blobFromDataUrl(m.dataUrl),m.name||'本地样片',undefined,undefined,m.setDraft!==false)};
  case 'asset.get':return readAssetImage(store,m.id,m.thumbnail?'thumbnail':'preview');
+ case 'asset.colorSource':return readAssetImage(store,m.id,'color-source');
  case 'asset.download':return readAssetImage(store,m.id,'download');
  case 'draft.save':{const result=await drafts.save({sourceId:m.sourceId,prompt:m.prompt,promptEdited:m.promptEdited,promptSourceId:m.promptSourceId,inputs:m.inputs,outputs:m.outputs,preparationJobs:m.preparationJobs,storyboard:m.storyboard,batch:m.batch},m.expectedDraft,typeof m.expectedColorRevision==='string'?{expectedRevision:m.expectedColorRevision,apply:m.colorAction==='apply'}:undefined,m.expectedCharacter,m.specialistAdoption);if(result.saved)await broadcast();return result;}
  case 'asset.update':{
