@@ -1,32 +1,96 @@
 {
-  "version": 1,
-  "scope": "A03 professional evidence; pending host adapter",
-  "instruction": [
-    "只返回一个完整 JSON 对象，不加 Markdown。根键严格为 schemaVersion（2）、imageType、prompt、observations；prompt 是当前分类的独立中文复述。",
-    "observations 为 1 至 60 条。每条恰有 id、group、target、evidence、interpretation、certainty、candidate。id 是唯一的 1–40 位英数字、下划线或连字符；group 必须等于本次分类给定的 group。",
-    "用图像可见证据支撑每个属性。能看见为 observed，间接解释为 inferred，遮挡或缺失为 unknown。没有可见目标也返回一条 unknown，写清缺证原因。不得虚构完整背面、器材、人物身份、品牌或数值。",
-    "candidate 默认 null；仅 observed 且来自附列的冻结字段时可填 {libraryId,variableId,value}，value 是库选项的中文名称。inferred、unknown 或空字段清单一律 null。最终匹配及采用由宿主确认。",
-    "imageType≤80，prompt≤12000，target≤120，evidence≤600，interpretation≤400，value≤160，总响应≤48000，均以 UTF-16 码元计。不能添加 outputId、assetId、价格、授权、另一个分类的条目或工具调用。"
+  "version": "1.1.0",
+  "authority": "Slack 1795781249.203689",
+  "groups": [
+    {
+      "label": "结构参考",
+      "categoryIds": [
+        "white",
+        "sketch"
+      ]
+    },
+    {
+      "label": "人物造型",
+      "categoryIds": [
+        "wardrobe",
+        "hair",
+        "makeup"
+      ]
+    },
+    {
+      "label": "人物演绎",
+      "categoryIds": [
+        "pose"
+      ]
+    },
+    {
+      "label": "画面元素",
+      "categoryIds": [
+        "scene",
+        "prop",
+        "lighting",
+        "composition"
+      ]
+    }
   ],
-  "architecture": {
-    "input": "one host-selected source and one category; freeze ordinal/source revision/template revision/field projection in child snapshot",
-    "imageSuccess": "current child job owns one independently decodable result; human verifies image-specific visible criteria",
-    "textSuccess": "parseProfessionalResult then category-specific group/field filter; human checks visible claims against source; persist as text only after A05 confirmation",
-    "resultBinding": "A02/A06 host assigns childTaskId, sourceId, sourceRevision/digest, outputId, modality, processor revision and rights; model never supplies trusted provenance",
-    "ambiguous": "observation retained; unresolvable or ambiguous match is never an adopted setting",
-    "invalid": "reject malformed, wrong-category and cross-owner payloads; no import, no inferred picture output, no automatic replay"
+  "wholeRecipe": {
+    "selectableIndependently": true,
+    "categoryId": null,
+    "output": "existing-whole-reverse-recipe",
+    "combineWith": "any selected categories; independent task/output",
+    "selectionSource": "existing active reverse templates and saved selection",
+    "execute": "existing reverse path",
+    "destinationAfterConfirmation": "existing picture-recipe editor",
+    "undoOwner": "existing recipe workflow; verify actual UI join before enablement"
   },
-  "cost": {
-    "localRun": "no remote calls",
-    "inputImagesPerChild": 1,
-    "plannedCallsPerSelectedCategory": 1,
-    "exactRemotePrice": null,
-    "actualRemoteQuality": "unverified",
-    "aggregation": "sum by independently selected and approved child, provider and output kind; preserve unknowns separately, reconcile retries by original attempt receipt"
+  "classification": {
+    "allowedIds": [
+      "white",
+      "sketch",
+      "wardrobe",
+      "hair",
+      "makeup",
+      "pose",
+      "scene",
+      "prop",
+      "lighting",
+      "composition"
+    ],
+    "input": "exactly one selected source, one category per child",
+    "output": "one independent image",
+    "requiredForSuccess": [
+      "genuine image bytes from current child",
+      "decodable image",
+      "correct output and source association",
+      "category-specific visible checks"
+    ],
+    "optionalDescription": "existing evidence and source association only; no extra text-generation task, no separate recipe and no implied technique permission",
+    "mapped": [
+      "white",
+      "sketch"
+    ],
+    "blockedImageAdapters": [
+      "wardrobe",
+      "hair",
+      "makeup",
+      "pose",
+      "scene",
+      "prop",
+      "lighting",
+      "composition"
+    ],
+    "whenUnmapped": "block only the unmapped child; never substitute overall reverse, describe-only output, sketch, decompose or source crop"
   },
-  "capabilityLevels": {
-    "registered": "source contract and preparation adapter exist",
-    "offline": "synthetic, reproduced locally",
-    "pending": "new scoped host entry and quality/latency on real approved data remain to be verified"
+  "fees": {
+    "localVerification": "zero remote calls",
+    "unit": "separately quote each selected and actually supported whole-recipe or category-image job with its selected provider/model, source bytes and output specification",
+    "quote": null,
+    "partial": "unmapped, unknown price or missing permission must not be counted as free; present explicit available subset for approval",
+    "retry": "reconcile prior submission and preserve original result before a separately authorized retry"
+  },
+  "authorization": {
+    "sourceRightsAndPurpose": "host-owned; display/import rights and provider transfer permissions verified independently",
+    "resultIdentity": "host binds sourceId/revision, childTaskId, outputId/type, templateVersion, model/channel, time and use; descriptions inherit only the verified provenance",
+    "writes": "confirmed whole recipe uses original editor; image child confirmation follows A05/A06. Partial failure cannot alter sibling results or old draft."
   }
 }
