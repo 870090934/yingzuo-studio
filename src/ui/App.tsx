@@ -14,7 +14,7 @@ import {artApprovalKey,artChoices,artContextIssue,artNeedsApproval,artTargetLabe
 import {ArtStyleEditor} from './ArtStyleEditor';
 import {WARDROBE_ID} from '../shared/wardrobe';
 import type {DragEvent} from 'react';
-import {ExperienceShell,type ExperienceCommand,type ExperienceShellProps,type ExperienceTheme} from './experience';
+import {ExperienceEditor,ExperienceWorks,ExperienceLibraries,ExperienceShell,type ExperienceCommand,type ExperienceShellProps,type ExperienceTheme} from './experience';
 import {experienceLayoutPreferences,readDisplayTheme,saveDisplayPreference} from './experience-display';
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import type {AppState,Batch,CreateRequest,Creation,Job,Mode,ModificationReference,PreserveSelection,Provider,Ratio,Template,GenerationInputs,PreparationKind,WorkbenchDraft} from '../shared/types';
@@ -32,6 +32,7 @@ import {JobDetail} from './JobDetail';
 import {DEFAULT_EVOLINK,EVOLINK_MODELS} from '../shared/evolink';
 import {ProviderSwitch,providerName} from './ProviderSwitch';
 import {Settings} from './Settings';
+import {EvolinkSettings} from './EvolinkSettings';
 import {CountSelect,RatioSelect,VariableFields,variableDefaults} from './Controls';
 import {effectivePreserveSelection,emptyPreserveSelection,modificationText,normalizeModificationReferences,normalizePreserveSelection} from '../shared/requirements';
 import {PreserveEditor,preserveError,preserveOptionsFor} from './PreserveEditor';
@@ -59,7 +60,7 @@ import {FACE_ID,KEEP_FACE} from '../shared/face-morphology';
 import {makeupLibraryId} from '../shared/makeup-styling';
 import {POSE_LIBRARY_ID,poseLockIssue,poseReferenceIssue} from '../shared/pose-expression';
 import {SCENE_ID,sceneName,scenePoseIssue,sceneReferenceIssue} from '../shared/scene-styling';
-type DialogState={kind:'category-reverse'}|{kind:'prompt-budget'}|{kind:'storyboard'}|{kind:'portrait-look'}|{kind:'parameters';id:string;expected:string;fromJob?:JobOrigin}|{kind:'structure';id?:string;fromJob?:JobOrigin}|{kind:'extra-prompt';enableOnSave:boolean}|{kind:'characters'}|{kind:'templates';initialKind?:Template['kind'];template?:Template}|{kind:'assets';select?:boolean;view?:string}|{kind:'reference';slot:ReferenceSlot}|{kind:'settings'}|{kind:'queue'}|({kind:'job'}&JobOrigin)|{kind:'asset';id:string;fromJob?:JobOrigin}|{kind:'continue';creation:Creation;modify?:boolean};
+type DialogState={kind:'category-reverse'}|{kind:'prompt-budget'}|{kind:'storyboard'}|{kind:'portrait-look'}|{kind:'parameters';id:string;expected:string;fromJob?:JobOrigin}|{kind:'structure';id?:string;fromJob?:JobOrigin}|{kind:'extra-prompt';enableOnSave:boolean}|{kind:'characters'}|{kind:'templates';initialKind?:Template['kind'];template?:Template}|{kind:'assets';select?:boolean;view?:string}|{kind:'reference';slot:ReferenceSlot}|{kind:'settings'}|{kind:'api-config'}|{kind:'queue'}|({kind:'job'}&JobOrigin)|{kind:'asset';id:string;fromJob?:JobOrigin}|{kind:'continue';creation:Creation;modify?:boolean};
 type Toast={id:number;text:string;error:boolean};
 type WorkbenchAction='prepare'|'generate'|'pipeline';
 type DraftValue=WorkbenchDraft & {prompt:string};
@@ -650,7 +651,7 @@ function Workbench(){
  {state.prefs.paletteMode&&source&&<PalettePanel id={source.id} prefs={state.prefs} override={currentInputs().usePalette} change={usePalette=>changeInputs({usePalette})} notify={notify}/>}
  {state.prefs.paletteMode&&!source&&<p className="muted" role="status">添加主样片后可查看色卡。</p>}
  </>;
- const editorContent=<>
+ const recipeEditorContent=<>
  <div className="recipe-heading"><h2>画面配方<span>01</span></h2><div className="actions"><button className="text-button" disabled={!prompt.trim()||!!busy} onClick={()=>setDialog({kind:'templates',initialKind:'generation',template:{...blankTemplate('generation'),instruction:prompt}})}>存为生图配方</button><button className="icon-button" title={reverseTemplate?.description||"管理反推方案"} aria-label="管理反推方案" onClick={()=>setDialog({kind:'templates',initialKind:'reverse'})}><Icon name="settings" size={16}/></button></div><div className="recipe-picker"><button className="text-button" disabled={!reverseTemplate} onClick={()=>reverseTemplate&&setDialog({kind:'templates',initialKind:'reverse',template:structuredClone(reverseTemplate)})}>编辑方案</button><button className="icon-button" title="新建反推方案" onClick={()=>setDialog({kind:'templates',initialKind:'reverse',template:blankTemplate('reverse')})}><Icon name="plus" size={17}/></button></div></div>
  <VariableFields template={reverseTemplate} values={variables} onChange={value=>changeControls({variables:value})}/>
  <div className="prompt-wrap"><textarea ref={textarea} className="prompt-editor" aria-label="创作提示词" placeholder={'把你想拍的画面写在这里。\n\n也可以添加样片，勾选「反推」并确认输出，让光线、构图和氛围变成可编辑的配方。'} value={prompt} maxLength={48000} onChange={e=>changeLocalDraft({...localDraft.current,prompt:e.target.value,promptSourceId:undefined,inputs:{...currentInputs(),...(e.target.value.trim()&&!selectedRecipeId?{recipe:true}:{})}})} onBlur={()=>void saveDraft().catch(()=>{})}/><div className="prompt-footer"><span><i/>{source?'样片已就位':'支持拖入图片 · Ctrl+V 粘贴'}</span><div><span>{prompt.length.toLocaleString()} 字</span><button className="icon-button" title="复制提示词" disabled={!prompt} onClick={()=>void perform('copy',()=>navigator.clipboard.writeText(prompt),'提示词已复制')}><Icon name="copy" size={14}/></button></div></div></div>
@@ -662,6 +663,8 @@ function Workbench(){
  {latestReverse&&latestReverse.reversePrompt!==prompt&&<button className="reverse-result" onClick={()=>loadPrompt(latestReverse)}><Icon name="check" size={15}/><span>已有反推结果</span><strong>载入提示词<Icon name="arrow" size={13}/></strong></button>}
  
  {latestReverse?.analysis&&<button className="button small" onClick={()=>setDialog({kind:'structure',id:latestReverse.id})}><Icon name="grid" size={15}/>查看画面结构</button>}
+ </>;
+ const modificationEditorContent=<>
  <ModificationEditor modifications={modifications} references={modificationReferences} onChange={value=>changeRequirements({modifications:value})} onReferencesChange={value=>changeRequirements({modificationReferences:value})} baseReferenceIds={baseReferences(state,mode)} mode={mode} disabled={!!busy} onUploadingChange={setModificationUploading}/><div className="requirements-save"><span role="status">{savedRequirements===requirementsKey&&savedSelections===JSON.stringify({inputs:generationInputMasks(currentInputs(),mode),outputs:currentOutputs()})?'已保存为默认 · 当前网页快捷生成同步当前内容':'未保存为默认 · 当前网页快捷生成使用当前内容'}</span><button className="button small" aria-label="保存保留与修改快捷设置" disabled={!!busy||modificationUploading||!!preserveError(preserveFrom)||!!modificationError(modifications,modificationReferences,baseReferences(state,mode))} onClick={()=>void saveRequirements()}><Icon name="check" size={14}/>{busy==='requirements'?'保存中…':'保存为默认快捷设置'}</button></div>
  </>;
  const referenceInputs=<>
@@ -761,6 +764,7 @@ function Workbench(){
  </button>}
  <button className="bar-select model-trigger" type="button" popoverTarget="image-options"><span>生图模型</span> {imageModelLabel} ▾</button>
  <div className="bar-popover" id="image-options" popover="auto"><strong>生图模型与通道</strong><div className="preparation-dock-heading"><ProviderSwitch value={provider} evolink={state.prefs.evolink} onEvolinkChange={value=>void perform('evolink',()=>rpc('prefs.save',{prefs:{evolink:value}}))} disabled={!!busy} onChange={value=>{changeControls({provider:value});void perform('provider',()=>rpc('prefs.save',{prefs:{quick:{provider:value}}}));}}/></div>
+ <button type="button" className="button small" onClick={event=>{event.currentTarget.closest<HTMLElement>('[popover]')?.hidePopover();setDialog({kind:'api-config'});}}>API 快速配置</button>
  </div>
  <button className="bar-select format-trigger" type="button" popoverTarget="format-options" aria-label="画幅、张数与多图方式">{ratio==='auto'?'自动画幅':ratio} · {count} 张 ▾</button>
  <div className="bar-popover" id="format-options" popover="auto"><strong>画幅与张数</strong><div className="generation-settings"><Field label="画幅"><RatioSelect value={ratio} onChange={value=>changeControls({ratio:value})}/></Field><Field label="张数">{activeStoryboard()?<button className="button small" onClick={openStoryboard}>{activeStoryboard()!.shots.length} 镜 · 编辑分镜</button>:<CountSelect value={count} onChange={value=>changeControls({count:value})}/>}</Field><Field label="多图方式"><select value={batch} onChange={e=>changeControls({batch:e.target.value as Batch})}><option value="variants">多个版本</option><option value="series">拍一套</option></select></Field></div></div>
@@ -790,11 +794,16 @@ function Workbench(){
    director:()=>({content:directorContent}),
    references:()=>({content:<div className="experience-references" {...sampleDrop}>{sourceControls}{referenceInputs}</div>}),
    config:()=>({content:<>{specialistControls}{configDetails}</>}),
-   editor:()=>({content:editorContent}),
-   works:()=>({content:<>{worksContent}<button type="button" className="button" onClick={()=>setDialog({kind:'queue'})}>查看全部任务</button></>}),
+   editor:context=>({content:<ExperienceEditor expanded={context.expanded} recipe={recipeEditorContent} modification={modificationEditorContent} preview={command(()=>setDialog({kind:'prompt-budget'}),pending||generateReason)}/>}),
+   works:context=>({content:<ExperienceWorks expanded={context.expanded} assets={state.assets} gallery={gallery} creations={state.creations} jobs={state.jobs} favorites={galleryFavorites}
+    onFavorites={()=>setGalleryFavorites(v=>!v)} onOpenAsset={openAsset} onOpenJob={openJob}
+    onOpenAssets={()=>setPageEntry({page:'assets',intent:'browse',origin:document.activeElement as HTMLElement})}
+    onOpenQueue={()=>setDialog({kind:'queue'})} onAttention={()=>setQueueFilter('attention')}
+    queue={<Queue key={queueFilter} initialFilter={queueFilter} state={state} notify={notify} onAsset={openAsset} onPrompt={loadPrompt} onJob={openJob}/>}/>}),
   }}
   pages={{
-   libraries:()=><><button type="button" className="button" onClick={()=>setDialog({kind:'templates'})}>方案库</button>{libraryLinks}</>,
+   libraries:context=><ExperienceLibraries onOpen={openParameters} onPortraitLook={()=>setDialog({kind:'portrait-look'})}
+     onTemplates={()=>setDialog({kind:'templates'})} onReturn={context.returnToWorkbench} unavailableReason={pending}/>,
    characters:context=><><button type="button" className="button" onClick={context.returnToWorkbench}>返回工作台</button>
     <Characters state={state} notify={notify} onClose={context.returnToWorkbench}
      onPickForWorkbench={id=>selectCharacter(id,context.returnToWorkbench)}/></>,
@@ -824,7 +833,7 @@ function Workbench(){
  <section className={`panel creator-panel ${dragging?'is-dragging':''}`} {...sampleDrop}>
  {dragging&&<div className="drop-overlay"><Icon name="upload" size={36}/><strong>松手，把灵感放进来</strong><span>图片会成为本次样片参考</span></div>}
  <div className="creator-columns"><section className="creator-scroll" aria-label="创作编辑"><div className="editor-heading"><h2 className="creator-column-heading">创作编辑</h2><button className={`connection-strip ${state.connection.connected&&state.connection.loggedIn?'connected':''}`} onClick={()=>setDialog({kind:'settings'})}><span className="connection-emblem"><Icon name="spark" size={20}/></span><span><strong>{state.connection.connected?state.connection.loggedIn?'Codex 已连接':'连接器已连接':'连接本机 Codex'}</strong><small>{state.connection.connected?state.connection.loggedIn?'准备好了，开始你的下一张作品':'登录状态与能力记录请在设置中查看':state.connection.error||'打开设置，查看连接状态'}</small></span><span className="connection-led"/><Icon name="chevron" size={14}/></button>
- </div>{directorContent}{sourceControls}{editorContent}
+ </div>{directorContent}{sourceControls}{recipeEditorContent}{modificationEditorContent}
  </section><section className="generate-dock creation-dock" aria-label="生成参考"><div className="editor-heading"><h2 className="creator-column-heading">生成参考</h2><div className="panel-toggles"><button className={`icon-button ${state.prefs.panels.gallery?'active':''}`} title="显示 / 收起相册" onClick={()=>void togglePanel('gallery').catch(e=>notify(e.message,true))}><Icon name="image" size={15}/></button><button className={`icon-button ${state.prefs.panels.queue?'active':''}`} title="显示 / 收起任务队列" onClick={()=>void togglePanel('queue').catch(e=>notify(e.message,true))}><Icon name="queue" size={15}/></button></div></div>
  {referenceInputs}{seriesControls}{specialistControls}{configDetails}
  </section></div><footer className="workbench-bar" aria-label="创作操作栏">
@@ -865,8 +874,8 @@ function Workbench(){
     onClick={()=>void submitProfessionalReverse(reverseSource)}>{busy==='professional-reverse'?'正在提交…':'开始反推'}</button>
   </div>
  </Modal>}
- {dialog&&<Modal key={dialog.kind==='portrait-look'?'portrait-look':'workbench'} title={dialog.kind==='category-reverse'?'分类反推':dialog.kind==='prompt-budget'?'提示词与参考预算':dialog.kind==='storyboard'?'拍一套 · 静态摄影分镜':dialog.kind==='portrait-look'?'人像风格预览':dialog.kind==='parameters'?(dialog.id===ART_STYLE_ID?'艺术表现':'提示词参数配置器'):dialog.kind==='structure'?'画面结构分析':dialog.kind==='extra-prompt'?'固定附加提示词':dialog.kind==='reference'?`添加${referenceLabels[dialog.slot]}`:dialog.kind==='characters'?'人物卡':dialog.kind==='templates'?'方案库':dialog.kind==='assets'?(dialog.view?'作品与创作记录':'资产库'):dialog.kind==='settings'?'工作台设置':dialog.kind==='queue'?'任务中心':dialog.kind==='job'?'任务详情':dialog.kind==='continue'?dialog.modify?'修改这张':'继续创作':'作品与创作记录'} wide={dialog.kind!=='queue'&&dialog.kind!=='extra-prompt'} onClose={()=>{if((dialog.kind==='structure'||dialog.kind==='parameters')&&dialog.fromJob)openJob(dialog.fromJob.id,dialog.fromJob.fromQueue);else if(dialog.kind==='assets'&&dialog.view)setDialog({...dialog,view:undefined});else if(dialog.kind!=='extra-prompt'||busyRef.current!=='save-extra-prompt')setDialog(undefined);}}>
-  {dialog.kind==='category-reverse'?<CategoryReversePanel state={state} onDraftChanged={()=>void refresh(true)} onAssetsChanged={()=>void refresh()}/>:dialog.kind==='prompt-budget'?<PromptBudgetPanel revision={agentContextKey} read={readPromptBudget}/>:dialog.kind==='storyboard'?<>
+ {dialog&&<Modal key={dialog.kind==='portrait-look'?'portrait-look':'workbench'} title={dialog.kind==='api-config'?'API 快速配置':dialog.kind==='category-reverse'?'分类反推':dialog.kind==='prompt-budget'?'提示词与参考预算':dialog.kind==='storyboard'?'拍一套 · 静态摄影分镜':dialog.kind==='portrait-look'?'人像风格预览':dialog.kind==='parameters'?(dialog.id===ART_STYLE_ID?'艺术表现':'提示词参数配置器'):dialog.kind==='structure'?'画面结构分析':dialog.kind==='extra-prompt'?'固定附加提示词':dialog.kind==='reference'?`添加${referenceLabels[dialog.slot]}`:dialog.kind==='characters'?'人物卡':dialog.kind==='templates'?'方案库':dialog.kind==='assets'?(dialog.view?'作品与创作记录':'资产库'):dialog.kind==='settings'?'工作台设置':dialog.kind==='queue'?'任务中心':dialog.kind==='job'?'任务详情':dialog.kind==='continue'?dialog.modify?'修改这张':'继续创作':'作品与创作记录'} wide={dialog.kind!=='queue'&&dialog.kind!=='extra-prompt'} onClose={()=>{if((dialog.kind==='structure'||dialog.kind==='parameters')&&dialog.fromJob)openJob(dialog.fromJob.id,dialog.fromJob.fromQueue);else if(dialog.kind==='assets'&&dialog.view)setDialog({...dialog,view:undefined});else if(dialog.kind!=='extra-prompt'||busyRef.current!=='save-extra-prompt')setDialog(undefined);}}>
+  {dialog.kind==='api-config'?<EvolinkSettings prefs={state.prefs} notify={notify}/>:dialog.kind==='category-reverse'?<CategoryReversePanel state={state} onDraftChanged={()=>void refresh(true)} onAssetsChanged={()=>void refresh()}/>:dialog.kind==='prompt-budget'?<PromptBudgetPanel revision={agentContextKey} read={readPromptBudget}/>:dialog.kind==='storyboard'?<>
    <StoryboardEditor value={localDraft.current.storyboard} onChange={updateStoryboard} onPreview={previewStoryboard}
     onShoot={id=>void submit('generate',id)} onJob={id=>openJob(id)} jobs={state.jobs} assets={state.assets} identityName={currentInputs().identity?currentCard?.name:undefined}
     hasAdoptedEffect={currentInputs().parameters?.some(block=>block.id===VISUAL_EFFECTS_ID)}

@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {DEFAULT_EVOLINK,EVOLINK_MODELS,EVOLINK_DASHBOARD} from '../shared/evolink';
+import {DEFAULT_EVOLINK,EVOLINK_MODELS,EVOLINK_DASHBOARD,evolinkInput} from '../shared/evolink';
 import type {EvolinkOptions,EvolinkStatus} from '../shared/evolink';
 import type {Preferences} from '../shared/types';
 import {rpc} from './api';
@@ -12,12 +12,22 @@ export function EvolinkOptionsFields({value=DEFAULT_EVOLINK,disabled=false,onCha
 }
 export function EvolinkSettings({prefs,notify}:{prefs:Preferences;notify:(message:string,error?:boolean)=>void}){
  const [status,setStatus]=useState<EvolinkStatus>(),[busy,setBusy]=useState(false);
+ const [verified,setVerified]=useState<{basis:string;summary:string}>();
+ const current=prefs.evolink??DEFAULT_EVOLINK;
+ function verifyLocal(){
+   try{
+     const sample=evolinkInput('本地配置检查','1:1',[],current);
+     setVerified({basis:JSON.stringify(current),summary:[current.model,sample.resolution??sample.quality,sample.resolution?sample.quality:undefined].filter(Boolean).join(' · ')});
+   }catch(error){notify(error instanceof Error?error.message:'本地配置无效',true);}
+ }
  async function save(value:EvolinkOptions){setBusy(true);try{await rpc('prefs.save',{prefs:{evolink:value}});notify('EvoLink 模型设置已保存，新任务生效');}catch(e){notify((e as Error).message,true);}finally{setBusy(false);}}
- async function check(){setBusy(true);try{const result=await rpc<EvolinkStatus>('evolink.status');setStatus(result);if(!result.connected)notify(result.error||'EvoLink 尚未连接',true);}catch(e){setStatus({connected:false,error:(e as Error).message});}finally{setBusy(false);}}
+ async function check(){setBusy(true);try{const result=await rpc<EvolinkStatus>('evolink.status');setStatus(result);if(!result.connected)notify('EvoLink 连接未通过',true);}catch(e){setStatus({connected:false,error:(e as Error).message});}finally{setBusy(false);}}
  return <section className="settings-section"><div className="section-heading"><div><span className="eyebrow">API 图片生成</span><h3>EvoLink</h3></div><button className="button small" disabled={busy} onClick={()=>void check()}>{busy?'处理中…':'检查 EvoLink 连接'}</button></div>
  <p className="muted">Seedream 5.5 的 1K 和 1.5K 优先使用本机 API 密钥，其余档位通过已登录的 EvoLink CLI 提交。点击生成直接提交，费用以 EvoLink 实际结算为准。EvoLink 文字反推使用 Gemini 4 Neon，连接器从本机环境变量 EVOLINK_API_KEY 读取密钥；拆解、白模、人物卡三视图和成片使用所选生图通道。</p>
  <EvolinkOptionsFields value={prefs.evolink} disabled={busy} onChange={value=>void save(value)}/>
- {status&&<p role="status" className={status.connected?'evolink-connected':'job-error'}>{status.connected?`已连接${status.version?` · CLI ${status.version}`:''}${status.balanceCredits!==undefined?` · 余额 ${status.balanceCredits} 积分`:''}`:status.error}</p>}
+ <button type="button" className="button small" disabled={busy} onClick={verifyLocal}>核验本地请求参数</button>
+ {verified?.basis===JSON.stringify(current)&&<p role="status">本地请求参数校验通过 · {verified?.summary}</p>}
+ {status&&<p role="status" className={status.connected?'evolink-connected':'job-error'}>{status.connected?`已连接${status.version?` · CLI ${status.version}`:''}${status.balanceCredits!==undefined?` · 余额 ${status.balanceCredits} 积分`:''}`:'连接未通过，请在本机检查 EvoLink 登录或连接器状态。'}</p>}
  {status?.connected&&<p>Gemini 4 Neon 密钥：{status.reverseKeyConfigured?'连接器已读取':'连接器尚未读取 EVOLINK_API_KEY'}</p>}
  <p className="settings-footnote">默认 Seedream 5.5：最多 10 张参考图，支持 1K、1.5K 和 2K。GPT Image 2 最多 16 张；Seedream 4.5 最多 14 张、单图 10 MiB，提示词也有较短上限。超限会提示，不自动删图或截断。已提交的 API 任务不能通过关闭工作台停止；远端结果不明时只核对原任务。</p>
  <a className="text-button" href={EVOLINK_DASHBOARD} target="_blank" rel="noreferrer">打开 EvoLink 控制台</a>

@@ -1,3 +1,4 @@
+import rolePackage from '../src/shared/global-agent-professional/role-package.json' with {type:'json'};
 import {mkdir,mkdtemp,rm,stat} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -53,7 +54,7 @@ export async function consultText(text:string,preferred?:string,signal=AbortSign
     const thread=await client.rpc('thread/start',{
       modelProvider:'openai',allowProviderModelFallback:false,cwd:workdir,runtimeWorkspaceRoots:[],
       ephemeral:true,approvalPolicy:'never',sandbox:'read-only',environments:[],dynamicTools:[],selectedCapabilityRoots:[],
-      baseInstructions:instructions,developerInstructions:instructions,
+      baseInstructions:rolePackage.roles[0].systemPrompt,developerInstructions:instructions,
     });
     if(!Array.isArray(thread?.instructionSources)||thread.instructionSources.length){
       throw new PublicError('Codex 会附带个人指令文件，问题尚未发送。请在映作专用 Codex 目录登录 ChatGPT 后再咨询。');
