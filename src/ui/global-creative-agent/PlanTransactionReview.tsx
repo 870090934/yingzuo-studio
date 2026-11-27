@@ -221,39 +221,48 @@ export function PlanTransactionReview({plan,port,canCheck,undo,offered,session}:
   const heading=useRef<HTMLHeadingElement>(null);
   const binding=JSON.stringify([session.sessionId,session.scopeRevision,plan.id,plan.revision]);
   const live=useRef({binding,connected:session.connected,offered});
-  const active=useRef<object|undefined>(undefined);
+  const active=useRef<{kind:Action}|undefined>(undefined);
   const [excluded,setExcluded]=useState<string[]>([]);
   const [preview,setPreview]=useState<Preview>();
   const [confirming,setConfirming]=useState(false);
   const [operation,setOperation]=useState<Operation>();
   const [action,setAction]=useState<Action>();
   const [notice,setNotice]=useState('');
+  const canQuery=canCheck??session.connected;
   useLayoutEffect(()=>{
     const previous=live.current;
     live.current={binding,connected:session.connected,offered};
     const changed=previous.binding!==binding;
     if(!changed&&previous.connected===session.connected)return;
-    active.current=undefined;
-    setAction(undefined);
     setConfirming(false);
     setPreview(undefined);
+    if(!changed&&session.stale&&canQuery){
+      // A committed draft can invalidate the preview before its own receipt reaches the UI.
+      if(active.current?.kind==='preview'){
+        active.current=undefined;
+        setAction(undefined);
+      }
+      setNotice('');
+      return;
+    }
+    active.current=undefined;
+    setAction(undefined);
     setOperation(old=>old?.stage==='submitting'?{...old,stage:'unknown'}:old);
     if(changed){setExcluded([]);setNotice('范围或方案已变化，请重新预检。');}
     else if(!session.connected)setNotice('已断开，预检失效。已提交的操作可在恢复连接后核对。');
-  },[binding,session.connected,offered]);
+  },[binding,session.connected,session.stale,offered,canQuery]);
   useLayoutEffect(()=>()=>{active.current=undefined;},[]);
 
   const shown=preview?.binding===binding?preview.value:undefined;
   const unresolved=operation?.stage==='submitting'||operation?.stage==='unknown';
   const otherSession=operation&&operation.sessionId!==session.sessionId;
   const showOperation=operation&&!otherSession&&(unresolved||operation.binding===binding);
-  const canQuery=canCheck??session.connected;
   const canPreview=offered&&session.connected&&!action&&!unresolved&&excluded.length<plan.edits.length;
   if(!offered&&!showOperation)return null;
 
   async function work(kind:Action,run:(isCurrent:()=>boolean)=>Promise<void>){
     if(active.current)return;
-    const token={};
+    const token={kind};
     active.current=token;
     setAction(kind);
     setNotice('');
