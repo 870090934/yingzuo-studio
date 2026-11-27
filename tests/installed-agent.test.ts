@@ -111,11 +111,18 @@ test('AG-02 versioned director lanes, scoped suggestions, explicit probe and sin
  const host=createInstalledAgent(store,undefined,{
   probeReasoning:async model=>{calls.push('probe '+model);return true;},
   probeExecution:async()=>{calls.push('account');return true;},
+  advice:async(_model,text,workflow)=>text==='bad'?{status:'execute'}:{
+    status:'advice',advice:workflow,observations:[],suggestions:[],unknowns:['无图']},
+
   ask:async(model,text)=>{calls.push(model+' '+text);return '合成建议';}
  });
  const run=(op:string,data:Record<string,unknown>={},page=1):Promise<any>=>host.handle({op:'agent.'+op,...data},sender(page));
  let opened=await run('open',{planId:template.id});
  const models=(op:string,data:Record<string,unknown>={},page=1)=>run('models.'+op,{sessionId:opened.sessionId,...data},page);
+ const professional=await models('professional',{workflow:'series'});
+ assert.equal(professional.tools.length,7);assert.match(professional.instructions,/镜号/);
+ assert.equal((await models('professional',{workflow:'constructor'})).reason,'DENIED');
+ assert.equal((await models('professional',{workflow:'series',source:'untrusted'})).reason,'DENIED');
  const blank=await models('discover');
  const bind=(lane:string,model:string|null,expectedRevision:number)=>run('roles.change',{command:{action:'bindModel',key:blank.roleKey,lane,model,expectedRevision}});
  assert.deepEqual(blank.bindings,{reasoning:null,execution:null});assert.deepEqual(calls,[]);
@@ -142,6 +149,12 @@ test('AG-02 versioned director lanes, scoped suggestions, explicit probe and sin
  const results=await Promise.all([models('confirmQuestion',{token:preview.token}),models('confirmQuestion',{token:preview.token})]);
  assert.equal(results.filter(r=>r.ok).length,1);
  assert.deepEqual(calls,['account','probe gpt-6.2-sol','gpt-6.2-sol 光比？']);
+ for(const [text,ok] of [['怎么分镜',true],['bad',false]] as const){
+  const preview=await models('previewQuestion',{text,workflow:'series'});
+  const result=await models('confirmQuestion',{token:preview.token});
+  assert.equal(result.ok,ok);
+  if(ok)assert.equal(result.advice.advice,'series');else assert.equal(result.reason,'INVALID_OUTPUT');
+ }
  assert.equal((await store.all('jobs')).length,0);
  const copied=await run('roles.change',{command:{action:'derive',expectedRevision:2,key:'portrait-director',profile:{name:'新导演',brief:'仅本地',facets:[]}}});
  const derived=copied.versions[0];

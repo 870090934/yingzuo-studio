@@ -34,7 +34,7 @@ function fixture(messages:Message[],o:Overrides={}){
       },
     };return client;
   };
-  return {calls,bound:(text:string|null)=>consultText(text,undefined,AbortSignal.timeout(2000),connect,'gpt-6.2-sol'),run:()=>consultText('  建议怎么布光？  ',undefined,AbortSignal.timeout(o.timeout??1000),connect),
+  return {calls,bound:(text:string|null,workflow?:'series')=>consultText(text,undefined,AbortSignal.timeout(2000),connect,'gpt-6.2-sol',workflow),run:()=>consultText('  建议怎么布光？  ',undefined,AbortSignal.timeout(o.timeout??1000),connect),
     cleaned:async()=>wasEmpty&&closed>0&&!(await stat(directory).catch(()=>undefined))};
 }
 
@@ -106,7 +106,12 @@ test('bound director probe confirms exact reasoning model and isolation without 
  const chat=fixture([event('agentMessage','final_answer','合成回答'),end()],{model:'gpt-6.2-sol'});
  assert.deepEqual(await chat.bound('合成问题'),{text:'合成回答'});
  assert.deepEqual(chat.calls.at(-1)?.params.input,[{type:'text',text:'合成问题'}]);
- for(const msg of [{op:'director.probe',model:'gpt-6.2-sol',text:'不能带问题'},{op:'director.ask',model:'gpt-image-2',text:'非法模型'},
+ const advice=fixture([event('agentMessage','final_answer','示例'),end()],{model:'gpt-6.2-sol'});
+ await advice.bound('本轮问题','series');
+ assert.match(advice.calls.find(c=>c.method==='thread/start')!.params.baseInstructions,/稳定镜号/);
+ assert.deepEqual(advice.calls.at(-1)?.params.outputSchema.required,['status','advice','observations','suggestions','unknowns']);
+ assert.deepEqual(advice.calls.at(-1)?.params.input,[{type:'text',text:'本轮问题'}]);
+ for(const msg of [{op:'director.advice',model:'gpt-6.2-sol',workflow:'constructor',text:'问'},{op:'director.probe',model:'gpt-6.2-sol',text:'不能带问题'},{op:'director.ask',model:'gpt-image-2',text:'非法模型'},
   {op:'director.ask',model:'gpt-6.2-sol',text:'问',images:[]},{op:'director.ask',model:'gpt-6.2-sol',text:''}])
   assert.throws(()=>validateRequest({id:'model-test',...msg}));
 });

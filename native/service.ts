@@ -1,4 +1,6 @@
 import {codexStatus} from './app-server.ts';
+import {matchesDirectorSchema} from '../src/shared/director-schema.ts';
+import {directorProfessionalContract} from '../src/shared/global-agent-professional/professional-contract.ts';
 import {consultText} from './consult.ts';
 import type {JobManager} from './jobs.ts';
 import type {LocalStore} from './storage.ts';
@@ -15,13 +17,18 @@ export class NativeService {
   stopConsultation(){this.consultation?.abort();}
   async handle(request:NativeRequest):Promise<unknown>{
     switch(request.op){
-      case 'director.probe':case 'director.ask':case 'codex.consult':{
+      case 'director.probe':case 'director.ask':case 'director.advice':case 'codex.consult':{
         if(this.consultation)throw new PublicError('已有文字咨询在处理，请等答复后再发。');
         this.consultation=new AbortController();
         try{
           const result=await consultText(request.op==='director.probe'?null:request.text,this.preferred,
             AbortSignal.any([this.consultation.signal,AbortSignal.timeout(110_000)]),undefined,
-            request.op==='codex.consult'?undefined:request.model);
+            request.op==='codex.consult'?undefined:request.model,request.op==='director.advice'?request.workflow:undefined);
+          if(request.op==='director.advice'){
+            let advice:unknown;
+            try{advice=JSON.parse(result.text);}catch{/* Rejected below; never retry as free text. */}
+            return {advice:advice&&matchesDirectorSchema(advice,directorProfessionalContract.roleOutputSchema)?advice:null};
+          }
           return request.op==='director.probe'?{model:request.model,isolatedText:true}:result;
         }
         finally{this.consultation=undefined;}

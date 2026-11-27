@@ -5,6 +5,8 @@ import {directorReasoningModels,unboundDirectorModels,type DirectorModels,type D
 import {EVOLINK_MODELS} from '../shared/evolink';
 import {preparationChoices} from './preparation-routing';
 import {preparationImageStages} from '../shared/function-bindings';
+import {directorProfessionalContract,buildDirectorAdvisoryInstructions,type DirectorWorkflow} from '../shared/global-agent-professional/professional-contract';
+import {matchesDirectorSchema} from '../shared/director-schema';
 import type {Store} from './store';
 import {createAgentSession,readonlyAgentReader,type AgentScope} from './global-agent';
 import {createAgentTransactions} from './global-agent-g2';
@@ -18,7 +20,7 @@ import type {CharacterCard,Preferences,Template,WorkbenchDraft} from '../shared/
 import type {AgentPlan,Edit,PlanApproval} from '../shared/global-agent-g2';
 import type {AgentSession} from '../shared/global-agent';
 import type {Fields} from '../shared/configurator';
-import type {InstalledAgentOpen} from '../shared/installed-agent';
+import type {InstalledAgentOpen,ModelEvidence} from '../shared/installed-agent';
 
 const owners=['camera_variation','lighting'];
 const ttl=15*60*1000;
@@ -29,13 +31,13 @@ export interface DirectorModelBridge {
  probeReasoning(model:DirectorReasoningModel):Promise<boolean>;
  probeExecution():Promise<boolean>;
  ask(model:DirectorReasoningModel,text:string):Promise<string>;
+ advice?(model:DirectorReasoningModel,text:string,workflow:DirectorWorkflow):Promise<unknown>;
 }
-type ModelEvidence='unchecked'|'unavailable'|'isolated-thread'|'account-reachable';
 type Session={
  id:string; key:string; expires:number; scope:AgentScope; state:Context; g1:AgentSession;
  tx?:ReturnType<typeof createAgentTransactions>; undoOps:Map<string,string>; approval?:PlanApproval; tokens:Set<string>; ops:Map<string,string>; valid:boolean;
- catalog:boolean; planId?:string; roleKey:string; roleRevision:number; models:DirectorModels; reads:Set<string>;
- evidence:{reasoning:ModelEvidence;execution:ModelEvidence}; question?:{token:string;text:string;expires:number};
+ catalog:boolean; planId?:string; roleKey:string; roleRevision:number; facets?:string[]; models:DirectorModels; reads:Set<string>;
+ evidence:{reasoning:ModelEvidence;execution:ModelEvidence}; question?:{token:string;text:string;workflow?:DirectorWorkflow;expires:number};
 };
 
 export function isTrustedAgentPage(sender:chrome.runtime.MessageSender):boolean{
@@ -121,7 +123,7 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({}),bridge
     shotIds:board?.shots.map(shot=>shot.id)??[],...(board?{storyboard:{id:board.id,revision:String(board.revision)}}:{}),
     ...(ledger?{draft:{id:ledger.creationKey,revision:String(ledger.revision)}}:{}),...(plan?{plan:{id:plan.id,revision:plan.revision}}:{})};
    const roleKey=directorDefinitionKey(catalogState)!;
-   const s:Session={roleKey,roleRevision:catalogState.revision,models:catalogState.modelsByVersion?.[roleKey]??unboundDirectorModels(),
+   const s:Session={roleKey,facets:custom?.facets,roleRevision:catalogState.revision,models:catalogState.modelsByVersion?.[roleKey]??unboundDirectorModels(),
     reads:new Set(),evidence:{reasoning:'unchecked',execution:'unchecked'},id,key,expires,scope,state,catalog,planId:message.planId,valid:true,undoOps:new Map(),ops:new Map(),tokens:new Set(),g1:undefined!};
    documents.set(key,s);
    s.g1=createAgentSession(readonlyAgentReader(connection),()=>active(s)?s.scope:undefined);
@@ -135,7 +137,7 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({}),bridge
    const director=rolePackage.roles.find(role=>role.id==='portrait-director');
    if(!director||rolePackage.schemaVersion!==1)throw Error('导演岗位配置未就绪');
    const bindings=director.bindings.tools;
-   const readTools=bindings.filter(tool=>tool.op==='agent.read'&&registered.has(tool.name)).map(tool=>tool.name);
+   const readTools=bindings.filter(tool=>tool.op==='agent.read'&&registered.has(tool.name)&&directorProfessionalContract.tools.some(t=>t.tool===tool.name)).map(tool=>tool.name);
    s.reads=new Set(readTools);
    const missingTools=bindings.filter(tool=>!readTools.includes(tool.name));
    const role={id:custom?.id??director.id,version:custom?String(custom.version):director.version,name:custom?.name??director.name,
@@ -199,7 +201,7 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({}),bridge
   if(observed.signature!==s.state.signature)return denied('STALE');
   if(typeof op==='string'&&op.startsWith('agent.models.')){
    const action=op.slice('agent.models.'.length);
-   const inputs:Record<string,string[]>={discover:[],suggest:['stage'],probe:['lane'],previewQuestion:['text'],confirmQuestion:['token']};
+   const inputs:Record<string,string[]>={discover:[],suggest:['stage'],professional:['workflow'],probe:['lane'],previewQuestion:['text','workflow'],confirmQuestion:['token']};
    if(!Object.hasOwn(inputs,action)||Object.keys(message).some(k=>!['portraitStudio','op','sessionId',...inputs[action]].includes(k)))return denied('DENIED');
    const roleUnchanged=async()=>{
     const c=await readDirectorCatalog(db);
@@ -210,6 +212,15 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({}),bridge
     reasoningModels:[...directorReasoningModels],executionModels:EVOLINK_MODELS.map(m=>m.id),
     evidence:{...s.evidence},purposes:{read:[...s.reads],suggest:'local',apply:s.tx?'confirmed-plan':'unavailable',
     textQuestion:s.models.reasoning?'explicit-confirmation':'unbound',imageExecution:'BLOCKED_MAPPING'},quote:null};
+   const workflow=message.workflow as DirectorWorkflow|undefined;
+   if(workflow!==undefined&&(typeof workflow!=='string'||!Object.hasOwn(directorProfessionalContract.workflow,workflow)))return denied('DENIED');
+   if(action==='professional'){
+    if(!workflow)return denied('DENIED');
+    const spec=directorProfessionalContract;
+    return {ok:true,workflow,roleKey:s.roleKey,contractVersion:spec.contractVersion,
+     instructions:buildDirectorAdvisoryInstructions(workflow,{facets:s.facets}),outputSchema:spec.roleOutputSchema,
+     tools:spec.tools.filter(t=>s.reads.has(t.tool)),localTargets:s.tx?spec.ownerTargets:[],structuredRemote:!s.facets&&!!bridge?.advice};
+   }
    if(action==='suggest'){
     if(!preparationImageStages.some(stage=>stage===message.stage))return denied('BLOCKED_MAPPING');
     const choice=s.state.template&&preparationChoices([s.state.template],message.stage)[0];
@@ -235,21 +246,32 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({}),bridge
    if(action==='previewQuestion'){
     const text=message.text;
     if(typeof text!=='string'||!text.trim()||text.length>4000)return denied('DENIED');
-    s.question={text,token:crypto.randomUUID(),expires:Math.min(s.expires,Date.now()+60000)};
-    return {ok:true,model,text,token:s.question.token,expires:s.question.expires};
+    if(workflow&&(s.facets||!bridge.advice))return denied('BLOCKED_MAPPING');
+    s.question={text,...(workflow?{workflow}:{}),token:crypto.randomUUID(),expires:Math.min(s.expires,Date.now()+60000)};
+    return {ok:true,model,text,...(workflow?{workflow}:{}),token:s.question.token,expires:s.question.expires};
    }
    const question=s.question;
    if(!question||message.token!==question.token||question.expires<=Date.now())return denied('DENIED');
    delete s.question;
    // The native adapter checks the exact model again before sending this one explicit question.
    try{
+    if(question.workflow){
+     const advice=await bridge.advice!(model,question.text,question.workflow);
+     if(!await roleUnchanged()||!await unchanged('signature'))return denied('STALE');
+     if(!advice||!matchesDirectorSchema(advice,directorProfessionalContract.roleOutputSchema)||
+        (advice as import('../shared/installed-agent').DirectorAdvice).observations.some(o=>o.basis==='visible'))return {ok:false,reason:'INVALID_OUTPUT'};
+     return {ok:true,model,workflow:question.workflow,advice};
+    }
     const text=await bridge.ask(model,question.text);
     if(!await roleUnchanged()||!await unchanged('signature'))return denied('STALE');
     return {ok:true,model,text};
    }catch{return {ok:false,reason:'UNKNOWN'};}
   }
   if(op==='agent.read'||op==='agent.discuss'){
-   if(op==='agent.read'&&(!s.reads.has(message.request?.tool)||message.request?.tool==='read_asset'&&message.request.purpose!=='inspect'))return denied('DENIED');
+   if(op==='agent.read'){
+    const tool=directorProfessionalContract.tools.find(t=>t.tool===message.request?.tool);
+    if(!tool||!s.reads.has(tool.tool)||!matchesDirectorSchema(message.request,tool.inputSchema))return denied('DENIED');
+   }
    const reply=op==='agent.read'?await s.g1.read(message.request):s.g1.discuss({userText:message.userText});
    const after=await current();return active(s)&&after.signature===s.state.signature?reply:denied('STALE');
   }

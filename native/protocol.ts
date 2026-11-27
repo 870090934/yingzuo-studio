@@ -1,3 +1,4 @@
+import {directorProfessionalContract} from '../src/shared/global-agent-professional/professional-contract.ts';
 import {directorReasoningModels} from '../src/shared/director-models.ts';
 import {MAX_FRAME, CHUNK_BYTES, MAX_IMAGE_BYTES, MAX_IMAGES, PublicError, isKey, isJobId, isMime} from './types.ts';
 import {MAX_PROMPT_LENGTH} from '../src/shared/types.ts';
@@ -8,7 +9,7 @@ import {evolinkOptions} from '../src/shared/evolink.ts';
 export function nativeRequestScheduler(onFatal:()=>void){
   let ordered=Promise.resolve();
   return (op:unknown,dispatch:()=>Promise<void>)=>{
-    if(op==='codex.consult'||op==='director.probe'||op==='director.ask')void dispatch().catch(onFatal);
+    if(op==='codex.consult'||op==='director.probe'||op==='director.ask'||op==='director.advice')void dispatch().catch(onFatal);
     else ordered=ordered.then(dispatch).catch(onFatal);
   };
 }
@@ -39,7 +40,7 @@ export function encodeFrame(value: unknown): Buffer {
   frame.writeUInt32LE(payload.length, 0); payload.copy(frame, 4); return frame;
 }
 const operationKeys: Record<string, string[]> = {
-  'codex.consult':['text'], 'director.probe':['model'], 'director.ask':['model','text'],
+  'codex.consult':['text'], 'director.probe':['model'], 'director.ask':['model','text'],'director.advice':['model','text','workflow'],
   'evolink.status': [], 'evolink.submit':['jobId','kind','prompt','images','ratio','options'],
   'evolink.query':['jobId','recover'], 'evolink.cancel':['jobId'],
   status: [], diagnostics: [], upload: ['key', 'offset', 'total', 'mime', 'data'],
@@ -55,8 +56,9 @@ export function validateRequest(value: unknown): NativeRequest {
   const allowed = new Set(['id', 'op', ...operationKeys[r.op]!]);
   if (Object.keys(r).some(key => !allowed.has(key))) throw new PublicError('请求包含不支持的字段；本机接口不接受命令或文件路径。');
   if (['query','cancel','submit','evolink.query','evolink.cancel','evolink.submit'].includes(r.op)) if (!isJobId(r.jobId)) throw new PublicError('任务 ID 无效。');
-  if((r.op==='director.ask'||r.op==='director.probe')&&!directorReasoningModels.some(model=>model===r.model))throw new PublicError('岗位推理模型未登记。');
-  if((r.op==='codex.consult'||r.op==='director.ask')&&(typeof r.text!=='string'||!r.text.trim()||r.text.length>4000))throw new PublicError('文字咨询请输入 1–4000 个字符。');
+  if(r.op==='director.advice'&&(typeof r.workflow!=='string'||!Object.hasOwn(directorProfessionalContract.workflow,r.workflow)))throw new PublicError('专业流程未登记。');
+  if((r.op==='director.advice'||r.op==='director.ask'||r.op==='director.probe')&&!directorReasoningModels.some(model=>model===r.model))throw new PublicError('岗位推理模型未登记。');
+  if((r.op==='director.advice'||r.op==='codex.consult'||r.op==='director.ask')&&(typeof r.text!=='string'||!r.text.trim()||r.text.length>4000))throw new PublicError('文字咨询请输入 1–4000 个字符。');
   if(r.op==='evolink.query'&&r.recover!==undefined&&typeof r.recover!=='boolean')throw new PublicError('核对参数无效');
   if(r.op==='evolink.submit'){
     if(r.kind==='reverse'&&(!Array.isArray(r.images)||r.images.length!==1||(r.images[0] as {role?:string})?.role!=='source'))throw new PublicError('Gemini 反推只接受一张主样片');

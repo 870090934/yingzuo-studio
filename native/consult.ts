@@ -1,3 +1,4 @@
+import {buildDirectorAdvisoryInstructions,directorProfessionalContract,type DirectorWorkflow} from '../src/shared/global-agent-professional/professional-contract.ts';
 import type {DirectorReasoningModel} from '../src/shared/director-models.ts';
 import rolePackage from '../src/shared/global-agent-professional/role-package.json' with {type:'json'};
 import {mkdir,mkdtemp,rm,stat} from 'node:fs/promises';
@@ -30,7 +31,7 @@ async function connectConsult(cwd:string,signal:AbortSignal,preferred?:string):P
 
 /** One isolated temporary thread and one user turn. No durable jobs, images or retries. */
 export async function consultText(text:string|null,preferred?:string,signal=AbortSignal.timeout(110_000),
-  connect:Connect=(cwd,s)=>connectConsult(cwd,s,preferred), boundModel?:DirectorReasoningModel
+  connect:Connect=(cwd,s)=>connectConsult(cwd,s,preferred), boundModel?:DirectorReasoningModel,workflow?:DirectorWorkflow
 ):Promise<{text:string}>{
   if(text===null?!boundModel:typeof text!=='string'||text.length>4000||!text.trim())throw new PublicError('文字咨询请输入 1–4000 个字符。');
   const root=await mkdtemp(path.join(os.tmpdir(),'yingzuo-consult-'));
@@ -55,7 +56,7 @@ export async function consultText(text:string|null,preferred?:string,signal=Abor
     const thread=await client.rpc('thread/start',{
       ...(boundModel?{model:boundModel}:{}),modelProvider:'openai',allowProviderModelFallback:false,cwd:workdir,runtimeWorkspaceRoots:[],
       ephemeral:true,approvalPolicy:'never',sandbox:'read-only',environments:[],dynamicTools:[],selectedCapabilityRoots:[],
-      baseInstructions:rolePackage.roles[0].systemPrompt,developerInstructions:instructions,
+      baseInstructions:workflow?buildDirectorAdvisoryInstructions(workflow):rolePackage.roles[0].systemPrompt,developerInstructions:instructions,
     });
     if(!Array.isArray(thread?.instructionSources)||thread.instructionSources.length){
       throw new PublicError('Codex 会附带个人指令文件，问题尚未发送。请在映作专用 Codex 目录登录 ChatGPT 后再咨询。');
@@ -108,7 +109,7 @@ export async function consultText(text:string|null,preferred?:string,signal=Abor
     };
     client.onEvent=handle;
     await chatAccount(client);
-    const turn=await client.rpc('turn/start',{threadId,effort:'low',environments:[],
+    const turn=await client.rpc('turn/start',{threadId,...(workflow?{outputSchema:directorProfessionalContract.roleOutputSchema}:{}),effort:'low',environments:[],
       input:[{type:'text',text}],approvalPolicy:'never',sandboxPolicy:{type:'readOnly',networkAccess:false}});
     turnId=turn?.turn?.id;
     if(!turnId||typeof turnId!=='string')throw new PublicError('Codex 未确认本次咨询编号，未自动重发。');

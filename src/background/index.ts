@@ -68,6 +68,10 @@ const installedAgent=createInstalledAgent(store,()=>workbench.get(['draft','pref
   return result?.model===model&&result.isolatedText===true;
  },
  async probeExecution(){return (await probeEvolink(()=>native.request('evolink.status',{},150000))).connected;},
+ async advice(model,text,workflow){
+  const result=await native.request('director.advice',{model,text,workflow},150000);
+  return result?.advice;
+ },
  async ask(model,text){
   const reply=await native.request('director.ask',{model,text},150000);
   if(typeof reply?.text!=='string'||!reply.text.trim()||reply.text.length>32000)throw Error('缺少有效的文字答复');
