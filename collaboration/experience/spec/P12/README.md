@@ -6,6 +6,7 @@
 | --- | --- |
 | [能力契约与流程](能力契约.md) · [定义 Schema](recipe.schema.json) | 入口与配方分离、稳定 ID 和版本、类型变量、模型能力、单步和依赖流程、冻结、结果验证与回执 |
 | [现有宿主与迁移](宿主与迁移.md) | Templates、preparationPrompts、domain、jobs、旧格式和默认保护、迁移与回退 |
+| [既有适配离线验收](既有适配离线验收.md) | 同候选真实单项、并行依赖、精确修订和拒绝条件 |
 | [功能绑定、模型与内容裁决](功能绑定与裁决.md) | 已确认的功能绑定中心、逐阶段模型继承及内容优先级，分别取证 |
 | [编辑器和岗位](编辑器与岗位.md) · [Agent 工具 Schema](agent-tools.schema.json) | 管理页、底栏、九个编辑区域、原 Agent 工具及权限、系统提示词与配置 |
 | [正反与迁移验收](acceptance.csv) · [单步](fixtures/recipe-legacy-preparation.json) · [并行流程](fixtures/recipe-parallel.json) · [Agent 发现请求](fixtures/agent-discover.json) | 夹具中的能力和输出协议均为本地测试标识。产品验收全部待运行。 |
