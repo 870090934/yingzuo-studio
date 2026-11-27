@@ -1,4 +1,4 @@
-import {freezeImageRoute} from './function-bindings';
+import {freezeImageRoute,readPreparationRoutes} from './function-bindings';
 import {validatePhotography,type PhotographyRegistry} from './photography-registry';
 import {makeProfessionalProfile,professionalInstruction,readProfessionalProfile} from './professional-reverse';
 import type {Library} from './configurator';
@@ -53,6 +53,10 @@ export function renderTemplate(t:Template,values:Record<string,string>):string {
   });
 }
 export function validateTemplate(t:Template,registry?:PhotographyRegistry):void {
+  if(t.preparationRoutes!==undefined){
+    if(t.kind!=='generation')throw Error('加工模型绑定仅适用于生图配方');
+    readPreparationRoutes(t.preparationRoutes);
+  }
   if(t.photography){
     if(t.kind!=='generation')throw Error('摄影组合仅适用于生图方案');
     validatePhotography(t.photography,registry);

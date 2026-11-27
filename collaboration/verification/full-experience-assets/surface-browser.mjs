@@ -4,16 +4,18 @@ import {createRequire} from 'node:module';
 import {cp,mkdtemp,mkdir,readFile,realpath,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {build} from 'esbuild';
-import {strFromU8,unzipSync} from 'fflate';
+import {strFromU8,strToU8,unzipSync,zipSync} from 'fflate';
 
 const evidence=process.argv[2];
 const hosted=process.argv.includes('--hosted');
 const verifyIntake=process.argv.includes('--intake');
 const verifyRights=process.argv.includes('--rights');
 const verifyCardRights=process.argv.includes('--card-rights');
+const verifySeriesZip=process.argv.includes('--series-zip');
 const captureOrigin='http://127.0.0.1:8787';
-assert(hosted||!verifyIntake&&!verifyRights,'--intake 与 --rights 只用于正式 App 的隔离验证');
+assert(hosted||!verifyIntake&&!verifyRights&&!verifySeriesZip,'正式入口验证需使用 --hosted');
 assert(!verifyCardRights||verifyRights,'--card-rights 需要同时验证资产权限');
+assert(!verifySeriesZip||!verifyIntake&&!verifyRights,'正式片 ZIP 使用独立的合成数据集');
 assert(evidence,'提供隔离验收目录');
 await mkdir(evidence,{recursive:true});
 const root=await realpath(evidence);
@@ -85,8 +87,91 @@ async function backup(scope){
    offset=result.nextOffset;
   }
   const files=unzipSync(buffer);
-  return {files:Object.keys(files).sort(),manifest:JSON.parse(strFromU8(files['manifest.json']))};
+  return {buffer,files:Object.keys(files).sort(),manifest:JSON.parse(strFromU8(files['manifest.json']))};
  }finally{await send('backup.release',{token});}
+}
+async function uploadBackup(bytes,policy,error){
+ const {token}=await send('backup.uploadBegin',{size:bytes.length});
+ try{
+  for(let offset=0;offset<bytes.length;offset+=512*1024){
+   const data=Buffer.from(bytes.subarray(offset,offset+512*1024)).toString('base64');
+   await send('backup.uploadChunk',{token,offset,data});
+  }
+  if(error){
+   const result=await request('backup.import',{token,policy});
+   assert.equal(result.ok,false);assert.match(result.error,error);
+  }else{
+   await send('backup.inspect',{token});
+   return await send('backup.import',{token,policy});
+  }
+ }finally{await send('backup.release',{token});}
+}
+async function verifyFormalBackup([sourceId,firstId,secondId]){
+ const coords={planId:'isolated-zip-plan',shotId:'isolated-zip-shot'};
+ const candidates=[{creationId:'isolated-first',assetId:firstId},{creationId:'isolated-second',assetId:secondId}];
+ await page.evaluate(async({sourceId,coords,candidates})=>{
+  const db=await new Promise((resolve,reject)=>{
+   const request=indexedDB.open('portrait-studio-v1');
+   request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);
+  });
+  const snapshot={mode:'reference',ratio:'3:4',count:1,batch:'series',prompt:'隔离正式片',sourceId,variables:{},preserve:[],
+   inputs:{source:true,recipe:false,identity:false,decompose:false,white:false},
+   storyboard:{schema:1,planId:coords.planId,revision:1,position:1,total:1,
+    brief:{name:'隔离系列',theme:'验证正式片备份',ratio:'3:4',ratioLocked:false,facts:{}},
+    shot:{id:coords.shotId,purpose:'核对造型',camera:'中景',performance:'',focus:'',continuity:'',exceptions:{},omit:[]}}};
+  await new Promise((resolve,reject)=>{
+   const tx=db.transaction(['assets','jobs','creations'],'readwrite');
+   for(const {assetId,creationId} of candidates){
+    const assets=tx.objectStore('assets'),read=assets.get(assetId),jobId='job-'+creationId;
+    read.onsuccess=()=>assets.put({...read.result,kind:'result',creationId});
+    tx.objectStore('jobs').put({id:jobId,groupId:'isolated-zip-group',snapshot,kind:'generate',status:'done',stage:'已完成',
+     index:0,createdAt:1,updatedAt:1,resultIds:[assetId],nativeId:'native-'+jobId});
+    tx.objectStore('creations').put({id:creationId,jobId,assetId,createdAt:1,snapshot,prompt:snapshot.prompt,actualReferenceIds:[sourceId]});
+   }
+   tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error);
+  });db.close();
+ },{sourceId,coords,candidates});
+ const formal=(request)=>send('series.finalSelection',{request});
+ const legacy=await backup({type:'all'});
+ assert.equal(legacy.manifest.schema,1);
+ await uploadBackup(legacy.buffer,'keep');
+ const receipts=[];
+ for(const [index,{creationId}] of candidates.entries()){
+  const view=await formal({op:'read',...coords,creationId});
+  const receipt=await formal({op:'select',...coords,creationId,requestId:'isolated-confirm-'+index,
+   creationVersion:view.candidate.creationVersion,expectedReviewRevision:view.reviewRevision});
+  receipts.push(receipt);
+ }
+ await send('asset.update',{ids:[firstId],patch:{deletedAt:1}});
+ const archive=await backup({type:'all'});
+ assert.equal(archive.manifest.schema,3);
+ assert.equal(archive.manifest.seriesFinal?.receipts.length,2);
+ await writeFile(join(run,'合成正式片备份.zip'),archive.buffer);
+ const before=await snapshot();
+ await uploadBackup(archive.buffer,'keep');
+ assert.deepEqual(await formal({op:'check',...coords,requestId:receipts[0].requestId}),receipts[0]);
+ assert.deepEqual(await snapshot(),before);
+ await uploadBackup(archive.buffer,'copy');
+ const afterCopy=await snapshot();
+ const copied=afterCopy.creations.find(item=>item.snapshot.storyboard?.planId!==coords.planId);
+ assert(copied?.snapshot.storyboard);
+ const copyCoords={planId:copied.snapshot.storyboard.planId,shotId:copied.snapshot.storyboard.shot.id};
+ const current=(await formal({op:'read',...copyCoords})).selection;
+ assert.notEqual(current.assetId,secondId);
+ const copyArchive=await backup({type:'all'});
+ const currentCopyReceipt=copyArchive.manifest.seriesFinal.receipts.find(item=>item.receipt.selection.assetId===current.assetId);
+ assert.deepEqual(currentCopyReceipt.original.receipt,receipts[1]);
+ assert.deepEqual(await formal({op:'check',...copyCoords,requestId:currentCopyReceipt.request.requestId}),currentCopyReceipt.receipt);
+ assert.equal(await formal({op:'check',...copyCoords,requestId:receipts[1].requestId}),null);
+ assert.deepEqual((await formal({op:'read',...coords})).selection,receipts[1].selection);
+ const corrupt=unzipSync(archive.buffer);
+ const corruptManifest=JSON.parse(strFromU8(corrupt['manifest.json']));
+ corruptManifest.seriesFinal.receipts.shift();
+ corrupt['manifest.json']=strToU8(JSON.stringify(corruptManifest));
+ await uploadBackup(zipSync(corrupt),'copy',/正式片备份/);
+ assert.deepEqual(await snapshot(),afterCopy);
+ coverage.seriesZip={legacyVersion:legacy.manifest.schema,archiveVersion:archive.manifest.schema,
+  keptOriginalReceipt:true,copyHasSeparatePlanAndReplay:true,invalidArchiveZeroWrite:true,oldSelectionInRecycleImportable:true};
 }
 async function verifyIntakeRoutes(png,localId){
  const before=await snapshot();
@@ -451,7 +536,8 @@ try{
   db.close();
  },{id:card.id,versionId:ids[2]});
  if(hosted){
-  await verifyHosted({ids,pngs,card});
+  if(verifySeriesZip)await verifyFormalBackup(ids.slice(8,11));
+  else await verifyHosted({ids,pngs,card});
   if(verifyIntake)await verifyIntakeRoutes(pngs[8],ids[8]);
   if(verifyRights)await verifyRightsRoutes(ids[10],ids[11]);
  }else{

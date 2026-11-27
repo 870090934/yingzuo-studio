@@ -4,7 +4,7 @@ import {DEFAULT_PREFS,DEFAULT_TEMPLATES} from '../src/shared/defaults';
 import {readFunctionDefaults} from '../src/shared/function-bindings';
 import {cleanPrefs} from '../src/background/backup';
 import {preparationPlan} from '../src/shared/preparation-snapshot';
-import {evolinkInput} from '../src/shared/evolink';
+import {evolinkInput,probeEvolink} from '../src/shared/evolink';
 
 test('white and sketch freeze separate registered image models in one preparation',()=>{
  const gpt={model:'gpt-image-2',resolution:'4K',quality:'high'};
@@ -25,4 +25,15 @@ test('white and sketch freeze separate registered image models in one preparatio
  assert.equal(local.preparations[0].snapshot.functionBinding,undefined);
  assert.throws(()=>readFunctionDefaults({revision:4,images:{white:{...gpt,model:'doubao-seedream-5.5'}}}));
  assert.throws(()=>readFunctionDefaults({revision:4,images:{white:{...gpt,token:'forbidden'}}}));
+});
+
+test('explicit connection status returns only safe capability evidence and never reflects native diagnostics',async()=>{
+ const withPrivateFields={connected:true,reverseKeyConfigured:false,version:'1.2.3',balanceUsd:0,
+  arbitrarySecret:'test-only',error:'private paths',balanceCredits:Infinity};
+ let calls=0;
+ assert.deepEqual(await probeEvolink(async()=>{calls++;return withPrivateFields;}),{
+  connected:true,reverseKeyConfigured:false,version:'1.2.3',balanceUsd:0});
+ assert.equal(calls,1);
+ assert.deepEqual(await probeEvolink(async()=>({connected:true,version:'private-value'})),{connected:true});
+ assert.deepEqual(await probeEvolink(async()=>{throw Error('test private value');}),{connected:false});
 });

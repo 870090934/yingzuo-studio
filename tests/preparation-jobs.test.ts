@@ -268,3 +268,70 @@ test('declared preparation stages execute on the registered adapter and reject s
   assert.deepEqual(sent.sort(),['generate','reverse']);
  }finally{await db.close();}
 });
+
+test('reviewed preparation freezes only the selected model overrides and consumes the exact saved revision',async()=>{
+ const db=await fixture(),prefs=structuredClone(DEFAULT_PREFS);
+ await db.mutate('images','source',row=>({...row!,blob:new Blob([PNG],{type:'image/png'})}));
+ const gpt={model:'gpt-image-2',resolution:'4K',quality:'high'} as const;
+ const seed={model:'doubao-seedream-4.5',resolution:'2K',quality:'low'} as const;
+ const base=(await db.get('templates','reverse-photo'))!;
+ const recipe={...base,id:'model-set',kind:'generation' as const,version:2,preparationRoutes:{default:seed,stages:{white:gpt}}};
+ await db.put('templates',recipe);
+ prefs.functionDefaults={revision:5,images:{sketch:gpt}};
+ const calls:unknown[][]=[];
+ const bridge={upload:async()=>'image',download:async()=>new Blob([PNG],{type:'image/png'}),
+   submit:async(...args:unknown[])=>{calls.push(args);},query:async()=>done} as unknown as NativeClient;
+ const manager=new JobManager(db,bridge,async()=>prefs,bridge,bridge);
+ const q={kind:'generate' as const,sourceId:'source',provider:'evolink' as const};
+ const stages=['decompose','white','sketch'] as const;
+ const routing={recipe:{id:recipe.id,version:2},stages:{sketch:{...gpt,resolution:'2K' as const}}};
+ const preview=(routes:unknown,request=q)=>manager.previewPreparation(request,[...stages],false,routes);
+ try{
+  const basis=structuredClone(prefs);
+  const reverse={...q,reverseTemplateId:'reverse-visual-structure',variables:{'精度':'高','变体':''}};
+  await assert.rejects(manager.previewPreparation({...reverse,evolink:gpt},['reverse'],false,{}),/图片模型/);
+  const summary=await manager.previewPreparation(reverse,['reverse'],false,{});
+  assert.equal(summary.rows[0].output,'prompt+sections');
+  assert.deepEqual(summary.rows[0].variables?.map(v=>[v.key,v.value,v.from]),[['精度','高','explicit'],['变体','','explicit']]);
+  const defaults=await manager.previewPreparation({...reverse,variables:undefined},['reverse'],false,{});
+  assert.deepEqual(defaults.rows[0].variables?.map(v=>v.from),['default','default']);
+  const inherited=await preview({});
+  assert.deepEqual(inherited.rows.map(r=>r.binding?.level),['capability-default','capability-default','function-default']);
+  await assert.rejects(preview(routing),/2000/);
+  prefs.preparationPrompts={...prefs.preparationPrompts!,decompose:'提取服装细节'};
+  basis.preparationPrompts=structuredClone(prefs.preparationPrompts);
+  const plan=await preview(routing);
+  assert.deepEqual(plan.rows.map(r=>r.binding?.level),['recipe','recipe-stage','explicit-stage']);
+  assert.equal((await preview(routing)).previewDigest,plan.previewDigest);
+  for(const invalid of [{stages:{generate:gpt}},{recipe:{id:recipe.id,version:1}},{stages:{white:{...gpt,apiKey:'test'}}},
+    {stages:{reverse:gpt}},{stages:{white:{...gpt,model:'doubao-seedream-5.5'}}}]){
+    await assert.rejects(preview(invalid));
+  }
+  await assert.rejects(manager.previewPreparation({...q,variables:{undeclared:'x'}},[...stages],false,{}),/变量/);
+  await assert.rejects(manager.previewPreparation({...q,provider:'codex'},[...stages],false,routing),/通道/);
+  await assert.rejects(manager.previewPreparation({...q,evolink:seed},[...stages],false,routing),/明确选择/);
+  await db.put('templates',{...recipe,version:3});
+  await assert.rejects(manager.prepare(q,[...stages],false,undefined,plan.declaration,{operationId:"test-intent",routing,previewDigest:plan.previewDigest}),/变化/);
+  await db.put('templates',recipe);
+  await assert.rejects(manager.prepare(q,[...stages],false,undefined,plan.declaration,{operationId:"test-intent",routing:{},previewDigest:plan.previewDigest}),/预检/);
+  assert.deepEqual(await db.all('jobs'),[]);assert.deepEqual(calls,[]);assert.deepEqual(prefs,basis);
+  const jobs=await manager.prepare(q,[...stages],false,undefined,plan.declaration,{operationId:"test-intent",routing,previewDigest:plan.previewDigest});
+  await db.put('templates',{...recipe,version:3,preparationRoutes:{default:gpt}});
+  await until(async()=>(await db.all('jobs')).every(j=>['failed','done','interrupted'].includes(j.status)));
+  assert.deepEqual((await db.all('jobs')).map(j=>j.error).filter(Boolean),[]);
+  assert.equal(calls.length,3);
+  for(const job of jobs){
+   const stored=(await db.get('jobs',job.id))!;
+   const row=plan.rows.find(r=>r.stage===job.kind)!;
+   assert.deepEqual(stored.snapshot.functionBinding,row.binding);
+   assert.deepEqual(calls.find(args=>args[0]===stored.nativeId)?.[5],row.options);
+  }
+  const reopened=new JobManager(db,bridge,async()=>prefs,bridge,bridge);
+  assert.deepEqual((await reopened.preparationReceipt('test-intent'))?.jobIds,jobs.map(j=>j.id));
+  const replay=await reopened.prepare(q,[...stages],false,undefined,plan.declaration,{operationId:'test-intent',routing,previewDigest:plan.previewDigest});
+  assert.deepEqual(replay.map(j=>j.id),jobs.map(j=>j.id));
+  await assert.rejects(reopened.prepare(q,['white'],false,undefined,plan.declaration,{operationId:'test-intent',routing,previewDigest:plan.previewDigest}),/不同/);
+  assert.equal((await db.all('jobs')).length,3);assert.equal(calls.length,3);
+  assert.deepEqual(prefs,basis);
+ }finally{await db.close();}
+});
