@@ -1,0 +1,85 @@
+{
+  "probe": {
+    "schema": 1,
+    "functionId": "reverse",
+    "connectionId": "evolink",
+    "accountStatus": "unavailable",
+    "keyConfigured": null,
+    "modelExecution": "unverified",
+    "quote": null
+  },
+  "inputs": [
+    "white",
+    "sketch"
+  ],
+  "rows": [
+    {
+      "stage": "white",
+      "connectionId": "evolink",
+      "model": "doubao-seedream-5.5",
+      "options": {
+        "model": "doubao-seedream-5.5",
+        "resolution": "2K",
+        "quality": "medium"
+      },
+      "binding": {
+        "functionId": "white",
+        "revision": 5,
+        "connectionId": "evolink",
+        "level": "explicit-stage",
+        "recipe": {
+          "id": "1f01c6d5-bb68-4ce1-b772-4677436722b8",
+          "version": 1
+        }
+      },
+      "output": "image"
+    },
+    {
+      "stage": "sketch",
+      "connectionId": "evolink",
+      "model": "doubao-seedream-5.5",
+      "options": {
+        "model": "doubao-seedream-5.5",
+        "resolution": "2K",
+        "quality": "medium"
+      },
+      "binding": {
+        "functionId": "sketch",
+        "revision": 5,
+        "connectionId": "evolink",
+        "level": "recipe-stage",
+        "recipe": {
+          "id": "1f01c6d5-bb68-4ce1-b772-4677436722b8",
+          "version": 1
+        }
+      },
+      "output": "image"
+    }
+  ],
+  "receipt": {
+    "operationId": "reviewed-test",
+    "previewDigest": "a5c7910727e19addb65987c540defe03c860b21d199b5da3bff549143c8d7cce",
+    "jobIds": [
+      "a9b8ae99-f8d6-464c-b24d-63a9cdd0a6a2",
+      "70fcae90-1638-4a05-925c-fef9942ab170"
+    ]
+  },
+  "settingsRevision": 5,
+  "settingsUndoAfterReload": {
+    "operationId": "settings-inverse",
+    "functionId": "decompose",
+    "previous": {
+      "model": "gpt-image-2",
+      "resolution": "2K",
+      "quality": "high"
+    },
+    "current": null,
+    "revision": 5,
+    "undoOf": "settings-one"
+  },
+  "replayedOriginalIds": true,
+  "staleRevisionRejected": true,
+  "actualVendorCalls": 0,
+  "externalRequests": 0,
+  "pageErrors": 0
+}
