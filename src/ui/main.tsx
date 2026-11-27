@@ -2,6 +2,8 @@ import {createRoot} from 'react-dom/client';
 import {Studio} from './color-studio/Studio';
 import {App} from './App';
 import './styles.css';
+import './experience/experience.css';
+import './experience-host.css';
 import './professional-reverse/professional-reverse.css';
 import './category-reverse/panel.css';
 import './storyboard.css';

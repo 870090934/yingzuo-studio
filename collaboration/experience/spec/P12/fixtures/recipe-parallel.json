@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "recipeId": "fixture.parallel",
+  "revision": 1,
+  "status": "draft",
+  "kind": "complete",
+  "name": "合成双分支流程",
+  "category": "加工",
+  "scope": [
+    "fixture.preparation"
+  ],
+  "source": {
+    "kind": "native"
+  },
+  "instructions": {
+    "original": "合成拆解指令，仅供本地格式校验。",
+    "mode": "free-text"
+  },
+  "variables": [
+    {
+      "key": "sourceAsset",
+      "required": true,
+      "type": "asset",
+      "purposes": [
+        "analysis-source"
+      ]
+    }
+  ],
+  "capabilityKeys": [
+    "fixture.image-transform",
+    "fixture.describe",
+    "fixture.generate"
+  ],
+  "flow": {
+    "kind": "dag",
+    "steps": [
+      {
+        "stepId": "decompose",
+        "capabilityKey": "fixture.image-transform",
+        "dependsOn": [],
+        "inputs": [
+          {
+            "port": "source",
+            "from": "variable",
+            "variableKey": "sourceAsset"
+          }
+        ],
+        "outputs": [
+          {
+            "port": "result",
+            "type": "image",
+            "parser": {
+              "id": "fixture.local-image",
+              "revision": 1
+            },
+            "schema": {
+              "id": "fixture.image-return",
+              "revision": 1
+            },
+            "assetPurpose": "dependent-output"
+          }
+        ]
+      },
+      {
+        "stepId": "describe",
+        "capabilityKey": "fixture.describe",
+        "dependsOn": [],
+        "inputs": [
+          {
+            "port": "source",
+            "from": "variable",
+            "variableKey": "sourceAsset"
+          }
+        ],
+        "outputs": [
+          {
+            "port": "text",
+            "type": "structured",
+            "parser": {
+              "id": "fixture.json",
+              "revision": 1
+            },
+            "schema": {
+              "id": "fixture.description",
+              "revision": 1
+            }
+          }
+        ]
+      },
+      {
+        "stepId": "compose",
+        "capabilityKey": "fixture.generate",
+        "dependsOn": [
+          "decompose",
+          "describe"
+        ],
+        "inputs": [
+          {
+            "port": "base",
+            "from": "step",
+            "stepId": "decompose",
+            "outputPort": "result"
+          },
+          {
+            "port": "description",
+            "from": "step",
+            "stepId": "describe",
+            "outputPort": "text"
+          }
+        ],
+        "outputs": [
+          {
+            "port": "image",
+            "type": "image",
+            "parser": {
+              "id": "fixture.local-image",
+              "revision": 1
+            },
+            "schema": {
+              "id": "fixture.image-return",
+              "revision": 1
+            },
+            "assetPurpose": "dependent-output"
+          }
+        ]
+      }
+    ]
+  },
+  "agent": {
+    "discover": true,
+    "read": true,
+    "suggest": true,
+    "invoke": false
+  }
+}

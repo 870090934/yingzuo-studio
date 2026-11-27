@@ -1,0 +1,29 @@
+{
+  "testedCommit": "b141e6ff83e3582e1e2f989df89372a8a43c6f25",
+  "productCommit": "69a982a309ac80a9f5f0c6a695fdbfd138317082",
+  "check": "passed",
+  "build": "passed",
+  "node": "v24.16.0",
+  "full": {
+    "pass": 746,
+    "fail": 0,
+    "skipped": 0,
+    "durationMs": 163861.3163,
+    "logSHA256": "bb9e6e8144a3aadb5e064f8ec9d165d776d0bade9b76e2f39b98b452a0d8f531",
+    "command": "node --import tsx --test --test-concurrency=1 \"tests/*.test.ts\""
+  },
+  "browser": {
+    "engine": "Chromium 148.0.7778.96",
+    "productionWorkerSHA256": "7cbe9709ceecb5ba2d965af3e75d765dd6e029749a989d16dac7529cb6b53131",
+    "fixtureWorkerSHA256": "fee59cea7642898a67e9afbce7695352ef777aa695be613aa2aa61ade4f61e0b",
+    "productionUiSHA256": "8B4B17EEF8A205E2DB923269D95F6E43FCB8F85A935156BBFB2B9D59C61DAE52",
+    "result1": "8324621BD2D2F40878F1459E68948123D3252FE0C5D04FB182B36F880C43CA9C",
+    "result2": "62BC0CD4B8E3CCFC186DD29A973DD2AD2C70E2AD4D8F617E50D0AF5E420603DD",
+    "evidenceRoot": "D:/YingzuoStudio/verification/category-reverse-panel/full-experience-p00-fc158fc0793d4dfbb506ef0107f4af10"
+  },
+  "live": {
+    "version": "0.1.67.4",
+    "matchingFiles": 49,
+    "changed": 0
+  }
+}

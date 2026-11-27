@@ -1,0 +1,96 @@
+{
+  "scope": "程序化 HTML/CSS 原型，合成资料，无扩展后台",
+  "chromium": "148.0.7778.96",
+  "sizes": [
+    {
+      "width": 375,
+      "scrollWidth": 375,
+      "columns": 1
+    },
+    {
+      "width": 570,
+      "scrollWidth": 570,
+      "columns": 1
+    },
+    {
+      "width": 760,
+      "scrollWidth": 760,
+      "columns": 2
+    },
+    {
+      "width": 970,
+      "scrollWidth": 970,
+      "columns": 3
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "columns": 3
+    },
+    {
+      "width": 1180,
+      "scrollWidth": 1180,
+      "columns": 5
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "columns": 5
+    },
+    {
+      "width": 1600,
+      "scrollWidth": 1600,
+      "columns": 5
+    }
+  ],
+  "contrast": {
+    "dark": {
+      "--ink / --panel": 14.61,
+      "--muted / --panel": 7.95,
+      "--accent-text / --accent": 8.78,
+      "--accent / --selection": 7.03,
+      "--focus / --raised": 8.59,
+      "--control-edge / --raised": 3.45,
+      "--warning / --panel": 11.77,
+      "--danger / --panel": 10,
+      "--success / --panel": 11.52
+    },
+    "light": {
+      "--ink / --panel": 15.85,
+      "--muted / --panel": 6.98,
+      "--accent-text / --accent": 8.43,
+      "--accent / --selection": 7.03,
+      "--focus / --raised": 7.66,
+      "--control-edge / --raised": 3.54,
+      "--warning / --panel": 7.47,
+      "--danger / --panel": 7.49,
+      "--success / --panel": 7.18
+    }
+  },
+  "flows": {
+    "fourPages": true,
+    "fivePanels": true,
+    "allFiveProfessionalSpaces": true,
+    "perSpaceRails": true,
+    "focusReturns": true,
+    "detachedTriggerFallback": true,
+    "forcedColorKeyboard": true,
+    "keyboardAndPointerDivider": true,
+    "collapsedPanelState": true,
+    "seriesLayoutIndependent": true,
+    "viewportThemeSwitch": true,
+    "editorAndFilterPreserved": true,
+    "layoutSessionReadback": true,
+    "reverseOnlyOpens": true,
+    "executionDisabled": true,
+    "scopedSearchAndNotice": true
+  },
+  "requests": [
+    "/",
+    "/theme.css",
+    "/desk.css",
+    "/desk.mjs"
+  ],
+  "externalRequests": 0,
+  "browserErrors": []
+}
