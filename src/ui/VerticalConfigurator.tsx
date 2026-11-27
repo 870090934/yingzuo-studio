@@ -15,7 +15,7 @@ import {POSE_LIBRARY_ID,clearChangedPoseTarget,pickPosePreset,poseTargetRequired
 import {retainLockedFields} from '../shared/parameter-locks';
 
 import {changeCoordinates} from '../shared/light-position';
-import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
+import {useEffect,useLayoutEffect,useMemo,useRef,useState,type ReactNode} from 'react';
 import {workspaceParameterLibraries,parameterGroups} from '../shared/parameter-catalog';
 import {changeWardrobeField,makeWardrobeBlock,mergeWardrobePreset,previewWardrobe,wardrobeEditorState,wardrobeFieldVisible,wardrobeLibrary,wardrobeOptionVisible,WARDROBE_ID} from '../shared/wardrobe';
 import {WardrobeOverview,WardrobeReferences} from './WardrobePreview';
@@ -24,7 +24,7 @@ import type {ParameterBlock} from '../shared/parameter-blocks';
 import {applyScenePreset,makeSceneBlock,previewScene,sceneEditorState,scenePoseIssue,sceneReferenceIssue,sceneTargetKeys,SCENE_ID,type SceneContext,type SceneTargetKey,type SceneTargets} from '../shared/scene-styling';
 import {PoseSceneTargetPicker,ScenePlan,ScenePresetScope,SceneSources} from './SceneControls';
 import {downloadBlob,rpc} from './api';
-import {Field} from './common';
+import {Field,Modal} from './common';
 import {ParameterDataEditor} from './ParameterDataEditor';
 import {activeField,referencesOf,selectAttribute,updateCover} from '../shared/configurator';
 import {matchQualityDevice,qualityContextWarnings} from '../shared/image-quality';
@@ -37,7 +37,7 @@ import type {Template} from '../shared/types';
 import {ContentExtensionReview} from './ContentExtensionReview';
 
 type Saved={id:string;version:number;config:ConfigState};
-type Props={initialId:string;templates?:readonly Template[];activeBlocks?:ParameterBlock[];temporary?:boolean;makeupSection?:Exclude<MakeupPresetScope,'all'>;applyLabel?:string;suggestedParameters?:Values;faceIdentityProtected?:boolean;wardrobeSourceReady?:boolean;poseReference?:PoseReferenceProps;sceneContext?:SceneContext;onRemoveScene?:()=>Promise<void>;notify:(text:string,error?:boolean)=>void;onApply:(block:ParameterBlock,append:boolean,sceneSelection?:EffectSceneSelection)=>Promise<void>|void};
+type Props={initialId:string;templates?:readonly Template[];activeBlocks?:ParameterBlock[];temporary?:boolean;makeupSection?:Exclude<MakeupPresetScope,'all'>;applyLabel?:string;suggestedParameters?:Values;faceIdentityProtected?:boolean;wardrobeSourceReady?:boolean;poseReference?:PoseReferenceProps;sceneContext?:SceneContext;onRemoveScene?:()=>Promise<void>;renderCategoryReverse?:(categories:readonly string[])=>ReactNode;notify:(text:string,error?:boolean)=>void;onApply:(block:ParameterBlock,append:boolean,sceneSelection?:EffectSceneSelection)=>Promise<void>|void};
 let pendingSave=Promise.resolve();
 const categories=(l:Library,p:Preset)=>(l.source_library_id??l.library_id)==='photographic_color'&&p.category==='photography'?'真实摄影':(l.source_library_id??l.library_id)==='photographic_color'&&p.category==='art_color'?'艺术美学':p.category||(p.custom?'我的预设':l.name);
 function cleanChoice(lib:Library,c:Choice):Choice{
@@ -49,11 +49,12 @@ function cleanChoice(lib:Library,c:Choice):Choice{
  if(c.layers)out.layers=c.layers.map(l=>({...cleanChoice(lib,l),instanceId:l.instanceId,enabled:l.enabled}));
  return out;
 }
-export function VerticalConfigurator({initialId,templates,activeBlocks=[],temporary=false,makeupSection,applyLabel,suggestedParameters,faceIdentityProtected,wardrobeSourceReady,poseReference,sceneContext,onRemoveScene,notify,onApply}:Props){
+export function VerticalConfigurator({initialId,templates,activeBlocks=[],temporary=false,makeupSection,applyLabel,suggestedParameters,faceIdentityProtected,wardrobeSourceReady,poseReference,sceneContext,onRemoveScene,renderCategoryReverse,notify,onApply}:Props){
  const [id,setId]=useState(initialId),[ready,setReady]=useState(false),[loadError,setLoadError]=useState('');
  const [records,setRecords]=useState<Record<string,ConfigState>>({});const versions=useRef<Record<string,number>>({});
  const [query,setQuery]=useState(''),[category,setCategory]=useState(''),[stars,setStars]=useState(false);
  const [extensionOpen,setExtensionOpen]=useState(false);
+ const [categoryReverseSelection,setCategoryReverseSelection]=useState<readonly string[]>();
  const extensionButton=useRef<HTMLButtonElement>(null);
  const activeExtensionContext=useRef<ExtensionContext>(null);
  const [makeupScope,setMakeupScope]=useState<MakeupPresetScope>('all');
@@ -450,6 +451,12 @@ export function VerticalConfigurator({initialId,templates,activeBlocks=[],tempor
  const libraries={...workspaceParameterLibraries,...Object.fromEntries(Object.entries(records).filter(([,v])=>v.library).map(([k,v])=>[k,v.library!]))};
  if(extensionOpen&&extensionContext)return <ContentExtensionReview context={extensionContext} templates={templates}
   onSave={adoptExtension} onClose={()=>{setExtensionOpen(false);requestAnimationFrame(()=>extensionButton.current?.focus());}}/>;
+ const categoryByOwner:Record<string,readonly string[]>={
+  [WARDROBE_ID]:['wardrobe'],[POSE_LIBRARY_ID]:['pose'],[SCENE_ID]:['scene'],
+  lighting:['lighting'],camera_variation:['composition'],
+  [makeupLibraryId]:(makeupSection??makeupScope)==='all'?[]:[makeupSection??makeupScope],
+ };
+ const suggestedCategories=categoryByOwner[id];
  return <div className="pc-workspace vc-workspace" inert={saving} aria-busy={saving}>
  {colorTarget&&<StudioDialog targets={targets} focusTarget={colorTarget} allowRecipe={qualityLibrary&&!state.lockedVariables?.some(k=>k==='grading'||k.startsWith('grading_'))} initialRecipe={choice.gradingRecipe} initialPalette={(choice.layers?.find(l=>l.instanceId===colorTarget)?.colors?.rgb??Object.values(choice.colors??{})[0])?.palette} onApply={acceptStudio} onClose={()=>setColorTarget(undefined)}/>}
  <header className="pc-toolbar"><select aria-label="参数库" value={id} disabled={temporary} onChange={e=>switchTo(e.target.value)}>{Object.values(libraries).map(l=><option key={l.library_id} value={l.library_id}>{l.name}</option>)}</select><div className="actions">
@@ -473,6 +480,8 @@ export function VerticalConfigurator({initialId,templates,activeBlocks=[],tempor
   else{if(poseLibrary)setPoseTargets({});const initial=initialConfig(lib);update({choice:temporary?blank():initial.choice,preset:temporary?'':initial.preset,lockedVariables:[]});}
   setSaveOpen(false);setName('');
  }}>{wardrobeMode||sceneMode||adoptedEffect?'恢复本次已应用设定':visualEffectsMode?'清空未锁定项':'全部重置'}</button>
+ {renderCategoryReverse&&suggestedCategories&&<button type="button" className="button small" aria-haspopup="dialog"
+  onClick={()=>setCategoryReverseSelection(suggestedCategories)}>按此配置反推</button>}
  <button type="button" className="button small" aria-expanded={showHelp} onClick={()=>setShowHelp(open=>!open)}>{showHelp?'关闭参数帮助':'参数帮助'}</button>
  {!faceLibrary&&!makeupSection&&!wardrobeMode&&!poseLibrary&&!sceneMode&&!visualEffectsMode&&<button className="button small" onClick={()=>{
   try{setSaveOpen(false);let c=randomChoice(lib);for(let i=0;i<24&&preview(lib,c).issues.length;i++)c=randomChoice(lib);update({choice:retainLockedFields(lib,choice,c,state.lockedVariables),preset:''});setName('');}
@@ -565,5 +574,9 @@ export function VerticalConfigurator({initialId,templates,activeBlocks=[],tempor
 
  {blockRatio(lib,choice)&&<small className="pc-codes">生图画幅 · {blockRatio(lib,choice)==='auto'?'按镜头提示词取景，实际尺寸由模型决定':blockRatio(lib,choice)}</small>}
  <div className="pc-apply"><button className="primary" disabled={!!protectedFace||!result.text||!!result.missing.length} onClick={()=>apply(false)}>{applyLabel??(temporary?'用于这次局部修改':'应用到本次生图')}</button>{!colorLibrary&&!simpleLabels&&!poseLibrary&&!temporary&&<button className="button" disabled={!result.text||!!result.missing.length} onClick={()=>apply(true)}>追加到主提示词</button>}</div>
- </section></div></div>;
+ </section></div>
+ {categoryReverseSelection&&renderCategoryReverse&&<Modal title="分类反推" wide onClose={()=>setCategoryReverseSelection(undefined)}>
+  {renderCategoryReverse(categoryReverseSelection)}
+ </Modal>}
+ </div>;
 }

@@ -1,0 +1,66 @@
+import {useState} from 'react';
+import {projectCategoryTrace} from '../../shared/category-reverse-preview';
+import {categoryRequest,type Output} from './client';
+
+type Segments=ReturnType<typeof projectCategoryTrace>;
+type SegmentKey=Segments[number]['key'];
+type TracePurpose='view'|'copy';
+type Reader=(purpose:TracePurpose)=>Promise<Segments|undefined>;
+const statusText={available:'可查看','legacy-missing':'未记录','not-returned':'未返回',unverifiable:'不可核实',restricted:'受限'} as const;
+
+export function CategoryTraceView({initial,read}:{
+  initial?:Segments;
+  read?:Reader;
+}){
+  const [segments,setSegments]=useState<Segments|undefined>(initial);
+  const [notice,setNotice]=useState('');
+  const [busy,setBusy]=useState(false);
+  const visible=segments??projectCategoryTrace(null,'',0,'view');
+
+  async function open(){
+    if(!read||initial||busy)return;
+    setBusy(true);setNotice('');
+    try{setSegments(await read('view'));}
+    catch(error){setNotice(error instanceof Error?error.message:'无法读取当前记录。');}
+    finally{setBusy(false);}
+  }
+
+  async function copy(key:SegmentKey){
+    if(!read||busy)return;
+    setBusy(true);setNotice('');
+    try{
+      const current=await read('copy');
+      const part=current?.find(segment=>segment.key===key&&segment.status==='available');
+      if(!part?.text){setNotice('当前无权复制此段。');return;}
+      await navigator.clipboard.writeText(part.text);
+      setNotice('已复制此段。');
+    }catch(error){setNotice(error instanceof Error?error.message:'无法复制当前内容。');}
+    finally{setBusy(false);}
+  }
+
+  return <details onToggle={event=>{if(event.currentTarget.open)void open();}}>
+    <summary>提示词查看</summary>
+    {busy&&!segments&&<p role="status">正在读取…</p>}
+    <dl className="metadata category-reverse-trace">{visible.map(part=><div key={part.key}>
+      <dt>{part.label}</dt>
+      <dd><span className="category-reverse-trace-text">{part.text??statusText[part.status]}</span>
+        {part.text&&read&&<button type="button" className="text-button" disabled={busy}
+          aria-label={'复制'+part.label} onClick={()=>void copy(part.key)}>复制此段</button>}
+      </dd>
+    </div>)}</dl>
+    {notice&&<p role="status">{notice}</p>}
+  </details>;
+}
+
+export function CategoryOutputTrace({output,sourceAssetId}:{output:Output;sourceAssetId:string}){
+  return <CategoryTraceView initial={output.trace??projectCategoryTrace(null,output.outputId,output.outputRevision,'view')}
+    read={async purpose=>(await categoryRequest<Output>({
+      op:'output-read',outputId:output.outputId,outputRevision:output.outputRevision,sourceAssetId,purpose,
+    })).trace}/>;
+}
+
+export function CategoryAssetTrace({assetId,hasRecord}:{assetId:string;hasRecord:boolean}){
+  return <CategoryTraceView read={hasRecord?async purpose=>(await categoryRequest<
+    {outputId:string;outputRevision:number;sourceAssetId:string;trace:Segments}|null
+  >({op:'asset-trace',assetId,purpose}))?.trace:undefined}/>;
+}

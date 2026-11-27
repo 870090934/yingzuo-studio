@@ -1,0 +1,41 @@
+import type {CategoryOutputMode} from './category-reverse-preview';
+
+export type CategoryTrack = 'text' | 'image';
+export interface CategorySelection {
+ sourceAssetId: string;
+ categories: string[];
+ globalMode: CategoryOutputMode;
+ overrides: Record<string,CategoryOutputMode>;
+ includeOverallPrompt: boolean;
+ selectedRecipe?: {recipeId:string; revision:number; variables?:Record<string,string>} | null;
+}
+export interface CategoryDispatchPreview {
+ previewId:string;
+ previewDigest:string;
+ canDispatch:boolean;
+ issues:string[];
+ rows:{id:string;mode:CategoryOutputMode;explicit:boolean;available:boolean;reason:string;plannedCalls:number|null}[];
+ totalCost:number|null;
+ unit:string|null;
+}
+export interface CategoryAttempt {
+ callId:string; attemptId:string; track:CategoryTrack;
+ state:'queued'|'running'|'failed'|'succeeded'|'cancelled'|'pendingCheck';
+ quoted:number; charged:number|null; unit:string; error?:string; outputId?:string;
+ cancelRequested?:boolean;
+}
+export interface CategoryChild {
+ childId:string; categoryId:string; outputSetId:string; attempts:CategoryAttempt[];
+}
+export interface CategoryBatch {
+ batchId:string; sourceAssetId:string; createdAt:number; children:CategoryChild[];
+}
+export type CategoryDispatchRequest =
+ | ({op:'preview'} & CategorySelection)
+ | {op:'start';previewId:string;previewDigest:string;operationId:string}
+ | {op:'query-operation';operationId:string}
+ | {op:'list';sourceAssetId:string}
+ | {op:'check'|'cancel';batchId:string;childId:string;attemptId:string}
+ | {op:'preview-retry-one';childId:string;previousAttemptId:string;callId:string;track:CategoryTrack}
+ | {op:'retry-one';childId:string;previousAttemptId:string;callId:string;previewDigest:string;operationId:string}
+ | {op:'output-read';outputId:string;outputRevision:number;sourceAssetId:string;purpose?:'view'|'copy'|'save-with-asset'};

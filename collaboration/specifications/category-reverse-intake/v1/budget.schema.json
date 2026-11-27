@@ -1,0 +1,266 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "单次实际调用的冻结参数与预算",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "childId",
+    "provider",
+    "requestedModel",
+    "processorRevision",
+    "sourceSha256",
+    "inputImageCount",
+    "initialCalls",
+    "authorizedExtraAttempts",
+    "quote",
+    "grantRef",
+    "sendEligibility",
+    "childKind",
+    "callId",
+    "attemptId",
+    "outputSetId",
+    "tracks"
+  ],
+  "properties": {
+    "childId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provider": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requestedModel": {
+      "type": "string",
+      "minLength": 1
+    },
+    "processorRevision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "sourceSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "inputImageCount": {
+      "const": 1
+    },
+    "initialCalls": {
+      "const": 1
+    },
+    "authorizedExtraAttempts": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "quote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "unit",
+        "upperBound",
+        "quoteRef",
+        "source",
+        "quotedAt",
+        "expiresAt",
+        "billingDomain"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "known",
+            "unknown"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "upperBound": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "quoteRef": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "quotedAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "expiresAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "billingDomain": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "宿主提供的非敏感计费域，代表可合计的计量体系与账户范围。"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "known"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "unit": {
+                "type": "string",
+                "minLength": 1
+              },
+              "upperBound": {
+                "type": "number"
+              },
+              "quoteRef": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "quotedAt": {
+                "type": "string",
+                "minLength": 1,
+                "format": "date-time"
+              },
+              "expiresAt": {
+                "type": "string",
+                "minLength": 1,
+                "format": "date-time"
+              },
+              "billingDomain": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "upperBound": {
+                "type": "null"
+              },
+              "quoteRef": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "grantRef": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sendEligibility": {
+      "enum": [
+        "offline-synthetic",
+        "awaiting-grant",
+        "blocked-capability",
+        "blocked-private-source",
+        "blocked-quote",
+        "authorized"
+      ]
+    },
+    "childKind": {
+      "enum": [
+        "category",
+        "overall-prompt"
+      ]
+    },
+    "callId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "attemptId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "outputSetId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tracks": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "text",
+          "image"
+        ]
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "sendEligibility": {
+            "const": "authorized"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "grantRef": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quote": {
+            "properties": {
+              "status": {
+                "const": "known"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "childKind": {
+            "const": "overall-prompt"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "tracks": {
+            "const": [
+              "text"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

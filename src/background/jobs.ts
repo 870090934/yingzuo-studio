@@ -6,6 +6,7 @@ import {sourcePalette} from './palette';
 import {parseProfessionalResult} from '../shared/professional-reverse';
 import {applyReverseResult} from '../shared/visual-analysis';
 import {Store} from './store';
+import {assertCategoryMaterialSend} from './category-reverse-actions';
 import {inspectFrozenBudget,prepareBudget,requireLocalBudget,jobScene} from './prompt-budget';
 import type {ShotBudget} from '../shared/prompt-budget';
 import type {CharacterCard,CreateRequest,Creation,Job,NativeImage,NativeJob,Preferences,PreparationKind,Provider,Snapshot,Template} from '../shared/types';
@@ -157,6 +158,7 @@ export class JobManager {
    if(plan.generation)await this.freezePalette(plan.generation);
    const refs=new Set(plan.preparations.flatMap(p=>snapshotReferences(p.snapshot)));
    if(plan.generation)for(const id of snapshotReferences(plan.generation))refs.add(id);
+   await assertCategoryMaterialSend(this.db,[...refs]);
    for(const id of refs)if(!await this.db.get('images',id))throw new Error('参考图片已丢失，请重新选择或从备份恢复');
    const fingerprint=JSON.stringify({preparations:plan.preparations.map(p=>jobFingerprint(p.kind,p.snapshot)),generation:plan.generation&&jobFingerprint('generate',plan.generation)});
    const preparationKey=await sha256(new TextEncoder().encode(fingerprint));
@@ -203,6 +205,7 @@ export class JobManager {
    if(req.kind==='generate'||req.kind==='quick')await this.freezePalette(snapshot);
    if(!['codex','chatgpt','evolink'].includes(snapshot.provider??'codex'))throw new Error('生成通道无效');
    const refs=new Set((req.kind==='reverse'?[snapshot.sourceId]:snapshot.inputs||snapshot.preparation?snapshotReferences(snapshot):[snapshot.sourceId,snapshot.initialSourceId,...snapshot.identity?.referenceIds??[],...snapshot.modificationReferences?.map(r=>r.assetId)??[]]).filter(Boolean) as string[]);
+   await assertCategoryMaterialSend(this.db,plans?plans.flatMap(s=>snapshotReferences(s)):[...refs]);
    for(const id of refs)if(!await this.db.get('images',id))throw new Error('参考图片已丢失，请重新选择或从备份恢复');
    if(plans){
     const refsChecked=new Set(snapshotReferences(snapshot));
@@ -367,6 +370,7 @@ export class JobManager {
  }
  private async checkCancelled(j:Job){if(this.cancelling.has(j.id)||(await this.db.get('jobs',j.id))?.status==='cancelled')throw new Error('任务已取消');}
  private async reverseImages(j:Job):Promise<NativeImage[]>{const out:NativeImage[]=[];
+  await assertCategoryMaterialSend(this.db,j.snapshot.frozenLook?j.snapshot.frozenLook.attachments.map(a=>a.asset.id):j.snapshot.sourceId?[j.snapshot.sourceId]:[]);
   if(j.snapshot.frozenLook){
    const look=j.snapshot.frozenLook,blobs=await frozenImageBlobs(this.db,look);
    for(const [i,blob] of blobs.entries()){
@@ -419,6 +423,7 @@ export class JobManager {
    await this.checkCancelled(j);
    // Allocate the actual web marker before measuring. An unsubmitted attempt has no persisted channel ID.
    const attemptId=uid(),bridge=this.connection(j);
+   await assertCategoryMaterialSend(this.db,snapshotReferences(j.snapshot));
    const measured=await prepareBudget(this.db,j.snapshot,{index:j.index,reversePrompt:j.reversePrompt,attemptId},
     bridge.prepareUpload?.bind(bridge));
    requireLocalBudget(measured.report);
@@ -426,6 +431,7 @@ export class JobManager {
    if(j.snapshot.frozenLook&&generationEnvelope(j.snapshot.provider,finalPrompt,measured.report.orderedImages,j.snapshot.ratio)!==j.snapshot.frozenLook.channelText)throw Error('通道提交正文与冻结记录不一致，请重新预览');
    for(const image of measured.report.orderedImages){
     await this.checkCancelled(j);
+    await assertCategoryMaterialSend(this.db,[image.assetId]);
     refs.push({role:image.role,key:await bridge.upload(measured.blobs[image.ordinal-1]!)});
    }
    await this.checkCancelled(j);

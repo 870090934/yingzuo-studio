@@ -1,0 +1,955 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "单分类图片和可选整体提示词 · 提案 RPC",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "sourceAssetId",
+        "categories",
+        "includeOverallPrompt",
+        "selectedRecipe",
+        "globalMode",
+        "overrides"
+      ],
+      "properties": {
+        "op": {
+          "const": "preview"
+        },
+        "sourceAssetId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "white",
+              "sketch",
+              "wardrobe",
+              "hair",
+              "makeup",
+              "pose",
+              "scene",
+              "prop",
+              "lighting",
+              "composition"
+            ]
+          },
+          "uniqueItems": true,
+          "maxItems": 10
+        },
+        "includeOverallPrompt": {
+          "type": "boolean"
+        },
+        "selectedRecipe": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "recipeId",
+                "revision"
+              ],
+              "properties": {
+                "recipeId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "revision": {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "variables": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "description": "仅面板本次显式设置的变量；宿主按真实模板修订校验键，并冻结展开后的完整值，不写全局偏好。"
+                }
+              }
+            }
+          ]
+        },
+        "globalMode": {
+          "enum": [
+            "text",
+            "image",
+            "both"
+          ]
+        },
+        "overrides": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "white",
+              "sketch",
+              "wardrobe",
+              "hair",
+              "makeup",
+              "pose",
+              "scene",
+              "prop",
+              "lighting",
+              "composition"
+            ]
+          },
+          "additionalProperties": {
+            "enum": [
+              "text",
+              "image",
+              "both"
+            ]
+          }
+        },
+        "launchContext": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ownerId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sectionId": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "ownerId"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "includeOverallPrompt": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "categories": {
+                "minItems": 1
+              },
+              "selectedRecipe": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "selectedRecipe": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "overrides": {
+                "required": [
+                  "white"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "categories": {
+                "contains": {
+                  "const": "white"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "overrides": {
+                "required": [
+                  "sketch"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "categories": {
+                "contains": {
+                  "const": "sketch"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "overrides": {
+                "required": [
+                  "wardrobe"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "categories": {
+                "contains": {
+                  "const": "wardrobe"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "overrides": {
+                "required": [
+                  "hair"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "categories": {
+                "contains": {
+                  "const": "hair"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "overrides": {
+                "required": [
+                  "makeup"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "categories": {
+                "contains": {
+                  "const": "makeup"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "overrides": {
+                "required": [
+                  "pose"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "categories": {
+                "contains": {
+                  "const": "pose"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "overrides": {
+                "required": [
+                  "scene"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "categories": {
+                "contains": {
+                  "const": "scene"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "overrides": {
+                "required": [
+                  "prop"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "categories": {
+                "contains": {
+                  "const": "prop"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "overrides": {
+                "required": [
+                  "lighting"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "categories": {
+                "contains": {
+                  "const": "lighting"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "overrides": {
+                "required": [
+                  "composition"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "categories": {
+                "contains": {
+                  "const": "composition"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "operationId",
+        "previewId",
+        "previewDigest"
+      ],
+      "properties": {
+        "op": {
+          "const": "start"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "previewId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "previewDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "operationId"
+      ],
+      "properties": {
+        "op": {
+          "const": "query-operation"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "batchId",
+        "childId",
+        "attemptId"
+      ],
+      "properties": {
+        "op": {
+          "enum": [
+            "check",
+            "cancel"
+          ]
+        },
+        "batchId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "childId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attemptId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "operationId",
+        "childId",
+        "previousAttemptId",
+        "previewDigest",
+        "callId"
+      ],
+      "properties": {
+        "op": {
+          "const": "retry-one"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "childId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "previousAttemptId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "previewDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "callId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "outputId",
+        "outputRevision",
+        "purpose",
+        "segment"
+      ],
+      "properties": {
+        "op": {
+          "const": "read-provenance"
+        },
+        "outputId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outputRevision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "purpose": {
+          "enum": [
+            "view",
+            "copy",
+            "save-with-asset"
+          ]
+        },
+        "segment": {
+          "enum": [
+            "originalInstruction",
+            "submittedPrompt",
+            "returnedDescription"
+          ]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "operationId",
+        "outputId",
+        "baseResultRevision",
+        "editedText"
+      ],
+      "properties": {
+        "op": {
+          "const": "save-overall"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outputId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "baseResultRevision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "editedText": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "operationId",
+        "outputId",
+        "resultRevision",
+        "previewDigest"
+      ],
+      "properties": {
+        "op": {
+          "const": "apply-overall"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outputId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resultRevision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "previewDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "operationId",
+        "applyReceiptId",
+        "previewDigest"
+      ],
+      "properties": {
+        "op": {
+          "const": "undo-overall"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "applyReceiptId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "previewDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "outputId",
+        "resultRevision"
+      ],
+      "properties": {
+        "op": {
+          "const": "preview-apply-overall"
+        },
+        "outputId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resultRevision": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "applyReceiptId"
+      ],
+      "properties": {
+        "op": {
+          "const": "preview-undo-overall"
+        },
+        "applyReceiptId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "childId",
+        "previousAttemptId",
+        "callId",
+        "track"
+      ],
+      "properties": {
+        "op": {
+          "const": "preview-retry-one"
+        },
+        "childId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "previousAttemptId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "callId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "track": {
+          "enum": [
+            "text",
+            "image"
+          ]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "preview-actions"
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "outputSetId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "outputId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "outputRevision": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "track": {
+                "enum": [
+                  "image",
+                  "text"
+                ]
+              },
+              "selections": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "saveAsset": {
+                    "type": "boolean"
+                  },
+                  "referenceImage": {
+                    "type": "boolean"
+                  },
+                  "adoptParameters": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "saveAsset",
+                  "referenceImage",
+                  "adoptParameters"
+                ]
+              },
+              "referenceTarget": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "targetId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "targetRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "targetId",
+                  "targetRevision"
+                ]
+              },
+              "parameterTarget": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "targetId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "targetRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "keys": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "required": [
+                  "targetId",
+                  "targetRevision",
+                  "keys"
+                ]
+              }
+            },
+            "required": [
+              "outputSetId",
+              "outputId",
+              "outputRevision",
+              "track",
+              "selections"
+            ],
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "selections": {
+                      "properties": {
+                        "referenceImage": {
+                          "const": true
+                        }
+                      }
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "referenceTarget"
+                  ],
+                  "properties": {
+                    "track": {
+                      "const": "image"
+                    }
+                  }
+                },
+                "else": {
+                  "not": {
+                    "required": [
+                      "referenceTarget"
+                    ]
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "selections": {
+                      "properties": {
+                        "adoptParameters": {
+                          "const": true
+                        }
+                      }
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "parameterTarget"
+                  ],
+                  "properties": {
+                    "track": {
+                      "const": "text"
+                    }
+                  }
+                },
+                "else": {
+                  "not": {
+                    "required": [
+                      "parameterTarget"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "op",
+        "rows"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "confirm-actions"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "previewId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "previewDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "op",
+        "operationId",
+        "previewId",
+        "previewDigest"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "preview-undo-actions"
+        },
+        "receiptId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actionIds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "op",
+        "receiptId",
+        "actionIds"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "undo-actions"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "receiptId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "previewId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "previewDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "op",
+        "operationId",
+        "receiptId",
+        "previewId",
+        "previewDigest"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "outputId",
+        "outputRevision"
+      ],
+      "properties": {
+        "op": {
+          "const": "discover-actions"
+        },
+        "outputId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outputRevision": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  ]
+}
