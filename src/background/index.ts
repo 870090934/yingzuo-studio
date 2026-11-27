@@ -1,3 +1,4 @@
+import {prepareAssetPurge} from './asset-retention';
 import {ProfessionalReverseAdoption} from './professional-reverse-adoption';
 import {createCodexConsult} from './codex-consult';
 import {createInstalledAgent,isTrustedAgentPage} from './installed-agent';
@@ -334,16 +335,16 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  }
  case 'asset.add':return {id:await add(blobFromDataUrl(m.dataUrl),m.name||'本地样片',undefined,undefined,m.setDraft!==false)};
  case 'asset.get':{const meta=await store.get('assets',m.id);if(!meta||!await canViewCategoryMaterialAsset(store,meta))throw Error('图片不可读取');const a=await store.get('images',m.id);if(!a)throw new Error('找不到图片');return {url:await dataUrl(m.thumbnail?a.thumb:a.blob)};}
- case 'draft.save':{const result=await drafts.save({sourceId:m.sourceId,prompt:m.prompt,promptSourceId:m.promptSourceId,inputs:m.inputs,outputs:m.outputs,preparationJobs:m.preparationJobs,storyboard:m.storyboard,batch:m.batch},m.expectedDraft,typeof m.expectedColorRevision==='string'?{expectedRevision:m.expectedColorRevision,apply:m.colorAction==='apply'}:undefined,m.expectedCharacter,m.specialistAdoption);if(result.saved)await broadcast();return result;}
+ case 'draft.save':{const result=await drafts.save({sourceId:m.sourceId,prompt:m.prompt,promptEdited:m.promptEdited,promptSourceId:m.promptSourceId,inputs:m.inputs,outputs:m.outputs,preparationJobs:m.preparationJobs,storyboard:m.storyboard,batch:m.batch},m.expectedDraft,typeof m.expectedColorRevision==='string'?{expectedRevision:m.expectedColorRevision,apply:m.colorAction==='apply'}:undefined,m.expectedCharacter,m.specialistAdoption);if(result.saved)await broadcast();return result;}
  case 'asset.update':{
   if(!Array.isArray(m.ids)||m.ids.length>1000)throw new Error('请选择有效图片');for(const id of m.ids){const a=await store.get('assets',id);if(!a)continue;const patch=m.patch??{};if(typeof patch.favorite==='boolean')a.favorite=patch.favorite;if(typeof patch.collection==='string')a.collection=patch.collection.slice(0,100);if(Array.isArray(patch.tags))a.tags=patch.tags.filter((t:unknown)=>typeof t==='string').slice(0,30);if('deletedAt'in patch)a.deletedAt=patch.deletedAt?Date.now():undefined;await store.put('assets',a);}await broadcast();return true;
  }
  case 'asset.purge':{
-  const a=await store.get('assets',m.id);if(!a?.deletedAt)throw new Error('请先移入回收站');const [cards,allJobs,creations,p]=await Promise.all([store.all('cards'),store.all('jobs'),store.all('creations'),prefs()]);
-  const d=(await workbench.get('draft')).draft;const derived=(s:{inputs?:{extraDecomposeIds?:string[];extraWhiteIds?:string[];extraSourceIds?:string[];decomposeId?:string;whiteId?:string;sketchId?:string}})=>s.inputs?.extraDecomposeIds?.includes(a.id)||s.inputs?.extraWhiteIds?.includes(a.id)||s.inputs?.extraSourceIds?.includes(a.id)||s.inputs?.decomposeId===a.id||s.inputs?.whiteId===a.id||s.inputs?.sketchId===a.id;
-  const used=allJobs.some(j=>j.dependencies?.some(dep=>allJobs.find(parent=>parent.id===dep.jobId)?.resultIds.includes(a.id)))||!!d&&derived(d)||allJobs.some(j=>derived(j.snapshot))||creations.some(c=>derived(c.snapshot))||cards.some(c=>c.sourceIds.includes(a.id)||c.versions.some(v=>v.assetId===a.id))||allJobs.some(j=>j.snapshot.sourceId===a.id||j.snapshot.initialSourceId===a.id||j.snapshot.identity?.referenceIds.includes(a.id)||j.snapshot.additionalIdentities?.some(c=>c.referenceIds.includes(a.id))||j.snapshot.modificationReferences?.some(r=>r.assetId===a.id))||creations.some(c=>c.actualReferenceIds.includes(a.id)||c.snapshot.modificationReferences?.some(r=>r.assetId===a.id)||!!a.creationId&&c.parentId===a.creationId)||p.quick.modificationReferences?.some(r=>r.assetId===a.id);
-  if(used)throw new Error('这张图片仍被人物卡或创作记录引用，保留它可保证历史作品可继续创作');
-  const ops:Parameters<typeof store.write>[0]=[{table:'assets',id:a.id},{table:'images',id:a.id}];if(a.creationId)ops.push({table:'creations',id:a.creationId});for(const j of allJobs)if(j.resultIds.includes(a.id))ops.push({table:'jobs',value:{...j,resultIds:j.resultIds.filter(id=>id!==a.id)}});await store.write(ops);await broadcast();return true;
+  await drafts.serialize(async()=>{
+   const draft=(await workbench.get('draft')).draft;
+   await store.write(await prepareAssetPurge(store,m.id,{draft,prefs:await prefs()}));
+  });
+  await broadcast();return true;
  }
  case 'card.save':{
   const v=m.card;if(typeof v?.name!=='string'||!v.name.trim()||!Array.isArray(v.sourceIds)||v.sourceIds.length<1||v.sourceIds.length>5||new Set(v.sourceIds).size!==v.sourceIds.length||!v.sourceIds.includes(v.mainSourceId))throw new Error('请填写人物名称，上传1–5张照片并选择主参考');

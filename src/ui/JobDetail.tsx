@@ -50,6 +50,7 @@ export function JobDetail({state,jobId,notify,onAsset,onStructure,prepareProfess
    </dl>{!reverseOnly&&<p className="requirements-note">图片列表按任务设置显示；失败任务的图片不代表已全部传入生图。{!s.inputs&&s.mode==='prompt'?'样片用于查看或反推，不传入生图。':''}{s.operation==='edit'?'局部修改只使用当前底图和本次修改参考。':''}</p>}</section>
    {!reverseOnly&&!!s.modificationReferences?.length&&<section className="detail-section"><h4>修改参考与用途</h4><dl className="metadata">{s.modificationReferences.map((reference,index)=><div className="job-modification-purpose" key={`${reference.assetId}:${index}`}><dt>修改参考 {index+1}</dt><dd>{reference.instruction||'旧记录未填写用途'}</dd></div>)}</dl></section>}
    {s.bodyTemplate&&promptSection(`身材模板 · ${s.bodyTemplate.name}（v${s.bodyTemplate.version}）`,s.bodyTemplate.instruction)}
+   {s.preparation&&<p className="muted">加工冻结版本 {s.preparation.version} · 仅本次样片</p>}
    {s.preparation&&promptSection('本次固定输出提示词',s.preparation.instruction)}
    {!reverseOnly&&!s.preparation&&promptSection(s.generationRecipe?`生图配方 · ${s.generationRecipe.name}（v${s.generationRecipe.version}）`:'提交的画面配方',s.prompt)}
    {!reverseOnly&&s.inputs?.includePanelPrompt&&promptSection('主面板提示词（补充细节）',s.panelPrompt)}
@@ -63,7 +64,8 @@ export function JobDetail({state,jobId,notify,onAsset,onStructure,prepareProfess
    </details>}
    {promptSection('反推结果',job.reversePrompt)}{job.analysis&&onStructure&&<button className="button small" onClick={onStructure}>查看画面结构</button>}
    {!reverseOnly&&promptSection('生图指令（任务记录）',job.effectivePrompt)}
-   {s.reverseTemplate&&<details className="job-template-record"><summary>查看当时的反推方案</summary>{promptSection('反推方案指令',s.reverseTemplate.instruction)}</details>}
+   {s.template&&<details className="job-template-record"><summary>查看当时的继续方案</summary><p>{s.template.id} · v{s.template.version}</p>{promptSection('冻结的继续方案指令',s.template.instruction)}</details>}
+   {s.reverseTemplate&&<details className="job-template-record"><summary>查看当时的反推方案</summary><p>{s.reverseTemplate.id} · v{s.reverseTemplate.version}</p>{promptSection('反推方案指令',s.reverseTemplate.instruction)}</details>}
   </div>
  </div>;
 }
