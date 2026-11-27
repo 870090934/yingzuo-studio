@@ -18,7 +18,7 @@ const actionKinds:CategoryAction[]=['saveAsset','referenceImage','adoptParameter
 const rights:Record<CategoryAction,CategoryGrantScope>={saveAsset:'catalogSave',referenceImage:'currentReference',adoptParameters:'parameterAdopt'};
 const slotNames={white:'白模',sketch:'线稿',wardrobe:'服装',hair:'发型',makeup:'妆容',pose:'姿态',scene:'场景',prop:'道具',lighting:'光影',composition:'构图'} as const;
 const categories=new Set(Object.keys(slotNames));
-type Config={isOfflineFixture?:boolean;referenceOnlyAvailable?:boolean;prepareImage?:(blob:Blob,name:string)=>Promise<Asset>;now?:()=>number};
+type Config={isOfflineFixture?:boolean;prepareImage?:(blob:Blob,name:string)=>Promise<Asset>;now?:()=>number};
 export interface CategoryMaterial {
  outputId:string;outputRevision:number;outputSetId:string;track:'image'|'text';categoryId:string;sourceId:string;sourceRevision:string|number;
  callId:string;attemptId:string;digest:string;assetId?:string;originalText?:string;listed:boolean;revision:number;grantRevision:number;
@@ -149,11 +149,16 @@ export class CategoryReverseActions {
   const material=existing?.value as CategoryMaterial|undefined;
   if(material?.archiveOrigin)throw stale();
   const assetId=item.track==='image'?'classified-'+(await digest([id,item.outputRevision])).slice(0,44):undefined;
+  const classifiedAsset=assetId?await this.db.get('assets',assetId) as CategoryImageMeta|undefined:undefined;
+  if(material&&assetId&&(!classifiedAsset||classifiedAsset.deletedAt||material.assetId!==assetId||
+   classifiedAsset.categoryReverseMaterial?.key!==key||!await this.db.get('images',assetId)))
+   throw Error('已存分类图片或来源关系已失效');
   const trace=traceForSave(item,live?grant:undefined);
   const outputDigest=await (item.track==='image'?sha256(new Uint8Array(await item.image!.arrayBuffer())):digest(item.text));
   if(material&&outputDigest!==material.digest)throw stale();
   return {item,scopes,grantRevision:live?grant!.grantRevision:fixtureGrant?item.grantRevision!:0,grantStamp,sourceStamp,key,material,assetId,fixture,trace,outputDigest,
-   checks:[this.check('assets',item.sourceId,sourceStamp),this.check('meta',key,existing),{table:'meta',id:grantId,update:current=>{
+   checks:[this.check('assets',item.sourceId,sourceStamp),this.check('meta',key,existing),
+    ...(assetId?[this.check('assets',assetId,classifiedAsset)]:[]),{table:'meta',id:grantId,update:current=>{
     if(!same(current,grantStamp)||live&&grant?.expiresAt!==undefined&&grant.expiresAt<=this.now())throw stale();
    }}]};
  }
@@ -162,7 +167,7 @@ export class CategoryReverseActions {
    const reason=!view.scopes.includes(rights[key])?'当前结果无此用途授权':check;
    return reason?{available:false,reason}:{available:true};
   };
-  const saveAsset=valid('saveAsset'),requiresSave=!this.config.referenceOnlyAvailable&&!view.material?.listed;
+  const saveAsset=valid('saveAsset'),requiresSave=!view.material?.listed;
   const referenceImage=valid('referenceImage',!state.slot?'没有已验证的图片参考目标':
    requiresSave&&!saveAsset.available?'仅引用的图片宿主尚未接通':undefined);
   return {saveAsset,referenceImage:referenceImage.available&&requiresSave?{...referenceImage,requiresSave:true,reason:'此结果须先保存或同时选择保存素材'}:referenceImage,
@@ -221,7 +226,7 @@ export class CategoryReverseActions {
     }else if(action==='referenceImage'){
      const slot=state.slot,t=row.referenceTarget!;
      const reason=!slot||t.targetId!==slot||t.targetRevision!==categoryTargetRevision(state)?'参考目标已变化，请重新发现':
-      !view.material?.listed&&!this.config.referenceOnlyAvailable&&!row.selections.saveAsset?'仅引用的图片宿主尚未接通':undefined;
+      !view.material?.listed&&!row.selections.saveAsset?'须先保存素材或在本批明确选择保存':undefined;
      if(!slot||reason){rows.push({...base,status:'blocked',reason});continue;}
      const before=categorySlotValue(state,slot),after=view.assetId!;
      try{assertCategorySlotWritable(state,slot,after);}catch(e){rows.push({...base,status:'blocked',reason:(e as Error).message});continue;}

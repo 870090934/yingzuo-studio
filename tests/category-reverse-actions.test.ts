@@ -28,7 +28,7 @@ function textOutput(id:string,value?:string):CategoryOutput{
  return {...foundation(id),track:'text',categoryId:'makeup',callId:'text-call',attemptId:'text-attempt',
   image:undefined,text:'合成样片可见细眼线。',observations:[observed(value)]};
 }
-async function harness(context:{existing?:boolean;referenceOnlyAvailable?:boolean;isOfflineFixture?:boolean}={}){
+async function harness(context:{existing?:boolean;isOfflineFixture?:boolean}={}){
  const db=new Store(crypto.randomUUID());
  const memory:Record<string,unknown>={draft:{sourceId:source.id,prompt:'手写原配方不变',
   inputs:{source:false,recipe:true,identity:false,decompose:false,white:!!context.existing,
@@ -39,7 +39,7 @@ async function harness(context:{existing?:boolean;referenceOnlyAvailable?:boolea
  await workbench.start();
  const outputs=new Map([['image1',foundation('image1')],['text1',textOutput('text1')],['text2',textOutput('text2')]]);
  const make=()=>new CategoryReverseActions(workbench,async id=>outputs.get(id),{isOfflineFixture:context.isOfflineFixture??true,
-  referenceOnlyAvailable:context.referenceOnlyAvailable,prepareImage:async (blob,name)=>({
+  prepareImage:async (blob,name)=>({
    ...source,id:'normalized-picture',name,blob,thumb:picture,size:blob.size} satisfies Asset)});
  return {db,workbench,outputs,actions:make(),make};
 }
@@ -206,6 +206,9 @@ test('reference permissions never grant model sending, and revocation redacts pe
  assert.equal(await canViewCategoryMaterialAsset(db,asset,true),false);
  const history=(await make().query('local-reference',scope))!;
  assert(history.rows.every(item=>item.after===undefined&&item.targetId===undefined));
+ await db.put('meta',{id:categoryGrantId(input.outputId),value:{...grant,grantRevision:4,scopes:grants}});
+ await db.mutate('assets',id,current=>({...current!,deletedAt:10}));
+ await assert.rejects(actions.discover(input.outputId,1),/已存分类图片/);
 });
 
 test('classified ZIP checks source closure and restores only archival relationships with remapped copies',async t=>{
