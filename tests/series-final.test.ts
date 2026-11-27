@@ -10,7 +10,10 @@ import type {SeriesFinalReceipt,SeriesFinalReview} from '../src/shared/series-fi
 import type {Job,Snapshot} from '../src/shared/types';
 import {retainsSeriesFinalAsset,seriesFinalRequest} from '../src/background/series-final';
 import {collectSeriesFinalArchive,prepareSeriesFinalRestore,remapSeriesFinalSnapshot,seriesFinalRestorePlanIds,validateSeriesFinalArchive} from '../src/background/series-final-backup';
+import {prepareAssetPurge} from '../src/background/asset-retention';
+import {updateAssetMetadata} from '../src/background/asset-access';
 import {Store} from '../src/background/store';
+import {DEFAULT_PREFS} from '../src/shared/defaults';
 
 function windowPlan(){return newStoryboard(storyboardPresets[0]);}
 
@@ -38,7 +41,7 @@ test('shared storyboard imports selected conditions, protects locks and keeps sh
  assert.throws(()=>applySharedStoryboard(updated,source,['theme'],expected),/已经变化/);
 });
 
-async function fixture(){
+async function fixture(includeAnchor=true){
  const name='series-final-'+crypto.randomUUID();
  const db=new Store(name);
  const other=new Store(name);
@@ -57,7 +60,7 @@ async function fixture(){
  }
  await save('first');
  await save('second');
- await save('other-shot',second,'first');
+ await save('other-shot',second,includeAnchor?'first':undefined);
  const target={planId:plan.id,shotId:first.shot.id};
  const read=(creationId?:string)=>seriesFinalRequest(db,{op:'read',...target,creationId}) as Promise<SeriesFinalReview>;
  const select=async(creationId:string,requestId:string)=>{
@@ -67,6 +70,22 @@ async function fixture(){
  };
  return {db,other,first,read,select,close:async()=>{await Promise.all([db.close(),other.close()]);}};
 }
+
+test('asset purge retains both formal selections through their persisted receipts',async t=>{
+ const f=await fixture(false);t.after(f.close);
+ await seriesFinalRequest(f.db,await f.select('first','select-original'));
+ await seriesFinalRequest(f.other,await f.select('second','select-replacement'));
+ const beforeReceipts=await f.db.all('meta');
+ await updateAssetMetadata(f.db,['asset-first','asset-second','asset-other-shot'],{deletedAt:1});
+ for(const id of ['asset-first','asset-second']){
+  const purge=await prepareAssetPurge(f.db,id,{prefs:DEFAULT_PREFS});
+  await assert.rejects(f.db.write(purge),/仍被.*引用/);
+  assert(await f.db.get('images',id));
+ }
+ await f.db.write(await prepareAssetPurge(f.db,'asset-other-shot',{prefs:DEFAULT_PREFS}));
+ assert.equal(await f.db.get('images','asset-other-shot'),undefined);
+ assert.deepEqual(await f.db.all('meta'),beforeReceipts);
+});
 
 test('formal selection keeps original jobs and candidate ancestry, and confirms replacement against the review revision',async()=>{
  const f=await fixture();
