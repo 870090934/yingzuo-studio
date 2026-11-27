@@ -38,6 +38,7 @@ test('ordinary assets keep thumbnail, original preview and original download pat
  assert.equal((await readAssetImage(db,source.id,'thumbnail')).url,thumbnailUrl);
  assert.equal((await readAssetImage(db,source.id,'preview')).url,originalUrl);
  assert.equal((await readAssetImage(db,source.id,'download')).url,originalUrl);
+ assert.equal((await readAssetImage(db,source.id,'color-source')).url,originalUrl);
  await updateAssetMetadata(db,[source.id],{deletedAt:1});
  assert.equal((await readAssetImage(db,source.id,'preview')).url,originalUrl);
 });
@@ -48,12 +49,23 @@ test('classified thumbnails require local preview; archive or reference rights n
  assert.equal((await readAssetImage(db,category.id,'thumbnail')).url,thumbnailUrl);
  assert.equal((await readAssetImage(db,category.id,'preview')).url,thumbnailUrl);
  await assert.rejects(readAssetImage(db,category.id,'download'),/原图下载.*授权/);
+ await assert.rejects(readAssetImage(db,category.id,'color-source'),/色彩处理授权/);
  await db.put('meta',{id:categoryGrantId(material.outputId),value:{...grant,scopes:['archiveExport','currentReference']}});
  await assert.rejects(readAssetImage(db,category.id,'preview'),/不可读取/);
  await db.put('meta',{id:categoryGrantId(material.outputId),value:{...grant,revoked:true}});
  await assert.rejects(readAssetImage(db,category.id,'thumbnail'),/不可读取/);
  await db.put('meta',{id:categoryGrantId(material.outputId),value:{...grant,expiresAt:1}});
  await assert.rejects(readAssetImage(db,category.id,'preview'),/不可读取/);
+});
+
+test('classified read rejects superseded rights and a legacy source without stored bytes',async t=>{
+ const db=await sandbox();t.after(()=>db.close());await classify(db);
+ await db.put('meta',{id:marker.key,value:{...material,grantRevision:2}});
+ await assert.rejects(readAssetImage(db,category.id,'thumbnail'),/不可读取/);
+ await db.put('meta',{id:categoryGrantId(material.outputId),value:{...grant,grantRevision:2}});
+ assert.equal((await readAssetImage(db,category.id,'thumbnail')).url,thumbnailUrl);
+ await db.remove('images',source.id);
+ await assert.rejects(readAssetImage(db,category.id,'thumbnail'),/不可读取/);
 });
 
 test('asset read rechecks classified rights after reading the thumbnail',async t=>{
