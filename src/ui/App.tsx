@@ -590,7 +590,7 @@ function Workbench(){
   if(mode==='append'&&old.sourceId!==sourceId)throw Error('追加需要同一张样片');
   const nextText=mode==='append'?[old.prompt,current.reversePrompt].filter(Boolean).join('\n\n'):current.reversePrompt;
   if(nextText.length>48000)throw Error('合并后正文超过 48000 字符，请先编辑');
-  const saved=await rpc<{saved:boolean;draft:WorkbenchDraft}>('draft.save',{...old,sourceId,prompt:nextText,promptSourceId:sourceId,promptEdited:true,expectedDraft:old});
+  const saved=await rpc<{saved:boolean;draft:WorkbenchDraft}>('draft.save',{...old,sourceId,prompt:nextText,promptSourceId:mode==='append'?undefined:sourceId,promptEdited:true,expectedDraft:old});
   if(!saved.saved)throw Error('草稿已更新，请重新核对');
   if(edit===localEdit.current)adoptDraft(normalizeDraft(saved.draft));
   setDialog(undefined);await refresh();
@@ -845,7 +845,7 @@ function Workbench(){
    references:()=>({content:<div className="experience-references" {...sampleDrop}>{sourceControls}{referenceInputs}</div>}),
    config:()=>({content:<>{specialistControls}{configDetails}</>}),
    editor:context=>({content:<ExperienceEditor expanded={context.expanded} recipe={recipeEditorContent} modification={modificationEditorContent} preview={command(()=>setDialog({kind:'prompt-budget'}),pending||generateReason)}/>}),
-   works:context=>({content:<ExperienceWorks expanded={context.expanded} assets={state.assets} gallery={gallery} creations={state.creations} jobs={state.jobs} draft={state.draft} onReviewOwner={openParameters} favorites={galleryFavorites}
+   works:context=>({content:<ExperienceWorks formalSelection expanded={context.expanded} assets={state.assets} gallery={gallery} creations={state.creations} jobs={state.jobs} draft={state.draft} onReviewOwner={openParameters} favorites={galleryFavorites}
     onFavorites={()=>setGalleryFavorites(v=>!v)} onOpenAsset={openAsset} onOpenJob={openJob}
     onOpenAssets={()=>setPageEntry({page:'assets',intent:'browse',origin:document.activeElement as HTMLElement})}
     onOpenQueue={()=>setDialog({kind:'queue'})} onAttention={()=>setQueueFilter('attention')}

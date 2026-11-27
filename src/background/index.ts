@@ -1,3 +1,5 @@
+import {seriesFinalRequest} from './series-final';
+import {seriesFinalOperation} from '../shared/series-final';
 import {isImageFunction,strictImageOptions} from '../shared/function-bindings';
 import {isClassifiedAsset} from '../shared/category-reverse-actions';
 import {readAssetImage,updateAssetMetadata} from './asset-access';
@@ -235,6 +237,13 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
   return result;
  }
  switch(m.op){
+ case seriesFinalOperation:{
+  if(!isTrustedAgentPage(sender)||new URL(sender.url!).searchParams.get('standalone')!=='1')
+   throw Error('请从独立工作台的作品页核对正式片');
+  const result=await seriesFinalRequest(store,m.request);
+  if(m.request.op==='select')await broadcast();
+  return result;
+ }
  case 'portraitLook.history':case 'portraitLook.check':case 'portraitLook.dispatch':case 'portraitLook.open':case 'portraitLook.inspect':{
   if(m.schema===2){
    if(m.op==='portraitLook.history')return lookWriter.history(m.creationKey);
