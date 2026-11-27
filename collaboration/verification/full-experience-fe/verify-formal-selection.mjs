@@ -45,7 +45,24 @@ async function seedCandidates(page,send){
   return {labels,ids};
 }
 
-export async function verifyFormalSelection({page,send,out}){
+async function traceReceipt(view,dropApply){
+  await view.evaluate(drop=> {
+    const send=chrome.runtime.sendMessage.bind(chrome.runtime);
+    window.__seriesReceiptTrace=[];
+    chrome.runtime.sendMessage=(message,...args)=>{
+      const result=send(message,...args);
+      if(message.op!=='series.finalSelection'||!['select','check'].includes(message.request?.op))return result;
+      const {op,requestId}=message.request;
+      window.__seriesReceiptTrace.push({op,requestId});
+      return op==='select'&&drop?result.then(answer=>{
+        if(answer?.ok)throw new Error('离线验收：模拟已提交回执丢失');
+        return answer;
+      }):result;
+    };
+  },dropApply);
+}
+
+export async function verifyFormalSelection({page,send,out,resume}){
   const {labels,ids}=await seedCandidates(page,send);
   const read=()=>send('series.finalSelection',{request:{op:'read',...scope}});
   const before=await send('state');
@@ -71,7 +88,7 @@ export async function verifyFormalSelection({page,send,out}){
   peer.on('pageerror',error=>peerErrors.push(error.message));
   try{
     await peer.goto(page.url());
-    const second=await openCandidate(peer,labels[1]);
+    let second=await openCandidate(peer,labels[1]);
     await action(second,'设为本镜正式片').click();
     await page.bringToFront();
     await confirm(page).click();
@@ -85,26 +102,20 @@ export async function verifyFormalSelection({page,send,out}){
     await action(second,'替换正式片').click();
     await peer.screenshot({path:join(out,'正式片-替换确认.png')});
 
-    await peer.evaluate(()=>{
-      const send=chrome.runtime.sendMessage.bind(chrome.runtime);
-      window.__seriesReceiptTrace=[];
-      chrome.runtime.sendMessage=(message,...args)=>{
-        const result=send(message,...args);
-        if(message.op!=='series.finalSelection'||!['select','check'].includes(message.request?.op))return result;
-        const {op,requestId}=message.request;
-        window.__seriesReceiptTrace.push({op,requestId});
-        return op==='select'?result.then(answer=>{
-          if(answer?.ok)throw new Error('离线验收：模拟已提交回执丢失');
-          return answer;
-        }):result;
-      };
-    });
+    await traceReceipt(peer,true);
     await confirm(peer).click();
     await second.getByText(/结果待核对 · 原操作号/).waitFor();
     assert.equal((await read()).selection.assetId,ids[1]);
+    const priorTrace=resume?await peer.evaluate(()=>window.__seriesReceiptTrace):[];
+    if(resume){
+      await peer.reload();
+      second=await openCandidate(peer,labels[1]);
+      await second.getByText(/结果待核对 · 原操作号/).waitFor();
+      await traceReceipt(peer,false);
+    }
     await action(second,'核对原选片回执').click();
     await second.getByText(/正式片操作号.*原正式片/).waitFor();
-    const trace=await peer.evaluate(()=>window.__seriesReceiptTrace);
+    const trace=[...priorTrace,...await peer.evaluate(()=>window.__seriesReceiptTrace)];
     assert.equal(trace.length,2);
     assert.deepEqual(trace.map(item=>item.op),['select','check']);
     assert.equal(trace[0].requestId,trace[1].requestId);
@@ -117,6 +128,6 @@ export async function verifyFormalSelection({page,send,out}){
     assert.deepEqual(after.assets,before.assets);
     assert.deepEqual(peerErrors,[]);
     return {initialRevision:1,replacementRevision:2,curatedWithoutMutatingWorks:true,
-      secondWindowConflictRefused:true,lostReceiptRecovered:trace,queuedJobs:0};
+      secondWindowConflictRefused:true,lostReceiptRecovered:trace,resumedAfterReload:resume,queuedJobs:0};
   }finally{await peer.close();}
 }

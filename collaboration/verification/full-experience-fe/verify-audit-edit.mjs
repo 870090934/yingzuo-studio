@@ -84,6 +84,8 @@ export async function verifyAuditEdit({page,send,sourceId,out,recipe}){
     assert.equal((await read()).draft.prompt,peerBody);
     await button('取消',review).click();
     await review.waitFor({state:'hidden'});
+    await page.evaluate(()=>window.dispatchEvent(new Event('focus')));
+    await page.waitForFunction(body=>document.querySelector('.prompt-editor')?.value===body,peerBody,{timeout:8000});
     const otherSource=before.assets.find(asset=>asset.id!==sourceId&&!asset.deletedAt);
     assert.ok(otherSource);
     await page.getByTitle('从资产库选样片',{exact:true}).click();
@@ -126,5 +128,20 @@ async function verifyExactRecipe({page,send,out}){
   const state=await waitState(send,'确认后的方案',state=>state.draft.inputs?.generationRecipeId===two.id);
   assert.equal(state.draft.prompt,before.draft.prompt);
   assert.deepEqual(state.jobs,before.jobs);
-  return {templateId:two.id,version:two.version,olderVersionRefused:true,draftTextUnchanged:true};
+  await page.getByRole('button',{name:'返回工作台',exact:true}).click();
+  const dock=page.getByRole('region',{name:'全局生成控制栏',exact:true});
+  await dock.getByText('配方、参考与生成设置',{exact:true}).click();
+  const direct=dock.getByRole('combobox',{name:'本次生图配方',exact:true});
+  await direct.selectOption('');
+  await waitState(send,'回到当前正文',state=>!state.draft.inputs?.generationRecipeId);
+  await direct.selectOption(two.id);
+  await review.getByText(two.name+' · v'+two.version,{exact:true}).waitFor();
+  await review.getByText(two.id,{exact:true}).waitFor();
+  await review.getByRole('button',{name:'采用此版本',exact:true}).click();
+  await review.waitFor({state:'hidden'});
+  const directState=await waitState(send,'从底栏确认同一修订',state=>state.draft.inputs?.generationRecipeId===two.id);
+  assert.equal(directState.draft.prompt,before.draft.prompt);
+  assert.deepEqual(directState.jobs,before.jobs);
+  return {templateId:two.id,version:two.version,sameVersionOnBothEntries:true,
+    olderVersionRefused:true,draftTextUnchanged:true};
 }

@@ -219,7 +219,7 @@ try{
     page,send,sourceId:saved.id,out,recipe:process.argv.includes('--exact-recipe'),
   }):undefined;
   const formalSelection=process.argv.includes('--formal-selection')?await verifyFormalSelection({
-    page,send,out,
+    page,send,out,resume:process.argv.includes('--restore-formal-receipt'),
   }):undefined;
   assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
   const report={sha,version:manifest.version,chromium:context.browser().version(),widths,
