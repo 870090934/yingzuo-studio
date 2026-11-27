@@ -61,7 +61,24 @@ export async function verifyDirectorAdoption({page,send,sourceId,out,undo=false}
   assert.equal(await view.innerText(),suggestionDiff);
   assert.equal(await panel.getByRole('heading',{name:'整套配置',exact:true}).count(),1);
   await action('查看并确认整套').click();
+  if(undo){
+    await page.evaluate(()=>{
+      const original=chrome.runtime.sendMessage.bind(chrome.runtime);
+      chrome.runtime.sendMessage=async message=>{
+        const reply=await original(message);
+        if(message.op==='agent.confirm'&&reply?.data?.ok){
+          await new Promise(resolve=>{window.releaseDirectorReceipt=resolve;});
+        }
+        return reply;
+      };
+    });
+  }
   await action('确认应用所选项',confirm).click();
+  if(undo){
+    await panel.getByText('工作台内容或所选范围已变化。继续对话前请重新连接。',{exact:true}).waitFor();
+    await page.waitForFunction(()=>typeof window.releaseDirectorReceipt==='function');
+    await page.evaluate(()=>window.releaseDirectorReceipt());
+  }
   const receipt=panel.getByRole('region',{name:'事务回执',exact:true});
   await receipt.getByText(/原操作号/).waitFor();
   const applied=await send('state');
@@ -163,5 +180,5 @@ async function verifyUndo({page,send,panel,receipt,originalOperation,applied,bef
   await editor.waitFor();
   assert.equal(await editor.inputValue(),changed.draft.prompt);
   return {inverseRatios:['3:4','1:1'],cancelledWithoutWrite:true,focusRestored:true,
-    restoredOnlyAccepted:true,staleRejectedWithoutWrite:true,operation:attempts[0],sameIdChecks:1};
+    restoredOnlyAccepted:true,staleRejectedWithoutWrite:true,applyReceiptAfterScopeChange:true,operation:attempts[0],sameIdChecks:1};
 }

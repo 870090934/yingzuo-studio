@@ -57,7 +57,7 @@ export function CreativeAgentPanel({session,port,transaction,task,onExpand,sessi
     }else if(previous.connected&&!session.connected){
       active.current=undefined;
       setWorking(undefined);
-      setNotice('本地会话已断开。恢复连接后可主动继续。');
+      setNotice(session.stale?'':'本地会话已断开。恢复连接后可主动继续。');
     }else if(!previous.connected&&session.connected){
       setNotice('本地会话已恢复，可继续发送。');
     }

@@ -112,7 +112,7 @@ export function WorkbenchCreativeAgent({plans,contextKey,prepare,focusGeneration
           <label><input type="checkbox" checked={catalogue} disabled={pending}
             onChange={event=>setCatalogue(event.target.checked)}/> 允许本次会话搜索本地目录元数据</label>
         </div>
-        {stale&&<p role="status">工作台内容或所选范围已变化，请重新连接。</p>}
+        {stale&&<p role="status">工作台内容或所选范围已变化。继续对话前请重新连接。</p>}
         {notice&&<p role="status">{notice}</p>}
         <div className="creative-agent-actions">
           <button type="button" className="button" disabled={pending} onClick={()=>void connect()}>
