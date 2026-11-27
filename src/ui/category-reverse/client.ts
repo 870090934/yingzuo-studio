@@ -1,0 +1,80 @@
+import {projectCategoryTrace,type CategoryPreviewInput} from '../../shared/category-reverse-preview';
+import type {CategoryAttempt as Attempt} from '../../shared/category-reverse-host';
+export type {CategoryDispatchPreview as RunPreview,CategoryBatch as Batch,CategoryAttempt as Attempt} from '../../shared/category-reverse-host';
+import {rpc} from '../api';
+
+export interface Output {
+  categoryId:string;
+  outputId:string;
+  outputRevision:number;
+  text?:string;
+  imageUrl?:string;
+  trace?:ReturnType<typeof projectCategoryTrace>;
+  editedCopies?:{revision:number;text:string}[];
+}
+
+export interface RunReceipt {batchId:string;operationId:string}
+export interface AttemptTarget {childId:string;callId:string;previousAttemptId:string;track:Attempt['track']}
+
+export function categoryRequest<T>(request:Record<string,unknown>){
+  return rpc<T>('categoryReverse.request',{request});
+}
+
+export function previewRequest(sourceAssetId:string,input:CategoryPreviewInput,variables?:Record<string,string>){
+  const {categories,globalMode,overrides,includeOverallPrompt,recipe}=input;
+  return categoryRequest<import('../../shared/category-reverse-host').CategoryDispatchPreview>({
+    op:'preview',sourceAssetId,categories,globalMode,overrides,includeOverallPrompt,
+    selectedRecipe:includeOverallPrompt&&recipe?{recipeId:recipe.id,revision:recipe.version,variables}:null,
+  });
+}
+
+const pendingKey='yingzuo.category-reverse-operation.';
+const receiptKey='yingzuo.category-reverse-receipt.';
+
+type JournalEntry={operationId:string;op:string};
+
+function pendingScope(key:string){
+  const value=localStorage.getItem(key);
+  try{return JSON.parse(value??'null')?.scope;}
+  catch{return value;}
+}
+
+export function receiptOperations(scope:string):JournalEntry[]{
+  try{
+    const value:unknown=JSON.parse(localStorage.getItem(receiptKey+scope)??'[]');
+    return Array.isArray(value)?value.filter(row=>typeof row?.operationId==='string'&&typeof row.op==='string'):[];
+  }catch{return [];}
+}
+
+export function operationKind(operationId:string){
+  try{return (JSON.parse(localStorage.getItem(pendingKey+operationId)??'null') as {op?:string}|null)?.op;}
+  catch{return undefined;}
+}
+
+export function rememberReceipt(scope:string,operationId:string,op:string){
+  try{
+    const remaining=receiptOperations(scope).filter(item=>item.operationId!==operationId).slice(0,19);
+    localStorage.setItem(receiptKey+scope,JSON.stringify([{operationId,op},...remaining]));
+  }catch{/* The authoritative receipt still belongs to the original operation. */}
+}
+export function pendingOperations(sourceAssetId:string){
+  try{
+    return Object.keys(localStorage).filter(key=>key.startsWith(pendingKey)&&pendingScope(key)===sourceAssetId)
+      .map(key=>key.slice(pendingKey.length));
+  }catch{return [];}
+}
+
+export async function runOperation<T>(sourceAssetId:string,operation:Record<string,unknown>){
+  const operationId=crypto.randomUUID();
+  try{localStorage.setItem(pendingKey+operationId,JSON.stringify({scope:sourceAssetId,op:operation.op}));}
+  catch{throw Error('无法保留原操作编号，当前未提交。');}
+  const result=await categoryRequest<T>({...operation,operationId});
+  const op=typeof operation.op==='string'?operation.op:'';
+  if(op.endsWith('-overall')||op==='confirm-actions'||op==='undo-actions')rememberReceipt(sourceAssetId,operationId,op);
+  clearPending(operationId);
+  return result;
+}
+
+export function clearPending(operationId:string){
+  try{localStorage.removeItem(pendingKey+operationId);}catch{/* 原号可能还可查询，重开时保留待核对出口。 */}
+}

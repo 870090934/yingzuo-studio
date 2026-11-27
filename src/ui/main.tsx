@@ -3,6 +3,7 @@ import {Studio} from './color-studio/Studio';
 import {App} from './App';
 import './styles.css';
 import './professional-reverse/professional-reverse.css';
+import './category-reverse/panel.css';
 import './storyboard.css';
 import './body-view-review.css';
 import './content-extension-review.css';

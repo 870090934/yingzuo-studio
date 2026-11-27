@@ -6,8 +6,8 @@ import {identitySnapshot} from '../shared/domain';
 import {preparationReferences} from './preparationReferences';
 import {dateLabel} from './api';
 
-type Props={characterSelect?:ReactNode;state:AppState;value:GenerationInputs;onChange:(patch:Partial<GenerationInputs>)=>void;onSource:()=>void;onReference:(kind:'decompose'|'white'|'sketch')=>void;onCharacters:()=>void;onRemoveSource:()=>void;disabled?:boolean};
-export function GenerationReferences({characterSelect,state,value,onChange,onSource,onReference,onCharacters,onRemoveSource,disabled=false}:Props){
+type Props={characterSelect?:ReactNode;state:AppState;value:GenerationInputs;onChange:(patch:Partial<GenerationInputs>)=>void;onSource:()=>void;onReference:(kind:'decompose'|'white'|'sketch')=>void;onCharacters:()=>void;onRemoveSource:()=>void;onCategoryReverse:()=>void;disabled?:boolean};
+export function GenerationReferences({characterSelect,state,value,onChange,onSource,onReference,onCharacters,onRemoveSource,onCategoryReverse,disabled=false}:Props){
  const references=useMemo(()=>preparationReferences(state),[state.assets,state.creations,state.jobs]);
  const preview=useImagePreview();const card=state.cards.find(c=>c.id===state.prefs.quick.characterId&&!c.deletedAt);let identityId:string|undefined;try{if(card)identityId=identitySnapshot(card).referenceIds[0];}catch{/* Card editor reports missing references. */}
  const slots=[{key:'source' as const,label:'样片参考',id:state.draft.sourceId,choose:onSource},{key:'decompose' as const,label:'拆解参考',id:value.decomposeId,choose:()=>onReference('decompose')},{key:'white' as const,label:'白模参考',id:value.whiteId,choose:()=>onReference('white')},{key:'sketch' as const,label:'线稿参考',id:value.sketchId,choose:()=>onReference('sketch')},{key:'identity' as const,label:'人物卡',id:identityId,choose:onCharacters}];
@@ -30,6 +30,7 @@ export function GenerationReferences({characterSelect,state,value,onChange,onSou
    {slot.key==='source'&&slot.id&&<button type="button" className="slot-remove" aria-label="移除本次样片" title="移除本次样片" disabled={disabled} onClick={onRemoveSource}>×</button>}
   </div>;
  })}</div>
+ <div className="actions"><button type="button" className="button small" aria-haspopup="dialog" disabled={disabled} onClick={onCategoryReverse}>分类反推</button></div>
  {state.draft.sourceId&&<small className="sample-role-hint">反推、拆解、白模与线稿使用第 1 张主样片。勾选样片参考后，成片使用整组样片。</small>}
  {!!value.extraSourceIds?.length&&<div className="additional-sources" aria-label="附加样片">{value.extraSourceIds.map((id,i)=><div key={id}><button type="button" title="放大样片" onClick={event=>preview?.({id,alt:'附加样片',opener:event.currentTarget})}><AssetImage id={id} alt={'样片 '+(i+2)}/></button><small>样片 {i+2}</small><button type="button" disabled={disabled} aria-label={'移除样片 '+(i+2)} onClick={()=>onChange({extraSourceIds:value.extraSourceIds?.filter(item=>item!==id)})}>×</button></div>)}</div>}
  {(['decompose','white'] as const).map(kind=>{
