@@ -167,8 +167,13 @@ async function showColorStudio(sourceId?:string){
  }
  const win=await chrome.windows.create({url:url.href,type:'popup',width:1230,height:840});if(win?.id!==undefined)await chrome.storage.session.set({colorStudioWindow:win.id,colorStudioTab:win.tabs?.[0]?.id,colorStudioIncoming:{sourceId,at:Date.now(),request:crypto.randomUUID()}});
 }
+const categoryReverseHost=new CategoryReverseHost(store,prefs,categoryReverseAdapter);
 async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  await ready;if(String(m.op).startsWith('web.'))return web.handle(m,sender);if(!await authorized(m,sender))throw new Error('请求来源无效');
+ if(m.op==='categoryReverse.request'){
+  if(!isTrustedAgentPage(sender))throw Error('分类反推需要在独立工作台中打开');
+  return categoryReverseHost.handle(m.request);
+ }
  if(String(m.op).startsWith('agent.')){
   if(!isTrustedAgentPage(sender))throw Error('创作助手需要在独立工作台中打开');
   if(m.op==='agent.codexConsult')return consultCodex(m);
@@ -405,3 +410,5 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  }
 }
 chrome.runtime.onMessage.addListener((m,sender,reply)=>{if(m?.portraitStudio!==1||!m.op)return;void handler(m,sender).then(data=>reply({ok:true,data}),error=>reply({ok:false,error:String(error?.message??error)}));return true;});
+import {CategoryReverseHost} from './category-reverse-runtime';
+import {categoryReverseAdapter} from './category-reverse-adapter';
