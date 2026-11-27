@@ -1,10 +1,10 @@
 import {useRef,type KeyboardEvent,type PointerEvent} from 'react';
 import type {ExperienceCommand} from './contract';
 
-export function CommandButton({command,label,primary=false,reasonId}:{
-  command:ExperienceCommand;label:string;primary?:boolean;reasonId?:string;
+export function CommandButton({command,label,primary=false,reasonId,id,keyShortcut}:{
+  command:ExperienceCommand;label:string;primary?:boolean;reasonId?:string;id?:string;keyShortcut?:string;
 }){
-  return <button type="button" className={primary?'yz-x-primary':undefined}
+  return <button type="button" className={primary?'yz-x-primary':undefined} id={id} aria-keyshortcuts={keyShortcut}
     disabled={!command.available} aria-describedby={!command.available?reasonId:undefined}
     title={command.available?undefined:command.reason}
     onClick={command.available?command.run:undefined}>{label}</button>;
