@@ -7,6 +7,7 @@ export type ExperienceTheme = 'system' | 'light' | 'dark';
 export type LayoutScope = 'standard' | 'series' | WorkbenchRegion;
 export type ExecutionIntent = 'prepare' | 'pipeline' | 'generate';
 export type ExperienceEntryIntent = 'browse' | 'pickForWorkbench';
+export type GenerationShortcut = 'off' | 'KeyG' | 'KeyJ';
 
 /** Layout scope stores only viewport preferences, no draft ID or approval. */
 export interface ExperienceLayout {
@@ -41,6 +42,7 @@ export type ExperienceRegionSlot = (context: ExperienceSurfaceContext) => {
 
 export interface ExperienceShellProps {
   readonly theme: {readonly value: ExperienceTheme; set(value: ExperienceTheme): void};
+  readonly shortcuts?: {readonly generation: GenerationShortcut; setGeneration(value: GenerationShortcut): void};
   readonly surface: {
     readonly title: string;
     readonly mode: 'single' | 'series';
