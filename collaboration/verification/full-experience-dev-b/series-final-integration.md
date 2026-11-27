@@ -24,3 +24,18 @@
 用 `node --import tsx collaboration/verification/full-experience-dev-b/verify-workbench.mjs` 验证工作台先生成第 1、3 镜，终态后只拍第 1 镜并实际归档两张同镜图。已入库的共享设定在导入、预览与导出中留有正反证据。注册真实宿主 RPC 后给同一命令追加 `--series-final-rpc`，核对过期 CAS、替换、原回执查询和原数据保持。运行时使用离线合成桥。
 
 并行多候选与跨镜依赖仍未映射。现有 `job.regenerate` 的冻结请求与带 `request.storyboard` 的批量请求在 JobManager 分支不同，不能据现有稳定镜号去重验收并行候选。正式片替换仅改变评片指针，调度与锚点改绑需单独的稳定请求槽和确认。
+
+## 正式片 ZIP 闭包与接线
+
+`src/background/series-final-backup.ts` 提供 `SeriesFinalArchive` sidecar 和可拼进原事务的操作。外层 ZIP 的正式片版本、文件摘要、原资产权利、旧包兼容与入口继续由原备份 owner 管理。
+
+| 步骤 | 函数及约束 |
+| --- | --- |
+| 全量导出 | `collectSeriesFinalArchive(rows, evidence)` 从既有 meta 取方案评片修订与回执。如果没有正式片，返回 `undefined`，原人卡与模板包不扩范围。`evidence` 用同一批次的 `assets/jobs/creations/imageIds`。在最终写 ZIP 前重读并比对 sidecar，旧片进回收站仍应保存其原字节和历史。 |
+| 输入校验 | `validateSeriesFinalArchive(value, evidence)` 校验当前与历史 candidate 的真实资产、字节索引、原 Job、Creation、计划／镜号、归档指纹。按评片代次重放历史，核替换前值、同值请求与当前指针。闭包缺一条历史或候选时拒绝。外层负责 ZIP 字节摘要和大小。 |
+| 映射计划 | `seriesFinalRestorePlanIds(archive, policy)` 在组装通用写操作前调用一次。所有同系列的 Job 与 Creation snapshot 使用同一个 `remapSeriesFinalSnapshot(snapshot, planIds)`，别漏掉未选正式片的镜头。`groupId` 由原 Job 复制规则单独重映射。`shotId`、镜序、计划及评片修订保留。若完整草稿仍带原 `planId`，副本不要把它按原号复入现用草稿。 |
+| 保留现有 | plan、Job、Creation、Asset 与重放键均保留原 ID。只接受同源的实体、完整候选归档指纹和一致的目标记录。当前目标已改或有同 ID 异内容时整批拒绝，历史不会覆盖目标。原回执可按原号读取。 |
+| 另存副本 | 新 `planId` 绑定同一批映射出的新 Job、Creation、Asset 和字节，按实际 remapped Creation 重算 `creationVersion`。副本收据有新请求键，原回执原样保留在 `original`。原 `requestId` 在新计划中查不到，源系列的重放记录继续指向原操作。副本的旧片与当前片同样进入原回收保护。 |
+| 统一提交 | `await prepareSeriesFinalRestore(archive, {policy, planIds, remap, projected})` 返回 ops。`projected` 是通用映射后实际要保留／写入的 records。将返回项追加在原候选数据项之后，一次 `Store.write` 检查写后实体、图像可用、收据键与目标修订。失败时应回滚所有写入。 |
+
+主流程待验含空库保留、原库重复保留、同 ID 异候选拒绝、重复另存分域、旧正式片在回收站、删旧收据／Blob／改哈希、目标并发改选及旧格式无 sidecar。验证 `tests/series-final.test.ts` 已通过业务 helper 的正常闭包、原号读取、复制新域、丢旧候选零写及保留历史回收保护；实际 ZIP 读写仍沿资产岗接线验收。
