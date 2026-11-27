@@ -289,6 +289,7 @@ test('reviewed preparation freezes only the selected model overrides and consume
  try{
   const basis=structuredClone(prefs);
   const reverse={...q,reverseTemplateId:'reverse-visual-structure',variables:{'精度':'高','变体':''}};
+  await assert.rejects(manager.previewPreparation({...reverse,evolink:gpt},['reverse'],false,{}),/图片模型/);
   const summary=await manager.previewPreparation(reverse,['reverse'],false,{});
   assert.equal(summary.rows[0].output,'prompt+sections');
   assert.deepEqual(summary.rows[0].variables?.map(v=>[v.key,v.value,v.from]),[['精度','高','explicit'],['变体','','explicit']]);

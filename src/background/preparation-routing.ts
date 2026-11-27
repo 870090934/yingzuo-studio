@@ -38,6 +38,7 @@ export async function bindPreparation(plan:PreparationPlan,request:CreateRequest
  const policy=saved&&readPreparationRoutes(saved.preparationRoutes);
  const stages:{id:PreparationImageStage|'reverse';snapshot:Snapshot}[]=plan.preparations.map(p=>({id:p.kind,snapshot:p.snapshot}));
  if(plan.generation)stages.push({id:'generate',snapshot:plan.generation});
+ if(request.evolink!==undefined&&!stages.some(s=>s.id!=='reverse'))throw Error('仅执行反推时不能指定图片模型');
  if(Object.keys(routing.stages??{}).some(id=>!stages.some(s=>s.id===id)))throw Error('本次覆盖包含未选阶段');
  if(policy&&!stages.some(s=>s.id!=='reverse'&&(policy.default||policy.stages?.[s.id])))throw Error('该配方没有适用于所选阶段的绑定');
  if(request.variables!==undefined){
