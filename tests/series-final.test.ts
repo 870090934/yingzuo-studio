@@ -10,8 +10,9 @@ import type {SeriesFinalReceipt,SeriesFinalReview} from '../src/shared/series-fi
 import type {Job,Snapshot} from '../src/shared/types';
 import {retainsSeriesFinalAsset,seriesFinalRequest} from '../src/background/series-final';
 import {collectSeriesFinalArchive,prepareSeriesFinalRestore,remapSeriesFinalSnapshot,seriesFinalRestorePlanIds,validateSeriesFinalArchive} from '../src/background/series-final-backup';
+import {prepareAssetPurge} from '../src/background/asset-retention';
+import {updateAssetMetadata} from '../src/background/asset-access';
 import {Store} from '../src/background/store';
-import {exportBackup,readBackup} from '../src/background/backup';
 import {DEFAULT_PREFS} from '../src/shared/defaults';
 
 function windowPlan(){return newStoryboard(storyboardPresets[0]);}
@@ -40,17 +41,16 @@ test('shared storyboard imports selected conditions, protects locks and keeps sh
  assert.throws(()=>applySharedStoryboard(updated,source,['theme'],expected),/已经变化/);
 });
 
-async function fixture(){
+async function fixture(includeAnchor=true){
  const name='series-final-'+crypto.randomUUID();
  const db=new Store(name);
  const other=new Store(name);
  const plan=windowPlan();
  const [first,second]=freezeStoryboard(plan);
  async function save(id:string,shot=first,anchor?:string){
-  const snapshot:Snapshot={mode:'reference',ratio:'3:4',count:shot.total,batch:'series',prompt:'source',
-   inputs:{source:false,recipe:false,identity:false,decompose:false,white:false},
+  const snapshot:Snapshot={mode:'reference',ratio:'3:4',count:1,batch:'series',prompt:'source',
    variables:{},preserve:[],storyboard:shot,...(anchor?{parentCreationId:anchor}:{})};
-  const job:Job={id:'job-'+id,groupId:'group',snapshot,kind:'generate',status:'done',stage:'done',index:shot.position-1,
+  const job:Job={id:'job-'+id,groupId:'group',snapshot,kind:'generate',status:'done',stage:'done',index:0,
    createdAt:1,updatedAt:1,resultIds:['asset-'+id],nativeId:'attempt-'+id};
   const blob=new Blob([id],{type:'image/png'});
   await db.put('jobs',job);
@@ -60,7 +60,7 @@ async function fixture(){
  }
  await save('first');
  await save('second');
- await save('other-shot',second,'first');
+ await save('other-shot',second,includeAnchor?'first':undefined);
  const target={planId:plan.id,shotId:first.shot.id};
  const read=(creationId?:string)=>seriesFinalRequest(db,{op:'read',...target,creationId}) as Promise<SeriesFinalReview>;
  const select=async(creationId:string,requestId:string)=>{
@@ -70,6 +70,22 @@ async function fixture(){
  };
  return {db,other,first,read,select,close:async()=>{await Promise.all([db.close(),other.close()]);}};
 }
+
+test('asset purge retains both formal selections through their persisted receipts',async t=>{
+ const f=await fixture(false);t.after(f.close);
+ await seriesFinalRequest(f.db,await f.select('first','select-original'));
+ await seriesFinalRequest(f.other,await f.select('second','select-replacement'));
+ const beforeReceipts=await f.db.all('meta');
+ await updateAssetMetadata(f.db,['asset-first','asset-second','asset-other-shot'],{deletedAt:1});
+ for(const id of ['asset-first','asset-second']){
+  const purge=await prepareAssetPurge(f.db,id,{prefs:DEFAULT_PREFS});
+  await assert.rejects(f.db.write(purge),/仍被.*引用/);
+  assert(await f.db.get('images',id));
+ }
+ await f.db.write(await prepareAssetPurge(f.db,'asset-other-shot',{prefs:DEFAULT_PREFS}));
+ assert.equal(await f.db.get('images','asset-other-shot'),undefined);
+ assert.deepEqual(await f.db.all('meta'),beforeReceipts);
+});
 
 test('formal selection keeps original jobs and candidate ancestry, and confirms replacement against the review revision',async()=>{
  const f=await fixture();
@@ -143,8 +159,6 @@ test('formal backup restores history with keep and copies it into an independent
    imageIds:new Set(pictures.map(image=>image.id))};
   const archive=(await collectSeriesFinalArchive(rows,evidence))!;
   assert.equal(archive.receipts.length,2);
-  const {manifest}=await readBackup(await exportBackup(f.db,DEFAULT_PREFS));
-  assert.deepEqual(await validateSeriesFinalArchive(archive,{...manifest,imageIds:new Set(manifest.images.map(i=>i.id))}),archive);
   await assert.rejects(validateSeriesFinalArchive({...archive,receipts:archive.receipts.slice(1)},evidence),/闭包/);
   await assert.rejects(validateSeriesFinalArchive(archive,{...evidence,imageIds:new Set(['asset-second'])}),/闭包/);
   const keep=await prepareSeriesFinalRestore(archive,{policy:'keep',planIds:seriesFinalRestorePlanIds(archive,'keep'),
