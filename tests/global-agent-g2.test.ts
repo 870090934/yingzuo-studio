@@ -113,3 +113,33 @@ test('GA23/25 operation ID cannot bind to another preview; handwritten art direc
  const next={token:unwrap(await h.preview(f.plan,['frame'])).token,operationId:'stable'};f.approve(next);denied(await h.apply(next),'CONFLICT');
  assert.equal((await read<Ledger>(f,lookDraftId)).draft.prompt,'保持自然，不要因为自由文字改变工作台的锁');
 });
+
+test('director undo restores exactly the approved batch with new revisions and a queryable receipt',async()=>{
+ const f=await createG2Fixture(),h=f.host();
+ const oldDraft=await read<Ledger>(f,lookDraftId),oldCamera=await read<SavedParameters>(f,ck),oldLighting=await read<SavedParameters>(f,lk);
+ const apply={token:unwrap(await h.preview(f.plan)).token,operationId:'apply-director'};
+ f.approve(apply);const applied=unwrap(await h.apply(apply));
+ const preview=unwrap(await h.previewUndo(apply.operationId));assert.deepEqual(preview.applied,applied);
+ const approval={token:preview.token,operationId:'undo-director'};
+ denied(await h.undo(apply.operationId,approval),'DENIED');
+ f.approve(approval);const undone=unwrap(await h.undo(apply.operationId,approval));
+ assert.deepEqual(unwrap(await h.checkUndo(approval.operationId)),undone);
+ assert.deepEqual(unwrap(await h.undo(apply.operationId,approval)),undone);
+ const draft=await read<Ledger>(f,lookDraftId);assert.deepEqual(draft,{...oldDraft,revision:oldDraft.revision+2});
+ for(const [key,old] of [[ck,oldCamera],[lk,oldLighting]] as const)
+  assert.deepEqual(await read<SavedParameters>(f,key),{...old,version:old.version+2});
+ denied(await h.previewUndo(apply.operationId),'STALE');
+});
+test('director undo refuses another window edit, a changed lock or a revoked approval without writes',async()=>{
+ for(const fault of ['draft','lock','scope','approval']){
+  const f=await createG2Fixture(),h=f.host(),apply={token:unwrap(await h.preview(f.plan)).token,operationId:'apply'};
+  f.approve(apply);unwrap(await h.apply(apply));
+  const undo={token:unwrap(await h.previewUndo(apply.operationId)).token,operationId:'undo'};f.approve(undo);
+  if(fault==='draft')await mutate<Ledger>(f,lookDraftId,d=>{d.revision++;d.draft.prompt='新正文';});
+  if(fault==='lock')await mutate<SavedParameters>(f,lk,r=>{r.config.lockedVariables=['CR'];r.version++;});
+  if(fault==='scope')f.auth.scopeRevision++;
+  if(fault==='approval')f.approve(undefined);
+  const before=await f.store.all('meta');denied(await h.undo(apply.operationId,undo),fault==='approval'?'DENIED':'STALE');
+  assert.deepEqual(await f.store.all('meta'),before);
+ }
+});
