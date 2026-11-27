@@ -41,9 +41,14 @@
   background: var(--selection); border-color: var(--accent); color: var(--accent);
 }
 .experience .primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+.experience .primary:disabled { background: var(--raised); color: var(--muted); border-color: var(--control-edge); }
 .experience :is(h1,h2,h3,p) { margin: 0; }
 .experience small, .experience .muted { color: var(--muted); }
 .experience .sr-only { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
 .experience ::selection { background: var(--accent); color: var(--accent-text); }
 @media (pointer: coarse) { .experience { --size-control: 44px; } }
 @media (prefers-reduced-motion: reduce) { .experience *, .experience *::before, .experience *::after { scroll-behavior: auto !important; } }
+@media (forced-colors: active) {
+  .experience :is(button[aria-current="page"],button[aria-pressed="true"]) { border-color: Highlight; }
+  .experience :is(button, a, input, select, textarea, summary):focus-visible { outline-color: Highlight; }
+}
