@@ -2,7 +2,7 @@ import {canViewCategoryMaterialAsset,type CategoryImageMeta} from './category-re
 import {dataUrl} from './images';
 import type {Store} from './store';
 
-type ImagePurpose='thumbnail'|'preview'|'download';
+type ImagePurpose='thumbnail'|'preview'|'download'|'color-source';
 const unavailable=()=>Error('图片不可读取');
 
 async function authorizeImage(db:Store,id:string,purpose:ImagePurpose){
@@ -10,9 +10,14 @@ async function authorizeImage(db:Store,id:string,purpose:ImagePurpose){
  if(!asset)throw unavailable();
  if(asset.categoryReverseMaterial){
   if(purpose==='download')throw Error('分类素材原图下载尚无可核对的授权');
+  if(purpose==='color-source')throw Error('分类素材尚无色彩处理授权');
   if(!await canViewCategoryMaterialAsset(db,asset))throw unavailable();
  }
  return asset;
+}
+
+export async function assertAssetAllowsColor(db:Store,id:string){
+ await authorizeImage(db,id,'color-source');
 }
 
 /** Ordinary images keep both original preview and download. Classified images are previewed at thumbnail size. */

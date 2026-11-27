@@ -36,7 +36,7 @@ export function Studio({initialScheme,extractOnLoad,creation,initialPage,mainPal
  useEffect(()=>{void rpc<Source[]>('studio.colors.sources').then(setSources).catch(error);void load().catch(error);const prev=document.activeElement as HTMLElement;focus.current?.focus();return ()=>prev?.focus?.();},[]);
  useEffect(()=>{setLegacy([]);if(!source)return;setBlob(undefined);let live=true;const seq=++sourceRequest.current;
   void rpc<PaletteColor[]>('asset.palette',{id:source}).then(colors=>{if(live&&seq===sourceRequest.current)setLegacy(colors);}).catch(()=>{});
-  rpc<{url:string}>('asset.get',{id:source}).then(v=>fetch(v.url)).then(v=>v.blob()).then(async b=>{await checkImage(b);if(live&&seq===sourceRequest.current){setBlob(b);setName(sources.find(a=>a.id===source)?.name??'当前样片');}}).catch(e=>{if(live)error(e);});return ()=>{live=false;};
+  rpc<{url:string}>('asset.colorSource',{id:source}).then(v=>fetch(v.url)).then(v=>v.blob()).then(async b=>{await checkImage(b);if(live&&seq===sourceRequest.current){setBlob(b);setName(sources.find(a=>a.id===source)?.name??'当前样片');}}).catch(e=>{if(live)error(e);});return ()=>{live=false;};
  },[source]);
  const activeSource=useRef(source);activeSource.current=source;
  useEffect(()=>{
