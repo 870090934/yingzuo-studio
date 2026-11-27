@@ -2,6 +2,7 @@ import {useRef,useState} from 'react';
 import type {AppState,AssetMeta,CreateRequest,Job,Provider,Ratio} from '../shared/types';
 import type {StoryboardPlan,StoryboardPreview} from '../shared/storyboard';
 import {getState,rpc} from './api';
+import {providerName} from './ProviderSwitch';
 import {StoryboardEditor} from './Storyboard';
 
 export function isSeriesSource(asset:AssetMeta){
@@ -9,12 +10,13 @@ export function isSeriesSource(asset:AssetMeta){
   !(asset as AssetMeta&{categoryReverseMaterial?:unknown}).categoryReverseMaterial;
 }
 
-export function SeriesFromAsset({assetId,state,provider,ratio,onClose,notify}:{
+export function SeriesFromAsset({assetId,state,provider,ratio,onClose,onJob,notify}:{
  assetId:string;
  state:AppState;
  provider:Provider;
  ratio:Ratio;
  onClose:()=>void;
+ onJob:(id:string)=>void;
  notify:(message:string,error?:boolean)=>void;
 }){
  const [plan,setPlan]=useState<StoryboardPlan>();
@@ -57,8 +59,9 @@ export function SeriesFromAsset({assetId,state,provider,ratio,onClose,notify}:{
  if(!asset)return <p role="status">素材已不可用，请返回重新选择。</p>;
  return <>
   <p>本套使用「{asset.name}」作为样片。不会修改当前工作台草稿。请先选分镜，再确认生成范围。</p>
+  <p className="muted">生图通道 {providerName(provider)} · 工作台画幅 {ratio}</p>
   <StoryboardEditor value={plan} onChange={setPlan} onPreview={preview} onShoot={id=>void submit([id])}
-   onShootSelected={ids=>void submit(ids)} assets={state.assets} jobs={state.jobs} activeRefs={['source']}
+   onShootSelected={ids=>void submit(ids)} onJob={onJob} assets={state.assets} jobs={state.jobs} activeRefs={['source']}
    contextKey={JSON.stringify([asset.id,asset.createdAt,ratio,provider])} disabled={busy}/>
   <div className="actions sticky-actions">
    {plan&&<button type="button" className="primary" disabled={busy} onClick={()=>void submit()}>拍一套 · {plan.shots.length} 镜</button>}

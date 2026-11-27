@@ -88,7 +88,7 @@ export function Continue({state,creation,modify=false,startSeries=false,notify,o
  function choose(id:string){
   setAdditional(items=>items.filter(item=>item.template.id!==id));
   const template=templates.find(item=>item.id===id);const next:Template=template?{...structuredClone(template),batch:template.batch??'variants'}:custom();
-  if(startSeries&&batch==='series')next.batch='series';
+  if(startSeries&&batch==='series')Object.assign(next,{batch,mode});
   const nextPreserve=combinePreserve(inherited,next);setRecipe(next);setPreserveFrom(nextPreserve);setPreserveOptions(current=>preserveOptionsFor(nextPreserve,current));setValues(variableDefaults(next));setSaveName(next.name);setShowEditor(!template);
  }
  function requestsForContinuation(shotIds?:readonly string[]):CreateRequest[]{
