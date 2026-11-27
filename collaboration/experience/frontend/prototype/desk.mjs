@@ -18,7 +18,7 @@ const histories = {libraries:'', characters:'', assets:''};
 const layouts = new Map();
 const titles = ['窗侧肖像', '侧转中景', '眼神特写'];
 const fixedWeights = [1.03,1.02,1,1.38,1.12];
-const state = {page:'workbench', layout:'standard', space:'director', mode:'single', shot:0, opener:undefined};
+const state = {page:'workbench', layout:'standard', space:'director', mode:'single', shot:0, opener:undefined, originSpace:undefined};
 const stores = {
   director: {left:'当前会话', right:'建议仅供预览，采用由真实宿主确认。'},
   references: {left:'内置 · 我的 · 外部', right:'浏览、加入参考、参与发送分别确认。'},
@@ -320,6 +320,7 @@ function leaveProfessional() {
   state.layout = 'standard';
   render();
   if (state.opener?.isConnected && state.opener.getClientRects().length) state.opener.focus();
+  else if (state.originSpace && !panelMap.get(state.originSpace).panel.hidden) focusHeading(state.originSpace);
   else $('#workbench-title').focus();
 }
 function changeWidths(separator, shift) {
@@ -380,7 +381,10 @@ document.addEventListener('click',event=>{
     focusHeading(data.go);
   }
   if (data.maximize || data.space) {
-    if (data.maximize) state.opener = control;
+    if (data.maximize) {
+      state.opener = control;
+      state.originSpace = data.maximize;
+    }
     state.layout = 'professional';
     state.space = data.maximize ?? data.space;
     render();

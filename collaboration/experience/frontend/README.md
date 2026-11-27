@@ -26,7 +26,7 @@ Node 24，已存在的 Playwright Core 和 Chromium 路径通过环境变量传�
 ~~~powershell
 $env:PLAYWRIGHT_CORE='D:/CodexInstalls/npm-cache/_npx/e41f203b7505f1fb/node_modules/playwright-core'
 $env:CHROMIUM_PATH='C:/Users/Administrator/AppData/Local/ms-playwright/chromium-1223/chrome-win64/chrome.exe'
-node collaboration/experience/frontend/prototype/verify.mjs D:/YingzuoStudio/verification/full-experience-fe/prototype-r1
+node collaboration/experience/frontend/prototype/verify.mjs D:/YingzuoStudio/verification/full-experience-fe/prototype-r2
 ~~~
 
 脚本只开启临时本地只读 HTTP 与无界面 Chromium，不启用扩展或真实账号。截图在同一证据目录。首次实测发现深色控件轮廓 2.97∶1，调整后实测 3.45∶1；其余断言和阈值见机器回执。原型可验证视觉、键盘、窗口、布局偏好和本地展示态。真实草稿事务、授权、生成、历史回收和产品接线必须在固定隔离制品上另验。

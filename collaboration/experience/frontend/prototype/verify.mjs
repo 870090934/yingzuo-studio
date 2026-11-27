@@ -74,6 +74,12 @@ try {
   await page.keyboard.press('Enter');
   assert.equal(await page.locator('#desk').getAttribute('data-layout'),'professional');
   assert.equal(await page.evaluate(()=>document.activeElement.id),'heading-editor');
+  const spaceNav = page.getByRole('navigation',{name:'专业空间'});
+  for (const [name,id] of [['导演','director'],['参考素材','references'],['专业配置','config'],['创作编辑','editor'],['作品与任务','works']]) {
+    await spaceNav.getByRole('button',{name,exact:true}).click();
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'heading-'+id);
+    assert.equal(await page.locator('#desk > .panel:visible').count(),1);
+  }
   await page.getByRole('navigation',{name:'专业空间'}).getByRole('button',{name:'作品与任务',exact:true}).click();
   await page.getByRole('button',{name:'左侧栏',exact:true}).click();
   await page.getByRole('button',{name:'右侧栏',exact:true}).click();
@@ -151,6 +157,12 @@ try {
   assert.equal(await page.getByLabel('当前正文').inputValue(),'新增一行，待用户保存');
   await page.reload();
   assert.ok(Math.abs(await widthOf(director)-dragWidth) < 2);
+  const configOpener = page.getByRole('button',{name:'最大化专业配置',exact:true});
+  await configOpener.click();
+  await page.locator('#panel-config [data-maximize]').evaluate(control=>control.remove());
+  await page.getByRole('button',{name:'返回常规',exact:true}).click();
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'heading-config');
+  await page.reload();
 
   const contrast = {};
   for (const theme of ['dark','light']) {
@@ -178,10 +190,13 @@ try {
   await page.waitForFunction(()=>document.body.dataset.theme==='light');
   await page.emulateMedia({colorScheme:'dark'});
   await page.waitForFunction(()=>document.body.dataset.theme==='dark');
+  await page.emulateMedia({forcedColors:'active'});
+  await page.keyboard.press('Tab');
+  assert.ok(await page.evaluate(()=>matchMedia('(forced-colors: active)').matches && document.activeElement !== document.body));
   assert.deepEqual(refused,[]);
   assert.deepEqual(errors,[]);
   const proof = {scope:'程序化 HTML/CSS 原型，合成资料，无扩展后台',chromium:browser.version(),sizes,contrast,
-    flows:{fourPages:true,fivePanels:true,professionalNavigation:true,perSpaceRails:true,focusReturns:true,keyboardAndPointerDivider:true,
+    flows:{fourPages:true,fivePanels:true,allFiveProfessionalSpaces:true,perSpaceRails:true,focusReturns:true,detachedTriggerFallback:true,forcedColorKeyboard:true,keyboardAndPointerDivider:true,
       collapsedPanelState:true,seriesLayoutIndependent:true,viewportThemeSwitch:true,editorAndFilterPreserved:true,layoutSessionReadback:true,reverseOnlyOpens:true,executionDisabled:true,scopedSearchAndNotice:true},
     requests:[...new Set(requests)],externalRequests:refused.length,browserErrors:errors};
   await writeFile(join(out,'result.json'),JSON.stringify(proof,null,2)+'\n');
