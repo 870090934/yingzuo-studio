@@ -1,3 +1,4 @@
+import rolePackage from '../shared/global-agent-professional/role-package.json';
 import type {Store} from './store';
 import {createAgentSession,readonlyAgentReader,type AgentScope} from './global-agent';
 import {createAgentTransactions} from './global-agent-g2';
@@ -111,7 +112,17 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({})){
     workspaceId:scope.workspaceId,sessionId:id,scopeRevision:scope.revision,expiresAt:expires,
     creationKey:ledger.creationKey,owners,plan:{id:plan.id,revision:plan.revision}}:undefined,()=>s.approval,Date.now,
     {template:state.template,cards:state.cardVersions});
-   return {sessionId:id,scopeRevision:scope.revision,capability:'local-rules',generation:'BLOCKED_MAPPING',
+   const discovery=await s.g1.read({tool:'list_capabilities'});
+   if(!active(s)||opening.get(key)!==id)throw Error('工作台会话已更换');
+   const registered=new Set(discovery.ok?['list_capabilities',...discovery.data.filter(row=>row.availability==='available').flatMap(row=>row.operations)]:[]);
+   const director=rolePackage.roles.find(role=>role.id==='portrait-director');
+   if(!director||rolePackage.schemaVersion!==1)throw Error('导演岗位配置未就绪');
+   const bindings=director.bindings.tools;
+   const readTools=bindings.filter(tool=>tool.op==='agent.read'&&registered.has(tool.name)).map(tool=>tool.name);
+   const missingTools=bindings.filter(tool=>!readTools.includes(tool.name));
+   const role={id:director.id,version:director.version,name:director.name,readTools,missingTools:missingTools.map(t=>t.name),
+    ready:discovery.ok&&!missingTools.some(tool=>tool.required)};
+   return {role,sessionId:id,scopeRevision:scope.revision,capability:'local-rules',generation:'BLOCKED_MAPPING',
     ...(plan?{plan,planName:state.template!.name}:{}),unsupported:state.mapped?.unsupported??[],canApply:!!s.tx};
   }finally{if(opening.get(key)===id)opening.delete(key);}
  }
