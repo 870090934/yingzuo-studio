@@ -118,7 +118,7 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({}),bridge
    if(opening.get(key)!==id)throw Error('工作台会话已更换');
    const board=state.draft.storyboard,ledger=state.ledger,expires=Date.now()+ttl;
    const plan=state.mapped?.plan;
-   const scope:AgentScope={workspaceId:connection.name,sessionId:id,revision:1,expiresAt:expires,owners:Object.keys(workspaceParameterLibraries),
+   const scope:AgentScope={workspaceId:connection.name,sessionId:id,revision:1,expiresAt:expires,owners:Object.keys(workspaceParameterLibraries),artVocabulary:true,
     assets:{selected:state.selected,catalogue:catalog,syntheticExport:[]},cardIds:state.cardVersions.map(c=>c.id),jobIds:[],history:[],
     shotIds:board?.shots.map(shot=>shot.id)??[],...(board?{storyboard:{id:board.id,revision:String(board.revision)}}:{}),
     ...(ledger?{draft:{id:ledger.creationKey,revision:String(ledger.revision)}}:{}),...(plan?{plan:{id:plan.id,revision:plan.revision}}:{})};

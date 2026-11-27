@@ -123,6 +123,9 @@ test('AG-02 versioned director lanes, scoped suggestions, explicit probe and sin
  assert.equal(professional.tools.length,7);assert.match(professional.instructions,/镜号/);
  assert.equal((await models('professional',{workflow:'constructor'})).reason,'DENIED');
  assert.equal((await models('professional',{workflow:'series',source:'untrusted'})).reason,'DENIED');
+ const vocab=await run('read',{sessionId:opened.sessionId,request:{tool:'search_library',owner:'art_style',query:'丝印'}});
+ assert.ok(vocab.ok&&vocab.data.items.length>0);
+ assert.equal((await run('read',{sessionId:opened.sessionId,request:{tool:'read_context',owners:['art_style']}})).code,'DENIED');
  const blank=await models('discover');
  const bind=(lane:string,model:string|null,expectedRevision:number)=>run('roles.change',{command:{action:'bindModel',key:blank.roleKey,lane,model,expectedRevision}});
  assert.deepEqual(blank.bindings,{reasoning:null,execution:null});assert.deepEqual(calls,[]);
