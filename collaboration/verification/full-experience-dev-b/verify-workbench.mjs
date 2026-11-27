@@ -226,7 +226,6 @@ try{
     assert.deepEqual(afterInspector[key],diffBaseline[key],key+' changed in the expanded work inspector');
   let formalSelection;
   if(process.argv.includes('--series-final-rpc')){
-    const [original,replacement]=sameShot;
     const scope={planId:shots[0].planId,shotId:shots[0].shot.id};
     const request=(fields)=>send('series.finalSelection',{request:{...scope,...fields}});
     const prepare=async(creation,requestId)=>{
@@ -234,20 +233,31 @@ try{
       return {op:'select',creationId:creation.id,creationVersion:view.candidate.creationVersion,
         expectedReviewRevision:view.reviewRevision,requestId};
     };
-    const startRequest=await prepare(original,'first-pick');
-    const stale=await prepare(replacement,'stale-pick');
-    const start=await request(startRequest);
+    const stale=await prepare(sameShot[0],'stale-pick');
+    const photo=afterInspector.assets.find(asset=>asset.id===sameShot[0].assetId);
+    await works.getByRole('button',{name:'查看作品：'+photo.name,exact:true}).first().click();
+    await works.getByRole('heading',{name:photo.name,exact:true}).waitFor();
+    const formalPanel=works.getByRole('region',{name:'本镜正式片'});
+    await formalPanel.getByRole('button',{name:'核对本镜正式片',exact:true}).click();
+    await formalPanel.getByRole('button',{name:'设为本镜正式片',exact:true}).click();
+    await page.getByRole('button',{name:'确认保存正式片',exact:true}).click();
+    const operation=await formalPanel.getByText(/^正式片操作号 /).textContent();
+    const requestId=operation.match(/^正式片操作号 (\S+)/)[1];
+    const start=await request({op:'check',requestId});
+    assert.ok(start,'The normal inspector must save a receipt on the original shot');
+    const replacement=sameShot.find(item=>item.id!==start.selection.creationId);
+    assert.ok(replacement);
     await assert.rejects(request(stale),/已变化|重新核对/);
     const selected=await request(await prepare(replacement,'replacement-pick'));
     assert.deepEqual(selected.previousSelection,start.selection);
     assert.equal(selected.selection.jobId,replacement.jobId);
-    assert.deepEqual(await request({op:'check',requestId:'first-pick'}),start);
+    assert.deepEqual(await request({op:'check',requestId}),start);
     assert.equal(await request({op:'check',requestId:'unrecorded'}),null);
     assert.equal((await request({op:'read'})).selection.creationId,replacement.id);
     const afterSelection=await send('state');
     for(const key of ['draft','jobs','creations','assets','templates','prefs'])
       assert.deepEqual(afterSelection[key],diffBaseline[key],key+' changed in formal selection');
-    formalSelection={first:start.selection,latest:selected.selection,originalReceiptRecovered:true};
+    formalSelection={first:start.selection,latest:selected.selection,usedNormalInspector:true,originalReceiptRecovered:true};
   }
   assert.deepEqual(external,[]);
   assert.deepEqual(errors,[]);
