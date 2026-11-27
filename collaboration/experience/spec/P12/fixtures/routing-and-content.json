@@ -1,0 +1,242 @@
+{
+  "routePriority": [
+    "explicit-stage",
+    "recipe-stage",
+    "recipe",
+    "function-default",
+    "capability-default"
+  ],
+  "contentPriority": [
+    "protection",
+    "explicit",
+    "complete",
+    "professional-or-manual",
+    "supplement",
+    "default"
+  ],
+  "routeCases": [
+    {
+      "id": "explicit-apply-only",
+      "stage": "image",
+      "bindings": [
+        {
+          "level": "explicit-stage",
+          "stage": "text",
+          "model": "fixture.text",
+          "compatible": true
+        },
+        {
+          "level": "recipe-stage",
+          "stage": "image",
+          "model": "fixture.image",
+          "compatible": true
+        },
+        {
+          "level": "function-default",
+          "model": "fixture.default",
+          "compatible": true
+        }
+      ],
+      "expected": {
+        "state": "selected",
+        "model": "fixture.image",
+        "from": "recipe-stage"
+      }
+    },
+    {
+      "id": "explicit-wins",
+      "stage": "image",
+      "bindings": [
+        {
+          "level": "recipe-stage",
+          "stage": "image",
+          "model": "fixture.image",
+          "compatible": true
+        },
+        {
+          "level": "explicit-stage",
+          "stage": "image",
+          "model": "fixture.manual",
+          "compatible": true
+        }
+      ],
+      "expected": {
+        "state": "selected",
+        "model": "fixture.manual",
+        "from": "explicit-stage"
+      }
+    },
+    {
+      "id": "reject-incompatible-no-fallback",
+      "stage": "image",
+      "bindings": [
+        {
+          "level": "recipe-stage",
+          "stage": "image",
+          "model": "fixture.text",
+          "compatible": false
+        },
+        {
+          "level": "function-default",
+          "model": "fixture.image",
+          "compatible": true
+        }
+      ],
+      "expected": {
+        "state": "blocked",
+        "from": "recipe-stage"
+      }
+    },
+    {
+      "id": "capability-inheritance",
+      "stage": "text",
+      "bindings": [
+        {
+          "level": "capability-default",
+          "model": "fixture.description",
+          "compatible": true
+        }
+      ],
+      "expected": {
+        "state": "selected",
+        "model": "fixture.description",
+        "from": "capability-default"
+      }
+    },
+    {
+      "id": "separate-agent-inference",
+      "stage": "image",
+      "bindings": [
+        {
+          "level": "explicit-stage",
+          "stage": "inference",
+          "model": "fixture.advisor",
+          "compatible": true
+        }
+      ],
+      "expected": {
+        "state": "unmapped"
+      }
+    },
+    {
+      "id": "same-priority-competing-bindings",
+      "stage": "image",
+      "bindings": [
+        {
+          "level": "recipe",
+          "model": "fixture.one",
+          "compatible": true
+        },
+        {
+          "level": "recipe",
+          "model": "fixture.two",
+          "compatible": true
+        }
+      ],
+      "expected": {
+        "state": "choose",
+        "from": "recipe"
+      }
+    }
+  ],
+  "contentCases": [
+    {
+      "id": "locked-retained",
+      "entries": [
+        {
+          "level": "explicit",
+          "value": "4:3"
+        },
+        {
+          "level": "protection",
+          "value": "3:4"
+        }
+      ],
+      "expected": {
+        "state": "selected",
+        "value": "3:4",
+        "from": "protection"
+      }
+    },
+    {
+      "id": "legacy-complete-outweighs-panel",
+      "entries": [
+        {
+          "level": "professional-or-manual",
+          "value": "高调"
+        },
+        {
+          "level": "complete",
+          "value": "低调"
+        }
+      ],
+      "expected": {
+        "state": "selected",
+        "value": "低调",
+        "from": "complete"
+      }
+    },
+    {
+      "id": "two-values-same-level",
+      "entries": [
+        {
+          "level": "professional-or-manual",
+          "value": "2:1"
+        },
+        {
+          "level": "professional-or-manual",
+          "value": "4:1"
+        }
+      ],
+      "expected": {
+        "state": "choose",
+        "from": "professional-or-manual"
+      }
+    },
+    {
+      "id": "unadopted-suggestion-excluded",
+      "entries": [
+        {
+          "level": "explicit",
+          "value": "硬光",
+          "adopted": false
+        },
+        {
+          "level": "supplement",
+          "value": "低反差"
+        }
+      ],
+      "expected": {
+        "state": "selected",
+        "value": "低反差",
+        "from": "supplement"
+      }
+    },
+    {
+      "id": "ordinary-semantic-uncertainty",
+      "entries": [
+        {
+          "level": "complete",
+          "value": "本次原文",
+          "semanticOnly": true
+        }
+      ],
+      "expected": {
+        "state": "warn"
+      }
+    },
+    {
+      "id": "permission-or-execution-block",
+      "entries": [
+        {
+          "level": "explicit",
+          "value": "无授权输入",
+          "forbidden": true
+        }
+      ],
+      "expected": {
+        "state": "blocked"
+      }
+    }
+  ]
+}

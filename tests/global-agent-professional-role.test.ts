@@ -1,6 +1,7 @@
 import 'fake-indexeddb/auto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {consultText} from '../native/consult';
 import {Store} from '../src/background/store';
 import {createInstalledAgent} from '../src/background/installed-agent';
 import {buildProfessionalSystemPrompt} from '../src/shared/global-agent-professional';
@@ -46,6 +47,12 @@ test('director read bindings resolve through the installed host with the current
       assert.equal(binding.op,'agent.read');
       if (binding.name !== 'list_capabilities') assert.ok(registered.includes(binding.name),binding.name);
     }
+    assert.ok(opened.role);
+    assert.equal(opened.role.id,director.id);
+    assert.equal(opened.role.version,director.version);
+    assert.equal(opened.role.ready,true);
+    assert.deepEqual(opened.role.readTools,director.bindings.tools.map(tool=>tool.name));
+    assert.deepEqual(opened.role.missingTools,[]);
     assert.equal(opened.generation,'BLOCKED_MAPPING');
     assert.equal(opened.canApply,false);
     const denial = await read('read_asset',{assetRef:{id:'unselected',revision:'1'},purpose:'inspect'});
@@ -58,4 +65,40 @@ test('director read bindings resolve through the installed host with the current
     assert.deepEqual(await db.all('jobs'),[]);
     assert.deepEqual(await db.all('meta'),[]);
   } finally {await db.close();}
+});
+
+test('the native text channel binds the frozen director instructions and submits only the explicit question', async () => {
+  const question = '未提供样片，怎样判断窗光方向？';
+  const calls:string[]=[];
+  type Connector = NonNullable<Parameters<typeof consultText>[3]>;
+  const connect:Connector = async cwd => {
+    const client:Awaited<ReturnType<Connector>> = {
+      onEvent:()=>{},onFailure:()=>{},close:async()=>{},
+      async rpc(method, raw) {
+        assert.ok(raw && typeof raw==='object');
+        const params=raw as Record<string,unknown>;
+        calls.push(method);
+        if (method==='account/read') return {account:{type:'chatgpt'}};
+        if (method==='thread/start') {
+          assert.equal(params.baseInstructions,director.systemPrompt);
+          assert.equal(typeof params.developerInstructions,'string');
+          assert.match(String(params.developerInstructions),/cannot inspect a project, use tools/);
+          assert.deepEqual(params.dynamicTools,[]);
+          assert.deepEqual(params.runtimeWorkspaceRoots,[]);
+          return {thread:{id:'synthetic',ephemeral:true,path:null},cwd,modelProvider:'openai',
+            approvalPolicy:'never',sandbox:{type:'readOnly',networkAccess:false},runtimeWorkspaceRoots:[],instructionSources:[]};
+        }
+        assert.equal(method,'turn/start');
+        assert.deepEqual(params.input,[{type:'text',text:question}]);
+        assert.deepEqual(params.environments,[]);
+        client.onEvent({method:'item/completed',params:{threadId:'synthetic',turnId:'once',
+          item:{type:'agentMessage',phase:'final_answer',text:'先看鼻影与眼内亮点。'}}});
+        client.onEvent({method:'turn/completed',params:{threadId:'synthetic',turn:{id:'once',status:'completed'}}});
+        return {turn:{id:'once'}};
+      }
+    };
+    return client;
+  };
+  assert.deepEqual(await consultText(question,undefined,AbortSignal.timeout(3000),connect),{text:'先看鼻影与眼内亮点。'});
+  assert.deepEqual(calls,['account/read','thread/start','account/read','turn/start']);
 });

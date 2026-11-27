@@ -64,7 +64,7 @@ export function SeriesFromAsset({assetId,state,provider,ratio,onClose,onJob,noti
    onShootSelected={ids=>void submit(ids)} onJob={onJob} assets={state.assets} jobs={state.jobs} activeRefs={['source']}
    contextKey={JSON.stringify([asset.id,asset.createdAt,ratio,provider])} disabled={busy}/>
   <div className="actions sticky-actions">
-   {plan&&<button type="button" className="primary" disabled={busy} onClick={()=>void submit()}>拍一套 · {plan.shots.length} 镜</button>}
+   {plan&&<button type="button" className="primary" disabled={busy} onClick={()=>void submit()}>生成全部 {plan.shots.length} 镜</button>}
    <button type="button" className="button" disabled={busy} onClick={onClose}>返回素材</button>
   </div>
  </>;
