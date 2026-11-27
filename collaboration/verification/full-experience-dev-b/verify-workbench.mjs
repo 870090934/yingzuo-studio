@@ -4,7 +4,7 @@ import {createRequire} from 'node:module';
 import {cp,mkdir,mkdtemp,readFile,writeFile} from 'node:fs/promises';
 import {dirname,join,resolve} from 'node:path';
 import {build} from 'esbuild';
-import {artPreset} from '../../../src/shared/art-style/catalog.ts';
+import {artOptions,artPreset,artVariables} from '../../../src/shared/art-style/catalog.ts';
 import {makeArtStyleBlock,newArtChoice,previewArtStyle} from '../../../src/shared/art-style/recipe.ts';
 
 const root=resolve(import.meta.dirname,'../../..');
@@ -64,6 +64,7 @@ const external=[],errors=[];
 try{
   await context.route(/^https?:/i,route=>{external.push(new URL(route.request().url()).origin);return route.abort();});
   const page=await context.newPage();
+  page.setDefaultTimeout(8000);
   page.on('pageerror',error=>errors.push(error.message));
   await page.goto('chrome-extension://'+id+'/index.html?standalone=1');
   const send=async(op,fields={})=>{
@@ -105,6 +106,7 @@ try{
   assert.equal(await select(2).isChecked(),false);
   await page.getByRole('button',{name:'预览本镜',exact:true}).click();
   await page.getByRole('region',{name:'有效预览'}).getByText(/拟用参考\s+1 张/).waitFor();
+  await page.screenshot({path:join(out,'selected-shots.png')});
   const beforeDispatch=await send('state');
   assert.deepEqual(beforeDispatch.draft,initial.draft);
   assert.deepEqual(beforeDispatch.jobs,[]);
@@ -162,27 +164,49 @@ try{
   assert.ok(locked?.value);
   art.locks[locked.key]=locked.value;
   const artBlock=makeArtStyleBlock(art);
+  const pose={id:'pose_expression',name:'姿态与表演',text:'既有姿态',optionIds:['PE_BASE_SIT'],
+    poseSceneTargets:{support_target:{id:'S01',name:'沙发'}}};
   assert.equal((await send('draft.save',{...continuation.draft,expectedDraft:continuation.draft,
-    inputs:{...continuation.draft.inputs,parameters:[artBlock]}})).saved,true);
+    inputs:{...continuation.draft.inputs,parameters:[artBlock,pose]}})).saved,true);
   const diffBaseline=await send('state');
-  await page.getByText('查看作品冻结方案与差异',{exact:true}).click();
+  if(!await review.evaluate(element=>element.open))await page.getByText('查看作品冻结方案与差异',{exact:true}).click();
   const owner=review.getByText(/艺术表现 · 一侧缺少记录/);
   await owner.click();
-  await review.getByText('艺术表现锁定 · '+locked.key,{exact:true}).waitFor();
-  await review.getByText('作品：未知 · 工作台：'+locked.value,{exact:true}).waitFor();
+  await review.getByText('锁定 · '+artVariables[locked.variable],{exact:true}).waitFor();
+  await review.getByText('作品：未知 · 工作台：'+artOptions[locked.variable][locked.value],{exact:true}).waitFor();
+  await review.getByText(/姿态与表演 · 一侧缺少记录/).click();
+  await review.getByText(/沙发.*已不在当前场景/).waitFor();
+  await review.getByRole('button',{name:'查看关联场景配置'}).waitFor();
+  await page.screenshot({path:join(out,'frozen-difference.png')});
   const afterDiff=await send('state');
   for(const key of ['draft','jobs','creations','assets','templates','prefs'])
     assert.deepEqual(afterDiff[key],diffBaseline[key],key+' changed on locked comparison');
+  await navigation.getByRole('button',{name:'工作台',exact:true}).click();
+  await page.getByRole('button',{name:'最大化作品与任务',exact:true}).click();
+  const works=page.locator('.yz-x-works-expanded');
+  await works.getByRole('button',{name:/查看作品：/}).filter({visible:true}).first().click();
+  const inspector=works.getByRole('complementary',{name:'作品冻结记录'});
+  await inspector.getByText('查看作品冻结方案与差异',{exact:true}).click();
+  await inspector.getByText(/上传状态未知 · 通道用途未知/).waitFor();
+  const afterInspector=await send('state');
+  for(const key of ['draft','jobs','creations','assets','templates','prefs'])
+    assert.deepEqual(afterInspector[key],diffBaseline[key],key+' changed in the expanded work inspector');
   assert.deepEqual(external,[]);
   assert.deepEqual(errors,[]);
   await writeFile(join(out,'evidence.json'),JSON.stringify({
     head:process.env.TEST_SOURCE_SHA??null,chromium:context.browser()?.version()??null,offline:true,externalRequests:external,
     pageErrors:errors,previewDraftAndJobsUnchanged:true,stableSelectionOnReorder:true,
     reviewStateKeys:['draft','jobs','creations','assets','templates','prefs'],recordedOwnerLockShown:true,
+    linkedSceneConflictShown:true,expandedInspectorUsesSameReview:true,
     sourceShots:shots.map(shot=>({position:shot.position,shotId:shot.shot.id,planId:shot.planId})),
     continuation:{position:child.snapshot.storyboard.position,parentMatches:true,sourceMatches:true},unknownTransportShown:true,
   },null,2)+'\n');
   console.log(join(out,'evidence.json'));
+}catch(error){
+  const page=context.pages().at(-1);
+  if(page)await page.screenshot({path:join(out,'failure.png')}).catch(()=>{});
+  console.error(out);
+  throw error;
 }finally{
   await context.close();
 }

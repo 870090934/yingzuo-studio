@@ -1,9 +1,9 @@
-import {useState} from 'react';
-import {ART_STYLE_ID} from '../shared/art-style/catalog';
+import {Fragment,useState} from 'react';
+import {ART_STYLE_ID,artOptions,artVariables,type ArtVariable} from '../shared/art-style/catalog';
 import {draftSignature} from '../shared/draft-comparison';
 import type {ParameterBlock} from '../shared/parameter-blocks';
 import {workspaceParameterLibraries} from '../shared/parameter-catalog';
-import {scenePoseIssue,SCENE_ID} from '../shared/scene-styling';
+import {scenePoseIssue,sceneTargetNames,SCENE_ID} from '../shared/scene-styling';
 import type {AssetMeta,Creation,WorkbenchDraft} from '../shared/types';
 import {effectSceneIssue} from '../shared/visual-effects';
 
@@ -14,12 +14,14 @@ function recordedFields(block:ParameterBlock|undefined){
  if(block.libraryVersion)fields.set('专业库版本',block.libraryVersion);
  if(block.presetId)fields.set('预设',block.presetId);
  if(block.optionIds?.length)fields.set('已记录选项',block.optionIds.join('、'));
- if(block.artStyle)for(const [key,value] of Object.entries(block.artStyle.choice.locks))fields.set('艺术表现锁定 · '+key,value);
+ for(const [key,value] of Object.entries(block.artStyle?.choice?.locks??{}))fields.set('艺术表现锁定 · '+key,value);
+ if(block.scene)fields.set('场景锁定',block.scene.locks.join('、')||'没有记录的锁定项');
+ if(block.wardrobe)fields.set('服装锁定',block.wardrobe.locks.join('、')||'没有记录的锁定项');
  if(block.effectSceneBinding)fields.set('特效场景物件',block.effectSceneBinding.label);
  if(block.poseSceneTargets)for(const [key,target] of Object.entries(block.poseSceneTargets)){
-  if(target)fields.set('姿态场景物件 · '+key,target.name);
+  if(target)fields.set('姿态场景物件 · '+sceneTargetNames[key as keyof typeof sceneTargetNames],target.name);
  }
- const choice=block.lookChoice;
+ const choice=block.lookChoice??block.scene?.choice??block.wardrobe?.choice;
  if(choice){
   for(const [key,value] of Object.entries(choice.selections))fields.set(key,value.join('、')||'已清空');
   for(const [key,value] of Object.entries(choice.custom_values))fields.set(key+' · 自定义',value||'已清空');
@@ -79,8 +81,12 @@ export function FrozenPlanReview({creation,draft,assets,onReviewOwner}:{
    const mayOpen=id===ART_STYLE_ID||Object.hasOwn(workspaceParameterLibraries,id);
    return <details key={id} className="frozen-plan-owner">
     <summary>{before?.name??now?.name??id} · {same?'一致':before&&now?'有差异':'一侧缺少记录'}</summary>
-    {fields.length>0&&<dl className="metadata">{fields.filter(key=>show!=='changes'||oldFields.get(key)!==newFields.get(key)).map(key=>
-     <div key={key}><dt>{key}</dt><dd>作品：{oldFields.get(key)??'未知'} · 工作台：{newFields.get(key)??'未知'}</dd></div>)}</dl>}
+    {fields.length>0&&<dl className="metadata">{fields.filter(key=>show!=='changes'||oldFields.get(key)!==newFields.get(key)).map(key=>{
+     const lock=key.startsWith('艺术表现锁定 · ')?key.match(/"(V\d{2})"\]$/)?.[1] as ArtVariable|undefined:undefined;
+     const display=(value:string|undefined)=>value===undefined?'未知':lock?artOptions[lock]?.[value]??value:value;
+     return <Fragment key={key}><dt title={lock?key:undefined}>{lock?'锁定 · '+artVariables[lock]:key}</dt>
+      <dd>作品：{display(oldFields.get(key))} · 工作台：{display(newFields.get(key))}</dd></Fragment>;
+    })}</dl>}
     <h5>作品记录</h5><pre className="prompt-record">{before?.text??'未知'}</pre>
     <h5>工作台记录</h5><pre className="prompt-record">{now?.text??'未知'}</pre>
     {issue&&<p className="muted">{issue}</p>}

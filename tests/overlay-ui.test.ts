@@ -86,7 +86,7 @@ test('pagehide flushes a dirty prompt and a subsequent focus loads the latest cl
 test('typing while a draft save is in flight keeps the latest text and advances the next CAS baseline',async()=>{
  const p=await page({embedded:true});try{
   p.holdDraft();await p.input('[aria-label="创作提示词"]','第一段');await p.settle(320);assert.equal(p.calls.filter(call=>call.op==='draft.save').length,1);await p.input('[aria-label="创作提示词"]','第二段仍在编辑');p.releaseDraft();await p.settle(400);await p.settle();
-  const saves=p.calls.filter(call=>call.op==='draft.save');assert.equal(saves.length,2);assert.deepEqual(saves[1].expectedDraft,{sourceId:'source',prompt:'第一段',inputs:saves[0].inputs});assert.equal(saves[0].inputs.recipe,true);assert.equal(p.read().draft.prompt,'第二段仍在编辑');assert.equal(p.query('[aria-label="创作提示词"]').value,'第二段仍在编辑');
+  const saves=p.calls.filter(call=>call.op==='draft.save');assert.equal(saves.length,2);assert.deepEqual(saves[1].expectedDraft,{sourceId:'source',prompt:'第一段',promptEdited:true,inputs:saves[0].inputs});assert.equal(saves[0].inputs.recipe,true);assert.equal(p.read().draft.prompt,'第二段仍在编辑');assert.equal(p.query('[aria-label="创作提示词"]').value,'第二段仍在编辑');
  }finally{p.releaseDraft();await p.close();}
 });
 
