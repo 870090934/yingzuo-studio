@@ -42,7 +42,7 @@ function applySceneReference(current:Draft,next:Draft,adoption?:SpecialistAdopti
  if(adoption?.kind!=='sceneEffect'&&effect?.effectSceneBinding&&draftSignature(effect)!==draftSignature(oldEffect))
   throw Error('请在视觉特效配置器明确采用场景绑定');
 }
-const normalize=(d:Draft|undefined):Draft=>({...(d?.storyboard===undefined?{}:{storyboard:readStoryboardPlan(d.storyboard)}),...(d?.batch==='series'||d?.batch==='variants'?{batch:d.batch}:{}),sourceId:typeof d?.sourceId==='string'&&d.sourceId?d.sourceId:undefined,prompt:typeof d?.prompt==='string'?d.prompt.slice(0,48000):undefined,...(typeof d?.promptSourceId==='string'&&d.promptSourceId?{promptSourceId:d.promptSourceId}:{}),...(d?.inputs===undefined?{}:{inputs:normalizeGenerationInputs(d.inputs)}),...(d?.outputs===undefined?{}:{outputs:normalizeOutputs(d.outputs)}),...(d?.preparationJobs===undefined?{}:{preparationJobs:normalizePreparationJobs(d.preparationJobs)})});
+const normalize=(d:Draft|undefined):Draft=>({...(d?.promptEdited===true?{promptEdited:true}:{}),...(d?.storyboard===undefined?{}:{storyboard:readStoryboardPlan(d.storyboard)}),...(d?.batch==='series'||d?.batch==='variants'?{batch:d.batch}:{}),sourceId:typeof d?.sourceId==='string'&&d.sourceId?d.sourceId:undefined,prompt:typeof d?.prompt==='string'?d.prompt.slice(0,48000):undefined,...(typeof d?.promptSourceId==='string'&&d.promptSourceId?{promptSourceId:d.promptSourceId}:{}),...(d?.inputs===undefined?{}:{inputs:normalizeGenerationInputs(d.inputs)}),...(d?.outputs===undefined?{}:{outputs:normalizeOutputs(d.outputs)}),...(d?.preparationJobs===undefined?{}:{preparationJobs:normalizePreparationJobs(d.preparationJobs)})});
 export class DraftStore{
  private pending:Promise<unknown>=Promise.resolve();
  constructor(private storage:StorageArea){}
@@ -61,11 +61,13 @@ export class DraftStore{
    if(adoption&&expected===undefined)throw Error('草稿版本缺失，请重新打开专业配置');
    if(color&&colorRevision!==color.expectedRevision)return {saved:false,draft:current,colorRevision};
    if(!adoption&&!color&&draftSignature(current)===draftSignature(next))return {saved:true,draft:current,colorRevision};
-   if(expected!==undefined){const base=normalize(expected);if((current.sourceId??'')!==(base.sourceId??'')||(current.prompt??'')!==(base.prompt??'')||(current.promptSourceId??'')!==(base.promptSourceId??'')||draftSignature(current.inputs)!==draftSignature(base.inputs)||draftSignature(current.outputs)!==draftSignature(base.outputs)||draftSignature(current.preparationJobs)!==draftSignature(base.preparationJobs)||draftSignature(current.storyboard)!==draftSignature(base.storyboard)||current.batch!==base.batch)return {saved:false,draft:current,colorRevision};}
+   if(expected!==undefined){const base=normalize(expected);if((current.sourceId??'')!==(base.sourceId??'')||(current.prompt??'')!==(base.prompt??'')||current.promptEdited!==base.promptEdited||(current.promptSourceId??'')!==(base.promptSourceId??'')||draftSignature(current.inputs)!==draftSignature(base.inputs)||draftSignature(current.outputs)!==draftSignature(base.outputs)||draftSignature(current.preparationJobs)!==draftSignature(base.preparationJobs)||draftSignature(current.storyboard)!==draftSignature(base.storyboard)||current.batch!==base.batch)return {saved:false,draft:current,colorRevision};}
    if(expected===undefined&&value.storyboard===undefined)next.storyboard=current.storyboard;
    if(expected===undefined&&value.batch===undefined)next.batch=current.batch;
    const sourceChanged=current.sourceId!==next.sourceId;
    if(!sourceChanged&&Object.keys(value).every(key=>key==='sourceId'))return {saved:true,draft:current,colorRevision};
+   if(!sourceChanged&&value.promptEdited===undefined&&current.promptEdited)next.promptEdited=true;
+   if(sourceChanged)delete next.promptEdited;
    if(value.prompt===undefined&&(!sourceChanged||!current.promptSourceId)){next.prompt=current.prompt;next.promptSourceId=current.promptSourceId;}
    if(next.promptSourceId&&next.promptSourceId!==next.sourceId){delete next.prompt;delete next.promptSourceId;}
    if(sourceChanged){
