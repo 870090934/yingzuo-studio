@@ -1,0 +1,72 @@
+import 'fake-indexeddb/auto';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {Store} from '../src/background/store';
+import {preferencesWithDefaults} from '../src/background/preferences';
+import {CategoryReverseHost} from '../src/background/category-reverse-runtime';
+import {CategoryOverall} from '../src/background/category-reverse-overall';
+import {LookDraft} from '../src/background/look-draft';
+import {categoryReverseAdapter as adapter} from '../scripts/fixtures/category-reverse-adapter';
+import type {CategorySelection} from '../src/shared/category-reverse-host';
+import type {ClassifiedAdapter} from '../src/background/category-reverse-adapter';
+
+async function setup(transport:ClassifiedAdapter|undefined=adapter){
+ const db=new Store(crypto.randomUUID());await db.seed();
+ const blob=new Blob([new Uint8Array([1,2,3])],{type:'image/png'});
+ await db.saveAsset({id:'s',blob,thumb:blob,kind:'source',name:'合成样片',mime:blob.type,width:1,height:1,size:blob.size,createdAt:1,favorite:false,tags:[],collection:''});
+ const host=new CategoryReverseHost(db,async()=>preferencesWithDefaults(undefined),transport);
+ const recipe=(await db.all('templates')).find(t=>t.kind==='reverse')!;
+ const selection:CategorySelection={sourceAssetId:'s',categories:[],globalMode:'both',overrides:{},includeOverallPrompt:true,selectedRecipe:{recipeId:recipe.id,revision:recipe.version}};
+ return {db,host,selection};
+}
+test('只选整体复用原配方；双窗异号单次批准；重新打开保存及精确撤销',async()=>{
+ const {db,host,selection}=await setup(),p=await host.preview(selection);assert.equal(p.totalCost,1);
+ const race=await Promise.allSettled(['window1','window2'].map(op=>host.start(p.previewId,p.previewDigest,op)));
+ assert.equal(race.filter(r=>r.status==='fulfilled').length,1);
+ const accepted=race.find(r=>r.status==='fulfilled')!;const batch=accepted.value;
+ assert.deepEqual(batch.children.map(c=>c.categoryId),['overall']);const a=batch.children[0].attempts[0];assert.equal(a.state,'succeeded');
+ const output=await host.getOutput(a.outputId!);assert.equal(output?.text,'单图合成验收，人物面向窗边。');
+ assert.equal((await db.all('jobs')).length,0);assert.equal((await db.all('assets')).length,1);
+ const workbench=new LookDraft(db,{get:async()=>({draft:{sourceId:'s',prompt:'手写原文'}}),set:async()=>{throw Error('禁止旧草稿双写');}});await workbench.start();
+ const handler=new CategoryOverall(db,workbench,id=>host.getOutput(id)),outputId=a.outputId!;
+ await handler.handle({op:'save-overall',operationId:'copy',outputId,baseResultRevision:1,editedText:'编辑后的副本'},'page');
+ assert.equal((await workbench.current())!.draft.prompt,'手写原文');
+ const pp=await handler.handle({op:'preview-apply-overall',outputId,resultRevision:2},'page');assert.ok('previewDigest' in pp);
+ const req={op:'apply-overall' as const,outputId,resultRevision:2,previewDigest:pp.previewDigest,operationId:'use'};
+ await assert.rejects(handler.handle(req,'other'),/确认/);
+ const receipt=await handler.handle(req,'page');assert.ok('receiptId' in receipt);assert.equal((await workbench.current())!.draft.prompt,'编辑后的副本');
+ const reopened=new CategoryOverall(db,workbench,id=>host.getOutput(id));assert.deepEqual(await reopened.handle(req,'page'),receipt);
+ const undo=await reopened.handle({op:'preview-undo-overall',applyReceiptId:receipt.receiptId},'page');assert.ok('previewDigest' in undo);
+ await reopened.handle({op:'undo-overall',operationId:'undo',applyReceiptId:receipt.receiptId,previewDigest:undo.previewDigest},'page');
+ assert.deepEqual((await workbench.current())!.draft,{sourceId:'s',prompt:'手写原文'});
+ await assert.rejects(reopened.handle({op:'preview-undo-overall',applyReceiptId:receipt.receiptId},'page'),/撤销/);
+});
+test('图成功文字失败，刷新/丢回包仅查原号，两份重试预览只产生一个新文字调用',async()=>{
+ const {db,host,selection}=await setup(),p=await host.preview({...selection,categories:['wardrobe'],includeOverallPrompt:false});assert.equal(p.totalCost,2);
+ const started=await host.start(p.previewId,p.previewDigest,'start1'),c=started.children[0],image=c.attempts.find(a=>a.track==='image')!,text=c.attempts.find(a=>a.track==='text')!;
+ assert.equal(image.state,'succeeded');assert.equal(text.state,'failed');assert.equal(text.charged,1);
+ const reopened=new CategoryReverseHost(db,async()=>preferencesWithDefaults(undefined),adapter);
+ assert.deepEqual(await reopened.handle({op:'query-operation',operationId:'start1'}),{operationId:'start1',batchId:started.batchId});
+ assert.deepEqual(await reopened.start(p.previewId,p.previewDigest,'start1'),started);
+ const rq={op:'preview-retry-one' as const,childId:c.childId,previousAttemptId:text.attemptId,callId:text.callId,track:'text' as const};
+ const r1=await reopened.previewRetry(rq.childId,rq.previousAttemptId,rq.callId,rq.track),r2=await reopened.previewRetry(rq.childId,rq.previousAttemptId,rq.callId,rq.track);
+ assert.equal(r1.totalCost,1);
+ const retry={op:'retry-one' as const,childId:c.childId,previousAttemptId:text.attemptId,callId:text.callId,previewDigest:r1.previewDigest,operationId:'retry1'};
+ const final=await reopened.retry(retry);
+ await assert.rejects(reopened.retry({...retry,previewDigest:r2.previewDigest,operationId:'other'}));
+ assert.deepEqual(final.children[0].attempts.filter(a=>a.track==='image'),[image]);
+ assert.equal(final.children[0].attempts.at(-1)!.state,'succeeded');assert.equal(final.children[0].attempts.reduce((s,a)=>s+a.charged!,0),3);
+ assert.deepEqual(await reopened.retry(retry),final);
+ assert.equal((await db.all('assets')).length,1);
+});
+test('未映射生产通道、过期来源、交接未知均不能新派发',async()=>{
+ const {db,host,selection}=await setup(),plain=new CategoryReverseHost(db,async()=>preferencesWithDefaults(undefined));
+ assert.equal((await plain.preview(selection)).canDispatch,false);
+ const unknown=new CategoryReverseHost(db,async()=>preferencesWithDefaults(undefined),{...adapter,execute:async()=>{throw Error('断开');}});
+ const p=await unknown.preview(selection),batch=await unknown.start(p.previewId,p.previewDigest,'unknown');
+ const c=batch.children[0],a=c.attempts[0];assert.equal(a.state,'pendingCheck');assert.equal(a.charged,null);
+ await assert.rejects(unknown.previewRetry(c.childId,a.attemptId,a.callId,a.track));
+ const old=await host.preview(selection);await db.mutate('assets','s',row=>({...row!,deletedAt:1}));
+ await assert.rejects(host.start(old.previewId,old.previewDigest,'stale'));
+ assert.equal(await host.handle({op:'query-operation',operationId:'stale'}),null);
+});
