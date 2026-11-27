@@ -1,3 +1,4 @@
+import {preparationChoices} from './preparation-routing';
 import {changeFunctionSettings,readSettingsReceipt} from './function-settings';
 import {EVOLINK_MODELS,evolinkOptions,probeEvolink} from '../shared/evolink';
 import {saveCharacterWithSources} from './character-source-write';
@@ -315,6 +316,10 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  }
  case 'job.openWeb':{const j=await store.get('jobs',m.id);const id=j?.nativeId??j?.nativeReverseId;if(j?.snapshot.provider!=='chatgpt'||!id)throw new Error('这条任务尚未打开 ChatGPT 网页');return web.open(id,j.serviceUrl);}
  case 'status':return native.status();
+ case 'functionBindings.recipes':{
+  if(!isTrustedAgentPage(sender))throw Error('请从独立工作台读取配方');
+  return preparationChoices(await store.all('templates'),m.stage);
+ }
  case 'functionBindings.describe':{
   if(!isTrustedAgentPage(sender))throw Error('请从独立工作台读取功能绑定');
   const p=await prefs();

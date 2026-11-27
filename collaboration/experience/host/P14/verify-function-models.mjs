@@ -77,6 +77,10 @@ try{
   const seed={model:'doubao-seedream-5.5',resolution:'2K',quality:'medium'};
   const template=await send('template.save',{template:{...before.templates[0],id:'',kind:'generation',name:'阶段路由合成配方',
    isDefault:false,preparationRoutes:{default:gpt,stages:{sketch:seed}}}});
+  const imageRecipes=await send('functionBindings.recipes',{stage:'sketch'});
+  assert.deepEqual(imageRecipes.find(r=>r.id===template.id),{id:template.id,name:template.name,version:1,output:'image',variables:[],options:seed,available:true});
+  const reverseRecipes=await send('functionBindings.recipes',{stage:'reverse'});
+  assert.equal(reverseRecipes.find(r=>r.id==='reverse-visual-structure')?.output,'prompt+sections');
   const request={provider:'evolink',kind:'generate',sourceId};
   const routing={recipe:{id:template.id,version:template.version},stages:{white:seed}};
   const fields={request,outputs:['white','sketch'],generateAfter:false,routing};

@@ -1,12 +1,33 @@
 import {resolveRecipeContent,resolveRecipeRoute,type RouteBinding} from '../shared/recipe-precedence';
 import {draftSignature} from '../shared/draft-comparison';
 import {evolinkOptions} from '../shared/evolink';
-import {readPreparationRouting,readPreparationRoutes,strictImageOptions,type FrozenImageBinding,type PreparationImageStage} from '../shared/function-bindings';
+import {preparationImageStages,readPreparationRouting,readPreparationRoutes,strictImageOptions,type FrozenImageBinding,type PreparationImageStage} from '../shared/function-bindings';
 import {preparationRecipe} from '../shared/preparation-recipe';
 import type {PreparationPlan} from '../shared/preparation-snapshot';
 import {sha256} from '../shared/sha256';
 import type {CreateRequest,Preferences,Snapshot,Template} from '../shared/types';
 import {ANALYSIS_FORMAT} from '../shared/visual-analysis';
+
+interface PreparationChoice {
+ id:string;name:string;version:number;output:'image'|'prompt'|'prompt+sections';
+ variables:{key:string;required:boolean}[];options:ReturnType<typeof evolinkOptions>|null;
+ available:boolean;reason?:string;
+}
+export function preparationChoices(templates:Template[],stage:unknown):PreparationChoice[]{
+ if(stage!=='reverse'&&!preparationImageStages.some(id=>id===stage))throw Error('未登记的加工阶段');
+ const rows=templates.filter(t=>!t.deletedAt&&(stage==='reverse'?t.kind==='reverse':t.kind==='generation'&&t.preparationRoutes));
+ rows.sort((a,b)=>a.sortOrder-b.sortOrder||a.id.localeCompare(b.id));
+ return rows.flatMap<PreparationChoice>(t=>{
+  const identity={id:t.id,name:t.name,version:t.version};
+  if(stage==='reverse')return [{...identity,output:t.instruction.includes(ANALYSIS_FORMAT)?'prompt+sections':'prompt',
+    variables:t.variables.map(({key,required})=>({key,required})),options:null,available:true}];
+  try{
+   const routes=readPreparationRoutes(t.preparationRoutes);
+   const options=routes.stages?.[stage as PreparationImageStage]??routes.default;
+   return options?[{...identity,output:'image',variables:[],options,available:true}]:[];
+  }catch{return [{...identity,output:'image',variables:[],options:null,available:false,reason:'该版本的模型绑定无效'}];}
+ });
+}
 
 // The caller owns this fresh plan. The digest binds the same snapshots that enter JobManager.
 export async function bindPreparation(plan:PreparationPlan,request:CreateRequest,raw:unknown,templates:Template[],prefs:Preferences){
