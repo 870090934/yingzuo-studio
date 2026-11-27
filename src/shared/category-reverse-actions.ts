@@ -1,3 +1,9 @@
+import type {AssetMeta} from './types';
+
+export function isClassifiedAsset(asset:AssetMeta){
+ return !!(asset as AssetMeta&{categoryReverseMaterial?:unknown}).categoryReverseMaterial;
+}
+
 export type CategoryTrack='text'|'image';
 export interface CategoryActionSelections {saveAsset:boolean;referenceImage:boolean;adoptParameters:boolean}
 export type CategoryAction=keyof CategoryActionSelections;

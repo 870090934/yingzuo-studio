@@ -51,16 +51,17 @@ function currentGrant(grant:CategoryOutputGrant|undefined,item:OutputCoordinates
 }
 async function matchesSource(db:Store,item:OutputCoordinates,source:AssetMeta|undefined){
  if(!source||source.deletedAt)return false;
- if(typeof item.sourceRevision==='number')return item.sourceRevision===source.createdAt;
  const image=await db.get('images',item.sourceId);
- return sourceRevisionValid(item.sourceRevision)&&!!image&&
+ if(!image)return false;
+ if(typeof item.sourceRevision==='number')return item.sourceRevision===source.createdAt;
+ return sourceRevisionValid(item.sourceRevision)&&
   await sha256(new Uint8Array(await image.blob.arrayBuffer()))===item.sourceRevision;
 }
 export async function categoryMaterialAllows(db:Store,item:CategoryMaterial,scope:CategoryGrantScope,allowFixture=false){
  const [record,source]=await Promise.all([db.get('meta',categoryGrantId(item.outputId)),db.get('assets',item.sourceId)]);
  const grant=record?.value as CategoryOutputGrant|undefined;
  if(item.archiveOrigin&&scope==='modelSend'&&(!grant||grant.grantRevision<=item.grantRevision))return false;
- const scopes=currentGrant(grant,item,Date.now())?grant!.scopes:
+ const scopes=currentGrant(grant,item,Date.now())&&grant!.grantRevision>=item.grantRevision?grant!.scopes:
   allowFixture&&!record&&item.fixture===true?item.fixtureGrants:undefined;
  return scopes?.includes(scope)===true&&await matchesSource(db,item,source);
 }
@@ -77,7 +78,7 @@ export async function categoryMaterialTrace(db:Store,item:CategoryMaterial,purpo
  if(!item.trace||!await categoryMaterialAllows(db,item,scope))return {};
  const row=await db.get('meta',categoryGrantId(item.outputId));
  const grant=row?.value as CategoryOutputGrant|undefined;
- if(!currentGrant(grant,item,Date.now())||!grant!.scopes.includes(scope))return {};
+ if(!currentGrant(grant,item,Date.now())||grant!.grantRevision<item.grantRevision||!grant!.scopes.includes(scope))return {};
  return Object.fromEntries(categoryTraceSegments.flatMap(segment=>{
   const allowed=grant!.traceRights?.[segment]?.includes(purpose),text=item.trace?.[segment];
   return allowed&&text?[[segment,text]]:[];

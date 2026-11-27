@@ -87,7 +87,8 @@ export function WorkbenchCreativeAgent({plans,contextKey,prepare,focusGeneration
     transactionPlan:session?.canApply?session.plan:undefined,
     consultationText:session?.role?.brief?[session.role.brief,...session.role.guidance??[]].join('\n\n'):'已识别为咨询。当前使用映作本地规则，可查看已获授权的范围与能力。',
   });
-  const transaction=session?.canApply&&session.plan?{plan:session.plan,canCheck:!disconnected&&!pending,port:{
+  const transaction=session?.canApply&&session.plan?{plan:session.plan,canCheck:!disconnected&&!pending,
+    undoUnavailableReason:'当前工作台没有为这类导演操作提供整套撤销。',port:{
     preview:(_plan,excluded)=>rpc<Awaited<ReturnType<AgentTransactions['preview']>>>('agent.preview',{sessionId,excluded}),
     confirm:({token,operationId})=>rpc<Awaited<ReturnType<AgentTransactions['apply']>>>('agent.confirm',{sessionId,token,operationId}),
     check:operationId=>rpc<Awaited<ReturnType<AgentTransactions['check']>>>('agent.check',{sessionId,operationId}),
@@ -96,7 +97,7 @@ export function WorkbenchCreativeAgent({plans,contextKey,prepare,focusGeneration
   return <div className="workbench-creative-agent">
     <CreativeAgentPanel session={{sessionId,scopeRevision:session?.scopeRevision??0,connected,stale,
       scopeLabel:session?'已保存工作台 · 范围 '+session.scopeRevision:'当前工作台',connectionLabel:'本地规则'}}
-      port={port} transaction={transaction} onExpand={()=>{if(!session&&!pending)void connect();}}
+      port={port} transaction={transaction} suggestCurrentPlan onExpand={()=>{if(!session&&!pending)void connect();}}
       sessionControls={<>
         <div className="creative-agent-composer">
           {plans.length>0?<label>摄影组合<select value={plan?.id??''} disabled={pending} onChange={event=>setChoice(event.target.value)}>

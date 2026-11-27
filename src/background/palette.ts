@@ -1,6 +1,8 @@
 import {samplePalette} from '../shared/palette';
+import {assertAssetAllowsColor} from './asset-access';
 import type {Store} from './store';
 export async function sourcePalette(db:Store,id:string){
+ await assertAssetAllowsColor(db,id);
  const asset=await db.get('images',id);
  if(!asset)throw new Error('无法读取色卡对应的样片');
  const image=await createImageBitmap(asset.thumb);

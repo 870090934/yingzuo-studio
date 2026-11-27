@@ -1,6 +1,7 @@
 import {useEffect,useState} from 'react';
 import {createPortal} from 'react-dom';
 import type {AppState} from '../../shared/types';
+import {isClassifiedAsset} from '../../shared/category-reverse-actions';
 import {Assets} from '../Assets';
 import {getState} from '../api';
 import {AssetImage,Modal} from '../common';
@@ -11,7 +12,9 @@ function AssetLibraryPicker({active,onPick,onClose}:{active?:string;onPick:(id:s
  const [state,setState]=useState<AppState>(),[error,setError]=useState('');
  useEffect(()=>{
   let live=true;
-  getState().then(current=>{if(live)setState(current);}).catch(e=>{if(live)setError(e.message);});
+  getState().then(current=>{
+   if(live)setState({...current,assets:current.assets.filter(asset=>!isClassifiedAsset(asset))});
+  }).catch(e=>{if(live)setError(e.message);});
   return ()=>{live=false;};
  },[]);
  return createPortal(<Modal title="从资产库选择样片" wide onClose={onClose}>
