@@ -9,7 +9,21 @@ const serialized=input=>JSON.stringify(input,(_key,item)=>
   Object.fromEntries(Object.entries(item).sort(([a],[b])=>a.localeCompare(b))):item);
 const digest=input=>createHash('sha256').update(serialized(input)).digest('hex');
 
-function projectFrozen(record,currentAccess,selection){
+function projectArchivedReferences(record, currentAccess, originalRequest){
+ return record.actualReferenceIds?.map((id,index)=>{
+  const position=index+1;
+  if(!currentAccess.canViewReference(id))return {position,state:'redacted'};
+  const sent=originalRequest && record.jobId && record.originalRequestId &&
+   originalRequest.jobId===record.jobId && originalRequest.requestId===record.originalRequestId
+   ? originalRequest.references.find(reference=>reference.id===id)
+   : undefined;
+  return {position,id,source:'archived_selection',
+   upload:sent?.upload?value(sent.upload):unknown('缺少同一原请求的逐图上传记录'),
+   channelUse:sent?.channelUse?value(sent.channelUse):unknown('缺少同一原请求的逐图用途记录')};
+ });
+}
+
+function projectFrozen(record,currentAccess,selection,originalRequest){
  if(!currentAccess.canView(record.id))throw Error('creation access unavailable');
  const s=record.snapshot;
  const candidates={
@@ -20,8 +34,7 @@ function projectFrozen(record,currentAccess,selection){
    shotId:s.storyboard.shot.id,position:s.storyboard.position},
   generation_options:s?.ratio&&{ratio:s.ratio,provider:s.provider??null},
   profession:s?.inputs?.parameters?.map(block=>({owner:block.id,frozenText:block.text})),
-  references:record.actualReferenceIds?.map((id,position)=>currentAccess.canViewReference(id)?
-   {position:position+1,id}:{position:position+1,state:'redacted'}),
+  references:projectArchivedReferences(record,currentAccess,originalRequest),
  };
  const sections=selection.map(key=>({key,value:candidates[key]===undefined?
   unknown('冻结记录缺失此项'):value(structuredClone(candidates[key]))}));
@@ -69,7 +82,8 @@ function preflight(refs,available,userText,limit){
 }
 
 const fixture={
- id:'creation-7',revision:2,effectivePrompt:'原冻结发送正文',prompt:'原候选正文',actualReferenceIds:['selected-1','hidden-2'],
+ id:'creation-7',revision:2,jobId:'job-7',originalRequestId:'request-7',
+ effectivePrompt:'原冻结有效正文',prompt:'原候选正文',actualReferenceIds:['selected-1','hidden-2'],
  snapshot:{ratio:'3:4',provider:'codex',inputs:{parameters:[{id:'lighting',text:'冻结的灯层'}]},
   storyboard:{planId:'old-plan',revision:3,shot:{id:'shot-2'},position:2}},
 };
@@ -87,11 +101,35 @@ test('B08 projects actual frozen material from the selected creation and preserv
  const projection=projectFrozen(fixture,access,['storyboard','composition','references','profession','generation_options']);
  const [story,composition,references,profession,parameters]=projection.sections.map(s=>s.value.value);
  assert.deepEqual(story,{planId:'old-plan',planRevision:3,shotId:'shot-2',position:2});
- assert.equal(composition.text,'原冻结发送正文');
- assert.deepEqual(references,[{position:1,id:'selected-1'},{position:2,state:'redacted'}]);
+ assert.equal(composition.text,'原冻结有效正文');
+ assert.equal(references[0].source,'archived_selection');
+ assert.equal(references[0].upload.state,'unknown');
+ assert.equal(references[0].channelUse.state,'unknown');
+ assert.deepEqual(references[1],{position:2,state:'redacted'});
  assert.equal(profession[0].frozenText,'冻结的灯层');
  assert.equal(parameters.ratio,'3:4');
  assert.equal(digest(fixture),before);
+});
+
+test('B08 accepts per-reference evidence only for the same original request',()=>{
+ const record={...fixture,actualReferenceIds:['selected-1','selected-3']};
+ const openAccess={...access,canViewReference:()=>true};
+ const sendRecord={jobId:'job-7',requestId:'request-7',references:[
+  {id:'selected-1',upload:'uploaded',channelUse:'identity'},
+  {id:'selected-3',upload:'uploaded'},
+ ]};
+ const [first,second]=projectArchivedReferences(record,openAccess,sendRecord);
+ assert.deepEqual(first.upload,value('uploaded'));
+ assert.deepEqual(first.channelUse,value('identity'));
+ assert.deepEqual(second.upload,value('uploaded'));
+ assert.equal(second.channelUse.state,'unknown');
+ for(const offSource of [{...sendRecord,requestId:'retry-7'},{...sendRecord,jobId:'job-8'}]){
+  for(const row of projectArchivedReferences(record,openAccess,offSource)){
+   assert.equal(row.source,'archived_selection');
+   assert.equal(row.upload.state,'unknown');
+   assert.equal(row.channelUse.state,'unknown');
+  }
+ }
 });
 
 test('B08 legacy missing values stay unknown and a denied work returns no projection',()=>{
@@ -99,6 +137,8 @@ test('B08 legacy missing values stay unknown and a denied work returns no projec
  const {sections,unknowns}=projectFrozen(legacy,access,['composition','references','storyboard']);
  assert.deepEqual(sections[0].value,value({form:'legacy_recorded',text:'原记录正文'}));
  assert.deepEqual(unknowns,['references','storyboard']);
+ const archived=projectArchivedReferences({...legacy,actualReferenceIds:['selected-1']},access);
+ assert.equal(archived[0].upload.state,'unknown');
  assert.throws(()=>projectFrozen(legacy,{...access,canView:()=>false},['composition']),/access unavailable/);
 });
 

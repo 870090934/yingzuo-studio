@@ -2,7 +2,7 @@
 
 工程基线为实装 0.1.67.4 的固定提交 [82ec1f7c88c88d96b453fc0f1deac2726a323784](https://github.com/870090934/yingzuo-studio/tree/82ec1f7c88c88d96b453fc0f1deac2726a323784)。规格在独立 `codex/creation-system-spec` 工作树维护。复用原分镜开发岗位，主开发和 B 共同审核公共契约，A 资产岗承担公共采用、撤销、回执及存储的唯一写实现。
 
-规格覆盖负责人 20:49 确认的 15 项、20:52 的建议面板与对话方案卡、20:56 的上下文与 @ 引用，以及 21:01 的多对话与可选项目。后续增量仍在原包。[20:49 原授权](https://w1795649760-tta207140.slack.com/archives/C0CM3TC7JF3/p1795783769340309) · [20:52](https://w1795649760-tta207140.slack.com/archives/C0CM3TC7JF3/p1795783966337099) · [20:56](https://w1795649760-tta207140.slack.com/archives/C0CM3TC7JF3/p1795784200748029) · [21:01](https://w1795649760-tta207140.slack.com/archives/C0CM3TC7JF3/p1795784481286289) · [总控原事项](https://github.com/870090934/yingzuo-studio/pull/50#issuecomment-7218774072)
+规格覆盖负责人原定的 15 项，以及建议面板与对话方案卡、上下文与 @ 引用、多对话与可选项目、外部资产源 V1。[原授权](https://w1795649760-tta207140.slack.com/archives/C0CM3TC7JF3/p1795783769340309) · [两入口建议](https://w1795649760-tta207140.slack.com/archives/C0CM3TC7JF3/p1795783966337099) · [上下文](https://w1795649760-tta207140.slack.com/archives/C0CM3TC7JF3/p1795784200748029) · [多对话](https://w1795649760-tta207140.slack.com/archives/C0CM3TC7JF3/p1795784481286289) · [外部资产源 V1](https://w1795649760-tta207140.slack.com/archives/C0CM3TC7JF3/p1795784986465229) · [总控原事项](https://github.com/870090934/yingzuo-studio/pull/50#issuecomment-7218774072)
 
 ## 规格分项
 
@@ -24,6 +24,7 @@
 | B14 | [后台职能按需调用](B14-capabilities/README.md) | 原导演与普通程序的请求边界 |
 | B15 | [常规五栏与专业独立页共享状态](B15-workspace/README.md) | 状态和焦点契约、两入口一致性 |
 | B16 | [导演多对话与可选项目](B16-sessions-projects/README.md) | 工作台、对话、项目和明确授权偏好边界 |
+| B17 | [外部资产源 V1](B17-external-assets/README.md) | PoseWear 固定证据、共用只读适配和按用途加入原冻结 |
 
 ## 共用材料
 

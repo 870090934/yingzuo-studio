@@ -3,6 +3,7 @@ $schemaPath = Join-Path $PSScriptRoot 'schema.json'
 $scope = @{workspaceId='studio-demo'; record=@{id='draft-a'; revision=8}; use='preview'}
 $plan = @{id='plan-1'; revision=3}
 $target = @{area='profession'; record=$scope.record; owner='lighting'; instanceId='lamp-1'; field='EV'}
+$externalItem = @{sourceId='posewear'; collection='light'; entryId='window-a'; catalogVersion=('a' * 64); adapterVersion='posewear.1'; viewId='side'}
 $proposal = @{
     candidate=@{id='proposal-1'; revision=1}; producer='director'; scope=$scope
     rows=@(@{target=$target; proposed=@{state='value'; value=1}; evidence=@($plan); disposition='mapped'; reason='提高填光'})
@@ -33,6 +34,8 @@ $positive = @(
     (New-Candidate 'B14' @{jobKind='local_projection'; contextObjects=@(@{kind='reference_asset'; source='history'; record=@{id='asset-1'; revision=1}; purpose='compare'})})
     (New-Candidate 'B15' @{mode='professional'; section='profession'; returnFocus='studio.lighting'})
     (New-Candidate 'B16' @{action='preview_restore'; conversation=@{id='chat-1'; revision=2}})
+    (New-Candidate 'B17' @{action='search'; surface='picker'; sourceId='posewear'; criteria=@{collection='light'; query='窗光'; limit=12}})
+    (New-Candidate 'B17' @{action='describe_view'; surface='agent'; sourceId='posewear'; item=@{key=$externalItem}})
 )
 foreach ($sample in $positive) {
     if (-not (Test-Candidate $sample)) { throw "Valid fixture failed: $($sample.module)" }
@@ -46,6 +49,10 @@ $negative = @(
     @{name='restore missing scoped record'; input=(New-Candidate 'B16' @{action='preview_restore'})}
     @{name='project settings injection'; input=(New-Candidate 'B16' @{action='list'; savePreferences=$true})}
     @{name='model call control'; input=(New-Candidate 'B06' @{seed=$target; limit=4; generate=$true})}
+    @{name='external source caller URL'; input=(New-Candidate 'B17' @{action='search'; surface='agent'; sourceId='https://example.invalid'; criteria=@{collection='light'; limit=12}})}
+    @{name='external adult override'; input=(New-Candidate 'B17' @{action='search'; surface='picker'; sourceId='posewear'; criteria=@{collection='light'; limit=12; allowAdult=$true}})}
+    @{name='external agent add'; input=(New-Candidate 'B17' @{action='attach'; surface='agent'; sourceId='posewear'; item=@{key=$externalItem}})}
+    @{name='external fabricated permission'; input=(New-Candidate 'B17' @{action='describe_view'; surface='agent'; sourceId='posewear'; item=@{key=$externalItem; canSend=$true}})}
 )
 foreach ($sample in $negative) {
     if (Test-Candidate $sample.input) { throw "Invalid fixture passed: $($sample.name)" }
