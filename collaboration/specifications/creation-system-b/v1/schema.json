@@ -1,0 +1,1452 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "映作 B 线只读请求和候选形状",
+  "description": "仅用于规格判例。真实目标、授权、状态和公共操作确认由既有宿主裁决。",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/B01"
+    },
+    {
+      "$ref": "#/$defs/B02"
+    },
+    {
+      "$ref": "#/$defs/B03"
+    },
+    {
+      "$ref": "#/$defs/B04"
+    },
+    {
+      "$ref": "#/$defs/B05"
+    },
+    {
+      "$ref": "#/$defs/B06"
+    },
+    {
+      "$ref": "#/$defs/B07"
+    },
+    {
+      "$ref": "#/$defs/B08"
+    },
+    {
+      "$ref": "#/$defs/B09"
+    },
+    {
+      "$ref": "#/$defs/B10"
+    },
+    {
+      "$ref": "#/$defs/B11"
+    },
+    {
+      "$ref": "#/$defs/B12"
+    },
+    {
+      "$ref": "#/$defs/B13"
+    },
+    {
+      "$ref": "#/$defs/B14"
+    },
+    {
+      "$ref": "#/$defs/B15"
+    },
+    {
+      "$ref": "#/$defs/B16"
+    }
+  ],
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,100}$",
+      "maxLength": 100
+    },
+    "Key": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_.-]{1,100}$",
+      "maxLength": 100
+    },
+    "Digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "maxLength": 64
+    },
+    "VersionRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "revision"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "revision": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            },
+            {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_.-]{1,64}$",
+              "maxLength": 64
+            }
+          ]
+        },
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        }
+      }
+    },
+    "Shot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "planId",
+        "planRevision",
+        "shotId"
+      ],
+      "properties": {
+        "planId": {
+          "$ref": "#/$defs/Id"
+        },
+        "planRevision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "shotId": {
+          "$ref": "#/$defs/Id"
+        }
+      }
+    },
+    "Scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workspaceId",
+        "record",
+        "use"
+      ],
+      "properties": {
+        "workspaceId": {
+          "$ref": "#/$defs/Id"
+        },
+        "record": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "use": {
+          "enum": [
+            "preview",
+            "compare",
+            "describe",
+            "context_preflight"
+          ]
+        },
+        "shot": {
+          "$ref": "#/$defs/Shot"
+        }
+      }
+    },
+    "Target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "area",
+        "record",
+        "field"
+      ],
+      "properties": {
+        "area": {
+          "enum": [
+            "reference",
+            "profession",
+            "editor",
+            "local_edit",
+            "generation_options",
+            "plan"
+          ]
+        },
+        "record": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "owner": {
+          "$ref": "#/$defs/Key"
+        },
+        "field": {
+          "$ref": "#/$defs/Key"
+        },
+        "leaf": {
+          "$ref": "#/$defs/Key"
+        },
+        "instanceId": {
+          "$ref": "#/$defs/Id"
+        },
+        "shot": {
+          "$ref": "#/$defs/Shot"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "area": {
+                "const": "profession"
+              }
+            },
+            "required": [
+              "area"
+            ]
+          },
+          "then": {
+            "required": [
+              "owner"
+            ]
+          }
+        }
+      ]
+    },
+    "Value": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "reason"
+          ],
+          "properties": {
+            "state": {
+              "const": "unknown"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state"
+          ],
+          "properties": {
+            "state": {
+              "const": "unset"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state"
+          ],
+          "properties": {
+            "state": {
+              "const": "omitted"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "value"
+          ],
+          "properties": {
+            "state": {
+              "const": "value"
+            },
+            "value": {
+              "type": [
+                "string",
+                "number",
+                "boolean",
+                "array",
+                "object",
+                "null"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "CandidateRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target",
+        "proposed",
+        "evidence",
+        "disposition",
+        "reason"
+      ],
+      "properties": {
+        "target": {
+          "$ref": "#/$defs/Target"
+        },
+        "proposed": {
+          "$ref": "#/$defs/Value"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VersionRef"
+          },
+          "minItems": 1,
+          "maxItems": 20
+        },
+        "disposition": {
+          "enum": [
+            "mapped",
+            "advice"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        }
+      }
+    },
+    "Candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidate",
+        "producer",
+        "scope",
+        "rows"
+      ],
+      "properties": {
+        "candidate": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "producer": {
+          "enum": [
+            "director",
+            "manual",
+            "plan",
+            "reverse",
+            "local_rule"
+          ]
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CandidateRow"
+          },
+          "minItems": 1,
+          "maxItems": 120
+        }
+      }
+    },
+    "DeltaRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target",
+        "before",
+        "after",
+        "state",
+        "reason",
+        "sources",
+        "derived"
+      ],
+      "properties": {
+        "target": {
+          "$ref": "#/$defs/Target"
+        },
+        "before": {
+          "$ref": "#/$defs/Value"
+        },
+        "after": {
+          "$ref": "#/$defs/Value"
+        },
+        "state": {
+          "enum": [
+            "unchanged",
+            "changed",
+            "locked",
+            "conflict",
+            "unknown",
+            "advice"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VersionRef"
+          },
+          "minItems": 1,
+          "maxItems": 20
+        },
+        "derived": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Target"
+          },
+          "minItems": 0,
+          "maxItems": 20
+        }
+      }
+    },
+    "PlanSection": {
+      "enum": [
+        "identity",
+        "references",
+        "profession",
+        "composition",
+        "local_edit",
+        "generation_options",
+        "storyboard"
+      ]
+    },
+    "PlanPreview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceType",
+        "source",
+        "scope",
+        "selectedSections",
+        "sections",
+        "unknowns"
+      ],
+      "properties": {
+        "sourceType": {
+          "enum": [
+            "draft",
+            "creation"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "selectedSections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PlanSection"
+          },
+          "minItems": 1,
+          "maxItems": 7
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "value"
+            ],
+            "properties": {
+              "key": {
+                "$ref": "#/$defs/PlanSection"
+              },
+              "value": {
+                "$ref": "#/$defs/Value"
+              }
+            }
+          },
+          "minItems": 0,
+          "maxItems": 7
+        },
+        "unknowns": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "minItems": 0,
+          "maxItems": 30
+        }
+      }
+    },
+    "ContextRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "source",
+        "record",
+        "purpose"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "character_card",
+            "reference_asset",
+            "professional_configuration",
+            "composition",
+            "local_edit",
+            "generation_options",
+            "creation"
+          ]
+        },
+        "source": {
+          "enum": [
+            "current",
+            "history"
+          ]
+        },
+        "record": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "purpose": {
+          "enum": [
+            "describe",
+            "compare",
+            "critique",
+            "explain_reference"
+          ]
+        },
+        "shot": {
+          "$ref": "#/$defs/Shot"
+        }
+      }
+    },
+    "PreparedContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "channel",
+        "utf16CodeUnits",
+        "unicodeCodePoints",
+        "utf8Bytes",
+        "attachmentCount",
+        "applicableLimits",
+        "outcome",
+        "observedCost"
+      ],
+      "properties": {
+        "channel": {
+          "enum": [
+            "local",
+            "authorized_existing_text"
+          ]
+        },
+        "utf16CodeUnits": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 131072
+        },
+        "unicodeCodePoints": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 131072
+        },
+        "utf8Bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 524288
+        },
+        "attachmentCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 99
+        },
+        "applicableLimits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "unit",
+              "max"
+            ],
+            "properties": {
+              "unit": {
+                "enum": [
+                  "utf16CodeUnits",
+                  "unicodeCodePoints",
+                  "utf8Bytes",
+                  "attachments",
+                  "bytes_per_attachment"
+                ]
+              },
+              "max": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              }
+            }
+          },
+          "minItems": 0,
+          "maxItems": 6
+        },
+        "outcome": {
+          "enum": [
+            "within_local_limits",
+            "overflow",
+            "incomplete"
+          ]
+        },
+        "observedCost": {
+          "enum": [
+            "zero_local",
+            "requires_existing_authorization",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "B01": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "module",
+        "scope",
+        "owner",
+        "view",
+        "focusAnchor"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "module": {
+          "const": "B01"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "owner": {
+          "$ref": "#/$defs/Key"
+        },
+        "view": {
+          "enum": [
+            "side",
+            "maximized"
+          ]
+        },
+        "focusAnchor": {
+          "$ref": "#/$defs/Key"
+        }
+      }
+    },
+    "B02": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "module",
+        "scope",
+        "plan",
+        "details"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "module": {
+          "const": "B02"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "plan": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "details": {
+          "type": "boolean"
+        }
+      }
+    },
+    "B03": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "module",
+        "scope",
+        "main",
+        "auxiliary"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "module": {
+          "const": "B03"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "main": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "auxiliary": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "plan",
+              "targets"
+            ],
+            "properties": {
+              "plan": {
+                "$ref": "#/$defs/VersionRef"
+              },
+              "targets": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Target"
+                },
+                "minItems": 1,
+                "maxItems": 40
+              },
+              "strength": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          },
+          "minItems": 0,
+          "maxItems": 8
+        }
+      }
+    },
+    "B04": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "module",
+        "scope",
+        "policy",
+        "targets"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "module": {
+          "const": "B04"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "policy": {
+          "enum": [
+            "locked",
+            "coordinated",
+            "free"
+          ]
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Target"
+          },
+          "minItems": 1,
+          "maxItems": 60
+        }
+      }
+    },
+    "B05": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "module",
+        "scope",
+        "candidate"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "module": {
+          "const": "B05"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "candidate": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "focusedTarget": {
+          "$ref": "#/$defs/Target"
+        }
+      }
+    },
+    "B06": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "module",
+        "scope",
+        "seed",
+        "limit"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "module": {
+          "const": "B06"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "seed": {
+          "$ref": "#/$defs/Target"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 15
+        }
+      }
+    },
+    "B07": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "module",
+        "scope",
+        "outputSetId",
+        "outputId",
+        "outputRevision",
+        "track"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "module": {
+          "const": "B07"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "outputSetId": {
+          "$ref": "#/$defs/Id"
+        },
+        "outputId": {
+          "$ref": "#/$defs/Id"
+        },
+        "outputRevision": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            },
+            {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_.-]{1,64}$",
+              "maxLength": 64
+            }
+          ]
+        },
+        "track": {
+          "enum": [
+            "text",
+            "image"
+          ]
+        },
+        "preselectedOwner": {
+          "$ref": "#/$defs/Key"
+        }
+      }
+    },
+    "B08": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "module",
+        "scope",
+        "sourceType",
+        "source",
+        "selectedSections"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "module": {
+          "const": "B08"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "sourceType": {
+          "enum": [
+            "draft",
+            "creation"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "selectedSections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PlanSection"
+          },
+          "minItems": 1,
+          "maxItems": 7
+        }
+      }
+    },
+    "B09": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "module",
+        "scope",
+        "plan",
+        "kind",
+        "extraction"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "module": {
+          "const": "B09"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "plan": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "kind": {
+          "enum": [
+            "single",
+            "mixed",
+            "cross_module"
+          ]
+        },
+        "extraction": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Target"
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "cover": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "record",
+            "purpose"
+          ],
+          "properties": {
+            "record": {
+              "$ref": "#/$defs/VersionRef"
+            },
+            "purpose": {
+              "const": "display"
+            }
+          }
+        }
+      }
+    },
+    "B10": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "module",
+        "scope",
+        "plan",
+        "invocationMode",
+        "selection"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "module": {
+          "const": "B10"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "plan": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "invocationMode": {
+          "enum": [
+            "complete",
+            "fill_missing",
+            "selected"
+          ]
+        },
+        "selection": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Target"
+          },
+          "minItems": 0,
+          "maxItems": 120
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "invocationMode": {
+                "const": "selected"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "selection": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "B11": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "module",
+        "scope",
+        "view",
+        "selectedTargets"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "module": {
+          "const": "B11"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "view": {
+          "enum": [
+            "all",
+            "configured",
+            "diff"
+          ]
+        },
+        "candidate": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "selectedTargets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Target"
+          },
+          "minItems": 0,
+          "maxItems": 120
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "view": {
+                "const": "diff"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "candidate"
+            ]
+          }
+        }
+      ]
+    },
+    "B12": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "module",
+        "scope",
+        "plan",
+        "archiveChildren"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "module": {
+          "const": "B12"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "plan": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "archiveChildren": {
+          "type": "boolean"
+        },
+        "directoryHint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        }
+      }
+    },
+    "B13": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "module",
+        "scope",
+        "surface",
+        "candidate",
+        "selection"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "module": {
+          "const": "B13"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "surface": {
+          "enum": [
+            "suggestions",
+            "chat_card"
+          ]
+        },
+        "candidate": {
+          "$ref": "#/$defs/Candidate"
+        },
+        "selection": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Target"
+          },
+          "minItems": 0,
+          "maxItems": 120
+        },
+        "feedback": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "helpful",
+                "dismissed",
+                "other"
+              ]
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          }
+        }
+      }
+    },
+    "B14": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "module",
+        "scope",
+        "jobKind",
+        "contextObjects"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "module": {
+          "const": "B14"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "jobKind": {
+          "enum": [
+            "local_projection",
+            "authorized_consultation_preflight"
+          ]
+        },
+        "contextObjects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ContextRef"
+          },
+          "minItems": 0,
+          "maxItems": 30
+        }
+      }
+    },
+    "B15": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "module",
+        "scope",
+        "mode",
+        "section",
+        "returnFocus"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "module": {
+          "const": "B15"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "mode": {
+          "enum": [
+            "standard",
+            "professional"
+          ]
+        },
+        "section": {
+          "enum": [
+            "director",
+            "references",
+            "profession",
+            "editor",
+            "tasks"
+          ]
+        },
+        "returnFocus": {
+          "$ref": "#/$defs/Key"
+        }
+      }
+    },
+    "DirectorConversation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record",
+        "title",
+        "linkedContext"
+      ],
+      "properties": {
+        "record": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "project": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "linkedContext": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ContextRef"
+          },
+          "maxItems": 30
+        }
+      }
+    },
+    "CreationProject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record",
+        "title",
+        "relations"
+      ],
+      "properties": {
+        "record": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "record",
+              "purpose"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "conversation",
+                  "asset",
+                  "plan",
+                  "creation"
+                ]
+              },
+              "record": {
+                "$ref": "#/$defs/VersionRef"
+              },
+              "purpose": {
+                "enum": [
+                  "organize",
+                  "review",
+                  "reference_only"
+                ]
+              }
+            }
+          },
+          "maxItems": 200
+        }
+      }
+    },
+    "AuthorizedPreference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record",
+        "scope",
+        "setting",
+        "value",
+        "status"
+      ],
+      "properties": {
+        "record": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "scope": {
+          "enum": [
+            "project",
+            "profile"
+          ]
+        },
+        "project": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "setting": {
+          "$ref": "#/$defs/Key"
+        },
+        "value": {
+          "$ref": "#/$defs/Value"
+        },
+        "status": {
+          "enum": [
+            "consented",
+            "revoked"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "scope": {
+                "const": "project"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "project"
+            ]
+          }
+        }
+      ]
+    },
+    "B16": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "module",
+        "scope",
+        "action"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "module": {
+          "const": "B16"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "action": {
+          "enum": [
+            "list",
+            "inspect",
+            "preview_restore",
+            "suggest_archive"
+          ]
+        },
+        "conversation": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "project": {
+          "$ref": "#/$defs/VersionRef"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "preview_restore"
+              }
+            }
+          },
+          "then": {
+            "anyOf": [
+              {
+                "required": [
+                  "conversation"
+                ]
+              },
+              {
+                "required": [
+                  "project"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
