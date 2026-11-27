@@ -62,7 +62,8 @@
         "quoteRef",
         "source",
         "quotedAt",
-        "expiresAt"
+        "expiresAt",
+        "billingDomain"
       ],
       "properties": {
         "status": {
@@ -107,6 +108,13 @@
             "string",
             "null"
           ]
+        },
+        "billingDomain": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "宿主提供的非敏感计费域，代表可合计的计量体系与账户范围。"
         }
       },
       "allOf": [
@@ -144,6 +152,10 @@
                 "type": "string",
                 "minLength": 1,
                 "format": "date-time"
+              },
+              "billingDomain": {
+                "type": "string",
+                "minLength": 1
               }
             }
           },

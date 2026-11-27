@@ -305,7 +305,8 @@
     },
     "start": {
       "key": "operationId+canonicalDigest",
-      "externalCallsBeforeCommit": 0
+      "externalCallsBeforeCommit": 0,
+      "singleUse": "Consume the same trusted preview approval once in the transaction creating the batch, even for different operationIds."
     },
     "check": {
       "maySubmit": false
@@ -327,7 +328,8 @@
         "new-approval"
       ],
       "siblingSubmissions": 0,
-      "checkTrack": true
+      "checkTrack": true,
+      "singleUse": "Consume the retry approval for the original callId/attemptId/failed track only once in the transaction."
     },
     "accept": {
       "dispositions": [

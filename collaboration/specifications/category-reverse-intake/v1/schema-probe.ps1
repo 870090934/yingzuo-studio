@@ -31,11 +31,11 @@ $base.overrides=@{sketch='text'}
 Check 'deselected override' $base 'request.schema.json' $false
 $base.overrides=@{white='unknown'}
 Check 'invalid track' $base 'request.schema.json' $false
-$budget=@{childId='item-1';childKind='category';callId='call-1';attemptId='attempt-1';outputSetId='set-1';tracks=@('image');provider='local-fixture';requestedModel='synthetic';processorRevision=1;sourceSha256=('a'*64);inputImageCount=1;initialCalls=1;authorizedExtraAttempts=0;quote=@{status='unknown';unit=$null;upperBound=$null;quoteRef=$null;source=$null;quotedAt=$null;expiresAt=$null};grantRef=$null;sendEligibility='blocked-quote'}
+$budget=@{childId='item-1';childKind='category';callId='call-1';attemptId='attempt-1';outputSetId='set-1';tracks=@('image');provider='local-fixture';requestedModel='synthetic';processorRevision=1;sourceSha256=('a'*64);inputImageCount=1;initialCalls=1;authorizedExtraAttempts=0;quote=@{status='unknown';billingDomain=$null;unit=$null;upperBound=$null;quoteRef=$null;source=$null;quotedAt=$null;expiresAt=$null};grantRef=$null;sendEligibility='blocked-quote'}
 Check 'unknown blocked' $budget 'budget.schema.json' $true
 $budget.sendEligibility='authorized';$budget.grantRef='synthetic-grant'
 Check 'unpriced cannot send' $budget 'budget.schema.json' $false
-$budget.quote=@{status='known';unit='synthetic-unit';upperBound=2;quoteRef='q-1';source='fixture';quotedAt='2030-01-01T00:00:00Z';expiresAt='2030-01-01T01:00:00Z'}
+$budget.quote=@{status='known';billingDomain='fixture-account';unit='synthetic-unit';upperBound=2;quoteRef='q-1';source='fixture';quotedAt='2030-01-01T00:00:00Z';expiresAt='2030-01-01T01:00:00Z'}
 Check 'known with grant' $budget 'budget.schema.json' $true
 $budget.tracks=@('text','image')
 Check 'one billed joint call' $budget 'budget.schema.json' $true
