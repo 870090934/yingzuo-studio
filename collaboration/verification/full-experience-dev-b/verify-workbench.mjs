@@ -93,7 +93,7 @@ try{
   await navigation.getByRole('button',{name:'我的资产',exact:true}).click();
   await openAsset(sourceId);
   await page.getByRole('button',{name:'用这张图拍一套'}).click();
-  const preset=(name)=>page.getByRole('button',{name:new RegExp(name)});
+  const preset=(name)=>page.getByRole('region',{name:'静态摄影分镜',exact:true}).getByRole('button',{name:new RegExp(name)});
   await preset('窗边的安静三刻').click();
   const select=(number)=>page.getByRole('checkbox',{name:'选择第 '+number+' 镜参与生成',exact:true});
   await select(3).check();

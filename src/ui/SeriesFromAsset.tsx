@@ -3,11 +3,17 @@ import type {AppState,AssetMeta,CreateRequest,Job,Provider,Ratio} from '../share
 import type {StoryboardPlan,StoryboardPreview} from '../shared/storyboard';
 import {getState,rpc} from './api';
 import {providerName} from './ProviderSwitch';
+import {preparationReferences} from './preparationReferences';
 import {StoryboardEditor} from './Storyboard';
 
 export function isSeriesSource(asset:AssetMeta){
  return asset.kind==='source'&&asset.deletedAt===undefined&&
   !(asset as AssetMeta&{categoryReverseMaterial?:unknown}).categoryReverseMaterial;
+}
+
+function findSeriesSource(state:AppState,id:string){
+ const asset=state.assets.find(item=>item.id===id&&isSeriesSource(item));
+ return asset&&!preparationReferences(state).some(reference=>reference.asset.id===id)?asset:undefined;
 }
 
 export function SeriesFromAsset({assetId,state,provider,ratio,onClose,onJob,notify}:{
@@ -22,7 +28,7 @@ export function SeriesFromAsset({assetId,state,provider,ratio,onClose,onJob,noti
  const [plan,setPlan]=useState<StoryboardPlan>();
  const [busy,setBusy]=useState(false);
  const submitting=useRef(false);
- const asset=state.assets.find(item=>item.id===assetId&&isSeriesSource(item));
+ const asset=findSeriesSource(state,assetId);
 
  function request(source:AssetMeta,storyboard:StoryboardPlan,shotIds?:readonly string[]):CreateRequest{
   return {kind:'generate',mode:'reference',batch:'series',sourceId:source.id,storyboard,provider,ratio,prompt:'',
@@ -44,7 +50,7 @@ export function SeriesFromAsset({assetId,state,provider,ratio,onClose,onJob,noti
   setBusy(true);
   try{
    const current=await getState();
-   const source=current.assets.find(item=>item.id===assetId&&isSeriesSource(item));
+   const source=findSeriesSource(current,assetId);
    if(!source||source.createdAt!==asset.createdAt)throw Error('素材已变化，请返回重新选择');
    const jobs=await rpc<Job[]>('job.create',{request:request(source,plan,shotIds)});
    notify('本次对应 '+jobs.length+' 镜任务，可在任务中心查看');
