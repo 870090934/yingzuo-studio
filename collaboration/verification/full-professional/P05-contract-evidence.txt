@@ -1,0 +1,26 @@
+list_capabilities input = True
+list_capabilities output = True
+list_capabilities extra authority = False
+search_cards input = True
+search_cards output = True
+search_cards extra authority = False
+read_context input = True
+read_context output = True
+read_context extra authority = False
+search_assets input = True
+search_assets output = True
+search_assets extra authority = False
+read_asset input = True
+read_asset output = True
+read_asset extra authority = False
+search_library input = True
+search_library output = True
+search_library extra authority = False
+read_storyboard input = True
+read_storyboard output = True
+read_storyboard extra authority = False
+inspect-only = False
+private source excluded = False
+通过 23 项 JSON Schema 用例
+
+定向 Node 测试 41/41。覆盖五种专业流程、岗位绑定、上下文撤权与失效、原两入口采用、Native 显式问题边界。原建议输出 schema 另验 4/4。TypeScript 检查通过。该记录使用 d97c7c0a 上的实际本地会话，未调用远端模型。

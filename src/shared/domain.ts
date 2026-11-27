@@ -1,3 +1,4 @@
+import {freezeImageRoute,readPreparationRoutes} from './function-bindings';
 import {validatePhotography,type PhotographyRegistry} from './photography-registry';
 import {makeProfessionalProfile,professionalInstruction,readProfessionalProfile} from './professional-reverse';
 import type {Library} from './configurator';
@@ -52,6 +53,10 @@ export function renderTemplate(t:Template,values:Record<string,string>):string {
   });
 }
 export function validateTemplate(t:Template,registry?:PhotographyRegistry):void {
+  if(t.preparationRoutes!==undefined){
+    if(t.kind!=='generation')throw Error('加工模型绑定仅适用于生图配方');
+    readPreparationRoutes(t.preparationRoutes);
+  }
   if(t.photography){
     if(t.kind!=='generation')throw Error('摄影组合仅适用于生图方案');
     validatePhotography(t.photography,registry);
@@ -274,7 +279,7 @@ export function makeSnapshot(req:CreateRequest,cards:CharacterCard[],templates:T
   const approvedEdit=editArtStyle?makeArtRequestBlock(editArtStyle,artEditContext(parent!),req.artStyleApproval):undefined;
   const completedEdits=[modifications,approvedEdit?.text,faceEdit&&faceEditText(faceEdit)].filter(Boolean).join('\n');
   const continuationPrompt=editing?[creationContext(parent!),completedEdits&&`当前作品已完成的最新调整（覆盖之前对应属性）：${completedEdits}`,modificationReferences.length?`本次已经采用的修改参考：${modificationReferences.map(r=>r.instruction).join('；')}`:''].filter(Boolean).join('\n\n'):undefined;
-  const snapshot:Snapshot=clone({provider,...(provider==='evolink'&&(req.kind==='reverse'||req.kind==='quick')?{reverseModel:'gemini-4-neon' as const}:{}),evolink:provider==='evolink'?evolinkOptions(req.evolink??prefs.evolink):undefined,operation,mode,inputs,ratio:editing?parent!.snapshot.ratio:inputs?.parameters?.find(b=>b.ratio)?.ratio??req.ratio??template?.ratio??parent?.snapshot.ratio??prefs.quick.ratio,count,batch:editing?'variants':req.batch??template?.batch??prefs.quick.batch,prompt,sourceId,initialSourceId:parent?.snapshot.initialSourceId??sourceId,identity,template:editing?undefined:template,reverseTemplate:editing?undefined:reverseTemplate,variables,parentCreationId:parent?.id,preserve,preserveFrom,modifications,modificationReferences,continuationPrompt,...(approvedEdit?{editArtStyle:approvedEdit}:{}),...(faceEdit?{faceEdit}:{}),...(faceIdentityProtected?{faceIdentityProtected:true as const}:{})});
+  const snapshot:Snapshot=clone({provider,...(provider==='evolink'&&(req.kind==='reverse'||req.kind==='quick')?{reverseModel:'gemini-4-neon' as const}:{}),...(req.kind==='reverse'?{evolink:provider==='evolink'?evolinkOptions(req.evolink??prefs.evolink):undefined}:freezeImageRoute(editing?'edit':parent?'continue':'generate',provider,prefs,req.evolink)),operation,mode,inputs,ratio:editing?parent!.snapshot.ratio:inputs?.parameters?.find(b=>b.ratio)?.ratio??req.ratio??template?.ratio??parent?.snapshot.ratio??prefs.quick.ratio,count,batch:editing?'variants':req.batch??template?.batch??prefs.quick.batch,prompt,sourceId,initialSourceId:parent?.snapshot.initialSourceId??sourceId,identity,template:editing?undefined:template,reverseTemplate:editing?undefined:reverseTemplate,variables,parentCreationId:parent?.id,preserve,preserveFrom,modifications,modificationReferences,continuationPrompt,...(approvedEdit?{editArtStyle:approvedEdit}:{}),...(faceEdit?{faceEdit}:{}),...(faceIdentityProtected?{faceIdentityProtected:true as const}:{})});
   if(faceIdentityProtected)snapshot.omitCardDescription=true;
   if(storyboard){
    if(additionalIdentities?.length)throw Error('分镜计划只支持一名主体，请取消附加人物卡');
@@ -426,5 +431,5 @@ export function cardSnapshot(card:CharacterCard):Snapshot {
   return {mode:'prompt',ratio:'16:9',count:1,batch:'variants',prompt:CHARACTER_RECIPE,identity:{cardId:card.id,name:card.name,referenceIds:[...card.sourceIds],description:card.description},variables:{},preserve:['人物']};
 }
 export function jobFingerprint(kind:string,s:Snapshot):string {
-  return JSON.stringify({kind,reverseMode:s.reverseMode,professionalReverse:s.professionalReverse,professionalSubject:s.professionalSubject,storyboard:s.storyboard,frozenLook:s.frozenLook,editArtStyle:s.editArtStyle,reverseModel:s.reverseModel,inputs:s.inputs,additionalIdentities:s.additionalIdentities,palette:s.palette,preparation:s.preparation,provider:s.provider??'codex',evolink:s.provider==='evolink'?s.evolink:undefined,operation:s.operation,source:s.sourceId,identity:s.identity,mode:s.mode,ratio:s.ratio,count:s.count,batch:s.batch,prompt:s.prompt,generationRecipe:s.generationRecipe&&{...s.generationRecipe,photography:undefined},bodyTemplate:s.bodyTemplate,panelPrompt:s.panelPrompt,generationExtraPrompt:s.generationExtraPrompt,template:s.template,reverse:s.reverseTemplate,variables:s.variables,parent:s.parentCreationId,preserve:s.preserve,preserveFrom:s.preserveFrom,modifications:s.modifications,modificationReferences:s.modificationReferences,faceEdit:s.faceEdit,faceIdentityProtected:s.faceIdentityProtected});
+  return JSON.stringify({kind,preparationRecipe:s.preparationRecipe,functionBinding:s.functionBinding,reverseMode:s.reverseMode,professionalReverse:s.professionalReverse,professionalSubject:s.professionalSubject,storyboard:s.storyboard,frozenLook:s.frozenLook,editArtStyle:s.editArtStyle,reverseModel:s.reverseModel,inputs:s.inputs,additionalIdentities:s.additionalIdentities,palette:s.palette,preparation:s.preparation,provider:s.provider??'codex',evolink:s.provider==='evolink'?s.evolink:undefined,operation:s.operation,source:s.sourceId,identity:s.identity,mode:s.mode,ratio:s.ratio,count:s.count,batch:s.batch,prompt:s.prompt,generationRecipe:s.generationRecipe&&{...s.generationRecipe,photography:undefined},bodyTemplate:s.bodyTemplate,panelPrompt:s.panelPrompt,generationExtraPrompt:s.generationExtraPrompt,template:s.template,reverse:s.reverseTemplate,variables:s.variables,parent:s.parentCreationId,preserve:s.preserve,preserveFrom:s.preserveFrom,modifications:s.modifications,modificationReferences:s.modificationReferences,faceEdit:s.faceEdit,faceIdentityProtected:s.faceIdentityProtected});
 }

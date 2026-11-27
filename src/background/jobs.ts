@@ -1,3 +1,9 @@
+import {bindPreparation} from './preparation-routing';
+import {processingInstruction} from '../shared/preparation-snapshot';
+import {DEFAULT_PREPARATION_PROMPTS} from '../shared/preparation';
+import {preparationRecipe} from '../shared/preparation-recipe';
+import {draftSignature} from '../shared/draft-comparison';
+import {freezeImageRoute} from '../shared/function-bindings';
 import {faceEditText,isFaceCandidate} from '../shared/face-morphology';
 import {checkCurrentPhotography,currentProfessionalLibraries} from './parameter-upgrade';
 import {adoptionGuard,requireLocalAdoption} from './color-studio';
@@ -24,6 +30,16 @@ export type JobBridge=Pick<NativeClient,'upload'|'download'|'cancel'>&{
  query(id:string,recover?:boolean):Promise<NativeJob>;
 };
 type QueueWrites = Parameters<Store['write']>[0];
+export interface PreparationReview {routing:unknown;previewDigest:string;operationId:string}
+interface PreparationReceipt {operationId:string;signature:string;previewDigest:string;jobIds:string[]}
+function operationKey(id:unknown){
+ if(typeof id!=='string'||!/^[-a-zA-Z0-9_]{1,100}$/.test(id))throw Error('请提供有效的加工操作号');
+ return 'reviewed-preparation:'+id;
+}
+function checkAttempt(job:Job|undefined,expected:string|undefined){
+ if(expected!==undefined&&(typeof expected!=='string'||!expected||(job?.nativeId??job?.nativeReverseId)!==expected))
+  throw Error('原通道尝试号已变化，请核对原任务');
+}
 type QueueBinding = (jobs: readonly Job[]) => QueueWrites;
 type QueueEntry = {request: CreateRequest; frozen?: Snapshot; guards?: QueueWrites};
 import {makeAsset,sha256} from './images';
@@ -147,13 +163,96 @@ export class JobManager {
   await requireLocalAdoption(this.db,activeAdoption(plan.generation));
   return plan;
  }
- async prepare(request:CreateRequest,outputs:PreparationKind[],generateAfter:boolean,frozen?:PreparationPlan):Promise<Job[]>{
+ async previewPreparation(request:CreateRequest,outputs:PreparationKind[],generateAfter:boolean,routing:unknown){
+  const plan=await this.freezePreparation(request,outputs,generateAfter);
+  return this.reviewPreparationPlan(plan,request,routing);
+ }
+ private async reviewPreparationPlan(plan:PreparationPlan,request:CreateRequest,routing:unknown){
+  const [templates,prefs]=await Promise.all([this.db.all('templates'),this.preferences()]);
+  const checked=await bindPreparation(plan,request,routing,templates,prefs);
+  const refs=new Set([...plan.preparations.map(p=>p.snapshot),...(plan.generation?[plan.generation]:[])].flatMap(s=>snapshotReferences(s)));
+  await assertCategoryMaterialSend(this.db,[...refs]);
+  for(const id of refs)if(!await this.db.get('images',id))throw Error('参考图片已丢失，请重新选择或从备份恢复');
+  const imageBudgets=[];
+  for(const {kind,snapshot} of plan.preparations){
+   if(kind==='reverse')continue;
+   const report=await inspectFrozenBudget(this.db,snapshot);
+   requireLocalBudget(report);
+   imageBudgets.push({stage:kind,report});
+  }
+  return {...checked,imageBudgets,price:null,dependentGeneration:plan.generation?'awaiting-stage-outputs':null};
+ }
+ async preparationReceipt(operationId:string){
+  return (await this.db.get('meta',operationKey(operationId)))?.value as PreparationReceipt|undefined;
+ }
+ private async replayPreparation(receipt:PreparationReceipt,signature:string){
+  if(receipt.signature!==signature)throw Error('原操作号已用于不同的加工请求');
+  const jobs=await Promise.all(receipt.jobIds.map(id=>this.db.get('jobs',id)));
+  if(jobs.some(job=>!job))throw Error('原加工任务记录不完整，请核对原操作号');
+  return jobs as Job[];
+ }
+ async prepare(request:CreateRequest,outputs:PreparationKind[],generateAfter:boolean,frozen?:PreparationPlan,declaration?:unknown,review?:PreparationReview):Promise<Job[]>{
   const req=clone(request),selection=clone(outputs),held=frozen&&clone(frozen);
   const work=this.submission.then(async()=>{
+   let signature='';
+   if(review){
+    const receipt=await this.preparationReceipt(review.operationId);
+    signature=await sha256(new TextEncoder().encode(draftSignature({req,selection,generateAfter,declaration,review})));
+    if(receipt)return this.replayPreparation(receipt,signature);
+   }
+   const record=async(jobs:Job[],ops:QueueWrites)=>{
+    if(review){
+     const id=operationKey(review.operationId);
+     const value:PreparationReceipt={operationId:review.operationId,signature,previewDigest:review.previewDigest,jobIds:jobs.map(j=>j.id)};
+     ops.push({table:'meta',id,update:current=>{if(current)throw Error('加工操作号已记录');return {id,value};}});
+    }
+    try{await this.db.write(ops);}catch(error){
+     const receipt=review&&await this.preparationReceipt(review.operationId);
+     if(receipt)return this.replayPreparation(receipt,signature);
+     throw error;
+    }
+    return jobs;
+   };
    const plan=held??await this.freezePreparation(req,selection,generateAfter);
    if(req.reverseMode!==undefined||plan.preparations.some(p=>p.snapshot.reverseMode)||plan.generation?.reverseMode)throw Error('专业反推结果不能作为一键加工依赖');
    const adoption=activeAdoption(plan.generation);
    const guards=await this.photographyGuards(plan.generation,!!held&&!plan.generation?.generationRecipe?.photography);
+   if(review){
+    const {routing,previewDigest:expectedDigest}=review;
+    if(held||routing===undefined||typeof expectedDigest!=='string')throw Error('请先核对本次阶段路由');
+    const checked=await this.reviewPreparationPlan(plan,req,routing);
+    if(checked.previewDigest!==expectedDigest)throw Error('加工预检已变化，请重新核对');
+    if(declaration!==undefined&&draftSignature(declaration)!==draftSignature(checked.declaration))throw Error('加工配方声明与预检不一致');
+    declaration=checked.declaration;
+    const ref=plan.preparations.map(p=>p.snapshot.functionBinding?.recipe).find(Boolean)??plan.generation?.functionBinding?.recipe;
+    if(ref){
+     guards.push({table:'templates',id:ref.id,update:(row:Template|undefined)=>{
+      if(!row||row.deletedAt||row.kind!=='generation'||row.version!==ref.version)throw Error('加工模型配方已变化，请重新核对');
+     }});
+    }
+   }
+   if(declaration!==undefined){
+    if(held)throw Error('已有冻结计划不能另外指定新的加工配方');
+    const templates=await this.db.all('templates'),prefs=await this.preferences();
+    const recipe=await preparationRecipe(selection,generateAfter,req.reverseTemplateId,templates,prefs);
+    if(draftSignature(recipe)!==draftSignature(declaration))throw Error('加工配方版本或输出已变化，请重新核对');
+    for(const step of recipe.steps){
+     const stage=plan.preparations.find(p=>p.kind===step.output)?.snapshot;
+     if(!stage||stage.preparation?.version!==step.version||step.output==='reverse'&&stage.reverseTemplate?.id!==step.id)
+      throw Error('加工阶段与所选配方版本不一致');
+     if(step.output!=='reverse'){
+      const body=prefs.preparationPrompts?.[step.output]??DEFAULT_PREPARATION_PROMPTS[step.output];
+      if(stage.preparation.instruction!==processingInstruction(step.output,body))throw Error('加工正文已变化，请重新核对');
+     }else if(step.id&&draftSignature(stage.reverseTemplate)!==draftSignature(templates.find(t=>t.id===step.id))){
+      throw Error('反推方案内容已变化，请重新核对');
+     }
+     stage.preparationRecipe=recipe;
+     if(step.id)guards.push({table:'templates',id:step.id,update:(row:Template|undefined)=>{
+      if(!row||row.deletedAt||row.kind!=='reverse'||row.version!==step.version||draftSignature(row)!==draftSignature(stage.reverseTemplate))throw Error('反推方案已变化，请重新核对');
+     }});
+    }
+    if(plan.generation)plan.generation.preparationRecipe=recipe;
+   }
    if(held)await requireLocalAdoption(this.db,adoption);
    if(plan.generation)await this.freezePalette(plan.generation);
    const refs=new Set(plan.preparations.flatMap(p=>snapshotReferences(p.snapshot)));
@@ -164,18 +263,18 @@ export class JobManager {
    const preparationKey=await sha256(new TextEncoder().encode(fingerprint));
    const records=await this.db.all('jobs');
    if(!req.forceNew){
-    const existing=records.find(j=>(ACTIVE_STATUSES.has(j.status)||j.status==='interrupted')&&j.preparationKey===preparationKey);if(existing)return records.filter(j=>j.groupId===existing.groupId).sort((a,b)=>a.createdAt-b.createdAt||a.index-b.index);
+    const existing=records.find(j=>(ACTIVE_STATUSES.has(j.status)||j.status==='interrupted')&&j.preparationKey===preparationKey);if(existing)return record(records.filter(j=>j.groupId===existing.groupId).sort((a,b)=>a.createdAt-b.createdAt||a.index-b.index),[]);
     for(const groupId of new Set(records.filter(j=>ACTIVE_STATUSES.has(j.status)).map(j=>j.groupId))){
      const group=records.filter(j=>j.groupId===groupId),prep=group.filter(j=>j.snapshot.preparation).sort((a,b)=>plan.outputs.indexOf(a.kind as PreparationKind)-plan.outputs.indexOf(b.kind as PreparationKind)),final=group.find(j=>j.dependencies?.length);
      if(final?.dependenciesResolved)continue;
      const previous=JSON.stringify({preparations:prep.map(j=>jobFingerprint(j.kind,j.snapshot)),generation:final&&jobFingerprint('generate',final.snapshot)});
-     if(previous===fingerprint)return group.sort((a,b)=>a.createdAt-b.createdAt||a.index-b.index);
+     if(previous===fingerprint)return record(group.sort((a,b)=>a.createdAt-b.createdAt||a.index-b.index),[]);
     }
    }
    const groupId=uid(),now=Date.now(),out:Job[]=plan.preparations.map(({kind,snapshot},index)=>({id:uid(),groupId,kind,preparationKey,status:'queued',stage:'等待'+preparationNames[kind],snapshot:clone(snapshot),index,createdAt:now,updatedAt:now,queuedAt:now,resultIds:[]}));
    const dependencies=out.map(j=>({kind:j.kind as PreparationKind,jobId:j.id}));
    if(plan.generation)for(let index=0;index<plan.generation.count;index++)out.push({id:uid(),groupId,kind:'generate',preparationKey,status:'queued',stage:'等待本轮加工结果',snapshot:clone(plan.generation),dependencies:clone(dependencies),dependenciesResolved:false,index,createdAt:now+1,updatedAt:now,queuedAt:now,resultIds:[]});
-   await this.db.write([...guards,...(adoption?[adoptionGuard(adoption)]:[]),...out.map(value=>({table:'jobs' as const,value}))]);this.onChange();void this.pump();return out;
+   const result=await record(out,[...guards,...(adoption?[adoptionGuard(adoption)]:[]),...out.map(value=>({table:'jobs' as const,value}))]);this.onChange();void this.pump();return result;
   });this.submission=work.catch(()=>{});return work;
  }
  private async freezePalette(snapshot:Snapshot){
@@ -193,7 +292,7 @@ export class JobManager {
    if(req.storyboard!==undefined&&frozen)throw Error('静态分镜和人像风格冻结不能同时提交');
    const plans=req.storyboard===undefined?undefined:makeStoryboardSnapshots(req,cards,templates,prefs,creations);
    let snapshot:Snapshot;let target:CharacterCard|undefined;
-   if(req.kind==='character'){target=cards.find(c=>c.id===req.characterId&&!c.deletedAt);if(!target)throw new Error('请先保存人物卡与源照片');snapshot={...cardSnapshot(target),provider:req.provider??prefs.quick.provider??'codex'};if(snapshot.provider==='evolink')snapshot.evolink=evolinkOptions(req.evolink??prefs.evolink);}
+   if(req.kind==='character'){target=cards.find(c=>c.id===req.characterId&&!c.deletedAt);if(!target)throw new Error('请先保存人物卡与源照片');snapshot={...cardSnapshot(target),provider:req.provider??prefs.quick.provider??'codex'};Object.assign(snapshot,freezeImageRoute('character',snapshot.provider!,prefs,req.evolink));}
    else if(req.kind==='decompose'||req.kind==='white'||req.kind==='sketch')snapshot=frozen??preparationPlan(req,[req.kind],false,cards,templates,prefs,creations).preparations[0].snapshot;
    else if(req.reverseMode==='professional')snapshot=makeSnapshot(req,cards,templates,prefs,creations,{professionalLibraries:await currentProfessionalLibraries(this.db)});
    else snapshot=frozen??plans?.[0]??makeSnapshot(req,cards,templates,prefs,creations);
@@ -250,9 +349,10 @@ export class JobManager {
   return result;
  }
  async recover():Promise<void>{for(const job of await this.db.all('jobs'))if(ACTIVE_STATUSES.has(job.status)){if(job.dependencies?.length&&!job.nativeId){job.status='failed';job.stage='加工等待已中断';job.error='请先核对本轮加工任务，再手动重试最终生成';}else{job.status='interrupted';job.stage='上次执行已中断，请核对结果';}await this.save(job);}}
- cancel(id:string):Promise<void>{
+ async cancel(id:string,expectedAttempt?:string):Promise<void>{
+  if(expectedAttempt!==undefined)checkAttempt(await this.db.get('jobs',id),expectedAttempt);
   const pending=this.cancellations.get(id);if(pending)return pending;
-  const work=Promise.resolve().then(()=>this.cancelInner(id)).finally(()=>this.cancellations.delete(id));this.cancellations.set(id,work);void work.finally(()=>this.pump()).catch(()=>{});return work;
+  const work=Promise.resolve().then(()=>this.cancelInner(id,expectedAttempt)).finally(()=>this.cancellations.delete(id));this.cancellations.set(id,work);void work.finally(()=>this.pump()).catch(()=>{});return work;
  }
  private async settleProfessionalReply(job:Job,remote:NativeJob):Promise<boolean>{
   if(job.snapshot.reverseMode!=='professional'||remote.state!=='done')return false;
@@ -264,7 +364,35 @@ export class JobManager {
   }
   job.waitingForService=false;await this.save(job);return true;
  }
- private async cancelInner(id:string):Promise<void>{const j=await this.db.get('jobs',id);if(!j||!ACTIVE_STATUSES.has(j.status)&&j.status!=='interrupted')return;this.cancelling.add(id);j.stage='正在取消，等待通道确认';await this.save(j);const nativeId=j.nativeId??j.nativeReverseId;if(nativeId){try{const remote=await this.connection(j).cancel(nativeId);if(remote.evolinkReceipt)j.evolinkReceipt=remote.evolinkReceipt;if(remote.state==='done'){this.cancelUncertain.delete(id);if(await this.settleProfessionalReply(j,remote))return;if(j.nativeId){await this.finish(j,remote);return;}applyReverseResult(j,remote.text);}else if(remote.state!=='cancelled')throw new Error(remote.error||'生成通道未确认取消，请先核对结果');}catch(e){this.cancelUncertain.add(id);j.status='interrupted';j.stage='取消结果未知，请重新核对';j.error=(e as Error).message;await this.save(j);return;}}this.cancelUncertain.delete(id);j.status='cancelled';j.stage='已取消';j.error=undefined;j.waitingForService=false;await this.save(j);this.onChange();}
+ private async cancelInner(id:string,expectedAttempt?:string):Promise<void>{
+  const j=await this.db.get('jobs',id);
+  checkAttempt(j,expectedAttempt);
+  if(!j||!ACTIVE_STATUSES.has(j.status)&&j.status!=='interrupted')return;
+  this.cancelling.add(id);j.stage='正在取消，等待通道确认';await this.save(j);
+  const nativeId=j.nativeId??j.nativeReverseId;
+  if(nativeId){
+   try{
+    const remote=await this.connection(j).cancel(nativeId);
+    if(remote.evolinkReceipt)j.evolinkReceipt=remote.evolinkReceipt;
+    if(remote.state==='done'){
+     this.cancelUncertain.delete(id);
+     if(await this.settleProfessionalReply(j,remote))return;
+     if(j.nativeId){await this.finish(j,remote);return;}
+     if(!remote.text?.trim())throw Error('反推没有返回有效提示词');
+     applyReverseResult(j,remote.text);
+     if(j.kind==='reverse'){
+      j.status='done';j.stage='反推完成';j.error=undefined;j.waitingForService=false;
+      await this.save(j);return;
+     }
+    }else if(remote.state!=='cancelled')throw Error(remote.error||'生成通道未确认取消，请先核对结果');
+   }catch(error){
+    this.cancelUncertain.add(id);j.status='interrupted';j.stage='取消结果未知，请重新核对';
+    j.error=(error as Error).message;await this.save(j);return;
+   }
+  }
+  this.cancelUncertain.delete(id);j.status='cancelled';j.stage='已取消';j.error=undefined;j.waitingForService=false;
+  await this.save(j);this.onChange();
+ }
  async retry(id:string):Promise<void>{
   await this.executions.get(id);
   const j=await this.db.get('jobs',id);if(!j)throw new Error('找不到任务');if(!['failed','cancelled'].includes(j.status))throw new Error('请先核对中断任务，或等待当前任务结束');
@@ -275,15 +403,16 @@ export class JobManager {
   if(j.snapshot.provider==='evolink'){j.snapshot.evolink=evolinkOptions(j.snapshot.evolink);if((j.kind==='reverse'||j.kind==='quick')&&!j.reversePrompt)j.snapshot.reverseModel='gemini-4-neon';}
   this.cancelling.delete(id);j.status='queued';j.stage='重新排队';j.error=undefined;j.nativeId=undefined;j.evolinkReceipt=undefined;j.manualReverseRetry=j.kind==='quick'&&!j.reversePrompt;if(!j.reversePrompt)j.nativeReverseId=undefined;await this.save(j);void this.pump();
  }
- async reconcile(id:string):Promise<void>{
+ async reconcile(id:string,expectedAttempt?:string):Promise<void>{
   const waiting=await this.db.get('jobs',id);
+  checkAttempt(waiting,expectedAttempt);
   if(waiting?.snapshot.provider==='chatgpt'&&ACTIVE_STATUSES.has(waiting.status)&&waiting.waitingForService){
    const remoteId=waiting.nativeId??waiting.nativeReverseId;
    if(remoteId)await this.connection(waiting).query(remoteId,true);
    return;
   }
   await this.executions.get(id);
-  const j=await this.db.get('jobs',id);if(!j||j.status!=='interrupted')return;
+  const j=await this.db.get('jobs',id);checkAttempt(j,expectedAttempt);if(!j||j.status!=='interrupted')return;
   const nativeId=j.nativeId??j.nativeReverseId;if(!nativeId){j.status='failed';j.stage='未提交，可重试';await this.save(j);return;}
   const remote=await this.connection(j).query(nativeId,true);
   const latest=await this.db.get('jobs',id);
@@ -316,7 +445,7 @@ export class JobManager {
    const previous=(await this.db.all('jobs')).find(x=>x.retryOf===id&&x.snapshot.provider===provider&&ACTIVE_STATUSES.has(x.status));if(previous)return [previous];
    const oldId=j.nativeId??j.nativeReverseId;
    if(oldId){const remote=await this.connection(j).query(oldId);if(remote.state==='done'){if(await this.settleProfessionalReply(j,remote))return [j];if(j.nativeId){if(await this.recoverCompletedImage(j,remote))return [];}else applyReverseResult(j,remote.text);}else if(!['failed','cancelled'].includes(remote.state)){j.status='interrupted';j.stage='原任务需先核对';await this.save(j);throw new Error('原任务结果尚未确认，请先核对');}}
-   const now=Date.now();const next:Job={id:uid(),groupId:j.snapshot.storyboard?j.groupId:uid(),retryOf:id,kind:j.kind,status:'queued',stage:'换用'+(provider==='chatgpt'?'ChatGPT 网页':provider==='evolink'?'EvoLink API':'Codex')+'，等待启动',snapshot:{...clone(j.snapshot),provider,reverseModel:provider==='evolink'&&(j.kind==='reverse'||j.kind==='quick')?'gemini-4-neon':undefined,evolink:provider==='evolink'?evolinkOptions((await this.preferences()).evolink):undefined},dependencies:clone(j.dependencies),dependenciesResolved:j.dependenciesResolved,index:j.index,createdAt:now,updatedAt:now,queuedAt:now,resultIds:[],reversePrompt:j.reversePrompt,analysis:j.analysis,characterTargetId:j.characterTargetId};
+   const now=Date.now();const next:Job={id:uid(),groupId:j.snapshot.storyboard?j.groupId:uid(),retryOf:id,kind:j.kind,status:'queued',stage:'换用'+(provider==='chatgpt'?'ChatGPT 网页':provider==='evolink'?'EvoLink API':'Codex')+'，等待启动',snapshot:{...clone(j.snapshot),functionBinding:undefined,provider,reverseModel:provider==='evolink'&&(j.kind==='reverse'||j.kind==='quick')?'gemini-4-neon':undefined,evolink:provider==='evolink'?evolinkOptions((await this.preferences()).evolink):undefined},dependencies:clone(j.dependencies),dependenciesResolved:j.dependenciesResolved,index:j.index,createdAt:now,updatedAt:now,queuedAt:now,resultIds:[],reversePrompt:j.reversePrompt,analysis:j.analysis,characterTargetId:j.characterTargetId};
    const ops:Parameters<Store['write']>[0]=[{table:'jobs',value:next}];
    if(j.snapshot.preparation)for(const dependent of await this.db.all('jobs'))if(dependent.dependencies?.some(d=>d.jobId===id)&&!dependent.dependenciesResolved&&!dependent.nativeId){
     ops.push({table:'jobs',id:dependent.id,update:(current:Job|undefined)=>current&&!current.dependenciesResolved&&!current.nativeId?{...current,preparationKey:undefined,dependencies:current.dependencies?.map(d=>d.jobId===id?{...d,jobId:next.id}:d),updatedAt:Date.now()}:current});

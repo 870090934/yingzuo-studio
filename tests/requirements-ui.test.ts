@@ -8,6 +8,14 @@ import {builtinLibraries} from '../src/shared/parameter-catalog';
 import {blank} from '../src/shared/configurator';
 import {palette,swatch} from '../src/shared/color/color';
 
+async function waitForUiState(predicate:()=>boolean,description:string){
+ const deadline=Date.now()+3000;
+ while(!predicate()){
+  if(Date.now()>=deadline)assert.fail(description);
+  await new Promise(resolve=>setTimeout(resolve,10));
+ }
+}
+
 async function page(body:string,initialState:unknown={},url='https://extension.test/'){
  // Evaluate only this repository's React components in an in-memory DOM. No browser, website or model is used.
  const code=(await build({stdin:{contents:`import React,{useState} from 'react';import {createRoot} from 'react-dom/client';${body}`,resolveDir:process.cwd(),loader:'tsx'},bundle:true,write:false,format:'iife',platform:'browser',jsx:'automatic',define:{'process.env.NODE_ENV':'"test"'}})).outputFiles[0].text;
@@ -73,6 +81,7 @@ test('optional character does not block prompt sample white or decompose generat
  for(const kind of ['prompt','source','decompose','white'] as const){
   const state=stateFixture();state.draft.inputs={source:kind==='source',recipe:kind==='prompt',identity:true,decompose:kind==='decompose',white:kind==='white',decomposeId:'coat',whiteId:'coat'};
   const p=await page(appHarness,state);try{
+   await waitForUiState(()=>!!p.w.document.querySelector('[aria-label="使用人物卡"]'),'人物卡选择控件未挂载');
    await p.click('[aria-label="使用人物卡"]');assert.equal(p.query('[aria-label="生成"]').disabled,false);
    const column=p.query('[aria-label="人物卡保留：发型"]').closest('fieldset');assert.equal(column.disabled,true);assert.match(column.textContent,/暂不参与/);
    await p.click('[aria-label="生成"]');const req=p.calls.filter(c=>c.op==='job.create').at(-1)?.request;assert.ok(req);assert.equal(req.inputs.identity,false);assert.deepEqual(req.preserveFrom.identity,[]);assert.deepEqual(req.preserveFrom.reference,['构图']);
@@ -267,8 +276,9 @@ test('reference selectors offer saved preparation images across samples without 
 test('preparation detail actions use saved output metadata and exclude ordinary or deleted images',async()=>{
  for(const scenario of ['ordinary','legacy-white','deleted-white'] as const){
   const state=stateFixture();if(scenario!=='ordinary'){state.jobs=[detailJob(state,{kind:'white',status:'done',resultIds:['result']})];if(scenario==='deleted-white')state.assets.find(asset=>asset.id==='result')!.deletedAt=20;}
-  const p=await page(`import {AssetDetail} from './src/ui/Assets';function Fixture(){const [chosen,setChosen]=useState(null);return <><AssetDetail state={window.__state} assetId="result" notify={()=>{}} onContinue={()=>{}} onUseSource={()=>{}} onUseReference={async(id,kind)=>setChosen({id,kind})} onSelect={()=>{}}/><output>{JSON.stringify(chosen)}</output></>;}createRoot(document.getElementById('root')!).render(<Fixture/>);`,state);try{
+  const p=await page(`import {AssetDetail} from './src/ui/Assets';function Fixture(){const [chosen,setChosen]=useState(null);return <><AssetDetail state={window.__state} assetId="result" notify={()=>{}} onContinue={()=>{}} onStartSeries={()=>{}} onUseSource={()=>{}} onUseReference={async(id,kind)=>setChosen({id,kind})} onSelect={()=>{}}/><output>{JSON.stringify(chosen)}</output></>;}createRoot(document.getElementById('root')!).render(<Fixture/>);`,state);try{
    if(scenario==='legacy-white'){await p.click('[aria-label="用作白模参考"]');assert.deepEqual(p.value(),{id:'result',kind:'white'});}else assert.equal(p.w.document.querySelector('[aria-label="用作白模参考"], [aria-label="用作拆解参考"]'),null);
+   assert.equal([...p.w.document.querySelectorAll('button')].some(button=>button.textContent==='用这张图拍一套'),scenario==='ordinary');
   }finally{await p.close();}
  }
 });
@@ -889,6 +899,7 @@ test('legacy creation details retain readable source groups and fall back to the
 
 test('confirm, generate and oneclick have distinct semantics and pending reverse never reuses old recipe',async()=>{
  const p=await page(appHarness,stateFixture());try{
+  await waitForUiState(()=>p.w.document.querySelectorAll('.workbench-bar button.creation-action').length===3,'三条原执行入口应完成挂载');
   assert.equal(p.w.document.querySelectorAll('.workbench-bar button.creation-action').length,3);
   await p.click('[aria-label="确认输出"]');let call=p.calls.filter(c=>c.op==='job.prepare').at(-1);assert.equal(call.generateAfter,false);assert.deepEqual(call.outputs,['reverse']);assert.equal(call.request.prompt,'');assert.equal(call.request.modificationReferences,undefined);
   await p.input('[aria-label="创作提示词"]','用户手动编辑的画面配方');await p.click('[aria-label="生成"]');const request=p.calls.filter(call=>call.op==='job.create').at(-1).request;assert.equal(request.kind,'generate');assert.equal(request.prompt,'用户手动编辑的画面配方');
@@ -929,7 +940,13 @@ test('double clicking an action submits once and queued quick results cannot ove
 
 test('a reverse result automatically loads when its source and local prompt revision are unchanged',async()=>{
  const state=stateFixture();state.draft.prompt='';const pending={id:'queued-reverse',groupId:'g',kind:'reverse',status:'queued',stage:'排队中',snapshot:{...state.creations[0].snapshot,sourceId:'source'},index:0,createdAt:1,updatedAt:1,resultIds:[]};const p=await page(appHarness,state);try{
-  p.setJobResponse([pending]);await p.click('[aria-label="确认输出"]');await p.changed({...state,jobs:[{...pending,status:'done',reversePrompt:'新的反推配方',updatedAt:2}]});await p.settle();assert.equal(p.query('[aria-label="创作提示词"]').value,'新的反推配方');assert.equal(p.query('[aria-label="生成"]').disabled,false);assert.ok(p.calls.some(call=>call.op==='draft.save'&&call.prompt==='新的反推配方'));
+  await waitForUiState(()=>!!p.w.document.querySelector('[aria-label="确认输出"]'),'等待工作台就绪');
+  p.setJobResponse([pending]);await p.click('[aria-label="确认输出"]');
+  await waitForUiState(()=>p.calls.some(call=>call.op==='job.prepare')&&!p.query('[aria-label="确认输出"]').disabled,'等待原加工请求返回');
+  await p.changed({...state,jobs:[{...pending,status:'done',reversePrompt:'新的反推配方',updatedAt:2}]});
+  await waitForUiState(()=>p.query('[aria-label="创作提示词"]').value==='新的反推配方'&&
+   p.calls.some(call=>call.op==='draft.save'&&call.prompt==='新的反推配方'),'等待当前反推结果回显并完成草稿保存');
+  assert.equal(p.query('[aria-label="创作提示词"]').value,'新的反推配方');assert.equal(p.query('[aria-label="生成"]').disabled,false);assert.ok(p.calls.some(call=>call.op==='draft.save'&&call.prompt==='新的反推配方'));
  }finally{await p.close();}
 });
 
@@ -951,9 +968,13 @@ test('a result for a replaced source never replaces the current recipe',async()=
 test('per-picture progress is explicitly estimated and its one-second timer stops at terminal states',async()=>{
  const state=stateFixture();const now=Date.now();const job={id:'in-progress',groupId:'g',kind:'generate',status:'generating',stage:'图像工具正在生成',snapshot:state.creations[0].snapshot,index:0,createdAt:now-65000,updatedAt:now-30000,startedAt:now-60000,phaseStartedAt:now-30000,progressPhase:'generating',resultIds:[]} as Job;state.jobs=[job];
  const p=await page(`import {JobProgress} from './src/ui/JobProgress';function Fixture(){const [job,setJob]=useState(window.__state.jobs[0]);window.__setJob=setJob;return <JobProgress job={job}/>;}createRoot(document.getElementById('root')!).render(<Fixture/>);`,state);try{
+  await waitForUiState(()=>p.intervalDelays().includes(1000),'活跃任务的计时器未启动');
   const bar=p.query('[role="progressbar"]');assert.match(p.query('.job-progress').textContent,/约\s*\d+%（估算）/);assert.ok(Number(bar.getAttribute('aria-valuenow'))>0&&Number(bar.getAttribute('aria-valuenow'))<100);assert.deepEqual(p.intervalDelays(),[1000]);
-  for(const status of ['failed','cancelled','interrupted'] as const){(p.w as any).__setJob({...job,status,updatedAt:now});await p.settle();assert.equal(p.intervalDelays().length,0);assert.ok(Number(p.query('[role="progressbar"]').getAttribute('aria-valuenow'))<100);}
-  (p.w as any).__setJob({...job,status:'done',resultIds:['result'],updatedAt:now});await p.settle();assert.equal(p.query('[role="progressbar"]').getAttribute('aria-valuenow'),'100');assert.match(p.query('.job-progress').textContent,/100%/);assert.doesNotMatch(p.query('.job-progress').textContent,/估算/);
+  for(const status of ['failed','cancelled','interrupted'] as const){(p.w as any).__setJob({...job,status,updatedAt:now});
+   await waitForUiState(()=>!!p.w.document.querySelector('.job-progress.'+status)&&p.intervalDelays().length===0,'终态未渲染或计时器未清理：'+status);
+   assert.equal(p.intervalDelays().length,0);assert.ok(Number(p.query('[role="progressbar"]').getAttribute('aria-valuenow'))<100);}
+  (p.w as any).__setJob({...job,status:'done',resultIds:['result'],updatedAt:now});
+  await waitForUiState(()=>!!p.w.document.querySelector('.job-progress.done'),'已完成任务未渲染');assert.equal(p.query('[role="progressbar"]').getAttribute('aria-valuenow'),'100');assert.match(p.query('.job-progress').textContent,/100%/);assert.doesNotMatch(p.query('.job-progress').textContent,/估算/);
  }finally{await p.close();}
 });
 

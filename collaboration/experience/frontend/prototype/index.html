@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>映作 · 体验版工作台原型</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="desk.css">
+</head>
+<body class="experience" data-theme="dark">
+  <header class="masthead">
+    <button class="brand" type="button" data-page="workbench" aria-label="映作，返回工作台"><span class="mark" aria-hidden="true">映</span><span>映作</span></button>
+    <nav class="main-nav" aria-label="主导航">
+      <button type="button" data-nav="workbench" data-page="workbench" aria-current="page">工作台</button>
+      <button type="button" data-nav="libraries" data-page="libraries">专业库</button>
+      <button type="button" data-nav="characters" data-page="characters">人物卡</button>
+      <button type="button" data-nav="assets" data-page="assets">我的资产</button>
+    </nav>
+    <div class="top-tools">
+      <button type="button" id="search">搜索</button>
+      <label><span class="sr-only">主题</span><select id="theme" aria-label="主题"><option value="system">跟随系统</option><option value="dark" selected>深色</option><option value="light">浅色</option></select></label>
+      <button type="button" id="settings">设置</button>
+      <button type="button" id="notifications" aria-label="通知">通知</button>
+      <span class="status-label" role="status">连接未验证</span>
+    </div>
+  </header>
+
+  <main id="workbench" data-content="workbench">
+    <header class="deck">
+      <div class="deck-label"><h1 tabindex="-1" id="workbench-title">创作工作台</h1><small>隔离原型 · 合成资料</small></div>
+      <div class="desk-actions" aria-label="本次创作">
+        <fieldset class="switch"><legend class="sr-only">创作方式</legend><label><input type="radio" name="creation" value="single" checked>单张</label><label><input type="radio" name="creation" value="series">系列</label></fieldset>
+        <span id="draft-label">当前草稿</span>
+        <button type="button" data-go="works">历史</button>
+      </div>
+    </header>
+    <nav id="space-nav" class="space-nav" aria-label="专业空间" hidden></nav>
+    <nav id="quick-nav" class="quick-nav" aria-label="工作台栏目"></nav>
+    <div id="series" class="series" hidden><span>系列镜头</span><div id="shots" class="shots" aria-label="镜头导航"></div><p id="shot-info"></p></div>
+    <div id="desk" class="desk" data-layout="standard"></div>
+    <footer class="dock" role="region" aria-label="全局生成控制栏">
+      <div class="dock-options">
+        <span>通道待接入</span><span>画幅 3:4</span><span id="scope"></span>
+        <button type="button" data-go="editor">执行预览</button>
+        <button type="button" id="reverse-open">反推加工</button>
+      </div>
+      <div class="dock-actions" aria-label="创作动作">
+        <p id="execution-reason" role="status">原型未连接执行宿主。</p>
+        <button type="button" disabled aria-describedby="execution-reason">确认输出</button>
+        <button type="button" disabled aria-describedby="execution-reason">一键生成</button>
+        <button type="button" class="primary" disabled aria-describedby="execution-reason">生成</button>
+      </div>
+    </footer>
+  </main>
+  <main id="other-page" data-content="other" class="other-page" hidden>
+    <h1 id="page-title" tabindex="-1"></h1>
+    <label class="search" for="page-filter">搜索<input type="search" id="page-filter"></label>
+    <ul id="page-list" class="cards"></ul>
+    <p id="page-empty" role="status" hidden>没有匹配项。</p>
+  </main>
+
+  <dialog id="reverse" class="sheet" aria-labelledby="reverse-title">
+    <div class="dialog-head"><h2 id="reverse-title">分类反推</h2><button type="button" data-close="reverse">关闭</button></div>
+    <p>配置预览。实际调用与定价由正式面板读取。</p>
+    <label><input type="checkbox" data-reverse-selection="overall">整体提示词反推</label>
+    <label>全局输出方式<select id="output-kind"><option>仅图片</option><option>仅提示词</option><option>图文输出</option></select></label>
+    <label><input type="checkbox" data-reverse-selection="composition">构图</label>
+    <label><input type="checkbox" data-reverse-selection="wardrobe">服装</label>
+  </dialog>
+  <dialog id="preferences" aria-labelledby="preferences-title">
+    <div class="dialog-head"><h2 id="preferences-title">界面设置</h2><button type="button" data-close="preferences">关闭</button></div>
+    <p>当前主题可在顶部切换。</p>
+    <p>多草稿启动与恢复由正式工作台数据提供。</p>
+  </dialog>
+  <dialog id="search-sheet" aria-labelledby="search-title">
+    <div class="dialog-head"><h2 id="search-title">全局搜索</h2><button type="button" data-close="search-sheet">关闭</button></div>
+    <label class="search">检索合成目录<input type="search" id="global-filter" autofocus></label>
+    <div class="inline" id="search-results"></div>
+  </dialog>
+  <dialog id="notifications-sheet" aria-labelledby="notifications-title">
+    <div class="dialog-head"><h2 id="notifications-title">通知</h2><button type="button" data-close="notifications-sheet">关闭</button></div>
+    <p>暂无隔离通知。</p>
+  </dialog>
+  <template id="panel-template">
+    <section class="panel">
+      <header class="panel-head"><h2 tabindex="-1"></h2><button class="maximize" type="button" title="最大化">↗</button></header>
+      <div class="panel-frame"><aside class="context left" hidden></aside><div class="panel-scroll"></div><aside class="context right" hidden></aside></div>
+    </section>
+  </template>
+  <script type="module" src="desk.mjs"></script>
+</body>
+</html>

@@ -6,7 +6,7 @@ import {retainLockedFields} from '../shared/parameter-locks';
 import {effectiveBlocks,lookDraftId,type Ledger} from './look-draft';
 import {compileOwner,recoverChoice} from './look-owners';
 import type {AgentAuthority,AgentPlan,AgentTransactions,DiffRow,Edit,MappedOwner,PlanApproval,
- TransactionPreview,TransactionReceipt,TxReason,TxResult} from '../shared/global-agent-g2';
+ DirectorUndoReceipt,DirectorUndoTransactions,TransactionPreview,TransactionReceipt,TxReason,TxResult} from '../shared/global-agent-g2';
 
 const fields={camera_variation:['aspect_ratio','focal_length'],lighting:['CR','LH']} as const;
 class Rejected extends Error {constructor(readonly reason:TxReason){super(reason);}}
@@ -101,7 +101,7 @@ function stage(records:Records,edits:readonly Edit[],excluded:readonly string[],
   validateSavedParameters(next);updates.push(next);
  }
  draft.draft.inputs={...(draft.draft.inputs??draft.prefs.quick.inputs)!,parameters:blocks};draft.revision++;
- const preview:TransactionPreview={token,planId:auth.plan.id,planRevision:auth.plan.revision,draftRevision:old.revision,
+ const preview:TransactionPreview={token,creationKey:auth.creationKey,planId:auth.plan.id,planRevision:auth.plan.revision,draftRevision:old.revision,
   rows,excluded:[...excluded],warnings:[...warnings]};
  return {preview,draft,updates};
 }
@@ -117,10 +117,22 @@ const journalKey=(workspace:string,session:string,op:string)=>'global-agent:g2:'
  * A receiver cannot supply authority in its plan or give itself permission to apply. */
 export function createAgentTransactions(db:IDBDatabase,getAuthority:()=>AgentAuthority|undefined,
  getApproval:()=>PlanApproval|undefined,clock=Date.now,
- source?:{template:Template;cards:readonly {id:string;updatedAt:number}[]}):AgentTransactions{
+ source?:{template:Template;cards:readonly {id:string;updatedAt:number}[]}):AgentTransactions & DirectorUndoTransactions{
  const initial=getAuthority();if(!initial)reject('DENIED');
  const {workspaceId,sessionId,creationKey}=initial;
  const pending=new Map<string,Prepared>();
+ type RestorePoint={auth:AgentAuthority; edits:Edit[]; before:Records; after:string; receipt:TransactionReceipt};
+ const restore=new Map<string,RestorePoint>();
+ const undoTokens=new Map<string,string>();
+ const undoKey=(op:string)=>'director-undo:'+journalKey(workspaceId,sessionId,op);
+ async function checkRestore(store:IDBObjectStore,id:string,a:AgentAuthority){
+  const point=restore.get(id);
+  if(!point||!equal(a,point.auth))reject('STALE');
+  await checkSource(store);
+  const current=await readRecords(store,point.edits,a);
+  if(basis(current)!==point.after)reject('STALE');
+  return {point,current};
+ }
  const tables=source?['meta','templates','cards']:['meta'];
  async function checkSource(store:IDBObjectStore){
   if(!source)return;
@@ -155,7 +167,8 @@ export function createAgentTransactions(db:IDBDatabase,getAuthority:()=>AgentAut
    const r={...input},a=authority();if(!validId(r.operationId)||!validId(r.token))reject('DENIED');
    checkApproval(r,a);
    const key=journalKey(workspaceId,sessionId,r.operationId);
-   return transact(db,'readwrite',async store=>{
+   let point:RestorePoint|undefined;
+   const applied=await transact(db,'readwrite',async store=>{
     const prior=(await request(store.get(key)))?.value as TransactionReceipt|undefined;
     if(prior){
      checkApproval(r,a);if(prior.token!==r.token||prior.creationKey!==creationKey)reject('CONFLICT');
@@ -176,8 +189,54 @@ export function createAgentTransactions(db:IDBDatabase,getAuthority:()=>AgentAut
     await request(store.add({id:key,value:receipt}));
     const verified=await Promise.all([...writes.map(w=>w.id),key].map(k=>request(store.get(k))));
     if(!equal(verified.map(v=>v?.value),[...writes.map(w=>w.value),receipt]))reject('INTERRUPTED');
+    const committed:Records={draft:next.draft,owners:new Map(next.updates.map(row=>[row.id as MappedOwner,row]))};
+    point={auth:a,edits:item.edits,before:records,after:basis(committed),receipt};
     checkApproval(r,a);return receipt;
    },tables);
+   if(point){restore.clear();undoTokens.clear();restore.set(r.operationId,point);}
+   return applied;
+  }),
+  previewUndo:originalOperationId=>result(async()=>{
+   const a=authority(),token=crypto.randomUUID();
+   const applied=await transact(db,'readonly',async store=>(await checkRestore(store,originalOperationId,a)).point.receipt,tables);
+   if(!equal(a,authority()))reject('DENIED');
+   undoTokens.clear();undoTokens.set(token,originalOperationId);
+   return {token,originalOperationId,applied:structuredClone(applied)};
+  }),
+  undo:(originalOperationId,input)=>result(async()=>{
+   const a=authority(),approval={...input};
+   if(!validId(approval.operationId)||!validId(approval.token)||approval.operationId===originalOperationId)reject('DENIED');
+   checkApproval(approval,a);
+   const receipt=await transact(db,'readwrite',async store=>{
+    const key=undoKey(approval.operationId);
+    const prior=(await request(store.get(key)))?.value as DirectorUndoReceipt|undefined;
+    if(prior){
+     if(prior.token!==approval.token||prior.originalOperationId!==originalOperationId)reject('CONFLICT');
+     checkApproval(approval,a);return prior;
+    }
+    if(undoTokens.get(approval.token)!==originalOperationId)reject('DENIED');
+    const {point,current}=await checkRestore(store,originalOperationId,a);
+    // Only restore fields the original commit wrote. Revisions always move forward.
+    const draft=structuredClone(current.draft);
+    if(point.before.draft.draft.inputs===undefined)delete draft.draft.inputs;
+    else draft.draft.inputs=point.before.draft.draft.inputs;
+    draft.prefs.quick.ratio=point.before.draft.prefs.quick.ratio;draft.revision++;
+    for(const [id,saved] of point.before.owners){
+     const now=current.owners.get(id)!;
+     await request(store.put({id:ownerKey(id),value:{...now,config:saved.config,version:now.version+1}}));
+    }
+    await request(store.put({id:lookDraftId,value:draft}));
+    const ack:DirectorUndoReceipt={...approval,originalOperationId,draftRevision:draft.revision};
+    await request(store.add({id:key,value:ack}));
+    checkApproval(approval,a);return ack;
+   },tables);
+   restore.delete(originalOperationId);undoTokens.delete(approval.token);return receipt;
+  }),
+  checkUndo:operationId=>result(async()=>{
+   const a=authority();if(!validId(operationId))reject('DENIED');
+   const row=await transact(db,'readonly',s=>request(s.get(undoKey(operationId))));
+   if(!equal(a,authority()))reject('DENIED');
+   return (row?.value as DirectorUndoReceipt|undefined)??null;
   }),
   check:operationId=>result(async()=>{
    const a=authority();if(!validId(operationId))reject('DENIED');

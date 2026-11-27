@@ -14,13 +14,24 @@ export interface DiffRow extends Edit {
  ratio?:{before:string;after:string}; editorPreset?:{before:string;after:''};
 }
 export interface TransactionPreview {
- token:string;planId:string;planRevision:number;draftRevision:number;rows:DiffRow[];excluded:string[];warnings:string[];
+ token:string;planId:string;planRevision:number;creationKey?:string;draftRevision:number;rows:DiffRow[];excluded:string[];warnings:string[];
 }
 export interface TransactionReceipt extends TransactionPreview {
  operationId:string;creationKey:string;committedDraftRevision:number;ownerRevisions:Partial<Record<MappedOwner,number>>;
 }
 export type TxReason='DENIED'|'STALE'|'LOCKED'|'BLOCKED_MAPPING'|'CONFLICT'|'INTERRUPTED';
 export type TxResult<T>={ok:true;value:T}|{ok:false;reason:TxReason};
+export interface DirectorUndoPreview {
+ token:string; originalOperationId:string; applied:TransactionReceipt;
+}
+export interface DirectorUndoReceipt {
+ operationId:string; originalOperationId:string; token:string; draftRevision:number;
+}
+export interface DirectorUndoTransactions {
+ previewUndo(originalOperationId:string):Promise<TxResult<DirectorUndoPreview>>;
+ undo(originalOperationId:string,approval:PlanApproval):Promise<TxResult<DirectorUndoReceipt>>;
+ checkUndo(operationId:string):Promise<TxResult<DirectorUndoReceipt|null>>;
+}
 export interface AgentTransactions {
  preview(plan:AgentPlan,excluded?:readonly string[]):Promise<TxResult<TransactionPreview>>;
  apply(request:PlanApproval):Promise<TxResult<TransactionReceipt>>;

@@ -1,0 +1,96 @@
+{
+  "API-NEG": {
+    "original": "D:/YingzuoStudio/verification/full-experience-spec/final-audit-6e4ef41/api-negative-cAwttS/negative-api.json",
+    "sha256": "e84487a96929d0400ef587947201578ae1d251701a430d2bbeb23b268c4aca0d",
+    "observed": {
+      "candidate": "bdd555707a535f41d078ad7829a824438a0c25bf",
+      "evidenceCommit": "6e4ef4156da27604ada581208ab48711883e8ae8",
+      "zipSha256": "707766ee1cc3e5812890e8f61e6f94ab0a5ea1089b07c22d13a2ae6acaead91b",
+      "chromium": "148.0.7778.96",
+      "localProbePassed": true,
+      "explicitDisconnected": true,
+      "automaticConnectionChecks": 0,
+      "explicitConnectionChecks": 1,
+      "rejects": [
+        "unknown-function",
+        "unsupported-resolution",
+        "unsupported-model",
+        "stale-revision",
+        "credential-field",
+        "direct-prefs-bypass"
+      ],
+      "unchanged": [
+        "prefs",
+        "draft",
+        "jobs",
+        "creations",
+        "assets"
+      ],
+      "externalRequests": 0,
+      "pageErrors": 0,
+      "nativePermission": false
+    }
+  },
+  "PROFILE": {
+    "original": "D:/YingzuoStudio/verification/full-experience-spec/final-audit-6e4ef41/profile-final.json",
+    "sha256": "4d5a1a7aaa8b0223c8483a83f5848323fddb71b1757bef69f92f5190972bb2d5",
+    "observed": {
+      "source": "bdd555707a535f41d078ad7829a824438a0c25bf",
+      "chromium": "148.0.7778.96",
+      "mode": "profile",
+      "results": {
+        "base": "portrait-director",
+        "readTools": [
+          "list_capabilities",
+          "read_context",
+          "search_library",
+          "search_cards",
+          "search_assets",
+          "read_asset",
+          "read_storyboard"
+        ],
+        "importPreviewWrote": false,
+        "importCreatedNewId": true,
+        "oldSession": "DENIED",
+        "unselectedAsset": "DENIED",
+        "customPreview": "BLOCKED_MAPPING",
+        "localRestored": true,
+        "bodyPreserved": true,
+        "jobs": 0,
+        "versions": [
+          1,
+          2
+        ],
+        "sameProfileIdAcrossVersions": true,
+        "copyBasedOnOriginalVersion": true,
+        "copyStartedAtVersion": 1
+      },
+      "errors": [],
+      "external": []
+    }
+  },
+  "LIBRARY": {
+    "original": "D:/YingzuoStudio/verification/full-experience-spec/final-audit-6e4ef41/library-chlyW8/library.json",
+    "sha256": "ba5377bf3ae2c2bf2efcbc671e0f7771cd1a84477065a0108caa2be6515abc0a",
+    "observed": {
+      "candidate": "bdd555707a535f41d078ad7829a824438a0c25bf",
+      "evidenceCommit": "6e4ef4156da27604ada581208ab48711883e8ae8",
+      "zipSha256": "707766ee1cc3e5812890e8f61e6f94ab0a5ea1089b07c22d13a2ae6acaead91b",
+      "chromium": "148.0.7778.96",
+      "owner": "camera_variation",
+      "savedAndReopened": true,
+      "selectedPreset": "收藏 超广角远距离环境摄影",
+      "protectedField": "锁定镜头焦距",
+      "unchanged": [
+        "draft",
+        "jobs",
+        "creations",
+        "assets"
+      ],
+      "applied": 0,
+      "modelRequests": 0,
+      "externalRequests": 0,
+      "pageErrors": 0
+    }
+  }
+}

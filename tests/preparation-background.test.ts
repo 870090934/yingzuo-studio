@@ -13,6 +13,13 @@ native.upload=async()=>await new Promise<string>(()=>{});
 await import('../src/background/index');
 const page={id:'testextension',url:'https://example.test',frameId:0,tab:{id:200,url:'https://example.test'}};
 const send=(op:string,p:any={},s:any={id:'testextension',url:'chrome-extension://testextension/index.html',frameId:0})=>new Promise<any>(resolve=>listener({portraitStudio:1,op,...p},s,resolve));
+async function selectFailedWhite(sourceId:string|undefined,jobId:string){
+ assert.ok(sourceId,'该加工任务应有实际来源');
+ // A source change intentionally clears earlier preparation bindings.
+ assert.equal((await send('draft.save',{sourceId,prompt:'manual'})).ok,true);
+ assert.equal((await send('draft.save',{...local.draft,preparationJobs:{white:jobId}})).ok,true);
+ assert.equal(local.draft.preparationJobs?.white,jobId);
+}
 test('hover preparation uses reverse controls and ignores invalid generation-only refs',async()=>{
  captureReply={portraitStudio:1,quickCapture:true,ok:true,settings:{outputs:['white'],inputs:{source:false,recipe:true,identity:false,decompose:true,white:true,decomposeId:'old',whiteId:'old'},modificationReferences:[{assetId:'missing',instruction:''}]}};
  const before=new Set((await store.all('jobs')).map(j=>j.id));const response=await send('content.capture',{action:'prepare',outputs:['decompose'],workbenchAvailable:true,dataUrl:'data:image/png;base64,'+PNG},page);assert.equal(response.ok,true);const jobs=(await store.all('jobs')).filter(j=>!before.has(j.id));assert.equal(jobs.length,1);assert.equal(jobs[0].kind,'decompose');assert.equal(events.filter(e=>e.event==='quick-capture-settings').at(-1).kind,'reverse');assert.equal(jobs[0].snapshot.inputs,undefined);assert.deepEqual(local.draft.preparationJobs,{decompose:jobs[0].id});
@@ -49,7 +56,11 @@ test('job.prepare is extension-only and selected derived images protect assets f
  const source=(await store.all('assets')).find(a=>a.id!=='face')!;
  const response=await send('job.prepare',{request:{kind:'generate',sourceId:source.id},outputs:['white'],generateAfter:false});assert.equal(response.ok,true);assert.equal(response.data[0].kind,'white');assert.equal((await send('job.prepare',{request:{kind:'generate',sourceId:source.id},outputs:['white'],generateAfter:false},page)).ok,false);
  await store.saveAsset({id:'derived-only',kind:'result',name:'white',mime:'image/png',width:1,height:1,size:1,createdAt:1,deletedAt:2,favorite:false,tags:[],collection:'',blob:new Blob(['x']),thumb:new Blob(['x'])});
- await send('draft.save',{sourceId:source.id,inputs:{source:false,recipe:false,identity:false,decompose:false,white:true,whiteId:'derived-only'}});const purge=await send('asset.purge',{id:'derived-only'});assert.equal(purge.ok,false);assert.match(purge.error,/引用/);
+ // Switching samples clears old preparation bindings. Select the sample first, then bind this result.
+ assert.equal((await send('draft.save',{sourceId:source.id})).ok,true);
+ const saved=await send('draft.save',{sourceId:source.id,inputs:{source:false,recipe:false,identity:false,decompose:false,white:true,whiteId:'derived-only'}});
+ assert.equal(saved.ok,true);assert.equal(local.draft.inputs.whiteId,'derived-only');
+ const purge=await send('asset.purge',{id:'derived-only'});assert.equal(purge.ok,false);assert.match(purge.error,/引用/);
 });
 test('regenerating a saved preparation retains its preparation job kind and original raw source',async()=>{
  const prep=(await store.all('jobs')).find(j=>j.kind==='white')!;
@@ -79,7 +90,7 @@ test('prepare RPC cannot overwrite a draft edited while the batch is being recor
 
 test('switchProvider rebinds only the exact failed preparation selected by the unchanged draft',async()=>{
  const prep=(await store.all('jobs')).find(j=>j.kind==='white')!;const failed={...prep,id:'switch-white',status:'failed' as const,nativeId:undefined,nativeReverseId:undefined,snapshot:{...prep.snapshot,provider:'chatgpt' as const}};await store.put('jobs',failed);
- await send('draft.save',{sourceId:failed.snapshot.sourceId,prompt:'manual',preparationJobs:{white:failed.id}});
+ await selectFailedWhite(failed.snapshot.sourceId,failed.id);
  const response=await send('job.switchProvider',{id:failed.id,provider:'codex'});assert.equal(response.ok,true);assert.equal(local.draft.preparationJobs.white,response.data[0].id);assert.equal(local.draft.prompt,'manual');
  const other={...failed,id:'unselected-white'};await store.put('jobs',other);const before=structuredClone(local.draft);
  const unselected=await send('job.switchProvider',{id:other.id,provider:'codex'});assert.equal(unselected.ok,true);assert.deepEqual(local.draft,before);
@@ -89,7 +100,7 @@ test('switchProvider cannot replace a reference manually changed during the retr
  const prep=(await store.all('jobs')).find(j=>j.kind==='white')!;
  for(const changeSource of [false,true]){
   const failed={...prep,id:`racing-white-${changeSource}`,status:'failed' as const,nativeId:undefined,nativeReverseId:undefined,snapshot:{...prep.snapshot,provider:'chatgpt' as const}};await store.put('jobs',failed);
-  await send('draft.save',{sourceId:failed.snapshot.sourceId,prompt:'manual',preparationJobs:{white:failed.id}});
+  await selectFailedWhite(failed.snapshot.sourceId,failed.id);
   const write=store.write.bind(store);let release!:()=>void,hit!:()=>void;const started=new Promise<void>(r=>hit=r),blocked=new Promise<void>(r=>release=r);
   store.write=async operations=>{if(operations.some(op=>'value'in op&&op.table==='jobs'&&(op.value as any)?.retryOf===failed.id)){hit();await blocked;}return write(operations);};
   try{

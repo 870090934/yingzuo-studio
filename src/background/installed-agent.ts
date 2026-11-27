@@ -1,3 +1,12 @@
+import {readDirectorCatalog,changeDirectorCatalog} from './director-profiles';
+import {directorDefinitionKey,directorKey,directorFacets} from '../shared/director-profiles';
+import rolePackage from '../shared/global-agent-professional/role-package.json';
+import {directorReasoningModels,unboundDirectorModels,type DirectorModels,type DirectorReasoningModel} from '../shared/director-models';
+import {EVOLINK_MODELS} from '../shared/evolink';
+import {preparationChoices} from './preparation-routing';
+import {preparationImageStages} from '../shared/function-bindings';
+import {directorProfessionalContract,buildDirectorAdvisoryInstructions,type DirectorWorkflow} from '../shared/global-agent-professional/professional-contract';
+import {matchesDirectorSchema} from '../shared/director-schema';
 import type {Store} from './store';
 import {createAgentSession,readonlyAgentReader,type AgentScope} from './global-agent';
 import {createAgentTransactions} from './global-agent-g2';
@@ -8,20 +17,27 @@ import {normalizeGenerationInputs} from '../shared/preparation';
 import {workspaceParameterLibraries} from '../shared/parameter-catalog';
 import {validatePhotography} from '../shared/photography-registry';
 import type {CharacterCard,Preferences,Template,WorkbenchDraft} from '../shared/types';
-import type {AgentPlan,AgentTransactions,Edit,PlanApproval} from '../shared/global-agent-g2';
+import type {AgentPlan,Edit,PlanApproval} from '../shared/global-agent-g2';
 import type {AgentSession} from '../shared/global-agent';
 import type {Fields} from '../shared/configurator';
-import type {InstalledAgentOpen} from '../shared/installed-agent';
+import type {InstalledAgentOpen,ModelEvidence} from '../shared/installed-agent';
 
 const owners=['camera_variation','lighting'];
 const ttl=15*60*1000;
 type LocalDraft={prefs?:Preferences;draft?:WorkbenchDraft};
 type Reader=()=>Promise<LocalDraft>;
 type Context=Awaited<ReturnType<typeof project>>;
+export interface DirectorModelBridge {
+ probeReasoning(model:DirectorReasoningModel):Promise<boolean>;
+ probeExecution():Promise<boolean>;
+ ask(model:DirectorReasoningModel,text:string):Promise<string>;
+ advice?(model:DirectorReasoningModel,text:string,workflow:DirectorWorkflow):Promise<unknown>;
+}
 type Session={
  id:string; key:string; expires:number; scope:AgentScope; state:Context; g1:AgentSession;
- tx?:AgentTransactions; approval?:PlanApproval; tokens:Set<string>; ops:Map<string,string>; valid:boolean;
- catalog:boolean; planId?:string;
+ tx?:ReturnType<typeof createAgentTransactions>; undoOps:Map<string,string>; approval?:PlanApproval; tokens:Set<string>; ops:Map<string,string>; valid:boolean;
+ catalog:boolean; planId?:string; roleKey:string; roleRevision:number; facets?:string[]; models:DirectorModels; reads:Set<string>;
+ evidence:{reasoning:ModelEvidence;execution:ModelEvidence};probes:Set<keyof DirectorModels>;observedReplies:Set<'text'|DirectorWorkflow>; question?:{token:string;text:string;workflow?:DirectorWorkflow;expires:number};
 };
 
 export function isTrustedAgentPage(sender:chrome.runtime.MessageSender):boolean{
@@ -85,7 +101,7 @@ async function project(db:Store,legacy:Reader,requestedPlan?:string){
 }
 
 /** In-memory proof of a live extension document. Resuming after a worker restart requires a new session. */
-export function createInstalledAgent(db:Store,legacy:Reader=async()=>({})){
+export function createInstalledAgent(db:Store,legacy:Reader=async()=>({}),bridge?:DirectorModelBridge){
  const documents=new Map<string,Session>();
  const opening=new Map<string,string>();
  const active=(s:Session)=>s.valid&&s.expires>Date.now()&&documents.get(s.key)===s;
@@ -96,28 +112,50 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({})){
   const id=crypto.randomUUID(),catalog=message.catalogue===true;
   opening.set(key,id);
   try{
-   const [state,connection]=await Promise.all([project(db,legacy,message.planId),db.open()]);
+   const [state,connection,catalogState]=await Promise.all([project(db,legacy,message.planId),db.open(),readDirectorCatalog(db)]);
+   const custom=catalogState.versions.find(p=>directorKey(p)===catalogState.active);
+   if(!catalogState.active||!custom&&catalogState.active!==rolePackage.roles[0].id)throw Error('本地导演已停用，请在岗位管理中启用');
    if(opening.get(key)!==id)throw Error('工作台会话已更换');
    const board=state.draft.storyboard,ledger=state.ledger,expires=Date.now()+ttl;
    const plan=state.mapped?.plan;
-   const scope:AgentScope={workspaceId:connection.name,sessionId:id,revision:1,expiresAt:expires,owners:Object.keys(workspaceParameterLibraries),
+   const scope:AgentScope={workspaceId:connection.name,sessionId:id,revision:1,expiresAt:expires,owners:Object.keys(workspaceParameterLibraries),artVocabulary:true,
     assets:{selected:state.selected,catalogue:catalog,syntheticExport:[]},cardIds:state.cardVersions.map(c=>c.id),jobIds:[],history:[],
     shotIds:board?.shots.map(shot=>shot.id)??[],...(board?{storyboard:{id:board.id,revision:String(board.revision)}}:{}),
     ...(ledger?{draft:{id:ledger.creationKey,revision:String(ledger.revision)}}:{}),...(plan?{plan:{id:plan.id,revision:plan.revision}}:{})};
-   const s:Session={id,key,expires,scope,state,catalog,planId:message.planId,valid:true,ops:new Map(),tokens:new Set(),g1:undefined!};
+   const roleKey=directorDefinitionKey(catalogState)!;
+   const s:Session={roleKey,facets:custom?.facets,roleRevision:catalogState.revision,models:catalogState.modelsByVersion?.[roleKey]??unboundDirectorModels(),
+    reads:new Set(),probes:new Set(),observedReplies:new Set(),evidence:{reasoning:'unchecked',execution:'unchecked'},id,key,expires,scope,state,catalog,planId:message.planId,valid:true,undoOps:new Map(),ops:new Map(),tokens:new Set(),g1:undefined!};
    documents.set(key,s);
    s.g1=createAgentSession(readonlyAgentReader(connection),()=>active(s)?s.scope:undefined);
-   if(ledger&&plan?.edits.length&&state.template)s.tx=createAgentTransactions(connection,()=>active(s)?{
+   if(!custom&&ledger&&plan?.edits.length&&state.template)s.tx=createAgentTransactions(connection,()=>active(s)?{
     workspaceId:scope.workspaceId,sessionId:id,scopeRevision:scope.revision,expiresAt:expires,
     creationKey:ledger.creationKey,owners,plan:{id:plan.id,revision:plan.revision}}:undefined,()=>s.approval,Date.now,
     {template:state.template,cards:state.cardVersions});
-   return {sessionId:id,scopeRevision:scope.revision,capability:'local-rules',generation:'BLOCKED_MAPPING',
+   const discovery=await s.g1.read({tool:'list_capabilities'});
+   if(!active(s)||opening.get(key)!==id)throw Error('工作台会话已更换');
+   const registered=new Set(discovery.ok?['list_capabilities',...discovery.data.filter(row=>row.availability==='available').flatMap(row=>row.operations)]:[]);
+   const director=rolePackage.roles.find(role=>role.id==='portrait-director');
+   if(!director||rolePackage.schemaVersion!==1)throw Error('导演岗位配置未就绪');
+   const bindings=director.bindings.tools;
+   const readTools=bindings.filter(tool=>tool.op==='agent.read'&&registered.has(tool.name)&&directorProfessionalContract.tools.some(t=>t.tool===tool.name)).map(tool=>tool.name);
+   s.reads=new Set(readTools);
+   const missingTools=bindings.filter(tool=>!readTools.includes(tool.name));
+   const role={id:custom?.id??director.id,version:custom?String(custom.version):director.version,name:custom?.name??director.name,
+    ...(custom?{brief:custom.brief,guidance:directorFacets.filter(f=>custom.facets.includes(f.id)).map(f=>f.guidance)}:{}),readTools,missingTools:missingTools.map(t=>t.name),
+    ready:discovery.ok&&!missingTools.some(tool=>tool.required)};
+   return {role,sessionId:id,scopeRevision:scope.revision,capability:'local-rules',generation:'BLOCKED_MAPPING',
     ...(plan?{plan,planName:state.template!.name}:{}),unsupported:state.mapped?.unsupported??[],canApply:!!s.tx};
   }finally{if(opening.get(key)===id)opening.delete(key);}
  }
 
  return {async handle(message:any,sender:chrome.runtime.MessageSender){
   const key=documentKey(sender),op=message.op;
+  if(op==='agent.roles.list')return readDirectorCatalog(db);
+  if(op==='agent.roles.change'){
+   const result=await changeDirectorCatalog(db,message.command??{});
+   for(const previous of documents.values())previous.valid=false;
+   documents.clear();opening.clear();return result;
+  }
   if(op==='agent.open')return open(key,message);
   const s=documents.get(key);
   const denied=(reason:'DENIED'|'STALE'|'BLOCKED_MAPPING')=>op==='agent.read'||op==='agent.discuss'
@@ -131,6 +169,24 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({})){
   const observed=await current();
   if(!active(s))return denied('DENIED');
   if(observed.source!==s.state.source)return denied('STALE');
+  if(op==='agent.undoCheck'){
+   if(!s.tx||!s.undoOps.has(message.operationId))return denied('DENIED');
+   return s.tx.checkUndo(message.operationId);
+  }
+  if(op==='agent.undoPreview'||op==='agent.undoConfirm'){
+   if(!s.tx||!s.ops.has(message.originalOperationId))return denied('DENIED');
+   if(op==='agent.undoPreview')return s.tx.previewUndo(message.originalOperationId);
+   if(typeof message.token!=='string'||typeof message.operationId!=='string'||!message.operationId.length||
+      message.operationId.length>128||s.approval||s.ops.has(message.operationId))return denied('DENIED');
+   const prior=s.undoOps.get(message.operationId);
+   if(prior&&prior!==message.token)return denied('DENIED');
+   const approval={token:message.token,operationId:message.operationId};s.approval=approval;
+   try{
+    const reply=await s.tx.undo(message.originalOperationId,approval);
+    if(reply.ok)s.undoOps.set(approval.operationId,approval.token);
+    return reply;
+   }finally{s.approval=undefined;}
+  }
   if(op==='agent.check'){
    if(!s.tx||!s.ops.has(message.operationId))return denied('DENIED');
    const reply=await s.tx.check(message.operationId);
@@ -143,7 +199,83 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({})){
    return {ok:false,reason:'INTERRUPTED'};
   }
   if(observed.signature!==s.state.signature)return denied('STALE');
+  if(typeof op==='string'&&op.startsWith('agent.models.')){
+   const action=op.slice('agent.models.'.length);
+   const inputs:Record<string,string[]>={discover:[],suggest:['stage'],professional:['workflow'],probe:['lane'],previewQuestion:['text','workflow'],confirmQuestion:['token']};
+   if(!Object.hasOwn(inputs,action)||Object.keys(message).some(k=>!['portraitStudio','op','sessionId',...inputs[action]].includes(k)))return denied('DENIED');
+   const roleUnchanged=async()=>{
+    const c=await readDirectorCatalog(db);
+    return active(s)&&directorDefinitionKey(c)===s.roleKey&&c.revision===s.roleRevision;
+   };
+   if(!await roleUnchanged())return denied('STALE');
+   if(action==='discover')return {ok:true,roleKey:s.roleKey,revision:s.roleRevision,bindings:{...s.models},
+    reasoningModels:[...directorReasoningModels],executionModels:EVOLINK_MODELS.map(m=>m.id),
+    evidence:{...s.evidence},verifiedResponses:[...s.observedReplies],purposes:{read:[...s.reads],suggest:'local',apply:s.tx?'confirmed-plan':'unavailable',
+    textQuestion:s.models.reasoning?'explicit-confirmation':'unbound',imageExecution:'BLOCKED_MAPPING'},quote:null};
+   const workflow=message.workflow as DirectorWorkflow|undefined;
+   if(workflow!==undefined&&(typeof workflow!=='string'||!Object.hasOwn(directorProfessionalContract.workflow,workflow)))return denied('DENIED');
+   if(action==='professional'){
+    if(!workflow)return denied('DENIED');
+    const spec=directorProfessionalContract;
+    return {ok:true,workflow,roleKey:s.roleKey,contractVersion:spec.contractVersion,
+     instructions:buildDirectorAdvisoryInstructions(workflow,{facets:s.facets}),outputSchema:spec.roleOutputSchema,
+     tools:spec.tools.filter(t=>s.reads.has(t.tool)),localTargets:s.tx?spec.ownerTargets:[],structuredRemote:!s.facets&&!!bridge?.advice,
+     structuredStatus:s.facets||!bridge?.advice?'unmapped':!s.models.reasoning?'unbound':
+      s.observedReplies.has(workflow)?'validated-reply':s.evidence.reasoning==='isolated-thread'?'isolated-thread':s.evidence.reasoning};
+   }
+   if(action==='suggest'){
+    if(!preparationImageStages.some(stage=>stage===message.stage))return denied('BLOCKED_MAPPING');
+    const choice=s.state.template&&preparationChoices([s.state.template],message.stage)[0];
+    return {ok:true,kind:'suggestion',stage:message.stage,roleKey:s.roleKey,roleModel:s.models.execution,
+     recipe:choice?{id:choice.id,version:choice.version,model:choice.options?.model??null,available:choice.available}:null,
+     conflict:!!(choice?.options&&s.models.execution&&choice.options.model!==s.models.execution),
+     executable:false,quote:null};
+   }
+   if(!bridge)return denied('BLOCKED_MAPPING');
+   if(action==='probe'){
+    const lane:unknown=message.lane;
+    if(lane!=='reasoning'&&lane!=='execution')return denied('DENIED');
+    const model=s.models[lane];if(!model)return denied('BLOCKED_MAPPING');
+    if(s.probes.has(lane))return denied('DENIED');
+    s.probes.add(lane);s.evidence[lane]='unchecked';
+    if(lane==='reasoning'){delete s.question;s.observedReplies.clear();}
+    let reachable=false;
+    try{reachable=lane==='reasoning'?await bridge.probeReasoning(s.models.reasoning!):await bridge.probeExecution();}catch{/* Public evidence only. */}finally{s.probes.delete(lane);}
+    if(!await roleUnchanged()||!await unchanged('signature'))return denied('STALE');
+    const status=reachable?(lane==='reasoning'?'isolated-thread':'account-reachable'):'unavailable';
+    s.evidence[lane]=status;return {ok:true,lane,model,status,modelExecution:'unverified',quote:null};
+   }
+   const model=s.models.reasoning;
+   if(!model||s.evidence.reasoning!=='isolated-thread')return denied('BLOCKED_MAPPING');
+   if(action==='previewQuestion'){
+    const text=message.text;
+    if(typeof text!=='string'||!text.trim()||text.length>4000)return denied('DENIED');
+    if(workflow&&(s.facets||!bridge.advice))return denied('BLOCKED_MAPPING');
+    s.question={text,...(workflow?{workflow}:{}),token:crypto.randomUUID(),expires:Math.min(s.expires,Date.now()+60000)};
+    return {ok:true,model,text,...(workflow?{workflow}:{}),token:s.question.token,expires:s.question.expires};
+   }
+   const question=s.question;
+   if(!question||message.token!==question.token||question.expires<=Date.now())return denied('DENIED');
+   delete s.question;
+   // The native adapter checks the exact model again before sending this one explicit question.
+   try{
+    if(question.workflow){
+     const advice=await bridge.advice!(model,question.text,question.workflow);
+     if(!await roleUnchanged()||!await unchanged('signature'))return denied('STALE');
+     if(!advice||!matchesDirectorSchema(advice,directorProfessionalContract.roleOutputSchema)||
+        (advice as import('../shared/installed-agent').DirectorAdvice).observations.some(o=>o.basis==='visible'))return {ok:false,reason:'INVALID_OUTPUT'};
+     s.observedReplies.add(question.workflow);return {ok:true,model,workflow:question.workflow,advice};
+    }
+    const text=await bridge.ask(model,question.text);
+    if(!await roleUnchanged()||!await unchanged('signature'))return denied('STALE');
+    s.observedReplies.add('text');return {ok:true,model,text};
+   }catch{return {ok:false,reason:'UNKNOWN'};}
+  }
   if(op==='agent.read'||op==='agent.discuss'){
+   if(op==='agent.read'){
+    const tool=directorProfessionalContract.tools.find(t=>t.tool===message.request?.tool);
+    if(!tool||!s.reads.has(tool.tool)||!matchesDirectorSchema(message.request,tool.inputSchema))return denied('DENIED');
+   }
    const reply=op==='agent.read'?await s.g1.read(message.request):s.g1.discuss({userText:message.userText});
    const after=await current();return active(s)&&after.signature===s.state.signature?reply:denied('STALE');
   }
@@ -162,4 +294,3 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({})){
   try{return await s.tx.apply(approval);}finally{s.approval=undefined;}
  }};
 }
-

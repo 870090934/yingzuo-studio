@@ -31,3 +31,22 @@ export function evolinkInput(prompt:string,ratio:string,urls:string[],options:Ev
  if(!prompt.trim()||[...prompt].length>evolinkPromptCodePoints(o.model)||new TextEncoder().encode(prompt).length>EVOLINK_PROMPT_BYTES)throw new Error(`${model.label} 提示词超过长度限制，请精简或选择另一模型；未自动截断`);
  return {prompt,size:ratio,...o.model==='doubao-seedream-5.5'?{}:{n:1},...urls.length?{image_urls:urls}:{},...(o.model==='gpt-image-2'?{resolution:o.resolution,quality:o.quality,output_format:'png'}:{quality:o.resolution})};
 }
+
+
+// The native status operation can report account availability, never a per-model execution receipt.
+export async function probeEvolink(read:()=>Promise<unknown>):Promise<EvolinkStatus>{
+ try{
+  const result=await read();
+  if(!result||typeof result!=='object'||!('connected' in result)||result.connected!==true)
+   return {connected:false};
+  const raw=result as Record<string,unknown>;
+  const safe:EvolinkStatus={connected:true};
+  if(typeof raw.reverseKeyConfigured==='boolean')safe.reverseKeyConfigured=raw.reverseKeyConfigured;
+  if(typeof raw.version==='string'&&/^v?\d+\.\d+\.\d+$/.test(raw.version))safe.version=raw.version;
+  for(const key of ['balanceCredits','balanceUsd'] as const){
+   const amount=raw[key];
+   if(typeof amount==='number'&&Number.isFinite(amount)&&amount>=0)safe[key]=amount;
+  }
+  return safe;
+ }catch{return {connected:false};}
+}

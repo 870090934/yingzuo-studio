@@ -52,6 +52,15 @@ test('I03 saved template and user-confirmed subset use real G2; two windows pres
  const draft=(await store.get('meta',lookDraftId))!.value as Ledger;
  assert.equal(draft.prefs.quick.ratio,'3:4');assert.equal(draft.draft.prompt,'保留我的原文');
  assert.deepEqual(draft.draft.inputs?.parameters?.map(p=>p.id),['camera_variation']);
+ const original={sessionId:a.sessionId,originalOperationId:approval.operationId};
+ assert.equal((await op('undoPreview',original,2)).reason,'DENIED');
+ const reverse=await op('undoPreview',original);assert.deepEqual(reverse.value.applied,receipt.value);
+ const request={...original,operationId:'reverse-once',token:reverse.value.token};
+ const undone=await op('undoConfirm',request);assert.ok(undone.ok);
+ assert.deepEqual(await op('undoCheck',{sessionId:a.sessionId,operationId:request.operationId}),undone);
+ assert.equal((await op('undoPreview',original)).reason,'STALE');
+ assert.equal(((await store.get('meta',lookDraftId))!.value as Ledger).prefs.quick.ratio,'1:1');
+ assert.deepEqual(await store.all('jobs'),[]);
 });
 test('saved template content or reference mask changed after preview invalidates adoption',async()=>{
  const {installed,store,template}=await setup();
@@ -93,3 +102,70 @@ test('legacy workbench selection exposes scoped metadata, identical names stay d
  assert.deepEqual((await run('read',{sessionId:second.sessionId,request:{tool:'search_cards',query:''}})).data.items,[]);
 });
 
+
+test('AG-02 versioned director lanes, scoped suggestions, explicit probe and single-use question never grant image execution',async()=>{
+ const {store,template}=await setup();
+ template.preparationRoutes={default:{model:'doubao-seedream-5.5',resolution:'2K',quality:'medium'}};
+ await store.put('templates',template);
+ const calls:string[]=[];
+ const host=createInstalledAgent(store,undefined,{
+  probeReasoning:async model=>{calls.push('probe '+model);return true;},
+  probeExecution:async()=>{calls.push('account');return true;},
+  advice:async(_model,text,workflow)=>text==='bad'?{status:'execute'}:{
+    status:'advice',advice:workflow,observations:[],suggestions:[],unknowns:['无图']},
+
+  ask:async(model,text)=>{calls.push(model+' '+text);return '合成建议';}
+ });
+ const run=(op:string,data:Record<string,unknown>={},page=1):Promise<any>=>host.handle({op:'agent.'+op,...data},sender(page));
+ let opened=await run('open',{planId:template.id});
+ const models=(op:string,data:Record<string,unknown>={},page=1)=>run('models.'+op,{sessionId:opened.sessionId,...data},page);
+ const professional=await models('professional',{workflow:'series'});
+ assert.equal(professional.structuredStatus,'unbound');assert.equal(professional.tools.length,7);assert.match(professional.instructions,/镜号/);
+ assert.equal((await models('professional',{workflow:'constructor'})).reason,'DENIED');
+ assert.equal((await models('professional',{workflow:'series',source:'untrusted'})).reason,'DENIED');
+ const vocab=await run('read',{sessionId:opened.sessionId,request:{tool:'search_library',owner:'art_style',query:'丝印'}});
+ assert.ok(vocab.ok&&vocab.data.items.length>0);
+ assert.equal((await run('read',{sessionId:opened.sessionId,request:{tool:'read_context',owners:['art_style']}})).code,'DENIED');
+ const blank=await models('discover');
+ const bind=(lane:string,model:string|null,expectedRevision:number)=>run('roles.change',{command:{action:'bindModel',key:blank.roleKey,lane,model,expectedRevision}});
+ assert.deepEqual(blank.bindings,{reasoning:null,execution:null});assert.deepEqual(calls,[]);
+ await assert.rejects(bind('reasoning','gpt-image-2',0));
+ await bind('reasoning','gpt-6.2-sol',0);
+ assert.equal((await models('discover')).reason,'DENIED');
+ await assert.rejects(bind('execution','gpt-image-2',0));
+ await bind('execution','gpt-image-2',1);
+ opened=await run('open',{planId:template.id});
+ assert.deepEqual((await models('discover')).bindings,{reasoning:'gpt-6.2-sol',execution:'gpt-image-2'});
+ assert.equal((await models('suggest',{stage:'white'})).conflict,true);
+ assert.equal((await models('suggest',{stage:'white',execute:true})).reason,'DENIED');
+ assert.equal((await models('previewQuestion',{text:'光比？'})).reason,'BLOCKED_MAPPING');
+ for(const tool of ['functionBindings.save','functionBindings.probe','job.prepare','read_task'])
+  assert.equal((await run('read',{sessionId:opened.sessionId,request:{tool}})).code,'DENIED');
+ assert.equal((await models('probe',{lane:'reasoning'},2)).reason,'DENIED');
+ assert.equal((await models('probe',{lane:'reasoning',credentials:true})).reason,'DENIED');
+ assert.deepEqual(calls,[]);
+ assert.equal((await models('probe',{lane:'execution'})).status,'account-reachable');
+ assert.equal((await models('discover')).purposes.imageExecution,'BLOCKED_MAPPING');
+ assert.equal((await models('probe',{lane:'reasoning'})).status,'isolated-thread');
+ const preview=await models('previewQuestion',{text:'光比？'});
+ assert.equal((await models('confirmQuestion',{token:preview.token,text:'替换'})).reason,'DENIED');
+ const results=await Promise.all([models('confirmQuestion',{token:preview.token}),models('confirmQuestion',{token:preview.token})]);
+ assert.equal(results.filter(r=>r.ok).length,1);
+ assert.deepEqual(calls,['account','probe gpt-6.2-sol','gpt-6.2-sol 光比？']);
+ for(const [text,ok] of [['怎么分镜',true],['bad',false]] as const){
+  const preview=await models('previewQuestion',{text,workflow:'series'});
+  const result=await models('confirmQuestion',{token:preview.token});
+  assert.equal(result.ok,ok);
+  if(ok)assert.equal(result.advice.advice,'series');else assert.equal(result.reason,'INVALID_OUTPUT');
+ }
+ assert.equal((await store.all('jobs')).length,0);
+ assert.deepEqual((await models('discover')).verifiedResponses,['text','series']);
+ assert.equal((await models('professional',{workflow:'series'})).structuredStatus,'validated-reply');
+ assert.equal((await models('professional',{workflow:'mix'})).structuredStatus,'isolated-thread');
+ const copied=await run('roles.change',{command:{action:'derive',expectedRevision:2,key:'portrait-director',profile:{name:'新导演',brief:'仅本地',facets:[]}}});
+ const derived=copied.versions[0];
+ await run('roles.change',{command:{action:'activate',expectedRevision:3,key:derived.id+'@1'}});
+ opened=await run('open');
+ assert.deepEqual((await models('discover')).bindings,{reasoning:null,execution:null});
+ assert.equal((await models('discover')).purposes.apply,'unavailable');
+});

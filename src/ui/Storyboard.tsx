@@ -4,12 +4,14 @@ import {emptyStoryboardShot,readStoryboardPlan,storyboardDirection,storyboardFac
 import {newStoryboard,storyboardPresets} from '../shared/storyboard-presets';
 import {Field,AssetImage} from './common';
 import {jobStatusNames} from './jobDetails';
+import {StoryboardSharedTools} from './StoryboardSharedTools';
 
 type Props={
  value?:StoryboardPlan;
  onChange:(plan:StoryboardPlan)=>void;
  onPreview:(shotId:string)=>Promise<StoryboardPreview>;
  onShoot?:(shotId:string)=>void;
+ onShootSelected?:(shotIds:string[])=>void;
  onJob?:(id:string)=>void;
  assets:AppState['assets'];
  jobs:Job[];
@@ -36,8 +38,17 @@ function Format({value,onChange,disabled,inherit}:{value?:Ratio;onChange:(ratio?
  </select>;
 }
 
-export function StoryboardEditor({value:plan,onChange,onPreview,onShoot,onJob,assets,jobs,activeRefs,hasAdoptedEffect,identityName,disabled,contextKey}:Props){
+export function StoryboardEditor({value:plan,onChange,onPreview,onShoot,onShootSelected,onJob,assets,jobs,activeRefs,hasAdoptedEffect,identityName,disabled,contextKey}:Props){
  const [selected,setSelected]=useState('');
+ const [selectedForRun,setSelectedForRun]=useState<{planId:string;ids:string[]}>();
+ const runIds=plan&&selectedForRun?.planId===plan.id
+  ?plan.shots.filter(item=>selectedForRun.ids.includes(item.id)).map(item=>item.id):[];
+ function toggleRunShot(planId:string,id:string,checked:boolean){
+  setSelectedForRun(current=>{
+   const ids=current?.planId===planId?current.ids:[];
+   return {planId,ids:checked?[...new Set([...ids,id])]:ids.filter(item=>item!==id)};
+  });
+ }
  const [view,setView]=useState<{key:string;data?:StoryboardPreview;error?:string}>();
  const [previewing,setPreviewing]=useState(false);
  const [full,setFull]=useState(false);
@@ -63,6 +74,7 @@ export function StoryboardEditor({value:plan,onChange,onPreview,onShoot,onJob,as
   if(dest<0||dest>=plan.shots.length)return;
   const shots=[...plan.shots];shots.splice(index,1);shots.splice(dest,0,shot);
   update({shots});
+  setSelected(shot.id);
  }
  function append(){
   if(!plan)return;
@@ -74,6 +86,7 @@ export function StoryboardEditor({value:plan,onChange,onPreview,onShoot,onJob,as
   if(!plan||!shot||plan.shots.length===1)return;
   const shots=plan.shots.filter(s=>s.id!==shot.id);
   update({shots});
+  toggleRunShot(plan.id,shot.id,false);
   setSelected(shots[Math.min(number-1,shots.length-1)].id);
  }
  async function preview(){
@@ -133,13 +146,14 @@ export function StoryboardEditor({value:plan,onChange,onPreview,onShoot,onJob,as
    <details className="storyboard-brief" open>
     <summary>全组设定</summary>
     <p className="storyboard-identity muted">人物卡　{identityName||'未采用'}</p>
+   <StoryboardSharedTools plan={plan} disabled={disabled} onAdopt={next=>update({brief:next.brief})}/>
     <fieldset disabled={disabled}>
      <div className="storyboard-fields">
       <Field label="系列名称"><input value={plan.brief.name} maxLength={storyboardTextLimits.name} onChange={e=>update({brief:{...plan.brief,name:e.target.value}})}/></Field>
       <Field label="全组画幅"><Format value={plan.brief.ratio} inherit="沿用工作台或作品画幅" onChange={ratio=>update({brief:{...plan.brief,ratio}})}/></Field>
      </div>
      <label className="check"><input type="checkbox" checked={plan.brief.ratioLocked} onChange={e=>update({brief:{...plan.brief,ratioLocked:e.target.checked}})}/>锁定全组画幅</label>
-     <Field label="创作命题"><textarea value={plan.brief.theme} rows={2} maxLength={storyboardTextLimits.theme} onChange={e=>update({brief:{...plan.brief,theme:e.target.value}})}/></Field>
+     <Field label="创作命题"><textarea aria-label="全组创作命题" value={plan.brief.theme} rows={2} maxLength={storyboardTextLimits.theme} onChange={e=>update({brief:{...plan.brief,theme:e.target.value}})}/></Field>
      <div className="storyboard-fields">
       {factKeys.map(f=>{
        const fact=plan.brief.facts[f]??{text:'',locked:false};
@@ -156,11 +170,18 @@ export function StoryboardEditor({value:plan,onChange,onPreview,onShoot,onJob,as
     <nav className="storyboard-shots" aria-label="逐镜顺序">
      <ol>{plan.shots.map((s,index)=>{
       const record=latest.get(s.id);
-      return <li key={s.id}><button className="button" type="button" aria-pressed={s.id===shot.id} onClick={()=>setSelected(s.id)}>
+      return <li key={s.id}>
+       {onShootSelected&&<input type="checkbox" aria-label={'选择第 '+(index+1)+' 镜参与生成'} checked={runIds.includes(s.id)}
+        disabled={disabled} onChange={event=>toggleRunShot(plan.id,s.id,event.target.checked)}/>}
+       <button className="button" type="button" aria-pressed={s.id===shot.id} onClick={()=>setSelected(s.id)}>
        <span>{String(index+1).padStart(2,'0')}</span><strong>{s.purpose||'待填写用途'}</strong>{record&&<small>{jobStatusNames[record.status]}</small>}
       </button></li>;
      })}</ol>
-     <button type="button" className="button small" disabled={disabled} onClick={append}>添加镜头</button>
+     <div className="actions">
+      <button type="button" className="button small" disabled={disabled} onClick={append}>添加镜头</button>
+      {onShootSelected&&<button type="button" className="button small" disabled={disabled||!runIds.length}
+       onClick={()=>onShootSelected(runIds)}>{runIds.length?'生成选中的 '+runIds.length+' 镜':'生成选中镜头'}</button>}
+     </div>
     </nav>
     <div className="storyboard-shot">
      <div className="storyboard-heading"><h4>第 {number} 镜</h4><div className="actions">
@@ -215,7 +236,7 @@ export function StoryboardEditor({value:plan,onChange,onPreview,onShoot,onJob,as
      {current?.data&&<section className="storyboard-preview" aria-label="有效预览">
       <h4>有效画幅 {current.data.ratio} · {current.data.identity||'无人物卡'}</h4>
       {!!current.data.owners.length&&<p className="muted">已采用专业设置　{current.data.owners.join('、')}</p>}
-      <p className="muted">实际附件　{current.data.referenceIds.length} 张</p>
+      <p className="muted">拟用参考　{current.data.referenceIds.length} 张</p>
       {!!current.data.referenceIds.length&&<ol className="storyboard-preview-refs">{current.data.referenceIds.map((id,index)=><li key={id+'-'+index}><AssetImage id={id} alt={assets.find(a=>a.id===id)?.name??'已选参考'}/><span>{assets.find(a=>a.id===id)?.name??'已选参考'}</span></li>)}</ol>}
       <div className="actions" aria-label="正文显示">
        <button type="button" className="button small" aria-pressed={!full} onClick={()=>setFull(false)}>精简镜头</button>

@@ -112,3 +112,27 @@ test('continuation batches validate atomically and enqueue independent image gro
   assert.deepEqual((await manager.continueMany([first,second])).map(j=>j.id),jobs.map(j=>j.id));
  }finally{await db.close();}
 });
+
+test('standalone reverse keeps a completed response on original-attempt cancellation; mismatched readback never contacts the bridge',async()=>{
+ const db=new Store('cancel-origin-'+crypto.randomUUID());await db.seed();
+ const observed:string[]=[];
+ const bridge={cancel:async(id:string)=>{observed.push(id);return {state:'done',text:'保留原反推结果'};},
+  query:async(id:string)=>{observed.push(id);return {state:'done',text:'原号核对完成'};}} as unknown as NativeClient;
+ const manager=new JobManager(db,bridge,async()=>DEFAULT_PREFS);
+ const snapshot={mode:'reference' as const,ratio:'auto' as const,count:1,batch:'variants' as const,prompt:'',variables:{},preserve:[]};
+ const record={id:'reverse-job',groupId:'group',kind:'reverse' as const,status:'interrupted' as const,stage:'待核对',snapshot,index:0,
+  nativeReverseId:'first-attempt',createdAt:1,updatedAt:1,resultIds:[]};
+ try{
+  await db.put('jobs',record);
+  await assert.rejects(manager.cancel(record.id,'other-attempt'),/尝试号/);
+  await assert.rejects(manager.reconcile(record.id,'other-attempt'),/尝试号/);
+  assert.deepEqual(observed,[]);
+  await manager.cancel(record.id,record.nativeReverseId);
+  assert.equal((await db.get('jobs',record.id))?.status,'done');
+  assert.equal((await db.get('jobs',record.id))?.reversePrompt,'保留原反推结果');
+  await db.put('jobs',{...record,id:'next-job',nativeReverseId:'second-attempt'});
+  await manager.reconcile('next-job','second-attempt');
+  assert.equal((await db.get('jobs','next-job'))?.status,'done');
+  assert.deepEqual(observed,['first-attempt','second-attempt']);
+ }finally{await db.close();}
+});
