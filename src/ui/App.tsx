@@ -1,3 +1,4 @@
+import {selectWorkbenchView} from './workbench-view';
 import {StoryboardEditor} from './Storyboard';
 import type {ShotBudget} from '../shared/prompt-budget';
 import {PromptBudgetPanel} from './global-creative-agent/PromptBudgetPanel';
@@ -566,7 +567,7 @@ function Workbench(){
  },[state?.assets,state?.creations]);
  if(collapsed)return <div className="collapsed-workbench"><div className="brand-mark"><Icon name="spark" size={26}/></div><h1>映作</h1><p>{state?.jobs.some(job=>ACTIVE_STATUSES.has(job.status))?'创作任务继续运行':'你的创作桌已收起'}</p><button className="primary" onClick={()=>{setCollapsed(false);window.dispatchEvent(new Event('focus'));}}>返回工作台<Icon name="arrow"/></button>{toastRegion}</div>;
  if(!state)return <div className="startup">{minimizeButton}<div className="brand-mark"><Icon name="spark" size={26}/></div><span className="eyebrow">映作 · 人物卡创作工作台</span><h1>{loadError?'工作台暂未连接':'正在打开你的创作桌'}</h1><p>{loadError||'读取本机图片、人物卡和任务记录…'}</p>{loadError&&<button className="primary" onClick={()=>void refresh()}><Icon name="refresh"/>重新连接</button>}{toastRegion}</div>;
- const currentCard=state.cards.find(c=>c.id===state.prefs.quick.characterId&&!c.deletedAt);const source=state.assets.find(a=>a.id===state.draft.sourceId);const gallery=state.assets.filter(a=>!a.deletedAt&&a.kind!=='source'&&(!galleryFavorites||a.favorite)).sort((a,b)=>b.createdAt-a.createdAt);const activeCount=state.jobs.filter(j=>ACTIVE_STATUSES.has(j.status)).length;const latestReverse=state.jobs.filter(j=>j.reversePrompt&&j.snapshot.sourceId===source?.id).sort((a,b)=>b.updatedAt-a.updatedAt)[0];
+ const {currentCard,source,gallery,activeCount,latestReverse}=selectWorkbenchView(state,galleryFavorites);
  const showQueue=state.prefs.panels.queue&&(mobilePanel==='queue'||(mobilePanel!=='gallery'&&queueExpanded));
  function openRailQueue(filter:'all'|'attention'){setQueueFilter(filter);setQueueExpanded(true);if(mobilePanel)setMobilePanel('queue');}
  function closeRailQueue(){setQueueExpanded(false);if(mobilePanel)setMobilePanel(state?.prefs.panels.gallery?'gallery':undefined);}
