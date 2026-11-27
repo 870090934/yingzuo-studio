@@ -21,7 +21,7 @@
 | `AssetDetail` 与 `App.openContinue` | 资产可带作品关系，也可为普通素材。已有作品可在 `Continue` 选择「从这张作品拍一套」。 | 两种资产统一进入同一系列。普通素材不伪造 Creation，已有作品保留历史，方案准备与发送分离。 |
 | `storyboard.preview`、`JobManager.storyboardPreview` | 冻结选镜、画幅、有效正文、已勾参考和已采用块；检查本地图像存在。RPC 经 `enqueueCurrent` 走宿主，补做副作用审查后方可复用给纯读 Agent。 | 明确“当前试算”，图像预演另有权限。预览不证明已上传。禁止把浏览动作接到调度或签批准。 |
 | `makeStoryboardSnapshots`、`freezeStoryboard` | 可接受非空且不重复的 `storyboardShotIds`，严格使用计划顺序，位置是原计划位置。schema 1 的形状及 200,000 字符容量上限先通过，对选择集再做语义重复和镜头校验。锁定的整组画幅/事实拒绝对应覆盖。 | 复用既有选镜和冻结，新通道另验证容量和按次上限。结构化继承/锁、方案修订映射和逐镜资产/参数公开入口待补。不得把屏幕序号用作身份。 |
-| `jobs.createInner/execute/finishInner` | 所选镜各有独立 Job/Snapshot。活动或结果待核对时，防重键使用 `planId + shotId`，跨当前修订仍可能引用旧任务；`groupId` 仅为派发批次。按图准备及上传后提交，分镜只收一张有效图。 | 批次显示每镜新建/复用/待核对结果。归档查原 Job、Creation 和同 attempt 证据，任务记录不随草稿变。新增计划修订不并行重派未知镜。 |
+| `jobs.createInner/execute/finishInner` | 所选镜各有独立 Job/Snapshot。活动或中断镜先按 `planId + shotId` 命中原任务，跨修订且设置 `forceNew` 仍复用原 jobId 和冻结修订。未命中时，仅普通请求可在仍有活动或中断镜的旧批次中按完整指纹复用非换通道重试的任务。按图准备及上传后提交，分镜只收一张有效图。 | 批次分别显示新建、按稳定镜号复用、按指纹复用和待核对。归档查原 Job、Creation 和同 attempt 逐项证据，任务记录不随草稿变。 |
 | `Template`、`Assets/JobDetail/Queue`、`global-agent` | 模板同 ID 存当前修订。作品和任务已有原查看、重试、核对及隐藏，导演 G1–G4 有隔离证据。 | 版本谱系、B08 保存与恢复、B15 检视、B16 可选项目继续走原宿主。系列公共处置经 #115 已有通道，非分类来源仍需适配。 |
 
 ## 固定来源和复用口径
