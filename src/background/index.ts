@@ -1,6 +1,11 @@
 import {ProfessionalReverseAdoption} from './professional-reverse-adoption';
 import {createCodexConsult} from './codex-consult';
 import {createInstalledAgent,isTrustedAgentPage} from './installed-agent';
+import {CategoryReverseHost} from './category-reverse-runtime';
+import {categoryReverseAdapter} from './category-reverse-adapter';
+import {CategoryOverall} from './category-reverse-overall';
+import {CategoryReverseActions,canViewCategoryMaterialAsset,isCategoryReferenceOnly,categoryMaterialTrace,type CategoryImageMeta,type CategoryMaterial} from './category-reverse-actions';
+import {projectCategoryTrace} from '../shared/category-reverse-preview';
 import {snapshotArtNeedsApproval} from '../shared/art-style/recipe';
 import {faceDesignSource} from '../shared/face-morphology';
 import {planLookGeneration} from './look-generation';
@@ -85,7 +90,8 @@ const ready=(async()=>{await applyRequestedEvolinkDefault(chrome.storage.local);
 async function getState():Promise<AppState>{
  const [assets,cards,templates,records,creations,ledger]=await Promise.all([store.all('assets'),store.all('cards'),store.all('templates'),store.all('jobs'),store.all('creations'),workbench.current()]);
  const values:Partial<Pick<AppState,'prefs'|'draft'|'colorRevision'>>=ledger??await chrome.storage.local.get(['draft','colorRevision','prefs'])??{};
- return {lookGeneration:{supported:true,active:Object.values(ledger?.keys??{}).some(k=>k.origin?.kind==='look')},assets,cards,templates,jobs:records,creations,prefs:preferencesWithDefaults(values.prefs as Partial<Preferences>|undefined),
+ const visible=await Promise.all(assets.map(a=>!isCategoryReferenceOnly(a)&&canViewCategoryMaterialAsset(store,a)));
+ return {lookGeneration:{supported:true,active:Object.values(ledger?.keys??{}).some(k=>k.origin?.kind==='look')},assets:assets.filter((_,i)=>visible[i]),cards,templates,jobs:records,creations,prefs:preferencesWithDefaults(values.prefs as Partial<Preferences>|undefined),
   connection:native.connection,draft:values.draft??{},colorRevision:typeof values.colorRevision==='string'?values.colorRevision:''};
 }
 async function add(blob:Blob,name:string,sourceUrl?:string,pageUrl?:string,setDraft=true){
@@ -169,18 +175,39 @@ async function showColorStudio(sourceId?:string){
 }
 const categoryReverseHost=new CategoryReverseHost(store,prefs,categoryReverseAdapter);
 const categoryOverall=new CategoryOverall(store,workbench,id=>categoryReverseHost.getOutput(id));
+const categoryActions=new CategoryReverseActions(workbench,id=>categoryReverseHost.getOutput(id));
 async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  await ready;if(String(m.op).startsWith('web.'))return web.handle(m,sender);if(!await authorized(m,sender))throw new Error('请求来源无效');
  if(m.op==='categoryReverse.request'){
   if(!isTrustedAgentPage(sender))throw Error('分类反推需要在独立工作台中打开');
   const req=m.request;
   if(typeof req?.op!=='string')throw Error('缺少分类反推操作');
+  const scope='categoryReverse:'+chrome.runtime.id;
+  if(req.op==='discover-actions')return categoryActions.discover(req.outputId,req.outputRevision);
+  if(req.op==='preview-actions')return categoryActions.preview(req.rows,scope);
+  if(req.op==='preview-undo-actions')return categoryActions.previewUndo(req.receiptId,req.actionIds,scope);
+  if(req.op==='confirm-actions'||req.op==='undo-actions'){
+   const receipt=req.op==='confirm-actions'?await categoryActions.confirm(req,scope,isTrustedAgentPage(sender)):await categoryActions.undo(req,scope,isTrustedAgentPage(sender));
+   await broadcast();return receipt;
+  }
+  if(req.op==='asset-trace'){
+   const asset=await store.get('assets',req.assetId) as CategoryImageMeta|undefined;
+   if(!asset||asset.deletedAt||!asset.categoryReverseMaterial)return null;
+   if(!await canViewCategoryMaterialAsset(store,asset))throw Error('该素材不可读取');
+   const material=(await store.get('meta',asset.categoryReverseMaterial.key))!.value as CategoryMaterial;
+   const purpose=req.purpose??'view';if(!['view','copy','save-with-asset'].includes(purpose))throw Error('追溯用途无效');
+   const parts=await categoryMaterialTrace(store,material,purpose);
+   const trace=projectCategoryTrace(null,material.outputId,material.outputRevision,purpose).map(r=>({...r,
+    status:parts[r.key]?'available':material.trace?.[r.key]?'restricted':'legacy-missing',text:parts[r.key]}));
+   return {outputId:material.outputId,outputRevision:material.outputRevision,sourceAssetId:material.sourceId,trace};
+  }
   if(req.op.endsWith('-overall')){
    const result=await categoryOverall.handle(req,String(sender.documentId??sender.tab?.id));
    if(req.op==='apply-overall'||req.op==='undo-overall')await broadcast();
    return result;
   }
   if(req.op==='query-operation'){
+   const actions=await categoryActions.query(req.operationId,scope);if(actions)return actions;
    const result=await categoryOverall.query(req.operationId);if(result)return result;
   }
   const result=await categoryReverseHost.handle(req);
@@ -302,7 +329,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
   if(!tab?.id||!/^https?:/.test(tab.url??''))throw new Error('请在网页上点击插件图标，再使用截图选区');await sendOverlay(tab.id,{event:'screenshot'});return true;
  }
  case 'asset.add':return {id:await add(blobFromDataUrl(m.dataUrl),m.name||'本地样片',undefined,undefined,m.setDraft!==false)};
- case 'asset.get':{const a=await store.get('images',m.id);if(!a)throw new Error('找不到图片');return {url:await dataUrl(m.thumbnail?a.thumb:a.blob)};}
+ case 'asset.get':{const meta=await store.get('assets',m.id);if(!meta||!await canViewCategoryMaterialAsset(store,meta))throw Error('图片不可读取');const a=await store.get('images',m.id);if(!a)throw new Error('找不到图片');return {url:await dataUrl(m.thumbnail?a.thumb:a.blob)};}
  case 'draft.save':{const result=await drafts.save({sourceId:m.sourceId,prompt:m.prompt,promptSourceId:m.promptSourceId,inputs:m.inputs,outputs:m.outputs,preparationJobs:m.preparationJobs,storyboard:m.storyboard,batch:m.batch},m.expectedDraft,typeof m.expectedColorRevision==='string'?{expectedRevision:m.expectedColorRevision,apply:m.colorAction==='apply'}:undefined,m.expectedCharacter,m.specialistAdoption);if(result.saved)await broadcast();return result;}
  case 'asset.update':{
   if(!Array.isArray(m.ids)||m.ids.length>1000)throw new Error('请选择有效图片');for(const id of m.ids){const a=await store.get('assets',id);if(!a)continue;const patch=m.patch??{};if(typeof patch.favorite==='boolean')a.favorite=patch.favorite;if(typeof patch.collection==='string')a.collection=patch.collection.slice(0,100);if(Array.isArray(patch.tags))a.tags=patch.tags.filter((t:unknown)=>typeof t==='string').slice(0,30);if('deletedAt'in patch)a.deletedAt=patch.deletedAt?Date.now():undefined;await store.put('assets',a);}await broadcast();return true;
@@ -423,6 +450,3 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  }
 }
 chrome.runtime.onMessage.addListener((m,sender,reply)=>{if(m?.portraitStudio!==1||!m.op)return;void handler(m,sender).then(data=>reply({ok:true,data}),error=>reply({ok:false,error:String(error?.message??error)}));return true;});
-import {CategoryReverseHost} from './category-reverse-runtime';
-import {categoryReverseAdapter} from './category-reverse-adapter';
-import {CategoryOverall} from './category-reverse-overall';

@@ -5,6 +5,7 @@ import type {CategorySelection,CategoryBatch,CategoryAttempt,CategoryChild,Categ
 import type {Preferences,Template} from '../shared/types';
 import {ANALYSIS_FORMAT,parseVisualResult} from '../shared/visual-analysis';
 import type {Store} from './store';
+import {assertCategoryMaterialSend} from './category-reverse-actions';
 import type {ClassifiedAdapter,ClassifiedCall,ClassifiedReturn} from './category-reverse-adapter';
 
 const prefix='categoryReverse:v1:';
@@ -72,6 +73,7 @@ export class CategoryReverseHost {
   const recipe=selection.selectedRecipe;
   const checked=categoryReversePreview({source:source&&!source.deletedAt?source:undefined,categories:selection.categories,globalMode:selection.globalMode,overrides:selection.overrides,
    includeOverallPrompt:selection.includeOverallPrompt,recipe:recipe?{id:recipe.recipeId,version:recipe.revision,name:''}:undefined});
+  if(source)try{await assertCategoryMaterialSend(this.db,[source.id]);}catch{checked.issues.push('该分类素材未获本次发送授权。');}
   const prefs=await this.prefs(), templates:Template[]=selection.includeOverallPrompt?await this.db.all('templates'):[];
   if(selection.includeOverallPrompt&&!templates.some(t=>t.id===recipe?.recipeId&&t.version===recipe.revision&&t.kind==='reverse'&&!t.deletedAt))checked.issues.push('反推配方已变化，请重新选择。');
   const frozen:Frozen={selection,sourceName:source?.name??'',sourceRevision:source?await digest(source.blob):'',calls:[],quotes:[],adapterId:this.adapter?.id,unit:this.adapter?.unit};
@@ -104,6 +106,7 @@ export class CategoryReverseHost {
   const id=key('batch',batchId);await this.db.write([{table:'meta',id,update:row=>{if(!row)throw Error('批次不存在');fn(row.value);return row;}},...extra]);
  }
  private async source(frozen:Frozen){const src=await this.db.asset(frozen.selection.sourceAssetId);
+  await assertCategoryMaterialSend(this.db,[frozen.selection.sourceAssetId]);
   if(!src||src.deletedAt||await digest(src.blob)!==frozen.sourceRevision)throw Error('来源图片已变更');return src.blob;}
  private async run(batchId:string,childId:string,attemptId:string){
   const {batch,frozen}=await this.record(batchId),child=batch.children.find(c=>c.childId===childId)!;
