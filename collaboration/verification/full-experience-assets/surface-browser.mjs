@@ -9,8 +9,9 @@ import {strFromU8,unzipSync} from 'fflate';
 const evidence=process.argv[2];
 const hosted=process.argv.includes('--hosted');
 const verifyIntake=process.argv.includes('--intake');
+const verifyRights=process.argv.includes('--rights');
 const captureOrigin='http://127.0.0.1:8787';
-assert(!verifyIntake||hosted,'--intake 只用于正式 App 的隔离验证');
+assert(hosted||!verifyIntake&&!verifyRights,'--intake 与 --rights 只用于正式 App 的隔离验证');
 assert(evidence,'提供隔离验收目录');
 await mkdir(evidence,{recursive:true});
 const root=await realpath(evidence);
@@ -60,8 +61,9 @@ page.on('pageerror',error=>errors.push(error.message));
 const button=name=>page.getByRole('button',{name,exact:true});
 const click=name=>button(name).click();
 const nav=name=>page.getByRole('navigation',{name:'主导航'}).getByRole('button',{name,exact:true});
+const request=(op,args={})=>page.evaluate(message=>chrome.runtime.sendMessage({portraitStudio:1,...message}),{op,...args});
 async function send(op,args={}){
- const response=await page.evaluate(message=>chrome.runtime.sendMessage({portraitStudio:1,...message}),{op,...args});
+ const response=await request(op,args);
  assert.equal(response?.ok,true,response?.error??op);
  return response.data;
 }
@@ -119,6 +121,73 @@ async function verifyIntakeRoutes(png,localId){
   assert.deepEqual(after.jobs,before.jobs);
   coverage.sourceIntake={sameSourceSameId:true,separateWebAndLocal:true,separateWebPages:true,noDraftOrJobWrite:true};
  }finally{await web.close();}
+}
+async function verifyRightsRoutes(sourceId,classifiedId){
+ const grantKey='category-reverse:grant:isolated-rights';
+ await page.evaluate(async({sourceId,classifiedId,grantKey})=>{
+  const db=await new Promise((resolve,reject)=>{
+   const request=indexedDB.open('portrait-studio-v1');
+   request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);
+  });
+  await new Promise((resolve,reject)=>{
+   const tx=db.transaction(['assets','meta'],'readwrite');
+   const assets=tx.objectStore('assets'),meta=tx.objectStore('meta');
+   const source=assets.get(sourceId),output=assets.get(classifiedId);
+   output.onsuccess=()=>{
+    const item={outputId:'isolated-rights',outputRevision:1,outputSetId:'isolated-rights-set',track:'image',
+     categoryId:'white',sourceId,sourceRevision:source.result.createdAt,assetId:classifiedId,listed:true,
+     callId:'isolated-call',attemptId:'isolated-attempt',digest:'1'.repeat(64),grantRevision:2,revision:1};
+    const marker={key:'category-reverse:material:isolated-rights:1',referenceOnly:false};
+    assets.put({...output.result,name:'权限夹具图片',categoryReverseMaterial:marker});
+    meta.put({id:marker.key,value:item});
+    meta.put({id:grantKey,value:{outputId:item.outputId,outputRevision:item.outputRevision,sourceId,
+     sourceRevision:item.sourceRevision,grantRevision:2,scopes:['localPreview','currentReference','archiveExport']}});
+   };
+   tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error);
+  });
+  db.close();
+ },{sourceId,classifiedId,grantKey});
+ await page.reload();
+ const baseline=await snapshot();
+ const full=(await send('asset.get',{id:sourceId,thumbnail:false})).url;
+ const thumbnail=(await send('asset.get',{id:classifiedId,thumbnail:true})).url;
+ assert.match(full,/^data:image\/png;base64,/);
+ assert.match(thumbnail,/^data:image\/webp;base64,/);
+ assert.equal((await send('asset.download',{id:sourceId})).url,full);
+ assert.equal((await send('asset.colorSource',{id:sourceId})).url,full);
+ assert.equal((await send('asset.get',{id:classifiedId,thumbnail:false})).url,thumbnail);
+ for(const [operation,reason] of [['asset.download',/原图下载.*授权/],['asset.colorSource',/色彩处理授权/],['asset.palette',/色彩处理授权/]]){
+  const result=await request(operation,{id:classifiedId});
+  assert.equal(result.ok,false,operation);
+  assert.match(result.error,reason);
+ }
+ await nav('我的资产').click();
+ const tile=page.locator('[data-asset-id="'+classifiedId+'"]');
+ await tile.getByRole('button',{name:'权限夹具图片',exact:true}).click();
+ const detail=page.getByRole('complementary',{name:'资产详情'});
+ await detail.getByRole('heading',{name:'权限夹具图片',exact:true}).waitFor();
+ for(const buttonName of ['下载原图','用作样片','摄影调色'])
+  assert.equal(await detail.getByRole('button',{name:buttonName,exact:true}).count(),0);
+ assert.deepEqual(await snapshot(),baseline);
+ await send('asset.update',{ids:[classifiedId],patch:{deletedAt:1}});
+ const denied=await request('asset.purge',{id:classifiedId});
+ assert.equal(denied.ok,false);assert.match(denied.error,/来源与收据仍需保留/);
+ assert((await snapshot()).assets.some(asset=>asset.id===classifiedId&&asset.deletedAt));
+ await send('asset.update',{ids:[classifiedId],patch:{deletedAt:null}});
+ await page.evaluate(async grantKey=>{
+  const db=await new Promise((resolve,reject)=>{const open=indexedDB.open('portrait-studio-v1');
+   open.onsuccess=()=>resolve(open.result);open.onerror=()=>reject(open.error);});
+  await new Promise((resolve,reject)=>{
+   const tx=db.transaction('meta','readwrite'),meta=tx.objectStore('meta'),read=meta.get(grantKey);
+   read.onsuccess=()=>meta.put({...read.result,value:{...read.result.value,grantRevision:3,revoked:true}});
+   tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error);
+  });db.close();
+ },grantKey);
+ const revoked=await request('asset.get',{id:classifiedId,thumbnail:false});
+ assert.equal(revoked.ok,false);assert.match(revoked.error,/不可读取/);
+ assert(!(await snapshot()).assets.some(asset=>asset.id===classifiedId));
+ coverage.assetRights={ordinaryOriginalAndDownload:true,classifiedOnlyThumbnail:true,derivativesBlocked:true,
+  hiddenOrdinaryActions:true,receiptProtected:true,revocationBlocked:true};
 }
 async function verifyHosted({ids,pngs,card}){
  await page.evaluate(async({ids,card})=>{
@@ -374,6 +443,7 @@ try{
  if(hosted){
   await verifyHosted({ids,pngs,card});
   if(verifyIntake)await verifyIntakeRoutes(pngs[8],ids[8]);
+  if(verifyRights)await verifyRightsRoutes(ids[10],ids[11]);
  }else{
  await click('重读隔离资料');
 
