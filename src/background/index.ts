@@ -1,3 +1,11 @@
+import {preparationChoices} from './preparation-routing';
+import {changeFunctionSettings,readSettingsReceipt} from './function-settings';
+import {EVOLINK_MODELS,evolinkOptions,probeEvolink} from '../shared/evolink';
+import {saveCharacterWithSources} from './character-source-write';
+import {draftSignature} from '../shared/draft-comparison';
+import {seriesFinalRequest} from './series-final';
+import {seriesFinalOperation} from '../shared/series-final';
+import {imageFunctions,isImageFunction,strictImageOptions,readFunctionDefaults,readPreparationRoutes} from '../shared/function-bindings';
 import {isClassifiedAsset} from '../shared/category-reverse-actions';
 import {readAssetImage,updateAssetMetadata} from './asset-access';
 import {saveSourceAsset} from './asset-intake';
@@ -43,7 +51,7 @@ import {currentCaptureOptions} from './quick-capture';
 import {ChatGPTBridge} from './chatgpt';
 import {preferencesWithDefaults,applyRequestedEvolinkDefault} from './preferences';
 import {markedWebEntry} from '../shared/web-task';
-import {generationInputMasks,normalizeOutputs} from '../shared/preparation';
+import {generationInputMasks,normalizeGenerationInputs,normalizeOutputs} from '../shared/preparation';
 import type {PreparationPlan} from '../shared/preparation-snapshot';
 import type {OverlayPatch} from '../shared/overlay';
 import type {AppState,AssetMeta,CharacterCard,Preferences,Template,CreateRequest,WorkbenchDraft} from '../shared/types';
@@ -230,10 +238,17 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
    return look?[await inspectFrozenBudget(store,look.snapshot)]:jobs.previewBudget(m.request);
   }
   const result=await installedAgent.handle(m,sender);
-  if(m.op==='agent.confirm'&&result&&typeof result==='object'&&'ok' in result&&result.ok)await broadcast();
+  if((m.op==='agent.confirm'||m.op==='agent.undoConfirm')&&result&&typeof result==='object'&&'ok' in result&&result.ok)await broadcast();
   return result;
  }
  switch(m.op){
+ case seriesFinalOperation:{
+  if(!isTrustedAgentPage(sender)||new URL(sender.url!).searchParams.get('standalone')!=='1')
+   throw Error('请从独立工作台的作品页核对正式片');
+  const result=await seriesFinalRequest(store,m.request);
+  if(m.request.op==='select')await broadcast();
+  return result;
+ }
  case 'portraitLook.history':case 'portraitLook.check':case 'portraitLook.dispatch':case 'portraitLook.open':case 'portraitLook.inspect':{
   if(m.schema===2){
    if(m.op==='portraitLook.history')return lookWriter.history(m.creationKey);
@@ -301,7 +316,26 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  }
  case 'job.openWeb':{const j=await store.get('jobs',m.id);const id=j?.nativeId??j?.nativeReverseId;if(j?.snapshot.provider!=='chatgpt'||!id)throw new Error('这条任务尚未打开 ChatGPT 网页');return web.open(id,j.serviceUrl);}
  case 'status':return native.status();
- case 'evolink.status':return native.request('evolink.status',{},150000);
+ case 'functionBindings.recipes':{
+  if(!isTrustedAgentPage(sender))throw Error('请从独立工作台读取配方');
+  return preparationChoices(await store.all('templates'),m.stage);
+ }
+ case 'functionBindings.describe':{
+  if(!isTrustedAgentPage(sender))throw Error('请从独立工作台读取功能绑定');
+  const p=await prefs();
+  return {schema:1,connectionId:'evolink',models:EVOLINK_MODELS,functions:imageFunctions,
+   defaults:readFunctionDefaults(p.functionDefaults??{revision:0,images:{}}),capabilityDefault:evolinkOptions(p.evolink),
+   durableSettingsReceipt:!!await workbench.current(),reverseModel:'gemini-4-neon',probeOp:'evolink.status',quote:null};
+ }
+ case 'functionBindings.probe':{
+  if(!isTrustedAgentPage(sender))throw Error('请从独立工作台显式检查连接');
+  if(m.functionId!=='reverse'&&!isImageFunction(m.functionId))throw Error('未登记的检查功能');
+  if(Object.keys(m).some(k=>!['portraitStudio','op','functionId'].includes(k)))throw Error('连接检查不接受附加参数');
+  const status=await probeEvolink(()=>native.request('evolink.status',{},150000));
+  return {schema:1,functionId:m.functionId,connectionId:'evolink',accountStatus:status.connected?'reachable':'unavailable',
+   ...(m.functionId==='reverse'?{keyConfigured:status.reverseKeyConfigured??null}:{}),modelExecution:'unverified',quote:null};
+ }
+ case 'evolink.status':return probeEvolink(()=>native.request('evolink.status',{},150000));
  case 'open.full':case 'content.showStudio':await openStudio(sender.tab);return true;
  case 'overlay.close':if(sender.tab?.id)await updateOverlay(sender.tab.windowId??0,{enabled:true,mode:'minimized'});return true;
  case 'content.settings':return contentSettings(sender);
@@ -365,7 +399,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
    if(asset?.kind!=='result'||asset.deletedAt||!creation||creation.snapshot.preparation||creation.assetId!==asset.id)throw Error('这张候选作品已不可用，请重新选择');
    faceDesign=faceDesignSource(creation);
   }
-  const c:CharacterCard={...(faceDesign?{faceDesign}:{}),id:old?.id??uid(),name:v.name.trim().slice(0,80),tags:Array.isArray(v.tags)?v.tags.filter((s:unknown)=>typeof s==='string').slice(0,20):[],description:String(v.description??'').slice(0,4000),sourceIds:v.sourceIds,mainSourceId:v.mainSourceId,versions:old?.versions??[],activeVersionId:old?.activeVersionId,referenceAssetIds:v.referenceAssetIds===undefined?old?.referenceAssetIds:[...v.referenceAssetIds],createdAt:old?.createdAt??Date.now(),updatedAt:Date.now()};const saved=await store.mutate('cards',c.id,current=>{
+  const c:CharacterCard={...(faceDesign?{faceDesign}:{}),id:old?.id??uid(),name:v.name.trim().slice(0,80),tags:Array.isArray(v.tags)?v.tags.filter((s:unknown)=>typeof s==='string').slice(0,20):[],description:String(v.description??'').slice(0,4000),sourceIds:v.sourceIds,mainSourceId:v.mainSourceId,versions:old?.versions??[],activeVersionId:old?.activeVersionId,referenceAssetIds:v.referenceAssetIds===undefined?old?.referenceAssetIds:[...v.referenceAssetIds],createdAt:old?.createdAt??Date.now(),updatedAt:Date.now()};const saved=await saveCharacterWithSources(store,c.id,c.sourceIds,current=>{
    const origin=c.faceDesign??current?.faceDesign;
    return {...c,...(origin&&c.sourceIds.includes(origin.assetId)?{faceDesign:origin}:{}),versions:current?.versions??[],activeVersionId:current?.activeVersionId,referenceAssetIds:v.referenceAssetIds===undefined?current?.referenceAssetIds:c.referenceAssetIds};
   });await broadcast();return saved;
@@ -376,6 +410,11 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
   const v=m.template as Template;validateTemplate(v.photography?{...v,photography:undefined}:v);
   const moduleGuards=await checkCurrentPhotography(store,v),old=v.id?await store.get('templates',v.id):undefined;
   const t:Template={id:old?.id??uid(),kind:v.kind,name:v.name.trim().slice(0,80),category:String(v.category??'自定义').slice(0,60),description:String(v.description??'').slice(0,1000),instruction:v.instruction,preserve:v.preserve.map(String).slice(0,30),change:v.change.map(String).slice(0,30),variables:v.variables.map(x=>({key:String(x.key).slice(0,80),required:!!x.required,defaultValue:String(x.defaultValue??'').slice(0,4000)})).slice(0,30),mode:v.mode,count:v.count,ratio:v.ratio,batch:v.batch??'variants',identityStrategy:v.identityStrategy,version:(old?.version??0)+1,sortOrder:old?.sortOrder??Date.now(),isDefault:!!v.isDefault,createdAt:old?.createdAt??Date.now(),updatedAt:Date.now()};
+  if(v.preparationRoutes!==undefined||m.clearPreparationRoutes===true){
+   if(!isTrustedAgentPage(sender)||v.kind!=='generation'||m.clearPreparationRoutes===true&&v.preparationRoutes!==undefined)
+    throw Error('请在独立工作台明确设置或清除加工模型绑定');
+   if(v.preparationRoutes!==undefined)t.preparationRoutes=readPreparationRoutes(v.preparationRoutes);
+  }else if(old?.preparationRoutes)t.preparationRoutes=old.preparationRoutes;
   if(v.photography)t.photography=structuredClone(v.photography);
   if(v.preserveFrom!==undefined){t.preserveFrom=normalizePreserveSelection(v.preserveFrom);t.preserve=[...t.preserveFrom.identity,...t.preserveFrom.reference];}
   if(old&&old.kind!==v.kind)throw new Error('方案类型已变化，请重新打开');
@@ -402,8 +441,68 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
   const p=await prefs();setDefaultTemplate(p,t);await savePrefs(p);await broadcast();return true;
  }
  case 'template.move':{const list=(await store.all('templates')).filter(t=>!t.deletedAt).sort((a,b)=>a.sortOrder-b.sortOrder);const t=list.find(t=>t.id===m.id);if(!t)return false;const own=list.filter(x=>x.kind===t.kind);const i=own.findIndex(x=>x.id===t.id),to=i+(m.direction===-1?-1:1);if(to>=0&&to<own.length){[own[i],own[to]]=[own[to],own[i]];await store.write(own.map((value,sortOrder)=>({table:'templates',value:{...value,sortOrder}})));}await broadcast();return true;}
+ case 'template.adoptExact':{
+  if(!isTrustedAgentPage(sender))throw Error('请从独立工作台确认方案');
+  const target=m.identity;
+  if(!target||!['generation','body'].includes(target.kind)||!Number.isSafeInteger(target.version)||!m.expectedDraft)throw Error('方案采用信息不完整');
+  const draft=await drafts.serialize(async()=>{
+   const current=await workbench.get(['draft','prefs']);
+   const before:WorkbenchDraft=current.draft??{};
+   if(draftSignature(before)!==draftSignature(m.expectedDraft))throw Error('草稿已变化，请重新核对');
+   const template=await store.get('templates',target.id);
+   if(!template||template.deletedAt||template.version!==target.version||template.kind!==target.kind)throw Error('方案版本已变化，请重新选择');
+   const preferences=preferencesWithDefaults(current.prefs);
+   const inputs=normalizeGenerationInputs(before.inputs??preferences.quick.inputs,preferences.quick.mode);
+   if(!before.inputs&&!preferences.quick.characterId)inputs.identity=false;
+   if(template.kind==='body'){
+    if(inputs.parameters?.some(b=>b.id==='female_body'))throw Error('请先在原身材配置器核对并解除当前身材配置');
+    inputs.bodyTemplateId=template.id;
+   }else{
+    inputs.generationRecipeId=template.id;
+    inputs.recipe=true;
+   }
+   const after={...before,inputs};
+   const guards:Parameters<typeof store.write>[0]=[{table:'templates',id:template.id,update:(row:Template|undefined)=>{
+    if(!row||draftSignature(row)!==draftSignature(template))throw Error('方案版本已变化，请重新选择');
+   }}];
+   const override=inputs.parameters?.find(b=>b.id==='photographic_color');
+   if(template.kind==='generation'){
+    if(override?.adoptedPalette)guards.push(adoptionGuard(override.adoptedPalette));
+    else guards.push(...paletteGuards(template.photography?.modules??[]));
+   }
+   await workbench.start();
+   await workbench.set({draft:after},guards,{draft:before});
+   return after;
+  });
+  await broadcast();return draft;
+ }
  case 'template.delete':{const t=await store.get('templates',m.id);if(t){t.deletedAt=Date.now();t.isDefault=false;await store.put('templates',t);const p=await prefs();const next=(await store.all('templates')).find(x=>x.kind===t.kind&&!x.deletedAt);if(p.quick.reverseTemplateId===t.id)p.quick.reverseTemplateId=next?.id??'';if(p.defaultContinueId===t.id)p.defaultContinueId=next?.id??'';if(p.quick.inputs?.bodyTemplateId===t.id)delete p.quick.inputs.bodyTemplateId;if(p.quick.inputs?.generationRecipeId===t.id){delete p.quick.inputs.generationRecipeId;p.quick.inputs.recipe=false;}await savePrefs(p);}await broadcast();return true;}
- case 'prefs.save':{const patch=m.prefs??{};const p=await savePrefs(current=>({...current,...patch,quick:{...current.quick,...patch.quick},panels:{...current.panels,...patch.panels}}));await broadcast();return p;}
+ case 'functionBindings.check':{
+  if(!isTrustedAgentPage(sender))throw Error('请从独立工作台核对原设置');
+  return readSettingsReceipt(workbench,m.operationId);
+ }
+ case 'functionBindings.undo':
+ case 'functionBindings.save':{
+  if(m.operationId!==undefined||m.op==='functionBindings.undo'){
+   if(!isTrustedAgentPage(sender))throw Error('请从独立工作台确认设置');
+   const base={operationId:m.operationId,expectedRevision:m.expectedRevision};
+   const command=m.op==='functionBindings.undo'?{...base,undoOf:m.undoOf}:{...base,functionId:m.functionId,options:m.options};
+   const receipt=await drafts.serialize(()=>changeFunctionSettings(workbench,command));
+   await broadcast();return receipt;
+  }
+  const key:unknown=m.functionId;
+  if(!isImageFunction(key))throw Error('未登记的生图功能');
+  const options=m.options===null?null:strictImageOptions(m.options);
+  const saved=await savePrefs(current=>{
+   const before=current.functionDefaults??{revision:0,images:{}};
+   if(before.revision!==m.expectedRevision)throw Error('功能绑定已更新，请重新核对');
+   const images={...before.images};
+   if(options)images[key]=options;else delete images[key];
+   return {...current,functionDefaults:{revision:before.revision+1,images}};
+  });
+  await broadcast();return saved.functionDefaults;
+ }
+ case 'prefs.save':{const patch=m.prefs??{};if('functionDefaults' in patch)throw Error('请使用功能绑定设置');const p=await savePrefs(current=>({...current,...patch,quick:{...current.quick,...patch.quick},panels:{...current.panels,...patch.panels}}));await broadcast();return p;}
  case 'portraitLook.generationPreview':{
   if(m.schema!==1)throw Error('人像风格生成接口版本不可用');
   return drafts.serialize(async()=>(await planLookGeneration(workbench,m.request))?.preview??null);
@@ -423,7 +522,28 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
   return enqueueCurrent([m.request],()=>jobs.create(m.request));
  }
  case 'job.continueMany':return enqueueCurrent(m.requests,()=>jobs.continueMany(m.requests));
- case 'job.prepare':{const expected=(await workbench.get('draft')).draft??{};const prepared=await enqueueCurrent(m.generateAfter===true?[m.request]:[],()=>jobs.prepare(m.request,normalizeOutputs(m.outputs),m.generateAfter===true),true);if(await drafts.bindPreparationJobs(m.request.sourceId,prepared,expected))await broadcast();return prepared;}
+ case 'job.previewPreparation':{
+  if(!isTrustedAgentPage(sender))throw Error('请从独立工作台预检阶段路由');
+  return jobs.previewPreparation(m.request,normalizeOutputs(m.outputs),m.generateAfter===true,m.routing??{});
+ }
+ case 'job.checkPreparation':{
+  if(!isTrustedAgentPage(sender))throw Error('请从独立工作台核对原操作');
+  const receipt=await jobs.preparationReceipt(m.operationId);
+  return receipt?{operationId:receipt.operationId,previewDigest:receipt.previewDigest,jobIds:receipt.jobIds}:null;
+ }
+ case 'job.prepare':{
+  const outputs=normalizeOutputs(m.outputs),generate=m.generateAfter===true;
+  const requests=generate?[m.request]:[];
+  if(m.routing!==undefined||m.previewDigest!==undefined||m.operationId!==undefined){
+   if(!isTrustedAgentPage(sender))throw Error('请从独立工作台确认阶段路由');
+   return enqueueCurrent(requests,()=>jobs.prepare(m.request,outputs,generate,undefined,m.declaration,
+    {routing:m.routing,previewDigest:m.previewDigest,operationId:m.operationId}),true);
+  }
+  const expected=(await workbench.get('draft')).draft??{};
+  const prepared=await enqueueCurrent(requests,()=>jobs.prepare(m.request,outputs,generate,undefined,m.declaration),true);
+  if(await drafts.bindPreparationJobs(m.request.sourceId,prepared,expected))await broadcast();
+  return prepared;
+ }
  case 'job.regenerate':{
   const c=await store.get('creations',m.creationId);if(!c)throw new Error('找不到原作品');
   const snapshot=structuredClone(c.snapshot);
@@ -437,7 +557,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
   }
   return jobs.create({kind:snapshot.preparation?.kind??'generate',forceNew:true},{...snapshot,count:1,batch:'variants',prompt:c.prompt,parentCreationId:c.id});
  }
- case 'job.cancel':await jobs.cancel(m.id);return true;
+ case 'job.cancel':await jobs.cancel(m.id,m.expectedAttempt);return true;
  case 'job.retry':await jobs.retry(m.id);return true;
  case 'job.switchProvider':{
   const expected:WorkbenchDraft=(await workbench.get('draft')).draft??{};const replacements=await jobs.switchProvider(m.id,m.provider);
@@ -445,7 +565,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
   if(bound.length&&expected.sourceId&&await drafts.bindPreparationJobs(expected.sourceId,bound,expected))await broadcast();
   return replacements;
  }
- case 'job.reconcile':await jobs.reconcile(m.id);return true;
+ case 'job.reconcile':await jobs.reconcile(m.id,m.expectedAttempt);return true;
  case 'job.hide':{await store.mutate('jobs',m.id,j=>{if(!j)throw new Error('找不到任务');return {...j,hidden:!j.hidden};});await broadcast();return true;}
  case 'backup.export':{const bytes=await exportBackup(store,await prefs(),m.scope);return transfers.begin(bytes.length,bytes);}
  case 'backup.uploadBegin':return transfers.begin(m.size);

@@ -42,6 +42,7 @@ export interface TemplateVariable { key: string; required: boolean; defaultValue
 export interface PreserveSelection { identity: string[]; reference: string[] }
 export interface ModificationReference { assetId: string; instruction: string }
 export interface Template {
+  preparationRoutes?: import('./function-bindings').PreparationRoutes;
   photography?:{schema:1;modules:import('./photography-registry').ModuleSelection[]};
   id: string; kind: 'reverse' | 'continue' | 'generation' | 'body'; name: string; description: string; category: string;
   instruction: string; preserve: string[]; change: string[]; variables: TemplateVariable[];
@@ -51,6 +52,8 @@ export interface Template {
 }
 export interface IdentitySnapshot { cardId: string; name: string; versionId?: string; referenceIds: string[]; description: string; portraitAssetId?:string; portraitAssetIds?:string[]; sourceAssetId?:string }
 export interface Snapshot {
+  preparationRecipe?: import('./preparation-recipe').PreparationRecipe;
+  functionBinding?: import('./function-bindings').FrozenImageBinding;
   reverseMode?:'professional';
   professionalReverse?:import('./professional-reverse').ProfessionalProfile;
   /** Local adoption binding. Never sent to a reverse channel. */
@@ -123,6 +126,7 @@ export interface QuickSettings {
   modifications?: string; modificationReferences?: ModificationReference[];
 }
 export interface Preferences {
+  functionDefaults?: import('./function-bindings').FunctionDefaults;
   reverseMode?:'legacy'|'professional';
   paletteMode?:boolean; defaultPalette?:boolean;
   structureNotes?:{label:string;value:string}[];

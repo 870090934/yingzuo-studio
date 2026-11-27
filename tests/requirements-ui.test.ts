@@ -8,6 +8,14 @@ import {builtinLibraries} from '../src/shared/parameter-catalog';
 import {blank} from '../src/shared/configurator';
 import {palette,swatch} from '../src/shared/color/color';
 
+async function waitForUiState(predicate:()=>boolean,description:string){
+ const deadline=Date.now()+3000;
+ while(!predicate()){
+  if(Date.now()>=deadline)assert.fail(description);
+  await new Promise(resolve=>setTimeout(resolve,10));
+ }
+}
+
 async function page(body:string,initialState:unknown={},url='https://extension.test/'){
  // Evaluate only this repository's React components in an in-memory DOM. No browser, website or model is used.
  const code=(await build({stdin:{contents:`import React,{useState} from 'react';import {createRoot} from 'react-dom/client';${body}`,resolveDir:process.cwd(),loader:'tsx'},bundle:true,write:false,format:'iife',platform:'browser',jsx:'automatic',define:{'process.env.NODE_ENV':'"test"'}})).outputFiles[0].text;
@@ -73,6 +81,7 @@ test('optional character does not block prompt sample white or decompose generat
  for(const kind of ['prompt','source','decompose','white'] as const){
   const state=stateFixture();state.draft.inputs={source:kind==='source',recipe:kind==='prompt',identity:true,decompose:kind==='decompose',white:kind==='white',decomposeId:'coat',whiteId:'coat'};
   const p=await page(appHarness,state);try{
+   await waitForUiState(()=>!!p.w.document.querySelector('[aria-label="使用人物卡"]'),'人物卡选择控件未挂载');
    await p.click('[aria-label="使用人物卡"]');assert.equal(p.query('[aria-label="生成"]').disabled,false);
    const column=p.query('[aria-label="人物卡保留：发型"]').closest('fieldset');assert.equal(column.disabled,true);assert.match(column.textContent,/暂不参与/);
    await p.click('[aria-label="生成"]');const req=p.calls.filter(c=>c.op==='job.create').at(-1)?.request;assert.ok(req);assert.equal(req.inputs.identity,false);assert.deepEqual(req.preserveFrom.identity,[]);assert.deepEqual(req.preserveFrom.reference,['构图']);
@@ -952,9 +961,13 @@ test('a result for a replaced source never replaces the current recipe',async()=
 test('per-picture progress is explicitly estimated and its one-second timer stops at terminal states',async()=>{
  const state=stateFixture();const now=Date.now();const job={id:'in-progress',groupId:'g',kind:'generate',status:'generating',stage:'图像工具正在生成',snapshot:state.creations[0].snapshot,index:0,createdAt:now-65000,updatedAt:now-30000,startedAt:now-60000,phaseStartedAt:now-30000,progressPhase:'generating',resultIds:[]} as Job;state.jobs=[job];
  const p=await page(`import {JobProgress} from './src/ui/JobProgress';function Fixture(){const [job,setJob]=useState(window.__state.jobs[0]);window.__setJob=setJob;return <JobProgress job={job}/>;}createRoot(document.getElementById('root')!).render(<Fixture/>);`,state);try{
+  await waitForUiState(()=>p.intervalDelays().includes(1000),'活跃任务的计时器未启动');
   const bar=p.query('[role="progressbar"]');assert.match(p.query('.job-progress').textContent,/约\s*\d+%（估算）/);assert.ok(Number(bar.getAttribute('aria-valuenow'))>0&&Number(bar.getAttribute('aria-valuenow'))<100);assert.deepEqual(p.intervalDelays(),[1000]);
-  for(const status of ['failed','cancelled','interrupted'] as const){(p.w as any).__setJob({...job,status,updatedAt:now});await p.settle();assert.equal(p.intervalDelays().length,0);assert.ok(Number(p.query('[role="progressbar"]').getAttribute('aria-valuenow'))<100);}
-  (p.w as any).__setJob({...job,status:'done',resultIds:['result'],updatedAt:now});await p.settle();assert.equal(p.query('[role="progressbar"]').getAttribute('aria-valuenow'),'100');assert.match(p.query('.job-progress').textContent,/100%/);assert.doesNotMatch(p.query('.job-progress').textContent,/估算/);
+  for(const status of ['failed','cancelled','interrupted'] as const){(p.w as any).__setJob({...job,status,updatedAt:now});
+   await waitForUiState(()=>!!p.w.document.querySelector('.job-progress.'+status)&&p.intervalDelays().length===0,'终态未渲染或计时器未清理：'+status);
+   assert.equal(p.intervalDelays().length,0);assert.ok(Number(p.query('[role="progressbar"]').getAttribute('aria-valuenow'))<100);}
+  (p.w as any).__setJob({...job,status:'done',resultIds:['result'],updatedAt:now});
+  await waitForUiState(()=>!!p.w.document.querySelector('.job-progress.done'),'已完成任务未渲染');assert.equal(p.query('[role="progressbar"]').getAttribute('aria-valuenow'),'100');assert.match(p.query('.job-progress').textContent,/100%/);assert.doesNotMatch(p.query('.job-progress').textContent,/估算/);
  }finally{await p.close();}
 });
 

@@ -1,3 +1,4 @@
+import {retainsSeriesFinalAsset} from './series-final';
 import type {CharacterCard,Creation,GenerationInputs,IdentitySnapshot,Job,Preferences,Snapshot,WorkbenchDraft} from '../shared/types';
 import {categoryCatalogPrefix,type CategoryImageMeta,type CategoryMaterial} from './category-reverse-actions';
 import {lookDraftId,type Ledger} from './look-draft';
@@ -63,7 +64,7 @@ export async function prepareAssetPurge(db:Store,id:string,legacy:DraftContext):
    boundPreparationJobs=new Set(Object.values(context.draft?.preparationJobs??{}));
    if(context.draft?.sourceId===id||inputsUse(context.draft?.inputs,id)||
       inputsUse(context.prefs.quick.inputs,id)||context.prefs.quick.modificationReferences?.some(ref=>ref.assetId===id)||
-      retainedByClassified(rows,id))throw retained();
+      retainedByClassified(rows,id)||retainsSeriesFinalAsset(rows,id))throw retained();
   }},
   {table:'cards',verifyAll:(cards:CharacterCard[])=>{
    if(cards.some(card=>card.mainSourceId===id||card.faceDesign?.assetId===id||card.sourceIds.includes(id)||

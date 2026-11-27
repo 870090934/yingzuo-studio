@@ -2,7 +2,7 @@ import type {Asset} from '../shared/types';
 import {uid} from '../shared/domain';
 import {normalizeImage} from './image-format';
 export const MAX_IMAGE_BYTES=20*1024*1024;
-export async function sha256(bytes:Uint8Array):Promise<string>{const copy=Uint8Array.from(bytes);return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',copy))).map(n=>n.toString(16).padStart(2,'0')).join('');}
+export {sha256} from '../shared/sha256';
 export function bytesToBase64(bytes:Uint8Array):string {let s='';for(let i=0;i<bytes.length;i+=32768)s+=String.fromCharCode(...bytes.subarray(i,i+32768));return btoa(s);}
 export function base64ToBytes(value:string):Uint8Array{return Uint8Array.from(atob(value),c=>c.charCodeAt(0));}
 export async function dataUrl(blob:Blob):Promise<string>{return `data:${blob.type};base64,${bytesToBase64(new Uint8Array(await blob.arrayBuffer()))}`;}

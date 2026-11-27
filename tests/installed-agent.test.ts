@@ -52,6 +52,15 @@ test('I03 saved template and user-confirmed subset use real G2; two windows pres
  const draft=(await store.get('meta',lookDraftId))!.value as Ledger;
  assert.equal(draft.prefs.quick.ratio,'3:4');assert.equal(draft.draft.prompt,'保留我的原文');
  assert.deepEqual(draft.draft.inputs?.parameters?.map(p=>p.id),['camera_variation']);
+ const original={sessionId:a.sessionId,originalOperationId:approval.operationId};
+ assert.equal((await op('undoPreview',original,2)).reason,'DENIED');
+ const reverse=await op('undoPreview',original);assert.deepEqual(reverse.value.applied,receipt.value);
+ const request={...original,operationId:'reverse-once',token:reverse.value.token};
+ const undone=await op('undoConfirm',request);assert.ok(undone.ok);
+ assert.deepEqual(await op('undoCheck',{sessionId:a.sessionId,operationId:request.operationId}),undone);
+ assert.equal((await op('undoPreview',original)).reason,'STALE');
+ assert.equal(((await store.get('meta',lookDraftId))!.value as Ledger).prefs.quick.ratio,'1:1');
+ assert.deepEqual(await store.all('jobs'),[]);
 });
 test('saved template content or reference mask changed after preview invalidates adoption',async()=>{
  const {installed,store,template}=await setup();

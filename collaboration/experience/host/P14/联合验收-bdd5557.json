@@ -1,0 +1,405 @@
+{
+  "source": "bdd555707a535f41d078ad7829a824438a0c25bf",
+  "node": "v24.16.0",
+  "chromium": "148.0.7778.96",
+  "checks": {
+    "passed": 793,
+    "failed": 0,
+    "skipped": 0,
+    "isolatedTimingRuns": 8
+  },
+  "program": {
+    "candidateZip": "707766ee1cc3e5812890e8f61e6f94ab0a5ea1089b07c22d13a2ae6acaead91b",
+    "fileCount": 49,
+    "previousCommit": "82ec1f7c88c88d96b453fc0f1deac2726a323784",
+    "id": "njiggaadepdfngcneidcciogcaiacpnc",
+    "launches": [
+      {
+        "variant": "previous",
+        "id": "njiggaadepdfngcneidcciogcaiacpnc",
+        "version": "0.1.67.4",
+        "worker": "background.js",
+        "workerSha": "790dc96e30948a7cf005a7f781b5f2c6eca7bcc365a5ced2090079f4470ef1e4",
+        "verifiedResources": 48,
+        "frozenPreserved": true,
+        "jobCount": 1,
+        "nativeEnabled": false,
+        "externalRequests": 0
+      },
+      {
+        "variant": "current",
+        "id": "njiggaadepdfngcneidcciogcaiacpnc",
+        "version": "0.1.67.4",
+        "worker": "background.js",
+        "workerSha": "df6bd4d464e5694b3749c717b1be7a896c684acecfb88eff8e181af6b0825e5f",
+        "verifiedResources": 48,
+        "frozenPreserved": true,
+        "jobCount": 1,
+        "nativeEnabled": false,
+        "externalRequests": 0
+      },
+      {
+        "variant": "previous",
+        "id": "njiggaadepdfngcneidcciogcaiacpnc",
+        "version": "0.1.67.4",
+        "worker": "background.js",
+        "workerSha": "790dc96e30948a7cf005a7f781b5f2c6eca7bcc365a5ced2090079f4470ef1e4",
+        "verifiedResources": 48,
+        "frozenPreserved": true,
+        "jobCount": 1,
+        "nativeEnabled": false,
+        "externalRequests": 0
+      },
+      {
+        "variant": "current",
+        "id": "njiggaadepdfngcneidcciogcaiacpnc",
+        "version": "0.1.67.4",
+        "worker": "background.js",
+        "workerSha": "df6bd4d464e5694b3749c717b1be7a896c684acecfb88eff8e181af6b0825e5f",
+        "verifiedResources": 48,
+        "frozenPreserved": true,
+        "jobCount": 1,
+        "nativeEnabled": false,
+        "externalRequests": 0
+      }
+    ]
+  },
+  "pipeline": {
+    "commit": "bdd555707a535f41d078ad7829a824438a0c25bf",
+    "browser": "148.0.7778.96",
+    "manifest": "0.1.67.4",
+    "transport": "test-only local Native bridge; real UI/worker/JobManager/IndexedDB",
+    "sourceId": "1e8c2441-4916-4fae-8f43-6b54c8ecb5da",
+    "first": {
+      "job": "9d0edbd9-6c5a-40dd-823d-b828298280df",
+      "attempt": "c98f2081-b9b7-4119-8554-2d7297e74f71",
+      "creation": "8b64d543-d273-4c15-9da9-08f5238577e6",
+      "template": "ba0d8d5b-34bf-482d-9851-04ff0ec0f10c",
+      "revision": 1,
+      "confirmedInVersionDialog": true,
+      "professional": "camera_variation",
+      "roles": [
+        "source"
+      ]
+    },
+    "continued": {
+      "job": "a3319c09-fa84-4ca6-83fb-df2795e90212",
+      "attempt": "a548eca9-84c0-4f6d-82a1-4cd4a06aa0dd",
+      "creation": "eafdc421-a045-480a-be9b-85f5a03af8c5",
+      "parent": "8b64d543-d273-4c15-9da9-08f5238577e6",
+      "submits": 1,
+      "queries": 2
+    },
+    "fixedPreparation": {
+      "single": "1df7f7c3-320e-4d69-9dbf-f1041552a031",
+      "parallel": [
+        {
+          "kind": "reverse",
+          "jobId": "741a751f-ebc3-48a5-bf6d-b23471f78f8b"
+        },
+        {
+          "kind": "sketch",
+          "jobId": "948b238a-5836-4984-9b99-b2a07b384334"
+        }
+      ],
+      "final": "683b40e5-3d93-4359-bf4b-8c145296e142",
+      "boundSketch": "64308269-254e-4445-8f94-7ffdf9b715dc",
+      "reverseTemplate": {
+        "id": "reverse-photo",
+        "revision": 1
+      }
+    },
+    "jobs": 6,
+    "creations": 5,
+    "attempts": 6,
+    "rejectedWithoutDispatch": [
+      "no-source",
+      "empty-output",
+      "source-missing",
+      "professional-entry",
+      "provider-missing",
+      "arbitrary-dag"
+    ],
+    "externalRequests": 0,
+    "pageErrors": 0,
+    "nativePermission": false,
+    "digests": {
+      "worker": "b2f01fdfffa7750e775ae8763c4a5a904776ad19f97a9024b32a558dd5eccc15",
+      "ui": "0d43d8063670cbb36274eff96f99946d14ab7e216439325073f12590f4f454cc"
+    }
+  },
+  "modelBindings": {
+    "stages": [
+      {
+        "kind": "white",
+        "model": "gpt-image-2",
+        "resolution": "4K",
+        "binding": {
+          "functionId": "white",
+          "revision": 2,
+          "connectionId": "evolink",
+          "level": "function-default"
+        }
+      },
+      {
+        "kind": "sketch",
+        "model": "doubao-seedream-4.5",
+        "resolution": "2K",
+        "binding": {
+          "functionId": "sketch",
+          "revision": 2,
+          "connectionId": "evolink",
+          "level": "function-default"
+        }
+      }
+    ],
+    "resetRevision": 3,
+    "configurationJobsAdded": 0,
+    "oldJobsRetained": 2,
+    "externalRequests": 0,
+    "pageErrors": 0
+  },
+  "workbench": {
+    "base": {
+      "checks": [
+        "P06 三页签键盘切换、最大化保持同草稿、原预算面板",
+        "P09 真库检索与空态，共用镜头配置器，取消保留草稿",
+        "P07 冻结方案和归档图与双侧收起并存，未知通道证据保留，恢复后仍展开原记录",
+        "P07 父作、归档及缺图，收起双侧保留对照，原任务、唯一局改底图、隐藏进行中与待核对",
+        "API 快速配置沿原模型偏好保存，无鉴权检查、调用或费用",
+        "P02 本机搜索与任务通知均使用当前真实 AppState",
+        "P01 快捷定位默认关闭，可改键，编辑焦点不被抢占，零提交",
+        "P13 单样片主控、本地请求预检的实际正文计量和附件、排除及清空重开、三类历史分源、取消零写、选择不自动发送",
+        "P01 三类参考共用选择器内混合格式拖放被拒绝，按非拖放入口仍可选用同栏历史图",
+        "P01 工作台混合拖入有效 PNG 与无效文本，整个操作拒绝且资产与草稿均零写",
+        "P13 原生成按钮经真实 JobManager 冻结两组互反请求，仅使用断开的隔离 Codex 通道",
+        "系列重排按稳定镜头 ID 保留勾选，逐镜预览可读，仅将选中的两镜冻结到原队列"
+      ],
+      "requestSnapshots": [
+        {
+          "mode": "reference",
+          "source": true,
+          "recipe": false,
+          "frozenPromptLength": 0
+        },
+        {
+          "mode": "prompt",
+          "source": false,
+          "recipe": true,
+          "frozenPromptLength": 13
+        }
+      ],
+      "seriesSnapshots": [
+        {
+          "position": 3,
+          "revision": 2,
+          "shotId": "0bdb8ac5-af20-4f57-8931-f7e346758a28"
+        },
+        {
+          "position": 2,
+          "revision": 2,
+          "shotId": "2be8486a-b6bf-4b52-a787-81faf93bbec4"
+        }
+      ],
+      "modelDispatches": 0,
+      "seed": "合成作品资产通过 asset.add 后以本机 IndexedDB 注入有血缘的隔离历史"
+    },
+    "edit": {
+      "manualLateResultPreserved": true,
+      "exactAppend": true,
+      "concurrentChangeRefused": true,
+      "retainedWhenSourceChanged": true,
+      "recipe": {
+        "templateId": "3866c1aa-414b-4c87-874f-0e092768d6ba",
+        "version": 2,
+        "sameVersionOnBothEntries": true,
+        "olderVersionRefused": true,
+        "concurrentVersionAtCommitRefused": true,
+        "draftTextUnchanged": true
+      }
+    },
+    "director": {
+      "name": "P05",
+      "samePlan": "362b3924-37da-493c-8f96-9f153810076c",
+      "revision": 1,
+      "sameDiff": true,
+      "cancelledWithoutWrite": true,
+      "manualParagraphsRetained": true,
+      "receipt": "原操作号 022b075b-05fe-4c25-9c1c-132e8c98c6c7",
+      "undo": {
+        "inverseRatios": [
+          "3:4",
+          "1:1"
+        ],
+        "cancelledWithoutWrite": true,
+        "focusRestored": true,
+        "restoredOnlyAccepted": true,
+        "staleRejectedWithoutWrite": true,
+        "applyReceiptAfterScopeChange": true,
+        "operation": {
+          "operationId": "eb152176-2be2-4605-a2ce-41323348def7",
+          "originalOperationId": "022b075b-05fe-4c25-9c1c-132e8c98c6c7"
+        },
+        "sameIdChecks": 1
+      },
+      "jobsAdded": 0
+    },
+    "formal-reload": {
+      "initialRevision": 1,
+      "replacementRevision": 2,
+      "curatedWithoutMutatingWorks": true,
+      "secondWindowConflictRefused": true,
+      "lostReceiptRecovered": [
+        {
+          "op": "select",
+          "requestId": "a57b7c26-d438-49cd-a0db-e40c958be9b4"
+        },
+        {
+          "op": "check",
+          "requestId": "a57b7c26-d438-49cd-a0db-e40c958be9b4"
+        }
+      ],
+      "resumedAfterReload": true,
+      "queuedJobs": 0
+    }
+  },
+  "assets": {
+    "rights": {
+      "p11": {
+        "localFacets": true,
+        "pageSize": 36,
+        "independentFilters": true,
+        "archivedReference": true,
+        "focusedOriginalTile": true,
+        "mobileDetail": true,
+        "themeTokens": true,
+        "readOnlyBrowse": true,
+        "protectedMixedPurge": true
+      },
+      "p10": {
+        "existingPreviewConfirmed": true,
+        "mainSourceKeptDistinct": true,
+        "explicitEmptyRetained": true,
+        "temporaryBodyUrlsReleased": 3,
+        "unchangedCardZip": true,
+        "noNewJobs": true
+      },
+      "p03": {
+        "officialEntry": true,
+        "sourceSelectThenCloseZeroWrites": true
+      },
+      "retainedSeriesEntry": true,
+      "p13": {
+        "realWhiteHistoryTypeOnly": true,
+        "sourceFilter": true,
+        "selectedWithoutEnablingSend": true,
+        "ordinaryAssetIsNotParent": true,
+        "continueUsesExistingParent": true,
+        "samplePickerCancelZeroWrites": true
+      },
+      "sourceIntake": {
+        "sameSourceSameId": true,
+        "separateWebAndLocal": true,
+        "separateWebPages": true,
+        "noDraftOrJobWrite": true
+      },
+      "classifiedCardSourceDenied": true,
+      "assetRights": {
+        "ordinaryOriginalAndDownload": true,
+        "classifiedOnlyThumbnail": true,
+        "derivativesBlocked": true,
+        "hiddenOrdinaryActions": true,
+        "receiptProtected": true,
+        "revocationBlocked": true
+      }
+    },
+    "zip": {
+      "seriesZip": {
+        "legacyVersion": 1,
+        "archiveVersion": 3,
+        "keptOriginalReceipt": true,
+        "copyHasSeparatePlanAndReplay": true,
+        "invalidArchiveZeroWrite": true,
+        "oldSelectionInRecycleImportable": true
+      }
+    }
+  },
+  "evidence": {
+    "串行工程全量": {
+      "path": "D:/YingzuoStudio/verification/full-experience-spec/joint-bdd5557/full.log",
+      "sha256": "869b8477ae98f107109bdc09b4339fe776dc9a6a212731c65adfa776c136d839"
+    },
+    "历史时序回归-1": {
+      "path": "D:/YingzuoStudio/verification/full-experience-spec/joint-bdd5557/timing-1.log",
+      "sha256": "bdded478300f5bdbdc29db8643a00386e0fffc022089661bd8ea6315607aac13"
+    },
+    "历史时序回归-2": {
+      "path": "D:/YingzuoStudio/verification/full-experience-spec/joint-bdd5557/timing-2.log",
+      "sha256": "9da567a0e8c22e67e842baa1fd672c54239a23b52cf8e4d9ae7d02f7d155dff9"
+    },
+    "历史时序回归-3": {
+      "path": "D:/YingzuoStudio/verification/full-experience-spec/joint-bdd5557/timing-3.log",
+      "sha256": "c5f2235cc7aa1ad32f9c7c1145fa469b5147e05dca3050760266abbc68f58e21"
+    },
+    "历史时序回归-4": {
+      "path": "D:/YingzuoStudio/verification/full-experience-spec/joint-bdd5557/timing-4.log",
+      "sha256": "f9052ad076bd9c57686a4e6b8f7498eb17994fff67296ac2d2c3233eb049d47b"
+    },
+    "历史时序回归-5": {
+      "path": "D:/YingzuoStudio/verification/full-experience-spec/joint-bdd5557/timing-5.log",
+      "sha256": "739b2023f0306d79685bb4dd2cfc4eeb1b1504203fff453e3c580971a9b9ece3"
+    },
+    "历史时序回归-6": {
+      "path": "D:/YingzuoStudio/verification/full-experience-spec/joint-bdd5557/timing-6.log",
+      "sha256": "8606a83827942de2a54260a6c7e12be98e80dc65f99f4325d975558b00c0d7a3"
+    },
+    "历史时序回归-7": {
+      "path": "D:/YingzuoStudio/verification/full-experience-spec/joint-bdd5557/timing-7.log",
+      "sha256": "ed813d268f2ace004369617b767dc7b650ffd7e15e09c015da5bfdc16e06d577"
+    },
+    "历史时序回归-8": {
+      "path": "D:/YingzuoStudio/verification/full-experience-spec/joint-bdd5557/timing-8.log",
+      "sha256": "f4ec8b40004e66496e21208e9cbb27599d8c77d900edf25247d7e4464b07f947"
+    },
+    "base": {
+      "path": "D:/YingzuoStudio/verification/full-experience-fe/joint-bdd5557/base/installed-shell.json",
+      "sha256": "d5ac405bcb8cc7c2a7b8f269e0d4b20ccd67d6df497db66aebafa60fb5cafefd"
+    },
+    "edit": {
+      "path": "D:/YingzuoStudio/verification/full-experience-fe/joint-bdd5557/edit/installed-shell.json",
+      "sha256": "3898df9db2b6f2230f50a9f51792f621fe090a764d851f7f4d8f0b5a71e77e22"
+    },
+    "director": {
+      "path": "D:/YingzuoStudio/verification/full-experience-fe/joint-bdd5557/director/installed-shell.json",
+      "sha256": "75c7e39a8fcd7523d0c7efe712e9a2a11d27fbdf3ef0e226e362bd763330dbdd"
+    },
+    "formal-reload": {
+      "path": "D:/YingzuoStudio/verification/full-experience-fe/joint-bdd5557/formal-reload/installed-shell.json",
+      "sha256": "4f90097cafb336bcd61239c36ac52931b38940cf35f0754e4e316ab74881698c"
+    },
+    "程序切版": {
+      "path": "D:/YingzuoStudio/verification/full-experience-spec/joint-bdd5557/program-roundtrip-by7qKg/verification.json",
+      "sha256": "c9abc459c96a8ac3f41e44df8bcb843fce8b273896f0ef589f142b72f8c25991"
+    },
+    "候选ZIP": {
+      "path": "D:/YingzuoStudio/verification/full-experience-spec/joint-bdd5557/program-roundtrip-by7qKg/candidate.zip",
+      "sha256": "707766ee1cc3e5812890e8f61e6f94ab0a5ea1089b07c22d13a2ae6acaead91b"
+    },
+    "合成通道端到端": {
+      "path": "D:/YingzuoStudio/verification/full-experience-spec/joint-bdd5557/offline-loop-UXjgFF/result.json",
+      "sha256": "5dd0e4ec05f52f211f56b4ec0c8e1b6fdf3a592246bd745f36c7b4098d576af0"
+    },
+    "assets-rights": {
+      "path": "D:/YingzuoStudio/verification/full-experience-assets-final-bdd5557-rights/surface-qzzcEi/result.json",
+      "sha256": "30b050b48e892e0b21954986f7bf6cccf5868e428d7f0fcadbd8c3d3fcb99256"
+    },
+    "assets-zip": {
+      "path": "D:/YingzuoStudio/verification/full-experience-assets-final-bdd5557-zip/surface-fAwAV5/result.json",
+      "sha256": "82e66d711cdca81d5bbe367be71c3ceaecbccfb8768319b19860835b5aff41a7"
+    },
+    "功能模型": {
+      "path": "D:/YingzuoStudio/verification/full-experience-fe/joint-bdd5557/function-models.json",
+      "sha256": "8fc7a872ba95e9919097ba38ec6b40d0e848a94e79f154355d1a0fe94ef79ca9"
+    }
+  }
+}
