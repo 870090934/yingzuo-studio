@@ -20,7 +20,7 @@
 | 持久对话、会话租约与项目 | `src/background/installed-agent.ts#createInstalledAgent`、`global-agent.ts#AgentScope`、`draft.ts#DraftStore`、`store.ts#TABLES`、`preferences.ts` | 临时 Map 会话按窗口、标签和文档，常规对话 React 内存，暂无持久项目／关联。通道 URL 与本地项目区分。保留工作台、对话上下文与授权长期偏好独立，恢复使用公共差异。 |
 | 任务、结果和撤销 | `src/background/jobs.ts#JobManager`、`#job.reconcile`、`src/background/look-write.ts#LookWriter` | 采用和生成分开。回执未知只查原号。撤销按目标后值、代次、来源和当前锁，冻结作品和任务仅查看。旧 Look 撤销不能跨存储用。 |
 | 备份 | `src/background/backup.ts#exportBackup/readBackup/importBackup`，`src/shared/draft-comparison.ts#draftSignature` | 既有 ZIP/草稿比较可参照。新版本、封面、来源和关联需要实际闭包与冲突口径。copy 重映射外部关系；镜内 ID 按同源保存，拒绝跨原作／副本拼接。 |
-| 五栏及独立页 | `src/ui/main.tsx`、`App.tsx#DialogState`、`common.tsx#Modal`、`StudioRail.tsx`、`Queue.tsx`，#114 前端研究 | 一份 App 和业务态，新增顶栏仅切承载。五空间状态、第四栏编辑、第五栏检视见 [B15](B15-workspace/README.md)。前端核真路由、回焦及窄屏，业务确认和调度保持原入口。 |
+| 主导航、五栏与草稿 | `src/ui/main.tsx`、`App.tsx#DialogState/refresh`、`DraftStore.save`、`ReferencePicker`、`global-agent.ts#search_assets`、`Queue`，#114 前端研究 | 当前一个 App、一条现用草稿和原后台队列。四项主导航、三种启动偏好、多草稿目录、跨域搜索和五空间承载见 [B15](B15-workspace/README.md)。属宿主待接，不以现有单条 CAS 或局部搜索冒充支持。业务采用、冻结和调度保持原路径。 |
 | Series Studio 和全局执行 | `App.activeStoryboard/workbenchRequest/submit`、`Continue`、`Storyboard`、`domain.makeStoryboardSnapshots`、`JobManager.createInner/finishInner` | 原「拍一套」及单镜沿旧入口，后端接受真实选镜数组。多选、候选与正式片、锚点依赖、系列方案和资产详情入口待审。[B18](B18-series-studio/README.md) · [共享底栏](B15-workspace/底部全局生成控制栏.md) |
 
 ## 请主开发与 A 资产岗共同裁决
