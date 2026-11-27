@@ -1,0 +1,88 @@
+import type {CharacterCard,Creation,GenerationInputs,IdentitySnapshot,Job,Preferences,Snapshot,WorkbenchDraft} from '../shared/types';
+import {categoryCatalogPrefix,type CategoryImageMeta,type CategoryMaterial} from './category-reverse-actions';
+import {lookDraftId,type Ledger} from './look-draft';
+import type {Store} from './store';
+
+type Operations=Parameters<Store['write']>[0];
+type DraftContext={draft?:WorkbenchDraft;prefs:Pick<Preferences,'quick'>};
+type Meta={id:string;value:unknown};
+const retained=()=>new Error('这张图片仍被草稿、人物卡或创作记录引用，已保留');
+const stale=()=>new Error('图片或引用记录已变化，请刷新后重新操作');
+
+function inputsUse(inputs:GenerationInputs|undefined,id:string){
+ return inputs?.decomposeId===id||inputs?.whiteId===id||inputs?.sketchId===id||
+  inputs?.extraSourceIds?.includes(id)||inputs?.extraDecomposeIds?.includes(id)||inputs?.extraWhiteIds?.includes(id);
+}
+function identityUses(identity:IdentitySnapshot|undefined,id:string){
+ return identity?.referenceIds.includes(id)||identity?.sourceAssetId===id||
+  identity?.portraitAssetId===id||identity?.portraitAssetIds?.includes(id);
+}
+function snapshotUses(snapshot:Snapshot,id:string){
+ return snapshot.sourceId===id||snapshot.initialSourceId===id||inputsUse(snapshot.inputs,id)||
+  identityUses(snapshot.identity,id)||snapshot.additionalIdentities?.some(person=>identityUses(person,id))||
+  snapshot.modificationReferences?.some(entry=>entry.assetId===id)||
+  snapshot.frozenLook?.attachments.some(entry=>entry.asset.id===id);
+}
+function retainedByClassified(rows:Meta[],id:string){
+ return rows.some(row=>{
+  if(row.id.startsWith(categoryCatalogPrefix)){
+   const material=row.value as CategoryMaterial|undefined;
+   return !!material&&(material.assetId===id||
+    material.sourceId===id&&(material.listed||!!material.assetId));
+  }
+  if(row.id.startsWith('categoryReverse:v1:output:')){
+   const output=row.value as {sourceId?:string}|undefined;
+   return output?.sourceId===id;
+  }
+  if(row.id.startsWith('categoryReverse:v1:batch:')){
+   const record=row.value as {batch?:{sourceAssetId?:string;children?:{attempts?:{state:string}[]}[]}}|undefined;
+   return record?.batch?.sourceAssetId===id&&record.batch.children?.some(child=>
+    child.attempts?.some(attempt=>['queued','running','pendingCheck'].includes(attempt.state)));
+  }
+  return false;
+ });
+}
+
+/** Prepare the existing recycle-bin operation. Retention checks and physical removal share one IndexedDB transaction. */
+export async function prepareAssetPurge(db:Store,id:string,legacy:DraftContext):Promise<Operations>{
+ const asset=await db.get('assets',id) as CategoryImageMeta|undefined;
+ if(!asset?.deletedAt)throw new Error('请先移入回收站');
+ if(asset.categoryReverseMaterial)throw new Error('分类素材的来源与收据仍需保留');
+
+ const resultJobIds=new Set((await db.all('jobs')).filter(job=>job.resultIds.includes(id)).map(job=>job.id));
+ const ops:Operations=[
+  {table:'assets',id,update:(current:CategoryImageMeta|undefined)=>{
+   if(!current?.deletedAt||current.deletedAt!==asset.deletedAt||current.creationId!==asset.creationId||
+      current.categoryReverseMaterial)throw stale();
+  }},
+  {table:'meta',verifyAll:(rows:Meta[])=>{
+   const authority=rows.find(row=>row.id===lookDraftId);
+   const context=authority?authority.value as Ledger:legacy;
+   if(!context?.prefs?.quick)throw stale();
+   if(context.draft?.sourceId===id||inputsUse(context.draft?.inputs,id)||
+      inputsUse(context.prefs.quick.inputs,id)||context.prefs.quick.modificationReferences?.some(ref=>ref.assetId===id)||
+      retainedByClassified(rows,id))throw retained();
+  }},
+  {table:'cards',verifyAll:(cards:CharacterCard[])=>{
+   if(cards.some(card=>card.mainSourceId===id||card.sourceIds.includes(id)||
+      card.referenceAssetIds?.includes(id)||card.versions.some(version=>version.assetId===id)))throw retained();
+  }},
+  {table:'jobs',verifyAll:(jobs:Job[])=>{
+   const results=new Set(jobs.filter(job=>job.resultIds.includes(id)).map(job=>job.id));
+   if(jobs.some(job=>snapshotUses(job.snapshot,id)||job.dependencies?.some(dep=>results.has(dep.jobId))||
+      !!asset.creationId&&job.snapshot.parentCreationId===asset.creationId))throw retained();
+   if([...results].some(jobId=>!resultJobIds.has(jobId)))throw stale();
+  }},
+  {table:'creations',verifyAll:(creations:Creation[])=>{
+   if(creations.some(creation=>creation.actualReferenceIds.includes(id)||snapshotUses(creation.snapshot,id)||
+    !!asset.creationId&&(creation.parentId===asset.creationId||creation.id===asset.creationId&&creation.assetId!==id)||
+    creation.assetId===id&&creation.id!==asset.creationId))throw retained();
+  }},
+  {table:'assets',id},
+  {table:'images',id}
+ ];
+ if(asset.creationId)ops.push({table:'creations',id:asset.creationId});
+ for(const jobId of resultJobIds)ops.push({table:'jobs',id:jobId,update:(current:Job|undefined)=>
+  current?.resultIds.includes(id)?{...current,resultIds:current.resultIds.filter(resultId=>resultId!==id)}:undefined});
+ return ops;
+}
