@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "package": [
+    "P10",
+    "P11",
+    "P03"
+  ],
+  "baseline": "8bf95ec54420b1768bcda7d0d7d74dcc9cfc4560",
+  "approval": "perSlicePending",
+  "candidates": [
+    {
+      "id": "P10-M1",
+      "existingComponent": "Characters",
+      "state": "AppState",
+      "mountIntent": [
+        "browse",
+        "pickForWorkbench"
+      ],
+      "returnAnchor": "hostTarget",
+      "write": [
+        "card.save",
+        "card.trash",
+        "prefs.save"
+      ],
+      "externalEffects": []
+    },
+    {
+      "id": "P10-M2",
+      "existingComponent": "BodyViewReview",
+      "persistentFields": [],
+      "originalViews": [
+        "front",
+        "45",
+        "90"
+      ],
+      "temporaryViews": [
+        "front",
+        "side",
+        "back"
+      ],
+      "temporaryIdentity": [
+        "cardId",
+        "updatedAt",
+        "identity",
+        "purpose"
+      ],
+      "write": [
+        "card.confirm"
+      ],
+      "separateExistingJob": "job.create(kind=character)"
+    },
+    {
+      "id": "P10-M3",
+      "existingComponent": "FaceDesigner",
+      "existingWrite": [
+        "card.save"
+      ],
+      "requiredOrigin": [
+        "assetId",
+        "creationId",
+        "explicitCandidateSelection"
+      ],
+      "disallow": [
+        "existingCardReplacement",
+        "automaticCandidateAdoption"
+      ]
+    },
+    {
+      "id": "P11-M1",
+      "existingComponent": "Assets",
+      "state": "AppState",
+      "scrollHost": "explicitHTMLElementFromP02WithLegacyModalFallback",
+      "returnAnchor": "assetTileOrSearch"
+    },
+    {
+      "id": "P11-M2",
+      "existingComponent": "ReferencePicker",
+      "targetSlots": [
+        "source",
+        "decompose",
+        "white",
+        "sketch"
+      ],
+      "commit": "draft.save",
+      "guards": [
+        "assetId",
+        "referenceRole",
+        "expectedDraft",
+        "mountActive"
+      ],
+      "source": "existingLocalOnly"
+    },
+    {
+      "id": "P03-M1",
+      "existingComponent": "CategoryReversePanel",
+      "existingRpc": "categoryReverse.request",
+      "actions": [
+        "saveAsset",
+        "referenceImage",
+        "adoptParameters"
+      ],
+      "optionalImageTargets": [
+        "white",
+        "sketch"
+      ],
+      "coord": [
+        "outputSetId",
+        "outputId",
+        "outputRevision",
+        "track"
+      ],
+      "confirmation": [
+        "previewId",
+        "previewDigest",
+        "operationId"
+      ],
+      "reconcile": "query-operation"
+    }
+  ],
+  "authority": {
+    "candidateMountDoesNotAuthorize": true,
+    "classificationViewAndExportSeparate": true,
+    "ordinaryLegacyPickerMayEnableSend": true,
+    "classifiedBindingEnablesSending": false,
+    "agent": "existingScopedRead",
+    "outgoingChecks": [
+      "actualAssetId",
+      "role",
+      "modelSend",
+      "contentSha256WhenRequired",
+      "sourceGrantRevision"
+    ],
+    "externalCoord": [
+      "sourceId",
+      "collection",
+      "entryId",
+      "catalogDigest",
+      "adapterVersion",
+      "viewId",
+      "grantRevision"
+    ]
+  },
+  "blocked": [
+    "newBodyOrExpressionProduction",
+    "permanentFullBodyOrN2",
+    "externalBytesAndProviderRights",
+    "singleExternalImagePerShot",
+    "externalAndClassifiedExportWithoutProof",
+    "initialReferenceOnlyWithoutStorage",
+    "realClassifiedProviderQuoteAndAuthorization"
+  ]
+}
