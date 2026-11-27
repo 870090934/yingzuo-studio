@@ -149,6 +149,8 @@
 
 .experience-activity ul { display:grid;gap:6px;padding:0;list-style:none; }
 .experience-activity ul .button { max-inline-size:100%;text-align:start;overflow-wrap:anywhere; }
+.prompt-load-diff section { min-inline-size:0; }
+.prompt-load-diff .prompt-record { white-space:pre-wrap;overflow-wrap:anywhere;max-block-size:300px;overflow:auto; }
 @media (forced-colors:active) {
   .yz-experience :is(button,select,a,input,textarea,summary,.yz-x-divider):focus-visible { outline-color:Highlight; }
   .yz-experience :is(button[aria-current="page"],button[aria-pressed="true"]) { border-color:Highlight; }
