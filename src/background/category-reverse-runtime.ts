@@ -18,7 +18,7 @@ type Grant='localPreview'|'catalogSave'|'currentReference'|'parameterAdopt'|'arc
 export interface ClassifiedOutput {
  outputId:string;outputRevision:1;childId:string;outputSetId:string;track:CategoryTrack;categoryId:string;
  sourceId:string;sourceRevision:string;sourceName:string;attemptSource:'offline-synthetic';
- grants:Grant[];grantRevision:string;attemptId:string;callId:string;trace:CategoryTraceProjection;
+ grants:Grant[];grantRevision:number;attemptId:string;callId:string;trace:CategoryTraceProjection;
  observations?:ReturnType<typeof validateCategoryText>['observations'];text?:string;image?:Blob;
 }
 interface Frozen {
@@ -43,7 +43,17 @@ export class CategoryReverseHost {
   return new Promise<T[]>((resolve,reject)=>{const req=db.transaction('meta').objectStore('meta').getAll(IDBKeyRange.bound(start,start+'\uffff'));
    req.onsuccess=()=>resolve((req.result as Meta[]).map(row=>row.value as T));req.onerror=()=>reject(req.error);});
  }
- async getOutput(id:string){return this.read<ClassifiedOutput>('output',id);}
+ async getOutput(id:string){
+  const output=await this.read<ClassifiedOutput>('output',id);if(!output)return;
+  const row=await this.db.get('meta','category-reverse:grant:'+id);
+  const grant=row?.value as {outputId:string;outputRevision:number;sourceId:string;sourceRevision:string;grantRevision:number;scopes:Grant[];revoked?:boolean;expiresAt?:number}|undefined;
+  if(!grant||grant.revoked||grant.outputId!==id||grant.outputRevision!==output.outputRevision||grant.sourceId!==output.sourceId||
+     grant.sourceRevision!==output.sourceRevision||grant.grantRevision<output.grantRevision||!Array.isArray(grant.scopes)||
+     !grant.scopes.includes('localPreview')||(grant.expiresAt!==undefined&&grant.expiresAt<=Date.now()))return;
+  const current=await this.db.asset(output.sourceId);
+  if(!current||current.deletedAt||await digest(current.blob)!==output.sourceRevision)return;
+  return {...output,grantRevision:grant.grantRevision,grants:[...grant.scopes]};
+ }
  private remember(preview:Preview){for(const [id,p] of this.previews)if(p.expires<Date.now())this.previews.delete(id);this.previews.set(preview.id,preview);}
  private async plan(selection:CategorySelection){
   if(!Array.isArray(selection.categories)||selection.categories.length>10||!['text','image','both'].includes(selection.globalMode)||
@@ -102,14 +112,20 @@ export class CategoryReverseHost {
   if(result.state==='succeeded')try{
    const outputId=uid(),access={view:call.instruction,copy:call.instruction,'save-with-asset':call.instruction};
    output={outputId,outputRevision:1,childId,outputSetId:child.outputSetId,categoryId:call.categoryId,track:call.track,sourceId:batch.sourceAssetId,sourceName:frozen.sourceName,sourceRevision:frozen.sourceRevision,attemptId,callId:original.callId,attemptSource:this.adapter!.id,
-    grants:['localPreview','catalogSave','currentReference','parameterAdopt','archiveExport'],grantRevision:'offline-v1',trace:{outputId,outputRevision:1,attemptId,parts:{originalInstruction:{attemptId,status:'available',disclosed:access},submittedPrompt:part(result,'submittedPrompt',attemptId),returnedDescription:part(result,'returnedDescription',attemptId)}}};
-   if(call.track==='image'){if(!result.image?.size||!result.image.type.startsWith('image/'))throw Error('未返回图片');output.image=result.image;}
+    grants:['localPreview','catalogSave','currentReference','parameterAdopt','archiveExport'],grantRevision:1,trace:{outputId,outputRevision:1,attemptId,parts:{originalInstruction:{attemptId,status:'available',disclosed:access},submittedPrompt:part(result,'submittedPrompt',attemptId),returnedDescription:part(result,'returnedDescription',attemptId)}}};
+   if(call.track==='image'){
+    if(!result.image?.size||!['image/png','image/jpeg','image/webp'].includes(result.image.type))throw Error('未返回可用图片');
+    if(typeof createImageBitmap==='function'){const decoded=await createImageBitmap(result.image);decoded.close();}
+    output.image=result.image;
+   }
    else if(call.categoryId==='overall'){const parsed=parseVisualResult(result.raw??'');if(!result.raw?.trim()||(!parsed&&call.instruction.includes(ANALYSIS_FORMAT)))throw Error('整体反推正文无效');output.text=parsed?.prompt??result.raw;}
    else {const parsed=validateCategoryText(call.categoryId,result.raw??'',{originalInstruction:call.instruction,submittedPrompt:result.submittedPrompt});output.text=parsed.text;output.observations=parsed.observations;}
   }catch(e){output=undefined;result={...result,state:'failed',error:e instanceof Error?e.message:'输出格式无效'};}
   await this.change(batchId,row=>{const a=this.find(row,childId,attemptId);if(a.state!=='running')throw Error('原尝试状态已变化');
    a.state=result.state;a.charged=result.charged;if(result.error)a.error=result.error;if(output)a.outputId=output.outputId;
-  },output?[{table:'meta',value:{id:key('output',output.outputId),value:output}}]:[]);
+  },output?[{table:'meta',value:{id:key('output',output.outputId),value:output}},{table:'meta',value:{id:'category-reverse:grant:'+output.outputId,value:{
+   outputId:output.outputId,outputRevision:output.outputRevision,sourceId:output.sourceId,sourceRevision:output.sourceRevision,
+   grantRevision:output.grantRevision,scopes:output.grants}}}]:[]);
  }
  private find(row:BatchRecord,childId:string,attemptId:string){const a=row.batch.children.find(c=>c.childId===childId)?.attempts.find(a=>a.attemptId===attemptId);if(!a)throw Error('尝试不存在');return a;}
  private async replay(op:string,signature:string){requireId(op);const original=await this.read<Operation>('operation',op);if(!original)return;
@@ -171,6 +187,7 @@ export class CategoryReverseHost {
    case 'query-operation':{const record=await this.read<Operation>('operation',req.operationId);return record?{batchId:record.batchId,operationId:record.operationId}:null;}
    case 'output-read':{const record=await this.getOutput(req.outputId);if(!record||record.outputRevision!==req.outputRevision||record.sourceId!==req.sourceAssetId||!record.grants.includes('localPreview'))throw Error('该结果不可读取');
     const src=await this.db.get('assets',record.sourceId);if(!src||src.deletedAt)throw Error('来源已失效');
+    if(req.purpose==='save-with-asset'&&!record.grants.includes('catalogSave'))throw Error('没有随素材保存的权限');
     let imageUrl:string|undefined;if(record.image&&(!req.purpose||req.purpose==='view')){const reader=new FileReader();imageUrl=await new Promise<string>((resolve,reject)=>{reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(reader.error);reader.readAsDataURL(record.image!);});}
     return {text:record.text,imageUrl,outputId:record.outputId,outputRevision:record.outputRevision,categoryId:record.categoryId,trace:projectCategoryTrace(record.trace,record.outputId,record.outputRevision,req.purpose??'view')};}
    default:throw Error('未知分类反推操作');

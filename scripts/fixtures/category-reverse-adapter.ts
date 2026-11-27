@@ -1,6 +1,6 @@
 import type {ClassifiedAdapter} from '../../src/background/category-reverse-adapter';
 import templates from '../../collaboration/specifications/category-reverse-intake/v1/professional/templates.json';
-const png='iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/2n8AAAAASUVORK5CYII=';
+const png='iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAEklEQVQImWNYffb96rPvGSAUAEJCCZ0WY1CJAAAAAElFTkSuQmCC';
 export const categoryReverseAdapter:ClassifiedAdapter={
  id:'offline-synthetic',unit:'本地合成单位',
  quote:()=>1,
