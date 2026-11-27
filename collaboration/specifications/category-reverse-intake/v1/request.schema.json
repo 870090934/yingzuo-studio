@@ -928,6 +928,28 @@
         "previewId",
         "previewDigest"
       ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "outputId",
+        "outputRevision"
+      ],
+      "properties": {
+        "op": {
+          "const": "discover-actions"
+        },
+        "outputId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outputRevision": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
     }
   ]
 }

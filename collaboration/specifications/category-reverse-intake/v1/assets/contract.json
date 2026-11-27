@@ -152,6 +152,7 @@
   },
   "batchActions": {
     "operations": [
+      "discover-actions",
       "preview-actions",
       "confirm-actions",
       "preview-undo-actions",
@@ -185,6 +186,11 @@
       "referenceImage": "referenceTarget.{targetId,targetRevision}",
       "adoptParameters": "parameterTarget.{targetId,targetRevision,keys[]}",
       "saveAsset": "host resolves catalog collection, permission and revision; never trusts client destination"
+    },
+    "sharedEffects": {
+      "mutationGroupId": "one actual target change with all contributing actionIds and source coordinates",
+      "partialUndo": "reject incomplete group before issuing approval",
+      "alreadyPresent": "receipt with no target mutation and no authority to roll back that value"
     }
   },
   "defaultChoice": {

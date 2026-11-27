@@ -368,7 +368,8 @@
         "otherSources",
         "frozenTasks",
         "sharedAssets"
-      ]
+      ],
+      "sharedEffect": "indivisible target mutation group; reject any incomplete selection, including a single contributor; already-present cannot revert the target"
     },
     "accept": {
       "availability": "removed; retained below for historical spec comparison only, not present in request schema",
@@ -377,6 +378,18 @@
         "reference",
         "save-and-reference"
       ]
+    },
+    "discoverActions": {
+      "required": [
+        "outputId",
+        "outputRevision"
+      ],
+      "writes": 0,
+      "modelCalls": 0,
+      "issuesApproval": false,
+      "scope": "authenticated current workspace and current draft",
+      "returns": "only currently disclosable capabilities, resolved targetId/targetRevision, keys and permitted uses, availability and reasons",
+      "refresh": "read again on target, scope, permission or output changes; discovery is not a grant"
     }
   },
   "attemptStates": {

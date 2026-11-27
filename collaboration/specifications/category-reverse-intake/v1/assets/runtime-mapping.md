@@ -34,3 +34,5 @@
 - [#104](https://github.com/870090934/yingzuo-studio/pull/104) 证据 `e26dca58fbcbbf079b0b5e48c70d8588b1f55efa` 只证明隔离候选旧新 ZIP 往返、图片哈希、旧草稿和旧历史的回读。新分类/来源授权/撤销/临时图生命周期仍待实现后回归。
 
 主包新版提案为 `preview-actions/confirm-actions/preview-undo-actions/undo-actions`。每项 `rows[]` 绑定 `outputId/outputRevision`、`targetId` 及目标修订，值为独立的 `selections:{saveAsset:boolean,referenceImage:boolean,adoptParameters:boolean}`。专业采用另含逐键选中清单。旧 `disposition` 收据只读。见 [双向联动增量](bidirectional-adoption.md)，专业库 ID 继续从基线读取。
+
+首次打开先 `discover-actions(outputId, outputRevision)` 读取可披露目标及版本，用户选定后才作批量预览。已打开发送的槽位换成不同图时，单纯引用必须阻断。共同写入的 mutationGroupId 须整组撤销；只选一个贡献项则零写并保留其他来源。already-present 无字段回滚权。详见[完整裁决](../bidirectional.md)。

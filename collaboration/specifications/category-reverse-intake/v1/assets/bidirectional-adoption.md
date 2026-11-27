@@ -41,3 +41,5 @@
 现有 `professionalReverse.preview/apply`、草稿 CAS 和 owner 预览可复用检查语义，不能直接接收新分类输出并冒称具备批量原子收据。当前分类没有可复用的通用 adopt 批量或撤销接口。旧 `selectReference` 可验证白模和线稿槽，旧 `loadPrompt` 可载入画面正文但可能切换主样片，旧任务监听可能自动回填。对新面板的采用和撤销仍需专用回执及明确来源隔离。权利记录和三种动作在备份中需要一同核对引用闭包；保持旧收据原来的动作和证据，旧 `disposition` 只作历史可读，不回填成已确认专业采用，不为复用而重发。需要同版本读写和旧版可诊断的缩减副本时，再验证许可及实存关系。
 
 验收见 [ACI45–ACI54](actions-acceptance.csv)。本轮无产品测试、生产写入、集成或安装。
+
+首次打开先 `discover-actions(outputId, outputRevision)` 读取可披露目标及版本，用户选定后才作批量预览。已打开发送的槽位换成不同图时，单纯引用必须阻断。共同写入的 mutationGroupId 须整组撤销；只选一个贡献项则零写并保留其他来源。already-present 无字段回滚权。详见[完整裁决](../bidirectional.md)。
