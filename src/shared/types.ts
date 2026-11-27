@@ -51,6 +51,7 @@ export interface Template {
 }
 export interface IdentitySnapshot { cardId: string; name: string; versionId?: string; referenceIds: string[]; description: string; portraitAssetId?:string; portraitAssetIds?:string[]; sourceAssetId?:string }
 export interface Snapshot {
+  preparationRecipe?: import('./preparation-recipe').PreparationRecipe;
   functionBinding?: import('./function-bindings').FrozenImageBinding;
   reverseMode?:'professional';
   professionalReverse?:import('./professional-reverse').ProfessionalProfile;
