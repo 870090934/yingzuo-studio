@@ -12,6 +12,11 @@ export function readDisplayTheme():ExperienceTheme{
  return value==='dark'||value==='light'?value:'system';
 }
 
+export function readGenerationShortcut(){
+ const value=readPreference('generationShortcut');
+ return value==='KeyG'||value==='KeyJ'?value as 'KeyG'|'KeyJ':'off' as const;
+}
+
 export function saveDisplayPreference(key:string,value:unknown){
  try{localStorage.setItem(prefix+key,JSON.stringify(value));}
  catch{/* Display choices still apply in memory when storage is unavailable. */}
