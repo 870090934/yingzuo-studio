@@ -64,13 +64,14 @@ function TransactionDiff({rows,inverse=false}:{rows:readonly DiffRow[];inverse?:
   </section>)}</div>;
 }
 
-function Confirmation({title,summary,confirmLabel,children,cancel,commit,fallback}:{
-  title:string;summary:string;confirmLabel:string;children:ReactNode;cancel:()=>void;commit:()=>void;fallback:RefObject<HTMLElement|null>;
+function Confirmation({title,summary,confirmLabel,children,cancel,commit,fallback,returnFocus}:{
+  title:string;summary:string;confirmLabel:string;children:ReactNode;cancel:()=>void;commit:()=>void;
+  fallback:RefObject<HTMLElement|null>;returnFocus?:RefObject<HTMLButtonElement|null>;
 }){
   const dialog=useRef<HTMLDialogElement>(null),cancelButton=useRef<HTMLButtonElement>(null);
   const heading=useId(),description=useId();
   useLayoutEffect(()=>{
-    const element=dialog.current!,opener=element.ownerDocument.activeElement;
+    const element=dialog.current!,opener=returnFocus?.current??element.ownerDocument.activeElement;
     element.showModal();
     cancelButton.current?.focus();
     return ()=>{
@@ -81,7 +82,7 @@ function Confirmation({title,summary,confirmLabel,children,cancel,commit,fallbac
       }
       fallback.current?.focus({preventScroll:true});
     };
-  },[fallback]);
+  },[fallback,returnFocus]);
   return <dialog className="creative-agent-tx-dialog" ref={dialog} aria-labelledby={heading} aria-describedby={description}
     onCancel={event=>{event.preventDefault();event.stopPropagation();cancel();}}>
     <h3 id={heading}>{title}</h3>
@@ -122,6 +123,7 @@ function UndoReview({receipt,port,available,fallback}:{
   receipt:TransactionReceipt;port:DirectorUndoTransactions;available:boolean;fallback:RefObject<HTMLHeadingElement|null>;
 }){
   const originalId=receipt.operationId;
+  const previewButton=useRef<HTMLButtonElement>(null);
   const active=useRef<object|undefined>(undefined);
   const [busy,setBusy]=useState(false);
   const [preview,setPreview]=useState<DirectorUndoPreview>();
@@ -195,7 +197,7 @@ function UndoReview({receipt,port,available,fallback}:{
   }
 
   return <section aria-label="本次采用的撤销">
-    {!operation&&<button type="button" className="button" disabled={!available||busy} onClick={prepare}>预检撤销本次采用</button>}
+    {!operation&&<button type="button" className="button" ref={previewButton} disabled={!available||busy} onClick={prepare}>预检撤销本次采用</button>}
     {operation?.stage==='submitting'&&<p role="status">正在撤销 · 撤销操作号 {operation.approval.operationId}</p>}
     {operation?.stage==='unknown'&&<>
       <p role="status">撤销结果待核对 · 撤销操作号 {operation.approval.operationId}</p>
@@ -206,7 +208,7 @@ function UndoReview({receipt,port,available,fallback}:{
       <p>撤销操作号 {operation.receipt.operationId}</p>
     </>}
     {notice&&<p role="status">{notice}</p>}
-    {available&&preview&&<Confirmation title="确认撤销本次采用" confirmLabel="确认撤销本次采用" fallback={fallback}
+    {available&&preview&&<Confirmation title="确认撤销本次采用" confirmLabel="确认撤销本次采用" fallback={fallback} returnFocus={previewButton}
       summary={`原操作号 ${originalId} · 恢复本次采用的 ${preview.applied.rows.length} 项。`}
       cancel={()=>{setPreview(undefined);setNotice('已取消撤销预检。');}} commit={commit}>
       <TransactionDiff rows={preview.applied.rows} inverse/>
