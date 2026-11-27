@@ -566,7 +566,7 @@ function Workbench(){
     if(!view){await refresh(true);throw Error('人像风格草稿已变化，请重新点击生成');}
     setLookReview({request,view});return;
    }
-   const jobs=await rpc<Job[]>(kind==='generate'?'job.create':'job.prepare',kind==='generate'?{request}:{request,outputs:currentOutputs(),generateAfter:kind==='pipeline',...(experienceWindow?{declaration:preparationRecipe(currentOutputs(),kind==='pipeline',request.reverseTemplateId,current.templates,current.prefs)}:{})});
+   const jobs=await rpc<Job[]>(kind==='generate'?'job.create':'job.prepare',kind==='generate'?{request}:{request,outputs:currentOutputs(),generateAfter:kind==='pipeline',...(experienceWindow?{declaration:await preparationRecipe(currentOutputs(),kind==='pipeline',request.reverseTemplateId,current.templates,current.prefs)}:{})});
    for(const job of jobs)if(job.kind==='reverse'||job.kind==='quick')reverseStarted.current.set(job.id,submittedRevision);
    if(kind!=='generate')await refresh(true);
    void flushDraft().catch(()=>{});notify(kind==='prepare'?'所选输出已加入队列，完成后放入配方与参考栏位':kind==='pipeline'?'一键生成已加入队列，将等待本次输出后自动生成成片':request.storyboard?'本次对应 '+jobs.length+' 镜任务，可查看各镜进度':`已加入 ${jobs.length} 张创作任务`);

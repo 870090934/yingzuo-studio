@@ -251,15 +251,17 @@ test('declared preparation stages execute on the registered adapter and reject s
  try{
   const request={kind:'generate' as const,provider:'codex' as const,sourceId:'source',reverseTemplateId:'reverse-photo'};
   const outputs=['reverse','sketch'] as const;
-  const declaration=preparationRecipe([...outputs],false,request.reverseTemplateId,await db.all('templates'),prefs);
+  const declaration=await preparationRecipe([...outputs],false,request.reverseTemplateId,await db.all('templates'),prefs);
   for(const invalid of [{...declaration,adapter:'unknown'},{...declaration,steps:[]}]){
    await assert.rejects(manager.prepare(request,[...outputs],false,undefined,invalid),/配方/);
   }
   const template=(await db.get('templates','reverse-photo'))!;
+  await db.put('templates',{...template,name:template.name+'（同修订更名）'});
+  await assert.rejects(manager.prepare(request,[...outputs],false,undefined,declaration),/配方/);
   await db.put('templates',{...template,version:template.version+1});
   await assert.rejects(manager.prepare(request,[...outputs],false,undefined,declaration),/配方/);
   assert.deepEqual(await db.all('jobs'),[]);assert.deepEqual(sent,[]);
-  const fresh=preparationRecipe([...outputs],false,request.reverseTemplateId,await db.all('templates'),prefs);
+  const fresh=await preparationRecipe([...outputs],false,request.reverseTemplateId,await db.all('templates'),prefs);
   const jobs=await manager.prepare(request,[...outputs],false,undefined,fresh);
   assert.equal(jobs.length,2);for(const j of jobs)assert.deepEqual(j.snapshot.preparationRecipe,fresh);
   await until(async()=>(await db.all('jobs')).every(j=>j.status==='done'));
