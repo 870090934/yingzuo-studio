@@ -244,13 +244,18 @@ try{
     await history.click();
     await panel.getByRole('button',{name:/查看处置回执/}).first().click();
     await panel.getByRole('region',{name:'处置回执'}).waitFor();
-    const undoOptions=panel.getByRole('region',{name:'处置回执'}).getByRole('checkbox');
+    const reopenedReceipt=panel.getByRole('region',{name:'处置回执'});
+    const priorHeading=await reopenedReceipt.getByRole('heading').innerText();
+    const undoOptions=reopenedReceipt.getByRole('checkbox');
     for(const checkbox of await undoOptions.all())await checkbox.check();
     await panel.getByRole('button',{name:'预览撤销所选处置'}).click();
     const undoDialog=page.getByRole('dialog',{name:'确认撤销所选处置',exact:true});
     await undoDialog.getByRole('button',{name:'确认撤销',exact:true}).click();
     await undoDialog.waitFor({state:'detached'});
-    await panel.getByRole('region',{name:'处置回执'}).waitFor();
+    // The old receipt remains visible while the asynchronous undo is committing.
+    await reopenedReceipt.getByRole('heading',{name:priorHeading,exact:true}).waitFor({state:'detached'});
+    await reopenedReceipt.getByRole('heading').waitFor();
+    assert.notEqual(await reopenedReceipt.getByRole('heading').innerText(),priorHeading);
     const restored=await send('state');
     assert.equal(restored.draft.inputs?.whiteId,initial.draft.inputs?.whiteId);
     assert.equal(restored.draft.prompt,initial.draft.prompt);
