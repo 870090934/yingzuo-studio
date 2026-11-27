@@ -29,7 +29,8 @@ const root=await mkdtemp(path.join(runRoot,'run-'));
 const home=path.join(root,'home'),profile=path.join(root,'chromium');
 const local=path.join(home,'AppData','Local'),roaming=path.join(home,'AppData','Roaming'),tmp=path.join(root,'tmp');
 await Promise.all([home,profile,local,roaming,tmp].map(dir=>mkdir(dir,{recursive:true})));
-const originalCodex=process.env.CODEX_HOME||path.join(os.homedir(),'.codex');
+const originalCodex=mode==='--status-only'?(process.env.CODEX_HOME||path.join(os.homedir(),'.codex')):
+ await realpath(path.join(os.homedir(),'.portrait-studio','codex-consult-home'));
 assert(path.isAbsolute(originalCodex));
 const env={};
 for(const name of ['SystemRoot','WINDIR','SystemDrive','ComSpec','Path','PATHEXT','PROCESSOR_ARCHITECTURE','NUMBER_OF_PROCESSORS','USERNAME','USERDOMAIN','COMPUTERNAME','ProgramFiles','ProgramFiles(x86)','ProgramData','CommonProgramFiles','CommonProgramFiles(x86)'])if(process.env[name])env[name]=process.env[name];
