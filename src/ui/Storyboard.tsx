@@ -4,6 +4,7 @@ import {emptyStoryboardShot,readStoryboardPlan,storyboardDirection,storyboardFac
 import {newStoryboard,storyboardPresets} from '../shared/storyboard-presets';
 import {Field,AssetImage} from './common';
 import {jobStatusNames} from './jobDetails';
+import {StoryboardSharedTools} from './StoryboardSharedTools';
 
 type Props={
  value?:StoryboardPlan;
@@ -145,13 +146,14 @@ export function StoryboardEditor({value:plan,onChange,onPreview,onShoot,onShootS
    <details className="storyboard-brief" open>
     <summary>全组设定</summary>
     <p className="storyboard-identity muted">人物卡　{identityName||'未采用'}</p>
+   <StoryboardSharedTools plan={plan} disabled={disabled} onAdopt={next=>update({brief:next.brief})}/>
     <fieldset disabled={disabled}>
      <div className="storyboard-fields">
       <Field label="系列名称"><input value={plan.brief.name} maxLength={storyboardTextLimits.name} onChange={e=>update({brief:{...plan.brief,name:e.target.value}})}/></Field>
       <Field label="全组画幅"><Format value={plan.brief.ratio} inherit="沿用工作台或作品画幅" onChange={ratio=>update({brief:{...plan.brief,ratio}})}/></Field>
      </div>
      <label className="check"><input type="checkbox" checked={plan.brief.ratioLocked} onChange={e=>update({brief:{...plan.brief,ratioLocked:e.target.checked}})}/>锁定全组画幅</label>
-     <Field label="创作命题"><textarea value={plan.brief.theme} rows={2} maxLength={storyboardTextLimits.theme} onChange={e=>update({brief:{...plan.brief,theme:e.target.value}})}/></Field>
+     <Field label="创作命题"><textarea aria-label="全组创作命题" value={plan.brief.theme} rows={2} maxLength={storyboardTextLimits.theme} onChange={e=>update({brief:{...plan.brief,theme:e.target.value}})}/></Field>
      <div className="storyboard-fields">
       {factKeys.map(f=>{
        const fact=plan.brief.facts[f]??{text:'',locked:false};
