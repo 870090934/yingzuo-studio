@@ -29,18 +29,28 @@ export function ExperienceWorks({
 }) {
   const [tab,setTab]=useState<WorksTab>('recent');
   const [selectedId,setSelectedId]=useState<string>();
+  const [showGallery,setShowGallery]=useState(true);
+  const [showRecord,setShowRecord]=useState(true);
   const selected=assets.find(asset=>asset.id===selectedId&&!asset.deletedAt);
   const active=jobs.filter(job=>ACTIVE_STATUSES.has(job.status)).length;
   const pending=jobs.filter(job=>job.status==='interrupted').length;
-  const recent=<div className={expanded?'yz-x-works-expanded':undefined}>
-    <RecentWorks assets={gallery} favorites={favorites} onFavorites={onFavorites}
-      onAssets={onOpenAssets} onOpen={id=>expanded?setSelectedId(id):onOpenAsset(id)}/>
-    {expanded&&<div className="yz-x-works-selection">
-      {selected?<WorkInspector key={selected.id} selected={selected} assets={assets} creations={creations}
-        jobs={jobs} onOpenAsset={onOpenAsset} onOpenJob={onOpenJob}/>
-        :<p role="status">{selectedId?'所选图片已不可用。':'从最近创作选择一张图片查看。'}</p>}
+  const recent=<>
+    {expanded&&<div className="yz-x-view-tools" role="group" aria-label="作品区域">
+      <button type="button" aria-pressed={showGallery} onClick={()=>setShowGallery(value=>!value)}>作品列表</button>
+      <button type="button" aria-pressed={showRecord} onClick={()=>setShowRecord(value=>!value)}>冻结记录</button>
     </div>}
-  </div>;
+    <div className={expanded?'yz-x-works-expanded':undefined} data-gallery={showGallery}>
+      <div hidden={expanded&&!showGallery}>
+        <RecentWorks assets={gallery} favorites={favorites} onFavorites={onFavorites}
+          onAssets={onOpenAssets} onOpen={id=>expanded?setSelectedId(id):onOpenAsset(id)}/>
+      </div>
+      {expanded&&<div className="yz-x-works-selection">
+        {selected?<WorkInspector key={selected.id} selected={selected} assets={assets} creations={creations}
+          jobs={jobs} showRecord={showRecord} onOpenAsset={onOpenAsset} onOpenJob={onOpenJob}/>
+          :<p role="status">{selectedId?'所选图片已不可用。':'从最近创作选择一张图片查看。'}</p>}
+      </div>}
+    </div>
+  </>;
   return <div className="yz-x-works">
     <TaskSummary jobs={jobs} expanded={tab==='tasks'} onToggle={()=>setTab(tab==='tasks'?'recent':'tasks')}
       onAttention={()=>{setTab('tasks');onAttention?.();}}/>
@@ -55,13 +65,14 @@ export function ExperienceWorks({
   </div>;
 }
 
-function WorkInspector({selected,assets,creations,jobs,onOpenAsset,onOpenJob}:{
+function WorkInspector({selected,assets,creations,jobs,onOpenAsset,onOpenJob,showRecord}:{
   selected:AssetMeta;
   assets:AssetMeta[];
   creations:Creation[];
   jobs:Job[];
   onOpenAsset:(id:string)=>void;
   onOpenJob:(id:string)=>void;
+  showRecord:boolean;
 }) {
   const [mode,setMode]=useState<ViewMode>('single');
   const [target,setTarget]=useState('');
@@ -78,33 +89,38 @@ function WorkInspector({selected,assets,creations,jobs,onOpenAsset,onOpenJob}:{
     ...references,
   ];
   const pair=comparisons.find(item=>item.id===target)??comparisons[0];
-  return <>
-    <header className="yz-x-inspector-heading">
-      <h3>{selected.name}</h3>
-      <button type="button" onClick={()=>onOpenAsset(selected.id)}>查看作品详情</button>
-    </header>
-    <div className="yz-x-view-tools" role="group" aria-label="作品检视">
-      <button type="button" aria-pressed={mode==='single'} onClick={()=>setMode('single')}>单图</button>
-      <button type="button" aria-pressed={mode==='pair'} disabled={!comparisons.length} onClick={()=>setMode('pair')}>双图</button>
-      <button type="button" aria-pressed={mode==='grid'} disabled={!comparisons.length} onClick={()=>setMode('grid')}>网格</button>
-      {mode==='single'&&<label>缩放 <select value={zoom} onChange={event=>setZoom(Number(event.target.value))}>
-        <option value={100}>适应区域</option><option value={150}>150%</option><option value={200}>200%</option>
-      </select></label>}
-      {mode==='pair'&&pair&&<label>对照来源 <select value={pair.id} onChange={event=>setTarget(event.target.value)}>
-        {comparisons.map(item=><option key={item.id} value={item.id}>{item.role}</option>)}
-      </select></label>}
+  return <div className="yz-x-work-inspection" data-record={showRecord}>
+    <div className="yz-x-work-canvas">
+      <header className="yz-x-inspector-heading">
+        <h3>{selected.name}</h3>
+        <button type="button" onClick={()=>onOpenAsset(selected.id)}>查看作品详情</button>
+      </header>
+      <div className="yz-x-view-tools" role="group" aria-label="作品检视">
+        <button type="button" aria-pressed={mode==='single'} onClick={()=>setMode('single')}>单图</button>
+        <button type="button" aria-pressed={mode==='pair'} disabled={!comparisons.length} onClick={()=>setMode('pair')}>双图</button>
+        <button type="button" aria-pressed={mode==='grid'} disabled={!comparisons.length} onClick={()=>setMode('grid')}>网格</button>
+        {mode==='single'&&<label>缩放 <select value={zoom} onChange={event=>setZoom(Number(event.target.value))}>
+          <option value={100}>适应区域</option><option value={150}>150%</option><option value={200}>200%</option>
+        </select></label>}
+        {mode==='pair'&&pair&&<label>对照来源 <select value={pair.id} onChange={event=>setTarget(event.target.value)}>
+          {comparisons.map(item=><option key={item.id} value={item.id}>{item.role}</option>)}
+        </select></label>}
+      </div>
+      <div className="yz-x-work-images" data-view={mode}>
+        <figure>
+          <div className="yz-x-work-image-scroll"><div style={{inlineSize:mode==='single'?zoom+'%':undefined}}>
+            <AssetImage id={selected.id} full alt={selected.name}/>
+          </div></div>
+          <figcaption>当前作品</figcaption>
+        </figure>
+        {(mode==='grid'?comparisons:mode==='pair'&&pair?[pair]:[]).map(item=><figure key={item.id}>
+          {item.asset?<AssetImage id={item.asset.id} full={mode==='pair'} alt={item.role+' · '+item.asset.name}/>
+            :<p className="yz-x-missing-image">关联图片不可用</p>}
+          <figcaption>{item.role}{item.asset&&' · '+item.asset.name}</figcaption>
+        </figure>)}
+      </div>
     </div>
-    <div className="yz-x-work-images" data-view={mode}>
-      <figure><div className="yz-x-work-image-scroll"><div style={{inlineSize:mode==='single'?zoom+'%':undefined}}>
-        <AssetImage id={selected.id} full alt={selected.name}/>
-      </div></div><figcaption>当前作品</figcaption></figure>
-      {(mode==='grid'?comparisons:mode==='pair'&&pair?[pair]:[]).map(item=><figure key={item.id}>
-        {item.asset?<AssetImage id={item.asset.id} full={mode==='pair'} alt={item.role+' · '+item.asset.name}/>
-          :<p className="yz-x-missing-image">关联图片不可用</p>}
-        <figcaption>{item.role}{item.asset&&' · '+item.asset.name}</figcaption>
-      </figure>)}
-    </div>
-    <aside className="yz-x-inspector" aria-label="作品冻结记录">
+    <aside hidden={!showRecord} className="yz-x-inspector" aria-label="作品冻结记录">
       <h4>作品冻结记录</h4>
       {creation?<dl>
         <dt>画幅</dt><dd>{creation.snapshot.ratio}</dd>
@@ -116,5 +132,5 @@ function WorkInspector({selected,assets,creations,jobs,onOpenAsset,onOpenJob}:{
       {!comparisons.length&&<p>该记录没有可对照的父作品或参考图。</p>}
       {job&&<button type="button" onClick={()=>onOpenJob(job.id)}>查看原任务 · {jobStatusNames[job.status]}</button>}
     </aside>
-  </>;
+  </div>;
 }
