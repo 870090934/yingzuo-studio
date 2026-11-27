@@ -4,6 +4,26 @@
   "baseline": "82ec1f7c88c88d96b453fc0f1deac2726a323784",
   "parentRegistration": "https://github.com/870090934/yingzuo-studio/pull/50#issuecomment-7217716812",
   "parentCategoryIds": ["white", "sketch", "wardrobe", "hair", "makeup", "pose", "scene", "prop", "lighting", "composition"],
+  "categoryModePolicy": {
+    "globalField": "globalMode",
+    "overrideField": "overrides[categoryId]",
+    "modes": ["text", "image", "both"],
+    "advancedShowsSelectedOnly": true,
+    "globalChangeUpdatesInheritedOnly": true,
+    "exitPreservesOverrides": true,
+    "clearOverridesOnlyOnExplicitRestore": true,
+    "incompatibleModeRequiresExplicitResolution": true,
+    "overallField": "includeOverallPrompt"
+  },
+  "outputSet": {
+    "identity": ["childId", "outputSetId"],
+    "perTrackFields": ["track", "outputId", "outputRevision", "callId", "attemptId"],
+    "requestedTracksByMode": {"text": ["text"], "image": ["image"], "both": ["text", "image"]},
+    "approvalAndReceiptsArePerTrack": true,
+    "partialSuccessRetainsCompletedTracks": true,
+    "retryUnknownFirstReconcilesOriginalAttempt": true,
+    "retryNeverRepeatsSuccessfulSibling": true
+  },
   "tracks": {
     "image": {
       "categoryIds": ["white", "sketch", "wardrobe", "hair", "makeup", "pose", "scene", "prop", "lighting", "composition"],
@@ -14,12 +34,15 @@
       "mappedImageHosts": ["white", "sketch"],
       "unmappedImageHosts": ["wardrobe", "hair", "makeup", "pose", "scene", "prop", "lighting", "composition"]
     },
-    "descriptionEvidence": {
-      "localEvidence": ["descriptionRecordId", "outputContractVersion", "descriptionDigest", "observations"],
-      "association": ["sourceAssetId", "childJobId", "categoryId", "linkedImageOutputId-if-available"],
-      "independentlyAdoptable": false,
-      "independentlyCatalogable": false,
-      "canSubstituteForImage": false
+    "text": {
+      "origin": "verified-scoped-text-extraction",
+      "localEvidence": ["originalText", "outputContractVersion", "textDigest", "observations"],
+      "committedLibraryReferences": ["textEntryId-if-supported"],
+      "independentlyCatalogable": true,
+      "adoptionRequires": ["explicit confirmation", "locally verified existing owner and field mapping", "active draft revision and locks", "currentReference grant"],
+      "unmappedResult": "keep original text without workbench write",
+      "canSubstituteForImage": false,
+      "executionTraceCanSubstituteForOutput": false
     }
   },
   "actions": {
@@ -38,7 +61,7 @@
   },
   "candidateRecordFields": {
     "source": ["sourceAssetId", "sourceImageSha256", "sourceOriginRef"],
-    "result": ["childJobId", "outputId", "categoryId", "processorConfigVersion", "processorConfigDigest", "outputContractVersion", "provider", "resolvedModelOrUnknown", "completedAt", "outputDigest", "attempt"],
+    "result": ["childId", "outputSetId", "track", "outputId", "outputRevision", "callId", "attemptId", "categoryId", "processorConfigVersion", "processorConfigDigest", "outputContractVersion", "provider", "resolvedModelOrUnknown", "completedAt", "outputDigest"],
     "labels": ["suggestedDisplayTags", "confirmedUserTags", "catalogCategoryId"],
     "authorization": ["grantId", "grantRevision", "approvedScopes", "decisionAt", "expiresAtIfAny", "sourceScope", "outputScope"],
     "references": ["outputLocation", "catalogEntryIdIfAny", "targetRevisionIfAny", "targetFieldIfAny", "dependencyRefs"],
@@ -54,7 +77,7 @@
   },
   "guardBases": ["source identity and digest", "output coordinates and digest", "rights revision", "selected action and rows", "actual draft target and revision", "owner, field locks and binding"],
   "deduplication": {
-    "outputCoordinate": ["childJobId", "categoryId", "outputId"],
+    "outputCoordinate": ["childId", "outputSetId", "track", "outputId"],
     "operationKey": "operationId",
     "requestSignatureRequired": true,
     "retryReusesOriginalReceipt": true,
@@ -64,13 +87,14 @@
     "D1": "staging and reference-only lifecycle",
     "D2": "archive format and verified legacy downgrade semantics",
     "D3": "rights entry, revocation and retention",
-    "D4": "per-category independent image capability and reference target",
+    "D4": "per-category model capability, isolated retry, image target and text owner mapping",
     "D5": "legacy draft promotion and compound transaction"
   },
   "overallPromptBoundary": {
     "mode": "independent-existing-overall-reverse",
     "isCategory": false,
-    "allowedAlongsideCategoryImages": true,
+    "allowedAlongsideCategoryResults": true,
+    "affectedByCategoryMode": false,
     "canReadSavedPromptWhenDone": true,
     "existingSourceFields": ["job.id", "job.reversePrompt", "snapshot.sourceId", "snapshot.reverseTemplate.id/name/version-if-present"],
     "preserveOriginalPromptAndReverseTemplate": true,
@@ -83,14 +107,15 @@
     "purposes": ["view", "copy", "save-with-asset", "archive-export"],
     "segmentKinds": ["originalInstruction", "submittedPrompt", "returnedDescription"],
     "segmentAvailability": ["available", "not-returned", "legacy-missing", "unverifiable", "restricted"],
-    "identity": ["sourceAssetId", "childJobId", "categoryId", "outputId", "attempt"],
+    "identity": ["sourceAssetId", "childId", "categoryId", "outputSetId", "outputId", "callId", "attemptId"],
     "segmentFields": ["segmentKind", "availability", "evidenceRef", "grantRevision", "allowedProjection-if-any"],
     "returnedDescriptionOptional": true,
+    "traceViewDoesNotCreateTextOutput": true,
     "estimateCountsAsSubmissionEvidence": false,
     "safeProjectionRequiredBeforeClient": true,
     "newModelTaskOnViewOrMissing": false,
     "replaceMissingWithAnotherSegment": false,
     "sharedBy": ["classified-result-row", "saved-asset-detail"]
   },
-  "nonGoals": ["new registered professional owner", "legacy reverse template write", "full-body B2 persistence", "automatic model invocation", "live installation update", "category prompt modes", "standalone category text cataloging", "category text becoming workbench parameters"]
+  "nonGoals": ["new registered professional owner", "legacy reverse template write", "full-body B2 persistence", "automatic model invocation", "live installation update", "treating execution traces as extracted text", "mapping categories to unregistered owners", "automatic category parameter adoption"]
 }
