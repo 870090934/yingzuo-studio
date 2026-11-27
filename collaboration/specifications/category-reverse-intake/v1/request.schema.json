@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "分类操作提案 v1：调用方只提供意图，冻结与权限由可信后台读取",
+  "title": "单分类图片和可选整体提示词 · 提案 RPC",
   "oneOf": [
     {
       "type": "object",
@@ -8,7 +8,9 @@
       "required": [
         "op",
         "sourceAssetId",
-        "categories"
+        "categories",
+        "includeOverallPrompt",
+        "selectedRecipe"
       ],
       "properties": {
         "op": {
@@ -34,11 +36,66 @@
               "composition"
             ]
           },
-          "minItems": 1,
-          "maxItems": 10,
-          "uniqueItems": true
+          "uniqueItems": true,
+          "maxItems": 10
+        },
+        "includeOverallPrompt": {
+          "type": "boolean"
+        },
+        "selectedRecipe": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "recipeId",
+                "revision"
+              ],
+              "properties": {
+                "recipeId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "revision": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          ]
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "includeOverallPrompt": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "categories": {
+                "minItems": 1
+              },
+              "selectedRecipe": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "selectedRecipe": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      ]
     },
     {
       "type": "object",
@@ -64,6 +121,23 @@
         "previewDigest": {
           "type": "string",
           "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "operationId"
+      ],
+      "properties": {
+        "op": {
+          "const": "query-operation"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1
         }
       }
     },
@@ -162,6 +236,135 @@
             "reference",
             "save-and-reference"
           ]
+        },
+        "previewDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "outputId",
+        "outputRevision",
+        "purpose",
+        "segment"
+      ],
+      "properties": {
+        "op": {
+          "const": "read-provenance"
+        },
+        "outputId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outputRevision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "purpose": {
+          "enum": [
+            "view",
+            "copy",
+            "save"
+          ]
+        },
+        "segment": {
+          "enum": [
+            "originalInstruction",
+            "sentPrompt",
+            "returnedDescription"
+          ]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "operationId",
+        "outputId",
+        "baseResultRevision",
+        "editedText"
+      ],
+      "properties": {
+        "op": {
+          "const": "save-overall"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outputId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "baseResultRevision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "editedText": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "operationId",
+        "outputId",
+        "resultRevision",
+        "previewDigest"
+      ],
+      "properties": {
+        "op": {
+          "const": "apply-overall"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outputId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resultRevision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "previewDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "operationId",
+        "applyReceiptId",
+        "previewDigest"
+      ],
+      "properties": {
+        "op": {
+          "const": "undo-overall"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "applyReceiptId": {
+          "type": "string",
+          "minLength": 1
         },
         "previewDigest": {
           "type": "string",

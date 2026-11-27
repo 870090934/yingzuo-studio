@@ -4,192 +4,260 @@
   "processors": [
     {
       "categoryId": "white",
+      "group": "结构参考",
       "revision": 1,
-      "result": "validated-image",
       "sourceCount": 1,
       "outputCount": 1,
-      "capability": "image-edit",
+      "result": "validated-image",
       "hostJobKind": "white",
-      "deliveryStatus": "existing-image-path/new-classification-required",
+      "capability": "existing-image-path/new-classification-required",
       "templateRef": "professional/templates.json#white",
+      "metadataOnly": [
+        "evidence",
+        "limitations",
+        "sourceLink"
+      ],
       "mayAutoApply": false
     },
     {
       "categoryId": "sketch",
+      "group": "结构参考",
       "revision": 1,
-      "result": "validated-image",
       "sourceCount": 1,
       "outputCount": 1,
-      "capability": "image-edit",
+      "result": "validated-image",
       "hostJobKind": "sketch",
-      "deliveryStatus": "existing-image-path/new-classification-required",
+      "capability": "existing-image-path/new-classification-required",
       "templateRef": "professional/templates.json#sketch",
+      "metadataOnly": [
+        "evidence",
+        "limitations",
+        "sourceLink"
+      ],
       "mayAutoApply": false
     },
     {
       "categoryId": "wardrobe",
+      "group": "人物造型",
       "revision": 1,
-      "result": "category-observations.v1",
       "sourceCount": 1,
       "outputCount": 1,
-      "capability": "vision-to-structured-text",
+      "result": "validated-image",
       "hostJobKind": null,
-      "deliveryStatus": "proposed-adapter",
+      "capability": "blocked-until-independent-image-adapter-verified",
       "templateRef": "professional/templates.json#wardrobe",
+      "metadataOnly": [
+        "evidence",
+        "limitations",
+        "sourceLink"
+      ],
       "mayAutoApply": false
     },
     {
       "categoryId": "hair",
+      "group": "人物造型",
       "revision": 1,
-      "result": "category-observations.v1",
       "sourceCount": 1,
       "outputCount": 1,
-      "capability": "vision-to-structured-text",
+      "result": "validated-image",
       "hostJobKind": null,
-      "deliveryStatus": "proposed-adapter",
+      "capability": "blocked-until-independent-image-adapter-verified",
       "templateRef": "professional/templates.json#hair",
+      "metadataOnly": [
+        "evidence",
+        "limitations",
+        "sourceLink"
+      ],
       "mayAutoApply": false
     },
     {
       "categoryId": "makeup",
+      "group": "人物造型",
       "revision": 1,
-      "result": "category-observations.v1",
       "sourceCount": 1,
       "outputCount": 1,
-      "capability": "vision-to-structured-text",
+      "result": "validated-image",
       "hostJobKind": null,
-      "deliveryStatus": "proposed-adapter",
+      "capability": "blocked-until-independent-image-adapter-verified",
       "templateRef": "professional/templates.json#makeup",
+      "metadataOnly": [
+        "evidence",
+        "limitations",
+        "sourceLink"
+      ],
       "mayAutoApply": false
     },
     {
       "categoryId": "pose",
+      "group": "人物演绎",
       "revision": 1,
-      "result": "category-observations.v1",
       "sourceCount": 1,
       "outputCount": 1,
-      "capability": "vision-to-structured-text",
+      "result": "validated-image",
       "hostJobKind": null,
-      "deliveryStatus": "proposed-adapter",
+      "capability": "blocked-until-independent-image-adapter-verified",
       "templateRef": "professional/templates.json#pose",
+      "metadataOnly": [
+        "evidence",
+        "limitations",
+        "sourceLink"
+      ],
       "mayAutoApply": false
     },
     {
       "categoryId": "scene",
+      "group": "画面元素",
       "revision": 1,
-      "result": "category-observations.v1",
       "sourceCount": 1,
       "outputCount": 1,
-      "capability": "vision-to-structured-text",
+      "result": "validated-image",
       "hostJobKind": null,
-      "deliveryStatus": "proposed-adapter",
+      "capability": "blocked-until-independent-image-adapter-verified",
       "templateRef": "professional/templates.json#scene",
+      "metadataOnly": [
+        "evidence",
+        "limitations",
+        "sourceLink"
+      ],
       "mayAutoApply": false
     },
     {
       "categoryId": "prop",
+      "group": "画面元素",
       "revision": 1,
-      "result": "category-observations.v1",
       "sourceCount": 1,
       "outputCount": 1,
-      "capability": "vision-to-structured-text",
+      "result": "validated-image",
       "hostJobKind": null,
-      "deliveryStatus": "proposed-adapter",
+      "capability": "blocked-until-independent-image-adapter-verified",
       "templateRef": "professional/templates.json#prop",
+      "metadataOnly": [
+        "evidence",
+        "limitations",
+        "sourceLink"
+      ],
       "mayAutoApply": false
     },
     {
       "categoryId": "lighting",
+      "group": "画面元素",
       "revision": 1,
-      "result": "category-observations.v1",
       "sourceCount": 1,
       "outputCount": 1,
-      "capability": "vision-to-structured-text",
+      "result": "validated-image",
       "hostJobKind": null,
-      "deliveryStatus": "proposed-adapter",
+      "capability": "blocked-until-independent-image-adapter-verified",
       "templateRef": "professional/templates.json#lighting",
+      "metadataOnly": [
+        "evidence",
+        "limitations",
+        "sourceLink"
+      ],
       "mayAutoApply": false
     },
     {
       "categoryId": "composition",
+      "group": "画面元素",
       "revision": 1,
-      "result": "category-observations.v1",
       "sourceCount": 1,
       "outputCount": 1,
-      "capability": "vision-to-structured-text",
+      "result": "validated-image",
       "hostJobKind": null,
-      "deliveryStatus": "proposed-adapter",
+      "capability": "blocked-until-independent-image-adapter-verified",
       "templateRef": "professional/templates.json#composition",
+      "metadataOnly": [
+        "evidence",
+        "limitations",
+        "sourceLink"
+      ],
       "mayAutoApply": false
     }
   ],
-  "immutableChildSnapshot": {
-    "required": [
-      "batchId",
-      "childId",
-      "categoryId",
+  "overall": {
+    "selection": "includeOverallPrompt",
+    "independent": true,
+    "result": "whole-picture-prompt",
+    "hostJobKind": "reverse",
+    "freeze": [
       "sourceAssetId",
-      "sourceImageSha256",
-      "sourceRole",
-      "processorRevision",
-      "templateId",
-      "templateRevision",
-      "expandedPrompt",
-      "instructionDigest",
+      "sourceDigest",
+      "recipeId",
+      "recipeRevision",
+      "expandedVariables",
+      "effectiveInstruction",
       "provider",
       "requestedModel",
-      "capability",
-      "outputSchema",
-      "authorizedUse",
-      "sourceSendGrant",
-      "budgetDecision",
-      "createdAt"
+      "attemptId"
     ],
-    "sourceRole": "sole-source",
-    "observedModel": "receipt-only; otherwise UNKNOWN",
-    "canonicalEncoding": "RFC 8785 UTF-8, SHA-256"
+    "recipeSource": "existing-selected-template",
+    "catalogWrite": false,
+    "editOriginal": false,
+    "applyRequires": "explicit-draft-diff-and-undo"
   },
+  "requiredSnapshot": [
+    "batchId",
+    "childId",
+    "attemptId",
+    "sourceAssetId",
+    "sourceSha256",
+    "sourceSendGrant",
+    "categoryId-or-overall",
+    "processorRevision-or-recipeRevision",
+    "expandedPrompt",
+    "instructionDigest",
+    "capability",
+    "outputContract",
+    "provider",
+    "requestedModel",
+    "budgetDecision",
+    "createdAt"
+  ],
   "operations": {
-    "preflight": {
+    "preview": {
       "mutates": false
     },
     "start": {
-      "idempotency": "clientOperationId + immutable request digest",
-      "writes": [
-        "batch",
-        "children",
-        "operationReceipt"
-      ],
+      "key": "operationId+canonicalDigest",
       "externalCallsBeforeCommit": 0
     },
     "check": {
-      "mutates": "status/readback only",
       "maySubmit": false
+    },
+    "queryOperation": {
+      "required": [
+        "operationId"
+      ],
+      "maySubmit": false
+    },
+    "cancel": {
+      "beforeHandoff": "no dispatch",
+      "afterOrUnknown": "record intent and query original attempt"
     },
     "retryOne": {
       "requires": [
-        "confirmed-terminal-or-proven-never-submitted",
-        "new-explicit-approval",
-        "parentAttemptId",
-        "newAttemptId"
+        "previousAttemptId",
+        "terminal-or-proven-never-sent",
+        "new-approval"
       ],
       "siblingSubmissions": 0
     },
     "accept": {
-      "requires": [
-        "outputId",
-        "outputRevision",
-        "purpose",
-        "authorization",
-        "disposition",
-        "operationId"
-      ],
       "dispositions": [
         "save",
         "reference",
         "save-and-reference"
       ],
-      "idempotency": "outputId+outputRevision+decisionOperationId"
+      "required": [
+        "operationId",
+        "outputId",
+        "outputRevision",
+        "previewDigest"
+      ],
+      "guards": [
+        "awaitingReview",
+        "unique output relation",
+        "authority and draft revision"
+      ]
     }
   },
   "attemptStates": {
@@ -204,6 +272,8 @@
     ],
     "dispatching": [
       "running",
+      "cancelling",
+      "cancelled",
       "pendingCheck",
       "failed"
     ],
@@ -233,12 +303,5 @@
     "dismissed": [],
     "failed": [],
     "cancelled": []
-  },
-  "forbidden": [
-    "private-source-egress",
-    "image-cropping-as-classification",
-    "automatic-retry",
-    "silent-provider-fallback",
-    "automatic-owner-write"
-  ]
+  }
 }

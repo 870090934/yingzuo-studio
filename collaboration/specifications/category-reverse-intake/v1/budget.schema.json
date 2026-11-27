@@ -14,7 +14,8 @@
     "authorizedExtraAttempts",
     "quote",
     "grantRef",
-    "sendEligibility"
+    "sendEligibility",
+    "childKind"
   ],
   "properties": {
     "childId": {
@@ -54,7 +55,10 @@
         "status",
         "unit",
         "upperBound",
-        "quoteRef"
+        "quoteRef",
+        "source",
+        "quotedAt",
+        "expiresAt"
       ],
       "properties": {
         "status": {
@@ -81,6 +85,24 @@
             "string",
             "null"
           ]
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "quotedAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "expiresAt": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "allOf": [
@@ -102,6 +124,18 @@
                 "type": "number"
               },
               "quoteRef": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "quotedAt": {
+                "type": "string",
+                "minLength": 1
+              },
+              "expiresAt": {
                 "type": "string",
                 "minLength": 1
               }
@@ -134,6 +168,12 @@
         "blocked-private-source",
         "blocked-quote",
         "authorized"
+      ]
+    },
+    "childKind": {
+      "enum": [
+        "category-image",
+        "overall-prompt"
       ]
     }
   },

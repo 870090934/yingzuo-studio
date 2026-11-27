@@ -1,20 +1,27 @@
-# 固定调用链与实施差异
+# 实装调用路径与缺口
 
-实装源码 [82ec1f7](https://github.com/870090934/yingzuo-studio/tree/82ec1f7c88c88d96b453fc0f1deac2726a323784)。[原专业规范 #63](https://github.com/870090934/yingzuo-studio/pull/63) 与 [#68 实现](https://github.com/870090934/yingzuo-studio/pull/68)负责全图专业观察。[#109](https://github.com/870090934/yingzuo-studio/pull/109) 和 [#112](https://github.com/870090934/yingzuo-studio/pull/112)负责原库扩展预检及临时三视图。[#104](https://github.com/870090934/yingzuo-studio/pull/104)的预算是本地计量。以上均有可复用的部分，均未注册本包处理器。
+基准 [82ec1f7](https://github.com/870090934/yingzuo-studio/tree/82ec1f7c88c88d96b453fc0f1deac2726a323784)。以下文件与符号在该提交取证。这里的“复用”指延续原实现，每个新入口的侧效应仍须独立验收。
 
-|环节|基线实际符号与行为|新增或限制|
+|环节|现有源码|接入条件|
 |---|---|---|
-|来源选择|src/ui/ReferencePicker.tsx、api.ts 的 upload，可库选或上传；asset.add 默认可能改变草稿|分类入口只绑定一个显式 ID；上传指定 setDraft=false。人物卡、当前勾图、上次反推缓存不自动补入。|
-|选项与确认|App.tsx 的 submitProfessionalReverse、PreparationControls，job.prepare 走 freezePreparation/JobManager.prepare|不改变 prefs.reverseMode。建立独立批请求，允许单项，先展示选中项的访问、用途、预算。确认前重读来源，不能从 UI 传冻结快照代替宿主校验。|
-|独立图像|shared/preparation-snapshot.ts 与 background/jobs.ts 的 prepare、execute、finish，原 white/sketch 各需一个有效图像输出；原 decompose 是拆解板|新增“待确认”输出归属。原 finish 已持久化 asset/creation 并写幂等 marker，不可当作尚未入库的分类暂存，也不能静默改变旧加工的保存语义。|
-|文字反推|jobs.ts 的 runReverse、receiveReverse，shared/professional-reverse.ts 的 parseProfessionalResult；专业结果有独立冻结 schema；普通反推可复用同组现有 reversePrompt|每类一份完整独立指令，响应先用原 V2 JSON 解析器，再按分类校验 group、实际观察范围、字段、证据和候选。category-observations.v1 是宿主绑定输出与冻结来源的版本，模型正文保留 schemaVersion=2。分类不能走旧同组复用逻辑或仅凭通过 V2 外形校验即采信。不得从一份整体结果假拆为八次独立处理。|
-|通道|JobManager.connection(j) → 由快照选择的通道 → submit/query/cancel；图片和文本走不同分支|每类分别验证该通道读图、返回结构文本或返回图片的实测证据。Codex 文字咨询是纯文本；不可传图或用它代表专业视觉能力。网页操作必须保留专用标签页的去重和失联保护。|
-|持久写入|Store.write 的多表 IDB 事务、saveAsset 写 metadata 与 blob；draft CAS、professionalReverse.preview/apply、parameters.save 的版本保护|资产和引用在确认时按处置写入。应用专业参数仍由原 owner 做逐键差异与确认；保存观察不等于应用参数。确认、撤销和导入都要有原操作收据。|
-|恢复|JobManager.recover/reconcile/retry、Queue 与 JobDetail；实际 EvoLink 回执区分预留和结算|新增持久分类键、批摘要及尝试链；原准备任务的 preparationKey 不是分类账本。整批未知不触发重发。|
-|兼容|backup.ts 与旧快照、#112 A1 已打开原编辑器内的有版本保存，B1 为临时内存图|不通过 parameters.list 预检触发写入。B1 图不作为来源或持久记录。新关系的备份与旧版本处理须逆向测试。|
+|统一按钮与四来源|App.tsx 的 GenerationReferences；ReferencePicker.tsx、api.ts 的 upload，StudioRail.tsx 的 RecentWorks|面板仅绑定一个明确来源。上传以 setDraft=false 导入，不改草稿。最近成片选择实际图像，不继承人物和配方。|
+|整体配方与通道|App.tsx 的反推方案列表按 reverse 类型、删除状态与顺序读取；selectReverseScheme 还会写 quick 默认。VariableFields、variableDefaults 可复用；shared/preparation-snapshot.ts 的 preparationPlan 冻结模板与源图；jobs.ts 的 runReverse、reverseImages、connection、receiveReverse 读取实际通道与结果|在面板局部选择真实配方/版本/变量，不调用有默认写入副作用的选择函数。仅为整体项分配独立任务。原同组 reversePrompt 的缓存不能串用；确认后进入原画面配方字段，原专业参数反推保持独立。|
+|图像子任务|JobManager.prepare/execute/finishInner；原 white/sketch 各要求一个有效图像。原 decompose 是拆解板|复用模板与加工链。八个其余图像类别目前没有分类处理 runtime ID。旧 finishInner 在成功时已写可见 asset/creation，不能直接满足待确认、仅引用的分类语义。|
+|普通加工、旧监听|index.ts 的 job.prepare 会绑定当前草稿；App.tsx 的旧 reverse/quick 完成监听会按源图回填|新整体项必须有持久批次来源标识以避开这些副作用；旧流程继续使用旧动作。监听、草稿绑定和快捷入口均须有不误写回归。|
+|整体原文及历史|Queue、JobDetail、Job.reversePrompt、analysis、冻结 template。visual-analysis.ts 可能从结构化响应取 prompt。|完整原文是该次对用户产生的整体配方全文，不等于保存供应商原始 JSON。另存结果修订需关联原 job、来源及配方；打开/放大/复制/编辑/保存均零工作台写入、零模型调用。|
+|采用与撤销|App.loadPrompt 会改变 inputs、当前来源并 saveDraft，未提供整体正文专用撤销。App.useProfessionalPrompt、ProfessionalReverseResult 有来源/差异及 CAS。摄影色彩撤销仅归其原模块。|沿用原画面配方编辑和草稿 CAS，补本次整体正文采用收据及精确撤销。只恢复仍匹配收据的目标字段；过期拒绝、保留新编辑。跨源默认只读或另存，未决定安全采用策略前禁用。|
+|预算与派发|jobs.ts 的 connection 选择冻结通道，prepareBudget 在生成链处理实际请求。src/shared/prompt-budget.ts 区分 UTF-16、UTF-8、通道和图数。|整体反推核对其实际包装；不要将生成预算直接当作视觉反推报价。本机创作助手 Codex 文字咨询不支持图像，不在本专项视觉通道内。|
+|确认、备份|Store.write、saveAsset、draft.save、parameters.save、backup.ts；#112 A1 是有版本原编辑器保存；B1 三图暂存内存|分类确认不能以 asset.add(setDraft:false) 冒充仅引用。不同存储不能证明原子时禁用“两者”。不读内存三图，不借 parameters.list 弥补分类注册。|
+|恢复|jobs.ts 的 recover/reconcile/retry；Queue 与 JobDetail 展示原记录|按原通道和 attempt 查未决结果；分类指纹不是数据库唯一操作收据。需要在同一写事务内保护并发与去重。|
 
-### 权威冻结与派发
+### 分类图的三段溯源
 
-来源取用户选中本地资产 ID，宿主读取实际字节、校验 MIME 与大小并计算摘要。上传、远程发送和后续用作生成参考是不同授权。任务冻结完整展开正文、模板/分类修订、输出格式、模型与提供者（可知范围）、顺序、尝试号和单图用途。分类能力/授权/费用不完整，在派发前给出具体原因。冻结后换图、换卡、改模板不改旧任务。撤权先于派发领取时取消；已交接的远端内容只记实际状态。
+每张有效分类图提供独立图像预览和只读「提示词查看」。资产详情与任务行共用同一宿主投影和读取组件，以 outputId、outputRevision、attemptId 和当前权限核对，**不需要启动模型**。
 
-本地编译上限按实现分别计 UTF-16、UTF-8 和图像大小。src/shared/prompt-budget.ts 的 measureShotBudget 以生成包装为准，不可直接拿来代表 runReverse 的视觉分析请求。文字分类新增适配时以实际通道包装后的正文与单图清单重新计量。每项预算须带来源、时间、计量单位、有效期、最大调用数、最多允许重试和价格状态。相同报价的两项仍各耗用一项次数。未知结算在待核对时保留占用；仅从确定回执登记实际费用，缺实收信息留 UNKNOWN。没有无条件零元通道。
+|字段|权威时间点|缺失与脱敏|
+|---|---|---|
+|originalInstruction|本次请求冻结时所选原始反推指令及模板版本|旧档无冻结指令标“未记录”；不能按当前模板回填。|
+|sentPrompt|该 attempt 实际提交给模型的文本，有准确派发回执或可证明的传输契约才记录|区分应用编译的 finalPrompt、通道包装、实际提交文本；不可证明时标“未记录/不可核实”。禁止把整个请求、内部指令、请求头或密钥作为正文。|
+|returnedDescription|模型在同一图像回执中确实返回且校验过的可选分类说明|已记录本次未返回时标“未返回”；旧档未知则标“未记录”，不可伪造或补发文字任务。|
+
+各段独立标识 present / not-recorded / not-returned / restricted。每次查看、复制、随素材保存分别校验该段用途，敏感部分从受信投影剔除；无复制或归档权时禁用对应动作。只允许保存用户确认的投影，归档不自动继承未来发送许可。禁止绕开投影从剪贴板、DOM 隐藏文本或导出原始日志取数。
