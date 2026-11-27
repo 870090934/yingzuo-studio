@@ -58,6 +58,39 @@ try{
  assert.equal(after.prefs.functionDefaults.images.sketch,undefined);
  assert.equal(after.prefs.functionDefaults.images.white.model,'gpt-image-2');
  for(const j of jobs)assert.deepEqual(after.jobs.find(v=>v.id===j.id)?.snapshot,j.snapshot);
+ if(process.argv.includes('--reviewed')){
+  const describe=await send('functionBindings.describe');
+  assert.equal(Object.keys(describe.functions).length,7);assert.equal(describe.defaults.revision,3);
+  const probe=await send('functionBindings.probe',{functionId:'reverse'});
+  assert.deepEqual(probe,{schema:1,functionId:'reverse',connectionId:'evolink',accountStatus:'unavailable',keyConfigured:null,modelExecution:'unverified',quote:null});
+  const gpt={model:'gpt-image-2',resolution:'4K',quality:'high'};
+  const seed={model:'doubao-seedream-5.5',resolution:'2K',quality:'medium'};
+  const template=await send('template.save',{template:{...before.templates[0],id:'',kind:'generation',name:'阶段路由合成配方',
+   isDefault:false,preparationRoutes:{default:gpt,stages:{sketch:seed}}}});
+  const request={provider:'evolink',kind:'generate',sourceId};
+  const routing={recipe:{id:template.id,version:template.version},stages:{white:seed}};
+  const fields={request,outputs:['white','sketch'],generateAfter:false,routing};
+  const countBefore=(await send('state')).jobs.length;
+  const prepared=await send('job.previewPreparation',fields);
+  assert.deepEqual(prepared.rows.map(row=>row.binding.level),['explicit-stage','recipe-stage']);
+  assert.equal(prepared.imageBudgets.length,2);assert.equal(prepared.price,null);
+  assert.equal((await send('state')).jobs.length,countBefore);
+  const command={...fields,operationId:'reviewed-test',previewDigest:prepared.previewDigest,declaration:prepared.declaration};
+  const recorded=await send('job.prepare',command);
+  await p.reload();
+  const receipt=await send('job.checkPreparation',{operationId:command.operationId});
+  assert.deepEqual(receipt.jobIds,recorded.map(job=>job.id));
+  const replay=await send('job.prepare',command);
+  assert.deepEqual(replay.map(job=>job.id),receipt.jobIds);
+  await send('template.save',{template:{...template,description:'合成修订 2'}});
+  await assert.rejects(send('job.prepare',{...command,operationId:'stale-second'}),/变化/);
+  assert.equal(await send('job.checkPreparation',{operationId:'stale-second'}),null);
+  const state=await send('state');assert.equal(state.jobs.length,countBefore+2);
+  assert.deepEqual(state.prefs.functionDefaults,describe.defaults);
+  await writeFile(join(root,'reviewed-routing.json'),JSON.stringify({probe,inputs:fields.outputs,rows:prepared.rows,receipt,
+   settingsRevision:describe.defaults.revision,replayedOriginalIds:true,staleRevisionRejected:true,
+   actualVendorCalls:0,externalRequests:external.length,pageErrors:errors.length},null,2));
+ }
  assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
  await writeFile(join(root,'function-models.json'),JSON.stringify({stages,resetRevision:3,configurationJobsAdded:0,oldJobsRetained:2,externalRequests:0,pageErrors:0},null,2));
  console.log('两项功能独立配置、同批冻结与恢复通道默认通过');

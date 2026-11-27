@@ -42,6 +42,7 @@ export interface TemplateVariable { key: string; required: boolean; defaultValue
 export interface PreserveSelection { identity: string[]; reference: string[] }
 export interface ModificationReference { assetId: string; instruction: string }
 export interface Template {
+  preparationRoutes?: import('./function-bindings').PreparationRoutes;
   photography?:{schema:1;modules:import('./photography-registry').ModuleSelection[]};
   id: string; kind: 'reverse' | 'continue' | 'generation' | 'body'; name: string; description: string; category: string;
   instruction: string; preserve: string[]; change: string[]; variables: TemplateVariable[];
