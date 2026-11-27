@@ -36,9 +36,10 @@ test('只选整体复用原配方；双窗异号单次批准；重新打开保�
  await assert.rejects(handler.handle(req,'other'),/确认/);
  const receipt=await handler.handle(req,'page');assert.ok('receiptId' in receipt);assert.equal((await workbench.current())!.draft.prompt,'编辑后的副本');
  const reopened=new CategoryOverall(db,workbench,id=>host.getOutput(id));assert.deepEqual(await reopened.handle(req,'page'),receipt);
+ const live=(await workbench.current())!;await workbench.set({draft:{...live.draft,batch:'variants'}});
  const undo=await reopened.handle({op:'preview-undo-overall',applyReceiptId:receipt.receiptId},'page');assert.ok('previewDigest' in undo);
  await reopened.handle({op:'undo-overall',operationId:'undo',applyReceiptId:receipt.receiptId,previewDigest:undo.previewDigest},'page');
- assert.deepEqual((await workbench.current())!.draft,{sourceId:'s',prompt:'手写原文'});
+ assert.deepEqual((await workbench.current())!.draft,{sourceId:'s',prompt:'手写原文',batch:'variants'});
  await assert.rejects(reopened.handle({op:'preview-undo-overall',applyReceiptId:receipt.receiptId},'page'),/撤销/);
 });
 test('图成功文字失败，刷新/丢回包仅查原号，两份重试预览只产生一个新文字调用',async()=>{

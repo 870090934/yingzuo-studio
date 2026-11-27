@@ -20,7 +20,7 @@ export interface Entry {
 const workerEpoch=crypto.randomUUID();
 interface Intent {creationKey:string;requestId:string;action:Operation['action'];signature:string;worker:string}
 export interface Ledger extends LocalValues {
- schema:2; creationKey:string; revision:number; epoch:string;
+ schema:2; creationKey:string; revision:number; epoch:string; promptEditRevision?:number;
  journal:Entry[]; pending:Intent[]; results:{signature:string;outcome:Outcome}[];
  keys:Record<string,{generation:string; origin:Origin|null; owner:Owner}>;
 }
@@ -121,6 +121,9 @@ export class LookDraft {
    const switched=old.draft.sourceId!==next.draft.sourceId||old.prefs.quick.characterId!==next.prefs.quick.characterId;
    if(switched)next.epoch=crypto.randomUUID();
    ++next.revision;
+   if(old.draft.sourceId!==next.draft.sourceId||old.draft.prompt!==next.draft.prompt||old.draft.promptSourceId!==next.draft.promptSourceId){
+    next.promptEditRevision=next.revision;
+   }
    for(const [key,item] of Object.entries(next.keys)){
     const find=(s:Ledger)=>effectiveBlocks(s).find(b=>b.id===item.owner);
     let changed=!same(find(old),find(next));

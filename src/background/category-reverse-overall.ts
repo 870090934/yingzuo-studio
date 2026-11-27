@@ -44,7 +44,7 @@ export class CategoryOverall {
   const resultRevision='resultRevision' in req?req.resultRevision:previous!.resultRevision;
   const selected=resultRevision===1?o.text:(await this.edits(id)).find(c=>c.revision===resultRevision)?.text;if(!selected)throw Error('所选正文版本不存在');
   const undo=!!previous,before=s.draft.prompt??'',after=undo?previous!.before:selected;
-  if(undo&&(!previous!.changed||previous!.undone||s.creationKey!==previous!.creationKey||s.epoch!==previous!.epoch||s.revision!==previous!.revision||before!==previous!.after))throw Error('采用后草稿已变化或已撤销，请保留当前正文');
+  if(undo&&(!previous!.changed||previous!.undone||s.creationKey!==previous!.creationKey||s.epoch!==previous!.epoch||(s.promptEditRevision??s.revision)!==previous!.revision||before!==previous!.after))throw Error('采用后正文已变化或已撤销，请保留当前正文');
   if(req.op==='preview-apply-overall'||req.op==='preview-undo-overall'){
    const token=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
    for(const [key,p] of plans)if(p.expires<Date.now())plans.delete(key);
