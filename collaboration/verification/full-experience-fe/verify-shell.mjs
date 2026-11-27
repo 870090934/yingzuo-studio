@@ -50,8 +50,15 @@ try{
   const initial=(await geometry()).width;
   await controller.focus();
   await page.keyboard.press('ArrowRight');
+  const keyboardWidth=(await geometry()).width;
+  assert.ok(keyboardWidth>initial);
+  const handle=await controller.boundingBox();
+  await page.mouse.move(handle.x+handle.width/2,handle.y+16);
+  await page.mouse.down();
+  await page.mouse.move(handle.x+handle.width/2+24,handle.y+16,{steps:4});
+  await page.mouse.up();
   const widened=(await geometry()).width;
-  assert.ok(widened>initial);
+  assert.ok(widened>keyboardWidth);
   await page.getByRole('button',{name:'折叠参考素材'}).click();
   await page.waitForFunction(()=>document.activeElement?.textContent==='恢复参考素材');
   await page.keyboard.press('Enter');
@@ -131,9 +138,19 @@ try{
   await page.reload();
   await page.waitForFunction(()=>document.querySelector('.yz-experience').dataset.experienceWidth==='wide');
   assert.ok(Math.abs((await geometry()).width-widened)<4);
+  await page.getByLabel('界面主题').selectOption('system');
+  await page.emulateMedia({colorScheme:'light'});
+  await page.waitForFunction(()=>document.querySelector('.yz-experience').dataset.experienceTheme==='light');
+  assert.equal(await shell.evaluate(root=>getComputedStyle(root).colorScheme),'light');
+  await page.emulateMedia({colorScheme:'dark',forcedColors:'active'});
+  await page.waitForFunction(()=>document.querySelector('.yz-experience').dataset.experienceTheme==='dark');
+  await page.getByRole('button',{name:'映作，返回工作台'}).focus();
+  await page.keyboard.press('Tab');
+  assert.ok(await page.evaluate(()=>matchMedia('(forced-colors: active)').matches&&document.activeElement!==document.body));
   assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
   const report={scope:'真实 React 外壳、isolated props 夹具，无扩展后台',chromium:browser.version(),widths,
-    technical:{fiveSpaces:true,scrollHost:true,entryIntent:true,originalFocus:true,returnToWorkbench:true,persistentLayout:true,containerWidth:true,originalCommandCallbacks:true,noExecutionDuringNavigation:true},
+    technical:{fiveSpaces:true,scrollHost:true,entryIntent:true,originalFocus:true,returnToWorkbench:true,persistentLayout:true,
+      containerWidth:true,keyboardAndPointerDivider:true,systemAndForcedColors:true,originalCommandCallbacks:true,noExecutionDuringNavigation:true},
     externalRequests:external.length,errors};
   await writeFile(join(out,'shell-browser.json'),JSON.stringify(report,null,2)+'\n');
   console.log(JSON.stringify(report,null,2));
