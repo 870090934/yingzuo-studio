@@ -267,8 +267,9 @@ test('reference selectors offer saved preparation images across samples without 
 test('preparation detail actions use saved output metadata and exclude ordinary or deleted images',async()=>{
  for(const scenario of ['ordinary','legacy-white','deleted-white'] as const){
   const state=stateFixture();if(scenario!=='ordinary'){state.jobs=[detailJob(state,{kind:'white',status:'done',resultIds:['result']})];if(scenario==='deleted-white')state.assets.find(asset=>asset.id==='result')!.deletedAt=20;}
-  const p=await page(`import {AssetDetail} from './src/ui/Assets';function Fixture(){const [chosen,setChosen]=useState(null);return <><AssetDetail state={window.__state} assetId="result" notify={()=>{}} onContinue={()=>{}} onUseSource={()=>{}} onUseReference={async(id,kind)=>setChosen({id,kind})} onSelect={()=>{}}/><output>{JSON.stringify(chosen)}</output></>;}createRoot(document.getElementById('root')!).render(<Fixture/>);`,state);try{
+  const p=await page(`import {AssetDetail} from './src/ui/Assets';function Fixture(){const [chosen,setChosen]=useState(null);return <><AssetDetail state={window.__state} assetId="result" notify={()=>{}} onContinue={()=>{}} onStartSeries={()=>{}} onUseSource={()=>{}} onUseReference={async(id,kind)=>setChosen({id,kind})} onSelect={()=>{}}/><output>{JSON.stringify(chosen)}</output></>;}createRoot(document.getElementById('root')!).render(<Fixture/>);`,state);try{
    if(scenario==='legacy-white'){await p.click('[aria-label="用作白模参考"]');assert.deepEqual(p.value(),{id:'result',kind:'white'});}else assert.equal(p.w.document.querySelector('[aria-label="用作白模参考"], [aria-label="用作拆解参考"]'),null);
+   assert.equal([...p.w.document.querySelectorAll('button')].some(button=>button.textContent==='用这张图拍一套'),scenario==='ordinary');
   }finally{await p.close();}
  }
 });
