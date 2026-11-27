@@ -3,7 +3,7 @@ import type {AgentPlan,TxResult,TransactionPreview,TransactionReceipt} from './g
 
 export interface InstalledAgentOpen {
  sessionId:string;scopeRevision:number;capability:'local-rules';generation:'BLOCKED_MAPPING';
- role?:{id:string;version:string;name:string;ready:boolean;readTools:string[];missingTools:string[]};
+ role?:{id:string;version:string;name:string;brief?:string;guidance?:string[];ready:boolean;readTools:string[];missingTools:string[]};
  plan?:AgentPlan;planName?:string;unsupported:string[];canApply:boolean;
 }
 export interface InstalledAgentCalls {

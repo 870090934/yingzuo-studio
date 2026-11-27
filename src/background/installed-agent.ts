@@ -1,3 +1,5 @@
+import {readDirectorCatalog,changeDirectorCatalog} from './director-profiles';
+import {directorKey,directorFacets} from '../shared/director-profiles';
 import rolePackage from '../shared/global-agent-professional/role-package.json';
 import type {Store} from './store';
 import {createAgentSession,readonlyAgentReader,type AgentScope} from './global-agent';
@@ -97,7 +99,9 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({})){
   const id=crypto.randomUUID(),catalog=message.catalogue===true;
   opening.set(key,id);
   try{
-   const [state,connection]=await Promise.all([project(db,legacy,message.planId),db.open()]);
+   const [state,connection,catalogState]=await Promise.all([project(db,legacy,message.planId),db.open(),readDirectorCatalog(db)]);
+   const custom=catalogState.versions.find(p=>directorKey(p)===catalogState.active);
+   if(!catalogState.active||!custom&&catalogState.active!==rolePackage.roles[0].id)throw Error('本地导演已停用，请在岗位管理中启用');
    if(opening.get(key)!==id)throw Error('工作台会话已更换');
    const board=state.draft.storyboard,ledger=state.ledger,expires=Date.now()+ttl;
    const plan=state.mapped?.plan;
@@ -108,7 +112,7 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({})){
    const s:Session={id,key,expires,scope,state,catalog,planId:message.planId,valid:true,ops:new Map(),tokens:new Set(),g1:undefined!};
    documents.set(key,s);
    s.g1=createAgentSession(readonlyAgentReader(connection),()=>active(s)?s.scope:undefined);
-   if(ledger&&plan?.edits.length&&state.template)s.tx=createAgentTransactions(connection,()=>active(s)?{
+   if(!custom&&ledger&&plan?.edits.length&&state.template)s.tx=createAgentTransactions(connection,()=>active(s)?{
     workspaceId:scope.workspaceId,sessionId:id,scopeRevision:scope.revision,expiresAt:expires,
     creationKey:ledger.creationKey,owners,plan:{id:plan.id,revision:plan.revision}}:undefined,()=>s.approval,Date.now,
     {template:state.template,cards:state.cardVersions});
@@ -120,7 +124,8 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({})){
    const bindings=director.bindings.tools;
    const readTools=bindings.filter(tool=>tool.op==='agent.read'&&registered.has(tool.name)).map(tool=>tool.name);
    const missingTools=bindings.filter(tool=>!readTools.includes(tool.name));
-   const role={id:director.id,version:director.version,name:director.name,readTools,missingTools:missingTools.map(t=>t.name),
+   const role={id:custom?.id??director.id,version:custom?String(custom.version):director.version,name:custom?.name??director.name,
+    ...(custom?{brief:custom.brief,guidance:directorFacets.filter(f=>custom.facets.includes(f.id)).map(f=>f.guidance)}:{}),readTools,missingTools:missingTools.map(t=>t.name),
     ready:discovery.ok&&!missingTools.some(tool=>tool.required)};
    return {role,sessionId:id,scopeRevision:scope.revision,capability:'local-rules',generation:'BLOCKED_MAPPING',
     ...(plan?{plan,planName:state.template!.name}:{}),unsupported:state.mapped?.unsupported??[],canApply:!!s.tx};
@@ -129,6 +134,12 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({})){
 
  return {async handle(message:any,sender:chrome.runtime.MessageSender){
   const key=documentKey(sender),op=message.op;
+  if(op==='agent.roles.list')return readDirectorCatalog(db);
+  if(op==='agent.roles.change'){
+   const result=await changeDirectorCatalog(db,message.command??{});
+   for(const previous of documents.values())previous.valid=false;
+   documents.clear();opening.clear();return result;
+  }
   if(op==='agent.open')return open(key,message);
   const s=documents.get(key);
   const denied=(reason:'DENIED'|'STALE'|'BLOCKED_MAPPING')=>op==='agent.read'||op==='agent.discuss'
