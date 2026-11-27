@@ -4,6 +4,7 @@ import {createRequire} from 'node:module';
 import {mkdir,mkdtemp,readFile,realpath,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {verifySurfaces} from './verify-surfaces.mjs';
+import {verifyDirectorAdoption} from './verify-director-adoption.mjs';
 
 const [folder,outFolder,sha]=process.argv.slice(2);
 const strictReferenceLayout=process.argv.includes('--require-readable-references');
@@ -209,11 +210,14 @@ try{
     page,send,sourceId:saved.id,out,full:process.argv.includes('--resumed'),
     localRequest:process.argv.includes('--local-request'),extended:process.argv.includes('--series-and-freeze'),
   }):undefined;
+  const directorAdoption=process.argv.includes('--director-adoption')?await verifyDirectorAdoption({
+    page,send,sourceId:saved.id,out,
+  }):undefined;
   assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
   const report={sha,version:manifest.version,chromium:context.browser().version(),widths,
     navigationSampleCount:finalState.assets.length,workbenchNavigation:true,sharedCategoryReverseOpenOnly:true,draftPreserved:true,jobsUnchanged:true,
     assetAndCharacterCancelFocus:true,explicitExistingAssetPickChangedDraft:true,
-    referenceLabelOverflow,darkControlStyles,referenceWidths,surfaces,
+    referenceLabelOverflow,darkControlStyles,referenceWidths,surfaces,directorAdoption,
     checksums:{manifest:digest(manifestSource),worker:digest(worker),ui:digest(ui)},externalRequests:external.length,pageErrors:errors};
   await writeFile(join(out,'installed-shell.json'),JSON.stringify(report,null,2)+'\n');
   console.log(JSON.stringify(report,null,2));
