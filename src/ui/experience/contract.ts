@@ -24,6 +24,8 @@ export interface ExperienceSurfaceContext {
   getScrollHost(): HTMLElement | null;
   /** Focus original permitted anchor, then the related heading. */
   restoreFocus(opener?: HTMLElement | null): void;
+  /** Return to the host workbench and focus its original page-entry trigger. */
+  returnToWorkbench(): void;
 }
 
 export type ExperienceCommand =
