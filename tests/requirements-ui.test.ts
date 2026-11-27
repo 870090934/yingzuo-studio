@@ -899,6 +899,7 @@ test('legacy creation details retain readable source groups and fall back to the
 
 test('confirm, generate and oneclick have distinct semantics and pending reverse never reuses old recipe',async()=>{
  const p=await page(appHarness,stateFixture());try{
+  await waitForUiState(()=>p.w.document.querySelectorAll('.workbench-bar button.creation-action').length===3,'三条原执行入口应完成挂载');
   assert.equal(p.w.document.querySelectorAll('.workbench-bar button.creation-action').length,3);
   await p.click('[aria-label="确认输出"]');let call=p.calls.filter(c=>c.op==='job.prepare').at(-1);assert.equal(call.generateAfter,false);assert.deepEqual(call.outputs,['reverse']);assert.equal(call.request.prompt,'');assert.equal(call.request.modificationReferences,undefined);
   await p.input('[aria-label="创作提示词"]','用户手动编辑的画面配方');await p.click('[aria-label="生成"]');const request=p.calls.filter(call=>call.op==='job.create').at(-1).request;assert.equal(request.kind,'generate');assert.equal(request.prompt,'用户手动编辑的画面配方');
@@ -939,7 +940,13 @@ test('double clicking an action submits once and queued quick results cannot ove
 
 test('a reverse result automatically loads when its source and local prompt revision are unchanged',async()=>{
  const state=stateFixture();state.draft.prompt='';const pending={id:'queued-reverse',groupId:'g',kind:'reverse',status:'queued',stage:'排队中',snapshot:{...state.creations[0].snapshot,sourceId:'source'},index:0,createdAt:1,updatedAt:1,resultIds:[]};const p=await page(appHarness,state);try{
-  p.setJobResponse([pending]);await p.click('[aria-label="确认输出"]');await p.changed({...state,jobs:[{...pending,status:'done',reversePrompt:'新的反推配方',updatedAt:2}]});await p.settle();assert.equal(p.query('[aria-label="创作提示词"]').value,'新的反推配方');assert.equal(p.query('[aria-label="生成"]').disabled,false);assert.ok(p.calls.some(call=>call.op==='draft.save'&&call.prompt==='新的反推配方'));
+  await waitForUiState(()=>!!p.w.document.querySelector('[aria-label="确认输出"]'),'等待工作台就绪');
+  p.setJobResponse([pending]);await p.click('[aria-label="确认输出"]');
+  await waitForUiState(()=>p.calls.some(call=>call.op==='job.prepare')&&!p.query('[aria-label="确认输出"]').disabled,'等待原加工请求返回');
+  await p.changed({...state,jobs:[{...pending,status:'done',reversePrompt:'新的反推配方',updatedAt:2}]});
+  await waitForUiState(()=>p.query('[aria-label="创作提示词"]').value==='新的反推配方'&&
+   p.calls.some(call=>call.op==='draft.save'&&call.prompt==='新的反推配方'),'等待当前反推结果回显并完成草稿保存');
+  assert.equal(p.query('[aria-label="创作提示词"]').value,'新的反推配方');assert.equal(p.query('[aria-label="生成"]').disabled,false);assert.ok(p.calls.some(call=>call.op==='draft.save'&&call.prompt==='新的反推配方'));
  }finally{await p.close();}
 });
 
