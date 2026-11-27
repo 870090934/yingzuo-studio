@@ -70,6 +70,19 @@ export async function stopOwnedProcess(child: ChildProcessWithoutNullStreams): P
 }
 type RpcMessage = {id?:number|string;method?:string;params?:any;result?:any;error?:{code?:number;message?:string}};
 type Pending = {resolve:(value:any)=>void;reject:(error:Error)=>void;timer:NodeJS.Timeout};
+export const CONSULT_DISABLED_FEATURES = [...DISABLED_FEATURES,'image_generation','code_mode','code_mode_host','enable_mcp_apps','tool_suggest','request_permissions_tool','standalone_web_search','agent_message_board','agent_message_board_mcp'];
+export function appServerArgs(profile:'visual'|'consult'):string[] {
+  const disabled=profile==='consult'?CONSULT_DISABLED_FEATURES:DISABLED_FEATURES;
+  const args=['app-server','--listen','stdio://',...disabled.flatMap(f=>['--disable',f])];
+  if(profile==='visual')args.push('--enable','image_generation','--enable','code_mode','--enable','code_mode_host');
+  else args.push(...[
+    'model_provider="openai"', 'history.persistence="none"', 'sandbox_mode="read-only"',
+    'approval_policy="never"', 'include_environment_context=false', 'notify=[]',
+    'analytics.enabled=false','otel.log_user_prompt=false','otel.exporter="none"','otel.trace_exporter="none"',
+    'tools.update_plan.enabled=false','tools.experimental_request_user_input.enabled=false',
+  ].flatMap(value=>['-c',value]));
+  return [...args,'--enable','skip_host_skill_discovery','-c','web_search="disabled"','-c','project_doc_max_bytes=0','-c','model_reasoning_effort="low"'];
+}
 export class AppServerClient {
   private child: ChildProcessWithoutNullStreams;
   private sequence = 0;
@@ -79,10 +92,19 @@ export class AppServerClient {
   private failure: Error | undefined;
   onEvent: (message:RpcMessage)=>void = ()=>{};
   onFailure: (error:Error)=>void = ()=>{};
-  constructor(executable:string,cwd:string,mcpNames:string[]=[]) {
-    const args=['app-server','--listen','stdio://',...DISABLED_FEATURES.flatMap(f=>['--disable',f]),'--enable','image_generation','--enable','code_mode','--enable','code_mode_host','--enable','skip_host_skill_discovery','-c','web_search="disabled"','-c','project_doc_max_bytes=0','-c','model_reasoning_effort="low"'];
+  constructor(executable:string,cwd:string,mcpNames:string[]=[],profile:'visual'|'consult'='visual',consultHome?:string) {
+    const args=appServerArgs(profile);
+    if(profile==='consult'){
+      const scratch=JSON.stringify(path.join(path.dirname(cwd),'runtime').replace(/\\/g,'/'));
+      args.push('-c','sqlite_home='+scratch,'-c','log_dir='+scratch,'-c','rollout_trace.enabled=false');
+    }
     for(const name of mcpNames){if(!/^[A-Za-z0-9_-]+$/.test(name))throw new PublicError('Codex 的 MCP 配置名称无法安全隔离。');args.push('-c',`mcp_servers.${name}.enabled=false`);}
-    this.child=spawn(executable,args,{cwd,env:cleanEnvironment(),windowsHide:true,stdio:['pipe','pipe','pipe']});
+    const env=cleanEnvironment();
+    if(profile==='consult'&&consultHome)env.CODEX_HOME=consultHome;
+    if(profile==='consult')for(const key of Object.keys(env)){
+      if(/^(?:CODEX_.*(?:URL|ENDPOINT|HEADER|PROVIDER)|OPENAI_.*|OTEL_.*|RUST_LOG|RUST_BACKTRACE)$/i.test(key))delete env[key];
+    }
+    this.child=spawn(executable,args,{cwd,env,windowsHide:true,stdio:['pipe','pipe','pipe']});
     this.child.stdout.setEncoding('utf8');
     this.child.stdout.on('data',(chunk:string)=>this.consume(chunk));
     this.child.stderr.resume(); // Deliberately never persist raw provider stderr/configuration.
@@ -114,16 +136,22 @@ export class AppServerClient {
   async initialize():Promise<void>{await this.rpc('initialize',{clientInfo:{name:'portrait_studio',title:'人物卡创作工作台',version:VERSION},capabilities:{experimentalApi:true}});this.send({method:'initialized',params:{}});}
   async close():Promise<void>{if(this.closed)return;this.closed=true;for(const p of this.pending.values()){clearTimeout(p.timer);p.reject(new PublicError('Codex 连接已结束。'));}this.pending.clear();this.child.stdin.end();await stopOwnedProcess(this.child);}
 }
-export async function isolatedAppServer(executable:string,cwd:string,signal:AbortSignal):Promise<AppServerClient> {
+export async function isolatedAppServer(executable:string,cwd:string,signal:AbortSignal,profile:'visual'|'consult'='visual',consultHome?:string):Promise<AppServerClient> {
   if(signal.aborted)throw new PublicError('任务已取消。');
-  const discovery=new AppServerClient(executable,cwd);const abortDiscovery=()=>{void discovery.close();};signal.addEventListener('abort',abortDiscovery,{once:true});
+  const discovery=new AppServerClient(executable,cwd,[],profile,consultHome);const abortDiscovery=()=>{void discovery.close();};signal.addEventListener('abort',abortDiscovery,{once:true});
   let names:string[];
   try{await discovery.initialize();const result=await discovery.rpc('config/read',{includeLayers:false});names=Object.keys(result.config?.mcp_servers||{});}finally{signal.removeEventListener('abort',abortDiscovery);await discovery.close();}
   if(signal.aborted)throw new PublicError('任务已取消。');
-  const client=new AppServerClient(executable,cwd,names);const abort=()=>{void client.close();};signal.addEventListener('abort',abort,{once:true});
+  const client=new AppServerClient(executable,cwd,names,profile,consultHome);const abort=()=>{void client.close();};signal.addEventListener('abort',abort,{once:true});
   try {
     await client.initialize();const result=await client.rpc('config/read',{includeLayers:false});const config=result.config||{};
     if(Object.values(config.mcp_servers||{}).some((value:any)=>value.enabled!==false)||DISABLED_FEATURES.some(feature=>config.features?.[feature]===true))throw new PublicError('无法关闭继承的外部工具；已停止任务以保护本机。');
+    if(profile==='consult'&&(CONSULT_DISABLED_FEATURES.some(f=>config.features?.[f]!==false)||
+       config.model_provider!=='openai'||config.web_search!=='disabled'||config.openai_base_url||
+       config.chatgpt_base_url&&!['https://chatgpt.com/backend-api','https://chatgpt.com/backend-api/'].includes(config.chatgpt_base_url)||
+       config.model_providers?.openai||config.notify?.length||config.history?.persistence!=='none')){
+      throw new PublicError('当前 Codex 配置无法提供隔离的 ChatGPT 文字咨询。');
+    }
     return client;
   }catch(error){await client.close();throw error;}finally{signal.removeEventListener('abort',abort);}
 }

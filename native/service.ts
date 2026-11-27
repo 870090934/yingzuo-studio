@@ -1,4 +1,5 @@
 import {codexStatus} from './app-server.ts';
+import {consultText} from './consult.ts';
 import type {JobManager} from './jobs.ts';
 import type {LocalStore} from './storage.ts';
 import {PROTOCOL_VERSION, VERSION, MAX_IMAGES} from './types.ts';
@@ -10,8 +11,16 @@ export class NativeService {
   private cachedStatus?:{at:number;value:Awaited<ReturnType<typeof codexStatus>>};
   constructor(store:LocalStore,jobs:JobManager,preferred?:string,private evolink?:EvolinkService,private evoCli?:EvolinkCli){this.store=store;this.jobs=jobs;this.preferred=preferred;}
   async status():Promise<NativeStatus>{if(!this.cachedStatus||Date.now()-this.cachedStatus.at>15000)this.cachedStatus={at:Date.now(),value:await codexStatus(this.preferred)};return {protocol:PROTOCOL_VERSION,version:VERSION,...this.cachedStatus.value,checks:structuredClone(this.jobs.checks)};}
+  private consultation?:AbortController;
+  stopConsultation(){this.consultation?.abort();}
   async handle(request:NativeRequest):Promise<unknown>{
     switch(request.op){
+      case 'codex.consult':{
+        if(this.consultation)throw new PublicError('已有文字咨询在处理，请等答复后再发。');
+        this.consultation=new AbortController();
+        try{return await consultText(request.text,this.preferred,AbortSignal.any([this.consultation.signal,AbortSignal.timeout(110_000)]));}
+        finally{this.consultation=undefined;}
+      }
       case 'evolink.status':if(!this.evoCli)throw new PublicError('EvoLink 尚未配置');return this.evoCli.status();
       case 'evolink.submit':if(!this.evolink)throw new PublicError('请更新本机连接器');return this.evolink.submit({jobId:request.jobId,kind:request.kind,prompt:request.prompt,images:request.images,ratio:request.ratio,options:request.options});
       case 'evolink.query':if(!this.evolink)throw new PublicError('请更新本机连接器');return this.evolink.query(request.jobId,request.recover);

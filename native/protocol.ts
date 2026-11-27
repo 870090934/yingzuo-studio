@@ -3,6 +3,15 @@ import {MAX_PROMPT_LENGTH} from '../src/shared/types.ts';
 import type {NativeRequest} from './types.ts';
 import {evolinkOptions} from '../src/shared/evolink.ts';
 
+// Ordered uploads and mutations share a lane. The bounded, text-only operation owns none of that state.
+export function nativeRequestScheduler(onFatal:()=>void){
+  let ordered=Promise.resolve();
+  return (op:unknown,dispatch:()=>Promise<void>)=>{
+    if(op==='codex.consult')void dispatch().catch(onFatal);
+    else ordered=ordered.then(dispatch).catch(onFatal);
+  };
+}
+
 /** Four-byte unsigned little-endian length, followed by exactly that many UTF-8 bytes. */
 export class FrameDecoder {
   private buffer = Buffer.alloc(0);
@@ -29,6 +38,7 @@ export function encodeFrame(value: unknown): Buffer {
   frame.writeUInt32LE(payload.length, 0); payload.copy(frame, 4); return frame;
 }
 const operationKeys: Record<string, string[]> = {
+  'codex.consult':['text'],
   'evolink.status': [], 'evolink.submit':['jobId','kind','prompt','images','ratio','options'],
   'evolink.query':['jobId','recover'], 'evolink.cancel':['jobId'],
   status: [], diagnostics: [], upload: ['key', 'offset', 'total', 'mime', 'data'],
@@ -44,6 +54,7 @@ export function validateRequest(value: unknown): NativeRequest {
   const allowed = new Set(['id', 'op', ...operationKeys[r.op]!]);
   if (Object.keys(r).some(key => !allowed.has(key))) throw new PublicError('请求包含不支持的字段；本机接口不接受命令或文件路径。');
   if (['query','cancel','submit','evolink.query','evolink.cancel','evolink.submit'].includes(r.op)) if (!isJobId(r.jobId)) throw new PublicError('任务 ID 无效。');
+  if(r.op==='codex.consult'&&(typeof r.text!=='string'||!r.text.trim()||r.text.length>4000))throw new PublicError('文字咨询请输入 1–4000 个字符。');
   if(r.op==='evolink.query'&&r.recover!==undefined&&typeof r.recover!=='boolean')throw new PublicError('核对参数无效');
   if(r.op==='evolink.submit'){
     if(r.kind==='reverse'&&(!Array.isArray(r.images)||r.images.length!==1||(r.images[0] as {role?:string})?.role!=='source'))throw new PublicError('Gemini 反推只接受一张主样片');

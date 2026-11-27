@@ -433,6 +433,93 @@ function stateFixture():AppState{
 }
 const appHarness=`import {App} from './src/ui/App';createRoot(document.getElementById('root')!).render(<App/>);`;
 
+test('Codex consultation is opt-in and sends only the current question once, leaving local rules intact',async()=>{
+ const p=await page(appHarness,stateFixture());
+ const calls:Record<string,unknown>[]=[];
+ let resolveReply:(value:unknown)=>void=()=>{};
+ try{
+  const rt=(p.w as any).chrome.runtime,send=rt.sendMessage;
+  rt.sendMessage=async(m:Record<string,unknown>)=>{
+   if(m.op==='agent.open')return {ok:true,data:{sessionId:'local-only-session',scopeRevision:1,capability:'local-rules',unsupported:[],canApply:false}};
+   if(m.op==='agent.discuss')return {ok:true,data:{ok:true,sessionId:'local-only-session',scopeRevision:1,
+    data:{intent:'advice',state:'DISCUSSING'}}};
+   if(m.op==='agent.codexConsult'){
+    calls.push({...m});
+    return new Promise(resolve=>{resolveReply=resolve;});
+   }
+   return send(m);
+  };
+  const findButton=(text:string)=>{
+   const button=Array.from(p.w.document.querySelectorAll('button')).find(item=>item.textContent===text);
+   assert.ok(button,text);
+   return button;
+  };
+  findButton('展开创作助手').click();
+  await p.settle();await p.settle();
+  assert.match(p.query('.creative-agent-scope').textContent,/本地规则/);
+  await p.input('.creative-agent-panel textarea','仅在本地规则对话中的文字');
+  findButton('发送').click();
+  await p.settle();
+  assert.match(p.query('.creative-agent-history').textContent,/仅在本地规则对话中的文字/);
+  assert.equal(calls.length,0);
+  const opener=findButton('Codex 文字咨询');
+  opener.focus();opener.click();await p.settle();
+  assert.equal(p.query('dialog h2').textContent,'Codex 文字咨询');
+  assert.equal(p.query('dialog textarea').maxLength,4000);
+  assert.equal(p.query('dialog textarea').value,'');
+  const form=p.query('dialog form');
+  const submit=()=>form.dispatchEvent(new p.w.Event('submit',{bubbles:true,cancelable:true}));
+  await p.input('dialog textarea',' \n ');
+  submit();await p.settle();assert.equal(calls.length,0);
+  await p.input('dialog textarea','😀'.repeat(2000)+'字');
+  submit();await p.settle();assert.equal(calls.length,0);
+  const question='  使用侧光时，如何保留暗部层次？\n只回答一个建议。  ';
+  await p.input('dialog textarea',question);
+  const paste=new p.w.Event('paste',{bubbles:true,cancelable:true});
+  Object.defineProperty(paste,'clipboardData',{value:{files:[new p.w.File(['data'],'合成图.png',{type:'image/png'})]}});
+  p.query('dialog textarea').dispatchEvent(paste);
+  submit();submit();await p.settle();
+  assert.deepEqual(calls,[{portraitStudio:1,op:'agent.codexConsult',text:question}]);
+  assert.equal(p.calls.some(call=>call.op==='asset.add'),false);
+  assert.match(p.query('dialog [role="status"]').textContent,/正在等待 Codex/);
+  await p.click('dialog .modal-head button');
+  assert.equal(p.w.document.activeElement,opener);
+  opener.click();await p.settle();
+  assert.equal(findButton('发送给 Codex').getAttribute('aria-disabled'),'true');
+  resolveReply({ok:true,data:{text:'先控制主光和补光的光比。\n保留暗部纹理。'}});
+  await p.settle();
+  assert.equal(p.query('dialog section h3').textContent,'Codex 回复');
+  assert.match(p.query('dialog section').textContent,/先控制主光和补光的光比/);
+  assert.equal(p.query('dialog textarea').value,'');
+  const failure='  手动核对失败场景  ';
+  await p.input('dialog textarea',failure);
+  for(const [error,publicReason] of [
+   ['文字咨询需要 Codex 已登录 ChatGPT 帐户。',/登录映作文字咨询/],
+   ['Codex 会附带个人指令文件，问题尚未发送。请在映作专用 Codex 目录登录 ChatGPT 后再咨询。',/问题尚未发送.*登录映作文字咨询/],
+   ['不支持此本机操作。',/连接器尚不支持/],
+   ['Codex 连接中断，未自动重发。',/连接已断开.*未自动重发/],
+   ['已有一次 Codex 咨询正在等待回答。',/已有一次.*在途/],
+   ['隔离候选未接模型通道，任务未发送。',/隔离候选.*尚未提交/],
+   ['连接器响应超时，任务状态需核对',/已超时.*未自动重发/],
+   ['Codex 连接中断，未自动重发。 [上游诊断原文]',/未收到可核实.*未自动重发/],
+  ] as const){
+   const previous:number=calls.length;
+   p.query('dialog form').dispatchEvent(new p.w.Event('submit',{bubbles:true,cancelable:true}));
+   await p.settle();
+   resolveReply({ok:false,error});
+   await p.settle();await p.settle();
+   assert.equal(calls.length,previous+1);
+   const message=p.query('dialog [role="alert"]').textContent;
+   assert.match(message,publicReason);
+   assert.doesNotMatch(message,/上游诊断原文/);
+   assert.equal(p.query('dialog textarea').value,failure);
+   assert.equal(p.w.document.querySelector('dialog section h3'),null);
+  }
+  await p.click('dialog .modal-head button');
+  assert.match(p.query('.creative-agent-history').textContent,/仅在本地规则对话中的文字/);
+ }finally{resolveReply({ok:false});await p.close();}
+});
+
 test('selecting a saved photography recipe checks the effective palette from the workbench and the library',async()=>{
  const {palette,swatch}=await import('../src/shared/color/color');
  const {builtinLibraries}=await import('../src/shared/parameter-catalog');

@@ -2,7 +2,7 @@ import {readFile, writeFile, link, unlink, mkdir} from 'node:fs/promises';
 import {randomUUID} from 'node:crypto';
 import path from 'node:path';
 import os from 'node:os';
-import {FrameDecoder, encodeFrame, validateRequest} from './protocol.ts';
+import {FrameDecoder, encodeFrame, validateRequest, nativeRequestScheduler} from './protocol.ts';
 import {LocalStore} from './storage.ts';
 import {JobManager} from './jobs.ts';
 import {CodexRunner} from './codex.ts';
@@ -13,7 +13,7 @@ import {EvolinkCli,EvolinkService} from './evolink.ts';
 // The data directory is deliberately fixed. No Native Messaging request can override it.
 const root=path.join(os.homedir(),'.portrait-studio');
 const dataRoot=path.join(root,'data');
-let shuttingDown=false;let manager:JobManager|undefined;let evo:EvolinkService|undefined;let ownsLock=false;
+let shuttingDown=false;let manager:JobManager|undefined;let evo:EvolinkService|undefined;let service:NativeService|undefined;let ownsLock=false;
 const lock=path.join(dataRoot,'host.lock');
 function send(value:unknown):void {if(!shuttingDown&&!process.stdout.destroyed)process.stdout.write(encodeFrame(value));}
 async function lockHost():Promise<void>{
@@ -26,16 +26,30 @@ async function lockHost():Promise<void>{
   }
   throw new PublicError('无法取得连接器锁。');
 }
-async function shutdown(code=0):Promise<void>{if(shuttingDown)return;shuttingDown=true;process.stdin.pause();await Promise.allSettled([manager?.shutdown(),evo?.shutdown()]);if(ownsLock)await unlink(lock).catch(()=>{});process.exitCode=code;process.stdin.destroy();}
+async function shutdown(code=0):Promise<void>{if(shuttingDown)return;shuttingDown=true;process.stdin.pause();service?.stopConsultation();await Promise.allSettled([manager?.shutdown(),evo?.shutdown()]);if(ownsLock)await unlink(lock).catch(()=>{});process.exitCode=code;process.stdin.destroy();}
 async function main():Promise<void>{
   await lockHost();
   let preferred:string|undefined,evoPath:string|undefined;
   try{const config=JSON.parse(await readFile(path.join(root,'bridge','config.json'),'utf8'));if(typeof config.codexPath==='string'&&path.isAbsolute(config.codexPath))preferred=config.codexPath;if(typeof config.evolinkCliPath==='string'&&path.isAbsolute(config.evolinkCliPath))evoPath=config.evolinkCliPath;}catch{/* Binary discovery remains available. */}
-  const store=new LocalStore(dataRoot);manager=new JobManager(store,new CodexRunner(store,preferred));manager.onJob=job=>send({event:'job',job});manager.onFatal=()=>{void shutdown(1);};await manager.initialize();const cli=new EvolinkCli(evoPath);evo=new EvolinkService(store,cli);await evo.initialize();const service=new NativeService(store,manager,preferred,evo,cli);
-  const decoder=new FrameDecoder();let requests=Promise.resolve();
+  const store=new LocalStore(dataRoot);manager=new JobManager(store,new CodexRunner(store,preferred));manager.onJob=job=>send({event:'job',job});manager.onFatal=()=>{void shutdown(1);};await manager.initialize();const cli=new EvolinkCli(evoPath);evo=new EvolinkService(store,cli);await evo.initialize();service=new NativeService(store,manager,preferred,evo,cli);
+  const decoder=new FrameDecoder(),schedule=nativeRequestScheduler(()=>{void shutdown(1);});
   process.stdin.on('data',(chunk:Buffer)=>{
     let messages:unknown[];try{messages=decoder.push(chunk);}catch(error){send({id:'protocol',ok:false,error:publicError(error)});void shutdown(1);return;}
-    for(const message of messages)requests=requests.then(async()=>{if(shuttingDown)return;let id='invalid';try{const request=validateRequest(message);id=request.id;const data=await service.handle(request);send({id,ok:true,data});}catch(error){if(message&&typeof message==='object'&&typeof (message as any).id==='string'&&/^[\w.-]{1,128}$/.test((message as any).id))id=(message as any).id;send({id,ok:false,error:publicError(error)});}}).catch(()=>{void shutdown(1);});
+    for(const message of messages){
+      const dispatch=async()=>{
+        if(shuttingDown)return;
+        let id='invalid';
+        try{
+          const request=validateRequest(message);id=request.id;
+          const data=await service!.handle(request);send({id,ok:true,data});
+        }catch(error){
+          const raw=(message as {id?:unknown}|null)?.id;
+          if(typeof raw==='string'&&/^[\w.-]{1,128}$/.test(raw))id=raw;
+          send({id,ok:false,error:publicError(error)});
+        }
+      };
+      schedule((message as {op?:unknown}|null)?.op,dispatch);
+    }
   });
   process.stdin.on('end',()=>{try{decoder.end();}catch{/* Incomplete requests are never dispatched. */}void shutdown();});
   process.stdin.on('error',()=>{void shutdown(1);});process.stdout.on('error',()=>{void shutdown(1);});

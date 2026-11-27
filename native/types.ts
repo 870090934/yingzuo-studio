@@ -24,6 +24,7 @@ export type CapabilityChecks = {reverse?: CapabilityCheck; generate?: Capability
 export type NativeStatus = {protocol: 1; version: string; codexVersion: string | null; loggedIn: boolean; checks: CapabilityChecks};
 export type UploadRequest = {key: string; offset: number; total: number; mime: ImageMime; data: string};
 export type NativeRequest = {id: string; op: 'status' | 'diagnostics' | 'evolink.status'}
+ | {id:string;op:'codex.consult';text:string}
  | ({id:string;op:'evolink.submit'} & import('./evolink.ts').EvolinkJobInput)
  | {id:string;op:'evolink.query';jobId:string;recover?:boolean}
  | {id:string;op:'evolink.cancel';jobId:string}

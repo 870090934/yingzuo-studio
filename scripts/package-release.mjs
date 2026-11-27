@@ -32,6 +32,7 @@ const hash=data=>createHash('sha256').update(data).digest('hex');
 const extensionFiles=Object.fromEntries(Object.entries(files).filter(([name])=>name.startsWith('extension/')).map(([name,data])=>[name.slice('extension/'.length),hash(data)]));
 const info={version,commit:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),extensionId:(await readFile(path.join(root,'extension-id.txt'),'utf8')).trim(),nativeHostSha256:hash(files['native/host.cjs']),extensionFiles};
 const additions={
+ '登录映作文字咨询.cmd':await readFile(path.join(root,'scripts/login-codex-consult.cmd')),
  'build-info.json':Buffer.from(JSON.stringify(info,null,2)+'\n'),
  'scripts/switch-local-extension.ps1':await readFile(path.join(root,'scripts/switch-local-extension.ps1')),
  '本机更新与回退.md':await readFile(path.join(root,'docs/本机更新与回退.md'))
