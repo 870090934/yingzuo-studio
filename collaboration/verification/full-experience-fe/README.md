@@ -6,7 +6,7 @@
 $env:PLAYWRIGHT_CORE='D:/CodexInstalls/npm-cache/_npx/e41f203b7505f1fb/node_modules/playwright-core'
 $env:CHROMIUM_PATH='C:/Users/Administrator/AppData/Local/ms-playwright/chromium-1223/chrome-win64/chrome.exe'
 npm run check
-node collaboration/verification/full-experience-fe/verify-shell.mjs D:/YingzuoStudio/verification/full-experience-fe/shell-return
+node collaboration/verification/full-experience-fe/verify-shell.mjs D:/YingzuoStudio/verification/full-experience-fe/shell-pointer
 ~~~
 
 [机器回执](shell-browser.json)。Chromium 148.0.7778.96 通过八档宽度、容器比视口窄、五专业空间、主题切换、真实 DOM 焦点、各页面滚动宿主、人物／资产的承接意图、区域保留、按 scope 布局写回。原型回归仍单列。首次组件夹具发现子节点在首轮挂载的布局 effect 早于父滚动容器 ref，故壳先提交 scroll host，再挂载实际槽；同一 DOM 节点在之后切页持续。导航期间没有执行回调；只有明确点击才分派 `reverse.open`、`prepare`、`generate`、`pipeline`，分镜一键被传入的真实原因禁用。夹具调用仅记操作名。
@@ -15,4 +15,16 @@ node collaboration/verification/full-experience-fe/verify-shell.mjs D:/YingzuoSt
 
 主开发在集成树从 `src/ui/experience/index.ts` 导入。CSS 在 `src/ui/main.tsx` 显式加载 `./experience/experience.css`。需要稳定 JSX 槽、App 现有回调、真实 `available/reason`、`generateLabel` 与受信独立界面门禁。资产接 `getScrollHost()`，进入语义由原 App `pageEntry` 提供。独立页和区域的 `returnToWorkbench()` 回到原触发点，触发点缺失时回工作台标题；`restoreFocus` 仍用于当前容器。原 App 通过 `onPageChange` 清除已消费的 `pageEntry`，导航不派发、授权或保存草稿。
 
-应用接线、旧嵌入、配色工具、跨稿、锁、同原 attempt 和真实任务 P00/P13/P14 回归由联合树另行记录。本证据只用于技术切片，保持正式产品用例待验。
+## 正常独立扩展复验
+
+联合树 #117 `03984c3f622e2ad0d00f306b8c566901092ada7c` 的 49 文件隔离制品逐件核对后加载到新 Chromium 资料。实际 `index.html?standalone=1` 通过四主页、五栏专业切换、Esc 回焦、五宽页面无横向滚动、原分类反推和设置弹窗。资产和人物选择入口关闭时回原触发器，导航阶段 Draft/Job/Creation 与基线一致。明确选择不同的合成样片后，权威稿按原动作更新 sourceId，没有新增任务或作品。使用合成资料，页面外联和错误均为零。[03984c3 回执](installed-03984c3.json)
+
+该版本 1440px 的参考区仍有局部问题。四个参考槽各 36px，文字/复选框宽 60px；深色下旧参考槽仍用浅背景，继承浅字，存在低对比。页面整体无溢出的结果不能覆盖这个控件问题。已报主开发核对 `src/ui/experience-host.css`。当前 App 的五空间接了原业务中央内容，所有可选左右槽的产品内容、跨稿、锁、同原 attempt 与新规范迁移继续待验。
+
+从联合只读制品复验时，先用原 `build-category-reverse-fixture.mjs` 生成通信受限的独立副本，再从前端工作树执行：
+
+~~~powershell
+node collaboration/verification/full-experience-fe/verify-installed.mjs <隔离扩展目录> <独立证据目录> <联合源码完整SHA>
+~~~
+
+脚本仅接受前端专用验收根内、已去除 Native Messaging、确认合成通道标识的副本。回执会单独记录实际脚本、worker、manifest 哈希。截图是实际扩展和合成资料，产品真实模型验收、当前个人浏览器、安装均不在这份证据中。
