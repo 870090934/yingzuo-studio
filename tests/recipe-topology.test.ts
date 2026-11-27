@@ -12,10 +12,12 @@ test('local topology projects the signed P12 graph without editing the source',(
 });
 test('local topology rejects cycles, missing ports, ambiguous order and duplicate IDs',()=>{
   const cycle=structuredClone(recipe);
-  cycle.flow.steps[0].dependsOn.push('compose');
+  cycle.flow.steps[0].dependsOn=['compose'];
   assert.throws(()=>inspectRecipeTopology(cycle),/成环/);
   const missing=structuredClone(recipe);
-  missing.flow.steps[2].inputs[0].outputPort='missing';
+  const input=missing.flow.steps[2].inputs[0];
+  assert.ok('outputPort' in input);
+  input.outputPort='missing';
   assert.throws(()=>inspectRecipeTopology(missing),/输入/);
   assert.throws(()=>inspectRecipeTopology({...recipe,flow:{...recipe.flow,kind:'sequence'}}),/顺序/);
   assert.throws(()=>inspectRecipeTopology({...recipe,flow:{kind:'dag',steps:[...recipe.flow.steps,recipe.flow.steps[0]]}}),/重复/);
