@@ -10,7 +10,8 @@ const oldBridge='本机连接器尚不支持 Codex 文字咨询，请使用支�
 const inProgress='已有一次 Codex 咨询在途，请等待当前答复。';
 const noReply='Codex 未返回完整的文字答复。未自动重发。';
 const hostReasons=new Map([
-  ['文字咨询需要 Codex 已登录 ChatGPT 帐户。','文字咨询需要 Codex 已登录 ChatGPT 帐户。'],
+  ['文字咨询需要 Codex 已登录 ChatGPT 帐户。','请运行安装包里的「登录映作文字咨询」，用现有 ChatGPT 帐号登录后再发送。'],
+  ['Codex 会附带个人指令文件，问题尚未发送。请在映作专用 Codex 目录登录 ChatGPT 后再咨询。','问题尚未发送。请运行安装包里的「登录映作文字咨询」，让本次咨询使用映作专用目录。'],
   ['Codex 登录方式已变化，咨询已停止。','Codex 登录方式已变化，咨询已停止。'],
   ['不支持此本机操作。',oldBridge],
   ['请更新本机连接器',oldBridge],

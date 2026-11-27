@@ -494,7 +494,8 @@ test('Codex consultation is opt-in and sends only the current question once, lea
   const failure='  手动核对失败场景  ';
   await p.input('dialog textarea',failure);
   for(const [error,publicReason] of [
-   ['文字咨询需要 Codex 已登录 ChatGPT 帐户。',/已登录 ChatGPT/],
+   ['文字咨询需要 Codex 已登录 ChatGPT 帐户。',/登录映作文字咨询/],
+   ['Codex 会附带个人指令文件，问题尚未发送。请在映作专用 Codex 目录登录 ChatGPT 后再咨询。',/问题尚未发送.*登录映作文字咨询/],
    ['不支持此本机操作。',/连接器尚不支持/],
    ['Codex 连接中断，未自动重发。',/连接已断开.*未自动重发/],
    ['已有一次 Codex 咨询正在等待回答。',/已有一次.*在途/],
