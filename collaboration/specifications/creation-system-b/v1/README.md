@@ -22,7 +22,7 @@
 | B12 | [归类、命名、标签、去重和子方案归档](B12-archive/README.md) | 普通程序优先的建议和稳定去重 |
 | B13 | [导演建议、对话方案卡和反馈](B13-director/README.md) | 同案共用差异／确认／撤销，六目标 |
 | B14 | [后台职能按需调用](B14-capabilities/README.md) | 原导演与普通程序的请求边界 |
-| B15 | [常规五栏与专业独立页共享状态](B15-workspace/README.md) | 状态和焦点契约、两入口一致性 |
+| B15 | [常规五栏与专业统一导航](B15-workspace/README.md) | 五空间直切、共享状态、第四栏编辑与第五栏检视 |
 | B16 | [导演多对话与可选项目](B16-sessions-projects/README.md) | 工作台、对话、项目和明确授权偏好边界 |
 | B17 | [外部资产源 V1](B17-external-assets/README.md) | PoseWear 固定证据、共用只读适配和按用途加入原冻结 |
 
