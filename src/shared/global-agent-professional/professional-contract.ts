@@ -1,7 +1,7 @@
 import type {ReadRequests} from '../global-agent';
-import {buildProfessionalSystemPrompt,type ProfessionalPromptSelection} from './index';
-import rolePackage from './role-package.json';
-import facets from './facets.json';
+import {buildProfessionalSystemPrompt,type ProfessionalPromptSelection} from './index.ts';
+import rolePackage from './role-package.json' with {type:'json'};
+import facets from './facets.json' with {type:'json'};
 
 const [director] = rolePackage.roles;
 const string = {type:'string'} as const;

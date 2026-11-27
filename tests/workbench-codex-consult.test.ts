@@ -45,3 +45,17 @@ test('failed or empty consultation is surfaced without a retry or stale answer',
   await assert.rejects(consult({...envelope,text:'用户再次提问'}),/未返回/);
   assert.equal(count,2);
 });
+
+test('explicit workbench question honors its host binding; disabled or revised roles never display a late answer',async()=>{
+ const binding={roleKey:'test@1' as string|null,revision:3,model:'gpt-6.2-sol' as const};
+ const calls:unknown[]=[];
+ let change=false;
+ const consult=createCodexConsult({async request<T>(...args:unknown[]){
+  calls.push(args);if(change)binding.revision++;return {text:'回答'} as T;
+ }},async()=>({...binding}));
+ assert.deepEqual(await consult({...envelope,text:'问题'}),{text:'回答'});
+ assert.deepEqual(calls,[['director.ask',{model:'gpt-6.2-sol',text:'问题'},150000]]);
+ change=true;await assert.rejects(consult({...envelope,text:'另一问'}),/丢弃/);
+ binding.roleKey=null;await assert.rejects(consult({...envelope,text:'停用'}),/停用/);
+ assert.equal(calls.length,2);
+});

@@ -1,3 +1,4 @@
+import {unboundDirectorModels,updateDirectorModels} from '../shared/director-models';
 import type {Store} from './store';
 import {directorBase,directorKey,initialDirectorCatalog,validateDirectorProfile,type DirectorCatalog} from '../shared/director-profiles';
 
@@ -10,6 +11,13 @@ export async function changeDirectorCatalog(db:Store,command:Record<string,unkno
   const saved=await db.mutate('meta',key,row=>{
     const c=row?row.value as DirectorCatalog:initialDirectorCatalog();
     if(command.expectedRevision!==c.revision)throw Error('岗位版本已变化，请重新载入');
+    if(command.action==='bindModel'){
+      if(Object.keys(command).some(k=>!['action','key','lane','model','expectedRevision'].includes(k)))throw Error('岗位模型只接受登记字段');
+      const roleKey=c.active===directorBase.id?directorBase.id+'@'+directorBase.version:c.active;
+      if(!roleKey||command.key!==roleKey)throw Error('请重新选择当前启用的岗位版本');
+      const models=updateDirectorModels(c.modelsByVersion?.[roleKey]??unboundDirectorModels(),command.lane,command.model);
+      return {id:key,value:{...c,revision:c.revision+1,modelsByVersion:{...c.modelsByVersion,[roleKey]:models}}};
+    }
     if(command.action==='activate'){
       const active=command.key;
       if(active!==null&&active!==directorBase.id&&!c.versions.some(p=>directorKey(p)===active))throw Error('所选岗位版本不存在');

@@ -1,6 +1,6 @@
-import rolePackage from './role-package.json';
-import facets from './facets.json';
-import reviewNotes from './review-notes.json';
+import rolePackage from './role-package.json' with {type:'json'};
+import facets from './facets.json' with {type:'json'};
+import reviewNotes from './review-notes.json' with {type:'json'};
 
 /** Fixed references identify the professional evidence. They do not register tools or grant access. */
 export const professionalSources = rolePackage.roles[0].knowledge.sources;
