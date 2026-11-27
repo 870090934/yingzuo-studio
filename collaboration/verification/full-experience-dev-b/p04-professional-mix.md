@@ -29,7 +29,7 @@
 - `src/shared/professional-mix.ts` 导出 `professionalMixReviewOperation`、`ProfessionalMixRequest`、`ProfessionalMixReadback`、`professionalMixRows`、`professionalMixExclusions` 和 `assertProfessionalMixPreview`。
 - 独立工作台入口在原受信宿主登记 `professionalMix.review`，调用 `readProfessionalMix(store, m.request, allowedOwners)`。允许范围由宿主提供。四条映射为镜头的 `aspect_ratio/focal_length` 和光影的 `CR`、带稳定实例 ID 的 `LH`。
 - `status` 为 `available/same/locked/conflict/unknown/unmapped/manual`。选项给出来源 ID、版本与主辅角色。缺失值保留未知，无强度映射跳过该贡献。用 `professionalMixRows` 切换全部、已配置和差异。关联建议只引用当前已采用的场景物件关系。
-- `handoff` 仅涵盖同一现存方案修订、单 owner、未锁、已明选的字段。用它打开原 `agent.open`，对原计划算排除集，再经原 `agent.preview`。显示确认前比较原返回的草稿代次、owner 代次和逐键效果。确认、查询和撤销使用同一原会话和操作号。
+- `handoff` 仅涵盖同一现存方案修订、单 owner、未锁、已明选的字段。用它打开原 `agent.open`，对原计划算排除集，再经原 `agent.preview`。显示确认前比较草稿 `creationKey`、代次、owner 代次和逐键现值。新确认拒绝缺 `creationKey` 的原预览。旧收据的只读兼容沿原路径。确认、查询和撤销使用同一原会话和操作号。
 - 可生成附带精确选项及原参数库编译正文的 `draftForSave`，来源 ID 与修订记录在方案说明。用原 `template.save` 保存需单独用户动作。现有新建方式缺持续幂等键及查询回执，不能在网络结果未知后自动重发。本轮不注册新写入口。
 
 ## 复验

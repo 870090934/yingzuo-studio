@@ -54,7 +54,8 @@ export interface ProfessionalMixReview {
  diagnostics:{sourceId:string;reason:'stale-source'|'unmapped-strength'|'unmapped-target'|'ambiguous-layer'}[];
 }
 export type ProfessionalMixHandoff={source:{id:string;version:number};edits:Edit[]};
-export type BoundProfessionalMixHandoff=ProfessionalMixHandoff&{expectedDraftRevision:number;creationKey:string;ownerVersions:Record<string,number>};
+export type BoundProfessionalMixHandoff=ProfessionalMixHandoff&{expectedDraftRevision:number;creationKey:string;ownerVersions:Record<string,number>;
+ observed:Record<string,{before:readonly string[];editorBefore:readonly string[]}>};
 export const professionalMixReviewOperation='professionalMix.review' as const;
 export interface ProfessionalMixRequest {
  sources:ProfessionalMixSource[];
@@ -189,11 +190,13 @@ export function professionalMixExclusions(handoff:ProfessionalMixHandoff,actual:
 }
 
 /** Check the actual host review before showing its final confirmation. */
-export function assertProfessionalMixPreview(handoff:BoundProfessionalMixHandoff,preview:TransactionPreview){
+export function assertProfessionalMixPreview(handoff:BoundProfessionalMixHandoff,preview:TransactionPreview&{creationKey?:string}){
  if(preview.planId!==handoff.source.id||preview.planRevision!==handoff.source.version||
+    !preview.creationKey||preview.creationKey!==handoff.creationKey||
     preview.draftRevision!==handoff.expectedDraftRevision||preview.rows.length!==handoff.edits.length||
     handoff.edits.some(edit=>!preview.rows.some(row=>row.id===edit.id&&row.owner===edit.owner&&row.ownerRevision===handoff.ownerVersions[edit.owner]&&
-     row.field===edit.field&&row.instanceId===edit.instanceId&&row.optionId===edit.optionId)))
+     row.field===edit.field&&row.instanceId===edit.instanceId&&row.optionId===edit.optionId&&
+     same(row.before,handoff.observed[edit.id]?.before)&&same(row.editorBefore,handoff.observed[edit.id]?.editorBefore))))
   throw Error('草稿或采用范围已变化，请重新预览');
 }
 

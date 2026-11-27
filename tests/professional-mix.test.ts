@@ -129,8 +129,11 @@ test('P04-04 / B11-04 the isolated mix hands exact selected fields to the existi
   const preview=unwrap(await call<TxResult<TransactionPreview>>('preview',{sessionId:first.sessionId,excluded}));
   const other=unwrap(await call<TxResult<TransactionPreview>>('preview',{sessionId:second.sessionId,excluded},2));
   assertProfessionalMixPreview(prepared,preview);
+  assert.throws(()=>assertProfessionalMixPreview(prepared,{...preview,creationKey:undefined}),/已变化/);
+  assert.throws(()=>assertProfessionalMixPreview(prepared,{...preview,creationKey:'another-workbench'}),/已变化/);
   assert.throws(()=>assertProfessionalMixPreview(prepared,{...preview,draftRevision:preview.draftRevision+1}),/已变化/);
   assert.throws(()=>assertProfessionalMixPreview(prepared,{...preview,rows:preview.rows.map(row=>({...row,ownerRevision:row.ownerRevision+1}))}),/已变化/);
+  assert.throws(()=>assertProfessionalMixPreview(prepared,{...preview,rows:preview.rows.map(row=>({...row,editorBefore:['R03']}))}),/已变化/);
   const input={sessionId:first.sessionId,token:preview.token,operationId:'mix-apply'};
   const receipt=unwrap(await call<TxResult<TransactionReceipt>>('confirm',input));
   assert.equal(receipt.rows.length,1);
