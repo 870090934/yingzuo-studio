@@ -12,6 +12,7 @@ A 原反推岗、A 资产岗单写，B 提供专业入口意图和真实宿主�
 
 - `ProfessionalReverseAdoption` 为已装旧逐项采用，`App.selectReference/loadPrompt` 是各自原入口。
 - #115 的 `discover-actions`、批量预览/确认/撤销/回执是唯一公共设计。新分类处置未注册于实装基线。
+- B15 底栏快捷是同一个 #115 面板的候选入口，展开和配置零派发。A 隔离候选的整体结果可提取结构响应的正文，只保存整体文字及冻结配方；旧结构分析仍用原 `Job.analysis`。结构投影、VIKO 历史、批量收录与专业映射须另证，不从整体输出推断已有十二项。[全局审查专项](../global-feature-audit/反推与明确保留专项.md)
 
 ## 接口与 schema
 

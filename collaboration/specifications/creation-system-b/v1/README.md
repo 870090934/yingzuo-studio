@@ -35,5 +35,6 @@
 - [发布顺序与回执模板](DELIVERY.md) · [全量验收矩阵](acceptance.csv)
 - [资料坐标](SOURCES.md) · [可独立开工候选与离线证据](READY.md)
 - [导演上下文与 @ 引用](CONTEXT.md) · [多对话与项目存储候选](SESSIONS.md)
+- [全局功能迁移、整合与去重审核](global-feature-audit/README.md)
 
 本包只交规格、可审阅的操作草图和合成参考重放。工程子项的产品验收标为 `NOT_RUN`。待总控逐项审核依赖后独立开工。已经冻结的分镜、层、作品和引用继续由各真实 owner 与当前任务快照承担。
