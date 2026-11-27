@@ -207,7 +207,7 @@ try{
   assert.deepEqual(afterPick.creations,initial.creations);
   const surfaces=process.argv.includes('--surfaces')?await verifySurfaces({
     page,send,sourceId:saved.id,out,full:process.argv.includes('--resumed'),
-    localRequest:process.argv.includes('--local-request'),
+    localRequest:process.argv.includes('--local-request'),extended:process.argv.includes('--series-and-freeze'),
   }):undefined;
   assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
   const report={sha,version:manifest.version,chromium:context.browser().version(),widths,

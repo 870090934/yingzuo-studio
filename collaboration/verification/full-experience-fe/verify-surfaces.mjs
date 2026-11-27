@@ -1,5 +1,16 @@
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
+import {setTimeout as delay} from 'node:timers/promises';
+
+async function waitForState(send,label,accepts){
+  const deadline=Date.now()+8000;
+  while(Date.now()<deadline){
+    const state=await send('state');
+    if(accepts(state))return state;
+    await delay(50);
+  }
+  throw Error('状态未达到预期：'+label);
+}
 
 async function seedHistory(page,send,sourceId){
   let serial=0;
@@ -77,9 +88,10 @@ async function seedLateReverse(page,sourceId){
   }),sourceId);
 }
 
-export async function verifySurfaces({page,send,sourceId,out,full,localRequest}){
+export async function verifySurfaces({page,send,sourceId,out,full,localRequest,extended}){
   const checks=[];
   const requestSnapshots=[];
+  const seriesSnapshots=[];
   page.setDefaultTimeout(9000);
   const button=name=>page.getByRole('button',{name,exact:true});
   const modal=name=>page.getByRole('dialog',{name,exact:true});
@@ -88,11 +100,8 @@ export async function verifySurfaces({page,send,sourceId,out,full,localRequest})
   const textbox=page.getByRole('textbox',{name:'创作提示词',exact:true});
   const top=page.getByRole('navigation',{name:'主导航',exact:true});
   const tab=name=>page.getByRole('tab',{name,exact:true});
-  const waitDraft=(predicate,arg)=>page.waitForFunction(async ({predicate,arg})=>{
-    const answer=await chrome.runtime.sendMessage({portraitStudio:1,op:'state'});
-    const draft=answer.data.draft;
-    return predicate==='prompt'?draft.prompt===arg:predicate==='source'?draft.inputs?.source===arg:draft.inputs?.[predicate]===arg;
-  },{predicate,arg});
+  const waitDraft=(field,value)=>waitForState(send,'草稿 '+field,({draft})=>
+    (field==='prompt'?draft.prompt:draft.inputs?.[field])===value);
 
   await textbox.fill('P06 合成手写正文');
   await waitDraft('prompt','P06 合成手写正文');
@@ -148,11 +157,21 @@ export async function verifySurfaces({page,send,sourceId,out,full,localRequest})
   await page.getByText('归档参考 1 · P02 明确选择样片',{exact:true}).waitFor();
   await button('作品列表').click();
   await work.waitFor({state:'hidden'});
+  const record=page.getByRole('complementary',{name:'作品冻结记录',exact:true});
+  if(extended){
+    await record.getByText('查看作品冻结方案与差异',{exact:true}).click();
+    await record.getByText('P02 明确选择样片 · 上传状态未知 · 通道用途未知',{exact:true}).waitFor();
+    await page.screenshot({path:join(out,'作品冻结-归档与对照.png')});
+  }
   await button('冻结记录').click();
-  await page.getByRole('complementary',{name:'作品冻结记录',exact:true}).waitFor({state:'hidden'});
+  await record.waitFor({state:'hidden'});
   await page.getByText('归档参考 1 · P02 明确选择样片',{exact:true}).waitFor();
   await button('作品列表').click();
   await button('冻结记录').click();
+  if(extended){
+    await record.getByText('与已保存工作台比较',{exact:true}).waitFor();
+    checks.push('P07 冻结方案和归档图与双侧收起并存，未知通道证据保留，恢复后仍展开原记录');
+  }
   await page.getByRole('button',{name:/^查看原任务/}).click();
   const task=modal('任务详情');
   await task.waitFor();
@@ -184,7 +203,7 @@ export async function verifySurfaces({page,send,sourceId,out,full,localRequest})
   const api=modal('API 快速配置');
   const model=api.getByRole('combobox',{name:'EvoLink 生图模型',exact:true});
   await model.selectOption('gpt-image-2');
-  await page.waitForFunction(async ()=>((await chrome.runtime.sendMessage({portraitStudio:1,op:'state'})).data.prefs.evolink?.model)==='gpt-image-2');
+  await waitForState(send,'EvoLink 模型',({prefs})=>prefs.evolink?.model==='gpt-image-2');
   await close(api);
   await dock.getByText('配方、参考与生成设置',{exact:true}).click();
   checks.push('API 快速配置沿原模型偏好保存，无鉴权检查、调用或费用');
@@ -195,6 +214,7 @@ export async function verifySurfaces({page,send,sourceId,out,full,localRequest})
     await search.getByRole('searchbox').fill('P02 明确选择样片');
     await search.getByRole('button',{name:'P02 明确选择样片',exact:true}).waitFor();
     await close(search);
+    await page.waitForFunction(()=>document.activeElement?.textContent==='搜索');
     await button('通知').click();
     const notices=modal('任务通知');
     await notices.getByText('进行中 1 · 待核对 1 · 失败 0',{exact:true}).waitFor();
@@ -296,17 +316,32 @@ export async function verifySurfaces({page,send,sourceId,out,full,localRequest})
     assert.equal(afterReload.sourceId,sourceId);
     checks.push('P13 单样片主控、本地请求预检的实际正文计量和附件、排除及清空重开、三类历史分源、取消零写、选择不自动发送');
     checks.push('P01 三类参考共用选择器内混合格式拖放被拒绝，按非拖放入口仍可选用同栏历史图');
+    if(extended){
+      const before=await send('state');
+      await page.locator('.experience-references').evaluate(async zone=>{
+        const canvas=document.createElement('canvas');
+        canvas.width=47;canvas.height=53;
+        const png=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+        const transfer=new DataTransfer();
+        transfer.items.add(new File([png],'合法合成图.png',{type:'image/png'}));
+        transfer.items.add(new File(['这不是图'],'无效.txt',{type:'text/plain'}));
+        zone.dispatchEvent(new DragEvent('drop',{bubbles:true,cancelable:true,dataTransfer:transfer}));
+      });
+      await page.getByText('请仅拖入 PNG、JPG 或 WebP 图片',{exact:true}).waitFor();
+      const after=await send('state');
+      assert.deepEqual(after.draft,before.draft);
+      assert.deepEqual(after.assets,before.assets);
+      checks.push('P01 工作台混合拖入有效 PNG 与无效文本，整个操作拒绝且资产与草稿均零写');
+    }
 
     if(localRequest){
       assert.ok(!page.url().includes('embedded'));
       assert.equal((await send('state')).prefs.quick.provider??'codex','codex');
       async function submitAndRead(known){
         await button('生成').click();
-        await page.waitForFunction(async known=>{
-          const result=await chrome.runtime.sendMessage({portraitStudio:1,op:'state'});
-          return result.data.jobs.some(job=>!known.includes(job.id)&&job.kind==='generate');
-        },known,{timeout:8000});
-        const job=(await send('state')).jobs.find(record=>!known.includes(record.id)&&record.kind==='generate');
+        const state=await waitForState(send,'原生成入口实际入队',({jobs})=>
+          jobs.some(job=>!known.includes(job.id)&&job.kind==='generate'));
+        const job=state.jobs.find(record=>!known.includes(record.id)&&record.kind==='generate');
         assert.equal(job.snapshot.provider??'codex','codex');
         return job;
       }
@@ -332,9 +367,44 @@ export async function verifySurfaces({page,send,sourceId,out,full,localRequest})
       requestSnapshots.push({mode:'prompt',source:false,recipe:true,frozenPromptLength:textOnly.snapshot.prompt.length});
       checks.push('P13 原生成按钮经真实 JobManager 冻结两组互反请求，仅使用断开的隔离 Codex 通道');
     }
+
+    if(extended){
+      assert.ok(localRequest,'选镜任务只在显式的本机断开通道验收中执行');
+      await dock.getByText('配方、参考与生成设置',{exact:true}).click();
+      await button('拍一套 · 编辑分镜').click();
+      const storyboard=modal('拍一套 · 静态摄影分镜');
+      await storyboard.locator('.storyboard-preset').first().click();
+      const initialPlanState=await waitForState(send,'预设分镜已保存',({draft})=>draft.storyboard?.shots.length>=3);
+      const plan=initialPlanState.draft.storyboard;
+      const selectedIds=[plan.shots[0].id,plan.shots[2].id];
+      const shotCheckbox=index=>storyboard.getByRole('checkbox',{name:'选择第 '+index+' 镜参与生成',exact:true});
+      assert.equal(await storyboard.getByRole('button',{name:'生成选中镜头',exact:true}).isDisabled(),true);
+      await shotCheckbox(1).check();
+      await shotCheckbox(3).check();
+      await storyboard.getByRole('navigation',{name:'逐镜顺序',exact:true}).getByRole('button').first().click();
+      await storyboard.getByRole('button',{name:'下移',exact:true}).click();
+      await waitForState(send,'保存重排后的分镜',({draft})=>draft.storyboard?.shots[1].id===selectedIds[0]);
+      assert.equal(await shotCheckbox(1).isChecked(),false);
+      assert.equal(await shotCheckbox(2).isChecked(),true);
+      assert.equal(await shotCheckbox(3).isChecked(),true);
+      await storyboard.getByRole('button',{name:'预览本镜',exact:true}).click();
+      await storyboard.getByRole('region',{name:'有效预览',exact:true}).waitFor();
+      await page.screenshot({path:join(out,'系列选镜-重排与预览.png')});
+      const original=(await send('state')).jobs.map(job=>job.id);
+      await storyboard.getByRole('button',{name:'生成选中的 2 镜',exact:true}).click();
+      const after=await waitForState(send,'两镜实际入队',({jobs})=>
+        jobs.filter(job=>!original.includes(job.id)&&job.snapshot.storyboard).length===2);
+      const shots=after.jobs.filter(job=>!original.includes(job.id)).map(job=>job.snapshot.storyboard);
+      assert.deepEqual(shots.map(shot=>shot.position).sort(),[2,3]);
+      assert.deepEqual(shots.map(shot=>shot.shot.id).sort(),[...selectedIds].sort());
+      assert.ok(shots.every(shot=>shot.revision===after.draft.storyboard.revision));
+      seriesSnapshots.push(...shots.map(shot=>({position:shot.position,revision:shot.revision,shotId:shot.shot.id})));
+      await close(storyboard);
+      checks.push('系列重排按稳定镜头 ID 保留勾选，逐镜预览可读，仅将选中的两镜冻结到原队列');
+    }
   }
   const end=await send('state');
-  assert.equal(end.jobs.length,(full?7:6)+requestSnapshots.length);
+  assert.equal(end.jobs.length,(full?7:6)+requestSnapshots.length+seriesSnapshots.length);
   assert.equal(end.creations.length,2);
-  return {checks,requestSnapshots,modelDispatches:0,seed:'合成作品资产通过 asset.add 后以本机 IndexedDB 注入有血缘的隔离历史'};
+  return {checks,requestSnapshots,seriesSnapshots,modelDispatches:0,seed:'合成作品资产通过 asset.add 后以本机 IndexedDB 注入有血缘的隔离历史'};
 }
