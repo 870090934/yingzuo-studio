@@ -121,6 +121,8 @@ async function verifyHosted({ids,pngs,card}){
  const detail=page.getByRole('complementary',{name:'资产详情'});
  await detail.getByRole('heading',{name:/作品归档参考图/}).waitFor();
  await detail.getByText('这里显示作品归档选图。旧记录的逐张送达状态待核实。',{exact:true}).waitFor();
+ await detail.getByText('查看作品冻结方案与差异',{exact:true}).click();
+ await detail.getByRole('list',{name:'冻结选图及通道证据'}).getByText(/上传状态未知 · 通道用途未知/).waitFor();
  assert.equal(await tile(ids[4]).isVisible(),true,'宽屏详情保留中间结果');
  await focus(button('返回资产库'));
  await click('返回资产库');
@@ -138,7 +140,15 @@ async function verifyHosted({ids,pngs,card}){
  await category('全部资料').click();
  assert.equal(await results.count(),41);
  assert.deepEqual(await snapshot(),before,'分类、分页、详情和筛选只读');
+ await search.scrollIntoViewIfNeeded();
  await page.screenshot({path:join(run,'资产分类.png')});
+ const theme=page.getByRole('combobox',{name:'界面主题'});
+ await theme.selectOption('dark');
+ const navPanel=page.getByRole('navigation',{name:'资产分类'});
+ const darkBackground=await navPanel.evaluate(element=>getComputedStyle(element).backgroundColor);
+ await theme.selectOption('light');
+ assert.notEqual(await navPanel.evaluate(element=>getComputedStyle(element).backgroundColor),darkBackground);
+ await theme.selectOption('system');
  await page.setViewportSize({width:390,height:760});
  await category('系列').click();
  await tile(ids[4]).getByRole('button',{name:'系列合成作品',exact:true}).click();
@@ -163,7 +173,7 @@ async function verifyHosted({ids,pngs,card}){
  assert.deepEqual(afterPurge.creations,before.creations);
  assert.deepEqual(afterPurge.jobs,before.jobs);
  coverage.p11={localFacets:true,pageSize:36,independentFilters:true,archivedReference:true,
-  focusedOriginalTile:true,mobileDetail:true,readOnlyBrowse:true,protectedMixedPurge:true};
+  focusedOriginalTile:true,mobileDetail:true,themeTokens:true,readOnlyBrowse:true,protectedMixedPurge:true};
 
  await nav('人物卡').click();
  await click('编辑 / 版本');
@@ -266,6 +276,12 @@ async function verifyHosted({ids,pngs,card}){
  await tile(ids[3]).getByRole('button').first().click();
  await detail.getByRole('button',{name:'用作样片',exact:true}).waitFor();
  assert.equal(await detail.getByRole('button',{name:'继续创作',exact:true}).count(),0);
+ await detail.getByRole('button',{name:'用这张图拍一套',exact:true}).click();
+ const series=page.getByRole('dialog',{name:'拍一套 · 静态摄影分镜',exact:true});
+ await series.getByText(/本套使用「合成素材 4」作为样片/).waitFor();
+ await series.getByRole('button',{name:'返回素材',exact:true}).click();
+ await series.waitFor({state:'detached'});
+ coverage.retainedSeriesEntry=true;
  assert.deepEqual(await snapshot(),beforeContinue,'查看历史和继续创作取消零写');
  coverage.p13={realWhiteHistoryTypeOnly:true,sourceFilter:true,selectedWithoutEnablingSend:true,
   ordinaryAssetIsNotParent:true,continueUsesExistingParent:true,samplePickerCancelZeroWrites:true};
