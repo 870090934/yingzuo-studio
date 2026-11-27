@@ -370,7 +370,7 @@ export class JobManager {
  }
  private async checkCancelled(j:Job){if(this.cancelling.has(j.id)||(await this.db.get('jobs',j.id))?.status==='cancelled')throw new Error('任务已取消');}
  private async reverseImages(j:Job):Promise<NativeImage[]>{const out:NativeImage[]=[];
-  await assertCategoryMaterialSend(this.db,j.snapshot.frozenLook?j.snapshot.frozenLook.attachments.map(a=>a.asset):j.snapshot.sourceId?[j.snapshot.sourceId]:[]);
+  await assertCategoryMaterialSend(this.db,j.snapshot.frozenLook?j.snapshot.frozenLook.attachments.map(a=>a.asset.id):j.snapshot.sourceId?[j.snapshot.sourceId]:[]);
   if(j.snapshot.frozenLook){
    const look=j.snapshot.frozenLook,blobs=await frozenImageBlobs(this.db,look);
    for(const [i,blob] of blobs.entries()){
