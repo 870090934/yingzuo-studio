@@ -16,7 +16,7 @@ function ColorEntries({id,open}:{id:string;open:ColorEntry}){return <div classNa
 type SharedProps={onColor?:ColorEntry;state:AppState;notify:(text:string,error?:boolean)=>void;onContinue:(creation:Creation,modify?:boolean)=>void;onUseSource:(id:string)=>void;onUseReference:(id:string,kind:ImagePreparationKind)=>Promise<void>};
 const kindNames:Record<AssetMeta['kind'],string>={source:'素材',result:'作品',portrait:'人物三视图'};
 export function AssetDetail({onColor,state,assetId,notify,onContinue,onUseSource,onUseReference,onSelect}:{assetId:string;onSelect:(id:string)=>void}&SharedProps){
- const asset=state.assets.find(a=>a.id===assetId);const creation=state.creations.find(c=>c.id===asset?.creationId);const [busy,setBusy]=useState(false);const [editing,setEditing]=useState(false);const [collection,setCollection]=useState(asset?.collection||'');const [tags,setTags]=useState((asset?.tags||[]).join('，'));
+ const asset=state.assets.find(a=>a.id===assetId);const creation=state.creations.find(c=>c.id===asset?.creationId&&c.assetId===asset.id);const [busy,setBusy]=useState(false);const [editing,setEditing]=useState(false);const [collection,setCollection]=useState(asset?.collection||'');const [tags,setTags]=useState((asset?.tags||[]).join('，'));
  async function perform(fn:()=>Promise<unknown>,message?:string){setBusy(true);try{await fn();if(message)notify?.(message);}catch(e){notify?.((e as Error).message,true);}finally{setBusy(false);}}
  if(!asset)return <Empty title="这张图片已不在资料库中">关闭预览，选择另一张图片。</Empty>;
  const classified=!!(asset as AssetMeta&{categoryReverseMaterial?:unknown}).categoryReverseMaterial;
@@ -77,12 +77,12 @@ const initialFilters:AssetFilters={
  sort:'最新',query:'',kind:'all',origin:'all',character:'all',collection:'all',layout:'grid',limit:assetPageSize
 };
 const localSource=(asset:AssetMeta)=>asset.kind==='source'&&!asset.sourceUrl&&!asset.pageUrl;
-function matchesFacet(facet:AssetFacet,asset:AssetMeta,creation:Creation|undefined){
+function matchesFacet(facet:AssetFacet,asset:AssetMeta,creation:Creation|undefined,preparation:ImagePreparationKind|undefined){
  switch(facet){
   case 'works':return !!creation&&!creation.snapshot.preparation;
   case 'series':return !!creation&&!creation.snapshot.preparation&&
    (creation.snapshot.batch==='series'||!!creation.snapshot.storyboard);
-  case 'references':return asset.kind==='portrait'||!!creation?.snapshot.preparation||
+  case 'references':return asset.kind==='portrait'||!!preparation||
    !!(asset as AssetMeta&{categoryReverseMaterial?:unknown}).categoryReverseMaterial;
   case 'imports':return localSource(asset);
   case 'web':return !!(asset.sourceUrl||asset.pageUrl);
@@ -161,11 +161,18 @@ export function Assets(props:AssetsProps){
  },[view]);
  const collections=[...new Set(state.assets.filter(a=>!a.deletedAt).map(a=>a.collection).filter(Boolean))];
  const creations=useMemo(()=>new Map(state.creations.map(c=>[c.id,c])),[state.creations]);
+ const preparations=useMemo(()=>new Map(preparationReferences(state).map(entry=>[entry.asset.id,entry.kind])),
+  [state.assets,state.creations,state.jobs]);
+ const creationFor=(asset:AssetMeta)=>{
+  const creation=asset.creationId?creations.get(asset.creationId):undefined;
+  return creation?.assetId===asset.id?creation:undefined;
+ };
  const term=query.trim().toLowerCase();
  const assets=state.assets.filter(asset=>{
-  const creation=asset.creationId?creations.get(asset.creationId):undefined;
-  if(!!asset.deletedAt!==trash||!(workspace?matchesFacet(facet,asset,creation):!favorites||asset.favorite))return false;
-  if(kind!=='all'&&(creation?.snapshot.preparation?.kind??asset.kind)!==kind)return false;
+  const creation=creationFor(asset);
+  const preparation=workspace?preparations.get(asset.id):undefined;
+  if(!!asset.deletedAt!==trash||!(workspace?matchesFacet(facet,asset,creation,preparation):!favorites||asset.favorite))return false;
+  if(kind!=='all'&&(preparation??creation?.snapshot.preparation?.kind??asset.kind)!==kind)return false;
   if(!(origin==='all'||origin==='web'&&!!(asset.sourceUrl||asset.pageUrl)||
        origin==='local'&&localSource(asset)||origin==='created'&&!!asset.creationId))return false;
   const identity=creation?.snapshot.identity;
@@ -275,7 +282,7 @@ export function Assets(props:AssetsProps){
       <LibraryPreview asset={asset} surface={surface}/>
       <span className="asset-caption"><strong>{asset.name}</strong><small>{dateLabel(asset.createdAt)} · {asset.width}×{asset.height}</small></span>
      </button>;
-     const preparation=creations.get(asset.creationId??'')?.snapshot.preparation;
+     const preparation=(workspace?preparations.get(asset.id):undefined)??creationFor(asset)?.snapshot.preparation?.kind;
      const isSelected=visibleSelection.includes(asset.id);
      return <article className={`asset-tile ${isSelected?'selected':''}`} key={asset.id} data-asset-id={asset.id}>
       <ImageButton className="image-button" onClick={()=>openFromList(asset.id)} aria-label={asset.name}>
@@ -285,7 +292,7 @@ export function Assets(props:AssetsProps){
       <button className={`asset-favorite ${asset.favorite?'is-favorite':''}`} title={asset.favorite?'取消收藏':'收藏'} disabled={busy}
        onClick={()=>void perform(()=>rpc('asset.update',{ids:[asset.id],patch:{favorite:!asset.favorite}}))}><Icon name="heart" size={16}/></button>
       <div className="asset-caption"><strong>{asset.name}</strong>
-       <span>{preparation?preparationNames[preparation.kind]:kindNames[asset.kind]} · {asset.width}×{asset.height}</span>
+       <span>{preparation?preparationNames[preparation]:kindNames[asset.kind]} · {asset.width}×{asset.height}</span>
        {onColor&&!trash&&!selectionMode&&<details><summary>色彩工具</summary><ColorEntries id={asset.id} open={onColor}/></details>}
        {selectionMode&&!trash&&<button className="button small" onClick={()=>browse?.onUseSource(asset.id)}>选作样片</button>}
       </div>
