@@ -44,7 +44,67 @@
     "behavior": "快照恢复所选参考、手写正文与画板状态",
     "adaptation": "适合操作归属、可见恢复回执；写入需核对映作草稿版本",
     "options": "操作回执、撤销令牌或按已有版本语义恢复",
-    "risk": "并发后恢复会覆盖有效新编辑",
-    "verification": "实证源码及 Chromium：UNDO-01/UNDO-02；映作并发为设计验收项"
+    "risk": "过期遮罩与回执失效不一致；并发后恢复会覆盖有效新编辑",
+    "verification": "实证 Chromium：UNDO-01/UNDO-02；UNDO-03 复现过期后仍能键盘触发；映作并发为设计验收项"
+  },
+  {
+    "moduleId": "R03",
+    "source_sha": "2dbaabc9cbf19521e0b4242af023884d9f8d1694",
+    "file": "src/studio.js",
+    "line": "842-1110",
+    "evidence": "公开场景元数据，六个额外材料页签，打开/关闭焦点和无匹配",
+    "behavior": "参考用途决定选择器类型，可在组内搜索后明确选中",
+    "adaptation": "适合按槽位唤起与恢复焦点。分类归属待决定",
+    "options": "保持现有各分类入口／按用途引导／讨论混合分类",
+    "risk": "把开放图例或收藏误纳入实际图像；将素材分类等同专业参数",
+    "verification": "实证 Chromium：MAT-01/MAT-02；具体分类待决"
+  },
+  {
+    "moduleId": "R04",
+    "source_sha": "2dbaabc9cbf19521e0b4242af023884d9f8d1694",
+    "file": "src/studio.js",
+    "line": "252-360,399-463,1469-1501",
+    "evidence": "两张合成图 + 一条未下载图像的场景条目",
+    "behavior": "画板和中英文提示词共用编号语义；未出结果时隐藏切换",
+    "adaptation": "适合按实际顺序和用途显示预览，再区分已冻结；拒绝以网格顺序覆盖快照",
+    "options": "只读输入顺序／逐镜固定序号／另行研究手排",
+    "risk": "跨镜重排、缺参考、未勾选、正文模式变化后出现错号",
+    "verification": "实证 Chromium：BRD-01/BRD-02；运行附件次序为源码实证，真实调用未验"
+  },
+  {
+    "moduleId": "R05",
+    "source_sha": "2dbaabc9cbf19521e0b4242af023884d9f8d1694",
+    "file": "src/theme.js",
+    "line": "1-32",
+    "evidence": "深色选择、重载、系统切换和计算值读回",
+    "behavior": "原先选择与实际 theme 分开；低层设计变量集中",
+    "adaptation": "适合提炼已有语义变量；新增主题和字体待决定",
+    "options": "仅提取语义 token／按系统／提供明确选择",
+    "risk": "只用颜色表达状态、字体加载和对比度未验",
+    "verification": "实证 Chromium：UI-01；对比与辅助技术未验"
+  },
+  {
+    "moduleId": "R07",
+    "source_sha": "2dbaabc9cbf19521e0b4242af023884d9f8d1694",
+    "file": "src/history.js",
+    "line": "20-78,323-425",
+    "evidence": "隔离 IndexedDB 两条合成记录，重载、过滤、详情对比、Escape 回焦",
+    "behavior": "按记录显示引用、原正文及执行正文。公开引用按目录键解析",
+    "adaptation": "沿现有任务和作品读取冻结证据，保持原任务核对语义",
+    "options": "信息汇合到原详情／增加历史只读筛选",
+    "risk": "示例结果伪装成成功输出；目录或资产丢失后读回不明确",
+    "verification": "实证 Chromium：HIS-01/HIS-02；真实运行历史写入未验"
+  },
+  {
+    "moduleId": "R08",
+    "source_sha": "82ec1f7c88c88d96b453fc0f1deac2726a323784",
+    "file": "src/ui/App.tsx",
+    "line": "438-463,486-508,587-720,778-818",
+    "evidence": "固定源的工作台路径、人物卡、草稿版本、专业反推、分镜和导演",
+    "behavior": "各归原授权与任务入口，已冻数据独立于当前草稿",
+    "adaptation": "适合导航、用途中性标签和复用详情。不适用上游另建通道／历史",
+    "options": "全局系统入口／上下文侧栏／独立导演视图待议",
+    "risk": "重复协议或同一字段被不同工作台写入；混淆当前与历史输入",
+    "verification": "源码实证及适配推断：BOUND-01 至 BOUND-04；映作未实施和运行"
   }
 ]
