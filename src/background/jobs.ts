@@ -1,3 +1,5 @@
+import {processingInstruction} from '../shared/preparation-snapshot';
+import {DEFAULT_PREPARATION_PROMPTS} from '../shared/preparation';
 import {preparationRecipe} from '../shared/preparation-recipe';
 import {draftSignature} from '../shared/draft-comparison';
 import {freezeImageRoute} from '../shared/function-bindings';
@@ -160,15 +162,21 @@ export class JobManager {
    if(declaration!==undefined){
     if(held)throw Error('已有冻结计划不能另外指定新的加工配方');
     const templates=await this.db.all('templates'),prefs=await this.preferences();
-    const recipe=preparationRecipe(selection,generateAfter,req.reverseTemplateId,templates,prefs);
+    const recipe=await preparationRecipe(selection,generateAfter,req.reverseTemplateId,templates,prefs);
     if(draftSignature(recipe)!==draftSignature(declaration))throw Error('加工配方版本或输出已变化，请重新核对');
     for(const step of recipe.steps){
      const stage=plan.preparations.find(p=>p.kind===step.output)?.snapshot;
      if(!stage||stage.preparation?.version!==step.version||step.output==='reverse'&&stage.reverseTemplate?.id!==step.id)
       throw Error('加工阶段与所选配方版本不一致');
+     if(step.output!=='reverse'){
+      const body=prefs.preparationPrompts?.[step.output]??DEFAULT_PREPARATION_PROMPTS[step.output];
+      if(stage.preparation.instruction!==processingInstruction(step.output,body))throw Error('加工正文已变化，请重新核对');
+     }else if(step.id&&draftSignature(stage.reverseTemplate)!==draftSignature(templates.find(t=>t.id===step.id))){
+      throw Error('反推方案内容已变化，请重新核对');
+     }
      stage.preparationRecipe=recipe;
      if(step.id)guards.push({table:'templates',id:step.id,update:(row:Template|undefined)=>{
-      if(!row||row.deletedAt||row.kind!=='reverse'||row.version!==step.version)throw Error('反推方案已变化，请重新核对');
+      if(!row||row.deletedAt||row.kind!=='reverse'||row.version!==step.version||draftSignature(row)!==draftSignature(stage.reverseTemplate))throw Error('反推方案已变化，请重新核对');
      }});
     }
     if(plan.generation)plan.generation.preparationRecipe=recipe;
