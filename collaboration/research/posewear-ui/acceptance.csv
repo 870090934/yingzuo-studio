@@ -1,0 +1,12 @@
+ID,模块,对象,操作,预期,实际,证据级别
+NAV-01,R01,PoseWear 工作台,打开 #studio 后从素材库选择服装,单一当前叶项且父组视觉选中,hash 与 aria-current 同步,实证 Chromium
+NAV-02,R01,PoseWear 工作台,按 Enter 回工作台再浏览器后退,回工作台聚焦标题且回退恢复叶项,两者均达到；回退后观测焦点仍在 stT,实证 Chromium
+LAY-01,R02,PoseWear 工作台,查看 390/768/860/861/900/1024/1180/1280/1440/1920px,布局可读且无文档横溢出,十宽文档无横溢出；860/861 转换,实证 Chromium
+LAY-02,R02,PoseWear 工作台,核对列宽与纵向滚动容器,桌面各栏独立且窄窗合流,861px 中栏319px；窄屏右栏 display contents,实证 Chromium
+MENU-01,R06,PoseWear 顶栏,移入350ms及750ms后点击并沿斜线移至选项,记录展开原因和持续,悬停未开；点击打开并保持,实证 Chromium
+MENU-02,R06,PoseWear 顶栏,点击另一组或外部并移出焦点,最多一个菜单且可关闭,点击切换及外部或焦点移出关闭,实证 Chromium
+MENU-03,R06,PoseWear 顶栏,Space/Tab/ArrowDown/End/Home/Escape,键盘选择可达且关闭回焦,焦点首尾切换；Escape 回触发器,实证 Chromium
+UNDO-01,R06,PoseWear 画板,用本地两张合成图和手写正文清空再点击撤销,恢复序号和原正文,见 evidence/batch-01.json,实证 Chromium
+UNDO-02,R06,PoseWear 画板,清空后等待撤销期,到期隐藏后不再持有可点击的按钮,见 evidence/batch-01.json,实证 Chromium
+FIT-01,R06,映作设计候选,在发生后续编辑或版本冲突时尝试撤销,不覆盖新草稿,待实施,推断
+FIT-02,R01,映作设计候选,核对上下文归属与辅助技术,全局导航和弹窗语义清晰且回焦,待实施与人工复测,未验

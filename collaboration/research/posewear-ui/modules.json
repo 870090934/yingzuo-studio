@@ -1,0 +1,50 @@
+[
+  {
+    "moduleId": "R01",
+    "source_sha": "2dbaabc9cbf19521e0b4242af023884d9f8d1694",
+    "file": "src/index.html",
+    "line": "39-116",
+    "evidence": "在线 hash / aria-current / 后退",
+    "behavior": "顶层直达工作台，分类选中同时更新分类组视觉状态",
+    "adaptation": "适合将真实全局页面绑定稳定路由",
+    "options": "全局导航，或保留现有弹窗触发器",
+    "risk": "把弹窗当页面或加出两个可访问 current",
+    "verification": "实证 Chromium：NAV-01/NAV-02；推断映作采纳；具体资产分组待决"
+  },
+  {
+    "moduleId": "R02",
+    "source_sha": "2dbaabc9cbf19521e0b4242af023884d9f8d1694",
+    "file": "src/style.css",
+    "line": "3752-3777,6898-7011",
+    "evidence": "Chromium 10 个宽度的 DOMRect 和滚动宽度",
+    "behavior": "桌面三列各自滚动；≤860 纵向合流",
+    "adaptation": "适合栏宽约束与分工；断点按映作实际控件重测",
+    "options": "宽窗有界三栏，窄窗分区导航；旧布局作为比较项",
+    "risk": "861 中栏只有319px；滚动嵌套或任务入口跌出可视区",
+    "verification": "实证 Chromium：LAY-01/LAY-02；辅助技术和实机触控未验"
+  },
+  {
+    "moduleId": "R06",
+    "source_sha": "2dbaabc9cbf19521e0b4242af023884d9f8d1694",
+    "file": "src/app.js",
+    "line": "1215-1264",
+    "evidence": "悬停 350/750 ms／斜向／另一组悬停／键盘／外部关闭",
+    "behavior": "点击披露，焦点移出关闭；没有观察到悬停打开或延时切换",
+    "adaptation": "适合复用点击披露、Escape 和回焦；移入级联待决",
+    "options": "原生披露或受控点击弹层；仅确认产品必要才验证安全三角",
+    "risk": "把点击后停留误判安全三角；键盘与触控不可达",
+    "verification": "实证 Chromium：MENU-01/MENU-02/MENU-03；安全三角未实施"
+  },
+  {
+    "moduleId": "R06",
+    "source_sha": "2dbaabc9cbf19521e0b4242af023884d9f8d1694",
+    "file": "src/studio.js",
+    "line": "525-556",
+    "evidence": "隔离浏览器合成图清空和撤销",
+    "behavior": "快照恢复所选参考、手写正文与画板状态",
+    "adaptation": "适合操作归属、可见恢复回执；写入需核对映作草稿版本",
+    "options": "操作回执、撤销令牌或按已有版本语义恢复",
+    "risk": "并发后恢复会覆盖有效新编辑",
+    "verification": "实证源码及 Chromium：UNDO-01/UNDO-02；映作并发为设计验收项"
+  }
+]
