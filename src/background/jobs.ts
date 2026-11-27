@@ -1,3 +1,4 @@
+import {freezeImageRoute} from '../shared/function-bindings';
 import {faceEditText,isFaceCandidate} from '../shared/face-morphology';
 import {checkCurrentPhotography,currentProfessionalLibraries} from './parameter-upgrade';
 import {adoptionGuard,requireLocalAdoption} from './color-studio';
@@ -193,7 +194,7 @@ export class JobManager {
    if(req.storyboard!==undefined&&frozen)throw Error('静态分镜和人像风格冻结不能同时提交');
    const plans=req.storyboard===undefined?undefined:makeStoryboardSnapshots(req,cards,templates,prefs,creations);
    let snapshot:Snapshot;let target:CharacterCard|undefined;
-   if(req.kind==='character'){target=cards.find(c=>c.id===req.characterId&&!c.deletedAt);if(!target)throw new Error('请先保存人物卡与源照片');snapshot={...cardSnapshot(target),provider:req.provider??prefs.quick.provider??'codex'};if(snapshot.provider==='evolink')snapshot.evolink=evolinkOptions(req.evolink??prefs.evolink);}
+   if(req.kind==='character'){target=cards.find(c=>c.id===req.characterId&&!c.deletedAt);if(!target)throw new Error('请先保存人物卡与源照片');snapshot={...cardSnapshot(target),provider:req.provider??prefs.quick.provider??'codex'};Object.assign(snapshot,freezeImageRoute('character',snapshot.provider!,prefs,req.evolink));}
    else if(req.kind==='decompose'||req.kind==='white'||req.kind==='sketch')snapshot=frozen??preparationPlan(req,[req.kind],false,cards,templates,prefs,creations).preparations[0].snapshot;
    else if(req.reverseMode==='professional')snapshot=makeSnapshot(req,cards,templates,prefs,creations,{professionalLibraries:await currentProfessionalLibraries(this.db)});
    else snapshot=frozen??plans?.[0]??makeSnapshot(req,cards,templates,prefs,creations);
@@ -316,7 +317,7 @@ export class JobManager {
    const previous=(await this.db.all('jobs')).find(x=>x.retryOf===id&&x.snapshot.provider===provider&&ACTIVE_STATUSES.has(x.status));if(previous)return [previous];
    const oldId=j.nativeId??j.nativeReverseId;
    if(oldId){const remote=await this.connection(j).query(oldId);if(remote.state==='done'){if(await this.settleProfessionalReply(j,remote))return [j];if(j.nativeId){if(await this.recoverCompletedImage(j,remote))return [];}else applyReverseResult(j,remote.text);}else if(!['failed','cancelled'].includes(remote.state)){j.status='interrupted';j.stage='原任务需先核对';await this.save(j);throw new Error('原任务结果尚未确认，请先核对');}}
-   const now=Date.now();const next:Job={id:uid(),groupId:j.snapshot.storyboard?j.groupId:uid(),retryOf:id,kind:j.kind,status:'queued',stage:'换用'+(provider==='chatgpt'?'ChatGPT 网页':provider==='evolink'?'EvoLink API':'Codex')+'，等待启动',snapshot:{...clone(j.snapshot),provider,reverseModel:provider==='evolink'&&(j.kind==='reverse'||j.kind==='quick')?'gemini-4-neon':undefined,evolink:provider==='evolink'?evolinkOptions((await this.preferences()).evolink):undefined},dependencies:clone(j.dependencies),dependenciesResolved:j.dependenciesResolved,index:j.index,createdAt:now,updatedAt:now,queuedAt:now,resultIds:[],reversePrompt:j.reversePrompt,analysis:j.analysis,characterTargetId:j.characterTargetId};
+   const now=Date.now();const next:Job={id:uid(),groupId:j.snapshot.storyboard?j.groupId:uid(),retryOf:id,kind:j.kind,status:'queued',stage:'换用'+(provider==='chatgpt'?'ChatGPT 网页':provider==='evolink'?'EvoLink API':'Codex')+'，等待启动',snapshot:{...clone(j.snapshot),functionBinding:undefined,provider,reverseModel:provider==='evolink'&&(j.kind==='reverse'||j.kind==='quick')?'gemini-4-neon':undefined,evolink:provider==='evolink'?evolinkOptions((await this.preferences()).evolink):undefined},dependencies:clone(j.dependencies),dependenciesResolved:j.dependenciesResolved,index:j.index,createdAt:now,updatedAt:now,queuedAt:now,resultIds:[],reversePrompt:j.reversePrompt,analysis:j.analysis,characterTargetId:j.characterTargetId};
    const ops:Parameters<Store['write']>[0]=[{table:'jobs',value:next}];
    if(j.snapshot.preparation)for(const dependent of await this.db.all('jobs'))if(dependent.dependencies?.some(d=>d.jobId===id)&&!dependent.dependenciesResolved&&!dependent.nativeId){
     ops.push({table:'jobs',id:dependent.id,update:(current:Job|undefined)=>current&&!current.dependenciesResolved&&!current.nativeId?{...current,preparationKey:undefined,dependencies:current.dependencies?.map(d=>d.jobId===id?{...d,jobId:next.id}:d),updatedAt:Date.now()}:current});
