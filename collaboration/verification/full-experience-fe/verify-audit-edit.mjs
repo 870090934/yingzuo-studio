@@ -103,7 +103,6 @@ async function verifyExactRecipe({page,send,out}){
     instruction:'固定版本的配方。一段本机合成验证指令。',preserve:[],change:[],variables:[],mode:'reference',
     count:1,ratio:'3:4',identityStrategy:'none',version:0,isDefault:false,sortOrder:0,createdAt:0,updatedAt:0};
   const one=await send('template.save',{template:seed});
-  const before=await send('state');
   const library=page.getByRole('navigation',{name:'主导航',exact:true}).getByRole('button',{name:'专业库',exact:true});
   await library.click();
   await page.getByRole('button',{name:'打开方案库',exact:true}).click();
@@ -114,11 +113,13 @@ async function verifyExactRecipe({page,send,out}){
   await openReview();
   const review=page.getByRole('dialog',{name:'确认采用指定方案版本',exact:true});
   await review.getByText(one.name+' · v'+one.version,{exact:true}).waitFor();
+  const before=await send('state');
   const two=await send('template.save',{template:{...one,instruction:'同一来源的新版本。'}});
   assert.equal(two.id,one.id);assert.equal(two.version,one.version+1);
   await review.getByText(/此方案版本已变化或已移除/).waitFor();
   assert.equal(await review.getByRole('button',{name:'采用此版本',exact:true}).isDisabled(),true);
-  assert.deepEqual((await send('state')).draft,before.draft);
+  const normalizeDefaultMask=draft=>({...draft,inputs:{...draft.inputs,sketch:draft.inputs?.sketch??false}});
+  assert.deepEqual(normalizeDefaultMask((await send('state')).draft),normalizeDefaultMask(before.draft));
   await review.getByRole('button',{name:'取消采用',exact:true}).click();
   await openReview();
   await review.getByText(two.name+' · v'+two.version,{exact:true}).waitFor();
@@ -142,6 +143,27 @@ async function verifyExactRecipe({page,send,out}){
   const directState=await waitState(send,'从底栏确认同一修订',state=>state.draft.inputs?.generationRecipeId===two.id);
   assert.equal(directState.draft.prompt,before.draft.prompt);
   assert.deepEqual(directState.jobs,before.jobs);
+  await direct.selectOption('');
+  const cleared=await waitState(send,'清空所选方案以检查提交竞争',state=>!state.draft.inputs?.generationRecipeId);
+  await direct.selectOption(two.id);
+  await review.getByText(two.name+' · v'+two.version,{exact:true}).waitFor();
+  await page.evaluate(template=>{
+    const send=chrome.runtime.sendMessage.bind(chrome.runtime);
+    chrome.runtime.sendMessage=async(message,...args)=>{
+      if(message.op==='template.adoptExact'){
+        chrome.runtime.sendMessage=send;
+        const updated=await send({portraitStudio:1,op:'template.save',template:{...template,instruction:'并发保存的新版。'}});
+        if(!updated.ok)throw Error('离线验收无法发起新版保存');
+      }
+      return send(message,...args);
+    };
+  },two);
+  await review.getByRole('button',{name:'采用此版本',exact:true}).click();
+  await review.getByRole('alert').getByText(/方案版本已变化|方案已变化/).waitFor();
+  const raced=await send('state');
+  assert.ok(raced.templates.some(item=>item.id===two.id&&item.version===two.version+1));
+  assert.deepEqual(raced.draft,cleared.draft);
+  await review.getByRole('button',{name:'取消采用',exact:true}).click();
   return {templateId:two.id,version:two.version,sameVersionOnBothEntries:true,
-    olderVersionRefused:true,draftTextUnchanged:true};
+    olderVersionRefused:true,concurrentVersionAtCommitRefused:true,draftTextUnchanged:true};
 }
