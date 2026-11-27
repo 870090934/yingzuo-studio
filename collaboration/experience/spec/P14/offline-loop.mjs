@@ -108,7 +108,21 @@ try{
   assert.match(chosenBlock.text,/85/);
   const controls=page.getByText('配方、参考与生成设置',{exact:true});
   await controls.click();
+  const beforeAdoption=await state();
   await page.getByLabel('本次生图配方',{exact:true}).selectOption(template.id);
+  const usesExactAdoption=commit!=='992d87cb4f877a3c714411342c81b992f0583a86';
+  if(usesExactAdoption){
+    milestone='confirm exact recipe revision';
+    const review=page.getByRole('dialog',{name:'确认采用指定方案版本',exact:true});
+    await review.waitFor();
+    await review.getByText(template.name+' · v'+template.version,{exact:true}).waitFor();
+    await review.getByText(template.id,{exact:true}).waitFor();
+    const awaiting=await state();
+    assert.deepEqual(awaiting.draft,beforeAdoption.draft);
+    assert.equal(awaiting.jobs.length,0);
+    await button('采用此版本',review).click();
+    await review.waitFor({state:'detached'});
+  }
   await until('recipe selection',s=>s.draft.inputs?.generationRecipeId===template.id);
   assert.equal((await state()).jobs.length,0);
 
@@ -215,7 +229,7 @@ try{
   assert.deepEqual(external,[]);
   const report={commit,browser:context.browser()?.version()??'persistent Chromium',manifest:manifest.version,
     transport:'test-only local Native bridge; real UI/worker/JobManager/IndexedDB',sourceId,
-    first:{job:queued.id,attempt:queued.nativeId,creation:first.id,template:template.id,revision:template.version,professional:chosenBlock.id,roles:originalAttempt.inputs.map(i=>i.role)},
+    first:{job:queued.id,attempt:queued.nativeId,creation:first.id,template:template.id,revision:template.version,confirmedInVersionDialog:usesExactAdoption,professional:chosenBlock.id,roles:originalAttempt.inputs.map(i=>i.role)},
     continued:{job:child.id,attempt:child.nativeId,creation:continued.id,parent:continued.parentId,
       submits:allAttempts.find(a=>a.id===child.nativeId).submits,queries:allAttempts.find(a=>a.id===child.nativeId).queries},
     fixedPreparation:{single: white.id,parallel:pendingGroup.final.dependencies,final:completed.id,boundSketch:sketch.resultIds[0],
