@@ -11,6 +11,7 @@ import type {Job,Snapshot} from '../src/shared/types';
 import {retainsSeriesFinalAsset,seriesFinalRequest} from '../src/background/series-final';
 import {prepareAssetPurge} from '../src/background/asset-retention';
 import {updateAssetMetadata} from '../src/background/asset-access';
+import {collectSeriesFinalArchive,prepareSeriesFinalRestore,remapSeriesFinalSnapshot,seriesFinalRestorePlanIds,validateSeriesFinalArchive} from '../src/background/series-final-backup';
 import {Store} from '../src/background/store';
 import {DEFAULT_PREFS} from '../src/shared/defaults';
 
@@ -142,5 +143,56 @@ test('formal selection permits one concurrent write and rejects an unavailable o
   await assert.rejects(f.read('second'),/找不到/);
   await f.other.mutate('jobs','job-first',job=>({...job!,resultIds:['asset-first','other']}));
   await assert.rejects(f.read('first'),/找不到/);
+ }finally{await f.close();}
+});
+
+test('formal backup restores history with keep and copies it into an independent plan and replay namespace',async()=>{
+ const f=await fixture();
+ try{
+  const start=await f.select('first','first-request');
+  const first=await seriesFinalRequest(f.db,start) as SeriesFinalReceipt;
+  await seriesFinalRequest(f.db,await f.select('second','second-request'));
+  await f.db.mutate('assets','asset-first',asset=>({...asset!,deletedAt:7}));
+  const rows=await f.db.all('meta');
+  const pictures=await f.db.all('images');
+  const evidence={assets:await f.db.all('assets'),jobs:await f.db.all('jobs'),creations:await f.db.all('creations'),
+   imageIds:new Set(pictures.map(image=>image.id))};
+  const archive=(await collectSeriesFinalArchive(rows,evidence))!;
+  assert.equal(archive.receipts.length,2);
+  await assert.rejects(validateSeriesFinalArchive({...archive,receipts:archive.receipts.slice(1)},evidence),/闭包/);
+  await assert.rejects(validateSeriesFinalArchive(archive,{...evidence,imageIds:new Set(['asset-second'])}),/闭包/);
+  const keep=await prepareSeriesFinalRestore(archive,{policy:'keep',planIds:seriesFinalRestorePlanIds(archive,'keep'),
+   remap:(_table,id)=>id,projected:evidence});
+  await f.db.write(keep);
+  assert.deepEqual(await f.db.all('meta'),rows);
+  assert.deepEqual(await seriesFinalRequest(f.db,{op:'check',planId:start.planId,shotId:start.shotId,requestId:start.requestId}),first);
+  const planIds=seriesFinalRestorePlanIds(archive,'copy');
+  const copyId=(id:string)=>'copy-'+id;
+  const copied={assets:evidence.assets.map(a=>({...a,id:copyId(a.id),creationId:copyId(a.creationId!)})),
+   creations:evidence.creations.map(c=>({...c,id:copyId(c.id),jobId:copyId(c.jobId),assetId:copyId(c.assetId),
+    snapshot:remapSeriesFinalSnapshot({...c.snapshot,parentCreationId:c.snapshot.parentCreationId&&copyId(c.snapshot.parentCreationId)},planIds)})),
+   jobs:evidence.jobs.map(j=>({...j,id:copyId(j.id),groupId:'copy-group',resultIds:j.resultIds.map(copyId),
+    snapshot:remapSeriesFinalSnapshot({...j.snapshot,parentCreationId:j.snapshot.parentCreationId&&copyId(j.snapshot.parentCreationId)},planIds)})),
+   imageIds:new Set([...evidence.imageIds].map(copyId))};
+  const ops=await prepareSeriesFinalRestore(archive,{policy:'copy',planIds,remap:(_table,id)=>copyId(id),projected:copied});
+  const data=[...copied.assets.map(value=>({table:'assets' as const,value})),...copied.creations.map(value=>({table:'creations' as const,value})),
+   ...copied.jobs.map(value=>({table:'jobs' as const,value})),...pictures.map(image=>({table:'images' as const,value:{...image,id:copyId(image.id)}}))];
+  await assert.rejects(f.db.write([...data.filter(op=>op.value.id!=='copy-asset-first'||op.table!=='images'),...ops]),/冲突/);
+  assert.deepEqual(await f.db.all('meta'),rows);
+  assert.equal(await f.db.get('assets','copy-asset-first'),undefined);
+  await f.db.write([...data,...ops]);
+  const planId=planIds.get(start.planId)!;
+  const view=await seriesFinalRequest(f.db,{op:'read',planId,shotId:start.shotId}) as SeriesFinalReview;
+  assert.equal(view.selection?.creationId,'copy-second');
+  assert.equal(view.selection?.jobId,'copy-job-second');
+  assert.notEqual(view.selection?.creationVersion,archive.reviews[0].record.selections[start.shotId].creationVersion);
+  assert.equal(await seriesFinalRequest(f.db,{op:'check',planId,shotId:start.shotId,requestId:start.requestId}),null);
+  assert.deepEqual(await seriesFinalRequest(f.db,{op:'check',planId:start.planId,shotId:start.shotId,requestId:start.requestId}),first);
+  const both=await collectSeriesFinalArchive(await f.db.all('meta'),{assets:[...evidence.assets,...copied.assets],
+   jobs:[...evidence.jobs,...copied.jobs],creations:[...evidence.creations,...copied.creations],
+   imageIds:new Set([...evidence.imageIds,...copied.imageIds])});
+  const remapped=both!.receipts.find(row=>row.request.planId===planId&&row.receipt.selection.creationId==='copy-first')!;
+  assert.deepEqual(remapped.original?.receipt,first);
+  assert.equal(retainsSeriesFinalAsset(await f.db.all('meta'),'copy-asset-first'),true);
  }finally{await f.close();}
 });
