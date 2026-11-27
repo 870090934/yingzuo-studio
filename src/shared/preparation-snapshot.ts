@@ -1,11 +1,10 @@
+import {instructionVersion} from './preparation-recipe';
 import {freezeImageRoute} from './function-bindings';
 import type {CharacterCard,CreateRequest,Creation,Preferences,PreparationKind,Snapshot,Template} from './types';
 import {checkedPrompt,makeSnapshot,reversePrompt} from './domain';
 import {DEFAULT_PREPARATION_PROMPTS,normalizeGenerationInputs,normalizeOutputs} from './preparation';
 
 export interface PreparationPlan {outputs:PreparationKind[];preparations:{kind:PreparationKind;snapshot:Snapshot}[];generation?:Snapshot}
-/** The content revision is stable across restarts and changes whenever the saved body changes. */
-function instructionVersion(text:string):number{let hash=2166136261;for(const c of text)hash=Math.imul(hash^c.charCodeAt(0),16777619);return hash>>>0;}
 export function preparationPlan(req:CreateRequest,selection:unknown,generateAfter:boolean,cards:CharacterCard[],templates:Template[],prefs:Preferences,creations:Creation[]):PreparationPlan {
  if(req.reverseMode!==undefined)throw Error('专业参数反推请使用独立单图分析入口');
  const outputs=normalizeOutputs(selection);if(!outputs.length)throw new Error('请至少选择一项加工输出');

@@ -1,3 +1,4 @@
+import {preparationRecipe} from '../src/shared/preparation-recipe';
 import 'fake-indexeddb/auto';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -237,4 +238,31 @@ test('structured reverse and silhouette use only the primary sample; all final c
    assert.match(final.prompt,/人物2「乙」/);assert.match(final.prompt,/两个人站在花园/);assert.doesNotMatch(final.prompt,/"sections"/);
   }finally{await db.close();}
  }
+});
+
+test('declared preparation stages execute on the registered adapter and reject stale or unknown plans before dispatch',async()=>{
+ const db=await fixture();
+ const prefs=structuredClone(DEFAULT_PREFS);
+ const sent:string[]=[];
+ const bridge={upload:async()=>'image',download:async()=>new Blob([PNG],{type:'image/png'}),
+  submit:async(id:string,kind:string)=>{sent.push(kind);},
+  query:async()=>({...done,text:'合成反推正文'})} as unknown as NativeClient;
+ const manager=new JobManager(db,bridge,async()=>prefs);
+ try{
+  const request={kind:'generate' as const,provider:'codex' as const,sourceId:'source',reverseTemplateId:'reverse-photo'};
+  const outputs=['reverse','sketch'] as const;
+  const declaration=preparationRecipe([...outputs],false,request.reverseTemplateId,await db.all('templates'),prefs);
+  for(const invalid of [{...declaration,adapter:'unknown'},{...declaration,steps:[]}]){
+   await assert.rejects(manager.prepare(request,[...outputs],false,undefined,invalid),/配方/);
+  }
+  const template=(await db.get('templates','reverse-photo'))!;
+  await db.put('templates',{...template,version:template.version+1});
+  await assert.rejects(manager.prepare(request,[...outputs],false,undefined,declaration),/配方/);
+  assert.deepEqual(await db.all('jobs'),[]);assert.deepEqual(sent,[]);
+  const fresh=preparationRecipe([...outputs],false,request.reverseTemplateId,await db.all('templates'),prefs);
+  const jobs=await manager.prepare(request,[...outputs],false,undefined,fresh);
+  assert.equal(jobs.length,2);for(const j of jobs)assert.deepEqual(j.snapshot.preparationRecipe,fresh);
+  await until(async()=>(await db.all('jobs')).every(j=>j.status==='done'));
+  assert.deepEqual(sent.sort(),['generate','reverse']);
+ }finally{await db.close();}
 });

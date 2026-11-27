@@ -483,7 +483,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
   return enqueueCurrent([m.request],()=>jobs.create(m.request));
  }
  case 'job.continueMany':return enqueueCurrent(m.requests,()=>jobs.continueMany(m.requests));
- case 'job.prepare':{const expected=(await workbench.get('draft')).draft??{};const prepared=await enqueueCurrent(m.generateAfter===true?[m.request]:[],()=>jobs.prepare(m.request,normalizeOutputs(m.outputs),m.generateAfter===true),true);if(await drafts.bindPreparationJobs(m.request.sourceId,prepared,expected))await broadcast();return prepared;}
+ case 'job.prepare':{const expected=(await workbench.get('draft')).draft??{};const prepared=await enqueueCurrent(m.generateAfter===true?[m.request]:[],()=>jobs.prepare(m.request,normalizeOutputs(m.outputs),m.generateAfter===true,undefined,m.declaration),true);if(await drafts.bindPreparationJobs(m.request.sourceId,prepared,expected))await broadcast();return prepared;}
  case 'job.regenerate':{
   const c=await store.get('creations',m.creationId);if(!c)throw new Error('找不到原作品');
   const snapshot=structuredClone(c.snapshot);

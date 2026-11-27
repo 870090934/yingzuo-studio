@@ -1,3 +1,5 @@
+import {preparationRecipe} from '../shared/preparation-recipe';
+import {draftSignature} from '../shared/draft-comparison';
 import {freezeImageRoute} from '../shared/function-bindings';
 import {faceEditText,isFaceCandidate} from '../shared/face-morphology';
 import {checkCurrentPhotography,currentProfessionalLibraries} from './parameter-upgrade';
@@ -148,13 +150,29 @@ export class JobManager {
   await requireLocalAdoption(this.db,activeAdoption(plan.generation));
   return plan;
  }
- async prepare(request:CreateRequest,outputs:PreparationKind[],generateAfter:boolean,frozen?:PreparationPlan):Promise<Job[]>{
+ async prepare(request:CreateRequest,outputs:PreparationKind[],generateAfter:boolean,frozen?:PreparationPlan,declaration?:unknown):Promise<Job[]>{
   const req=clone(request),selection=clone(outputs),held=frozen&&clone(frozen);
   const work=this.submission.then(async()=>{
    const plan=held??await this.freezePreparation(req,selection,generateAfter);
    if(req.reverseMode!==undefined||plan.preparations.some(p=>p.snapshot.reverseMode)||plan.generation?.reverseMode)throw Error('专业反推结果不能作为一键加工依赖');
    const adoption=activeAdoption(plan.generation);
    const guards=await this.photographyGuards(plan.generation,!!held&&!plan.generation?.generationRecipe?.photography);
+   if(declaration!==undefined){
+    if(held)throw Error('已有冻结计划不能另外指定新的加工配方');
+    const templates=await this.db.all('templates'),prefs=await this.preferences();
+    const recipe=preparationRecipe(selection,generateAfter,req.reverseTemplateId,templates,prefs);
+    if(draftSignature(recipe)!==draftSignature(declaration))throw Error('加工配方版本或输出已变化，请重新核对');
+    for(const step of recipe.steps){
+     const stage=plan.preparations.find(p=>p.kind===step.output)?.snapshot;
+     if(!stage||stage.preparation?.version!==step.version||step.output==='reverse'&&stage.reverseTemplate?.id!==step.id)
+      throw Error('加工阶段与所选配方版本不一致');
+     stage.preparationRecipe=recipe;
+     if(step.id)guards.push({table:'templates',id:step.id,update:(row:Template|undefined)=>{
+      if(!row||row.deletedAt||row.kind!=='reverse'||row.version!==step.version)throw Error('反推方案已变化，请重新核对');
+     }});
+    }
+    if(plan.generation)plan.generation.preparationRecipe=recipe;
+   }
    if(held)await requireLocalAdoption(this.db,adoption);
    if(plan.generation)await this.freezePalette(plan.generation);
    const refs=new Set(plan.preparations.flatMap(p=>snapshotReferences(p.snapshot)));
