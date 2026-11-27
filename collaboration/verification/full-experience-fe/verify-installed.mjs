@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {mkdir,mkdtemp,readFile,realpath,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
+import {verifySurfaces} from './verify-surfaces.mjs';
 
 const [folder,outFolder,sha]=process.argv.slice(2);
 const strictReferenceLayout=process.argv.includes('--require-readable-references');
@@ -192,11 +193,14 @@ try{
   assert.equal(afterPick.draft.sourceId,saved.id);
   assert.deepEqual(afterPick.jobs,initial.jobs);
   assert.deepEqual(afterPick.creations,initial.creations);
+  const surfaces=process.argv.includes('--surfaces')?await verifySurfaces({
+    page,send,sourceId:saved.id,out,full:process.argv.includes('--resumed'),
+  }):undefined;
   assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
   const report={sha,version:manifest.version,chromium:context.browser().version(),widths,
     navigationSampleCount:finalState.assets.length,workbenchNavigation:true,sharedCategoryReverseOpenOnly:true,draftPreserved:true,jobsUnchanged:true,
     assetAndCharacterCancelFocus:true,explicitExistingAssetPickChangedDraft:true,
-    referenceLabelOverflow,darkControlStyles,referenceWidths,
+    referenceLabelOverflow,darkControlStyles,referenceWidths,surfaces,
     checksums:{manifest:digest(manifestSource),worker:digest(worker),ui:digest(ui)},externalRequests:external.length,pageErrors:errors};
   await writeFile(join(out,'installed-shell.json'),JSON.stringify(report,null,2)+'\n');
   console.log(JSON.stringify(report,null,2));
