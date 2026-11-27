@@ -1,6 +1,10 @@
 import {readDirectorCatalog,changeDirectorCatalog} from './director-profiles';
-import {directorKey,directorFacets} from '../shared/director-profiles';
+import {directorDefinitionKey,directorKey,directorFacets} from '../shared/director-profiles';
 import rolePackage from '../shared/global-agent-professional/role-package.json';
+import {directorReasoningModels,unboundDirectorModels,type DirectorModels,type DirectorReasoningModel} from '../shared/director-models';
+import {EVOLINK_MODELS} from '../shared/evolink';
+import {preparationChoices} from './preparation-routing';
+import {preparationImageStages} from '../shared/function-bindings';
 import type {Store} from './store';
 import {createAgentSession,readonlyAgentReader,type AgentScope} from './global-agent';
 import {createAgentTransactions} from './global-agent-g2';
@@ -21,10 +25,17 @@ const ttl=15*60*1000;
 type LocalDraft={prefs?:Preferences;draft?:WorkbenchDraft};
 type Reader=()=>Promise<LocalDraft>;
 type Context=Awaited<ReturnType<typeof project>>;
+export interface DirectorModelBridge {
+ probeReasoning(model:DirectorReasoningModel):Promise<boolean>;
+ probeExecution():Promise<boolean>;
+ ask(model:DirectorReasoningModel,text:string):Promise<string>;
+}
+type ModelEvidence='unchecked'|'unavailable'|'isolated-thread'|'account-reachable';
 type Session={
  id:string; key:string; expires:number; scope:AgentScope; state:Context; g1:AgentSession;
  tx?:ReturnType<typeof createAgentTransactions>; undoOps:Map<string,string>; approval?:PlanApproval; tokens:Set<string>; ops:Map<string,string>; valid:boolean;
- catalog:boolean; planId?:string;
+ catalog:boolean; planId?:string; roleKey:string; roleRevision:number; models:DirectorModels; reads:Set<string>;
+ evidence:{reasoning:ModelEvidence;execution:ModelEvidence}; question?:{token:string;text:string;expires:number};
 };
 
 export function isTrustedAgentPage(sender:chrome.runtime.MessageSender):boolean{
@@ -88,7 +99,7 @@ async function project(db:Store,legacy:Reader,requestedPlan?:string){
 }
 
 /** In-memory proof of a live extension document. Resuming after a worker restart requires a new session. */
-export function createInstalledAgent(db:Store,legacy:Reader=async()=>({})){
+export function createInstalledAgent(db:Store,legacy:Reader=async()=>({}),bridge?:DirectorModelBridge){
  const documents=new Map<string,Session>();
  const opening=new Map<string,string>();
  const active=(s:Session)=>s.valid&&s.expires>Date.now()&&documents.get(s.key)===s;
@@ -109,7 +120,9 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({})){
     assets:{selected:state.selected,catalogue:catalog,syntheticExport:[]},cardIds:state.cardVersions.map(c=>c.id),jobIds:[],history:[],
     shotIds:board?.shots.map(shot=>shot.id)??[],...(board?{storyboard:{id:board.id,revision:String(board.revision)}}:{}),
     ...(ledger?{draft:{id:ledger.creationKey,revision:String(ledger.revision)}}:{}),...(plan?{plan:{id:plan.id,revision:plan.revision}}:{})};
-   const s:Session={id,key,expires,scope,state,catalog,planId:message.planId,valid:true,undoOps:new Map(),ops:new Map(),tokens:new Set(),g1:undefined!};
+   const roleKey=directorDefinitionKey(catalogState)!;
+   const s:Session={roleKey,roleRevision:catalogState.revision,models:catalogState.modelsByVersion?.[roleKey]??unboundDirectorModels(),
+    reads:new Set(),evidence:{reasoning:'unchecked',execution:'unchecked'},id,key,expires,scope,state,catalog,planId:message.planId,valid:true,undoOps:new Map(),ops:new Map(),tokens:new Set(),g1:undefined!};
    documents.set(key,s);
    s.g1=createAgentSession(readonlyAgentReader(connection),()=>active(s)?s.scope:undefined);
    if(!custom&&ledger&&plan?.edits.length&&state.template)s.tx=createAgentTransactions(connection,()=>active(s)?{
@@ -123,6 +136,7 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({})){
    if(!director||rolePackage.schemaVersion!==1)throw Error('导演岗位配置未就绪');
    const bindings=director.bindings.tools;
    const readTools=bindings.filter(tool=>tool.op==='agent.read'&&registered.has(tool.name)).map(tool=>tool.name);
+   s.reads=new Set(readTools);
    const missingTools=bindings.filter(tool=>!readTools.includes(tool.name));
    const role={id:custom?.id??director.id,version:custom?String(custom.version):director.version,name:custom?.name??director.name,
     ...(custom?{brief:custom.brief,guidance:directorFacets.filter(f=>custom.facets.includes(f.id)).map(f=>f.guidance)}:{}),readTools,missingTools:missingTools.map(t=>t.name),
@@ -183,7 +197,59 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({})){
    return {ok:false,reason:'INTERRUPTED'};
   }
   if(observed.signature!==s.state.signature)return denied('STALE');
+  if(typeof op==='string'&&op.startsWith('agent.models.')){
+   const action=op.slice('agent.models.'.length);
+   const inputs:Record<string,string[]>={discover:[],suggest:['stage'],probe:['lane'],previewQuestion:['text'],confirmQuestion:['token']};
+   if(!Object.hasOwn(inputs,action)||Object.keys(message).some(k=>!['portraitStudio','op','sessionId',...inputs[action]].includes(k)))return denied('DENIED');
+   const roleUnchanged=async()=>{
+    const c=await readDirectorCatalog(db);
+    return active(s)&&directorDefinitionKey(c)===s.roleKey&&c.revision===s.roleRevision;
+   };
+   if(!await roleUnchanged())return denied('STALE');
+   if(action==='discover')return {ok:true,roleKey:s.roleKey,revision:s.roleRevision,bindings:{...s.models},
+    reasoningModels:[...directorReasoningModels],executionModels:EVOLINK_MODELS.map(m=>m.id),
+    evidence:{...s.evidence},purposes:{read:[...s.reads],suggest:'local',apply:s.tx?'confirmed-plan':'unavailable',
+    textQuestion:s.models.reasoning?'explicit-confirmation':'unbound',imageExecution:'BLOCKED_MAPPING'},quote:null};
+   if(action==='suggest'){
+    if(!preparationImageStages.some(stage=>stage===message.stage))return denied('BLOCKED_MAPPING');
+    const choice=s.state.template&&preparationChoices([s.state.template],message.stage)[0];
+    return {ok:true,kind:'suggestion',stage:message.stage,roleKey:s.roleKey,roleModel:s.models.execution,
+     recipe:choice?{id:choice.id,version:choice.version,model:choice.options?.model??null,available:choice.available}:null,
+     conflict:!!(choice?.options&&s.models.execution&&choice.options.model!==s.models.execution),
+     executable:false,quote:null};
+   }
+   if(!bridge)return denied('BLOCKED_MAPPING');
+   if(action==='probe'){
+    const lane:unknown=message.lane;
+    if(lane!=='reasoning'&&lane!=='execution')return denied('DENIED');
+    const model=s.models[lane];if(!model)return denied('BLOCKED_MAPPING');
+    if(lane==='reasoning')delete s.question;
+    let reachable=false;
+    try{reachable=lane==='reasoning'?await bridge.probeReasoning(s.models.reasoning!):await bridge.probeExecution();}catch{/* Public evidence only. */}
+    if(!await roleUnchanged()||!await unchanged('signature'))return denied('STALE');
+    const status=reachable?(lane==='reasoning'?'isolated-thread':'account-reachable'):'unavailable';
+    s.evidence[lane]=status;return {ok:true,lane,model,status,modelExecution:'unverified',quote:null};
+   }
+   const model=s.models.reasoning;
+   if(!model||s.evidence.reasoning!=='isolated-thread')return denied('BLOCKED_MAPPING');
+   if(action==='previewQuestion'){
+    const text=message.text;
+    if(typeof text!=='string'||!text.trim()||text.length>4000)return denied('DENIED');
+    s.question={text,token:crypto.randomUUID(),expires:Math.min(s.expires,Date.now()+60000)};
+    return {ok:true,model,text,token:s.question.token,expires:s.question.expires};
+   }
+   const question=s.question;
+   if(!question||message.token!==question.token||question.expires<=Date.now())return denied('DENIED');
+   delete s.question;
+   // The native adapter checks the exact model again before sending this one explicit question.
+   try{
+    const text=await bridge.ask(model,question.text);
+    if(!await roleUnchanged()||!await unchanged('signature'))return denied('STALE');
+    return {ok:true,model,text};
+   }catch{return {ok:false,reason:'UNKNOWN'};}
+  }
   if(op==='agent.read'||op==='agent.discuss'){
+   if(op==='agent.read'&&(!s.reads.has(message.request?.tool)||message.request?.tool==='read_asset'&&message.request.purpose!=='inspect'))return denied('DENIED');
    const reply=op==='agent.read'?await s.g1.read(message.request):s.g1.discuss({userText:message.userText});
    const after=await current();return active(s)&&after.signature===s.state.signature?reply:denied('STALE');
   }

@@ -25,6 +25,8 @@ export type NativeStatus = {protocol: 1; version: string; codexVersion: string |
 export type UploadRequest = {key: string; offset: number; total: number; mime: ImageMime; data: string};
 export type NativeRequest = {id: string; op: 'status' | 'diagnostics' | 'evolink.status'}
  | {id:string;op:'codex.consult';text:string}
+ | {id:string;op:'director.probe';model:import('../src/shared/director-models.ts').DirectorReasoningModel}
+ | {id:string;op:'director.ask';model:import('../src/shared/director-models.ts').DirectorReasoningModel;text:string}
  | ({id:string;op:'evolink.submit'} & import('./evolink.ts').EvolinkJobInput)
  | {id:string;op:'evolink.query';jobId:string;recover?:boolean}
  | {id:string;op:'evolink.cancel';jobId:string}

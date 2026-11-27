@@ -11,6 +11,8 @@ import {readAssetImage,updateAssetMetadata} from './asset-access';
 import {saveSourceAsset} from './asset-intake';
 import {prepareAssetPurge} from './asset-retention';
 import {ProfessionalReverseAdoption} from './professional-reverse-adoption';
+import {readDirectorCatalog} from './director-profiles';
+import {directorDefinitionKey} from '../shared/director-profiles';
 import {createCodexConsult} from './codex-consult';
 import {createInstalledAgent,isTrustedAgentPage} from './installed-agent';
 import {CategoryReverseHost} from './category-reverse-runtime';
@@ -56,8 +58,22 @@ import type {PreparationPlan} from '../shared/preparation-snapshot';
 import type {OverlayPatch} from '../shared/overlay';
 import type {AppState,AssetMeta,CharacterCard,Preferences,Template,CreateRequest,WorkbenchDraft} from '../shared/types';
 const workbench=new LookDraft(store,chrome.storage.local);
-const consultCodex=createCodexConsult(native);
-const installedAgent=createInstalledAgent(store,()=>workbench.get(['draft','prefs']));
+const consultCodex=createCodexConsult(native,async()=>{
+ const catalog=await readDirectorCatalog(store),roleKey=directorDefinitionKey(catalog);
+ return {roleKey,revision:catalog.revision,model:roleKey?catalog.modelsByVersion?.[roleKey]?.reasoning??null:null};
+});
+const installedAgent=createInstalledAgent(store,()=>workbench.get(['draft','prefs']),{
+ async probeReasoning(model){
+  const result=await native.request('director.probe',{model},150000);
+  return result?.model===model&&result.isolatedText===true;
+ },
+ async probeExecution(){return (await probeEvolink(()=>native.request('evolink.status',{},150000))).connected;},
+ async ask(model,text){
+  const reply=await native.request('director.ask',{model,text},150000);
+  if(typeof reply?.text!=='string'||!reply.text.trim()||reply.text.length>32000)throw Error('缺少有效的文字答复');
+  return reply.text;
+ }
+});
 const lookWriter=new LookWriter(workbench);
 async function prefs():Promise<Preferences>{return preferencesWithDefaults((await workbench.get('prefs')).prefs as Partial<Preferences> | undefined);}
 async function savePrefs(p:Preferences|((current:Preferences)=>Preferences)){
