@@ -23,6 +23,8 @@ function requestFrom(value:unknown):SeriesFinalRequest{
  if(!r||!validId(r.planId)||!validId(r.shotId))throw invalid();
  if(r.op==='read'&&(r.creationId===undefined||validId(r.creationId)))
   return {op:r.op,planId:r.planId,shotId:r.shotId,creationId:r.creationId};
+ if(r.op==='check'&&validId(r.requestId))
+  return {op:r.op,planId:r.planId,shotId:r.shotId,requestId:r.requestId};
  if(r.op==='select'&&validId(r.creationId)&&validId(r.requestId)&&typeof r.creationVersion==='string'&&
     /^[a-f0-9]{64}$/.test(r.creationVersion)&&Number.isSafeInteger(r.expectedReviewRevision)&&r.expectedReviewRevision!>=0)
   return {op:r.op,planId:r.planId,shotId:r.shotId,creationId:r.creationId,creationVersion:r.creationVersion,
@@ -30,7 +32,7 @@ function requestFrom(value:unknown):SeriesFinalRequest{
  throw invalid();
 }
 
-async function readCandidate(db:Store,request:SeriesFinalRequest){
+async function readCandidate(db:Store,request:Exclude<SeriesFinalRequest,{op:'check'}>){
  if(!request.creationId)return;
  const creation=await db.get('creations',request.creationId);
  const shot=creation?.snapshot?.storyboard;
@@ -45,7 +47,7 @@ async function readCandidate(db:Store,request:SeriesFinalRequest){
  return {candidate,signature,jobSignature:jobEvidence(job)};
 }
 
-export async function seriesFinalRequest(db:Store,value:unknown):Promise<SeriesFinalReview|SeriesFinalReceipt>{
+export async function seriesFinalRequest(db:Store,value:unknown):Promise<SeriesFinalReview|SeriesFinalReceipt|null>{
  const request=requestFrom(value),reviewId=reviewPrefix+request.planId;
  if(request.op==='read'){
   const [row,proof]=await Promise.all([db.get('meta',reviewId),readCandidate(db,request)]);
@@ -55,6 +57,10 @@ export async function seriesFinalRequest(db:Store,value:unknown):Promise<SeriesF
  }
  const receiptId=receiptPrefix+request.planId+':'+request.requestId;
  const existing=await db.get('meta',receiptId);
+ if(request.op==='check'){
+  const saved=existing?.value as ReceiptRow|undefined;
+  return saved?.request.shotId===request.shotId?saved.receipt:null;
+ }
  if(existing)return replay(existing,request);
  const proof=await readCandidate(db,request);
  if(!proof||proof.candidate.creationVersion!==request.creationVersion)throw changed();
@@ -100,6 +106,6 @@ export function retainsSeriesFinalAsset(rows:readonly Meta[],assetId:string){
  return rows.some(row=>{
   if(!row.id.startsWith(receiptPrefix))return false;
   const receipt=(row.value as ReceiptRow|undefined)?.receipt;
-  return receipt?.selection.assetId===assetId||receipt?.previousSelection?.assetId===assetId;
+  return receipt?.selection?.assetId===assetId||receipt?.previousSelection?.assetId===assetId;
  });
 }
