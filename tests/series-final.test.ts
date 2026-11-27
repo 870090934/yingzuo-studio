@@ -11,6 +11,8 @@ import type {Job,Snapshot} from '../src/shared/types';
 import {retainsSeriesFinalAsset,seriesFinalRequest} from '../src/background/series-final';
 import {collectSeriesFinalArchive,prepareSeriesFinalRestore,remapSeriesFinalSnapshot,seriesFinalRestorePlanIds,validateSeriesFinalArchive} from '../src/background/series-final-backup';
 import {Store} from '../src/background/store';
+import {exportBackup,readBackup} from '../src/background/backup';
+import {DEFAULT_PREFS} from '../src/shared/defaults';
 
 function windowPlan(){return newStoryboard(storyboardPresets[0]);}
 
@@ -45,9 +47,10 @@ async function fixture(){
  const plan=windowPlan();
  const [first,second]=freezeStoryboard(plan);
  async function save(id:string,shot=first,anchor?:string){
-  const snapshot:Snapshot={mode:'reference',ratio:'3:4',count:1,batch:'series',prompt:'source',
+  const snapshot:Snapshot={mode:'reference',ratio:'3:4',count:shot.total,batch:'series',prompt:'source',
+   inputs:{source:false,recipe:false,identity:false,decompose:false,white:false},
    variables:{},preserve:[],storyboard:shot,...(anchor?{parentCreationId:anchor}:{})};
-  const job:Job={id:'job-'+id,groupId:'group',snapshot,kind:'generate',status:'done',stage:'done',index:0,
+  const job:Job={id:'job-'+id,groupId:'group',snapshot,kind:'generate',status:'done',stage:'done',index:shot.position-1,
    createdAt:1,updatedAt:1,resultIds:['asset-'+id],nativeId:'attempt-'+id};
   const blob=new Blob([id],{type:'image/png'});
   await db.put('jobs',job);
@@ -140,6 +143,8 @@ test('formal backup restores history with keep and copies it into an independent
    imageIds:new Set(pictures.map(image=>image.id))};
   const archive=(await collectSeriesFinalArchive(rows,evidence))!;
   assert.equal(archive.receipts.length,2);
+  const {manifest}=await readBackup(await exportBackup(f.db,DEFAULT_PREFS));
+  assert.deepEqual(await validateSeriesFinalArchive(archive,{...manifest,imageIds:new Set(manifest.images.map(i=>i.id))}),archive);
   await assert.rejects(validateSeriesFinalArchive({...archive,receipts:archive.receipts.slice(1)},evidence),/闭包/);
   await assert.rejects(validateSeriesFinalArchive(archive,{...evidence,imageIds:new Set(['asset-second'])}),/闭包/);
   const keep=await prepareSeriesFinalRestore(archive,{policy:'keep',planIds:seriesFinalRestorePlanIds(archive,'keep'),
