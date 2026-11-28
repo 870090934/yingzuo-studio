@@ -1,0 +1,59 @@
+  await run('Independent-v3-ordinary-work-keep-coherence',async()=>{
+   const ordinaryWork='mixed-ordinary-creation',ordinaryJob='mixed-ordinary-job',ordinaryAsset='mixed-ordinary-image';
+   const archive=zipVariant(v3,(m,files)=>{
+    const work=m.creations.find(row=>row.id==='new'),job=m.jobs.find(row=>row.id===work.jobId);
+    const source=m.assets.find(row=>row.id===work.assetId),image=m.images.find(row=>row.id===work.assetId);
+    const snapshot={...work.snapshot,mode:'prompt',batch:'variants',count:1,inputs:{source:false,identity:false,recipe:false,decompose:false,white:false}};
+    delete snapshot.storyboard;
+    m.assets.push({...source,id:ordinaryAsset,creationId:ordinaryWork});
+    const path='images/'+ordinaryAsset+'.bin',thumbPath='thumbnails/'+ordinaryAsset+'.webp';
+    files[path]=files[image.path];files[thumbPath]=files[image.thumbPath];
+    m.images.push({...image,id:ordinaryAsset,path,thumbPath});
+    m.jobs.push({...job,id:ordinaryJob,snapshot,resultIds:[ordinaryAsset],nativeId:'archive-mixed-native'});
+    m.creations.push({...work,id:ordinaryWork,jobId:ordinaryJob,assetId:ordinaryAsset,snapshot,actualReferenceIds:[]});
+   });
+   const archivedJob=(await readBackup(archive)).manifest.jobs.find(row=>row.id===ordinaryJob);
+   check(archivedJob,'mixed v3 ordinary work Job');
+   const observations=[];
+   for(const matches of [true,false]){
+    const target=db('mixed-shared-job-'+matches);
+    await target.put('jobs',matches?archivedJob:{...archivedJob,nativeId:'local-different-mixed-native',resultIds:[]});
+    const before=await checkpoint(target);
+    let rejected=false,error;
+    try{await importBackup(target,archive,'keep');}catch(reason){rejected=true;error=String(reason?.message??reason);}
+    const after=await checkpoint(target);
+    const local=await target.get('jobs',ordinaryJob);
+    observations.push({matches,rejected,error,changed:TABLES.filter(table=>JSON.stringify(before[table])!==JSON.stringify(after[table])),
+     restoredOrdinaryWork:!!await target.get('creations',ordinaryWork),localAttempt:local?.nativeId,archivedAttempt:archivedJob.nativeId});
+   }
+   return {observations,contractPass:observations[0].restoredOrdinaryWork&&observations[1].rejected&&!observations[1].changed.length};
+  });
+  await run('Independent-v1-P06-coherence-fields',async()=>{
+   const operation='s1-archive-original',origin={draftId:'original-draft',scope:{kind:'single'},draftRevision:7};
+   const evidence={operationId:'freeze-op',domain:'synthetic',revision:1,action:'generate',stage:'generate',
+    snapshotDigest:'synthetic-snapshot',plannedAttemptId:'l2-attempt-new',frozen:{text:'旧冻结正文'},
+    attempts:[{attemptId:'l2-attempt-new',jobId:'l2-job-new',channel:'synthetic',evidenceRef:'handoff-l2-attempt-new',text:'原交接正文'}]};
+   const archive=zipVariant(v1,m=>{
+    const job=m.jobs.find(row=>row.id==='l2-job-new');
+    Object.assign(job,{draftOperationId:operation,draftTarget:origin,execution:evidence});
+   });
+   const archived=(await readBackup(archive)).manifest.jobs.find(row=>row.id==='l2-job-new');
+   check(archived,'P06 archive Job');
+   const mutations=[
+    ['matched',job=>job],
+    ['operation',job=>({...job,draftOperationId:'other-link'})],
+    ['draft',job=>({...job,draftTarget:{...job.draftTarget,draftId:'other-draft'}})],
+    ['attempt',job=>({...job,execution:{...job.execution,attempts:job.execution.attempts.map(a=>({...a,evidenceRef:'other-evidence'}))}})]
+   ];
+   const observations=[];
+   for(const [field,edit] of mutations){
+    const target=db('p06-link-'+field);await target.put('jobs',edit(archived));
+    const before=await checkpoint(target);
+    let rejected=false,error;
+    try{await importBackup(target,archive,'keep');}catch(reason){rejected=true;error=String(reason?.message??reason);}
+    const after=await checkpoint(target);
+    observations.push({field,rejected,error,changed:TABLES.filter(table=>JSON.stringify(before[table])!==JSON.stringify(after[table])),
+     restoredWork:!!await target.get('creations','new')});
+   }
+   return {observations,contractPass:observations[0].restoredWork&&observations.slice(1).every(row=>row.rejected&&!row.changed.length)};
+  });

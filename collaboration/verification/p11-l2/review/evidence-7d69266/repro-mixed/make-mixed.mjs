@@ -1,0 +1,17 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import {strFromU8,strToU8,unzipSync,zipSync} from 'fflate';
+const [source,dest]=process.argv.slice(2);
+const files=unzipSync(await readFile(source)),m=JSON.parse(strFromU8(files['manifest.json']));
+const work=m.creations.find(row=>row.id==='new'),job=m.jobs.find(row=>row.id===work.jobId);
+const sourceAsset=m.assets.find(row=>row.id===work.assetId),image=m.images.find(row=>row.id===work.assetId);
+const ordinaryWork='mixed-ordinary-creation',ordinaryJob='mixed-ordinary-job',ordinaryAsset='mixed-ordinary-image';
+const snapshot={...work.snapshot,mode:'prompt',batch:'variants',count:1,inputs:{source:false,identity:false,recipe:false,decompose:false,white:false}};
+delete snapshot.storyboard;
+m.assets.push({...sourceAsset,id:ordinaryAsset,creationId:ordinaryWork});
+const path='images/'+ordinaryAsset+'.bin',thumbPath='thumbnails/'+ordinaryAsset+'.webp';
+files[path]=files[image.path];files[thumbPath]=files[image.thumbPath];
+m.images.push({...image,id:ordinaryAsset,path,thumbPath});
+m.jobs.push({...job,id:ordinaryJob,snapshot,resultIds:[ordinaryAsset],nativeId:'archive-mixed-native'});
+m.creations.push({...work,id:ordinaryWork,jobId:ordinaryJob,assetId:ordinaryAsset,snapshot,actualReferenceIds:[]});
+files['manifest.json']=strToU8(JSON.stringify(m));
+await writeFile(dest,zipSync(files));

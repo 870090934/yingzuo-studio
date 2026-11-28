@@ -1,0 +1,80 @@
+{
+  "candidate": "7d69266d3ef91f69202c357e263e1cb260e668a2",
+  "oldReader": {
+    "commit": "87329041be1d60fcc1386545abedf6ee3474023f",
+    "productVersion": "0.1.67.4"
+  },
+  "sessions": [
+    {
+      "stage": "candidate",
+      "commit": "7d69266d3ef91f69202c357e263e1cb260e668a2",
+      "version": "0.1.67.4",
+      "browser": "148.0.7778.96",
+      "worker": "1bbf91190cd4d2a00c45e2234b0139dfed43dfb2146e1b9160b3417754f0edd3",
+      "ui": "1d65d4c216a631791d7bcd925c9514df9a9ad59c8cbfb4d6ac8aaa4e800e88e2",
+      "requests": [],
+      "errors": []
+    }
+  ],
+  "cases": {
+    "independent-v3-frozen-input": {
+      "passed": true,
+      "inputSha256": "e786da09ed3bbabafeb3f2047202daed113548eea5989eb6c90539150905ae09",
+      "outcomes": [
+        {
+          "policy": "keep",
+          "match": true,
+          "rejected": false,
+          "tableDelta": [
+            "assets",
+            "images",
+            "jobs",
+            "creations",
+            "meta"
+          ],
+          "restoredWorkCount": 3,
+          "localJobPreserved": true,
+          "originalJobId": "mixed-ordinary-job",
+          "restoredJobId": "mixed-ordinary-job",
+          "restoredAttempt": "archive-mixed-native",
+          "actualPass": true
+        },
+        {
+          "policy": "keep",
+          "match": false,
+          "rejected": true,
+          "error": "恢复期间作品关联任务已变化或被占用，请重新导入",
+          "tableDelta": [],
+          "restoredWorkCount": 0,
+          "localJobPreserved": true,
+          "originalJobId": "mixed-ordinary-job",
+          "actualPass": true
+        },
+        {
+          "policy": "copy",
+          "match": false,
+          "rejected": false,
+          "tableDelta": [
+            "assets",
+            "images",
+            "jobs",
+            "creations",
+            "meta"
+          ],
+          "restoredWorkCount": 3,
+          "localJobPreserved": true,
+          "originalJobId": "mixed-ordinary-job",
+          "restoredJobId": "42d03f0a-3c45-4eeb-ba3c-babce0979d93",
+          "restoredAttempt": "archive-mixed-native",
+          "actualPass": true
+        }
+      ],
+      "contractPass": true
+    }
+  },
+  "archives": {
+    "3": {
+      "sha256": "e786da09ed3bbabafeb3f2047202daed113548eea5989eb6c90539150905ae09"
+    }
+  }
+}

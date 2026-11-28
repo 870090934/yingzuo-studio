@@ -1,0 +1,87 @@
+{
+  "candidate": "ea834c190ad45fa8f5b86aa363937940ca9a39ce",
+  "oldReader": {
+    "commit": "87329041be1d60fcc1386545abedf6ee3474023f",
+    "productVersion": "0.1.67.4"
+  },
+  "sessions": [
+    {
+      "stage": "candidate",
+      "commit": "ea834c190ad45fa8f5b86aa363937940ca9a39ce",
+      "version": "0.1.67.4",
+      "browser": "148.0.7778.96",
+      "worker": "ea8585ce813babd3111afd8888b64498ddfc044a7dfad53489a521644bba2c09",
+      "ui": "1d65d4c216a631791d7bcd925c9514df9a9ad59c8cbfb4d6ac8aaa4e800e88e2",
+      "requests": [],
+      "errors": []
+    }
+  ],
+  "cases": {
+    "independent-v3-frozen-input": {
+      "passed": true,
+      "inputSha256": "e786da09ed3bbabafeb3f2047202daed113548eea5989eb6c90539150905ae09",
+      "outcomes": [
+        {
+          "policy": "keep",
+          "match": true,
+          "rejected": false,
+          "tableDelta": [
+            "assets",
+            "images",
+            "jobs",
+            "creations",
+            "meta"
+          ],
+          "restoredWorkCount": 3,
+          "localJobPreserved": true,
+          "originalJobId": "mixed-ordinary-job",
+          "restoredJobId": "mixed-ordinary-job",
+          "restoredAttempt": "archive-mixed-native",
+          "actualPass": true
+        },
+        {
+          "policy": "keep",
+          "match": false,
+          "rejected": false,
+          "tableDelta": [
+            "assets",
+            "images",
+            "jobs",
+            "creations",
+            "meta"
+          ],
+          "restoredWorkCount": 3,
+          "localJobPreserved": true,
+          "originalJobId": "mixed-ordinary-job",
+          "restoredJobId": "mixed-ordinary-job",
+          "restoredAttempt": "local-different-mixed-native",
+          "actualPass": false
+        },
+        {
+          "policy": "copy",
+          "match": false,
+          "rejected": false,
+          "tableDelta": [
+            "assets",
+            "images",
+            "jobs",
+            "creations",
+            "meta"
+          ],
+          "restoredWorkCount": 3,
+          "localJobPreserved": true,
+          "originalJobId": "mixed-ordinary-job",
+          "restoredJobId": "2dc89145-d6e9-4ab4-8fee-0f9340f58c9b",
+          "restoredAttempt": "archive-mixed-native",
+          "actualPass": true
+        }
+      ],
+      "contractPass": false
+    }
+  },
+  "archives": {
+    "3": {
+      "sha256": "e786da09ed3bbabafeb3f2047202daed113548eea5989eb6c90539150905ae09"
+    }
+  }
+}

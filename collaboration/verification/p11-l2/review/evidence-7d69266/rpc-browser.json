@@ -1,0 +1,413 @@
+{
+  "sha": "7d69266d3ef91f69202c357e263e1cb260e668a2",
+  "baseline": false,
+  "chromium": "148.0.7778.96",
+  "worker": "1bbf91190cd4d2a00c45e2234b0139dfed43dfb2146e1b9160b3417754f0edd3",
+  "ui": "1d65d4c216a631791d7bcd925c9514df9a9ad59c8cbfb4d6ac8aaa4e800e88e2",
+  "checks": [
+    {
+      "label": "missing",
+      "historyHasReferenceList": false,
+      "purge": {
+        "ok": false,
+        "error": "旧作品的归档参考不完整，无法安全清除",
+        "errorCode": "ARCHIVED_REFERENCES_UNKNOWN"
+      },
+      "export": {
+        "ok": false,
+        "error": "备份中的作品归档参考不完整，请保留原资料及原备份",
+        "errorCode": "BACKUP_ARCHIVED_REFERENCES_UNKNOWN"
+      },
+      "replies": {
+        "inspect": {
+          "ok": false,
+          "error": "备份中的作品归档参考不完整，请保留原资料及原备份",
+          "errorCode": "BACKUP_ARCHIVED_REFERENCES_UNKNOWN"
+        },
+        "keep": {
+          "ok": false,
+          "error": "备份中的作品归档参考不完整，请保留原资料及原备份",
+          "errorCode": "BACKUP_ARCHIVED_REFERENCES_UNKNOWN"
+        },
+        "copy": {
+          "ok": false,
+          "error": "备份中的作品归档参考不完整，请保留原资料及原备份",
+          "errorCode": "BACKUP_ARCHIVED_REFERENCES_UNKNOWN"
+        }
+      },
+      "archiveSha": "4748a868eb985160b725b5efbbf804359b524eeafdba7fa71517abee4e102307",
+      "before": {
+        "tables": "27cbe5912f679181bfb887d4307fa3bf86f0032c0a8f42232ab75a84b2db3961",
+        "local": "f5a2da691c0f4808a9a24ed867231301479872c0181433aa43b1dbe79817b1e0",
+        "counts": {
+          "assets": 2,
+          "cards": 0,
+          "creations": 1,
+          "images": 2,
+          "jobs": 1,
+          "meta": 2,
+          "templates": 8
+        }
+      },
+      "after": {
+        "tables": "27cbe5912f679181bfb887d4307fa3bf86f0032c0a8f42232ab75a84b2db3961",
+        "local": "f5a2da691c0f4808a9a24ed867231301479872c0181433aa43b1dbe79817b1e0",
+        "counts": {
+          "assets": 2,
+          "cards": 0,
+          "creations": 1,
+          "images": 2,
+          "jobs": 1,
+          "meta": 2,
+          "templates": 8
+        }
+      }
+    },
+    {
+      "label": "null",
+      "historyHasReferenceList": false,
+      "purge": {
+        "ok": false,
+        "error": "归档参考格式无效，无法安全清除",
+        "errorCode": "ARCHIVED_REFERENCES_INVALID"
+      },
+      "export": {
+        "ok": false,
+        "error": "备份中的作品归档参考格式无效，请保留原资料及原备份",
+        "errorCode": "BACKUP_ARCHIVED_REFERENCES_INVALID"
+      },
+      "replies": {
+        "inspect": {
+          "ok": false,
+          "error": "备份中的作品归档参考格式无效，请保留原资料及原备份",
+          "errorCode": "BACKUP_ARCHIVED_REFERENCES_INVALID"
+        },
+        "keep": {
+          "ok": false,
+          "error": "备份中的作品归档参考格式无效，请保留原资料及原备份",
+          "errorCode": "BACKUP_ARCHIVED_REFERENCES_INVALID"
+        },
+        "copy": {
+          "ok": false,
+          "error": "备份中的作品归档参考格式无效，请保留原资料及原备份",
+          "errorCode": "BACKUP_ARCHIVED_REFERENCES_INVALID"
+        }
+      },
+      "archiveSha": "ef399d58c038d4e754c942bc4d52fcca5e8c23ceb18c69d39d92d5b446e4862b",
+      "before": {
+        "tables": "c483e65783ee715d19bd6dd41a2a640115ac7da6ba58786574165c16153aed0a",
+        "local": "f5a2da691c0f4808a9a24ed867231301479872c0181433aa43b1dbe79817b1e0",
+        "counts": {
+          "assets": 2,
+          "cards": 0,
+          "creations": 1,
+          "images": 2,
+          "jobs": 1,
+          "meta": 2,
+          "templates": 8
+        }
+      },
+      "after": {
+        "tables": "c483e65783ee715d19bd6dd41a2a640115ac7da6ba58786574165c16153aed0a",
+        "local": "f5a2da691c0f4808a9a24ed867231301479872c0181433aa43b1dbe79817b1e0",
+        "counts": {
+          "assets": 2,
+          "cards": 0,
+          "creations": 1,
+          "images": 2,
+          "jobs": 1,
+          "meta": 2,
+          "templates": 8
+        }
+      }
+    },
+    {
+      "label": "scalar",
+      "historyHasReferenceList": false,
+      "purge": {
+        "ok": false,
+        "error": "归档参考格式无效，无法安全清除",
+        "errorCode": "ARCHIVED_REFERENCES_INVALID"
+      },
+      "export": {
+        "ok": false,
+        "error": "备份中的作品归档参考格式无效，请保留原资料及原备份",
+        "errorCode": "BACKUP_ARCHIVED_REFERENCES_INVALID"
+      },
+      "replies": {
+        "inspect": {
+          "ok": false,
+          "error": "备份中的作品归档参考格式无效，请保留原资料及原备份",
+          "errorCode": "BACKUP_ARCHIVED_REFERENCES_INVALID"
+        },
+        "keep": {
+          "ok": false,
+          "error": "备份中的作品归档参考格式无效，请保留原资料及原备份",
+          "errorCode": "BACKUP_ARCHIVED_REFERENCES_INVALID"
+        },
+        "copy": {
+          "ok": false,
+          "error": "备份中的作品归档参考格式无效，请保留原资料及原备份",
+          "errorCode": "BACKUP_ARCHIVED_REFERENCES_INVALID"
+        }
+      },
+      "archiveSha": "466b1de605c5fd1c20c03148fde798fe28b7e8ebb5986d3b7aff1cee512a8270",
+      "before": {
+        "tables": "67d99890d23c0711601005b1a5975f74a7e9c01436c16cc8c94fa2d8aac3d1fd",
+        "local": "f5a2da691c0f4808a9a24ed867231301479872c0181433aa43b1dbe79817b1e0",
+        "counts": {
+          "assets": 2,
+          "cards": 0,
+          "creations": 1,
+          "images": 2,
+          "jobs": 1,
+          "meta": 2,
+          "templates": 8
+        }
+      },
+      "after": {
+        "tables": "67d99890d23c0711601005b1a5975f74a7e9c01436c16cc8c94fa2d8aac3d1fd",
+        "local": "f5a2da691c0f4808a9a24ed867231301479872c0181433aa43b1dbe79817b1e0",
+        "counts": {
+          "assets": 2,
+          "cards": 0,
+          "creations": 1,
+          "images": 2,
+          "jobs": 1,
+          "meta": 2,
+          "templates": 8
+        }
+      }
+    },
+    {
+      "label": "member",
+      "historyHasReferenceList": false,
+      "purge": {
+        "ok": false,
+        "error": "归档参考格式无效，无法安全清除",
+        "errorCode": "ARCHIVED_REFERENCES_INVALID"
+      },
+      "export": {
+        "ok": false,
+        "error": "备份中的作品归档参考格式无效，请保留原资料及原备份",
+        "errorCode": "BACKUP_ARCHIVED_REFERENCES_INVALID"
+      },
+      "replies": {
+        "inspect": {
+          "ok": false,
+          "error": "备份中的作品归档参考格式无效，请保留原资料及原备份",
+          "errorCode": "BACKUP_ARCHIVED_REFERENCES_INVALID"
+        },
+        "keep": {
+          "ok": false,
+          "error": "备份中的作品归档参考格式无效，请保留原资料及原备份",
+          "errorCode": "BACKUP_ARCHIVED_REFERENCES_INVALID"
+        },
+        "copy": {
+          "ok": false,
+          "error": "备份中的作品归档参考格式无效，请保留原资料及原备份",
+          "errorCode": "BACKUP_ARCHIVED_REFERENCES_INVALID"
+        }
+      },
+      "archiveSha": "dd17b7957ab6c18ec741e8953c52417165c7538dcc3de7b00c71003509283746",
+      "before": {
+        "tables": "3b791537a138871d40334d84beb217d52c3c0fac0ab290dedd9cfe36204d5361",
+        "local": "f5a2da691c0f4808a9a24ed867231301479872c0181433aa43b1dbe79817b1e0",
+        "counts": {
+          "assets": 2,
+          "cards": 0,
+          "creations": 1,
+          "images": 2,
+          "jobs": 1,
+          "meta": 2,
+          "templates": 8
+        }
+      },
+      "after": {
+        "tables": "3b791537a138871d40334d84beb217d52c3c0fac0ab290dedd9cfe36204d5361",
+        "local": "f5a2da691c0f4808a9a24ed867231301479872c0181433aa43b1dbe79817b1e0",
+        "counts": {
+          "assets": 2,
+          "cards": 0,
+          "creations": 1,
+          "images": 2,
+          "jobs": 1,
+          "meta": 2,
+          "templates": 8
+        }
+      }
+    },
+    {
+      "label": "retained-reference-then-known-empty",
+      "held": {
+        "ok": false,
+        "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+      },
+      "after": {
+        "tables": "6ca16067e5a623d781cecf251eb1a3dfcf4857bbb46a77604502c8d11e6906d5",
+        "local": "f5a2da691c0f4808a9a24ed867231301479872c0181433aa43b1dbe79817b1e0",
+        "counts": {
+          "assets": 1,
+          "cards": 0,
+          "creations": 1,
+          "images": 1,
+          "jobs": 1,
+          "meta": 2,
+          "templates": 8
+        }
+      }
+    },
+    {
+      "label": "valid-keep",
+      "state": {
+        "tables": "60509d26a2bf65cdb4b88d8def490bc0831d7595a3d20b7b2983e9a7c3501429",
+        "local": "f5a2da691c0f4808a9a24ed867231301479872c0181433aa43b1dbe79817b1e0",
+        "counts": {
+          "assets": 2,
+          "cards": 0,
+          "creations": 1,
+          "images": 2,
+          "jobs": 1,
+          "meta": 2,
+          "templates": 8
+        }
+      },
+      "archiveSha": "2845b73b8f72c451c0abdcd8c89dc310dd325d491e470204ccaf36e42e452bf0"
+    },
+    {
+      "label": "valid-copy",
+      "state": {
+        "tables": "ab8d894c6b0b3309f9457aef49b97f65698e7aa6a02c43de3df44cdf3b9d6532",
+        "local": "f5a2da691c0f4808a9a24ed867231301479872c0181433aa43b1dbe79817b1e0",
+        "counts": {
+          "assets": 4,
+          "cards": 0,
+          "creations": 2,
+          "images": 4,
+          "jobs": 2,
+          "meta": 2,
+          "templates": 16
+        }
+      },
+      "archiveSha": "2845b73b8f72c451c0abdcd8c89dc310dd325d491e470204ccaf36e42e452bf0"
+    },
+    {
+      "label": "import-abort-after-image-put",
+      "aborted": {
+        "ok": false,
+        "error": "资料库事务中断"
+      },
+      "before": {
+        "tables": "ab8d894c6b0b3309f9457aef49b97f65698e7aa6a02c43de3df44cdf3b9d6532",
+        "local": "f5a2da691c0f4808a9a24ed867231301479872c0181433aa43b1dbe79817b1e0",
+        "counts": {
+          "assets": 4,
+          "cards": 0,
+          "creations": 2,
+          "images": 4,
+          "jobs": 2,
+          "meta": 2,
+          "templates": 16
+        }
+      },
+      "after": {
+        "tables": "ab8d894c6b0b3309f9457aef49b97f65698e7aa6a02c43de3df44cdf3b9d6532",
+        "local": "f5a2da691c0f4808a9a24ed867231301479872c0181433aa43b1dbe79817b1e0",
+        "counts": {
+          "assets": 4,
+          "cards": 0,
+          "creations": 2,
+          "images": 4,
+          "jobs": 2,
+          "meta": 2,
+          "templates": 16
+        }
+      }
+    },
+    {
+      "label": "ordinary-keep-concurrent-job",
+      "conflict": {
+        "ok": false,
+        "error": "恢复期间作品关联任务已变化或被占用，请重新导入"
+      },
+      "archiveSha": "2845b73b8f72c451c0abdcd8c89dc310dd325d491e470204ccaf36e42e452bf0",
+      "beforeRace": {
+        "tables": "cfcfca271587fe85561da5f95bf7b2fcda66514c53f37f6e809300eb4d76de16",
+        "local": "f5a2da691c0f4808a9a24ed867231301479872c0181433aa43b1dbe79817b1e0",
+        "counts": {
+          "assets": 0,
+          "cards": 0,
+          "creations": 0,
+          "images": 0,
+          "jobs": 0,
+          "meta": 2,
+          "templates": 24
+        }
+      },
+      "afterExcludingOtherWritersJob": {
+        "tables": "cfcfca271587fe85561da5f95bf7b2fcda66514c53f37f6e809300eb4d76de16",
+        "local": "f5a2da691c0f4808a9a24ed867231301479872c0181433aa43b1dbe79817b1e0",
+        "counts": {
+          "assets": 0,
+          "cards": 0,
+          "creations": 0,
+          "images": 0,
+          "jobs": 0,
+          "meta": 2,
+          "templates": 24
+        }
+      }
+    },
+    {
+      "label": "mixed-v3-existing-ordinary-job",
+      "archiveSha": "68decf7e80049a874c6b2e112e4c0e9f529b18ba91ec6a0a9f8c90d47f621ba1",
+      "summary": {
+        "assets": 5,
+        "cards": 0,
+        "templates": 0,
+        "jobs": 3,
+        "hasLookDraft": false
+      },
+      "mixedKeep": {
+        "ok": false,
+        "error": "恢复期间作品关联任务已变化或被占用，请重新导入"
+      },
+      "beforeMixed": {
+        "tables": "42ca4c4db38c3a4879906066dd09726068bde6bcbf25faffecd322279d21ca17",
+        "local": "f5a2da691c0f4808a9a24ed867231301479872c0181433aa43b1dbe79817b1e0",
+        "counts": {
+          "assets": 0,
+          "cards": 0,
+          "creations": 0,
+          "images": 0,
+          "jobs": 1,
+          "meta": 2,
+          "templates": 24
+        }
+      },
+      "afterMixed": {
+        "tables": "42ca4c4db38c3a4879906066dd09726068bde6bcbf25faffecd322279d21ca17",
+        "local": "f5a2da691c0f4808a9a24ed867231301479872c0181433aa43b1dbe79817b1e0",
+        "counts": {
+          "assets": 0,
+          "cards": 0,
+          "creations": 0,
+          "images": 0,
+          "jobs": 1,
+          "meta": 2,
+          "templates": 24
+        }
+      },
+      "copied": {
+        "assets": 5,
+        "cards": 0,
+        "templates": 0,
+        "jobs": 3,
+        "creations": 3
+      }
+    }
+  ],
+  "external": [],
+  "pageErrors": [],
+  "passed": true
+}

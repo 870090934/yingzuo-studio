@@ -1,0 +1,58 @@
+  await run('Independent-G04-ordinary-archive-job-concurrent-claim',async()=>{
+   const failures=[];
+   for(const [schema,archive] of [[1,v1],[2,v2]] as const){
+    const incoming=(await readBackup(archive)).manifest.jobs.find(row=>row.id==='l2-job-new');
+    check(incoming,'archived Job is required');
+    for(const policy of ['keep','copy'] as const){
+     const name='l2-audit-job-race-'+schema+'-'+policy+'-'+crypto.randomUUID();
+     const target=new Store(name),peer=new Store(name);databases.push(target,peer);
+     await target.saveAsset(await asset('audit-sentinel',3));
+     const localJob={...incoming,status:'interrupted' as const,stage:'另一连接的合成任务',resultIds:[],
+      nativeId:'local-original-attempt',updatedAt:700};
+     const write=target.write.bind(target);
+     let expected:any, injected=false;
+     target.write=async(ops,evidence)=>{
+      check(!injected,'expected one restore transaction');
+      injected=true;
+      check(!await peer.get('jobs',incoming.id),'expected free target before the concurrent claim');
+      await peer.put('jobs',localJob);
+      expected=await checkpoint(peer);
+      return write(ops,evidence);
+     };
+     const shaBefore=await sha(archive);
+     let rejected=false,error:string|undefined;
+     try{await importBackup(target,archive,policy);}catch(caught){rejected=true;error=String(caught instanceof Error?caught.message:caught);}
+     check(injected && shaBefore===await sha(archive),'fixed ZIP and injection evidence');
+     const written=await target.get('jobs',incoming.id);
+     const actual=await checkpoint(target);
+     const creation=(await target.all('creations')).find(row=>row.jobId===incoming.id);
+     const tablesChanged=TABLES.filter(table=>JSON.stringify(expected[table])!==JSON.stringify(actual[table]));
+     failures.push({schema,policy,rejected,error,localAttemptBefore:localJob.nativeId,
+      observedAttemptAfter:written?.nativeId,localStagePreserved:written?.stage===localJob.stage,
+      restoredCreationBoundToContestedJob:!!creation,tablesChanged,archiveSha256:shaBefore});
+    }
+   }
+   return {required:'reject import, preserve the peer job, no seven-table import delta',
+    contractPass:failures.every(row=>row.rejected&&row.localStagePreserved&&row.tablesChanged.length===0),observations:failures};
+  });
+  await run('Independent-G02-reference-shape-before-legitimate-match-in-any-order',async()=>{
+   const results=[];
+   for(const shape of ['missing','invalid'] as const){
+    for(const validFirst of [true,false]){
+     const store=db('shape-order-'+shape+'-'+validFirst);
+     await store.saveAsset(await asset(trash,81));await updateAssetMetadata(store,[trash],{deletedAt:91});
+     const [goodId,badId]=validFirst?['a-good','z-bad']:['z-good','a-bad'];
+     const standard={assetId:'work-synthetic',jobId:'same-fixture-job',createdAt:1,
+      snapshot:{batch:'variants' as const,mode:'prompt' as const,ratio:'auto' as const,count:1,prompt:'synthetic',variables:{},preserve:[]},prompt:'synthetic'};
+     await store.put('creations',{...standard,id:goodId,actualReferenceIds:[trash,trash]});
+     await store.put('creations',{...standard,id:badId,...(shape==='invalid'?{actualReferenceIds:[null] as any}:{})});
+     const before=await checkpoint(store);
+     const message=await reject(prepareAssetPurge(store,trash,{prefs}).then(operations=>store.write(operations)),
+      shape==='invalid'?INVALID:UNKNOWN,'precedence');
+     equal(await checkpoint(store),before,'no writes after shape error');
+     equal((await store.get('creations',goodId))?.actualReferenceIds,[trash,trash],'ordered duplicate values preserved');
+     results.push({shape,validFirst,message,zeroDelta:true});
+    }
+   }
+   return {results};
+  });

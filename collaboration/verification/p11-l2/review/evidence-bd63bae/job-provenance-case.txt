@@ -1,0 +1,22 @@
+  await run('Independent-G04-existing-job-keep-provenance',async()=>{
+   const observed=[];
+   for(const [schema,archive] of [[1,v1],[2,v2]] as const){
+    const incoming=(await readBackup(archive)).manifest.jobs.find(row=>row.id==='l2-job-new');
+    check(incoming,'archived Job required');
+    for(const matching of [true,false]){
+     const target=db('kept-job-'+schema+'-'+matching);
+     const kept=matching?structuredClone(incoming):{...incoming,nativeId:'different-local-attempt',
+      stage:'本地另一项历史任务',updatedAt:700,resultIds:[]};
+     await target.put('jobs',kept);
+     const before=await checkpoint(target);
+     let rejected=false;
+     try{await importBackup(target,archive,'keep');}catch{rejected=true;}
+     const after=await checkpoint(target);
+     const work=(await target.all('creations')).find(row=>row.jobId===incoming.id);
+     const localJob=await target.get('jobs',incoming.id);
+     observed.push({schema,matching,rejected,targetUnchanged:JSON.stringify(before)===JSON.stringify(after),
+      restoredWorkLinksToKeptJob:!!work,keptAttempt:localJob?.nativeId,archiveAttempt:incoming.nativeId});
+    }
+   }
+   return {contractPass:observed.every(row=>row.matching?(!row.rejected&&row.restoredWorkLinksToKeptJob):row.rejected&&row.targetUnchanged),observed};
+  });

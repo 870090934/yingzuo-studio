@@ -1,0 +1,397 @@
+{
+  "candidate": "0d276db959352463d99a0c46e13e25ccd1334ac5",
+  "oldReader": {
+    "commit": "87329041be1d60fcc1386545abedf6ee3474023f",
+    "productVersion": "0.1.67.4"
+  },
+  "sessions": [
+    {
+      "stage": "candidate",
+      "commit": "0d276db959352463d99a0c46e13e25ccd1334ac5",
+      "version": "0.1.67.4",
+      "browser": "148.0.7778.96",
+      "worker": "f8d2233b93438f706442bcb2bd7f754a0835b5a59af5e399cbbad497ee119179",
+      "ui": "1d65d4c216a631791d7bcd925c9514df9a9ad59c8cbfb4d6ac8aaa4e800e88e2",
+      "requests": [],
+      "errors": []
+    },
+    {
+      "stage": "old-actual-reader",
+      "commit": "87329041be1d60fcc1386545abedf6ee3474023f",
+      "version": "0.1.67.4",
+      "browser": "148.0.7778.96",
+      "worker": "3285f7d8f78deb1dbef3cb0c8a3073c6ea348160a9a7a6e15b2fdfeeb38f2411",
+      "ui": "69dc8f0ddf4b09cfd5b1c31129f638e048fa6b31ba8480278a26995ce3314427",
+      "requests": [],
+      "errors": []
+    }
+  ],
+  "cases": {
+    "G-04-schema-1": {
+      "passed": true,
+      "schema": 1,
+      "explicitEmpty": true,
+      "keepAndCopy": true,
+      "imageHashesVerified": true
+    },
+    "G-04-schema-2": {
+      "passed": true,
+      "schema": 2,
+      "explicitEmpty": true,
+      "keepAndCopy": true,
+      "imageHashesVerified": true
+    },
+    "G-04-schema-3": {
+      "passed": true,
+      "schema": 3,
+      "explicitEmpty": true,
+      "keepAndCopy": true,
+      "imageHashesVerified": true
+    },
+    "G-04-formal-keep-receipts-and-exact-replay": {
+      "passed": true,
+      "current": {
+        "planId": "aa1cb2dc-09c1-44ae-a889-344eee1d05fe",
+        "shotId": "12746973-7f18-4449-9edc-e7720f06d09c",
+        "planRevision": 1,
+        "creationId": "new",
+        "creationVersion": "58d8f10ab19860ca5e8519bd38fadab54fb15f3c58a7d8cf874f94839d7cc61d",
+        "jobId": "l2-job-new",
+        "assetId": "l2-asset-new",
+        "reviewRevision": 2
+      },
+      "oldReceipt": "l2-first-confirmation",
+      "oldAssetRecycled": true,
+      "recycledAt": 1795892849604,
+      "incompatibleReplay": "正式片或候选已变化，请重新核对后确认",
+      "oldReplayKeepsAllTables": true,
+      "oldImageSha256": "9419332f47727ab54cbc417b2526afccd4b01f86f8f3c33df7b2507c1490f667"
+    },
+    "G-04-formal-copy-closure-and-own-signature": {
+      "passed": true,
+      "originalPlan": "aa1cb2dc-09c1-44ae-a889-344eee1d05fe",
+      "copyPlan": "6976e2b7-e24b-4c28-b6dd-d18efc9e021f",
+      "stableShot": "12746973-7f18-4449-9edc-e7720f06d09c",
+      "copiedReceipts": 2,
+      "canonicalCreationVersion": true,
+      "exactReplay": true,
+      "originalReplayKeysExcluded": true
+    },
+    "G-02-G-04-reference-shape-missing": {
+      "passed": true,
+      "purge": "ARCHIVED_REFERENCES_UNKNOWN 旧作品的归档参考不完整，无法安全清除",
+      "exp": "BACKUP_ARCHIVED_REFERENCES_UNKNOWN 备份中的作品归档参考不完整，请保留原资料及原备份",
+      "read": "BACKUP_ARCHIVED_REFERENCES_UNKNOWN 备份中的作品归档参考不完整，请保留原资料及原备份",
+      "inputSha256": "041f3199a6c26088e07ddb3a5b6b0a393ab5708e0d92cf50fa3083c13b680568",
+      "sourceAndTargetUnchanged": true
+    },
+    "G-02-G-04-reference-shape-null": {
+      "passed": true,
+      "purge": "ARCHIVED_REFERENCES_INVALID 归档参考格式无效，无法安全清除",
+      "exp": "BACKUP_ARCHIVED_REFERENCES_INVALID 备份中的作品归档参考格式无效，请保留原资料及原备份",
+      "read": "BACKUP_ARCHIVED_REFERENCES_INVALID 备份中的作品归档参考格式无效，请保留原资料及原备份",
+      "inputSha256": "83fea524ed5da47354a0c8f32d7f68e2f30b05c32a95b47ae84f02dec7de1377",
+      "sourceAndTargetUnchanged": true
+    },
+    "G-02-G-04-reference-shape-string": {
+      "passed": true,
+      "purge": "ARCHIVED_REFERENCES_INVALID 归档参考格式无效，无法安全清除",
+      "exp": "BACKUP_ARCHIVED_REFERENCES_INVALID 备份中的作品归档参考格式无效，请保留原资料及原备份",
+      "read": "BACKUP_ARCHIVED_REFERENCES_INVALID 备份中的作品归档参考格式无效，请保留原资料及原备份",
+      "inputSha256": "a143be1368ea3c9f2317b0124ad5391e14044acda78d01e17aa6eac9687221e5",
+      "sourceAndTargetUnchanged": true
+    },
+    "G-02-G-04-reference-shape-member": {
+      "passed": true,
+      "purge": "ARCHIVED_REFERENCES_INVALID 归档参考格式无效，无法安全清除",
+      "exp": "BACKUP_ARCHIVED_REFERENCES_INVALID 备份中的作品归档参考格式无效，请保留原资料及原备份",
+      "read": "BACKUP_ARCHIVED_REFERENCES_INVALID 备份中的作品归档参考格式无效，请保留原资料及原备份",
+      "inputSha256": "0a1bdafac60bfcbb945d1bc54c2980fe87749633e9d7e61fa5ea804014b15406",
+      "sourceAndTargetUnchanged": true
+    },
+    "G-02-explicit-empty-and-legitimate-nonempty": {
+      "passed": true,
+      "explicitEmptyAllowsOtherGuards": true,
+      "referencedAssetRetained": true,
+      "denied": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+    },
+    "G-04-corrupt-missing-old-receipt": {
+      "passed": true,
+      "read": "正式片备份的候选、版本或回执闭包不完整",
+      "inputSha256": "7bcc414644b1367613fafb44fc99a18618b1a898802a77823baab59e515be5a1",
+      "allTablesUnchanged": true
+    },
+    "G-04-corrupt-missing-old-asset": {
+      "passed": true,
+      "read": "备份存在丢失的图片引用",
+      "inputSha256": "ca643d8e3b8cb3dd9ff7bc554ebc4f5612f1964893239cc8a9431fcdd5d7b40c",
+      "allTablesUnchanged": true
+    },
+    "G-04-corrupt-missing-old-image": {
+      "passed": true,
+      "read": "备份图片校验失败：l2-asset-old",
+      "inputSha256": "8a1cae693bced40f2c0eaa135c773a318e6a21b342f63c02de7416a6c09d5a64",
+      "allTablesUnchanged": true
+    },
+    "G-04-corrupt-changed-image": {
+      "passed": true,
+      "read": "备份图片校验失败：l2-asset-old",
+      "inputSha256": "5c9c6f42b033f272593d9b77248235e6afbb38c6a0c9cc0357d3a2e6004e0e3f",
+      "allTablesUnchanged": true
+    },
+    "G-04-real-concurrent-collision": {
+      "passed": true,
+      "actualTwoConnections": true,
+      "error": "正式片备份的目标资料已改变，请重新导入",
+      "otherTablesZero": true
+    },
+    "G-04-actual-idb-abort-after-put": {
+      "passed": true,
+      "imagePutSucceeded": true,
+      "actualAbort": true,
+      "error": "null",
+      "allTablesUnchanged": true
+    },
+    "Independent-G04-ordinary-archive-job-concurrent-claim": {
+      "passed": true,
+      "required": "reject import, preserve the peer job, no seven-table import delta",
+      "contractPass": false,
+      "observations": [
+        {
+          "schema": 1,
+          "policy": "keep",
+          "rejected": false,
+          "localAttemptBefore": "local-original-attempt",
+          "observedAttemptAfter": "l2-attempt-new",
+          "localStagePreserved": false,
+          "restoredCreationBoundToContestedJob": true,
+          "tablesChanged": [
+            "assets",
+            "images",
+            "jobs",
+            "creations"
+          ],
+          "archiveSha256": "7817bc921ee8a77dd70858a9893a3b977b61f6a38bf604c5b55b7479c7ea4ac5"
+        },
+        {
+          "schema": 1,
+          "policy": "copy",
+          "rejected": false,
+          "localAttemptBefore": "local-original-attempt",
+          "observedAttemptAfter": "l2-attempt-new",
+          "localStagePreserved": false,
+          "restoredCreationBoundToContestedJob": true,
+          "tablesChanged": [
+            "assets",
+            "images",
+            "jobs",
+            "creations"
+          ],
+          "archiveSha256": "7817bc921ee8a77dd70858a9893a3b977b61f6a38bf604c5b55b7479c7ea4ac5"
+        },
+        {
+          "schema": 2,
+          "policy": "keep",
+          "rejected": false,
+          "localAttemptBefore": "local-original-attempt",
+          "observedAttemptAfter": "l2-attempt-new",
+          "localStagePreserved": false,
+          "restoredCreationBoundToContestedJob": true,
+          "tablesChanged": [
+            "assets",
+            "images",
+            "jobs",
+            "creations",
+            "meta"
+          ],
+          "archiveSha256": "bdd598b917a9a11a66566b141ebe5083cc5dcbd23ce564a6dec4b8b7ff1fad58"
+        },
+        {
+          "schema": 2,
+          "policy": "copy",
+          "rejected": false,
+          "localAttemptBefore": "local-original-attempt",
+          "observedAttemptAfter": "l2-attempt-new",
+          "localStagePreserved": false,
+          "restoredCreationBoundToContestedJob": true,
+          "tablesChanged": [
+            "assets",
+            "images",
+            "jobs",
+            "creations",
+            "meta"
+          ],
+          "archiveSha256": "bdd598b917a9a11a66566b141ebe5083cc5dcbd23ce564a6dec4b8b7ff1fad58"
+        }
+      ]
+    },
+    "Independent-G02-reference-shape-before-legitimate-match-in-any-order": {
+      "passed": true,
+      "results": [
+        {
+          "shape": "missing",
+          "validFirst": true,
+          "message": "ARCHIVED_REFERENCES_UNKNOWN 旧作品的归档参考不完整，无法安全清除",
+          "zeroDelta": true
+        },
+        {
+          "shape": "missing",
+          "validFirst": false,
+          "message": "ARCHIVED_REFERENCES_UNKNOWN 旧作品的归档参考不完整，无法安全清除",
+          "zeroDelta": true
+        },
+        {
+          "shape": "invalid",
+          "validFirst": true,
+          "message": "ARCHIVED_REFERENCES_INVALID 归档参考格式无效，无法安全清除",
+          "zeroDelta": true
+        },
+        {
+          "shape": "invalid",
+          "validFirst": false,
+          "message": "ARCHIVED_REFERENCES_INVALID 归档参考格式无效，无法安全清除",
+          "zeroDelta": true
+        }
+      ]
+    },
+    "G-04-old-reader-valid-v1": {
+      "passed": true,
+      "policy": "keep",
+      "oldReaderVersion": "0.1.67.4",
+      "knownEmptyPreserved": true,
+      "creationId": "old",
+      "counts": {
+        "assets": 3,
+        "cards": 0,
+        "templates": 0,
+        "jobs": 2,
+        "creations": 2
+      },
+      "archiveSha256": "7817bc921ee8a77dd70858a9893a3b977b61f6a38bf604c5b55b7479c7ea4ac5",
+      "oldImageSha256": "9419332f47727ab54cbc417b2526afccd4b01f86f8f3c33df7b2507c1490f667"
+    },
+    "G-04-old-reader-valid-v2": {
+      "passed": true,
+      "policy": "copy",
+      "oldReaderVersion": "0.1.67.4",
+      "knownEmptyPreserved": true,
+      "creationId": "0bf48793-ebec-4b10-808c-8a7ceaaa6ac5",
+      "counts": {
+        "assets": 4,
+        "cards": 0,
+        "templates": 0,
+        "jobs": 2,
+        "creations": 2
+      },
+      "archiveSha256": "bdd598b917a9a11a66566b141ebe5083cc5dcbd23ce564a6dec4b8b7ff1fad58",
+      "oldImageSha256": "9419332f47727ab54cbc417b2526afccd4b01f86f8f3c33df7b2507c1490f667"
+    },
+    "G-04-old-reader-rejects-v3-without-downgrade": {
+      "passed": true,
+      "actualWorkBenchRpc": true,
+      "noWritableFallback": true,
+      "allTablesAndPreferencesUnchanged": true,
+      "messages": [
+        {
+          "action": "inspect",
+          "error": "不是支持的人物卡工作台备份（版本1/2）"
+        },
+        {
+          "action": "import",
+          "policy": "keep",
+          "error": "不是支持的人物卡工作台备份（版本1/2）"
+        },
+        {
+          "action": "import",
+          "policy": "copy",
+          "error": "不是支持的人物卡工作台备份（版本1/2）"
+        }
+      ]
+    },
+    "G-04-workbench-rpc-unknown": {
+      "passed": true,
+      "actualWorkbenchRpc": true,
+      "bytesSha256": "c10c27eb012b4e758718cabb38faa9e9a5cf64b15177bbf3f6ce921d1717e6d4",
+      "allTablesAndPreferencesUnchanged": true,
+      "cases": [
+        {
+          "mode": "inspect",
+          "errorCode": "BACKUP_ARCHIVED_REFERENCES_UNKNOWN"
+        },
+        {
+          "mode": "import",
+          "policy": "keep",
+          "errorCode": "BACKUP_ARCHIVED_REFERENCES_UNKNOWN"
+        },
+        {
+          "mode": "import",
+          "policy": "copy",
+          "errorCode": "BACKUP_ARCHIVED_REFERENCES_UNKNOWN"
+        }
+      ]
+    },
+    "G-04-workbench-rpc-invalid": {
+      "passed": true,
+      "actualWorkbenchRpc": true,
+      "bytesSha256": "1dd2f9edb04b7501a2844d3ee14ee5bdd1769514e9b46e28162a3c496ed7dcc1",
+      "allTablesAndPreferencesUnchanged": true,
+      "cases": [
+        {
+          "mode": "inspect",
+          "errorCode": "BACKUP_ARCHIVED_REFERENCES_INVALID"
+        },
+        {
+          "mode": "import",
+          "policy": "keep",
+          "errorCode": "BACKUP_ARCHIVED_REFERENCES_INVALID"
+        },
+        {
+          "mode": "import",
+          "policy": "copy",
+          "errorCode": "BACKUP_ARCHIVED_REFERENCES_INVALID"
+        }
+      ]
+    },
+    "G-04-workbench-v3-real-transfer-and-old-receipt": {
+      "passed": true,
+      "archivedRestored": true,
+      "oldReceiptAndReplayExact": true,
+      "writeOnReplay": false,
+      "exportSha256": "f6ad26fff897bd2be4eac0b2adc98aa5524c55ec35a6b1160b9d6b5b13dc3382",
+      "newArchive": "D:\\YingzuoStudio\\verification\\p11-l2-independent-0d276db\\aug-scope\\chrome-MhRfZH\\workbench-v3-roundtrip.zip"
+    },
+    "G-02-workbench-codes-preserve-old-detail-and-unrelated-trash": {
+      "passed": true,
+      "actualWorkbenchRpc": true,
+      "legacyDetailReadable": true,
+      "knownEmptyNormalPurge": true,
+      "codes": [
+        {
+          "purge": "ARCHIVED_REFERENCES_UNKNOWN",
+          "export": "BACKUP_ARCHIVED_REFERENCES_UNKNOWN"
+        },
+        {
+          "purge": "ARCHIVED_REFERENCES_INVALID",
+          "export": "BACKUP_ARCHIVED_REFERENCES_INVALID"
+        }
+      ]
+    }
+  },
+  "archives": {
+    "1": {
+      "file": "D:\\YingzuoStudio\\verification\\p11-l2-independent-0d276db\\aug-scope\\chrome-MhRfZH\\valid-v1.zip",
+      "size": 20347,
+      "sha256": "7817bc921ee8a77dd70858a9893a3b977b61f6a38bf604c5b55b7479c7ea4ac5"
+    },
+    "2": {
+      "file": "D:\\YingzuoStudio\\verification\\p11-l2-independent-0d276db\\aug-scope\\chrome-MhRfZH\\valid-v2.zip",
+      "size": 22242,
+      "sha256": "bdd598b917a9a11a66566b141ebe5083cc5dcbd23ce564a6dec4b8b7ff1fad58"
+    },
+    "3": {
+      "file": "D:\\YingzuoStudio\\verification\\p11-l2-independent-0d276db\\aug-scope\\chrome-MhRfZH\\valid-v3.zip",
+      "size": 22397,
+      "sha256": "7f1d0dbcd2251012f9ed62eea38448eb60dd84d1e05d9ca1b3e484a2d7af02c5"
+    }
+  }
+}
