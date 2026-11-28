@@ -1,0 +1,1407 @@
+{
+  "commit": "30ec5159009382833800f5ddf91ced2537fbf98b",
+  "mode": "offline-fixture",
+  "unit": "本地合成单位",
+  "sessions": [
+    {
+      "stage": "p03-c",
+      "chromium": "148.0.7778.96",
+      "worker": "00a252bd4c4871bbe0be4d9d6b0a412759eca979404237c8781ec8b01802bf48",
+      "ui": "329bb6813b0d55de3a6d3802e4592d024dc13cd61cad1afc2b22aa56b483a5c4",
+      "external": [],
+      "errors": []
+    }
+  ],
+  "checks": {
+    "C-01-legacy-grants-no-indexeddb-workbench-target": {
+      "passed": true,
+      "targetUnavailable": true,
+      "storageDraft": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9",
+      "draftLedgerAbsent": true,
+      "blocked": [
+        {
+          "rows": [
+            {
+              "actionId": "saveAsset:af9d0f13-20f9-4300-98bc-27ed58b41ae9",
+              "outputId": "af9d0f13-20f9-4300-98bc-27ed58b41ae9",
+              "action": "saveAsset",
+              "status": "ready",
+              "before": "未入库",
+              "after": "已入库",
+              "mutationGroupId": "catalog:category-reverse:material:af9d0f13-20f9-4300-98bc-27ed58b41ae9:1",
+              "contributingActionIds": [
+                "saveAsset:af9d0f13-20f9-4300-98bc-27ed58b41ae9"
+              ]
+            },
+            {
+              "actionId": "referenceImage:af9d0f13-20f9-4300-98bc-27ed58b41ae9",
+              "outputId": "af9d0f13-20f9-4300-98bc-27ed58b41ae9",
+              "action": "referenceImage",
+              "status": "blocked",
+              "reason": "参考目标已变化，请重新发现"
+            }
+          ],
+          "canConfirm": false,
+          "issues": [
+            "参考目标已变化，请重新发现"
+          ]
+        },
+        {
+          "rows": [
+            {
+              "actionId": "saveAsset:f73dacb4-c97f-48fe-894d-002c64930e88",
+              "outputId": "f73dacb4-c97f-48fe-894d-002c64930e88",
+              "action": "saveAsset",
+              "status": "ready",
+              "before": "未入库",
+              "after": "已入库",
+              "mutationGroupId": "catalog:category-reverse:material:f73dacb4-c97f-48fe-894d-002c64930e88:1",
+              "contributingActionIds": [
+                "saveAsset:f73dacb4-c97f-48fe-894d-002c64930e88"
+              ]
+            },
+            {
+              "actionId": "adoptParameters:f73dacb4-c97f-48fe-894d-002c64930e88",
+              "outputId": "f73dacb4-c97f-48fe-894d-002c64930e88",
+              "action": "adoptParameters",
+              "status": "blocked",
+              "reason": "专业目标已变化或无可信映射"
+            }
+          ],
+          "canConfirm": false,
+          "issues": [
+            "专业目标已变化或无可信映射"
+          ]
+        }
+      ],
+      "independentSave": {
+        "receiptId": "6ef48c48-db4f-446e-b7de-77bb1f99daed",
+        "operationId": "20fe31db-5052-4566-a1b4-040c64ffa5a3",
+        "kind": "confirm",
+        "rows": [
+          {
+            "actionId": "saveAsset:f73dacb4-c97f-48fe-894d-002c64930e88",
+            "outputId": "f73dacb4-c97f-48fe-894d-002c64930e88",
+            "action": "saveAsset",
+            "status": "ready",
+            "before": "未入库",
+            "after": "已入库",
+            "mutationGroupId": "catalog:category-reverse:material:f73dacb4-c97f-48fe-894d-002c64930e88:1",
+            "contributingActionIds": [
+              "saveAsset:f73dacb4-c97f-48fe-894d-002c64930e88"
+            ]
+          }
+        ]
+      }
+    },
+    "C-02-all-off-first-refusal-and-cancel": {
+      "passed": true,
+      "sourceId": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9",
+      "allOffDisabled": true,
+      "rawAllOff": {
+        "ok": true,
+        "data": {
+          "rows": [],
+          "canConfirm": false,
+          "issues": []
+        }
+      },
+      "firstReference": {
+        "rows": [
+          {
+            "actionId": "referenceImage:af9d0f13-20f9-4300-98bc-27ed58b41ae9",
+            "outputId": "af9d0f13-20f9-4300-98bc-27ed58b41ae9",
+            "action": "referenceImage",
+            "status": "blocked",
+            "reason": "须先保存素材或在本批明确选择保存"
+          }
+        ],
+        "canConfirm": false,
+        "issues": [
+          "须先保存素材或在本批明确选择保存"
+        ]
+      },
+      "cancelledPreview": "7c70080d-e326-4c1c-b60c-dccbe4befb70",
+      "durableWrites": 0
+    },
+    "C-03-save": {
+      "passed": true,
+      "outputs": {
+        "batchId": "3ee61d8d-b2a7-41f9-b054-34ab1fbabf5b",
+        "image": {
+          "category": "white",
+          "track": "image",
+          "sourceId": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9",
+          "sourceRevision": "efeeef87c4cbfbd9357d0149ddf458c2aa59d3b0e55b0e3feb02035006c9b7f1",
+          "callId": "e57a1b48-36f4-42d0-b24e-55f61a76d0d3",
+          "childId": "0eacea97-7299-42dd-b2d6-eebdd68498ae",
+          "attemptId": "3bff5c55-69b3-42d7-93e0-2fb9363e63bf",
+          "outputSetId": "17b73629-2faf-4e6b-9038-19a3792e86cd",
+          "outputId": "b671ade8-4c3f-4f88-a06b-e0123752b10c",
+          "outputRevision": 1
+        },
+        "text": {
+          "category": "makeup",
+          "track": "text",
+          "sourceId": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9",
+          "sourceRevision": "efeeef87c4cbfbd9357d0149ddf458c2aa59d3b0e55b0e3feb02035006c9b7f1",
+          "callId": "de161034-dd93-4f50-9dde-2e3db4866c30",
+          "childId": "3d04a768-e893-4e22-ba55-d1390c183e8e",
+          "attemptId": "c00bc36c-1e66-4fa9-b264-7aaa3ecb8013",
+          "outputSetId": "f0d36df0-621c-4883-99f7-1e88d4df8657",
+          "outputId": "ed557380-9dd6-4cb2-a917-7010a4d95542",
+          "outputRevision": 1
+        }
+      },
+      "selections": [
+        {
+          "outputId": "b671ade8-4c3f-4f88-a06b-e0123752b10c",
+          "outputSetId": "17b73629-2faf-4e6b-9038-19a3792e86cd",
+          "sourceId": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9",
+          "outputRevision": 1,
+          "sourceRevision": "efeeef87c4cbfbd9357d0149ddf458c2aa59d3b0e55b0e3feb02035006c9b7f1",
+          "track": "image",
+          "callId": "e57a1b48-36f4-42d0-b24e-55f61a76d0d3",
+          "attemptId": "3bff5c55-69b3-42d7-93e0-2fb9363e63bf",
+          "selections": {
+            "saveAsset": true,
+            "referenceImage": false,
+            "adoptParameters": false
+          }
+        }
+      ],
+      "receipt": {
+        "receiptId": "5dfde222-30c2-45e3-b7b0-2486ce91d189",
+        "operationId": "e0cb2f17-4ce4-434b-a597-dcb800541e3c",
+        "kind": "confirm",
+        "rows": [
+          {
+            "actionId": "saveAsset:b671ade8-4c3f-4f88-a06b-e0123752b10c",
+            "outputId": "b671ade8-4c3f-4f88-a06b-e0123752b10c",
+            "action": "saveAsset",
+            "status": "ready",
+            "before": "未入库",
+            "after": "已入库",
+            "mutationGroupId": "catalog:category-reverse:material:b671ade8-4c3f-4f88-a06b-e0123752b10c:1",
+            "contributingActionIds": [
+              "saveAsset:b671ade8-4c3f-4f88-a06b-e0123752b10c"
+            ]
+          }
+        ]
+      },
+      "undo": {
+        "receiptId": "045dbd6f-f1d9-4dd7-a66d-b9ac32fdb80c",
+        "operationId": "39a57179-b749-476b-8376-539e07bc1005",
+        "kind": "undo",
+        "rows": [
+          {
+            "actionId": "saveAsset:b671ade8-4c3f-4f88-a06b-e0123752b10c",
+            "outputId": "b671ade8-4c3f-4f88-a06b-e0123752b10c",
+            "action": "saveAsset",
+            "status": "ready",
+            "before": "已入库",
+            "after": "未入库",
+            "mutationGroupId": "catalog:category-reverse:material:b671ade8-4c3f-4f88-a06b-e0123752b10c:1",
+            "contributingActionIds": [
+              "saveAsset:b671ade8-4c3f-4f88-a06b-e0123752b10c"
+            ]
+          }
+        ]
+      },
+      "referenceSending": false,
+      "previewWrites": 0,
+      "priorMaterialKept": false
+    },
+    "C-03-reference": {
+      "passed": true,
+      "outputs": {
+        "batchId": "bf9c8247-1931-449f-bb73-00aeaba32e95",
+        "image": {
+          "category": "white",
+          "track": "image",
+          "sourceId": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9",
+          "sourceRevision": "efeeef87c4cbfbd9357d0149ddf458c2aa59d3b0e55b0e3feb02035006c9b7f1",
+          "callId": "b5ab3498-b541-4854-839c-dd4166cbacf9",
+          "childId": "0fb0a151-43dd-4fa4-bfd1-ddbfe84f74ea",
+          "attemptId": "d5ea3f09-86eb-4843-98fb-44df10649ecf",
+          "outputSetId": "d34590b4-bb00-41cc-8e23-73d6819222a4",
+          "outputId": "efc57932-9229-476f-b8ce-f94490a0fedf",
+          "outputRevision": 1
+        },
+        "text": {
+          "category": "makeup",
+          "track": "text",
+          "sourceId": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9",
+          "sourceRevision": "efeeef87c4cbfbd9357d0149ddf458c2aa59d3b0e55b0e3feb02035006c9b7f1",
+          "callId": "1f6069cc-b1ed-4661-bacb-30ab995baa3f",
+          "childId": "96427122-22e4-4425-87f9-49e615e19398",
+          "attemptId": "ccf01082-6980-4227-b4bf-bfade8d58d6c",
+          "outputSetId": "57890241-8b0f-4047-b77d-eac5126c498a",
+          "outputId": "4bf98b79-d825-4eaf-98d1-b9aaf3793c59",
+          "outputRevision": 1
+        }
+      },
+      "selections": [
+        {
+          "outputId": "efc57932-9229-476f-b8ce-f94490a0fedf",
+          "outputSetId": "d34590b4-bb00-41cc-8e23-73d6819222a4",
+          "sourceId": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9",
+          "outputRevision": 1,
+          "sourceRevision": "efeeef87c4cbfbd9357d0149ddf458c2aa59d3b0e55b0e3feb02035006c9b7f1",
+          "track": "image",
+          "callId": "b5ab3498-b541-4854-839c-dd4166cbacf9",
+          "attemptId": "d5ea3f09-86eb-4843-98fb-44df10649ecf",
+          "selections": {
+            "saveAsset": false,
+            "referenceImage": true,
+            "adoptParameters": false
+          },
+          "referenceTarget": {
+            "targetId": "white",
+            "targetRevision": 1
+          }
+        }
+      ],
+      "receipt": {
+        "receiptId": "e22dbdb6-60e3-46c9-9256-78493c08e231",
+        "operationId": "72c2294f-76d3-4cdb-a9de-34907f5c18e2",
+        "kind": "confirm",
+        "rows": [
+          {
+            "actionId": "referenceImage:efc57932-9229-476f-b8ce-f94490a0fedf",
+            "outputId": "efc57932-9229-476f-b8ce-f94490a0fedf",
+            "action": "referenceImage",
+            "status": "ready",
+            "targetId": "white",
+            "targetRevision": 1,
+            "after": "classified-30bbcd725e35cfce92f1ea27a3bd77ebe9809c3319c6",
+            "mutationGroupId": "reference:white",
+            "contributingActionIds": [
+              "referenceImage:efc57932-9229-476f-b8ce-f94490a0fedf"
+            ]
+          }
+        ]
+      },
+      "undo": {
+        "receiptId": "5f81e11d-68c1-4584-aad8-437eb61b529f",
+        "operationId": "3774b86a-c483-4dee-a431-5d1b9b704002",
+        "kind": "undo",
+        "rows": [
+          {
+            "actionId": "referenceImage:efc57932-9229-476f-b8ce-f94490a0fedf",
+            "outputId": "efc57932-9229-476f-b8ce-f94490a0fedf",
+            "action": "referenceImage",
+            "status": "ready",
+            "targetId": "white",
+            "targetRevision": 1,
+            "before": "classified-30bbcd725e35cfce92f1ea27a3bd77ebe9809c3319c6",
+            "mutationGroupId": "reference:white",
+            "contributingActionIds": [
+              "referenceImage:efc57932-9229-476f-b8ce-f94490a0fedf"
+            ]
+          }
+        ]
+      },
+      "referenceSending": false,
+      "previewWrites": 0,
+      "priorMaterialKept": true
+    },
+    "C-03-adopt": {
+      "passed": true,
+      "outputs": {
+        "batchId": "40eb9fdf-04a4-4d8c-9701-b5d85d9f517a",
+        "image": {
+          "category": "white",
+          "track": "image",
+          "sourceId": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9",
+          "sourceRevision": "efeeef87c4cbfbd9357d0149ddf458c2aa59d3b0e55b0e3feb02035006c9b7f1",
+          "callId": "62b3ff37-6561-460f-a4d9-1a678ac35b93",
+          "childId": "c8c93566-9f59-444b-a676-42f7fd210573",
+          "attemptId": "345787e6-0dae-41f8-872b-d7eabaf28a7b",
+          "outputSetId": "5d9fbc0f-2160-4b33-b4ec-b1b6fc0fa516",
+          "outputId": "7f74558f-3de0-42dd-8839-450a99d05d77",
+          "outputRevision": 1
+        },
+        "text": {
+          "category": "makeup",
+          "track": "text",
+          "sourceId": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9",
+          "sourceRevision": "efeeef87c4cbfbd9357d0149ddf458c2aa59d3b0e55b0e3feb02035006c9b7f1",
+          "callId": "f5bfef7f-1b78-49ef-914f-aa9c0b034171",
+          "childId": "96cc7bda-40dc-4fc2-8016-3c8e6614384e",
+          "attemptId": "57b3573a-18b4-497d-9ffb-87d834d765a3",
+          "outputSetId": "9efc46e8-5757-4971-a16b-c8175fcefad3",
+          "outputId": "57ff7a43-6a47-4bf7-b5c0-e613a2f06512",
+          "outputRevision": 1
+        }
+      },
+      "selections": [
+        {
+          "outputId": "57ff7a43-6a47-4bf7-b5c0-e613a2f06512",
+          "outputSetId": "9efc46e8-5757-4971-a16b-c8175fcefad3",
+          "sourceId": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9",
+          "outputRevision": 1,
+          "sourceRevision": "efeeef87c4cbfbd9357d0149ddf458c2aa59d3b0e55b0e3feb02035006c9b7f1",
+          "track": "text",
+          "callId": "f5bfef7f-1b78-49ef-914f-aa9c0b034171",
+          "attemptId": "57b3573a-18b4-497d-9ffb-87d834d765a3",
+          "selections": {
+            "saveAsset": false,
+            "referenceImage": false,
+            "adoptParameters": true
+          },
+          "parameterTarget": {
+            "targetId": "makeup_styling",
+            "targetRevision": 3,
+            "keys": [
+              "lip_finish"
+            ]
+          }
+        }
+      ],
+      "receipt": {
+        "receiptId": "b0a1e5f5-3ff2-4600-a80e-1a5b41c4fa13",
+        "operationId": "9ca68541-de6d-49a0-88ef-c3a91d41e7b7",
+        "kind": "confirm",
+        "rows": [
+          {
+            "actionId": "adoptParameters:57ff7a43-6a47-4bf7-b5c0-e613a2f06512:lip_finish",
+            "outputId": "57ff7a43-6a47-4bf7-b5c0-e613a2f06512",
+            "action": "adoptParameters",
+            "status": "ready",
+            "targetId": "makeup_styling",
+            "targetRevision": 3,
+            "key": "lip_finish",
+            "before": "",
+            "after": "MU_FINISH_GLOSS",
+            "mutationGroupId": "parameter:makeup_styling:lip_finish",
+            "contributingActionIds": [
+              "adoptParameters:57ff7a43-6a47-4bf7-b5c0-e613a2f06512:lip_finish"
+            ]
+          }
+        ]
+      },
+      "undo": {
+        "receiptId": "67d3daa2-1e5b-4b30-9e6c-a2557d73184a",
+        "operationId": "9b3e3fa8-a27b-4e9b-bb1b-e7e6184427c2",
+        "kind": "undo",
+        "rows": [
+          {
+            "actionId": "adoptParameters:57ff7a43-6a47-4bf7-b5c0-e613a2f06512:lip_finish",
+            "outputId": "57ff7a43-6a47-4bf7-b5c0-e613a2f06512",
+            "action": "adoptParameters",
+            "status": "ready",
+            "targetId": "makeup_styling",
+            "targetRevision": 3,
+            "key": "lip_finish",
+            "before": "MU_FINISH_GLOSS",
+            "after": "",
+            "mutationGroupId": "parameter:makeup_styling:lip_finish",
+            "contributingActionIds": [
+              "adoptParameters:57ff7a43-6a47-4bf7-b5c0-e613a2f06512:lip_finish"
+            ]
+          }
+        ]
+      },
+      "referenceSending": false,
+      "previewWrites": 0,
+      "priorMaterialKept": false
+    },
+    "C-03-save-reference": {
+      "passed": true,
+      "outputs": {
+        "batchId": "77bd6595-86d0-4d25-94ad-4a5c3289b73c",
+        "image": {
+          "category": "white",
+          "track": "image",
+          "sourceId": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9",
+          "sourceRevision": "efeeef87c4cbfbd9357d0149ddf458c2aa59d3b0e55b0e3feb02035006c9b7f1",
+          "callId": "1bfc72f0-0e30-4821-92a0-302fea71cfb0",
+          "childId": "dec6e3c3-d389-4c61-8b46-68a282e871ec",
+          "attemptId": "b3c2dc2c-0cac-45c3-af41-020fb40e6411",
+          "outputSetId": "ce753892-31c4-4c0f-a51b-da8c6d55499e",
+          "outputId": "ec3f98b6-812f-4cda-ab71-affe9401d4fd",
+          "outputRevision": 1
+        },
+        "text": {
+          "category": "makeup",
+          "track": "text",
+          "sourceId": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9",
+          "sourceRevision": "efeeef87c4cbfbd9357d0149ddf458c2aa59d3b0e55b0e3feb02035006c9b7f1",
+          "callId": "4690c76b-618c-4bcf-b029-bf81ba8a14e4",
+          "childId": "383141a6-08a0-4b39-8e91-97625ca6d211",
+          "attemptId": "f2e54579-bb6e-4552-bad2-bcde7583ddf4",
+          "outputSetId": "c9253bc6-0c2c-4504-a6ff-cc36bd2c03e6",
+          "outputId": "954806b2-d52e-4f33-b148-1ee36fd9c3a2",
+          "outputRevision": 1
+        }
+      },
+      "selections": [
+        {
+          "outputId": "ec3f98b6-812f-4cda-ab71-affe9401d4fd",
+          "outputSetId": "ce753892-31c4-4c0f-a51b-da8c6d55499e",
+          "sourceId": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9",
+          "outputRevision": 1,
+          "sourceRevision": "efeeef87c4cbfbd9357d0149ddf458c2aa59d3b0e55b0e3feb02035006c9b7f1",
+          "track": "image",
+          "callId": "1bfc72f0-0e30-4821-92a0-302fea71cfb0",
+          "attemptId": "b3c2dc2c-0cac-45c3-af41-020fb40e6411",
+          "selections": {
+            "saveAsset": true,
+            "referenceImage": true,
+            "adoptParameters": false
+          },
+          "referenceTarget": {
+            "targetId": "white",
+            "targetRevision": 5
+          }
+        }
+      ],
+      "receipt": {
+        "receiptId": "93e28e52-1e67-46a2-b8a4-16c0c4330cff",
+        "operationId": "4f454eea-a5a0-45d6-9316-2010ef788eb8",
+        "kind": "confirm",
+        "rows": [
+          {
+            "actionId": "saveAsset:ec3f98b6-812f-4cda-ab71-affe9401d4fd",
+            "outputId": "ec3f98b6-812f-4cda-ab71-affe9401d4fd",
+            "action": "saveAsset",
+            "status": "ready",
+            "before": "未入库",
+            "after": "已入库",
+            "mutationGroupId": "catalog:category-reverse:material:ec3f98b6-812f-4cda-ab71-affe9401d4fd:1",
+            "contributingActionIds": [
+              "saveAsset:ec3f98b6-812f-4cda-ab71-affe9401d4fd"
+            ]
+          },
+          {
+            "actionId": "referenceImage:ec3f98b6-812f-4cda-ab71-affe9401d4fd",
+            "outputId": "ec3f98b6-812f-4cda-ab71-affe9401d4fd",
+            "action": "referenceImage",
+            "status": "ready",
+            "targetId": "white",
+            "targetRevision": 5,
+            "after": "classified-02db6681213763f9bc02e4959c94be14b5ab055a58cb",
+            "mutationGroupId": "reference:white",
+            "contributingActionIds": [
+              "referenceImage:ec3f98b6-812f-4cda-ab71-affe9401d4fd"
+            ]
+          }
+        ]
+      },
+      "undo": {
+        "receiptId": "8da2dafa-94fb-466f-9dbf-581b76b0ad9b",
+        "operationId": "9e05c69f-3d8d-4df0-b3f0-10da10639dd3",
+        "kind": "undo",
+        "rows": [
+          {
+            "actionId": "saveAsset:ec3f98b6-812f-4cda-ab71-affe9401d4fd",
+            "outputId": "ec3f98b6-812f-4cda-ab71-affe9401d4fd",
+            "action": "saveAsset",
+            "status": "ready",
+            "before": "已入库",
+            "after": "未入库",
+            "mutationGroupId": "catalog:category-reverse:material:ec3f98b6-812f-4cda-ab71-affe9401d4fd:1",
+            "contributingActionIds": [
+              "saveAsset:ec3f98b6-812f-4cda-ab71-affe9401d4fd"
+            ]
+          },
+          {
+            "actionId": "referenceImage:ec3f98b6-812f-4cda-ab71-affe9401d4fd",
+            "outputId": "ec3f98b6-812f-4cda-ab71-affe9401d4fd",
+            "action": "referenceImage",
+            "status": "ready",
+            "targetId": "white",
+            "targetRevision": 5,
+            "before": "classified-02db6681213763f9bc02e4959c94be14b5ab055a58cb",
+            "mutationGroupId": "reference:white",
+            "contributingActionIds": [
+              "referenceImage:ec3f98b6-812f-4cda-ab71-affe9401d4fd"
+            ]
+          }
+        ]
+      },
+      "referenceSending": false,
+      "previewWrites": 0,
+      "priorMaterialKept": false
+    },
+    "C-03-save-adopt": {
+      "passed": true,
+      "outputs": {
+        "batchId": "2a6bfd6a-56cc-437d-8610-2ba4aa292530",
+        "image": {
+          "category": "white",
+          "track": "image",
+          "sourceId": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9",
+          "sourceRevision": "efeeef87c4cbfbd9357d0149ddf458c2aa59d3b0e55b0e3feb02035006c9b7f1",
+          "callId": "d3d02283-df65-42e8-9b66-b6627ee384ea",
+          "childId": "b65ddf7a-c28f-4927-a9f9-c57cc7776dd2",
+          "attemptId": "5a75d237-1a12-44c7-ba4d-1af328fb6995",
+          "outputSetId": "c572594b-d678-4d0a-ab3e-39bbe8ccbe2e",
+          "outputId": "3738606f-c530-4c89-95fb-499ad88b2383",
+          "outputRevision": 1
+        },
+        "text": {
+          "category": "makeup",
+          "track": "text",
+          "sourceId": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9",
+          "sourceRevision": "efeeef87c4cbfbd9357d0149ddf458c2aa59d3b0e55b0e3feb02035006c9b7f1",
+          "callId": "28255182-84c3-4a38-aab8-896526af0ee9",
+          "childId": "5258bbaa-163a-429c-91ee-6b6b69926215",
+          "attemptId": "055715e8-41fc-418f-837c-40a433f7cc42",
+          "outputSetId": "82851a9b-4e37-4eab-97a9-733df109352b",
+          "outputId": "d3f8cd5e-7d92-4536-9476-482d540dc63b",
+          "outputRevision": 1
+        }
+      },
+      "selections": [
+        {
+          "outputId": "d3f8cd5e-7d92-4536-9476-482d540dc63b",
+          "outputSetId": "82851a9b-4e37-4eab-97a9-733df109352b",
+          "sourceId": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9",
+          "outputRevision": 1,
+          "sourceRevision": "efeeef87c4cbfbd9357d0149ddf458c2aa59d3b0e55b0e3feb02035006c9b7f1",
+          "track": "text",
+          "callId": "28255182-84c3-4a38-aab8-896526af0ee9",
+          "attemptId": "055715e8-41fc-418f-837c-40a433f7cc42",
+          "selections": {
+            "saveAsset": true,
+            "referenceImage": false,
+            "adoptParameters": true
+          },
+          "parameterTarget": {
+            "targetId": "makeup_styling",
+            "targetRevision": 7,
+            "keys": [
+              "lip_finish"
+            ]
+          }
+        }
+      ],
+      "receipt": {
+        "receiptId": "321cef7f-ff0f-40da-8039-fb676ffcd559",
+        "operationId": "aa8e80a8-0587-4c71-bf07-0d68d2ddf13c",
+        "kind": "confirm",
+        "rows": [
+          {
+            "actionId": "saveAsset:d3f8cd5e-7d92-4536-9476-482d540dc63b",
+            "outputId": "d3f8cd5e-7d92-4536-9476-482d540dc63b",
+            "action": "saveAsset",
+            "status": "ready",
+            "before": "未入库",
+            "after": "已入库",
+            "mutationGroupId": "catalog:category-reverse:material:d3f8cd5e-7d92-4536-9476-482d540dc63b:1",
+            "contributingActionIds": [
+              "saveAsset:d3f8cd5e-7d92-4536-9476-482d540dc63b"
+            ]
+          },
+          {
+            "actionId": "adoptParameters:d3f8cd5e-7d92-4536-9476-482d540dc63b:lip_finish",
+            "outputId": "d3f8cd5e-7d92-4536-9476-482d540dc63b",
+            "action": "adoptParameters",
+            "status": "ready",
+            "targetId": "makeup_styling",
+            "targetRevision": 7,
+            "key": "lip_finish",
+            "before": "",
+            "after": "MU_FINISH_GLOSS",
+            "mutationGroupId": "parameter:makeup_styling:lip_finish",
+            "contributingActionIds": [
+              "adoptParameters:d3f8cd5e-7d92-4536-9476-482d540dc63b:lip_finish"
+            ]
+          }
+        ]
+      },
+      "undo": {
+        "receiptId": "90d4119b-7a11-49de-b384-27fc9ce001fe",
+        "operationId": "4e0c4b02-a237-49d7-b22f-64707ef9f530",
+        "kind": "undo",
+        "rows": [
+          {
+            "actionId": "saveAsset:d3f8cd5e-7d92-4536-9476-482d540dc63b",
+            "outputId": "d3f8cd5e-7d92-4536-9476-482d540dc63b",
+            "action": "saveAsset",
+            "status": "ready",
+            "before": "已入库",
+            "after": "未入库",
+            "mutationGroupId": "catalog:category-reverse:material:d3f8cd5e-7d92-4536-9476-482d540dc63b:1",
+            "contributingActionIds": [
+              "saveAsset:d3f8cd5e-7d92-4536-9476-482d540dc63b"
+            ]
+          },
+          {
+            "actionId": "adoptParameters:d3f8cd5e-7d92-4536-9476-482d540dc63b:lip_finish",
+            "outputId": "d3f8cd5e-7d92-4536-9476-482d540dc63b",
+            "action": "adoptParameters",
+            "status": "ready",
+            "targetId": "makeup_styling",
+            "targetRevision": 7,
+            "key": "lip_finish",
+            "before": "MU_FINISH_GLOSS",
+            "after": "",
+            "mutationGroupId": "parameter:makeup_styling:lip_finish",
+            "contributingActionIds": [
+              "adoptParameters:d3f8cd5e-7d92-4536-9476-482d540dc63b:lip_finish"
+            ]
+          }
+        ]
+      },
+      "referenceSending": false,
+      "previewWrites": 0,
+      "priorMaterialKept": false
+    },
+    "C-03-reference-adopt": {
+      "passed": true,
+      "outputs": {
+        "batchId": "33d5f50b-a21c-4c16-bff3-3e5ae801af36",
+        "image": {
+          "category": "white",
+          "track": "image",
+          "sourceId": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9",
+          "sourceRevision": "efeeef87c4cbfbd9357d0149ddf458c2aa59d3b0e55b0e3feb02035006c9b7f1",
+          "callId": "7a61f60b-8aef-4ccb-9ff8-81d3456d6691",
+          "childId": "d722e033-d12d-4542-b8a5-88319f5ae510",
+          "attemptId": "463b3973-1bd7-4baa-b4ec-4d390f7082a5",
+          "outputSetId": "98ceadfd-9f43-4449-89eb-bb076ae14d02",
+          "outputId": "69feb92d-2c94-4d1a-9105-cd08702e2bbb",
+          "outputRevision": 1
+        },
+        "text": {
+          "category": "makeup",
+          "track": "text",
+          "sourceId": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9",
+          "sourceRevision": "efeeef87c4cbfbd9357d0149ddf458c2aa59d3b0e55b0e3feb02035006c9b7f1",
+          "callId": "a0fdd766-a04c-40ac-a2c8-fbe06219a22d",
+          "childId": "ca2b6ff5-2d47-4e89-82ee-a67afdccd47a",
+          "attemptId": "4a8ebf3f-2ca0-4464-aebf-dd2346f13e4d",
+          "outputSetId": "5fec4422-7261-4424-94a9-3d31e0a1db97",
+          "outputId": "b0bbc8a7-3856-4653-9598-a24b7820383a",
+          "outputRevision": 1
+        }
+      },
+      "selections": [
+        {
+          "outputId": "69feb92d-2c94-4d1a-9105-cd08702e2bbb",
+          "outputSetId": "98ceadfd-9f43-4449-89eb-bb076ae14d02",
+          "sourceId": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9",
+          "outputRevision": 1,
+          "sourceRevision": "efeeef87c4cbfbd9357d0149ddf458c2aa59d3b0e55b0e3feb02035006c9b7f1",
+          "track": "image",
+          "callId": "7a61f60b-8aef-4ccb-9ff8-81d3456d6691",
+          "attemptId": "463b3973-1bd7-4baa-b4ec-4d390f7082a5",
+          "selections": {
+            "saveAsset": false,
+            "referenceImage": true,
+            "adoptParameters": false
+          },
+          "referenceTarget": {
+            "targetId": "white",
+            "targetRevision": 9
+          }
+        },
+        {
+          "outputId": "b0bbc8a7-3856-4653-9598-a24b7820383a",
+          "outputSetId": "5fec4422-7261-4424-94a9-3d31e0a1db97",
+          "sourceId": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9",
+          "outputRevision": 1,
+          "sourceRevision": "efeeef87c4cbfbd9357d0149ddf458c2aa59d3b0e55b0e3feb02035006c9b7f1",
+          "track": "text",
+          "callId": "a0fdd766-a04c-40ac-a2c8-fbe06219a22d",
+          "attemptId": "4a8ebf3f-2ca0-4464-aebf-dd2346f13e4d",
+          "selections": {
+            "saveAsset": false,
+            "referenceImage": false,
+            "adoptParameters": true
+          },
+          "parameterTarget": {
+            "targetId": "makeup_styling",
+            "targetRevision": 9,
+            "keys": [
+              "lip_finish"
+            ]
+          }
+        }
+      ],
+      "receipt": {
+        "receiptId": "05b2f701-8b9f-48a1-a3fc-6c08459d2f2a",
+        "operationId": "709da990-c9c9-4070-8fab-669f79750b5e",
+        "kind": "confirm",
+        "rows": [
+          {
+            "actionId": "referenceImage:69feb92d-2c94-4d1a-9105-cd08702e2bbb",
+            "outputId": "69feb92d-2c94-4d1a-9105-cd08702e2bbb",
+            "action": "referenceImage",
+            "status": "ready",
+            "targetId": "white",
+            "targetRevision": 9,
+            "after": "classified-13b22cc1371ffbe2d8d5ff63c8fb92bc4d478fc5f05a",
+            "mutationGroupId": "reference:white",
+            "contributingActionIds": [
+              "referenceImage:69feb92d-2c94-4d1a-9105-cd08702e2bbb"
+            ]
+          },
+          {
+            "actionId": "adoptParameters:b0bbc8a7-3856-4653-9598-a24b7820383a:lip_finish",
+            "outputId": "b0bbc8a7-3856-4653-9598-a24b7820383a",
+            "action": "adoptParameters",
+            "status": "ready",
+            "targetId": "makeup_styling",
+            "targetRevision": 9,
+            "key": "lip_finish",
+            "before": "",
+            "after": "MU_FINISH_GLOSS",
+            "mutationGroupId": "parameter:makeup_styling:lip_finish",
+            "contributingActionIds": [
+              "adoptParameters:b0bbc8a7-3856-4653-9598-a24b7820383a:lip_finish"
+            ]
+          }
+        ]
+      },
+      "undo": {
+        "receiptId": "746b72f8-0a73-438b-970c-7fe40d636ee8",
+        "operationId": "3a005c6c-7f66-4cc5-a57e-12014c7e580e",
+        "kind": "undo",
+        "rows": [
+          {
+            "actionId": "referenceImage:69feb92d-2c94-4d1a-9105-cd08702e2bbb",
+            "outputId": "69feb92d-2c94-4d1a-9105-cd08702e2bbb",
+            "action": "referenceImage",
+            "status": "ready",
+            "targetId": "white",
+            "targetRevision": 9,
+            "before": "classified-13b22cc1371ffbe2d8d5ff63c8fb92bc4d478fc5f05a",
+            "mutationGroupId": "reference:white",
+            "contributingActionIds": [
+              "referenceImage:69feb92d-2c94-4d1a-9105-cd08702e2bbb"
+            ]
+          },
+          {
+            "actionId": "adoptParameters:b0bbc8a7-3856-4653-9598-a24b7820383a:lip_finish",
+            "outputId": "b0bbc8a7-3856-4653-9598-a24b7820383a",
+            "action": "adoptParameters",
+            "status": "ready",
+            "targetId": "makeup_styling",
+            "targetRevision": 9,
+            "key": "lip_finish",
+            "before": "MU_FINISH_GLOSS",
+            "after": "",
+            "mutationGroupId": "parameter:makeup_styling:lip_finish",
+            "contributingActionIds": [
+              "adoptParameters:b0bbc8a7-3856-4653-9598-a24b7820383a:lip_finish"
+            ]
+          }
+        ]
+      },
+      "referenceSending": false,
+      "previewWrites": 0,
+      "priorMaterialKept": true
+    },
+    "C-03-all": {
+      "passed": true,
+      "outputs": {
+        "batchId": "8d493e36-9837-4300-af25-22a8f6f02300",
+        "image": {
+          "category": "white",
+          "track": "image",
+          "sourceId": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9",
+          "sourceRevision": "efeeef87c4cbfbd9357d0149ddf458c2aa59d3b0e55b0e3feb02035006c9b7f1",
+          "callId": "7686ab73-8834-493f-9164-92b5506b266b",
+          "childId": "595283fa-0a2d-4709-b673-5baf18355a43",
+          "attemptId": "75d517f7-15b3-41c6-a94d-f04df3003a73",
+          "outputSetId": "04a35cd7-5b2d-472c-bb6a-512bd0733157",
+          "outputId": "5d71fb45-ddf4-4d2b-9767-0a405725e102",
+          "outputRevision": 1
+        },
+        "text": {
+          "category": "makeup",
+          "track": "text",
+          "sourceId": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9",
+          "sourceRevision": "efeeef87c4cbfbd9357d0149ddf458c2aa59d3b0e55b0e3feb02035006c9b7f1",
+          "callId": "3e6fe871-c32e-4901-b3bc-65bfd2e9068c",
+          "childId": "b5cafae9-7e01-4b89-819b-46f0bc57720c",
+          "attemptId": "ecc4fba7-465f-4247-bf82-f13010b4215d",
+          "outputSetId": "25caea73-4803-4416-8713-d8dd97a21da0",
+          "outputId": "77bc5a3b-48b1-4d88-895c-43ac0ac4aa96",
+          "outputRevision": 1
+        }
+      },
+      "selections": [
+        {
+          "outputId": "5d71fb45-ddf4-4d2b-9767-0a405725e102",
+          "outputSetId": "04a35cd7-5b2d-472c-bb6a-512bd0733157",
+          "sourceId": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9",
+          "outputRevision": 1,
+          "sourceRevision": "efeeef87c4cbfbd9357d0149ddf458c2aa59d3b0e55b0e3feb02035006c9b7f1",
+          "track": "image",
+          "callId": "7686ab73-8834-493f-9164-92b5506b266b",
+          "attemptId": "75d517f7-15b3-41c6-a94d-f04df3003a73",
+          "selections": {
+            "saveAsset": true,
+            "referenceImage": true,
+            "adoptParameters": false
+          },
+          "referenceTarget": {
+            "targetId": "white",
+            "targetRevision": 11
+          }
+        },
+        {
+          "outputId": "77bc5a3b-48b1-4d88-895c-43ac0ac4aa96",
+          "outputSetId": "25caea73-4803-4416-8713-d8dd97a21da0",
+          "sourceId": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9",
+          "outputRevision": 1,
+          "sourceRevision": "efeeef87c4cbfbd9357d0149ddf458c2aa59d3b0e55b0e3feb02035006c9b7f1",
+          "track": "text",
+          "callId": "3e6fe871-c32e-4901-b3bc-65bfd2e9068c",
+          "attemptId": "ecc4fba7-465f-4247-bf82-f13010b4215d",
+          "selections": {
+            "saveAsset": false,
+            "referenceImage": false,
+            "adoptParameters": true
+          },
+          "parameterTarget": {
+            "targetId": "makeup_styling",
+            "targetRevision": 11,
+            "keys": [
+              "lip_finish"
+            ]
+          }
+        }
+      ],
+      "receipt": {
+        "receiptId": "e31bcfbb-e99e-4652-a037-21c568ef6181",
+        "operationId": "cde0fd73-3b35-4658-9758-30959b49a95a",
+        "kind": "confirm",
+        "rows": [
+          {
+            "actionId": "saveAsset:5d71fb45-ddf4-4d2b-9767-0a405725e102",
+            "outputId": "5d71fb45-ddf4-4d2b-9767-0a405725e102",
+            "action": "saveAsset",
+            "status": "ready",
+            "before": "未入库",
+            "after": "已入库",
+            "mutationGroupId": "catalog:category-reverse:material:5d71fb45-ddf4-4d2b-9767-0a405725e102:1",
+            "contributingActionIds": [
+              "saveAsset:5d71fb45-ddf4-4d2b-9767-0a405725e102"
+            ]
+          },
+          {
+            "actionId": "referenceImage:5d71fb45-ddf4-4d2b-9767-0a405725e102",
+            "outputId": "5d71fb45-ddf4-4d2b-9767-0a405725e102",
+            "action": "referenceImage",
+            "status": "ready",
+            "targetId": "white",
+            "targetRevision": 11,
+            "after": "classified-75a0f0ce44a1f8e74b54c21336ea6255d9c909f822ba",
+            "mutationGroupId": "reference:white",
+            "contributingActionIds": [
+              "referenceImage:5d71fb45-ddf4-4d2b-9767-0a405725e102"
+            ]
+          },
+          {
+            "actionId": "adoptParameters:77bc5a3b-48b1-4d88-895c-43ac0ac4aa96:lip_finish",
+            "outputId": "77bc5a3b-48b1-4d88-895c-43ac0ac4aa96",
+            "action": "adoptParameters",
+            "status": "ready",
+            "targetId": "makeup_styling",
+            "targetRevision": 11,
+            "key": "lip_finish",
+            "before": "",
+            "after": "MU_FINISH_GLOSS",
+            "mutationGroupId": "parameter:makeup_styling:lip_finish",
+            "contributingActionIds": [
+              "adoptParameters:77bc5a3b-48b1-4d88-895c-43ac0ac4aa96:lip_finish"
+            ]
+          }
+        ]
+      },
+      "undo": {
+        "receiptId": "8ed38c3d-dc66-4361-bcb3-577bf1e42239",
+        "operationId": "89f1ebea-efe0-40d4-af10-767096e98a6e",
+        "kind": "undo",
+        "rows": [
+          {
+            "actionId": "saveAsset:5d71fb45-ddf4-4d2b-9767-0a405725e102",
+            "outputId": "5d71fb45-ddf4-4d2b-9767-0a405725e102",
+            "action": "saveAsset",
+            "status": "ready",
+            "before": "已入库",
+            "after": "未入库",
+            "mutationGroupId": "catalog:category-reverse:material:5d71fb45-ddf4-4d2b-9767-0a405725e102:1",
+            "contributingActionIds": [
+              "saveAsset:5d71fb45-ddf4-4d2b-9767-0a405725e102"
+            ]
+          },
+          {
+            "actionId": "referenceImage:5d71fb45-ddf4-4d2b-9767-0a405725e102",
+            "outputId": "5d71fb45-ddf4-4d2b-9767-0a405725e102",
+            "action": "referenceImage",
+            "status": "ready",
+            "targetId": "white",
+            "targetRevision": 11,
+            "before": "classified-75a0f0ce44a1f8e74b54c21336ea6255d9c909f822ba",
+            "mutationGroupId": "reference:white",
+            "contributingActionIds": [
+              "referenceImage:5d71fb45-ddf4-4d2b-9767-0a405725e102"
+            ]
+          },
+          {
+            "actionId": "adoptParameters:77bc5a3b-48b1-4d88-895c-43ac0ac4aa96:lip_finish",
+            "outputId": "77bc5a3b-48b1-4d88-895c-43ac0ac4aa96",
+            "action": "adoptParameters",
+            "status": "ready",
+            "targetId": "makeup_styling",
+            "targetRevision": 11,
+            "key": "lip_finish",
+            "before": "MU_FINISH_GLOSS",
+            "after": "",
+            "mutationGroupId": "parameter:makeup_styling:lip_finish",
+            "contributingActionIds": [
+              "adoptParameters:77bc5a3b-48b1-4d88-895c-43ac0ac4aa96:lip_finish"
+            ]
+          }
+        ]
+      },
+      "referenceSending": false,
+      "previewWrites": 0,
+      "priorMaterialKept": false
+    },
+    "C-06-selected-output-identities-and-indivisible-shared-undo": {
+      "passed": true,
+      "selected": [
+        {
+          "outputId": "fdd0d212-d7c3-4b27-a612-fb80e2fe5de5",
+          "outputSetId": "84faebbc-f492-45e5-a6ad-e33988ba23cd",
+          "sourceId": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9",
+          "outputRevision": 1,
+          "sourceRevision": "efeeef87c4cbfbd9357d0149ddf458c2aa59d3b0e55b0e3feb02035006c9b7f1",
+          "track": "text",
+          "callId": "99f94e28-a61e-45a7-8d88-250a8740f61d",
+          "attemptId": "38c0c45d-9d07-453c-90d8-76692ac507aa",
+          "selections": {
+            "saveAsset": false,
+            "referenceImage": false,
+            "adoptParameters": true
+          },
+          "parameterTarget": {
+            "targetId": "makeup_styling",
+            "targetRevision": 13,
+            "keys": [
+              "lip_finish"
+            ]
+          }
+        },
+        {
+          "outputId": "3179c1d2-0efe-4f98-b76d-6ce9f6a5e0ea",
+          "outputSetId": "3184aa9d-70a0-48b5-a7ab-3b81a96e08b1",
+          "sourceId": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9",
+          "outputRevision": 1,
+          "sourceRevision": "efeeef87c4cbfbd9357d0149ddf458c2aa59d3b0e55b0e3feb02035006c9b7f1",
+          "track": "text",
+          "callId": "109c2a02-7702-4b75-ab75-658123102419",
+          "attemptId": "79d0bc37-edfe-4fb1-9288-eff15716bb30",
+          "selections": {
+            "saveAsset": false,
+            "referenceImage": false,
+            "adoptParameters": true
+          },
+          "parameterTarget": {
+            "targetId": "makeup_styling",
+            "targetRevision": 13,
+            "keys": [
+              "lip_finish"
+            ]
+          }
+        }
+      ],
+      "wrongOutputSet": {
+        "ok": false,
+        "error": "预览已失效，请重新发现目标并核对差异"
+      },
+      "sharedGroup": "parameter:makeup_styling:lip_finish",
+      "partial": {
+        "rows": [
+          {
+            "actionId": "adoptParameters:fdd0d212-d7c3-4b27-a612-fb80e2fe5de5:lip_finish",
+            "outputId": "fdd0d212-d7c3-4b27-a612-fb80e2fe5de5",
+            "action": "adoptParameters",
+            "status": "blocked",
+            "targetId": "makeup_styling",
+            "targetRevision": 13,
+            "key": "lip_finish",
+            "before": "MU_FINISH_GLOSS",
+            "after": "",
+            "mutationGroupId": "parameter:makeup_styling:lip_finish",
+            "contributingActionIds": [
+              "adoptParameters:fdd0d212-d7c3-4b27-a612-fb80e2fe5de5:lip_finish",
+              "adoptParameters:3179c1d2-0efe-4f98-b76d-6ce9f6a5e0ea:lip_finish"
+            ],
+            "reason": "需同时选择此变更组的全部贡献动作"
+          }
+        ],
+        "canConfirm": false,
+        "issues": [
+          "需同时选择此变更组的全部贡献动作"
+        ]
+      },
+      "undone": {
+        "receiptId": "48478ed7-d47a-468c-9943-92a864f471c3",
+        "operationId": "3d4b2889-8413-4723-b46f-1a54774c2a7f",
+        "kind": "undo",
+        "rows": [
+          {
+            "actionId": "adoptParameters:fdd0d212-d7c3-4b27-a612-fb80e2fe5de5:lip_finish",
+            "outputId": "fdd0d212-d7c3-4b27-a612-fb80e2fe5de5",
+            "action": "adoptParameters",
+            "status": "ready",
+            "targetId": "makeup_styling",
+            "targetRevision": 13,
+            "key": "lip_finish",
+            "before": "MU_FINISH_GLOSS",
+            "after": "",
+            "mutationGroupId": "parameter:makeup_styling:lip_finish",
+            "contributingActionIds": [
+              "adoptParameters:fdd0d212-d7c3-4b27-a612-fb80e2fe5de5:lip_finish",
+              "adoptParameters:3179c1d2-0efe-4f98-b76d-6ce9f6a5e0ea:lip_finish"
+            ]
+          },
+          {
+            "actionId": "adoptParameters:3179c1d2-0efe-4f98-b76d-6ce9f6a5e0ea:lip_finish",
+            "outputId": "3179c1d2-0efe-4f98-b76d-6ce9f6a5e0ea",
+            "action": "adoptParameters",
+            "status": "ready",
+            "targetId": "makeup_styling",
+            "targetRevision": 13,
+            "key": "lip_finish",
+            "before": "MU_FINISH_GLOSS",
+            "after": "",
+            "mutationGroupId": "parameter:makeup_styling:lip_finish",
+            "contributingActionIds": [
+              "adoptParameters:fdd0d212-d7c3-4b27-a612-fb80e2fe5de5:lip_finish",
+              "adoptParameters:3179c1d2-0efe-4f98-b76d-6ce9f6a5e0ea:lip_finish"
+            ]
+          }
+        ]
+      }
+    },
+    "C-07-real-classified-clipboard-denial-no-fallback": {
+      "passed": true,
+      "grant": {
+        "id": "category-reverse:grant:af9d0f13-20f9-4300-98bc-27ed58b41ae9",
+        "grantRevision": 2,
+        "traceRights": {
+          "originalInstruction": [
+            "view",
+            "save-with-asset"
+          ],
+          "submittedPrompt": [
+            "view",
+            "save-with-asset"
+          ],
+          "returnedDescription": [
+            "view",
+            "save-with-asset"
+          ]
+        }
+      },
+      "allowedPurpose": {
+        "op": "output-read",
+        "outputId": "af9d0f13-20f9-4300-98bc-27ed58b41ae9",
+        "outputRevision": 1,
+        "sourceAssetId": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9",
+        "purpose": "copy",
+        "segment": "originalInstruction",
+        "identity": {
+          "outputId": "af9d0f13-20f9-4300-98bc-27ed58b41ae9",
+          "outputSetId": "1ce981cc-2e5e-4275-80cf-98c0b98f9d87",
+          "sourceId": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9",
+          "outputRevision": 1,
+          "sourceRevision": "efeeef87c4cbfbd9357d0149ddf458c2aa59d3b0e55b0e3feb02035006c9b7f1",
+          "track": "image",
+          "callId": "c5f77121-d07f-4879-ba01-6109c8810317",
+          "attemptId": "e09ed782-533e-4e20-857d-af6f0d98f252"
+        }
+      },
+      "deniedPurpose": {
+        "op": "output-read",
+        "outputId": "af9d0f13-20f9-4300-98bc-27ed58b41ae9",
+        "outputRevision": 1,
+        "sourceAssetId": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9",
+        "purpose": "copy",
+        "segment": "originalInstruction",
+        "identity": {
+          "outputId": "af9d0f13-20f9-4300-98bc-27ed58b41ae9",
+          "outputSetId": "1ce981cc-2e5e-4275-80cf-98c0b98f9d87",
+          "sourceId": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9",
+          "outputRevision": 1,
+          "sourceRevision": "efeeef87c4cbfbd9357d0149ddf458c2aa59d3b0e55b0e3feb02035006c9b7f1",
+          "track": "image",
+          "callId": "c5f77121-d07f-4879-ba01-6109c8810317",
+          "attemptId": "e09ed782-533e-4e20-857d-af6f0d98f252"
+        }
+      },
+      "actualClipboardUnchanged": true,
+      "cacheStillRendered": true,
+      "durableWrites": 0
+    },
+    "C-09-eight-coordinate-classified-body-copy-and-live-denial": {
+      "passed": true,
+      "identity": {
+        "outputId": "f73dacb4-c97f-48fe-894d-002c64930e88",
+        "outputSetId": "60e6789b-1adc-4e10-9cc6-2b11803736af",
+        "sourceId": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9",
+        "outputRevision": 1,
+        "sourceRevision": "efeeef87c4cbfbd9357d0149ddf458c2aa59d3b0e55b0e3feb02035006c9b7f1",
+        "track": "text",
+        "callId": "5c06a4d7-c0c5-449d-9301-bb4cfe8b419e",
+        "attemptId": "9383156d-2cdd-4a52-9645-a409ef621313"
+      },
+      "allowedKeys": [
+        "text"
+      ],
+      "grant": {
+        "id": "category-reverse:grant:f73dacb4-c97f-48fe-894d-002c64930e88",
+        "grantRevision": 2,
+        "traceRights": {
+          "originalInstruction": [
+            "view",
+            "copy",
+            "save-with-asset"
+          ],
+          "submittedPrompt": [
+            "view",
+            "copy",
+            "save-with-asset"
+          ],
+          "returnedDescription": [
+            "view",
+            "copy",
+            "save-with-asset"
+          ]
+        },
+        "bodyRights": {
+          "identity": {
+            "outputId": "f73dacb4-c97f-48fe-894d-002c64930e88",
+            "outputSetId": "60e6789b-1adc-4e10-9cc6-2b11803736af",
+            "sourceId": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9",
+            "outputRevision": 1,
+            "sourceRevision": "efeeef87c4cbfbd9357d0149ddf458c2aa59d3b0e55b0e3feb02035006c9b7f1",
+            "track": "text",
+            "callId": "5c06a4d7-c0c5-449d-9301-bb4cfe8b419e",
+            "attemptId": "9383156d-2cdd-4a52-9645-a409ef621313"
+          },
+          "digest": "511f49747def72b315b3ed44603a4f09804a5d3152bbfa538f5c531b13f8f583",
+          "purposes": [
+            "view",
+            "save-with-asset"
+          ]
+        }
+      },
+      "wrongAttempt": {
+        "ok": false,
+        "error": "当前无权复制该版分类正文"
+      },
+      "wrongRevision": {
+        "ok": false,
+        "error": "当前无权复制该版分类正文"
+      },
+      "denied": {
+        "ok": false,
+        "error": "当前无权复制该版分类正文"
+      },
+      "actualClipboardUnchanged": true
+    },
+    "C-08-later-draft-same-value-is-not-owned-by-old-receipt": {
+      "passed": true,
+      "receiptId": "bd1d6208-b249-4423-b960-68ff3b8ff4ab",
+      "afterRevision": 17,
+      "outputId": "f73dacb4-c97f-48fe-894d-002c64930e88",
+      "denied": {
+        "rows": [
+          {
+            "actionId": "adoptParameters:f73dacb4-c97f-48fe-894d-002c64930e88:lip_finish",
+            "outputId": "f73dacb4-c97f-48fe-894d-002c64930e88",
+            "action": "adoptParameters",
+            "status": "blocked",
+            "targetId": "makeup_styling",
+            "targetRevision": 15,
+            "key": "lip_finish",
+            "before": "MU_FINISH_GLOSS",
+            "after": "",
+            "mutationGroupId": "parameter:makeup_styling:lip_finish",
+            "contributingActionIds": [
+              "adoptParameters:f73dacb4-c97f-48fe-894d-002c64930e88:lip_finish"
+            ],
+            "reason": "草稿已被再次编辑，原写入代次失效"
+          }
+        ],
+        "canConfirm": false,
+        "issues": [
+          "草稿已被再次编辑，原写入代次失效"
+        ]
+      },
+      "zeroUndoWrites": true
+    },
+    "C-04-cross-window-known-denial-and-refresh-original-receipt": {
+      "passed": true,
+      "sourceId": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9",
+      "original": "1b379ab6-74c4-4792-b137-35dd547a824a",
+      "winningReceipt": {
+        "receiptId": "58e6f16a-1cff-434c-adb4-e099365bc2eb",
+        "operationId": "1b379ab6-74c4-4792-b137-35dd547a824a",
+        "kind": "confirm",
+        "rows": [
+          {
+            "actionId": "adoptParameters:a3b3b595-4733-493a-ac98-d130306badcf:lip_finish",
+            "outputId": "a3b3b595-4733-493a-ac98-d130306badcf",
+            "action": "adoptParameters",
+            "status": "ready",
+            "targetId": "makeup_styling",
+            "targetRevision": 19,
+            "key": "lip_finish",
+            "before": "",
+            "after": "MU_FINISH_GLOSS",
+            "mutationGroupId": "parameter:makeup_styling:lip_finish",
+            "contributingActionIds": [
+              "adoptParameters:a3b3b595-4733-493a-ac98-d130306badcf:lip_finish"
+            ]
+          }
+        ]
+      },
+      "second": null,
+      "initialWasSilent": false,
+      "initialRendered": "同一来源有处置待核对，请先查询原操作。",
+      "originalPending": true,
+      "rejectedPending": null,
+      "query": {
+        "op": "query-operation",
+        "operationId": "1b379ab6-74c4-4792-b137-35dd547a824a",
+        "sourceAssetId": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9"
+      },
+      "wrongSource": {
+        "ok": true,
+        "data": null
+      }
+    },
+    "C-05-other-window-aba-stale-confirm-is-zero-write-known-refusal": {
+      "passed": true,
+      "old": {
+        "revision": 20,
+        "epoch": "cef92c0e-cef2-4685-a92c-7bb8f53dd5d2"
+      },
+      "current": {
+        "revision": 22,
+        "epoch": "24784afb-a954-4e4e-84c3-4311fb91ec3b"
+      },
+      "patchedSource": "746d5bc5-13f1-4ed0-ab37-c18ece233426",
+      "requested": {
+        "op": "confirm-actions",
+        "previewId": "8b06a0f8-6918-490d-970e-f4bc83de2d4d",
+        "previewDigest": "c5b502a6d6c443fa15afdf1688c5c178f74e2cb40f694b4a22f7e40fb90079ba",
+        "operationId": "12420a96-3409-4d71-8bcc-aa19096ffa49"
+      },
+      "reply": {
+        "ok": false,
+        "error": "预览已失效，请重新发现目标并核对差异",
+        "errorCode": "CATEGORY_NOT_COMMITTED"
+      },
+      "durableWrites": 0,
+      "stalePending": false
+    },
+    "C-10-foreign-window-and-cancelled-approval-cannot-commit": {
+      "passed": true,
+      "foreign": {
+        "ok": false,
+        "error": "预览已失效，请重新发现目标并核对差异",
+        "errorCode": "CATEGORY_NOT_COMMITTED"
+      },
+      "invalidated": {
+        "op": "invalidate-actions",
+        "intentId": "1795903863302"
+      },
+      "cancelled": {
+        "ok": false,
+        "error": "预览已失效，请重新发现目标并核对差异",
+        "errorCode": "CATEGORY_NOT_COMMITTED"
+      },
+      "durableWrites": 0
+    }
+  },
+  "competition": {
+    "sourceId": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9",
+    "original": "1b379ab6-74c4-4792-b137-35dd547a824a",
+    "winningReceipt": {
+      "receiptId": "58e6f16a-1cff-434c-adb4-e099365bc2eb",
+      "operationId": "1b379ab6-74c4-4792-b137-35dd547a824a",
+      "kind": "confirm",
+      "rows": [
+        {
+          "actionId": "adoptParameters:a3b3b595-4733-493a-ac98-d130306badcf:lip_finish",
+          "outputId": "a3b3b595-4733-493a-ac98-d130306badcf",
+          "action": "adoptParameters",
+          "status": "ready",
+          "targetId": "makeup_styling",
+          "targetRevision": 19,
+          "key": "lip_finish",
+          "before": "",
+          "after": "MU_FINISH_GLOSS",
+          "mutationGroupId": "parameter:makeup_styling:lip_finish",
+          "contributingActionIds": [
+            "adoptParameters:a3b3b595-4733-493a-ac98-d130306badcf:lip_finish"
+          ]
+        }
+      ]
+    },
+    "second": null,
+    "initialWasSilent": false,
+    "initialRendered": "同一来源有处置待核对，请先查询原操作。",
+    "originalPending": true,
+    "rejectedPending": null,
+    "query": {
+      "op": "query-operation",
+      "operationId": "1b379ab6-74c4-4792-b137-35dd547a824a",
+      "sourceAssetId": "66bd6fe3-ab45-47ea-8507-d2cb5a9bf5f9"
+    },
+    "wrongSource": {
+      "ok": true,
+      "data": null
+    }
+  },
+  "draftRoundTrip": {
+    "old": {
+      "revision": 20,
+      "epoch": "cef92c0e-cef2-4685-a92c-7bb8f53dd5d2"
+    },
+    "current": {
+      "revision": 22,
+      "epoch": "24784afb-a954-4e4e-84c3-4311fb91ec3b"
+    },
+    "patchedSource": "746d5bc5-13f1-4ed0-ab37-c18ece233426",
+    "requested": {
+      "op": "confirm-actions",
+      "previewId": "8b06a0f8-6918-490d-970e-f4bc83de2d4d",
+      "previewDigest": "c5b502a6d6c443fa15afdf1688c5c178f74e2cb40f694b4a22f7e40fb90079ba",
+      "operationId": "12420a96-3409-4d71-8bcc-aa19096ffa49"
+    },
+    "reply": {
+      "ok": false,
+      "error": "预览已失效，请重新发现目标并核对差异",
+      "errorCode": "CATEGORY_NOT_COMMITTED"
+    },
+    "durableWrites": 0,
+    "stalePending": false
+  },
+  "foreignAttempt": {
+    "request": {
+      "op": "confirm-actions",
+      "previewId": "9188e0ed-2f8d-451c-aa75-f67c3264a0bb",
+      "previewDigest": "ba9b77bfeb2c92e8f2601c19be9e916cd787955787db6e44f9533af6c9c51b77",
+      "operationId": "c58e586a-5878-4257-8dfd-ab8547afa9da"
+    },
+    "reply": {
+      "ok": false,
+      "error": "预览已失效，请重新发现目标并核对差异",
+      "errorCode": "CATEGORY_NOT_COMMITTED"
+    }
+  }
+}
