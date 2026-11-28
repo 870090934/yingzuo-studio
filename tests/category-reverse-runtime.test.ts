@@ -57,6 +57,31 @@ test('只选整体复用原配方；双窗异号单次批准；重新打开保�
  await assert.rejects(reopened.handle({...u,op:'preview-undo-overall'},'page'));
 
 });
+test('整体副本单版核权，重复同号原子收敛；回执不带正文且不跨版跨源',async()=>{
+ const {db,host,selection}=await setup();
+ const plan=await host.preview(selection),batch=await host.start(plan.previewId,plan.previewDigest,'start');
+ const id=batch.children[0].attempts[0].outputId!,o=await host.getOutput(id);assert.ok(o);
+ const overall=new CategoryOverall(db,new DraftTargets(db,async()=>{throw Error();}),(id,g)=>host.getOutput(id,g));
+ const identity=categoryIdentity(o);
+ const save={op:'save-overall' as const,identity,resultRevision:1,baseResultRevision:1,operationId:'one',editedText:o.text!};
+ const both=await Promise.all([overall.handle(save,'one'),overall.handle(save,'two')]);
+ assert.deepEqual(both[0],both[1]);assert.equal('text' in both[0],false);
+ assert.deepEqual(await overall.listVersions(id),[{revision:2}]);
+ await assert.rejects(overall.handle({...save,operationId:'other'},'peer'),/副本版本/);
+ assert.equal(await overall.query('one',{identity,resultRevision:1}),null);
+ assert.equal(await overall.query('one',{identity,resultRevision:2,sourceAssetId:'other'}),null);
+ const read=(resultRevision:number,purpose:'view'|'copy')=>overall.handle({op:'read-overall',identity,resultRevision,purpose},'one');
+ await assert.rejects(read(2,'copy'));
+ const gid='category-reverse:grant:'+id;
+ await db.mutate('meta',gid,row=>{
+  const g=row!.value as import('../src/background/category-reverse-actions').CategoryOutputGrant;
+  return {id:gid,value:{...g,overallRights:g.overallRights!.map(r=>({...r,purposes:r.resultRevision===2?['copy']:['view']}))}};
+ });
+ assert.deepEqual(await read(2,'copy'),{text:o.text});await assert.rejects(read(1,'copy'));await assert.rejects(read(2,'view'));
+ const view=await host.handle({op:'output-read',outputId:id,outputRevision:1,sourceAssetId:'s',purpose:'view'});
+ assert.ok(view&&'trace' in view);assert.equal(view.text,undefined);
+});
+
 test('图成功文字失败，刷新/丢回包仅查原号，两份重试预览只产生一个新文字调用',async()=>{
  const {db,host,selection}=await setup(),p=await host.preview({...selection,categories:['wardrobe'],includeOverallPrompt:false});assert.equal(p.totalCost,2);
  const started=await host.start(p.previewId,p.previewDigest,'start1'),c=started.children[0],image=c.attempts.find(a=>a.track==='image')!,text=c.attempts.find(a=>a.track==='text')!;

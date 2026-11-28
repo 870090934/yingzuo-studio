@@ -3,7 +3,7 @@ import type {DraftBinding,DraftTarget,DraftView} from '../../shared/draft-target
 import {isSeries} from '../../shared/draft-target';
 import {rpc} from '../api';
 import {Field,Modal} from '../common';
-import {categoryRequest,clearPending,newPreviewIntent,operationKind,pendingOperations,receiptOperations,rememberReceipt,runOperation,type Output} from './client';
+import {categoryRequest,clearPending,newPreviewIntent,operationKind,pendingOverallVersion,pendingOperations,receiptOperations,rememberReceipt,runOperation,type Output} from './client';
 
 type NamedTarget=DraftTarget&{name:string};
 type Diff={target:DraftBinding;previewDigest:string;before:string;after:string;canConfirm:boolean};
@@ -81,7 +81,7 @@ export function CategoryOverallResult({output,sourceAssetId,onDraftChanged}:{out
   if(token===visit.current)applyReceipt(r);
  }
  async function query(operationId:string,token:number){
-  const r=await categoryRequest<Receipt|null>({...request,op:'query-operation',operationId,target,sourceAssetId});
+  const r=await categoryRequest<Receipt|null>({...request,resultRevision:pendingOverallVersion(operationId)??version,op:'query-operation',operationId,target,sourceAssetId});
   if(token!==visit.current)return;
   if(!r){setMessage('当前版本和目标下未查到原操作。');return;}
   rememberReceipt(scope,operationId,operationKind(operationId)??r.op);clearPending(operationId);applyReceipt(r);

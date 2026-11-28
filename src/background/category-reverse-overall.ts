@@ -41,6 +41,10 @@ export class CategoryOverall {
    this.db.get('meta',categoryGrantId(o.outputId)),this.versions(o.outputId)]);
   const raw=rawRow?.value as ClassifiedOutput|undefined, grant=grantRow?.value as CategoryOutputGrant|undefined;
   if(!raw||!grant||grant.revoked||grant.grantRevision!==o.grantRevision||!matchesCategoryIdentity(req.identity,raw))denied();
+  // Bind the exact authorization used below, including a same-revision change between the two reads.
+  guards.push({table:'meta',id:categoryGrantId(o.outputId),update:r=>{if(!same(r?.value,grant))denied();},
+   beforeCommit:()=>{if(grant.expiresAt!==undefined&&grant.expiresAt<=Date.now())denied();}});
+  guards.push({table:'meta',id:'categoryReverse:v1:output:'+o.outputId,update:r=>{if(!same(r?.value,raw))denied();}});
   const copy=copies.find(v=>v.revision===req.resultRevision);
   const text=req.resultRevision===1?raw.text:copy?.text;
   if(typeof text!=='string'||!text.trim())denied();
@@ -71,14 +75,15 @@ export class CategoryOverall {
   return {table:'meta',id,update:r=>{if(r)throw Error('操作号已使用');return {id,value:{signature,receipt}};}};
  }
  async query(id:string,req?:Partial<Version>&{target?:DraftBinding;sourceAssetId?:string},document?:string){
+  const visit=document?this.drafts.capture(document):undefined;
   const record=(await this.db.get('meta',key('operation',id)))?.value as Stored|undefined;
   const saved=record?.receipt;
-  if(!saved||!req?.identity||req.sourceAssetId!==undefined&&req.sourceAssetId!==saved.identity.sourceId||!matchesCategoryIdentity(req.identity,saved.identity)||req.resultRevision!==saved.resultRevision&&!(saved.op==='save-overall'&&req.resultRevision===saved.parentRevision))return null;
+  if(!saved||!req?.identity||req.sourceAssetId!==undefined&&req.sourceAssetId!==saved.identity.sourceId||!matchesCategoryIdentity(req.identity,saved.identity)||req.resultRevision!==saved.resultRevision)return null;
   if(saved.target){
    if(!req.target||!document||!same(saved.target.scope,req.target.scope)||saved.target.draftId!==req.target.draftId)return null;
-   await this.drafts.inspectSelected(req.target,document);
+   await this.drafts.inspectSelected(req.target,document,visit);
   }
-  const {guards}=await this.version(saved,'view');await this.db.write(guards);return saved;
+  const {guards}=await this.version(saved,'view');await this.db.write(guards);if(saved.target)visit?.();return saved;
  }
  async handle(req:OverallRequest,document:string,visit=this.drafts.capture(document)){
   if(req.op==='invalidate-overall'){this.intent(document,req.intentId,true);return {invalidated:true};}

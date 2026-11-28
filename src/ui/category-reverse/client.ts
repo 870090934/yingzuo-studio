@@ -72,9 +72,14 @@ export function pendingOperations(sourceAssetId:string){
   }catch{return [];}
 }
 
+export function pendingOverallVersion(operationId:string):number|undefined{
+  try{return JSON.parse(localStorage.getItem(pendingKey+operationId)??'null')?.resultRevision;}catch{return undefined;}
+}
+
 export async function runOperation<T>(sourceAssetId:string,operation:Record<string,unknown>){
   const operationId=crypto.randomUUID();
-  try{localStorage.setItem(pendingKey+operationId,JSON.stringify({scope:sourceAssetId,op:operation.op}));}
+  const resultRevision=operation.op==='save-overall'&&typeof operation.baseResultRevision==='number'?operation.baseResultRevision+1:operation.resultRevision;
+  try{localStorage.setItem(pendingKey+operationId,JSON.stringify({scope:sourceAssetId,op:operation.op,resultRevision}));}
   catch{throw Error('无法保留原操作编号，当前未提交。');}
   let result:T;
   try{result=await categoryRequest<T>({...operation,operationId});}
