@@ -1,0 +1,39 @@
+{
+  "commit": "a346f2bae7838583c6003f8f75ee2305ff78e558",
+  "mode": "stock",
+  "unit": null,
+  "sessions": [
+    {
+      "stage": "p03-c",
+      "chromium": "148.0.7778.96",
+      "worker": "5967cb3686bbe16c868529c4029ded38d0235b451545509955b5bb353bf61037",
+      "ui": "76ee4e35bf6004c4de6cd48c555e29cad18ba6f5d7a2a9a6adbd236a6d8bcbac",
+      "external": [],
+      "errors": []
+    }
+  ],
+  "checks": {
+    "stock-action-surface-stays-read-only-without-provider": {
+      "passed": true,
+      "preview": {
+        "previewId": "4620cdf5-b21e-400f-aa43-4c3aa3e24bd3",
+        "previewDigest": "185c6e5193cce8e31ad7c2c9a2fb62b916b30831c7e99ad9d9a0fff3d478e491",
+        "canDispatch": false,
+        "issues": [],
+        "rows": [
+          {
+            "id": "white",
+            "mode": "image",
+            "explicit": false,
+            "available": false,
+            "reason": "原加工入口可用；分类面板尚不能将完成图暂存至确认后入库。",
+            "plannedCalls": null
+          }
+        ],
+        "totalCost": null,
+        "unit": null
+      },
+      "writes": 0
+    }
+  }
+}

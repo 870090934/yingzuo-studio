@@ -790,6 +790,159 @@ async function disownedApproval(lab,r,fixture){
  });
  await peer.close();
 }
+async function changeSavedTraceFixture(page,outputId,operation){
+ return page.evaluate(async ({outputId,operation})=>{
+  const query=request=>new Promise((resolve,reject)=>{request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});
+  const db=await query(indexedDB.open('portrait-studio-v1'));
+  try{
+   const tx=db.transaction('meta','readwrite');
+   const done=new Promise((resolve,reject)=>{tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error);});
+   const store=tx.objectStore('meta'),id='categoryReverse:v1:output:'+outputId;
+   if(operation==='revoke'||operation==='restoreGrant'){
+    const row=await query(store.get('category-reverse:grant:'+outputId));
+    const purposes=operation==='revoke'?['save-with-asset']:['view','copy','save-with-asset'];
+    for(const key of ['submittedPrompt','returnedDescription'])row.value.traceRights[key]=purposes;
+    row.value.grantRevision++;store.put(row);
+   }else{
+    const row=await query(store.get(id));
+    const text='P03 C 离线夹具在同一尝试返回的描述。';
+    if(operation==='seed')row.value.trace.parts.returnedDescription={attemptId:row.value.attemptId,status:'available',
+     disclosed:{view:text,copy:text,'save-with-asset':text}};
+    else if(operation==='mismatch')row.value.trace.parts.returnedDescription.disclosed.view='P03 C 当前投影视图已经变化。';
+    else if(operation==='restore')row.value.trace.parts.returnedDescription.disclosed.view=text;
+    else throw Error('未知隔离夹具操作');
+    store.put(row);
+   }
+   await done;
+  }finally{db.close();}
+ },{outputId,operation});
+}
+
+async function savedAssetDisclosure(lab,r){
+ const {page,context}=lab;
+ await verify('C-11-archived-asset-view-revalidates-current-segments-on-reopen',async()=>{
+  await context.grantPermissions(['clipboard-read','clipboard-write']);
+  const item=(await newFixture(page,r)).image;
+  try{
+   await changeSavedTraceFixture(page,item.outputId,'seed');
+   const selected=await chooseOutput(page,r,item);
+   await choices(selected.group,{saveAsset:true});
+   const planned=await preview(page,r);assert.equal(planned.reply.data.canConfirm,true);
+   const saved=await submit(page,r);assert.equal(saved.reply.ok,true,saved.reply.error);
+   await receiptRegion(r).getByRole('heading',{name:new RegExp(saved.reply.data.receiptId)}).waitFor();
+  }finally{await r.close();}
+  const stored=categoryMaterials(await snapshot(page)).find(row=>row.outputId===item.outputId);
+  assert.ok(stored?.assetId);
+  const expected=['submittedPrompt','returnedDescription'].map(key=>[key,stored.trace[key]]);
+  assert.ok(expected.every(pair=>pair[1]));
+  await label(page.getByRole('navigation',{name:'主导航'}),'我的资产').click();
+  const main=page.getByRole('main').filter({has:page.getByRole('heading',{name:'我的资产',exact:true})});
+  const exactTile=main.locator('[data-asset-id='+JSON.stringify(stored.assetId)+']');
+  await exactTile.getByRole('button').first().click();
+  const trace=main.locator('details').filter({hasText:'提示词查看'});
+  const summary=trace.getByText('提示词查看',{exact:true});
+  const labels={submittedPrompt:'实际发送的模型提示词',returnedDescription:'模型返回的分类描述'};
+  const segment=key=>trace.locator('dt').filter({hasText:labels[key]}).locator('xpath=..').locator('.category-reverse-trace-text');
+  const openView=async()=>{
+   const slice=(await events(page)).length;
+   await summary.click();
+   return observed(page,'asset-trace',slice,req=>req.purpose==='view'&&req.assetId===stored.assetId);
+  };
+  const one=(reply,key)=>reply.data.trace.find(part=>part.key===key);
+  try{
+   const opened=await openView();assert.equal(opened.reply.ok,true,opened.reply.error);
+   for(const [key,text] of expected){
+    assert.equal(one(opened.reply,key).text,text);
+    await until(async()=>await segment(key).textContent()===text,'归档段 '+key);
+   }
+   await changeSavedTraceFixture(page,item.outputId,'mismatch');
+   const beforeMismatch=await snapshot(page);
+   await summary.click();
+   const unequal=await openView();
+   assert.equal(one(unequal.reply,'submittedPrompt').text,expected[0][1]);
+   assert.equal(one(unequal.reply,'returnedDescription').text,undefined);
+   assert.equal(one(unequal.reply,'returnedDescription').status,'restricted');
+   await until(async()=>await segment('returnedDescription').textContent()==='受限','未匹配的返回描述');
+   assert.deepEqual(await snapshot(page),beforeMismatch);
+   await changeSavedTraceFixture(page,item.outputId,'restore');
+   await summary.click();await openView();
+   await until(async()=>await segment('returnedDescription').textContent()===expected[1][1],'恢复真实的返回描述');
+   await changeSavedTraceFixture(page,item.outputId,'revoke');
+   const before=await snapshot(page),offset=(await events(page)).length;
+   await summary.click();
+   await arm(page,'asset-trace','hold');await summary.click();
+   const reread=await held(page);
+   for(const [key,text] of expected){
+    assert.equal(one(reread.reply,key).text,undefined);
+    assert.equal(one(reread.reply,key).status,'restricted');
+    assert.notEqual(await segment(key).textContent(),text,'重新打开时不能短暂显示撤权缓存');
+   }
+   await release(page);
+   for(const [key] of expected)await until(async()=>await segment(key).textContent()==='受限','撤权后 '+key);
+   const sentinel='P03 C 已保存素材剪贴板哨兵';
+   await page.evaluate(value=>navigator.clipboard.writeText(value),sentinel);
+   await label(trace,'复制模型返回的分类描述').click();
+   const denied=await observed(page,'asset-trace',offset,req=>req.purpose==='copy'&&req.assetId===stored.assetId);
+   assert.equal(denied.request.segment,'returnedDescription');
+   assert.equal(one(denied.reply,'returnedDescription').text,undefined);
+   await trace.getByText('当前无权复制此段。',{exact:true}).waitFor();
+   assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),sentinel);
+   assert.deepEqual(await snapshot(page),before);
+   await noDispatch(page,offset);
+   await verify('C-12-open-asset-detail-refreshes-and-removes-revoked-segments',async()=>{
+    await changeSavedTraceFixture(page,item.outputId,'restoreGrant');
+    await summary.click();await openView();
+    for(const [key,text] of expected)await until(async()=>await segment(key).textContent()===text,'重新授权 '+key);
+    assert.equal(await trace.evaluate(element=>element.open),true);
+    await changeSavedTraceFixture(page,item.outputId,'revoke');
+    const earlier=await snapshot(page),start=(await events(page)).length;
+    const current=await observed(page,'asset-trace',start,req=>req.assetId===stored.assetId&&req.purpose==='view');
+    assert.equal(current.reply.ok,true,current.reply.error);
+    for(const [key] of expected){
+     assert.equal(one(current.reply,key).text,undefined);assert.equal(one(current.reply,key).status,'restricted');
+     await until(async()=>await segment(key).textContent()==='受限','保持展开后 '+key);
+    }
+    assert.equal(await trace.evaluate(element=>element.open),true);
+    assert.deepEqual(await snapshot(page),earlier);
+    await noDispatch(page,start);
+    return {assetId:stored.assetId,current:current.request,viewStayedOpen:true,segmentsReplaced:expected.map(([key])=>key),
+     storedOriginalUnchanged:true,durableWrites:0};
+   });
+   await verify('C-13-delayed-allowed-asset-view-cannot-overwrite-new-restriction',async()=>{
+    await changeSavedTraceFixture(page,item.outputId,'restoreGrant');
+    await summary.click();
+    await trace.evaluate(el=>{if(el.open)throw Error('资产追溯未收起');});
+    await arm(page,'asset-trace','hold');await summary.click();
+    const older=await held(page);
+    assert.equal(older.request.purpose,'view');assert.equal(older.request.assetId,stored.assetId);
+    for(const [key,text] of expected)assert.equal(one(older.reply,key).text,text);
+    try{
+     await changeSavedTraceFixture(page,item.outputId,'revoke');
+     const earlier=await snapshot(page),start=(await events(page)).length;
+     const newer=await observed(page,'asset-trace',start,req=>req.assetId===stored.assetId&&req.purpose==='view');
+     for(const [key] of expected){
+      assert.equal(one(newer.reply,key).status,'restricted');assert.equal(one(newer.reply,key).text,undefined);
+      await until(async()=>await segment(key).textContent()==='受限','最新已拒绝 '+key);
+     }
+     await release(page);
+     await until(()=>label(trace,'复制模型返回的分类描述').isEnabled(),'迟到原回包已处理');
+     for(const [key] of expected)assert.equal(await segment(key).textContent(),'受限');
+     assert.equal(await trace.evaluate(element=>element.open),true);
+     assert.deepEqual(await snapshot(page),earlier);await noDispatch(page,start);
+     return {assetId:stored.assetId,olderAuthorized:older.request,newerRestricted:newer.request,
+      shownAfterOlderReply:expected.map(([key])=>({segment:key,status:'restricted'})),durableWrites:0};
+    }finally{await release(page);}
+   });
+   return {assetId:stored.assetId,source:identityOf(item),opened:opened.request,currentMismatchRedacted:true,
+    expectedSegments:expected.map(([key])=>key),reactivatedGrantRead:reread.request,copy:denied.request,
+    cachedResponseHidden:true,actualClipboardUnchanged:true,durableWrites:0};
+  }finally{
+   await label(main,'返回资产库').click();
+   await label(main,'返回工作台').click();
+   await main.waitFor({state:'hidden'});
+  }
+ });
+}
 async function stockRun(page,r){
  await verify('stock-action-surface-stays-read-only-without-provider',async()=>{
   await r.open();
@@ -827,6 +980,7 @@ try{
   await competition(lab,source,another);
   await draftRoundTrip(lab,r,first);
   await disownedApproval(lab,r,first);
+  await savedAssetDisclosure(lab,r);
  }
  assert.ok(report.sessions.every(item=>!item.external.length&&!item.errors.length));
  if(Object.values(report.checks).some(check=>!check.passed))process.exitCode=1;
