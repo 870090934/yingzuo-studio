@@ -303,6 +303,108 @@ test('keep binds a restored child only to the same historical parent, preserving
  assert(await target.get('images',matchingParent.assetId));
 });
 
+test('ordinary v1 and v2 restore reject concurrent claims of the actual work job, including copy remapping',async t=>{
+ const source=database(t);
+ await seedArchive(source,[]);
+ await source.put('jobs',{...job,nativeId:'archive-original-attempt'});
+ for(const schema of [1,2]){
+  if(schema===2)await addClassifiedText(source);
+  const zip=await exportBackup(source,DEFAULT_PREFS),original=zip.slice();
+  assert.equal((await readBackup(zip)).manifest.schema,schema);
+  for(const {policy,remapped} of [
+   {policy:'keep',remapped:false},{policy:'copy',remapped:false},{policy:'copy',remapped:true},
+  ] as const){
+   const name=crypto.randomUUID(),target=database(t,name),peer=database(t,name);
+   await target.saveAsset(asset('unrelated-existing'));
+   await target.put('meta',{id:'existing-receipt',value:{version:7}});
+   const prior={...job,resultIds:[],status:'interrupted' as const,nativeId:'existing-at-source-id'};
+   if(remapped)await target.put('jobs',prior);
+   const write=target.write.bind(target);
+   let expected:Awaited<ReturnType<typeof state>>|undefined;
+   let competing:Job|undefined;
+   target.write=async (ops,awaitAbortEvidence)=>{
+    const plannedWork=ops.find(op=>op.table==='creations'&&op.value)?.value as Creation|undefined;
+    assert(plannedWork);
+    const plannedJob=ops.find(op=>op.table==='jobs'&&(op.value as Job|undefined)?.id===plannedWork.jobId)?.value as Job|undefined;
+    assert(plannedJob);
+    assert.equal(plannedJob.nativeId,'archive-original-attempt');
+    assert.equal(plannedJob.id!==job.id,remapped);
+    competing={...prior,id:plannedJob.id,nativeId:'peer-original-attempt',nativeReverseId:'peer-original-reverse',updatedAt:99};
+    await peer.put('jobs',competing);
+    expected=await state(peer);
+    return write(ops,awaitAbortEvidence);
+   };
+   await assert.rejects(importBackup(target,zip,policy),/作品关联任务已变化或被占用/);
+   assert(expected&&competing);
+   assert.deepEqual(await state(target),expected);
+   assert.deepEqual(await target.get('jobs',competing.id),competing);
+   if(remapped)assert.deepEqual(await target.get('jobs',job.id),prior);
+   assert.deepEqual(zip,original);
+  }
+ }
+});
+
+test('keep reuses a matching work job without writing it and rejects a changed original attempt',async t=>{
+ const source=database(t);
+ await seedArchive(source,[]);
+ const archived={...job,nativeId:'archive-original-attempt',nativeReverseId:'archive-original-reverse'};
+ await source.put('jobs',archived);
+ const zip=await exportBackup(source,DEFAULT_PREFS);
+ const kept={...archived,hidden:true,updatedAt:12};
+ const matching=database(t);
+ await matching.put('jobs',kept);
+ await importBackup(matching,zip,'keep');
+ assert.deepEqual(await matching.get('jobs',job.id),kept);
+ assert.equal((await matching.get('creations',creation.id))?.jobId,job.id);
+ const originalWork=await matching.get('creations',creation.id);
+ await importBackup(matching,zip,'copy');
+ const copiedWork=(await matching.all('creations')).find(row=>row.id!==creation.id);
+ assert(copiedWork&&copiedWork.jobId!==job.id);
+ assert.equal((await matching.get('jobs',copiedWork.jobId))?.nativeId,archived.nativeId);
+ assert.equal((await matching.get('jobs',copiedWork.jobId))?.nativeReverseId,archived.nativeReverseId);
+ assert.deepEqual(await matching.get('jobs',job.id),kept);
+ assert.deepEqual(await matching.get('creations',creation.id),originalWork);
+
+ const changed={...kept,nativeReverseId:'different-original-reverse'};
+ const existingConflict=database(t);
+ await existingConflict.put('jobs',changed);
+ const before=await state(existingConflict);
+ await assert.rejects(importBackup(existingConflict,zip,'keep'),/作品关联任务已变化或被占用/);
+ assert.deepEqual(await state(existingConflict),before);
+
+ const name=crypto.randomUUID(),target=database(t,name),peer=database(t,name);
+ await target.put('jobs',kept);
+ const write=target.write.bind(target);
+ let expected:Awaited<ReturnType<typeof state>>|undefined;
+ target.write=async (ops,awaitAbortEvidence)=>{
+  await peer.put('jobs',changed);
+  expected=await state(peer);
+  return write(ops,awaitAbortEvidence);
+ };
+ await assert.rejects(importBackup(target,zip,'keep'),/作品关联任务已变化或被占用/);
+ assert(expected);
+ assert.deepEqual(await state(target),expected);
+ assert.deepEqual(await target.get('jobs',job.id),changed);
+});
+
+test('a legacy work with no job in the ZIP keeps its unknown history without binding to an unrelated local job',async t=>{
+ const source=database(t);
+ await seedArchive(source,[]);
+ await source.remove('jobs',job.id);
+ const zip=await exportBackup(source,DEFAULT_PREFS);
+ const fresh=database(t);
+ await importBackup(fresh,zip,'keep');
+ assert.equal((await fresh.get('creations',creation.id))?.jobId,job.id);
+ assert.equal(await fresh.get('jobs',job.id),undefined);
+ const occupied=database(t);
+ await occupied.put('jobs',{...job,resultIds:[],nativeId:'unrelated-attempt'});
+ const before=await state(occupied);
+ for(const policy of ['keep','copy'] as const){
+  await assert.rejects(importBackup(occupied,zip,policy),/作品关联任务已变化或被占用/);
+  assert.deepEqual(await state(occupied),before);
+ }
+});
+
 test('export and reader share the per-entry ZIP size limit including the manifest',async t=>{
  const db=database(t);
  await seedArchive(db,[]);

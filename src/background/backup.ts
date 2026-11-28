@@ -49,6 +49,10 @@ function archivedReferenceClosure(creations:readonly Creation[]){
 function archivedCreationBinding(c:Creation,references:readonly string[]){
  return [c.assetId,c.jobId,c.parentId,c.createdAt,c.snapshot,c.prompt,c.effectivePrompt,c.continuationPrompt,references];
 }
+function archivedWorkJobBinding(job:Job){
+ return [job.kind,job.createdAt,job.index,job.snapshot,job.resultIds,job.nativeId,job.nativeReverseId,
+  job.evolinkReceipt?.taskId,job.evolinkReceipt?.quoteId,job.execution?.operationId,job.execution?.domain,job.execution?.plannedAttemptId];
+}
 const sameData=(a:unknown,b:unknown)=>draftSignature(a)===draftSignature(b);
 const libraryPrefix='parameter-library:';
 function libraryDefinition(lib:Library){
@@ -487,6 +491,20 @@ export async function importBackup(db:Store,bytes:Uint8Array,policy:'keep'|'copy
  const keptParentIds=new Set(restoredCreations.flatMap(c=>
   policy==='keep'&&c.parentId&&existing.creations.has(c.parentId)?[c.parentId]:[]));
  const linkedCreations=[...restoredCreations,...m.creations.filter(c=>keptParentIds.has(c.id))];
+ if(!projected){
+  const jobsById=new Map(m.jobs.map(job=>[job.id,job]));
+  // Ordinary archives must guard the actual destination ID, including a remapped copy.
+  for(const id of new Set(linkedCreations.map(c=>c.jobId).filter(safeId))){
+   const kept=policy==='keep'&&existing.jobs.has(id)?jobsById.get(id):undefined;
+   const binding=kept&&archivedWorkJobBinding(kept);
+   ops.push({table:'jobs',id:remap('jobs',id),update:(row:Job|undefined)=>{
+    // An old work can lack a job in the ZIP. Keep that history unknown unless
+    // the actual target ID is already taken, in which case it cannot be linked safely.
+    if(binding? !row||!sameData(archivedWorkJobBinding(row),binding):row!==undefined)
+     throw Error('恢复期间作品关联任务已变化或被占用，请重新导入');
+   }});
+  }
+ }
  const workImageIds=new Set(linkedCreations.map(c=>c.assetId));
  const archivedAssetIds=new Set(workImageIds);
  for(const creation of linkedCreations){
