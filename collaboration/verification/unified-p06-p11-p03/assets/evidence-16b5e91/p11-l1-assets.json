@@ -1,0 +1,261 @@
+{
+  "revision": "16b5e911c2cb02cf1a98df67f66703a47a4dc755",
+  "chromium": "148.0.7778.96",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "worker": "dfc15a79a5ed82639c32fb596cec6b5e3c8f9b661dd4ea1c0a914b6ed2934397",
+  "ui": "efde4cbebe20811aab4b0700a841679cb5c3c1b658fd5d87478deb120bebeedb",
+  "network": [],
+  "errors": [],
+  "checks": [
+    {
+      "label": "AR-P11-01",
+      "duplicateSourceIds": [
+        "asset-local",
+        "asset-web"
+      ],
+      "duplicateWorkIdentityChosen": "card-two",
+      "legacyWrongLinkExcluded": true,
+      "deletedAndFailedExcluded": true
+    },
+    {
+      "label": "AR-P11-03",
+      "parent": "work-one",
+      "wrongLinkIsOrdinaryDetail": true,
+      "archivedDeliveryLabel": "旧记录的逐张送达状态待核实",
+      "jobDelta": 0
+    },
+    {
+      "label": "AR-P11-04",
+      "source": "current-sample",
+      "ids": [
+        "ref-decompose",
+        "ref-white",
+        "ref-sketch"
+      ],
+      "historyPickerDoesNotSetSend": true,
+      "jobDelta": 0
+    },
+    {
+      "label": "AR-P11-06 ordinary lifecycle and negative permissions",
+      "id": "asset-local",
+      "collection": "合成新集合",
+      "tags": [
+        "甲",
+        "乙"
+      ],
+      "originalAndThumbRolesVerified": true,
+      "noSourceRewriteThroughAssetUpdate": true,
+      "sourceRecycleHidesAndExactSourceRestoreReenablesThumbnail": true,
+      "inFlightApprovalRevoked": {
+        "request": "asset.get",
+        "reply": {
+          "ok": false,
+          "error": "图片不可读取"
+        }
+      },
+      "jobDelta": 0
+    },
+    {
+      "label": "AR-P11-07 protected independent relations",
+      "perId": [
+        {
+          "request": {
+            "op": "asset.purge",
+            "id": "card-version"
+          },
+          "reply": {
+            "ok": false,
+            "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+          },
+          "unchangedTables": [
+            "assets",
+            "cards",
+            "creations",
+            "images",
+            "jobs",
+            "meta",
+            "templates"
+          ],
+          "retainedImageSha256": "33dbe4112a666b70f18e96a7a6922c0406295ce18b60807a3bf99cfd43de40ba"
+        },
+        {
+          "request": {
+            "op": "asset.purge",
+            "id": "pending-category"
+          },
+          "reply": {
+            "ok": false,
+            "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+          },
+          "unchangedTables": [
+            "assets",
+            "cards",
+            "creations",
+            "images",
+            "jobs",
+            "meta",
+            "templates"
+          ],
+          "retainedImageSha256": "33dbe4112a666b70f18e96a7a6922c0406295ce18b60807a3bf99cfd43de40ba"
+        },
+        {
+          "request": {
+            "op": "asset.purge",
+            "id": "active-snapshot"
+          },
+          "reply": {
+            "ok": false,
+            "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+          },
+          "unchangedTables": [
+            "assets",
+            "cards",
+            "creations",
+            "images",
+            "jobs",
+            "meta",
+            "templates"
+          ],
+          "retainedImageSha256": "33dbe4112a666b70f18e96a7a6922c0406295ce18b60807a3bf99cfd43de40ba"
+        },
+        {
+          "request": {
+            "op": "asset.purge",
+            "id": "old-archived-ref"
+          },
+          "reply": {
+            "ok": false,
+            "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+          },
+          "unchangedTables": [
+            "assets",
+            "cards",
+            "creations",
+            "images",
+            "jobs",
+            "meta",
+            "templates"
+          ],
+          "retainedImageSha256": "33dbe4112a666b70f18e96a7a6922c0406295ce18b60807a3bf99cfd43de40ba"
+        },
+        {
+          "request": {
+            "op": "asset.purge",
+            "id": "formal-receipt"
+          },
+          "reply": {
+            "ok": false,
+            "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+          },
+          "unchangedTables": [
+            "assets",
+            "cards",
+            "creations",
+            "images",
+            "jobs",
+            "meta",
+            "templates"
+          ],
+          "retainedImageSha256": "33dbe4112a666b70f18e96a7a6922c0406295ce18b60807a3bf99cfd43de40ba"
+        },
+        {
+          "request": {
+            "op": "asset.purge",
+            "id": "current-draft"
+          },
+          "reply": {
+            "ok": false,
+            "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+          },
+          "unchangedTables": [
+            "assets",
+            "cards",
+            "creations",
+            "images",
+            "jobs",
+            "meta",
+            "templates"
+          ],
+          "retainedImageSha256": "33dbe4112a666b70f18e96a7a6922c0406295ce18b60807a3bf99cfd43de40ba"
+        }
+      ],
+      "removed": {
+        "request": {
+          "op": "asset.purge",
+          "id": "orphan"
+        },
+        "reply": {
+          "ok": true,
+          "data": true
+        },
+        "unchangedTables": 5
+      },
+      "retainedOriginalAttempt": "held-original-attempt",
+      "exchangedDraftSource": {
+        "previous": "current-draft",
+        "current": "asset-web",
+        "previousNowRemovable": true,
+        "previousPreparationBindingsCleared": true,
+        "preparationImageRowsPreserved": true
+      }
+    },
+    {
+      "label": "AR-P11-08 partial archive and changed source permission",
+      "fullArchiveDeniedWithoutExportScope": true,
+      "partialCard": "card-one",
+      "zipSha256": "f6c578b1a0a7e01a58162806a2a957032d250e1da7abd2c303b54610a72fc4f9",
+      "partialImageIds": [
+        "card-one-source",
+        "card-version"
+      ],
+      "imageHashesVerified": true,
+      "noPersistentWrites": true
+    },
+    {
+      "label": "AR-P11-05 workbench uploads, paste and drop reject A→B→A",
+      "entries": [
+        {
+          "entry": "上传",
+          "oldVersion": "legacy:73594991-7ee0-4bf3-af50-5afd0b2418fd",
+          "backToSameFieldsVersion": "legacy:4315de40-e923-4b56-9e60-ec7433d6eaf5",
+          "appendedToDraft": false,
+          "uploadedSha256": "1a067ef274ca40c5fe8439d2cb2c11819189b4af6019450975e943669274b7c2"
+        },
+        {
+          "entry": "粘贴",
+          "oldVersion": "legacy:b0ea020f-a87f-4d87-ad46-8635f0641eda",
+          "backToSameFieldsVersion": "legacy:6ffb13d6-b696-4334-aedf-90109bafa410",
+          "appendedToDraft": false,
+          "uploadedSha256": "cfd19b179d9d4c7f00ed05e6e4d95f225d09f6dea951165fbe3c4a0eca9c2d82"
+        },
+        {
+          "entry": "拖入",
+          "oldVersion": "legacy:1071949f-3fa6-4bd5-99b8-c7a0a7dee66d",
+          "backToSameFieldsVersion": "legacy:493af2ee-ba44-47c1-8101-d1b60b78680e",
+          "appendedToDraft": false,
+          "uploadedSha256": "449195fdb03c5d3efb2030dc9838f2ea4b430e3e21f7ffcd05a1ae206fcd2e9b"
+        }
+      ],
+      "jobDelta": 0,
+      "creationDelta": 0
+    },
+    {
+      "label": "AR-P11-04 preview permission stays outside ordinary references",
+      "classificationPreview": true,
+      "ordinaryPickerOffersAsset": false,
+      "directDraftSave": {
+        "ok": false,
+        "error": "分类素材须通过已授权的分类结果采用，请重新选择"
+      },
+      "unchangedTables": [
+        "assets",
+        "cards",
+        "creations",
+        "images",
+        "jobs",
+        "meta",
+        "templates"
+      ]
+    }
+  ]
+}

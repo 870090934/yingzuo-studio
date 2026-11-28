@@ -1,0 +1,54 @@
+{
+  "commit": "16b5e911c2cb02cf1a98df67f66703a47a4dc755",
+  "version": "0.1.67.4",
+  "chrome": "148.0.7778.96",
+  "bundles": {
+    "worker": "dfc15a79a5ed82639c32fb596cec6b5e3c8f9b661dd4ea1c0a914b6ed2934397",
+    "ui": "efde4cbebe20811aab4b0700a841679cb5c3c1b658fd5d87478deb120bebeedb"
+  },
+  "external": [],
+  "pageErrors": [],
+  "cases": {
+    "before": {
+      "pages": [
+        24,
+        1
+      ],
+      "absentEquivalent": 5,
+      "detailKeys": [
+        "id",
+        "name",
+        "kind",
+        "revision"
+      ],
+      "ordinaryRead": true,
+      "classifiedThumbnail": true,
+      "classifiedDownloadAndColorDenied": true,
+      "registeredInspect": true,
+      "registeredSyntheticExportDenied": true,
+      "zeroWrites": true
+    },
+    "after": {
+      "pages": [
+        24,
+        0
+      ],
+      "noNextPage": true,
+      "exactRefDeniedLikeUnknown": true,
+      "thumbnailDenied": true,
+      "ordinaryRead": true,
+      "unchangedTables": [
+        "assets",
+        "cards",
+        "creations",
+        "images",
+        "jobs",
+        "meta",
+        "templates"
+      ],
+      "unchangedPreferences": true,
+      "jobs": 0,
+      "creations": 0
+    }
+  }
+}
