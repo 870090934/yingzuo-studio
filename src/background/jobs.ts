@@ -303,7 +303,7 @@ export class JobManager {
    if(adoption)guards.push(adoptionGuard(adoption));
    if(req.kind==='generate'||req.kind==='quick')await this.freezePalette(snapshot);
    if(!['codex','chatgpt','evolink'].includes(snapshot.provider??'codex'))throw new Error('生成通道无效');
-   const refs=new Set((req.kind==='reverse'?[snapshot.sourceId]:snapshot.inputs||snapshot.preparation?snapshotReferences(snapshot):[snapshot.sourceId,snapshot.initialSourceId,...snapshot.identity?.referenceIds??[],...snapshot.modificationReferences?.map(r=>r.assetId)??[]]).filter(Boolean) as string[]);
+   const refs=new Set((req.kind==='reverse'?[snapshot.sourceId]:snapshot.inputs||snapshot.preparation||frozen&&req.kind==='generate'?snapshotReferences(snapshot):[snapshot.sourceId,snapshot.initialSourceId,...snapshot.identity?.referenceIds??[],...snapshot.modificationReferences?.map(r=>r.assetId)??[]]).filter(Boolean) as string[]);
    await assertCategoryMaterialSend(this.db,plans?plans.flatMap(s=>snapshotReferences(s)):[...refs]);
    for(const id of refs)if(!await this.db.get('images',id))throw new Error('参考图片已丢失，请重新选择或从备份恢复');
    if(plans){

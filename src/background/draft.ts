@@ -43,6 +43,47 @@ function applySceneReference(current:Draft,next:Draft,adoption?:SpecialistAdopti
   throw Error('请在视觉特效配置器明确采用场景绑定');
 }
 const normalize=(d:Draft|undefined):Draft=>({...(d?.promptEdited===true?{promptEdited:true}:{}),...(d?.storyboard===undefined?{}:{storyboard:readStoryboardPlan(d.storyboard)}),...(d?.batch==='series'||d?.batch==='variants'?{batch:d.batch}:{}),sourceId:typeof d?.sourceId==='string'&&d.sourceId?d.sourceId:undefined,prompt:typeof d?.prompt==='string'?d.prompt.slice(0,48000):undefined,...(typeof d?.promptSourceId==='string'&&d.promptSourceId?{promptSourceId:d.promptSourceId}:{}),...(d?.inputs===undefined?{}:{inputs:normalizeGenerationInputs(d.inputs)}),...(d?.outputs===undefined?{}:{outputs:normalizeOutputs(d.outputs)}),...(d?.preparationJobs===undefined?{}:{preparationJobs:normalizePreparationJobs(d.preparationJobs)})});
+export function copyableLegacyDraft(value:unknown):value is Draft {
+ if(!value||typeof value!=='object'||Array.isArray(value)||Object.getPrototypeOf(value)!==Object.prototype)return false;
+ const d=value as Draft;
+ try{
+  if(d.inputs!==undefined)normalizeGenerationInputs(d.inputs);
+  if(d.outputs!==undefined)normalizeOutputs(d.outputs);
+  if(d.preparationJobs!==undefined)normalizePreparationJobs(d.preparationJobs);
+  if(d.storyboard!==undefined)readStoryboardPlan(d.storyboard);
+ }catch{return false;}
+ return (d.batch===undefined||d.batch==='variants'||d.batch==='series')&&
+  (d.promptEdited===undefined||d.promptEdited===true)&&
+  [d.sourceId,d.promptSourceId].every(id=>id===undefined||typeof id==='string')&&
+  (!Object.hasOwn(d,'prompt')||typeof d.prompt==='string'||d.prompt===undefined);
+}
+
+const draftFields=new Set(['promptEdited','storyboard','batch','sourceId','prompt','promptSourceId','inputs','outputs','preparationJobs']);
+const readonlyLegacy='原草稿含当前版本无法无损编辑的字段，已保留原件，仅可另存兼容副本';
+function plain(value:unknown):value is Record<string,unknown>{
+ return value!==null&&typeof value==='object'&&Object.getPrototypeOf(value)===Object.prototype;
+}
+// Keep the stored representation of unedited fields, including omitted masks.
+// If an edited branch contains data the old normalizer cannot interpret, fail closed.
+function editLegacyFields(raw:unknown,before:unknown,after:unknown):unknown {
+ if(draftSignature(before)===draftSignature(after))return raw;
+ if(plain(raw)&&plain(before)&&plain(after)){
+  const result:Record<string,unknown>={...raw};
+  for(const key of new Set([...Object.keys(before),...Object.keys(after)])){
+   if(draftSignature(before[key])===draftSignature(after[key]))continue;
+   const value=editLegacyFields(raw[key],before[key],after[key]);
+   if(value===undefined)delete result[key];else result[key]=value;
+  }
+  return result;
+ }
+ if(raw!==undefined&&draftSignature(raw)!==draftSignature(before))throw Error(readonlyLegacy);
+ return after;
+}
+export function savedDraft(stored:Draft|undefined,next:Draft):Draft {
+ if(stored===undefined)return next;
+ if(!copyableLegacyDraft(stored)||Object.keys(stored).some(key=>!draftFields.has(key)))throw Error(readonlyLegacy);
+ return editLegacyFields(stored,normalize(stored),next) as Draft;
+}
 export class DraftStore{
  private pending:Promise<unknown>=Promise.resolve();
  constructor(private storage:StorageArea){}
@@ -57,15 +98,17 @@ export class DraftStore{
    const storedRevision=(await this.storage.get('colorRevision')).colorRevision;
    const colorRevision=typeof storedRevision==='string'?storedRevision:'';
    const stored=(await this.storage.get('draft')).draft as Draft|undefined;
+   if(typeof value.prompt==='string'&&value.prompt.length>48000)throw Error('草稿正文超过 48,000 字符，原件已保留');
    const current=normalize(stored),next=normalize(value),adoption=readSpecialistAdoption(specialistAdoption);
+   if(stored&&!Object.hasOwn(stored,'prompt')&&next.prompt===''&&!value.promptEdited)delete next.prompt;
    if(adoption&&expected===undefined)throw Error('草稿版本缺失，请重新打开专业配置');
    if(color&&colorRevision!==color.expectedRevision)return {saved:false,draft:current,colorRevision};
-   if(!adoption&&!color&&draftSignature(current)===draftSignature(next))return {saved:true,draft:current,colorRevision};
+   if(!adoption&&!color&&draftSignature(current)===draftSignature(next))return {saved:true,draft:stored??current,colorRevision};
    if(expected!==undefined){const base=normalize(expected);if((current.sourceId??'')!==(base.sourceId??'')||(current.prompt??'')!==(base.prompt??'')||current.promptEdited!==base.promptEdited||(current.promptSourceId??'')!==(base.promptSourceId??'')||draftSignature(current.inputs)!==draftSignature(base.inputs)||draftSignature(current.outputs)!==draftSignature(base.outputs)||draftSignature(current.preparationJobs)!==draftSignature(base.preparationJobs)||draftSignature(current.storyboard)!==draftSignature(base.storyboard)||current.batch!==base.batch)return {saved:false,draft:current,colorRevision};}
    if(expected===undefined&&value.storyboard===undefined)next.storyboard=current.storyboard;
    if(expected===undefined&&value.batch===undefined)next.batch=current.batch;
    const sourceChanged=current.sourceId!==next.sourceId;
-   if(!sourceChanged&&Object.keys(value).every(key=>key==='sourceId'))return {saved:true,draft:current,colorRevision};
+   if(!sourceChanged&&Object.keys(value).every(key=>key==='sourceId'))return {saved:true,draft:stored??current,colorRevision};
    if(!sourceChanged&&value.promptEdited===undefined&&current.promptEdited)next.promptEdited=true;
    if(sourceChanged)delete next.promptEdited;
    if(value.prompt===undefined&&(!sourceChanged||!current.promptSourceId)){next.prompt=current.prompt;next.promptSourceId=current.promptSourceId;}
@@ -80,10 +123,11 @@ export class DraftStore{
    const block=(draft:Draft)=>draft.inputs?.parameters?.find(b=>b.id==='photographic_color');
    const changed=sourceChanged||color?.apply||draftSignature(block(current))!==draftSignature(block(next));
    const revision=changed?crypto.randomUUID():colorRevision;
-   const patch={draft:next,...(changed?{colorRevision:revision}:{})};
-   if(adoption&&this.storage.setDraftIfCurrent)await this.storage.setDraftIfCurrent(patch,stored,expectedCharacter);
+   const persisted=savedDraft(stored,next);
+   const patch={draft:persisted,...(changed?{colorRevision:revision}:{})};
+   if(this.storage.setDraftIfCurrent)await this.storage.setDraftIfCurrent(patch,stored,expectedCharacter);
    else await this.storage.set(patch);
-   return {saved:true,draft:next,colorRevision:revision};
+   return {saved:true,draft:persisted,colorRevision:revision};
   });
  }
  async bindPreparationJobs(sourceId:string,jobs:Pick<Job,'id'|'kind'|'snapshot'>[],expected:Draft):Promise<boolean>{
@@ -95,16 +139,8 @@ export class DraftStore{
  }
 }
 
-export async function recoverVisualResults(db:import('./store').Store,drafts:DraftStore,current?:Draft){
- const updates=[];
- for(const job of await db.all('jobs')){
-  if(job.snapshot.reverseMode||job.snapshot.professionalReverse||!job.reversePrompt||job.analysis)continue;
-  const original=job.reversePrompt,result=parseVisualResult(original);
-  if(!result)continue;
-  updates.push({table:'jobs' as const,id:job.id,update:(record:Job|undefined)=>
-   record?.reversePrompt===original&&!record.analysis?{...record,reversePrompt:result.prompt,analysis:result.analysis}:undefined});
-  if(current&&current.sourceId===job.snapshot.sourceId&&current.prompt===original)
-   await drafts.save({...current,prompt:result.prompt},current);
- }
- await db.write(updates);
+export function historicalVisualJob(job:Job):Job{
+ if(job.snapshot.reverseMode||job.snapshot.professionalReverse||!job.reversePrompt||job.analysis)return job;
+ const result=parseVisualResult(job.reversePrompt);
+ return result?{...job,reversePrompt:result.prompt,analysis:result.analysis}:job;
 }

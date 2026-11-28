@@ -51,7 +51,8 @@ import {cleanPrefs,exportBackup,importBackup,readBackup} from './backup';
 import {uid,validateTemplate,ACTIVE_STATUSES,makeSnapshot} from '../shared/domain';
 import {normalizePreserveSelection} from '../shared/requirements';
 import {OverlayStateStore} from './overlay';
-import {DraftStore,recoverVisualResults} from './draft';
+import {LegacyDraftCopy} from './legacy-draft-copy';
+import {DraftStore,historicalVisualJob} from './draft';
 import {currentCaptureOptions} from './quick-capture';
 import {ChatGPTBridge} from './chatgpt';
 import {preferencesWithDefaults,applyRequestedEvolinkDefault} from './preferences';
@@ -108,6 +109,7 @@ const portraitLook=createLookAPI(()=>readLookContext(store,workbench));
 const tokens=new Map<number,string>();
 const overlays=new OverlayStateStore(chrome.storage.local,chrome.storage.session);
 const drafts=new DraftStore(workbench);
+const legacyDraftCopy=new LegacyDraftCopy(store,workbench,async()=>(await chrome.storage.local.get('draft')).draft as WorkbenchDraft|undefined);
 const professionalReverse=new ProfessionalReverseAdoption(workbench);
 function enqueueCurrent<T>(requests:CreateRequest[],run:()=>Promise<T>,preparation=false){
   if(!requests.length)return run(); // A preparation-only job never consumes a Look or locks the editor.
@@ -120,12 +122,11 @@ async function broadcast(){void chrome.runtime.sendMessage({portraitStudio:1,eve
 native.onChange=()=>void broadcast();jobs.onChange=()=>void broadcast();
 web.onChange=()=>void broadcast();
 web.onSettled=id=>{void store.all('jobs').then(list=>Promise.allSettled(list.filter(j=>j.snapshot.provider==='chatgpt'&&j.status==='interrupted'&&(j.nativeId===id||j.nativeReverseId===id)).map(j=>jobs.reconcile(j.id))));};
-const recoverStructure=async()=>recoverVisualResults(store,drafts,(await workbench.get('draft')).draft as WorkbenchDraft|undefined);
-const ready=(async()=>{await applyRequestedEvolinkDefault(chrome.storage.local);await store.seed();await workbench.recover();await recoverStructure();await jobs.recover();})();
+const ready=(async()=>{await applyRequestedEvolinkDefault(chrome.storage.local);await store.seed();await workbench.recover();await jobs.recover();})();
 async function getState():Promise<AppState>{
  const [assets,cards,templates,records,creations,ledger]=await Promise.all([store.all('assets'),store.all('cards'),store.all('templates'),store.all('jobs'),store.all('creations'),workbench.current()]);
  const values:Partial<Pick<AppState,'prefs'|'draft'|'colorRevision'>>=ledger??await chrome.storage.local.get(['draft','colorRevision','prefs'])??{};
- return {lookGeneration:{supported:true,active:Object.values(ledger?.keys??{}).some(k=>k.origin?.kind==='look')},assets:await visibleAssets(assets),cards,templates,jobs:records,creations,prefs:preferencesWithDefaults(values.prefs as Partial<Preferences>|undefined),
+ return {lookGeneration:{supported:true,active:Object.values(ledger?.keys??{}).some(k=>k.origin?.kind==='look')},assets:await visibleAssets(assets),cards,templates,jobs:records.map(historicalVisualJob),creations,prefs:preferencesWithDefaults(values.prefs as Partial<Preferences>|undefined),
   connection:native.connection,draft:values.draft??{},colorRevision:typeof values.colorRevision==='string'?values.colorRevision:''};
 }
 async function visibleAssets(assets:AssetMeta[]){
@@ -402,6 +403,11 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  case 'asset.get':return readAssetImage(store,m.id,m.thumbnail?'thumbnail':'preview');
  case 'asset.colorSource':return readAssetImage(store,m.id,'color-source');
  case 'asset.download':return readAssetImage(store,m.id,'download');
+ case 'draft.legacy.inspect':
+ case 'draft.legacy.saveCopy':{
+  if(!isTrustedAgentPage(sender))throw Error('请从独立工作台查看旧稿');
+  return m.op==='draft.legacy.inspect'?legacyDraftCopy.inspect():drafts.serialize(()=>legacyDraftCopy.save(m.expectedDigest,m.expectedRevision,m.text));
+ }
  case 'draft.save':{const result=await drafts.save({sourceId:m.sourceId,prompt:m.prompt,promptEdited:m.promptEdited,promptSourceId:m.promptSourceId,inputs:m.inputs,outputs:m.outputs,preparationJobs:m.preparationJobs,storyboard:m.storyboard,batch:m.batch},m.expectedDraft,typeof m.expectedColorRevision==='string'?{expectedRevision:m.expectedColorRevision,apply:m.colorAction==='apply'}:undefined,m.expectedCharacter,m.specialistAdoption);if(result.saved)await broadcast();return result;}
  case 'asset.update':{
   await updateAssetMetadata(store,m.ids,m.patch);
@@ -604,7 +610,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  case 'backup.import':{if((await store.all('jobs')).some(j=>ACTIVE_STATUSES.has(j.status)))throw new Error('请等待当前任务结束，再导入备份');const r=await drafts.serialize(async()=>{
    if(m.restoreLookDraft){const reason=await workbench.restoreBlockedReason();if(reason)throw Error(reason);}
    return importBackup(store,transfers.completed(m.token),m.policy,m.restoreLookDraft===true);
-  });await recoverStructure();if(m.restorePreferences)await savePrefs(r.prefs);transfers.release(m.token);await broadcast();return r.counts;}
+  });if(m.restorePreferences)await savePrefs(r.prefs);transfers.release(m.token);await broadcast();return r.counts;}
  case 'diagnostics':{if(!(await prefs()).maintenance)throw new Error('请先启用本机维护模式');return {schema:1,extensionVersion:chrome.runtime.getManifest().version,webQueue:await web.diagnostics(),connection:await native.status().catch(()=>({connected:false})),native:await native.request('diagnostics').catch(()=>({unavailable:true})),counts:{assets:(await store.all('assets')).length,cards:(await store.all('cards')).length,jobs:(await store.all('jobs')).length}};}
  default:throw new Error('不支持的操作');
  }

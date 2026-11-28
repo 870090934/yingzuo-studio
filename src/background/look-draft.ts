@@ -107,7 +107,7 @@ export class LookDraft {
   const observed=await this.current();
   if(!observed){
    if(guards.length)throw Error('草稿已变化，请重新预览');
-   if(expected){const live=await this.legacy.get(['draft','prefs']);verifyExpected(live.draft,live.prefs);}
+   if(expected){const live=await this.legacy.get(expected.character===undefined?'draft':['draft','prefs']);verifyExpected(live.draft,live.prefs);}
    await this.legacy.set(patch);return;
   }
   const changedBlocks=!same(effectiveBlocks(observed),effectiveBlocks({...observed,...patch}));
