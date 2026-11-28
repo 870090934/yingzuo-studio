@@ -487,11 +487,9 @@ export async function verify({assert,report,page,worker,openWorkbench,rpc,okay,r
    await tiles.getByRole('button',{name:saved.name,exact:true}).click();
    const itemDetails=surface.locator('details').filter({has:tab.getByText('提示词查看',{exact:true})});
    const summary=itemDetails.getByText('提示词查看',{exact:true});
-   await summary.click();
-   await itemDetails.getByText(marker,{exact:true}).waitFor();
-   await summary.click();
-   await tab.evaluate(({assetId,marker})=>{
+   const holdNextMatchingRead=()=>tab.evaluate(({assetId,marker})=>{
     const original=chrome.runtime.sendMessage.bind(chrome.runtime);
+    window.p03cOldTraceReleased=false;delete window.p03cReleaseOldTrace;
     let once=true;
     chrome.runtime.sendMessage=async (...args)=>{
      const reply=await original(...args);
@@ -503,6 +501,15 @@ export async function verify({assert,report,page,worker,openWorkbench,rpc,okay,r
      return reply;
     };
    },{assetId:item.assetId,marker});
+   const releaseClient=async()=>{
+    await tab.evaluate(()=>window.p03cReleaseOldTrace());
+    await tab.waitForFunction(()=>window.p03cOldTraceReleased===true);
+    await tab.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+   };
+   await summary.click();
+   await itemDetails.getByText(marker,{exact:true}).waitFor();
+   await summary.click();
+   await holdNextMatchingRead();
    await summary.click();
    await tab.waitForFunction(()=>typeof window.p03cReleaseOldTrace==='function');
    await summary.click();
@@ -513,16 +520,56 @@ export async function verify({assert,report,page,worker,openWorkbench,rpc,okay,r
    await summary.click();
    const returnedRow=itemDetails.locator('dl > div').filter({hasText:'模型返回的分类描述'});
    await returnedRow.getByText('受限',{exact:true}).waitFor();
-   await tab.evaluate(()=>window.p03cReleaseOldTrace());
-   await tab.waitForFunction(()=>window.p03cOldTraceReleased===true);
+   await releaseClient();
    await returnedRow.getByText('受限',{exact:true}).waitFor();
    assert.equal(await itemDetails.getByText(marker,{exact:true}).count(),0);
    assert.deepEqual(await snapshot(),afterRevocation);
-   return {actualAssetDetailReadBeforeRevocation:true,returnedDescriptionUnavailableOnReopen:true,lateAuthorizedReplyDiscarded:true,zeroWrites:true};
+   const live=process.env.P03_C_LIVE_TRACE==='1';
+   let activeRevocationMs;
+   if(live){
+    const isExpanded=()=>itemDetails.evaluate(e=>e.open);
+    const sibling=itemDetails.locator('dl > div').filter({hasText:'实际发送的模型提示词'}).locator('.category-reverse-trace-text');
+    const siblingText=await sibling.innerText();
+    assert.equal(siblingText,item.trace.submittedPrompt);
+    assert.equal(await isExpanded(),true);
+    await grant(output,{traceRights:{...grantRecord.value.traceRights,returnedDescription:['view','save-with-asset']},grantRevision:3});
+    await returnedRow.getByText(marker,{exact:true}).waitFor();
+    assert.equal(await isExpanded(),true);
+    await grant(output,{traceRights:{...grantRecord.value.traceRights,returnedDescription:[]},grantRevision:4});
+    const revokedAt=Date.now();
+    const afterLiveRevocation=await snapshot();
+    await returnedRow.getByText('受限',{exact:true}).waitFor();
+    activeRevocationMs=Date.now()-revokedAt;
+    assert.equal(await isExpanded(),true);
+    assert.equal(await itemDetails.getByText(marker,{exact:true}).count(),0);
+    assert.equal(await sibling.innerText(),siblingText);
+    assert.deepEqual(await snapshot(),afterLiveRevocation);
+   }
+   const ordered=process.env.P03_C_TRACE_ORDER==='1';
+   if(ordered){
+    await summary.click();
+    assert.equal(await itemDetails.evaluate(e=>e.open),false);
+    await grant(output,{traceRights:{...grantRecord.value.traceRights,returnedDescription:['view','save-with-asset']},grantRevision:5});
+    await holdNextMatchingRead();
+    await summary.click();
+    await tab.waitForFunction(()=>typeof window.p03cReleaseOldTrace==='function');
+    await grant(output,{traceRights:{...grantRecord.value.traceRights,returnedDescription:[]},grantRevision:6});
+    const afterOrderedRevocation=await snapshot();
+    await returnedRow.getByText('受限',{exact:true}).waitFor();
+    assert.equal(await itemDetails.evaluate(e=>e.open),true);
+    await releaseClient();
+    assert.equal(await itemDetails.getByText(marker,{exact:true}).count(),0);
+    assert.equal(await itemDetails.evaluate(e=>e.open),true);
+    assert.deepEqual(await snapshot(),afterOrderedRevocation);
+   }
+   return {actualAssetDetailReadBeforeRevocation:true,returnedDescriptionUnavailableOnReopen:true,lateAuthorizedReplyDiscarded:true,
+    ...(live?{continuouslyExpanded:true,activeRevocationMs,otherPermittedSegmentUnchanged:true}:{}),
+    ...(ordered?{olderAuthorizedReadCannotOverwriteLaterRevocationWhileExpanded:true}:{}),zeroWrites:true};
   }finally{
    await tab.evaluate(()=>window.p03cReleaseOldTrace?.()).catch(()=>{});
    await tab.close();
-   await grant(output,{traceRights:{...grantRecord.value.traceRights,returnedDescription:['view','save-with-asset']},grantRevision:2});
+   await grant(output,{traceRights:{...grantRecord.value.traceRights,returnedDescription:['view','save-with-asset']},
+    grantRevision:process.env.P03_C_TRACE_ORDER==='1'?7:process.env.P03_C_LIVE_TRACE==='1'?5:2});
   }
  });
 
