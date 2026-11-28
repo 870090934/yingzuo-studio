@@ -51,7 +51,28 @@ try{
  const stale=await send('draft.save',{target:base,previewId:p.previewId,previewDigest:p.previewDigest,operationId:randomUUID()});
  assert.ok(!stale.ok);assert.equal(stale.error,'SOURCE_STALE');assert.equal((await output()).error,'SOURCE_STALE');
  assert.equal((await read()).draftRevision,v.draftRevision);
- Object.assign(report,{exactTemplate:template.id,appliedVersion:template.version,currentVersion:revised.version,paragraphId:sourceRow.paragraphId,occurrences:1,stale:stale.error,jobs:(await ok('state')).jobs.length});
+ // The library receives the raw stored baseline even when the workspace editor displays an empty string.
+ await page.keyboard.press('Escape');
+ await page.getByRole('navigation',{name:'主导航'}).getByRole('button',{name:'专业库',exact:true}).click();
+ await button('打开方案库').click();
+ const library=page.getByRole('dialog',{name:'方案库',exact:true});
+ await library.getByRole('button',{name:'生图配方',exact:true}).click();
+ const pick=library.locator('article').filter({hasText:template.name}).getByRole('button',{name:'使用这套',exact:true});
+ await pick.click();
+ const review=page.getByRole('dialog',{name:'确认采用指定方案版本'});
+ const before=(await ok('state')).draft;assert.ok(!Object.hasOwn(before,'prompt'));
+ await review.getByRole('button',{name:'采用此版本'}).click();
+ await review.waitFor({state:'hidden',timeout:5000});
+ const after=(await ok('state')).draft;assert.ok(!Object.hasOwn(after,'prompt'));
+ await button('打开方案库').click();await library.getByRole('button',{name:'生图配方',exact:true}).click();
+ await pick.click();
+ const operation=await ok('draft.save',{...after,prompt:'并发手稿',promptEdited:true,expectedDraft:after});
+ assert.equal(operation.saved,true);
+ const confirm=review.getByRole('button',{name:'采用此版本'});
+ if(await confirm.isEnabled())await confirm.click();
+ await review.getByRole('alert').first().waitFor();
+ assert.equal((await ok('state')).draft.prompt,'并发手稿');
+ Object.assign(report,{missingPromptExactAdoption:true,concurrentDraftPreserved:true,exactTemplate:template.id,appliedVersion:template.version,currentVersion:revised.version,paragraphId:sourceRow.paragraphId,occurrences:1,stale:stale.error,jobs:(await ok('state')).jobs.length});
  assert.equal(report.jobs,0);assert.deepEqual(report.errors,[]);assert.deepEqual(report.external,[]);
  await writeFile(join(out,'browser.json'),JSON.stringify(report,null,2)+'\n');
 }finally{await browser.close();}

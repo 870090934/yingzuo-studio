@@ -13,10 +13,11 @@ import {draftSignature} from '../shared/draft-comparison';
 import {RecipeAdoptionReview} from './experience/RecipeAdoptionReview';
 function TemplatePreserve({template,onChange,disabled}:{template:Template;onChange:(patch:Partial<Template>)=>void;disabled:boolean}){const value=normalizePreserveSelection(template.preserveFrom??legacyPreserveSelection(template.preserve));const [options,setOptions]=useState(()=>preserveOptionsFor(value));return <PreserveEditor value={value} options={options} onOptionsChange={setOptions} onChange={preserveFrom=>onChange({preserveFrom,preserve:[...new Set([...preserveFrom.identity,...preserveFrom.reference])]})} disabled={disabled} mode={template.mode}/>;}
 export function blankTemplate(kind:Template['kind']):Template{return {id:'',kind,name:'',description:'',category:'自定义',instruction:'',preserve:[],change:[],variables:[],mode:'reference',count:1,ratio:'3:4',batch:'variants',identityStrategy:'inherit',version:0,sortOrder:0,isDefault:false,createdAt:0,updatedAt:0};}
-export function Templates({state,notify,initialKind='reverse',initialTemplate,initialInspection,onUseRecipe,onUseBody,onUseExact,onScheme}:{
+export function Templates({state,notify,initialKind='reverse',initialTemplate,initialInspection,onUseRecipe,onUseBody,onUseExact,onScheme,persistedDraft}:{
  state:AppState;notify:(text:string,error?:boolean)=>void;initialKind?:Template['kind'];initialTemplate?:Template;initialInspection?:RecipeIdentity;
  onScheme?:(id:string)=>void;onUseRecipe?:(id:string)=>Promise<void>;onUseBody?:(id:string)=>Promise<void>;
  onUseExact?:(identity:RecipeIdentity,expectedDraft:WorkbenchDraft)=>Promise<void>;
+ persistedDraft?:WorkbenchDraft;
 }){
  const [kind,setKind]=useState(initialKind);const [edit,setEdit]=useState<Template|undefined>(initialTemplate);const [query,setQuery]=useState('');const [busy,setBusy]=useState(false);const fileInput=useRef<HTMLInputElement>(null);
  const [inspection,setInspection]=useState<RecipeIdentity|undefined>(initialInspection);
@@ -44,13 +45,13 @@ export function Templates({state,notify,initialKind='reverse',initialTemplate,in
  function selectTemplate(template:Template){
   if(!onUseExact){if(useTemplate)void perform(()=>useTemplate(template.id));return;}
   const selected=template.kind==='body'?state.draft.inputs?.bodyTemplateId:state.draft.inputs?.generationRecipeId;
-  setAdoption({target:structuredClone(template),expectedDraft:structuredClone(state.draft),
+  setAdoption({target:structuredClone(template),expectedDraft:structuredClone(persistedDraft??state.draft),
    prior:state.templates.find(item=>item.id===selected&&!item.deletedAt)});
  }
  const adoptionInvalid=adoption&&(!state.templates.some(item=>item.id===adoption.target.id&&
   item.kind===adoption.target.kind&&item.version===adoption.target.version&&!item.deletedAt)
   ?'此方案版本已变化或已移除，请回到方案库重新选择。'
-  :draftSignature(adoption.expectedDraft)!==draftSignature(state.draft)?'当前工作台已变化，请重新核对差异。':undefined);
+  :draftSignature(adoption.expectedDraft)!==draftSignature(persistedDraft??state.draft)?'当前工作台已变化，请重新核对差异。':undefined);
  const save=async(copy=false,use=false)=>{if(!edit)return;await perform(()=>review(edit,async()=>{const preserveFrom=normalizePreserveSelection(edit.preserveFrom??legacyPreserveSelection(edit.preserve));const t={...edit,preserveFrom,preserve:[...new Set([...preserveFrom.identity,...preserveFrom.reference])],batch:edit.batch??'variants',...(copy?{id:'',isDefault:false}: {})};await validateCurrentTemplate(t);const saved=await rpc<Template>('template.save',{template:t});if(use&&useTemplate)await useTemplate(saved.id);setEdit(undefined);notify(copy?'已另存为新方案':'方案已保存，历史任务保留原版本');}));};
  if(inspection)return <RecipeInspection identity={inspection} templates={state.templates} onBack={()=>setInspection(undefined)}/>;
  if(history){
