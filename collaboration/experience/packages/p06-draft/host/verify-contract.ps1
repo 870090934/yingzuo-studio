@@ -31,6 +31,10 @@ if ($seen.history.value.frozen.origin.draftRevision -ge $seen.history.value.draf
 if ($seen.history.value.composed.text -ceq $seen.history.value.frozen.text) { throw 'Wrong current preview in fixture' }
 if ($seen.evidence.value.original.paragraphs[0].participates -or $seen.evidence.value.frozen.text.Contains($seen.legacy.value.paragraphs[0].currentText)) { throw 'Excluded original leaked' }
 if ($seen.evidence.value.sent.state -cne 'unknown') { throw 'Local preparation promoted to sent' }
+$joined = $seen['two-sources-one-emission'].value
+if ($joined.composed.lineage.Count -ne 1 -or $joined.composed.lineage[0].contributors.Count -ne 2) { throw 'Contributors lost or duplicate emission' }
+if ($seen.partial.value.sent.proof.jobId -cne $seen.partial.value.frozen.jobId) { throw 'Wrong original job' }
+if ($seen.other.value.draftId -ceq $seen.legacy.value.draftId) { throw 'Different drafts must retain distinct addresses' }
 $legacy = (LocalText 'legacy-examples.json') | ConvertFrom-Json -AsHashtable
 foreach ($case in $legacy) {
   $json = [Convert]::FromBase64String($case.preservedUtf8)

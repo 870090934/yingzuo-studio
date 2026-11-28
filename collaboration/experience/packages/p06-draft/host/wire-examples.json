@@ -2170,5 +2170,392 @@
         "operationId": "create-A"
       }
     }
+  },
+  {
+    "id": "legacy-absent",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "readLegacy",
+      "ok": true,
+      "result": null
+    }
+  },
+  {
+    "id": "current-as-sent-or-frozen",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "readCurrentEvidence",
+      "ok": true,
+      "result": {
+        "draftId": "draft-A",
+        "scope": {
+          "kind": "single"
+        },
+        "draftRevision": 0,
+        "original": {
+          "paragraphs": [
+            {
+              "paragraphId": "p-legacy",
+              "paragraphRevision": 0,
+              "source": {
+                "kind": "unknown"
+              },
+              "originalText": "  原稿\r\n第二行💡  ",
+              "currentText": "  原稿\r\n第二行💡  ",
+              "manuallyEdited": false,
+              "locked": false,
+              "participates": false,
+              "state": "active"
+            },
+            {
+              "paragraphId": "p-light",
+              "paragraphRevision": 0,
+              "source": {
+                "kind": "professional",
+                "owner": "lighting",
+                "objectId": "synth-light",
+                "version": 4,
+                "contributionKey": "layer-A/LH"
+              },
+              "originalText": "柔光",
+              "currentText": "柔光",
+              "manuallyEdited": false,
+              "locked": false,
+              "participates": true,
+              "state": "active"
+            }
+          ],
+          "editor": {
+            "mode": "structured"
+          }
+        },
+        "composed": {
+          "text": "柔光",
+          "lineage": [
+            {
+              "paragraphId": "p-light",
+              "paragraphRevision": 0,
+              "source": {
+                "kind": "professional",
+                "owner": "lighting",
+                "objectId": "synth-light",
+                "version": 4,
+                "contributionKey": "layer-A/LH"
+              }
+            }
+          ]
+        },
+        "preflight": {
+          "text": "柔光",
+          "images": [
+            {
+              "assetId": "synthetic-asset",
+              "role": "source",
+              "ordinal": 1
+            }
+          ],
+          "previewId": "preview-A",
+          "inputDigest": "abababababababababababababababababababababababababababababababab",
+          "route": "fixture",
+          "inputs": {
+            "panelPrompt": false,
+            "recipe": false,
+            "extraPrompt": false,
+            "sourceImages": true,
+            "identityImages": false,
+            "sourceVersions": [
+              {
+                "owner": "lighting",
+                "objectId": "synth-light",
+                "version": 4
+              }
+            ],
+            "orderedAssets": [
+              {
+                "ordinal": 1,
+                "assetId": "synthetic-asset",
+                "role": "source",
+                "bytesSha256": "afafafafafafafafafafafafafafafafafafafafafafafafafafafafafafafaf"
+              }
+            ],
+            "evidenceDigest": "acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac"
+          }
+        },
+        "frozen": {
+          "text": "柔光",
+          "images": [
+            {
+              "assetId": "synthetic-asset",
+              "role": "source",
+              "ordinal": 1
+            }
+          ],
+          "origin": {
+            "draftId": "draft-A",
+            "scope": {
+              "kind": "single"
+            },
+            "draftRevision": 0
+          },
+          "jobId": "job-A",
+          "route": "fixture",
+          "inputDigest": "abababababababababababababababababababababababababababababababab",
+          "lineage": [
+            {
+              "paragraphId": "p-light",
+              "paragraphRevision": 0,
+              "source": {
+                "kind": "professional",
+                "owner": "lighting",
+                "objectId": "synth-light",
+                "version": 4,
+                "contributionKey": "layer-A/LH"
+              }
+            }
+          ],
+          "inputs": {
+            "panelPrompt": false,
+            "recipe": false,
+            "extraPrompt": false,
+            "sourceImages": true,
+            "identityImages": false,
+            "sourceVersions": [
+              {
+                "owner": "lighting",
+                "objectId": "synth-light",
+                "version": 4
+              }
+            ],
+            "orderedAssets": [
+              {
+                "ordinal": 1,
+                "assetId": "synthetic-asset",
+                "role": "source",
+                "bytesSha256": "afafafafafafafafafafafafafafafafafafafafafafafafafafafafafafafaf"
+              }
+            ],
+            "evidenceDigest": "acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac"
+          }
+        },
+        "sent": {
+          "state": "unknown",
+          "reason": "no-receipt"
+        }
+      }
+    }
+  },
+  {
+    "id": "two-sources-one-emission",
+    "schema": "data",
+    "valid": true,
+    "value": {
+      "draftId": "draft-A",
+      "scope": {
+        "kind": "single"
+      },
+      "draftRevision": 0,
+      "original": {
+        "paragraphs": [
+          {
+            "paragraphId": "p-legacy",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "unknown"
+            },
+            "originalText": "  原稿\r\n第二行💡  ",
+            "currentText": "  原稿\r\n第二行💡  ",
+            "manuallyEdited": false,
+            "locked": false,
+            "participates": false,
+            "state": "active"
+          },
+          {
+            "paragraphId": "p-light",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "professional",
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4,
+              "contributionKey": "layer-A/LH"
+            },
+            "originalText": "柔光",
+            "currentText": "柔光",
+            "manuallyEdited": false,
+            "locked": false,
+            "participates": true,
+            "state": "active",
+            "contributors": [
+              {
+                "kind": "professional",
+                "owner": "lighting",
+                "objectId": "synth-light",
+                "version": 4,
+                "contributionKey": "layer-A/LH"
+              },
+              {
+                "kind": "adoptedAdvice",
+                "owner": "lighting",
+                "objectId": "director-proposal-A",
+                "version": 4,
+                "contributionKey": "layer-A/LH",
+                "receiptId": "receipt-real-in-fixture"
+              }
+            ]
+          }
+        ],
+        "editor": {
+          "mode": "structured"
+        }
+      },
+      "composed": {
+        "text": "柔光",
+        "lineage": [
+          {
+            "paragraphId": "p-light",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "professional",
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4,
+              "contributionKey": "layer-A/LH"
+            },
+            "contributors": [
+              {
+                "kind": "professional",
+                "owner": "lighting",
+                "objectId": "synth-light",
+                "version": 4,
+                "contributionKey": "layer-A/LH"
+              },
+              {
+                "kind": "adoptedAdvice",
+                "owner": "lighting",
+                "objectId": "director-proposal-A",
+                "version": 4,
+                "contributionKey": "layer-A/LH",
+                "receiptId": "receipt-real-in-fixture"
+              }
+            ]
+          }
+        ]
+      },
+      "preflight": {
+        "text": "柔光",
+        "images": [
+          {
+            "assetId": "synthetic-asset",
+            "role": "source",
+            "ordinal": 1
+          }
+        ],
+        "previewId": "preview-A",
+        "inputDigest": "abababababababababababababababababababababababababababababababab",
+        "route": "fixture",
+        "inputs": {
+          "panelPrompt": false,
+          "recipe": false,
+          "extraPrompt": false,
+          "sourceImages": true,
+          "identityImages": false,
+          "sourceVersions": [
+            {
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4
+            }
+          ],
+          "orderedAssets": [
+            {
+              "ordinal": 1,
+              "assetId": "synthetic-asset",
+              "role": "source",
+              "bytesSha256": "afafafafafafafafafafafafafafafafafafafafafafafafafafafafafafafaf"
+            }
+          ],
+          "evidenceDigest": "acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac"
+        }
+      },
+      "frozen": {
+        "text": "柔光",
+        "images": [
+          {
+            "assetId": "synthetic-asset",
+            "role": "source",
+            "ordinal": 1
+          }
+        ],
+        "origin": {
+          "draftId": "draft-A",
+          "scope": {
+            "kind": "single"
+          },
+          "draftRevision": 0
+        },
+        "jobId": "job-A",
+        "route": "fixture",
+        "inputDigest": "abababababababababababababababababababababababababababababababab",
+        "lineage": [
+          {
+            "paragraphId": "p-light",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "professional",
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4,
+              "contributionKey": "layer-A/LH"
+            },
+            "contributors": [
+              {
+                "kind": "professional",
+                "owner": "lighting",
+                "objectId": "synth-light",
+                "version": 4,
+                "contributionKey": "layer-A/LH"
+              },
+              {
+                "kind": "adoptedAdvice",
+                "owner": "lighting",
+                "objectId": "director-proposal-A",
+                "version": 4,
+                "contributionKey": "layer-A/LH",
+                "receiptId": "receipt-real-in-fixture"
+              }
+            ]
+          }
+        ],
+        "inputs": {
+          "panelPrompt": false,
+          "recipe": false,
+          "extraPrompt": false,
+          "sourceImages": true,
+          "identityImages": false,
+          "sourceVersions": [
+            {
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4
+            }
+          ],
+          "orderedAssets": [
+            {
+              "ordinal": 1,
+              "assetId": "synthetic-asset",
+              "role": "source",
+              "bytesSha256": "afafafafafafafafafafafafafafafafafafafafafafafafafafafafafafafaf"
+            }
+          ],
+          "evidenceDigest": "acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac"
+        }
+      },
+      "sent": {
+        "state": "unknown",
+        "reason": "no-receipt"
+      }
+    }
   }
 ]

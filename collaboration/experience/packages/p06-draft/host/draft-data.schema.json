@@ -251,6 +251,14 @@
             "removed",
             "detached"
           ]
+        },
+        "contributors": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/source"
+          }
         }
       },
       "required": [
@@ -399,6 +407,14 @@
         },
         "source": {
           "$ref": "#/$defs/source"
+        },
+        "contributors": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/source"
+          }
         }
       },
       "required": [
@@ -730,6 +746,40 @@
                         "properties": {
                           "imagesComplete": {
                             "const": false
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "state": {
+                        "const": "partial"
+                      }
+                    }
+                  },
+                  "then": {
+                    "anyOf": [
+                      {
+                        "properties": {
+                          "text": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      {
+                        "properties": {
+                          "images": {
+                            "minItems": 1
+                          }
+                        }
+                      },
+                      {
+                        "properties": {
+                          "imagesComplete": {
+                            "const": true
                           }
                         }
                       }

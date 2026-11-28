@@ -4,7 +4,7 @@
 
 - [数据 Schema](draft-data.schema.json) 定义一个作用域的稿件或五层证据投影。[字段字典](字段字典与证据.md) 定义来源、锁、参与、版本和证据强度。
 - [操作 Schema](draft-operations.schema.json) 定义请求与成功或失败回包。它通过相对引用依赖同目录的数据 Schema。[操作、事务与回退](操作与回退.md) 定义跨记录约束；单条 JSON 形状通过不能证明 CAS、授权、事务或实际发送。
-- [请求与回复正反例](wire-examples.json) 及 [四份旧档原件](legacy-examples.json) 全为合成数据。[校验脚本](verify-contract.ps1) 从本目录加载两份 Draft 2020-12 Schema，以本地引用解析验证，无网络、数据库或产品启动。运行 `pwsh -NoProfile -File ./verify-contract.ps1`。本次 35 个合法载荷获接受、13 个非法载荷被拒绝；四份旧档逐一核对原始 UTF-8 摘要和字段。另检查排除段、冻结不变、原收据与撤销关联。产品回归仍按上级 ED-01～20 登记。
+- [请求与回复正反例](wire-examples.json) 及 [四份旧档原件](legacy-examples.json) 全为合成数据。[校验脚本](verify-contract.ps1) 从本目录加载两份 Draft 2020-12 Schema，以本地引用解析验证，无网络、数据库或产品启动。运行 `pwsh -NoProfile -File ./verify-contract.ps1`。本次 37 个合法载荷获接受、14 个非法载荷被拒绝；四份旧档逐一核对原始 UTF-8 摘要和字段。另检查排除段、冻结不变、原收据与撤销关联。产品回归仍按上级 ED-01～20 登记。
 - 工作流与合成规则由[作用域原岗](../scope/README.md)及[专业编译原岗](../professional/专业编译与来源.md)维护。原始引用、免费/收费授权及实际发送的权限分别取自相应宿主。本合同提供稳定地址与读取结果，不接管专业配置、模板、人物卡、生成或计费。
 
 ## 固定源码定位

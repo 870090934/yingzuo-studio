@@ -1260,6 +1260,77 @@
               "reason"
             ]
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "target": {
+                "const": "paragraph"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "before": {
+                "oneOf": [
+                  {
+                    "$ref": "draft-data.schema.json#/$defs/paragraph"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "after": {
+                "oneOf": [
+                  {
+                    "$ref": "draft-data.schema.json#/$defs/paragraph"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "target": {
+                "const": "editor"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "before": {
+                "$ref": "draft-data.schema.json#/$defs/editor"
+              },
+              "after": {
+                "$ref": "draft-data.schema.json#/$defs/editor"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "target": {
+                "const": "clearIntent"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "before": {
+                "type": "boolean"
+              },
+              "after": {
+                "type": "boolean"
+              }
+            }
+          }
         }
       ]
     },
