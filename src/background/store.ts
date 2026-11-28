@@ -40,7 +40,16 @@ export class Store {
    if(finalChecks.length){const last=tx.objectStore(ops[0].table).count();last.onsuccess=()=>{
     if(!pendingContent){try{for(const check of finalChecks)check();}catch(e){failure=e;tx.abort();}}
    };}
-   tx.oncomplete=()=>resolve();tx.onerror=()=>{if(!awaitAbortEvidence)reject(failure??(tx.error?.name==='QuotaExceededError'?new Error('本地资料库空间不足，请导出备份并清理回收站'):tx.error));};tx.onabort=()=>reject(failure??(awaitAbortEvidence?new Error('DRAFT_TRANSACTION_ROLLED_BACK'):tx.error??new Error('资料库事务中断')));});
+   tx.oncomplete=()=>resolve();
+   // A pending request can report an error before the transaction has its final
+   // abort reason. Wait for rollback so callers never receive a null failure.
+   tx.onabort=()=>{
+    if(failure!=null){reject(failure);return;}
+    if(awaitAbortEvidence){reject(new Error('DRAFT_TRANSACTION_ROLLED_BACK'));return;}
+    if(tx.error?.name==='QuotaExceededError'){reject(new Error('本地资料库空间不足，请导出备份并清理回收站'));return;}
+    reject(tx.error??new Error('资料库事务中断，请重新核对后重试'));
+   };
+  });
  }
  async saveAsset(asset:Asset):Promise<void>{const {blob,thumb,...meta}=asset;await this.write([{table:'assets',value:meta},{table:'images',value:{id:meta.id,blob,thumb}}]);}
  async asset(id:string):Promise<Asset|undefined>{const [meta,img]=await Promise.all([this.get('assets',id),this.get('images',id)]);return meta&&img?{...meta,...img}:undefined;}
