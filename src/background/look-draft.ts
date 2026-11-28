@@ -21,8 +21,24 @@ const workerEpoch=crypto.randomUUID();
 interface Intent {creationKey:string;requestId:string;action:Operation['action'];signature:string;worker:string}
 export interface Ledger extends LocalValues {
  schema:2; creationKey:string; revision:number; epoch:string; promptEditRevision?:number;
+ // Revision watermark permits conservative reads after older writers update the ledger.
+ paragraphSourceWrites?:{revision:number;lighting:number;camera_variation:number};
  journal:Entry[]; pending:Intent[]; results:{signature:string;outcome:Outcome}[];
  keys:Record<string,{generation:string; origin:Origin|null; owner:Owner}>;
+}
+const paragraphOwners=['lighting','camera_variation'] as const;
+export type ParagraphOwner=typeof paragraphOwners[number];
+export function paragraphSourceRevision(ledger:Ledger,owner:ParagraphOwner){
+  const writes=ledger.paragraphSourceWrites;
+  return writes?.revision===ledger.revision?writes[owner]:ledger.revision;
+}
+function trackParagraphSources(old:Ledger,next:Ledger,switched:boolean){
+  const writes={revision:next.revision,lighting:0,camera_variation:0};
+  for(const owner of paragraphOwners){
+    const block=(state:Ledger)=>state.draft.inputs?.parameters?.find(item=>item.id===owner);
+    writes[owner]=switched||!same(block(old),block(next))?next.revision:paragraphSourceRevision(old,owner);
+  }
+  return writes;
 }
 type Legacy={get(key:string|string[]):Promise<Record<string,any>>;set(values:Record<string,unknown>):Promise<unknown>};
 export function effectiveBlocks(value:LocalValues){
@@ -125,6 +141,7 @@ export class LookDraft {
    const switched=old.draft.sourceId!==next.draft.sourceId||old.prefs.quick.characterId!==next.prefs.quick.characterId;
    if(switched)next.epoch=crypto.randomUUID();
    ++next.revision;
+   next.paragraphSourceWrites=trackParagraphSources(old,next,switched);
    if(old.draft.sourceId!==next.draft.sourceId||old.draft.prompt!==next.draft.prompt||old.draft.promptSourceId!==next.draft.promptSourceId){
     next.promptEditRevision=next.revision;
    }

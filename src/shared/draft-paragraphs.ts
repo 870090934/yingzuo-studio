@@ -1,11 +1,11 @@
 // Paragraph identity is scoped by the parent draft and target. Array order is display order.
 export type ParagraphSource =
  | {kind:'manual'|'unknown'}
- | {kind:'reverse'|'professional';objectId:string;version:string;contributionKey:string};
+ | {kind:'reverse'|'professional';objectId:string;version:string;contributionKey:string;generation?:number};
 export interface DraftParagraph {
  paragraphId:string; paragraphRevision:number; source:ParagraphSource;
  originalText:string; currentText:string; manuallyEdited:boolean; locked:boolean; participates:boolean;
- state:'active'|'removed'|'detached'; latestText?:string; latestVersion?:string; sourcePresent?:boolean;
+ state:'active'|'removed'|'detached'; latestText?:string; latestVersion?:string; latestGeneration?:number; sourcePresent?:boolean;
 }
 export interface ParagraphEditor {
  paragraphs:DraftParagraph[]; clearIntent:boolean; participates:boolean;

@@ -8,7 +8,7 @@ import {compileParagraphOutput} from './paragraph-output';
 import {editorText,effectiveText,type ParagraphEditor} from '../shared/draft-paragraphs';
 import {applyParagraph,asFullText,fromLegacy,undoParagraph,updateSources,validateParagraph,validateSize,type Contribution} from './paragraph-edit';
 import type {AssetMeta,Job} from '../shared/types';
-import {lookDraftId,type Ledger} from './look-draft';
+import {lookDraftId,paragraphSourceRevision,type ParagraphOwner,type Ledger} from './look-draft';
 import type {JobManager} from './jobs';
 import type {Store} from './store';
 
@@ -162,18 +162,19 @@ export class DraftTargets {
  }
  close(document:string){this.active.delete(document);for(const [k,p] of this.previews)if(p.document===document)this.previews.delete(k);}
  private selected(target:DraftTarget,document:string){const selection=this.active.get(document);if(!selection?.verified||selection.key!==draftSignature({draftId:target.draftId,scope:target.scope}))fail('SCOPE_MISMATCH');return selection;}
- private async approvedBlocks(d:RecordDraft,scope:DraftScope,guards:Writes):Promise<Contribution[]>{
+ private async approvedBlocks(d:RecordDraft,scope:DraftScope,guards:Writes,bound:{ledgerId:string;revision:number}[]):Promise<Contribution[]>{
   if(scope.kind==='localEdit'||scope.kind==='seriesShot')fail('SOURCE_UNMAPPED');
   const ledger=(await this.db.get('meta',lookDraftId))?.value as Ledger|undefined;
   if(!ledger||!d.sourceId||ledger.draft.sourceId!==d.sourceId||isSeries(scope)&&d.ledgerId!==ledger.creationKey)fail('SOURCE_UNMAPPED');
   const approved=(l:Ledger)=>l.draft.inputs?.parameters?.filter(p=>p.id==='lighting'||p.id==='camera_variation')??[];
   const blocks=approved(ledger),basis=draftSignature(blocks);
+  bound.push({ledgerId:ledger.creationKey,revision:ledger.revision});
   guards.push({table:'meta',id:lookDraftId,update:r=>{
    const now=r?.value as Ledger|undefined;
    if(now?.creationKey!==ledger.creationKey||now.revision!==ledger.revision||now.draft.sourceId!==d.sourceId||draftSignature(approved(now))!==basis)fail('SOURCE_STALE');
   }});
   if(currentEditor(d,scope).paragraphs.some(p=>p.source.kind==='professional'&&p.source.objectId!==ledger.creationKey))fail('SOURCE_STALE');
-  return Promise.all(blocks.map(async b=>({source:{kind:'professional' as const,objectId:ledger.creationKey,version:await sha256(new TextEncoder().encode(draftSignature(b)!)),contributionKey:b.id},text:b.text})));
+  return Promise.all(blocks.map(async b=>({source:{kind:'professional' as const,objectId:ledger.creationKey,version:await sha256(new TextEncoder().encode(draftSignature(b)!)),contributionKey:b.id,generation:paragraphSourceRevision(ledger,b.id as ParagraphOwner)},text:b.text})));
  }
  private async reverseSource(d:RecordDraft,scope:DraftScope,jobId:string,guards:Writes,requireInitialRevision:boolean):Promise<Contribution>{
   const original=await this.db.get('jobs',id(jobId));
@@ -207,12 +208,14 @@ export class DraftTargets {
    result={text:show?effectiveText({...globalEditor,paragraphs:globalEditor.paragraphs.filter(p=>p.source.kind!=='professional')}):'',participates:globalEditor.participates,outputs,compiled:outputs.map(o=>o.compiled).join('\n\n')};
   }else result=await compile(scope);
   const currentLedger=await storedHost(),currentHost=currentLedger??await this.initialLedger();
-  if(ledgerId!==currentLedger?.creationKey||!equal(host.draft,currentHost.draft)||!equal(host.prefs,currentHost.prefs))fail('SOURCE_STALE');
+  if(originalLedger?.revision!==currentLedger?.revision||ledgerId!==currentLedger?.creationKey||!equal(host.draft,currentHost.draft)||!equal(host.prefs,currentHost.prefs))fail('SOURCE_STALE');
   const latest=await this.row(target.draftId);await this.sourceGuards(latest,scope);visit();if(latest.revision!==d.revision)fail('STALE_DRAFT');return result;
  }
  private async effect(binding:DraftBinding,change:DraftChange,seed:string){
   validateChange(change);const scope=scopeOf(binding.scope),d=await this.row(binding.draftId);
   const {guards}=await this.sourceGuards(d,scope);
+  const sourceBasis:{ledgerId:string;revision:number}[]=[];
+  const approved=()=>this.approvedBlocks(d,scope,guards,sourceBasis);
   if(binding.draftRevision!==d.revision)fail('STALE_DRAFT');
   const cell=d.cells[slot(scope)]??{}, inherited=scope.kind==='seriesShot'&&d.cells.root?.locked;
   let field:'locked'|'text'='text',after:string|boolean|undefined,editor:ParagraphEditor|undefined;
@@ -231,7 +234,7 @@ export class DraftTargets {
       if(!('objectId' in source)||p.state!=='active')continue;
       const old=current.paragraphs.find(row=>row.paragraphId===p.paragraphId);
       if(old?.state==='active'&&old.participates&&!current.clearIntent&&equal(old.source,source))continue;
-      const available=source.kind==='reverse'?[await this.reverseSource(d,scope,source.objectId,guards,false)]:(blocks??=await this.approvedBlocks(d,scope,guards));
+      const available=source.kind==='reverse'?[await this.reverseSource(d,scope,source.objectId,guards,false)]:(blocks??=await approved());
       if(!available.some(item=>equal(item.source,source)))fail('SOURCE_STALE');
      }
     }
@@ -250,13 +253,14 @@ export class DraftTargets {
    const a=change.intent;
    if((inherited||cell.locked)&&['sync','adoptReverse','restoreAuto'].includes(a.action))fail('LOCKED');
    let sources:Contribution[]|undefined;
-   if(a.action==='sync')sources=await this.approvedBlocks(d,scope,guards);
+   if(a.action==='sync')sources=await approved();
    if(a.action==='adoptReverse')sources=[await this.reverseSource(d,scope,a.jobId,guards,false)];
    if(a.action==='restoreAuto'||a.action==='restore'){
     const p=current.paragraphs.find(p=>p.paragraphId===a.paragraphId);
     if(p&&'objectId' in p.source){
-     sources=p.source.kind==='reverse'?[await this.reverseSource(d,scope,p.source.objectId,guards,false)]:await this.approvedBlocks(d,scope,guards);
-     if(a.action==='restore'&&!sources.some(s=>equal(s.source,p.source)))fail('SOURCE_STALE');
+     sources=p.source.kind==='reverse'?[await this.reverseSource(d,scope,p.source.objectId,guards,false)]:await approved();
+     const previous=p.source;
+     if(a.action==='restore'&&!sources.some(({source})=>source.kind===previous.kind&&source.objectId===previous.objectId&&source.contributionKey===previous.contributionKey&&source.version===previous.version))fail('SOURCE_STALE');
     }else if(a.action==='restoreAuto')fail('SOURCE_UNMAPPED');
    }
    editor=applyParagraph(current,a,d.revision+1,seed,sources);validateSize(editor);
@@ -279,14 +283,14 @@ export class DraftTargets {
   if(change.kind!=='text'&&change.kind!=='paragraph'&&(inherited||field==='text'&&cell.locked))fail('LOCKED');
   // A global text edit also affects every inheriting shot. A locked inheritor vetoes the whole edit.
   if(scope.kind==='seriesGlobal'&&field==='text'&&Object.entries(d.cells).some(([k,c])=>k.startsWith('shot:')&&c.text===undefined&&!c.editor&&c.locked))fail('LOCKED');
-  return {d,cell,scope,guards,field,after,editor};
+  return {d,cell,scope,guards,field,after,editor,sourceBasis};
  }
  async preview(binding:DraftBinding,change:DraftChange,document:string,checkVisit=this.capture(document)){
   checkVisit();
   if(!binding||Object.keys(binding).sort().join(',')!=='draftId,draftRevision,scope'||!Number.isSafeInteger(binding.draftRevision))fail('INVALID_REQUEST');
   const selection=this.selected(binding,document);const previewId=crypto.randomUUID();const e=await this.effect(binding,change,previewId);
   const before=e.field==='locked'?!!e.cell.locked:editorText(currentEditor(e.d,e.scope));
-  const identity=draftSignature({binding,change,cell:e.cell,after:e.after,editor:e.editor})!;
+  const identity=draftSignature({binding,change,cell:e.cell,after:e.after,editor:e.editor,sourceBasis:e.sourceBasis})!;
   const previewDigest=await sha256(new TextEncoder().encode(identity));
   const view:DraftPreview={draftId:binding.draftId,scope:e.scope,draftRevision:e.d.revision,change,before,editorAfter:e.editor,after:e.editor?editorText(e.editor):e.after??(e.field==='locked'?false:e.scope.kind==='seriesShot'?editorText(currentEditor(e.d,root(e.scope))):''),
    previewId,previewDigest};
@@ -301,7 +305,7 @@ export class DraftTargets {
   const plan=this.previews.get(previewId);if(!plan||plan.document!==document||plan.expires<=Date.now()||
    plan.view.previewDigest!==previewDigest||plan.view.draftId!==binding.draftId||!equal(plan.view.scope,binding.scope)||plan.view.draftRevision!==binding.draftRevision)fail('STALE_PREVIEW');
   const e=await this.effect(binding,plan.view.change,previewId);
-  if(draftSignature({binding,change:plan.view.change,cell:e.cell,after:e.after,editor:e.editor})!==plan.identity)fail('STALE_PREVIEW');
+  if(draftSignature({binding,change:plan.view.change,cell:e.cell,after:e.after,editor:e.editor,sourceBasis:e.sourceBasis})!==plan.identity)fail('STALE_PREVIEW');
   checkVisit();this.selected(binding,document);
   const changed=e.field==='locked'?!!e.cell.locked!==!!e.after:e.editor?!equal(currentEditor(e.d,e.scope),e.editor):e.cell.text!==e.after||!!e.cell.editor;
   const receipt:DraftReceipt={...binding,operationId,...(plan.view.change.kind==='undo'?{originalOperationId:plan.view.change.originalOperationId}:{}),kind:plan.view.change.kind==='undo'?'undo':'confirm',draftRevision:e.d.revision+(changed?1:0),changed};

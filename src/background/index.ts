@@ -241,7 +241,9 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
   if(!t||!Number.isSafeInteger(t.draftRevision)||t.draftRevision<0||Object.keys(t).sort().join(',')!=='draftId,draftRevision,scope')throw Error('SCOPE_MISMATCH');
   if(m.op==='draft.save'){
    if(Object.keys(m).some(k=>!['portraitStudio','op','target','previewId','previewDigest','operationId'].includes(k)))throw Error('INVALID_REQUEST');
-   return draftTargets.confirm(t,m.previewId,m.previewDigest,m.operationId,document,visit);
+   const receipt=await draftTargets.confirm(t,m.previewId,m.previewDigest,m.operationId,document,visit);
+   if(receipt.changed)void chrome.runtime.sendMessage({portraitStudio:1,event:'draft-target-changed'}).catch(()=>{});
+   return receipt;
   }
   if(m.request?.kind!=='reverse'||Object.keys(m.request).length!==1||Object.keys(m).some(k=>!['portraitStudio','op','target','request','operationId'].includes(k)))throw Error('INVALID_REQUEST');
   return enqueueCurrent([m.request],()=>draftTargets.reverse(t,m.operationId,document,jobs,visit));

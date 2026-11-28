@@ -35,8 +35,8 @@ export function updateSources(doc:ParagraphEditor,sources:Contribution[],family:
   if(!src&&family==='reverse')continue;
   const before=structuredClone(p);
   if(src){
-   if(p.latestVersion!==src.source.version||p.latestText!==src.text||p.sourcePresent!==true){
-    p.sourcePresent=true;p.latestText=src.text;p.latestVersion=src.source.version;
+   if(p.latestVersion!==src.source.version||p.latestGeneration!==src.source.generation||p.latestText!==src.text||p.sourcePresent!==true){
+    p.sourcePresent=true;p.latestText=src.text;p.latestVersion=src.source.version;p.latestGeneration=src.source.generation;
     if(p.state==='active'&&p.participates&&!p.locked&&!p.manuallyEdited){
      p.currentText=src.text;p.originalText=src.text;p.source=src.source;
     }
@@ -50,7 +50,7 @@ export function updateSources(doc:ParagraphEditor,sources:Contribution[],family:
  for(const s of sources){
   if(doc.paragraphs.some(p=>sourceKey(p.source)===sourceKey(s.source)))continue;
   const p=paragraph(seed+'-'+(++nextId),rev,s.source,s.text);
-  p.latestText=s.text;p.latestVersion=s.source.version;p.sourcePresent=true;doc.paragraphs.push(p);
+  p.latestText=s.text;p.latestVersion=s.source.version;p.latestGeneration=s.source.generation;p.sourcePresent=true;doc.paragraphs.push(p);
  }
  return doc;
 }
@@ -75,6 +75,12 @@ export function applyParagraph(doc:ParagraphEditor,a:ParagraphAction,rev:number,
  const before=structuredClone(p);
  if(a.action==='restore'){
   if(p.state!=='removed')fail('EDITOR_CONFLICT');
+  const live=sources?.find(s=>sourceKey(s.source)===sourceKey(p.source));
+  if(live){
+   if(p.locked&&!same(live.source,p.source))fail('LOCKED');
+   p.source=live.source;p.originalText=live.text;p.latestText=live.text;
+   p.latestVersion=live.source.version;p.latestGeneration=live.source.generation;p.sourcePresent=true;
+  }
   p.state=p.sourcePresent===false?'detached':'active';
  }else{
   if(p.state==='removed')fail('PARAGRAPH_REMOVED');
@@ -86,7 +92,7 @@ export function applyParagraph(doc:ParagraphEditor,a:ParagraphAction,rev:number,
    case 'restoreAuto':{
     const src=sources?.find(s=>sourceKey(s.source)===sourceKey(p.source));
     if(p.locked)fail('LOCKED');if(!src)fail('SOURCE_STALE');
-    p.state='active';p.manuallyEdited=false;p.sourcePresent=true;p.source=src.source;p.latestText=src.text;p.latestVersion=src.source.version;p.currentText=src.text;p.originalText=src.text;break;
+    p.state='active';p.manuallyEdited=false;p.sourcePresent=true;p.source=src.source;p.latestText=src.text;p.latestVersion=src.source.version;p.latestGeneration=src.source.generation;p.currentText=src.text;p.originalText=src.text;break;
    }
   }
  }

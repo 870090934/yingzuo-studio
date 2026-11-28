@@ -4,12 +4,12 @@ import {effectiveText,type ParagraphEditor} from '../shared/draft-paragraphs';
 import {isSeries,type DraftScope} from '../shared/draft-target';
 import {sha256} from '../shared/sha256';
 import type {CreateRequest,GenerationInputs} from '../shared/types';
-import type {LocalValues} from './look-draft';
+import {paragraphSourceRevision,type Ledger,type ParagraphOwner} from './look-draft';
 import {prepareBudget} from './prompt-budget';
 import type {Store} from './store';
 
 // Read-only composition: reuse the original owner sections, snapshot compiler and local channel budget.
-export async function compileParagraphOutput(db:Store,doc:ParagraphEditor,scope:DraftScope,sourceId:string|undefined,host:LocalValues){
+export async function compileParagraphOutput(db:Store,doc:ParagraphEditor,scope:DraftScope,sourceId:string|undefined,host:Ledger){
  const selected=scope.kind!=='localEdit'&&host.draft.sourceId===sourceId?host.draft.inputs:undefined;
  const panel={...doc,paragraphs:doc.paragraphs.filter(p=>p.source.kind!=='professional')};
  const allowed=selected?.recipe!==false&&(!selected?.generationRecipeId||selected.includePanelPrompt===true);
@@ -24,6 +24,7 @@ export async function compileParagraphOutput(db:Store,doc:ParagraphEditor,scope:
   if(p&&(p.state!=='active'||!p.participates||doc.clearIntent))continue;
   if(p?.source.kind==='professional'){
    const version=await sha256(new TextEncoder().encode(draftSignature(block)!));
+   if(p.source.generation===undefined||p.source.generation!==paragraphSourceRevision(host,block.id as ParagraphOwner))throw Error('SOURCE_STALE');
    if(version!==p.source.version||p.currentText!==block.text)throw Error('SOURCE_UNMAPPED');
   }
   parameters.push(block);

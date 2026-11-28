@@ -30,7 +30,7 @@ async function setup(){
  const act=(intent:ParagraphAction)=>save({kind:'paragraph',intent});
  async function blocks(texts:string[]){
   const row=(await db.get('meta',lookDraftId))!.value as Ledger;
-  await db.put('meta',{id:lookDraftId,value:{...row,revision:row.revision+1,draft:{...row.draft,inputs:{identity:false,source:false,decompose:false,white:false,recipe:true,useExtraPrompt:true,parameters:texts.map((text,i)=>({id:['lighting','camera_variation'][i],name:['用光','镜头'][i],text}))}}}});
+  await board.set({draft:{...row.draft,inputs:{identity:false,source:false,decompose:false,white:false,recipe:true,useExtraPrompt:true,parameters:texts.map((text,i)=>({id:['lighting','camera_variation'][i],name:['用光','镜头'][i],text}))}}});
  }
  return {db,a,service,binding,read,save,act,blocks,ledger,plan};
 }
@@ -91,14 +91,27 @@ test('来源撤回的恢复与撤销拒绝整组，确认前换源同样零写',
  const removed=await f.read(),row=removed.editor!.paragraphs[0];
  const restore:DraftChange={kind:'paragraph',intent:{action:'restore',...ref(row)}};
  const undo:DraftChange={kind:'undo',originalOperationId:op.operationId};
- for(const change of [restore,undo]){
-  await f.blocks(['光影']);const t=f.binding(await f.read());const preview=await f.service.preview(t,change,'tab');
-  await f.blocks([]);const id=crypto.randomUUID();
+ const t=f.binding(removed);
+ const previews=await Promise.all([restore,undo].map(change=>f.service.preview(t,change,'tab')));
+ await f.blocks([]);
+ for(const [i,change] of [restore,undo].entries()){
+  const preview=previews[i],id=crypto.randomUUID();
   await assert.rejects(f.service.confirm(t,preview.previewId,preview.previewDigest,id,'tab'),/SOURCE_STALE/);
   await assert.rejects(f.service.preview(t,change,'tab'),/SOURCE_STALE/);
   assert.deepEqual(await f.service.check(id,f.a),{state:'unknown'});assert.deepEqual((await f.read()).editor,removed.editor);
  }
- await f.blocks(['光影']);await f.save(restore);assert.equal((await f.read()).editor!.paragraphs[0].state,'active');await f.db.close();
+ await f.blocks(['光影']);
+ for(const preview of previews){
+  const id=crypto.randomUUID();await assert.rejects(f.service.confirm(t,preview.previewId,preview.previewDigest,id,'tab'),/SOURCE_STALE|STALE_PREVIEW/);
+  assert.deepEqual(await f.service.check(id,f.a),{state:'unknown'});
+ }
+ await assert.rejects(f.service.preview(t,undo,'tab'),/SOURCE_STALE/);
+ assert.deepEqual((await f.read()).editor,removed.editor);
+ const fresh=await f.service.preview(t,restore,'tab');
+ const rebound=fresh.editorAfter!.paragraphs[0];
+ assert.notDeepEqual(rebound.source,initial.source);assert.equal(rebound.originalText,initial.originalText);
+ await f.service.confirm(t,fresh.previewId,fresh.previewDigest,crypto.randomUUID(),'tab');
+ assert.deepEqual((await f.read()).editor!.paragraphs[0],rebound);await f.db.close();
 });
 test('普通未建账单张的有效正文只读，无临时账本身份冲突',async()=>{
  const f=await setup();await f.db.remove('meta',lookDraftId);

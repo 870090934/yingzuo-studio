@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useLayoutEffect,useRef,useState} from 'react';
 import type {DraftView} from '../shared/draft-target';
 import type {ParagraphAction} from '../shared/draft-paragraphs';
 
@@ -10,6 +10,27 @@ export function acknowledgeParagraph(key:string,id:string,text:string){
  if(edits[id]?.text!==text)return;
  delete edits[id];sessionStorage.setItem(key,JSON.stringify(edits));
 }
+function EffectiveOutput({view,readOutput}:{view:DraftView;readOutput:()=>Promise<string>}){
+ const [text,setText]=useState('');
+ const request=useRef(0);
+ useLayoutEffect(()=>{
+  const invalidate=()=>{++request.current;setText('');};
+  invalidate();
+  const changed=(message:{portraitStudio?:number;event?:string})=>{
+   if(message?.portraitStudio===1&&(message.event==='changed'||message.event==='draft-target-changed'))invalidate();
+  };
+  const events=globalThis.chrome?.runtime?.onMessage;
+  events?.addListener(changed);
+  return ()=>{++request.current;events?.removeListener(changed);};
+ },[view]);
+ async function show(){
+  const generation=++request.current;setText('');
+  let result:string;
+  try{result=await readOutput();}catch(e){result=e instanceof Error?e.message:String(e);}
+  if(generation===request.current)setText(result);
+ }
+ return <><button onClick={()=>void show()}>查看本地有效正文</button><pre aria-label="本地有效正文">{text}</pre></>;
+}
 export function ParagraphControls({view,prepare,readOutput,storageKey}:{storageKey:string;view:DraftView;prepare:(action:ParagraphAction)=>Promise<void>;readOutput:()=>Promise<string>}){
  const [,render]=useState(0);
  const fields:Record<string,LocalEdit>=JSON.parse(sessionStorage.getItem(storageKey)??'{}');
@@ -20,7 +41,7 @@ export function ParagraphControls({view,prepare,readOutput,storageKey}:{storageK
  }
  const insert=fields.new?.text??'';
  function setInsert(text:string){update('new',{text,before:'',paragraphRevision:0,draftRevision:view.draftRevision,scopeRevision});}
- const [visible,setVisible]=useState(false),[output,setOutput]=useState('');
+ const [visible,setVisible]=useState(false);
  const doc=view.editor;
  if(!doc)return null;
  return <section aria-label="段落与参与">
@@ -41,7 +62,7 @@ export function ParagraphControls({view,prepare,readOutput,storageKey}:{storageK
     const base={before:p.currentText,paragraphRevision:p.paragraphRevision,draftRevision:view.draftRevision,scopeRevision};
     return <fieldset key={p.paragraphId}><legend>段落 {index+1} · 修订 {p.paragraphRevision}</legend>
      <p>{p.source.kind==='professional'?p.source.contributionKey:p.source.kind==='reverse'?'原反推结果':p.source.kind==='manual'?'手工新增':'原稿'} · {p.state==='removed'?'已删除':p.state==='detached'?'来源已解除':p.manuallyEdited?'已手改':'已保存'} · {p.participates?'参与':'排除'}{p.locked?' · 锁定自动覆盖':''}</p>
-     <details><summary>采入原文和来源</summary><pre>{p.originalText}</pre>{'objectId' in p.source&&<p>{p.source.objectId} · {p.source.version}</p>}</details>
+     <details><summary>采入原文和来源</summary><pre>{p.originalText}</pre>{'objectId' in p.source&&<p>{p.source.objectId} · {p.source.version}{p.source.generation!==undefined?' · 来源代次 '+p.source.generation:''}</p>}</details>
      {p.latestText!==undefined&&p.latestText!==p.currentText&&<p>来源当前正文：{p.latestText}</p>}
      <label>段落正文<textarea value={retained?.text??p.currentText} onChange={e=>update(p.paragraphId,{...(retained??base),text:e.target.value})}/></label>
      {conflict&&<section aria-label="段落版本冲突"><p>编辑起点（段修订 {retained.paragraphRevision}）：{retained.before}</p><p>当前已保存：{p.currentText}</p>
@@ -57,8 +78,7 @@ export function ParagraphControls({view,prepare,readOutput,storageKey}:{storageK
      {index>0&&<button onClick={()=>{const order=doc.paragraphs.map(x=>x.paragraphId);[order[index-1],order[index]]=[order[index],order[index-1]];void prepare({action:'reorder',order});}}>上移此段</button>}
     </fieldset>;
    })}
-   <button onClick={async()=>{try{setOutput(await readOutput());}catch(e){setOutput(e instanceof Error?e.message:String(e));}}}>查看本地有效正文</button>
-   <pre aria-label="本地有效正文">{output}</pre>
+   <EffectiveOutput view={view} readOutput={readOutput}/>
   </>}
  </section>;
 }
