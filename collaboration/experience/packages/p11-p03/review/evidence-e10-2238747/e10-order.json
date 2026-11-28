@@ -1,0 +1,62 @@
+{
+  "candidate": "2238747f01465797f9586467369bffc606c18eee",
+  "product": "31351a7de0aeb8652dac9d379c00729428c357ee",
+  "evidenceLayer": "Fixed JobManager, synthetic data, Fake IndexedDB and local bridge",
+  "stages": [
+    {
+      "kind": "white",
+      "frozenIds": [
+        "asset_external_1"
+      ],
+      "dispatchedKeys": [
+        "asset_external_1"
+      ]
+    },
+    {
+      "kind": "generate",
+      "frozenIds": [
+        "asset_external_1",
+        "05babdb1-5fe1-4e5c-9d2d-a0452475942b",
+        "asset_identity_stays"
+      ],
+      "fixtureIds": [
+        "asset_external_1",
+        "asset_white_from_this_pipeline",
+        "asset_identity_stays"
+      ],
+      "dispatchedKeys": [
+        "asset_external_1",
+        "asset_white_from_this_pipeline",
+        "asset_identity_stays"
+      ],
+      "attachmentOrder": [
+        {
+          "id": "asset_external_1",
+          "fixtureKey": "asset_external_1",
+          "ordinal": 1,
+          "role": "source",
+          "roleInPrompt": "第1张图是画面参考"
+        },
+        {
+          "id": "05babdb1-5fe1-4e5c-9d2d-a0452475942b",
+          "fixtureKey": "asset_white_from_this_pipeline",
+          "ordinal": 2,
+          "role": "source",
+          "roleInPrompt": "第2张图是白模图，用于姿势"
+        },
+        {
+          "id": "asset_identity_stays",
+          "fixtureKey": "asset_identity_stays",
+          "ordinal": 3,
+          "role": "identity",
+          "roleInPrompt": "第3张图是人物原照，用于核对同一人物的核心面部特征"
+        }
+      ]
+    }
+  ],
+  "oldWhiteExcluded": true,
+  "dependencyResultUsed": true,
+  "localDispatches": 2,
+  "jobs": 2,
+  "externalAssetAttachmentImplemented": false
+}
