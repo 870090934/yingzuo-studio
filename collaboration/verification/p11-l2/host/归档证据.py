@@ -24,7 +24,7 @@ def git(*args):
 
 # git archive can substitute line endings according to attributes.
 verified = 0
-for record in git('ls-tree','-rz',sha,'--','src','native','tests','scripts','package-lock.json','package.json','tsconfig.json','extension-public-key.txt').split(b'\0'):
+for record in git('ls-tree','--full-tree','-rz',sha,'--','src','native','tests','scripts','package-lock.json','package.json','tsconfig.json','extension-public-key.txt').split(b'\0'):
     if not record:
         continue
     entry,name = record.split(b'\t',1)
@@ -34,6 +34,7 @@ for record in git('ls-tree','-rz',sha,'--','src','native','tests','scripts','pac
     blob_id = entry.split()[-1].decode()
     assert blob_id in {git_blob(data),git_blob(data.replace(b'\r\n',b'\n'))},name
     verified += 1
+assert verified > 0, '未找到受测提交的源码对象'
 
 taps = {}
 for name in ['full','p06']:
