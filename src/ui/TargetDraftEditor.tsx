@@ -5,9 +5,14 @@ import {isSeries} from '../shared/draft-target';
 import {rpc} from './api';
 
 type Choice=DraftTarget&{name:string};
-type Pending={operationId:string;target?:DraftTarget};
+type Pending={operationId:string;target?:DraftTarget;textEdit?:boolean};
 const pendingKey='p06.s1.pending';
 const currentKey='p06.s1.current';
+type BufferEntry={base:DraftBinding;before:string;text:string};
+function bufferKey(t:DraftTarget){
+ const s=t.scope;
+ return 'p06.s1.buffer.'+JSON.stringify([t.draftId,s.kind,isSeries(s)?s.planId:undefined,s.kind==='seriesShot'?s.shotId:undefined,s.kind==='localEdit'?s.creationId:undefined]);
+}
 function cached<T>(key:string):T|undefined{
  try{return JSON.parse(sessionStorage.getItem(key)??'null')??undefined;}catch{return undefined;}
 }
@@ -19,6 +24,7 @@ const messages:Record<string,string>={STALE_DRAFT:'草稿已被其他窗口修�
 export function TargetDraftEditor({state}:{state:AppState}){
  const [choices,setChoices]=useState<Choice[]>([]),[view,setView]=useState<DraftView>(),[name,setName]=useState('');
  const [kind,setKind]=useState<'single'|'seriesGlobal'|'localEdit'>('single'),[parent,setParent]=useState('');
+ const [buffer,setBuffer]=useState<BufferEntry>();
  const [text,setText]=useState(''),[preview,setPreview]=useState<DraftPreview>(),[last,setLast]=useState<DraftReceipt>();
  const [pending,setPending]=useState(()=>cached<Pending>(pendingKey)),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
  const epoch=useRef(0),running=useRef(false),mounted=useRef(true);
@@ -27,7 +33,7 @@ export function TargetDraftEditor({state}:{state:AppState}){
   if(!mounted.current)return;const sequence=++epoch.current;setPreview(undefined);setLast(undefined);
   const next=await request<DraftView>('read',{target:address(t)});
   if(sequence!==epoch.current)return;
-  setView(next);setLast(next.lastChange);setText(next.text);sessionStorage.setItem(currentKey,JSON.stringify(address(next)));
+  const retained=cached<BufferEntry>(bufferKey(next));setView(next);setLast(next.lastChange);setBuffer(retained);setText(retained?.text??next.text);sessionStorage.setItem(currentKey,JSON.stringify(address(next)));
  }
  useEffect(()=>{
   let live=true;mounted.current=true;
@@ -44,12 +50,13 @@ export function TargetDraftEditor({state}:{state:AppState}){
  }
  async function complete(receipt:DraftReceipt){
   if(!mounted.current)return;
+  if(receipt.kind==='confirm'&&cached<Pending>(pendingKey)?.textEdit)sessionStorage.removeItem(bufferKey(receipt));
   clearPending();setChoices(await request<Choice[]>('list'));await select(receipt);if(receipt.changed&&receipt.kind==='confirm')setLast(receipt);
   setMessage('已核对原操作 '+receipt.operationId+'，草稿修订 '+receipt.draftRevision);
  }
  async function write(t:DraftTarget|undefined,send:(id:string)=>Promise<DraftReceipt>){
   if(cached<Pending>(pendingKey))return;
-  const p={target:t&&address(t),operationId:crypto.randomUUID()};
+  const p={target:t&&address(t),operationId:crypto.randomUUID(),textEdit:preview?.change.kind==='text'};
   sessionStorage.setItem(pendingKey,JSON.stringify(p));setPending(p);
   let receipt:DraftReceipt;
   try{receipt=await send(p.operationId);}catch(e){
@@ -62,6 +69,15 @@ export function TargetDraftEditor({state}:{state:AppState}){
  async function prepare(change:DraftChange){
   if(view)setPreview(await request<DraftPreview>('preview',{target:binding(view),change}));
  }
+ const conflict=!!buffer&&!!view&&(buffer.base.draftRevision!==view.draftRevision||isSeries(buffer.base.scope)&&isSeries(view.scope)&&buffer.base.scope.planRevision!==view.scope.planRevision);
+ function editBuffer(value:string){
+  if(!view)return;
+  const entry=buffer??{base:binding(view),before:view.text,text:value};
+  const next={...entry,text:value};
+  if(value===view.text&&!conflict){sessionStorage.removeItem(bufferKey(view));setBuffer(undefined);}
+  else{sessionStorage.setItem(bufferKey(view),JSON.stringify(next));setBuffer(next);}
+  setText(value);setPreview(undefined);
+ }
  const plan=state.draft.storyboard;
  const c=state.creations.find(c=>c.id===parent);
  const initial:DraftScope|undefined=kind==='single'?{kind}:kind==='seriesGlobal'&&plan?{kind,planId:plan.id,planRevision:plan.revision}:kind==='localEdit'&&c?{kind,creationId:c.id,baseAssetId:c.assetId}:undefined;
@@ -73,8 +89,11 @@ export function TargetDraftEditor({state}:{state:AppState}){
   <label>打开草稿<select value={view?.draftId??''} onChange={e=>{const t=choices.find(c=>c.draftId===e.target.value);if(t)void run(()=>select(t));}}><option value="">选择草稿</option>{choices.map(c=><option key={c.draftId} value={c.draftId}>{c.name} · {scopeNames[c.scope.kind]}</option>)}</select></label>
   {view&&<><p>{view.name} · {scopeNames[view.scope.kind]} · 修订 {view.draftRevision}{view.locked?' · 已锁定自动覆盖':''}</p>
    {isSeries(view.scope)&&<label>编辑范围<select value={view.scope.kind==='seriesShot'?view.scope.shotId:''} onChange={e=>{if(!isSeries(view.scope))return;const {planId,planRevision}=view.scope,shotId=e.target.value;void run(()=>select({draftId:view.draftId,scope:shotId?{kind:'seriesShot',planId,planRevision,shotId}:{kind:'seriesGlobal',planId,planRevision}}));}}><option value="">全系列</option>{view.shots.map(id=><option key={id}>{id}</option>)}</select></label>}
-   <label>草稿正文<textarea value={text} onChange={e=>{setText(e.target.value);setPreview(undefined);}}/></label>
-   <button onClick={()=>void run(()=>prepare({kind:'text',text}))}>核对正文修改</button>
+   <label>草稿正文<textarea value={text} onChange={e=>editBuffer(e.target.value)}/></label>
+   {conflict&&buffer&&<section aria-label="草稿版本冲突"><p>原修订 {buffer.base.draftRevision} 的正文：{buffer.before}</p><p>当前修订 {view.draftRevision} 的正文：{view.text}</p>
+    <button onClick={()=>void run(()=>prepare({kind:'text',text}))}>以当前修订核对保留的手稿</button>
+    <button onClick={()=>{sessionStorage.removeItem(bufferKey(view));setBuffer(undefined);setText(view.text);setPreview(undefined);}}>舍弃本窗手稿并读取当前正文</button></section>}
+   <button disabled={conflict} onClick={()=>void run(()=>prepare({kind:'text',text}))}>核对正文修改</button>
    <button onClick={()=>void run(()=>prepare({kind:'lock',locked:!view.locked}))}>{view.locked?'核对解锁':'核对锁定'}</button>
    <button onClick={()=>void run(async()=>{const list=await request<Choice[]>('list');setChoices(list);const latest=list.find(x=>x.draftId===view.draftId);if(!latest)throw Error('DENIED');const scope=view.scope.kind==='seriesShot'&&isSeries(latest.scope)?{...view.scope,planRevision:latest.scope.planRevision}:latest.scope;await select({...latest,scope});})}>刷新草稿</button>
    <button disabled={!view.sourceId} onClick={()=>void run(()=>write(view,operationId=>rpc('job.create',{target:binding(view),operationId,request:{kind:'reverse'}})))}>对本稿样片发起反推</button>
