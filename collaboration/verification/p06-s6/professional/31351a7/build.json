@@ -1,0 +1,141 @@
+{
+  "candidate": "31351a7de0aeb8652dac9d379c00729428c357ee",
+  "ui": "8805fc8c18371fbcc9fefec31c988a0b71e1e5a92c8d3494d31ac33b67d0f05f",
+  "worker": "b6e23dd07b2798dcd737546152a9b6d32c3cd96bbaa7f6f725a4cf8d82c6ee04",
+  "fixtureWorker": "b74c17eb876eed26c372d83374c43b643795020b8c1c00d26480bb8db99b3867",
+  "fixtureSha256": "d6b7962df8d019fa424abbcc90c175420d96546cdcf63ea844db5c02926a4fce",
+  "rawLogDirectory": "D:\\YingzuoStudio\\verification\\p06-s6\\professional-31351a7",
+  "evidence": [
+    {
+      "evidence": "director-preview-replacement.json",
+      "sha256": "f7e2fe3356c717c5c2e51975c4da9fc2ca5a2ca4d34315276d0dabcfd262b30f",
+      "script": "collaboration/verification/p06-s4/professional/director-preview-replacement.mjs",
+      "scriptSha256": "b6e4cd0e35575b68bdbe366f4d8d97d8aa6eb00f7601bf6d1d2ba8fe2b83107e",
+      "backend": "original",
+      "cases": [
+        "directorPreviewClearedWithoutWriting",
+        "replacementManualPreviewConfirmed"
+      ]
+    },
+    {
+      "evidence": "late-concurrent-completion-replay.json",
+      "sha256": "ba7969a8bf8ea08c17f07651c264c6b911a05b5a4d20a8f08cdb14cd9d0097aa",
+      "script": "D:\\YingzuoStudio\\verification\\p06-s6\\professional-c15ec3b\\race-with-fixture.mjs",
+      "scriptSha256": "d8c353cad44538bcbe9daff6765f6d86caecd12667cf37a4d2ffea3d92ebbe84",
+      "backend": "synthetic-execution-adapter",
+      "cases": [
+        "ED-16-20-two-valid-confirms-while-a-separate-creation-completes"
+      ]
+    },
+    {
+      "evidence": "owner-execution.json",
+      "sha256": "e780c2c75546d5cfda5e06d4fa2f09eccf297a751a6279e0c3ac228033d0a2c6",
+      "script": "collaboration/verification/p06-s5/professional/owner-execution.mjs",
+      "scriptSha256": "bbcac132eab612f839a77c8207c3608d3468b27def114dc92e576fb25b62ff48",
+      "backend": "synthetic-execution-adapter",
+      "cases": [
+        "professional"
+      ]
+    },
+    {
+      "evidence": "s3-recipe-adoption-before-sync.json",
+      "sha256": "7108e0b96cd02a5a5957bb15779813a333e64293499cdbeec9385df417a2e9a7",
+      "script": "collaboration/verification/p06-s3/scope/s3-recipe-adoption-before-sync.mjs",
+      "scriptSha256": "116e397a76118931d5e96543ddac27377293a622596b6c07babc644e09da59e3",
+      "backend": "original",
+      "cases": [
+        "ED-05-17-adoption-version-before-first-sync"
+      ]
+    },
+    {
+      "evidence": "s3-recipe-person-switch.json",
+      "sha256": "844cae2f526f2e17a59b5929b7b57ae35f6d9ab96f20f558c7757af7d60ddaba",
+      "script": "collaboration/verification/p06-s3/scope/s3-recipe-person-switch.mjs",
+      "scriptSha256": "0fd94452ca3f8918f0c1f971a2a78cc7761b5d3fc57da8fc876985ed7005f05c",
+      "backend": "original",
+      "cases": [
+        "ED-05-17-pin-survives-person-switch"
+      ]
+    },
+    {
+      "evidence": "s3-scope-identity.json",
+      "sha256": "ac9e7542956e3299aa9880bb11e0890afaa6a32307fbd85caa534711df832829",
+      "script": "collaboration/verification/p06-s3/scope/s3-scope-identity.mjs",
+      "scriptSha256": "fd34a4194c72c79e6eb5cdf482522ff920f673fd88c58a9f9e7284ad573ac406",
+      "backend": "original",
+      "cases": [
+        "ED-17-active-role-and-preserve",
+        "ED-17-identity-deselection-and-local-only"
+      ]
+    },
+    {
+      "evidence": "s3-scope-live.json",
+      "sha256": "4401ded21fde00afedce8a03a4cbb826c5cdb0a49b023c17218dc91d19fbc92f",
+      "script": "collaboration/verification/p06-s3/scope/s3-scope-live.mjs",
+      "scriptSha256": "e76582b52a4c0b2b593501d85372ef57eb1505c47608f49a3cccf5c08bae86af",
+      "backend": "original",
+      "cases": [
+        "ED-07-existing-main-aux-review-and-S3-confirmed-source",
+        "ED-05-09-real-scope-authority-and-four-domain-output",
+        "ED-04-17-hand-edit-keeps-owner-wrapper-and-reference",
+        "ED-04-05-17-adopted-recipe-revision-participation-and-undo",
+        "ED-05-07-17-receipt-withdrawal-two-to-one-to-zero"
+      ]
+    },
+    {
+      "evidence": "s4-director-discussion.json",
+      "sha256": "758e5756c614000a0930c89a6c150204c4de2fe58e72a741d712f92ef374b414",
+      "script": "collaboration/verification/p06-s4/scope/s4-director-discussion.mjs",
+      "scriptSha256": "8a3bf56278d994924131e329b0163301cb715506e714b2950bc0c8810281d87e",
+      "backend": "original",
+      "cases": [
+        "ED-06-14-actual-director-discussion-and-scoped-tool-registry"
+      ]
+    },
+    {
+      "evidence": "s5-cross-draft-late-reverse.json",
+      "sha256": "801a73467de0214daabf2e692360dffaa3c57608ec977d598b565ccff12ef328",
+      "script": "collaboration/verification/p06-s5/scope/s5-cross-draft-late-reverse.mjs",
+      "scriptSha256": "a2cbdb3ad3eac31f72a3852a63ad5e1ef6e469f8784d6594ede88063f8f2b69b",
+      "backend": "synthetic-execution-adapter",
+      "cases": [
+        "ED-02-same-source-late-reverse-remains-in-original-draft-until-adopted"
+      ]
+    },
+    {
+      "evidence": "s5-receipt-policy-revision.json",
+      "sha256": "d5001aea8d7d069c9c9575a3ef13f1b0533e094a05cb655c3deaa1c089a1b00d",
+      "script": "collaboration/verification/p06-s5/scope/s5-receipt-policy-revision.mjs",
+      "scriptSha256": "b90932741e9889c16153493bcc83f02f7d3ac784e499d9eb22e3564aea2c4474",
+      "backend": "synthetic-execution-adapter",
+      "cases": [
+        "ED-13-20-authority-revision-revokes-old-ticket-not-permitted-receipt"
+      ]
+    },
+    {
+      "evidence": "s5-series-and-processing.json",
+      "sha256": "e107757f0d7295dff9f7ba377a0352b902dea5c3d5b78618640ddb77449709dd",
+      "script": "collaboration/verification/p06-s5/scope/s5-series-and-processing.mjs",
+      "scriptSha256": "a5546c6ed0ccb9d9a72bf0b17c1f3cca7a61683c6d56610a57fd4d8829ac45e7",
+      "backend": "synthetic-execution-adapter",
+      "cases": [
+        "ED-10-series-selected-stable-nonadjacent-shots",
+        "ED-11-local-edit-unique-parent-base-and-explicit-additional-bytes",
+        "ED-16-confirm-processing-and-pipeline-exact-dependency-capture"
+      ]
+    },
+    {
+      "evidence": "selected-catalog-cas.json",
+      "sha256": "0bce07b01c97d0de440d2e65601ce2abd96310dab1061bd051d475f1cbad68ec",
+      "script": "collaboration/verification/p06-s6/professional/31351a7/selected-catalog-cas.mjs",
+      "scriptSha256": "8d8503e8395b27be4888218ddbf32a80936d0336602cb1c1c8d212aede075cc7",
+      "backend": "synthetic-execution-adapter",
+      "cases": [
+        "selected-card",
+        "selected-template",
+        "selected-parent",
+        "unrelated-catalogs"
+      ]
+    }
+  ]
+}
