@@ -36,7 +36,7 @@ export function LegacyDraftCopyActions({editedText}:{editedText?:string}){
    {info.diverged&&info.base&&<div>创建副本时的原稿<pre>{body(info.base)}</pre></div>}
    {info.copy&&<div>兼容副本 · 修订 {info.revision}<pre>{body(info.copy)}</pre></div>}
    {!info.canCopy&&!info.diverged&&<p>此原稿仅可查看。</p>}
-   {info.canCopy&&(!info.copy||editedText!==undefined)&&<button type="button" disabled={pending}
+   {info.canCopy&&(!info.copy||editedText!==undefined)&&<button type="button" data-save-legacy-copy="" disabled={pending}
     onClick={()=>void request(true)}>{info.copy?'将当前正文保存到副本':'另存兼容副本'}</button>}
   </>}
   <button type="button" disabled={pending} onClick={()=>void request(false)}>重新读取旧稿和副本</button>
