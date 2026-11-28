@@ -63,6 +63,9 @@ trees={path:oid(sha,path) for path in inputs}
 assert all(oid(product,p)==v for p,v in trees.items())
 report={'candidate':sha,'product':product,'trees':trees,'modules':{k:v['counts']['pass'] for k,v in modules.items()},'browserArtifacts':files,'nativeBuild':fingerprint(source/'source/dist/native')}
 (out/'integration.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-shutil.copyfile(run/'recipe-first.log',out/'recipe-first.txt')
+if (run/'recipe-first.log').is_file():
+    shutil.copyfile(run/'recipe-first.log',out/'recipe-first.txt')
+for name in ['disconnect.json','jobs-recheck.tap']:
+    shutil.copyfile(source/name,out/name)
 (out/'SHA256.txt').write_text(''.join(hashed(p)+'  '+p.name+'\n' for p in sorted(out.iterdir()) if p.is_file() and p.name!='SHA256.txt'),encoding='ascii')
 print(report['modules'])

@@ -1,0 +1,347 @@
+{
+  "P00": {
+    "code": 0,
+    "suites": [
+      "function-bindings",
+      "function-settings",
+      "provider"
+    ],
+    "counts": {
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "cases": [
+      "white and sketch freeze separate registered image models in one preparation",
+      "explicit connection status returns only safe capability evidence and never reflects native diagnostics",
+      "durable settings and original undo receipts share the active ledger transaction and cannot roll back later settings",
+      "provider is validated, defaults to Codex and is frozen independently of future preferences",
+      "failed provider switch keeps the frozen recipe and picture order, creates only one child and never reuses changed global settings",
+      "switching a task with an uncertain remote outcome cannot submit it again"
+    ]
+  },
+  "P02": {
+    "code": 0,
+    "suites": [
+      "overlay-state",
+      "workbench-actions"
+    ],
+    "counts": {
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "cases": [
+      "floating mode and positions survive new tabs, separate windows and service worker restart",
+      "simultaneous layout updates keep both controls and ignore unsupported fields",
+      "compact panel and launcher stay visible on small viewports and invalid coordinates",
+      "stale tab cannot overwrite a new draft and parallel saves compare atomically",
+      "wide layout is stored independently of minimized mode and survives restart",
+      "standalone reverse ignores incomplete generation inputs and does not require selected character photos",
+      "standalone reverse may record pending character requirements without silently switching their source",
+      "standalone reverse transmits only the uploaded sample and stops after receiving a recipe",
+      "reverse and generate runs both stages automatically and passes only mode-specific generation images"
+    ]
+  },
+  "P04": {
+    "code": 0,
+    "suites": [
+      "professional-mix",
+      "p06-professional"
+    ],
+    "counts": {
+      "tests": 20,
+      "pass": 20,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "cases": [
+      "专业字段同源与异源合流，撤下一项、撤到零、同级冲突及保护优先",
+      "同值不能跨镜、跨稿、跨灯或借未确认回执",
+      "CR02 长短稿从同一选项投影；改文、旧自由块及局改不反解",
+      "原库画幅保留原生路由、单灯稳定实例和关闭层",
+      "单叶手改保全完整/精简原包装；锁、多项、补充及破损包装分开拒绝",
+      "配置器实际采用块 skin_surface",
+      "配置器实际采用块 image_quality",
+      "配置器实际采用块 female_body",
+      "配置器实际采用块 photographic_color",
+      "配置器实际采用块 makeup_styling",
+      "配置器实际采用块 face_morphology",
+      "配置器实际采用块 pose_expression",
+      "配置器实际采用块 wardrobe_styling",
+      "配置器实际采用块 scene_styling",
+      "配置器实际采用块 visual_effects",
+      "背景丝印只显示所选区；艺术整人物须走原授权",
+      "图像处理数值与已采用色板保留各自用途",
+      "P04-01/02 B03-01/02/03 and B11-03 mix read uses only original read-only tables, groups provenance and reports unresolved fields",
+      "P04-03 B04-01 B05-02 B06-01 scopes locks, stable light instances, saved recipe material and linked source",
+      "P04-04 / B11-04 the isolated mix hands exact selected fields to the existing trusted adoption, CAS, receipt and undo"
+    ]
+  },
+  "P05": {
+    "code": 0,
+    "suites": [
+      "installed-agent",
+      "p06-draft-advisory",
+      "workbench-codex-consult"
+    ],
+    "counts": {
+      "tests": 17,
+      "pass": 17,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "cases": [
+      "I02 rejects content/embedded/other-tool senders and never seeds an empty legacy draft",
+      "I03 saved template and user-confirmed subset use real G2; two windows preserve original receipt and CAS",
+      "saved template content or reference mask changed after preview invalidates adoption",
+      "legacy workbench selection exposes scoped metadata, identical names stay distinct, and reconnection revokes the prior document session",
+      "AG-02 versioned director lanes, scoped suggestions, explicit probe and single-use question never grant image execution",
+      "批准包里的工具请求保持封闭，人工预览与生成操作不进入注册表",
+      "双入口的纯读建议和预览不建账，明确确认和撤销只接受原稿/会话与原号",
+      "撤权和切稿使人工确认失效；再次读取同名稿及历史原号不会透露原稿",
+      "同一角色会话收窄段授权后不能读或撤销上次授权的采用",
+      "另一窗口修改同一段后，已授权旧会话即使猜到新修订也不能读取新正文或准备确认",
+      "原导演授权在其他窗口改稿后仅可查询同号结果摘要",
+      "按段区分目录与正文授权，锁、手改、排除不可由建议替换",
+      "原导演能力表、受限工具与本地对话只使用本次获准段，撤权即时失效",
+      "workbench consultation sends only the explicit question, once, and returns only the answer",
+      "a concurrent click cannot submit again while the first call is pending",
+      "failed or empty consultation is surfaced without a retry or stale answer",
+      "explicit workbench question honors its host binding; disabled or revised roles never display a late answer"
+    ]
+  },
+  "P07": {
+    "code": 0,
+    "suites": [
+      "series-final",
+      "series-final-backup",
+      "visual-results"
+    ],
+    "counts": {
+      "tests": 14,
+      "pass": 14,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "cases": [
+      "legacy series without formal selections round-trips in the ordinary ZIP format",
+      "keep import preserves the current formal shot, older receipts and exact replay even after recycle",
+      "copy import creates a separate series and receipts resolve its actual remapped assets and tasks",
+      "keep rejects a conflicting referenced creation without applying any other asset or receipt",
+      "an invalid formal ZIP version, missing old receipt or modified image leaves the target untouched",
+      "an authorized category archive coexists with formal selections without restoring export permissions",
+      "a concurrent claim of a candidate ID aborts the formal restore rather than overwriting it",
+      "shared storyboard imports selected conditions, protects locks and keeps shot identity",
+      "asset purge retains both formal selections through their persisted receipts",
+      "formal selection keeps original jobs and candidate ancestry, and confirms replacement against the review revision",
+      "formal selection permits one concurrent write and rejects an unavailable or changed candidate",
+      "formal backup restores history with keep and copies it into an independent plan and replay namespace",
+      "custom reverse accepts both structured formats including copied rich text",
+      "legacy history projects structured results without rewriting the archived job"
+    ]
+  },
+  "P08": {
+    "code": 0,
+    "suites": [
+      "storyboard",
+      "parallel-jobs"
+    ],
+    "counts": {
+      "tests": 11,
+      "pass": 11,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "cases": [
+      "all independent images start in parallel and cancelling one leaves others running",
+      "retry persists a new queue time while creation history and progress updates keep their original meaning",
+      "a quick batch shares one reverse and then starts every image concurrently",
+      "an uncertain shared reverse blocks only its batch until reconciliation, without another provider call",
+      "a failed shared reverse fails the waiting siblings and only an explicit retry starts another reverse",
+      "cancelling the shared reverse leader keeps a just-completed recipe when its old wait loop exits",
+      "static plans support editable three, six, nine and custom counts while old variants retain their validation",
+      "stable shot IDs survive reordering, omitted facts disappear, and only allowed ratios and references freeze",
+      "starting from a finished photo uses the original identity and only explicitly inherited professional settings",
+      "three room shots independently submit, save and recover a single unknown attempt without duplicating siblings",
+      "per-shot effect omission respects a locked series and applies after inheritance from a work"
+    ]
+  },
+  "P09": {
+    "code": 0,
+    "suites": [
+      "template-import",
+      "template-file",
+      "recipe-precedence"
+    ],
+    "counts": {
+      "tests": 16,
+      "pass": 16,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "cases": [
+      "route: explicit-apply-only",
+      "route: explicit-wins",
+      "route: reject-incompatible-no-fallback",
+      "route: capability-inheritance",
+      "route: separate-agent-inference",
+      "route: same-priority-competing-bindings",
+      "recipe content: locked-retained",
+      "recipe content: legacy-complete-outweighs-panel",
+      "recipe content: two-values-same-level",
+      "recipe content: unadopted-suggestion-excluded",
+      "recipe content: ordinary-semantic-uncertainty",
+      "recipe content: permission-or-execution-block",
+      "single-file round trip preserves missing and stale palettes as read-only until explicitly adopted",
+      "read-only fallback never bypasses size, file format, module selection or palette content validation",
+      "valid 33-cube photography plans round trip with bounded JSON and can still read previous indented exports",
+      "historical single-template JSON retains exact frozen text and palette for read-only review"
+    ]
+  },
+  "P10": {
+    "code": 0,
+    "suites": [
+      "identity-purpose",
+      "asset-access",
+      "visual-inputs"
+    ],
+    "counts": {
+      "tests": 23,
+      "pass": 23,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "cases": [
+      "ordinary assets keep thumbnail, original preview and original download paths",
+      "classified thumbnails require local preview; archive or reference rights never enable individual downloads",
+      "classified read rejects superseded rights and a legacy source without stored bytes",
+      "asset read rechecks classified rights after reading the thumbnail",
+      "asset metadata writers apply fields to the current row and cannot resurrect purged assets",
+      "card saves keep old sources and cannot add a classified image or persist a purged source",
+      "ordinary draft reference guards reject a mixed selection even when the classified member has preview and reference grants",
+      "ordinary reference guards recheck current classification, recycle state and image bytes at commit",
+      "backup restores both generations of frozen card text and their actual attachments",
+      "R05 new identity-only request keeps its actual photo and independent skin setting",
+      "R06 explicit photo uses and chosen blocks keep their roles for both participants without deriving card text authorization",
+      "R07 disabled identity sends no card references, text, or labels; undefined and explicitly empty selections differ",
+      "R08 continuing from an earlier creation freezes its identity while a local edit sends only the current base and explicit edit reference",
+      "old Look frozen instruction still matches its signed historical body and new Look compilation applies current purpose",
+      "explicit retry checks the original native attempt then submits the same legacy body and attachments from the frozen snapshot",
+      "legacy and professional reverse compilers continue using their existing source-only request paths",
+      "creation prompt allows all 99 visual inputs and rejects 100 before submission",
+      "creation reference allows all 99 visual inputs and rejects 100 before submission",
+      "continuation prompt allows all 99 visual inputs and rejects 100 before submission",
+      "continuation reference allows all 99 visual inputs and rejects 100 before submission",
+      "local edit permits its base image and 98 attachments without reintroducing historical identity inputs",
+      "attachment normalization preserves 99 entries and rejects a hundredth or a repeated attachment",
+      "the displayed budget counts repeated roles exactly as transmitted and reports duplicate attachment entries"
+    ]
+  },
+  "P12": {
+    "code": 0,
+    "suites": [
+      "recipe-topology",
+      "recipe-precedence",
+      "preparation-jobs"
+    ],
+    "counts": {
+      "tests": 40,
+      "pass": 40,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "cases": [
+      "all final channels submit the selected whole recipe and fixed addition once after preparation, even when edited while queued",
+      "optional character excludes its images and instructions from every provider submission and saved creation",
+      "optional character oneclick carries no card from reverse through the completed final",
+      "ordinary imported images can be white or decompose references with empty recipe through all providers",
+      "oneclick without reverse waits for the chosen new image before submitting a promptless final",
+      "all seven pure preparation combinations make exactly selected independent tasks from raw source only",
+      "oneclick waits for all new results, replaces stale refs and freezes identity and defaults before any call",
+      "a failed preparation stops downstream explicitly without consuming previous images",
+      "a cancelled preparation stops downstream explicitly without consuming previous images",
+      "a interrupted preparation stops downstream explicitly without consuming previous images",
+      "invalid final image budget and missing refs reject the complete pipeline before creating preparation jobs",
+      "cancelling an uploading preparation stops its waiting final immediately without waiting for upload",
+      "explicit retries reuse dependencies and concurrent final retries submit once after fresh result succeeds",
+      "restart marks a waiting final stopped while preserving the submitted prep ID for reconciliation",
+      "switching an unresolved final to another provider keeps dependency gating instead of sending missing refs",
+      "switching a failed preparation retargets only unconsumed dependents and final retry uses its new saved image",
+      "a cancellation begun before dependency binding cannot overwrite the newly bound snapshot",
+      "reconciling invalid reverse output leaves a failed preparation and stops its final",
+      "reconciling invalid white output leaves a failed preparation and stops its final",
+      "repeated assets in different selected roles retain positional identity and source labels",
+      "a confirmed invalid preparation output can explicitly retry without an orphaned active state",
+      "a confirmed invalid preparation output can explicitly switch without an orphaned active state",
+      "recipe-disabled final series sends distinct shot instructions without leaked recipe text",
+      "structured reverse and silhouette use only the primary sample; all final channels receive ordered references for distinct people",
+      "declared preparation stages execute on the registered adapter and reject stale or unknown plans before dispatch",
+      "reviewed preparation freezes only the selected model overrides and consumes the exact saved revision",
+      "route: explicit-apply-only",
+      "route: explicit-wins",
+      "route: reject-incompatible-no-fallback",
+      "route: capability-inheritance",
+      "route: separate-agent-inference",
+      "route: same-priority-competing-bindings",
+      "recipe content: locked-retained",
+      "recipe content: legacy-complete-outweighs-panel",
+      "recipe content: two-values-same-level",
+      "recipe content: unadopted-suggestion-excluded",
+      "recipe content: ordinary-semantic-uncertainty",
+      "recipe content: permission-or-execution-block",
+      "local topology projects the signed P12 graph without editing the source",
+      "local topology rejects cycles, missing ports, ambiguous order and duplicate IDs"
+    ]
+  },
+  "P13": {
+    "code": 0,
+    "suites": [
+      "visual-inputs",
+      "visual-inputs-jobs",
+      "identity-purpose",
+      "requirements-jobs"
+    ],
+    "counts": {
+      "tests": 21,
+      "pass": 21,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "cases": [
+      "backup restores both generations of frozen card text and their actual attachments",
+      "R05 new identity-only request keeps its actual photo and independent skin setting",
+      "R06 explicit photo uses and chosen blocks keep their roles for both participants without deriving card text authorization",
+      "R07 disabled identity sends no card references, text, or labels; undefined and explicitly empty selections differ",
+      "R08 continuing from an earlier creation freezes its identity while a local edit sends only the current base and explicit edit reference",
+      "old Look frozen instruction still matches its signed historical body and new Look compilation applies current purpose",
+      "explicit retry checks the original native attempt then submits the same legacy body and attachments from the frozen snapshot",
+      "legacy and professional reverse compilers continue using their existing source-only request paths",
+      "create sends actual modification image bytes and records the full instruction",
+      "edit sends actual modification image bytes and records the full instruction",
+      "missing modification assets are rejected before a job is written",
+      "create prompt forwards all 99 image bytes in order and retains an upstream rejection",
+      "create reference forwards all 99 image bytes in order and retains an upstream rejection",
+      "edit reference forwards all 99 image bytes in order and retains an upstream rejection",
+      "creation prompt allows all 99 visual inputs and rejects 100 before submission",
+      "creation reference allows all 99 visual inputs and rejects 100 before submission",
+      "continuation prompt allows all 99 visual inputs and rejects 100 before submission",
+      "continuation reference allows all 99 visual inputs and rejects 100 before submission",
+      "local edit permits its base image and 98 attachments without reintroducing historical identity inputs",
+      "attachment normalization preserves 99 entries and rejects a hundredth or a repeated attachment",
+      "the displayed budget counts repeated roles exactly as transmitted and reports duplicate attachment entries"
+    ]
+  }
+}

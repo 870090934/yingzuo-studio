@@ -1,0 +1,58 @@
+{
+  "candidate": "16b5e911c2cb02cf1a98df67f66703a47a4dc755",
+  "workerDigest": "183c6b8a29bfb90739aec6a46e4dc7717ca213487aad23abc9eec81dd0b2c6c3",
+  "uiDigest": "efde4cbebe20811aab4b0700a841679cb5c3c1b658fd5d87478deb120bebeedb",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "overall": {
+      "batch": "c77041a0-ca94-4438-a05d-a15547e347b9",
+      "identity": {
+        "outputId": "ecf8394f-6b40-47ea-8fc1-c8fd92fb299f",
+        "outputSetId": "f78e991a-c903-4599-9893-2c47b14f5d54",
+        "sourceId": "503d79aa-049b-4adb-8f5e-b3bf58a9fb6e",
+        "outputRevision": 1,
+        "sourceRevision": "bddb19b53fac7ff92017cd49065858cb1b6a25caa715173ff6cf48dc6386ade8",
+        "track": "text",
+        "callId": "420e5505-6c57-437e-aae3-4c398a8763f4",
+        "attemptId": "0c206d93-825b-41d1-9c15-f50f1d9ba3ce"
+      },
+      "receipt": {
+        "op": "apply-overall",
+        "operationId": "241bad83-9098-4e56-8f69-6e2a96fd6c7e",
+        "receiptId": "241bad83-9098-4e56-8f69-6e2a96fd6c7e",
+        "identity": {
+          "outputId": "ecf8394f-6b40-47ea-8fc1-c8fd92fb299f",
+          "outputSetId": "f78e991a-c903-4599-9893-2c47b14f5d54",
+          "sourceId": "503d79aa-049b-4adb-8f5e-b3bf58a9fb6e",
+          "outputRevision": 1,
+          "sourceRevision": "bddb19b53fac7ff92017cd49065858cb1b6a25caa715173ff6cf48dc6386ade8",
+          "track": "text",
+          "callId": "420e5505-6c57-437e-aae3-4c398a8763f4",
+          "attemptId": "0c206d93-825b-41d1-9c15-f50f1d9ba3ce"
+        },
+        "resultRevision": 2,
+        "target": {
+          "draftId": "899ce6a7-e0be-4ff9-8db9-d6bba9d9e4aa",
+          "draftRevision": 1,
+          "scope": {
+            "kind": "single"
+          }
+        },
+        "changed": true
+      },
+      "otherDraft": "a591ca89-5490-425d-896c-63b1e5f9ad49",
+      "rollback": "CATEGORY_NOT_COMMITTED",
+      "checks": [
+        "single version",
+        "same-source independent drafts",
+        "transaction abort",
+        "replay and check",
+        "wrong source denied",
+        "exact undo"
+      ]
+    }
+  },
+  "chromium": "148.0.7778.96"
+}

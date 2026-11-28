@@ -1,4 +1,4 @@
-﻿param([Parameter(Mandatory)][string]$RunDirectory,[Parameter(Mandatory)][string]$Revision,[Parameter(Mandatory)][ValidateSet('prepare','workbench','director','mix','recipe','character','tests','joint')][string]$Suite)
+﻿param([Parameter(Mandatory)][string]$RunDirectory,[Parameter(Mandatory)][string]$Revision,[Parameter(Mandatory)][ValidateSet('prepare','workbench','director','mix','recipe','character','tests','joint','disconnect')][string]$Suite)
 $ErrorActionPreference='Stop'
 $dir=Join-Path $RunDirectory $Revision
 $source=Join-Path $dir 'source'
@@ -15,6 +15,12 @@ $env:TEST_SOURCE_SHA=$Revision
 Push-Location $source
 try {
  switch($Suite){
+ 'disconnect' {
+   node --import tsx "$PSScriptRoot/disconnect-check.mjs" $source "$dir/disconnect.json"
+   if($LASTEXITCODE){throw "断线事件复验失败"}
+   node --import tsx --test --test-concurrency=1 --test-reporter=tap tests/jobs.test.ts > "$dir/jobs-recheck.tap"
+   if($LASTEXITCODE){throw "原任务回归失败"}
+ }
  'prepare' {
    New-Item -ItemType Directory $fe,$mix,$recipe|Out-Null
    foreach($dest in @($mix,$recipe)){

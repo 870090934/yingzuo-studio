@@ -1,0 +1,70 @@
+{
+  "candidate": "16b5e911c2cb02cf1a98df67f66703a47a4dc755",
+  "workerDigest": "183c6b8a29bfb90739aec6a46e4dc7717ca213487aad23abc9eec81dd0b2c6c3",
+  "uiDigest": "efde4cbebe20811aab4b0700a841679cb5c3c1b658fd5d87478deb120bebeedb",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "overall": {
+      "batch": "9d19af12-3e43-4622-bace-191b1ed0b29f",
+      "identity": {
+        "outputId": "50d8092c-6685-44cc-843d-3b9735ad885c",
+        "outputSetId": "b929fa33-77e1-4a73-819a-a2fb569850e2",
+        "sourceId": "489f7492-c81f-4083-b7af-1d099661aa17",
+        "outputRevision": 1,
+        "sourceRevision": "bddb19b53fac7ff92017cd49065858cb1b6a25caa715173ff6cf48dc6386ade8",
+        "track": "text",
+        "callId": "67bbcdd3-9317-4aee-be21-b00f93e1b53e",
+        "attemptId": "53ac6434-5ca2-4883-9338-0e94f4b87472"
+      },
+      "receipt": {
+        "op": "apply-overall",
+        "operationId": "708d67d7-70be-45f8-a07d-39d3630c68fe",
+        "receiptId": "708d67d7-70be-45f8-a07d-39d3630c68fe",
+        "identity": {
+          "outputId": "50d8092c-6685-44cc-843d-3b9735ad885c",
+          "outputSetId": "b929fa33-77e1-4a73-819a-a2fb569850e2",
+          "sourceId": "489f7492-c81f-4083-b7af-1d099661aa17",
+          "outputRevision": 1,
+          "sourceRevision": "bddb19b53fac7ff92017cd49065858cb1b6a25caa715173ff6cf48dc6386ade8",
+          "track": "text",
+          "callId": "67bbcdd3-9317-4aee-be21-b00f93e1b53e",
+          "attemptId": "53ac6434-5ca2-4883-9338-0e94f4b87472"
+        },
+        "resultRevision": 2,
+        "target": {
+          "draftId": "8a047531-afc2-4c2e-8672-80f3f157aa38",
+          "draftRevision": 1,
+          "scope": {
+            "kind": "single"
+          }
+        },
+        "changed": true
+      },
+      "otherDraft": "d044b3bf-1bfe-4679-8cb3-108637b39d1d",
+      "rollback": "CATEGORY_NOT_COMMITTED",
+      "checks": [
+        "single version",
+        "same-source independent drafts",
+        "transaction abort",
+        "replay and check",
+        "wrong source denied",
+        "exact undo"
+      ]
+    },
+    "sharedSource": {
+      "sourceId": "489f7492-c81f-4083-b7af-1d099661aa17",
+      "batch": "9d19af12-3e43-4622-bace-191b1ed0b29f",
+      "originalAttempt": "53ac6434-5ca2-4883-9338-0e94f4b87472",
+      "adoptedDraft": "8a047531-afc2-4c2e-8672-80f3f157aa38",
+      "otherDraft": "d044b3bf-1bfe-4679-8cb3-108637b39d1d",
+      "otherRevision": 0,
+      "purgeReason": "这张图片仍被草稿、人物卡或创作记录引用，已保留",
+      "readWhileRecycled": "所选整体正文版本或用途不可用",
+      "restoredVersion": 2,
+      "additionalWritesOnDenied": false
+    }
+  },
+  "chromium": "148.0.7778.96"
+}
