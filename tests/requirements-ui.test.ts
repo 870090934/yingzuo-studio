@@ -911,7 +911,10 @@ test('confirm, generate and oneclick have distinct semantics and pending reverse
   assert.equal(p.w.document.querySelectorAll('.workbench-bar button.creation-action').length,3);
   await p.click('[aria-label="确认输出"]');let call=p.calls.filter(c=>c.op==='job.prepare').at(-1);assert.equal(call.generateAfter,false);assert.deepEqual(call.outputs,['reverse']);assert.equal(call.request.prompt,'');assert.equal(call.request.modificationReferences,undefined);
   await p.input('[aria-label="创作提示词"]','用户手动编辑的画面配方');await p.click('[aria-label="生成"]');const request=p.calls.filter(call=>call.op==='job.create').at(-1).request;assert.equal(request.kind,'generate');assert.equal(request.prompt,'用户手动编辑的画面配方');
-  await p.click('[aria-label="一键生成"]');call=p.calls.filter(c=>c.op==='job.prepare').at(-1);assert.equal(call.generateAfter,true);assert.equal(call.request.prompt,'');
+  await waitForUiState(()=>!p.query('[aria-label="一键生成"]').disabled,'上一项提交应已完成');
+  await p.click('[aria-label="一键生成"]');
+  await waitForUiState(()=>p.calls.filter(c=>c.op==='job.prepare').length===2,'一键生成应发出本次准备请求');
+  call=p.calls.filter(c=>c.op==='job.prepare').at(-1);assert.equal(call.generateAfter,true);assert.equal(call.request.prompt,'');
   await p.input('[aria-label="创作提示词"]','');assert.equal(p.query('[aria-label="生成"]').disabled,true);assert.equal(p.query('[aria-label="一键生成"]').disabled,false);
  }finally{await p.close();}
 });
@@ -1122,6 +1125,7 @@ test('a reverse task that fails immediately remains accessible from the top of t
   await p.click('.studio-task-toggle');
   await p.click('.queue-filter-active');
   await p.changed({...state,jobs:[{...job,status:'failed',stage:'API 提交准备失败',error:'连接器未读取 EVOLINK_API_KEY'}]});
+  await waitForUiState(()=>!!p.w.document.querySelector('.queue-hidden-notice'),'当前筛选应提示已移出的任务');
   assert.match(p.query('.queue-hidden-notice').textContent,/EVOLINK_API_KEY/);
   await p.click('.queue-hidden-notice button');assert.match(p.query('.job-detail').textContent,/EVOLINK_API_KEY/);
  }finally{await p.close();}
@@ -1153,6 +1157,7 @@ test('right rail keeps the latest hero, extends the thumbnail grid on scroll and
  const p=await page(appHarness,state);
  try{
   const photos=()=>Array.from(p.w.document.querySelectorAll('.rail-photo')).map(el=>el.getAttribute('aria-label'));
+  await waitForUiState(()=>photos().length>0,'最近作品应完成首次挂载');
   assert.deepEqual(photos(),Array.from({length:19},(_,i)=>'查看作品：作品'+(43-i)));
   const scroll=p.query('.studio-recent-photos');
   assert.equal(scroll.firstElementChild.getAttribute('aria-label'),'查看作品：作品43');

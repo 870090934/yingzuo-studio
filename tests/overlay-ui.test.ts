@@ -65,7 +65,8 @@ test('prompt autosaves after 300 ms with a baseline and clean blur or minimize n
 
 test('CAS conflict preserves unsaved local recipe and requirements while resume reads newer backend data',async()=>{
  const p=await page({embedded:true});try{
-  await p.input('[aria-label="创作提示词"]','本地未保存配方');await p.input('[aria-label="希望修改"]','本地未保存要求');const next=p.read();next.draft.prompt='其他网页已保存配方';next.prefs.quick.modifications='其他网页已保存要求';p.replace(next);
+  // Keep the local write in flight until the competing window has actually saved.
+  p.holdDraft();await p.input('[aria-label="创作提示词"]','本地未保存配方');await p.input('[aria-label="希望修改"]','本地未保存要求');const next=p.read();next.draft.prompt='其他网页已保存配方';next.prefs.quick.modifications='其他网页已保存要求';p.replace(next);p.releaseDraft();
   await p.hostMessage('suspend');assert.equal(p.read().draft.prompt,'其他网页已保存配方');assert.equal(p.query('[aria-label="创作提示词"]').value,'本地未保存配方');await p.hostMessage('resume');assert.equal(p.query('[aria-label="创作提示词"]').value,'本地未保存配方');assert.equal(p.query('[aria-label="希望修改"]').value,'本地未保存要求');assert.match(p.query('.draft-sync-notice').textContent,/其他网页|其他窗口/);
   await p.click('[aria-label="载入最新草稿"]');assert.equal(p.query('[aria-label="创作提示词"]').value,'其他网页已保存配方');assert.equal(p.query('[aria-label="希望修改"]').value,'本地未保存要求');
  }finally{await p.close();}
