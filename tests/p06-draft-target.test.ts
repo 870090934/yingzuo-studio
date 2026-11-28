@@ -56,6 +56,36 @@ test('ED-01/14 同图两稿、双窗 CAS、原号重放和后继撤销保护',as
  await assert.rejects(edit(write3,{kind:'undo',originalOperationId:write1.operationId}),/SUCCESSOR/);
  await db.close();
 });
+
+test('ED-20 原号首次查询暂停，离开再返回不能签出任务或修改；同目标重读及原收据重放有效',async()=>{
+ const {db,service,create}=await fixture();const a=await create('甲'),b=await create('乙');const target=bind(a);
+ let submits=0;
+ const result=(id:string):NativeJob=>({id,kind:'reverse',state:'done',stage:'完',createdAt:1,text:'合成'});
+ const bridge:JobBridge={upload:async()=>'sha',download:async()=>new Blob(),cancel:async id=>result(id),submit:async id=>{submits++;return result(id);},query:async id=>result(id)};
+ const jobs=new JobManager(db,bridge,async()=>structuredClone(DEFAULT_PREFS));
+ // Pause the first lookup of the exact original operation (before the action sees a missing receipt).
+ async function intercept<T>(key:string,start:()=>Promise<T>,visit:()=>Promise<void>){
+  const get=db.get.bind(db);let entered!:()=>void,resume!:()=>void;
+  const paused=new Promise<void>(r=>entered=r),gate=new Promise<void>(r=>resume=r);
+  db.get=async(table,id)=>{if(table==='meta'&&id==='p06:s1:op:'+key){db.get=get;entered();await gate;}return get(table,id);};
+  const p=start();await paused;await visit();resume();return p;
+ }
+ const same=async()=>{await service.read(a,'tab');await service.read(a,'tab');};
+ const away=async()=>{await service.read(b,'tab');await service.read(a,'tab');};
+ await same();
+ await assert.rejects(intercept('old-job',()=>service.reverse(target,'old-job','tab',jobs),away),/SCOPE_MISMATCH/);
+ assert.deepEqual(await service.check('old-job',a),{state:'unknown'});assert.equal((await db.all('jobs')).length,0);
+ const stale=await service.preview(target,{kind:'text',text:'过期不能写'},'tab');
+ await assert.rejects(intercept('old-save',()=>service.confirm(target,stale.previewId,stale.previewDigest,'old-save','tab'),away),/SCOPE_MISMATCH/);
+ assert.equal((await service.read(a)).draftRevision,0);
+ const accepted=await intercept('new-job',()=>service.reverse(target,'new-job','tab',jobs),same);
+ await service.read(b,'tab');assert.deepEqual(await service.reverse(target,'new-job','tab',jobs),accepted);
+ await same();const p=await service.preview(target,{kind:'text',text:'真'},'tab');
+ const receipt=await intercept('new-save',()=>service.confirm(target,p.previewId,p.previewDigest,'new-save','tab'),same);
+ await service.read(b,'tab');assert.deepEqual(await service.confirm(target,p.previewId,p.previewDigest,'new-save','tab'),receipt);
+ for(let i=0;i<100&&(await db.get('jobs',accepted.jobId!))?.status!=='done';i++)await new Promise(r=>setTimeout(r,10));
+ assert.equal(submits,1);assert.equal((await db.all('jobs')).length,1);await db.close();
+});
 test('ED-10 权威计划、换序、单镜继承和真实父作品',async()=>{
  const {db,board,service,create,edit}=await fixture();
  const global={kind:'seriesGlobal',planId:board.id,planRevision:board.revision} as const;

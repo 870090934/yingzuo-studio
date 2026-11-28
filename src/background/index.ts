@@ -218,19 +218,20 @@ const categoryReverseHost=new CategoryReverseHost(store,prefs,categoryReverseAda
 const categoryOverall=new CategoryOverall(store,workbench,id=>categoryReverseHost.getOutput(id));
 const categoryActions=new CategoryReverseActions(workbench,id=>categoryReverseHost.getOutput(id));
 async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
- await ready;if(String(m.op).startsWith('web.'))return web.handle(m,sender);if(!await authorized(m,sender))throw new Error('请求来源无效');
  const targetedFields=['target','draftId','draftTarget','scope','expectedRevision','operationId'];
  if(m.op==='draft.target'||(m.op==='draft.save'||m.op==='job.create')&&targetedFields.some(k=>Object.hasOwn(m,k)||m.request&&Object.hasOwn(m.request,k))){
   if(!isTrustedAgentPage(sender))throw Error('DENIED');
   const document=sender.documentId!;
+  if(m.op==='draft.target'&&m.request?.op==='close')return draftTargets.close(document);
+  const visit=m.op==='draft.target'&&m.request?.op==='read'?draftTargets.beginRead(m.request.target,document):draftTargets.capture(document);
+  await ready;
   if(m.op==='draft.target'){
    const q=m.request;
    switch(q?.op){
     case 'list':return draftTargets.list();
-    case 'create':return drafts.serialize(()=>draftTargets.create(q.operationId,q.name,q.scope,q.sourceId));
-    case 'read':return draftTargets.read(q.target,document);
-    case 'close':return draftTargets.close(document);
-    case 'preview':return draftTargets.preview(q.target,q.change,document);
+    case 'create':return drafts.serialize(()=>draftTargets.create(q.operationId,q.name,q.scope,q.sourceId,visit));
+    case 'read':return draftTargets.read(q.target,document,visit);
+    case 'preview':return draftTargets.preview(q.target,q.change,document,visit);
     case 'check':return draftTargets.check(q.operationId,q.target);
     default:throw Error('INVALID_REQUEST');
    }
@@ -239,11 +240,12 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
   if(!t||!Number.isSafeInteger(t.draftRevision)||t.draftRevision<0||Object.keys(t).sort().join(',')!=='draftId,draftRevision,scope')throw Error('SCOPE_MISMATCH');
   if(m.op==='draft.save'){
    if(Object.keys(m).some(k=>!['portraitStudio','op','target','previewId','previewDigest','operationId'].includes(k)))throw Error('INVALID_REQUEST');
-   return draftTargets.confirm(t,m.previewId,m.previewDigest,m.operationId,document);
+   return draftTargets.confirm(t,m.previewId,m.previewDigest,m.operationId,document,visit);
   }
   if(m.request?.kind!=='reverse'||Object.keys(m.request).length!==1||Object.keys(m).some(k=>!['portraitStudio','op','target','request','operationId'].includes(k)))throw Error('INVALID_REQUEST');
-  return enqueueCurrent([m.request],()=>draftTargets.reverse(t,m.operationId,document,jobs));
+  return enqueueCurrent([m.request],()=>draftTargets.reverse(t,m.operationId,document,jobs,visit));
  }
+ await ready;if(String(m.op).startsWith('web.'))return web.handle(m,sender);if(!await authorized(m,sender))throw new Error('请求来源无效');
  if(m.op==='categoryReverse.request'){
   if(!isTrustedAgentPage(sender))throw Error('分类反推需要在独立工作台中打开');
   const req=m.request;
