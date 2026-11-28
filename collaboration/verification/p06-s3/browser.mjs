@@ -52,7 +52,8 @@ try{
  assert.ok(!stale.ok);assert.equal(stale.error,'SOURCE_STALE');assert.equal((await output()).error,'SOURCE_STALE');
  assert.equal((await read()).draftRevision,v.draftRevision);
  // The library receives the raw stored baseline even when the workspace editor displays an empty string.
- await page.keyboard.press('Escape');
+ // Reopen the workbench after the synthetic backend setup so its local editor has the stored input masks.
+ await page.reload();await button('创作草稿').waitFor();
  await page.getByRole('navigation',{name:'主导航'}).getByRole('button',{name:'专业库',exact:true}).click();
  await button('打开方案库').click();
  const library=page.getByRole('dialog',{name:'方案库',exact:true});
