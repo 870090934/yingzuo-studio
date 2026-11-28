@@ -292,7 +292,7 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({}),bridge
     const data=await draftTools.tool(doc,s.id,tool?{op:tool,...fields}:fields);
     return {ok:true,sessionId:s.id,scopeRevision:s.scope.revision,data};
    }
-   if(draftTools&&op==='agent.discuss'&&typeof message.userText==='string'&&message.userText.length<=4000&&/草稿|本稿|这段|本段|当前稿|所选段|当前段/.test(message.userText)){
+   if(draftTools&&op==='agent.discuss'&&typeof message.userText==='string'&&message.userText.length<=4000&&(message.draftIntent===true||/草稿|本稿|这段|本段|当前稿|所选段|当前段/.test(message.userText))){
     const advice=await draftTools.discuss(doc,s.id,message.userText);
     if(advice)return {ok:true,sessionId:s.id,scopeRevision:s.scope.revision,data:{intent:'advice',state:'DISCUSSING',draftAdvice:advice}};
    }

@@ -75,7 +75,7 @@ export function DraftAdvisoryPanel({view,review:setReview,director}:{view:DraftV
  <details><summary>本次导演工具与权限</summary><p>{guidance?.instructions}</p></details>
  <label>本稿咨询问题<input value={question} onChange={e=>setQuestion(e.target.value)} maxLength={4000}/></label>
  <button disabled={!question.trim()} onClick={()=>void run(async verify=>{
-  const result=await rpc<ReadResult<Discussion>>('agent.discuss',{sessionId:session,userText:question});verify();
+  const result=await rpc<ReadResult<Discussion>>('agent.discuss',{sessionId:session,userText:question,draftIntent:true});verify();
   if(!result.ok||!result.data.draftAdvice)throw Error('请就当前草稿提问，或重新核对授权。');
   const advice=result.data.draftAdvice;setAnswer(advice.summary);setChanges(advice.changes);setDeltas([]);
   if(advice.changes.length){const diff=await tool(session,'p06.preview',{expectedRevision:t.draftRevision,changes:advice.changes});verify();

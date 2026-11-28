@@ -37,7 +37,7 @@ try{
  await button('与导演讨论本稿').click();
  await page.getByLabel('允许读取所选段正文').check();await page.getByLabel('允许建议和差异预览').check();
  await button('授权当前稿与范围').click();await button('读取已授权段落').click();
- await page.getByLabel('本稿咨询问题').fill('请给本稿一条构图建议');await button('请导演分析本稿').click();
+ await page.getByLabel('本稿咨询问题').fill('请给一条构图建议');await button('请导演分析本稿').click();
  await button('选择此项并核对采用').waitFor();
  await button('查看本稿导演建议').click();await button('选择此项并核对采用').click();await button('取消修改').click();
  assert.deepEqual(await read(),original);
