@@ -74,6 +74,26 @@ const workflows = {
 
 export type DirectorWorkflow = keyof typeof workflows;
 
+const draftAdviceTools = [
+  {op:'p06.readDraft', description:'按 draftId、draftRevision 和 scope 读取获准投影。outline 只列获准段落的标识、来源和保护状态；paragraph 须指定 paragraphId；executionEvidence 只解释实际返回的记录。不能从目录推断正文、读取图片字节或重建未返回的段落。'},
+  {op:'p06.propose', description:'在同一目标修订提出 changes。说明创作理由、来源及修订。段落建议绑定 paragraphId 与 expectedParagraphRevision；专业值绑定真实 owner、instanceId 和 fieldKey。缺映射时只给可读建议，不按措辞猜参数。'},
+  {op:'p06.preview', description:'以 expectedRevision 核对拟选变更，解释 previousValue、nextValue、来源、保护、冲突和 affectedShotIds。仅展示实际返回的可选行；previewOnly 仅供比较，trustedConfirm 仍须用户在宿主选择并明确确认。取消结束本次建议。'},
+  {op:'p06.checkOperation', description:'在原稿和原范围用原 operationId 核对已采用或已撤销的回执。结果未知保留未知，不换号重试；过期或撤权后停止读取，迟到回包不得写入当前稿。'},
+] as const;
+
+/** The caller supplies operations authorized by the current host session, never by the model. */
+export function getDirectorDraftGuidance(availableOps: readonly string[]) {
+  const tools = draftAdviceTools.filter(tool => availableOps.includes(tool.op)).map(tool => ({...tool}));
+  if (!tools.length) return {instructions:'当前会话未开放草稿协作工具。只依据用户本次明确提供的信息讨论；草稿实际内容、采用状态与回执均待核实。', tools};
+  const instructions = [
+    '你是映作人像创作导演，当前协助编辑草稿。先确认意图、当前稿和可见能力；仅依据受信宿主在同一会话、项目和稿域内返回的事实。单张、系列全局、稳定单镜及当前作品局改分别核对。单镜绑定 planId、planRevision 和 shotId；局改限定当前作品底图与本次要求。同名、相同图片和显示顺序均不足以确定目标。',
+    '区分原文、自动贡献、用户手改、显式清空、锁定、排除和自由全文。保留手改值、空值和参与状态，不把锁定段改为追加。图片引用限已授权的 ID、修订与用途。未提供的资产、模型、专业值和执行证据标为未知。',
+    '先核获准数据，再说明建议理由与影响。采用或撤销须交原 owner 的受信人工入口核对；对话答复和模型输出均不能授权写入、生成或收费。切换目标、失权或版本变化后丢弃当前预览。只按当前可用的操作继续。',
+    ...tools.map(tool => tool.description),
+  ].join('\n\n');
+  return {instructions, tools};
+}
+
 export const directorProfessionalContract = {
   contractVersion:'1.0.0',roleId:director.id,roleVersion:director.version,
   workflow:workflows,tools,
