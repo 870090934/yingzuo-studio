@@ -54,10 +54,7 @@ export class DraftExecution{
    const parent=await this.db.get('creations',parentId);
    guards.push({table:'creations',id:parentId,update:row=>{if(!same(row,parent))throw Error('STALE_PREFLIGHT');}});
   }
-  for(const table of ['templates','cards'] as const){
-   const baseline=draftSignature(await this.db.all(table));
-   guards.push({table,verifyAll:rows=>{if(draftSignature(rows)!==baseline)throw Error('STALE_PREFLIGHT');}});
-  }
+  const [templates,cards]=await Promise.all([this.db.all('templates'),this.db.all('cards')]);
   const snapshots:Snapshot[]=[],requests:CreateRequest[]=[];
   const state=await this.targets.executionInputs(target,document,visit,c.shotIds,{controls:c.controls??{},
    capture:(req,shots,readSet)=>{requests.push(json(req));snapshots.push(...shots);guards.push(...readSet);}});
@@ -94,6 +91,28 @@ export class DraftExecution{
    for(const p of plan.preparations)await freeze(p.kind,p.snapshot);
    if(plan.generation)await freeze('generate',plan.generation);
   }else for(const snapshot of snapshots)await freeze('generate',snapshot);
+  const templateIds=new Set<string|undefined>();
+  const cardIds=new Set<string|undefined>();
+  for(const q of requests){
+   templateIds.add(q.templateId);templateIds.add(q.reverseTemplateId);
+   templateIds.add(q.inputs?.generationRecipeId);templateIds.add(q.inputs?.bodyTemplateId);
+   if(q.inputs?.identity){
+    cardIds.add(q.characterId);
+    for(const id of q.inputs.additionalCardIds??[])cardIds.add(id);
+   }
+  }
+  for(const {snapshot} of stages){
+   for(const template of [snapshot.template,snapshot.reverseTemplate,snapshot.generationRecipe,snapshot.bodyTemplate])templateIds.add(template?.id);
+   cardIds.add(snapshot.identity?.cardId);
+   for(const identity of snapshot.additionalIdentities??[])cardIds.add(identity.cardId);
+  }
+  for(const [table,rows,ids] of [['templates',templates,templateIds],['cards',cards,cardIds]] as const){
+   for(const id of ids){
+    if(!id)continue;
+    const original=rows.find(row=>row.id===id);
+    guards.push({table,id,update:row=>{if(!same(row,original))throw Error('STALE_PREFLIGHT');}});
+   }
+  }
   const assets:FrozenAsset[]=[];
   for(const s of stages){
    for(const a of s.evidence.images??[]){

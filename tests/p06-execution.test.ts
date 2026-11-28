@@ -110,12 +110,32 @@ test('completing an independent creation during a single-shot confirmation prese
  db.write=async(ops,opts)=>{
   if(!added&&ops.some(op=>op.table==='jobs')){
    added=true;
-   await write([{table:'creations',value:{id:'other-work',assetId:'other-image',jobId:'another-job'}}]);
+   await write([{table:'creations',value:{id:'other-work',assetId:'other-image',jobId:'another-job'}},
+    {table:'templates',value:{id:'unrelated-template',version:1}},
+    {table:'cards',value:{id:'unrelated-card',updatedAt:1}}]);
   }
   return write(ops,opts);
  };
  assert.equal((await ex.submit(i,key,doc,visit())).jobIds.length,1);
  assert.equal(added,true);
+});
+test('a selected recipe updated during enqueue still invalidates the confirmation',async()=>{
+ const {ex,db,doc,preview,visit}=await setup();
+ const {i,key}=await preview('selected-recipe',{action:'prepare',outputs:['reverse'],shotIds:[]});
+ const template=await db.get('templates',i.selection.request.reverseTemplateId!);
+ assert.ok(template);
+ const write=db.write.bind(db);
+ let replaced=false;
+ db.write=async(ops,opts)=>{
+  if(!replaced&&ops.some(op=>op.table==='jobs')){
+   replaced=true;
+   await write([{table:'templates',value:{...template,version:template.version+1}}]);
+  }
+  return write(ops,opts);
+ };
+ await assert.rejects(ex.submit(i,key,doc,visit()),/STALE_PREFLIGHT/);
+ assert.equal(replaced,true);
+ assert.equal((await db.all('jobs')).length,0);
 });
 test('canceling the preview invalidates the host ticket and leaves the queue empty',async()=>{
  const {ex,db,doc,preview,visit}=await setup();
