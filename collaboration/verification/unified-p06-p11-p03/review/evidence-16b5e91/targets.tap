@@ -1,0 +1,784 @@
+TAP version 13
+# Subtest: discovery and selection previews are zero-write, isolated from stale/send-active slots
+ok 1 - discovery and selection previews are zero-write, isolated from stale/send-active slots
+  ---
+  duration_ms: 37.3808
+  type: 'test'
+  ...
+# Subtest: an approved batch materializes separate image/text and uses original owner once, without enabling sending
+ok 2 - an approved batch materializes separate image/text and uses original owner once, without enabling sending
+  ---
+  duration_ms: 72.9924
+  type: 'test'
+  ...
+# Subtest: a shared change cannot be undone through one source, and existing values have no undo ownership
+ok 3 - a shared change cannot be undone through one source, and existing values have no undo ownership
+  ---
+  duration_ms: 54.4999
+  type: 'test'
+  ...
+# Subtest: changed locks, permissions and stale approvals cannot leave partial assets or replace a later draft
+ok 4 - changed locks, permissions and stale approvals cannot leave partial assets or replace a later draft
+  ---
+  duration_ms: 14.1138
+  type: 'test'
+  ...
+# Subtest: white and sketch targets use independent slots, and conflicting or locked keys write neither track
+ok 5 - white and sketch targets use independent slots, and conflicting or locked keys write neither track
+  ---
+  duration_ms: 25.4578
+  type: 'test'
+  ...
+# Subtest: asset trace discloses only saved and still permitted segments and does not recreate missing records
+ok 6 - asset trace discloses only saved and still permitted segments and does not recreate missing records
+  ---
+  duration_ms: 19.0686
+  type: 'test'
+  ...
+# Subtest: reference permissions never grant model sending, and revocation redacts persisted history
+ok 7 - reference permissions never grant model sending, and revocation redacts persisted history
+  ---
+  duration_ms: 15.7238
+  type: 'test'
+  ...
+# Subtest: classified ZIP checks source closure and restores only archival relationships with remapped copies
+ok 8 - classified ZIP checks source closure and restores only archival relationships with remapped copies
+  ---
+  duration_ms: 102.8406
+  type: 'test'
+  ...
+# Subtest: 处置只接受同一结果的八项身份，取消和跨窗口旧票均零写
+ok 9 - 处置只接受同一结果的八项身份，取消和跨窗口旧票均零写
+  ---
+  duration_ms: 5.0391
+  type: 'test'
+  ...
+# Subtest: the runtime registry covers every category in the fixed specification, in the same four groups
+ok 10 - the runtime registry covers every category in the fixed specification, in the same four groups
+  ---
+  duration_ms: 6.9007
+  type: 'test'
+  ...
+# Subtest: all thirty choices report the known path or missing adapter and never invent a price or call count
+ok 11 - all thirty choices report the known path or missing adapter and never invent a price or call count
+  ---
+  duration_ms: 0.7823
+  type: 'test'
+  ...
+# Subtest: equal-valued explicit overrides survive global changes and deselection until actively cleared
+ok 12 - equal-valued explicit overrides survive global changes and deselection until actively cleared
+  ---
+  duration_ms: 0.2598
+  type: 'test'
+  ...
+# Subtest: source, valid categories and actual overall recipe are independently required
+ok 13 - source, valid categories and actual overall recipe are independently required
+  ---
+  duration_ms: 0.1866
+  type: 'test'
+  ...
+# Subtest: view, copy and archive use only their own disclosures and never reconstruct missing text
+ok 14 - view, copy and archive use only their own disclosures and never reconstruct missing text
+  ---
+  duration_ms: 0.6274
+  type: 'test'
+  ...
+# Subtest: another output, stale revision or mixed attempt cannot disclose the original trace
+ok 15 - another output, stale revision or mixed attempt cannot disclose the original trace
+  ---
+  duration_ms: 0.201
+  type: 'test'
+  ...
+# Subtest: white 复用已固定的正文、真实 V2、原库和正反例
+ok 16 - white 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 3.0526
+  type: 'test'
+  ...
+# Subtest: sketch 复用已固定的正文、真实 V2、原库和正反例
+ok 17 - sketch 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.3829
+  type: 'test'
+  ...
+# Subtest: wardrobe 复用已固定的正文、真实 V2、原库和正反例
+ok 18 - wardrobe 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.6721
+  type: 'test'
+  ...
+# Subtest: hair 复用已固定的正文、真实 V2、原库和正反例
+ok 19 - hair 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.3235
+  type: 'test'
+  ...
+# Subtest: makeup 复用已固定的正文、真实 V2、原库和正反例
+ok 20 - makeup 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.3803
+  type: 'test'
+  ...
+# Subtest: pose 复用已固定的正文、真实 V2、原库和正反例
+ok 21 - pose 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.2972
+  type: 'test'
+  ...
+# Subtest: scene 复用已固定的正文、真实 V2、原库和正反例
+ok 22 - scene 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.2548
+  type: 'test'
+  ...
+# Subtest: prop 复用已固定的正文、真实 V2、原库和正反例
+ok 23 - prop 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.6962
+  type: 'test'
+  ...
+# Subtest: lighting 复用已固定的正文、真实 V2、原库和正反例
+ok 24 - lighting 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.5288
+  type: 'test'
+  ...
+# Subtest: composition 复用已固定的正文、真实 V2、原库和正反例
+ok 25 - composition 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.5297
+  type: 'test'
+  ...
+# Subtest: 按实际字段边界和样片证据校验；未知值保留原文，锁及采用交由原宿主
+ok 26 - 按实际字段边界和样片证据校验；未知值保留原文，锁及采用交由原宿主
+  ---
+  duration_ms: 6.5779
+  type: 'test'
+  ...
+# Subtest: 只选整体复用原配方；双窗异号单次批准；重新打开保存及精确撤销
+ok 27 - 只选整体复用原配方；双窗异号单次批准；重新打开保存及精确撤销
+  ---
+  duration_ms: 116.443
+  type: 'test'
+  ...
+# Subtest: 整体副本单版核权，重复同号原子收敛；回执不带正文且不跨版跨源
+ok 28 - 整体副本单版核权，重复同号原子收敛；回执不带正文且不跨版跨源
+  ---
+  duration_ms: 32.151
+  type: 'test'
+  ...
+# Subtest: 图成功文字失败，刷新/丢回包仅查原号，两份重试预览只产生一个新文字调用
+ok 29 - 图成功文字失败，刷新/丢回包仅查原号，两份重试预览只产生一个新文字调用
+  ---
+  duration_ms: 23.6328
+  type: 'test'
+  ...
+# Subtest: 未映射生产通道、过期来源、交接未知均不能新派发
+ok 30 - 未映射生产通道、过期来源、交接未知均不能新派发
+  ---
+  duration_ms: 7.8847
+  type: 'test'
+  ...
+# Subtest: 未知交接仅按原尝试查回；追溯按用途返回，撤回授权后旧正文不可读
+ok 31 - 未知交接仅按原尝试查回；追溯按用途返回，撤回授权后旧正文不可读
+  ---
+  duration_ms: 14.5093
+  type: 'test'
+  ...
+# Subtest: 十类三种模式的真实宿主调度、单项回执、独立计量与来源
+ok 32 - 十类三种模式的真实宿主调度、单项回执、独立计量与来源
+  ---
+  duration_ms: 309.5116
+  type: 'test'
+  ...
+# Subtest: 面板选项返回原值后，已发和在途的旧预检都不能重新批准
+ok 33 - 面板选项返回原值后，已发和在途的旧预检都不能重新批准
+  ---
+  duration_ms: 7.4742
+  type: 'test'
+  ...
+# Subtest: 只读历史保留缺追溯的旧结果；移除实际源图后不能再读
+ok 34 - 只读历史保留缺追溯的旧结果；移除实际源图后不能再读
+  ---
+  duration_ms: 29.2349
+  type: 'test'
+  ...
+# Subtest: 批准入库在原事务重核选定配方、原图和来源；无关模板写入不阻断
+ok 35 - 批准入库在原事务重核选定配方、原图和来源；无关模板写入不阻断
+  ---
+  duration_ms: 33.3787
+  type: 'test'
+  ...
+# Subtest: 原批准绑定五项身份与文档；废弃旧意图、错坐标和变价都不落尝试
+ok 36 - 原批准绑定五项身份与文档；废弃旧意图、错坐标和变价都不落尝试
+  ---
+  duration_ms: 35.8233
+  type: 'test'
+  ...
+# Subtest: 交接待核对与取消请求均非终态；原号结算不重发，缺失用量和确认零分别持久化
+ok 37 - 交接待核对与取消请求均非终态；原号结算不重发，缺失用量和确认零分别持久化
+  ---
+  duration_ms: 48.5708
+  type: 'test'
+  ...
+# Subtest: 单轨重试提交在同一事务拒绝已消费配方或来源变化，其他配方编辑不影响原轨
+ok 38 - 单轨重试提交在同一事务拒绝已消费配方或来源变化，其他配方编辑不影响原轨
+  ---
+  duration_ms: 72.0187
+  type: 'test'
+  ...
+# Subtest: 原号或输出事务中止后保留真实交接状态，原尝试核回结果仅写一次
+ok 39 - 原号或输出事务中止后保留真实交接状态，原尝试核回结果仅写一次
+  ---
+  duration_ms: 47.4602
+  type: 'test'
+  ...
+# Subtest: 分类正文复制只发确切版本的正文，独立于追溯、查看和归档用途
+ok 40 - 分类正文复制只发确切版本的正文，独立于追溯、查看和归档用途
+  ---
+  duration_ms: 120.5549
+  type: 'test'
+  ...
+# Subtest: ED-06/09 原导演仅从当次宿主声明选择工具，16 种授权组合均可区分
+ok 41 - ED-06/09 原导演仅从当次宿主声明选择工具，16 种授权组合均可区分
+  ---
+  duration_ms: 2.4679
+  type: 'test'
+  ...
+# Subtest: ED-09/19 人工操作、未知名称和历史调用不能扩权；撤权后结果独立
+ok 42 - ED-09/19 人工操作、未知名称和历史调用不能扩权；撤权后结果独立
+  ---
+  duration_ms: 0.419
+  type: 'test'
+  ...
+# Subtest: ED-14/20 差异与确认分离，锁、手改、排除、稳定镜和未知回执均有处置
+ok 43 - ED-14/20 差异与确认分离，锁、手改、排除、稳定镜和未知回执均有处置
+  ---
+  duration_ms: 0.3642
+  type: 'test'
+  ...
+# Subtest: 批准包里的工具请求保持封闭，人工预览与生成操作不进入注册表
+ok 44 - 批准包里的工具请求保持封闭，人工预览与生成操作不进入注册表
+  ---
+  duration_ms: 4.5914
+  type: 'test'
+  ...
+# Subtest: 双入口的纯读建议和预览不建账，明确确认和撤销只接受原稿/会话与原号
+ok 45 - 双入口的纯读建议和预览不建账，明确确认和撤销只接受原稿/会话与原号
+  ---
+  duration_ms: 64.5986
+  type: 'test'
+  ...
+# Subtest: 撤权和切稿使人工确认失效；再次读取同名稿及历史原号不会透露原稿
+ok 46 - 撤权和切稿使人工确认失效；再次读取同名稿及历史原号不会透露原稿
+  ---
+  duration_ms: 6.8107
+  type: 'test'
+  ...
+# Subtest: 同一角色会话收窄段授权后不能读或撤销上次授权的采用
+ok 47 - 同一角色会话收窄段授权后不能读或撤销上次授权的采用
+  ---
+  duration_ms: 11.9382
+  type: 'test'
+  ...
+# Subtest: 另一窗口修改同一段后，已授权旧会话即使猜到新修订也不能读取新正文或准备确认
+ok 48 - 另一窗口修改同一段后，已授权旧会话即使猜到新修订也不能读取新正文或准备确认
+  ---
+  duration_ms: 5.7563
+  type: 'test'
+  ...
+# Subtest: 原导演授权在其他窗口改稿后仅可查询同号结果摘要
+ok 49 - 原导演授权在其他窗口改稿后仅可查询同号结果摘要
+  ---
+  duration_ms: 21.1074
+  type: 'test'
+  ...
+# Subtest: 按段区分目录与正文授权，锁、手改、排除不可由建议替换
+ok 50 - 按段区分目录与正文授权，锁、手改、排除不可由建议替换
+  ---
+  duration_ms: 18.7954
+  type: 'test'
+  ...
+# Subtest: 原导演能力表、受限工具与本地对话只使用本次获准段，撤权即时失效
+ok 51 - 原导演能力表、受限工具与本地对话只使用本次获准段，撤权即时失效
+  ---
+  duration_ms: 19.1543
+  type: 'test'
+  ...
+# Subtest: ED-01/14 同图两稿、双窗 CAS、原号重放和后继撤销保护
+ok 52 - ED-01/14 同图两稿、双窗 CAS、原号重放和后继撤销保护
+  ---
+  duration_ms: 76.9388
+  type: 'test'
+  ...
+# Subtest: ED-20 原号首次查询暂停，离开再返回不能签出任务或修改；同目标重读及原收据重放有效
+ok 53 - ED-20 原号首次查询暂停，离开再返回不能签出任务或修改；同目标重读及原收据重放有效
+  ---
+  duration_ms: 28.4374
+  type: 'test'
+  ...
+# Subtest: ED-10 权威计划、换序、单镜继承和真实父作品
+ok 54 - ED-10 权威计划、换序、单镜继承和真实父作品
+  ---
+  duration_ms: 34.5429
+  type: 'test'
+  ...
+# Subtest: ED-20 换离再回、授权失效、原生事务中断及重开查号
+ok 55 - ED-20 换离再回、授权失效、原生事务中断及重开查号
+  ---
+  duration_ms: 21.5869
+  type: 'test'
+  ...
+# Subtest: ED-02 原 JobManager 一次提交、同图切稿后原作业回执仅能采用到原稿
+ok 56 - ED-02 原 JobManager 一次提交、同图切稿后原作业回执仅能采用到原稿
+  ---
+  duration_ms: 37.348
+  type: 'test'
+  ...
+# Subtest: raw-v1 is wire compatible and preserves absence, false, order and empty strings
+ok 57 - raw-v1 is wire compatible and preserves absence, false, order and empty strings
+  ---
+  duration_ms: 67.6584
+  type: 'test'
+  ...
+# Subtest: same target revision with changed ratio or changed source bytes cannot consume a ticket
+ok 58 - same target revision with changed ratio or changed source bytes cannot consume a ticket
+  ---
+  duration_ms: 294.6341
+  type: 'test'
+  ...
+# Subtest: receipt commits with the queue, replay creates no second job, preparation runs only its selected stage
+ok 59 - receipt commits with the queue, replay creates no second job, preparation runs only its selected stage
+  ---
+  duration_ms: 108.6468
+  type: 'test'
+  ...
+# Subtest: receipt reads use current history rights and retain the original execution revision
+ok 60 - receipt reads use current history rights and retain the original execution revision
+  ---
+  duration_ms: 204.7866
+  type: 'test'
+  ...
+# Subtest: a completed preparation reverse can be explicitly adopted only by its original draft
+ok 61 - a completed preparation reverse can be explicitly adopted only by its original draft
+  ---
+  duration_ms: 94.2317
+  type: 'test'
+  ...
+# Subtest: completing an independent creation during a single-shot confirmation preserves the valid intent
+ok 62 - completing an independent creation during a single-shot confirmation preserves the valid intent
+  ---
+  duration_ms: 103.7319
+  type: 'test'
+  ...
+# Subtest: a selected recipe updated during enqueue still invalidates the confirmation
+ok 63 - a selected recipe updated during enqueue still invalidates the confirmation
+  ---
+  duration_ms: 49.9328
+  type: 'test'
+  ...
+# Subtest: canceling the preview invalidates the host ticket and leaves the queue empty
+ok 64 - canceling the preview invalidates the host ticket and leaves the queue empty
+  ---
+  duration_ms: 32.8262
+  type: 'test'
+  ...
+# Subtest: a later preflight in the same document supersedes a different pending operation
+ok 65 - a later preflight in the same document supersedes a different pending operation
+  ---
+  duration_ms: 47.8811
+  type: 'test'
+  ...
+# Subtest: authority changed during an asynchronous row comparison rolls back all writes
+ok 66 - authority changed during an asynchronous row comparison rolls back all writes
+  ---
+  duration_ms: 4.7592
+  type: 'test'
+  ...
+# Subtest: in-transaction byte mismatch rolls back the receipt and the job
+ok 67 - in-transaction byte mismatch rolls back the receipt and the job
+  ---
+  duration_ms: 9.215
+  type: 'test'
+  ...
+# Subtest: 原样副本与旧键独立 · opaque
+ok 68 - 原样副本与旧键独立 · opaque
+  ---
+  duration_ms: 58.4022
+  type: 'test'
+  ...
+# Subtest: 原样副本与旧键独立 · empty
+ok 69 - 原样副本与旧键独立 · empty
+  ---
+  duration_ms: 5.1716
+  type: 'test'
+  ...
+# Subtest: 原样副本与旧键独立 · absent
+ok 70 - 原样副本与旧键独立 · absent
+  ---
+  duration_ms: 4.0444
+  type: 'test'
+  ...
+# Subtest: 原样副本与旧键独立 · historical
+ok 71 - 原样副本与旧键独立 · historical
+  ---
+  duration_ms: 2.7354
+  type: 'test'
+  ...
+# Subtest: 同图不同旧稿和中断的首次写入分别保全
+ok 72 - 同图不同旧稿和中断的首次写入分别保全
+  ---
+  duration_ms: 29.0944
+  type: 'test'
+  ...
+# Subtest: 已有 Look 账本优先且在写副本的同一事务重验
+ok 73 - 已有 Look 账本优先且在写副本的同一事务重验
+  ---
+  duration_ms: 24.6103
+  type: 'test'
+  ...
+# Subtest: 不存在的原件、有空稿、无效输入及过长正文
+ok 74 - 不存在的原件、有空稿、无效输入及过长正文
+  ---
+  duration_ms: 3.239
+  type: 'test'
+  ...
+# Subtest: 通常保存保留旧输入形状，未知原件拒绝丢字段，缺 inputs 历史按旧 mode 冻结
+ok 75 - 通常保存保留旧输入形状，未知原件拒绝丢字段，缺 inputs 历史按旧 mode 冻结
+  ---
+  duration_ms: 2.9537
+  type: 'test'
+  ...
+# Subtest: ED-04/05/06 已采用源、手改同文、候选版本、锁和来源退出
+ok 76 - ED-04/05/06 已采用源、手改同文、候选版本、锁和来源退出
+  ---
+  duration_ms: 151.8646
+  type: 'test'
+  ...
+# Subtest: ED-03/08/15 空值、清空、删除、排除与自由全文分开持久，真实请求编译保留独立输入
+ok 77 - ED-03/08/15 空值、清空、删除、排除与自由全文分开持久，真实请求编译保留独立输入
+  ---
+  duration_ms: 95.9997
+  type: 'test'
+  ...
+# Subtest: 相同照片和块摘要不能替代来源账本；逐镜预览按组照和指定镜号编译
+ok 78 - 相同照片和块摘要不能替代来源账本；逐镜预览按组照和指定镜号编译
+  ---
+  duration_ms: 48.9508
+  type: 'test'
+  ...
+# Subtest: 来源撤回的恢复与撤销拒绝整组，确认前换源同样零写
+ok 79 - 来源撤回的恢复与撤销拒绝整组，确认前换源同样零写
+  ---
+  duration_ms: 89.4054
+  type: 'test'
+  ...
+# Subtest: 普通未建账单张的有效正文只读，无临时账本身份冲突
+ok 80 - 普通未建账单张的有效正文只读，无临时账本身份冲突
+  ---
+  duration_ms: 10.233
+  type: 'test'
+  ...
+# Subtest: 撤销本镜首个覆盖后恢复继承，之后系列修改继续作用到本镜
+ok 81 - 撤销本镜首个覆盖后恢复继承，之后系列修改继续作用到本镜
+  ---
+  duration_ms: 33.9456
+  type: 'test'
+  ...
+# Subtest: 稳定段、重排、跨稿拒绝、相同文本独立和精确撤销
+ok 82 - 稳定段、重排、跨稿拒绝、相同文本独立和精确撤销
+  ---
+  duration_ms: 30.9724
+  type: 'test'
+  ...
+# Subtest: S3 精确配方走原编译器一次，显式排除不影响同文手稿，更新模板须重采
+ok 83 - S3 精确配方走原编译器一次，显式排除不影响同文手稿，更新模板须重采
+  ---
+  duration_ms: 136.3766
+  type: 'test'
+  ...
+# Subtest: S3 单张本地试算只读取已选择的身份、样片和保留项，撤回后不再展示
+ok 84 - S3 单张本地试算只读取已选择的身份、样片和保留项，撤回后不再展示
+  ---
+  duration_ms: 77.4082
+  type: 'test'
+  ...
+# Subtest: 专业字段同源与异源合流，撤下一项、撤到零、同级冲突及保护优先
+ok 85 - 专业字段同源与异源合流，撤下一项、撤到零、同级冲突及保护优先
+  ---
+  duration_ms: 13.6494
+  type: 'test'
+  ...
+# Subtest: 同值不能跨镜、跨稿、跨灯或借未确认回执
+ok 86 - 同值不能跨镜、跨稿、跨灯或借未确认回执
+  ---
+  duration_ms: 4.1676
+  type: 'test'
+  ...
+# Subtest: CR02 长短稿从同一选项投影；改文、旧自由块及局改不反解
+ok 87 - CR02 长短稿从同一选项投影；改文、旧自由块及局改不反解
+  ---
+  duration_ms: 14.9081
+  type: 'test'
+  ...
+# Subtest: 原库画幅保留原生路由、单灯稳定实例和关闭层
+ok 88 - 原库画幅保留原生路由、单灯稳定实例和关闭层
+  ---
+  duration_ms: 8.7818
+  type: 'test'
+  ...
+# Subtest: 单叶手改保全完整/精简原包装；锁、多项、补充及破损包装分开拒绝
+ok 89 - 单叶手改保全完整/精简原包装；锁、多项、补充及破损包装分开拒绝
+  ---
+  duration_ms: 55.571
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 skin_surface
+ok 90 - 配置器实际采用块 skin_surface
+  ---
+  duration_ms: 1.1715
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 image_quality
+ok 91 - 配置器实际采用块 image_quality
+  ---
+  duration_ms: 4.8505
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 female_body
+ok 92 - 配置器实际采用块 female_body
+  ---
+  duration_ms: 5.8791
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 photographic_color
+ok 93 - 配置器实际采用块 photographic_color
+  ---
+  duration_ms: 12.6355
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 makeup_styling
+ok 94 - 配置器实际采用块 makeup_styling
+  ---
+  duration_ms: 0.979
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 face_morphology
+ok 95 - 配置器实际采用块 face_morphology
+  ---
+  duration_ms: 2.4258
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 pose_expression
+ok 96 - 配置器实际采用块 pose_expression
+  ---
+  duration_ms: 5.7152
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 wardrobe_styling
+ok 97 - 配置器实际采用块 wardrobe_styling
+  ---
+  duration_ms: 7.9655
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 scene_styling
+ok 98 - 配置器实际采用块 scene_styling
+  ---
+  duration_ms: 1.583
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 visual_effects
+ok 99 - 配置器实际采用块 visual_effects
+  ---
+  duration_ms: 3.4089
+  type: 'test'
+  ...
+# Subtest: 背景丝印只显示所选区；艺术整人物须走原授权
+ok 100 - 背景丝印只显示所选区；艺术整人物须走原授权
+  ---
+  duration_ms: 108.2047
+  type: 'test'
+  ...
+# Subtest: 图像处理数值与已采用色板保留各自用途
+ok 101 - 图像处理数值与已采用色板保留各自用途
+  ---
+  duration_ms: 56.2604
+  type: 'test'
+  ...
+# Subtest: G-01 catalogue filters denied rows before matching names and counting either page
+ok 102 - G-01 catalogue filters denied rows before matching names and counting either page
+  ---
+  duration_ms: 175.3815
+  type: 'test'
+  ...
+# Subtest: G-01 detail treats expired, missing, scope-only and reference-only assets like unknown IDs
+ok 103 - G-01 detail treats expired, missing, scope-only and reference-only assets like unknown IDs
+  ---
+  duration_ms: 237.7797
+  type: 'test'
+  ...
+# Subtest: G-01 repeats live checks when the same session loses a permission or its recorded source
+ok 104 - G-01 repeats live checks when the same session loses a permission or its recorded source
+  ---
+  duration_ms: 319.7337
+  type: 'test'
+  ...
+# Subtest: G-01 revalidates a look-ahead match and detail before returning them
+ok 105 - G-01 revalidates a look-ahead match and detail before returning them
+  ---
+  duration_ms: 460.6049
+  type: 'test'
+  ...
+# Subtest: G-01 compares exact source bytes when permission binds a content revision
+ok 106 - G-01 compares exact source bytes when permission binds a content revision
+  ---
+  duration_ms: 160.8316
+  type: 'test'
+  ...
+# Subtest: G-01 local synthetic frames fail as a whole when an earlier exact row becomes unusable
+ok 107 - G-01 local synthetic frames fail as a whole when an earlier exact row becomes unusable
+  ---
+  duration_ms: 53.4273
+  type: 'test'
+  ...
+# Subtest: G-01 first ordinary page stops scanning after one bounded batch and opens no image or rights transaction
+ok 108 - G-01 first ordinary page stops scanning after one bounded batch and opens no image or rights transaction
+  ---
+  duration_ms: 133.7017
+  type: 'test'
+  ...
+# Subtest: purge gives stable legacy reference errors before other retention reasons, after target checks
+ok 109 - purge gives stable legacy reference errors before other retention reasons, after target checks
+  ---
+  duration_ms: 66.8967
+  type: 'test'
+  ...
+# Subtest: purge rechecks a legacy reference change committed by another connection
+ok 110 - purge rechecks a legacy reference change committed by another connection
+  ---
+  duration_ms: 2.5897
+  type: 'test'
+  ...
+# Subtest: read, keep and copy reject malformed v1 and v2 ZIP fields before altering any stored data
+ok 111 - read, keep and copy reject malformed v1 and v2 ZIP fields before altering any stored data
+  ---
+  duration_ms: 149.7752
+  type: 'test'
+  ...
+# Subtest: full export checks legacy shape and reference closure while a valid card selection stays readable
+ok 112 - full export checks legacy shape and reference closure while a valid card selection stays readable
+  ---
+  duration_ms: 29.4592
+  type: 'test'
+  ...
+# Subtest: export refuses a newly unknown closure observed after the image read began
+ok 113 - export refuses a newly unknown closure observed after the image read began
+  ---
+  duration_ms: 4.9277
+  type: 'test'
+  ...
+# Subtest: valid keep and copy preserve opaque fields and remap each archived reference in its original order
+ok 114 - valid keep and copy preserve opaque fields and remap each archived reference in its original order
+  ---
+  duration_ms: 26.1757
+  type: 'test'
+  ...
+# Subtest: restore races roll back archive writes and preserve later claims and existing content
+ok 115 - restore races roll back archive writes and preserve later claims and existing content
+  ---
+  duration_ms: 28.6876
+  type: 'test'
+  ...
+# Subtest: a competing claim of the work image aborts ordinary v1 restore even with an explicit empty archived list
+ok 116 - a competing claim of the work image aborts ordinary v1 restore even with an explicit empty archived list
+  ---
+  duration_ms: 19.9883
+  type: 'test'
+  ...
+# Subtest: keep refuses to attach a restored work to identical bytes already owned by another work
+ok 117 - keep refuses to attach a restored work to identical bytes already owned by another work
+  ---
+  duration_ms: 16.0951
+  type: 'test'
+  ...
+# Subtest: keep binds a restored child only to the same historical parent, preserving unrelated parent fields
+ok 118 - keep binds a restored child only to the same historical parent, preserving unrelated parent fields
+  ---
+  duration_ms: 23.8757
+  type: 'test'
+  ...
+# Subtest: ordinary v1 and v2 restore reject concurrent claims of the actual work job, including copy remapping
+ok 119 - ordinary v1 and v2 restore reject concurrent claims of the actual work job, including copy remapping
+  ---
+  duration_ms: 40.5339
+  type: 'test'
+  ...
+# Subtest: keep reuses a matching work job without writing it and rejects a changed original attempt
+ok 120 - keep reuses a matching work job without writing it and rejects a changed original attempt
+  ---
+  duration_ms: 12.8546
+  type: 'test'
+  ...
+# Subtest: keep verifies S1 draft origin and frozen P06 attempt identity while preserving mutable job state
+ok 121 - keep verifies S1 draft origin and frozen P06 attempt identity while preserving mutable job state
+  ---
+  duration_ms: 70.2302
+  type: 'test'
+  ...
+# Subtest: a v3 archive with a formal shot still checks the original attempt for an ordinary work
+ok 122 - a v3 archive with a formal shot still checks the original attempt for an ordinary work
+  ---
+  duration_ms: 32.0096
+  type: 'test'
+  ...
+# Subtest: a legacy work with no job in the ZIP keeps its unknown history without binding to an unrelated local job
+ok 123 - a legacy work with no job in the ZIP keeps its unknown history without binding to an unrelated local job
+  ---
+  duration_ms: 16.1851
+  type: 'test'
+  ...
+# Subtest: export and reader share the per-entry ZIP size limit including the manifest
+ok 124 - export and reader share the per-entry ZIP size limit including the manifest
+  ---
+  duration_ms: 934.0499
+  type: 'test'
+  ...
+# Subtest: a compatibility copy made after purge preparation retains every real reference on a second connection
+ok 125 - a compatibility copy made after purge preparation retains every real reference on a second connection
+  ---
+  duration_ms: 34.3905
+  type: 'test'
+  ...
+# Subtest: ordinary reference save validates new slot IDs and retains historical bindings, ledger=false
+ok 126 - ordinary reference save validates new slot IDs and retains historical bindings, ledger=false
+  ---
+  duration_ms: 21.1813
+  type: 'test'
+  ...
+# Subtest: reference selection keeps the opening revision through same-image edits and reversal, ledger=false
+ok 127 - reference selection keeps the opening revision through same-image edits and reversal, ledger=false
+  ---
+  duration_ms: 21.3642
+  type: 'test'
+  ...
+# Subtest: ordinary reference save validates new slot IDs and retains historical bindings, ledger=true
+ok 128 - ordinary reference save validates new slot IDs and retains historical bindings, ledger=true
+  ---
+  duration_ms: 33.8963
+  type: 'test'
+  ...
+# Subtest: reference selection keeps the opening revision through same-image edits and reversal, ledger=true
+ok 129 - reference selection keeps the opening revision through same-image edits and reversal, ledger=true
+  ---
+  duration_ms: 10.2154
+  type: 'test'
+  ...
+1..129
+# tests 129
+# suites 0
+# pass 129
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 44939.4925

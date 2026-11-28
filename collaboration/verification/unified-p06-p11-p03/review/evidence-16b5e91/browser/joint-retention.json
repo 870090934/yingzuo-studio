@@ -1,0 +1,103 @@
+{
+  "commit": "16b5e911c2cb02cf1a98df67f66703a47a4dc755",
+  "worker": "5dc39c5fe5a3765906f51bfc7c024af401cf5f93ed2919cf22a87ba39ce4f0dd",
+  "ui": "efde4cbebe20811aab4b0700a841679cb5c3c1b658fd5d87478deb120bebeedb",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "整体正文只为显式选中的同图 P06 草稿预览，预览不落库": {
+      "pass": true,
+      "expected": {
+        "draft": "37e1b838-d5ba-46b1-aee5-7f942a02aa26",
+        "scope": {
+          "kind": "single"
+        },
+        "beforeDigest": "5639f3cb03e09de341b9f1792fd4bec69b3063957c31f947dda87425e46b799c",
+        "merge": true,
+        "unchanged": true
+      },
+      "actual": {
+        "draft": "37e1b838-d5ba-46b1-aee5-7f942a02aa26",
+        "scope": {
+          "kind": "single"
+        },
+        "beforeDigest": "5639f3cb03e09de341b9f1792fd4bec69b3063957c31f947dda87425e46b799c",
+        "merge": true,
+        "unchanged": true
+      }
+    },
+    "同一工作台完成 P03→P06 采用后，真实 ZIP 保留原资产闭包，不携带整体授权和原操作号": {
+      "pass": true,
+      "expected": {
+        "adopted": true,
+        "asset": true,
+        "receipt": false,
+        "overallAuthorities": false,
+        "ordinaryJobs": 0
+      },
+      "actual": {
+        "adopted": true,
+        "asset": true,
+        "receipt": false,
+        "overallAuthorities": false,
+        "ordinaryJobs": 0
+      }
+    },
+    "回收主图后同一原稿、旧整体回执与物理清除遵守各自持久守卫": {
+      "pass": true,
+      "expected": {
+        "trashed": true,
+        "purgeDenied": true,
+        "resultHidden": true,
+        "receiptHidden": true,
+        "unchanged": true,
+        "image": true,
+        "sourceFrozen": true
+      },
+      "actual": {
+        "trashed": true,
+        "purgeDenied": true,
+        "resultHidden": true,
+        "receiptHidden": true,
+        "unchanged": true,
+        "image": true,
+        "sourceFrozen": true
+      }
+    },
+    "恢复原图后 P06 同图两稿保持各自正文及原版修订": {
+      "pass": true,
+      "expected": {
+        "a": "已存在的 P06 手写句，采用时须仍在。\n\n单图合成验收，人物面向窗边。",
+        "ar": 2,
+        "b": "同图 B 的另一条正文。",
+        "br": 1
+      },
+      "actual": {
+        "a": "已存在的 P06 手写句，采用时须仍在。\n\n单图合成验收，人物面向窗边。",
+        "ar": 2,
+        "b": "同图 B 的另一条正文。",
+        "br": 1
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "adopted": {
+    "op": "apply-overall",
+    "receiptId": "bb815a1e-e6bc-4c7e-bc7c-c6108715a32e",
+    "target": {
+      "draftId": "37e1b838-d5ba-46b1-aee5-7f942a02aa26",
+      "scope": {
+        "kind": "single"
+      },
+      "draftRevision": 2
+    },
+    "changed": true
+  },
+  "joint": {
+    "source": "44d0a2db-0cd7-4700-ba65-5db5b72ae0bd",
+    "zipSha256": "ffe7f838f63ae232a18194690bdd67d4f60cfc9d8f1e37da2b3383e8b74fe9f7",
+    "originalReceipt": "bb815a1e-e6bc-4c7e-bc7c-c6108715a32e",
+    "recycledError": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+  }
+}

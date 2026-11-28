@@ -1,0 +1,788 @@
+{
+  "commit": "16b5e911c2cb02cf1a98df67f66703a47a4dc755",
+  "worker": "dfc15a79a5ed82639c32fb596cec6b5e3c8f9b661dd4ea1c0a914b6ed2934397",
+  "ui": "efde4cbebe20811aab4b0700a841679cb5c3c1b658fd5d87478deb120bebeedb",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "A only trusted standalone message entry": {
+      "pass": true,
+      "expected": false,
+      "actual": false
+    },
+    "A current read-only initial source": {
+      "pass": true,
+      "expected": "1bce81fd-a3d5-4b40-9b1d-03c6adb583f2",
+      "actual": "1bce81fd-a3d5-4b40-9b1d-03c6adb583f2"
+    },
+    "A open, choose and switch zero writes": {
+      "pass": true,
+      "expected": "47bd4596bb06e9ffd7a1bd9bb7ef660999ed0fd084f3254f7e627d8e730ecdb5",
+      "actual": "47bd4596bb06e9ffd7a1bd9bb7ef660999ed0fd084f3254f7e627d8e730ecdb5"
+    },
+    "A ten categories via visible UI text": {
+      "pass": true,
+      "expected": {
+        "categories": [
+          "white",
+          "sketch",
+          "wardrobe",
+          "hair",
+          "makeup",
+          "pose",
+          "scene",
+          "prop",
+          "lighting",
+          "composition"
+        ],
+        "globalMode": "text",
+        "overrides": {}
+      },
+      "actual": {
+        "categories": [
+          "white",
+          "sketch",
+          "wardrobe",
+          "hair",
+          "makeup",
+          "pose",
+          "scene",
+          "prop",
+          "lighting",
+          "composition"
+        ],
+        "globalMode": "text",
+        "overrides": {}
+      }
+    },
+    "A host resolver ten effective rows for text": {
+      "pass": true,
+      "expected": [
+        [
+          "white",
+          "text",
+          false,
+          null
+        ],
+        [
+          "sketch",
+          "text",
+          false,
+          null
+        ],
+        [
+          "wardrobe",
+          "text",
+          false,
+          null
+        ],
+        [
+          "hair",
+          "text",
+          false,
+          null
+        ],
+        [
+          "makeup",
+          "text",
+          false,
+          null
+        ],
+        [
+          "pose",
+          "text",
+          false,
+          null
+        ],
+        [
+          "scene",
+          "text",
+          false,
+          null
+        ],
+        [
+          "prop",
+          "text",
+          false,
+          null
+        ],
+        [
+          "lighting",
+          "text",
+          false,
+          null
+        ],
+        [
+          "composition",
+          "text",
+          false,
+          null
+        ]
+      ],
+      "actual": [
+        [
+          "white",
+          "text",
+          false,
+          null
+        ],
+        [
+          "sketch",
+          "text",
+          false,
+          null
+        ],
+        [
+          "wardrobe",
+          "text",
+          false,
+          null
+        ],
+        [
+          "hair",
+          "text",
+          false,
+          null
+        ],
+        [
+          "makeup",
+          "text",
+          false,
+          null
+        ],
+        [
+          "pose",
+          "text",
+          false,
+          null
+        ],
+        [
+          "scene",
+          "text",
+          false,
+          null
+        ],
+        [
+          "prop",
+          "text",
+          false,
+          null
+        ],
+        [
+          "lighting",
+          "text",
+          false,
+          null
+        ],
+        [
+          "composition",
+          "text",
+          false,
+          null
+        ]
+      ]
+    },
+    "A ten categories via visible UI image": {
+      "pass": true,
+      "expected": {
+        "categories": [
+          "white",
+          "sketch",
+          "wardrobe",
+          "hair",
+          "makeup",
+          "pose",
+          "scene",
+          "prop",
+          "lighting",
+          "composition"
+        ],
+        "globalMode": "image",
+        "overrides": {}
+      },
+      "actual": {
+        "categories": [
+          "white",
+          "sketch",
+          "wardrobe",
+          "hair",
+          "makeup",
+          "pose",
+          "scene",
+          "prop",
+          "lighting",
+          "composition"
+        ],
+        "globalMode": "image",
+        "overrides": {}
+      }
+    },
+    "A host resolver ten effective rows for image": {
+      "pass": true,
+      "expected": [
+        [
+          "white",
+          "image",
+          false,
+          null
+        ],
+        [
+          "sketch",
+          "image",
+          false,
+          null
+        ],
+        [
+          "wardrobe",
+          "image",
+          false,
+          null
+        ],
+        [
+          "hair",
+          "image",
+          false,
+          null
+        ],
+        [
+          "makeup",
+          "image",
+          false,
+          null
+        ],
+        [
+          "pose",
+          "image",
+          false,
+          null
+        ],
+        [
+          "scene",
+          "image",
+          false,
+          null
+        ],
+        [
+          "prop",
+          "image",
+          false,
+          null
+        ],
+        [
+          "lighting",
+          "image",
+          false,
+          null
+        ],
+        [
+          "composition",
+          "image",
+          false,
+          null
+        ]
+      ],
+      "actual": [
+        [
+          "white",
+          "image",
+          false,
+          null
+        ],
+        [
+          "sketch",
+          "image",
+          false,
+          null
+        ],
+        [
+          "wardrobe",
+          "image",
+          false,
+          null
+        ],
+        [
+          "hair",
+          "image",
+          false,
+          null
+        ],
+        [
+          "makeup",
+          "image",
+          false,
+          null
+        ],
+        [
+          "pose",
+          "image",
+          false,
+          null
+        ],
+        [
+          "scene",
+          "image",
+          false,
+          null
+        ],
+        [
+          "prop",
+          "image",
+          false,
+          null
+        ],
+        [
+          "lighting",
+          "image",
+          false,
+          null
+        ],
+        [
+          "composition",
+          "image",
+          false,
+          null
+        ]
+      ]
+    },
+    "A ten categories via visible UI both": {
+      "pass": true,
+      "expected": {
+        "categories": [
+          "white",
+          "sketch",
+          "wardrobe",
+          "hair",
+          "makeup",
+          "pose",
+          "scene",
+          "prop",
+          "lighting",
+          "composition"
+        ],
+        "globalMode": "both",
+        "overrides": {}
+      },
+      "actual": {
+        "categories": [
+          "white",
+          "sketch",
+          "wardrobe",
+          "hair",
+          "makeup",
+          "pose",
+          "scene",
+          "prop",
+          "lighting",
+          "composition"
+        ],
+        "globalMode": "both",
+        "overrides": {}
+      }
+    },
+    "A host resolver ten effective rows for both": {
+      "pass": true,
+      "expected": [
+        [
+          "white",
+          "both",
+          false,
+          null
+        ],
+        [
+          "sketch",
+          "both",
+          false,
+          null
+        ],
+        [
+          "wardrobe",
+          "both",
+          false,
+          null
+        ],
+        [
+          "hair",
+          "both",
+          false,
+          null
+        ],
+        [
+          "makeup",
+          "both",
+          false,
+          null
+        ],
+        [
+          "pose",
+          "both",
+          false,
+          null
+        ],
+        [
+          "scene",
+          "both",
+          false,
+          null
+        ],
+        [
+          "prop",
+          "both",
+          false,
+          null
+        ],
+        [
+          "lighting",
+          "both",
+          false,
+          null
+        ],
+        [
+          "composition",
+          "both",
+          false,
+          null
+        ]
+      ],
+      "actual": [
+        [
+          "white",
+          "both",
+          false,
+          null
+        ],
+        [
+          "sketch",
+          "both",
+          false,
+          null
+        ],
+        [
+          "wardrobe",
+          "both",
+          false,
+          null
+        ],
+        [
+          "hair",
+          "both",
+          false,
+          null
+        ],
+        [
+          "makeup",
+          "both",
+          false,
+          null
+        ],
+        [
+          "pose",
+          "both",
+          false,
+          null
+        ],
+        [
+          "scene",
+          "both",
+          false,
+          null
+        ],
+        [
+          "prop",
+          "both",
+          false,
+          null
+        ],
+        [
+          "lighting",
+          "both",
+          false,
+          null
+        ],
+        [
+          "composition",
+          "both",
+          false,
+          null
+        ]
+      ]
+    },
+    "A invalid category": {
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    "A duplicate category": {
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    "A invalid global mode": {
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    "A unselected override": {
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    "A explicit equal-to-original override remains explicit": {
+      "pass": true,
+      "expected": {
+        "globalMode": "both",
+        "overrides": {
+          "hair": "text"
+        }
+      },
+      "actual": {
+        "globalMode": "both",
+        "overrides": {
+          "hair": "text"
+        }
+      }
+    },
+    "A unchecked override omitted": {
+      "pass": true,
+      "expected": {},
+      "actual": {}
+    },
+    "A reselect restores override": {
+      "pass": true,
+      "expected": {
+        "hair": "text"
+      },
+      "actual": {
+        "hair": "text"
+      }
+    },
+    "A restore global clears explicit key": {
+      "pass": true,
+      "expected": {},
+      "actual": {}
+    },
+    "A whole-only actual host coordinates": {
+      "pass": true,
+      "expected": {
+        "categories": [],
+        "overrides": {},
+        "sourceId": "1bce81fd-a3d5-4b40-9b1d-03c6adb583f2",
+        "recipeId": "reverse-photo",
+        "revision": 1
+      },
+      "actual": {
+        "categories": [],
+        "overrides": {},
+        "sourceId": "1bce81fd-a3d5-4b40-9b1d-03c6adb583f2",
+        "recipeId": "reverse-photo",
+        "revision": 1
+      }
+    },
+    "A stock whole-only no invented fees or track work": {
+      "pass": true,
+      "expected": {
+        "rows": [
+          "overall"
+        ],
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      },
+      "actual": {
+        "rows": [
+          "overall"
+        ],
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      }
+    },
+    "A old overall recipe version rejected": {
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    "A absent overall recipe rejected": {
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    "A missing source rejected": {
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    "A all preview paths zero persisted writes": {
+      "pass": true,
+      "expected": "47bd4596bb06e9ffd7a1bd9bb7ef660999ed0fd084f3254f7e627d8e730ecdb5",
+      "actual": "47bd4596bb06e9ffd7a1bd9bb7ef660999ed0fd084f3254f7e627d8e730ecdb5",
+      "diff": {
+        "tables": [],
+        "changedMeta": [],
+        "preferenceKeys": []
+      }
+    },
+    "A temporary upload makes no host preview": {
+      "pass": true,
+      "expected": 15,
+      "actual": 15
+    },
+    "A temporary upload zero writes": {
+      "pass": true,
+      "expected": "47bd4596bb06e9ffd7a1bd9bb7ef660999ed0fd084f3254f7e627d8e730ecdb5",
+      "actual": "47bd4596bb06e9ffd7a1bd9bb7ef660999ed0fd084f3254f7e627d8e730ecdb5"
+    },
+    "A temporary/unapproved start refused": {
+      "pass": true,
+      "expected": false,
+      "actual": false
+    },
+    "A explicit upload saves only independent source": {
+      "pass": true,
+      "expected": {
+        "draft": "1bce81fd-a3d5-4b40-9b1d-03c6adb583f2",
+        "hostSource": "860ac1e8-8011-4e9b-8439-588f201abb44"
+      },
+      "actual": {
+        "draft": "1bce81fd-a3d5-4b40-9b1d-03c6adb583f2",
+        "hostSource": "860ac1e8-8011-4e9b-8439-588f201abb44"
+      }
+    },
+    "A explicit upload changes only asset and its existing dedup index": {
+      "pass": true,
+      "expected": {
+        "tables": [
+          "assets",
+          "images",
+          "meta"
+        ],
+        "indexed": true
+      },
+      "actual": {
+        "tables": [
+          "assets",
+          "images",
+          "meta"
+        ],
+        "indexed": true
+      }
+    },
+    "A unknown legacy recipe stated without inventing": {
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    "A switch source keeps other old overall result hidden": {
+      "pass": true,
+      "expected": false,
+      "actual": false
+    },
+    "A browse old ordinary overall zero writes": {
+      "pass": true,
+      "expected": "7c517c20d295deb4ccb1affa271824205e913cfdb9a5de34ad0a02e3493ec4c7",
+      "actual": "7c517c20d295deb4ccb1affa271824205e913cfdb9a5de34ad0a02e3493ec4c7"
+    },
+    "A missing cost is never displayed as undefined or fabricated zero": {
+      "pass": true,
+      "expected": false,
+      "actual": false
+    },
+    "A historical failed, cancelled and unknown distinct": {
+      "pass": true,
+      "expected": [
+        true,
+        true,
+        true
+      ],
+      "actual": [
+        true,
+        true,
+        true
+      ]
+    },
+    "A unexecuted history is explicit": {
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    "A opposite classification history hidden": {
+      "pass": true,
+      "expected": false,
+      "actual": false
+    },
+    "A history inspection and source switch zero writes": {
+      "pass": true,
+      "expected": "41d49d8059fb93ddfc30cfa5a736a0bda9e1cd96886eaa19efe2ee3791eac337",
+      "actual": "41d49d8059fb93ddfc30cfa5a736a0bda9e1cd96886eaa19efe2ee3791eac337"
+    },
+    "A legacy output with missing trace remains readable": {
+      "pass": true,
+      "expected": {
+        "ok": true,
+        "traceKnown": false
+      },
+      "actual": {
+        "ok": true,
+        "traceKnown": false
+      },
+      "reply": {
+        "ok": true,
+        "data": {
+          "identity": {
+            "outputId": "p03-old-without-trace",
+            "outputSetId": "old-set",
+            "sourceId": "1bce81fd-a3d5-4b40-9b1d-03c6adb583f2",
+            "outputRevision": 1,
+            "sourceRevision": "7c3933f1cd498faa6ad93971350e6bfc75afb00fe9f9ace9e5660e9d313d8bb4",
+            "track": "text",
+            "callId": "old-call",
+            "attemptId": "old-a"
+          },
+          "text": "旧分类只读片段",
+          "outputId": "p03-old-without-trace",
+          "outputRevision": 1,
+          "categoryId": "wardrobe",
+          "sourceId": "1bce81fd-a3d5-4b40-9b1d-03c6adb583f2",
+          "sourceName": "独审当前甲",
+          "trace": [
+            {
+              "key": "originalInstruction",
+              "label": "原始反推指令",
+              "status": "legacy-missing"
+            },
+            {
+              "key": "submittedPrompt",
+              "label": "实际发送的模型提示词",
+              "status": "legacy-missing"
+            },
+            {
+              "key": "returnedDescription",
+              "label": "模型返回的分类描述",
+              "status": "legacy-missing"
+            }
+          ]
+        }
+      }
+    },
+    "A output does not belong to a different source": {
+      "pass": true,
+      "expected": false,
+      "actual": false
+    },
+    "A preview refuses classified source without send scope": {
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    "A historical reads and missing rights checks zero writes": {
+      "pass": true,
+      "expected": "5424251e940d3bf05f8b59d42024589e80f751d279cfacbff5ad951516805a17",
+      "actual": "5424251e940d3bf05f8b59d42024589e80f751d279cfacbff5ad951516805a17"
+    },
+    "A zero unrequested operations apart from controlled unapproved start": {
+      "pass": true,
+      "expected": false,
+      "actual": false
+    }
+  }
+}

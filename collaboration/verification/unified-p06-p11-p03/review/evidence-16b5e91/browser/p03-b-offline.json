@@ -1,0 +1,71 @@
+{
+  "candidate": "16b5e911c2cb02cf1a98df67f66703a47a4dc755",
+  "workerDigest": "5dc39c5fe5a3765906f51bfc7c024af401cf5f93ed2919cf22a87ba39ce4f0dd",
+  "uiDigest": "efde4cbebe20811aab4b0700a841679cb5c3c1b658fd5d87478deb120bebeedb",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "singleRetry": {
+      "denied": {
+        "batchId": "重试预检已失效",
+        "childId": "重试预检已失效",
+        "previousAttemptId": "重试预检已失效",
+        "callId": "重试预检已失效",
+        "track": "重试预检已失效"
+      },
+      "operationId": "db26e3bd-275f-4743-8f7e-aa28c6440c6b",
+      "receipt": {
+        "batchId": "99194d43-5cb3-445d-b00e-b86083461a2e",
+        "operationId": "b26a88cf-b2b3-48e0-9dc1-a2a2838782c2"
+      },
+      "target": {
+        "batchId": "99194d43-5cb3-445d-b00e-b86083461a2e",
+        "childId": "c58a1276-9470-4126-8e13-0b8905dfdd8d",
+        "previousAttemptId": "1c86d5a7-61a2-4305-9db4-4b2dd1576f2b",
+        "callId": "3201f61b-59d7-4384-8d96-94f4e5f125c3",
+        "track": "text"
+      },
+      "attempts": [
+        {
+          "attemptId": "feec1cfa-0cb5-4911-994a-8f096700aac3",
+          "callId": "0fc34486-ea1d-49c7-b941-1218d883ee1e",
+          "track": "image",
+          "state": "succeeded",
+          "measurement": "confirmed",
+          "charged": 1,
+          "quoted": 1,
+          "unit": "本地合成单位",
+          "outputId": "184c728b-8962-436a-ad9e-822309f9b7d9"
+        },
+        {
+          "attemptId": "1c86d5a7-61a2-4305-9db4-4b2dd1576f2b",
+          "callId": "3201f61b-59d7-4384-8d96-94f4e5f125c3",
+          "track": "text",
+          "state": "failed",
+          "measurement": "confirmed",
+          "charged": 1,
+          "quoted": 1,
+          "unit": "本地合成单位",
+          "error": "隔离夹具明确返回文字处理失败"
+        },
+        {
+          "attemptId": "79c788fd-7a35-4bf5-a09b-227d2f2c358d",
+          "callId": "b2a268f0-46c9-43e7-9a71-ffa4978be289",
+          "track": "text",
+          "state": "succeeded",
+          "measurement": "confirmed",
+          "charged": 1,
+          "quoted": 1,
+          "unit": "本地合成单位",
+          "outputId": "4c1feafa-b5f5-4626-a6cb-0328d9a5a8ac"
+        }
+      ],
+      "originalBytes": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+      "finalBytes": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+      "totalLocalUnits": 3
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "scenario": "offline"
+}

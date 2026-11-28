@@ -1,0 +1,85 @@
+{
+  "commit": "16b5e911c2cb02cf1a98df67f66703a47a4dc755",
+  "worker": "5dc39c5fe5a3765906f51bfc7c024af401cf5f93ed2919cf22a87ba39ce4f0dd",
+  "ui": "efde4cbebe20811aab4b0700a841679cb5c3c1b658fd5d87478deb120bebeedb",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "整体正文只为显式选中的同图 P06 草稿预览，预览不落库": {
+      "pass": true,
+      "expected": {
+        "draft": "7b2a116b-b582-4641-9db2-d5fd0ccce7c3",
+        "scope": {
+          "kind": "single"
+        },
+        "beforeDigest": "5639f3cb03e09de341b9f1792fd4bec69b3063957c31f947dda87425e46b799c",
+        "merge": true,
+        "unchanged": true
+      },
+      "actual": {
+        "draft": "7b2a116b-b582-4641-9db2-d5fd0ccce7c3",
+        "scope": {
+          "kind": "single"
+        },
+        "beforeDigest": "5639f3cb03e09de341b9f1792fd4bec69b3063957c31f947dda87425e46b799c",
+        "merge": true,
+        "unchanged": true
+      }
+    },
+    "旧条目手动选中 v2 后，同图错稿仍无法取得回执": {
+      "pass": true,
+      "expected": {
+        "version": 2,
+        "wrongTarget": "4b3ba5e1-79e6-4527-b12d-586ce839ca94",
+        "empty": true,
+        "unchanged": true
+      },
+      "actual": {
+        "version": 2,
+        "wrongTarget": "4b3ba5e1-79e6-4527-b12d-586ce839ca94",
+        "empty": true,
+        "unchanged": true
+      }
+    },
+    "缺版号的旧历史记录可手动选版取回当前有权的真实回执": {
+      "pass": true,
+      "expected": {
+        "version": 2,
+        "receipt": "58dcb1df-a784-40cd-9580-8081611f7dd6",
+        "unchanged": true
+      },
+      "actual": {
+        "version": 2,
+        "receipt": "58dcb1df-a784-40cd-9580-8081611f7dd6",
+        "unchanged": true
+      }
+    },
+    "旧日志经权威查回后补真实版本，默认 v1 重开仍按 v2 复查": {
+      "pass": true,
+      "expected": {
+        "version": 2,
+        "receipt": "58dcb1df-a784-40cd-9580-8081611f7dd6",
+        "unchanged": true
+      },
+      "actual": {
+        "version": 2,
+        "receipt": "58dcb1df-a784-40cd-9580-8081611f7dd6",
+        "unchanged": true
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "adopted": {
+    "op": "apply-overall",
+    "receiptId": "58dcb1df-a784-40cd-9580-8081611f7dd6",
+    "target": {
+      "draftId": "7b2a116b-b582-4641-9db2-d5fd0ccce7c3",
+      "scope": {
+        "kind": "single"
+      },
+      "draftRevision": 2
+    },
+    "changed": true
+  }
+}

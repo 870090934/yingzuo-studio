@@ -1,0 +1,163 @@
+{
+  "commit": "16b5e911c2cb02cf1a98df67f66703a47a4dc755",
+  "oldFixture": {
+    "sha256": "3a27182c86419671e9ba0031e0be4a0f126cb615bd03b9fe8acfd5ab18251c09",
+    "planId": "2521e953-836f-40ab-9e73-93281adbc6d9",
+    "shotId": "db4a84c2-4c8a-41ed-bde8-1b4d633014b3"
+  },
+  "sessions": [
+    {
+      "stage": "source",
+      "chromium": "148.0.7778.96",
+      "worker": "dfc15a79a5ed82639c32fb596cec6b5e3c8f9b661dd4ea1c0a914b6ed2934397",
+      "ui": "efde4cbebe20811aab4b0700a841679cb5c3c1b658fd5d87478deb120bebeedb",
+      "external": [],
+      "errors": []
+    }
+  ],
+  "checks": {
+    "AR-P11-04-selected-image-recycled-before-commit": {
+      "passed": true,
+      "selected": "window-two",
+      "attemptedInputs": {
+        "source": true,
+        "recipe": false,
+        "identity": false,
+        "decompose": true,
+        "white": true,
+        "sketch": false,
+        "decomposeId": "draft-decompose",
+        "whiteId": "white-existing",
+        "sketchId": "sketch-existing",
+        "extraWhiteIds": [
+          "window-two"
+        ]
+      },
+      "expectedDraft": {
+        "sourceId": "window-one",
+        "prompt": "L1 当前稿起点",
+        "inputs": {
+          "source": true,
+          "recipe": false,
+          "identity": false,
+          "decompose": true,
+          "white": false,
+          "sketch": false,
+          "decomposeId": "draft-decompose",
+          "whiteId": "white-existing",
+          "sketchId": "sketch-existing"
+        }
+      },
+      "reply": {
+        "ok": false,
+        "error": "这张参考图已不可用，请重新选择"
+      },
+      "competingDraft": {
+        "inputs": {
+          "decompose": true,
+          "decomposeId": "draft-decompose",
+          "identity": false,
+          "recipe": false,
+          "sketch": false,
+          "sketchId": "sketch-existing",
+          "source": true,
+          "white": false,
+          "whiteId": "white-existing"
+        },
+        "prompt": "L1 当前稿起点",
+        "sourceId": "window-one"
+      },
+      "observedDraft": {
+        "inputs": {
+          "decompose": true,
+          "decomposeId": "draft-decompose",
+          "identity": false,
+          "recipe": false,
+          "sketch": false,
+          "sketchId": "sketch-existing",
+          "source": true,
+          "white": false,
+          "whiteId": "white-existing"
+        },
+        "prompt": "L1 当前稿起点",
+        "sourceId": "window-one"
+      },
+      "expectedRevision": "legacy:c425bb00-8793-4eda-8783-2d1a458503d7",
+      "observedRevision": "legacy:c425bb00-8793-4eda-8783-2d1a458503d7",
+      "recycledAt": 1795909635278,
+      "retainedHash": "320208d5ba485f0764e6757251118b504b9cc8a57c4c426a467bdbe97cb2499e",
+      "changedTables": []
+    }
+  },
+  "recycleRace": {
+    "selected": "window-two",
+    "attemptedInputs": {
+      "source": true,
+      "recipe": false,
+      "identity": false,
+      "decompose": true,
+      "white": true,
+      "sketch": false,
+      "decomposeId": "draft-decompose",
+      "whiteId": "white-existing",
+      "sketchId": "sketch-existing",
+      "extraWhiteIds": [
+        "window-two"
+      ]
+    },
+    "expectedDraft": {
+      "sourceId": "window-one",
+      "prompt": "L1 当前稿起点",
+      "inputs": {
+        "source": true,
+        "recipe": false,
+        "identity": false,
+        "decompose": true,
+        "white": false,
+        "sketch": false,
+        "decomposeId": "draft-decompose",
+        "whiteId": "white-existing",
+        "sketchId": "sketch-existing"
+      }
+    },
+    "reply": {
+      "ok": false,
+      "error": "这张参考图已不可用，请重新选择"
+    },
+    "competingDraft": {
+      "inputs": {
+        "decompose": true,
+        "decomposeId": "draft-decompose",
+        "identity": false,
+        "recipe": false,
+        "sketch": false,
+        "sketchId": "sketch-existing",
+        "source": true,
+        "white": false,
+        "whiteId": "white-existing"
+      },
+      "prompt": "L1 当前稿起点",
+      "sourceId": "window-one"
+    },
+    "observedDraft": {
+      "inputs": {
+        "decompose": true,
+        "decomposeId": "draft-decompose",
+        "identity": false,
+        "recipe": false,
+        "sketch": false,
+        "sketchId": "sketch-existing",
+        "source": true,
+        "white": false,
+        "whiteId": "white-existing"
+      },
+      "prompt": "L1 当前稿起点",
+      "sourceId": "window-one"
+    },
+    "expectedRevision": "legacy:c425bb00-8793-4eda-8783-2d1a458503d7",
+    "observedRevision": "legacy:c425bb00-8793-4eda-8783-2d1a458503d7",
+    "recycledAt": 1795909635278,
+    "retainedHash": "320208d5ba485f0764e6757251118b504b9cc8a57c4c426a467bdbe97cb2499e",
+    "changedTables": []
+  }
+}

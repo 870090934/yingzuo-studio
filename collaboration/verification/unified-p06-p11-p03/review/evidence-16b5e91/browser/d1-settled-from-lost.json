@@ -1,0 +1,74 @@
+{
+  "commit": "16b5e911c2cb02cf1a98df67f66703a47a4dc755",
+  "worker": "5dc39c5fe5a3765906f51bfc7c024af401cf5f93ed2919cf22a87ba39ce4f0dd",
+  "ui": "efde4cbebe20811aab4b0700a841679cb5c3c1b658fd5d87478deb120bebeedb",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "整体正文只为显式选中的同图 P06 草稿预览，预览不落库": {
+      "pass": true,
+      "expected": {
+        "draft": "c12b1d3f-2c53-41e9-b87c-c6a590c4f5af",
+        "scope": {
+          "kind": "single"
+        },
+        "beforeDigest": "5639f3cb03e09de341b9f1792fd4bec69b3063957c31f947dda87425e46b799c",
+        "merge": true,
+        "unchanged": true
+      },
+      "actual": {
+        "draft": "c12b1d3f-2c53-41e9-b87c-c6a590c4f5af",
+        "scope": {
+          "kind": "single"
+        },
+        "beforeDigest": "5639f3cb03e09de341b9f1792fd4bec69b3063957c31f947dda87425e46b799c",
+        "merge": true,
+        "unchanged": true
+      }
+    },
+    "采用确认丢回包，刷新按同源原稿回读且保持七表": {
+      "pass": true,
+      "expected": {
+        "receipt": "a60d11db-bfb2-421b-a164-1dc9bab54f40",
+        "state": true,
+        "newWrites": 0,
+        "target": "c12b1d3f-2c53-41e9-b87c-c6a590c4f5af"
+      },
+      "actual": {
+        "receipt": "a60d11db-bfb2-421b-a164-1dc9bab54f40",
+        "state": true,
+        "newWrites": 0,
+        "target": "c12b1d3f-2c53-41e9-b87c-c6a590c4f5af"
+      }
+    },
+    "丢回包首次查回后再次重开仍按同一 v2 原号查回": {
+      "pass": true,
+      "expected": {
+        "version": 2,
+        "receipt": "a60d11db-bfb2-421b-a164-1dc9bab54f40",
+        "same": true,
+        "noResend": true
+      },
+      "actual": {
+        "version": 2,
+        "receipt": "a60d11db-bfb2-421b-a164-1dc9bab54f40",
+        "same": true,
+        "noResend": true
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "adopted": {
+    "op": "apply-overall",
+    "receiptId": "a60d11db-bfb2-421b-a164-1dc9bab54f40",
+    "target": {
+      "draftId": "c12b1d3f-2c53-41e9-b87c-c6a590c4f5af",
+      "scope": {
+        "kind": "single"
+      },
+      "draftRevision": 2
+    },
+    "changed": true
+  }
+}

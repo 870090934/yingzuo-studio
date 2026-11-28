@@ -1,0 +1,167 @@
+{
+  "commit": "16b5e911c2cb02cf1a98df67f66703a47a4dc755",
+  "worker": "5dc39c5fe5a3765906f51bfc7c024af401cf5f93ed2919cf22a87ba39ce4f0dd",
+  "ui": "efde4cbebe20811aab4b0700a841679cb5c3c1b658fd5d87478deb120bebeedb",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "整体正文只为显式选中的同图 P06 草稿预览，预览不落库": {
+      "pass": true,
+      "expected": {
+        "draft": "0e3f4d0e-1469-4f86-914a-1f7b7c6ff983",
+        "scope": {
+          "kind": "single"
+        },
+        "beforeDigest": "5639f3cb03e09de341b9f1792fd4bec69b3063957c31f947dda87425e46b799c",
+        "merge": true,
+        "unchanged": true
+      },
+      "actual": {
+        "draft": "0e3f4d0e-1469-4f86-914a-1f7b7c6ff983",
+        "scope": {
+          "kind": "single"
+        },
+        "beforeDigest": "5639f3cb03e09de341b9f1792fd4bec69b3063957c31f947dda87425e46b799c",
+        "merge": true,
+        "unchanged": true
+      }
+    },
+    "同图不同稿的正常回执读取不会串用另一稿": {
+      "pass": true,
+      "expected": null,
+      "actual": null
+    },
+    "确认只写同图 A，回执无正文，B 和普通 Job 保持": {
+      "pass": true,
+      "expected": {
+        "draftId": "0e3f4d0e-1469-4f86-914a-1f7b7c6ff983",
+        "revision": 2,
+        "bodyAbsent": true,
+        "text": true,
+        "bUnchanged": true,
+        "jobsUnchanged": true
+      },
+      "actual": {
+        "draftId": "0e3f4d0e-1469-4f86-914a-1f7b7c6ff983",
+        "revision": 2,
+        "bodyAbsent": true,
+        "text": true,
+        "bUnchanged": true,
+        "jobsUnchanged": true
+      }
+    },
+    "原号撤销只恢复合成原稿，另一稿及两次冻结保持": {
+      "pass": true,
+      "expected": {
+        "restored": "5639f3cb03e09de341b9f1792fd4bec69b3063957c31f947dda87425e46b799c",
+        "currentRevision": 3,
+        "bUnchanged": true,
+        "modelUnchanged": true,
+        "outputId": "89155382-0917-4c45-b212-f2c174d195ec"
+      },
+      "actual": {
+        "restored": "5639f3cb03e09de341b9f1792fd4bec69b3063957c31f947dda87425e46b799c",
+        "currentRevision": 3,
+        "bUnchanged": true,
+        "modelUnchanged": true,
+        "outputId": "89155382-0917-4c45-b212-f2c174d195ec"
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "adopted": {
+    "op": "apply-overall",
+    "receiptId": "47f5d0dc-6b40-45b4-98d8-5a67229c7b21",
+    "target": {
+      "draftId": "0e3f4d0e-1469-4f86-914a-1f7b7c6ff983",
+      "scope": {
+        "kind": "single"
+      },
+      "draftRevision": 2
+    },
+    "changed": true
+  },
+  "undoPreview": {
+    "reply": {
+      "ok": true,
+      "data": {
+        "target": {
+          "draftId": "0e3f4d0e-1469-4f86-914a-1f7b7c6ff983",
+          "scope": {
+            "kind": "single"
+          },
+          "draftRevision": 2
+        },
+        "before": "已存在的 P06 手写句，采用时须仍在。\n\n单图合成验收，人物面向窗边。",
+        "after": "已存在的 P06 手写句，采用时须仍在。",
+        "previewDigest": "bc3b70b9-3341-4078-9a9f-a88bf94c8eff",
+        "canConfirm": true
+      }
+    },
+    "request": {
+      "identity": {
+        "outputId": "89155382-0917-4c45-b212-f2c174d195ec",
+        "outputSetId": "42f65c83-820f-4d4a-b189-6fb7e583a25b",
+        "sourceId": "dc31465d-e153-43f3-aae5-c23a95ab2e15",
+        "outputRevision": 1,
+        "sourceRevision": "ef0c5bff62c51157ea55b56d866d40edb25d84021d8a7895bff7a5474538c237",
+        "track": "text",
+        "callId": "5aa972ac-678d-4352-8a3e-983cb741990e",
+        "attemptId": "d2c9f43c-04ea-42c3-a813-c686592e738e"
+      },
+      "resultRevision": 1,
+      "target": {
+        "draftId": "0e3f4d0e-1469-4f86-914a-1f7b7c6ff983",
+        "scope": {
+          "kind": "single"
+        },
+        "draftRevision": 2
+      },
+      "intentId": "1795909510199",
+      "op": "preview-undo-overall",
+      "applyReceiptId": "47f5d0dc-6b40-45b4-98d8-5a67229c7b21"
+    },
+    "appliedTarget": {
+      "draftId": "0e3f4d0e-1469-4f86-914a-1f7b7c6ff983",
+      "scope": {
+        "kind": "single"
+      },
+      "draftRevision": 2
+    }
+  },
+  "explicitTarget": {
+    "adopted": {
+      "draftId": "0e3f4d0e-1469-4f86-914a-1f7b7c6ff983",
+      "scope": {
+        "kind": "single"
+      },
+      "draftRevision": 2
+    },
+    "original": {
+      "draftId": "0e3f4d0e-1469-4f86-914a-1f7b7c6ff983",
+      "scope": {
+        "kind": "single"
+      },
+      "draftRevision": 1
+    },
+    "restore": {
+      "draftId": "0e3f4d0e-1469-4f86-914a-1f7b7c6ff983",
+      "scope": {
+        "kind": "single"
+      },
+      "draftRevision": 3
+    },
+    "second": {
+      "draftId": "cb7260a5-01d1-4f14-a35b-97d7fe004caf",
+      "scope": {
+        "kind": "single"
+      },
+      "draftRevision": 1
+    },
+    "operations": [
+      "47f5d0dc-6b40-45b4-98d8-5a67229c7b21",
+      "6ac662e3-4750-4ab0-90e3-798125f8bd88"
+    ]
+  }
+}

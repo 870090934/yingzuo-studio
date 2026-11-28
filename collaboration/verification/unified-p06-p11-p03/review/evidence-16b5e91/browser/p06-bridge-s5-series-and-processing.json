@@ -1,0 +1,38 @@
+{
+  "candidate": "16b5e911c2cb02cf1a98df67f66703a47a4dc755",
+  "workerDigest": "40933f73ceca5956cf3ba4c43f9f89c603f5ecb2316584cd9f06cf9f4b780010",
+  "uiDigest": "efde4cbebe20811aab4b0700a841679cb5c3c1b658fd5d87478deb120bebeedb",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "ED-10-series-selected-stable-nonadjacent-shots": {
+      "passed": true,
+      "oldPreviewAfterReordering": "SOURCE_STALE",
+      "wrongOrderRejected": true,
+      "stableSelectedFrozenAndDispatched": [
+        "shot-b",
+        "shot-c"
+      ],
+      "unselectedShotNotQueued": true,
+      "seriesPipelineRejected": true
+    },
+    "ED-11-local-edit-unique-parent-base-and-explicit-additional-bytes": {
+      "passed": true,
+      "uniqueParentProven": true,
+      "firstInputWasParentResult": true,
+      "explicitModificationReferenceOnly": true,
+      "oldPromptAndImagesOmitted": true,
+      "wrongBaseRejected": "SCOPE_MISMATCH"
+    },
+    "ED-16-confirm-processing-and-pipeline-exact-dependency-capture": {
+      "passed": true,
+      "prepareOnlyReverse": true,
+      "pipelineExactJobIds": true,
+      "oldMatchingReverseIgnored": true,
+      "finalBlockedBeforeDependencies": true,
+      "actualPreparedBytesIncluded": true
+    }
+  },
+  "chromium": "148.0.7778.96"
+}

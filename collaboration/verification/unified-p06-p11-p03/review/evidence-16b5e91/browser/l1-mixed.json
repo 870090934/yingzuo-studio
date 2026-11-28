@@ -1,0 +1,753 @@
+{
+  "commit": "16b5e911c2cb02cf1a98df67f66703a47a4dc755",
+  "oldFixture": {
+    "sha256": "3a27182c86419671e9ba0031e0be4a0f126cb615bd03b9fe8acfd5ab18251c09",
+    "planId": "2521e953-836f-40ab-9e73-93281adbc6d9",
+    "shotId": "db4a84c2-4c8a-41ed-bde8-1b4d633014b3"
+  },
+  "sessions": [
+    {
+      "stage": "source",
+      "chromium": "148.0.7778.96",
+      "worker": "dfc15a79a5ed82639c32fb596cec6b5e3c8f9b661dd4ea1c0a914b6ed2934397",
+      "ui": "efde4cbebe20811aab4b0700a841679cb5c3c1b658fd5d87478deb120bebeedb",
+      "external": [],
+      "errors": []
+    },
+    {
+      "stage": "zip",
+      "chromium": "148.0.7778.96",
+      "worker": "dfc15a79a5ed82639c32fb596cec6b5e3c8f9b661dd4ea1c0a914b6ed2934397",
+      "ui": "efde4cbebe20811aab4b0700a841679cb5c3c1b658fd5d87478deb120bebeedb",
+      "external": [],
+      "errors": []
+    }
+  ],
+  "checks": {
+    "AR-P11-07-mixed-batch-real-workbench": {
+      "passed": true,
+      "message": "已永久删除 2 张，6 张保留。这张图片仍被草稿、人物卡或创作记录引用，已保留",
+      "deleted": [
+        "free-alone",
+        "free-job-result"
+      ],
+      "retained": [
+        "draft-decompose",
+        "frozen-extra",
+        "job-only",
+        "card-old-image",
+        "formal-old-image",
+        "formal-now-image"
+      ],
+      "sourceJobs": [
+        {
+          "id": "formal-now-job",
+          "nativeId": "l1-attempt-formal-now-job",
+          "resultIds": [
+            "formal-now-image"
+          ]
+        },
+        {
+          "id": "formal-old-job",
+          "nativeId": "l1-attempt-formal-old-job",
+          "resultIds": [
+            "formal-old-image"
+          ]
+        },
+        {
+          "id": "job-reference-only",
+          "nativeId": "l1-attempt-job-reference-only",
+          "resultIds": []
+        },
+        {
+          "id": "ordered-work-job",
+          "nativeId": "l1-attempt-ordered-work-job",
+          "resultIds": [
+            "ordered-image"
+          ]
+        },
+        {
+          "id": "orphan-result-job",
+          "nativeId": "l1-attempt-orphan-result-job",
+          "resultIds": []
+        }
+      ],
+      "preservedImageHashes": [
+        {
+          "id": "card-old-image",
+          "blob": "2d05d7654b95ae02480822764b965b23fb3f5b7b4f003086262ebdaaa02e5e45",
+          "thumb": "4e98d353c01a9ee0c705a09c574885bbd4c6cb3b45e9035b59f2a0b925e605c6"
+        },
+        {
+          "id": "draft-decompose",
+          "blob": "4dcf45143f214e2e172907abf8e2b93db9c17242be6e29a3dd1e29822e75d361",
+          "thumb": "7b9093e826337b98c74846ddbd9fedf18d8de72f8c8720b93daef2ec1b019f62"
+        },
+        {
+          "id": "formal-now-image",
+          "blob": "3663667a34661de44ac371d509269ccdd76ef333f20c614549506833b43e8647",
+          "thumb": "ad8c099bfb3999f8042d6718b960647b3de91ad42c17d868328af5c29d179bba"
+        },
+        {
+          "id": "formal-old-image",
+          "blob": "7b9250dbc141a72c772c7ab94323da769f55cd2163f32ac96f6d522ec1d0195f",
+          "thumb": "3845551d528f51e90fe851a753c984cf770721a23f34311c0e02a008721a397e"
+        },
+        {
+          "id": "frozen-extra",
+          "blob": "f7d0f990f66a57b7150a59ffe137d67f04af28db935e8ae17f22c481fd646a92",
+          "thumb": "7741d5b031734675d0619958b05d3388c21d43ac58e452282c2b4829ef55ae2f"
+        },
+        {
+          "id": "job-only",
+          "blob": "cb47973af7cc45c482bd8164707c3b00f313cfd0dbcb56ccb1f71556b666dd35",
+          "thumb": "1e9eb760ccae645b9edf4c8ba8b211e844f6fde50f09ac6b581fc4a6b0a208c7"
+        }
+      ],
+      "firstReceipt": {
+        "requestId": "l1-first",
+        "selection": {
+          "planId": "2521e953-836f-40ab-9e73-93281adbc6d9",
+          "shotId": "db4a84c2-4c8a-41ed-bde8-1b4d633014b3",
+          "planRevision": 1,
+          "creationId": "formal-old",
+          "creationVersion": "4fc983ec0f0944d63cacb4e34c161bf9ac2ec83790d335a87576b376a507b236",
+          "jobId": "formal-old-job",
+          "assetId": "formal-old-image",
+          "reviewRevision": 1
+        }
+      }
+    },
+    "AR-P11-05-closed-late-upload-other-window": {
+      "passed": true,
+      "draft": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 另一窗先保存",
+        "sourceId": "window-two"
+      },
+      "locallyImportedId": "5ca95079-166a-41cc-bff7-b5e863fdff71",
+      "assetImageHash": "e5b5f0387f2830d901c1a5dcd3bacb5d4dbe3cd414b210b35fc7be16b41ba2c5"
+    },
+    "AR-P11-04-real-reference-CAS-cross-window": {
+      "passed": true,
+      "attemptedSketch": "window-one",
+      "authoritativeDraft": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 跨窗 CAS 胜者",
+        "sourceId": "window-two"
+      },
+      "receipt": {
+        "ok": true,
+        "data": {
+          "saved": false,
+          "draft": {
+            "sourceId": "window-two",
+            "prompt": "L1 跨窗 CAS 胜者",
+            "inputs": {
+              "source": true,
+              "recipe": false,
+              "identity": false,
+              "decompose": false,
+              "white": false
+            }
+          },
+          "colorRevision": "c12a0a4a-9854-4970-9dbd-f1e21536d4c6"
+        }
+      }
+    },
+    "AR-P11-03-frozen-work-versus-current-draft": {
+      "passed": true,
+      "rows": [
+        "frozen-source · 上传状态未知 · 通道用途未知",
+        "当前不可查看 · 上传状态未知 · 通道用途未知"
+      ],
+      "jobId": "ordered-work-job",
+      "originalAttempt": "l1-attempt-ordered-work-job",
+      "frozenIds": [
+        "frozen-source",
+        "frozen-extra"
+      ],
+      "currentSource": "window-two",
+      "draftReadOnly": true
+    },
+    "AR-P11-08-mixed-zip-keep-and-copy-original-attempt": {
+      "passed": true,
+      "sha256": "c2d1402ef0be40901d0fe1c4a69e2effc1c6c2cbf7121809c9b6b00f81d7f489",
+      "kept": {
+        "assets": 14,
+        "cards": 1,
+        "templates": 8,
+        "jobs": 5,
+        "hasLookDraft": false
+      },
+      "copied": {
+        "assets": 14,
+        "cards": 1,
+        "templates": 8,
+        "jobs": 5,
+        "hasLookDraft": false
+      },
+      "keptOriginalAttempt": "l1-attempt-ordered-work-job",
+      "localCopyJob": "3f3e9b37-818c-47b7-8913-06489812c2d0",
+      "localCopyAttempt": "l1-attempt-ordered-work-job",
+      "originalArchivedInZip": "l1-attempt-ordered-work-job",
+      "copyPlan": "1697b295-8396-4ec6-99c6-9b6a385ebd4e",
+      "copyReceiptIds": [
+        "74f0fb18-f28c-479b-9132-8057b006cc7d",
+        "751989b7-4dda-453b-a2ba-a34dec6d6e37"
+      ],
+      "oldRequestUnavailableInCopy": true,
+      "archivedReferencesBefore": [
+        "frozen-source",
+        "frozen-extra"
+      ],
+      "archivedReferencesCopy": [
+        "855275d5-b117-419b-9673-f3d992132f1f",
+        "b4420b09-816e-4252-b832-086bc78f9691"
+      ]
+    },
+    "AR-P11-04-same-target-upload": {
+      "passed": true,
+      "sourceId": "window-two",
+      "selectedId": "18ef4195-61ac-4752-9d64-2c2e487e008a",
+      "selectedSha256": "24fdc7c157aab51fbd4d6502d1b7d37393d54106155eb7f521eb5734575ff579"
+    },
+    "AR-P11-05-open-late-upload-changed-source": {
+      "passed": true,
+      "variant": "changed-source",
+      "originalDraft": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "sketch": true,
+          "sketchId": "18ef4195-61ac-4752-9d64-2c2e487e008a",
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 跨窗 CAS 胜者",
+        "sourceId": "window-two"
+      },
+      "authoritativeDraft": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 跨窗 CAS 胜者",
+        "sourceId": "window-one"
+      },
+      "observedDraft": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 跨窗 CAS 胜者",
+        "sourceId": "window-one"
+      },
+      "versions": {
+        "targeted": "legacy:3e5635aa-adbd-4d29-92b9-4e126dcbd91f",
+        "winning": "legacy:043cd902-33bc-4392-9ea1-611d6dd9e9e0",
+        "observed": "legacy:043cd902-33bc-4392-9ea1-611d6dd9e9e0"
+      },
+      "uploadId": "2e2612bf-c681-4e72-a33f-d424d664a258",
+      "imageHash": "c331f2c1b230e22d848a52372f5946bff028cf3d8da846f57468e065707b0f4d",
+      "attempts": [],
+      "changedTables": [],
+      "storedBefore": {
+        "colorRevision": "7c9f83cf-0460-499d-9189-c7b22208a741",
+        "draft": {
+          "inputs": {
+            "decompose": false,
+            "identity": false,
+            "recipe": false,
+            "source": true,
+            "white": false
+          },
+          "prompt": "L1 跨窗 CAS 胜者",
+          "sourceId": "window-one"
+        },
+        "referenceDraftRevision": "043cd902-33bc-4392-9ea1-611d6dd9e9e0"
+      },
+      "storedAfter": {
+        "colorRevision": "7c9f83cf-0460-499d-9189-c7b22208a741",
+        "draft": {
+          "inputs": {
+            "decompose": false,
+            "identity": false,
+            "recipe": false,
+            "source": true,
+            "white": false
+          },
+          "prompt": "L1 跨窗 CAS 胜者",
+          "sourceId": "window-one"
+        },
+        "referenceDraftRevision": "043cd902-33bc-4392-9ea1-611d6dd9e9e0"
+      }
+    },
+    "AR-P11-05-open-late-upload-changed-slot": {
+      "passed": true,
+      "variant": "changed-slot",
+      "originalDraft": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 跨窗 CAS 胜者",
+        "sourceId": "window-one"
+      },
+      "authoritativeDraft": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": true,
+          "whiteId": "white-existing"
+        },
+        "prompt": "L1 跨窗 CAS 胜者",
+        "sourceId": "window-one"
+      },
+      "observedDraft": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": true,
+          "whiteId": "white-existing"
+        },
+        "prompt": "L1 跨窗 CAS 胜者",
+        "sourceId": "window-one"
+      },
+      "versions": {
+        "targeted": "legacy:043cd902-33bc-4392-9ea1-611d6dd9e9e0",
+        "winning": "legacy:448c3434-e45b-4699-847c-3caf634e468f",
+        "observed": "legacy:448c3434-e45b-4699-847c-3caf634e468f"
+      },
+      "uploadId": "2532cfee-ebd4-428d-bca6-5fe68ff770cd",
+      "imageHash": "ab845ff318b67db5c8c819a5c667842ed5f1b20b16cc5e100af99dd2e90f6bde",
+      "attempts": [],
+      "changedTables": [],
+      "storedBefore": {
+        "colorRevision": "7c9f83cf-0460-499d-9189-c7b22208a741",
+        "draft": {
+          "inputs": {
+            "decompose": false,
+            "identity": false,
+            "recipe": false,
+            "source": true,
+            "white": true,
+            "whiteId": "white-existing"
+          },
+          "prompt": "L1 跨窗 CAS 胜者",
+          "sourceId": "window-one"
+        },
+        "referenceDraftRevision": "448c3434-e45b-4699-847c-3caf634e468f"
+      },
+      "storedAfter": {
+        "colorRevision": "7c9f83cf-0460-499d-9189-c7b22208a741",
+        "draft": {
+          "inputs": {
+            "decompose": false,
+            "identity": false,
+            "recipe": false,
+            "source": true,
+            "white": true,
+            "whiteId": "white-existing"
+          },
+          "prompt": "L1 跨窗 CAS 胜者",
+          "sourceId": "window-one"
+        },
+        "referenceDraftRevision": "448c3434-e45b-4699-847c-3caf634e468f"
+      }
+    },
+    "AR-P11-05-open-late-upload-source-roundtrip": {
+      "passed": true,
+      "variant": "source-roundtrip",
+      "originalDraft": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 跨窗 CAS 胜者",
+        "sourceId": "window-one"
+      },
+      "authoritativeDraft": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 跨窗 CAS 胜者",
+        "sourceId": "window-one"
+      },
+      "observedDraft": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 跨窗 CAS 胜者",
+        "sourceId": "window-one"
+      },
+      "versions": {
+        "targeted": "legacy:10c5a582-40f0-42b7-be32-d8ab67e4381d",
+        "winning": "legacy:74dd1005-5fcc-4ac7-8ee1-b017bae51bd8",
+        "observed": "legacy:74dd1005-5fcc-4ac7-8ee1-b017bae51bd8"
+      },
+      "uploadId": "2532cfee-ebd4-428d-bca6-5fe68ff770cd",
+      "imageHash": "ab845ff318b67db5c8c819a5c667842ed5f1b20b16cc5e100af99dd2e90f6bde",
+      "attempts": [],
+      "changedTables": [],
+      "storedBefore": {
+        "colorRevision": "a9aa3440-a58c-45d2-9784-250be8bb5deb",
+        "draft": {
+          "inputs": {
+            "decompose": false,
+            "identity": false,
+            "recipe": false,
+            "source": true,
+            "white": false
+          },
+          "prompt": "L1 跨窗 CAS 胜者",
+          "sourceId": "window-one"
+        },
+        "referenceDraftRevision": "74dd1005-5fcc-4ac7-8ee1-b017bae51bd8"
+      },
+      "storedAfter": {
+        "colorRevision": "a9aa3440-a58c-45d2-9784-250be8bb5deb",
+        "draft": {
+          "inputs": {
+            "decompose": false,
+            "identity": false,
+            "recipe": false,
+            "source": true,
+            "white": false
+          },
+          "prompt": "L1 跨窗 CAS 胜者",
+          "sourceId": "window-one"
+        },
+        "referenceDraftRevision": "74dd1005-5fcc-4ac7-8ee1-b017bae51bd8"
+      }
+    }
+  },
+  "purgeReplies": [
+    {
+      "id": "free-alone",
+      "result": {
+        "ok": true,
+        "data": true
+      }
+    },
+    {
+      "id": "free-job-result",
+      "result": {
+        "ok": true,
+        "data": true
+      }
+    },
+    {
+      "id": "draft-decompose",
+      "result": {
+        "ok": false,
+        "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+      }
+    },
+    {
+      "id": "frozen-extra",
+      "result": {
+        "ok": false,
+        "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+      }
+    },
+    {
+      "id": "job-only",
+      "result": {
+        "ok": false,
+        "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+      }
+    },
+    {
+      "id": "card-old-image",
+      "result": {
+        "ok": false,
+        "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+      }
+    },
+    {
+      "id": "formal-old-image",
+      "result": {
+        "ok": false,
+        "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+      }
+    },
+    {
+      "id": "formal-now-image",
+      "result": {
+        "ok": false,
+        "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+      }
+    }
+  ],
+  "lateEvidence": {
+    "changed-source": {
+      "variant": "changed-source",
+      "originalDraft": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "sketch": true,
+          "sketchId": "18ef4195-61ac-4752-9d64-2c2e487e008a",
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 跨窗 CAS 胜者",
+        "sourceId": "window-two"
+      },
+      "authoritativeDraft": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 跨窗 CAS 胜者",
+        "sourceId": "window-one"
+      },
+      "observedDraft": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 跨窗 CAS 胜者",
+        "sourceId": "window-one"
+      },
+      "versions": {
+        "targeted": "legacy:3e5635aa-adbd-4d29-92b9-4e126dcbd91f",
+        "winning": "legacy:043cd902-33bc-4392-9ea1-611d6dd9e9e0",
+        "observed": "legacy:043cd902-33bc-4392-9ea1-611d6dd9e9e0"
+      },
+      "uploadId": "2e2612bf-c681-4e72-a33f-d424d664a258",
+      "imageHash": "c331f2c1b230e22d848a52372f5946bff028cf3d8da846f57468e065707b0f4d",
+      "attempts": [],
+      "changedTables": [],
+      "storedBefore": {
+        "colorRevision": "7c9f83cf-0460-499d-9189-c7b22208a741",
+        "draft": {
+          "inputs": {
+            "decompose": false,
+            "identity": false,
+            "recipe": false,
+            "source": true,
+            "white": false
+          },
+          "prompt": "L1 跨窗 CAS 胜者",
+          "sourceId": "window-one"
+        },
+        "referenceDraftRevision": "043cd902-33bc-4392-9ea1-611d6dd9e9e0"
+      },
+      "storedAfter": {
+        "colorRevision": "7c9f83cf-0460-499d-9189-c7b22208a741",
+        "draft": {
+          "inputs": {
+            "decompose": false,
+            "identity": false,
+            "recipe": false,
+            "source": true,
+            "white": false
+          },
+          "prompt": "L1 跨窗 CAS 胜者",
+          "sourceId": "window-one"
+        },
+        "referenceDraftRevision": "043cd902-33bc-4392-9ea1-611d6dd9e9e0"
+      }
+    },
+    "changed-slot": {
+      "variant": "changed-slot",
+      "originalDraft": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 跨窗 CAS 胜者",
+        "sourceId": "window-one"
+      },
+      "authoritativeDraft": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": true,
+          "whiteId": "white-existing"
+        },
+        "prompt": "L1 跨窗 CAS 胜者",
+        "sourceId": "window-one"
+      },
+      "observedDraft": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": true,
+          "whiteId": "white-existing"
+        },
+        "prompt": "L1 跨窗 CAS 胜者",
+        "sourceId": "window-one"
+      },
+      "versions": {
+        "targeted": "legacy:043cd902-33bc-4392-9ea1-611d6dd9e9e0",
+        "winning": "legacy:448c3434-e45b-4699-847c-3caf634e468f",
+        "observed": "legacy:448c3434-e45b-4699-847c-3caf634e468f"
+      },
+      "uploadId": "2532cfee-ebd4-428d-bca6-5fe68ff770cd",
+      "imageHash": "ab845ff318b67db5c8c819a5c667842ed5f1b20b16cc5e100af99dd2e90f6bde",
+      "attempts": [],
+      "changedTables": [],
+      "storedBefore": {
+        "colorRevision": "7c9f83cf-0460-499d-9189-c7b22208a741",
+        "draft": {
+          "inputs": {
+            "decompose": false,
+            "identity": false,
+            "recipe": false,
+            "source": true,
+            "white": true,
+            "whiteId": "white-existing"
+          },
+          "prompt": "L1 跨窗 CAS 胜者",
+          "sourceId": "window-one"
+        },
+        "referenceDraftRevision": "448c3434-e45b-4699-847c-3caf634e468f"
+      },
+      "storedAfter": {
+        "colorRevision": "7c9f83cf-0460-499d-9189-c7b22208a741",
+        "draft": {
+          "inputs": {
+            "decompose": false,
+            "identity": false,
+            "recipe": false,
+            "source": true,
+            "white": true,
+            "whiteId": "white-existing"
+          },
+          "prompt": "L1 跨窗 CAS 胜者",
+          "sourceId": "window-one"
+        },
+        "referenceDraftRevision": "448c3434-e45b-4699-847c-3caf634e468f"
+      }
+    },
+    "source-roundtrip": {
+      "variant": "source-roundtrip",
+      "originalDraft": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 跨窗 CAS 胜者",
+        "sourceId": "window-one"
+      },
+      "authoritativeDraft": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 跨窗 CAS 胜者",
+        "sourceId": "window-one"
+      },
+      "observedDraft": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 跨窗 CAS 胜者",
+        "sourceId": "window-one"
+      },
+      "versions": {
+        "targeted": "legacy:10c5a582-40f0-42b7-be32-d8ab67e4381d",
+        "winning": "legacy:74dd1005-5fcc-4ac7-8ee1-b017bae51bd8",
+        "observed": "legacy:74dd1005-5fcc-4ac7-8ee1-b017bae51bd8"
+      },
+      "uploadId": "2532cfee-ebd4-428d-bca6-5fe68ff770cd",
+      "imageHash": "ab845ff318b67db5c8c819a5c667842ed5f1b20b16cc5e100af99dd2e90f6bde",
+      "attempts": [],
+      "changedTables": [],
+      "storedBefore": {
+        "colorRevision": "a9aa3440-a58c-45d2-9784-250be8bb5deb",
+        "draft": {
+          "inputs": {
+            "decompose": false,
+            "identity": false,
+            "recipe": false,
+            "source": true,
+            "white": false
+          },
+          "prompt": "L1 跨窗 CAS 胜者",
+          "sourceId": "window-one"
+        },
+        "referenceDraftRevision": "74dd1005-5fcc-4ac7-8ee1-b017bae51bd8"
+      },
+      "storedAfter": {
+        "colorRevision": "a9aa3440-a58c-45d2-9784-250be8bb5deb",
+        "draft": {
+          "inputs": {
+            "decompose": false,
+            "identity": false,
+            "recipe": false,
+            "source": true,
+            "white": false
+          },
+          "prompt": "L1 跨窗 CAS 胜者",
+          "sourceId": "window-one"
+        },
+        "referenceDraftRevision": "74dd1005-5fcc-4ac7-8ee1-b017bae51bd8"
+      }
+    }
+  }
+}
