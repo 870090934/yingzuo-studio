@@ -151,6 +151,18 @@ export async function verify(runtime) {
     await disclosure.click();
     await disclosure.click();
     const cachedNameOnSectionReopen=await s.panel.getByRole('list',{name:'资产结果'}).getByText('G01 已准预览',{exact:true}).isVisible();
+    const grantState=(revoked,grantRevision)=>fixtureRows([{table:'meta',value:{
+      id:grantKey(liveId),value:{...grant,revoked,grantRevision}
+    }}]);
+    const nameRow=s.panel.getByRole('list',{name:'资产结果'}).getByText('G01 已准预览',{exact:true});
+    async function repopulate(revision) {
+      await grantState(false,revision);
+      await searchBox.fill('G01 已准预览');
+      await go.click();
+      await nameRow.waitFor();
+    }
+    await repopulate(3);
+    await grantState(true,4);
     await s.panel.getByRole('button',{name:'收起侧栏',exact:true}).click();
     await page.getByRole('button',{name:'展开创作助手',exact:true}).click();
     const cachedNameOnReopen=await s.panel.getByRole('list',{name:'资产结果'}).getByText('G01 已准预览',{exact:true}).isVisible();
@@ -161,10 +173,16 @@ export async function verify(runtime) {
     assert.deepEqual(await s.search(pageLabel,1),{items:[],nextPage:null});
     assert.deepEqual(await s.search('G01 已准预览'),{items:[],nextPage:null});
     if(!await go.isVisible()) await disclosure.click();
+    await searchBox.fill('G01 已准预览');
     await go.click();
     await s.panel.getByText('当前范围没有匹配的资产。',{exact:true}).waitFor();
     assert.equal(await s.panel.getByRole('list',{name:'资产结果'}).count(),0);
     assert.equal(await s.panel.getByRole('button',{name:'下一页资产'}).count(),0);
+    await repopulate(5);
+    await grantState(true,6);
+    const start=Date.now();
+    await nameRow.waitFor({state:'hidden',timeout:8000});
+    report.cases.openResult={clearedWithoutUserAction:true,elapsedMs:Date.now()-start,uiNotificationInjected:false};
     const denied=await s.inspect(ref);
     assert.equal(denied.ok,false);
     const absent=await s.inspect({id:'g01-absent',revision:ref.revision});
