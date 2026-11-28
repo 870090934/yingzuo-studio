@@ -1,0 +1,964 @@
+TAP version 13
+# Subtest: ordinary assets keep thumbnail, original preview and original download paths
+ok 1 - ordinary assets keep thumbnail, original preview and original download paths
+  ---
+  duration_ms: 11.0895
+  type: 'test'
+  ...
+# Subtest: classified thumbnails require local preview; archive or reference rights never enable individual downloads
+ok 2 - classified thumbnails require local preview; archive or reference rights never enable individual downloads
+  ---
+  duration_ms: 5.3204
+  type: 'test'
+  ...
+# Subtest: classified read rejects superseded rights and a legacy source without stored bytes
+ok 3 - classified read rejects superseded rights and a legacy source without stored bytes
+  ---
+  duration_ms: 2.4085
+  type: 'test'
+  ...
+# Subtest: asset read rechecks classified rights after reading the thumbnail
+ok 4 - asset read rechecks classified rights after reading the thumbnail
+  ---
+  duration_ms: 2.0935
+  type: 'test'
+  ...
+# Subtest: asset metadata writers apply fields to the current row and cannot resurrect purged assets
+ok 5 - asset metadata writers apply fields to the current row and cannot resurrect purged assets
+  ---
+  duration_ms: 2.6899
+  type: 'test'
+  ...
+# Subtest: card saves keep old sources and cannot add a classified image or persist a purged source
+ok 6 - card saves keep old sources and cannot add a classified image or persist a purged source
+  ---
+  duration_ms: 6.7656
+  type: 'test'
+  ...
+# Subtest: source intake separates local, web, and different recorded pages even with identical bytes
+ok 7 - source intake separates local, web, and different recorded pages even with identical bytes
+  ---
+  duration_ms: 17.6198
+  type: 'test'
+  ...
+# Subtest: source intake reuses matching live legacy bytes, without rebinding a recycled image
+ok 8 - source intake reuses matching live legacy bytes, without rebinding a recycled image
+  ---
+  duration_ms: 6.2953
+  type: 'test'
+  ...
+# Subtest: concurrent source intake uses one stored asset and image for one exact source
+ok 9 - concurrent source intake uses one stored asset and image for one exact source
+  ---
+  duration_ms: 5.75
+  type: 'test'
+  ...
+# Subtest: asset retention rechecks the persisted draft at commit and rolls back every deletion
+ok 10 - asset retention rechecks the persisted draft at commit and rolls back every deletion
+  ---
+  duration_ms: 15.2093
+  type: 'test'
+  ...
+# Subtest: asset retention preserves the legacy sample before draft migration
+ok 11 - asset retention preserves the legacy sample before draft migration
+  ---
+  duration_ms: 2.8057
+  type: 'test'
+  ...
+# Subtest: asset retention sees a classified source recorded between preparation and commit
+ok 12 - asset retention sees a classified source recorded between preparation and commit
+  ---
+  duration_ms: 4.7629
+  type: 'test'
+  ...
+# Subtest: asset retention protects archived works, active category attempts and local classified metadata
+ok 13 - asset retention protects archived works, active category attempts and local classified metadata
+  ---
+  duration_ms: 3.2946
+  type: 'test'
+  ...
+# Subtest: asset retention keeps latest job fields and rejects new job, draft or recycle references
+ok 14 - asset retention keeps latest job fields and rejects new job, draft or recycle references
+  ---
+  duration_ms: 5.3934
+  type: 'test'
+  ...
+# Subtest: public embedded pages require the matching tab token
+ok 15 - public embedded pages require the matching tab token
+  ---
+  duration_ms: 20.5217
+  type: 'test'
+  ...
+# Subtest: hover request freezes identity before a slow image download
+ok 16 - hover request freezes identity before a slow image download
+  ---
+  duration_ms: 31.8191
+  type: 'test'
+  ...
+# Subtest: concurrent first opens get the same authorized tab token
+ok 17 - concurrent first opens get the same authorized tab token
+  ---
+  duration_ms: 2.0351
+  type: 'test'
+  ...
+# Subtest: hover uses the same-page live selection, freezes it and refuses an unresponsive open workbench
+ok 18 - hover uses the same-page live selection, freezes it and refuses an unresponsive open workbench
+  ---
+  duration_ms: 8.8833
+  type: 'test'
+  ...
+# Subtest: collect marks favorites without replacing the current draft
+ok 19 - collect marks favorites without replacing the current draft
+  ---
+  duration_ms: 1.3606
+  type: 'test'
+  ...
+# Subtest: unsetting a template default also clears the corresponding preference
+ok 20 - unsetting a template default also clears the corresponding preference
+  ---
+  duration_ms: 0.9798
+  type: 'test'
+  ...
+# Subtest: saved template retains separate preservation sources
+ok 21 - saved template retains separate preservation sources
+  ---
+  duration_ms: 1.0514
+  type: 'test'
+  ...
+# Subtest: current modification reference is protected from permanent asset deletion
+ok 22 - current modification reference is protected from permanent asset deletion
+  ---
+  duration_ms: 5.2356
+  type: 'test'
+  ...
+# Subtest: card reference selections can exclude the original without deleting it
+ok 23 - card reference selections can exclude the original without deleting it
+  ---
+  duration_ms: 1.4987
+  type: 'test'
+  ...
+# Subtest: activated and newly completed ordinary tabs restore the window floating state
+ok 24 - activated and newly completed ordinary tabs restore the window floating state
+  ---
+  duration_ms: 2.0799
+  type: 'test'
+  ...
+# Subtest: Chrome internal pages and the extension store never receive injection; toolbar opens full workbench
+ok 25 - Chrome internal pages and the extension store never receive injection; toolbar opens full workbench
+  ---
+  duration_ms: 0.572
+  type: 'test'
+  ...
+# Subtest: toolbar and floating button share a minimized popup when Chrome redacts tab URLs, including after worker memory is lost
+ok 26 - toolbar and floating button share a minimized popup when Chrome redacts tab URLs, including after worker memory is lost
+  ---
+  duration_ms: 0.4552
+  type: 'test'
+  ...
+# Subtest: draft compare-and-save protects a newer source from delayed blur in an older tab
+ok 27 - draft compare-and-save protects a newer source from delayed blur in an older tab
+  ---
+  duration_ms: 1.2914
+  type: 'test'
+  ...
+# Subtest: explicit wide layout restores both original side panels without changing the draft
+ok 28 - explicit wide layout restores both original side panels without changing the draft
+  ---
+  duration_ms: 0.862
+  type: 'test'
+  ...
+# Subtest: photography plan writes all modules atomically and rejects stale or invalid choices
+ok 29 - photography plan writes all modules atomically and rejects stale or invalid choices
+  ---
+  duration_ms: 285.5547
+  type: 'test'
+  ...
+# Subtest: fresh use of a foreign or outdated photography palette stops before queuing a generation
+ok 30 - fresh use of a foreign or outdated photography palette stops before queuing a generation
+  ---
+  duration_ms: 46.2277
+  type: 'test'
+  ...
+# Subtest: regenerate an older resolved reverse group without reactivating the color metadata it replaced
+ok 31 - regenerate an older resolved reverse group without reactivating the color metadata it replaced
+  ---
+  duration_ms: 8.7258
+  type: 'test'
+  ...
+# Subtest: archived photography with mismatched modules is rejected on the save and set-default RPC paths
+ok 32 - archived photography with mismatched modules is rejected on the save and set-default RPC paths
+  ---
+  duration_ms: 6.372
+  type: 'test'
+  ...
+# Subtest: FE03 v1 transport exposes only open and inspect and reads selected saved workbench context
+ok 33 - FE03 v1 transport exposes only open and inspect and reads selected saved workbench context
+  ---
+  duration_ms: 83.0548
+  type: 'test'
+  ...
+# Subtest: backup round trip preserves binary data and character versions
+ok 34 - backup round trip preserves binary data and character versions
+  ---
+  duration_ms: 23.8217
+  type: 'test'
+  ...
+# Subtest: corrupt image is rejected before any writes
+ok 35 - corrupt image is rejected before any writes
+  ---
+  duration_ms: 10.8426
+  type: 'test'
+  ...
+# Subtest: unsupported schemas and injected paths fail validation
+ok 36 - unsupported schemas and injected paths fail validation
+  ---
+  duration_ms: 1.1534
+  type: 'test'
+  ...
+# Subtest: restored pending jobs retain reconciliation IDs and copied groups get separate IDs
+ok 37 - restored pending jobs retain reconciliation IDs and copied groups get separate IDs
+  ---
+  duration_ms: 3.4273
+  type: 'test'
+  ...
+# Subtest: modification attachment IDs are checked and remapped in snapshots and quick preferences
+ok 38 - modification attachment IDs are checked and remapped in snapshots and quick preferences
+  ---
+  duration_ms: 13.9875
+  type: 'test'
+  ...
+# Subtest: observed completed reverse turn accepts its trailing action row without harvesting the user attachment
+ok 39 - observed completed reverse turn accepts its trailing action row without harvesting the user attachment
+  ---
+  duration_ms: 39.2768
+  type: 'test'
+  ...
+# Subtest: a grouped completion action must follow the reply and belong only to the exact completed task turn
+ok 40 - a grouped completion action must follow the reply and belong only to the exact completed task turn
+  ---
+  duration_ms: 12.2892
+  type: 'test'
+  ...
+# Subtest: a trailing copy action cannot settle an unfinished or image-bearing assistant as a text-only reply
+ok 41 - a trailing copy action cannot settle an unfinished or image-bearing assistant as a text-only reply
+  ---
+  duration_ms: 6.4041
+  type: 'test'
+  ...
+# Subtest: initial adoption requires settled recognized history and detects subsequent manual messages
+ok 42 - initial adoption requires settled recognized history and detects subsequent manual messages
+  ---
+  duration_ms: 5.3977
+  type: 'test'
+  ...
+# Subtest: observed composer selects the image picker among four controls and recognizes short action labels
+ok 43 - observed composer selects the image picker among four controls and recognizes short action labels
+  ---
+  duration_ms: 17.5565
+  type: 'test'
+  ...
+# Subtest: observed grouped turn harvests only its assistant image, never either uploaded reference
+ok 44 - observed grouped turn harvests only its assistant image, never either uploaded reference
+  ---
+  duration_ms: 9.6538
+  type: 'test'
+  ...
+# Subtest: new headings respect later manual turns, duplicate task markers and unrecognized history
+ok 45 - new headings respect later manual turns, duplicate task markers and unrecognized history
+  ---
+  duration_ms: 8.4907
+  type: 'test'
+  ...
+# Subtest: new text-only assistant completion excludes role heading and waits for the turn to complete
+ok 46 - new text-only assistant completion excludes role heading and waits for the turn to complete
+  ---
+  duration_ms: 4.4544
+  type: 'test'
+  ...
+# Subtest: upload controls require composer ownership, an enabled input and a matching accepted file type
+ok 47 - upload controls require composer ownership, an enabled input and a matching accepted file type
+  ---
+  duration_ms: 4.8875
+  type: 'test'
+  ...
+# Subtest: attachment names inside the prompt or historical replies do not prove an upload
+ok 48 - attachment names inside the prompt or historical replies do not prove an upload
+  ---
+  duration_ms: 4.4749
+  type: 'test'
+  ...
+# Subtest: a form-less composer scopes the send button to its own container
+ok 49 - a form-less composer scopes the send button to its own container
+  ---
+  duration_ms: 2.9789
+  type: 'test'
+  ...
+# Subtest: the current reply may contain an image segment followed by text and an explicit original download link
+ok 50 - the current reply may contain an image segment followed by text and an explicit original download link
+  ---
+  duration_ms: 3.0266
+  type: 'test'
+  ...
+# Subtest: reused conversation reads only the latest exact task reply and rejects duplicate markers or manual turns
+ok 51 - reused conversation reads only the latest exact task reply and rejects duplicate markers or manual turns
+  ---
+  duration_ms: 2.4164
+  type: 'test'
+  ...
+# Subtest: the supplied voice button is never a send target even when the editor contains text
+ok 52 - the supplied voice button is never a send target even when the editor contains text
+  ---
+  duration_ms: 6.8996
+  type: 'test'
+  ...
+# Subtest: the user-provided ChatGPT markdown composer is recognized without a legacy id or test marker
+ok 53 - the user-provided ChatGPT markdown composer is recognized without a legacy id or test marker
+  ---
+  duration_ms: 3.6148
+  type: 'test'
+  ...
+# Subtest: web result belongs only to the submitted task, excludes reference thumbnails and waits for streaming
+ok 54 - web result belongs only to the submitted task, excludes reference thumbnails and waits for streaming
+  ---
+  duration_ms: 2.6922
+  type: 'test'
+  ...
+# Subtest: another user turn, ambiguous composer, missing attachments and challenge stop automatic submission
+ok 55 - another user turn, ambiguous composer, missing attachments and challenge stop automatic submission
+  ---
+  duration_ms: 5.8933
+  type: 'test'
+  ...
+# Subtest: composer accepts an editable div carrying the existing test marker and resolves its editable child
+ok 56 - composer accepts an editable div carrying the existing test marker and resolves its editable child
+  ---
+  duration_ms: 3.4261
+  type: 'test'
+  ...
+# Subtest: composer ignores CSS-hidden legacy copies but still refuses two visible editors
+ok 57 - composer ignores CSS-hidden legacy copies but still refuses two visible editors
+  ---
+  duration_ms: 4.7427
+  type: 'test'
+  ...
+# Subtest: composer rejects noneditable markers, disabled inputs and unrelated text boxes
+ok 58 - composer rejects noneditable markers, disabled inputs and unrelated text boxes
+  ---
+  duration_ms: 14.4314
+  type: 'test'
+  ...
+# Subtest: nested known markers identify one editor, but multiple editable children remain ambiguous
+ok 59 - nested known markers identify one editor, but multiple editable children remain ambiguous
+  ---
+  duration_ms: 5.8442
+  type: 'test'
+  ...
+# Subtest: composer timeout distinguishes missing, hidden, noneditable and ambiguous input without copying page content
+ok 60 - composer timeout distinguishes missing, hidden, noneditable and ambiguous input without copying page content
+  ---
+  duration_ms: 10.3213
+  type: 'test'
+  ...
+# Subtest: GA01–04/12 same session discusses, binds only a host plan, never takes authority from quoted or asset prose
+ok 61 - GA01–04/12 same session discusses, binds only a host plan, never takes authority from quoted or asset prose
+  ---
+  duration_ms: 12.9608
+  type: 'test'
+  ...
+# Subtest: GA05/06 registry discovers real owners + special host, explicit gaps and injected future owner
+ok 62 - GA05/06 registry discovers real owners + special host, explicit gaps and injected future owner
+  ---
+  duration_ms: 4.6345
+  type: 'test'
+  ...
+# Subtest: GA07/08/10 metadata discovery, duplicate labels, exact revision export only
+ok 63 - GA07/08/10 metadata discovery, duplicate labels, exact revision export only
+  ---
+  duration_ms: 5.085
+  type: 'test'
+  ...
+# Subtest: GA09 revision, expiry and workspace are rechecked after asynchronous fetch
+ok 64 - GA09 revision, expiry and workspace are rechecked after asynchronous fetch
+  ---
+  duration_ms: 2.0977
+  type: 'test'
+  ...
+# Subtest: GA07/08 image catalogue scope does not imply access to either of two same-name cards
+ok 65 - GA07/08 image catalogue scope does not imply access to either of two same-name cards
+  ---
+  duration_ms: 1.5683
+  type: 'test'
+  ...
+# Subtest: GA11 history stays bound to frozen snapshot instead of the current draft
+ok 66 - GA11 history stays bound to frozen snapshot instead of the current draft
+  ---
+  duration_ms: 2.5056
+  type: 'test'
+  ...
+# Subtest: GA13 real IDB transactions stay readonly incl. missing ledger; scoped blocks, shots and job fields
+ok 67 - GA13 real IDB transactions stay readonly incl. missing ledger; scoped blocks, shots and job fields
+  ---
+  duration_ms: 2.8387
+  type: 'test'
+  ...
+# Subtest: GA15/23/24 confirmed batch is atomic, read back and discoverable after reopening; concurrent duplicate sends get one receipt
+ok 68 - GA15/23/24 confirmed batch is atomic, read back and discoverable after reopening; concurrent duplicate sends get one receipt
+  ---
+  duration_ms: 15.1111
+  type: 'test'
+  ...
+# Subtest: GA16/20 omitted unsupported owner stays untouched; an included unsupported target rejects whole preview
+ok 69 - GA16/20 omitted unsupported owner stays untouched; an included unsupported target rejects whole preview
+  ---
+  duration_ms: 4.5626
+  type: 'test'
+  ...
+# Subtest: GA17/19 all targets and authorization rechecked at commit, reject without overwriting another window
+ok 70 - GA17/19 all targets and authorization rechecked at commit, reject without overwriting another window
+  ---
+  duration_ms: 3.1878
+  type: 'test'
+  ...
+# Subtest: GA18 layer edits follow a stable ID despite opposite editor/draft ordering and preserve locked RGB
+ok 71 - GA18 layer edits follow a stable ID despite opposite editor/draft ordering and preserve locked RGB
+  ---
+  duration_ms: 9.6885
+  type: 'test'
+  ...
+# Subtest: GA21/22 actual IDB abort after first queued put leaves all rows and concurrent edits intact
+ok 72 - GA21/22 actual IDB abort after first queued put leaves all rows and concurrent edits intact
+  ---
+  duration_ms: 2.9167
+  type: 'test'
+  ...
+# Subtest: GA15/21 trusted approval withdrawn during the local transaction aborts all writes
+ok 73 - GA15/21 trusted approval withdrawn during the local transaction aborts all writes
+  ---
+  duration_ms: 4.2867
+  type: 'test'
+  ...
+# Subtest: GA25 real optical conflict yields a warning, never a synthetic semantic lock
+ok 74 - GA25 real optical conflict yields a warning, never a synthetic semantic lock
+  ---
+  duration_ms: 2.0998
+  type: 'test'
+  ...
+# Subtest: GA23/25 operation ID cannot bind to another preview; handwritten art direction remains verbatim
+ok 75 - GA23/25 operation ID cannot bind to another preview; handwritten art direction remains verbatim
+  ---
+  duration_ms: 2.3606
+  type: 'test'
+  ...
+# Subtest: director undo restores exactly the approved batch with new revisions and a queryable receipt
+ok 76 - director undo restores exactly the approved batch with new revisions and a queryable receipt
+  ---
+  duration_ms: 3.431
+  type: 'test'
+  ...
+# Subtest: director undo refuses another window edit, a changed lock or a revoked approval without writes
+ok 77 - director undo refuses another window edit, a changed lock or a revoked approval without writes
+  ---
+  duration_ms: 8.3634
+  type: 'test'
+  ...
+# Subtest: ledger and assigned IDs roll back together on failed verification
+ok 78 - ledger and assigned IDs roll back together on failed verification
+  ---
+  duration_ms: 11.5801
+  type: 'test'
+  ...
+# Subtest: only the exact confirmed scope and asset versions can enqueue; duplicate start reads the original
+ok 79 - only the exact confirmed scope and asset versions can enqueue; duplicate start reads the original
+  ---
+  duration_ms: 55.1091
+  type: 'test'
+  ...
+# Subtest: revocation after durable enqueue prevents local handoff and spends no units
+ok 80 - revocation after durable enqueue prevents local handoff and spends no units
+  ---
+  duration_ms: 29.2187
+  type: 'test'
+  ...
+# Subtest: missing synthetic quote and edited identity bytes require a new preview
+ok 81 - missing synthetic quote and edited identity bytes require a new preview
+  ---
+  duration_ms: 4.2292
+  type: 'test'
+  ...
+# Subtest: I02 rejects content/embedded/other-tool senders and never seeds an empty legacy draft
+ok 82 - I02 rejects content/embedded/other-tool senders and never seeds an empty legacy draft
+  ---
+  duration_ms: 15.4497
+  type: 'test'
+  ...
+# Subtest: I03 saved template and user-confirmed subset use real G2; two windows preserve original receipt and CAS
+ok 83 - I03 saved template and user-confirmed subset use real G2; two windows preserve original receipt and CAS
+  ---
+  duration_ms: 19.1174
+  type: 'test'
+  ...
+# Subtest: saved template content or reference mask changed after preview invalidates adoption
+ok 84 - saved template content or reference mask changed after preview invalidates adoption
+  ---
+  duration_ms: 7.1516
+  type: 'test'
+  ...
+# Subtest: legacy workbench selection exposes scoped metadata, identical names stay distinct, and reconnection revokes the prior document session
+ok 85 - legacy workbench selection exposes scoped metadata, identical names stay distinct, and reconnection revokes the prior document session
+  ---
+  duration_ms: 6.9491
+  type: 'test'
+  ...
+# Subtest: AG-02 versioned director lanes, scoped suggestions, explicit probe and single-use question never grant image execution
+ok 86 - AG-02 versioned director lanes, scoped suggestions, explicit probe and single-use question never grant image execution
+  ---
+  duration_ms: 19.846
+  type: 'test'
+  ...
+# Subtest: only completed structured image events with verified image bytes become outputs
+ok 87 - only completed structured image events with verified image bytes become outputs
+  ---
+  duration_ms: 27.2107
+  type: 'test'
+  ...
+# Subtest: child environment drops auth overrides and tool isolation preserves required image registration
+ok 88 - child environment drops auth overrides and tool isolation preserves required image registration
+  ---
+  duration_ms: 2.1692
+  type: 'test'
+  ...
+# Subtest: same image uploads share one ordered transfer and failed transfers can retry
+ok 89 - same image uploads share one ordered transfer and failed transfers can retry
+  ---
+  duration_ms: 133.4534
+  type: 'test'
+  ...
+# Subtest: the real CodexRunner assembles all 99 localImage slots in order without inline base64
+ok 90 - the real CodexRunner assembles all 99 localImage slots in order without inline base64
+  ---
+  duration_ms: 226.7273
+  type: 'test'
+  ...
+# Subtest: generation binds every reference to this turn and offers attachment-count input only within its supported range
+ok 91 - generation binds every reference to this turn and offers attachment-count input only within its supported range
+  ---
+  duration_ms: 44.318
+  type: 'test'
+  ...
+# Subtest: localImage staging rejects a junction in the content-addressed asset store
+ok 92 - localImage staging rejects a junction in the content-addressed asset store
+  ---
+  duration_ms: 27.9246
+  type: 'test'
+  ...
+# Subtest: localImage staging rejects an inputs junction instead of writing outside the task directory
+ok 93 - localImage staging rejects an inputs junction instead of writing outside the task directory
+  ---
+  duration_ms: 28.1128
+  type: 'test'
+  ...
+# Subtest: tampered image bytes fail before any app-server call and never become a localImage path
+ok 94 - tampered image bytes fail before any app-server call and never become a localImage path
+  ---
+  duration_ms: 24.4845
+  type: 'test'
+  ...
+# Subtest: an image preparation failure cleans only the already staged inputs
+ok 95 - an image preparation failure cleans only the already staged inputs
+  ---
+  duration_ms: 39.8439
+  type: 'test'
+  ...
+# Subtest: native frames survive every split point and coalesced UTF-8 messages
+ok 96 - native frames survive every split point and coalesced UTF-8 messages
+  ---
+  duration_ms: 2.4146
+  type: 'test'
+  ...
+# Subtest: native framing rejects oversized, empty, invalid UTF-8 and truncated frames
+ok 97 - native framing rejects oversized, empty, invalid UTF-8 and truncated frames
+  ---
+  duration_ms: 2.4263
+  type: 'test'
+  ...
+# Subtest: native schema rejects paths, arbitrary commands and oversize upload chunks
+ok 98 - native schema rejects paths, arbitrary commands and oversize upload chunks
+  ---
+  duration_ms: 1.1112
+  type: 'test'
+  ...
+# Subtest: reference limits accept all 99 input slots and reject 100 without silently dropping repeated keys
+ok 99 - reference limits accept all 99 input slots and reject 100 without silently dropping repeated keys
+  ---
+  duration_ms: 0.6724
+  type: 'test'
+  ...
+# Subtest: hover preparation uses reverse controls and ignores invalid generation-only refs
+ok 100 - hover preparation uses reverse controls and ignores invalid generation-only refs
+  ---
+  duration_ms: 24.7919
+  type: 'test'
+  ...
+# Subtest: hover pipeline strips old derived IDs and recipe and freezes live controls before image download
+ok 101 - hover pipeline strips old derived IDs and recipe and freezes live controls before image download
+  ---
+  duration_ms: 24.1022
+  type: 'test'
+  ...
+# Subtest: hover one-click freezes the one selected whole recipe and the checked extra for the final image
+ok 102 - hover one-click freezes the one selected whole recipe and the checked extra for the final image
+  ---
+  duration_ms: 6.8902
+  type: 'test'
+  ...
+# Subtest: job.prepare is extension-only and selected derived images protect assets from purge
+ok 103 - job.prepare is extension-only and selected derived images protect assets from purge
+  ---
+  duration_ms: 5.5133
+  type: 'test'
+  ...
+# Subtest: regenerating a saved preparation retains its preparation job kind and original raw source
+ok 104 - regenerating a saved preparation retains its preparation job kind and original raw source
+  ---
+  duration_ms: 1.4424
+  type: 'test'
+  ...
+# Subtest: pending durable dependencies protect prepared outputs before final snapshot binding
+ok 105 - pending durable dependencies protect prepared outputs before final snapshot binding
+  ---
+  duration_ms: 2.061
+  type: 'test'
+  ...
+# Subtest: draft RPC persists reverse prompt provenance and capture retains untagged manual text
+ok 106 - draft RPC persists reverse prompt provenance and capture retains untagged manual text
+  ---
+  duration_ms: 2.8995
+  type: 'test'
+  ...
+# Subtest: prepare RPC persists the exact returned image jobs against the unchanged current draft
+ok 107 - prepare RPC persists the exact returned image jobs against the unchanged current draft
+  ---
+  duration_ms: 8.4458
+  type: 'test'
+  ...
+# Subtest: prepare RPC cannot overwrite a draft edited while the batch is being recorded
+ok 108 - prepare RPC cannot overwrite a draft edited while the batch is being recorded
+  ---
+  duration_ms: 3.5616
+  type: 'test'
+  ...
+# Subtest: switchProvider rebinds only the exact failed preparation selected by the unchanged draft
+ok 109 - switchProvider rebinds only the exact failed preparation selected by the unchanged draft
+  ---
+  duration_ms: 4.2974
+  type: 'test'
+  ...
+# Subtest: switchProvider cannot replace a reference manually changed during the retry request
+ok 110 - switchProvider cannot replace a reference manually changed during the retry request
+  ---
+  duration_ms: 6.2481
+  type: 'test'
+  ...
+# Subtest: an existing library receives one optional body template and keeps user edits or deletions on restart
+ok 111 - an existing library receives one optional body template and keeps user edits or deletions on restart
+  ---
+  duration_ms: 13.6764
+  type: 'test'
+  ...
+# Subtest: copy import remaps derived assets and durable dependency job IDs together
+ok 112 - copy import remaps derived assets and durable dependency job IDs together
+  ---
+  duration_ms: 17.5019
+  type: 'test'
+  ...
+# Subtest: copy import restores the selected generation recipe, frozen text and extra prompt
+ok 113 - copy import restores the selected generation recipe, frozen text and extra prompt
+  ---
+  duration_ms: 5.1717
+  type: 'test'
+  ...
+# Subtest: keep import refuses to bind an incoming final to a different existing preparation with the same ID
+ok 114 - keep import refuses to bind an incoming final to a different existing preparation with the same ID
+  ---
+  duration_ms: 5.7174
+  type: 'test'
+  ...
+# Subtest: backup rejects invalid preparation asset references before import
+ok 115 - backup rejects invalid preparation asset references before import
+  ---
+  duration_ms: 9.7726
+  type: 'test'
+  ...
+# Subtest: backup rejects invalid preparation dependency references before import
+ok 116 - backup rejects invalid preparation dependency references before import
+  ---
+  duration_ms: 9.1854
+  type: 'test'
+  ...
+# Subtest: backup rejects invalid preparation duplicate references before import
+ok 117 - backup rejects invalid preparation duplicate references before import
+  ---
+  duration_ms: 4.0979
+  type: 'test'
+  ...
+# Subtest: backup rejects invalid preparation kind references before import
+ok 118 - backup rejects invalid preparation kind references before import
+  ---
+  duration_ms: 7.7076
+  type: 'test'
+  ...
+# Subtest: backup rejects invalid preparation cycle references before import
+ok 119 - backup rejects invalid preparation cycle references before import
+  ---
+  duration_ms: 4.3645
+  type: 'test'
+  ...
+# Subtest: all final channels submit the selected whole recipe and fixed addition once after preparation, even when edited while queued
+ok 120 - all final channels submit the selected whole recipe and fixed addition once after preparation, even when edited while queued
+  ---
+  duration_ms: 118.6998
+  type: 'test'
+  ...
+# Subtest: optional character excludes its images and instructions from every provider submission and saved creation
+ok 121 - optional character excludes its images and instructions from every provider submission and saved creation
+  ---
+  duration_ms: 200.1931
+  type: 'test'
+  ...
+# Subtest: optional character oneclick carries no card from reverse through the completed final
+ok 122 - optional character oneclick carries no card from reverse through the completed final
+  ---
+  duration_ms: 28.4351
+  type: 'test'
+  ...
+# Subtest: ordinary imported images can be white or decompose references with empty recipe through all providers
+ok 123 - ordinary imported images can be white or decompose references with empty recipe through all providers
+  ---
+  duration_ms: 107.6134
+  type: 'test'
+  ...
+# Subtest: oneclick without reverse waits for the chosen new image before submitting a promptless final
+ok 124 - oneclick without reverse waits for the chosen new image before submitting a promptless final
+  ---
+  duration_ms: 61.4389
+  type: 'test'
+  ...
+# Subtest: all seven pure preparation combinations make exactly selected independent tasks from raw source only
+ok 125 - all seven pure preparation combinations make exactly selected independent tasks from raw source only
+  ---
+  duration_ms: 111.2194
+  type: 'test'
+  ...
+# Subtest: oneclick waits for all new results, replaces stale refs and freezes identity and defaults before any call
+ok 126 - oneclick waits for all new results, replaces stale refs and freezes identity and defaults before any call
+  ---
+  duration_ms: 77.5466
+  type: 'test'
+  ...
+# Subtest: a failed preparation stops downstream explicitly without consuming previous images
+ok 127 - a failed preparation stops downstream explicitly without consuming previous images
+  ---
+  duration_ms: 30.4491
+  type: 'test'
+  ...
+# Subtest: a cancelled preparation stops downstream explicitly without consuming previous images
+ok 128 - a cancelled preparation stops downstream explicitly without consuming previous images
+  ---
+  duration_ms: 13.3282
+  type: 'test'
+  ...
+# Subtest: a interrupted preparation stops downstream explicitly without consuming previous images
+ok 129 - a interrupted preparation stops downstream explicitly without consuming previous images
+  ---
+  duration_ms: 16.4144
+  type: 'test'
+  ...
+# Subtest: invalid final image budget and missing refs reject the complete pipeline before creating preparation jobs
+ok 130 - invalid final image budget and missing refs reject the complete pipeline before creating preparation jobs
+  ---
+  duration_ms: 3.0381
+  type: 'test'
+  ...
+# Subtest: cancelling an uploading preparation stops its waiting final immediately without waiting for upload
+ok 131 - cancelling an uploading preparation stops its waiting final immediately without waiting for upload
+  ---
+  duration_ms: 86.6379
+  type: 'test'
+  ...
+# Subtest: explicit retries reuse dependencies and concurrent final retries submit once after fresh result succeeds
+ok 132 - explicit retries reuse dependencies and concurrent final retries submit once after fresh result succeeds
+  ---
+  duration_ms: 92.5303
+  type: 'test'
+  ...
+# Subtest: restart marks a waiting final stopped while preserving the submitted prep ID for reconciliation
+ok 133 - restart marks a waiting final stopped while preserving the submitted prep ID for reconciliation
+  ---
+  duration_ms: 44.6583
+  type: 'test'
+  ...
+# Subtest: switching an unresolved final to another provider keeps dependency gating instead of sending missing refs
+ok 134 - switching an unresolved final to another provider keeps dependency gating instead of sending missing refs
+  ---
+  duration_ms: 31.7525
+  type: 'test'
+  ...
+# Subtest: switching a failed preparation retargets only unconsumed dependents and final retry uses its new saved image
+ok 135 - switching a failed preparation retargets only unconsumed dependents and final retry uses its new saved image
+  ---
+  duration_ms: 61.4913
+  type: 'test'
+  ...
+# Subtest: a cancellation begun before dependency binding cannot overwrite the newly bound snapshot
+ok 136 - a cancellation begun before dependency binding cannot overwrite the newly bound snapshot
+  ---
+  duration_ms: 77.0942
+  type: 'test'
+  ...
+# Subtest: reconciling invalid reverse output leaves a failed preparation and stops its final
+ok 137 - reconciling invalid reverse output leaves a failed preparation and stops its final
+  ---
+  duration_ms: 14.628
+  type: 'test'
+  ...
+# Subtest: reconciling invalid white output leaves a failed preparation and stops its final
+ok 138 - reconciling invalid white output leaves a failed preparation and stops its final
+  ---
+  duration_ms: 14.8941
+  type: 'test'
+  ...
+# Subtest: repeated assets in different selected roles retain positional identity and source labels
+ok 139 - repeated assets in different selected roles retain positional identity and source labels
+  ---
+  duration_ms: 15.9794
+  type: 'test'
+  ...
+# Subtest: a confirmed invalid preparation output can explicitly retry without an orphaned active state
+ok 140 - a confirmed invalid preparation output can explicitly retry without an orphaned active state
+  ---
+  duration_ms: 31.4103
+  type: 'test'
+  ...
+# Subtest: a confirmed invalid preparation output can explicitly switch without an orphaned active state
+ok 141 - a confirmed invalid preparation output can explicitly switch without an orphaned active state
+  ---
+  duration_ms: 29.7679
+  type: 'test'
+  ...
+# Subtest: recipe-disabled final series sends distinct shot instructions without leaked recipe text
+ok 142 - recipe-disabled final series sends distinct shot instructions without leaked recipe text
+  ---
+  duration_ms: 15.7503
+  type: 'test'
+  ...
+# Subtest: structured reverse and silhouette use only the primary sample; all final channels receive ordered references for distinct people
+ok 143 - structured reverse and silhouette use only the primary sample; all final channels receive ordered references for distinct people
+  ---
+  duration_ms: 75.0651
+  type: 'test'
+  ...
+# Subtest: declared preparation stages execute on the registered adapter and reject stale or unknown plans before dispatch
+ok 144 - declared preparation stages execute on the registered adapter and reject stale or unknown plans before dispatch
+  ---
+  duration_ms: 29.3072
+  type: 'test'
+  ...
+# Subtest: reviewed preparation freezes only the selected model overrides and consumes the exact saved revision
+ok 145 - reviewed preparation freezes only the selected model overrides and consumes the exact saved revision
+  ---
+  duration_ms: 49.0987
+  type: 'test'
+  ...
+# Subtest: P04-01/02 B03-01/02/03 and B11-03 mix read uses only original read-only tables, groups provenance and reports unresolved fields
+ok 146 - P04-01/02 B03-01/02/03 and B11-03 mix read uses only original read-only tables, groups provenance and reports unresolved fields
+  ---
+  duration_ms: 34.7364
+  type: 'test'
+  ...
+# Subtest: P04-03 B04-01 B05-02 B06-01 scopes locks, stable light instances, saved recipe material and linked source
+ok 147 - P04-03 B04-01 B05-02 B06-01 scopes locks, stable light instances, saved recipe material and linked source
+  ---
+  duration_ms: 27.8308
+  type: 'test'
+  ...
+# Subtest: P04-04 / B11-04 the isolated mix hands exact selected fields to the existing trusted adoption, CAS, receipt and undo
+ok 148 - P04-04 / B11-04 the isolated mix hands exact selected fields to the existing trusted adoption, CAS, receipt and undo
+  ---
+  duration_ms: 19.0245
+  type: 'test'
+  ...
+# Subtest: PB02 a later oversized reference blocks the entire actual upload list
+ok 149 - PB02 a later oversized reference blocks the entire actual upload list
+  ---
+  duration_ms: 38.6103
+  type: 'test'
+  ...
+# Subtest: PB01 the 48,000 composition cap remains separately observable from the compiled and wrapped prompt
+ok 150 - PB01 the 48,000 composition cap remains separately observable from the compiled and wrapped prompt
+  ---
+  duration_ms: 4.4479
+  type: 'test'
+  ...
+# Subtest: static plans support editable three, six, nine and custom counts while old variants retain their validation
+ok 151 - static plans support editable three, six, nine and custom counts while old variants retain their validation
+  ---
+  duration_ms: 9.3969
+  type: 'test'
+  ...
+# Subtest: stable shot IDs survive reordering, omitted facts disappear, and only allowed ratios and references freeze
+ok 152 - stable shot IDs survive reordering, omitted facts disappear, and only allowed ratios and references freeze
+  ---
+  duration_ms: 2.7462
+  type: 'test'
+  ...
+# Subtest: starting from a finished photo uses the original identity and only explicitly inherited professional settings
+ok 153 - starting from a finished photo uses the original identity and only explicitly inherited professional settings
+  ---
+  duration_ms: 2.1437
+  type: 'test'
+  ...
+# Subtest: three room shots independently submit, save and recover a single unknown attempt without duplicating siblings
+ok 154 - three room shots independently submit, save and recover a single unknown attempt without duplicating siblings
+  ---
+  duration_ms: 69.9497
+  type: 'test'
+  ...
+# Subtest: per-shot effect omission respects a locked series and applies after inheritance from a work
+ok 155 - per-shot effect omission respects a locked series and applies after inheritance from a work
+  ---
+  duration_ms: 2.0202
+  type: 'test'
+  ...
+# Subtest: workbench consultation sends only the explicit question, once, and returns only the answer
+ok 156 - workbench consultation sends only the explicit question, once, and returns only the answer
+  ---
+  duration_ms: 1.1173
+  type: 'test'
+  ...
+# Subtest: a concurrent click cannot submit again while the first call is pending
+ok 157 - a concurrent click cannot submit again while the first call is pending
+  ---
+  duration_ms: 0.3695
+  type: 'test'
+  ...
+# Subtest: failed or empty consultation is surfaced without a retry or stale answer
+ok 158 - failed or empty consultation is surfaced without a retry or stale answer
+  ---
+  duration_ms: 0.228
+  type: 'test'
+  ...
+# Subtest: explicit workbench question honors its host binding; disabled or revised roles never display a late answer
+ok 159 - explicit workbench question honors its host binding; disabled or revised roles never display a late answer
+  ---
+  duration_ms: 0.1925
+  type: 'test'
+  ...
+1..159
+# tests 159
+# suites 0
+# pass 159
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16215.7788

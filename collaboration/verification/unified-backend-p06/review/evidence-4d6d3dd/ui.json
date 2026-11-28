@@ -1,0 +1,41 @@
+{
+  "candidate": "4d6d3dd8b1ac556dd9c3ee23202b52fda56fb613",
+  "workerDigest": "66825d1bf8d2ab3ae4d968c89c10766176ca51e2b5af97409cde47e4a0b74273",
+  "uiDigest": "8805fc8c18371fbcc9fefec31c988a0b71e1e5a92c8d3494d31ac33b67d0f05f",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "ED-16-20-original-buttons-and-receipt-recovery": {
+      "passed": true,
+      "preparationJobIds": [
+        "2260b18b-ef89-4872-9dd2-9a977e13facb"
+      ],
+      "onlyPrepareCalls": [
+        "reverse"
+      ],
+      "direct": {
+        "job": "2af42cea-9b80-448d-9cd1-60d4e2d4af89",
+        "operationId": "2c8e6d9e-9c07-4f72-af55-caae477986b5",
+        "attempt": "f0f7c352-a543-4c28-9f58-23526392464d",
+        "originalTasks": 1
+      },
+      "cancelledWithoutWrites": true,
+      "readActualHistoryFromUi": true
+    },
+    "ED-16-pipeline-exact-new-dependency": {
+      "passed": true,
+      "originalOperation": "34859645-f67c-4bad-b13b-21cb7bd40342",
+      "dependency": "1b5be4c4-c134-491b-9283-6b025e2f26ff",
+      "downstream": "7f2327fd-2a64-468e-b78a-c99af016e812",
+      "actualCalls": [
+        "reverse",
+        "generate",
+        "reverse",
+        "generate"
+      ],
+      "resolvedSameDependency": true
+    }
+  },
+  "chromium": "148.0.7778.96"
+}
