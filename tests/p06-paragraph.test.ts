@@ -85,6 +85,22 @@ test('相同照片和块摘要不能替代来源账本；逐镜预览按组照�
  const output=await f.service.output(await f.service.read({draftId:shot.draftId,scope:shot.scope},'shot'),'shot');
  assert.equal(output.outputs.length,1);assert.match(output.compiled,/SHOT_LOCAL/);await f.db.close();
 });
+test('普通未建账单张的有效正文只读，无临时账本身份冲突',async()=>{
+ const f=await setup();await f.db.remove('meta',lookDraftId);
+ await f.act({action:'insert',text:'LEGACY_PANEL'});const target=f.binding(await f.read());
+ assert.match((await f.service.output(target,'tab')).compiled,/LEGACY_PANEL/);
+ assert.equal(await f.db.get('meta',lookDraftId),undefined);await f.db.close();
+});
+test('撤销本镜首个覆盖后恢复继承，之后系列修改继续作用到本镜',async()=>{
+ const f=await setup(),scope={kind:'seriesGlobal' as const,planId:f.plan.id,planRevision:f.plan.revision};
+ const group=await f.service.create('group','系列',scope,'img'),shot={draftId:group.draftId,scope:{...scope,kind:'seriesShot' as const,shotId:f.plan.shots[0].id}};
+ const change=async(target:typeof shot|typeof group,c:DraftChange)=>{
+  const b=f.binding(await f.service.read(target,'w'));const p=await f.service.preview(b,c,'w');return f.service.confirm(b,p.previewId,p.previewDigest,crypto.randomUUID(),'w');
+ };
+ await change(group,{kind:'text',text:'系列初稿'});const op=await change(shot,{kind:'text',text:'本镜覆盖'});
+ await change(shot,{kind:'undo',originalOperationId:op.operationId});assert.ok((await f.service.read(shot,'w')).inherited);
+ await change(group,{kind:'text',text:'系列新稿'});assert.equal((await f.service.read(shot,'w')).text,'系列新稿');await f.db.close();
+});
 test('稳定段、重排、跨稿拒绝、相同文本独立和精确撤销',async()=>{
  const f=await setup();await f.act({action:'insert',text:'相同'});await f.act({action:'insert',text:'相同'});
  const [one,two]=(await f.read()).editor!.paragraphs;
