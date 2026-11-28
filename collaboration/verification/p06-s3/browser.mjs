@@ -70,8 +70,8 @@ try{
  const operation=await ok('draft.save',{...after,prompt:'并发手稿',promptEdited:true,expectedDraft:after});
  assert.equal(operation.saved,true);
  const confirm=review.getByRole('button',{name:'采用此版本'});
- if(await confirm.isEnabled())await confirm.click();
  await review.getByRole('alert').first().waitFor();
+ assert.ok(await confirm.isDisabled());
  assert.equal((await ok('state')).draft.prompt,'并发手稿');
  Object.assign(report,{missingPromptExactAdoption:true,concurrentDraftPreserved:true,exactTemplate:template.id,appliedVersion:template.version,currentVersion:revised.version,paragraphId:sourceRow.paragraphId,occurrences:1,stale:stale.error,jobs:(await ok('state')).jobs.length});
  assert.equal(report.jobs,0);assert.deepEqual(report.errors,[]);assert.deepEqual(report.external,[]);
