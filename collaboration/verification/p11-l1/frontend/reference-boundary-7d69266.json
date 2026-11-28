@@ -1,0 +1,269 @@
+{
+  "source": "7d69266d3ef91f69202c357e263e1cb260e668a2",
+  "version": "0.1.67.4",
+  "chromium": "148.0.7778.96",
+  "worker": "3c22310b93cf15347ea359edd267babe600d9884bfca669c6f985574a453fe3b",
+  "ui": "1d65d4c216a631791d7bcd925c9514df9a9ad59c8cbfb4d6ac8aaa4e800e88e2",
+  "draftStore": "legacy",
+  "network": [],
+  "pageErrors": [],
+  "cases": {
+    "normal-open": {
+      "initial": {
+        "sourceId": "921a8c0d-793c-4305-9040-9c5443079d71",
+        "prompt": "P11 原稿 4",
+        "whiteId": null,
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "expected": {
+        "sourceId": "921a8c0d-793c-4305-9040-9c5443079d71",
+        "prompt": "P11 原稿 4",
+        "whiteId": null,
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "observed": {
+        "sourceId": "921a8c0d-793c-4305-9040-9c5443079d71",
+        "prompt": "P11 原稿 4",
+        "whiteId": "d4a6047b-8fba-4781-84e7-c2eb205fa1b1",
+        "whiteExtras": [],
+        "whiteEnabled": true
+      },
+      "uploaded": {
+        "id": "d4a6047b-8fba-4781-84e7-c2eb205fa1b1",
+        "name": "P11 合成上传 4.png",
+        "sha256": "11700ac85542d0207eb345851344570d2fa5851f568d0a6d946e17bc7a351842"
+      },
+      "saves": [
+        {
+          "ok": true,
+          "saved": true
+        }
+      ],
+      "pickerOpenAfter": false,
+      "firstWindowRefocused": false,
+      "passed": true
+    },
+    "closed-while-upload-reply-held": {
+      "initial": {
+        "sourceId": "921a8c0d-793c-4305-9040-9c5443079d71",
+        "prompt": "P11 原稿 5",
+        "whiteId": null,
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "expected": {
+        "sourceId": "921a8c0d-793c-4305-9040-9c5443079d71",
+        "prompt": "P11 原稿 5",
+        "whiteId": null,
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "observed": {
+        "sourceId": "921a8c0d-793c-4305-9040-9c5443079d71",
+        "prompt": "P11 原稿 5",
+        "whiteId": null,
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "uploaded": {
+        "id": "fb814ac0-53b5-44f2-a419-a862164a2411",
+        "name": "P11 合成上传 5.png",
+        "sha256": "3e2bcb305a8300194a1300746457dcb021d94c1314a6e3e70428aa7b4a9c7e47"
+      },
+      "saves": [],
+      "pickerOpenAfter": false,
+      "firstWindowRefocused": false,
+      "passed": true
+    },
+    "open-changed-source": {
+      "initial": {
+        "sourceId": "921a8c0d-793c-4305-9040-9c5443079d71",
+        "prompt": "P11 原稿 6",
+        "whiteId": null,
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "expected": {
+        "sourceId": "c56404e5-0d50-49fc-af2b-8119d11bb2aa",
+        "prompt": "P11 原稿 6",
+        "whiteId": null,
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "observed": {
+        "sourceId": "c56404e5-0d50-49fc-af2b-8119d11bb2aa",
+        "prompt": "P11 原稿 6",
+        "whiteId": "daba30a5-6e5e-4b70-8e76-0c83e725664d",
+        "whiteExtras": [],
+        "whiteEnabled": true
+      },
+      "uploaded": {
+        "id": "daba30a5-6e5e-4b70-8e76-0c83e725664d",
+        "name": "P11 合成上传 6.png",
+        "sha256": "99ec6834e9a005a1d334babd5fbc0809a2517da7bc95f236e8e1499801b31873"
+      },
+      "saves": [
+        {
+          "ok": true,
+          "saved": true
+        }
+      ],
+      "pickerOpenAfter": false,
+      "firstWindowRefocused": false,
+      "passed": false,
+      "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    inputs: {\n      decompose: false,\n      identity: true,\n      recipe: true,\n      source: true,\n+     white: true,\n+     whiteId: 'daba30a5-6e5e-4b70-8e76-0c83e725664d'\n-     white: false\n    },\n    prompt: 'P11 原稿 6',\n    sourceId: 'c56404e5-0d50-49fc-af2b-8119d11bb2aa'\n  }\n\n    at file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p11-l1/frontend/reference-boundary.mjs:177:17"
+    },
+    "open-same-source-new-prompt": {
+      "initial": {
+        "sourceId": "921a8c0d-793c-4305-9040-9c5443079d71",
+        "prompt": "P11 原稿 7",
+        "whiteId": null,
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "expected": {
+        "sourceId": "921a8c0d-793c-4305-9040-9c5443079d71",
+        "prompt": "P11 同源另一稿（正文）",
+        "whiteId": null,
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "observed": {
+        "sourceId": "921a8c0d-793c-4305-9040-9c5443079d71",
+        "prompt": "P11 同源另一稿（正文）",
+        "whiteId": null,
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "uploaded": {
+        "id": "10df7864-b1fc-4623-adfa-f729dd9460f8",
+        "name": "P11 合成上传 7.png",
+        "sha256": "88ed87a6fd24f2c91aec8552b3c82d24328afdf7d70eade178d0b458806d914e"
+      },
+      "saves": [
+        {
+          "ok": true,
+          "saved": false
+        }
+      ],
+      "pickerOpenAfter": true,
+      "firstWindowRefocused": false,
+      "passed": true
+    },
+    "open-same-source-changed-slot": {
+      "initial": {
+        "sourceId": "921a8c0d-793c-4305-9040-9c5443079d71",
+        "prompt": "P11 原稿 8",
+        "whiteId": null,
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "expected": {
+        "sourceId": "921a8c0d-793c-4305-9040-9c5443079d71",
+        "prompt": "P11 原稿 8",
+        "whiteId": "0d820037-fc54-427b-829e-159bb53e8057",
+        "whiteExtras": [],
+        "whiteEnabled": true
+      },
+      "observed": {
+        "sourceId": "921a8c0d-793c-4305-9040-9c5443079d71",
+        "prompt": "P11 原稿 8",
+        "whiteId": "0d820037-fc54-427b-829e-159bb53e8057",
+        "whiteExtras": [],
+        "whiteEnabled": true
+      },
+      "uploaded": {
+        "id": "e19772c4-b247-44cc-b086-5a9b91de4165",
+        "name": "P11 合成上传 8.png",
+        "sha256": "3ab5b4c5d6016ce3277c1fc46cf8e6d91c7aca92bbb42694649f68694212b6b3"
+      },
+      "saves": [
+        {
+          "ok": true,
+          "saved": false
+        }
+      ],
+      "pickerOpenAfter": true,
+      "firstWindowRefocused": false,
+      "passed": true
+    },
+    "open-same-source-after-refocus": {
+      "initial": {
+        "sourceId": "921a8c0d-793c-4305-9040-9c5443079d71",
+        "prompt": "P11 原稿 10",
+        "whiteId": null,
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "expected": {
+        "sourceId": "921a8c0d-793c-4305-9040-9c5443079d71",
+        "prompt": "P11 同源且已同步的新正文",
+        "whiteId": null,
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "observed": {
+        "sourceId": "921a8c0d-793c-4305-9040-9c5443079d71",
+        "prompt": "P11 同源且已同步的新正文",
+        "whiteId": "5125a435-4365-4d27-87b7-145ff4bf6a67",
+        "whiteExtras": [],
+        "whiteEnabled": true
+      },
+      "uploaded": {
+        "id": "5125a435-4365-4d27-87b7-145ff4bf6a67",
+        "name": "P11 合成上传 10.png",
+        "sha256": "0c0e195e0b76dfc45f763d69162e2ec9da0a4d67678950360b9ec50b35f872d3"
+      },
+      "saves": [
+        {
+          "ok": true,
+          "saved": true
+        }
+      ],
+      "pickerOpenAfter": false,
+      "firstWindowRefocused": true,
+      "passed": false,
+      "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    inputs: {\n      decompose: false,\n      identity: true,\n      recipe: true,\n      source: true,\n+     white: true,\n+     whiteId: '5125a435-4365-4d27-87b7-145ff4bf6a67'\n-     white: false\n    },\n    prompt: 'P11 同源且已同步的新正文',\n    promptEdited: true,\n    sourceId: '921a8c0d-793c-4305-9040-9c5443079d71'\n  }\n\n    at file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p11-l1/frontend/reference-boundary.mjs:177:17"
+    },
+    "closed-while-draft-save-held": {
+      "initial": {
+        "sourceId": "921a8c0d-793c-4305-9040-9c5443079d71",
+        "prompt": "P11 原稿 9",
+        "whiteId": null,
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "expected": {
+        "sourceId": "921a8c0d-793c-4305-9040-9c5443079d71",
+        "prompt": "P11 原稿 9",
+        "whiteId": null,
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "observed": {
+        "sourceId": "921a8c0d-793c-4305-9040-9c5443079d71",
+        "prompt": "P11 原稿 9",
+        "whiteId": "659e60ad-d5f9-4932-8040-118b99e6ae6b",
+        "whiteExtras": [],
+        "whiteEnabled": true
+      },
+      "uploaded": {
+        "id": "659e60ad-d5f9-4932-8040-118b99e6ae6b",
+        "name": "P11 合成上传 9.png",
+        "sha256": "95914e439aaad1ca81b38b0885477eb20934e499fd442c5be515a0ca927d47fb"
+      },
+      "saves": [
+        {
+          "ok": true,
+          "saved": true
+        }
+      ],
+      "pickerOpenAfter": false,
+      "firstWindowRefocused": false,
+      "passed": false,
+      "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    inputs: {\n      decompose: false,\n      identity: true,\n      recipe: true,\n      source: true,\n+     white: true,\n+     whiteId: '659e60ad-d5f9-4932-8040-118b99e6ae6b'\n-     white: false\n    },\n    prompt: 'P11 原稿 9',\n    promptEdited: true,\n    sourceId: '921a8c0d-793c-4305-9040-9c5443079d71'\n  }\n\n    at file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p11-l1/frontend/reference-boundary.mjs:177:17"
+    }
+  }
+}
