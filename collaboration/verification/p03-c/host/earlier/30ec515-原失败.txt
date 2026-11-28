@@ -1,0 +1,58 @@
+not ok 3 - a shared change cannot be undone through one source, and existing values have no undo ownership
+  ---
+  duration_ms: 21.967
+  type: 'test'
+  location: 'D:\\YingzuoStudio\\verification\\p03-c-host-1795903414622\\30ec5159009382833800f5ddf91ced2537fbf98b\\source\\tests\\category-reverse-actions.test.ts:1:6532'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    
+    undefined !== []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\YingzuoStudio\verification\p03-c-host-1795903414622\30ec5159009382833800f5ddf91ced2537fbf98b\source\tests\category-reverse-actions.test.ts:115:9)
+    runNextTicks (node:internal/process/task_queues:65:5)
+    process.processImmediate (node:internal/timers:472:9)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+not ok 108 - read, keep and copy reject malformed v1 and v2 ZIP fields before altering any stored data
+  ---
+  duration_ms: 57.1004
+  type: 'test'
+  location: 'D:\\YingzuoStudio\\verification\\p03-c-host-1795903414622\\30ec5159009382833800f5ddf91ced2537fbf98b\\source\\tests\\p11-archived-references.test.ts:1:6389'
+  failureType: 'testCodeFailure'
+  error: '分类素材备份：该版分类正文缺少随材保存权限'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    error (D:\YingzuoStudio\verification\p03-c-host-1795903414622\30ec5159009382833800f5ddf91ced2537fbf98b\source\src\background\category-reverse-actions-backup.ts:18:30)
+    collectCategoryArchive (D:\YingzuoStudio\verification\p03-c-host-1795903414622\30ec5159009382833800f5ddf91ced2537fbf98b\source\src\background\category-reverse-actions-backup.ts:39:57)
+    runNextTicks (node:internal/process/task_queues:65:5)
+    process.processImmediate (node:internal/timers:472:9)
+    async exportBackup (D:\YingzuoStudio\verification\p03-c-host-1795903414622\30ec5159009382833800f5ddf91ced2537fbf98b\source\src\background\backup.ts:191:26)
+    async TestContext.<anonymous> (D:\YingzuoStudio\verification\p03-c-host-1795903414622\30ec5159009382833800f5ddf91ced2537fbf98b\source\tests\p11-archived-references.test.ts:139:15)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+not ok 116 - ordinary v1 and v2 restore reject concurrent claims of the actual work job, including copy remapping
+  ---
+  duration_ms: 62.2887
+  type: 'test'
+  location: 'D:\\YingzuoStudio\\verification\\p03-c-host-1795903414622\\30ec5159009382833800f5ddf91ced2537fbf98b\\source\\tests\\p11-archived-references.test.ts:1:14588'
+  failureType: 'testCodeFailure'
+  error: '分类素材备份：该版分类正文缺少随材保存权限'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    error (D:\YingzuoStudio\verification\p03-c-host-1795903414622\30ec5159009382833800f5ddf91ced2537fbf98b\source\src\background\category-reverse-actions-backup.ts:18:30)
+    collectCategoryArchive (D:\YingzuoStudio\verification\p03-c-host-1795903414622\30ec5159009382833800f5ddf91ced2537fbf98b\source\src\background\category-reverse-actions-backup.ts:39:57)
+    runNextTicks (node:internal/process/task_queues:65:5)
+    process.processImmediate (node:internal/timers:472:9)
+    async exportBackup (D:\YingzuoStudio\verification\p03-c-host-1795903414622\30ec5159009382833800f5ddf91ced2537fbf98b\source\src\background\backup.ts:191:26)
+    async TestContext.<anonymous> (D:\YingzuoStudio\verification\p03-c-host-1795903414622\30ec5159009382833800f5ddf91ced2537fbf98b\source\tests\p11-archived-references.test.ts:316:13)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
