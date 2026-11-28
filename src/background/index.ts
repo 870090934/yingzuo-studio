@@ -34,7 +34,7 @@ import {snapshotArtNeedsApproval} from '../shared/art-style/recipe';
 import {faceDesignSource} from '../shared/face-morphology';
 import {planLookGeneration} from './look-generation';
 import {inspectFrozenBudget} from './prompt-budget';
-import {same,LookDraft} from './look-draft';
+import {same,LookDraft,referenceDraftVersion} from './look-draft';
 import {LookWriter} from './look-write';
 import {createLookAPI} from './portrait-look';
 import {readLookContext} from './look-context';
@@ -135,14 +135,14 @@ web.onSettled=id=>{void store.all('jobs').then(list=>Promise.allSettled(list.fil
 const ready=(async()=>{await applyRequestedEvolinkDefault(chrome.storage.local);await store.seed();await workbench.recover();await jobs.recover();})();
 async function getState():Promise<AppState>{
  const [assets,cards,templates,records,creations,ledger]=await Promise.all([store.all('assets'),store.all('cards'),store.all('templates'),store.all('jobs'),store.all('creations'),workbench.current()]);
- const values:Partial<Pick<AppState,'prefs'|'draft'|'colorRevision'>>=ledger??await chrome.storage.local.get(['draft','colorRevision','prefs'])??{};
+ const values:Partial<Pick<AppState,'prefs'|'draft'|'colorRevision'>> & {referenceDraftRevision?:string}=ledger??await chrome.storage.local.get(['draft','colorRevision','prefs','referenceDraftRevision'])??{};
  // Historical views show unknown references without changing the stored archive.
  const history=creations.map(creation=>{
   if(isArchivedReferenceList(creation.actualReferenceIds))return creation;
   const {actualReferenceIds,...rest}=creation;
   return rest;
  });
- return {lookGeneration:{supported:true,active:Object.values(ledger?.keys??{}).some(k=>k.origin?.kind==='look')},assets:await visibleAssets(assets),cards,templates,jobs:records.map(historicalVisualJob),creations:history,prefs:preferencesWithDefaults(values.prefs as Partial<Preferences>|undefined),
+ return {referenceDraftVersion:referenceDraftVersion(ledger,values.referenceDraftRevision),lookGeneration:{supported:true,active:Object.values(ledger?.keys??{}).some(k=>k.origin?.kind==='look')},assets:await visibleAssets(assets),cards,templates,jobs:records.map(historicalVisualJob),creations:history,prefs:preferencesWithDefaults(values.prefs as Partial<Preferences>|undefined),
   connection:native.connection,draft:values.draft??{},colorRevision:typeof values.colorRevision==='string'?values.colorRevision:''};
 }
 async function visibleAssets(assets:AssetMeta[]){
@@ -231,6 +231,15 @@ async function showColorStudio(sourceId?:string){
 const categoryReverseHost=new CategoryReverseHost(store,prefs,categoryReverseAdapter);
 const categoryOverall=new CategoryOverall(store,workbench,id=>categoryReverseHost.getOutput(id));
 const categoryActions=new CategoryReverseActions(workbench,id=>categoryReverseHost.getOutput(id));
+const referencePickers=new Map<string,{documentId:string;id:string}>();
+const referenceWindow=(sender:chrome.runtime.MessageSender)=>String(sender.tab?.id??'extension')+':'+String(sender.frameId??0);
+chrome.tabs.onRemoved.addListener(tabId=>{
+ for(const key of referencePickers.keys())if(key.startsWith(String(tabId)+':'))referencePickers.delete(key);
+});
+function checkPicker(sender:chrome.runtime.MessageSender,id:unknown){
+ const current=referencePickers.get(referenceWindow(sender));
+ if(!current||current.documentId!==sender.documentId||current.id!==id)throw Error('参考选择窗口已关闭或更换，请重新选择');
+}
 async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  if(m.op==='draft.advisory'||m.op==='agent.p06'){
   if(!isTrustedAgentPage(sender))throw Error('DENIED');
@@ -493,7 +502,18 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
   if(!isTrustedAgentPage(sender))throw Error('请从独立工作台查看旧稿');
   return m.op==='draft.legacy.inspect'?legacyDraftCopy.inspect():drafts.serialize(()=>legacyDraftCopy.save(m.expectedDigest,m.expectedRevision,m.text));
  }
- case 'draft.save':{const result=await drafts.save({sourceId:m.sourceId,prompt:m.prompt,promptEdited:m.promptEdited,promptSourceId:m.promptSourceId,inputs:m.inputs,outputs:m.outputs,preparationJobs:m.preparationJobs,storyboard:m.storyboard,batch:m.batch},m.expectedDraft,typeof m.expectedColorRevision==='string'?{expectedRevision:m.expectedColorRevision,apply:m.colorAction==='apply'}:undefined,m.expectedCharacter,m.specialistAdoption);if(result.saved)await broadcast();return result;}
+ case 'draft.reference.open':
+ case 'draft.reference.close':{
+  if(!sender.documentId||typeof m.id!=='string'||!/^[0-9a-f-]{36}$/i.test(m.id))throw Error('参考选择窗口无效');
+  const key=referenceWindow(sender),current=referencePickers.get(key);
+  if(m.op==='draft.reference.open')referencePickers.set(key,{documentId:sender.documentId,id:m.id});
+  else if(current?.documentId===sender.documentId&&current.id===m.id)referencePickers.delete(key);
+  return true;
+ }
+ case 'draft.save':{
+  const validatePicker=m.referencePickerId===undefined?undefined:()=>checkPicker(sender,m.referencePickerId);
+  validatePicker?.();
+  const result=await drafts.save({sourceId:m.sourceId,prompt:m.prompt,promptEdited:m.promptEdited,promptSourceId:m.promptSourceId,inputs:m.inputs,outputs:m.outputs,preparationJobs:m.preparationJobs,storyboard:m.storyboard,batch:m.batch},m.expectedDraft,typeof m.expectedColorRevision==='string'?{expectedRevision:m.expectedColorRevision,apply:m.colorAction==='apply'}:undefined,m.expectedCharacter,m.specialistAdoption,m.expectedReferenceVersion,validatePicker);if(result.saved)await broadcast();return result;}
  case 'asset.update':{
   await updateAssetMetadata(store,m.ids,m.patch);
   await broadcast();

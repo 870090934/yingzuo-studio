@@ -150,6 +150,7 @@ export interface Connection {
   codexVersion?: string; checks?: {reverse?: CheckResult; generate?: CheckResult; reference?: CheckResult};
 }
 export interface AppState {
+  referenceDraftVersion?:string;
   lookGeneration?:{active:boolean; supported:true};
   assets: AssetMeta[]; cards: CharacterCard[]; templates: Template[]; jobs: Job[];
   creations: Creation[]; prefs: Preferences; connection: Connection;

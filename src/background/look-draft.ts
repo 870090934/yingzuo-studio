@@ -9,6 +9,9 @@ import type {Context,Inspection,Operation,Origin,Outcome,Owner,Receipt} from '..
 import type {ParameterBlock} from '../shared/parameter-blocks';
 
 export const lookDraftId='portraitLook:workbench:v2';
+export function referenceDraftVersion(ledger:Ledger|undefined,legacyRevision?:string){
+ return ledger?JSON.stringify([ledger.creationKey,ledger.epoch,ledger.revision]):'legacy:'+(legacyRevision??'');
+}
 export const same=(a:unknown,b:unknown)=>draftSignature(a)===draftSignature(b);
 export type LocalValues={draft:WorkbenchDraft; prefs:Preferences; colorRevision:string};
 export interface OwnerPatch {owner:Owner; before:ParameterBlock|null; after:ParameterBlock|null}
@@ -133,27 +136,36 @@ export class LookDraft {
   const s=await this.current();if(!s)return this.legacy.get(keys);
   return Object.fromEntries((typeof keys==='string'?[keys]:keys).map(k=>[k,s[k as keyof LocalValues]]));
  }
- async setDraftIfCurrent(patch:Partial<LocalValues>,draft:WorkbenchDraft|undefined,character?:string){
-  return this.set(patch,[],{draft,character});
+ async setDraftIfCurrent(patch:Partial<LocalValues>,draft:WorkbenchDraft|undefined,character?:string,referenceVersion?:string,validatePicker?:()=>void){
+  return this.set(patch,[],{draft,character,referenceVersion,validatePicker});
  }
  async set(patch:Partial<LocalValues>, guards:Parameters<Store['write']>[0]=[],
-     expected?:{draft:WorkbenchDraft|undefined;character?:string},recipe?:{id:string;version:number;digest:string}){
-  const verifyExpected=(draft:WorkbenchDraft|undefined,prefs?:Preferences)=>{
+     expected?:{draft:WorkbenchDraft|undefined;character?:string;referenceVersion?:string;validatePicker?:()=>void},recipe?:{id:string;version:number;digest:string}){
+  const verifyExpected=(draft:WorkbenchDraft|undefined,prefs:Preferences|undefined,referenceVersion:string)=>{
    if(!expected)return;
+   expected.validatePicker?.();
+   if(expected.referenceVersion!==undefined&&expected.referenceVersion!==referenceVersion)throw Error('参考选择所属草稿已变化，请重新打开选择窗口');
    if(!same(draft,expected.draft)||expected.character!==undefined&&(prefs?.quick?.characterId??'')!==expected.character)
     throw Error('草稿或人物已变化，请重新打开专业配置');
   };
   const observed=await this.current();
   if(!observed){
    if(guards.length)throw Error('草稿已变化，请重新预览');
-   if(expected){const live=await this.legacy.get(expected.character===undefined?'draft':['draft','prefs']);verifyExpected(live.draft,live.prefs);}
+   if(expected||patch.draft!==undefined){
+    const live=await this.legacy.get(['draft','prefs','referenceDraftRevision']);
+    verifyExpected(live.draft,live.prefs,referenceDraftVersion(undefined,live.referenceDraftRevision));
+    // The single-key legacy draft has no ledger revision. Track new edits outside the old record.
+    if(patch.draft!==undefined&&!same(live.draft,patch.draft)){
+     await this.legacy.set({...patch,referenceDraftRevision:crypto.randomUUID()});return;
+    }
+   }
    await this.legacy.set(patch);return;
   }
   const changedBlocks=!same(effectiveBlocks(observed),effectiveBlocks({...observed,...patch}));
   const libraries=changedBlocks?await readOwners(async id=>(await this.db.get('meta','parameter-library:'+id))?.value as SavedParameters|undefined):undefined;
   const update=(row:{id:string;value:unknown}|undefined)=>{
    const old=row!.value as Ledger;
-   verifyExpected(old.draft,old.prefs);
+   verifyExpected(old.draft,old.prefs,referenceDraftVersion(old));
    if(observed.creationKey!==old.creationKey||observed.revision!==old.revision)throw Error('草稿已变化，请读取新版本');
    const next={...old,...patch};
    const sameRecipe=!recipe||(old.adoptedRecipe?.id===recipe.id&&old.adoptedRecipe.version===recipe.version&&old.adoptedRecipe.digest===recipe.digest);

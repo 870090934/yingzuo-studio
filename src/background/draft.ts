@@ -9,7 +9,7 @@ import {adoptEffectScene,readEffectSceneSelection,VISUAL_EFFECTS_ID,type EffectS
 type StorageArea={
  get:(key:string)=>Promise<Record<string,any>>;
  set:(value:Record<string,unknown>)=>Promise<unknown>;
- setDraftIfCurrent?:(patch:{draft:Draft;colorRevision?:string},draft:Draft|undefined,character?:string)=>Promise<void>;
+ setDraftIfCurrent?:(patch:{draft:Draft;colorRevision?:string},draft:Draft|undefined,character?:string,referenceVersion?:string,validatePicker?:()=>void)=>Promise<void>;
 };
 type SpecialistAdoption={kind:'scene'}|{kind:'sceneEffect';selection:EffectSceneSelection};
 
@@ -96,8 +96,11 @@ export class DraftStore{
   this.pending=result.catch(()=>{});
   return result;
  }
- save(value:Draft,expected?:Draft,color?:{expectedRevision:string;apply:boolean},expectedCharacter?:string,specialistAdoption?:unknown){
+ save(value:Draft,expected?:Draft,color?:{expectedRevision:string;apply:boolean},expectedCharacter?:string,specialistAdoption?:unknown,expectedReferenceVersion?:string,validatePicker?:()=>void){
   return this.serialize(async()=>{
+   validatePicker?.();
+   if(expectedReferenceVersion!==undefined&&(!expected||typeof expectedReferenceVersion!=='string'||!this.storage.setDraftIfCurrent))
+    throw Error('参考选择缺少原草稿，请重新打开选择窗口');
    if(expectedCharacter!==undefined&&expectedCharacter!==((await this.storage.get('prefs')).prefs?.quick?.characterId??''))throw Error('当前人物已切换，请重新预览');
    const storedRevision=(await this.storage.get('colorRevision')).colorRevision;
    const colorRevision=typeof storedRevision==='string'?storedRevision:'';
@@ -108,7 +111,7 @@ export class DraftStore{
    if(stored&&!Object.hasOwn(stored,'prompt')&&next.prompt===''&&!value.promptEdited)delete next.prompt;
    if(adoption&&expected===undefined)throw Error('草稿版本缺失，请重新打开专业配置');
    if(color&&colorRevision!==color.expectedRevision)return {saved:false,draft:current,colorRevision};
-   if(!adoption&&!color&&draftSignature(current)===draftSignature(next))return {saved:true,draft:stored??current,colorRevision};
+   if(expectedReferenceVersion===undefined&&!adoption&&!color&&draftSignature(current)===draftSignature(next))return {saved:true,draft:stored??current,colorRevision};
    if(expected!==undefined){const base=normalize(expected);if((current.sourceId??'')!==(base.sourceId??'')||(current.prompt??'')!==(base.prompt??'')||current.promptEdited!==base.promptEdited||(current.promptSourceId??'')!==(base.promptSourceId??'')||draftSignature(current.inputs)!==draftSignature(base.inputs)||draftSignature(current.outputs)!==draftSignature(base.outputs)||draftSignature(current.preparationJobs)!==draftSignature(base.preparationJobs)||draftSignature(current.storyboard)!==draftSignature(base.storyboard)||current.batch!==base.batch)return {saved:false,draft:current,colorRevision};}
    if(expected===undefined&&value.storyboard===undefined)next.storyboard=current.storyboard;
    if(expected===undefined&&value.batch===undefined)next.batch=current.batch;
@@ -130,7 +133,7 @@ export class DraftStore{
    const revision=changed?crypto.randomUUID():colorRevision;
    const persisted=savedDraft(stored,next);
    const patch={draft:persisted,...(changed?{colorRevision:revision}:{})};
-   if(this.storage.setDraftIfCurrent)await this.storage.setDraftIfCurrent(patch,stored,expectedCharacter);
+   if(this.storage.setDraftIfCurrent)await this.storage.setDraftIfCurrent(patch,stored,expectedCharacter,expectedReferenceVersion,validatePicker);
    else await this.storage.set(patch);
    return {saved:true,draft:persisted,colorRevision:revision};
   });

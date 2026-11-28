@@ -22,13 +22,13 @@ export function ReferencePicker({state,slot,onSelect,onToggleSource,unifiedHisto
   if(slot==='source'){onToggleSource(id);return;}
   setStaged(previous=>previous.includes(id)?previous.filter(item=>item!==id):[...previous,id]);
  }
- const mounted=useRef(true),pending=useRef(false),select=useRef(onSelect);select.current=onSelect;
+ const mounted=useRef(true),pending=useRef(false);
  useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;};},[]);
  async function choose(load:()=>Promise<string|string[]>,fromHistory=false){
   if(pending.current)return;pending.current=true;setBusy(true);setError('');
   try{const value=await load();const ids=Array.isArray(value)?value:[value];if(!mounted.current)return;
    const selection=slot==='source'?[...new Set([...picked,...ids])]:ids;
-   if(selection.length||slot==='source')await select.current(selection,()=>mounted.current,slot==='source'?picked:undefined,fromHistory);}
+   if(selection.length||slot==='source')await onSelect(selection,()=>mounted.current,slot==='source'?picked:undefined,fromHistory);}
   catch(reason){if(mounted.current)setError(reason instanceof Error?reason.message:'图片未添加成功，请重试');}
   finally{pending.current=false;if(mounted.current)setBusy(false);}
  }

@@ -67,10 +67,12 @@ import {makeupLibraryId} from '../shared/makeup-styling';
 import {POSE_LIBRARY_ID,poseLockIssue,poseReferenceIssue} from '../shared/pose-expression';
 import {SCENE_ID,sceneName,scenePoseIssue,sceneReferenceIssue} from '../shared/scene-styling';
 type AssetReturn={kind:'assets';select?:boolean;view?:string}|{kind:'asset';id:string;fromJob?:JobOrigin};
-type DialogState={kind:'target-draft';advice?:{sessionId:string;entry:string}}|{kind:'load-prompt';job:Job;expected:WorkbenchDraft}|{kind:'series-source';assetId:string;back?:AssetReturn}|{kind:'category-reverse'}|{kind:'prompt-budget'}|{kind:'storyboard'}|{kind:'portrait-look'}|{kind:'parameters';id:string;expected:string;fromJob?:JobOrigin}|{kind:'structure';id?:string;fromJob?:JobOrigin}|{kind:'extra-prompt';enableOnSave:boolean}|{kind:'characters'}|{kind:'search'}|{kind:'notices'}|{kind:'templates';inspection?:Pick<Template,'id'|'kind'|'version'>;initialKind?:Template['kind'];template?:Template}|{kind:'assets';select?:boolean;view?:string}|{kind:'reference';slot:ReferenceSlot}|{kind:'settings'}|{kind:'api-config'}|{kind:'queue'}|({kind:'job'}&JobOrigin)|{kind:'asset';id:string;fromJob?:JobOrigin}|{kind:'continue';creation:Creation;modify?:boolean;startSeries?:boolean;back?:AssetReturn};
+type DialogState={kind:'target-draft';advice?:{sessionId:string;entry:string}}|{kind:'load-prompt';job:Job;expected:WorkbenchDraft}|{kind:'series-source';assetId:string;back?:AssetReturn}|{kind:'category-reverse'}|{kind:'prompt-budget'}|{kind:'storyboard'}|{kind:'portrait-look'}|{kind:'parameters';id:string;expected:string;fromJob?:JobOrigin}|{kind:'structure';id?:string;fromJob?:JobOrigin}|{kind:'extra-prompt';enableOnSave:boolean}|{kind:'characters'}|{kind:'search'}|{kind:'notices'}|{kind:'templates';inspection?:Pick<Template,'id'|'kind'|'version'>;initialKind?:Template['kind'];template?:Template}|{kind:'assets';select?:boolean;view?:string}|{kind:'reference';slot:ReferenceSlot;origin:ReferenceOrigin}|{kind:'settings'}|{kind:'api-config'}|{kind:'queue'}|({kind:'job'}&JobOrigin)|{kind:'asset';id:string;fromJob?:JobOrigin}|{kind:'continue';creation:Creation;modify?:boolean;startSeries?:boolean;back?:AssetReturn};
 type Toast={id:number;text:string;error:boolean};
 type WorkbenchAction='prepare'|'generate'|'pipeline';
 type DraftValue=WorkbenchDraft & {prompt:string};
+type ReferenceTicket={id:string;ready:Promise<void>};
+type ReferenceOrigin={ticket?:ReferenceTicket;draft:DraftValue;version:string;character:string;inputs:GenerationInputs;edit:number};
 type RequirementValues={preserveFrom:PreserveSelection;preserveOptions:PreserveSelection;modifications:string;modificationReferences:ModificationReference[]};
 type ControlValues={provider:Provider;mode:Mode;ratio:Ratio;count:number;batch:Batch;variables:Record<string,string>};
 const normalizeDraft=(draft:AppState['draft']):DraftValue=>({...(draft.storyboard?{storyboard:readStoryboardPlan(draft.storyboard)}:{}),...(draft.batch?{batch:draft.batch}:{}),sourceId:draft.sourceId||undefined,...(draft.promptEdited?{promptEdited:true}:{}),prompt:draft.prompt||'',...(draft.promptSourceId?{promptSourceId:draft.promptSourceId}:{}),...(draft.inputs?{inputs:normalizeGenerationInputs(draft.inputs)}:{}),...(draft.outputs?{outputs:normalizeOutputs(draft.outputs)}:{}),...(draft.preparationJobs?{preparationJobs:normalizePreparationJobs(draft.preparationJobs)}:{})});
@@ -188,14 +190,32 @@ function Workbench(){
  },[state?.jobs,state?.draft.sourceId,notify,busy,viewActive,changeLocalDraft,flushDraft]);
  async function perform(name:string,fn:()=>Promise<unknown>,message?:string){if(busyRef.current){notify('当前操作正在提交，请稍候');return;}busyRef.current=name;setBusy(name);try{await fn();if(message)notify(message);}catch(e){notify((e as Error).message,true);}finally{busyRef.current='';setBusy('');}}
  async function saveDraft(...args:[]|[sourceId:string|undefined,value?:string,promptSourceId?:string]){if(args.length){const keep=args[0]===localDraft.current.sourceId||!localDraft.current.promptSourceId;changeLocalDraft({...localDraft.current,...(args[0]!==localDraft.current.sourceId?{inputs:{...currentInputs(),extraSourceIds:undefined}}:{}),sourceId:args[0],prompt:args[1]??(keep?promptRef.current:''),promptSourceId:args[2]??(keep?localDraft.current.promptSourceId:undefined)},false);}const saved=await flushDraft();if(args.length&&!saved)throw new Error('其他网页的草稿已更新，本地内容已保留，请先选择要使用的草稿');}
- const appendSources=useCallback((ids:string[])=>{
-  const draft=localDraft.current,inputs=inputSelection(draft.inputs,controlsRef.current.mode,stateRef.current);
-  const [sourceId,...extraSourceIds]=[...new Set([...(draft.sourceId?[draft.sourceId,...inputs.extraSourceIds??[]]:[]),...ids])];
-  changeLocalDraft({...draft,sourceId,inputs:{...inputs,source:true,extraSourceIds}},false);
- },[changeLocalDraft]);
- const importImage=useCallback(async(files:Blob[],name='粘贴的图片')=>{if(busyRef.current){notify('当前操作正在处理，请稍候');return;}busyRef.current='upload';setBusy('upload');try{const ids:string[]=[];for(const file of files)ids.push(await upload(file,file instanceof File?file.name:name,false));appendSources(ids);const saved=await flushDraft();await refresh();notify(saved?'样片已就位，可勾选反推、拆解、白模或线稿':'样片已留在当前工作台；其他网页有新草稿，请选择要使用的草稿',!saved);}catch(e){notify((e as Error).message,true);}finally{busyRef.current='';setBusy('');}},[notify,refresh,appendSources,flushDraft]);
+ async function appendSources(origin:ReferenceOrigin,added:string[]){
+  const existing=origin.draft.sourceId?[origin.draft.sourceId,...origin.inputs.extraSourceIds??[]]:[];
+  const ids=[...new Set([...existing,...added])];
+  await writeReference(ids,'source',origin,()=>true,existing);
+ }
+ const importImage=useCallback(async(files:Blob[],name='粘贴的图片')=>{
+  if(busyRef.current){notify('当前操作正在处理，请稍候');return;}
+  busyRef.current='upload';setBusy('upload');
+  try{
+   const origin=await beginReference();
+   const ids:string[]=[];
+   for(const file of files)ids.push(await upload(file,file instanceof File?file.name:name,false));
+   await appendSources(origin,ids);notify('样片已就位，可勾选反推、拆解、白模或线稿');
+  }catch(e){notify((e as Error).message,true);}finally{busyRef.current='';setBusy('');}
+ },[notify,refresh,flushDraft]);
  useEffect(()=>{const listener=(e:ClipboardEvent)=>{if(dialog)return;const files=Array.from(e.clipboardData?.files??[]).filter(f=>f.type.startsWith('image/'));if(files.length){e.preventDefault();if(busy){notify('图片正在处理，请稍候');return;}void importImage(files);}};window.addEventListener('paste',listener);return()=>window.removeEventListener('paste',listener);},[dialog,busy,importImage,notify]);
- async function pasteImage(){await perform('paste',async()=>{const items=await navigator.clipboard.read();const ids:string[]=[];for(const item of items){const type=item.types.find(t=>t.startsWith('image/'));if(type){const blob=await item.getType(type);const id=await upload(blob,'粘贴的图片',false);ids.push(id);}}if(ids.length){appendSources(ids);if(!await flushDraft())throw new Error('其他网页已更新草稿，请选择本地或最新草稿');await refresh();notify('剪贴板样片已添加');return;}throw new Error('剪贴板里没有图片，可复制图片后按 Ctrl+V');});}
+ async function pasteImage(){await perform('paste',async()=>{
+  const [origin,items]=await Promise.all([beginReference(),navigator.clipboard.read()]);
+  const ids:string[]=[];
+  for(const item of items){
+   const type=item.types.find(t=>t.startsWith('image/'));if(!type)continue;
+   ids.push(await upload(await item.getType(type),'粘贴的图片',false));
+  }
+  if(!ids.length)throw Error('剪贴板里没有图片，可复制图片后再粘贴');
+  await appendSources(origin,ids);notify('剪贴板样片已添加');
+ });}
  async function selectSource(id:string,afterSelect?:()=>void){await perform('source',async()=>{await saveDraft(id);await refresh();setDialog(undefined);afterSelect?.();},'已选择样片，可确认输出或一键生成');}
  async function selectReference(id:string,kind:ImagePreparationKind){await perform('reference',async()=>{
   const current=stateRef.current;if(!current||!preparationReferences(current).some(item=>item.asset.id===id&&item.kind===kind))throw new Error('这张参考图已不可用，请重新选择');
@@ -203,43 +223,78 @@ function Workbench(){
   if(!await flushDraft())throw new Error('其他网页的草稿已更新，本地参考选择已保留，请先选择要使用的草稿');
   setDialog(undefined);
  },`已选作${kind==='decompose'?'拆解':kind==='white'?'白模':'线稿'}参考并勾选，可直接生成`);}
- function setSampleSelection(ids:string[]){
-  const draft=localDraft.current,inputs=currentInputs(),[id,...additional]=ids;
-  const clearRecipe=draft.sourceId!==id&&!!draft.promptSourceId;
-  changeLocalDraft({...draft,sourceId:id,inputs:{...inputs,source:!!id,extraSourceIds:additional},...(clearRecipe?{prompt:'',promptSourceId:undefined}:{})},false);
+ function referenceOrigin():ReferenceOrigin{
+  const state=stateRef.current!;
+  return {draft:structuredClone(localDraft.current),version:state.referenceDraftVersion??'legacy:',
+   character:state.prefs.quick.characterId??'',inputs:inputSelection(localDraft.current.inputs,controlsRef.current.mode,state),edit:localEdit.current};
  }
- function toggleSample(id:string){
-  const draft=localDraft.current;
-  const previous=draft.sourceId?[draft.sourceId,...currentInputs().extraSourceIds??[]]:[];
-  setSampleSelection(previous.includes(id)?previous.filter(key=>key!==id):[...previous,id]);
-  void flushDraft().catch(()=>{});
+ async function beginReference(){
+  const original=referenceOrigin();
+  if(!draftDirty.current&&!writingDraft.current)return original;
+  if(!await flushDraft())throw Error('请先核对当前草稿，再选择参考');
+  await refresh(true);
+  if(original.edit!==localEdit.current||!sameDraft(original.draft,localDraft.current))throw Error('参考选择所属草稿已变化，请重新选择');
+  return referenceOrigin();
  }
- async function selectManualReference(ids:string[],slot:ReferenceSlot,isCurrent:()=>boolean,original?:string[],fromHistory=false){await perform('reference',async()=>{
-  // Read back the upload before assigning it. Closing the picker cancels assignment,
-  // while the imported file remains available in the local asset library.
-  const current=await getState();if(!isCurrent())return;
-  const [id,...additional]=ids;
-  if(ids.some(key=>!current.assets.some(asset=>asset.id===key&&!asset.deletedAt)))throw new Error('这张参考图已不可用，请重新选择');
-  if(slot==='source'){
-   const draft=localDraft.current,inputs=currentInputs();
-   const previous=draft.sourceId?[draft.sourceId,...inputs.extraSourceIds??[]]:[];
-   if(original&&JSON.stringify(previous)!==JSON.stringify(original))throw new Error('样片已在其他位置更改，请重新打开选择窗口');
-   setSampleSelection(ids);
-  }else if(fromHistory){
-   if(ids.length!==1||!preparationReferences(current).some(item=>item.asset.id===id&&item.kind===slot))throw Error('该加工结果的来源已变化，请重新选择');
-   const draft=localDraft.current,inputs=currentInputs(),jobs={...draft.preparationJobs};
-   delete jobs[slot];
-   const extraKey=slot==='decompose'?'extraDecomposeIds':slot==='white'?'extraWhiteIds':undefined;
-   changeLocalDraft({...draft,preparationJobs:jobs,inputs:{...inputs,[`${slot}Id`]:id,
-    ...(extraKey?{[extraKey]:inputs[extraKey]?.filter(key=>key!==id)}:{})}});
-  }else if(slot==='decompose'||slot==='white'){
-   const inputs=currentInputs(),mainKey=`${slot}Id` as const,extraKey=slot==='white'?'extraWhiteIds':'extraDecomposeIds';
-   const [first,...rest]=[...new Set([...(inputs[mainKey]?[inputs[mainKey]!]:[]),...inputs[extraKey]??[],id,...additional])];
-   changeInputs({[slot]:true,[mainKey]:first,[extraKey]:rest});
-  }else changeInputs({[slot]:true,[`${slot}Id` as const]:id});
-  if(!await flushDraft())throw new Error('其他网页的草稿已更新，本地参考选择已保留，请先选择要使用的草稿');
-  await refresh();if(isCurrent())setDialog(undefined);notify(slot==='source'?'已保存样片选择':referenceLabels[slot]+'已添加并勾选');
- });}
+ const pickerTicket=dialog?.kind==='reference'?dialog.origin.ticket:undefined;
+ useEffect(()=>()=>{
+  if(pickerTicket)void pickerTicket.ready.then(()=>rpc('draft.reference.close',{id:pickerTicket.id})).catch(()=>{});
+ },[pickerTicket]);
+ function showReference(slot:ReferenceSlot,origin:ReferenceOrigin){
+  const id=crypto.randomUUID();
+  const ready=rpc<void>('draft.reference.open',{id});
+  void ready.catch(()=>{}); // Also observed by the selection and close handlers.
+  setDialog({kind:'reference',slot,origin:{...origin,ticket:{id,ready}}});
+ }
+ function openReference(slot:ReferenceSlot){
+  if(!draftDirty.current&&!writingDraft.current){
+   showReference(slot,referenceOrigin());return;
+  }
+  void perform('reference-open',async()=>{
+   showReference(slot,await beginReference());
+  });
+ }
+ // Commit against the workbench that started the selection, including after upload and clipboard reads.
+ async function writeReference(ids:string[],slot:ReferenceSlot,origin:ReferenceOrigin,isCurrent:()=>boolean,original?:string[],fromHistory=false){
+   await origin.ticket?.ready;
+   const current=await getState();
+   if(!isCurrent())return;
+   if(localEdit.current!==origin.edit||!sameDraft(localDraft.current,origin.draft)||!sameDraft(normalizeDraft(current.draft),origin.draft)||
+      (current.referenceDraftVersion??'legacy:')!==origin.version||(current.prefs.quick.characterId??'')!==origin.character)
+    throw Error('参考选择所属草稿已变化，请重新打开选择窗口');
+   if(ids.some(key=>!current.assets.some(asset=>asset.id===key&&!asset.deletedAt)))throw Error('这张参考图已不可用，请重新选择');
+   const [id,...additional]=ids,inputs={...origin.inputs},next={...origin.draft,inputs};
+   if(slot==='source'){
+    const previous=next.sourceId?[next.sourceId,...inputs.extraSourceIds??[]]:[];
+    if(original&&JSON.stringify(previous)!==JSON.stringify(original))throw Error('样片已变化，请重新打开选择窗口');
+    if(next.sourceId!==id&&next.promptSourceId){next.prompt='';delete next.promptSourceId;}
+    next.sourceId=id;inputs.source=!!id;inputs.extraSourceIds=additional;
+   }else{
+    const mainKey=`${slot}Id` as const,extraKey=slot==='white'?'extraWhiteIds':slot==='decompose'?'extraDecomposeIds':undefined;
+    if(fromHistory){
+     if(ids.length!==1||!preparationReferences(current).some(item=>item.asset.id===id&&item.kind===slot))throw Error('该加工结果的来源已变化，请重新选择');
+     inputs[mainKey]=id;
+     if(extraKey)inputs[extraKey]=inputs[extraKey]?.filter(key=>key!==id);
+    }else{
+     const [first,...rest]=extraKey?[...new Set([...(inputs[mainKey]?[inputs[mainKey]!]:[]),...inputs[extraKey]??[],...ids])]:ids;
+     inputs[slot]=true;inputs[mainKey]=first;if(extraKey)inputs[extraKey]=rest;
+    }
+    if(next.preparationJobs){next.preparationJobs={...next.preparationJobs};delete next.preparationJobs[slot];}
+   }
+   const result=await rpc<{saved?:boolean}>('draft.save',{...next,expectedDraft:origin.draft,expectedReferenceVersion:origin.version,...(origin.ticket?{referencePickerId:origin.ticket.id}:{}),expectedCharacter:origin.character});
+   if(result.saved===false)throw Error('参考选择所属草稿已变化，请重新打开选择窗口');
+   await refresh(true);
+ }
+ async function selectManualReference(ids:string[],slot:ReferenceSlot,origin:ReferenceOrigin,isCurrent:()=>boolean,original?:string[],fromHistory=false,keepOpen=false){
+  await perform('reference',async()=>{
+   await writeReference(ids,slot,origin,isCurrent,original,fromHistory);
+   if(!isCurrent())return;
+   if(keepOpen){
+    // A source checkbox explicitly commits and keeps this picker open for the next choice.
+    setDialog(existing=>existing?.kind==='reference'&&existing.origin===origin?{...existing,origin:{...referenceOrigin(),ticket:origin.ticket}}:existing);
+   }else{setDialog(undefined);notify(slot==='source'?'已保存样片选择':referenceLabels[slot]+'已选用');}
+  });
+ }
  function openColor(sourceId?:string,page:'配色设计'|'图片分析'|'摄影调色'='配色设计',extract=false){setColorSession(current=>current??{sourceId,page,extract});}
  function colorVersion(s:AppState,d:DraftValue){return draftSignature([d,s.colorRevision,s.prefs.quick.characterId,s.cards.filter(c=>c.id===s.prefs.quick.characterId||d.inputs?.additionalCardIds?.includes(c.id)).map(c=>[c.id,c.updatedAt,c.deletedAt]),s.templates.filter(t=>t.id===d.inputs?.generationRecipeId).map(t=>[t.id,t.version,t.deletedAt]),baseReferences({...s,draft:d},controlsRef.current.mode),controlsRef.current.mode])!;}
  const commitColor:CreationHost['commit']=async(block,append,expected)=>{
@@ -749,7 +804,7 @@ function Workbench(){
  <ModificationEditor modifications={modifications} references={modificationReferences} onChange={value=>changeRequirements({modifications:value})} onReferencesChange={value=>changeRequirements({modificationReferences:value})} baseReferenceIds={baseReferences(state,mode)} mode={mode} disabled={!!busy} onUploadingChange={setModificationUploading}/><div className="requirements-save"><span role="status">{savedRequirements===requirementsKey&&savedSelections===JSON.stringify({inputs:generationInputMasks(currentInputs(),mode),outputs:currentOutputs()})?'已保存为默认 · 当前网页快捷生成同步当前内容':'未保存为默认 · 当前网页快捷生成使用当前内容'}</span><button className="button small" aria-label="保存保留与修改快捷设置" disabled={!!busy||modificationUploading||!!preserveError(preserveFrom)||!!modificationError(modifications,modificationReferences,baseReferences(state,mode))} onClick={()=>void saveRequirements()}><Icon name="check" size={14}/>{busy==='requirements'?'保存中…':'保存为默认快捷设置'}</button></div>
  </>;
  const referenceInputs=<>
- <GenerationReferences unifiedHistory={experienceWindow} characterSelect={<div className="character-select"><Icon name="person" size={17}/><select aria-label="当前人物卡" value={state.prefs.quick.characterId} disabled={!!busy} onChange={e=>void selectCharacter(e.target.value)}><option value="">不使用人物卡</option>{state.cards.filter(c=>!c.deletedAt).map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select><button className="text-button" onClick={()=>openPickerPage('characters')}>{currentCard?'管理':'新建人物卡'}</button></div>} state={state} value={currentInputs()} disabled={!!busy} onChange={patch=>experienceWindow&&typeof patch.source==='boolean'?changeControls({mode:patch.source?'reference':'prompt'}):changeInputs(patch)} onSource={()=>setDialog({kind:'reference',slot:'source'})} onReference={slot=>setDialog({kind:'reference',slot})} onCharacters={()=>openPickerPage('characters')} onCategoryReverse={()=>setDialog({kind:'category-reverse'})} onRemoveSource={()=>void perform('remove-source',async()=>{
+ <GenerationReferences unifiedHistory={experienceWindow} characterSelect={<div className="character-select"><Icon name="person" size={17}/><select aria-label="当前人物卡" value={state.prefs.quick.characterId} disabled={!!busy} onChange={e=>void selectCharacter(e.target.value)}><option value="">不使用人物卡</option>{state.cards.filter(c=>!c.deletedAt).map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select><button className="text-button" onClick={()=>openPickerPage('characters')}>{currentCard?'管理':'新建人物卡'}</button></div>} state={state} value={currentInputs()} disabled={!!busy} onChange={patch=>experienceWindow&&typeof patch.source==='boolean'?changeControls({mode:patch.source?'reference':'prompt'}):changeInputs(patch)} onSource={()=>openReference('source')} onReference={openReference} onCharacters={()=>openPickerPage('characters')} onCategoryReverse={()=>setDialog({kind:'category-reverse'})} onRemoveSource={()=>void perform('remove-source',async()=>{
  const draft=localDraft.current,inputs=currentInputs(),[sourceId,...rest]=inputs.extraSourceIds??[];
  changeLocalDraft({...draft,sourceId,inputs:{...inputs,extraSourceIds:rest},prompt:draft.promptSourceId?'':draft.prompt,promptSourceId:undefined},false);
  if(!await flushDraft())throw new Error('其他网页的草稿已更新，请先选择草稿');
@@ -990,7 +1045,7 @@ function Workbench(){
    names:{source:state.assets.find(asset=>asset.id===state.draft.sourceId)?.name,
     white:state.assets.find(asset=>asset.id===currentInputs().whiteId)?.name,
     sketch:state.assets.find(asset=>asset.id===currentInputs().sketchId)?.name},
-   onPick:slot=>setDialog({kind:'reference',slot}),
+   onPick:openReference,
    onRemove:async()=>{try{
     changeInputs({parameters:currentInputs().parameters?.filter(block=>block.id!==POSE_LIBRARY_ID)});
     if(!await flushDraft())throw Error('草稿与其他窗口有冲突，请回到工作台选择草稿');
@@ -1012,7 +1067,10 @@ function Workbench(){
    }
    if(block.id===POSE_LIBRARY_ID&&!await flushDraft())throw Error('草稿与其他窗口有冲突，请回到工作台选择草稿');
    notify(append?'已追加到主提示词':'已应用到本次生图');setDialog(undefined);
-  }}/>:dialog.kind==='structure'?<>{structureJob?<><label className="reverse-model-field">分析记录<select aria-label="分析记录" value={structureJob.id} onChange={e=>setDialog({...dialog,id:e.target.value})}>{structureJobs.map(job=><option key={job.id} value={job.id}>{state.assets.find(asset=>asset.id===job.snapshot.sourceId)?.name??'样片'} · {dateLabel(job.updatedAt)}</option>)}</select></label><StructurePanel prefs={state.prefs} notify={notify} analysis={structureJob.analysis}/></>:<><p role="status">还没有画面结构分析记录。上传样片，在「反推方案」里选择「画面结构反推」，勾选「反推」后点「确认输出」。完成后可在这里逐项查看。</p>{state.templates.some(template=>template.id==='reverse-visual-structure'&&!template.deletedAt)&&<button className="button" disabled={!!busy} onClick={()=>{void selectReverseScheme('reverse-visual-structure');setDialog(undefined);changeLocalDraft({...localDraft.current,outputs:[...new Set<PreparationKind>(['reverse',...currentOutputs()])]});}}>选用画面结构反推</button>}</>}</>:dialog.kind==='extra-prompt'?<GenerationExtraPromptEditor initialText={state.prefs.generationExtraPrompt??''} enableOnSave={dialog.enableOnSave} saving={busy==='save-extra-prompt'} onSave={text=>void saveGenerationExtraPrompt(text,dialog.enableOnSave)} onCancel={()=>setDialog(undefined)}/>:dialog.kind==='reference'?<ReferencePicker unifiedHistory={experienceWindow} key={dialog.slot} state={state} slot={dialog.slot} onToggleSource={toggleSample} onSelect={(ids,isCurrent,original,fromHistory)=>selectManualReference(ids,dialog.slot,isCurrent,original,fromHistory)}/>:dialog.kind==='characters'?<Characters state={state} notify={notify} onClose={()=>setDialog(undefined)}/>:dialog.kind==='templates'?<Templates initialInspection={dialog.inspection} onScheme={id=>setColorSession({page:'配色设计',scheme:id})} state={state} notify={notify} initialKind={dialog.initialKind} initialTemplate={dialog.template} onUseRecipe={useSavedRecipe} onUseBody={useBodyTemplate} onUseExact={experienceWindow?useExactRecipe:undefined} persistedDraft={persistedDraft.current}/>:dialog.kind==='assets'?<Assets onColor={openColor} state={state} notify={notify} onContinue={openContinue} onStartSeries={openAssetSeries} onReviewOwner={openParameters} onUseSource={id=>void selectSource(id)} onUseReference={selectReference} selectionMode={dialog.select} view={dialog.view} onView={view=>setDialog({...dialog,view})}/>:dialog.kind==='settings'?<Settings state={state} notify={notify} onRefresh={refresh}/>:dialog.kind==='queue'?<Queue state={state} notify={notify} onAsset={openAsset} onPrompt={loadPrompt} onJob={id=>openJob(id,true)} all/>:dialog.kind==='job'?<><button className="text-button detail-back" onClick={()=>setDialog(dialog.fromQueue?{kind:'queue'}:undefined)}><Icon name="back"/>{dialog.fromQueue?'返回任务中心':'返回工作台'}</button><JobDetail onOpenProfessionalOwner={id=>openParameters(id,{id:dialog.id,fromQueue:dialog.fromQueue})} prepareProfessionalDraft={prepareProfessionalDraft} onProfessionalApplied={()=>refresh(true)} onUseProfessionalPrompt={useProfessionalPrompt} onStructure={()=>setDialog({kind:'structure',id:dialog.id,fromJob:{id:dialog.id,fromQueue:dialog.fromQueue}})} key={dialog.id} state={state} jobId={dialog.id} notify={notify} onAsset={id=>setDialog({kind:'asset',id,fromJob:{id:dialog.id,fromQueue:dialog.fromQueue}})}/></>:dialog.kind==='asset'?<>{dialog.fromJob&&<button className="text-button detail-back" aria-label="返回任务详情" onClick={()=>openJob(dialog.fromJob!.id,dialog.fromJob!.fromQueue)}><Icon name="back"/>返回任务详情</button>}<AssetDetail onColor={openColor} key={dialog.id} state={state} assetId={dialog.id} notify={notify} onContinue={openContinue} onStartSeries={openAssetSeries} onReviewOwner={openParameters} onUseSource={id=>void selectSource(id)} onUseReference={selectReference} onSelect={id=>setDialog({kind:'asset',id,fromJob:dialog.fromJob})}/></>:<Continue key={`${dialog.creation.id}-${dialog.modify}-${dialog.startSeries}`} state={state} creation={dialog.creation}
+  }}/>:dialog.kind==='structure'?<>{structureJob?<><label className="reverse-model-field">分析记录<select aria-label="分析记录" value={structureJob.id} onChange={e=>setDialog({...dialog,id:e.target.value})}>{structureJobs.map(job=><option key={job.id} value={job.id}>{state.assets.find(asset=>asset.id===job.snapshot.sourceId)?.name??'样片'} · {dateLabel(job.updatedAt)}</option>)}</select></label><StructurePanel prefs={state.prefs} notify={notify} analysis={structureJob.analysis}/></>:<><p role="status">还没有画面结构分析记录。上传样片，在「反推方案」里选择「画面结构反推」，勾选「反推」后点「确认输出」。完成后可在这里逐项查看。</p>{state.templates.some(template=>template.id==='reverse-visual-structure'&&!template.deletedAt)&&<button className="button" disabled={!!busy} onClick={()=>{void selectReverseScheme('reverse-visual-structure');setDialog(undefined);changeLocalDraft({...localDraft.current,outputs:[...new Set<PreparationKind>(['reverse',...currentOutputs()])]});}}>选用画面结构反推</button>}</>}</>:dialog.kind==='extra-prompt'?<GenerationExtraPromptEditor initialText={state.prefs.generationExtraPrompt??''} enableOnSave={dialog.enableOnSave} saving={busy==='save-extra-prompt'} onSave={text=>void saveGenerationExtraPrompt(text,dialog.enableOnSave)} onCancel={()=>setDialog(undefined)}/>:dialog.kind==='reference'?<ReferencePicker unifiedHistory={experienceWindow} key={dialog.slot} state={state} slot={dialog.slot} onToggleSource={id=>{
+   const {origin}=dialog,previous=origin.draft.sourceId?[origin.draft.sourceId,...origin.inputs.extraSourceIds??[]]:[];
+   void selectManualReference(previous.includes(id)?previous.filter(key=>key!==id):[...previous,id],'source',origin,()=>true,previous,false,true);
+  }} onSelect={(ids,isCurrent,original,fromHistory)=>selectManualReference(ids,dialog.slot,dialog.origin,isCurrent,original,fromHistory)}/>:dialog.kind==='characters'?<Characters state={state} notify={notify} onClose={()=>setDialog(undefined)}/>:dialog.kind==='templates'?<Templates initialInspection={dialog.inspection} onScheme={id=>setColorSession({page:'配色设计',scheme:id})} state={state} notify={notify} initialKind={dialog.initialKind} initialTemplate={dialog.template} onUseRecipe={useSavedRecipe} onUseBody={useBodyTemplate} onUseExact={experienceWindow?useExactRecipe:undefined} persistedDraft={persistedDraft.current}/>:dialog.kind==='assets'?<Assets onColor={openColor} state={state} notify={notify} onContinue={openContinue} onStartSeries={openAssetSeries} onReviewOwner={openParameters} onUseSource={id=>void selectSource(id)} onUseReference={selectReference} selectionMode={dialog.select} view={dialog.view} onView={view=>setDialog({...dialog,view})}/>:dialog.kind==='settings'?<Settings state={state} notify={notify} onRefresh={refresh}/>:dialog.kind==='queue'?<Queue state={state} notify={notify} onAsset={openAsset} onPrompt={loadPrompt} onJob={id=>openJob(id,true)} all/>:dialog.kind==='job'?<><button className="text-button detail-back" onClick={()=>setDialog(dialog.fromQueue?{kind:'queue'}:undefined)}><Icon name="back"/>{dialog.fromQueue?'返回任务中心':'返回工作台'}</button><JobDetail onOpenProfessionalOwner={id=>openParameters(id,{id:dialog.id,fromQueue:dialog.fromQueue})} prepareProfessionalDraft={prepareProfessionalDraft} onProfessionalApplied={()=>refresh(true)} onUseProfessionalPrompt={useProfessionalPrompt} onStructure={()=>setDialog({kind:'structure',id:dialog.id,fromJob:{id:dialog.id,fromQueue:dialog.fromQueue}})} key={dialog.id} state={state} jobId={dialog.id} notify={notify} onAsset={id=>setDialog({kind:'asset',id,fromJob:{id:dialog.id,fromQueue:dialog.fromQueue}})}/></>:dialog.kind==='asset'?<>{dialog.fromJob&&<button className="text-button detail-back" aria-label="返回任务详情" onClick={()=>openJob(dialog.fromJob!.id,dialog.fromJob!.fromQueue)}><Icon name="back"/>返回任务详情</button>}<AssetDetail onColor={openColor} key={dialog.id} state={state} assetId={dialog.id} notify={notify} onContinue={openContinue} onStartSeries={openAssetSeries} onReviewOwner={openParameters} onUseSource={id=>void selectSource(id)} onUseReference={selectReference} onSelect={id=>setDialog({kind:'asset',id,fromJob:dialog.fromJob})}/></>:<Continue key={`${dialog.creation.id}-${dialog.modify}-${dialog.startSeries}`} state={state} creation={dialog.creation}
   modify={dialog.modify} startSeries={dialog.startSeries} notify={notify}
   onClose={()=>dialog.startSeries?setDialog(dialog.back):openAsset(dialog.creation.assetId)}/>}
   <div className="dialog-feedback">{toastRegion}</div>
