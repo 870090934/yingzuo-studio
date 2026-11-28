@@ -1,0 +1,122 @@
+{
+  "candidate": "9f2ef291d9327d5de1957088bdc3a029ef496bfd",
+  "workerDigest": "828990eadf2671fca5095c13947335941ecb44f9d2275d46c1851d00ca0f00ad",
+  "uiDigest": "aadee720f99c070fedd19b8dee14fae6cf9473f4f1c7508a83547a219d9a979b",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "structure": {
+      "order": [
+        {
+          "label": "图像类型",
+          "value": "人物写真\n可见布面"
+        },
+        {
+          "label": "材质",
+          "value": "布面暗纹沿袖口转折"
+        },
+        {
+          "label": "光线",
+          "value": "窗边一条窄亮带"
+        },
+        {
+          "label": "材质",
+          "value": "金属扣只反射小块白光"
+        }
+      ],
+      "variant": "仅偏移视线",
+      "notes": [
+        {
+          "label": "材质",
+          "value": "袖口转折"
+        },
+        {
+          "label": "材质",
+          "value": "布面暗纹沿袖口转折"
+        }
+      ],
+      "templateProvenance": "未核；合成旧格式没有原模板"
+    },
+    "history": {
+      "legacy": {
+        "jobId": "d1-viko-format",
+        "sourceId": "5e36c18f-b036-4738-9728-31a6d71ab74d",
+        "updatedAt": 10,
+        "text": "普通摄影原文，维持人物的袖口。",
+        "sections": [
+          {
+            "label": "图像类型",
+            "value": "人物写真\n可见布面"
+          },
+          {
+            "label": "材质",
+            "value": "布面暗纹沿袖口转折"
+          },
+          {
+            "label": "光线",
+            "value": "窗边一条窄亮带"
+          },
+          {
+            "label": "材质",
+            "value": "金属扣只反射小块白光"
+          }
+        ],
+        "variant": "仅偏移视线"
+      },
+      "inline": {
+        "jobId": "d1-inline-sections",
+        "sourceId": "5e36c18f-b036-4738-9728-31a6d71ab74d",
+        "updatedAt": 10,
+        "text": "同样文字",
+        "sections": [
+          {
+            "label": "材质",
+            "value": "布面暗纹沿袖口转折"
+          },
+          {
+            "label": "光线",
+            "value": "窗边一条窄亮带"
+          },
+          {
+            "label": "材质",
+            "value": "金属扣只反射小块白光"
+          }
+        ]
+      },
+      "opaquePreserved": true,
+      "sourceIsolation": true,
+      "professionalExcluded": true,
+      "structureOffered": true
+    },
+    "professional": {
+      "originalJobId": "d1-professional",
+      "sourceId": "311b7fed-1c2b-4cfa-aa57-bc388eaabcfe",
+      "profile": {
+        "profileRevision": "fixture-only"
+      },
+      "result": {
+        "schemaVersion": 2,
+        "imageType": "写真",
+        "prompt": "旧专业正文，侧逆光沿袖口形成窄亮边。",
+        "observations": [
+          {
+            "id": "o1",
+            "group": "lighting",
+            "certainty": "observed",
+            "target": "外袖口",
+            "evidence": "袖缘细高光",
+            "interpretation": "可见边缘亮度",
+            "candidate": null
+          }
+        ]
+      }
+    },
+    "preserved": {
+      "templates": "3cacbe230250db42bc5e09221f81c6f5a84068fe09bf283591ad8ef7605c11b4",
+      "jobs": "852ef35dc593b66e0c6543c2123798d313c11c112cd6d0d54fb81740d73d85aa",
+      "batches": 0
+    }
+  },
+  "chromium": "148.0.7778.96"
+}
