@@ -87,6 +87,12 @@ test('ED-20 换离再回、授权失效、原生事务中断及重开查号',asy
  await service.read(a,'tab');const p=await service.preview(t,{kind:'text',text:'延期'},'tab');
  await service.read(b,'tab');await service.read(a,'tab');
  await assert.rejects(service.confirm(t,p.previewId,p.previewDigest,'stale','tab'),/STALE_PREVIEW/);
+ // A slow preview started on A must also expire if the user leaves and returns before it finishes reading.
+ const get=db.get.bind(db);let entered!:()=>void,release!:()=>void;
+ const paused=new Promise<void>(r=>entered=r),gate=new Promise<void>(r=>release=r);
+ db.get=async(table,key)=>{db.get=get;entered();await gate;return get(table,key);};
+ const slow=service.preview(t,{kind:'text',text:'旧窗口意图'},'tab');await paused;
+ await service.read(b,'tab');await service.read(a,'tab');release();await assert.rejects(slow,/SCOPE_MISMATCH/);
  const q=await service.preview(t,{kind:'text',text:'中断'},'tab');
  const original=IDBObjectStore.prototype.put;let injected=false;
  IDBObjectStore.prototype.put=function(value,...args){

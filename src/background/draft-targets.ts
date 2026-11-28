@@ -49,7 +49,7 @@ function validateChange(change:DraftChange){
 
 export class DraftTargets {
  private previews=new Map<string,Plan>();
- private active=new Map<string,string>();
+ private active=new Map<string,{key:string}>();
  private selectionRequests=new Map<string,symbol>();
  constructor(private db:Store,private initialLedger:()=>Promise<Ledger>){}
  private async row(draftId:string){
@@ -124,10 +124,10 @@ export class DraftTargets {
  }
  async read(target:DraftTarget,document?:string):Promise<DraftView>{
   const sequence=Symbol();
-  if(document){const key=draftSignature({draftId:target.draftId,scope:target.scope});if(this.active.get(document)!==key)this.close(document);this.selectionRequests.set(document,sequence);}
+  if(document){const key=draftSignature({draftId:target.draftId,scope:target.scope});if(this.active.get(document)?.key!==key)this.close(document);this.selectionRequests.set(document,sequence);}
   const d=await this.row(target.draftId),scope=scopeOf(target.scope);
   const {shots}=await this.sourceGuards(d,scope);const c=d.cells[slot(scope)]??{};
-  if(document){if(this.selectionRequests.get(document)!==sequence)fail('SCOPE_MISMATCH');this.active.set(document,draftSignature({draftId:d.id,scope})!);}
+  if(document){if(this.selectionRequests.get(document)!==sequence)fail('SCOPE_MISMATCH');if(!this.active.has(document))this.active.set(document,{key:draftSignature({draftId:d.id,scope})!});}
   const history=(await this.db.all('jobs')).filter(j=>j.draftTarget?.draftId===d.id&&
    (isSeries(scope)&&isSeries(j.draftTarget.scope)?slot(j.draftTarget.scope)===slot(scope)&&scope.planId===j.draftTarget.scope.planId:equal(j.draftTarget.scope,scope)));
   const currentOwners=await Promise.all([c.textOwner,c.lockOwner].map(key=>key?this.operation(key):undefined));
@@ -138,7 +138,7 @@ export class DraftTargets {
    history:history.map(j=>({jobId:j.id,draftRevision:j.draftTarget!.draftRevision,status:j.status}))};
  }
  close(document:string){this.selectionRequests.delete(document);this.active.delete(document);for(const [k,p] of this.previews)if(p.document===document)this.previews.delete(k);}
- private selected(target:DraftTarget,document:string){if(this.active.get(document)!==draftSignature({draftId:target.draftId,scope:target.scope}))fail('SCOPE_MISMATCH');}
+ private selected(target:DraftTarget,document:string){const selection=this.active.get(document);if(!selection||selection.key!==draftSignature({draftId:target.draftId,scope:target.scope}))fail('SCOPE_MISMATCH');return selection;}
  private async effect(binding:DraftBinding,change:DraftChange){
   validateChange(change);const scope=scopeOf(binding.scope),d=await this.row(binding.draftId);
   const {guards}=await this.sourceGuards(d,scope);
@@ -173,13 +173,14 @@ export class DraftTargets {
  }
  async preview(binding:DraftBinding,change:DraftChange,document:string){
   if(!binding||Object.keys(binding).sort().join(',')!=='draftId,draftRevision,scope'||!Number.isSafeInteger(binding.draftRevision))fail('INVALID_REQUEST');
-  this.selected(binding,document);const e=await this.effect(binding,change);
+  const selection=this.selected(binding,document);const e=await this.effect(binding,change);
   const before=e.cell[e.field]??(e.field==='locked'?false:binding.scope.kind==='seriesShot'?e.d.cells.root?.text??'':'');
   const previewId=crypto.randomUUID();const identity=draftSignature({binding,change,cell:e.cell,after:e.after})!;
   const previewDigest=await sha256(new TextEncoder().encode(identity));
   const view:DraftPreview={draftId:binding.draftId,scope:e.scope,draftRevision:e.d.revision,change,before,after:e.after??(e.field==='locked'?false:e.scope.kind==='seriesShot'?e.d.cells.root?.text??'':''),
    previewId,previewDigest};
   for(const [k,p] of this.previews)if(p.expires<=Date.now())this.previews.delete(k);
+  if(this.active.get(document)!==selection)fail('SCOPE_MISMATCH');
   this.previews.set(previewId,{view,document,identity,expires:Date.now()+300000});return view;
  }
  async confirm(binding:DraftBinding,previewId:string,previewDigest:string,operationId:string,document:string){
@@ -212,14 +213,14 @@ export class DraftTargets {
  }
  async reverse(binding:DraftBinding,operationId:string,document:string,jobs:JobManager){
   const signature=draftSignature({kind:'reverse',binding})!;const old=await this.operation(operationId);if(old)return this.replay(old,signature);
-  this.selected(binding,document);
+  const selection=this.selected(binding,document);
   const d=await this.row(binding.draftId),{guards}=await this.sourceGuards(d,scopeOf(binding.scope));id(operationId);
   if(binding.draftRevision!==d.revision)fail('STALE_DRAFT');if(!d.sourceId)fail('SOURCE_REQUIRED');
   const key=opKey(operationId);
   try{await jobs.create({kind:'reverse',sourceId:d.sourceId,forceNew:true,mode:'reference'},undefined,[...guards,this.guardDraft(d)],added=>{
-   this.selected(binding,document);const job=added[0];job.draftTarget={...binding};job.draftOperationId=operationId;
+   if(this.active.get(document)!==selection)fail('SCOPE_MISMATCH');const job=added[0];job.draftTarget={...binding};job.draftOperationId=operationId;
    const receipt:DraftReceipt={...binding,operationId,kind:'reverse',changed:false,jobId:job.id};
-   return [{table:'meta',id:key,update:r=>{this.selected(binding,document);if(r)fail('OPERATION_USED');return {id:key,value:{signature,receipt}};}}];
+   return [{table:'meta',id:key,update:r=>{if(this.active.get(document)!==selection)fail('SCOPE_MISMATCH');if(r)fail('OPERATION_USED');return {id:key,value:{signature,receipt}};}}];
   });}catch(e){const prior=await this.operation(operationId);if(!prior)throw e;return this.replay(prior,signature);}
   const result=await this.operation(operationId);if(!result)fail('UNKNOWN');return result.receipt;
  }
