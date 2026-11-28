@@ -1,4 +1,5 @@
 import {retainsSeriesFinalAsset} from './series-final';
+import {requireArchivedReferenceIds} from '../shared/archived-references';
 import type {CharacterCard,Creation,GenerationInputs,IdentitySnapshot,Job,Preferences,Snapshot,WorkbenchDraft} from '../shared/types';
 import {categoryCatalogPrefix,type CategoryImageMeta,type CategoryMaterial} from './category-reverse-actions';
 import {lookDraftId,type Ledger} from './look-draft';
@@ -57,6 +58,16 @@ export async function prepareAssetPurge(db:Store,id:string,legacy:DraftContext):
    if(!current?.deletedAt||current.deletedAt!==asset.deletedAt||current.creationId!==asset.creationId||
       current.categoryReverseMaterial)throw stale();
   }},
+  // Check legacy reference shapes before reporting other retention reasons.
+  {table:'creations',verifyAll:(creations:Creation[])=>{
+   let archivedReferenceFound=false;
+   for(const creation of creations){
+    if(requireArchivedReferenceIds(creation.actualReferenceIds,'purge').includes(id))archivedReferenceFound=true;
+   }
+   if(archivedReferenceFound||creations.some(creation=>snapshotUses(creation.snapshot,id)||
+    !!asset.creationId&&(creation.parentId===asset.creationId||creation.id===asset.creationId&&creation.assetId!==id)||
+    creation.assetId===id&&creation.id!==asset.creationId))throw retained();
+  }},
   {table:'meta',verifyAll:(rows:Meta[])=>{
    const authority=rows.find(row=>row.id===lookDraftId);
    const context=authority?authority.value as Ledger:legacy;
@@ -78,11 +89,6 @@ export async function prepareAssetPurge(db:Store,id:string,legacy:DraftContext):
       !!asset.creationId&&job.snapshot.parentCreationId===asset.creationId)||
       [...results].some(jobId=>boundPreparationJobs.has(jobId)))throw retained();
    if([...results].some(jobId=>!resultJobIds.has(jobId)))throw stale();
-  }},
-  {table:'creations',verifyAll:(creations:Creation[])=>{
-   if(creations.some(creation=>creation.actualReferenceIds.includes(id)||snapshotUses(creation.snapshot,id)||
-    !!asset.creationId&&(creation.parentId===asset.creationId||creation.id===asset.creationId&&creation.assetId!==id)||
-    creation.assetId===id&&creation.id!==asset.creationId))throw retained();
   }},
   {table:'assets',id},
   {table:'images',id}
