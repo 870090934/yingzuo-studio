@@ -1,0 +1,24 @@
+{
+  "commit": "93dc2ba3f39c624a601c460f892b40f306f2c070",
+  "worker": "5fb9c4c3158ed08166d0330f1393ae74312afc897c330250afe75a086c6b46b0",
+  "ui": "efde4cbebe20811aab4b0700a841679cb5c3c1b658fd5d87478deb120bebeedb",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "原样无登记通道时整体只预检且全表保持": {
+      "pass": true,
+      "expected": {
+        "dispatch": false,
+        "budget": null,
+        "noWrites": true
+      },
+      "actual": {
+        "dispatch": false,
+        "budget": null,
+        "noWrites": true
+      }
+    }
+  },
+  "variant": "stock"
+}

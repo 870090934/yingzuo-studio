@@ -1,0 +1,83 @@
+{
+  "commit": "5a5505db51fe27572c518f246bc2c7b54e2373c0",
+  "mode": "stock",
+  "unit": null,
+  "sessions": [
+    {
+      "stage": "p03-d1",
+      "chromium": "148.0.7778.96",
+      "worker": "5fb9c4c3158ed08166d0330f1393ae74312afc897c330250afe75a086c6b46b0",
+      "ui": "eb81ddbe09c35c134c6046005341703c99c35500a4e33fdcc8c3cea87e6da8a6",
+      "external": [],
+      "errors": []
+    }
+  ],
+  "checks": {
+    "D1-01-two-original-jobs-and-other-source-only-read": {
+      "passed": true,
+      "a": "0d846945-df2c-4b72-8496-1ab343e064b7",
+      "b": "3740a17e-1ff6-4855-8e03-f0ded69497be",
+      "originalJobs": [
+        "d1-legacy-ordered",
+        "d1-legacy-unknown",
+        "d1-legacy-other"
+      ],
+      "durableWrites": 0
+    },
+    "D1-02-old-structure-order-selection-and-dedup": {
+      "passed": true,
+      "job": "d1-legacy-ordered",
+      "originalOrder": [
+        "记录的构图",
+        "记录的光影"
+      ],
+      "notes": [
+        [
+          "记录的构图",
+          "合成窗边站姿"
+        ],
+        [
+          "记录的光影",
+          "窗光从右进入。"
+        ]
+      ],
+      "ordinaryJobsUnchanged": true
+    },
+    "D1-stock-no-overall-provider": {
+      "passed": true,
+      "preflight": {
+        "op": "preview",
+        "intentId": "1795906429903",
+        "sourceAssetId": "0d846945-df2c-4b72-8496-1ab343e064b7",
+        "categories": [],
+        "globalMode": "image",
+        "overrides": {},
+        "includeOverallPrompt": true,
+        "selectedRecipe": {
+          "recipeId": "reverse-photo",
+          "revision": 1,
+          "variables": {}
+        }
+      },
+      "plan": {
+        "previewId": "5c5dc8dc-5f73-4212-bb24-b0e617e8c81d",
+        "previewDigest": "b2f9f5e2307033146e4e35e8b2fc5db1c97614e99111fa9dac25f87ccf107dd6",
+        "canDispatch": false,
+        "issues": [],
+        "rows": [
+          {
+            "id": "overall",
+            "mode": "text",
+            "explicit": false,
+            "available": false,
+            "reason": "原整体反推可在工作台使用；独立待确认结果与精确撤销尚未接通。",
+            "plannedCalls": null
+          }
+        ],
+        "totalCost": null,
+        "unit": null
+      },
+      "durableWrites": 0
+    }
+  }
+}

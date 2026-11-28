@@ -1,0 +1,94 @@
+{
+  "commit": "93dc2ba3f39c624a601c460f892b40f306f2c070",
+  "worker": "5fb9c4c3158ed08166d0330f1393ae74312afc897c330250afe75a086c6b46b0",
+  "ui": "efde4cbebe20811aab4b0700a841679cb5c3c1b658fd5d87478deb120bebeedb",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "旧结构显示既有顺序、值和变体，查看全表不动": {
+      "pass": true,
+      "expected": {
+        "order": [
+          "构图",
+          "光线",
+          "服饰"
+        ],
+        "values": true,
+        "viewStable": true
+      },
+      "actual": {
+        "order": [
+          "构图",
+          "光线",
+          "服饰"
+        ],
+        "values": true,
+        "viewStable": true
+      }
+    },
+    "单收、真实选段和重复收录依实际标签与值": {
+      "pass": true,
+      "expected": {
+        "ordinary": true,
+        "partial": true,
+        "dup": 1,
+        "templateSame": true,
+        "jobSame": true,
+        "draftSame": true
+      },
+      "actual": {
+        "ordinary": true,
+        "partial": true,
+        "dup": 1,
+        "templateSame": true,
+        "jobSame": true,
+        "draftSame": true
+      }
+    },
+    "缺结构的旧反推保留正文和未知元数据，无合成旧结构": {
+      "pass": true,
+      "expected": {
+        "text": true,
+        "oldSection": false,
+        "recipeUnknown": true
+      },
+      "actual": {
+        "text": true,
+        "oldSection": false,
+        "recipeUnknown": true
+      }
+    }
+  },
+  "variant": "stock",
+  "old": {
+    "jobId": "d1-legacy-structure",
+    "missingRowId": "d1-legacy-no-structure",
+    "sections": [
+      {
+        "label": "构图",
+        "value": "合成主体靠左，留白居右。"
+      },
+      {
+        "label": "光线",
+        "value": "柔和窗光，右侧有层次。"
+      },
+      {
+        "label": "服饰",
+        "value": "落肩外套，内层浅色。"
+      }
+    ],
+    "newer": [
+      {
+        "label": "光线",
+        "value": "柔和窗光"
+      },
+      {
+        "label": "构图",
+        "value": "合成主体靠左，留白居右。"
+      }
+    ],
+    "jobChanged": false,
+    "ordinaryExecution": false
+  }
+}

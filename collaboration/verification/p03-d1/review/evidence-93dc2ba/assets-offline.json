@@ -1,0 +1,190 @@
+{
+  "candidate": "93dc2ba3f39c624a601c460f892b40f306f2c070",
+  "workerDigest": "183c6b8a29bfb90739aec6a46e4dc7717ca213487aad23abc9eec81dd0b2c6c3",
+  "uiDigest": "efde4cbebe20811aab4b0700a841679cb5c3c1b658fd5d87478deb120bebeedb",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "eachOfFourActualSourcesHasItsOwnOverallAttempt": {
+      "passed": true,
+      "results": {
+        "current": {
+          "sourceId": "f07eb3fe-a56d-4428-844e-b5abde556591",
+          "outputId": "875e25ac-0468-4859-826f-98069bce57ad",
+          "batchId": "6cc9cdd4-1e77-4887-b085-c689e0ff09d4",
+          "identity": {
+            "outputId": "875e25ac-0468-4859-826f-98069bce57ad",
+            "outputSetId": "7b56477e-fd68-4739-b559-2b359173383a",
+            "sourceId": "f07eb3fe-a56d-4428-844e-b5abde556591",
+            "outputRevision": 1,
+            "sourceRevision": "3916f44ecf57b57b98827ca44fd53601cc8f0894c2a12b17ee5e9fb55f9982e8",
+            "track": "text",
+            "callId": "9a194297-0080-4e03-af54-96a1720cf2aa",
+            "attemptId": "357df948-1ad8-4400-a55a-0081ed2bfd3d"
+          }
+        },
+        "library": {
+          "sourceId": "334d2c53-2f51-4f47-a3ae-0a3f0d13ab8b",
+          "outputId": "5b3aec54-6e09-4eb7-b672-142d6f97624d",
+          "batchId": "8c3cde52-bdc0-4329-80ed-0852bc9773b4",
+          "identity": {
+            "outputId": "5b3aec54-6e09-4eb7-b672-142d6f97624d",
+            "outputSetId": "8d98df8f-14d4-4a98-9024-35948eb8cf70",
+            "sourceId": "334d2c53-2f51-4f47-a3ae-0a3f0d13ab8b",
+            "outputRevision": 1,
+            "sourceRevision": "e539d9c8a2da2cbb8fb9708c5a76b69e89dd1ee2da47cfcd23e75a72389f52fa",
+            "track": "text",
+            "callId": "c185193c-1ab2-470c-812c-162192bdb582",
+            "attemptId": "64a31f1d-bcdf-464d-99e2-f1fbba19012f"
+          }
+        },
+        "recent": {
+          "sourceId": "e6d48806-3c8b-42f2-b54b-cb1aad959ef5",
+          "outputId": "31966a4f-414b-46da-bc81-ff7dd0a76d17",
+          "batchId": "1a0d0766-00bb-40db-a7ea-4afab235a425",
+          "identity": {
+            "outputId": "31966a4f-414b-46da-bc81-ff7dd0a76d17",
+            "outputSetId": "0b7c1ece-8592-49a1-8e58-93ebdcbdc604",
+            "sourceId": "e6d48806-3c8b-42f2-b54b-cb1aad959ef5",
+            "outputRevision": 1,
+            "sourceRevision": "a9debf2ceea0509cc5ed94231f9bd086120f01126bf87fdb631395d5742128ac",
+            "track": "text",
+            "callId": "5d4711bc-6ff5-4e66-9131-8e5995dfbefb",
+            "attemptId": "d2a1d198-512f-4f45-8bd5-bd7aa3cc534c"
+          }
+        },
+        "upload": {
+          "sourceId": "1f75390a-96d8-46c2-8e8d-77e61dac828f",
+          "outputId": "a0ebd3b9-1f79-445c-b2aa-ec2456614dd4",
+          "batchId": "22b06455-60f0-4823-b9c6-c71a2e9d7f9b",
+          "identity": {
+            "outputId": "a0ebd3b9-1f79-445c-b2aa-ec2456614dd4",
+            "outputSetId": "154dacb5-6888-4c82-b521-54316564f99f",
+            "sourceId": "1f75390a-96d8-46c2-8e8d-77e61dac828f",
+            "outputRevision": 1,
+            "sourceRevision": "e4a47817add6a0d84246e696f459118457e6fd2913aedf12b26d76c4025833a5",
+            "track": "text",
+            "callId": "d8744a80-8300-4b3a-9bfd-9f70fb96b0ba",
+            "attemptId": "22bb3849-8920-4342-bc8d-385b6dbe8e5a"
+          }
+        }
+      },
+      "ordinaryJobsAndWorksUnchanged": true,
+      "originalRecipeUnchanged": true
+    },
+    "twoSavedCopiesDoNotChangeOriginalOrDraft": {
+      "passed": true,
+      "originalResultId": "875e25ac-0468-4859-826f-98069bce57ad",
+      "savedRevisions": [
+        2,
+        3
+      ],
+      "copyOperations": [
+        "1d504ed0-caaa-4ba1-b6ad-da497ce6924b",
+        "6458c65c-701f-4048-9368-ffb66e874636"
+      ],
+      "magnificationZeroWrites": true,
+      "noOriginalOrDraftChange": true
+    },
+    "savingDoesNotGrantCopyAndAnExplicitGrantIsRevisionSpecific": {
+      "passed": true,
+      "originalCanCopy": true,
+      "savedCopiesRequireSeparateCopyGrant": [
+        2,
+        3
+      ],
+      "noWrites": true
+    },
+    "versionPurposeExactReceiptAndActualCopyButton": {
+      "passed": true,
+      "versions": [
+        1,
+        2,
+        3
+      ],
+      "metadataHasNoBodies": true,
+      "exactReceiptHasNoBody": true,
+      "wrongSourceOrVersionRejected": true,
+      "clipboardOnlyAuthorizedRevision": 2,
+      "deniedClipboardUnchanged": true,
+      "noWrites": true
+    },
+    "lateApprovedClipboardResultCannotTargetDifferentVersion": {
+      "passed": true,
+      "hostPreviouslyApprovedRevision": 2,
+      "viewSwitchedToRevision": 3,
+      "staleResponseNotCopied": true,
+      "noWrites": true
+    },
+    "revokingOneViewCannotFallBackToMetadataOrAnotherVersion": {
+      "passed": true,
+      "originalViewRevoked": true,
+      "otherVersionViewPreserved": true,
+      "noFallbackBody": true,
+      "noWrites": true
+    },
+    "frozenRecipeRevisionAndUsableVersionDigestAreBothEnforced": {
+      "passed": true,
+      "incorrectFrozenRecipeRevisionDenied": true,
+      "sameRevisionDifferentBodyDenied": true,
+      "otherVersionsPreserved": true,
+      "noWrites": true
+    },
+    "matchingOutputAndGrantCannotOverrideFrozenRecipe": {
+      "passed": true,
+      "exactFrozenAttemptRecipeRequired": true,
+      "matchingMismatchedRecordsDenied": true,
+      "noWrites": true
+    },
+    "legacyWithNoBodyRightsRemainsViewOnly": {
+      "passed": true,
+      "legacyOriginalAndCopyReadable": true,
+      "noCopyOrSaveAuthorityRestored": true,
+      "noWrites": true
+    },
+    "originalAndCopiesDeniedAfterSourceGrantExpiresOrByteIdentityChanges": {
+      "passed": true,
+      "tested": [
+        "撤权",
+        "过期",
+        "相同 ID 字节更换",
+        "来源软删除"
+      ],
+      "noReadSideEffects": true,
+      "cacheEvicted": true
+    },
+    "overallMetadataDoesNotEnterOrdinaryZip": {
+      "passed": true,
+      "schema": 1,
+      "digest": "73ad966000b2b88c0c645dfc88f95d4997b9628750f81e01b71b96c03ba01919",
+      "temporaryOverallAndCopiedRightsExcluded": true,
+      "noWrite": true
+    },
+    "threeTraceSegmentsAreIndependentOfEachOtherAndCategoryC": {
+      "passed": true,
+      "chosenSegments": [
+        "originalInstruction",
+        "submittedPrompt",
+        "returnedDescription"
+      ],
+      "classificationTextAndImageRemainIndependent": true,
+      "dCopyExcludesSiblingsAndBodies": true,
+      "missingOverallReturnedDescription": "not-returned",
+      "sectionRevocationDoesNotChangeClassification": true,
+      "readZeroWrites": true
+    },
+    "exactBodyCopyGrantCannotDiscloseAnEmbeddedRestrictedTrace": {
+      "passed": true,
+      "copyVersion": 4,
+      "bodyGrantsIncludeCopy": true,
+      "bodyContainsExactViewOnlyTrace": true,
+      "copyRejected": true,
+      "originalCopyPreserved": true,
+      "noWrites": true
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "mode": "offline",
+  "clipboardWrites": 1
+}

@@ -1,0 +1,83 @@
+{
+  "commit": "5a5505db51fe27572c518f246bc2c7b54e2373c0",
+  "worker": "183c6b8a29bfb90739aec6a46e4dc7717ca213487aad23abc9eec81dd0b2c6c3",
+  "ui": "eb81ddbe09c35c134c6046005341703c99c35500a4e33fdcc8c3cea87e6da8a6",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "整体正文只为显式选中的同图 P06 草稿预览，预览不落库": {
+      "pass": true,
+      "expected": {
+        "draft": "dafac033-2647-4c01-9f9e-6adaca227167",
+        "scope": {
+          "kind": "single"
+        },
+        "beforeDigest": "5639f3cb03e09de341b9f1792fd4bec69b3063957c31f947dda87425e46b799c",
+        "merge": true,
+        "unchanged": true
+      },
+      "actual": {
+        "draft": "dafac033-2647-4c01-9f9e-6adaca227167",
+        "scope": {
+          "kind": "single"
+        },
+        "beforeDigest": "5639f3cb03e09de341b9f1792fd4bec69b3063957c31f947dda87425e46b799c",
+        "merge": true,
+        "unchanged": true
+      }
+    },
+    "同图不同稿的正常回执读取不会串用另一稿": {
+      "pass": true,
+      "expected": null,
+      "actual": null
+    },
+    "确认只写同图 A，回执无正文，B 和普通 Job 保持": {
+      "pass": true,
+      "expected": {
+        "draftId": "dafac033-2647-4c01-9f9e-6adaca227167",
+        "revision": 2,
+        "bodyAbsent": true,
+        "text": true,
+        "bUnchanged": true,
+        "jobsUnchanged": true
+      },
+      "actual": {
+        "draftId": "dafac033-2647-4c01-9f9e-6adaca227167",
+        "revision": 2,
+        "bodyAbsent": true,
+        "text": true,
+        "bUnchanged": true,
+        "jobsUnchanged": true
+      }
+    },
+    "后继手改后原撤销预览拒绝且保持两稿": {
+      "pass": true,
+      "expected": {
+        "ok": false,
+        "latest": "覆盖为后写的专用手稿。",
+        "latestRev": 3,
+        "bRev": 1
+      },
+      "actual": {
+        "ok": false,
+        "latest": "覆盖为后写的专用手稿。",
+        "latestRev": 3,
+        "bRev": 1
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "adopted": {
+    "op": "apply-overall",
+    "receiptId": "c39be463-2193-448f-a5f9-0f08b179a637",
+    "target": {
+      "draftId": "dafac033-2647-4c01-9f9e-6adaca227167",
+      "scope": {
+        "kind": "single"
+      },
+      "draftRevision": 2
+    },
+    "changed": true
+  }
+}

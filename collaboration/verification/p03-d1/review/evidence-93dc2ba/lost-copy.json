@@ -1,0 +1,80 @@
+{
+  "commit": "93dc2ba3f39c624a601c460f892b40f306f2c070",
+  "worker": "183c6b8a29bfb90739aec6a46e4dc7717ca213487aad23abc9eec81dd0b2c6c3",
+  "ui": "efde4cbebe20811aab4b0700a841679cb5c3c1b658fd5d87478deb120bebeedb",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "整体正文只为显式选中的同图 P06 草稿预览，预览不落库": {
+      "pass": true,
+      "expected": {
+        "draft": "fe43fc1d-90f5-482b-b74a-45e6ef5b620e",
+        "scope": {
+          "kind": "single"
+        },
+        "beforeDigest": "5639f3cb03e09de341b9f1792fd4bec69b3063957c31f947dda87425e46b799c",
+        "merge": true,
+        "unchanged": true
+      },
+      "actual": {
+        "draft": "fe43fc1d-90f5-482b-b74a-45e6ef5b620e",
+        "scope": {
+          "kind": "single"
+        },
+        "beforeDigest": "5639f3cb03e09de341b9f1792fd4bec69b3063957c31f947dda87425e46b799c",
+        "merge": true,
+        "unchanged": true
+      }
+    },
+    "采用确认丢回包，刷新按同源原稿回读且保持七表": {
+      "pass": true,
+      "expected": {
+        "receipt": "35e12afe-48f1-4d3c-a936-2e1e94c65765",
+        "state": true,
+        "newWrites": 0,
+        "target": "fe43fc1d-90f5-482b-b74a-45e6ef5b620e"
+      },
+      "actual": {
+        "receipt": "35e12afe-48f1-4d3c-a936-2e1e94c65765",
+        "state": true,
+        "newWrites": 0,
+        "target": "fe43fc1d-90f5-482b-b74a-45e6ef5b620e"
+      }
+    },
+    "刷新恢复的 v2 原号仍可撤销原 v2 并恢复原手写": {
+      "pass": true,
+      "expected": {
+        "readVersion": 2,
+        "previewVersion": 2,
+        "undoVersion": 2,
+        "noChangeBefore": true,
+        "restored": true
+      },
+      "actual": {
+        "readVersion": 2,
+        "previewVersion": 2,
+        "undoVersion": 2,
+        "noChangeBefore": true,
+        "restored": true
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "adopted": {
+    "op": "apply-overall",
+    "receiptId": "35e12afe-48f1-4d3c-a936-2e1e94c65765",
+    "target": {
+      "draftId": "fe43fc1d-90f5-482b-b74a-45e6ef5b620e",
+      "scope": {
+        "kind": "single"
+      },
+      "draftRevision": 2
+    },
+    "changed": true
+  },
+  "lostCopy": {
+    "query": 2,
+    "preview": 2
+  }
+}

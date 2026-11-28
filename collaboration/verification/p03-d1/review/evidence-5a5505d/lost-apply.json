@@ -1,0 +1,59 @@
+{
+  "commit": "5a5505db51fe27572c518f246bc2c7b54e2373c0",
+  "worker": "183c6b8a29bfb90739aec6a46e4dc7717ca213487aad23abc9eec81dd0b2c6c3",
+  "ui": "eb81ddbe09c35c134c6046005341703c99c35500a4e33fdcc8c3cea87e6da8a6",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "整体正文只为显式选中的同图 P06 草稿预览，预览不落库": {
+      "pass": true,
+      "expected": {
+        "draft": "687c376a-6b1d-44cd-9623-2ad1a7e6e30a",
+        "scope": {
+          "kind": "single"
+        },
+        "beforeDigest": "5639f3cb03e09de341b9f1792fd4bec69b3063957c31f947dda87425e46b799c",
+        "merge": true,
+        "unchanged": true
+      },
+      "actual": {
+        "draft": "687c376a-6b1d-44cd-9623-2ad1a7e6e30a",
+        "scope": {
+          "kind": "single"
+        },
+        "beforeDigest": "5639f3cb03e09de341b9f1792fd4bec69b3063957c31f947dda87425e46b799c",
+        "merge": true,
+        "unchanged": true
+      }
+    },
+    "采用确认丢回包，刷新按同源原稿回读且保持七表": {
+      "pass": true,
+      "expected": {
+        "receipt": "698be150-dbd0-489c-be21-5051a8fbfd89",
+        "state": true,
+        "newWrites": 0,
+        "target": "687c376a-6b1d-44cd-9623-2ad1a7e6e30a"
+      },
+      "actual": {
+        "receipt": "698be150-dbd0-489c-be21-5051a8fbfd89",
+        "state": true,
+        "newWrites": 0,
+        "target": "687c376a-6b1d-44cd-9623-2ad1a7e6e30a"
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "adopted": {
+    "op": "apply-overall",
+    "receiptId": "698be150-dbd0-489c-be21-5051a8fbfd89",
+    "target": {
+      "draftId": "687c376a-6b1d-44cd-9623-2ad1a7e6e30a",
+      "scope": {
+        "kind": "single"
+      },
+      "draftRevision": 2
+    },
+    "changed": true
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "commit": "5a5505db51fe27572c518f246bc2c7b54e2373c0",
+  "worker": "183c6b8a29bfb90739aec6a46e4dc7717ca213487aad23abc9eec81dd0b2c6c3",
+  "ui": "eb81ddbe09c35c134c6046005341703c99c35500a4e33fdcc8c3cea87e6da8a6",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "整体正文只为显式选中的同图 P06 草稿预览，预览不落库": {
+      "pass": true,
+      "expected": {
+        "draft": "749fe5bb-6f10-4177-bbdf-e550cb2ed4da",
+        "scope": {
+          "kind": "single"
+        },
+        "beforeDigest": "5639f3cb03e09de341b9f1792fd4bec69b3063957c31f947dda87425e46b799c",
+        "merge": true,
+        "unchanged": true
+      },
+      "actual": {
+        "draft": "749fe5bb-6f10-4177-bbdf-e550cb2ed4da",
+        "scope": {
+          "kind": "single"
+        },
+        "beforeDigest": "5639f3cb03e09de341b9f1792fd4bec69b3063957c31f947dda87425e46b799c",
+        "merge": true,
+        "unchanged": true
+      }
+    },
+    "采用确认丢回包，刷新按同源原稿回读且保持七表": {
+      "pass": true,
+      "expected": {
+        "receipt": "e8732bec-1f45-4739-8ffb-37d191a465e6",
+        "state": true,
+        "newWrites": 0,
+        "target": "749fe5bb-6f10-4177-bbdf-e550cb2ed4da"
+      },
+      "actual": {
+        "receipt": "e8732bec-1f45-4739-8ffb-37d191a465e6",
+        "state": true,
+        "newWrites": 0,
+        "target": "749fe5bb-6f10-4177-bbdf-e550cb2ed4da"
+      }
+    },
+    "刷新恢复的 v2 原号仍可撤销原 v2 并恢复原手写": {
+      "pass": true,
+      "expected": {
+        "readVersion": 2,
+        "previewVersion": 2,
+        "undoVersion": 2,
+        "noChangeBefore": true,
+        "restored": true
+      },
+      "actual": {
+        "readVersion": 2,
+        "previewVersion": 2,
+        "undoVersion": 2,
+        "noChangeBefore": true,
+        "restored": true
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "adopted": {
+    "op": "apply-overall",
+    "receiptId": "e8732bec-1f45-4739-8ffb-37d191a465e6",
+    "target": {
+      "draftId": "749fe5bb-6f10-4177-bbdf-e550cb2ed4da",
+      "scope": {
+        "kind": "single"
+      },
+      "draftRevision": 2
+    },
+    "changed": true
+  },
+  "lostCopy": {
+    "query": 2,
+    "preview": 2
+  }
+}

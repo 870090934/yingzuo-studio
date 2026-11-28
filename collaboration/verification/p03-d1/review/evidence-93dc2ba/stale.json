@@ -1,0 +1,57 @@
+{
+  "commit": "93dc2ba3f39c624a601c460f892b40f306f2c070",
+  "worker": "183c6b8a29bfb90739aec6a46e4dc7717ca213487aad23abc9eec81dd0b2c6c3",
+  "ui": "efde4cbebe20811aab4b0700a841679cb5c3c1b658fd5d87478deb120bebeedb",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "已证明未提交的副本保存允许复核重试并保留手写": {
+      "pass": true,
+      "expected": {
+        "reject": true,
+        "operationMissing": true,
+        "sameDraft": true,
+        "noWrites": true,
+        "retainsEdit": true,
+        "pending": 0,
+        "recoverable": true
+      },
+      "actual": {
+        "reject": true,
+        "operationMissing": true,
+        "sameDraft": true,
+        "noWrites": true,
+        "retainsEdit": true,
+        "pending": 0,
+        "recoverable": true
+      }
+    },
+    "显式按新当前版重新保存后 v3 保留缓冲且不采用": {
+      "pass": true,
+      "expected": {
+        "writes": true,
+        "revision": 3,
+        "manual": true,
+        "unchanged": true
+      },
+      "actual": {
+        "writes": true,
+        "revision": 3,
+        "manual": true,
+        "unchanged": true
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "stale": {
+    "baseRevision": 1,
+    "response": {
+      "ok": false,
+      "error": "副本版本或正文已变化",
+      "errorCode": "CATEGORY_NOT_COMMITTED"
+    },
+    "originalOperation": "45e9dd39-931c-44bc-b3e0-ee7e07fef12f",
+    "otherReceipt": 2
+  }
+}

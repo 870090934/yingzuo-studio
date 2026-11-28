@@ -1,0 +1,36 @@
+{
+  "commit": "5d510aa1747f7a16e6bfc72ec71a39c7caeffd12",
+  "worker": "c4254cbb5d2853468570e4cdebbf6e55fe8f50c30dc6fe99c7a345255f3d2878",
+  "ui": "76ee4e35bf6004c4de6cd48c555e29cad18ba6f5d7a2a9a6adbd236a6d8bcbac",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "同原号同内容的并发确认收敛为同一副本回执": {
+      "pass": false,
+      "expected": {
+        "successes": 2,
+        "revision": 2,
+        "copies": 1
+      },
+      "actual": {
+        "successes": 1,
+        "revision": 2,
+        "copies": 1
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "duplicate": {
+    "result": [
+      {
+        "ok": true,
+        "resultRevision": 2
+      },
+      {
+        "ok": false,
+        "error": "正文版本已变化"
+      }
+    ]
+  }
+}

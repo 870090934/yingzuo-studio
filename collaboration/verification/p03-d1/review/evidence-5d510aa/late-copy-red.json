@@ -1,0 +1,32 @@
+{
+  "commit": "5d510aa1747f7a16e6bfc72ec71a39c7caeffd12",
+  "worker": "c4254cbb5d2853468570e4cdebbf6e55fe8f50c30dc6fe99c7a345255f3d2878",
+  "ui": "76ee4e35bf6004c4de6cd48c555e29cad18ba6f5d7a2a9a6adbd236a6d8bcbac",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "保存等待期间可以输入时不得清除新增手写": {
+      "pass": false,
+      "expected": {
+        "preserved": true,
+        "copy": "首笔明确另存的合成文本。",
+        "draftSame": true,
+        "jobsSame": true
+      },
+      "actual": {
+        "preserved": false,
+        "copy": "首笔明确另存的合成文本。",
+        "draftSame": true,
+        "jobsSame": true
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "lateCopy": {
+    "firstOperation": "7ba268b5-4959-4bb0-adcf-2aceaa931762",
+    "disabled": false,
+    "scratchAfter": null,
+    "persisted": 1
+  }
+}

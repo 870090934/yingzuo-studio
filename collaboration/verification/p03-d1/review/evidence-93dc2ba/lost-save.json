@@ -1,0 +1,35 @@
+{
+  "commit": "93dc2ba3f39c624a601c460f892b40f306f2c070",
+  "worker": "183c6b8a29bfb90739aec6a46e4dc7717ca213487aad23abc9eec81dd0b2c6c3",
+  "ui": "efde4cbebe20811aab4b0700a841679cb5c3c1b658fd5d87478deb120bebeedb",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "另存丢回包从原选择恢复实际新版本，不重复写": {
+      "pass": true,
+      "expected": {
+        "operation": "68d7eeb5-451c-4609-923a-2efb3d549f54",
+        "revision": 2,
+        "done": true,
+        "zeroNew": true,
+        "stable": true
+      },
+      "actual": {
+        "operation": "68d7eeb5-451c-4609-923a-2efb3d549f54",
+        "revision": 2,
+        "done": true,
+        "zeroNew": true,
+        "stable": true
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "saveRecovery": {
+    "originalVersion": 1,
+    "persisted": 2,
+    "queryVersion": 2,
+    "replyOK": true,
+    "found": "68d7eeb5-451c-4609-923a-2efb3d549f54"
+  }
+}

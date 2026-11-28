@@ -1,0 +1,63 @@
+{
+  "commit": "5a5505db51fe27572c518f246bc2c7b54e2373c0",
+  "worker": "183c6b8a29bfb90739aec6a46e4dc7717ca213487aad23abc9eec81dd0b2c6c3",
+  "ui": "eb81ddbe09c35c134c6046005341703c99c35500a4e33fdcc8c3cea87e6da8a6",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "整体正文只为显式选中的同图 P06 草稿预览，预览不落库": {
+      "pass": true,
+      "expected": {
+        "draft": "28ea7ad3-b8f3-4884-9027-b548ab42db65",
+        "scope": {
+          "kind": "single"
+        },
+        "beforeDigest": "5639f3cb03e09de341b9f1792fd4bec69b3063957c31f947dda87425e46b799c",
+        "merge": true,
+        "unchanged": true
+      },
+      "actual": {
+        "draft": "28ea7ad3-b8f3-4884-9027-b548ab42db65",
+        "scope": {
+          "kind": "single"
+        },
+        "beforeDigest": "5639f3cb03e09de341b9f1792fd4bec69b3063957c31f947dda87425e46b799c",
+        "merge": true,
+        "unchanged": true
+      }
+    },
+    "已收到的 v2 采用回执重开后可直接按原号复查，不猜默认版本": {
+      "pass": false,
+      "expected": {
+        "queryVersion": 2,
+        "receipt": "878842e5-066b-497c-a164-c27cbbb4c1bc",
+        "noWrite": true,
+        "noResend": true
+      },
+      "actual": {
+        "queryVersion": 1,
+        "noWrite": true,
+        "noResend": true
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "adopted": {
+    "op": "apply-overall",
+    "receiptId": "878842e5-066b-497c-a164-c27cbbb4c1bc",
+    "target": {
+      "draftId": "28ea7ad3-b8f3-4884-9027-b548ab42db65",
+      "scope": {
+        "kind": "single"
+      },
+      "draftRevision": 2
+    },
+    "changed": true
+  },
+  "savedCopyReceipt": {
+    "version": 2,
+    "firstQuery": 1,
+    "manualControl": true
+  }
+}

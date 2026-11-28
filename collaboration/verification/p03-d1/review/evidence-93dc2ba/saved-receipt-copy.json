@@ -1,0 +1,114 @@
+{
+  "commit": "93dc2ba3f39c624a601c460f892b40f306f2c070",
+  "worker": "183c6b8a29bfb90739aec6a46e4dc7717ca213487aad23abc9eec81dd0b2c6c3",
+  "ui": "efde4cbebe20811aab4b0700a841679cb5c3c1b658fd5d87478deb120bebeedb",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "整体正文只为显式选中的同图 P06 草稿预览，预览不落库": {
+      "pass": true,
+      "expected": {
+        "draft": "3debdc45-ce23-47f3-a76c-4d6da4ab88cb",
+        "scope": {
+          "kind": "single"
+        },
+        "beforeDigest": "5639f3cb03e09de341b9f1792fd4bec69b3063957c31f947dda87425e46b799c",
+        "merge": true,
+        "unchanged": true
+      },
+      "actual": {
+        "draft": "3debdc45-ce23-47f3-a76c-4d6da4ab88cb",
+        "scope": {
+          "kind": "single"
+        },
+        "beforeDigest": "5639f3cb03e09de341b9f1792fd4bec69b3063957c31f947dda87425e46b799c",
+        "merge": true,
+        "unchanged": true
+      }
+    },
+    "已收到的 v2 采用回执重开后可直接按原号复查，不猜默认版本": {
+      "pass": true,
+      "expected": {
+        "queryVersion": 2,
+        "receipt": "c506c695-1944-4410-b9ea-8c27f7b55d6b",
+        "noWrite": true,
+        "noResend": true
+      },
+      "actual": {
+        "queryVersion": 2,
+        "receipt": "c506c695-1944-4410-b9ea-8c27f7b55d6b",
+        "noWrite": true,
+        "noResend": true
+      }
+    },
+    "已结算历史记录只保留该原号的方法和确切版号": {
+      "pass": true,
+      "expected": {
+        "op": "c506c695-1944-4410-b9ea-8c27f7b55d6b",
+        "version": 2,
+        "fields": [
+          "op",
+          "operationId",
+          "resultRevision"
+        ]
+      },
+      "actual": {
+        "op": "c506c695-1944-4410-b9ea-8c27f7b55d6b",
+        "version": 2,
+        "fields": [
+          "op",
+          "operationId",
+          "resultRevision"
+        ]
+      }
+    },
+    "已结算历史回执直接精确撤销，原手写回到采用前": {
+      "pass": true,
+      "expected": {
+        "preview": 2,
+        "confirmed": 2,
+        "body": "已存在的 P06 手写句，采用时须仍在。",
+        "ok": true
+      },
+      "actual": {
+        "preview": 2,
+        "confirmed": 2,
+        "body": "已存在的 P06 手写句，采用时须仍在。",
+        "ok": true
+      }
+    },
+    "已结算撤销回执再次重开也按原 v2 只读查询": {
+      "pass": true,
+      "expected": {
+        "version": 2,
+        "receipt": "d52b68d9-b422-4ee8-8715-630590ffe132",
+        "changed": false,
+        "reissued": false
+      },
+      "actual": {
+        "version": 2,
+        "receipt": "d52b68d9-b422-4ee8-8715-630590ffe132",
+        "changed": false,
+        "reissued": false
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "adopted": {
+    "op": "apply-overall",
+    "receiptId": "c506c695-1944-4410-b9ea-8c27f7b55d6b",
+    "target": {
+      "draftId": "3debdc45-ce23-47f3-a76c-4d6da4ab88cb",
+      "scope": {
+        "kind": "single"
+      },
+      "draftRevision": 2
+    },
+    "changed": true
+  },
+  "savedCopyReceipt": {
+    "version": 2,
+    "firstQuery": 2
+  }
+}

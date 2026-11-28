@@ -1,0 +1,56 @@
+{
+  "commit": "93dc2ba3f39c624a601c460f892b40f306f2c070",
+  "worker": "183c6b8a29bfb90739aec6a46e4dc7717ca213487aad23abc9eec81dd0b2c6c3",
+  "ui": "efde4cbebe20811aab4b0700a841679cb5c3c1b658fd5d87478deb120bebeedb",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "整体正文只为显式选中的同图 P06 草稿预览，预览不落库": {
+      "pass": true,
+      "expected": {
+        "draft": "ab164bba-bf04-4538-918d-056859d04147",
+        "scope": {
+          "kind": "single"
+        },
+        "beforeDigest": "5639f3cb03e09de341b9f1792fd4bec69b3063957c31f947dda87425e46b799c",
+        "merge": true,
+        "unchanged": true
+      },
+      "actual": {
+        "draft": "ab164bba-bf04-4538-918d-056859d04147",
+        "scope": {
+          "kind": "single"
+        },
+        "beforeDigest": "5639f3cb03e09de341b9f1792fd4bec69b3063957c31f947dda87425e46b799c",
+        "merge": true,
+        "unchanged": true
+      }
+    },
+    "已撤回本版查看权时，保留采用用途仍不能获取草稿差异": {
+      "pass": true,
+      "expected": {
+        "rejected": true,
+        "empty": true,
+        "safe": true
+      },
+      "actual": {
+        "rejected": true,
+        "empty": true,
+        "safe": true
+      }
+    },
+    "展开的整体正文刷新后清除，采用入口关闭": {
+      "pass": true,
+      "expected": {
+        "disabled": true,
+        "cleared": true
+      },
+      "actual": {
+        "disabled": true,
+        "cleared": true
+      }
+    }
+  },
+  "variant": "synthetic-only adapter"
+}

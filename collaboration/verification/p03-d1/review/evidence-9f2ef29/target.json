@@ -1,0 +1,52 @@
+{
+  "commit": "9f2ef291d9327d5de1957088bdc3a029ef496bfd",
+  "worker": "d56c9b20938acb7554cc5d21d7c06174f9cf351d994bb4c52faf70f3dc683dd1",
+  "ui": "aadee720f99c070fedd19b8dee14fae6cf9473f4f1c7508a83547a219d9a979b",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "整体正文只为显式选中的同图 P06 草稿预览，预览不落库": {
+      "pass": true,
+      "expected": {
+        "draft": "d6a36afb-28ff-4df6-8150-c71f81880daf",
+        "scope": {
+          "kind": "single"
+        },
+        "before": "已存在的 P06 手写句，采用时须仍在。",
+        "merge": true,
+        "unchanged": true
+      },
+      "actual": {
+        "draft": "d6a36afb-28ff-4df6-8150-c71f81880daf",
+        "scope": {
+          "kind": "single"
+        },
+        "before": "已存在的 P06 手写句，采用时须仍在。",
+        "merge": true,
+        "unchanged": true
+      }
+    },
+    "确认只写同图 A，回执无正文，B 和普通 Job 保持": {
+      "pass": true,
+      "expected": {
+        "draftId": "d6a36afb-28ff-4df6-8150-c71f81880daf",
+        "revision": 2,
+        "bodyAbsent": true,
+        "text": true,
+        "bUnchanged": true,
+        "jobsUnchanged": true
+      },
+      "actual": {
+        "draftId": "d6a36afb-28ff-4df6-8150-c71f81880daf",
+        "revision": 2,
+        "bodyAbsent": true,
+        "text": true,
+        "bUnchanged": true,
+        "jobsUnchanged": true
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "failure": "locator.click: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: '分类反推', exact: true }).locator('.category-reverse-overall:visible').last().getByRole('button', { name: '预览撤销本次正文采用', exact: true })\u001b[22m\n\n    at explicitTarget (D:\\YingzuoStudio\\verification\\p03-d1-independent\\d1-browser.mjs:416:42)\n    at async main (D:\\YingzuoStudio\\verification\\p03-d1-independent\\d1-browser.mjs:472:38)\n    at async file:///D:/YingzuoStudio/verification/p03-d1-independent/d1-browser.mjs:481:2"
+}

@@ -1,0 +1,510 @@
+{
+  "commit": "5a5505db51fe27572c518f246bc2c7b54e2373c0",
+  "worker": "7bf78a915b9ff5bde310855d95da0c27a1bcf8e8d7c7f27f0139193542271f94",
+  "ui": "eb81ddbe09c35c134c6046005341703c99c35500a4e33fdcc8c3cea87e6da8a6",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "真实工作台图成文败与读取": {
+      "pass": true,
+      "expected": {
+        "sameBytes": true,
+        "states": [
+          "succeeded",
+          "failed"
+        ],
+        "writes": 2
+      },
+      "actual": {
+        "sameBytes": true,
+        "states": [
+          "succeeded",
+          "failed"
+        ],
+        "writes": 2
+      }
+    },
+    "刷新后重开原图片未改变": {
+      "pass": true,
+      "expected": {
+        "sha": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+        "id": "898317c7-9b84-435d-a4df-d22556ca7663"
+      },
+      "actual": {
+        "sha": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+        "id": "898317c7-9b84-435d-a4df-d22556ca7663"
+      }
+    },
+    "预检拒绝成功图": {
+      "pass": true,
+      "expected": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "actual": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "error": "该尝试无法独立重试"
+    },
+    "预检拒绝错误调用号": {
+      "pass": true,
+      "expected": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "actual": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "error": "该尝试无法独立重试"
+    },
+    "预检拒绝错误轨道": {
+      "pass": true,
+      "expected": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "actual": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "error": "该尝试无法独立重试"
+    },
+    "确认改轨必须拒绝": {
+      "pass": true,
+      "expected": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "actual": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "error": "重试预检已失效"
+    },
+    "缺报价保留未知": {
+      "pass": true,
+      "expected": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      },
+      "actual": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      }
+    },
+    "缺报价零落库": {
+      "pass": true,
+      "expected": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "actual": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "error": "预检无效，请重新预览"
+    },
+    "非有限报价保留未知": {
+      "pass": true,
+      "expected": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      },
+      "actual": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      }
+    },
+    "非有限报价零落库": {
+      "pass": true,
+      "expected": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "actual": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "error": "预检无效，请重新预览"
+    },
+    "首次确认报价变更拒绝": {
+      "pass": true,
+      "expected": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "actual": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "error": "来源、能力或报价已变更"
+    },
+    "单轨重试报价变更拒绝": {
+      "pass": true,
+      "expected": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "actual": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "error": "独立重试报价不可用"
+    },
+    "丢确认回执只查原号，图保持且仅增文字一次": {
+      "pass": true,
+      "expected": {
+        "sameBatch": true,
+        "source": true,
+        "unchanged": true,
+        "image": {
+          "attemptId": "93a67a8c-331e-4695-84b5-46f81156ca45",
+          "callId": "96fef9c4-f8d7-42e6-b7ef-f16317ee24e5",
+          "outputId": "898317c7-9b84-435d-a4df-d22556ca7663",
+          "sha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e"
+        },
+        "attempts": [
+          "failed",
+          "succeeded"
+        ],
+        "sent": [
+          "image",
+          "text",
+          "text"
+        ]
+      },
+      "actual": {
+        "sameBatch": true,
+        "source": true,
+        "unchanged": true,
+        "image": {
+          "attemptId": "93a67a8c-331e-4695-84b5-46f81156ca45",
+          "callId": "96fef9c4-f8d7-42e6-b7ef-f16317ee24e5",
+          "outputId": "898317c7-9b84-435d-a4df-d22556ca7663",
+          "sha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e"
+        },
+        "attempts": [
+          "failed",
+          "succeeded"
+        ],
+        "sent": [
+          "image",
+          "text",
+          "text"
+        ]
+      }
+    },
+    "已有成功的文轨不重复，旧失败尝试不能再用": {
+      "pass": true,
+      "expected": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "actual": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "error": "该尝试无法独立重试"
+    },
+    "相同操作回到原结果，未知号纯读": {
+      "pass": true,
+      "expected": {
+        "ok": true,
+        "batch": "2058cd91-a8f9-41f1-ab37-397c73323fca",
+        "unknown": null,
+        "write": false,
+        "events": 0
+      },
+      "actual": {
+        "ok": true,
+        "batch": "2058cd91-a8f9-41f1-ab37-397c73323fca",
+        "unknown": null,
+        "write": false,
+        "events": 0
+      }
+    },
+    "同一预检双确认最多一次": {
+      "pass": true,
+      "expected": {
+        "success": 1,
+        "increment": 2
+      },
+      "actual": {
+        "success": 1,
+        "increment": 2
+      }
+    },
+    "同一失败尝试双重批准最多一条新尝试": {
+      "pass": true,
+      "expected": {
+        "success": 1,
+        "increment": 1
+      },
+      "actual": {
+        "success": 1,
+        "increment": 1
+      }
+    },
+    "结果待核对的取消只有意图": {
+      "pass": true,
+      "expected": {
+        "state": "pendingCheck",
+        "requested": true,
+        "charged": null
+      },
+      "actual": {
+        "state": "pendingCheck",
+        "requested": true,
+        "charged": null
+      }
+    },
+    "查原尝试仍未知只读回": {
+      "pass": true,
+      "expected": {
+        "state": "pendingCheck",
+        "requested": true,
+        "charged": null,
+        "execute": 0
+      },
+      "actual": {
+        "state": "pendingCheck",
+        "requested": true,
+        "charged": null,
+        "execute": 0
+      }
+    },
+    "未知且已请求取消仍不能重试": {
+      "pass": true,
+      "expected": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "actual": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "error": "该尝试无法独立重试"
+    },
+    "权威取消确认不编造退款": {
+      "pass": true,
+      "expected": {
+        "state": "cancelled",
+        "charged": null,
+        "outputId": null
+      },
+      "actual": {
+        "state": "cancelled",
+        "charged": null,
+        "outputId": null
+      }
+    },
+    "明确已取消后可只重试文轨": {
+      "pass": true,
+      "expected": {
+        "ok": true,
+        "tracks": [
+          "cancelled",
+          "succeeded"
+        ],
+        "image": {
+          "attemptId": "cbebf072-e3af-467f-bd1b-91d21df274bc",
+          "callId": "22112432-0976-47f2-bdf4-4c5c98ad5e5c",
+          "outputId": "89e6a6cd-92ed-4d69-8a4a-e383e23775f1",
+          "sha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e"
+        }
+      },
+      "actual": {
+        "ok": true,
+        "tracks": [
+          "cancelled",
+          "succeeded"
+        ],
+        "image": {
+          "attemptId": "cbebf072-e3af-467f-bd1b-91d21df274bc",
+          "callId": "22112432-0976-47f2-bdf4-4c5c98ad5e5c",
+          "outputId": "89e6a6cd-92ed-4d69-8a4a-e383e23775f1",
+          "sha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e"
+        }
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "initial": {
+    "sourceAssetId": "09d6b51c-e7dd-4b59-8b54-657c92ddeebe",
+    "batchId": "2058cd91-a8f9-41f1-ab37-397c73323fca",
+    "image": {
+      "attemptId": "93a67a8c-331e-4695-84b5-46f81156ca45",
+      "callId": "96fef9c4-f8d7-42e6-b7ef-f16317ee24e5",
+      "outputId": "898317c7-9b84-435d-a4df-d22556ca7663",
+      "sha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e"
+    },
+    "text": {
+      "attemptId": "2cdc6e2e-e30f-4d2e-9b70-d488a25dd95c",
+      "callId": "600308bc-d360-4243-b671-d5e98cdec41f",
+      "track": "text",
+      "state": "failed",
+      "measurement": "confirmed",
+      "charged": 1,
+      "quoted": 1,
+      "unit": "本地合成单位",
+      "error": "隔离夹具明确返回文字处理失败"
+    }
+  },
+  "afterRetry": {
+    "request": {
+      "op": "retry-one",
+      "batchId": "2058cd91-a8f9-41f1-ab37-397c73323fca",
+      "childId": "2dbb9259-452b-4f59-ba43-0fdad564ede5",
+      "callId": "600308bc-d360-4243-b671-d5e98cdec41f",
+      "previousAttemptId": "2cdc6e2e-e30f-4d2e-9b70-d488a25dd95c",
+      "track": "text",
+      "previewDigest": "b13f8196ccd1acc0385f6e338cb205eed1480e7b4310a562e9e71495e9e1f40b",
+      "operationId": "2e1db336-29cd-4c2a-ad17-5895c42d1c07"
+    },
+    "receipt": {
+      "batchId": "2058cd91-a8f9-41f1-ab37-397c73323fca",
+      "operationId": "2e1db336-29cd-4c2a-ad17-5895c42d1c07"
+    },
+    "actualCalls": [
+      {
+        "kind": "execute",
+        "attemptId": "93a67a8c-331e-4695-84b5-46f81156ca45",
+        "categoryId": "wardrobe",
+        "track": "image",
+        "ordinal": 1,
+        "bytes": 110
+      },
+      {
+        "kind": "execute",
+        "attemptId": "2cdc6e2e-e30f-4d2e-9b70-d488a25dd95c",
+        "categoryId": "wardrobe",
+        "track": "text",
+        "ordinal": 1,
+        "bytes": 110
+      },
+      {
+        "kind": "execute",
+        "attemptId": "6d258911-bcb5-43eb-9d9b-3d5aca8e2717",
+        "categoryId": "wardrobe",
+        "track": "text",
+        "ordinal": 2,
+        "bytes": 110
+      }
+    ],
+    "image": {
+      "attemptId": "93a67a8c-331e-4695-84b5-46f81156ca45",
+      "callId": "96fef9c4-f8d7-42e6-b7ef-f16317ee24e5",
+      "outputId": "898317c7-9b84-435d-a4df-d22556ca7663",
+      "sha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e"
+    }
+  },
+  "execution": [
+    {
+      "kind": "execute",
+      "attemptId": "93a67a8c-331e-4695-84b5-46f81156ca45",
+      "categoryId": "wardrobe",
+      "track": "image",
+      "ordinal": 1,
+      "bytes": 110
+    },
+    {
+      "kind": "execute",
+      "attemptId": "2cdc6e2e-e30f-4d2e-9b70-d488a25dd95c",
+      "categoryId": "wardrobe",
+      "track": "text",
+      "ordinal": 1,
+      "bytes": 110
+    },
+    {
+      "kind": "execute",
+      "attemptId": "6d258911-bcb5-43eb-9d9b-3d5aca8e2717",
+      "categoryId": "wardrobe",
+      "track": "text",
+      "ordinal": 2,
+      "bytes": 110
+    },
+    {
+      "kind": "execute",
+      "attemptId": "c5f0f706-c581-4b5d-80e2-a4a362b1841b",
+      "categoryId": "wardrobe",
+      "track": "image",
+      "ordinal": 1,
+      "bytes": 110
+    },
+    {
+      "kind": "execute",
+      "attemptId": "f6a79127-d776-43d6-a813-581d0520c570",
+      "categoryId": "wardrobe",
+      "track": "text",
+      "ordinal": 1,
+      "bytes": 110
+    },
+    {
+      "kind": "execute",
+      "attemptId": "9809e452-297a-4fb5-b4c4-c8dc8c3193c8",
+      "categoryId": "wardrobe",
+      "track": "text",
+      "ordinal": 2,
+      "bytes": 110
+    },
+    {
+      "kind": "execute",
+      "attemptId": "cbebf072-e3af-467f-bd1b-91d21df274bc",
+      "categoryId": "wardrobe",
+      "track": "image",
+      "ordinal": 1,
+      "bytes": 110
+    },
+    {
+      "kind": "execute",
+      "attemptId": "49e3a507-c59b-4fe3-baf9-cbc9e9234565",
+      "categoryId": "wardrobe",
+      "track": "text",
+      "ordinal": 1,
+      "bytes": 110
+    },
+    {
+      "kind": "lookup",
+      "attemptId": "49e3a507-c59b-4fe3-baf9-cbc9e9234565"
+    },
+    {
+      "kind": "lookup",
+      "attemptId": "49e3a507-c59b-4fe3-baf9-cbc9e9234565"
+    },
+    {
+      "kind": "execute",
+      "attemptId": "d22a67dc-8019-48b2-815b-627efba8bd37",
+      "categoryId": "wardrobe",
+      "track": "text",
+      "ordinal": 2,
+      "bytes": 110
+    }
+  ]
+}

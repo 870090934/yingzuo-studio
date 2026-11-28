@@ -1,0 +1,71 @@
+{
+  "commit": "5d510aa1747f7a16e6bfc72ec71a39c7caeffd12",
+  "worker": "c4254cbb5d2853468570e4cdebbf6e55fe8f50c30dc6fe99c7a345255f3d2878",
+  "ui": "76ee4e35bf6004c4de6cd48c555e29cad18ba6f5d7a2a9a6adbd236a6d8bcbac",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "查看放大零写且原文逐字一致": {
+      "pass": true,
+      "expected": {
+        "whole": true,
+        "draft": true
+      },
+      "actual": {
+        "whole": true,
+        "draft": true
+      }
+    },
+    "保存新副本保留原文、工作台及独立结果版本": {
+      "pass": true,
+      "expected": {
+        "original": true,
+        "version": 2,
+        "sameDraft": true
+      },
+      "actual": {
+        "original": true,
+        "version": 2,
+        "sameDraft": true
+      }
+    },
+    "只显式确认才按选定版本写入画面配方": {
+      "pass": true,
+      "expected": {
+        "atPreview": true,
+        "after": "   合成副本正文第一行。\n第二行保留空白。  ",
+        "source": "38b0f43b-117e-4243-be11-99bbca88068d"
+      },
+      "actual": {
+        "atPreview": true,
+        "after": "   合成副本正文第一行。\n第二行保留空白。  ",
+        "source": "38b0f43b-117e-4243-be11-99bbca88068d"
+      }
+    },
+    "精确撤销恢复原稿，不增加任务或改原配方": {
+      "pass": true,
+      "expected": {
+        "sameDraft": true,
+        "unchangedJobs": true,
+        "unchangedRecipes": true
+      },
+      "actual": {
+        "sameDraft": true,
+        "unchangedJobs": true,
+        "unchangedRecipes": true
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "final": {
+    "source": "38b0f43b-117e-4243-be11-99bbca88068d",
+    "outputId": "1958f829-9610-4294-8104-6a45a8a79a6a",
+    "attempt": "7693f6ab-fd99-479e-a30e-35d2b402f33d",
+    "operationIds": [
+      "da7240d0-2fef-47a0-8da6-70e06827aceb",
+      "d6bb11f7-79ba-445e-819c-f60707af2037",
+      "0e7a0858-06c8-4617-88e8-6a2c9d846284"
+    ]
+  }
+}

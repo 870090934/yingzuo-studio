@@ -1,0 +1,80 @@
+{
+  "commit": "824fbfe6fea08dfb2591d8b3c711202c5c4b593c",
+  "worker": "e14dd8e2028b50c4ff1b407b8547c563686bdb6c0b05ee93277047cef2fc1345",
+  "ui": "3f8ffbe5c33c5e68a62464b9ad38cb82c66e1d3f15e13858e418a4989a8432a8",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "整体正文只为显式选中的同图 P06 草稿预览，预览不落库": {
+      "pass": true,
+      "expected": {
+        "draft": "ae3474d8-0762-4c68-99ea-e608f5a106da",
+        "scope": {
+          "kind": "single"
+        },
+        "beforeDigest": "5639f3cb03e09de341b9f1792fd4bec69b3063957c31f947dda87425e46b799c",
+        "merge": true,
+        "unchanged": true
+      },
+      "actual": {
+        "draft": "ae3474d8-0762-4c68-99ea-e608f5a106da",
+        "scope": {
+          "kind": "single"
+        },
+        "beforeDigest": "5639f3cb03e09de341b9f1792fd4bec69b3063957c31f947dda87425e46b799c",
+        "merge": true,
+        "unchanged": true
+      }
+    },
+    "采用确认丢回包，刷新按同源原稿回读且保持七表": {
+      "pass": true,
+      "expected": {
+        "receipt": "3e2ebcbc-062a-45a2-b0d4-604836dad56f",
+        "state": true,
+        "newWrites": 0,
+        "target": "ae3474d8-0762-4c68-99ea-e608f5a106da"
+      },
+      "actual": {
+        "receipt": "3e2ebcbc-062a-45a2-b0d4-604836dad56f",
+        "state": true,
+        "newWrites": 0,
+        "target": "ae3474d8-0762-4c68-99ea-e608f5a106da"
+      }
+    },
+    "刷新恢复的 v2 原号仍可撤销原 v2 并恢复原手写": {
+      "pass": false,
+      "expected": {
+        "readVersion": 2,
+        "previewVersion": 2,
+        "undoVersion": 2,
+        "noChangeBefore": true,
+        "restored": true
+      },
+      "actual": {
+        "readVersion": 2,
+        "previewVersion": 1,
+        "noChangeBefore": true,
+        "restored": false
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "adopted": {
+    "op": "apply-overall",
+    "receiptId": "3e2ebcbc-062a-45a2-b0d4-604836dad56f",
+    "target": {
+      "draftId": "ae3474d8-0762-4c68-99ea-e608f5a106da",
+      "scope": {
+        "kind": "single"
+      },
+      "draftRevision": 2
+    },
+    "changed": true
+  },
+  "lostCopy": {
+    "query": 2,
+    "preview": 1,
+    "error": "无法撤销，采用后目标已变化"
+  }
+}

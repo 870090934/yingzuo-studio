@@ -1,0 +1,80 @@
+{
+  "commit": "5a5505db51fe27572c518f246bc2c7b54e2373c0",
+  "worker": "183c6b8a29bfb90739aec6a46e4dc7717ca213487aad23abc9eec81dd0b2c6c3",
+  "ui": "eb81ddbe09c35c134c6046005341703c99c35500a4e33fdcc8c3cea87e6da8a6",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "内容相同但副本版本独立，另存不授予剪贴板权限": {
+      "pass": true,
+      "expected": {
+        "bodyEqual": true,
+        "writeDenied": true,
+        "payloadNone": true,
+        "clipboard": 1,
+        "stateSame": true,
+        "receiptHasNoText": true
+      },
+      "actual": {
+        "bodyEqual": true,
+        "writeDenied": true,
+        "payloadNone": true,
+        "clipboard": 1,
+        "stateSame": true,
+        "receiptHasNoText": true
+      }
+    },
+    "独立为 v2 授权后只返回所选版正文载荷": {
+      "pass": true,
+      "expected": {
+        "only": [
+          "text"
+        ],
+        "sameText": true
+      },
+      "actual": {
+        "only": [
+          "text"
+        ],
+        "sameText": true
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "disclosure": {
+    "original": {
+      "identity": {
+        "outputId": "99e26031-e304-45c9-98f1-67d03fc70716",
+        "outputSetId": "9623a9cc-2a31-47ac-894a-4d60d015b2d8",
+        "sourceId": "f4da8090-6432-489c-a171-10a9d20a8f56",
+        "outputRevision": 1,
+        "sourceRevision": "ef0c5bff62c51157ea55b56d866d40edb25d84021d8a7895bff7a5474538c237",
+        "track": "text",
+        "callId": "698b6f4b-856d-43fc-8f92-49ca70184651",
+        "attemptId": "9eb5bcfe-0914-411b-aceb-acfc517b22b2"
+      },
+      "resultRevision": 1,
+      "op": "read-overall",
+      "purpose": "copy"
+    },
+    "version2": {
+      "op": "read-overall",
+      "identity": {
+        "outputId": "99e26031-e304-45c9-98f1-67d03fc70716",
+        "outputSetId": "9623a9cc-2a31-47ac-894a-4d60d015b2d8",
+        "sourceId": "f4da8090-6432-489c-a171-10a9d20a8f56",
+        "outputRevision": 1,
+        "sourceRevision": "ef0c5bff62c51157ea55b56d866d40edb25d84021d8a7895bff7a5474538c237",
+        "track": "text",
+        "callId": "698b6f4b-856d-43fc-8f92-49ca70184651",
+        "attemptId": "9eb5bcfe-0914-411b-aceb-acfc517b22b2"
+      },
+      "resultRevision": 2,
+      "purpose": "view"
+    },
+    "copyPayloadKeys": [
+      "text"
+    ]
+  }
+}
