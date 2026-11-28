@@ -4,6 +4,7 @@ import {test,type TestContext} from 'node:test';
 import {strFromU8,strToU8,unzipSync,zipSync} from 'fflate';
 import {prepareAssetPurge} from '../src/background/asset-retention';
 import {exportBackup,importBackup,readBackup} from '../src/background/backup';
+import {categoryIdentity} from '../src/shared/category-reverse-actions';
 import {categoryGrantId,categoryMaterialKey,type CategoryMaterial} from '../src/background/category-reverse-actions';
 import {lookDraftId} from '../src/background/look-draft';
 import {digest} from '../src/background/look-owners';
@@ -64,6 +65,7 @@ async function addClassifiedText(db:Store){
  await db.put('meta',{id:categoryMaterialKey(material.outputId,1),value:material});
  await db.put('meta',{id:categoryGrantId(material.outputId),value:{
   outputId:material.outputId,outputRevision:1,sourceId:material.sourceId,sourceRevision:1,grantRevision:1,scopes:['archiveExport'],
+  bodyRights:{identity:categoryIdentity(material),digest:material.digest,purposes:['save-with-asset']},
  }});
 }
 
