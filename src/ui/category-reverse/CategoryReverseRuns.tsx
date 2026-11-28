@@ -111,7 +111,8 @@ export function CategoryReverseRuns({sourceAssetId,view,refreshVersion,onChooseO
     finally{submitting.current=false;setBusy(false);setPending(pendingOperations(id));}
   }
 
-  function replaceBatch(batch:Batch){
+  function replaceBatch(batch:Batch,expectedView:number){
+    if(detailVersion.current!==expectedView){setLookupVersion(value=>value+1);return;}
     setBatches(values=>[batch,...values.filter(value=>value.batchId!==batch.batchId)]);
     detailVersion.current++;setOpened(undefined);setActiveBatch(batch.batchId);
     setLookupVersion(value=>value+1);
@@ -128,6 +129,7 @@ export function CategoryReverseRuns({sourceAssetId,view,refreshVersion,onChooseO
 
   async function previewRetry(childId:string,attempt:Attempt){
     if(!selected||pendingOperations(id).length)return;
+    setActiveBatch(selected.batchId);
     invalidateRetry();
     const intentId=newPreviewIntent();retryIntent.current=intentId;
     const target={batchId:selected.batchId,childId,callId:attempt.callId,previousAttemptId:attempt.attemptId,track:attempt.track};
@@ -137,17 +139,26 @@ export function CategoryReverseRuns({sourceAssetId,view,refreshVersion,onChooseO
 
   async function confirmRetry(){
     if(!retry?.preview.canDispatch)return;
-    if(!retryIntent.current||pendingOperations(id).length)return;
+    if(!retryIntent.current)return;
+    const token=detailVersion.current;
     setRetry(undefined);
     const batch=await runOperation<Batch>(id,{op:'retry-one',...retry.target,previewDigest:retry.preview.previewDigest});
-    replaceBatch(batch);
+    replaceBatch(batch,token);
+  }
+
+  async function actOnAttempt(op:'check'|'cancel',batchId:string,childId:string,attemptId:string){
+    const token=detailVersion.current;
+    const batch=await categoryRequest<Batch>({op,batchId,childId,attemptId});
+    replaceBatch(batch,token);
   }
 
   async function query(operationId:string){
+    const token=detailVersion.current;
     const receipt=await categoryRequest<RunReceipt|null>({op:'query-operation',operationId,sourceAssetId:id});
     if(!receipt){setProblem('暂未读取到原操作回执，仍待核对。');return;}
     clearPending(operationId);
     const list=await categoryRequest<Batch[]>({op:'list',sourceAssetId:id});
+    if(detailVersion.current!==token)return;
     setBatches(list);
     detailVersion.current++;setOpened(undefined);setActiveBatch(receipt.batchId);
   }
@@ -193,9 +204,9 @@ export function CategoryReverseRuns({sourceAssetId,view,refreshVersion,onChooseO
         {child.childId&&attempt.callId&&attempt.attemptId&&(attempt.state==='failed'||attempt.state==='cancelled')&&<button type="button" className="button small" disabled={busy}
           onClick={()=>void withBusy(()=>previewRetry(child.childId,attempt))}>预检重试{trackLabel[attempt.track]??'轨道未记录'}</button>}
         {selected&&child.childId&&attempt.attemptId&&(attempt.state==='pendingCheck'||attempt.state==='running'||attempt.measurement==='pending'&&['failed','succeeded','cancelled'].includes(attempt.state))&&<button type="button" className="button small" disabled={busy}
-          onClick={()=>void withBusy(async()=>replaceBatch(await categoryRequest<Batch>({op:'check',batchId:selected.batchId,childId:child.childId,attemptId:attempt.attemptId})))}>核对原尝试</button>}
+          onClick={()=>void withBusy(()=>actOnAttempt('check',selected.batchId,child.childId,attempt.attemptId))}>核对原尝试</button>}
         {selected&&child.childId&&attempt.attemptId&&(attempt.state==='queued'||attempt.state==='running'||attempt.state==='pendingCheck')&&<button type="button" className="button small" disabled={busy||attempt.cancelRequested}
-          onClick={()=>void withBusy(async()=>replaceBatch(await categoryRequest<Batch>({op:'cancel',batchId:selected.batchId,childId:child.childId,attemptId:attempt.attemptId})))}>取消{trackLabel[attempt.track]??'轨道未记录'}</button>}
+          onClick={()=>void withBusy(()=>actOnAttempt('cancel',selected.batchId,child.childId,attempt.attemptId))}>取消{trackLabel[attempt.track]??'轨道未记录'}</button>}
       </article>)}
       {child.attempts?.length>latestAttempts(child.attempts).length&&<details>
         <summary>原尝试及计量</summary>
