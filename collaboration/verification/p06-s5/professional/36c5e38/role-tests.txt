@@ -1,0 +1,40 @@
+✔ raw-v1 is wire compatible and preserves absence, false, order and empty strings (23.6377ms)
+✔ same target revision with changed ratio or changed source bytes cannot consume a ticket (54.738ms)
+✔ receipt commits with the queue, replay creates no second job, preparation runs only its selected stage (119.1651ms)
+✔ canceling the preview invalidates the host ticket and leaves the queue empty (48.4758ms)
+✔ authority changed during an asynchronous row comparison rolls back all writes (3.7536ms)
+✔ in-transaction byte mismatch rolls back the receipt and the job (41.1565ms)
+✔ ED-04/05/06 已采用源、手改同文、候选版本、锁和来源退出 (176.3098ms)
+✔ ED-03/08/15 空值、清空、删除、排除与自由全文分开持久，真实请求编译保留独立输入 (108.083ms)
+✔ 相同照片和块摘要不能替代来源账本；逐镜预览按组照和指定镜号编译 (79.3649ms)
+✔ 来源撤回的恢复与撤销拒绝整组，确认前换源同样零写 (71.4253ms)
+✔ 普通未建账单张的有效正文只读，无临时账本身份冲突 (28.3175ms)
+✔ 撤销本镜首个覆盖后恢复继承，之后系列修改继续作用到本镜 (78.9863ms)
+✔ 稳定段、重排、跨稿拒绝、相同文本独立和精确撤销 (169.0421ms)
+✔ S3 精确配方走原编译器一次，显式排除不影响同文手稿，更新模板须重采 (127.6601ms)
+✔ S3 单张本地试算只读取已选择的身份、样片和保留项，撤回后不再展示 (45.5813ms)
+✔ 专业字段同源与异源合流，撤下一项、撤到零、同级冲突及保护优先 (4.7303ms)
+✔ 同值不能跨镜、跨稿、跨灯或借未确认回执 (1.293ms)
+✔ CR02 长短稿从同一选项投影；改文、旧自由块及局改不反解 (4.6253ms)
+✔ 原库画幅保留原生路由、单灯稳定实例和关闭层 (2.1344ms)
+✔ 单叶手改保全完整/精简原包装；锁、多项、补充及破损包装分开拒绝 (2.7064ms)
+✔ 配置器实际采用块 skin_surface (1.5933ms)
+✔ 配置器实际采用块 image_quality (2.0196ms)
+✔ 配置器实际采用块 female_body (1.3181ms)
+✔ 配置器实际采用块 photographic_color (9.5808ms)
+✔ 配置器实际采用块 makeup_styling (0.7894ms)
+✔ 配置器实际采用块 face_morphology (1.256ms)
+✔ 配置器实际采用块 pose_expression (1.117ms)
+✔ 配置器实际采用块 wardrobe_styling (2.1403ms)
+✔ 配置器实际采用块 scene_styling (1.3728ms)
+✔ 配置器实际采用块 visual_effects (1.1031ms)
+✔ 背景丝印只显示所选区；艺术整人物须走原授权 (10.2131ms)
+✔ 图像处理数值与已采用色板保留各自用途 (2.7111ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3814.7124
