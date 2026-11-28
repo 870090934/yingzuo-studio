@@ -1,4 +1,4 @@
-import {useEffect,useId,useLayoutEffect,useRef,useState} from 'react';
+import {useCallback,useEffect,useId,useLayoutEffect,useRef,useState} from 'react';
 import type {FormEvent,ReactNode} from 'react';
 import {Conversation} from './Conversation';
 import {PlanTransactionReview,type ActivePlanTransaction} from './PlanTransactionReview';
@@ -10,7 +10,7 @@ type Props = {session:AgentSessionView; port:AgentConversationPort; transaction?
   task?:{plan:DiscussionPlan;render(offered:boolean,session:AgentSessionView):ReactNode};
   onExpand?:()=>void; sessionControls?:ReactNode; suggestCurrentPlan?:boolean};
 type RequestKind = 'turn'|'capabilities'|'assets';
-type Request = Scope & {id:number};
+type Request = Scope & {id:number;kind:RequestKind};
 type TranscriptEntry = Scope & ConversationEntry;
 type VisibleRead<T> = Scope & {data:T};
 
@@ -32,11 +32,60 @@ export function CreativeAgentPanel({session,port,transaction,task,onExpand,sessi
   const [entries,setEntries]=useState<TranscriptEntry[]>([]);
   const [query,setQuery]=useState('');
   const [assetTarget,setAssetTarget]=useState<AssetSearchTarget>('images');
-  const [assets,setAssets]=useState<VisibleRead<Page<AssetView>&{query:string;target:AssetSearchTarget}>>();
+  const [assets,setAssets]=useState<VisibleRead<Page<AssetView>&{query:string;target:AssetSearchTarget;page:number}>>();
   const [capabilities,setCapabilities]=useState<VisibleRead<CapabilityView[]>>();
   const [working,setWorking]=useState<RequestKind>();
   const [notice,setNotice]=useState('');
   const [suggestion,setSuggestion]=useState<Scope&{planId:string;planRevision:number}>();
+
+  const assetEpoch=useRef(0);
+  const assetPort=useRef(port);
+  useLayoutEffect(()=>{assetPort.current=port;},[port]);
+
+  const hideAssetPage=useCallback(()=>{
+    ++assetEpoch.current;
+    setAssets(undefined);
+    if(active.current?.kind==='assets'){
+      active.current=undefined;
+      setWorking(undefined);
+    }
+  },[]);
+  useEffect(()=>{
+    if(!expanded)return;
+    const changed=(m:{portraitStudio?:number;event?:string})=>{
+      if(m?.portraitStudio===1&&m.event==='changed')hideAssetPage();
+    };
+    const visibility=()=>{if(document.hidden)hideAssetPage();};
+    const messages=globalThis.chrome?.runtime?.onMessage;
+    messages?.addListener(changed);
+    document.addEventListener('visibilitychange',visibility);
+    return ()=>{
+      messages?.removeListener(changed);
+      document.removeEventListener('visibilitychange',visibility);
+    };
+  },[expanded,hideAssetPage]);
+
+  // A grant can expire without a workspace change event. Recheck only the open result page.
+  useEffect(()=>{
+    if(!assets||!expanded||!session.connected||!sameScope(assets,session)||
+       !assets.data.items.length&&assets.data.nextPage===null)return;
+    const epoch=assetEpoch.current;
+    let closed=false;
+    const current=()=>!closed&&assetEpoch.current===epoch;
+    const {query,target,page}=assets.data;
+    const refresh=window.setTimeout(async()=>{
+      if(!current())return;
+      try{
+        const result=await assetPort.current.searchAssets(target,query,page);
+        if(!current())return;
+        if(!result.ok||!sameScope(assets,result)){hideAssetPage();return;}
+        setAssets({...assets,data:{...result.data,query,target,page}});
+      }catch{if(current())hideAssetPage();}
+    },2000);
+    // A delayed recheck must not extend the lifetime of an old page.
+    const expires=window.setTimeout(()=>{if(current())hideAssetPage();},4000);
+    return ()=>{closed=true;window.clearTimeout(refresh);window.clearTimeout(expires);};
+  },[assets,expanded,session.connected,session.sessionId,session.scopeRevision,hideAssetPage]);
 
   useLayoutEffect(()=>{
     const previous=latest.current;
@@ -52,16 +101,17 @@ export function CreativeAgentPanel({session,port,transaction,task,onExpand,sessi
       active.current=undefined;
       setWorking(undefined);
       setCapabilities(undefined);
-      setAssets(undefined);
+      hideAssetPage();
       setNotice('授权范围已变化，旧助手结果已隐藏。');
     }else if(previous.connected&&!session.connected){
       active.current=undefined;
       setWorking(undefined);
+      hideAssetPage();
       setNotice(session.stale?'':'本地会话已断开。恢复连接后可主动继续。');
     }else if(!previous.connected&&session.connected){
       setNotice('本地会话已恢复，可继续发送。');
     }
-  },[session]);
+  },[session,hideAssetPage]);
   useEffect(()=>()=>{active.current=undefined;},[]);
   const visible=entries.filter(item=>sameSession(item,session)&&(item.role==='user'||!session.stale&&sameScope(item,session)));
   const conversationOffered=!!transaction&&visible.some(item=>item.role==='agent'&&item.reply.state==='configuration'
@@ -82,6 +132,7 @@ export function CreativeAgentPanel({session,port,transaction,task,onExpand,sessi
 
   function toggle(){
     if(expanded){
+      hideAssetPage();
       setExpanded(false);
       opener.current?.focus();
     }else{setExpanded(true);onExpand?.();}
@@ -90,7 +141,7 @@ export function CreativeAgentPanel({session,port,transaction,task,onExpand,sessi
 
   async function request<T>(kind:RequestKind,read:(token:Request)=>Promise<ReadResult<T>>,receive:(data:T,token:Request)=>void){
     if(active.current||!session.connected)return;
-    const token:Request={sessionId:session.sessionId,scopeRevision:session.scopeRevision,id:++nextNumber.current};
+    const token:Request={sessionId:session.sessionId,scopeRevision:session.scopeRevision,id:++nextNumber.current,kind};
     active.current=token;
     setWorking(kind);
     setNotice('');
@@ -117,10 +168,10 @@ export function CreativeAgentPanel({session,port,transaction,task,onExpand,sessi
       return port.discuss(text);
     },(reply,token)=>setEntries(items=>[...items,{...token,id:'agent-'+token.id,role:'agent',reply}]));
   }
-  function search(target:AssetSearchTarget,text:string,page?:number){
+  function search(target:AssetSearchTarget,text:string,page=0){
     if(active.current||!session.connected)return;
-    setAssets(undefined);
-    void request('assets',()=>port.searchAssets(target,text,page),(data,token)=>setAssets({...token,data:{...data,query:text,target}}));
+    hideAssetPage();
+    void request('assets',()=>port.searchAssets(target,text,page),(data,token)=>setAssets({...token,data:{...data,query:text,target,page}}));
   }
   function submit(event:FormEvent){
     event.preventDefault();
@@ -163,19 +214,19 @@ export function CreativeAgentPanel({session,port,transaction,task,onExpand,sessi
           <li key={item.id}>{item.name} · {item.availability}</li>
         )}</ul>}
       </details>
-      <details className="creative-agent-capabilities">
+      <details className="creative-agent-capabilities" onToggle={event=>{if(!event.currentTarget.open)hideAssetPage();}}>
         <summary>查询授权资产</summary>
         <form className="creative-agent-composer" onSubmit={event=>{event.preventDefault();if(query.trim())search(assetTarget,query.trim());}}>
           <label htmlFor={targetId}>资产类型</label>
           <select id={targetId} value={assetTarget} disabled={!!working} onChange={event=>{
             setAssetTarget(event.target.value==='cards'?'cards':'images');
-            setAssets(undefined);
+            hideAssetPage();
           }}><option value="images">图片与作品</option><option value="cards">人物卡</option></select>
           <label htmlFor={queryId}>名称、类型或标签</label>
           <input id={queryId} type="search" value={query} maxLength={200} onChange={event=>setQuery(event.target.value)}/>
           <div><button type="submit" className="button" disabled={!session.connected||!!working||!query.trim()}>搜索资产</button></div>
         </form>
-        {assets&&sameScope(assets,session)&&<>
+        {expanded&&session.connected&&assets&&sameScope(assets,session)&&<>
           {assets.data.items.length===0?<p>当前范围没有匹配的资产。</p>:<ul aria-label="资产结果">
             {assets.data.items.map(asset=><li key={asset.key}><strong>{asset.name}</strong>
               <div>{asset.type} · {asset.detail}</div><div>版本 {asset.revision}</div>
