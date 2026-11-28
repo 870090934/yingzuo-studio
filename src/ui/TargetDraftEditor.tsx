@@ -20,7 +20,7 @@ const request=<T,>(op:string,args:Record<string,unknown>={})=>rpc<T>('draft.targ
 const binding=(v:DraftBinding):DraftBinding=>({draftId:v.draftId,scope:v.scope,draftRevision:v.draftRevision});
 const address=(v:DraftTarget):DraftTarget=>({draftId:v.draftId,scope:v.scope});
 const scopeNames={single:'单张',seriesGlobal:'系列全局',seriesShot:'系列单镜',localEdit:'局部修改'};
-const messages:Record<string,string>={STALE_DRAFT:'草稿已被其他窗口修改，请先刷新核对。',SCOPE_MISMATCH:'目标已切换或失效，请重新选择。',SOURCE_STALE:'来源或计划版本已变化，请重新核对。',DENIED:'当前资料或权限已失效。',LOCKED:'正文已锁定。',SUCCESSOR:'字段已有后续修改，无法撤销。',UNDO_UNAVAILABLE:'这次操作没有可撤销的修改。',STALE_PREVIEW:'预览已失效，请重新核对。'};
+const messages:Record<string,string>={DRAFT_TRANSACTION_ROLLED_BACK:'后台已确认事务回滚，修改未保存。手稿已保留，请重新核对。',STALE_DRAFT:'草稿已被其他窗口修改，请先刷新核对。',SCOPE_MISMATCH:'目标已切换或失效，请重新选择。',SOURCE_STALE:'来源或计划版本已变化，请重新核对。',DENIED:'当前资料或权限已失效。',LOCKED:'正文已锁定。',SUCCESSOR:'字段已有后续修改，无法撤销。',UNDO_UNAVAILABLE:'这次操作没有可撤销的修改。',STALE_PREVIEW:'预览已失效，请重新核对。'};
 export function TargetDraftEditor({state}:{state:AppState}){
  const [choices,setChoices]=useState<Choice[]>([]),[view,setView]=useState<DraftView>(),[name,setName]=useState('');
  const [kind,setKind]=useState<'single'|'seriesGlobal'|'localEdit'>('single'),[parent,setParent]=useState('');
@@ -61,7 +61,7 @@ export function TargetDraftEditor({state}:{state:AppState}){
   let receipt:DraftReceipt;
   try{receipt=await send(p.operationId);}catch(e){
    const reason=e instanceof Error?e.message:'';
-   if(Object.hasOwn(messages,reason)||['INVALID_REQUEST','INVALID_CREATE','INVALID_ID','SOURCE_REQUIRED','OPERATION_MISMATCH','INVALID_CHANGE'].includes(reason))clearPending();
+   if(Object.hasOwn(messages,reason)||['INVALID_REQUEST','INVALID_CREATE','INVALID_ID','SOURCE_REQUIRED','OPERATION_MISMATCH','INVALID_CHANGE'].includes(reason)){clearPending();setPreview(undefined);}
    throw e;
   }
   await complete(receipt);

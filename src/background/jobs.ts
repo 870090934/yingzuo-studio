@@ -345,7 +345,7 @@ export class JobManager {
    if(added.length!==entries.length||added.length!==result.length)throw Error('冻结镜头与新增任务不一致');
    guards.push(...bind(added));
   }
-  if(added.length){await this.db.write([...guards,...added.map(value=>({table:'jobs' as const,value}))]);this.onChange();void this.pump();}
+  if(added.length){await this.db.write([...guards,...added.map(value=>({table:'jobs' as const,value}))],added.some(job=>!!job.draftTarget));this.onChange();void this.pump();}
   return result;
  }
  async recover():Promise<void>{for(const job of await this.db.all('jobs'))if(ACTIVE_STATUSES.has(job.status)){if(job.dependencies?.length&&!job.nativeId){job.status='failed';job.stage='加工等待已中断';job.error='请先核对本轮加工任务，再手动重试最终生成';}else{job.status='interrupted';job.stage='上次执行已中断，请核对结果';}await this.save(job);}}

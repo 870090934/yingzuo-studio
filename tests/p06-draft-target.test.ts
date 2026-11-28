@@ -93,7 +93,7 @@ test('ED-20 换离再回、授权失效、原生事务中断及重开查号',asy
   const r=original.call(this,value,...args);
   if(this.name==='meta'&&value.id==='p06:s1:op:abort')r.addEventListener('success',()=>{injected=true;this.transaction.abort();},{once:true});return r;
  };
- try{await assert.rejects(service.confirm(t,q.previewId,q.previewDigest,'abort','tab'));}finally{IDBObjectStore.prototype.put=original;}
+ try{await assert.rejects(service.confirm(t,q.previewId,q.previewDigest,'abort','tab'),/DRAFT_TRANSACTION_ROLLED_BACK/);}finally{IDBObjectStore.prototype.put=original;}
  assert.ok(injected);await db.close();assert.deepEqual(await service.check('abort',a),{state:'unknown'});assert.equal((await service.read(a)).draftRevision,0);
  await db.mutate('assets','img',r=>({...r!,deletedAt:2}));
  await assert.rejects(service.confirm(t,q.previewId,q.previewDigest,'revoked','tab'),/DENIED/);

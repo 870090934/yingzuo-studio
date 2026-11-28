@@ -91,7 +91,7 @@ export class DraftTargets {
  private guardDraft(d:RecordDraft):Writes[number]{return {table:'meta',id:draftKey(d.id),update:r=>{if(r?.value.revision!==d.revision)fail('STALE_DRAFT');}};}
  private async record(op:RecordOp,guards:Writes){
   const key=opKey(op.receipt.operationId);
-  try{await this.db.write([...guards,{table:'meta',id:key,update:r=>{if(r)fail('OPERATION_USED');return {id:key,value:op};}}]);}
+  try{await this.db.write([...guards,{table:'meta',id:key,update:r=>{if(r)fail('OPERATION_USED');return {id:key,value:op};}}],true);}
   catch(e){const previous=await this.operation(op.receipt.operationId);if(!previous)throw e;return this.replay(previous,op.signature);}
   return op.receipt;
  }
