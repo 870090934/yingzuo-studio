@@ -1,0 +1,68 @@
+{
+  "commit": "2db589d01bbc7a09fcb985f098c6043aa102ae4a",
+  "worker": "c4254cbb5d2853468570e4cdebbf6e55fe8f50c30dc6fe99c7a345255f3d2878",
+  "ui": "5d52b0f8bbe27beee2b69e60404c976eb9b763b28277efe4e761221618892089",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "图文目标分别由真实工作台提供": {
+      "pass": true,
+      "expected": {
+        "whiteHasReference": true,
+        "whiteAdoptDisabled": true,
+        "textRefDisabled": true,
+        "textCanAdopt": true
+      },
+      "actual": {
+        "whiteHasReference": true,
+        "whiteAdoptDisabled": true,
+        "textRefDisabled": true,
+        "textCanAdopt": true
+      }
+    },
+    "已保存资产的实际复制只交付所点中的获准追溯段": {
+      "pass": true,
+      "expected": {
+        "segment": "originalInstruction",
+        "parts": [
+          "originalInstruction"
+        ],
+        "value": true,
+        "scope": "classified-fb5e7e3178b021a1c9b8b649e637037db9f5567fc80c"
+      },
+      "actual": {
+        "segment": "originalInstruction",
+        "parts": [
+          "originalInstruction"
+        ],
+        "value": true,
+        "scope": "classified-fb5e7e3178b021a1c9b8b649e637037db9f5567fc80c"
+      }
+    },
+    "资产再开后重查当前单段用途，撤权不可复制且库和剪贴板保持": {
+      "pass": true,
+      "expected": {
+        "view": "restricted",
+        "viewPayload": false,
+        "copies": 1,
+        "denied": 0,
+        "stable": true
+      },
+      "actual": {
+        "view": "restricted",
+        "viewPayload": false,
+        "copies": 1,
+        "denied": 0,
+        "stable": true
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "savedTrace": {
+    "assetId": "classified-fb5e7e3178b021a1c9b8b649e637037db9f5567fc80c",
+    "outputId": "da5d7e20-670e-49e9-8114-c6625cb9d0da",
+    "sourceId": "4d0b272b-8be0-4221-b987-89e6effaa93e",
+    "copiedDigest": "6b7f6fdd34169afaf5c3a2cfaa39209817a1199ce9acfc0b5e28a82658aa57d6"
+  }
+}

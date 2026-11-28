@@ -1,0 +1,98 @@
+{
+  "commit": "2db589d01bbc7a09fcb985f098c6043aa102ae4a",
+  "worker": "c4254cbb5d2853468570e4cdebbf6e55fe8f50c30dc6fe99c7a345255f3d2878",
+  "ui": "5d52b0f8bbe27beee2b69e60404c976eb9b763b28277efe4e761221618892089",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "同键同值的两条来源只改变同一实际字段": {
+      "pass": true,
+      "expected": {
+        "distinct": true,
+        "sameGroup": true,
+        "contributions": [
+          2,
+          2
+        ],
+        "owner": 1,
+        "noArchives": true
+      },
+      "actual": {
+        "distinct": true,
+        "sameGroup": true,
+        "contributions": [
+          2,
+          2
+        ],
+        "owner": 1,
+        "noArchives": true
+      }
+    },
+    "只撤共享写入组一条贡献时无预检许可且零写": {
+      "pass": true,
+      "expected": {
+        "canConfirm": false,
+        "same": true
+      },
+      "actual": {
+        "canConfirm": false,
+        "same": true
+      }
+    },
+    "全部贡献显式撤销后原确认不可重复撤销": {
+      "pass": true,
+      "expected": {
+        "done": "undo",
+        "owner": false,
+        "history": 2,
+        "repeat": false
+      },
+      "actual": {
+        "done": "undo",
+        "owner": false,
+        "history": 2,
+        "repeat": false
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "group": {
+    "actions": [
+      {
+        "actionId": "adoptParameters:73db7745-6b91-48bb-a8b0-2c63d672a835:lip_finish",
+        "outputId": "73db7745-6b91-48bb-a8b0-2c63d672a835",
+        "action": "adoptParameters",
+        "status": "ready",
+        "targetId": "makeup_styling",
+        "targetRevision": 1,
+        "key": "lip_finish",
+        "before": "",
+        "after": "MU_FINISH_GLOSS",
+        "mutationGroupId": "parameter:makeup_styling:lip_finish",
+        "contributingActionIds": [
+          "adoptParameters:73db7745-6b91-48bb-a8b0-2c63d672a835:lip_finish",
+          "adoptParameters:90e456d1-d00d-4faa-96e7-b6b42a76f0dc:lip_finish"
+        ]
+      },
+      {
+        "actionId": "adoptParameters:90e456d1-d00d-4faa-96e7-b6b42a76f0dc:lip_finish",
+        "outputId": "90e456d1-d00d-4faa-96e7-b6b42a76f0dc",
+        "action": "adoptParameters",
+        "status": "ready",
+        "targetId": "makeup_styling",
+        "targetRevision": 1,
+        "key": "lip_finish",
+        "before": "",
+        "after": "MU_FINISH_GLOSS",
+        "mutationGroupId": "parameter:makeup_styling:lip_finish",
+        "contributingActionIds": [
+          "adoptParameters:73db7745-6b91-48bb-a8b0-2c63d672a835:lip_finish",
+          "adoptParameters:90e456d1-d00d-4faa-96e7-b6b42a76f0dc:lip_finish"
+        ]
+      }
+    ],
+    "confirm": "820a86eb-0150-4b28-9869-cd340ed4f339",
+    "undo": "2a6498dd-dbc9-4ffc-b09b-0b2947ae2e37"
+  }
+}

@@ -1,0 +1,591 @@
+{
+  "commit": "a346f2bae7838583c6003f8f75ee2305ff78e558",
+  "worker": "c4254cbb5d2853468570e4cdebbf6e55fe8f50c30dc6fe99c7a345255f3d2878",
+  "ui": "76ee4e35bf6004c4de6cd48c555e29cad18ba6f5d7a2a9a6adbd236a6d8bcbac",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "图文目标分别由真实工作台提供": {
+      "pass": true,
+      "expected": {
+        "whiteHasReference": true,
+        "whiteAdoptDisabled": true,
+        "textRefDisabled": true,
+        "textCanAdopt": true
+      },
+      "actual": {
+        "whiteHasReference": true,
+        "whiteAdoptDisabled": true,
+        "textRefDisabled": true,
+        "textCanAdopt": true
+      }
+    },
+    "取消组合 save": {
+      "pass": true,
+      "expected": {
+        "before": true,
+        "after": true,
+        "actualConfirms": 0,
+        "canConfirm": true
+      },
+      "actual": {
+        "before": true,
+        "after": true,
+        "actualConfirms": 0,
+        "canConfirm": true
+      }
+    },
+    "取消组合 ref": {
+      "pass": true,
+      "expected": {
+        "before": true,
+        "after": true,
+        "actualConfirms": 0,
+        "canConfirm": false
+      },
+      "actual": {
+        "before": true,
+        "after": true,
+        "actualConfirms": 0,
+        "canConfirm": false
+      }
+    },
+    "取消组合 adopt": {
+      "pass": true,
+      "expected": {
+        "before": true,
+        "after": true,
+        "actualConfirms": 0,
+        "canConfirm": true
+      },
+      "actual": {
+        "before": true,
+        "after": true,
+        "actualConfirms": 0,
+        "canConfirm": true
+      }
+    },
+    "取消组合 save + ref": {
+      "pass": true,
+      "expected": {
+        "before": true,
+        "after": true,
+        "actualConfirms": 0,
+        "canConfirm": true
+      },
+      "actual": {
+        "before": true,
+        "after": true,
+        "actualConfirms": 0,
+        "canConfirm": true
+      }
+    },
+    "取消组合 save + adopt": {
+      "pass": true,
+      "expected": {
+        "before": true,
+        "after": true,
+        "actualConfirms": 0,
+        "canConfirm": true
+      },
+      "actual": {
+        "before": true,
+        "after": true,
+        "actualConfirms": 0,
+        "canConfirm": true
+      }
+    },
+    "取消组合 ref + adopt": {
+      "pass": true,
+      "expected": {
+        "before": true,
+        "after": true,
+        "actualConfirms": 0,
+        "canConfirm": false
+      },
+      "actual": {
+        "before": true,
+        "after": true,
+        "actualConfirms": 0,
+        "canConfirm": false
+      }
+    },
+    "取消组合 save + ref + adopt": {
+      "pass": true,
+      "expected": {
+        "before": true,
+        "after": true,
+        "actualConfirms": 0,
+        "canConfirm": true
+      },
+      "actual": {
+        "before": true,
+        "after": true,
+        "actualConfirms": 0,
+        "canConfirm": true
+      }
+    },
+    "正常原子组合只改变已选值": {
+      "pass": true,
+      "expected": {
+        "ids": [
+          "1233df1c-32bc-4728-8f07-314aadcbe056",
+          "a013c71a-ee25-4b69-a300-6d7b5e9a2045"
+        ],
+        "white": true,
+        "sending": false,
+        "handwritten": null,
+        "owner": true,
+        "disjointTables": []
+      },
+      "actual": {
+        "ids": [
+          "1233df1c-32bc-4728-8f07-314aadcbe056",
+          "a013c71a-ee25-4b69-a300-6d7b5e9a2045"
+        ],
+        "white": true,
+        "sending": false,
+        "handwritten": null,
+        "owner": true,
+        "disjointTables": []
+      }
+    },
+    "原号回读不重复落库": {
+      "pass": true,
+      "expected": {
+        "receiptId": "cc68ca2a-b78e-40d8-a550-365d69cf47f3",
+        "stable": true
+      },
+      "actual": {
+        "receiptId": "cc68ca2a-b78e-40d8-a550-365d69cf47f3",
+        "stable": true
+      }
+    },
+    "取消撤销零写": {
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    "精确撤销复位草稿值且保留已冻结批次": {
+      "pass": true,
+      "expected": {
+        "white": null,
+        "prompt": null,
+        "hasPack": false,
+        "attemptIds": [
+          "d2971c71-bcae-425d-ac87-8d63fe539ac6",
+          "fcc67359-e503-4683-a05a-efe3faa88d11"
+        ]
+      },
+      "actual": {
+        "white": null,
+        "prompt": null,
+        "hasPack": false,
+        "attemptIds": [
+          "d2971c71-bcae-425d-ac87-8d63fe539ac6",
+          "fcc67359-e503-4683-a05a-efe3faa88d11"
+        ]
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "discovered": [
+    {
+      "request": {
+        "op": "discover-actions",
+        "outputId": "a013c71a-ee25-4b69-a300-6d7b5e9a2045",
+        "outputRevision": 1
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "outputId": "a013c71a-ee25-4b69-a300-6d7b5e9a2045",
+          "outputRevision": 1,
+          "track": "image",
+          "categoryId": "white",
+          "sourceName": "离线处置合成样片",
+          "actions": {
+            "saveAsset": {
+              "available": true
+            },
+            "referenceImage": {
+              "available": true,
+              "requiresSave": true,
+              "reason": "此结果须先保存或同时选择保存素材"
+            },
+            "adoptParameters": {
+              "available": false,
+              "reason": "没有可采用且未锁定的专业字段"
+            }
+          },
+          "referenceTargets": [
+            {
+              "targetId": "white",
+              "targetRevision": 1,
+              "label": "白模参考",
+              "selectedForSending": false
+            }
+          ],
+          "parameterTargets": []
+        }
+      }
+    },
+    {
+      "request": {
+        "op": "discover-actions",
+        "outputId": "1233df1c-32bc-4728-8f07-314aadcbe056",
+        "outputRevision": 1
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "outputId": "1233df1c-32bc-4728-8f07-314aadcbe056",
+          "outputRevision": 1,
+          "track": "text",
+          "categoryId": "makeup",
+          "sourceName": "离线处置合成样片",
+          "actions": {
+            "saveAsset": {
+              "available": true
+            },
+            "referenceImage": {
+              "available": false,
+              "reason": "没有已验证的图片参考目标"
+            },
+            "adoptParameters": {
+              "available": true
+            }
+          },
+          "referenceTargets": [],
+          "parameterTargets": [
+            {
+              "targetId": "makeup_styling",
+              "targetRevision": 1,
+              "ownerId": "makeup_styling",
+              "label": "妆造方案",
+              "keys": [
+                {
+                  "key": "lip_finish",
+                  "label": "唇部质地",
+                  "optionId": "MU_FINISH_GLOSS",
+                  "locked": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "op": "discover-actions",
+        "outputId": "a013c71a-ee25-4b69-a300-6d7b5e9a2045",
+        "outputRevision": 1
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "outputId": "a013c71a-ee25-4b69-a300-6d7b5e9a2045",
+          "outputRevision": 1,
+          "track": "image",
+          "categoryId": "white",
+          "sourceName": "离线处置合成样片",
+          "actions": {
+            "saveAsset": {
+              "available": true
+            },
+            "referenceImage": {
+              "available": true,
+              "requiresSave": true,
+              "reason": "此结果须先保存或同时选择保存素材"
+            },
+            "adoptParameters": {
+              "available": false,
+              "reason": "没有可采用且未锁定的专业字段"
+            }
+          },
+          "referenceTargets": [
+            {
+              "targetId": "white",
+              "targetRevision": 1,
+              "label": "白模参考",
+              "selectedForSending": false
+            }
+          ],
+          "parameterTargets": []
+        }
+      }
+    },
+    {
+      "request": {
+        "op": "discover-actions",
+        "outputId": "1233df1c-32bc-4728-8f07-314aadcbe056",
+        "outputRevision": 1
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "outputId": "1233df1c-32bc-4728-8f07-314aadcbe056",
+          "outputRevision": 1,
+          "track": "text",
+          "categoryId": "makeup",
+          "sourceName": "离线处置合成样片",
+          "actions": {
+            "saveAsset": {
+              "available": true
+            },
+            "referenceImage": {
+              "available": false,
+              "reason": "没有已验证的图片参考目标"
+            },
+            "adoptParameters": {
+              "available": true
+            }
+          },
+          "referenceTargets": [],
+          "parameterTargets": [
+            {
+              "targetId": "makeup_styling",
+              "targetRevision": 2,
+              "ownerId": "makeup_styling",
+              "label": "妆造方案",
+              "keys": [
+                {
+                  "key": "lip_finish",
+                  "label": "唇部质地",
+                  "optionId": "MU_FINISH_GLOSS",
+                  "locked": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "op": "discover-actions",
+        "outputId": "a013c71a-ee25-4b69-a300-6d7b5e9a2045",
+        "outputRevision": 1
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "outputId": "a013c71a-ee25-4b69-a300-6d7b5e9a2045",
+          "outputRevision": 1,
+          "track": "image",
+          "categoryId": "white",
+          "sourceName": "离线处置合成样片",
+          "actions": {
+            "saveAsset": {
+              "available": true
+            },
+            "referenceImage": {
+              "available": true
+            },
+            "adoptParameters": {
+              "available": false,
+              "reason": "没有可采用且未锁定的专业字段"
+            }
+          },
+          "referenceTargets": [
+            {
+              "targetId": "white",
+              "targetRevision": 2,
+              "label": "白模参考",
+              "selectedForSending": false
+            }
+          ],
+          "parameterTargets": []
+        }
+      }
+    }
+  ],
+  "confirm": {
+    "request": {
+      "op": "confirm-actions",
+      "previewId": "8d4774bb-bb7d-47f4-94da-0b4abe6f1511",
+      "previewDigest": "3790251a685fd4adbc0a33cb49390cdf0dcb2df103368008ff23c47902fe4982",
+      "operationId": "e2f3adba-575d-4834-a22b-635772aa091e"
+    },
+    "result": {
+      "receiptId": "cc68ca2a-b78e-40d8-a550-365d69cf47f3",
+      "operationId": "e2f3adba-575d-4834-a22b-635772aa091e",
+      "kind": "confirm",
+      "rows": [
+        {
+          "actionId": "saveAsset:a013c71a-ee25-4b69-a300-6d7b5e9a2045",
+          "outputId": "a013c71a-ee25-4b69-a300-6d7b5e9a2045",
+          "action": "saveAsset",
+          "status": "ready",
+          "before": "未入库",
+          "after": "已入库",
+          "mutationGroupId": "catalog:category-reverse:material:a013c71a-ee25-4b69-a300-6d7b5e9a2045:1",
+          "contributingActionIds": [
+            "saveAsset:a013c71a-ee25-4b69-a300-6d7b5e9a2045"
+          ]
+        },
+        {
+          "actionId": "referenceImage:a013c71a-ee25-4b69-a300-6d7b5e9a2045",
+          "outputId": "a013c71a-ee25-4b69-a300-6d7b5e9a2045",
+          "action": "referenceImage",
+          "status": "ready",
+          "targetId": "white",
+          "targetRevision": 1,
+          "after": "classified-2d3bb8575423023517b6a8de06395219651b0ef99c13",
+          "mutationGroupId": "reference:white",
+          "contributingActionIds": [
+            "referenceImage:a013c71a-ee25-4b69-a300-6d7b5e9a2045"
+          ]
+        },
+        {
+          "actionId": "saveAsset:1233df1c-32bc-4728-8f07-314aadcbe056",
+          "outputId": "1233df1c-32bc-4728-8f07-314aadcbe056",
+          "action": "saveAsset",
+          "status": "ready",
+          "before": "未入库",
+          "after": "已入库",
+          "mutationGroupId": "catalog:category-reverse:material:1233df1c-32bc-4728-8f07-314aadcbe056:1",
+          "contributingActionIds": [
+            "saveAsset:1233df1c-32bc-4728-8f07-314aadcbe056"
+          ]
+        },
+        {
+          "actionId": "adoptParameters:1233df1c-32bc-4728-8f07-314aadcbe056:lip_finish",
+          "outputId": "1233df1c-32bc-4728-8f07-314aadcbe056",
+          "action": "adoptParameters",
+          "status": "ready",
+          "targetId": "makeup_styling",
+          "targetRevision": 1,
+          "key": "lip_finish",
+          "before": "",
+          "after": "MU_FINISH_GLOSS",
+          "mutationGroupId": "parameter:makeup_styling:lip_finish",
+          "contributingActionIds": [
+            "adoptParameters:1233df1c-32bc-4728-8f07-314aadcbe056:lip_finish"
+          ]
+        }
+      ]
+    },
+    "preview": {
+      "previewId": "8d4774bb-bb7d-47f4-94da-0b4abe6f1511",
+      "previewDigest": "3790251a685fd4adbc0a33cb49390cdf0dcb2df103368008ff23c47902fe4982",
+      "rows": [
+        {
+          "actionId": "saveAsset:a013c71a-ee25-4b69-a300-6d7b5e9a2045",
+          "outputId": "a013c71a-ee25-4b69-a300-6d7b5e9a2045",
+          "action": "saveAsset",
+          "status": "ready",
+          "before": "未入库",
+          "after": "已入库",
+          "mutationGroupId": "catalog:category-reverse:material:a013c71a-ee25-4b69-a300-6d7b5e9a2045:1",
+          "contributingActionIds": [
+            "saveAsset:a013c71a-ee25-4b69-a300-6d7b5e9a2045"
+          ]
+        },
+        {
+          "actionId": "referenceImage:a013c71a-ee25-4b69-a300-6d7b5e9a2045",
+          "outputId": "a013c71a-ee25-4b69-a300-6d7b5e9a2045",
+          "action": "referenceImage",
+          "status": "ready",
+          "targetId": "white",
+          "targetRevision": 1,
+          "after": "classified-2d3bb8575423023517b6a8de06395219651b0ef99c13",
+          "mutationGroupId": "reference:white",
+          "contributingActionIds": [
+            "referenceImage:a013c71a-ee25-4b69-a300-6d7b5e9a2045"
+          ]
+        },
+        {
+          "actionId": "saveAsset:1233df1c-32bc-4728-8f07-314aadcbe056",
+          "outputId": "1233df1c-32bc-4728-8f07-314aadcbe056",
+          "action": "saveAsset",
+          "status": "ready",
+          "before": "未入库",
+          "after": "已入库",
+          "mutationGroupId": "catalog:category-reverse:material:1233df1c-32bc-4728-8f07-314aadcbe056:1",
+          "contributingActionIds": [
+            "saveAsset:1233df1c-32bc-4728-8f07-314aadcbe056"
+          ]
+        },
+        {
+          "actionId": "adoptParameters:1233df1c-32bc-4728-8f07-314aadcbe056:lip_finish",
+          "outputId": "1233df1c-32bc-4728-8f07-314aadcbe056",
+          "action": "adoptParameters",
+          "status": "ready",
+          "targetId": "makeup_styling",
+          "targetRevision": 1,
+          "key": "lip_finish",
+          "before": "",
+          "after": "MU_FINISH_GLOSS",
+          "mutationGroupId": "parameter:makeup_styling:lip_finish",
+          "contributingActionIds": [
+            "adoptParameters:1233df1c-32bc-4728-8f07-314aadcbe056:lip_finish"
+          ]
+        }
+      ],
+      "canConfirm": true,
+      "issues": []
+    }
+  },
+  "undo": {
+    "receiptId": "fd72021c-d7f4-41ae-96dd-5716279c6891",
+    "operationId": "150834de-e32d-4272-9ce7-343c679bd270",
+    "kind": "undo",
+    "rows": [
+      {
+        "actionId": "saveAsset:a013c71a-ee25-4b69-a300-6d7b5e9a2045",
+        "outputId": "a013c71a-ee25-4b69-a300-6d7b5e9a2045",
+        "action": "saveAsset",
+        "status": "ready",
+        "before": "已入库",
+        "after": "未入库",
+        "mutationGroupId": "catalog:category-reverse:material:a013c71a-ee25-4b69-a300-6d7b5e9a2045:1",
+        "contributingActionIds": [
+          "saveAsset:a013c71a-ee25-4b69-a300-6d7b5e9a2045"
+        ]
+      },
+      {
+        "actionId": "referenceImage:a013c71a-ee25-4b69-a300-6d7b5e9a2045",
+        "outputId": "a013c71a-ee25-4b69-a300-6d7b5e9a2045",
+        "action": "referenceImage",
+        "status": "ready",
+        "targetId": "white",
+        "targetRevision": 1,
+        "before": "classified-2d3bb8575423023517b6a8de06395219651b0ef99c13",
+        "mutationGroupId": "reference:white",
+        "contributingActionIds": [
+          "referenceImage:a013c71a-ee25-4b69-a300-6d7b5e9a2045"
+        ]
+      },
+      {
+        "actionId": "saveAsset:1233df1c-32bc-4728-8f07-314aadcbe056",
+        "outputId": "1233df1c-32bc-4728-8f07-314aadcbe056",
+        "action": "saveAsset",
+        "status": "ready",
+        "before": "已入库",
+        "after": "未入库",
+        "mutationGroupId": "catalog:category-reverse:material:1233df1c-32bc-4728-8f07-314aadcbe056:1",
+        "contributingActionIds": [
+          "saveAsset:1233df1c-32bc-4728-8f07-314aadcbe056"
+        ]
+      },
+      {
+        "actionId": "adoptParameters:1233df1c-32bc-4728-8f07-314aadcbe056:lip_finish",
+        "outputId": "1233df1c-32bc-4728-8f07-314aadcbe056",
+        "action": "adoptParameters",
+        "status": "ready",
+        "targetId": "makeup_styling",
+        "targetRevision": 1,
+        "key": "lip_finish",
+        "before": "MU_FINISH_GLOSS",
+        "after": "",
+        "mutationGroupId": "parameter:makeup_styling:lip_finish",
+        "contributingActionIds": [
+          "adoptParameters:1233df1c-32bc-4728-8f07-314aadcbe056:lip_finish"
+        ]
+      }
+    ]
+  }
+}

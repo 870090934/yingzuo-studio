@@ -1,0 +1,98 @@
+{
+  "commit": "a346f2bae7838583c6003f8f75ee2305ff78e558",
+  "worker": "c4254cbb5d2853468570e4cdebbf6e55fe8f50c30dc6fe99c7a345255f3d2878",
+  "ui": "76ee4e35bf6004c4de6cd48c555e29cad18ba6f5d7a2a9a6adbd236a6d8bcbac",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "图文目标分别由真实工作台提供": {
+      "pass": true,
+      "expected": {
+        "whiteHasReference": true,
+        "whiteAdoptDisabled": true,
+        "textRefDisabled": true,
+        "textCanAdopt": true
+      },
+      "actual": {
+        "whiteHasReference": true,
+        "whiteAdoptDisabled": true,
+        "textRefDisabled": true,
+        "textCanAdopt": true
+      }
+    },
+    "已保存资产的实际复制只交付所点中的获准追溯段": {
+      "pass": true,
+      "expected": {
+        "segment": "originalInstruction",
+        "parts": [
+          "originalInstruction"
+        ],
+        "value": true,
+        "scope": "classified-7d1d117c20d03000caae174671e62efb756d40607983"
+      },
+      "actual": {
+        "segment": "originalInstruction",
+        "parts": [
+          "originalInstruction"
+        ],
+        "value": true,
+        "scope": "classified-7d1d117c20d03000caae174671e62efb756d40607983"
+      }
+    },
+    "资产追溯展开期间授权改变，无需重开即清除原段": {
+      "pass": true,
+      "expected": {
+        "sameAsset": true,
+        "restricted": true,
+        "otherVisible": true,
+        "clip": 1,
+        "stable": true
+      },
+      "actual": {
+        "sameAsset": true,
+        "restricted": true,
+        "otherVisible": true,
+        "clip": 1,
+        "stable": true
+      }
+    },
+    "较早获准回包晚于当前撤权回包时保持受限": {
+      "pass": true,
+      "expected": {
+        "restricted": true,
+        "clipboard": 1,
+        "stable": true
+      },
+      "actual": {
+        "restricted": true,
+        "clipboard": 1,
+        "stable": true
+      }
+    },
+    "资产再开后重查当前单段用途，撤权不可复制且库和剪贴板保持": {
+      "pass": true,
+      "expected": {
+        "view": "restricted",
+        "viewPayload": false,
+        "copies": 1,
+        "denied": 0,
+        "stable": true
+      },
+      "actual": {
+        "view": "restricted",
+        "viewPayload": false,
+        "copies": 1,
+        "denied": 0,
+        "stable": true
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "savedTrace": {
+    "assetId": "classified-7d1d117c20d03000caae174671e62efb756d40607983",
+    "outputId": "0a968b7a-d879-471f-adf5-3e613b7f6391",
+    "sourceId": "74cadf39-0334-4ff5-9cf0-7d2a719b73ca",
+    "copiedDigest": "6b7f6fdd34169afaf5c3a2cfaa39209817a1199ce9acfc0b5e28a82658aa57d6"
+  }
+}

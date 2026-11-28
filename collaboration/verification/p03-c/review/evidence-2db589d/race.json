@@ -1,0 +1,50 @@
+{
+  "commit": "2db589d01bbc7a09fcb985f098c6043aa102ae4a",
+  "worker": "c4254cbb5d2853468570e4cdebbf6e55fe8f50c30dc6fe99c7a345255f3d2878",
+  "ui": "5d52b0f8bbe27beee2b69e60404c976eb9b763b28277efe4e761221618892089",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "图文目标分别由真实工作台提供": {
+      "pass": true,
+      "expected": {
+        "whiteHasReference": true,
+        "whiteAdoptDisabled": true,
+        "textRefDisabled": true,
+        "textCanAdopt": true
+      },
+      "actual": {
+        "whiteHasReference": true,
+        "whiteAdoptDisabled": true,
+        "textRefDisabled": true,
+        "textCanAdopt": true
+      }
+    },
+    "两个真实窗口各持自己的预览并发确认，只有一个原处置落库": {
+      "pass": true,
+      "expected": {
+        "success": 1,
+        "receipts": true,
+        "loserEmpty": true,
+        "unchanged": true,
+        "assets": 2,
+        "lookWrites": true
+      },
+      "actual": {
+        "success": 1,
+        "receipts": true,
+        "loserEmpty": true,
+        "unchanged": true,
+        "assets": 2,
+        "lookWrites": true
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "race": {
+    "winner": "p03c-window-a-own-confirmation",
+    "loser": "p03c-window-b-own-confirmation",
+    "errorCode": "CATEGORY_NOT_COMMITTED"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "commit": "a346f2bae7838583c6003f8f75ee2305ff78e558",
+  "worker": "c4254cbb5d2853468570e4cdebbf6e55fe8f50c30dc6fe99c7a345255f3d2878",
+  "ui": "76ee4e35bf6004c4de6cd48c555e29cad18ba6f5d7a2a9a6adbd236a6d8bcbac",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "图文目标分别由真实工作台提供": {
+      "pass": true,
+      "expected": {
+        "whiteHasReference": true,
+        "whiteAdoptDisabled": true,
+        "textRefDisabled": true,
+        "textCanAdopt": true
+      },
+      "actual": {
+        "whiteHasReference": true,
+        "whiteAdoptDisabled": true,
+        "textRefDisabled": true,
+        "textCanAdopt": true
+      }
+    },
+    "双窗明确拒绝后可重新预览和确认": {
+      "pass": true,
+      "expected": {
+        "ok": false,
+        "empty": true,
+        "unchanged": true,
+        "fresh": true,
+        "buttonAvailable": true,
+        "status": 0,
+        "newReceipt": true,
+        "newText": true
+      },
+      "actual": {
+        "ok": false,
+        "empty": true,
+        "unchanged": true,
+        "fresh": true,
+        "buttonAvailable": true,
+        "status": 0,
+        "newReceipt": true,
+        "newText": true
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "staleReview": {
+    "originalError": "预览已失效，请重新发现目标并核对差异",
+    "errorCode": "CATEGORY_NOT_COMMITTED",
+    "originalConfirm": "e3c4fc4a-29ce-421a-9d19-03f534d0d009",
+    "actualReadback": null,
+    "winner": "隔离次窗手写原文，新版本保留。",
+    "previousPrompt": null
+  }
+}

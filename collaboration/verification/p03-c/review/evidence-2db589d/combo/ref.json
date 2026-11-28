@@ -1,0 +1,60 @@
+{
+  "commit": "2db589d01bbc7a09fcb985f098c6043aa102ae4a",
+  "worker": "c4254cbb5d2853468570e4cdebbf6e55fe8f50c30dc6fe99c7a345255f3d2878",
+  "ui": "5d52b0f8bbe27beee2b69e60404c976eb9b763b28277efe4e761221618892089",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "图文目标分别由真实工作台提供": {
+      "pass": true,
+      "expected": {
+        "whiteHasReference": true,
+        "whiteAdoptDisabled": true,
+        "textRefDisabled": true,
+        "textCanAdopt": true
+      },
+      "actual": {
+        "whiteHasReference": true,
+        "whiteAdoptDisabled": true,
+        "textRefDisabled": true,
+        "textCanAdopt": true
+      }
+    },
+    "显式确认组合 ref": {
+      "pass": true,
+      "expected": {
+        "zero": true,
+        "actions": [
+          "referenceImage"
+        ],
+        "materials": 0,
+        "hasReference": true,
+        "adopted": false,
+        "sameBody": true,
+        "sendToggled": false,
+        "unrelated": []
+      },
+      "actual": {
+        "zero": true,
+        "actions": [
+          "referenceImage"
+        ],
+        "materials": 0,
+        "hasReference": true,
+        "adopted": false,
+        "sameBody": true,
+        "sendToggled": false,
+        "unrelated": []
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "activeCombo": {
+    "selection": "ref",
+    "operationId": "e3ad76f2-3c9b-453e-8301-e379d2ac4d3f",
+    "previewId": "728582cd-f083-4c29-89d1-5abb027ad97b",
+    "source": "b44f66b8-7662-4df8-a0d3-13a48b6a33b9",
+    "receiptId": "db9e7413-6009-435a-b75b-51bf22f02ddf"
+  }
+}

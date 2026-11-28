@@ -1,0 +1,111 @@
+{
+  "commit": "a346f2bae7838583c6003f8f75ee2305ff78e558",
+  "worker": "c4254cbb5d2853468570e4cdebbf6e55fe8f50c30dc6fe99c7a345255f3d2878",
+  "ui": "76ee4e35bf6004c4de6cd48c555e29cad18ba6f5d7a2a9a6adbd236a6d8bcbac",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "图文目标分别由真实工作台提供": {
+      "pass": true,
+      "expected": {
+        "whiteHasReference": true,
+        "whiteAdoptDisabled": true,
+        "textRefDisabled": true,
+        "textCanAdopt": true
+      },
+      "actual": {
+        "whiteHasReference": true,
+        "whiteAdoptDisabled": true,
+        "textRefDisabled": true,
+        "textCanAdopt": true
+      }
+    },
+    "P11 正式片与分类图文同存形成真实 v3，保留原关系及授权边界": {
+      "pass": true,
+      "expected": {
+        "schema": 3,
+        "materials": 2,
+        "copied": 2,
+        "originalMaterials": true,
+        "uniqueSources": true,
+        "grantCount": 2,
+        "jobPreserved": true,
+        "creationPreserved": true,
+        "formalCount": true
+      },
+      "actual": {
+        "schema": 3,
+        "materials": 2,
+        "copied": 2,
+        "originalMaterials": true,
+        "uniqueSources": true,
+        "grantCount": 2,
+        "jobPreserved": true,
+        "creationPreserved": true,
+        "formalCount": true
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "mixedArchive": {
+    "schema": 3,
+    "oldSha256": "088adca59e19423740653784de2b8ae072bf78ac8b045578fab5f77ea0462351",
+    "combinedSha256": "96e6563df34bd83a8f69d935ba3619f9a0ca73f3760e8ad1a67a50e2d1524bea",
+    "oldCreatives": 2,
+    "newCreatives": 4,
+    "oldJobs": 2,
+    "newJobs": 4,
+    "archiveCount": 11,
+    "originalImport": {
+      "inspect": {
+        "assets": 3,
+        "cards": 0,
+        "templates": 0,
+        "jobs": 2,
+        "hasLookDraft": false
+      },
+      "restored": {
+        "assets": 3,
+        "cards": 0,
+        "templates": 0,
+        "jobs": 2,
+        "creations": 2
+      }
+    },
+    "keep": {
+      "inspect": {
+        "assets": 5,
+        "cards": 0,
+        "templates": 8,
+        "jobs": 2,
+        "hasLookDraft": true,
+        "lookDraftRestoreBlockedReason": "已有权威草稿，无法覆盖。请在空资料中恢复"
+      },
+      "restored": {
+        "assets": 0,
+        "cards": 0,
+        "templates": 0,
+        "jobs": 0,
+        "creations": 0
+      }
+    },
+    "copy": {
+      "inspect": {
+        "assets": 5,
+        "cards": 0,
+        "templates": 8,
+        "jobs": 2,
+        "hasLookDraft": true,
+        "lookDraftRestoreBlockedReason": "已有权威草稿，无法覆盖。请在空资料中恢复"
+      },
+      "restored": {
+        "assets": 5,
+        "cards": 0,
+        "templates": 8,
+        "jobs": 2,
+        "creations": 2
+      }
+    }
+  }
+}

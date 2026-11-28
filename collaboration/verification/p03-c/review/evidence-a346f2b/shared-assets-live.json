@@ -1,0 +1,122 @@
+{
+  "candidate": "a346f2bae7838583c6003f8f75ee2305ff78e558",
+  "workerDigest": "c4254cbb5d2853468570e4cdebbf6e55fe8f50c30dc6fe99c7a345255f3d2878",
+  "uiDigest": "76ee4e35bf6004c4de6cd48c555e29cad18ba6f5d7a2a9a6adbd236a6d8bcbac",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "sameGroupImageAndTextSaveIndependentlyWithExactIdentity": {
+      "passed": true,
+      "sameOutputSetId": "bd157755-3b99-4835-b196-b9f22fc40bcc",
+      "textOutputId": "6bd40560-4d15-4269-89e5-30d88e8b520c",
+      "imageOutputId": "4a6aa0c5-095a-4f6f-9c31-80c93466ae3d",
+      "assetId": "classified-b37dd2708e77cd4e488a388fecef9ccbfe1ab96e337d",
+      "photoSha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+      "textStoredWithoutImage": true,
+      "imageStoredWithoutText": true,
+      "traceByPurpose": true
+    },
+    "confirmAndSaveDeduplicateAcrossTwoWorkbenches": {
+      "passed": true,
+      "sameOperationSameReceipt": true,
+      "spentTicketNewOperationRejected": true,
+      "repeatedOutputNoNewAsset": true,
+      "originalMaterialUnchanged": true
+    },
+    "sameProfessionalWriteNeedsAllContributionsToUndo": {
+      "passed": true,
+      "sharedPhysicalEffect": true,
+      "oneContributorRefused": true,
+      "allContributorsReverted": true,
+      "repeatedUndoRefused": true
+    },
+    "saveAndReferenceWithoutSendingAndRespectP11Closure": {
+      "passed": true,
+      "referenceOnlyUnsavedRefused": true,
+      "combinedSaveAndReference": true,
+      "modelSendStillOff": true,
+      "originalDownloadAndColorDenied": true,
+      "assetId": "classified-af5c7abc1493a2e932a4f734013fb0dfeb0a318981a6",
+      "purgeRefusedForMaterialAndSource": true
+    },
+    "assetTraceViewAndCopyAreCurrentAndSeparate": {
+      "passed": true,
+      "savedSegmentCanBeViewedOnlyWithCurrentGrant": true,
+      "copyScopeSeparate": true,
+      "revocationZeroWrites": true
+    },
+    "classificationTextRightsAndEightIdentitiesAreIndependent": {
+      "passed": true,
+      "exactEightFieldsChecked": true,
+      "classificationTextCopyUsesOwnPurpose": true,
+      "viewOnlyCannotSaveOrCopy": true,
+      "zeroWrites": true
+    },
+    "actualZipContainsOnlyArchiveAuthorizedPartsAndSourceClosure": {
+      "passed": true,
+      "schema": 2,
+      "materials": [
+        {
+          "outputId": "1c868692-6806-4feb-8015-f647bd98a482",
+          "track": "image",
+          "savedSha": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+          "traceKeys": [
+            "originalInstruction",
+            "submittedPrompt"
+          ]
+        },
+        {
+          "outputId": "4a6aa0c5-095a-4f6f-9c31-80c93466ae3d",
+          "track": "image",
+          "savedSha": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+          "traceKeys": [
+            "submittedPrompt"
+          ]
+        },
+        {
+          "outputId": "6bd40560-4d15-4269-89e5-30d88e8b520c",
+          "track": "text",
+          "traceKeys": [
+            "originalInstruction",
+            "returnedDescription"
+          ]
+        }
+      ],
+      "archiveDigest": "a17d00c642ef92b968c2f0c93d74fab56231e30d7a122bc702d2bd8f1618dc39",
+      "sourceClosed": true,
+      "blockedWithoutArchivePermission": true,
+      "noRuntimeApprovalInArchive": true
+    },
+    "archiveCannotDiscloseTraceThroughPreviouslySavedBody": {
+      "passed": true,
+      "bodyOverlapConfirmed": true,
+      "revokedTraceCannotLeakThroughArchive": true,
+      "savedBodyViewOnlyCannotCopyOrArchive": true,
+      "zeroWrites": true
+    },
+    "outputRevisionAndGrantInvalidationAfterPreview": {
+      "passed": true,
+      "saveScopeChangeAndOutputRevisionBothRefused": true,
+      "noPartialWrites": true
+    },
+    "lateChangeRefused_sourceBytes": {
+      "passed": true,
+      "realCommitDigestPaused": true,
+      "transactionRejectsChange": true,
+      "zeroWrites": true
+    },
+    "lateChangeRefused_outputRevision": {
+      "passed": true,
+      "realCommitDigestPaused": true,
+      "transactionRejectsChange": true,
+      "zeroWrites": true
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "mode": "offline",
+  "unrelated": {
+    "jobs": 0,
+    "creations": 0
+  }
+}

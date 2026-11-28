@@ -1,0 +1,92 @@
+{
+  "commit": "2db589d01bbc7a09fcb985f098c6043aa102ae4a",
+  "worker": "c4254cbb5d2853468570e4cdebbf6e55fe8f50c30dc6fe99c7a345255f3d2878",
+  "ui": "5d52b0f8bbe27beee2b69e60404c976eb9b763b28277efe4e761221618892089",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "已授权正文按所选版本重取，返回仅正文": {
+      "pass": true,
+      "expected": {
+        "text": "唇心有亮膜效果，唇形按原图保留。",
+        "fields": [
+          "attemptId",
+          "callId",
+          "outputId",
+          "outputRevision",
+          "outputSetId",
+          "sourceId",
+          "sourceRevision",
+          "track"
+        ],
+        "returned": [
+          "text"
+        ],
+        "choice": "521ea565-65e4-43bb-bb72-6816eeefd826",
+        "attempt": "98324395-0226-482e-ad38-feaf767d3d77"
+      },
+      "actual": {
+        "text": "唇心有亮膜效果，唇形按原图保留。",
+        "fields": [
+          "attemptId",
+          "callId",
+          "outputId",
+          "outputRevision",
+          "outputSetId",
+          "sourceId",
+          "sourceRevision",
+          "track"
+        ],
+        "returned": [
+          "text"
+        ],
+        "choice": "521ea565-65e4-43bb-bb72-6816eeefd826",
+        "attempt": "98324395-0226-482e-ad38-feaf767d3d77"
+      }
+    },
+    "查看仍获授权时，撤销正文复制后剪贴板保持且不返回载荷": {
+      "pass": true,
+      "expected": {
+        "allows": false,
+        "textPayload": false,
+        "clip": 1,
+        "persist": true,
+        "visiblePrefix": true
+      },
+      "actual": {
+        "allows": false,
+        "textPayload": false,
+        "clip": 1,
+        "persist": true,
+        "visiblePrefix": true
+      }
+    },
+    "正文复制拒绝后仍能复制独立获准追溯一段": {
+      "pass": true,
+      "expected": {
+        "segments": [
+          "originalInstruction"
+        ],
+        "copied": true,
+        "body": false,
+        "same": true
+      },
+      "actual": {
+        "segments": [
+          "originalInstruction"
+        ],
+        "copied": true,
+        "body": false,
+        "same": true
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "copyAudit": {
+    "selectedOutput": "521ea565-65e4-43bb-bb72-6816eeefd826",
+    "sourceAssetId": "95e501d6-a74a-467b-b9c1-57490a336db4",
+    "bodySha256": "76dbc702e1e1fe110c6a12e896e7ffb04a3e9b2caefbc29093e2322ea25257ed",
+    "received": "当前无权复制该版分类正文"
+  }
+}

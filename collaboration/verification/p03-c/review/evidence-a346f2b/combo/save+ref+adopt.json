@@ -1,0 +1,64 @@
+{
+  "commit": "a346f2bae7838583c6003f8f75ee2305ff78e558",
+  "worker": "c4254cbb5d2853468570e4cdebbf6e55fe8f50c30dc6fe99c7a345255f3d2878",
+  "ui": "76ee4e35bf6004c4de6cd48c555e29cad18ba6f5d7a2a9a6adbd236a6d8bcbac",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "图文目标分别由真实工作台提供": {
+      "pass": true,
+      "expected": {
+        "whiteHasReference": true,
+        "whiteAdoptDisabled": true,
+        "textRefDisabled": true,
+        "textCanAdopt": true
+      },
+      "actual": {
+        "whiteHasReference": true,
+        "whiteAdoptDisabled": true,
+        "textRefDisabled": true,
+        "textCanAdopt": true
+      }
+    },
+    "显式确认组合 save+ref+adopt": {
+      "pass": true,
+      "expected": {
+        "zero": true,
+        "actions": [
+          "adoptParameters",
+          "referenceImage",
+          "saveAsset"
+        ],
+        "materials": 2,
+        "hasReference": true,
+        "adopted": true,
+        "sameBody": true,
+        "sendToggled": false,
+        "unrelated": []
+      },
+      "actual": {
+        "zero": true,
+        "actions": [
+          "adoptParameters",
+          "referenceImage",
+          "saveAsset"
+        ],
+        "materials": 2,
+        "hasReference": true,
+        "adopted": true,
+        "sameBody": true,
+        "sendToggled": false,
+        "unrelated": []
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "activeCombo": {
+    "selection": "save+ref+adopt",
+    "operationId": "58f57a19-fd57-432d-b760-8865590abcd7",
+    "previewId": "becd6ac7-7c1a-4c88-bf47-41d505d7b01d",
+    "source": "eb528612-5c89-4fd9-b836-4f5c88ccbfd5",
+    "receiptId": "72f609d3-f8e3-4edf-8ff4-295e92261146"
+  }
+}

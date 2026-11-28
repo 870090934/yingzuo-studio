@@ -1,0 +1,108 @@
+{
+  "commit": "7fff079d11c6c78ead8a9f551232900b82eebd5e",
+  "worker": "a1777466bd4cab7e1946e62f144728ec14ecb92791d2b0ea838392b95a52eac1",
+  "ui": "79a21f0fa93673f9af4f529778a813a6dbacbc1e3e417744e2062c03aef7eb64",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "图文目标分别由真实工作台提供": {
+      "pass": true,
+      "expected": {
+        "whiteHasReference": true,
+        "whiteAdoptDisabled": true,
+        "textRefDisabled": true,
+        "textCanAdopt": true
+      },
+      "actual": {
+        "whiteHasReference": true,
+        "whiteAdoptDisabled": true,
+        "textRefDisabled": true,
+        "textCanAdopt": true
+      }
+    },
+    "真实分类 v2 归档 keep/copy 保持原记录，不补授发送权": {
+      "pass": true,
+      "expected": {
+        "schema": 2,
+        "copy": 2,
+        "image": 1,
+        "text": 1,
+        "rightsUnchanged": true,
+        "jobUnchanged": true
+      },
+      "actual": {
+        "schema": 2,
+        "copy": 2,
+        "image": 1,
+        "text": 1,
+        "rightsUnchanged": true,
+        "jobUnchanged": true
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "archives": {
+    "sha256": "8d176c53302fb91144d5549b1cb1791e1963072f7c528da0bdfc3be9cab0226b",
+    "archiveEntries": 5,
+    "sidecarRows": 0,
+    "keep": {
+      "inspect": {
+        "assets": 2,
+        "cards": 0,
+        "templates": 8,
+        "jobs": 0,
+        "hasLookDraft": true,
+        "lookDraftRestoreBlockedReason": "已有权威草稿，无法覆盖。请在空资料中恢复"
+      },
+      "restored": {
+        "assets": 0,
+        "cards": 0,
+        "templates": 0,
+        "jobs": 0,
+        "creations": 0
+      }
+    },
+    "copy": {
+      "inspect": {
+        "assets": 2,
+        "cards": 0,
+        "templates": 8,
+        "jobs": 0,
+        "hasLookDraft": true,
+        "lookDraftRestoreBlockedReason": "已有权威草稿，无法覆盖。请在空资料中恢复"
+      },
+      "restored": {
+        "assets": 2,
+        "cards": 0,
+        "templates": 8,
+        "jobs": 0,
+        "creations": 0
+      }
+    },
+    "copied": [
+      {
+        "id": "category-reverse:material:065668b2-428c-4aee-b4a3-c92d82c451ba:1",
+        "assetId": "d76d874a-c36c-49d5-bf46-a035960f5bef",
+        "sourceId": "15f0000f-3668-469c-9245-0b63b4280d83",
+        "outputId": "065668b2-428c-4aee-b4a3-c92d82c451ba",
+        "track": "image",
+        "archiveOrigin": {
+          "outputId": "48732a6b-5867-4e02-b7c3-6ec3b4dc12d1",
+          "sourceId": "1ec65a8c-0915-48b9-a89b-f5d1fdc663e4",
+          "assetId": "classified-c93334d173aca79d3ffa869cb32b4ea9a85cd8a88921"
+        }
+      },
+      {
+        "id": "category-reverse:material:daf524f9-d6a2-4873-813d-345050b5bff9:1",
+        "sourceId": "15f0000f-3668-469c-9245-0b63b4280d83",
+        "outputId": "daf524f9-d6a2-4873-813d-345050b5bff9",
+        "track": "text",
+        "archiveOrigin": {
+          "outputId": "93e13e80-af7c-45ec-92bd-c5b3d1277ee2",
+          "sourceId": "1ec65a8c-0915-48b9-a89b-f5d1fdc663e4"
+        }
+      }
+    ]
+  }
+}

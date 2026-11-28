@@ -1,0 +1,41 @@
+{
+  "commit": "7fff079d11c6c78ead8a9f551232900b82eebd5e",
+  "worker": "a1777466bd4cab7e1946e62f144728ec14ecb92791d2b0ea838392b95a52eac1",
+  "ui": "79a21f0fa93673f9af4f529778a813a6dbacbc1e3e417744e2062c03aef7eb64",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "图文目标分别由真实工作台提供": {
+      "pass": true,
+      "expected": {
+        "whiteHasReference": true,
+        "whiteAdoptDisabled": true,
+        "textRefDisabled": true,
+        "textCanAdopt": true
+      },
+      "actual": {
+        "whiteHasReference": true,
+        "whiteAdoptDisabled": true,
+        "textRefDisabled": true,
+        "textCanAdopt": true
+      }
+    },
+    "确认成功后客户端真正丢回包，刷新后按原号查回并保持全表": {
+      "pass": true,
+      "expected": {
+        "id": "5e8b78f8-f068-4f13-b552-ecd85c51b44e",
+        "persist": true,
+        "confirms": 0,
+        "originalMetadata": "69be2b6a-9f99-4111-b1e8-7deb49c1dec3"
+      },
+      "actual": {
+        "id": "5e8b78f8-f068-4f13-b552-ecd85c51b44e",
+        "persist": true,
+        "confirms": 0,
+        "originalMetadata": "69be2b6a-9f99-4111-b1e8-7deb49c1dec3"
+      }
+    }
+  },
+  "variant": "synthetic-only adapter"
+}

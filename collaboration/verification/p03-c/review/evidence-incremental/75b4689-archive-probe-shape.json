@@ -1,0 +1,27 @@
+{
+  "commit": "75b4689737fc4d30fe15acc0bd31aa3aae0e83c0",
+  "worker": "490e42aee7c62f60a01c07f13fe43294ef0d9457635e9749262d116388f9e205",
+  "ui": "829c22af09c1020cb48765b0f889f83345f498b1df772dfa7e998347576f51d6",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "图文目标分别由真实工作台提供": {
+      "pass": true,
+      "expected": {
+        "whiteHasReference": true,
+        "whiteAdoptDisabled": true,
+        "textRefDisabled": true,
+        "textCanAdopt": true
+      },
+      "actual": {
+        "whiteHasReference": true,
+        "whiteAdoptDisabled": true,
+        "textRefDisabled": true,
+        "textCanAdopt": true
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nundefined !== 2\n\n    at mixedV3 (file:///D:/YingzuoStudio/verification/p03-c-independent/c-browser.mjs:519:9)\n    at async main (file:///D:/YingzuoStudio/verification/p03-c-independent/c-browser.mjs:568:90)\n    at async file:///D:/YingzuoStudio/verification/p03-c-independent/c-browser.mjs:608:2"
+}

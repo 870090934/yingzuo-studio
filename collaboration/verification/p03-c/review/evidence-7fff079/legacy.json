@@ -1,0 +1,39 @@
+{
+  "commit": "7fff079d11c6c78ead8a9f551232900b82eebd5e",
+  "worker": "a1777466bd4cab7e1946e62f144728ec14ecb92791d2b0ea838392b95a52eac1",
+  "ui": "79a21f0fa93673f9af4f529778a813a6dbacbc1e3e417744e2062c03aef7eb64",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "旧草稿无原子桥时保持引用与采用停点": {
+      "pass": true,
+      "expected": {
+        "imageSave": true,
+        "textSave": true,
+        "ref": false,
+        "adopt": false
+      },
+      "actual": {
+        "imageSave": true,
+        "textSave": true,
+        "ref": false,
+        "adopt": false
+      }
+    },
+    "旧草稿正常资产保存独立完成，不改原权威": {
+      "pass": true,
+      "expected": {
+        "onlySave": true,
+        "unchanged": true,
+        "stable": []
+      },
+      "actual": {
+        "onlySave": true,
+        "unchanged": true,
+        "stable": []
+      }
+    }
+  },
+  "variant": "synthetic-only adapter"
+}

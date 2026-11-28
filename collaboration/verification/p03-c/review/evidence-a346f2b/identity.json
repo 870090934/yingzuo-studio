@@ -1,0 +1,118 @@
+{
+  "commit": "a346f2bae7838583c6003f8f75ee2305ff78e558",
+  "worker": "c4254cbb5d2853468570e4cdebbf6e55fe8f50c30dc6fe99c7a345255f3d2878",
+  "ui": "76ee4e35bf6004c4de6cd48c555e29cad18ba6f5d7a2a9a6adbd236a6d8bcbac",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "图文目标分别由真实工作台提供": {
+      "pass": true,
+      "expected": {
+        "whiteHasReference": true,
+        "whiteAdoptDisabled": true,
+        "textRefDisabled": true,
+        "textCanAdopt": true
+      },
+      "actual": {
+        "whiteHasReference": true,
+        "whiteAdoptDisabled": true,
+        "textRefDisabled": true,
+        "textCanAdopt": true
+      }
+    },
+    "处置身份八坐标逐一不匹配时拒绝且全表保持": {
+      "pass": true,
+      "expected": {
+        "coords": [
+          {
+            "key": "outputId",
+            "rejected": true
+          },
+          {
+            "key": "outputSetId",
+            "rejected": true
+          },
+          {
+            "key": "sourceId",
+            "rejected": true
+          },
+          {
+            "key": "outputRevision",
+            "rejected": true
+          },
+          {
+            "key": "sourceRevision",
+            "rejected": true
+          },
+          {
+            "key": "track",
+            "rejected": true
+          },
+          {
+            "key": "callId",
+            "rejected": true
+          },
+          {
+            "key": "attemptId",
+            "rejected": true
+          }
+        ],
+        "equal": true
+      },
+      "actual": {
+        "coords": [
+          {
+            "key": "outputId",
+            "rejected": true
+          },
+          {
+            "key": "outputSetId",
+            "rejected": true
+          },
+          {
+            "key": "sourceId",
+            "rejected": true
+          },
+          {
+            "key": "outputRevision",
+            "rejected": true
+          },
+          {
+            "key": "sourceRevision",
+            "rejected": true
+          },
+          {
+            "key": "track",
+            "rejected": true
+          },
+          {
+            "key": "callId",
+            "rejected": true
+          },
+          {
+            "key": "attemptId",
+            "rejected": true
+          }
+        ],
+        "equal": true
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "identity": {
+    "keys": [
+      "outputId",
+      "outputSetId",
+      "sourceId",
+      "outputRevision",
+      "sourceRevision",
+      "track",
+      "callId",
+      "attemptId"
+    ],
+    "source": "716a0d1c-e701-440f-87dd-89372bba9275",
+    "exactOutput": "d62eadf6-5378-48f8-a71a-881c8f36f2a1",
+    "valid": true
+  }
+}
