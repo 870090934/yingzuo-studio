@@ -1,0 +1,134 @@
+{
+  "candidate": "caad9f7b2662bd24f1d431f2255319a955562cc0",
+  "workerDigest": "0060a4838dc100defd806c845cf29a20f45426b4516af35363e63f7eb7cc8916",
+  "uiDigest": "2a1c220df15a4f44dda6860a19bfefb6150a8fab3c578c97ebda3e25b4ebed95",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "S4-dual-entry-cancel-confirm-undo-original-id": {
+      "passed": true,
+      "lossRecoveredByNormalOriginalOperationButton": true,
+      "oneSendBeforeRetryCheck": true,
+      "grantRecovery": {
+        "revoked": {
+          "op": "p06.checkOperation",
+          "status": "unavailable",
+          "reason": "UNAVAILABLE"
+        },
+        "afterRegrant": {
+          "op": "p06.checkOperation",
+          "status": "unavailable",
+          "reason": "UNKNOWN"
+        },
+        "undoUnderDifferentGrant": "DENIED"
+      },
+      "sameSession": true,
+      "cancellationBlocked": "STALE_PREVIEW",
+      "identicalDiff": true,
+      "oldRevisionRecovered": true,
+      "idempotentReplay": true,
+      "adoptedOnce": true,
+      "exactUndo": true,
+      "actualDirectorInvocation": true,
+      "traceOps": [
+        "draft.target",
+        "agent.open",
+        "draft.advisory",
+        "agent.read",
+        "agent.discuss",
+        "draft.save",
+        "agent.p06"
+      ],
+      "registeredOriginalReadTools": [
+        "list_capabilities",
+        "read_context",
+        "search_library",
+        "search_cards",
+        "search_assets",
+        "read_asset",
+        "read_storyboard"
+      ]
+    },
+    "S4-selective-authorization-and-revision": {
+      "passed": true,
+      "onlySelectedVisible": true,
+      "otherSessionAndSameNameRejected": true,
+      "oldRequest": "STALE_DRAFT",
+      "afterForeignEditWithoutNewGrant": {
+        "status": "unavailable",
+        "returnedNewMarker": false
+      },
+      "noImagesReturned": true
+    },
+    "S4-original-role-registration-and-local-dialogue": {
+      "passed": true,
+      "beforeGrantNoDisclosure": true,
+      "afterRevokeNoDisclosure": true,
+      "hiddenSiblingNoDisclosure": true,
+      "grantReturnsCurrentP06Tools": true,
+      "dedicatedHostCanRead": true,
+      "originalRoleReceivesP06RegisteredTools": true,
+      "originalRoleToolResult": {
+        "ok": true,
+        "sessionId": "774179be-cb5b-408e-97d6-236822c8fc1d",
+        "scopeRevision": 1,
+        "data": {
+          "op": "p06.readDraft",
+          "status": "ready",
+          "draftId": "1e3597a4-cf91-48f2-9ed7-fcc587a77bef",
+          "draftRevision": 2,
+          "scope": {
+            "kind": "single"
+          },
+          "projection": {
+            "view": "paragraph",
+            "paragraph": {
+              "paragraphId": "996e2390-b037-44fe-8297-6735f06cdaff",
+              "paragraphRevision": 1,
+              "source": {
+                "kind": "manual"
+              },
+              "layer": "manual",
+              "syncLock": false,
+              "included": true,
+              "text": "原角色授权样本文字 GENUINE_ROLE_72"
+            }
+          }
+        }
+      },
+      "originalRoleDialogueAcknowledged": true,
+      "originalDialogueUsedAuthorizedMarker": true,
+      "originalDialogueShape": [
+        "ok",
+        "sessionId",
+        "scopeRevision",
+        "data"
+      ]
+    },
+    "S4-original-receipt-after-independent-draft-change": {
+      "passed": true,
+      "originalReceiptBeforeForeignEdit": "recorded",
+      "otherWindowRevision": 2,
+      "originalReceiptAfterForeignEditByAgent": {
+        "op": "p06.checkOperation",
+        "status": "recorded",
+        "draftId": "61121e70-b922-4ffc-a8f2-6aa129fad77b",
+        "draftRevision": 0,
+        "scope": {
+          "kind": "single"
+        },
+        "operationId": "81db86fb-fee9-4fd7-bb10-6369a94d78a9",
+        "currentRevision": 2,
+        "outcome": "applied"
+      },
+      "originalReceiptAfterForeignEditByHuman": "recorded",
+      "affectedOperationMatches": true,
+      "receiptOnlyAfterRevision": true,
+      "unknownAndWrongTargetAndOtherWindowRejected": true,
+      "oldReceiptUnusableAfterRegrant": true,
+      "zeroWritesWhileChecking": true
+    }
+  },
+  "chromium": "148.0.7778.96"
+}

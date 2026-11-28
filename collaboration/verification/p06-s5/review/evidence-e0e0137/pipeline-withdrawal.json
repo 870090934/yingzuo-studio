@@ -1,0 +1,27 @@
+{
+  "candidate": "e0e013789b917fc89eab252cef8b20f631bd5674",
+  "workerDigest": "4e03d7f6033638923c2d7d7bdac03b9abf942623389da72d548e2105d179a399",
+  "uiDigest": "8805fc8c18371fbcc9fefec31c988a0b71e1e5a92c8d3494d31ac33b67d0f05f",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "ED-16-mid-pipeline-revocation-keeps-only-accepted-attempt": {
+      "passed": true,
+      "actualIsolatedReverseAttempts": 1,
+      "actualIsolatedGenerateAttempts": 0,
+      "exactDependency": {
+        "jobId": "9be6108c-3410-4857-a7fc-5bab66061115",
+        "attemptId": "b6c75008-0d5d-4654-a6ad-4c30e662c888"
+      },
+      "unreleasedJob": {
+        "id": "6c775c45-0126-45e9-a6d9-89ebb5cd3d04",
+        "status": "failed",
+        "stage": "本轮加工未完成，最终生成已停止",
+        "error": "DENIED"
+      },
+      "upstreamHistoryPreserved": true
+    }
+  },
+  "chromium": "148.0.7778.96"
+}

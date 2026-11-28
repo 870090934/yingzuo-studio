@@ -1,0 +1,19 @@
+{
+  "candidate": "e0e013789b917fc89eab252cef8b20f631bd5674",
+  "workerDigest": "25ffc5dc85f0d9d956b6dd2efc14fa94e3a281dded1b2c4638335ab4550f013b",
+  "uiDigest": "8805fc8c18371fbcc9fefec31c988a0b71e1e5a92c8d3494d31ac33b67d0f05f",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {},
+  "chromium": "148.0.7778.96",
+  "failure": {
+    "message": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: '草稿与作用域' }).locator('p').filter({ hasText: 'fe527d83-312a-4be4-8eab-8fa602f58c4b' }).filter({ has: getByRole('region', { name: '草稿与作用域' }).getByRole('button', { name: '核对采用反推', exact: true }) }).getByRole('button', { name: '核对采用反推', exact: true })\u001b[22m\n",
+    "stack": [
+      "Call log:",
+      "\u001b[2m  - waiting for getByRole('region', { name: '草稿与作用域' }).locator('p').filter({ hasText: 'fe527d83-312a-4be4-8eab-8fa602f58c4b' }).filter({ has: getByRole('region', { name: '草稿与作用域' }).getByRole('button', { name: '核对采用反推', exact: true }) }).getByRole('button', { name: '核对采用反推', exact: true })\u001b[22m",
+      "",
+      "    at verify (D:\\YingzuoStudio\\worktrees\\yingzuo-p06-contract-intake\\collaboration\\verification\\p06-s5\\scope\\s5-cross-draft-late-reverse.mjs:55:63)"
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "candidate": "e0e013789b917fc89eab252cef8b20f631bd5674",
+  "workerDigest": "4e03d7f6033638923c2d7d7bdac03b9abf942623389da72d548e2105d179a399",
+  "uiDigest": "8805fc8c18371fbcc9fefec31c988a0b71e1e5a92c8d3494d31ac33b67d0f05f",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "ED-16-20-cancel-and-selection-revoke-both-host-tickets": {
+      "passed": true,
+      "ordinaryCancelClosedReview": true,
+      "writesWhileCancelling": 0,
+      "firstPreview": {
+        "op": "previewExecution",
+        "operationId": "da660aa2-2835-4df5-a438-61ee7efdd247",
+        "bindingIssued": true,
+        "ok": true
+      },
+      "requestTraceThroughCancel": [
+        {
+          "op": "describeExecution",
+          "bindingIssued": false,
+          "ok": true
+        },
+        {
+          "op": "previewExecution",
+          "operationId": "da660aa2-2835-4df5-a438-61ee7efdd247",
+          "bindingIssued": true,
+          "ok": true
+        },
+        {
+          "op": "cancelExecutionPreview",
+          "operationId": "da660aa2-2835-4df5-a438-61ee7efdd247",
+          "bindingIssued": false,
+          "ok": true
+        }
+      ],
+      "beforeChange": {
+        "op": "previewExecution",
+        "operationId": "2db48a74-3111-4b56-91dc-c92c9f22e0fa",
+        "bindingIssued": true,
+        "ok": true
+      },
+      "requestTraceThroughSelectionChange": [
+        {
+          "op": "describeExecution",
+          "bindingIssued": false,
+          "ok": true
+        },
+        {
+          "op": "previewExecution",
+          "operationId": "da660aa2-2835-4df5-a438-61ee7efdd247",
+          "bindingIssued": true,
+          "ok": true
+        },
+        {
+          "op": "cancelExecutionPreview",
+          "operationId": "da660aa2-2835-4df5-a438-61ee7efdd247",
+          "bindingIssued": false,
+          "ok": true
+        },
+        {
+          "op": "describeExecution",
+          "bindingIssued": false,
+          "ok": true
+        },
+        {
+          "op": "previewExecution",
+          "operationId": "2db48a74-3111-4b56-91dc-c92c9f22e0fa",
+          "bindingIssued": true,
+          "ok": true
+        },
+        {
+          "op": "cancelExecutionPreview",
+          "operationId": "2db48a74-3111-4b56-91dc-c92c9f22e0fa",
+          "bindingIssued": false,
+          "ok": true
+        }
+      ],
+      "afterChange": {
+        "op": "previewExecution",
+        "operationId": "d7772567-deac-4f65-8fa0-9e54a7ee5617",
+        "bindingIssued": true,
+        "ok": true
+      },
+      "actualDispatches": 0
+    }
+  },
+  "chromium": "148.0.7778.96"
+}

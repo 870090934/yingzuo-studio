@@ -1,0 +1,46 @@
+✔ 批准包里的工具请求保持封闭，人工预览与生成操作不进入注册表 (2.0858ms)
+✔ 双入口的纯读建议和预览不建账，明确确认和撤销只接受原稿/会话与原号 (129.0684ms)
+✔ 撤权和切稿使人工确认失效；再次读取同名稿及历史原号不会透露原稿 (16.0339ms)
+✔ 同一角色会话收窄段授权后不能读或撤销上次授权的采用 (18.5028ms)
+✔ 另一窗口修改同一段后，已授权旧会话即使猜到新修订也不能读取新正文或准备确认 (29.1ms)
+✔ 原导演授权在其他窗口改稿后仅可查询同号结果摘要 (5.8286ms)
+✔ 按段区分目录与正文授权，锁、手改、排除不可由建议替换 (14.2851ms)
+✔ 原导演能力表、受限工具与本地对话只使用本次获准段，撤权即时失效 (19.6584ms)
+✔ ED-01/14 同图两稿、双窗 CAS、原号重放和后继撤销保护 (321.2214ms)
+✔ ED-20 原号首次查询暂停，离开再返回不能签出任务或修改；同目标重读及原收据重放有效 (25.9037ms)
+✔ ED-10 权威计划、换序、单镜继承和真实父作品 (41.5039ms)
+✔ ED-20 换离再回、授权失效、原生事务中断及重开查号 (19.0662ms)
+✔ ED-02 原 JobManager 一次提交、同图切稿后原作业回执仅能采用到原稿 (69.8543ms)
+✔ raw-v1 is wire compatible and preserves absence, false, order and empty strings (152.5122ms)
+✔ same target revision with changed ratio or changed source bytes cannot consume a ticket (120.9422ms)
+✔ receipt commits with the queue, replay creates no second job, preparation runs only its selected stage (102.8116ms)
+✔ receipt reads use current history rights and retain the original execution revision (57.8335ms)
+✔ canceling the preview invalidates the host ticket and leaves the queue empty (32.6735ms)
+✔ a later preflight in the same document supersedes a different pending operation (125.1698ms)
+✔ authority changed during an asynchronous row comparison rolls back all writes (10.8091ms)
+✔ in-transaction byte mismatch rolls back the receipt and the job (10.4013ms)
+✔ 原样副本与旧键独立 · opaque (62.2079ms)
+✔ 原样副本与旧键独立 · empty (15.4086ms)
+✔ 原样副本与旧键独立 · absent (4.6019ms)
+✔ 原样副本与旧键独立 · historical (2.2291ms)
+✔ 同图不同旧稿和中断的首次写入分别保全 (11.3919ms)
+✔ 已有 Look 账本优先且在写副本的同一事务重验 (6.3851ms)
+✔ 不存在的原件、有空稿、无效输入及过长正文 (5.5525ms)
+✔ 通常保存保留旧输入形状，未知原件拒绝丢字段，缺 inputs 历史按旧 mode 冻结 (5.2784ms)
+✔ ED-04/05/06 已采用源、手改同文、候选版本、锁和来源退出 (186.3773ms)
+✔ ED-03/08/15 空值、清空、删除、排除与自由全文分开持久，真实请求编译保留独立输入 (106.3614ms)
+✔ 相同照片和块摘要不能替代来源账本；逐镜预览按组照和指定镜号编译 (95.6881ms)
+✔ 来源撤回的恢复与撤销拒绝整组，确认前换源同样零写 (144.5706ms)
+✔ 普通未建账单张的有效正文只读，无临时账本身份冲突 (11.6966ms)
+✔ 撤销本镜首个覆盖后恢复继承，之后系列修改继续作用到本镜 (43.3229ms)
+✔ 稳定段、重排、跨稿拒绝、相同文本独立和精确撤销 (52.0635ms)
+✔ S3 精确配方走原编译器一次，显式排除不影响同文手稿，更新模板须重采 (87.7798ms)
+✔ S3 单张本地试算只读取已选择的身份、样片和保留项，撤回后不再展示 (31.1571ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8655.9856

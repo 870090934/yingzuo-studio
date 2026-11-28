@@ -1,0 +1,30 @@
+{
+  "candidate": "b0b2c77c2f5ba280b6ef4b7849628bd2fbbf1c9b",
+  "workerDigest": "d95330ad559a96093b330d59a6573b2fb907daff1422b73369a435b97bb2ca98",
+  "uiDigest": "8805fc8c18371fbcc9fefec31c988a0b71e1e5a92c8d3494d31ac33b67d0f05f",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "ED-13-20-authority-revision-revokes-old-ticket-not-permitted-receipt": {
+      "passed": false,
+      "firstRevision": 1,
+      "staleUncommitted": "STALE_PREFLIGHT",
+      "originalAfterRevision": "unknown",
+      "historyIdentity": "known",
+      "sentText": "known",
+      "sentImages": "known",
+      "jobId": "3e0c877d-7006-4e50-989d-b7360a4906a3"
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "failure": {
+    "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   state: 'unknown'\n-   receipt: {\n-     action: 'generate',\n-     draftId: '3559bd88-144b-43af-8ec6-d88059570802',\n-     executionBinding: {\n-       bindingDigest: 'b74153b603fae1448ea152656621368a0b88c6d233b50d4fd85f8f2c01e5a56a',\n-       bindingId: '166eba25-650f-4df9-bb94-17e4af037b37'\n-     },\n-     frozenDraftRevision: 1,\n-     jobIds: [\n-       '3e0c877d-7006-4e50-989d-b7360a4906a3'\n-     ],\n-     operationId: 'cfb85717-2f7a-44f6-bec0-875b80794047',\n-     scope: {\n-       kind: 'single'\n-     }\n-   },\n-   state: 'recorded'\n  }\n",
+    "stack": [
+      "+ actual - expected",
+      "",
+      "  {",
+      "+   state: 'unknown'"
+    ]
+  }
+}

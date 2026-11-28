@@ -1,0 +1,63 @@
+{
+  "candidate": "caad9f7b2662bd24f1d431f2255319a955562cc0",
+  "workerDigest": "d67d15483fdb0d586904f3e444044182f191b28e2fb7a1b35a350dd980fb9b09",
+  "uiDigest": "2a1c220df15a4f44dda6860a19bfefb6150a8fab3c578c97ebda3e25b4ebed95",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "ED-16-20-official-cancel-and-selection-have-no-invalidation-message": {
+      "observed": true,
+      "ordinaryCancelClosedReview": true,
+      "writesWhileCancelling": 0,
+      "firstPreview": {
+        "op": "previewExecution",
+        "operationId": "f3d24ddd-fec6-4087-84ce-cebc83ea1c3a",
+        "bindingIssued": true
+      },
+      "requestTraceThroughCancel": [
+        {
+          "op": "describeExecution",
+          "bindingIssued": false
+        },
+        {
+          "op": "previewExecution",
+          "operationId": "f3d24ddd-fec6-4087-84ce-cebc83ea1c3a",
+          "bindingIssued": true
+        }
+      ],
+      "beforeChange": {
+        "op": "previewExecution",
+        "operationId": "bdbad670-31a8-40e6-84c6-89b45f5066c8",
+        "bindingIssued": true
+      },
+      "requestTraceThroughSelectionChange": [
+        {
+          "op": "describeExecution",
+          "bindingIssued": false
+        },
+        {
+          "op": "previewExecution",
+          "operationId": "f3d24ddd-fec6-4087-84ce-cebc83ea1c3a",
+          "bindingIssued": true
+        },
+        {
+          "op": "describeExecution",
+          "bindingIssued": false
+        },
+        {
+          "op": "previewExecution",
+          "operationId": "bdbad670-31a8-40e6-84c6-89b45f5066c8",
+          "bindingIssued": true
+        }
+      ],
+      "afterChange": {
+        "op": "previewExecution",
+        "operationId": "372d8979-8808-450d-b88f-cbadd97db64f",
+        "bindingIssued": true
+      },
+      "actualDispatches": 0
+    }
+  },
+  "chromium": "148.0.7778.96"
+}

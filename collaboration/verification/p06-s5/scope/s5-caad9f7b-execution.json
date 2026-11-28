@@ -1,0 +1,37 @@
+{
+  "candidate": "caad9f7b2662bd24f1d431f2255319a955562cc0",
+  "workerDigest": "9297d239d54e50534011ba2803dc3521dd0de54b07c2fccb7941304a09e35ca2",
+  "uiDigest": "2a1c220df15a4f44dda6860a19bfefb6150a8fab3c578c97ebda3e25b4ebed95",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "ED-08-13-17-excluded-text-frozen-request-and-original-receipt": {
+      "passed": false,
+      "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'S5 冻结之后才保存的原文 ED13\\n\\nS5 已排除的原文 ED08'\n- 'S5 冻结之后才保存的原文 ED13'\n                     ^\n",
+      "at": [
+        "    at file:///D:/YingzuoStudio/worktrees/yingzuo-p06-contract-intake/collaboration/verification/p06-s5/scope/s5-execution-live.mjs:153:14",
+        "    at async run (file:///D:/YingzuoStudio/worktrees/yingzuo-p06-contract-intake/collaboration/verification/p06-s5/scope/s5-execution-live.mjs:86:46)",
+        "    at async verify (file:///D:/YingzuoStudio/worktrees/yingzuo-p06-contract-intake/collaboration/verification/p06-s5/scope/s5-execution-live.mjs:115:3)"
+      ]
+    },
+    "ED-13-16-preflight-change-and-dispatch-guards": {
+      "passed": true,
+      "oldTicketRejected": true,
+      "ratioDiffersInBothDigests": true,
+      "wrongWindowDenied": true,
+      "withdrawnAssetDenied": true,
+      "zeroNewJobs": true
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "failure": {
+    "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'ED-08-13-17-excluded-text-frozen-request-and-original-receipt'\n+ ]\n- []\n",
+    "stack": [
+      "+ actual - expected",
+      "",
+      "+ [",
+      "+   'ED-08-13-17-excluded-text-frozen-request-and-original-receipt'"
+    ]
+  }
+}

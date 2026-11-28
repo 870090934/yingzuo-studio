@@ -1,0 +1,28 @@
+{
+  "candidate": "caad9f7b2662bd24f1d431f2255319a955562cc0",
+  "workerDigest": "9297d239d54e50534011ba2803dc3521dd0de54b07c2fccb7941304a09e35ca2",
+  "uiDigest": "2a1c220df15a4f44dda6860a19bfefb6150a8fab3c578c97ebda3e25b4ebed95",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "ED-16-canceled-review-cannot-dispatch-late-confirmation": {
+      "passed": false,
+      "normalUiCanceled": true,
+      "noDispatchOnClickCancel": true,
+      "revokedInHost": false,
+      "delayedOldSubmit": "ACCEPTED_AFTER_CANCEL",
+      "actualSubmissions": 1
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "failure": {
+    "message": "A canceled preview must not authorize a delayed copy of its submission\n\ntrue !== false\n",
+    "stack": [
+      "",
+      "true !== false",
+      "",
+      "    at verify (file:///D:/YingzuoStudio/worktrees/yingzuo-p06-contract-intake/collaboration/verification/p06-s5/scope/s5-cancel-old-ticket.mjs:45:10)"
+    ]
+  }
+}

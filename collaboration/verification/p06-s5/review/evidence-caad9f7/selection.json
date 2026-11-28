@@ -1,0 +1,69 @@
+{
+  "revision": "caad9f7b2662bd24f1d431f2255319a955562cc0",
+  "baseline": "70a7d0db98ea2e9134d8fd9ceddcd2a022d687c6",
+  "browser": "148.0.7778.96",
+  "workers": {
+    "old": "fbebcd0270d22b061202c74197a2730980855153822534363c0d831423907bab",
+    "new": "0060a4838dc100defd806c845cf29a20f45426b4516af35363e63f7eb7cc8916"
+  },
+  "steps": {
+    "selection": {
+      "slowPreviewRejected": "SCOPE_MISMATCH",
+      "sameTargetRepeatReadAccepted": true,
+      "confirmedRevision": 1,
+      "lateConfirmRejected": "SCOPE_MISMATCH",
+      "lateConfirmZeroWrites": true
+    },
+    "reverseSelection": {
+      "lateGateRejected": "SCOPE_MISMATCH",
+      "lateGateZeroWrites": true,
+      "earlyGateAccepted": false,
+      "earlyGateReceipt": "unknown",
+      "earlyGateJobId": null,
+      "earlyGateJobCountDelta": 0,
+      "localBridgeSubmissions": 0
+    },
+    "beforeService": {
+      "rejected": "SCOPE_MISMATCH",
+      "zeroWrites": true
+    },
+    "sameReverse": {
+      "sameTargetRepeatedReads": 2,
+      "jobCountDelta": 1,
+      "receiptMatched": true
+    },
+    "committedReplay": {
+      "reverseAndConfirmSameReceipt": true,
+      "changedTargetRejected": "OPERATION_MISMATCH",
+      "zeroNewJobsReceiptsAndDispatch": true
+    },
+    "normalUIReopen": {
+      "closedWhilePending": true,
+      "reopenedOriginalDraft": true,
+      "originalOperationId": "62385bea-fa8e-4083-8f01-928658f874cb",
+      "response": "SCOPE_MISMATCH",
+      "noReceiptJobOrDispatch": true,
+      "editableAfterKnownRejection": true,
+      "unsavedBufferRetained": true
+    },
+    "unknownTransport": {
+      "heldOriginalId": "d7ef04c3-aae7-427e-bdd8-f01aaad65ca1",
+      "queryUnknownRemainsPending": true,
+      "oldRejectionDoesNotClearNewId": true,
+      "noJobReceiptOrDispatch": true,
+      "unsavedBufferRetained": true
+    },
+    "lateRefusalVsNewMarker": {
+      "genuineRefusalFromOldWriter": true,
+      "laterIdPreserved": true,
+      "syntheticLaterStorageMarker": true,
+      "noJobReceiptOrDispatch": true
+    }
+  },
+  "outbound": [],
+  "errors": [],
+  "uiBundles": {
+    "new": "2a1c220df15a4f44dda6860a19bfefb6150a8fab3c578c97ebda3e25b4ebed95"
+  },
+  "status": "PASS"
+}
