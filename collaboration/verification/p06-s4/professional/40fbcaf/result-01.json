@@ -1,0 +1,21 @@
+{
+  "candidate": "40fbcaf39f309b3f6e7ae019cbcc21164bd25ab3",
+  "workerDigest": "361a86ba0eb328e03ede5f8425a188837aa55e898b2b1e51f1c2ad9a9701d42f",
+  "uiDigest": "de7e59b94e0f6e1ee0c4292ab0552c8ed841573da88833ff377b3ba2fca112dd",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "与导演讨论创作草稿": {}
+  },
+  "chromium": "148.0.7778.96",
+  "failure": {
+    "message": "locator.click: Timeout 7500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '连接本地助手', exact: true }).first()\u001b[22m\n",
+    "stack": [
+      "Call log:",
+      "\u001b[2m  - waiting for getByRole('button', { name: '连接本地助手', exact: true }).first()\u001b[22m",
+      "",
+      "    at verify (D:\\YingzuoStudio\\worktrees\\yingzuo-p06-contract-intake\\collaboration\\verification\\p06-s4\\professional\\director-browser.mjs:27:28)"
+    ]
+  }
+}
