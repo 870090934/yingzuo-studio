@@ -1,0 +1,49 @@
+✔ discovery and selection previews are zero-write, isolated from stale/send-active slots (52.2804ms)
+✔ an approved batch materializes separate image/text and uses original owner once, without enabling sending (77.4503ms)
+✖ a shared change cannot be undone through one source, and existing values have no undo ownership (40.7012ms)
+✔ changed locks, permissions and stale approvals cannot leave partial assets or replace a later draft (21.2197ms)
+✔ white and sketch targets use independent slots, and conflicting or locked keys write neither track (73.5173ms)
+✔ asset trace discloses only saved and still permitted segments and does not recreate missing records (113.8753ms)
+✔ reference permissions never grant model sending, and revocation redacts persisted history (28.6972ms)
+✔ classified ZIP checks source closure and restores only archival relationships with remapped copies (108.5369ms)
+✔ 只选整体复用原配方；双窗异号单次批准；重新打开保存及精确撤销 (91.7889ms)
+✔ 图成功文字失败，刷新/丢回包仅查原号，两份重试预览只产生一个新文字调用 (47.2437ms)
+✔ 未映射生产通道、过期来源、交接未知均不能新派发 (20.6355ms)
+✔ 未知交接仅按原尝试查回；追溯按用途返回，撤回授权后旧正文不可读 (17.2656ms)
+✔ 十类三种模式的真实宿主调度、单项回执、独立计量与来源 (359.5041ms)
+✔ 面板选项返回原值后，已发和在途的旧预检都不能重新批准 (30.2717ms)
+✔ 只读历史保留缺追溯的旧结果；移除实际源图后不能再读 (12.3632ms)
+✔ 批准入库在原事务重核选定配方、原图和来源；无关模板写入不阻断 (22.4561ms)
+✔ 原批准绑定五项身份与文档；废弃旧意图、错坐标和变价都不落尝试 (17.0009ms)
+✔ 交接待核对与取消请求均非终态；原号结算不重发，缺失用量和确认零分别持久化 (40.2265ms)
+✔ 单轨重试提交在同一事务拒绝已消费配方或来源变化，其他配方编辑不影响原轨 (15.823ms)
+✔ 原号或输出事务中止后保留真实交接状态，原尝试核回结果仅写一次 (7.0039ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 19
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4790.4752
+
+✖ failing tests:
+
+test at tests\category-reverse-actions.test.ts:1:6532
+✖ a shared change cannot be undone through one source, and existing values have no undo ownership (40.7012ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+
+  undefined !== []
+
+      at TestContext.<anonymous> (D:\YingzuoStudio\verification\p03-c-professional\30ec515\source\tests\category-reverse-actions.test.ts:115:9)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

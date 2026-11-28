@@ -1,0 +1,130 @@
+{
+  "candidate": "7fff079d11c6c78ead8a9f551232900b82eebd5e",
+  "workerDigest": "fa7f35bccea8ccb58fb34912843e40d01d01f6be2349e589b7dc3a9e1cf5cddc",
+  "uiDigest": "79a21f0fa93673f9af4f529778a813a6dbacbc1e3e417744e2062c03aef7eb64",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "uiAdopt": {
+      "passed": true,
+      "preview": "映作 / STUDIO\n确认所选处置\n专业配置采用 · 待确认\n\neyeliner\n\n→ MU_LINER_SOFT\n\n确认处置",
+      "owner": "makeup_styling",
+      "options": [
+        "MU_LINER_SOFT"
+      ],
+      "receipt": "处置回执 · 20e46232-a340-4243-b796-aacdc0e1f1a0\n专业配置采用 · 已执行\n\neyeliner\n\n→ MU_LINER_SOFT\n\n专业配置采用 eyeliner预览撤销所选处置",
+      "failedImageOffered": false,
+      "onlyOneAction": true,
+      "originalRecipePreserved": true
+    },
+    "unmapped": {
+      "passed": true,
+      "outputId": "output-unmapped",
+      "bodyHash": "79c48873284a7d7ada5ac584ece30c778da055409039757c99048f79e84a2d72",
+      "adoptable": false
+    },
+    "p06": {
+      "source": {
+        "kind": "professional",
+        "objectId": "e54b45f9-c639-4bd0-a842-0ed36c2e850f",
+        "version": "8f3884803f799bebbc816340d5c882c347760521cf92e708025b67813103c6d3",
+        "contributionKey": "makeup_styling",
+        "generation": 1
+      },
+      "paragraphId": "798d1566-90c6-47a2-8598-8c86cf46cb32-1",
+      "manualText": "手写保留：眼线仅沿外眼角延伸。",
+      "lock": true,
+      "afterOwnerUndo": {
+        "paragraphId": "798d1566-90c6-47a2-8598-8c86cf46cb32-1",
+        "locked": true,
+        "manual": "手写保留：眼线仅沿外眼角延伸。"
+      }
+    },
+    "undo": {
+      "passed": true,
+      "ownerRemoved": true,
+      "unrelatedTextStillSaved": true
+    },
+    "trace": {
+      "view": {
+        "rotated": {
+          "originalInstruction": [
+            "view"
+          ],
+          "submittedPrompt": [
+            "copy"
+          ],
+          "returnedDescription": [
+            "save-with-asset"
+          ]
+        },
+        "got": {
+          "view": [
+            "originalInstruction"
+          ],
+          "copy": [
+            "submittedPrompt"
+          ],
+          "save-with-asset": [
+            "returnedDescription"
+          ]
+        }
+      },
+      "copy": {
+        "rotated": {
+          "originalInstruction": [
+            "copy"
+          ],
+          "submittedPrompt": [
+            "save-with-asset"
+          ],
+          "returnedDescription": [
+            "view"
+          ]
+        },
+        "got": {
+          "view": [
+            "returnedDescription"
+          ],
+          "copy": [
+            "originalInstruction"
+          ],
+          "save-with-asset": [
+            "submittedPrompt"
+          ]
+        }
+      },
+      "save-with-asset": {
+        "rotated": {
+          "originalInstruction": [
+            "save-with-asset"
+          ],
+          "submittedPrompt": [
+            "view"
+          ],
+          "returnedDescription": [
+            "copy"
+          ]
+        },
+        "got": {
+          "view": [
+            "submittedPrompt"
+          ],
+          "copy": [
+            "returnedDescription"
+          ],
+          "save-with-asset": [
+            "originalInstruction"
+          ]
+        }
+      }
+    },
+    "preservation": {
+      "templates": 8,
+      "templatesHash": "3cacbe230250db42bc5e09221f81c6f5a84068fe09bf283591ad8ef7605c11b4",
+      "missingRevisionRejected": "该结果不可读取"
+    }
+  },
+  "chromium": "148.0.7778.96"
+}
