@@ -17,6 +17,7 @@ import {ProfessionalReverseAdoption} from './professional-reverse-adoption';
 import {readDirectorCatalog} from './director-profiles';
 import {directorDefinitionKey} from '../shared/director-profiles';
 import {createCodexConsult} from './codex-consult';
+import {DraftTargets} from './draft-targets';
 import {createInstalledAgent,isTrustedAgentPage} from './installed-agent';
 import {CategoryReverseHost} from './category-reverse-runtime';
 import {categoryReverseAdapter} from './category-reverse-adapter';
@@ -109,6 +110,7 @@ const portraitLook=createLookAPI(()=>readLookContext(store,workbench));
 const tokens=new Map<number,string>();
 const overlays=new OverlayStateStore(chrome.storage.local,chrome.storage.session);
 const drafts=new DraftStore(workbench);
+const draftTargets=new DraftTargets(store,()=>workbench.initialLedger());
 const legacyDraftCopy=new LegacyDraftCopy(store,workbench,async()=>(await chrome.storage.local.get('draft')).draft as WorkbenchDraft|undefined);
 const professionalReverse=new ProfessionalReverseAdoption(workbench);
 function enqueueCurrent<T>(requests:CreateRequest[],run:()=>Promise<T>,preparation=false){
@@ -217,6 +219,31 @@ const categoryOverall=new CategoryOverall(store,workbench,id=>categoryReverseHos
 const categoryActions=new CategoryReverseActions(workbench,id=>categoryReverseHost.getOutput(id));
 async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  await ready;if(String(m.op).startsWith('web.'))return web.handle(m,sender);if(!await authorized(m,sender))throw new Error('请求来源无效');
+ const targetedFields=['target','draftId','draftTarget','scope','expectedRevision','operationId'];
+ if(m.op==='draft.target'||(m.op==='draft.save'||m.op==='job.create')&&targetedFields.some(k=>Object.hasOwn(m,k)||m.request&&Object.hasOwn(m.request,k))){
+  if(!isTrustedAgentPage(sender))throw Error('DENIED');
+  const document=sender.documentId!;
+  if(m.op==='draft.target'){
+   const q=m.request;
+   switch(q?.op){
+    case 'list':return draftTargets.list();
+    case 'create':return drafts.serialize(()=>draftTargets.create(q.operationId,q.name,q.scope,q.sourceId));
+    case 'read':return draftTargets.read(q.target,document);
+    case 'close':return draftTargets.close(document);
+    case 'preview':return draftTargets.preview(q.target,q.change,document);
+    case 'check':return draftTargets.check(q.operationId,q.target);
+    default:throw Error('INVALID_REQUEST');
+   }
+  }
+  const t=m.target;
+  if(!t||!Number.isSafeInteger(t.draftRevision)||t.draftRevision<0||Object.keys(t).sort().join(',')!=='draftId,draftRevision,scope')throw Error('SCOPE_MISMATCH');
+  if(m.op==='draft.save'){
+   if(Object.keys(m).some(k=>!['portraitStudio','op','target','previewId','previewDigest','operationId'].includes(k)))throw Error('INVALID_REQUEST');
+   return draftTargets.confirm(t,m.previewId,m.previewDigest,m.operationId,document);
+  }
+  if(m.request?.kind!=='reverse'||Object.keys(m.request).length!==1||Object.keys(m).some(k=>!['portraitStudio','op','target','request','operationId'].includes(k)))throw Error('INVALID_REQUEST');
+  return enqueueCurrent([m.request],()=>draftTargets.reverse(t,m.operationId,document,jobs));
+ }
  if(m.op==='categoryReverse.request'){
   if(!isTrustedAgentPage(sender))throw Error('分类反推需要在独立工作台中打开');
   const req=m.request;

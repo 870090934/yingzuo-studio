@@ -64,6 +64,7 @@ export async function prepareAssetPurge(db:Store,id:string,legacy:DraftContext):
    boundPreparationJobs=new Set(Object.values(context.draft?.preparationJobs??{}));
    if(context.draft?.sourceId===id||inputsUse(context.draft?.inputs,id)||
       inputsUse(context.prefs.quick.inputs,id)||context.prefs.quick.modificationReferences?.some(ref=>ref.assetId===id)||
+      rows.some(row=>row.id.startsWith('p06:s1:draft:')&&(row.value as {sourceId?:string})?.sourceId===id)||
       retainedByClassified(rows,id)||retainsSeriesFinalAsset(rows,id))throw retained();
   }},
   {table:'cards',verifyAll:(cards:CharacterCard[])=>{

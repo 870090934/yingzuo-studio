@@ -53,11 +53,15 @@ export class LookDraft {
    state.pending=state.pending.filter(p=>p.worker===this.worker);return row!;
   })).value as Ledger;
  }
- async start(){
-  const existing=await this.recover();if(existing)return existing;
+ async initialLedger():Promise<Ledger>{
   const old=await this.legacy.get(['draft','prefs','colorRevision']);
   const seed:Ledger={schema:2,creationKey:crypto.randomUUID(),epoch:crypto.randomUUID(),revision:0,
    prefs:preferencesWithDefaults(old.prefs),draft:old.draft??{},colorRevision:old.colorRevision??'',journal:[],pending:[],results:[],keys:{}};
+  return seed;
+ }
+ async start(){
+  const existing=await this.recover();if(existing)return existing;
+  const seed=await this.initialLedger();
   return (await this.db.mutate('meta',lookDraftId,row=>row??{id:lookDraftId,value:seed})).value as Ledger;
  }
  // A terminal negative receipt occupies the same request key as a normal dispatch.

@@ -116,8 +116,8 @@ export class JobManager {
     owners:snapshot.inputs?.parameters?.map(b=>b.name)??[],identity:snapshot.identity?.name};
   }));
  }
- async create(request:CreateRequest,frozen?:Snapshot,guards:Parameters<Store['write']>[0]=[]):Promise<Job[]> {
-  return this.enqueueRequests([{request:clone(request),frozen:frozen&&clone(frozen),guards}]);
+ async create(request:CreateRequest,frozen?:Snapshot,guards:Parameters<Store['write']>[0]=[],bind?:QueueBinding):Promise<Job[]> {
+  return this.enqueueRequests([{request:clone(request),frozen:frozen&&clone(frozen),guards}],bind);
  }
  async createCaptured(request:CreateRequest,snapshot:Snapshot):Promise<Job[]>{
   return this.create(request,snapshot);
@@ -336,7 +336,7 @@ export class JobManager {
       job.snapshot.provider===snapshot.provider&&job.snapshot.sourceId===snapshot.sourceId);
     if(unknown){result.push(unknown);continue;}
    }
-   if(!req.forceNew){const existing=jobs.find(j=>ACTIVE_STATUSES.has(j.status)&&jobFingerprint(j.kind,j.snapshot)===jobFingerprint(req.kind,snapshot));if(existing){result.push(...jobs.filter(j=>j.groupId===existing.groupId).sort((a,b)=>a.index-b.index));continue;}}
+   if(!req.forceNew){const existing=jobs.find(j=>!j.draftTarget&&ACTIVE_STATUSES.has(j.status)&&jobFingerprint(j.kind,j.snapshot)===jobFingerprint(req.kind,snapshot));if(existing){result.push(...jobs.filter(j=>j.groupId===existing.groupId).sort((a,b)=>a.index-b.index));continue;}}
    const groupId=uid(),count=req.kind==='reverse'||snapshot.storyboard?1:snapshot.count,now=Date.now();const out:Job[]=[];
    for(let index=0;index<count;index++)out.push({id:uid(),groupId,kind:req.kind,status:'queued',stage:'排队等待',snapshot:clone(snapshot),index:snapshot.storyboard?snapshot.storyboard.position-1:index,createdAt:now,updatedAt:now,queuedAt:now,resultIds:[],characterTargetId:target?.id});
    added.push(...out);result.push(...out);jobs.push(...out);
@@ -395,6 +395,7 @@ export class JobManager {
  }
  async retry(id:string):Promise<void>{
   await this.executions.get(id);
+  if((await this.db.get('jobs',id))?.draftTarget)throw Error('请在原草稿刷新后重新确认反推');
   const j=await this.db.get('jobs',id);if(!j)throw new Error('找不到任务');if(!['failed','cancelled'].includes(j.status))throw new Error('请先核对中断任务，或等待当前任务结束');
   if(j.importedArtStyle&&snapshotArtNeedsApproval(j.snapshot))throw Error('恢复的艺术转译任务只可核对原请求。要再次生成，请在工作台重新确认范围');
   if(j.dependencies?.length&&!j.dependenciesResolved){const snapshot=await this.dependencySnapshot(j);if(!snapshot)throw new Error('本轮加工尚未完成，请等待全部依赖结果');j.snapshot=snapshot;j.dependenciesResolved=true;}
@@ -442,6 +443,7 @@ export class JobManager {
    if(j.importedArtStyle&&snapshotArtNeedsApproval(j.snapshot))throw Error('恢复的艺术转译任务只可核对原请求。要再次生成，请在工作台重新确认范围');
    if(j.snapshot.frozenLook)throw Error('人像风格任务已冻结生成通道，换通道请回工作台重新预览');
    if((j.snapshot.provider??'codex')===provider)throw new Error('请选择另一生成通道');
+   if(j.draftTarget)throw Error('请在原草稿刷新后重新确认反推');
    const previous=(await this.db.all('jobs')).find(x=>x.retryOf===id&&x.snapshot.provider===provider&&ACTIVE_STATUSES.has(x.status));if(previous)return [previous];
    const oldId=j.nativeId??j.nativeReverseId;
    if(oldId){const remote=await this.connection(j).query(oldId);if(remote.state==='done'){if(await this.settleProfessionalReply(j,remote))return [j];if(j.nativeId){if(await this.recoverCompletedImage(j,remote))return [];}else applyReverseResult(j,remote.text);}else if(!['failed','cancelled'].includes(remote.state)){j.status='interrupted';j.stage='原任务需先核对';await this.save(j);throw new Error('原任务结果尚未确认，请先核对');}}

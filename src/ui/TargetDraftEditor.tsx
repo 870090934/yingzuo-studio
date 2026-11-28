@@ -1,0 +1,88 @@
+import {useEffect,useRef,useState} from 'react';
+import type {AppState} from '../shared/types';
+import type {DraftBinding,DraftChange,DraftPreview,DraftReceipt,DraftScope,DraftTarget,DraftView} from '../shared/draft-target';
+import {isSeries} from '../shared/draft-target';
+import {rpc} from './api';
+
+type Choice=DraftTarget&{name:string};
+type Pending={operationId:string;target?:DraftTarget};
+const pendingKey='p06.s1.pending';
+const currentKey='p06.s1.current';
+function cached<T>(key:string):T|undefined{
+ try{return JSON.parse(sessionStorage.getItem(key)??'null')??undefined;}catch{return undefined;}
+}
+const request=<T,>(op:string,args:Record<string,unknown>={})=>rpc<T>('draft.target',{request:{op,...args}});
+const binding=(v:DraftBinding):DraftBinding=>({draftId:v.draftId,scope:v.scope,draftRevision:v.draftRevision});
+const address=(v:DraftTarget):DraftTarget=>({draftId:v.draftId,scope:v.scope});
+const scopeNames={single:'单张',seriesGlobal:'系列全局',seriesShot:'系列单镜',localEdit:'局部修改'};
+const messages:Record<string,string>={STALE_DRAFT:'草稿已被其他窗口修改，请先刷新核对。',SCOPE_MISMATCH:'目标已切换或失效，请重新选择。',SOURCE_STALE:'来源或计划版本已变化，请重新核对。',DENIED:'当前资料或权限已失效。',LOCKED:'正文已锁定。',SUCCESSOR:'字段已有后续修改，无法撤销。',UNDO_UNAVAILABLE:'这次操作没有可撤销的修改。',STALE_PREVIEW:'预览已失效，请重新核对。'};
+export function TargetDraftEditor({state}:{state:AppState}){
+ const [choices,setChoices]=useState<Choice[]>([]),[view,setView]=useState<DraftView>(),[name,setName]=useState('');
+ const [kind,setKind]=useState<'single'|'seriesGlobal'|'localEdit'>('single'),[parent,setParent]=useState('');
+ const [text,setText]=useState(''),[preview,setPreview]=useState<DraftPreview>(),[last,setLast]=useState<DraftReceipt>();
+ const [pending,setPending]=useState(()=>cached<Pending>(pendingKey)),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
+ const epoch=useRef(0),running=useRef(false),mounted=useRef(true);
+ function clearPending(){sessionStorage.removeItem(pendingKey);setPending(undefined);}
+ async function select(t:DraftTarget){
+  if(!mounted.current)return;const sequence=++epoch.current;setPreview(undefined);setLast(undefined);
+  const next=await request<DraftView>('read',{target:address(t)});
+  if(sequence!==epoch.current)return;
+  setView(next);setLast(next.lastChange);setText(next.text);sessionStorage.setItem(currentKey,JSON.stringify(address(next)));
+ }
+ useEffect(()=>{
+  let live=true;mounted.current=true;
+  void request<Choice[]>('list').then(async list=>{
+   if(!live)return;setChoices(list);const t=cached<DraftTarget>(currentKey);
+   if(t&&list.some(c=>c.draftId===t.draftId))await select(t);
+  }).catch(e=>{if(live)setMessage(messages[e.message]??e.message);});
+  return ()=>{live=false;mounted.current=false;++epoch.current;void request('close').catch(()=>{});};
+ },[]);
+ async function run(fn:()=>Promise<void>){
+  if(running.current)return;running.current=true;setBusy(true);setMessage('');
+  try{await fn();}catch(e){const reason=e instanceof Error?e.message:String(e);setMessage(messages[reason]??reason);}
+  finally{running.current=false;setBusy(false);}
+ }
+ async function complete(receipt:DraftReceipt){
+  if(!mounted.current)return;
+  clearPending();setChoices(await request<Choice[]>('list'));await select(receipt);if(receipt.changed&&receipt.kind==='confirm')setLast(receipt);
+  setMessage('已核对原操作 '+receipt.operationId+'，草稿修订 '+receipt.draftRevision);
+ }
+ async function write(t:DraftTarget|undefined,send:(id:string)=>Promise<DraftReceipt>){
+  if(cached<Pending>(pendingKey))return;
+  const p={target:t&&address(t),operationId:crypto.randomUUID()};
+  sessionStorage.setItem(pendingKey,JSON.stringify(p));setPending(p);
+  let receipt:DraftReceipt;
+  try{receipt=await send(p.operationId);}catch(e){
+   const reason=e instanceof Error?e.message:'';
+   if(Object.hasOwn(messages,reason)||['INVALID_REQUEST','INVALID_CREATE','INVALID_ID','SOURCE_REQUIRED','OPERATION_MISMATCH','INVALID_CHANGE'].includes(reason))clearPending();
+   throw e;
+  }
+  await complete(receipt);
+ }
+ async function prepare(change:DraftChange){
+  if(view)setPreview(await request<DraftPreview>('preview',{target:binding(view),change}));
+ }
+ const plan=state.draft.storyboard;
+ const c=state.creations.find(c=>c.id===parent);
+ const initial:DraftScope|undefined=kind==='single'?{kind}:kind==='seriesGlobal'&&plan?{kind,planId:plan.id,planRevision:plan.revision}:kind==='localEdit'&&c?{kind,creationId:c.id,baseAssetId:c.assetId}:undefined;
+ return <section aria-label="草稿与作用域"><fieldset disabled={busy||!!pending}>
+  <label>草稿名称<input value={name} maxLength={80} onChange={e=>setName(e.target.value)}/></label>
+  <label>新稿用途<select value={kind} onChange={e=>setKind(e.target.value as typeof kind)}><option value="single">单张</option><option value="seriesGlobal" disabled={!plan}>当前系列</option><option value="localEdit" disabled={!state.creations.length}>局部修改</option></select></label>
+  {kind==='localEdit'&&<label>原作品<select value={parent} onChange={e=>setParent(e.target.value)}><option value="">选择作品</option>{state.creations.map(c=><option key={c.id} value={c.id}>{c.id}</option>)}</select></label>}
+  <button disabled={!initial||!name.trim()} onClick={()=>void run(()=>write(undefined,operationId=>request('create',{operationId,name,scope:initial,sourceId:initial?.kind==='localEdit'?initial.baseAssetId:state.draft.sourceId})))}>新建草稿</button>
+  <label>打开草稿<select value={view?.draftId??''} onChange={e=>{const t=choices.find(c=>c.draftId===e.target.value);if(t)void run(()=>select(t));}}><option value="">选择草稿</option>{choices.map(c=><option key={c.draftId} value={c.draftId}>{c.name} · {scopeNames[c.scope.kind]}</option>)}</select></label>
+  {view&&<><p>{view.name} · {scopeNames[view.scope.kind]} · 修订 {view.draftRevision}</p>
+   {isSeries(view.scope)&&<label>编辑范围<select value={view.scope.kind==='seriesShot'?view.scope.shotId:''} onChange={e=>{if(!isSeries(view.scope))return;const {planId,planRevision}=view.scope,shotId=e.target.value;void run(()=>select({draftId:view.draftId,scope:shotId?{kind:'seriesShot',planId,planRevision,shotId}:{kind:'seriesGlobal',planId,planRevision}}));}}><option value="">全系列</option>{view.shots.map(id=><option key={id}>{id}</option>)}</select></label>}
+   <label>草稿正文<textarea value={text} readOnly={view.locked} onChange={e=>{setText(e.target.value);setPreview(undefined);}}/></label>
+   <button disabled={view.locked} onClick={()=>void run(()=>prepare({kind:'text',text}))}>核对正文修改</button>
+   <button onClick={()=>void run(()=>prepare({kind:'lock',locked:!view.locked}))}>{view.locked?'核对解锁':'核对锁定'}</button>
+   <button onClick={()=>void run(async()=>{const list=await request<Choice[]>('list');setChoices(list);const latest=list.find(x=>x.draftId===view.draftId);if(!latest)throw Error('DENIED');const scope=view.scope.kind==='seriesShot'&&isSeries(latest.scope)?{...view.scope,planRevision:latest.scope.planRevision}:latest.scope;await select({...latest,scope});})}>刷新草稿</button>
+   <button disabled={!view.sourceId} onClick={()=>void run(()=>write(view,operationId=>rpc('job.create',{target:binding(view),operationId,request:{kind:'reverse'}})))}>对本稿样片发起反推</button>
+   {view.history.map(j=><p key={j.jobId}>{j.jobId} · {j.status} · 修订 {j.draftRevision} <button disabled={j.status!=='done'||j.draftRevision!==view.draftRevision} onClick={()=>void run(()=>prepare({kind:'adopt',jobId:j.jobId}))}>核对采用反推</button></p>)}
+   {last?.changed&&last.kind==='confirm'&&<button onClick={()=>void run(()=>prepare({kind:'undo',originalOperationId:last.operationId}))}>核对撤销本次修改</button>}
+   {preview&&<section aria-label="确认差异"><p>原值 {String(preview.before)}</p><p>拟改为 {String(preview.after)}</p><button onClick={()=>void run(()=>write(view,operationId=>rpc('draft.save',{target:binding(preview),previewId:preview.previewId,previewDigest:preview.previewDigest,operationId})))}>确认修改</button><button onClick={()=>setPreview(undefined)}>取消修改</button></section>}
+  </>}</fieldset>
+  {pending&&<button disabled={busy} onClick={()=>void run(async()=>{const r=await request<{state:string;receipt?:DraftReceipt}>('check',pending);if(r.receipt)await complete(r.receipt);else setMessage('结果待核对。原操作 '+pending.operationId+' 尚无回执。');})}>核对原操作</button>}
+  <p role="status">{message}</p>
+ </section>;
+}

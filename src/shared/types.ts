@@ -88,6 +88,8 @@ export interface Snapshot {
 export type JobStatus = 'queued' | 'loading' | 'reversing' | 'generating' | 'done' | 'failed' | 'cancelled' | 'interrupted';
 export type ProgressPhase = 'loading' | 'reversing' | 'generating' | 'saving';
 export interface Job {
+ draftTarget?:import('./draft-target').DraftBinding;
+ draftOperationId?:string;
   professionalResult?:import('./professional-reverse').ProfessionalResult;
   /** Bounded response for readback, including protocol errors. */
   professionalRaw?:string;

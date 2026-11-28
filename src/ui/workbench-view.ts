@@ -10,7 +10,7 @@ export function selectWorkbenchView(state: AppState, favoritesOnly: boolean) {
     .sort((left, right) => right.createdAt - left.createdAt);
   const activeCount = state.jobs.filter(job => ACTIVE_STATUSES.has(job.status)).length;
   const latestReverse = state.jobs
-    .filter(job => job.reversePrompt && job.snapshot.sourceId === source?.id)
+    .filter(job => !job.draftTarget && job.reversePrompt && job.snapshot.sourceId === source?.id)
     .sort((left, right) => right.updatedAt - left.updatedAt)[0];
 
   return {currentCard, source, gallery, activeCount, latestReverse};
