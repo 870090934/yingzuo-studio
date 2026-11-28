@@ -1,0 +1,164 @@
+{
+  "candidate": "824fbfe6fea08dfb2591d8b3c711202c5c4b593c",
+  "workerDigest": "e14dd8e2028b50c4ff1b407b8547c563686bdb6c0b05ee93277047cef2fc1345",
+  "uiDigest": "3f8ffbe5c33c5e68a62464b9ad38cb82c66e1d3f15e13858e418a4989a8432a8",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "afterSave": [
+      {
+        "outputId": "dff34128-861a-4c4e-8250-8cc707e15dc5",
+        "base": 1,
+        "created": 2,
+        "copyGranted": false,
+        "returnedTextHash": null
+      },
+      {
+        "outputId": "dff34128-861a-4c4e-8250-8cc707e15dc5",
+        "base": 2,
+        "created": 3,
+        "copyGranted": false,
+        "returnedTextHash": null
+      }
+    ],
+    "optionalResponse": {
+      "historicalProjection": {
+        "view": {
+          "view": true,
+          "copy": false,
+          "save-with-asset": false
+        },
+        "copy": {
+          "view": false,
+          "copy": true,
+          "save-with-asset": false
+        },
+        "save-with-asset": {
+          "view": false,
+          "copy": false,
+          "save-with-asset": true
+        }
+      },
+      "missingInRealOfflineAdapter": true,
+      "wrongRecipeIdOrRevisionDenied": true
+    },
+    "overall": {
+      "source": "021ea0bb-aa6e-4436-b07c-0968bce87de5",
+      "identity": {
+        "outputId": "dff34128-861a-4c4e-8250-8cc707e15dc5",
+        "outputSetId": "af3be119-42b0-4f85-999f-ff04db799697",
+        "sourceId": "021ea0bb-aa6e-4436-b07c-0968bce87de5",
+        "outputRevision": 1,
+        "sourceRevision": "d4e8a9d2cc920a9aa48687eafa62a026ee771488bc0fee3e522dc7806b0793ec",
+        "track": "text",
+        "callId": "0fcac8cd-fc76-4b53-8c9a-ccda2220274d",
+        "attemptId": "4690ab8e-5ef0-450d-8b92-800b7a062f4d"
+      },
+      "batch": "d3dea6fb-8465-485c-b815-ad320bb4d950",
+      "recipe": {
+        "id": "reverse-visual-structure",
+        "revision": 1,
+        "name": "画面结构反推",
+        "variables": {
+          "精度": "标准",
+          "变体": "关闭"
+        }
+      },
+      "frozenSelection": {
+        "sourceAssetId": "021ea0bb-aa6e-4436-b07c-0968bce87de5",
+        "categories": [],
+        "globalMode": "image",
+        "overrides": {},
+        "includeOverallPrompt": true,
+        "selectedRecipe": {
+          "recipeId": "reverse-visual-structure",
+          "revision": 1,
+          "variables": {
+            "精度": "标准",
+            "变体": "关闭"
+          }
+        }
+      },
+      "originalSha256": "dd87e770ccc320507edfbd18075c25891cf6757f51436186f5078ad6c492b9b4",
+      "returnedDescriptionStatus": "not-returned",
+      "tracePurposes": {
+        "view": [
+          "originalInstruction"
+        ],
+        "copy": [
+          "submittedPrompt"
+        ],
+        "save-with-asset": []
+      },
+      "versionUse": [
+        {
+          "revision": 1,
+          "purpose": "view",
+          "textHash": "f156c5a2d8fd4b4df7f8606bc8250d86363c8ee8fece7db70fbf788153e6c421"
+        },
+        {
+          "revision": 2,
+          "purpose": "copy",
+          "textHash": "7a67e3767b9d440d471e078b92002d4332d0fe3b3315541888043856c1cc9a89"
+        },
+        {
+          "revision": 3,
+          "purpose": "view",
+          "textHash": "f156c5a2d8fd4b4df7f8606bc8250d86363c8ee8fece7db70fbf788153e6c421"
+        },
+        {
+          "revision": 3,
+          "purpose": "copy",
+          "textHash": "f156c5a2d8fd4b4df7f8606bc8250d86363c8ee8fece7db70fbf788153e6c421"
+        }
+      ],
+      "originalEqualsThird": true,
+      "savedWithoutApplying": true,
+      "jobs": 0,
+      "recipes": [
+        {
+          "id": "body-natural",
+          "version": 1,
+          "sha256": "e992be0237ccbd0b511ea586796a3e5479de38237eaa99ea0a3214b02501b926"
+        },
+        {
+          "id": "continue-camera",
+          "version": 1,
+          "sha256": "4ab9ff1b0c128440621bebfa2b01ad47ef7dc737018d7680418c45a7261669dd"
+        },
+        {
+          "id": "continue-outfit",
+          "version": 1,
+          "sha256": "5ff4475517ff4d649c3332be1efebe7941e05b3d9d684b074b2e042b74d3ec7d"
+        },
+        {
+          "id": "continue-scene",
+          "version": 1,
+          "sha256": "d2a75cd46d9730ff5f33900dc83f72af59dd0edbfe80ca26d99319ff1a20601e"
+        },
+        {
+          "id": "continue-series",
+          "version": 1,
+          "sha256": "c81823300bf117edb2337b5ca048bea3e96de04188d3092f3b7246ac617d357e"
+        },
+        {
+          "id": "reverse-detail",
+          "version": 1,
+          "sha256": "1baf6e28944899cea43702f62fa4fe983b5efa920a6617acf1654600f889cb0a"
+        },
+        {
+          "id": "reverse-photo",
+          "version": 1,
+          "sha256": "ee35c7013903434af0a1d016f0c1a9db32c53c315db2cf0f8f772a470dcccdb7"
+        },
+        {
+          "id": "reverse-visual-structure",
+          "version": 1,
+          "sha256": "13e4d0ce5783461c4f290740d0d5947348cc737e09c9d1113d86fe1355e265dd"
+        }
+      ]
+    }
+  },
+  "chromium": "148.0.7778.96"
+}
