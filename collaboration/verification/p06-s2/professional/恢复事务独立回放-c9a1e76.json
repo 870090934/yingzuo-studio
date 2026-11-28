@@ -1,0 +1,36 @@
+{
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "uiSha256": "748135f9a31047be397c9f47914bc7c07a214199292d0956d1ad940dd9953b90",
+  "workerSha256": "02b8c1afac7bcdcb0dc691926af841355fabc2fef412d20145a69a3250f4bec7",
+  "external": [],
+  "errors": [],
+  "cases": [
+    {
+      "case": "ED-05 withdrawn professional contribution",
+      "positiveRestore": true,
+      "stalePreviewRejected": 2,
+      "staleConfirmRejected": 2,
+      "failedReceipts": 0
+    },
+    {
+      "case": "ED-06 transaction abort",
+      "operationId": "ca530286-3669-43fb-a012-8f2b3c83bdd1",
+      "reason": "DRAFT_TRANSACTION_ROLLED_BACK",
+      "unchangedDraftRevision": 1
+    },
+    {
+      "case": "ED-08 masked paragraph after browser restart",
+      "paragraphId": "8f4fa5b5-0173-4adc-b0e7-a084188defe1",
+      "operationId": "936df1bb-1445-4d7b-b963-26c1b309eacd",
+      "participates": false
+    },
+    {
+      "case": "ED-15 exact free text with retained structured baseline",
+      "freeUtf16": 21,
+      "freeSha256": "1878000c745c97fa14f322c0941bde91dda1de24e4900e0e8693204d7edf9bdd",
+      "blocked": "UNMAPPED_FULL_TEXT",
+      "revision": 3
+    }
+  ],
+  "chromium": "148.0.7778.96"
+}

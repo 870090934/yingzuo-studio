@@ -1,0 +1,89 @@
+{
+  "exercise": "existing standalone workbench RPC, synthetic fixture",
+  "chromium": "148.0.7778.96",
+  "workerDigest": "6c921600ba57fcb8dfb820ceef5f049ae56238666204c4c192690c650e9afbbc",
+  "uiDigest": "5ef2a32fef8e46226a53363fe1d49c710b4aaf60727594d7c9c0b7fa33ce3dae",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "heldPlan": {
+    "id": "plan-fixture",
+    "revision": 4
+  },
+  "currentPreview": [
+    {
+      "shotId": "shot-c",
+      "position": 1
+    }
+  ],
+  "suppliedOldPlanPreview": [
+    {
+      "shotId": "shot-c",
+      "position": 3
+    }
+  ],
+  "revisionZeroRejected": true,
+  "unchanged": [
+    "draft",
+    "assets",
+    "jobs",
+    "creations"
+  ],
+  "externalRequestCount": 0,
+  "pageErrorCount": 0,
+  "s1": {
+    "sameSourceSeparateDrafts": true,
+    "oldWindow": "STALE_DRAFT",
+    "collision": "OPERATION_MISMATCH",
+    "unknownOperation": "unknown",
+    "successor": "SUCCESSOR",
+    "lateInA": "SOURCE_STALE",
+    "lateInB": "SOURCE_STALE",
+    "lateResultFixtureOnly": true,
+    "stableShotIds": [
+      "shot-c",
+      "shot-b",
+      "shot-a"
+    ],
+    "staleShot": "SOURCE_STALE",
+    "unknownShot": "SCOPE_MISMATCH",
+    "switchedShot": "SCOPE_MISMATCH",
+    "undoEffectiveText": {
+      "previewAfter": "应继承的全局正文",
+      "committedText": "应继承的全局正文",
+      "matches": true
+    },
+    "mismatchedParent": "DENIED",
+    "abortedAfterReceiptPut": true,
+    "draftAndReceiptRolledBack": true,
+    "legacyDraftAndQueueUnchanged": true,
+    "revisedChecks": {
+      "foreignAndAbsentReceiptIndistinguishable": true,
+      "manualUnderLock": true,
+      "manualUndo": "LOCKED",
+      "staleWindowTextRetainedAfterRefreshAndReload": true,
+      "currentAndLocalTextComparedBeforeConsent": true,
+      "knownRollbackRetainsBuffer": true,
+      "knownRollbackRequiresNewPreviewAndConfirmation": true,
+      "lostReplyReadsOriginalWithoutResubmit": true,
+      "unknownReplyPreservedAcrossReopen": true,
+      "expiredInFlight": "SCOPE_MISMATCH",
+      "expiredConfirmation": "STALE_PREVIEW",
+      "sameTargetRepeatReadAllowsOriginalConfirmation": true
+    },
+    "ingressChecks": {
+      "escapedSameDraft": "SCOPE_MISMATCH",
+      "queuedRoundTrip": "SCOPE_MISMATCH",
+      "rejectedJobs": 0,
+      "repeatedReadsAccepted": true,
+      "replayedSameJob": true,
+      "acceptedJobs": 1,
+      "provider": "codex",
+      "nativePermissionPresent": false,
+      "pendingAfterKnownRejection": false,
+      "sessionPendingAfterKnownRejection": false,
+      "reverseEnabledAfterKnownRejection": true,
+      "checkLeavesKnownRejectionBlocked": false,
+      "newerPendingPreserved": true,
+      "workbenchResult": "PASS"
+    }
+  }
+}

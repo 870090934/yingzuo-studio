@@ -1,0 +1,24 @@
+受测源码 839093149118e61b75453dde04fc9aa8a0f90354
+独立构建 npm.cmd run build，退出 0
+独立类型检查 npm.cmd run check，退出 0
+串行定向命令及结果
+.\node_modules\.bin\tsx.cmd --test --test-concurrency=1 tests/p06-paragraph.test.ts tests/p06-draft-target.test.ts tests/p06-legacy.test.ts tests/storyboard.test.ts tests/portrait-look-b.test.ts tests/global-agent-g2.test.ts tests/backup.test.ts
+ℹ tests 57
+ℹ suites 0
+ℹ pass 57
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7634.6635
+串行全量命令及结果
+.\node_modules\.bin\tsx.cmd --test --test-concurrency=1 tests/*.test.ts
+ℹ tests 826
+ℹ suites 0
+ℹ pass 826
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 269966.7289
+测试过程出现的 React 受控输入诊断在上版和本版全量各出现 8 次，正式浏览器复验无页面错误。

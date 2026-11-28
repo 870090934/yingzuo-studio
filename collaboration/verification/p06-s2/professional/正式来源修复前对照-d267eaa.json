@@ -1,0 +1,30 @@
+{
+  "candidate": "d267eaa4d3e1d894e6c1c1f019e1839cdf5e6001",
+  "workerDigest": "15bbb4983f06ad75f6ce47c1ca8c4ff5cf5549de905bb8dd706b3276f723332c",
+  "uiDigest": "cbdd51490da098d0da012625b87d6ea9addd2e90d344fa83f7023f78e153427f",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "P1-03_正式摄影色彩采用与撤销": {
+      "passed": false,
+      "error": "无关摄影色彩写入后的活动光影与新撤销\n+ actual - expected\n\n  {\n+   newUndo: 'SOURCE_STALE',\n+   output: 'SOURCE_STALE'\n-   newUndo: true,\n-   output: true\n  }\n",
+      "at": "AssertionError [ERR_ASSERTION]: 无关摄影色彩写入后的活动光影与新撤销\n+ actual - expected\n\n  {\n+   newUndo: 'SOURCE_STALE',\n+   output: 'SOURCE_STALE'\n-   newUndo: true,\n-   output: true\n  }\n\n    at checked (file:///D:/YingzuoStudio/worktrees/yingzuo-p06-contract-intake/collaboration/verification/p06-s2/professional/%E6%AD%A3%E5%BC%8F%E4%BA%BA%E5%83%8F%E9%A3%8E%E6%A0%BC%E6%9D%A5%E6%BA%90%E5%A4%8D%E6%A0%B8.mjs:86:14)\n    at async file:///D:/YingzuoStudio/worktrees/yingzuo-p06-contract-intake/collaboration/verification/p06-s2/professional/%E6%AD%A3%E5%BC%8F%E4%BA%BA%E5%83%8F%E9%A3%8E%E6%A0%BC%E6%9D%A5%E6%BA%90%E5%A4%8D%E6%A0%B8.mjs:95:19\n    at async record (file:///D:/YingzuoStudio/worktrees/yingzuo-p06-contract-intake/collaboration/verification/p06-s2/professional/%E6%AD%A3%E5%BC%8F%E4%BA%BA%E5%83%8F%E9%A3%8E%E6%A0%BC%E6%9D%A5%E6%BA%90%E5%A4%8D%E6%A0%B8.mjs:28:45)\n    at async verify (file:///D:/YingzuoStudio/worktrees/yingzuo-p06-contract-intake/collaboration/verification/p06-s2/professional/%E6%AD%A3%E5%BC%8F%E4%BA%BA%E5%83%8F%E9%A3%8E%E6%A0%BC%E6%9D%A5%E6%BA%90%E5%A4%8D%E6%A0%B8.mjs:74:3)\n    at async file:///D:/YingzuoStudio/worktrees/yingzuo-p06-contract-intake/collaboration/verification/p06-s2/scope/s2-browser.mjs:90:3"
+    },
+    "P1-03_正式镜头撤回再同值采用": {
+      "passed": false,
+      "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'SOURCE_STALE'\n- 'SOURCE_UNMAPPED'\n          ^\n",
+      "at": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'SOURCE_STALE'\n- 'SOURCE_UNMAPPED'\n          ^\n\n    at file:///D:/YingzuoStudio/worktrees/yingzuo-p06-contract-intake/collaboration/verification/p06-s2/professional/%E6%AD%A3%E5%BC%8F%E4%BA%BA%E5%83%8F%E9%A3%8E%E6%A0%BC%E6%9D%A5%E6%BA%90%E5%A4%8D%E6%A0%B8.mjs:118:76\n    at async record (file:///D:/YingzuoStudio/worktrees/yingzuo-p06-contract-intake/collaboration/verification/p06-s2/professional/%E6%AD%A3%E5%BC%8F%E4%BA%BA%E5%83%8F%E9%A3%8E%E6%A0%BC%E6%9D%A5%E6%BA%90%E5%A4%8D%E6%A0%B8.mjs:28:45)\n    at async verify (file:///D:/YingzuoStudio/worktrees/yingzuo-p06-contract-intake/collaboration/verification/p06-s2/professional/%E6%AD%A3%E5%BC%8F%E4%BA%BA%E5%83%8F%E9%A3%8E%E6%A0%BC%E6%9D%A5%E6%BA%90%E5%A4%8D%E6%A0%B8.mjs:105:3)\n    at async file:///D:/YingzuoStudio/worktrees/yingzuo-p06-contract-intake/collaboration/verification/p06-s2/scope/s2-browser.mjs:90:3"
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "failure": {
+    "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'P1-03_正式摄影色彩采用与撤销',\n+   'P1-03_正式镜头撤回再同值采用'\n+ ]\n- []\n",
+    "stack": [
+      "+ actual - expected",
+      "",
+      "+ [",
+      "+   'P1-03_正式摄影色彩采用与撤销',"
+    ]
+  }
+}

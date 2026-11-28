@@ -1,0 +1,95 @@
+{
+  "candidate": "e9fe21d27ebf46c300cdf26b1b3da5fbd3ca5b6c",
+  "workerDigest": "6c921600ba57fcb8dfb820ceef5f049ae56238666204c4c192690c650e9afbbc",
+  "uiDigest": "5ef2a32fef8e46226a53363fe1d49c710b4aaf60727594d7c9c0b7fa33ce3dae",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "ED-03-clear-and-late": {
+      "passed": true,
+      "explicitClearPersisted": true,
+      "lateReadFromOriginalHistory": true,
+      "cleanOutput": "no-generation-input",
+      "rejectedLate": "EDITOR_CONFLICT",
+      "explicitRestore": true
+    },
+    "ED-05-08-distinct-segment-intents": {
+      "passed": true,
+      "sameTextNewIdentity": true,
+      "sourceTextRetained": true,
+      "maskedAfterRestore": true,
+      "explicitEmptyIsNotClear": true,
+      "legacyCompilationDidNotSeedLedger": true
+    },
+    "ED-15-unmapped-full-text": {
+      "passed": true,
+      "exactCodepointsAndCRLF": true,
+      "exactOldStructure": true,
+      "unmapped": "UNMAPPED_FULL_TEXT",
+      "oldExcludedAndLockedPersist": true
+    },
+    "ED-03-08-15-workbench-buttons": {
+      "passed": true,
+      "explicitClearViaUI": true,
+      "cancelKeptRevision": true,
+      "repeatedViewsZeroWrites": true,
+      "excludedParagraphPersists": true,
+      "storedFreeTextReadableFromStructuredWithoutWrites": true
+    },
+    "ED-06-cross-window-and-reordering": {
+      "passed": true,
+      "retainedLockThroughManualEdit": true,
+      "staleError": "STALE_DRAFT",
+      "staleParagraph": "STALE_PARAGRAPH",
+      "crossDraft": "SCOPE_MISMATCH",
+      "reorderRetainedIdentity": true
+    },
+    "ED-06-workbench-conflicting-buffer": {
+      "passed": true,
+      "bufferAndPersistedTextStayedDistinct": true,
+      "comparedBeforeConsent": true,
+      "keptAfterSameImageDraftSwitchAndReload": true
+    },
+    "ED-10-series-and-local-scope-regression": {
+      "passed": true,
+      "clearedOneStableShotOnly": true,
+      "stalePlan": "SOURCE_STALE",
+      "afterReorder": "shot-c",
+      "unchangedParent": true,
+      "localCompiled": true
+    },
+    "ED-08-series-local-compilation": {
+      "passed": true,
+      "globalOutputs": 3,
+      "exactShot": "shot-a",
+      "selectedOutputCount": 1,
+      "excludedFromCompiledText": true
+    },
+    "S1-regression-undo-restores-series-inheritance": {
+      "passed": true,
+      "noLocalOverrideAfterUndo": true,
+      "followsLaterGlobalEdit": true
+    },
+    "ED-04-05-owner-projection-withdrawal": {
+      "passed": true,
+      "twoSameTextSourcesStayedDistinct": true,
+      "manualFlagOnSameText": true,
+      "untouchedSourceUpdated": true,
+      "lockGuard": "LOCKED",
+      "explicitRestoreUsesCurrentVersion": true,
+      "withdrawnManualSurvives": true
+    },
+    "ED-08-identical-text-from-another-source-ledger": {
+      "passed": true,
+      "ownLedgerCompiled": true,
+      "identicalTextDifferentLedgerRejected": "SOURCE_STALE",
+      "draftUnchanged": true
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "observations": {
+    "inheritedImmediatelyAfterUndo": true,
+    "inheritedTextAfterGlobalChange": "全局后续改版"
+  }
+}

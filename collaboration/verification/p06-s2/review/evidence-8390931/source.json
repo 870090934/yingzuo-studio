@@ -1,0 +1,66 @@
+{
+  "revision": "839093149118e61b75453dde04fc9aa8a0f90354",
+  "baseline": "70a7d0db98ea2e9134d8fd9ceddcd2a022d687c6",
+  "browser": "148.0.7778.96",
+  "workers": {
+    "old": "fbebcd0270d22b061202c74197a2730980855153822534363c0d831423907bab",
+    "new": "403eb52024d0b88bf186fc87ba411aacd0238edac28875150fb063645b4ebfa8"
+  },
+  "steps": {
+    "professional": {
+      "sameTextIndependent": true,
+      "sameTextRemainsManual": true,
+      "latestSourceProposalKeptSeparate": true,
+      "untouchedSiblingUpdated": true,
+      "explicitManualKeepsLock": true,
+      "lockedAutoRestoreRejected": "LOCKED",
+      "ownerWithdrawalKeepsHandText": true,
+      "syntheticCoarseSourceOnly": true
+    },
+    "sourceRevocation": {
+      "authoritativeLightingCount": 0,
+      "undo": {
+        "previewAccepted": false,
+        "previewError": "SOURCE_STALE"
+      },
+      "explicitRestore": {
+        "previewAccepted": false,
+        "previewError": "SOURCE_STALE"
+      },
+      "invalidActiveSourceOnEither": false
+    },
+    "sourceABA": {
+      "authorityRevisions": [
+        6,
+        7,
+        8
+      ],
+      "lightingGenerations": [
+        6,
+        7,
+        8
+      ],
+      "cameraGenerationUnchanged": true,
+      "oldUndoRefused": "SOURCE_STALE",
+      "oldRestoreRefused": "STALE_PREVIEW",
+      "noSuccessReceiptsOrWrites": true,
+      "freshUndoOfOldGenerationStillRefused": true,
+      "explicitNewGenerationViaUI": "重新采用当前来源 · lighting · 来源代次 6 → 8",
+      "stableIdRetained": true
+    },
+    "unrelated": {
+      "lightingGenerationUnchanged": true,
+      "cameraGenerationAdvanced": true,
+      "oldPreviewRequiresFreshRead": "STALE_PREVIEW",
+      "freshUndoOfOriginalLightSucceeded": true,
+      "laterSiblingEditKeptVerbatim": true,
+      "siblingRevisionAndSourceStayedUnchanged": true
+    }
+  },
+  "outbound": [],
+  "errors": [],
+  "uiBundles": {
+    "new": "cbdd51490da098d0da012625b87d6ea9addd2e90d344fa83f7023f78e153427f"
+  },
+  "status": "PASS"
+}

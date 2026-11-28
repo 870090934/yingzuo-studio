@@ -1,0 +1,78 @@
+{
+  "candidate": "839093149118e61b75453dde04fc9aa8a0f90354",
+  "workerDigest": "dc74ab6a983f409111a49210faa8046dccd88ae7e639f5aa59b6e1d28a20513f",
+  "uiDigest": "cbdd51490da098d0da012625b87d6ea9addd2e90d344fa83f7023f78e153427f",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "P1-03_正式摄影色彩采用与撤销": {
+      "passed": true,
+      "selected": [
+        "photographic_color"
+      ],
+      "lookRevision": "1.7fbd3b7072687d1d35de24cea76fa3c3265a567e0d345fa54e12e0fde16a2d0a.5de7798c2533b8852530e53f4429514b885cd2fcf97b4da8a9ed0b5f6ea5e776",
+      "receiptId": "91215d94-fa99-4deb-bba7-66b79a1ea015",
+      "undoState": "undone",
+      "watermarks": [
+        {
+          "revision": 2,
+          "lighting": 2,
+          "camera_variation": 2
+        },
+        {
+          "revision": 3,
+          "lighting": 2,
+          "camera_variation": 2
+        },
+        {
+          "revision": 4,
+          "lighting": 2,
+          "camera_variation": 2
+        }
+      ],
+      "confirmedParagraphUndoIds": [
+        "05e25cc1-ee44-4882-a387-52eff99bed63",
+        "8f7c0479-d936-4311-8d13-7163fca2297e"
+      ]
+    },
+    "P1-03_正式镜头撤回再同值采用": {
+      "passed": true,
+      "selected": [
+        "camera_variation"
+      ],
+      "receiptIds": [
+        "f8374130-eba7-406e-a99d-671f1cb935db",
+        "b2fb807c-2672-4348-b5df-f46350394641"
+      ],
+      "sameBlock": true,
+      "watermarks": [
+        {
+          "revision": 5,
+          "lighting": 2,
+          "camera_variation": 5
+        },
+        {
+          "revision": 6,
+          "lighting": 2,
+          "camera_variation": 6
+        },
+        {
+          "revision": 7,
+          "lighting": 2,
+          "camera_variation": 7
+        }
+      ],
+      "withdrawnOutput": "SOURCE_UNMAPPED",
+      "readoptedOldOutput": "SOURCE_STALE",
+      "oldConfirmations": [
+        "STALE_PREVIEW",
+        "STALE_PREVIEW"
+      ],
+      "freshUndo": "SOURCE_STALE",
+      "refusedWrites": 0,
+      "freshRestoreGeneration": 7
+    }
+  },
+  "chromium": "148.0.7778.96"
+}

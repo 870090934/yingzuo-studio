@@ -1,0 +1,48 @@
+{
+  "candidate": "839093149118e61b75453dde04fc9aa8a0f90354",
+  "workerDigest": "0a0b42b4518408cade41d1b74bdac4f2b2854a7608c356dc4550fb848e43f72a",
+  "uiDigest": "cbdd51490da098d0da012625b87d6ea9addd2e90d344fa83f7023f78e153427f",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "P1-03-real-color-apply-and-undo-preserve-lighting": {
+      "passed": true,
+      "realApply": "applied",
+      "realUndo": "undone",
+      "journalOwners": [
+        "photographic_color"
+      ],
+      "ledgerRevisions": [
+        1,
+        2,
+        3
+      ],
+      "lightingGeneration": 1,
+      "cameraGeneration": 1,
+      "lightCompiledBeforeAndAfterBoth": true,
+      "latestUndoAfterApplyAndAfterUndo": true,
+      "priorApproval": "STALE_PREVIEW"
+    },
+    "P1-03-real-camera-source-undo-and-same-value-readopt-reject-old-source": {
+      "passed": true,
+      "reapply": "applied",
+      "sameBlockBytesAfterReadoption": true,
+      "cameraGenerations": [
+        4,
+        5,
+        6
+      ],
+      "oldWhileMissing": "SOURCE_STALE",
+      "oldCompiled": "SOURCE_STALE",
+      "oldConfirm": [
+        "STALE_PREVIEW",
+        "STALE_PREVIEW"
+      ],
+      "zeroWritesOnOldTickets": true,
+      "lightGenerationUnchanged": true,
+      "newSyncAndExplicitRestoreValid": true
+    }
+  },
+  "chromium": "148.0.7778.96"
+}
