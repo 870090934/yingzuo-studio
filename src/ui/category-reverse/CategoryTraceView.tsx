@@ -8,14 +8,30 @@ type TracePurpose='view'|'copy';
 type Reader=(purpose:TracePurpose,segment?:SegmentKey)=>Promise<Segments|undefined>;
 const statusText={available:'可查看','legacy-missing':'未记录','not-returned':'未返回',unverifiable:'不可核实',restricted:'受限'} as const;
 
-export function CategoryTraceView({initial,read}:{
-  initial?:Segments;
+export function CategoryTraceView({initial,read,refreshWhileOpen=false}:{
+  refreshWhileOpen?:boolean;initial?:Segments;
   read?:Reader;
 }){
   const [segments,setSegments]=useState<Segments|undefined>(initial);
   const [notice,setNotice]=useState('');
   const [busy,setBusy]=useState(false);
   const generation=useRef(0);
+  const [expanded,setExpanded]=useState(false);
+  const reader=useRef(read);reader.current=read;
+  useEffect(()=>{
+    if(!expanded||!refreshWhileOpen)return;
+    let active=true,timer:number;
+    const refresh=async()=>{
+      const token=generation.current;
+      try{
+        const current=await reader.current?.('view');
+        if(active&&generation.current===token)setSegments(current);
+      }catch{if(active&&generation.current===token)setSegments(undefined);}
+      if(active)timer=window.setTimeout(refresh,2000);
+    };
+    timer=window.setTimeout(refresh,2000);
+    return ()=>{active=false;window.clearTimeout(timer);};
+  },[expanded,refreshWhileOpen]);
   useEffect(()=>{
     if(initial){generation.current++;setSegments(initial);setNotice('');setBusy(false);}
   },[initial]);
@@ -45,7 +61,7 @@ export function CategoryTraceView({initial,read}:{
     finally{setBusy(false);}
   }
 
-  return <details onToggle={event=>{if(event.currentTarget.open)void open();else{generation.current++;setSegments(undefined);setBusy(false);}}}>
+  return <details onToggle={event=>{setExpanded(event.currentTarget.open);if(event.currentTarget.open)void open();else{generation.current++;setSegments(undefined);setBusy(false);}}}>
     <summary>提示词查看</summary>
     {busy&&!segments&&<p role="status">正在读取…</p>}
     <dl className="metadata category-reverse-trace">{visible.map(part=><div key={part.key}>
@@ -67,7 +83,7 @@ export function CategoryOutputTrace({output,sourceAssetId}:{output:Output;source
 }
 
 export function CategoryAssetTrace({assetId,hasRecord}:{assetId:string;hasRecord:boolean}){
-  return <CategoryTraceView read={hasRecord?async (purpose,segment)=>(await categoryRequest<
+  return <CategoryTraceView refreshWhileOpen read={hasRecord?async (purpose,segment)=>(await categoryRequest<
     {outputId:string;outputRevision:number;sourceAssetId:string;trace:Segments}|null
   >({op:'asset-trace',assetId,purpose,segment}))?.trace:undefined}/>;
 }
