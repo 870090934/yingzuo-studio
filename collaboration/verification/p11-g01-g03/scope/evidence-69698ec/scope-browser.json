@@ -1,0 +1,209 @@
+{
+  "commit": "69698ecc5ddbdd22a2c2707596b701cb616e07ab",
+  "productVersion": "0.1.67.4",
+  "sessions": [
+    {
+      "stage": "source",
+      "chromium": "148.0.7778.96",
+      "worker": "f0776ca73fa9442688ab68c45c927edf04443fcb54640c2e13a6982402876909",
+      "ui": "2f2a721bff9742215744bd6dfd6488c3649898cfa1e3ddaa2c113b41376ba762",
+      "external": [],
+      "errors": []
+    },
+    {
+      "stage": "backup",
+      "chromium": "148.0.7778.96",
+      "worker": "f0776ca73fa9442688ab68c45c927edf04443fcb54640c2e13a6982402876909",
+      "ui": "2f2a721bff9742215744bd6dfd6488c3649898cfa1e3ddaa2c113b41376ba762",
+      "external": [],
+      "errors": []
+    }
+  ],
+  "checks": {
+    "G-03-normal-draft-source-and-unmapped-fields": {
+      "passed": true,
+      "normalDraftRows": [
+        {
+          "id": "p06:s1:draft:6f9dc204-d606-42ac-84b5-8cf6b0686a5c",
+          "value": {
+            "id": "6f9dc204-d606-42ac-84b5-8cf6b0686a5c",
+            "revision": 0,
+            "name": "G03 持续甲稿",
+            "scope": {
+              "kind": "single"
+            },
+            "cells": {},
+            "sourceId": "290a6732-2256-4d98-a240-9c822e9475d5",
+            "sourceVersion": 1795896933541
+          }
+        },
+        {
+          "id": "p06:s1:draft:ba36fa45-1c72-4948-b257-300aa346db8c",
+          "value": {
+            "id": "ba36fa45-1c72-4948-b257-300aa346db8c",
+            "revision": 0,
+            "name": "G03 同图乙稿",
+            "scope": {
+              "kind": "single"
+            },
+            "cells": {},
+            "sourceId": "290a6732-2256-4d98-a240-9c822e9475d5",
+            "sourceVersion": 1795896933541
+          }
+        }
+      ],
+      "orderedCurrentProjection": [
+        "290a6732-2256-4d98-a240-9c822e9475d5",
+        "1c0f96b8-0cbb-414b-bc52-475b2d622313"
+      ],
+      "noP06SlotWriter": [
+        {
+          "ok": false,
+          "error": "INVALID_CHANGE"
+        },
+        {
+          "ok": false,
+          "error": "INVALID_REQUEST"
+        }
+      ]
+    },
+    "G-03-cross-window-winner-and-old-visit": {
+      "passed": true,
+      "winner": {
+        "draftId": "6f9dc204-d606-42ac-84b5-8cf6b0686a5c",
+        "draftRevision": 1,
+        "scope": {
+          "kind": "single"
+        },
+        "operationId": "59c289d6-65c4-41b5-ae9d-a751fe7383b2",
+        "kind": "confirm",
+        "changed": true
+      },
+      "stale": {
+        "ok": false,
+        "error": "STALE_DRAFT"
+      },
+      "late": {
+        "ok": false,
+        "error": "STALE_PREVIEW"
+      },
+      "otherUnchanged": {
+        "id": "p06:s1:draft:ba36fa45-1c72-4948-b257-300aa346db8c",
+        "value": {
+          "id": "ba36fa45-1c72-4948-b257-300aa346db8c",
+          "revision": 0,
+          "name": "G03 同图乙稿",
+          "scope": {
+            "kind": "single"
+          },
+          "cells": {},
+          "sourceId": "290a6732-2256-4d98-a240-9c822e9475d5",
+          "sourceVersion": 1795896933541
+        }
+      }
+    },
+    "G-03-detach-workbench-recycle-restore-persistent-source": {
+      "passed": true,
+      "activeWorkbenchSource": "e9b73d33-5763-4bac-88c9-991b644df5d8",
+      "protectedSource": "290a6732-2256-4d98-a240-9c822e9475d5",
+      "sourceImage": {
+        "id": "290a6732-2256-4d98-a240-9c822e9475d5",
+        "blob": "c8d9700a12391b98cb11270a5e325c300a06d278a42e330f317a7c23ab1d3770",
+        "thumb": "33de8dd1a33c34884e2256847bcec769bffdce71d40aec397042cc0b3fd0d79e"
+      },
+      "removable": [
+        "1c0f96b8-0cbb-414b-bc52-475b2d622313",
+        "085829fd-5e29-4e97-b00e-8234e6d34eb3"
+      ],
+      "denied": {
+        "ok": false,
+        "error": "DENIED"
+      },
+      "refused": {
+        "ok": false,
+        "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+      },
+      "restoredReceipt": {
+        "draftId": "6f9dc204-d606-42ac-84b5-8cf6b0686a5c",
+        "draftRevision": 1,
+        "scope": {
+          "kind": "single"
+        },
+        "operationId": "59c289d6-65c4-41b5-ae9d-a751fe7383b2",
+        "kind": "confirm",
+        "changed": true
+      }
+    },
+    "G-03-purge-wins-against-delayed-original-create": {
+      "passed": true,
+      "operationId": "64104c09-fc4c-4a2d-ad8d-6dd5770ba484",
+      "purgedId": "53a415da-62a4-4358-9a46-61d8f96b6dec",
+      "rejected": {
+        "ok": false,
+        "error": "DENIED"
+      },
+      "originalReceipt": "unknown",
+      "zeroAdditionalWrites": true
+    },
+    "G-03-original-job-late-freeze-and-history": {
+      "passed": true,
+      "draftTarget": {
+        "draftId": "6f9dc204-d606-42ac-84b5-8cf6b0686a5c",
+        "scope": {
+          "kind": "single"
+        },
+        "draftRevision": 1
+      },
+      "jobId": "4d974553-a152-4228-ab0e-c487d8e033d6",
+      "nativeReverseId": "3b68b64b-f54d-408a-a2f7-30cdd07dbad3",
+      "originalReceipt": {
+        "state": "recorded",
+        "receipt": {
+          "draftId": "6f9dc204-d606-42ac-84b5-8cf6b0686a5c",
+          "scope": {
+            "kind": "single"
+          },
+          "draftRevision": 1,
+          "operationId": "0dbe536b-7a5a-4994-b9d0-2173435e75b3",
+          "kind": "reverse",
+          "changed": false,
+          "jobId": "4d974553-a152-4228-ab0e-c487d8e033d6"
+        }
+      },
+      "wrongDraft": {
+        "ok": false,
+        "error": "SOURCE_STALE"
+      },
+      "sentLocallyToStub": [
+        {
+          "key": "c8d9700a12391b98cb11270a5e325c300a06d278a42e330f317a7c23ab1d3770",
+          "role": "source"
+        }
+      ],
+      "liveWorkbenchSource": "e9b73d33-5763-4bac-88c9-991b644df5d8"
+    },
+    "G-03-v1-v3-kept-history-and-independent-draft-export-boundary": {
+      "passed": true,
+      "v1": {
+        "sha256": "6cc4a3742ce99694fe34d78db4f5718c059a93623690f40f346162842788f175",
+        "schema": 1
+      },
+      "v3": {
+        "sha256": "4a5cf907dad9e0aaabecc4867972b93fbc0241ce5b58c384e0a85b35f64c2895",
+        "schema": 3
+      },
+      "oldFormalSource": "3a27182c86419671e9ba0031e0be4a0f126cb615bd03b9fe8acfd5ab18251c09",
+      "keptOriginalJob": "4d974553-a152-4228-ab0e-c487d8e033d6",
+      "oldAttempt": "3b68b64b-f54d-408a-a2f7-30cdd07dbad3",
+      "copiedLocalJob": "3301a03d-644d-4382-9fa5-013ca135dc70",
+      "copySource": "93cab722-8e59-4602-ac04-d7976b6b7576",
+      "originalActiveDraftRowsUnchanged": true,
+      "independentDraftRestore": false,
+      "independentRead": {
+        "ok": false,
+        "error": "DENIED"
+      },
+      "formalReceipts": 4
+    }
+  }
+}

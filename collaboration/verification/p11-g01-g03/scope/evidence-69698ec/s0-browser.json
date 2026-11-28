@@ -1,0 +1,385 @@
+{
+  "commit": "69698ecc5ddbdd22a2c2707596b701cb616e07ab",
+  "productVersion": "0.1.67.4",
+  "sessions": [
+    {
+      "stage": "s0-storage",
+      "chromium": "148.0.7778.96",
+      "worker": "f0776ca73fa9442688ab68c45c927edf04443fcb54640c2e13a6982402876909",
+      "ui": "2f2a721bff9742215744bd6dfd6488c3649898cfa1e3ddaa2c113b41376ba762",
+      "external": [],
+      "errors": []
+    },
+    {
+      "stage": "s0-ledger",
+      "chromium": "148.0.7778.96",
+      "worker": "f0776ca73fa9442688ab68c45c927edf04443fcb54640c2e13a6982402876909",
+      "ui": "2f2a721bff9742215744bd6dfd6488c3649898cfa1e3ddaa2c113b41376ba762",
+      "external": [],
+      "errors": []
+    },
+    {
+      "stage": "s0-late-storage",
+      "chromium": "148.0.7778.96",
+      "worker": "f0776ca73fa9442688ab68c45c927edf04443fcb54640c2e13a6982402876909",
+      "ui": "2f2a721bff9742215744bd6dfd6488c3649898cfa1e3ddaa2c113b41376ba762",
+      "external": [],
+      "errors": []
+    },
+    {
+      "stage": "s0-late-ledger",
+      "chromium": "148.0.7778.96",
+      "worker": "f0776ca73fa9442688ab68c45c927edf04443fcb54640c2e13a6982402876909",
+      "ui": "2f2a721bff9742215744bd6dfd6488c3649898cfa1e3ddaa2c113b41376ba762",
+      "external": [],
+      "errors": []
+    },
+    {
+      "stage": "unmapped",
+      "chromium": "148.0.7778.96",
+      "worker": "f0776ca73fa9442688ab68c45c927edf04443fcb54640c2e13a6982402876909",
+      "ui": "2f2a721bff9742215744bd6dfd6488c3649898cfa1e3ddaa2c113b41376ba762",
+      "external": [],
+      "errors": []
+    }
+  ],
+  "checks": {
+    "G-03-S0-compatibility-copy-storage": {
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'main',\n+   'extraSource',\n+   'decompose',\n+   'extraDecompose',\n+   'white',\n+   'extraWhite',\n+   'sketch'\n+ ]\n- []\n\n    at compatibilityCase (file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p11-g01-g03/scope/g03-browser.mjs:471:9)\n    at async runCase (file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p11-g01-g03/scope/g03-browser.mjs:137:42)\n    at async file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p11-g01-g03/scope/g03-browser.mjs:545:47"
+    },
+    "G-03-S0-compatibility-copy-ledger": {
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'extraSource',\n+   'decompose',\n+   'extraDecompose',\n+   'white',\n+   'extraWhite',\n+   'sketch',\n+   'boundOutput'\n+ ]\n- []\n\n    at compatibilityCase (file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p11-g01-g03/scope/g03-browser.mjs:471:9)\n    at async runCase (file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p11-g01-g03/scope/g03-browser.mjs:137:42)\n    at async file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p11-g01-g03/scope/g03-browser.mjs:545:47"
+    },
+    "G-03-S0-purge-wins-against-copy-storage": {
+      "passed": true,
+      "authority": "storage",
+      "oldSource": "9882f277-4227-46a3-b284-ec834330f7d3",
+      "winningDraft": {
+        "prompt": "G03 另一窗先保存",
+        "sourceId": "6f190c64-267c-419a-9b6a-7420c23f20cd"
+      },
+      "oldRequest": {
+        "expectedDigest": "273c4637e9287b8f3b5cf6db68e84ca44b4c5b606d50a7e0bf864701ed9d305b",
+        "expectedRevision": 0
+      },
+      "reply": {
+        "ok": false,
+        "error": "旧稿已变化，请重新查看原件"
+      },
+      "storedCopy": null,
+      "zeroAdditionalWrites": true
+    },
+    "G-03-S0-purge-wins-against-copy-ledger": {
+      "passed": true,
+      "authority": "ledger",
+      "oldSource": "065ce44e-cd0e-4e24-8f33-15a9f7098173",
+      "winningDraft": {
+        "prompt": "G03 另一窗先保存",
+        "sourceId": "45158212-4429-4bbf-b351-f57614f26f67"
+      },
+      "oldRequest": {
+        "expectedDigest": "164964d3bf21970febb5ad278ec9397dd7c8da45f627e7f7503308175afefd7f",
+        "expectedRevision": 0
+      },
+      "reply": {
+        "ok": false,
+        "error": "旧稿已变化，请重新查看原件"
+      },
+      "storedCopy": null,
+      "zeroAdditionalWrites": true
+    },
+    "G-03-S1-new-draft-rejects-unmapped-fields": {
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- 'INVALID_CREATE'\n\n    at unknownCreateCase (file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p11-g01-g03/scope/g03-browser.mjs:536:9)\n    at async runCase (file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p11-g01-g03/scope/g03-browser.mjs:137:42)\n    at async file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p11-g01-g03/scope/g03-browser.mjs:547:3"
+    }
+  },
+  "compatibility": {
+    "storage": {
+      "authority": "storage",
+      "savedCopy": {
+        "id": "p06:legacy-copy:v1",
+        "value": {
+          "schema": 1,
+          "base": {
+            "authority": "storage",
+            "draft": {
+              "inputs": {
+                "decompose": false,
+                "decomposeId": "65f740eb-f47b-4011-bd03-084ea0767e4b",
+                "extraDecomposeIds": [
+                  "650b7e9b-ba2f-4bb7-81e8-5374b881c131"
+                ],
+                "extraSourceIds": [
+                  "61fd469a-d69c-4e98-a919-9ffc513634ef"
+                ],
+                "extraWhiteIds": [
+                  "c6c5c8c7-8175-43f3-a572-de7b0ef8a040"
+                ],
+                "identity": false,
+                "recipe": true,
+                "sketch": false,
+                "sketchId": "c191c8ec-78fe-4446-aed0-30fc01418b84",
+                "source": true,
+                "white": false,
+                "whiteId": "3e951f40-6d72-4c13-a240-0eece71f3041"
+              },
+              "prompt": "G03 S0 正常工作台原稿",
+              "sourceId": "c76ff0c3-99e2-4461-a66a-8c76fc266a20"
+            }
+          },
+          "baseDigest": "9e70043b027cf25cd8f9639335a383801f3a86a920fc5068445441a380cb8d2c",
+          "revision": 1,
+          "draft": {
+            "inputs": {
+              "decompose": false,
+              "decomposeId": "65f740eb-f47b-4011-bd03-084ea0767e4b",
+              "extraDecomposeIds": [
+                "650b7e9b-ba2f-4bb7-81e8-5374b881c131"
+              ],
+              "extraSourceIds": [
+                "61fd469a-d69c-4e98-a919-9ffc513634ef"
+              ],
+              "extraWhiteIds": [
+                "c6c5c8c7-8175-43f3-a572-de7b0ef8a040"
+              ],
+              "identity": false,
+              "recipe": true,
+              "sketch": false,
+              "sketchId": "c191c8ec-78fe-4446-aed0-30fc01418b84",
+              "source": true,
+              "white": false,
+              "whiteId": "3e951f40-6d72-4c13-a240-0eece71f3041"
+            },
+            "prompt": "G03 S0 正常工作台原稿",
+            "sourceId": "c76ff0c3-99e2-4461-a66a-8c76fc266a20"
+          }
+        }
+      },
+      "activeSource": "9c7cf8a4-857d-46ca-b522-28e0d14cbac5",
+      "attempts": {
+        "main": {
+          "ok": true,
+          "data": true
+        },
+        "extraSource": {
+          "ok": true,
+          "data": true
+        },
+        "decompose": {
+          "ok": true,
+          "data": true
+        },
+        "extraDecompose": {
+          "ok": true,
+          "data": true
+        },
+        "white": {
+          "ok": true,
+          "data": true
+        },
+        "extraWhite": {
+          "ok": true,
+          "data": true
+        },
+        "sketch": {
+          "ok": true,
+          "data": true
+        }
+      },
+      "visibility": true,
+      "originalHashes": {
+        "main": "e6bd93c379a1c9cfe27f4ef6e6260ce6d756d082af4ffc2d69b3a7297e51530c",
+        "extraSource": "13ed59b2b92a34e1962c15ca0c7778a86d51d55e6206a8823cd4c83bea80373c",
+        "decompose": "28d052b9f36f9895cd1ea95c0e5490c78b60865ba5a9ffcbbbaa0b5f443f19f9",
+        "extraDecompose": "9dea174769ae9eba10f09dc20a5041568c2086e41cc10c875166a3cbe5f49186",
+        "white": "1de8b8f0c6f28d75bcd4a978362d82c5fb72fa8d1646432e3437baae2e444f5a",
+        "extraWhite": "d5d8d8f4ece3611514252e7c4da93fc8471bd0f6693bc24d38491c8aefae7697",
+        "sketch": "f6a61df42645b18966bf69f94a71f55db8482f2f4a849f0bd161b0e1ad56c3c7"
+      },
+      "deletedImageSlots": [
+        "main",
+        "extraSource",
+        "decompose",
+        "extraDecompose",
+        "white",
+        "extraWhite",
+        "sketch"
+      ],
+      "tableDelta": [
+        "assets",
+        "images"
+      ],
+      "originalPreparation": null,
+      "freeAlsoPurged": true
+    },
+    "ledger": {
+      "authority": "ledger",
+      "savedCopy": {
+        "id": "p06:legacy-copy:v1",
+        "value": {
+          "schema": 1,
+          "base": {
+            "authority": "ledger",
+            "creationKey": "3dfd5667-5322-4b24-93d5-e7b555767119",
+            "draft": {
+              "inputs": {
+                "decompose": false,
+                "decomposeId": "80a274a3-ae74-4067-97ad-369be548592d",
+                "extraDecomposeIds": [
+                  "bcda75a9-7400-41e6-9431-1f56dcca58a7"
+                ],
+                "extraSourceIds": [
+                  "c451a011-2d51-4c55-a59d-0600fd485931"
+                ],
+                "extraWhiteIds": [
+                  "1db3e495-c675-49f1-b0ff-9a3e4a50bbac"
+                ],
+                "identity": false,
+                "recipe": true,
+                "sketch": false,
+                "sketchId": "99013a0a-0cdf-4476-b0a2-a7d01da85021",
+                "source": true,
+                "white": false,
+                "whiteId": "a35f4cc4-f90b-4726-bad2-29e0bffedcbc"
+              },
+              "prompt": "G03 S0 正常工作台原稿",
+              "sourceId": "fb2c1d51-21c5-413b-b91b-83f5f096a688",
+              "preparationJobs": {
+                "white": "70c61231-75fa-4630-bd72-776eecc8ac24"
+              }
+            }
+          },
+          "baseDigest": "bee1dc1a81e8dcfca3efba0d123897b7e1f4e67265dcf08657677c62e2ba2a8c",
+          "revision": 1,
+          "draft": {
+            "inputs": {
+              "decompose": false,
+              "decomposeId": "80a274a3-ae74-4067-97ad-369be548592d",
+              "extraDecomposeIds": [
+                "bcda75a9-7400-41e6-9431-1f56dcca58a7"
+              ],
+              "extraSourceIds": [
+                "c451a011-2d51-4c55-a59d-0600fd485931"
+              ],
+              "extraWhiteIds": [
+                "1db3e495-c675-49f1-b0ff-9a3e4a50bbac"
+              ],
+              "identity": false,
+              "recipe": true,
+              "sketch": false,
+              "sketchId": "99013a0a-0cdf-4476-b0a2-a7d01da85021",
+              "source": true,
+              "white": false,
+              "whiteId": "a35f4cc4-f90b-4726-bad2-29e0bffedcbc"
+            },
+            "prompt": "G03 S0 正常工作台原稿",
+            "sourceId": "fb2c1d51-21c5-413b-b91b-83f5f096a688",
+            "preparationJobs": {
+              "white": "70c61231-75fa-4630-bd72-776eecc8ac24"
+            }
+          }
+        }
+      },
+      "activeSource": "8dba0f52-ee0e-43d4-a7e9-39ab45cb20b7",
+      "attempts": {
+        "main": {
+          "ok": false,
+          "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+        },
+        "extraSource": {
+          "ok": true,
+          "data": true
+        },
+        "decompose": {
+          "ok": true,
+          "data": true
+        },
+        "extraDecompose": {
+          "ok": true,
+          "data": true
+        },
+        "white": {
+          "ok": true,
+          "data": true
+        },
+        "extraWhite": {
+          "ok": true,
+          "data": true
+        },
+        "sketch": {
+          "ok": true,
+          "data": true
+        },
+        "boundOutput": {
+          "ok": true,
+          "data": true
+        }
+      },
+      "visibility": true,
+      "originalHashes": {
+        "main": "e6bd93c379a1c9cfe27f4ef6e6260ce6d756d082af4ffc2d69b3a7297e51530c",
+        "extraSource": "13ed59b2b92a34e1962c15ca0c7778a86d51d55e6206a8823cd4c83bea80373c",
+        "decompose": "28d052b9f36f9895cd1ea95c0e5490c78b60865ba5a9ffcbbbaa0b5f443f19f9",
+        "extraDecompose": "9dea174769ae9eba10f09dc20a5041568c2086e41cc10c875166a3cbe5f49186",
+        "white": "1de8b8f0c6f28d75bcd4a978362d82c5fb72fa8d1646432e3437baae2e444f5a",
+        "extraWhite": "d5d8d8f4ece3611514252e7c4da93fc8471bd0f6693bc24d38491c8aefae7697",
+        "sketch": "f6a61df42645b18966bf69f94a71f55db8482f2f4a849f0bd161b0e1ad56c3c7",
+        "boundOutput": "87f098876910e201c2e5b436bf777012576420f3b910b43e5888576086c12bc7"
+      },
+      "deletedImageSlots": [
+        "extraSource",
+        "decompose",
+        "extraDecompose",
+        "white",
+        "extraWhite",
+        "sketch",
+        "boundOutput"
+      ],
+      "tableDelta": [
+        "assets",
+        "creations",
+        "images",
+        "jobs"
+      ],
+      "originalPreparation": {
+        "jobId": "70c61231-75fa-4630-bd72-776eecc8ac24",
+        "attempt": "49d2185d-dd48-4f83-b0ca-ed9a28811a91",
+        "resultId": "327a9d7a-7d5f-43e9-86a0-9ae16055ede1"
+      },
+      "freeAlsoPurged": true
+    }
+  },
+  "unknownCreate": {
+    "reply": {
+      "ok": true,
+      "data": {
+        "kind": "create",
+        "operationId": "2bfb3f98-fe48-4375-bc10-f23047076056",
+        "draftId": "ff97b3b7-bf49-4f60-94aa-f4c507505b4d",
+        "draftRevision": 0,
+        "scope": {
+          "kind": "single"
+        },
+        "changed": true
+      }
+    },
+    "original": {
+      "state": "recorded",
+      "receipt": {
+        "kind": "create",
+        "operationId": "2bfb3f98-fe48-4375-bc10-f23047076056",
+        "draftId": "ff97b3b7-bf49-4f60-94aa-f4c507505b4d",
+        "draftRevision": 0,
+        "scope": {
+          "kind": "single"
+        },
+        "changed": true
+      }
+    },
+    "changedTables": [
+      "meta"
+    ]
+  }
+}
