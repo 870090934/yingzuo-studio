@@ -96,20 +96,101 @@ try {
  await setLight(true);
  const synced=(await change(intent({action:'sync'}))).state;
  const light=synced.editor.paragraphs.find(p=>p.source.contributionKey==='lighting');
- const removed=await change(intent({action:'remove',paragraphId:light.paragraphId,expectedRevision:light.paragraphRevision}));
+ const removeLight=p=>change(intent({action:'remove',paragraphId:p.paragraphId,expectedRevision:p.paragraphRevision}));
+ const firstRemoval=await removeLight(light);
+ const continuous=(await change({kind:'undo',originalOperationId:firstRemoval.receipt.operationId})).state.editor.paragraphs.find(p=>p.paragraphId===light.paragraphId);
+ assert.equal(continuous.state,'active');assert.deepEqual(continuous.source,light.source);
+ const secondRemoval=await removeLight(continuous);
+ const continuousTomb=secondRemoval.state.editor.paragraphs.find(p=>p.paragraphId===light.paragraphId);
+ const continuousRestore=(await change(intent({action:'restore',paragraphId:continuousTomb.paragraphId,expectedRevision:continuousTomb.paragraphRevision}))).state.editor.paragraphs.find(p=>p.paragraphId===light.paragraphId);
+ assert.deepEqual(continuousRestore.source,light.source);
+ const removed=await removeLight(continuousRestore);
  const hidden=removed.state.editor.paragraphs.find(p=>p.paragraphId===light.paragraphId);
  const restore=intent({action:'restore',paragraphId:hidden.paragraphId,expectedRevision:hidden.paragraphRevision});
- for(const c of [restore,{kind:'undo',originalOperationId:removed.receipt.operationId}]){
-  await setLight(true);
-  const held=await stage(one,removed.state,c);
-  await setLight(false);const id=crypto.randomUUID();
-  assert.equal((await commit(one,removed.state,held,id)).error,'SOURCE_STALE');
-  assert.equal((await send(one,'draft.target',{request:{op:'preview',target:bind(removed.state),change:c}})).error,'SOURCE_STALE');
-  assert.deepEqual((await view()).editor,removed.state.editor);
+ const undo={kind:'undo',originalOperationId:removed.receipt.operationId};
+ const changes=[restore,undo];
+ const pending=await Promise.all(changes.map(c=>stage(one,removed.state,c)));
+ async function assertRefused(index,expected){
+  const id=crypto.randomUUID();
+  const result=await commit(one,removed.state,pending[index],id);
+  assert.match(result.error,expected);
   assert.deepEqual(await req(one,'check',{operationId:id,target:addr(draft)}),{state:'unknown'});
+  assert.deepEqual(await view(),removed.state);
  }
- await setLight(true);assert.equal((await change(restore)).state.editor.paragraphs.find(p=>p.paragraphId===light.paragraphId).state,'active');
- evidence.cases.push({case:'ED-05 withdrawn professional contribution',positiveRestore:true,stalePreviewRejected:2,staleConfirmRejected:2,failedReceipts:0});
+ await setLight(false);
+ for(const [i,c] of changes.entries()){
+  await assertRefused(i,/^SOURCE_STALE$/);
+  assert.equal((await send(one,'draft.target',{request:{op:'preview',target:bind(removed.state),change:c}})).error,'SOURCE_STALE');
+ }
+ await setLight(true);
+ for(const i of changes.keys())await assertRefused(i,/^(SOURCE_STALE|STALE_PREVIEW)$/);
+ assert.equal((await send(one,'draft.target',{request:{op:'preview',target:bind(removed.state),change:undo}})).error,'SOURCE_STALE');
+ const rebound=(await change(restore)).state.editor.paragraphs.find(p=>p.paragraphId===light.paragraphId);
+ assert.equal(rebound.state,'active');assert.equal(rebound.originalText,light.originalText);
+ assert.ok(rebound.source.generation>light.source.generation);
+ evidence.cases.push({case:'ED-05 same bytes withdrawn and readopted',oldGeneration:light.source.generation,newGeneration:rebound.source.generation,staleApprovalsRejected:4,continuousUndoAndRestore:true,freshRestoreConfirmed:true,failedReceipts:0});
+
+ await openDialog(one);
+ const outputDraft=await create(one,'本地有效正文失效');
+ if(await btn(one,'查看段落').isVisible())await btn(one,'查看段落').click();
+ const markers=['甲段预览标记','乙段有效标记'];
+ for(const [i,marker] of markers.entries()){
+  await one.getByLabel('新增段落正文').fill(marker);
+  await btn(one,'核对新增段落').click();await btn(one,'确认修改').click();
+  await waitFor(async()=>(await read(one,outputDraft)).editor.paragraphs.length>=i+1);
+ }
+ const output=one.locator('pre[aria-label="本地有效正文"]');
+ await btn(one,'查看本地有效正文').click();
+ await waitFor(async()=>(await output.textContent()).includes(markers[1]));
+ assert.ok((await output.textContent()).includes(markers[0]));
+ const firstGroup=one.getByRole('group',{name:/段落 1 · 修订/});
+ await firstGroup.getByRole('button',{name:'排除此段',exact:true}).click();await btn(one,'确认修改').click();
+ await waitFor(async()=>!(await read(one,outputDraft)).editor.paragraphs[0].participates);
+ await waitFor(async()=>(await output.textContent())==='');
+ await btn(one,'查看本地有效正文').click();
+ await waitFor(async()=>(await output.textContent()).includes(markers[1]));
+ assert.ok(!(await output.textContent()).includes(markers[0]));
+
+ // Deliver an old successful worker reply after a different window changes the real host.
+ two=await context.newPage();await two.goto(url);
+ const currentHost=(await ok(two,'state')).draft;
+ assert.ok((await ok(two,'draft.save',{...currentHost,inputs:{...currentHost.inputs,parameters:[]},expectedDraft:currentHost})).saved);
+ await waitFor(async()=>(await output.textContent())==='');
+ await one.evaluate(()=>{
+  const original=chrome.runtime.sendMessage.bind(chrome.runtime);
+  globalThis.delayOutput=true;
+  chrome.runtime.sendMessage=async(...args)=>{
+   const reply=await original(...args);
+   if(globalThis.delayOutput&&args[0]?.op==='draft.target'&&args[0]?.request?.op==='output'){
+    globalThis.delayOutput=false;
+    await new Promise(resolve=>{globalThis.releaseOutput=resolve;});
+   }
+   return reply;
+  };
+ });
+ await btn(one,'查看本地有效正文').click();await one.waitForFunction(()=>!!globalThis.releaseOutput);
+ const draftBefore=(await ok(two,'state')).draft;
+ const inputs={...draftBefore.inputs,parameters:currentHost.inputs.parameters};
+ assert.ok((await ok(two,'draft.save',{...draftBefore,inputs,expectedDraft:draftBefore})).saved);
+ await one.evaluate(()=>globalThis.releaseOutput());
+ await one.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+ assert.equal(await output.textContent(),'');
+ await btn(one,'查看本地有效正文').click();
+ await waitFor(async()=>(await output.textContent()).includes(markers[1]));
+ assert.ok(!(await output.textContent()).includes(markers[0]));
+ const secondGroup=one.locator('legend').filter({hasText:/^段落 2 · 修订/}).locator('..');
+ const dirty='第二段尚未提交的手稿';
+ await secondGroup.getByRole('textbox').fill(dirty);
+ const currentTarget=await read(two,outputDraft);
+ const secondRow=currentTarget.editor.paragraphs[1];
+ const remoteDiff=await stage(two,currentTarget,intent({action:'participate',paragraphId:secondRow.paragraphId,expectedRevision:secondRow.paragraphRevision,value:false}));
+ const remoteResult=await commit(two,currentTarget,remoteDiff,crypto.randomUUID());
+ assert.ok(remoteResult.ok,remoteResult.error);
+ await waitFor(async()=>(await output.textContent())==='');
+ assert.equal(await secondGroup.getByRole('textbox').inputValue(),dirty);
+ const fromHost=await read(two,outputDraft);
+ assert.equal(fromHost.editor.paragraphs[1].currentText,markers[1]);
+ evidence.cases.push({case:'ED-08 opened output and delayed successful reply',crossWindowTargetChange:true,dirtyBufferRetained:true,excludedMarker:markers[0],retainedMarker:markers[1],clearedAfterCommit:true,clearedAfterSecondWindowChangedSource:true,oldReplyAfterHostWriteDiscarded:true,explicitRecalculation:true});
  assert.equal((await ok(one,'state')).jobs.length,0);
  evidence.cases.push({case:'ED-06 transaction abort',operationId:failedId,reason:rejected.error,unchangedDraftRevision:first.draftRevision},
   {case:'ED-08 masked paragraph after browser restart',paragraphId:basis.paragraphId,operationId:receipt.operationId,participates:false},
