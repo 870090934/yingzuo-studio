@@ -1,3 +1,5 @@
+import {executionOperationKey,type StoredExecution} from './draft-execution';
+import type {ExecutionAdapter} from './p06-execution-adapter';
 import type {DraftScope,DraftTarget,DraftBinding,DraftView,DraftChange,DraftReceipt,DraftPreview} from '../shared/draft-target';
 import {isSeries} from '../shared/draft-target';
 import {draftSignature} from '../shared/draft-comparison';
@@ -74,7 +76,7 @@ export class DraftTargets {
  private adviceReceipts=new Map<string,{document:string;authority:DraftAuthority}>();
  cancelPreview(document:string,id:string){if(this.previews.get(id)?.document===document)this.previews.delete(id);}
  private active=new Map<string,{key:string;verified:boolean}>();
- constructor(private db:Store,private initialLedger:()=>Promise<Ledger>){}
+ constructor(private db:Store,private initialLedger:()=>Promise<Ledger>,private executionPolicy?:ExecutionAdapter){}
  private async row(draftId:string){
   const d=(await this.db.get('meta',draftKey(id(draftId))))?.value as RecordDraft|undefined;
   if(!d)fail('DENIED');return d;
@@ -230,8 +232,29 @@ export class DraftTargets {
    if(!j||j.kind!=='reverse'||!j.reversePrompt||j.status!=='done'||j.snapshot.sourceId!==d.sourceId||j.draftTarget?.draftId!==d.id||!equal(j.draftTarget.scope,scope)||requireInitialRevision&&j.draftTarget.draftRevision!==d.revision)fail('SOURCE_STALE');
    return j;
   };
-  const j=check(original);const op=j.draftOperationId&&await this.operation(j.draftOperationId);
-  if(!op||op.receipt.kind!=='reverse'||op.receipt.jobId!==j.id||op.receipt.draftRevision!==j.draftTarget!.draftRevision||op.receipt.draftId!==d.id||!equal(op.receipt.scope,scope))fail('SOURCE_STALE');
+  const j=check(original);
+  if(j.execution){
+   const execution=j.execution,operation=j.draftOperationId;
+   const returned=execution.reverseResult;
+   if(!operation||operation!==execution.operationId||!returned||returned.text!==j.reversePrompt||
+      returned.attemptId!==execution.plannedAttemptId||returned.attemptId!==j.nativeReverseId)fail('SOURCE_STALE');
+   const key=executionOperationKey(operation);
+   const permit=()=>{
+    if(!this.executionPolicy||this.executionPolicy.domain!==execution.domain||!this.executionPolicy.history(j)?.fields.includes('jobIdentity'))fail('DENIED');
+   };
+   const verify=(value:unknown)=>{
+    permit();
+    const entry=value as StoredExecution|undefined,receipt=entry?.receipt;
+    if(!receipt||entry?.domain!==execution.domain||entry.revision!==execution.revision||
+       receipt.action!==execution.action||receipt.operationId!==operation||!receipt.jobIds.includes(j.id)||
+       receipt.draftId!==d.id||receipt.frozenDraftRevision!==j.draftTarget!.draftRevision||!equal(receipt.scope,scope))fail('SOURCE_STALE');
+   };
+   verify((await this.db.get('meta',key))?.value);
+   guards.push({table:'meta',id:key,update:row=>verify(row?.value),beforeCommit:permit});
+  }else{
+   const op=j.draftOperationId&&await this.operation(j.draftOperationId);
+   if(!op||op.receipt.kind!=='reverse'||op.receipt.jobId!==j.id||op.receipt.draftRevision!==j.draftTarget!.draftRevision||op.receipt.draftId!==d.id||!equal(op.receipt.scope,scope))fail('SOURCE_STALE');
+  }
   guards.push({table:'jobs',id:jobId,update:r=>{if(!equal(check(r),j))fail('SOURCE_STALE');}});
   return {source:{kind:'reverse',objectId:j.id,contributionKey:'prompt',version:await sha256(new TextEncoder().encode(j.reversePrompt!))},text:j.reversePrompt!};
  }

@@ -33,7 +33,10 @@ async function page(body:string,initialState:unknown={},url='https://extension.t
  const settle=async()=>{await new Promise(r=>setTimeout(r,20));};await settle();await settle();
  const query=(selector:string)=>{const element=w.document.querySelector(selector);assert.ok(element,`Missing element: ${selector}`);return element as any;};
  const input=async(selector:string,value:string)=>{const el=query(selector);const proto=el.tagName==='TEXTAREA'?w.HTMLTextAreaElement.prototype:w.HTMLInputElement.prototype;Object.getOwnPropertyDescriptor(proto,'value')!.set!.call(el,value);el.dispatchEvent(new w.Event('input',{bubbles:true}));await settle();};
- const click=async(selector:string)=>{query(selector).click();await settle();};
+ const click=async(selector:string)=>{
+  await waitForUiState(()=>!!w.document.querySelector(selector),'Missing element: '+selector);
+  query(selector).click();await settle();
+ };
  const select=async(selector:string,value:string)=>{const el=query(selector);el.value=value;el.dispatchEvent(new w.Event('change',{bubbles:true}));await settle();};
  const attach=async(selector:string='input[type="file"]')=>{const picker=query(selector);Object.defineProperty(picker,'files',{configurable:true,value:[new w.File(['unit-test-image'],'附件.png',{type:'image/png'})]});picker.dispatchEvent(new w.Event('change',{bubbles:true}));await settle();await settle();};
  return {w,calls,query,input,click,select,attach,settle,intervalDelays:()=>[...intervals.values()],requestCapture:(kind='quick',sender={id:'unit-test'},target='this-page')=>{let response:any;for(const listener of listeners)listener({portraitStudio:1,event:'quick-capture-settings',kind,target},sender,value=>{response=value;});return response;},holdUpload:()=>{uploadGate=new Promise<void>(resolve=>{releaseUpload=resolve;});},releaseUpload:()=>releaseUpload?.(),holdJob:()=>{jobGate=new Promise<void>(resolve=>{releaseJob=resolve;});},releaseJob:()=>releaseJob?.(),setJobResponse:(value:unknown[])=>{jobResponse=value;},value:()=>JSON.parse(query('output').textContent),changed:async(next:unknown)=>{state=next;for(const listener of listeners)listener({portraitStudio:1,event:'changed'});await settle();},close:()=>w.happyDOM.close()};
@@ -171,8 +174,11 @@ test('reference picker rejects multiple images, preserves text paste and ignores
   assert.equal(p.calls.some(c=>c.op==='asset.add'||c.op==='draft.save'),false);
   Object.defineProperty(p.w.navigator,'clipboard',{configurable:true,value:{read:async()=>{throw new Error('denied');}}});
   await p.click('[aria-label="粘贴线稿参考"]');assert.match(p.query('.reference-picker [role="alert"]').textContent,/Ctrl\+V/);
-  p.holdUpload();paste([file]);paste([file]);await p.settle();assert.equal(p.calls.filter(c=>c.op==='asset.add').length,1);
-  p.releaseUpload();await p.settle();await p.settle();assert.equal(p.query('[aria-label="使用线稿参考"]').checked,true);
+  p.holdUpload();paste([file]);paste([file]);
+  await waitForUiState(()=>p.calls.some(c=>c.op==='asset.add'),'Paste upload did not reach the asset store');
+  assert.equal(p.calls.filter(c=>c.op==='asset.add').length,1);
+  p.releaseUpload();
+  await waitForUiState(()=>!!p.query('[aria-label="使用线稿参考"]').checked,'Pasted sketch did not become active');
   assert.equal(p.calls.some(c=>c.op==='job.create'||c.op==='job.prepare'),false);
  }finally{p.releaseUpload();await p.close();}
 });

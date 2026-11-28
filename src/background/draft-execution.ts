@@ -18,10 +18,11 @@ type Controls=ExecutionCapture['controls'];
 export interface ExecChoice {action:ExecutionAction;outputs:PreparationKind[];shotIds:string[];controls?:Controls}
 type Stage={stage:string;snapshot:Snapshot;index:number;hash:string;evidence:FrozenEvidence};
 type Receipt={operationId:string;executionBinding:ExecutionKey;action:ExecutionAction;draftId:string;frozenDraftRevision:number;scope:DraftBinding['scope'];jobIds:string[]};
-type Stored={basis:unknown;receipt:Receipt;signature:string;domain:string;revision:number};
+export type StoredExecution={basis:unknown;receipt:Receipt;signature:string;domain:string;revision:number};
+const opKey=executionOperationKey;
 const json=<T>(value:T):T=>JSON.parse(JSON.stringify(value));
 const same=(a:unknown,b:unknown)=>draftSignature(a)===draftSignature(b);
-function opKey(id:string){
+export function executionOperationKey(id:string){
  if(typeof id!=='string'||!/^[-a-zA-Z0-9_]{1,100}$/.test(id))throw Error('INVALID_REQUEST');
  return 'p06:execution:'+id;
 }
@@ -47,7 +48,13 @@ export class DraftExecution{
   validateChoice(c,target);
   const guards:Writes=[];
   // Catalogs may be edited independently of the target draft. Compare the same read-set at enqueue.
-  for(const table of ['templates','cards','creations'] as const){
+  // The generator reads a specific parent only for an edit. Completing an independent job may add a creation.
+  if(target.scope.kind==='localEdit'){
+   const parentId=target.scope.creationId;
+   const parent=await this.db.get('creations',parentId);
+   guards.push({table:'creations',id:parentId,update:row=>{if(!same(row,parent))throw Error('STALE_PREFLIGHT');}});
+  }
+  for(const table of ['templates','cards'] as const){
    const baseline=draftSignature(await this.db.all(table));
    guards.push({table,verifyAll:rows=>{if(draftSignature(rows)!==baseline)throw Error('STALE_PREFLIGHT');}});
   }
@@ -142,7 +149,7 @@ export class DraftExecution{
  }
  async check(operationId:string,target:DraftTarget,doc:string,v:()=>void){
   await this.targets.selectedRevision(target,doc,v);
-  const stored=(await this.db.get('meta',opKey(operationId)))?.value as Stored|undefined;
+  const stored=(await this.db.get('meta',opKey(operationId)))?.value as StoredExecution|undefined;
   v();
   const unknown={state:'unknown'} as const;
   if(!stored||!this.policy||stored.domain!==this.policy.domain)return unknown;
@@ -164,7 +171,7 @@ export class DraftExecution{
   const existing=async()=>{
    const found=await this.check(i.operationId,i,doc,v);
    if(found.state!=='recorded')return;
-   const entry=(await this.db.get('meta',id))!.value as Stored;
+   const entry=(await this.db.get('meta',id))!.value as StoredExecution;
    if(entry.signature!==signature||!same(entry.receipt.executionBinding,key))throw Error('OPERATION_MISMATCH');
    v();return found.receipt;
   };
@@ -193,7 +200,7 @@ export class DraftExecution{
    receipt={operationId:i.operationId,executionBinding:key,action:i.action,draftId:i.draftId,scope:i.scope,frozenDraftRevision:i.expectedRevision,jobIds:rows.map(j=>j.id)};
    return [...r.guards,{table:'meta',id,beforeCommit:()=>{check();if(!r.permission())throw Error('DENIED');},update:current=>{
     check();if(!r.permission())throw Error('DENIED');if(current)throw Error('OPERATION_USED');
-    return {id,value:{basis:ticket.basis,receipt:receipt!,signature,domain:this.policy!.domain,revision:ticket.revision} satisfies Stored};
+    return {id,value:{basis:ticket.basis,receipt:receipt!,signature,domain:this.policy!.domain,revision:ticket.revision} satisfies StoredExecution};
    }}];
   };
   try{

@@ -115,7 +115,7 @@ const portraitLook=createLookAPI(()=>readLookContext(store,workbench));
 const tokens=new Map<number,string>();
 const overlays=new OverlayStateStore(chrome.storage.local,chrome.storage.session);
 const drafts=new DraftStore(workbench);
-const draftTargets=new DraftTargets(store,()=>workbench.initialLedger());
+const draftTargets=new DraftTargets(store,()=>workbench.initialLedger(),executionAdapter);
 const draftAdvisory=new DraftAdvisory(draftTargets);
 const draftExecution=new DraftExecution(store,draftTargets,jobs,executionAdapter);
 const legacyDraftCopy=new LegacyDraftCopy(store,workbench,async()=>(await chrome.storage.local.get('draft')).draft as WorkbenchDraft|undefined);

@@ -28,19 +28,19 @@ async function setup(){
  const draft={sourceId:'img',inputs:{source:true,identity:false,recipe:true,decompose:false,white:false}};
  const work=new LookDraft(db,{get:async()=>({draft,prefs}),set:async()=>{}});
  await db.put('meta',{id:lookDraftId,value:await work.initialLedger()});
- const targets=new DraftTargets(db,()=>work.initialLedger());
- const created=await targets.create('new','合成',{kind:'single'},'img');
- const doc='test-tab',visit=()=>targets.capture(doc);
- const {draftId,scope,draftRevision}=await targets.read(created,doc);const old={draftId,scope,draftRevision};
- const p=await targets.preview(old,{kind:'text',text:'合成微光'},doc);
- const changed=await targets.confirm(old,p.previewId,p.previewDigest,'text',doc);
- const target={draftId:changed.draftId,scope:changed.scope,draftRevision:changed.draftRevision};
  const requests:NativeJob[]=[];
  const bridge:JobBridge={upload:async()=>'image',download:async()=>blob,cancel:async id=>({id,kind:'generate',state:'cancelled',stage:'',createdAt:0}),
   submit:async(id,kind,prompt,refs)=>{const j:NativeJob={id,kind,state:'done',stage:'',createdAt:0,text:'合成反推',inputRoles:refs};requests.push(j);return j;},
   query:async id=>requests.find(j=>j.id===id)!};
  const policy:ExecutionAdapter={domain:'mock',revision:1,bridge,model:s=>'local-'+s,allow:()=>true,
   history:()=>({fields:historyFields,ordinal:true,count:true,role:true,coverage:true,evidenceRef:true,images:()=>true})};
+ const targets=new DraftTargets(db,()=>work.initialLedger(),policy);
+ const created=await targets.create('new','合成',{kind:'single'},'img');
+ const doc='test-tab',visit=()=>targets.capture(doc);
+ const {draftId,scope,draftRevision}=await targets.read(created,doc);const old={draftId,scope,draftRevision};
+ const p=await targets.preview(old,{kind:'text',text:'合成微光'},doc);
+ const changed=await targets.confirm(old,p.previewId,p.previewDigest,'text',doc);
+ const target={draftId:changed.draftId,scope:changed.scope,draftRevision:changed.draftRevision};
  const jobs=new JobManager(db,bridge,async()=>prefs,undefined,undefined,policy);
  const ex=new DraftExecution(db,targets,jobs,policy);
  async function preview(id:string,choice:ExecChoice={action:'generate',outputs:[],shotIds:[]}){
@@ -82,6 +82,40 @@ test('receipt reads use current history rights and retain the original execution
  const restricted=new DraftExecution(db,targets,jobs,{...updatedPolicy,history:()=>undefined});
  assert.deepEqual(await restricted.check('confirmed',target,doc,visit()),{state:'unknown'});
  assert.equal((await db.all('jobs')).length,1);
+});
+test('a completed preparation reverse can be explicitly adopted only by its original draft',async()=>{
+ const {ex,db,doc,target,targets,preview,visit,policy}=await setup();
+ const ticket=await preview('capture',{action:'prepare',outputs:['reverse'],shotIds:[]});
+ const receipt=await ex.submit(ticket.i,ticket.key,doc,visit());
+ const [jobId]=receipt.jobIds;
+ for(let n=0;n<100&&(await db.get('jobs',jobId))?.status!=='done';n++)await new Promise(resolve=>setTimeout(resolve,10));
+ const other=await targets.create('other','乙',{kind:'single'},'img');
+ const neighbor=await targets.read(other,doc);
+ await assert.rejects(targets.preview({draftId:neighbor.draftId,draftRevision:neighbor.draftRevision,scope:neighbor.scope},{kind:'adopt',jobId},doc),/SOURCE_STALE/);
+ assert.equal((await targets.read(target,doc)).text,'合成微光');
+ const plan=await targets.preview(target,{kind:'adopt',jobId},doc);
+ const history=policy.history;
+ policy.history=()=>undefined;
+ await assert.rejects(targets.confirm(target,plan.previewId,plan.previewDigest,'withheld',doc),/DENIED/);
+ policy.history=history;
+ const fresh=await targets.preview(target,{kind:'adopt',jobId},doc);
+ await targets.confirm(target,fresh.previewId,fresh.previewDigest,'accepted',doc);
+ assert.equal((await targets.read(target,doc)).text,'合成反推');
+});
+test('completing an independent creation during a single-shot confirmation preserves the valid intent',async()=>{
+ const {ex,db,doc,preview,visit}=await setup();
+ const {i,key}=await preview('single-reference',{action:'prepare',outputs:['reverse'],shotIds:[]});
+ const write=db.write.bind(db);
+ let added=false;
+ db.write=async(ops,opts)=>{
+  if(!added&&ops.some(op=>op.table==='jobs')){
+   added=true;
+   await write([{table:'creations',value:{id:'other-work',assetId:'other-image',jobId:'another-job'}}]);
+  }
+  return write(ops,opts);
+ };
+ assert.equal((await ex.submit(i,key,doc,visit())).jobIds.length,1);
+ assert.equal(added,true);
 });
 test('canceling the preview invalidates the host ticket and leaves the queue empty',async()=>{
  const {ex,db,doc,preview,visit}=await setup();
