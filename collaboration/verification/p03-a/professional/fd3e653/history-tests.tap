@@ -1,0 +1,27 @@
+✔ 只选整体复用原配方；双窗异号单次批准；重新打开保存及精确撤销 (31.5696ms)
+✔ 图成功文字失败，刷新/丢回包仅查原号，两份重试预览只产生一个新文字调用 (10.9944ms)
+✔ 未映射生产通道、过期来源、交接未知均不能新派发 (5.27ms)
+✔ 未知交接仅按原尝试查回；追溯按用途返回，撤回授权后旧正文不可读 (4.7798ms)
+✔ 十类三种模式的真实宿主调度、单项回执、独立计量与来源 (97.8287ms)
+✔ 面板选项返回原值后，已发和在途的旧预检都不能重新批准 (6.823ms)
+✔ 只读历史保留缺追溯的旧结果；移除实际源图后不能再读 (4.0926ms)
+✔ existing custom reverse exact prompt and fingerprint stay byte-identical (6.645ms)
+✔ codex independently analyzes only one main image and retains a separate result (58.565ms)
+✔ chatgpt independently analyzes only one main image and retains a separate result (30.6048ms)
+✔ evolink independently analyzes only one main image and retains a separate result (31.6473ms)
+✔ malformed professional replies keep raw evidence and never become a paid fallback, a quick dependency or a legacy prompt (18.8778ms)
+✔ unknown professional attempt survives restart; repeated action and reconciliation reuse its original native job (30.3461ms)
+✔ backup validates the independent profile/result together and restores alongside old jobs (53.4638ms)
+✔ card binding and preservation freeze locally; changing identity masks or card revision changes the fingerprint (26.8665ms)
+✔ late result on cancellation is parsed by the frozen professional mode (2.7205ms)
+✔ explicit switch after confirmed failure uses the original profile and exactly one submit on the new channel (35.5715ms)
+✔ custom reverse accepts both structured formats including copied rich text (1.2056ms)
+✔ legacy history projects structured results without rewriting the archived job (10.1105ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1915.58
