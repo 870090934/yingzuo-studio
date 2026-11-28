@@ -1,0 +1,73 @@
+{
+  "baseline": "7d69266d3ef91f69202c357e263e1cb260e668a2",
+  "spec": "2238747f01465797f9586467369bffc606c18eee",
+  "version": "0.1.67.4",
+  "chromium": "148.0.7778.96",
+  "worker": "3c22310b93cf15347ea359edd267babe600d9884bfca669c6f985574a453fe3b",
+  "ui": "1d65d4c216a631791d7bcd925c9514df9a9ad59c8cbfb4d6ac8aaa4e800e88e2",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "assets": {
+      "exactIds": [
+        "e4c669ee-0329-451c-9836-47ff6338d55c",
+        "f77d8172-b8e3-4c10-a130-71cc30c26f64"
+      ],
+      "tags": [
+        "L1 标签甲",
+        "L1 标签乙"
+      ],
+      "collection": "L1 参考集合",
+      "idbHashes": [
+        "d990f838d73f8a6c443561bd886f537cd8e524a90f81646d415f7279d5076fc6",
+        "fc4bf9582c59ec50580a64719b8c2da3af33b584ef6546e693b27c5b7cd05667"
+      ],
+      "focusAndSearchRestored": true
+    },
+    "picker": {
+      "ordinaryExactId": "e4c669ee-0329-451c-9836-47ff6338d55c",
+      "slots": {
+        "white": [
+          "eaa47381-36cd-45b2-b00a-782240efe8d2",
+          "5afe37db-b8d0-4992-91a5-5a0f1bc3728e"
+        ],
+        "decompose": "5afe37db-b8d0-4992-91a5-5a0f1bc3728e",
+        "sketch": "321c754a-c52e-4ed9-ab61-1ac50ccad529"
+      },
+      "closedStagedBatchKeptDraft": true
+    },
+    "lateUpload": {
+      "id": "b235f702-2bb7-4c92-b3f9-403015f4079e",
+      "sha": "b8796ec8c04b87ba6735fe45d0e36bfa1bdda643190fa0ddab72898275d8710f",
+      "unchangedDraft": true
+    },
+    "conflict": {
+      "secondWindowSaved": true,
+      "firstWindowSaved": false,
+      "loadedLatest": true,
+      "originalSketch": "321c754a-c52e-4ed9-ab61-1ac50ccad529"
+    },
+    "mixedOrdinary": {
+      "cancelNoWrites": true,
+      "removed": [
+        "f77d8172-b8e3-4c10-a130-71cc30c26f64"
+      ],
+      "kept": [
+        "e4c669ee-0329-451c-9836-47ff6338d55c"
+      ],
+      "requests": [
+        {
+          "id": "e4c669ee-0329-451c-9836-47ff6338d55c",
+          "ok": false
+        },
+        {
+          "id": "f77d8172-b8e3-4c10-a130-71cc30c26f64",
+          "ok": true
+        }
+      ],
+      "assetAndBlobReadback": true,
+      "restoredSameId": true
+    }
+  },
+  "result": "PASS"
+}

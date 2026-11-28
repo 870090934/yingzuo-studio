@@ -1,0 +1,80 @@
+{
+  "commit": "7d69266d3ef91f69202c357e263e1cb260e668a2",
+  "worker": "3c22310b93cf15347ea359edd267babe600d9884bfca669c6f985574a453fe3b",
+  "ui": "1d65d4c216a631791d7bcd925c9514df9a9ad59c8cbfb4d6ac8aaa4e800e88e2",
+  "chromium": "148.0.7778.96",
+  "external": [],
+  "pageErrors": [],
+  "cases": {
+    "staleUploadAcrossSource": {
+      "selectionSourceAtStart": "sample-a",
+      "anotherWindowSourceAtCommit": "sample-b",
+      "uploaded": "4253cbfe-74ef-497a-959c-3c2055ef6ba5",
+      "after": {
+        "inputs": {
+          "decompose": false,
+          "extraSourceIds": [
+            "4253cbfe-74ef-497a-959c-3c2055ef6ba5"
+          ],
+          "identity": false,
+          "recipe": true,
+          "source": true,
+          "white": false
+        },
+        "prompt": "",
+        "sourceId": "sample-b"
+      },
+      "retainedUploadedInLibrary": true,
+      "jobsDelta": 0,
+      "requests": [
+        {
+          "sourceId": "sample-b",
+          "extraSourceIds": [
+            "4253cbfe-74ef-497a-959c-3c2055ef6ba5"
+          ],
+          "expectedSource": "sample-b",
+          "reply": {
+            "ok": true,
+            "data": {
+              "saved": true,
+              "draft": {
+                "inputs": {
+                  "decompose": false,
+                  "identity": false,
+                  "recipe": true,
+                  "source": true,
+                  "white": false,
+                  "extraSourceIds": [
+                    "4253cbfe-74ef-497a-959c-3c2055ef6ba5"
+                  ]
+                },
+                "prompt": "",
+                "sourceId": "sample-b"
+              },
+              "colorRevision": "510d0fe4-dff0-4f61-809f-ab3b2f6c1352"
+            }
+          }
+        }
+      ],
+      "pass": false
+    }
+  },
+  "remoteSave": {
+    "ok": true,
+    "data": {
+      "saved": true,
+      "draft": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": true,
+          "source": true,
+          "white": false
+        },
+        "prompt": "",
+        "sourceId": "sample-b"
+      },
+      "colorRevision": "510d0fe4-dff0-4f61-809f-ab3b2f6c1352"
+    }
+  }
+}

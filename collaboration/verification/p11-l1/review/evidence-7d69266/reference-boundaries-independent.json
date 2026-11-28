@@ -1,0 +1,693 @@
+{
+  "commit": "7d69266d3ef91f69202c357e263e1cb260e668a2",
+  "worker": "3c22310b93cf15347ea359edd267babe600d9884bfca669c6f985574a453fe3b",
+  "ui": "1d65d4c216a631791d7bcd925c9514df9a9ad59c8cbfb4d6ac8aaa4e800e88e2",
+  "chromium": "148.0.7778.96",
+  "external": [],
+  "pageErrors": [],
+  "cases": {
+    "open-picker-cross-sample": {
+      "before": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "组合回归 0",
+        "sourceId": "sample-a"
+      },
+      "assetId": "0cd9ec2f-ee1f-4071-aec0-22861ed1c948",
+      "expected": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "组合回归 0",
+        "sourceId": "sample-b"
+      },
+      "after": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": true,
+          "whiteId": "0cd9ec2f-ee1f-4071-aec0-22861ed1c948"
+        },
+        "prompt": "组合回归 0",
+        "sourceId": "sample-b"
+      },
+      "saves": [
+        {
+          "sourceId": "sample-b",
+          "expectedSource": "sample-b",
+          "ids": {
+            "source": true,
+            "recipe": false,
+            "identity": false,
+            "decompose": false,
+            "white": true,
+            "whiteId": "0cd9ec2f-ee1f-4071-aec0-22861ed1c948"
+          },
+          "prompt": "组合回归 0",
+          "reply": {
+            "ok": true,
+            "data": {
+              "saved": true,
+              "draft": {
+                "inputs": {
+                  "decompose": false,
+                  "identity": false,
+                  "recipe": false,
+                  "source": true,
+                  "white": true,
+                  "whiteId": "0cd9ec2f-ee1f-4071-aec0-22861ed1c948"
+                },
+                "prompt": "组合回归 0",
+                "sourceId": "sample-b"
+              },
+              "colorRevision": "4d8cf2b2-371e-4e4b-b36d-55476babf6e2"
+            }
+          }
+        }
+      ],
+      "retained": true,
+      "jobDelta": 0,
+      "linked": true,
+      "successfulWrites": 1,
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    inputs: {\n      decompose: false,\n      identity: false,\n      recipe: false,\n      source: true,\n+     white: true,\n+     whiteId: '0cd9ec2f-ee1f-4071-aec0-22861ed1c948'\n-     white: false\n    },\n    prompt: '组合回归 0',\n    sourceId: 'sample-b'\n  }\n\n    at file:///D:/YingzuoStudio/verification/p11-l1-independent/base-7d69266/reference-boundaries-independent.mjs:156:30"
+    },
+    "toolbar-cross-sample": {
+      "before": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "组合回归 1",
+        "sourceId": "sample-a"
+      },
+      "assetId": "9078b225-a209-4803-b64c-d736a7d4b4d9",
+      "expected": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "组合回归 1",
+        "sourceId": "sample-b"
+      },
+      "after": {
+        "inputs": {
+          "decompose": false,
+          "extraSourceIds": [
+            "9078b225-a209-4803-b64c-d736a7d4b4d9"
+          ],
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "组合回归 1",
+        "sourceId": "sample-b"
+      },
+      "saves": [
+        {
+          "sourceId": "sample-b",
+          "expectedSource": "sample-b",
+          "ids": {
+            "source": true,
+            "recipe": false,
+            "identity": false,
+            "decompose": false,
+            "white": false,
+            "extraSourceIds": [
+              "9078b225-a209-4803-b64c-d736a7d4b4d9"
+            ]
+          },
+          "prompt": "组合回归 1",
+          "reply": {
+            "ok": true,
+            "data": {
+              "saved": true,
+              "draft": {
+                "inputs": {
+                  "decompose": false,
+                  "identity": false,
+                  "recipe": false,
+                  "source": true,
+                  "white": false,
+                  "extraSourceIds": [
+                    "9078b225-a209-4803-b64c-d736a7d4b4d9"
+                  ]
+                },
+                "prompt": "组合回归 1",
+                "sourceId": "sample-b"
+              },
+              "colorRevision": "76c4e7c4-268c-44ce-b86b-ce0041e150fe"
+            }
+          }
+        }
+      ],
+      "retained": true,
+      "jobDelta": 0,
+      "linked": true,
+      "successfulWrites": 1,
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    inputs: {\n      decompose: false,\n+     extraSourceIds: [\n+       '9078b225-a209-4803-b64c-d736a7d4b4d9'\n+     ],\n      identity: false,\n      recipe: false,\n      source: true,\n      white: false\n    },\n\n    at file:///D:/YingzuoStudio/verification/p11-l1-independent/base-7d69266/reference-boundaries-independent.mjs:156:30"
+    },
+    "cross-window-same-sample-new-text": {
+      "before": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "组合回归 2",
+        "sourceId": "sample-a"
+      },
+      "assetId": "277c3ce1-8cba-4272-822f-d504622c9e69",
+      "expected": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "组合回归 2，另一窗口手写",
+        "sourceId": "sample-a"
+      },
+      "after": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "组合回归 2，另一窗口手写",
+        "sourceId": "sample-a"
+      },
+      "saves": [
+        {
+          "sourceId": "sample-a",
+          "expectedSource": "sample-a",
+          "ids": {
+            "source": true,
+            "recipe": false,
+            "identity": false,
+            "decompose": false,
+            "white": true,
+            "whiteId": "277c3ce1-8cba-4272-822f-d504622c9e69"
+          },
+          "prompt": "组合回归 2",
+          "reply": {
+            "ok": true,
+            "data": {
+              "saved": false,
+              "draft": {
+                "sourceId": "sample-a",
+                "prompt": "组合回归 2，另一窗口手写",
+                "inputs": {
+                  "source": true,
+                  "recipe": false,
+                  "identity": false,
+                  "decompose": false,
+                  "white": false
+                }
+              },
+              "colorRevision": "0f75fef8-3a1d-41bc-9577-2dd9b22405e6"
+            }
+          }
+        }
+      ],
+      "retained": true,
+      "jobDelta": 0,
+      "linked": false,
+      "successfulWrites": 0,
+      "pass": true
+    },
+    "picker-sample-ABA": {
+      "before": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "组合回归 3",
+        "promptEdited": true,
+        "sourceId": "sample-a"
+      },
+      "assetId": "7802adb3-6615-4b92-a6dd-16be75be5916",
+      "expected": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "组合回归 3",
+        "sourceId": "sample-a"
+      },
+      "after": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": true,
+          "whiteId": "7802adb3-6615-4b92-a6dd-16be75be5916"
+        },
+        "prompt": "组合回归 3",
+        "sourceId": "sample-a"
+      },
+      "saves": [
+        {
+          "sourceId": "sample-a",
+          "expectedSource": "sample-a",
+          "ids": {
+            "source": true,
+            "recipe": false,
+            "identity": false,
+            "decompose": false,
+            "white": true,
+            "whiteId": "7802adb3-6615-4b92-a6dd-16be75be5916"
+          },
+          "prompt": "组合回归 3",
+          "reply": {
+            "ok": true,
+            "data": {
+              "saved": true,
+              "draft": {
+                "inputs": {
+                  "decompose": false,
+                  "identity": false,
+                  "recipe": false,
+                  "source": true,
+                  "white": true,
+                  "whiteId": "7802adb3-6615-4b92-a6dd-16be75be5916"
+                },
+                "prompt": "组合回归 3",
+                "sourceId": "sample-a"
+              },
+              "colorRevision": "44497800-f271-4b35-bbf5-df3334ed9a06"
+            }
+          }
+        }
+      ],
+      "retained": true,
+      "jobDelta": 0,
+      "linked": true,
+      "successfulWrites": 1,
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    inputs: {\n      decompose: false,\n      identity: false,\n      recipe: false,\n      source: true,\n+     white: true,\n+     whiteId: '7802adb3-6615-4b92-a6dd-16be75be5916'\n-     white: false\n    },\n    prompt: '组合回归 3',\n    sourceId: 'sample-a'\n  }\n\n    at file:///D:/YingzuoStudio/verification/p11-l1-independent/base-7d69266/reference-boundaries-independent.mjs:156:30"
+    },
+    "close-picker": {
+      "before": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "组合回归 4",
+        "promptEdited": true,
+        "sourceId": "sample-a"
+      },
+      "assetId": "9b63c6c2-8703-4f11-a218-462559592053",
+      "expected": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "组合回归 4",
+        "promptEdited": true,
+        "sourceId": "sample-a"
+      },
+      "after": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "组合回归 4",
+        "promptEdited": true,
+        "sourceId": "sample-a"
+      },
+      "saves": [],
+      "retained": true,
+      "jobDelta": 0,
+      "linked": false,
+      "successfulWrites": 0,
+      "pass": true
+    },
+    "before-transaction-rival-write": {
+      "before": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "组合回归 5",
+        "promptEdited": true,
+        "sourceId": "sample-a"
+      },
+      "assetId": "867ee2f6-7a28-4392-bdcf-8e1c5962df74",
+      "expected": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "组合回归 5，提交时的另一窗手写",
+        "promptEdited": true,
+        "sourceId": "sample-a"
+      },
+      "after": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "组合回归 5，提交时的另一窗手写",
+        "promptEdited": true,
+        "sourceId": "sample-a"
+      },
+      "saves": [
+        {
+          "sourceId": "sample-a",
+          "expectedSource": "sample-a",
+          "ids": {
+            "source": true,
+            "recipe": false,
+            "identity": false,
+            "decompose": false,
+            "white": true,
+            "whiteId": "867ee2f6-7a28-4392-bdcf-8e1c5962df74"
+          },
+          "prompt": "组合回归 5",
+          "reply": {
+            "ok": true,
+            "data": {
+              "saved": false,
+              "draft": {
+                "promptEdited": true,
+                "sourceId": "sample-a",
+                "prompt": "组合回归 5，提交时的另一窗手写",
+                "inputs": {
+                  "source": true,
+                  "recipe": false,
+                  "identity": false,
+                  "decompose": false,
+                  "white": false
+                }
+              },
+              "colorRevision": "44497800-f271-4b35-bbf5-df3334ed9a06"
+            }
+          }
+        }
+      ],
+      "retained": true,
+      "jobDelta": 0,
+      "linked": false,
+      "successfulWrites": 0,
+      "pass": true
+    },
+    "before-transaction-asset-recycled": {
+      "before": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "组合回归 6",
+        "promptEdited": true,
+        "sourceId": "sample-a"
+      },
+      "assetId": "20a53d3c-c072-439b-a9ad-9b34aaaa322b",
+      "expected": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "组合回归 6",
+        "promptEdited": true,
+        "sourceId": "sample-a"
+      },
+      "recycleReturned": true,
+      "after": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": true,
+          "whiteId": "20a53d3c-c072-439b-a9ad-9b34aaaa322b"
+        },
+        "prompt": "组合回归 6",
+        "promptEdited": true,
+        "sourceId": "sample-a"
+      },
+      "saves": [
+        {
+          "sourceId": "sample-a",
+          "expectedSource": "sample-a",
+          "ids": {
+            "source": true,
+            "recipe": false,
+            "identity": false,
+            "decompose": false,
+            "white": true,
+            "whiteId": "20a53d3c-c072-439b-a9ad-9b34aaaa322b"
+          },
+          "prompt": "组合回归 6",
+          "reply": {
+            "ok": true,
+            "data": {
+              "saved": true,
+              "draft": {
+                "inputs": {
+                  "decompose": false,
+                  "identity": false,
+                  "recipe": false,
+                  "source": true,
+                  "white": true,
+                  "whiteId": "20a53d3c-c072-439b-a9ad-9b34aaaa322b"
+                },
+                "prompt": "组合回归 6",
+                "promptEdited": true,
+                "sourceId": "sample-a"
+              },
+              "colorRevision": "44497800-f271-4b35-bbf5-df3334ed9a06"
+            }
+          }
+        }
+      ],
+      "retained": true,
+      "jobDelta": 0,
+      "linked": true,
+      "successfulWrites": 1,
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    inputs: {\n      decompose: false,\n      identity: false,\n      recipe: false,\n      source: true,\n+     white: true,\n+     whiteId: '20a53d3c-c072-439b-a9ad-9b34aaaa322b'\n-     white: false\n    },\n    prompt: '组合回归 6',\n    promptEdited: true,\n    sourceId: 'sample-a'\n  }\n\n    at file:///D:/YingzuoStudio/verification/p11-l1-independent/base-7d69266/reference-boundaries-independent.mjs:156:30"
+    },
+    "unchanged-picker": {
+      "before": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "组合回归 7",
+        "promptEdited": true,
+        "sourceId": "sample-a"
+      },
+      "assetId": "63b5645b-c5ae-4c83-8238-4b5bd828c601",
+      "expected": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "组合回归 7",
+        "promptEdited": true,
+        "sourceId": "sample-a"
+      },
+      "after": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": true,
+          "whiteId": "63b5645b-c5ae-4c83-8238-4b5bd828c601"
+        },
+        "prompt": "组合回归 7",
+        "promptEdited": true,
+        "sourceId": "sample-a"
+      },
+      "saves": [
+        {
+          "sourceId": "sample-a",
+          "expectedSource": "sample-a",
+          "ids": {
+            "source": true,
+            "recipe": false,
+            "identity": false,
+            "decompose": false,
+            "white": true,
+            "whiteId": "63b5645b-c5ae-4c83-8238-4b5bd828c601"
+          },
+          "prompt": "组合回归 7",
+          "reply": {
+            "ok": true,
+            "data": {
+              "saved": true,
+              "draft": {
+                "inputs": {
+                  "decompose": false,
+                  "identity": false,
+                  "recipe": false,
+                  "source": true,
+                  "white": true,
+                  "whiteId": "63b5645b-c5ae-4c83-8238-4b5bd828c601"
+                },
+                "prompt": "组合回归 7",
+                "promptEdited": true,
+                "sourceId": "sample-a"
+              },
+              "colorRevision": "44497800-f271-4b35-bbf5-df3334ed9a06"
+            }
+          }
+        }
+      ],
+      "retained": true,
+      "jobDelta": 0,
+      "linked": true,
+      "successfulWrites": 1,
+      "pass": true
+    },
+    "unchanged-toolbar": {
+      "before": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "组合回归 8",
+        "promptEdited": true,
+        "sourceId": "sample-a"
+      },
+      "assetId": "55ca5b46-c9f9-43bd-a5be-e38957408218",
+      "expected": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "组合回归 8",
+        "promptEdited": true,
+        "sourceId": "sample-a"
+      },
+      "after": {
+        "inputs": {
+          "decompose": false,
+          "extraSourceIds": [
+            "55ca5b46-c9f9-43bd-a5be-e38957408218"
+          ],
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "组合回归 8",
+        "promptEdited": true,
+        "sourceId": "sample-a"
+      },
+      "saves": [
+        {
+          "sourceId": "sample-a",
+          "expectedSource": "sample-a",
+          "ids": {
+            "source": true,
+            "recipe": false,
+            "identity": false,
+            "decompose": false,
+            "white": false,
+            "extraSourceIds": [
+              "55ca5b46-c9f9-43bd-a5be-e38957408218"
+            ]
+          },
+          "prompt": "组合回归 8",
+          "reply": {
+            "ok": true,
+            "data": {
+              "saved": true,
+              "draft": {
+                "inputs": {
+                  "decompose": false,
+                  "identity": false,
+                  "recipe": false,
+                  "source": true,
+                  "white": false,
+                  "extraSourceIds": [
+                    "55ca5b46-c9f9-43bd-a5be-e38957408218"
+                  ]
+                },
+                "prompt": "组合回归 8",
+                "promptEdited": true,
+                "sourceId": "sample-a"
+              },
+              "colorRevision": "44497800-f271-4b35-bbf5-df3334ed9a06"
+            }
+          }
+        }
+      ],
+      "retained": true,
+      "jobDelta": 0,
+      "linked": true,
+      "successfulWrites": 1,
+      "pass": true
+    }
+  }
+}

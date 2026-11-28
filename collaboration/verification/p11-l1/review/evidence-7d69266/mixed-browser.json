@@ -1,0 +1,356 @@
+{
+  "commit": "7d69266d3ef91f69202c357e263e1cb260e668a2",
+  "oldFixture": {
+    "sha256": "3a27182c86419671e9ba0031e0be4a0f126cb615bd03b9fe8acfd5ab18251c09",
+    "planId": "2521e953-836f-40ab-9e73-93281adbc6d9",
+    "shotId": "db4a84c2-4c8a-41ed-bde8-1b4d633014b3"
+  },
+  "sessions": [
+    {
+      "stage": "source",
+      "chromium": "148.0.7778.96",
+      "worker": "3c22310b93cf15347ea359edd267babe600d9884bfca669c6f985574a453fe3b",
+      "ui": "1d65d4c216a631791d7bcd925c9514df9a9ad59c8cbfb4d6ac8aaa4e800e88e2",
+      "external": [],
+      "errors": []
+    },
+    {
+      "stage": "zip",
+      "chromium": "148.0.7778.96",
+      "worker": "3c22310b93cf15347ea359edd267babe600d9884bfca669c6f985574a453fe3b",
+      "ui": "1d65d4c216a631791d7bcd925c9514df9a9ad59c8cbfb4d6ac8aaa4e800e88e2",
+      "external": [],
+      "errors": []
+    }
+  ],
+  "checks": {
+    "AR-P11-07-mixed-batch-real-workbench": {
+      "passed": true,
+      "message": "已永久删除 2 张，6 张保留。这张图片仍被草稿、人物卡或创作记录引用，已保留",
+      "deleted": [
+        "free-alone",
+        "free-job-result"
+      ],
+      "retained": [
+        "draft-decompose",
+        "frozen-extra",
+        "job-only",
+        "card-old-image",
+        "formal-old-image",
+        "formal-now-image"
+      ],
+      "sourceJobs": [
+        {
+          "id": "formal-now-job",
+          "nativeId": "l1-attempt-formal-now-job",
+          "resultIds": [
+            "formal-now-image"
+          ]
+        },
+        {
+          "id": "formal-old-job",
+          "nativeId": "l1-attempt-formal-old-job",
+          "resultIds": [
+            "formal-old-image"
+          ]
+        },
+        {
+          "id": "job-reference-only",
+          "nativeId": "l1-attempt-job-reference-only",
+          "resultIds": []
+        },
+        {
+          "id": "ordered-work-job",
+          "nativeId": "l1-attempt-ordered-work-job",
+          "resultIds": [
+            "ordered-image"
+          ]
+        },
+        {
+          "id": "orphan-result-job",
+          "nativeId": "l1-attempt-orphan-result-job",
+          "resultIds": []
+        }
+      ],
+      "preservedImageHashes": [
+        {
+          "id": "card-old-image",
+          "blob": "2d05d7654b95ae02480822764b965b23fb3f5b7b4f003086262ebdaaa02e5e45",
+          "thumb": "4e98d353c01a9ee0c705a09c574885bbd4c6cb3b45e9035b59f2a0b925e605c6"
+        },
+        {
+          "id": "draft-decompose",
+          "blob": "4dcf45143f214e2e172907abf8e2b93db9c17242be6e29a3dd1e29822e75d361",
+          "thumb": "7b9093e826337b98c74846ddbd9fedf18d8de72f8c8720b93daef2ec1b019f62"
+        },
+        {
+          "id": "formal-now-image",
+          "blob": "3663667a34661de44ac371d509269ccdd76ef333f20c614549506833b43e8647",
+          "thumb": "ad8c099bfb3999f8042d6718b960647b3de91ad42c17d868328af5c29d179bba"
+        },
+        {
+          "id": "formal-old-image",
+          "blob": "7b9250dbc141a72c772c7ab94323da769f55cd2163f32ac96f6d522ec1d0195f",
+          "thumb": "3845551d528f51e90fe851a753c984cf770721a23f34311c0e02a008721a397e"
+        },
+        {
+          "id": "frozen-extra",
+          "blob": "f7d0f990f66a57b7150a59ffe137d67f04af28db935e8ae17f22c481fd646a92",
+          "thumb": "7741d5b031734675d0619958b05d3388c21d43ac58e452282c2b4829ef55ae2f"
+        },
+        {
+          "id": "job-only",
+          "blob": "cb47973af7cc45c482bd8164707c3b00f313cfd0dbcb56ccb1f71556b666dd35",
+          "thumb": "1e9eb760ccae645b9edf4c8ba8b211e844f6fde50f09ac6b581fc4a6b0a208c7"
+        }
+      ],
+      "firstReceipt": {
+        "requestId": "l1-first",
+        "selection": {
+          "planId": "2521e953-836f-40ab-9e73-93281adbc6d9",
+          "shotId": "db4a84c2-4c8a-41ed-bde8-1b4d633014b3",
+          "planRevision": 1,
+          "creationId": "formal-old",
+          "creationVersion": "4fc983ec0f0944d63cacb4e34c161bf9ac2ec83790d335a87576b376a507b236",
+          "jobId": "formal-old-job",
+          "assetId": "formal-old-image",
+          "reviewRevision": 1
+        }
+      }
+    },
+    "AR-P11-05-closed-late-upload-other-window": {
+      "passed": true,
+      "draft": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 另一窗先保存",
+        "sourceId": "window-two"
+      },
+      "locallyImportedId": "0ee48d6b-dfc2-41ec-aae8-37bfdfa05bfc",
+      "assetImageHash": "e5b5f0387f2830d901c1a5dcd3bacb5d4dbe3cd414b210b35fc7be16b41ba2c5"
+    },
+    "AR-P11-04-real-reference-CAS-cross-window": {
+      "passed": true,
+      "attemptedSketch": "window-one",
+      "authoritativeDraft": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 跨窗 CAS 胜者",
+        "sourceId": "window-two"
+      },
+      "receipt": {
+        "ok": true,
+        "data": {
+          "saved": false,
+          "draft": {
+            "sourceId": "window-two",
+            "prompt": "L1 跨窗 CAS 胜者",
+            "inputs": {
+              "source": true,
+              "recipe": false,
+              "identity": false,
+              "decompose": false,
+              "white": false
+            }
+          },
+          "colorRevision": "0e434d57-1162-4229-b8a3-f51efd4b5639"
+        }
+      }
+    },
+    "AR-P11-03-frozen-work-versus-current-draft": {
+      "passed": true,
+      "rows": [
+        "frozen-source · 上传状态未知 · 通道用途未知",
+        "当前不可查看 · 上传状态未知 · 通道用途未知"
+      ],
+      "jobId": "ordered-work-job",
+      "originalAttempt": "l1-attempt-ordered-work-job",
+      "frozenIds": [
+        "frozen-source",
+        "frozen-extra"
+      ],
+      "currentSource": "window-two",
+      "draftReadOnly": true
+    },
+    "AR-P11-08-mixed-zip-keep-and-copy-original-attempt": {
+      "passed": true,
+      "sha256": "e1b96412bdd8ea566df13c0956b6eeccf0a3eccb3e53fe3a0637971af4c7a05b",
+      "kept": {
+        "assets": 14,
+        "cards": 1,
+        "templates": 8,
+        "jobs": 5,
+        "hasLookDraft": false
+      },
+      "copied": {
+        "assets": 14,
+        "cards": 1,
+        "templates": 8,
+        "jobs": 5,
+        "hasLookDraft": false
+      },
+      "keptOriginalAttempt": "l1-attempt-ordered-work-job",
+      "localCopyJob": "8513e6e4-4dde-4bd1-98a6-1087dfabd906",
+      "localCopyAttempt": "l1-attempt-ordered-work-job",
+      "originalArchivedInZip": "l1-attempt-ordered-work-job",
+      "copyPlan": "2a0c67aa-233c-47e4-8b75-4d30bd1dc663",
+      "copyReceiptIds": [
+        "2c24c039-7e24-4ea4-ac1e-5c702db4d357",
+        "b6afe8e7-92b5-4e98-9c5f-b01fb7600623"
+      ],
+      "oldRequestUnavailableInCopy": true,
+      "archivedReferencesBefore": [
+        "frozen-source",
+        "frozen-extra"
+      ],
+      "archivedReferencesCopy": [
+        "819b057e-2231-431d-93b9-e1728e37932b",
+        "ed02f682-2009-45bf-851a-1acf87d7b8f3"
+      ]
+    },
+    "AR-P11-05-open-late-upload-changed-source": {
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: late upload must preserve the draft committed by the other window\n+ actual - expected\n\n  {\n    inputs: {\n      decompose: false,\n      identity: false,\n      recipe: false,\n      source: true,\n+     white: true,\n+     whiteId: '5b0d25f3-4aef-440a-aa66-cab09102c1a7'\n-     white: false\n    },\n    prompt: 'L1 跨窗 CAS 胜者',\n    sourceId: 'window-one'\n  }\n\n    at file:///D:/YingzuoStudio/verification/p11-l1-independent/base-7d69266/source/independent-mixed-scope.mjs:405:11\n    at async check (file:///D:/YingzuoStudio/verification/p11-l1-independent/base-7d69266/source/independent-mixed-scope.mjs:199:42)\n    at async file:///D:/YingzuoStudio/verification/p11-l1-independent/base-7d69266/source/independent-mixed-scope.mjs:370:3"
+    },
+    "AR-P11-05-open-late-upload-changed-slot": {
+      "passed": false,
+      "error": "page.waitForFunction: Timeout 8000ms exceeded.\n    at D:\\YingzuoStudio\\verification\\p11-l1-independent\\base-7d69266\\source\\independent-mixed-scope.mjs:390:16\n    at async check (D:\\YingzuoStudio\\verification\\p11-l1-independent\\base-7d69266\\source\\independent-mixed-scope.mjs:199:42)\n    at async file:///D:/YingzuoStudio/verification/p11-l1-independent/base-7d69266/source/independent-mixed-scope.mjs:370:3"
+    }
+  },
+  "purgeReplies": [
+    {
+      "id": "free-alone",
+      "result": {
+        "ok": true,
+        "data": true
+      }
+    },
+    {
+      "id": "free-job-result",
+      "result": {
+        "ok": true,
+        "data": true
+      }
+    },
+    {
+      "id": "draft-decompose",
+      "result": {
+        "ok": false,
+        "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+      }
+    },
+    {
+      "id": "frozen-extra",
+      "result": {
+        "ok": false,
+        "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+      }
+    },
+    {
+      "id": "job-only",
+      "result": {
+        "ok": false,
+        "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+      }
+    },
+    {
+      "id": "card-old-image",
+      "result": {
+        "ok": false,
+        "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+      }
+    },
+    {
+      "id": "formal-old-image",
+      "result": {
+        "ok": false,
+        "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+      }
+    },
+    {
+      "id": "formal-now-image",
+      "result": {
+        "ok": false,
+        "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+      }
+    }
+  ],
+  "lateEvidence": {
+    "changed-source": {
+      "variant": "changed-source",
+      "originalDraft": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 跨窗 CAS 胜者",
+        "sourceId": "window-two"
+      },
+      "authoritativeDraft": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 跨窗 CAS 胜者",
+        "sourceId": "window-one"
+      },
+      "observedDraft": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": true,
+          "whiteId": "5b0d25f3-4aef-440a-aa66-cab09102c1a7"
+        },
+        "prompt": "L1 跨窗 CAS 胜者",
+        "sourceId": "window-one"
+      },
+      "uploadId": "5b0d25f3-4aef-440a-aa66-cab09102c1a7",
+      "imageHash": "c331f2c1b230e22d848a52372f5946bff028cf3d8da846f57468e065707b0f4d",
+      "attempts": [
+        {
+          "sourceId": "window-one",
+          "expectedSourceId": "window-one",
+          "whiteId": "5b0d25f3-4aef-440a-aa66-cab09102c1a7",
+          "reply": {
+            "ok": true,
+            "data": {
+              "saved": true,
+              "draft": {
+                "inputs": {
+                  "decompose": false,
+                  "identity": false,
+                  "recipe": false,
+                  "source": true,
+                  "white": true,
+                  "whiteId": "5b0d25f3-4aef-440a-aa66-cab09102c1a7"
+                },
+                "prompt": "L1 跨窗 CAS 胜者",
+                "sourceId": "window-one"
+              },
+              "colorRevision": "22eeed21-1ad1-4745-a944-9215e9014fec"
+            }
+          }
+        }
+      ],
+      "changedTables": []
+    }
+  }
+}

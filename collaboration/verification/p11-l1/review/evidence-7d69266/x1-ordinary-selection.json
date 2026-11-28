@@ -1,0 +1,45 @@
+{
+  "revision": "7d69266d3ef91f69202c357e263e1cb260e668a2",
+  "chromium": "148.0.7778.96",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "worker": "3c22310b93cf15347ea359edd267babe600d9884bfca669c6f985574a453fe3b",
+  "ui": "1d65d4c216a631791d7bcd925c9514df9a9ad59c8cbfb4d6ac8aaa4e800e88e2",
+  "network": [],
+  "errors": [],
+  "checks": [
+    {
+      "rule": "localPreview独立于当前引用",
+      "selectable": true,
+      "linked": true,
+      "participation": true,
+      "before": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "独审合成手写正文",
+        "sourceId": "current-sample"
+      },
+      "after": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": true,
+          "whiteId": "classified-art"
+        },
+        "prompt": "独审合成手写正文",
+        "sourceId": "current-sample"
+      },
+      "grant": [
+        "localPreview"
+      ],
+      "jobDelta": 0,
+      "touchedTables": []
+    }
+  ]
+}

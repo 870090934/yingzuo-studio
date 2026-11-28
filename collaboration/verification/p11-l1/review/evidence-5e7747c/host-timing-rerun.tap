@@ -1,0 +1,298 @@
+TAP version 13
+# Subtest: embedded minimize posts immediately while busy and never waits for a failed draft save
+ok 1 - embedded minimize posts immediately while busy and never waits for a failed draft save
+  ---
+  duration_ms: 683.6133
+  type: 'test'
+  ...
+# Subtest: startup runtime failure remains minimizable and uses the refresh-page message
+ok 2 - startup runtime failure remains minimizable and uses the refresh-page message
+  ---
+  duration_ms: 411.7667
+  type: 'test'
+  ...
+# Subtest: standalone minimize collapses immediately even during another submission
+ok 3 - standalone minimize collapses immediately even during another submission
+  ---
+  duration_ms: 549.1873
+  type: 'test'
+  ...
+# Subtest: runtime errors are normalized selectively and cached version survives context invalidation
+ok 4 - runtime errors are normalized selectively and cached version survives context invalidation
+  ---
+  duration_ms: 200.2362
+  type: 'test'
+  ...
+# Subtest: prompt autosaves after 300 ms with a baseline and clean blur or minimize never writes stale text
+ok 5 - prompt autosaves after 300 ms with a baseline and clean blur or minimize never writes stale text
+  ---
+  duration_ms: 891.7893
+  type: 'test'
+  ...
+# Subtest: CAS conflict preserves unsaved local recipe and requirements while resume reads newer backend data
+ok 6 - CAS conflict preserves unsaved local recipe and requirements while resume reads newer backend data
+  ---
+  duration_ms: 709.5746
+  type: 'test'
+  ...
+# Subtest: clean resume refreshes saved quick requirements and ignores untrusted parent-display messages
+ok 7 - clean resume refreshes saved quick requirements and ignores untrusted parent-display messages
+  ---
+  duration_ms: 584.5395
+  type: 'test'
+  ...
+# Subtest: pagehide flushes a dirty prompt and a subsequent focus loads the latest clean draft
+ok 8 - pagehide flushes a dirty prompt and a subsequent focus loads the latest clean draft
+  ---
+  duration_ms: 633.0407
+  type: 'test'
+  ...
+# Subtest: typing while a draft save is in flight keeps the latest text and advances the next CAS baseline
+ok 9 - typing while a draft save is in flight keeps the latest text and advances the next CAS baseline
+  ---
+  duration_ms: 1217.9745
+  type: 'test'
+  ...
+# Subtest: choosing the local recipe resolves a conflict explicitly and later autosaves against the accepted recipe
+ok 10 - choosing the local recipe resolves a conflict explicitly and later autosaves against the accepted recipe
+  ---
+  duration_ms: 1041.2372
+  type: 'test'
+  ...
+# Subtest: resuming reads the latest source before processing a suspended reverse result
+ok 11 - resuming reads the latest source before processing a suspended reverse result
+  ---
+  duration_ms: 615.0105
+  type: 'test'
+  ...
+# Subtest: opening Settings after manifest invalidation keeps its version footer and minimize action usable
+ok 12 - opening Settings after manifest invalidation keeps its version footer and minimize action usable
+  ---
+  duration_ms: 428.5492
+  type: 'test'
+  ...
+# Subtest: hover preparation uses reverse controls and ignores invalid generation-only refs
+not ok 13 - hover preparation uses reverse controls and ignores invalid generation-only refs
+  ---
+  duration_ms: 22.999
+  type: 'test'
+  location: 'D:\\YingzuoStudio\\verification\\p11-l1-independent\\candidate-5e7747c\\source\\tests\\preparation-background.test.ts:1:2711'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\YingzuoStudio\verification\p11-l1-independent\candidate-5e7747c\source\tests\preparation-background.test.ts:25:222)
+    runNextTicks (node:internal/process/task_queues:65:5)
+    process.processImmediate (node:internal/timers:472:9)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+  ...
+# Subtest: hover pipeline strips old derived IDs and recipe and freezes live controls before image download
+not ok 14 - hover pipeline strips old derived IDs and recipe and freezes live controls before image download
+  ---
+  duration_ms: 19.0985
+  type: 'test'
+  location: 'D:\\YingzuoStudio\\verification\\p11-l1-independent\\candidate-5e7747c\\source\\tests\\preparation-background.test.ts:1:3645'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\YingzuoStudio\verification\p11-l1-independent\candidate-5e7747c\source\tests\preparation-background.test.ts:32:311)
+    runNextTicks (node:internal/process/task_queues:65:5)
+    process.processImmediate (node:internal/timers:472:9)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: hover one-click freezes the one selected whole recipe and the checked extra for the final image
+ok 15 - hover one-click freezes the one selected whole recipe and the checked extra for the final image
+  ---
+  duration_ms: 4.166
+  type: 'test'
+  ...
+# Subtest: job.prepare is extension-only and selected derived images protect assets from purge
+not ok 16 - job.prepare is extension-only and selected derived images protect assets from purge
+  ---
+  duration_ms: 2.9678
+  type: 'test'
+  location: 'D:\\YingzuoStudio\\verification\\p11-l1-independent\\candidate-5e7747c\\source\\tests\\preparation-background.test.ts:1:7350'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\YingzuoStudio\verification\p11-l1-independent\candidate-5e7747c\source\tests\preparation-background.test.ts:60:9)
+    runNextTicks (node:internal/process/task_queues:65:5)
+    process.processImmediate (node:internal/timers:472:9)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: regenerating a saved preparation retains its preparation job kind and original raw source
+ok 17 - regenerating a saved preparation retains its preparation job kind and original raw source
+  ---
+  duration_ms: 2.3559
+  type: 'test'
+  ...
+# Subtest: pending durable dependencies protect prepared outputs before final snapshot binding
+ok 18 - pending durable dependencies protect prepared outputs before final snapshot binding
+  ---
+  duration_ms: 3.0718
+  type: 'test'
+  ...
+# Subtest: draft RPC persists reverse prompt provenance and capture retains untagged manual text
+not ok 19 - draft RPC persists reverse prompt provenance and capture retains untagged manual text
+  ---
+  duration_ms: 1.9076
+  type: 'test'
+  location: 'D:\\YingzuoStudio\\verification\\p11-l1-independent\\candidate-5e7747c\\source\\tests\\preparation-background.test.ts:1:9987'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\YingzuoStudio\verification\p11-l1-independent\candidate-5e7747c\source\tests\preparation-background.test.ts:76:162)
+    runNextTicks (node:internal/process/task_queues:65:5)
+    process.processImmediate (node:internal/timers:472:9)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: prepare RPC persists the exact returned image jobs against the unchanged current draft
+not ok 20 - prepare RPC persists the exact returned image jobs against the unchanged current draft
+  ---
+  duration_ms: 1.9137
+  type: 'test'
+  location: 'D:\\YingzuoStudio\\verification\\p11-l1-independent\\candidate-5e7747c\\source\\tests\\preparation-background.test.ts:1:10492'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + undefined
+    - {
+    -   decompose: '724e5308-ec58-4776-a070-80153d7ccdd1',
+    -   white: '52177669-f5db-4e67-8416-68ea321be4ab'
+    - }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    decompose: '724e5308-ec58-4776-a070-80153d7ccdd1'
+    white: '52177669-f5db-4e67-8416-68ea321be4ab'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\YingzuoStudio\verification\p11-l1-independent\candidate-5e7747c\source\tests\preparation-background.test.ts:81:192)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: prepare RPC cannot overwrite a draft edited while the batch is being recorded
+not ok 21 - prepare RPC cannot overwrite a draft edited while the batch is being recorded
+  ---
+  duration_ms: 9.3571
+  type: 'test'
+  location: 'D:\\YingzuoStudio\\verification\\p11-l1-independent\\candidate-5e7747c\\source\\tests\\preparation-background.test.ts:1:11346'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\YingzuoStudio\verification\p11-l1-independent\candidate-5e7747c\source\tests\preparation-background.test.ts:88:294)
+    runNextTicks (node:internal/process/task_queues:65:5)
+    process.processImmediate (node:internal/timers:472:9)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: switchProvider rebinds only the exact failed preparation selected by the unchanged draft
+not ok 22 - switchProvider rebinds only the exact failed preparation selected by the unchanged draft
+  ---
+  duration_ms: 1.4954
+  type: 'test'
+  location: 'D:\\YingzuoStudio\\verification\\p11-l1-independent\\candidate-5e7747c\\source\\tests\\preparation-background.test.ts:1:12368'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    selectFailedWhite (D:\YingzuoStudio\verification\p11-l1-independent\candidate-5e7747c\source\tests\preparation-background.test.ts:19:9)
+    runNextTicks (node:internal/process/task_queues:65:5)
+    process.processImmediate (node:internal/timers:472:9)
+    async TestContext.<anonymous> (D:\YingzuoStudio\verification\p11-l1-independent\candidate-5e7747c\source\tests\preparation-background.test.ts:93:2)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: switchProvider cannot replace a reference manually changed during the retry request
+not ok 23 - switchProvider cannot replace a reference manually changed during the retry request
+  ---
+  duration_ms: 1.3725
+  type: 'test'
+  location: 'D:\\YingzuoStudio\\verification\\p11-l1-independent\\candidate-5e7747c\\source\\tests\\preparation-background.test.ts:1:13263'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    selectFailedWhite (D:\YingzuoStudio\verification\p11-l1-independent\candidate-5e7747c\source\tests\preparation-background.test.ts:19:9)
+    runNextTicks (node:internal/process/task_queues:65:5)
+    process.processImmediate (node:internal/timers:472:9)
+    async TestContext.<anonymous> (D:\YingzuoStudio\verification\p11-l1-independent\candidate-5e7747c\source\tests\preparation-background.test.ts:103:3)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 15
+# fail 8
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10463.4692

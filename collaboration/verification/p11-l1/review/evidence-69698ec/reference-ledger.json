@@ -1,0 +1,625 @@
+{
+  "commit": "69698ecc5ddbdd22a2c2707596b701cb616e07ab",
+  "mode": "ledger",
+  "worker": "f0776ca73fa9442688ab68c45c927edf04443fcb54640c2e13a6982402876909",
+  "ui": "2f2a721bff9742215744bd6dfd6488c3649898cfa1e3ddaa2c113b41376ba762",
+  "chromium": "148.0.7778.96",
+  "external": [],
+  "pageErrors": [],
+  "cases": {
+    "open-picker-cross-sample": {
+      "before": {
+        "sourceId": "sample-a",
+        "prompt": "组合回归 0",
+        "inputs": {
+          "source": true,
+          "recipe": false,
+          "identity": false,
+          "decompose": false,
+          "white": false
+        }
+      },
+      "beforeVersion": "[\"483935b0-86f0-4bf4-91f5-7a1352724fa0\",\"8cb6e2d4-c8a0-4d3b-82e0-5924fafc1e25\",1]",
+      "assetId": "c0780325-44fe-4295-b08f-89950e6533a7",
+      "expected": {
+        "sourceId": "sample-b",
+        "prompt": "组合回归 0",
+        "inputs": {
+          "source": true,
+          "recipe": false,
+          "identity": false,
+          "decompose": false,
+          "white": false
+        }
+      },
+      "after": {
+        "sourceId": "sample-b",
+        "prompt": "组合回归 0",
+        "inputs": {
+          "source": true,
+          "recipe": false,
+          "identity": false,
+          "decompose": false,
+          "white": false
+        }
+      },
+      "afterVersion": "[\"483935b0-86f0-4bf4-91f5-7a1352724fa0\",\"def893d7-bea5-4e64-a6ba-fc3258636a23\",2]",
+      "saves": [],
+      "retained": true,
+      "jobDelta": 0,
+      "linked": false,
+      "successfulWrites": 0,
+      "pass": true
+    },
+    "toolbar-cross-sample": {
+      "before": {
+        "sourceId": "sample-a",
+        "prompt": "组合回归 1",
+        "inputs": {
+          "source": true,
+          "recipe": false,
+          "identity": false,
+          "decompose": false,
+          "white": false
+        }
+      },
+      "beforeVersion": "[\"483935b0-86f0-4bf4-91f5-7a1352724fa0\",\"c8f75482-c790-496b-ba85-fc319dda0d9a\",3]",
+      "assetId": "a06c1230-651c-4b1e-a00e-fa37160004dc",
+      "expected": {
+        "sourceId": "sample-b",
+        "prompt": "组合回归 1",
+        "inputs": {
+          "source": true,
+          "recipe": false,
+          "identity": false,
+          "decompose": false,
+          "white": false
+        }
+      },
+      "after": {
+        "sourceId": "sample-b",
+        "prompt": "组合回归 1",
+        "inputs": {
+          "source": true,
+          "recipe": false,
+          "identity": false,
+          "decompose": false,
+          "white": false
+        }
+      },
+      "afterVersion": "[\"483935b0-86f0-4bf4-91f5-7a1352724fa0\",\"91d922ee-b7ba-4a88-9b44-24710987014c\",4]",
+      "saves": [],
+      "retained": true,
+      "jobDelta": 0,
+      "linked": false,
+      "successfulWrites": 0,
+      "pass": true
+    },
+    "cross-window-same-sample-new-text": {
+      "before": {
+        "sourceId": "sample-a",
+        "prompt": "组合回归 2",
+        "inputs": {
+          "source": true,
+          "recipe": false,
+          "identity": false,
+          "decompose": false,
+          "white": false
+        }
+      },
+      "beforeVersion": "[\"483935b0-86f0-4bf4-91f5-7a1352724fa0\",\"31f08f1f-9408-4c99-bf56-84597f755de0\",5]",
+      "assetId": "9d16a6a0-7923-46c8-9d02-ff5efc265e62",
+      "expected": {
+        "sourceId": "sample-a",
+        "prompt": "组合回归 2，另一窗口手写",
+        "inputs": {
+          "source": true,
+          "recipe": false,
+          "identity": false,
+          "decompose": false,
+          "white": false
+        }
+      },
+      "after": {
+        "sourceId": "sample-a",
+        "prompt": "组合回归 2，另一窗口手写",
+        "inputs": {
+          "source": true,
+          "recipe": false,
+          "identity": false,
+          "decompose": false,
+          "white": false
+        }
+      },
+      "afterVersion": "[\"483935b0-86f0-4bf4-91f5-7a1352724fa0\",\"31f08f1f-9408-4c99-bf56-84597f755de0\",6]",
+      "saves": [],
+      "retained": true,
+      "jobDelta": 0,
+      "linked": false,
+      "successfulWrites": 0,
+      "pass": true
+    },
+    "picker-sample-ABA": {
+      "before": {
+        "sourceId": "sample-a",
+        "prompt": "组合回归 3",
+        "inputs": {
+          "source": true,
+          "recipe": false,
+          "identity": false,
+          "decompose": false,
+          "white": false
+        },
+        "promptEdited": true
+      },
+      "beforeVersion": "[\"483935b0-86f0-4bf4-91f5-7a1352724fa0\",\"31f08f1f-9408-4c99-bf56-84597f755de0\",7]",
+      "assetId": "db393cca-cfa4-4b43-8ecc-c91e485614eb",
+      "expected": {
+        "sourceId": "sample-a",
+        "prompt": "组合回归 3",
+        "inputs": {
+          "source": true,
+          "recipe": false,
+          "identity": false,
+          "decompose": false,
+          "white": false
+        }
+      },
+      "after": {
+        "sourceId": "sample-a",
+        "prompt": "组合回归 3",
+        "inputs": {
+          "source": true,
+          "recipe": false,
+          "identity": false,
+          "decompose": false,
+          "white": false
+        }
+      },
+      "afterVersion": "[\"483935b0-86f0-4bf4-91f5-7a1352724fa0\",\"cf2b4151-86bd-4d81-9c37-18d5d9eac607\",9]",
+      "saves": [],
+      "retained": true,
+      "jobDelta": 0,
+      "linked": false,
+      "successfulWrites": 0,
+      "pass": true
+    },
+    "close-picker": {
+      "before": {
+        "sourceId": "sample-a",
+        "prompt": "组合回归 4",
+        "inputs": {
+          "source": true,
+          "recipe": false,
+          "identity": false,
+          "decompose": false,
+          "white": false
+        },
+        "promptEdited": true
+      },
+      "beforeVersion": "[\"483935b0-86f0-4bf4-91f5-7a1352724fa0\",\"cf2b4151-86bd-4d81-9c37-18d5d9eac607\",10]",
+      "assetId": "b38335cc-5d08-4e7b-a058-8361e47004ba",
+      "expected": {
+        "sourceId": "sample-a",
+        "prompt": "组合回归 4",
+        "inputs": {
+          "source": true,
+          "recipe": false,
+          "identity": false,
+          "decompose": false,
+          "white": false
+        },
+        "promptEdited": true
+      },
+      "after": {
+        "sourceId": "sample-a",
+        "prompt": "组合回归 4",
+        "inputs": {
+          "source": true,
+          "recipe": false,
+          "identity": false,
+          "decompose": false,
+          "white": false
+        },
+        "promptEdited": true
+      },
+      "afterVersion": "[\"483935b0-86f0-4bf4-91f5-7a1352724fa0\",\"cf2b4151-86bd-4d81-9c37-18d5d9eac607\",10]",
+      "saves": [],
+      "retained": true,
+      "jobDelta": 0,
+      "linked": false,
+      "successfulWrites": 0,
+      "pass": true
+    },
+    "close-after-submit-start": {
+      "before": {
+        "sourceId": "sample-a",
+        "prompt": "组合回归 5",
+        "inputs": {
+          "source": true,
+          "recipe": false,
+          "identity": false,
+          "decompose": false,
+          "white": false
+        },
+        "promptEdited": true
+      },
+      "beforeVersion": "[\"483935b0-86f0-4bf4-91f5-7a1352724fa0\",\"cf2b4151-86bd-4d81-9c37-18d5d9eac607\",11]",
+      "assetId": "3c1d49a1-8ff0-4fff-87c1-94da55a5d50f",
+      "expected": {
+        "sourceId": "sample-a",
+        "prompt": "组合回归 5",
+        "inputs": {
+          "source": true,
+          "recipe": false,
+          "identity": false,
+          "decompose": false,
+          "white": false
+        },
+        "promptEdited": true
+      },
+      "after": {
+        "sourceId": "sample-a",
+        "prompt": "组合回归 5",
+        "inputs": {
+          "source": true,
+          "recipe": false,
+          "identity": false,
+          "decompose": false,
+          "white": false
+        },
+        "promptEdited": true
+      },
+      "afterVersion": "[\"483935b0-86f0-4bf4-91f5-7a1352724fa0\",\"cf2b4151-86bd-4d81-9c37-18d5d9eac607\",11]",
+      "saves": [
+        {
+          "sourceId": "sample-a",
+          "expectedSource": "sample-a",
+          "referenceVersion": "[\"483935b0-86f0-4bf4-91f5-7a1352724fa0\",\"cf2b4151-86bd-4d81-9c37-18d5d9eac607\",11]",
+          "ids": {
+            "source": true,
+            "recipe": false,
+            "identity": false,
+            "decompose": false,
+            "white": true,
+            "whiteId": "3c1d49a1-8ff0-4fff-87c1-94da55a5d50f",
+            "extraWhiteIds": []
+          },
+          "prompt": "组合回归 5",
+          "reply": {
+            "ok": false,
+            "error": "参考选择窗口已关闭或更换，请重新选择"
+          }
+        }
+      ],
+      "retained": true,
+      "jobDelta": 0,
+      "linked": false,
+      "successfulWrites": 0,
+      "pass": true
+    },
+    "before-transaction-rival-write": {
+      "before": {
+        "sourceId": "sample-a",
+        "prompt": "组合回归 6",
+        "inputs": {
+          "source": true,
+          "recipe": false,
+          "identity": false,
+          "decompose": false,
+          "white": false
+        },
+        "promptEdited": true
+      },
+      "beforeVersion": "[\"483935b0-86f0-4bf4-91f5-7a1352724fa0\",\"cf2b4151-86bd-4d81-9c37-18d5d9eac607\",12]",
+      "assetId": "381bf7ef-031e-43ae-82a6-b41e5fbeae86",
+      "expected": {
+        "sourceId": "sample-a",
+        "prompt": "组合回归 6，提交时的另一窗手写",
+        "inputs": {
+          "source": true,
+          "recipe": false,
+          "identity": false,
+          "decompose": false,
+          "white": false
+        },
+        "promptEdited": true
+      },
+      "after": {
+        "sourceId": "sample-a",
+        "prompt": "组合回归 6，提交时的另一窗手写",
+        "inputs": {
+          "source": true,
+          "recipe": false,
+          "identity": false,
+          "decompose": false,
+          "white": false
+        },
+        "promptEdited": true
+      },
+      "afterVersion": "[\"483935b0-86f0-4bf4-91f5-7a1352724fa0\",\"cf2b4151-86bd-4d81-9c37-18d5d9eac607\",13]",
+      "saves": [
+        {
+          "sourceId": "sample-a",
+          "expectedSource": "sample-a",
+          "referenceVersion": "[\"483935b0-86f0-4bf4-91f5-7a1352724fa0\",\"cf2b4151-86bd-4d81-9c37-18d5d9eac607\",12]",
+          "ids": {
+            "source": true,
+            "recipe": false,
+            "identity": false,
+            "decompose": false,
+            "white": true,
+            "whiteId": "381bf7ef-031e-43ae-82a6-b41e5fbeae86",
+            "extraWhiteIds": []
+          },
+          "prompt": "组合回归 6",
+          "reply": {
+            "ok": true,
+            "data": {
+              "saved": false,
+              "draft": {
+                "promptEdited": true,
+                "sourceId": "sample-a",
+                "prompt": "组合回归 6，提交时的另一窗手写",
+                "inputs": {
+                  "source": true,
+                  "recipe": false,
+                  "identity": false,
+                  "decompose": false,
+                  "white": false
+                }
+              },
+              "colorRevision": "de9464bf-09b8-4c1e-80b1-ba74e30a4602"
+            }
+          }
+        }
+      ],
+      "retained": true,
+      "jobDelta": 0,
+      "linked": false,
+      "successfulWrites": 0,
+      "pass": true
+    },
+    "before-transaction-asset-recycled": {
+      "before": {
+        "sourceId": "sample-a",
+        "prompt": "组合回归 7",
+        "inputs": {
+          "source": true,
+          "recipe": false,
+          "identity": false,
+          "decompose": false,
+          "white": false
+        },
+        "promptEdited": true
+      },
+      "beforeVersion": "[\"483935b0-86f0-4bf4-91f5-7a1352724fa0\",\"cf2b4151-86bd-4d81-9c37-18d5d9eac607\",14]",
+      "assetId": "2838e22f-74bb-42ee-9934-f6e960dca133",
+      "expected": {
+        "sourceId": "sample-a",
+        "prompt": "组合回归 7",
+        "inputs": {
+          "source": true,
+          "recipe": false,
+          "identity": false,
+          "decompose": false,
+          "white": false
+        },
+        "promptEdited": true
+      },
+      "recycleReturned": true,
+      "after": {
+        "sourceId": "sample-a",
+        "prompt": "组合回归 7",
+        "inputs": {
+          "source": true,
+          "recipe": false,
+          "identity": false,
+          "decompose": false,
+          "white": false
+        },
+        "promptEdited": true
+      },
+      "afterVersion": "[\"483935b0-86f0-4bf4-91f5-7a1352724fa0\",\"cf2b4151-86bd-4d81-9c37-18d5d9eac607\",14]",
+      "saves": [
+        {
+          "sourceId": "sample-a",
+          "expectedSource": "sample-a",
+          "referenceVersion": "[\"483935b0-86f0-4bf4-91f5-7a1352724fa0\",\"cf2b4151-86bd-4d81-9c37-18d5d9eac607\",14]",
+          "ids": {
+            "source": true,
+            "recipe": false,
+            "identity": false,
+            "decompose": false,
+            "white": true,
+            "whiteId": "2838e22f-74bb-42ee-9934-f6e960dca133",
+            "extraWhiteIds": []
+          },
+          "prompt": "组合回归 7",
+          "reply": {
+            "ok": false,
+            "error": "这张参考图已不可用，请重新选择"
+          }
+        }
+      ],
+      "retained": true,
+      "jobDelta": 0,
+      "linked": false,
+      "successfulWrites": 0,
+      "pass": true
+    },
+    "unchanged-picker": {
+      "before": {
+        "sourceId": "sample-a",
+        "prompt": "组合回归 8",
+        "inputs": {
+          "source": true,
+          "recipe": false,
+          "identity": false,
+          "decompose": false,
+          "white": false
+        },
+        "promptEdited": true
+      },
+      "beforeVersion": "[\"483935b0-86f0-4bf4-91f5-7a1352724fa0\",\"cf2b4151-86bd-4d81-9c37-18d5d9eac607\",15]",
+      "assetId": "7d88eac1-dc39-439a-ac6f-5ffc17edb726",
+      "expected": {
+        "sourceId": "sample-a",
+        "prompt": "组合回归 8",
+        "inputs": {
+          "source": true,
+          "recipe": false,
+          "identity": false,
+          "decompose": false,
+          "white": false
+        },
+        "promptEdited": true
+      },
+      "after": {
+        "sourceId": "sample-a",
+        "prompt": "组合回归 8",
+        "inputs": {
+          "source": true,
+          "recipe": false,
+          "identity": false,
+          "decompose": false,
+          "white": true,
+          "whiteId": "7d88eac1-dc39-439a-ac6f-5ffc17edb726"
+        },
+        "promptEdited": true
+      },
+      "afterVersion": "[\"483935b0-86f0-4bf4-91f5-7a1352724fa0\",\"cf2b4151-86bd-4d81-9c37-18d5d9eac607\",16]",
+      "saves": [
+        {
+          "sourceId": "sample-a",
+          "expectedSource": "sample-a",
+          "referenceVersion": "[\"483935b0-86f0-4bf4-91f5-7a1352724fa0\",\"cf2b4151-86bd-4d81-9c37-18d5d9eac607\",15]",
+          "ids": {
+            "source": true,
+            "recipe": false,
+            "identity": false,
+            "decompose": false,
+            "white": true,
+            "whiteId": "7d88eac1-dc39-439a-ac6f-5ffc17edb726",
+            "extraWhiteIds": []
+          },
+          "prompt": "组合回归 8",
+          "reply": {
+            "ok": true,
+            "data": {
+              "saved": true,
+              "draft": {
+                "sourceId": "sample-a",
+                "prompt": "组合回归 8",
+                "inputs": {
+                  "source": true,
+                  "recipe": false,
+                  "identity": false,
+                  "decompose": false,
+                  "white": true,
+                  "whiteId": "7d88eac1-dc39-439a-ac6f-5ffc17edb726"
+                },
+                "promptEdited": true
+              },
+              "colorRevision": "de9464bf-09b8-4c1e-80b1-ba74e30a4602"
+            }
+          }
+        }
+      ],
+      "retained": true,
+      "jobDelta": 0,
+      "linked": true,
+      "successfulWrites": 1,
+      "pass": true
+    },
+    "unchanged-toolbar": {
+      "before": {
+        "sourceId": "sample-a",
+        "prompt": "组合回归 9",
+        "inputs": {
+          "source": true,
+          "recipe": false,
+          "identity": false,
+          "decompose": false,
+          "white": false
+        },
+        "promptEdited": true
+      },
+      "beforeVersion": "[\"483935b0-86f0-4bf4-91f5-7a1352724fa0\",\"cf2b4151-86bd-4d81-9c37-18d5d9eac607\",17]",
+      "assetId": "02b485fa-9492-48bf-adf8-4e066025002d",
+      "expected": {
+        "sourceId": "sample-a",
+        "prompt": "组合回归 9",
+        "inputs": {
+          "source": true,
+          "recipe": false,
+          "identity": false,
+          "decompose": false,
+          "white": false
+        },
+        "promptEdited": true
+      },
+      "after": {
+        "sourceId": "sample-a",
+        "prompt": "组合回归 9",
+        "inputs": {
+          "source": true,
+          "recipe": false,
+          "identity": false,
+          "decompose": false,
+          "white": false,
+          "extraSourceIds": [
+            "02b485fa-9492-48bf-adf8-4e066025002d"
+          ]
+        },
+        "promptEdited": true
+      },
+      "afterVersion": "[\"483935b0-86f0-4bf4-91f5-7a1352724fa0\",\"cf2b4151-86bd-4d81-9c37-18d5d9eac607\",18]",
+      "saves": [
+        {
+          "sourceId": "sample-a",
+          "expectedSource": "sample-a",
+          "referenceVersion": "[\"483935b0-86f0-4bf4-91f5-7a1352724fa0\",\"cf2b4151-86bd-4d81-9c37-18d5d9eac607\",17]",
+          "ids": {
+            "source": true,
+            "recipe": false,
+            "identity": false,
+            "decompose": false,
+            "white": false,
+            "extraSourceIds": [
+              "02b485fa-9492-48bf-adf8-4e066025002d"
+            ]
+          },
+          "prompt": "组合回归 9",
+          "reply": {
+            "ok": true,
+            "data": {
+              "saved": true,
+              "draft": {
+                "sourceId": "sample-a",
+                "prompt": "组合回归 9",
+                "inputs": {
+                  "source": true,
+                  "recipe": false,
+                  "identity": false,
+                  "decompose": false,
+                  "white": false,
+                  "extraSourceIds": [
+                    "02b485fa-9492-48bf-adf8-4e066025002d"
+                  ]
+                },
+                "promptEdited": true
+              },
+              "colorRevision": "de9464bf-09b8-4c1e-80b1-ba74e30a4602"
+            }
+          }
+        }
+      ],
+      "retained": true,
+      "jobDelta": 0,
+      "linked": true,
+      "successfulWrites": 1,
+      "pass": true
+    }
+  }
+}

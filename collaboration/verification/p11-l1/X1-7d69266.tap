@@ -1,0 +1,19 @@
+✔ source intake separates local, web, and different recorded pages even with identical bytes (19.589ms)
+✔ source intake reuses matching live legacy bytes, without rebinding a recycled image (5.3424ms)
+✔ concurrent source intake uses one stored asset and image for one exact source (4.8137ms)
+✔ discovery and selection previews are zero-write, isolated from stale/send-active slots (14.0938ms)
+✔ an approved batch materializes separate image/text and uses original owner once, without enabling sending (25.27ms)
+✔ a shared change cannot be undone through one source, and existing values have no undo ownership (14.9541ms)
+✔ changed locks, permissions and stale approvals cannot leave partial assets or replace a later draft (7.3926ms)
+✔ white and sketch targets use independent slots, and conflicting or locked keys write neither track (7.4034ms)
+✔ asset trace discloses only saved and still permitted segments and does not recreate missing records (9.2797ms)
+✔ reference permissions never grant model sending, and revocation redacts persisted history (5.2652ms)
+✔ classified ZIP checks source closure and restores only archival relationships with remapped copies (20.3262ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1111.5868
