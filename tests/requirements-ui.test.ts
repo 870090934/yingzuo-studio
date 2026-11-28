@@ -550,6 +550,7 @@ test('selecting a saved photography recipe checks the effective palette from the
     return send(m);
    };
    const selector='[aria-label="本次生图配方"]';
+   await waitForUiState(()=>!!p.w.document.querySelector(selector),'工作台未完成载入本次生图配方');
    await p.select(selector,recipe.id);assert.equal(p.query(selector).value,explicit?recipe.id:'');
    if(explicit)await p.select(selector,'');
    [...p.w.document.querySelectorAll('button')].find(b=>b.textContent==='配方库')!.click();await p.settle();
