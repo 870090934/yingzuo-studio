@@ -155,6 +155,40 @@ export async function verify({assert,report,page,worker,openWorkbench,rpc,okay,r
    assert.deepEqual(await snapshot(),before);
    return {missingSourceRejected:true,sevenTablesAndPreferencesUnchanged:true};
   });
+  await check('archiveSourceRetainedWithoutDraftOrRuntimeAuthority',async()=>{
+   const material=spec.materials.find(x=>x.assetId);
+   assert.ok(material);
+   const stored=(await get('meta',materialKey(material.outputId))).value;
+   assert.equal(stored.sourceId,spec.sourceId);
+   const state=await okay('state');
+   assert.notEqual(state.draft.sourceId,stored.sourceId);
+   assert.ok(!Object.values(state.draft.inputs??{}).flat().includes(stored.sourceId));
+   assert.deepEqual(state.jobs,[]);assert.deepEqual(state.creations,[]);
+   const archived=await get('assets',stored.sourceId);
+   await okay('asset.update',{ids:[archived.id],patch:{deletedAt:true}});
+   try{
+    const baseline=await snapshot();
+    assert.ok(baseline.rows.assets.find(x=>x.id===archived.id).deletedAt);
+    const purged=await rpc('asset.purge',{id:archived.id});
+    assert.equal(purged.ok,false);
+    assert.match(purged.error,/引用|保留/u);
+    assert.deepEqual(await snapshot(),baseline);
+    return {sourceRetainedByArchivedMaterialOnly:true,noActiveDraftOrOrdinaryJobReferences:true,sevenTablesAndPreferencesUnchanged:true};
+   }finally{await okay('asset.update',{ids:[archived.id],patch:{deletedAt:null}});}
+  });
+  await check('changedArchiveImageBytesAbortWholeZip',async()=>{
+   const {unzipSync,zipSync}=zipTools(),unpacked=unzipSync(bytes);
+   const saved=spec.materials.find(x=>x.assetId);
+   const entry=manifest(bytes).images.find(x=>x.id===saved.assetId);
+   assert.ok(entry?.path&&unpacked[entry.path]);
+   const changed=unpacked[entry.path].slice();changed[changed.length-1]^=1;
+   unpacked[entry.path]=changed;
+   const before=await snapshot();
+   const result=await uploadZip(zipSync(unpacked),'copy',true);
+   assert.equal(result.inspected.ok,false);assert.equal(result.imported.ok,false);
+   assert.deepEqual(await snapshot(),before);
+   return {imageHashMismatchRejected:true,sevenTablesAndPreferencesUnchanged:true};
+  });
   finish();return;
  }
 

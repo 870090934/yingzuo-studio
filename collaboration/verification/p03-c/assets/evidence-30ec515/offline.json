@@ -1,0 +1,121 @@
+{
+  "candidate": "30ec5159009382833800f5ddf91ced2537fbf98b",
+  "workerDigest": "00a252bd4c4871bbe0be4d9d6b0a412759eca979404237c8781ec8b01802bf48",
+  "uiDigest": "329bb6813b0d55de3a6d3802e4592d024dc13cd61cad1afc2b22aa56b483a5c4",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "sameGroupImageAndTextSaveIndependentlyWithExactIdentity": {
+      "passed": true,
+      "sameOutputSetId": "fbbe69c8-c08f-45e0-b8fe-0bc2e890240d",
+      "textOutputId": "581f943c-8ed8-41c1-93ce-0be72d5566a8",
+      "imageOutputId": "f973baa6-f39c-48bc-8012-6dbefcbc9f53",
+      "assetId": "classified-3b12b4d7d709bdab7978c56fd314877423994bc6f8e7",
+      "photoSha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+      "textStoredWithoutImage": true,
+      "imageStoredWithoutText": true,
+      "traceByPurpose": true
+    },
+    "confirmAndSaveDeduplicateAcrossTwoWorkbenches": {
+      "passed": true,
+      "sameOperationSameReceipt": true,
+      "spentTicketNewOperationRejected": true,
+      "repeatedOutputNoNewAsset": true,
+      "originalMaterialUnchanged": true
+    },
+    "sameProfessionalWriteNeedsAllContributionsToUndo": {
+      "passed": true,
+      "sharedPhysicalEffect": true,
+      "oneContributorRefused": true,
+      "allContributorsReverted": true,
+      "repeatedUndoRefused": true
+    },
+    "saveAndReferenceWithoutSendingAndRespectP11Closure": {
+      "passed": true,
+      "referenceOnlyUnsavedRefused": true,
+      "combinedSaveAndReference": true,
+      "modelSendStillOff": true,
+      "originalDownloadAndColorDenied": true,
+      "assetId": "classified-dc57c066f2fb3508aeeb4fc9a349716588c2df13bf8e",
+      "purgeRefusedForMaterialAndSource": true
+    },
+    "assetTraceViewAndCopyAreCurrentAndSeparate": {
+      "passed": true,
+      "savedSegmentCanBeViewedOnlyWithCurrentGrant": true,
+      "copyScopeSeparate": true,
+      "revocationZeroWrites": true
+    },
+    "classificationTextRightsAndEightIdentitiesAreIndependent": {
+      "passed": true,
+      "exactEightFieldsChecked": true,
+      "classificationTextCopyUsesOwnPurpose": true,
+      "viewOnlyCannotSaveOrCopy": true,
+      "zeroWrites": true
+    },
+    "actualZipContainsOnlyArchiveAuthorizedPartsAndSourceClosure": {
+      "passed": true,
+      "schema": 2,
+      "materials": [
+        {
+          "outputId": "581f943c-8ed8-41c1-93ce-0be72d5566a8",
+          "track": "text",
+          "traceKeys": [
+            "originalInstruction",
+            "returnedDescription"
+          ]
+        },
+        {
+          "outputId": "f1629c06-425d-4a01-8d04-b8aa85ed7f51",
+          "track": "image",
+          "savedSha": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+          "traceKeys": [
+            "originalInstruction",
+            "submittedPrompt"
+          ]
+        },
+        {
+          "outputId": "f973baa6-f39c-48bc-8012-6dbefcbc9f53",
+          "track": "image",
+          "savedSha": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+          "traceKeys": [
+            "submittedPrompt"
+          ]
+        }
+      ],
+      "archiveDigest": "a704bf87909aec311190c1b8fd4d40d0092c28c050f1b850b62b5023c4a4d523",
+      "sourceClosed": true,
+      "blockedWithoutArchivePermission": true,
+      "noRuntimeApprovalInArchive": true
+    },
+    "archiveCannotDiscloseTraceThroughPreviouslySavedBody": {
+      "passed": true,
+      "bodyOverlapConfirmed": true,
+      "revokedTraceCannotLeakThroughArchive": true,
+      "zeroWrites": true
+    },
+    "outputRevisionAndGrantInvalidationAfterPreview": {
+      "passed": true,
+      "saveScopeChangeAndOutputRevisionBothRefused": true,
+      "noPartialWrites": true
+    },
+    "lateChangeRefused_sourceBytes": {
+      "passed": true,
+      "realCommitDigestPaused": true,
+      "transactionRejectsChange": true,
+      "zeroWrites": true
+    },
+    "lateChangeRefused_outputRevision": {
+      "passed": true,
+      "realCommitDigestPaused": true,
+      "transactionRejectsChange": true,
+      "zeroWrites": true
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "mode": "offline",
+  "unrelated": {
+    "jobs": 0,
+    "creations": 0
+  }
+}
