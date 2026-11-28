@@ -1,0 +1,45 @@
+{
+  "candidate": "fd3e653d5c7a1d3d4264a459c11c393d174feb58",
+  "workerDigest": "d262210c1075cda1dee73d81523a2693687933f8a31a5a646c2d7e01846534e5",
+  "uiDigest": "2a0d2755509e7e31fdf8e51cd4e6cd50314c3d08bf420018a7a66723a8c43354",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "reorderedPreflight": {
+      "invalidated": true,
+      "obsoleteReply": {
+        "ok": true,
+        "data": {
+          "previewId": "33966415-6142-4077-8ade-fe31003fefcd",
+          "previewDigest": "2bb3e5de2b8688230d27838085a98e27b8b4cc58991218a409ee127cd8b83dd4",
+          "canDispatch": true,
+          "issues": [],
+          "rows": [
+            {
+              "id": "overall",
+              "mode": "text",
+              "explicit": false,
+              "available": true,
+              "reason": "隔离合成通道",
+              "plannedCalls": 1
+            }
+          ],
+          "totalCost": 1,
+          "unit": "本地合成单位"
+        }
+      },
+      "newApprovalVisible": true
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "failure": {
+    "message": "取消已由宿主确认，迟到的预检请求仍不应重新得到批准\n\ntrue !== false\n",
+    "stack": [
+      "",
+      "true !== false",
+      "",
+      "    at verify (file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-a/host/intent-browser.mjs:45:10)"
+    ]
+  }
+}
