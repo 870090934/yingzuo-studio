@@ -1,0 +1,217 @@
+{
+  "commit": "69698ecc5ddbdd22a2c2707596b701cb616e07ab",
+  "oldFixture": {
+    "sha256": "3a27182c86419671e9ba0031e0be4a0f126cb615bd03b9fe8acfd5ab18251c09",
+    "planId": "2521e953-836f-40ab-9e73-93281adbc6d9",
+    "shotId": "db4a84c2-4c8a-41ed-bde8-1b4d633014b3"
+  },
+  "sessions": [
+    {
+      "stage": "source",
+      "chromium": "148.0.7778.96",
+      "worker": "f0776ca73fa9442688ab68c45c927edf04443fcb54640c2e13a6982402876909",
+      "ui": "2f2a721bff9742215744bd6dfd6488c3649898cfa1e3ddaa2c113b41376ba762",
+      "external": [],
+      "errors": []
+    }
+  ],
+  "checks": {
+    "AR-P11-05-toolbar-file": {
+      "passed": true,
+      "ingress": "file",
+      "originalSource": "window-one",
+      "winningSource": "window-two",
+      "winner": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 当前稿起点",
+        "sourceId": "window-two"
+      },
+      "observed": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 当前稿起点",
+        "sourceId": "window-two"
+      },
+      "uploadId": "b3d429c0-f603-44c7-b449-f88a47ddb8bd",
+      "imageHash": "d216eba3f68b1ba6dcc47f8c18bf9bcf4e353fd89401e36fdd8b5d2d82f33231",
+      "attempts": [],
+      "samePersistence": true,
+      "changedTables": []
+    },
+    "AR-P11-05-toolbar-paste": {
+      "passed": true,
+      "ingress": "paste",
+      "originalSource": "window-two",
+      "winningSource": "window-one",
+      "winner": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 当前稿起点",
+        "sourceId": "window-one"
+      },
+      "observed": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 当前稿起点",
+        "sourceId": "window-one"
+      },
+      "uploadId": "e28b9baa-ddfa-4ba1-b6a2-fc5390b1895f",
+      "imageHash": "718e4ea16109d10d43176c08a7466baa9f23aad801a8ee62eee66b37c37ef078",
+      "attempts": [],
+      "samePersistence": true,
+      "changedTables": []
+    },
+    "AR-P11-05-toolbar-drop": {
+      "passed": true,
+      "ingress": "drop",
+      "originalSource": "window-one",
+      "winningSource": "window-two",
+      "winner": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 当前稿起点",
+        "sourceId": "window-two"
+      },
+      "observed": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 当前稿起点",
+        "sourceId": "window-two"
+      },
+      "uploadId": "3acc38cb-f91f-4f7d-a435-b1983d5a0405",
+      "imageHash": "967d8eb2bc949366a3b20e8e57fb597d0cd896bd681d926ce03f6ed221b7b0ef",
+      "attempts": [],
+      "samePersistence": true,
+      "changedTables": []
+    }
+  },
+  "toolbarEvidence": {
+    "file": {
+      "ingress": "file",
+      "originalSource": "window-one",
+      "winningSource": "window-two",
+      "winner": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 当前稿起点",
+        "sourceId": "window-two"
+      },
+      "observed": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 当前稿起点",
+        "sourceId": "window-two"
+      },
+      "uploadId": "b3d429c0-f603-44c7-b449-f88a47ddb8bd",
+      "imageHash": "d216eba3f68b1ba6dcc47f8c18bf9bcf4e353fd89401e36fdd8b5d2d82f33231",
+      "attempts": [],
+      "samePersistence": true,
+      "changedTables": []
+    },
+    "paste": {
+      "ingress": "paste",
+      "originalSource": "window-two",
+      "winningSource": "window-one",
+      "winner": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 当前稿起点",
+        "sourceId": "window-one"
+      },
+      "observed": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 当前稿起点",
+        "sourceId": "window-one"
+      },
+      "uploadId": "e28b9baa-ddfa-4ba1-b6a2-fc5390b1895f",
+      "imageHash": "718e4ea16109d10d43176c08a7466baa9f23aad801a8ee62eee66b37c37ef078",
+      "attempts": [],
+      "samePersistence": true,
+      "changedTables": []
+    },
+    "drop": {
+      "ingress": "drop",
+      "originalSource": "window-one",
+      "winningSource": "window-two",
+      "winner": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 当前稿起点",
+        "sourceId": "window-two"
+      },
+      "observed": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 当前稿起点",
+        "sourceId": "window-two"
+      },
+      "uploadId": "3acc38cb-f91f-4f7d-a435-b1983d5a0405",
+      "imageHash": "967d8eb2bc949366a3b20e8e57fb597d0cd896bd681d926ce03f6ed221b7b0ef",
+      "attempts": [],
+      "samePersistence": true,
+      "changedTables": []
+    }
+  }
+}
