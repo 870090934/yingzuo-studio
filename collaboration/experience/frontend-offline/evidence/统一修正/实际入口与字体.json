@@ -1,0 +1,2559 @@
+{
+  "source": "62569be8ad809e4827dda6324696b72a3886ea0c",
+  "chromium": "148.0.7778.96",
+  "native": false,
+  "zoom": "100%",
+  "windows": {
+    "measured": "2026-11-28T05:26:25.156909+08:00",
+    "systemDpi": 96,
+    "monitors": [
+      {
+        "primary": true,
+        "physicalPixels": [
+          2560,
+          1440
+        ],
+        "effectiveDpi": [
+          96,
+          96
+        ],
+        "scalePercent": 100
+      }
+    ],
+    "method": "Win32 DPI-aware monitor rectangles and GetDpiForMonitor(MDT_EFFECTIVE_DPI). No display settings changed."
+  },
+  "runs": [
+    {
+      "size": [
+        2560,
+        1440
+      ],
+      "entryMatrix": [
+        {
+          "n": "UI-01",
+          "id": "workbench",
+          "from": "我的资产",
+          "via": "顶栏工作台",
+          "arrived": "workbench",
+          "passed": true
+        },
+        {
+          "n": "UI-02",
+          "id": "references",
+          "from": "五栏工作台",
+          "via": "展开参考素材",
+          "arrived": "references",
+          "passed": true
+        },
+        {
+          "n": "UI-03",
+          "id": "professional",
+          "from": "五栏工作台",
+          "via": "展开专业配置",
+          "arrived": "professional",
+          "passed": true
+        },
+        {
+          "n": "UI-04",
+          "id": "editor",
+          "from": "五栏工作台",
+          "via": "展开创作编辑",
+          "arrived": "editor",
+          "passed": true
+        },
+        {
+          "n": "UI-05",
+          "id": "works",
+          "from": "五栏工作台",
+          "via": "展开作品与任务",
+          "arrived": "works",
+          "passed": true
+        },
+        {
+          "n": "UI-06",
+          "id": "library",
+          "from": "五栏工作台",
+          "via": "顶栏专业库",
+          "arrived": "library",
+          "passed": true
+        },
+        {
+          "n": "UI-07",
+          "id": "people",
+          "from": "专业库",
+          "via": "顶栏人物卡",
+          "arrived": "people",
+          "passed": true
+        },
+        {
+          "n": "UI-08",
+          "id": "assets",
+          "from": "人物卡",
+          "via": "顶栏我的资产",
+          "arrived": "assets",
+          "passed": true
+        },
+        {
+          "n": "UI-09",
+          "id": "series",
+          "from": "五栏工作台",
+          "via": "创作模式 → 系列",
+          "arrived": "series",
+          "passed": true
+        },
+        {
+          "n": "UI-10",
+          "id": "recipes",
+          "from": "专业库",
+          "via": "配方管理",
+          "arrived": "recipes",
+          "passed": true
+        },
+        {
+          "n": "UI-11",
+          "id": "settings",
+          "from": "我的资产",
+          "via": "顶栏设置",
+          "arrived": "settings",
+          "passed": true
+        },
+        {
+          "n": "UI-12",
+          "id": "category-reverse",
+          "from": "参考素材",
+          "via": "专业工具 → 分类反推",
+          "arrived": "category-reverse",
+          "passed": true
+        },
+        {
+          "n": "UI-13",
+          "id": "color-studio",
+          "from": "参考素材",
+          "via": "专业工具 → 色彩工作室",
+          "arrived": "color-studio",
+          "passed": true
+        },
+        {
+          "n": "UI-14",
+          "id": "structure",
+          "from": "参考素材",
+          "via": "专业工具 → 画面结构分析",
+          "arrived": "structure",
+          "passed": true
+        },
+        {
+          "n": "UI-15",
+          "id": "person-builder",
+          "from": "人物卡",
+          "via": "人物卡制作",
+          "arrived": "person-builder",
+          "passed": true
+        },
+        {
+          "n": "UI-16",
+          "id": "roles",
+          "from": "全局设置",
+          "via": "Agent 配置 → 打开 Agent 岗位管理",
+          "arrived": "roles",
+          "passed": true
+        },
+        {
+          "n": "UI-17",
+          "id": "schemes",
+          "from": "专业配置",
+          "via": "方案混合 → 打开方案混合",
+          "arrived": "schemes",
+          "passed": true
+        },
+        {
+          "n": "UI-18",
+          "id": "preflight",
+          "from": "底部统一执行栏",
+          "via": "详情 → 执行预检",
+          "arrived": "preflight",
+          "passed": true
+        },
+        {
+          "n": "UI-19",
+          "id": "conflicts",
+          "from": "方案保存与混合",
+          "via": "核对采用",
+          "arrived": "conflicts",
+          "passed": true
+        },
+        {
+          "n": "UI-20",
+          "id": "retouch",
+          "from": "作品与任务",
+          "via": "修改这张",
+          "arrived": "retouch",
+          "passed": true
+        }
+      ],
+      "scales": {
+        "标准": {
+          "type": {
+            "brand": {
+              "height": 22,
+              "width": 52,
+              "font": "15px",
+              "weight": "600",
+              "line": "22px"
+            },
+            "navigation": {
+              "height": 37,
+              "width": 60,
+              "font": "14px",
+              "weight": "500",
+              "line": "20px"
+            },
+            "column": {
+              "height": 22,
+              "width": 28,
+              "font": "14px",
+              "weight": "600",
+              "line": "22px"
+            },
+            "group": {
+              "height": 20,
+              "width": 84.22,
+              "font": "13px",
+              "weight": "500",
+              "line": "20px"
+            },
+            "card": {
+              "height": 20,
+              "width": 343.8,
+              "font": "13px",
+              "weight": "500",
+              "line": "20px"
+            },
+            "conversation": {
+              "height": 34.97,
+              "width": 385.14,
+              "font": "13px",
+              "weight": "400",
+              "line": "21px"
+            },
+            "prompt": {
+              "height": 22,
+              "width": 605.7,
+              "font": "13px",
+              "weight": "400",
+              "line": "22px"
+            },
+            "paragraph": {
+              "height": 22,
+              "width": 605.7,
+              "font": "13px",
+              "weight": "500",
+              "line": "22px"
+            },
+            "parameter": {
+              "height": 28,
+              "width": 388.28,
+              "font": "12px",
+              "weight": "400",
+              "line": "18px"
+            },
+            "action": {
+              "height": 27,
+              "width": 388.28,
+              "font": "12px",
+              "weight": "500",
+              "line": "18px"
+            },
+            "tab": {
+              "height": 30,
+              "width": 48,
+              "font": "13px",
+              "weight": "500",
+              "line": "20px"
+            },
+            "badge": {
+              "height": 19,
+              "width": 56,
+              "font": "11px",
+              "weight": "400",
+              "line": "16px"
+            },
+            "explanation": {
+              "height": 17,
+              "width": 22,
+              "font": "11px",
+              "weight": "400",
+              "line": "17px"
+            },
+            "time": {
+              "height": 16,
+              "width": 44,
+              "font": "11px",
+              "weight": "400",
+              "line": "16px"
+            },
+            "execution": {
+              "height": 34,
+              "width": 376.47,
+              "font": "12px",
+              "weight": "400",
+              "line": "18px"
+            },
+            "primary": {
+              "height": 20,
+              "width": 26,
+              "font": "13px",
+              "weight": "600",
+              "line": "20px"
+            },
+            "tree": null
+          },
+          "controls": {
+            "top": {
+              "height": 38,
+              "width": 2560,
+              "font": "13px",
+              "weight": "400",
+              "line": "20px"
+            },
+            "toolbar": {
+              "height": 34,
+              "width": 2560,
+              "font": "13px",
+              "weight": "400",
+              "line": "20px"
+            },
+            "column": {
+              "height": 38,
+              "width": 445.47,
+              "font": "13px",
+              "weight": "400",
+              "line": "20px"
+            },
+            "dock": {
+              "height": 54,
+              "width": 2560,
+              "font": "13px",
+              "weight": "400",
+              "line": "20px"
+            },
+            "button": {
+              "height": 27,
+              "width": 388.28,
+              "font": "12px",
+              "weight": "500",
+              "line": "18px"
+            },
+            "primary": {
+              "height": 38,
+              "width": 86.97,
+              "font": "13px",
+              "weight": "500",
+              "line": "18px"
+            },
+            "input": {
+              "height": 29,
+              "width": 396.47,
+              "font": "13px",
+              "weight": "400",
+              "line": "21px"
+            },
+            "select": {
+              "height": 29,
+              "width": 62.88,
+              "font": "12px",
+              "weight": "400",
+              "line": "normal"
+            },
+            "tab": {
+              "height": 30,
+              "width": 48,
+              "font": "13px",
+              "weight": "500",
+              "line": "20px"
+            },
+            "tree": null,
+            "parameter": {
+              "height": 28,
+              "width": 388.28,
+              "font": "12px",
+              "weight": "400",
+              "line": "18px"
+            },
+            "control": {
+              "height": 73,
+              "width": 137.92,
+              "font": "11px",
+              "weight": "500",
+              "line": "18px"
+            },
+            "badge": {
+              "height": 19,
+              "width": 56,
+              "font": "11px",
+              "weight": "400",
+              "line": "16px"
+            },
+            "icon": {
+              "height": 16,
+              "width": 16,
+              "font": "15px",
+              "weight": "600",
+              "line": "22px"
+            },
+            "checkbox": {
+              "height": 14,
+              "width": 14,
+              "font": "13px",
+              "weight": "400",
+              "line": "20px"
+            },
+            "switch": {
+              "height": 16,
+              "width": 30,
+              "font": "11px",
+              "weight": "400",
+              "line": "16px"
+            },
+            "slider": {
+              "height": 4,
+              "width": 202.33,
+              "font": "12px",
+              "weight": "400",
+              "line": "18px"
+            }
+          },
+          "fontFamily": "\"Segoe UI\", \"Microsoft YaHei UI\", \"Microsoft YaHei\", \"PingFang SC\", \"Noto Sans CJK SC\", sans-serif",
+          "font": "13px",
+          "screen": [
+            2560,
+            1440
+          ],
+          "viewport": [
+            2560,
+            1440
+          ],
+          "dpr": 1,
+          "visualViewportScale": 1,
+          "document": [
+            2560,
+            1440
+          ],
+          "tokens": {
+            "--gutter": "11px",
+            "--gap": "7px",
+            "--group-gap": "12px",
+            "--h-tab": "30px",
+            "--radius-control": "5px",
+            "--size-thumb": "11px"
+          }
+        },
+        "紧凑": {
+          "type": {
+            "brand": {
+              "height": 21,
+              "width": 52,
+              "font": "15px",
+              "weight": "600",
+              "line": "21px"
+            },
+            "navigation": {
+              "height": 34,
+              "width": 60,
+              "font": "14px",
+              "weight": "500",
+              "line": "19px"
+            },
+            "column": {
+              "height": 21,
+              "width": 28,
+              "font": "14px",
+              "weight": "600",
+              "line": "21px"
+            },
+            "group": {
+              "height": 19,
+              "width": 84.22,
+              "font": "13px",
+              "weight": "500",
+              "line": "19px"
+            },
+            "card": {
+              "height": 19,
+              "width": 351.8,
+              "font": "13px",
+              "weight": "500",
+              "line": "19px"
+            },
+            "conversation": {
+              "height": 33.97,
+              "width": 385.14,
+              "font": "13px",
+              "weight": "400",
+              "line": "20px"
+            },
+            "prompt": {
+              "height": 21,
+              "width": 609.7,
+              "font": "13px",
+              "weight": "400",
+              "line": "21px"
+            },
+            "paragraph": {
+              "height": 21,
+              "width": 609.7,
+              "font": "13px",
+              "weight": "500",
+              "line": "21px"
+            },
+            "parameter": {
+              "height": 25,
+              "width": 392.28,
+              "font": "12px",
+              "weight": "400",
+              "line": "17px"
+            },
+            "action": {
+              "height": 24,
+              "width": 392.28,
+              "font": "12px",
+              "weight": "500",
+              "line": "17px"
+            },
+            "tab": {
+              "height": 27,
+              "width": 48,
+              "font": "13px",
+              "weight": "500",
+              "line": "19px"
+            },
+            "badge": {
+              "height": 17,
+              "width": 56,
+              "font": "11px",
+              "weight": "400",
+              "line": "15px"
+            },
+            "explanation": {
+              "height": 16,
+              "width": 22,
+              "font": "11px",
+              "weight": "400",
+              "line": "16px"
+            },
+            "time": {
+              "height": 15,
+              "width": 44,
+              "font": "11px",
+              "weight": "400",
+              "line": "15px"
+            },
+            "execution": {
+              "height": 31,
+              "width": 374.47,
+              "font": "12px",
+              "weight": "400",
+              "line": "17px"
+            },
+            "primary": {
+              "height": 19,
+              "width": 26,
+              "font": "13px",
+              "weight": "600",
+              "line": "19px"
+            },
+            "tree": null
+          },
+          "controls": {
+            "top": {
+              "height": 35,
+              "width": 2560,
+              "font": "13px",
+              "weight": "400",
+              "line": "19px"
+            },
+            "toolbar": {
+              "height": 31,
+              "width": 2560,
+              "font": "13px",
+              "weight": "400",
+              "line": "19px"
+            },
+            "column": {
+              "height": 34,
+              "width": 449.47,
+              "font": "13px",
+              "weight": "400",
+              "line": "19px"
+            },
+            "dock": {
+              "height": 49,
+              "width": 2560,
+              "font": "13px",
+              "weight": "400",
+              "line": "19px"
+            },
+            "button": {
+              "height": 24,
+              "width": 392.28,
+              "font": "12px",
+              "weight": "500",
+              "line": "17px"
+            },
+            "primary": {
+              "height": 36,
+              "width": 86.97,
+              "font": "13px",
+              "weight": "500",
+              "line": "18px"
+            },
+            "input": {
+              "height": 28,
+              "width": 400.47,
+              "font": "13px",
+              "weight": "400",
+              "line": "20px"
+            },
+            "select": {
+              "height": 27.78,
+              "width": 62.88,
+              "font": "12px",
+              "weight": "400",
+              "line": "normal"
+            },
+            "tab": {
+              "height": 27,
+              "width": 48,
+              "font": "13px",
+              "weight": "500",
+              "line": "19px"
+            },
+            "tree": null,
+            "parameter": {
+              "height": 25,
+              "width": 392.28,
+              "font": "12px",
+              "weight": "400",
+              "line": "17px"
+            },
+            "control": {
+              "height": 73,
+              "width": 139.27,
+              "font": "11px",
+              "weight": "500",
+              "line": "17px"
+            },
+            "badge": {
+              "height": 17,
+              "width": 56,
+              "font": "11px",
+              "weight": "400",
+              "line": "15px"
+            },
+            "icon": {
+              "height": 16,
+              "width": 16,
+              "font": "15px",
+              "weight": "600",
+              "line": "21px"
+            },
+            "checkbox": {
+              "height": 14,
+              "width": 14,
+              "font": "13px",
+              "weight": "400",
+              "line": "19px"
+            },
+            "switch": {
+              "height": 16,
+              "width": 30,
+              "font": "11px",
+              "weight": "400",
+              "line": "15px"
+            },
+            "slider": {
+              "height": 4,
+              "width": 204.5,
+              "font": "12px",
+              "weight": "400",
+              "line": "17px"
+            }
+          },
+          "fontFamily": "\"Segoe UI\", \"Microsoft YaHei UI\", \"Microsoft YaHei\", \"PingFang SC\", \"Noto Sans CJK SC\", sans-serif",
+          "font": "13px",
+          "screen": [
+            2560,
+            1440
+          ],
+          "viewport": [
+            2560,
+            1440
+          ],
+          "dpr": 1,
+          "visualViewportScale": 1,
+          "document": [
+            2560,
+            1440
+          ],
+          "tokens": {
+            "--gutter": "9px",
+            "--gap": "5px",
+            "--group-gap": "9px",
+            "--h-tab": "27px",
+            "--radius-control": "5px",
+            "--size-thumb": "11px"
+          }
+        },
+        "宽松": {
+          "type": {
+            "brand": {
+              "height": 24,
+              "width": 54,
+              "font": "16px",
+              "weight": "600",
+              "line": "24px"
+            },
+            "navigation": {
+              "height": 41,
+              "width": 60,
+              "font": "15px",
+              "weight": "500",
+              "line": "22px"
+            },
+            "column": {
+              "height": 24,
+              "width": 30,
+              "font": "15px",
+              "weight": "600",
+              "line": "24px"
+            },
+            "group": {
+              "height": 22,
+              "width": 90.39,
+              "font": "14px",
+              "weight": "500",
+              "line": "22px"
+            },
+            "card": {
+              "height": 22,
+              "width": 335.8,
+              "font": "14px",
+              "weight": "500",
+              "line": "22px"
+            },
+            "conversation": {
+              "height": 59.97,
+              "width": 384.06,
+              "font": "14px",
+              "weight": "400",
+              "line": "23px"
+            },
+            "prompt": {
+              "height": 24,
+              "width": 601.7,
+              "font": "14px",
+              "weight": "400",
+              "line": "24px"
+            },
+            "paragraph": {
+              "height": 24,
+              "width": 601.7,
+              "font": "14px",
+              "weight": "500",
+              "line": "24px"
+            },
+            "parameter": {
+              "height": 31,
+              "width": 384.28,
+              "font": "13px",
+              "weight": "400",
+              "line": "20px"
+            },
+            "action": {
+              "height": 30,
+              "width": 384.28,
+              "font": "13px",
+              "weight": "500",
+              "line": "20px"
+            },
+            "tab": {
+              "height": 33,
+              "width": 50,
+              "font": "14px",
+              "weight": "500",
+              "line": "22px"
+            },
+            "badge": {
+              "height": 21,
+              "width": 60,
+              "font": "12px",
+              "weight": "400",
+              "line": "18px"
+            },
+            "explanation": {
+              "height": 19,
+              "width": 24,
+              "font": "12px",
+              "weight": "400",
+              "line": "19px"
+            },
+            "time": {
+              "height": 18,
+              "width": 48,
+              "font": "12px",
+              "weight": "400",
+              "line": "18px"
+            },
+            "execution": {
+              "height": 37,
+              "width": 408.02,
+              "font": "13px",
+              "weight": "400",
+              "line": "20px"
+            },
+            "primary": {
+              "height": 22,
+              "width": 28,
+              "font": "14px",
+              "weight": "600",
+              "line": "22px"
+            },
+            "tree": null
+          },
+          "controls": {
+            "top": {
+              "height": 42,
+              "width": 2560,
+              "font": "14px",
+              "weight": "400",
+              "line": "22px"
+            },
+            "toolbar": {
+              "height": 38,
+              "width": 2560,
+              "font": "14px",
+              "weight": "400",
+              "line": "22px"
+            },
+            "column": {
+              "height": 42,
+              "width": 441.47,
+              "font": "14px",
+              "weight": "400",
+              "line": "22px"
+            },
+            "dock": {
+              "height": 60,
+              "width": 2560,
+              "font": "14px",
+              "weight": "400",
+              "line": "22px"
+            },
+            "button": {
+              "height": 30,
+              "width": 384.28,
+              "font": "13px",
+              "weight": "500",
+              "line": "20px"
+            },
+            "primary": {
+              "height": 42,
+              "width": 91.97,
+              "font": "13px",
+              "weight": "500",
+              "line": "18px"
+            },
+            "input": {
+              "height": 32,
+              "width": 390.47,
+              "font": "14px",
+              "weight": "400",
+              "line": "23px"
+            },
+            "select": {
+              "height": 32,
+              "width": 64.88,
+              "font": "13px",
+              "weight": "400",
+              "line": "normal"
+            },
+            "tab": {
+              "height": 33,
+              "width": 50,
+              "font": "14px",
+              "weight": "500",
+              "line": "22px"
+            },
+            "tree": null,
+            "parameter": {
+              "height": 31,
+              "width": 384.28,
+              "font": "13px",
+              "weight": "400",
+              "line": "20px"
+            },
+            "control": {
+              "height": 73,
+              "width": 136.59,
+              "font": "11px",
+              "weight": "500",
+              "line": "20px"
+            },
+            "badge": {
+              "height": 21,
+              "width": 60,
+              "font": "12px",
+              "weight": "400",
+              "line": "18px"
+            },
+            "icon": {
+              "height": 16,
+              "width": 16,
+              "font": "16px",
+              "weight": "600",
+              "line": "24px"
+            },
+            "checkbox": {
+              "height": 14,
+              "width": 14,
+              "font": "14px",
+              "weight": "400",
+              "line": "22px"
+            },
+            "switch": {
+              "height": 16,
+              "width": 30,
+              "font": "12px",
+              "weight": "400",
+              "line": "18px"
+            },
+            "slider": {
+              "height": 4,
+              "width": 200.16,
+              "font": "13px",
+              "weight": "400",
+              "line": "20px"
+            }
+          },
+          "fontFamily": "\"Segoe UI\", \"Microsoft YaHei UI\", \"Microsoft YaHei\", \"PingFang SC\", \"Noto Sans CJK SC\", sans-serif",
+          "font": "13px",
+          "screen": [
+            2560,
+            1440
+          ],
+          "viewport": [
+            2560,
+            1440
+          ],
+          "dpr": 1,
+          "visualViewportScale": 1,
+          "document": [
+            2560,
+            1440
+          ],
+          "tokens": {
+            "--gutter": "13px",
+            "--gap": "9px",
+            "--group-gap": "14px",
+            "--h-tab": "33px",
+            "--radius-control": "5px",
+            "--size-thumb": "11px"
+          }
+        }
+      },
+      "additionalType": {
+        "tree": {
+          "height": 27,
+          "width": 381.19,
+          "font": "12px",
+          "weight": "400",
+          "line": "20px"
+        },
+        "library": [
+          "20px",
+          "600",
+          "28px"
+        ],
+        "preflight": [
+          "15px",
+          "600",
+          "22px"
+        ]
+      },
+      "series": {
+        "geometry": {
+          "track": {
+            "x": 494.078125,
+            "y": 72,
+            "width": 2065.921875,
+            "height": 70
+          },
+          "director": {
+            "x": 0,
+            "y": 72,
+            "width": 494.078125,
+            "height": 1314
+          },
+          "dock": {
+            "x": 0,
+            "y": 1386,
+            "width": 2560,
+            "height": 54
+          }
+        },
+        "单镜": 1,
+        "选中分镜": 2,
+        "全部分镜": 7
+      },
+      "workPreview": {
+        "width": 543,
+        "height": 760,
+        "natural": [
+          396,
+          538
+        ],
+        "fit": "contain"
+      },
+      "operationMarkers": {
+        "preserve": {
+          "promptHeight": 400,
+          "preserveTop": 592.984375,
+          "sourceDisabledWhileExcluded": true,
+          "selectionSurvivesSourceToggle": true
+        },
+        "director": {
+          "directSpaceTransitions": 4,
+          "sameReferenceQuery": true,
+          "rect": [
+            0,
+            72,
+            494.08,
+            1314
+          ],
+          "compose": {
+            "x": 0,
+            "y": 1307,
+            "width": 493.078125,
+            "height": 79
+          },
+          "sameNode": true,
+          "unsentPreserved": true,
+          "width": [
+            "18",
+            "19"
+          ]
+        }
+      },
+      "finalBox": {
+        "type": {
+          "brand": {
+            "height": 22,
+            "width": 52,
+            "font": "15px",
+            "weight": "600",
+            "line": "22px"
+          },
+          "navigation": {
+            "height": 37,
+            "width": 60,
+            "font": "14px",
+            "weight": "500",
+            "line": "20px"
+          },
+          "column": {
+            "height": 22,
+            "width": 28,
+            "font": "14px",
+            "weight": "600",
+            "line": "22px"
+          },
+          "group": {
+            "height": 20,
+            "width": 84.22,
+            "font": "13px",
+            "weight": "500",
+            "line": "20px"
+          },
+          "card": {
+            "height": 20,
+            "width": 318.19,
+            "font": "13px",
+            "weight": "500",
+            "line": "20px"
+          },
+          "conversation": {
+            "height": 34.97,
+            "width": 385.14,
+            "font": "13px",
+            "weight": "400",
+            "line": "21px"
+          },
+          "prompt": null,
+          "paragraph": null,
+          "parameter": {
+            "height": 28,
+            "width": 388.28,
+            "font": "12px",
+            "weight": "400",
+            "line": "18px"
+          },
+          "action": {
+            "height": 27,
+            "width": 388.28,
+            "font": "12px",
+            "weight": "500",
+            "line": "18px"
+          },
+          "tab": {
+            "height": 30,
+            "width": 48,
+            "font": "13px",
+            "weight": "500",
+            "line": "20px"
+          },
+          "badge": {
+            "height": 19,
+            "width": 56,
+            "font": "11px",
+            "weight": "400",
+            "line": "16px"
+          },
+          "explanation": {
+            "height": 17,
+            "width": 22,
+            "font": "11px",
+            "weight": "400",
+            "line": "17px"
+          },
+          "time": {
+            "height": 16,
+            "width": 44,
+            "font": "11px",
+            "weight": "400",
+            "line": "16px"
+          },
+          "execution": {
+            "height": 34,
+            "width": 382.94,
+            "font": "12px",
+            "weight": "400",
+            "line": "18px"
+          },
+          "primary": {
+            "height": 20,
+            "width": 26,
+            "font": "13px",
+            "weight": "600",
+            "line": "20px"
+          },
+          "tree": null
+        },
+        "controls": {
+          "top": {
+            "height": 38,
+            "width": 2560,
+            "font": "13px",
+            "weight": "400",
+            "line": "20px"
+          },
+          "toolbar": {
+            "height": 34,
+            "width": 2560,
+            "font": "13px",
+            "weight": "400",
+            "line": "20px"
+          },
+          "column": {
+            "height": 38,
+            "width": 471.08,
+            "font": "13px",
+            "weight": "400",
+            "line": "20px"
+          },
+          "dock": {
+            "height": 54,
+            "width": 2560,
+            "font": "13px",
+            "weight": "400",
+            "line": "20px"
+          },
+          "button": {
+            "height": 27,
+            "width": 388.28,
+            "font": "12px",
+            "weight": "500",
+            "line": "18px"
+          },
+          "primary": {
+            "height": 38,
+            "width": 86.97,
+            "font": "13px",
+            "weight": "500",
+            "line": "18px"
+          },
+          "input": {
+            "height": 29,
+            "width": 422.08,
+            "font": "13px",
+            "weight": "400",
+            "line": "21px"
+          },
+          "select": {
+            "height": 29,
+            "width": 62.88,
+            "font": "12px",
+            "weight": "400",
+            "line": "normal"
+          },
+          "tab": {
+            "height": 30,
+            "width": 48,
+            "font": "13px",
+            "weight": "500",
+            "line": "20px"
+          },
+          "tree": null,
+          "parameter": {
+            "height": 28,
+            "width": 388.28,
+            "font": "12px",
+            "weight": "400",
+            "line": "18px"
+          },
+          "control": {
+            "height": 73,
+            "width": 129.39,
+            "font": "11px",
+            "weight": "500",
+            "line": "18px"
+          },
+          "badge": {
+            "height": 19,
+            "width": 56,
+            "font": "11px",
+            "weight": "400",
+            "line": "16px"
+          },
+          "icon": {
+            "height": 16,
+            "width": 16,
+            "font": "15px",
+            "weight": "600",
+            "line": "22px"
+          },
+          "checkbox": {
+            "height": 14,
+            "width": 14,
+            "font": "13px",
+            "weight": "400",
+            "line": "20px"
+          },
+          "switch": {
+            "height": 16,
+            "width": 30,
+            "font": "11px",
+            "weight": "400",
+            "line": "16px"
+          },
+          "slider": {
+            "height": 4,
+            "width": 202.33,
+            "font": "12px",
+            "weight": "400",
+            "line": "18px"
+          }
+        },
+        "fontFamily": "\"Segoe UI\", \"Microsoft YaHei UI\", \"Microsoft YaHei\", \"PingFang SC\", \"Noto Sans CJK SC\", sans-serif",
+        "font": "13px",
+        "screen": [
+          2560,
+          1440
+        ],
+        "viewport": [
+          2560,
+          1440
+        ],
+        "dpr": 1,
+        "visualViewportScale": 1,
+        "document": [
+          2560,
+          1440
+        ],
+        "tokens": {
+          "--gutter": "11px",
+          "--gap": "7px",
+          "--group-gap": "12px",
+          "--h-tab": "30px",
+          "--radius-control": "5px",
+          "--size-thumb": "11px"
+        }
+      }
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "entryMatrix": [
+        {
+          "n": "UI-01",
+          "id": "workbench",
+          "from": "我的资产",
+          "via": "顶栏工作台",
+          "arrived": "workbench",
+          "passed": true
+        },
+        {
+          "n": "UI-02",
+          "id": "references",
+          "from": "五栏工作台",
+          "via": "展开参考素材",
+          "arrived": "references",
+          "passed": true
+        },
+        {
+          "n": "UI-03",
+          "id": "professional",
+          "from": "五栏工作台",
+          "via": "展开专业配置",
+          "arrived": "professional",
+          "passed": true
+        },
+        {
+          "n": "UI-04",
+          "id": "editor",
+          "from": "五栏工作台",
+          "via": "展开创作编辑",
+          "arrived": "editor",
+          "passed": true
+        },
+        {
+          "n": "UI-05",
+          "id": "works",
+          "from": "五栏工作台",
+          "via": "展开作品与任务",
+          "arrived": "works",
+          "passed": true
+        },
+        {
+          "n": "UI-06",
+          "id": "library",
+          "from": "五栏工作台",
+          "via": "顶栏专业库",
+          "arrived": "library",
+          "passed": true
+        },
+        {
+          "n": "UI-07",
+          "id": "people",
+          "from": "专业库",
+          "via": "顶栏人物卡",
+          "arrived": "people",
+          "passed": true
+        },
+        {
+          "n": "UI-08",
+          "id": "assets",
+          "from": "人物卡",
+          "via": "顶栏我的资产",
+          "arrived": "assets",
+          "passed": true
+        },
+        {
+          "n": "UI-09",
+          "id": "series",
+          "from": "五栏工作台",
+          "via": "创作模式 → 系列",
+          "arrived": "series",
+          "passed": true
+        },
+        {
+          "n": "UI-10",
+          "id": "recipes",
+          "from": "专业库",
+          "via": "配方管理",
+          "arrived": "recipes",
+          "passed": true
+        },
+        {
+          "n": "UI-11",
+          "id": "settings",
+          "from": "我的资产",
+          "via": "顶栏设置",
+          "arrived": "settings",
+          "passed": true
+        },
+        {
+          "n": "UI-12",
+          "id": "category-reverse",
+          "from": "参考素材",
+          "via": "专业工具 → 分类反推",
+          "arrived": "category-reverse",
+          "passed": true
+        },
+        {
+          "n": "UI-13",
+          "id": "color-studio",
+          "from": "参考素材",
+          "via": "专业工具 → 色彩工作室",
+          "arrived": "color-studio",
+          "passed": true
+        },
+        {
+          "n": "UI-14",
+          "id": "structure",
+          "from": "参考素材",
+          "via": "专业工具 → 画面结构分析",
+          "arrived": "structure",
+          "passed": true
+        },
+        {
+          "n": "UI-15",
+          "id": "person-builder",
+          "from": "人物卡",
+          "via": "人物卡制作",
+          "arrived": "person-builder",
+          "passed": true
+        },
+        {
+          "n": "UI-16",
+          "id": "roles",
+          "from": "全局设置",
+          "via": "Agent 配置 → 打开 Agent 岗位管理",
+          "arrived": "roles",
+          "passed": true
+        },
+        {
+          "n": "UI-17",
+          "id": "schemes",
+          "from": "专业配置",
+          "via": "方案混合 → 打开方案混合",
+          "arrived": "schemes",
+          "passed": true
+        },
+        {
+          "n": "UI-18",
+          "id": "preflight",
+          "from": "底部统一执行栏",
+          "via": "详情 → 执行预检",
+          "arrived": "preflight",
+          "passed": true
+        },
+        {
+          "n": "UI-19",
+          "id": "conflicts",
+          "from": "方案保存与混合",
+          "via": "核对采用",
+          "arrived": "conflicts",
+          "passed": true
+        },
+        {
+          "n": "UI-20",
+          "id": "retouch",
+          "from": "作品与任务",
+          "via": "修改这张",
+          "arrived": "retouch",
+          "passed": true
+        }
+      ],
+      "scales": {
+        "标准": {
+          "type": {
+            "brand": {
+              "height": 22,
+              "width": 52,
+              "font": "15px",
+              "weight": "600",
+              "line": "22px"
+            },
+            "navigation": {
+              "height": 37,
+              "width": 60,
+              "font": "14px",
+              "weight": "500",
+              "line": "20px"
+            },
+            "column": {
+              "height": 22,
+              "width": 28,
+              "font": "14px",
+              "weight": "600",
+              "line": "22px"
+            },
+            "group": {
+              "height": 20,
+              "width": 84.22,
+              "font": "13px",
+              "weight": "500",
+              "line": "20px"
+            },
+            "card": {
+              "height": 20,
+              "width": 228.59,
+              "font": "13px",
+              "weight": "500",
+              "line": "20px"
+            },
+            "conversation": {
+              "height": 55.97,
+              "width": 285.67,
+              "font": "13px",
+              "weight": "400",
+              "line": "21px"
+            },
+            "prompt": {
+              "height": 44,
+              "width": 443.78,
+              "font": "13px",
+              "weight": "400",
+              "line": "22px"
+            },
+            "paragraph": {
+              "height": 22,
+              "width": 443.78,
+              "font": "13px",
+              "weight": "500",
+              "line": "22px"
+            },
+            "parameter": {
+              "height": 28,
+              "width": 283.95,
+              "font": "12px",
+              "weight": "400",
+              "line": "18px"
+            },
+            "action": {
+              "height": 27,
+              "width": 283.95,
+              "font": "12px",
+              "weight": "500",
+              "line": "18px"
+            },
+            "tab": {
+              "height": 30,
+              "width": 48,
+              "font": "13px",
+              "weight": "500",
+              "line": "20px"
+            },
+            "badge": {
+              "height": 19,
+              "width": 56,
+              "font": "11px",
+              "weight": "400",
+              "line": "16px"
+            },
+            "explanation": {
+              "height": 17,
+              "width": 22,
+              "font": "11px",
+              "weight": "400",
+              "line": "17px"
+            },
+            "time": {
+              "height": 16,
+              "width": 44,
+              "font": "11px",
+              "weight": "400",
+              "line": "16px"
+            },
+            "execution": {
+              "height": 34,
+              "width": 376.47,
+              "font": "12px",
+              "weight": "400",
+              "line": "18px"
+            },
+            "primary": {
+              "height": 20,
+              "width": 26,
+              "font": "13px",
+              "weight": "600",
+              "line": "20px"
+            },
+            "tree": null
+          },
+          "controls": {
+            "top": {
+              "height": 38,
+              "width": 1920,
+              "font": "13px",
+              "weight": "400",
+              "line": "20px"
+            },
+            "toolbar": {
+              "height": 34,
+              "width": 1920,
+              "font": "13px",
+              "weight": "400",
+              "line": "20px"
+            },
+            "column": {
+              "height": 38,
+              "width": 328.36,
+              "font": "13px",
+              "weight": "400",
+              "line": "20px"
+            },
+            "dock": {
+              "height": 54,
+              "width": 1920,
+              "font": "13px",
+              "weight": "400",
+              "line": "20px"
+            },
+            "button": {
+              "height": 27,
+              "width": 283.95,
+              "font": "12px",
+              "weight": "500",
+              "line": "18px"
+            },
+            "primary": {
+              "height": 38,
+              "width": 86.97,
+              "font": "13px",
+              "weight": "500",
+              "line": "18px"
+            },
+            "input": {
+              "height": 29,
+              "width": 279.36,
+              "font": "13px",
+              "weight": "400",
+              "line": "21px"
+            },
+            "select": {
+              "height": 29,
+              "width": 62.88,
+              "font": "12px",
+              "weight": "400",
+              "line": "normal"
+            },
+            "tab": {
+              "height": 30,
+              "width": 48,
+              "font": "13px",
+              "weight": "500",
+              "line": "20px"
+            },
+            "tree": null,
+            "parameter": {
+              "height": 28,
+              "width": 283.95,
+              "font": "12px",
+              "weight": "400",
+              "line": "18px"
+            },
+            "control": {
+              "height": 73,
+              "width": 99.53,
+              "font": "11px",
+              "weight": "500",
+              "line": "18px"
+            },
+            "badge": {
+              "height": 19,
+              "width": 56,
+              "font": "11px",
+              "weight": "400",
+              "line": "16px"
+            },
+            "icon": {
+              "height": 16,
+              "width": 16,
+              "font": "15px",
+              "weight": "600",
+              "line": "22px"
+            },
+            "checkbox": {
+              "height": 14,
+              "width": 14,
+              "font": "13px",
+              "weight": "400",
+              "line": "20px"
+            },
+            "switch": {
+              "height": 16,
+              "width": 30,
+              "font": "11px",
+              "weight": "400",
+              "line": "16px"
+            },
+            "slider": {
+              "height": 4,
+              "width": 145.63,
+              "font": "12px",
+              "weight": "400",
+              "line": "18px"
+            }
+          },
+          "fontFamily": "\"Segoe UI\", \"Microsoft YaHei UI\", \"Microsoft YaHei\", \"PingFang SC\", \"Noto Sans CJK SC\", sans-serif",
+          "font": "13px",
+          "screen": [
+            1920,
+            1080
+          ],
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 1,
+          "visualViewportScale": 1,
+          "document": [
+            1920,
+            1080
+          ],
+          "tokens": {
+            "--gutter": "11px",
+            "--gap": "7px",
+            "--group-gap": "12px",
+            "--h-tab": "30px",
+            "--radius-control": "5px",
+            "--size-thumb": "11px"
+          }
+        },
+        "紧凑": {
+          "type": {
+            "brand": {
+              "height": 21,
+              "width": 52,
+              "font": "15px",
+              "weight": "600",
+              "line": "21px"
+            },
+            "navigation": {
+              "height": 34,
+              "width": 60,
+              "font": "14px",
+              "weight": "500",
+              "line": "19px"
+            },
+            "column": {
+              "height": 21,
+              "width": 28,
+              "font": "14px",
+              "weight": "600",
+              "line": "21px"
+            },
+            "group": {
+              "height": 19,
+              "width": 84.22,
+              "font": "13px",
+              "weight": "500",
+              "line": "19px"
+            },
+            "card": {
+              "height": 19,
+              "width": 236.59,
+              "font": "13px",
+              "weight": "500",
+              "line": "19px"
+            },
+            "conversation": {
+              "height": 53.97,
+              "width": 289.14,
+              "font": "13px",
+              "weight": "400",
+              "line": "20px"
+            },
+            "prompt": {
+              "height": 42,
+              "width": 447.78,
+              "font": "13px",
+              "weight": "400",
+              "line": "21px"
+            },
+            "paragraph": {
+              "height": 21,
+              "width": 447.78,
+              "font": "13px",
+              "weight": "500",
+              "line": "21px"
+            },
+            "parameter": {
+              "height": 25,
+              "width": 287.95,
+              "font": "12px",
+              "weight": "400",
+              "line": "17px"
+            },
+            "action": {
+              "height": 24,
+              "width": 287.95,
+              "font": "12px",
+              "weight": "500",
+              "line": "17px"
+            },
+            "tab": {
+              "height": 27,
+              "width": 48,
+              "font": "13px",
+              "weight": "500",
+              "line": "19px"
+            },
+            "badge": {
+              "height": 17,
+              "width": 56,
+              "font": "11px",
+              "weight": "400",
+              "line": "15px"
+            },
+            "explanation": {
+              "height": 16,
+              "width": 22,
+              "font": "11px",
+              "weight": "400",
+              "line": "16px"
+            },
+            "time": {
+              "height": 15,
+              "width": 44,
+              "font": "11px",
+              "weight": "400",
+              "line": "15px"
+            },
+            "execution": {
+              "height": 31,
+              "width": 374.47,
+              "font": "12px",
+              "weight": "400",
+              "line": "17px"
+            },
+            "primary": {
+              "height": 19,
+              "width": 26,
+              "font": "13px",
+              "weight": "600",
+              "line": "19px"
+            },
+            "tree": null
+          },
+          "controls": {
+            "top": {
+              "height": 35,
+              "width": 1920,
+              "font": "13px",
+              "weight": "400",
+              "line": "19px"
+            },
+            "toolbar": {
+              "height": 31,
+              "width": 1920,
+              "font": "13px",
+              "weight": "400",
+              "line": "19px"
+            },
+            "column": {
+              "height": 34,
+              "width": 332.36,
+              "font": "13px",
+              "weight": "400",
+              "line": "19px"
+            },
+            "dock": {
+              "height": 49,
+              "width": 1920,
+              "font": "13px",
+              "weight": "400",
+              "line": "19px"
+            },
+            "button": {
+              "height": 24,
+              "width": 287.95,
+              "font": "12px",
+              "weight": "500",
+              "line": "17px"
+            },
+            "primary": {
+              "height": 36,
+              "width": 86.97,
+              "font": "13px",
+              "weight": "500",
+              "line": "18px"
+            },
+            "input": {
+              "height": 28,
+              "width": 283.36,
+              "font": "13px",
+              "weight": "400",
+              "line": "20px"
+            },
+            "select": {
+              "height": 27.78,
+              "width": 62.88,
+              "font": "12px",
+              "weight": "400",
+              "line": "normal"
+            },
+            "tab": {
+              "height": 27,
+              "width": 48,
+              "font": "13px",
+              "weight": "500",
+              "line": "19px"
+            },
+            "tree": null,
+            "parameter": {
+              "height": 25,
+              "width": 287.95,
+              "font": "12px",
+              "weight": "400",
+              "line": "17px"
+            },
+            "control": {
+              "height": 73,
+              "width": 100.86,
+              "font": "11px",
+              "weight": "500",
+              "line": "17px"
+            },
+            "badge": {
+              "height": 17,
+              "width": 56,
+              "font": "11px",
+              "weight": "400",
+              "line": "15px"
+            },
+            "icon": {
+              "height": 16,
+              "width": 16,
+              "font": "15px",
+              "weight": "600",
+              "line": "21px"
+            },
+            "checkbox": {
+              "height": 14,
+              "width": 14,
+              "font": "13px",
+              "weight": "400",
+              "line": "19px"
+            },
+            "switch": {
+              "height": 16,
+              "width": 30,
+              "font": "11px",
+              "weight": "400",
+              "line": "15px"
+            },
+            "slider": {
+              "height": 4,
+              "width": 147.8,
+              "font": "12px",
+              "weight": "400",
+              "line": "17px"
+            }
+          },
+          "fontFamily": "\"Segoe UI\", \"Microsoft YaHei UI\", \"Microsoft YaHei\", \"PingFang SC\", \"Noto Sans CJK SC\", sans-serif",
+          "font": "13px",
+          "screen": [
+            1920,
+            1080
+          ],
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 1,
+          "visualViewportScale": 1,
+          "document": [
+            1920,
+            1080
+          ],
+          "tokens": {
+            "--gutter": "9px",
+            "--gap": "5px",
+            "--group-gap": "9px",
+            "--h-tab": "27px",
+            "--radius-control": "5px",
+            "--size-thumb": "11px"
+          }
+        },
+        "宽松": {
+          "type": {
+            "brand": {
+              "height": 24,
+              "width": 54,
+              "font": "16px",
+              "weight": "600",
+              "line": "24px"
+            },
+            "navigation": {
+              "height": 41,
+              "width": 60,
+              "font": "15px",
+              "weight": "500",
+              "line": "22px"
+            },
+            "column": {
+              "height": 24,
+              "width": 30,
+              "font": "15px",
+              "weight": "600",
+              "line": "24px"
+            },
+            "group": {
+              "height": 22,
+              "width": 90.39,
+              "font": "14px",
+              "weight": "500",
+              "line": "22px"
+            },
+            "card": {
+              "height": 22,
+              "width": 220.59,
+              "font": "14px",
+              "weight": "500",
+              "line": "22px"
+            },
+            "conversation": {
+              "height": 59.97,
+              "width": 282.19,
+              "font": "14px",
+              "weight": "400",
+              "line": "23px"
+            },
+            "prompt": {
+              "height": 48,
+              "width": 439.78,
+              "font": "14px",
+              "weight": "400",
+              "line": "24px"
+            },
+            "paragraph": {
+              "height": 24,
+              "width": 439.78,
+              "font": "14px",
+              "weight": "500",
+              "line": "24px"
+            },
+            "parameter": {
+              "height": 31,
+              "width": 279.95,
+              "font": "13px",
+              "weight": "400",
+              "line": "20px"
+            },
+            "action": {
+              "height": 30,
+              "width": 279.95,
+              "font": "13px",
+              "weight": "500",
+              "line": "20px"
+            },
+            "tab": {
+              "height": 33,
+              "width": 50,
+              "font": "14px",
+              "weight": "500",
+              "line": "22px"
+            },
+            "badge": {
+              "height": 21,
+              "width": 60,
+              "font": "12px",
+              "weight": "400",
+              "line": "18px"
+            },
+            "explanation": {
+              "height": 19,
+              "width": 24,
+              "font": "12px",
+              "weight": "400",
+              "line": "19px"
+            },
+            "time": {
+              "height": 18,
+              "width": 48,
+              "font": "12px",
+              "weight": "400",
+              "line": "18px"
+            },
+            "execution": {
+              "height": 37,
+              "width": 408.02,
+              "font": "13px",
+              "weight": "400",
+              "line": "20px"
+            },
+            "primary": {
+              "height": 22,
+              "width": 28,
+              "font": "14px",
+              "weight": "600",
+              "line": "22px"
+            },
+            "tree": null
+          },
+          "controls": {
+            "top": {
+              "height": 42,
+              "width": 1920,
+              "font": "14px",
+              "weight": "400",
+              "line": "22px"
+            },
+            "toolbar": {
+              "height": 38,
+              "width": 1920,
+              "font": "14px",
+              "weight": "400",
+              "line": "22px"
+            },
+            "column": {
+              "height": 42,
+              "width": 324.36,
+              "font": "14px",
+              "weight": "400",
+              "line": "22px"
+            },
+            "dock": {
+              "height": 60,
+              "width": 1920,
+              "font": "14px",
+              "weight": "400",
+              "line": "22px"
+            },
+            "button": {
+              "height": 30,
+              "width": 279.95,
+              "font": "13px",
+              "weight": "500",
+              "line": "20px"
+            },
+            "primary": {
+              "height": 42,
+              "width": 91.97,
+              "font": "13px",
+              "weight": "500",
+              "line": "18px"
+            },
+            "input": {
+              "height": 32,
+              "width": 273.36,
+              "font": "14px",
+              "weight": "400",
+              "line": "23px"
+            },
+            "select": {
+              "height": 32,
+              "width": 64.88,
+              "font": "13px",
+              "weight": "400",
+              "line": "normal"
+            },
+            "tab": {
+              "height": 33,
+              "width": 50,
+              "font": "14px",
+              "weight": "500",
+              "line": "22px"
+            },
+            "tree": null,
+            "parameter": {
+              "height": 31,
+              "width": 279.95,
+              "font": "13px",
+              "weight": "400",
+              "line": "20px"
+            },
+            "control": {
+              "height": 73,
+              "width": 98.19,
+              "font": "11px",
+              "weight": "500",
+              "line": "20px"
+            },
+            "badge": {
+              "height": 21,
+              "width": 60,
+              "font": "12px",
+              "weight": "400",
+              "line": "18px"
+            },
+            "icon": {
+              "height": 16,
+              "width": 16,
+              "font": "16px",
+              "weight": "600",
+              "line": "24px"
+            },
+            "checkbox": {
+              "height": 14,
+              "width": 14,
+              "font": "14px",
+              "weight": "400",
+              "line": "22px"
+            },
+            "switch": {
+              "height": 16,
+              "width": 30,
+              "font": "12px",
+              "weight": "400",
+              "line": "18px"
+            },
+            "slider": {
+              "height": 4,
+              "width": 143.45,
+              "font": "13px",
+              "weight": "400",
+              "line": "20px"
+            }
+          },
+          "fontFamily": "\"Segoe UI\", \"Microsoft YaHei UI\", \"Microsoft YaHei\", \"PingFang SC\", \"Noto Sans CJK SC\", sans-serif",
+          "font": "13px",
+          "screen": [
+            1920,
+            1080
+          ],
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 1,
+          "visualViewportScale": 1,
+          "document": [
+            1920,
+            1080
+          ],
+          "tokens": {
+            "--gutter": "13px",
+            "--gap": "9px",
+            "--group-gap": "14px",
+            "--h-tab": "33px",
+            "--radius-control": "5px",
+            "--size-thumb": "11px"
+          }
+        }
+      },
+      "additionalType": {
+        "tree": {
+          "height": 27,
+          "width": 279.97,
+          "font": "12px",
+          "weight": "400",
+          "line": "20px"
+        },
+        "library": [
+          "20px",
+          "600",
+          "28px"
+        ],
+        "preflight": [
+          "15px",
+          "600",
+          "22px"
+        ]
+      },
+      "series": {
+        "geometry": {
+          "track": {
+            "x": 370.546875,
+            "y": 72,
+            "width": 1549.453125,
+            "height": 70
+          },
+          "director": {
+            "x": 0,
+            "y": 72,
+            "width": 370.546875,
+            "height": 954
+          },
+          "dock": {
+            "x": 0,
+            "y": 1026,
+            "width": 1920,
+            "height": 54
+          }
+        },
+        "单镜": 1,
+        "选中分镜": 2,
+        "全部分镜": 7
+      },
+      "workPreview": {
+        "width": 401,
+        "height": 540,
+        "natural": [
+          396,
+          538
+        ],
+        "fit": "contain"
+      },
+      "operationMarkers": {
+        "preserve": {
+          "promptHeight": 345.59375,
+          "preserveTop": 538.578125,
+          "sourceDisabledWhileExcluded": true,
+          "selectionSurvivesSourceToggle": true
+        },
+        "director": {
+          "directSpaceTransitions": 4,
+          "sameReferenceQuery": true,
+          "rect": [
+            0,
+            72,
+            370.55,
+            954
+          ],
+          "compose": {
+            "x": 0,
+            "y": 947,
+            "width": 369.546875,
+            "height": 79
+          },
+          "sameNode": true,
+          "unsentPreserved": true,
+          "width": [
+            "18",
+            "19"
+          ]
+        }
+      },
+      "finalBox": {
+        "type": {
+          "brand": {
+            "height": 22,
+            "width": 52,
+            "font": "15px",
+            "weight": "600",
+            "line": "22px"
+          },
+          "navigation": {
+            "height": 37,
+            "width": 60,
+            "font": "14px",
+            "weight": "500",
+            "line": "20px"
+          },
+          "column": {
+            "height": 22,
+            "width": 28,
+            "font": "14px",
+            "weight": "600",
+            "line": "22px"
+          },
+          "group": {
+            "height": 20,
+            "width": 84.22,
+            "font": "13px",
+            "weight": "500",
+            "line": "20px"
+          },
+          "card": {
+            "height": 20,
+            "width": 209.41,
+            "font": "13px",
+            "weight": "500",
+            "line": "20px"
+          },
+          "conversation": {
+            "height": 55.97,
+            "width": 302.36,
+            "font": "13px",
+            "weight": "400",
+            "line": "21px"
+          },
+          "prompt": null,
+          "paragraph": null,
+          "parameter": {
+            "height": 28,
+            "width": 283.95,
+            "font": "12px",
+            "weight": "400",
+            "line": "18px"
+          },
+          "action": {
+            "height": 27,
+            "width": 283.95,
+            "font": "12px",
+            "weight": "500",
+            "line": "18px"
+          },
+          "tab": {
+            "height": 30,
+            "width": 48,
+            "font": "13px",
+            "weight": "500",
+            "line": "20px"
+          },
+          "badge": {
+            "height": 19,
+            "width": 56,
+            "font": "11px",
+            "weight": "400",
+            "line": "16px"
+          },
+          "explanation": {
+            "height": 17,
+            "width": 22,
+            "font": "11px",
+            "weight": "400",
+            "line": "17px"
+          },
+          "time": {
+            "height": 16,
+            "width": 44,
+            "font": "11px",
+            "weight": "400",
+            "line": "16px"
+          },
+          "execution": {
+            "height": 34,
+            "width": 382.94,
+            "font": "12px",
+            "weight": "400",
+            "line": "18px"
+          },
+          "primary": {
+            "height": 20,
+            "width": 26,
+            "font": "13px",
+            "weight": "600",
+            "line": "20px"
+          },
+          "tree": null
+        },
+        "controls": {
+          "top": {
+            "height": 38,
+            "width": 1920,
+            "font": "13px",
+            "weight": "400",
+            "line": "20px"
+          },
+          "toolbar": {
+            "height": 34,
+            "width": 1920,
+            "font": "13px",
+            "weight": "400",
+            "line": "20px"
+          },
+          "column": {
+            "height": 38,
+            "width": 347.55,
+            "font": "13px",
+            "weight": "400",
+            "line": "20px"
+          },
+          "dock": {
+            "height": 54,
+            "width": 1920,
+            "font": "13px",
+            "weight": "400",
+            "line": "20px"
+          },
+          "button": {
+            "height": 27,
+            "width": 283.95,
+            "font": "12px",
+            "weight": "500",
+            "line": "18px"
+          },
+          "primary": {
+            "height": 38,
+            "width": 86.97,
+            "font": "13px",
+            "weight": "500",
+            "line": "18px"
+          },
+          "input": {
+            "height": 29,
+            "width": 298.55,
+            "font": "13px",
+            "weight": "400",
+            "line": "21px"
+          },
+          "select": {
+            "height": 29,
+            "width": 62.88,
+            "font": "12px",
+            "weight": "400",
+            "line": "normal"
+          },
+          "tab": {
+            "height": 30,
+            "width": 48,
+            "font": "13px",
+            "weight": "500",
+            "line": "20px"
+          },
+          "tree": null,
+          "parameter": {
+            "height": 28,
+            "width": 283.95,
+            "font": "12px",
+            "weight": "400",
+            "line": "18px"
+          },
+          "control": {
+            "height": 73,
+            "width": 93.13,
+            "font": "11px",
+            "weight": "500",
+            "line": "18px"
+          },
+          "badge": {
+            "height": 19,
+            "width": 56,
+            "font": "11px",
+            "weight": "400",
+            "line": "16px"
+          },
+          "icon": {
+            "height": 16,
+            "width": 16,
+            "font": "15px",
+            "weight": "600",
+            "line": "22px"
+          },
+          "checkbox": {
+            "height": 14,
+            "width": 14,
+            "font": "13px",
+            "weight": "400",
+            "line": "20px"
+          },
+          "switch": {
+            "height": 16,
+            "width": 30,
+            "font": "11px",
+            "weight": "400",
+            "line": "16px"
+          },
+          "slider": {
+            "height": 4,
+            "width": 145.63,
+            "font": "12px",
+            "weight": "400",
+            "line": "18px"
+          }
+        },
+        "fontFamily": "\"Segoe UI\", \"Microsoft YaHei UI\", \"Microsoft YaHei\", \"PingFang SC\", \"Noto Sans CJK SC\", sans-serif",
+        "font": "13px",
+        "screen": [
+          1920,
+          1080
+        ],
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 1,
+        "visualViewportScale": 1,
+        "document": [
+          1920,
+          1080
+        ],
+        "tokens": {
+          "--gutter": "11px",
+          "--gap": "7px",
+          "--group-gap": "12px",
+          "--h-tab": "30px",
+          "--radius-control": "5px",
+          "--size-thumb": "11px"
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "external": []
+}
