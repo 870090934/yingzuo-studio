@@ -1,0 +1,67 @@
+{
+  "candidate": "c15ec3b715a5ac8e9ae2550d1acccdef48a0bbae",
+  "productionWorker": "f81ff1b13d81d1de988ccee5faa86ba6854cd32f0c86ee556848c7488c638fd8",
+  "fixtureWorker": "3ab007521c48772a6618e41f2d8de618a9a887ccbeb9a17a1352d76861d49d75",
+  "ui": "8805fc8c18371fbcc9fefec31c988a0b71e1e5a92c8d3494d31ac33b67d0f05f",
+  "adapterSha256": "d6b7962df8d019fa424abbcc90c175420d96546cdcf63ea844db5c02926a4fce",
+  "replayHelper": "p06-s5/scope/s5-execution-live.mjs",
+  "replayHelperSha256": "a4d30136e4c0348f2d8bd1ec5e92cd7c6ed92bee280f3d3a6fd3c39dc7383d11",
+  "evidence": [
+    {
+      "file": "director-preview-replacement.json",
+      "sha256": "12a156df7652ff5a5ecf7adc2ddac3c4c9b8d9cc09cc90f122fd1521f33d5552",
+      "script": "p06-s4/professional/director-preview-replacement.mjs",
+      "scriptSha256": "b6e4cd0e35575b68bdbe366f4d8d97d8aa6eb00f7601bf6d1d2ba8fe2b83107e",
+      "fixtureError": false
+    },
+    {
+      "file": "late-concurrent-completion-replay.json",
+      "sha256": "ecfc3361490f2b4f9ac0318b8706fdaf5ea15e2bafd9b029d01635da4f77bfdf",
+      "script": "p06-s6/review/evidence-e0e0137/repro/late-concurrent-completion.mjs",
+      "scriptSha256": "264f600d645ab31f67ca067d8fa408ae6fc65047cff2529b34b1945f54163393",
+      "fixtureError": false
+    },
+    {
+      "file": "late-concurrent-completion.json",
+      "sha256": "b943ee3755f37f4856ac7202f910694784130b57f0c7051967840a0728084911",
+      "script": "p06-s6/review/evidence-e0e0137/repro/late-concurrent-completion.mjs",
+      "scriptSha256": "264f600d645ab31f67ca067d8fa408ae6fc65047cff2529b34b1945f54163393",
+      "fixtureError": true
+    },
+    {
+      "file": "owner-execution.json",
+      "sha256": "6f90332f9b4b83439ab13dde04f8ab72de92b9a1a72a0fd0058336e02591bff3",
+      "script": "p06-s5/professional/owner-execution.mjs",
+      "scriptSha256": "bbcac132eab612f839a77c8207c3608d3468b27def114dc92e576fb25b62ff48",
+      "fixtureError": false
+    },
+    {
+      "file": "s3-recipe-adoption-before-sync.json",
+      "sha256": "f9521bfe927a9d5350c7f6a31eb91559d3f936786bcca0943ce261bb8e8b4a6d",
+      "script": "p06-s3/scope/s3-recipe-adoption-before-sync.mjs",
+      "scriptSha256": "116e397a76118931d5e96543ddac27377293a622596b6c07babc644e09da59e3",
+      "fixtureError": false
+    },
+    {
+      "file": "s3-recipe-person-switch.json",
+      "sha256": "2b29390b0db3f0a2547a9b5f8d7880ede1b177a96c4cab8f01e92181e819b3f5",
+      "script": "p06-s3/scope/s3-recipe-person-switch.mjs",
+      "scriptSha256": "0fd94452ca3f8918f0c1f971a2a78cc7761b5d3fc57da8fc876985ed7005f05c",
+      "fixtureError": false
+    },
+    {
+      "file": "s5-cross-draft-late-reverse.json",
+      "sha256": "66aad6b93ea794fb980eedee8c4e112f165b496af055f62393a887d9b1e84f21",
+      "script": "p06-s5/scope/s5-cross-draft-late-reverse.mjs",
+      "scriptSha256": "a2cbdb3ad3eac31f72a3852a63ad5e1ef6e469f8784d6594ede88063f8f2b69b",
+      "fixtureError": false
+    },
+    {
+      "file": "s5-series-and-processing.json",
+      "sha256": "2c89912d5c1ad7b87479b07d1aa295eef1d62f392e7d5417bf6e3d2d708655d0",
+      "script": "p06-s5/scope/s5-series-and-processing.mjs",
+      "scriptSha256": "a5546c6ed0ccb9d9a72bf0b17c1f3cca7a61683c6d56610a57fd4d8829ac45e7",
+      "fixtureError": false
+    }
+  ]
+}

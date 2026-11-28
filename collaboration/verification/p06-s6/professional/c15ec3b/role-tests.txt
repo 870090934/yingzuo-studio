@@ -1,0 +1,44 @@
+✔ raw-v1 is wire compatible and preserves absence, false, order and empty strings (23.4711ms)
+✔ same target revision with changed ratio or changed source bytes cannot consume a ticket (54.563ms)
+✔ receipt commits with the queue, replay creates no second job, preparation runs only its selected stage (48.5386ms)
+✔ receipt reads use current history rights and retain the original execution revision (25.5018ms)
+✔ a completed preparation reverse can be explicitly adopted only by its original draft (44.9085ms)
+✔ completing an independent creation during a single-shot confirmation preserves the valid intent (33.3073ms)
+✔ canceling the preview invalidates the host ticket and leaves the queue empty (22.5637ms)
+✔ a later preflight in the same document supersedes a different pending operation (35.7329ms)
+✔ authority changed during an asynchronous row comparison rolls back all writes (2.9501ms)
+✔ in-transaction byte mismatch rolls back the receipt and the job (8.9667ms)
+✔ ED-04/05/06 已采用源、手改同文、候选版本、锁和来源退出 (60.9837ms)
+✔ ED-03/08/15 空值、清空、删除、排除与自由全文分开持久，真实请求编译保留独立输入 (29.781ms)
+✔ 相同照片和块摘要不能替代来源账本；逐镜预览按组照和指定镜号编译 (15.6722ms)
+✔ 来源撤回的恢复与撤销拒绝整组，确认前换源同样零写 (17.5951ms)
+✔ 普通未建账单张的有效正文只读，无临时账本身份冲突 (8.4781ms)
+✔ 撤销本镜首个覆盖后恢复继承，之后系列修改继续作用到本镜 (16.961ms)
+✔ 稳定段、重排、跨稿拒绝、相同文本独立和精确撤销 (14.0626ms)
+✔ S3 精确配方走原编译器一次，显式排除不影响同文手稿，更新模板须重采 (31.959ms)
+✔ S3 单张本地试算只读取已选择的身份、样片和保留项，撤回后不再展示 (13.4507ms)
+✔ 专业字段同源与异源合流，撤下一项、撤到零、同级冲突及保护优先 (1.9418ms)
+✔ 同值不能跨镜、跨稿、跨灯或借未确认回执 (0.6738ms)
+✔ CR02 长短稿从同一选项投影；改文、旧自由块及局改不反解 (3.1875ms)
+✔ 原库画幅保留原生路由、单灯稳定实例和关闭层 (1.5965ms)
+✔ 单叶手改保全完整/精简原包装；锁、多项、补充及破损包装分开拒绝 (3.1147ms)
+✔ 配置器实际采用块 skin_surface (0.864ms)
+✔ 配置器实际采用块 image_quality (1.7377ms)
+✔ 配置器实际采用块 female_body (0.8592ms)
+✔ 配置器实际采用块 photographic_color (1.6762ms)
+✔ 配置器实际采用块 makeup_styling (0.5918ms)
+✔ 配置器实际采用块 face_morphology (0.9779ms)
+✔ 配置器实际采用块 pose_expression (1.2568ms)
+✔ 配置器实际采用块 wardrobe_styling (1.4276ms)
+✔ 配置器实际采用块 scene_styling (0.704ms)
+✔ 配置器实际采用块 visual_effects (0.9445ms)
+✔ 背景丝印只显示所选区；艺术整人物须走原授权 (8.8807ms)
+✔ 图像处理数值与已采用色板保留各自用途 (2.5479ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2818.4798

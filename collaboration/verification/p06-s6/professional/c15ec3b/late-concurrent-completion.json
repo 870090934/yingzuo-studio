@@ -1,0 +1,19 @@
+{
+  "candidate": "c15ec3b715a5ac8e9ae2550d1acccdef48a0bbae",
+  "workerDigest": "3ab007521c48772a6618e41f2d8de618a9a887ccbeb9a17a1352d76861d49d75",
+  "uiDigest": "8805fc8c18371fbcc9fefec31c988a0b71e1e5a92c8d3494d31ac33b67d0f05f",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {},
+  "chromium": "148.0.7778.96",
+  "failure": {
+    "message": "worker.evaluate: TypeError: Cannot set properties of undefined (setting 'mode')\n    at eval (eval at evaluate (:311:30), <anonymous>:3:34)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+    "stack": [
+      "    at eval (eval at evaluate (:311:30), <anonymous>:3:34)",
+      "    at UtilityScript.evaluate (<anonymous>:313:16)",
+      "    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+      "    at Object.updateSwitch (D:\\YingzuoStudio\\worktrees\\yingzuo-p06-contract-intake\\collaboration\\verification\\p06-s6\\review\\evidence-e0e0137\\repro\\s6-current-helper.mjs:31:42)"
+    ]
+  }
+}
