@@ -1,0 +1,262 @@
+{
+  "commit": "534b048b32a213815eeefae387713d5dd26396e0",
+  "mode": "offline-fixture",
+  "unit": "本地合成单位",
+  "sessions": [
+    {
+      "stage": "p03-b",
+      "chromium": "148.0.7778.96",
+      "worker": "2cc888721687506f6279fab4bb69f4cfa7e6f7d79de22da74b1c7e08df3d1ac1",
+      "ui": "6109014d30cc0d1278746827b4f8c50eadc222528979c5448dd34c4052230c84",
+      "external": [],
+      "errors": []
+    }
+  ],
+  "checks": {
+    "B-01-paired-history-real-image-and-original-units": {
+      "passed": true,
+      "p06id": "44ec8838-326b-434c-abfb-6c3025be1ec8",
+      "batch": {
+        "batchId": "ae886ba3-cb4d-414e-9a66-08ddbe619cdb",
+        "sourceAssetId": "cfd906ec-98d9-40f1-861d-30ca10efd5d1",
+        "createdAt": 1795900644562,
+        "children": [
+          {
+            "categoryId": "wardrobe",
+            "childId": "64079159-d86e-4049-9870-c3276be29a74",
+            "outputSetId": "4e4c60c9-e8ca-4af4-a54d-8f55812817e5",
+            "attempts": [
+              {
+                "attemptId": "aff0e1a7-47f4-4caf-92da-f8132cab2d4a",
+                "callId": "04ea400d-1822-463f-98e4-13a95c3885f5",
+                "track": "image",
+                "state": "succeeded",
+                "charged": 1,
+                "quoted": 1,
+                "unit": "本地合成单位",
+                "outputId": "e7dc35e7-63a5-438d-ad5c-33f457ef47a1"
+              },
+              {
+                "attemptId": "348c56cf-81e4-47d5-b539-022ef1f4c8f4",
+                "callId": "f4f2e01c-f4af-47bc-a34a-327689c2f19e",
+                "track": "text",
+                "state": "failed",
+                "charged": 1,
+                "quoted": 1,
+                "unit": "本地合成单位",
+                "error": "隔离夹具明确返回文字处理失败"
+              }
+            ]
+          }
+        ]
+      },
+      "comparisonBatch": "882bc51c-365b-47e7-9f05-ff3ead06b25c",
+      "image": {
+        "width": 2,
+        "height": 2,
+        "digest": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e"
+      },
+      "localUnits": 2
+    },
+    "B-02-late-retry-preview-must-not-open-on-another-batch": {
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: 原批预检迟到时不能在新批打开确认\n\ntrue !== false\n\n    at file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-b/scope/p03-b-browser.mjs:335:11\n    at async verify (file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-b/scope/p03-b-browser.mjs:102:42)\n    at async offlineRun (file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-b/scope/p03-b-browser.mjs:319:2)\n    at async file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-b/scope/p03-b-browser.mjs:543:44"
+    },
+    "B-04-pending-check-cancel-intent-and-unknown-measurement": {
+      "passed": false,
+      "error": "locator.click: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: '分类反推', exact: true }).locator('.category-reverse-runs').locator('[data-category=\"hair\"] [data-track=\"text\"]').getByRole('button', { name: '取消文字', exact: true })\u001b[22m\n\n    at D:\\YingzuoStudio\\worktrees\\yingzuo-p11-asset-lifecycle\\collaboration\\verification\\p03-b\\scope\\p03-b-browser.mjs:357:30\n    at async verify (D:\\YingzuoStudio\\worktrees\\yingzuo-p11-asset-lifecycle\\collaboration\\verification\\p03-b\\scope\\p03-b-browser.mjs:102:42)\n    at async offlineRun (D:\\YingzuoStudio\\worktrees\\yingzuo-p11-asset-lifecycle\\collaboration\\verification\\p03-b\\scope\\p03-b-browser.mjs:342:2)\n    at async file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-b/scope/p03-b-browser.mjs:543:44"
+    },
+    "B-05-late-real-success-while-current-batch-keeps-selection": {
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: 核对旧批次的迟到成功不应切回旧批\n+ actual - expected\n\n+ 'd4c47b7f-bd42-4a48-97ea-b93693076c9b'\n- '882bc51c-365b-47e7-9f05-ff3ead06b25c'\n\n    at file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-b/scope/p03-b-browser.mjs:402:11\n    at async verify (file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-b/scope/p03-b-browser.mjs:102:42)\n    at async offlineRun (file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-b/scope/p03-b-browser.mjs:378:2)\n    at async file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-b/scope/p03-b-browser.mjs:543:44"
+    },
+    "B-06-running-cancel-intent-late-success-same-attempt": {
+      "passed": true,
+      "whileRunning": {
+        "attemptId": "5bcf24dd-63b0-4bf9-bde3-bf09efc3431b",
+        "callId": "401c00e9-8439-4f47-a386-bbe4b6e1e989",
+        "track": "text",
+        "state": "running",
+        "charged": null,
+        "quoted": 1,
+        "unit": "本地合成单位",
+        "cancelRequested": true
+      },
+      "lateAuthoritative": {
+        "attemptId": "5bcf24dd-63b0-4bf9-bde3-bf09efc3431b",
+        "callId": "401c00e9-8439-4f47-a386-bbe4b6e1e989",
+        "track": "text",
+        "state": "succeeded",
+        "charged": 1,
+        "quoted": 1,
+        "unit": "本地合成单位",
+        "cancelRequested": true,
+        "outputId": "fa62ca42-0d50-47b3-8e84-4a5fa1b3c617"
+      },
+      "request": {
+        "op": "cancel",
+        "batchId": "567701c2-4fd5-4999-a01d-fd40111a0037",
+        "childId": "6d1b6ec9-f361-4221-b488-ca1d983e53a7",
+        "attemptId": "5bcf24dd-63b0-4bf9-bde3-bf09efc3431b"
+      },
+      "dispatches": 1
+    },
+    "B-07-legacy-missing-charge-does-not-look-pending-or-zero": {
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /计量未记录|用量未记录|费用未记录|结算未记录|计量未知/. Input:\n\n'文字 · 失败\\n' +\n  '\\n' +\n  '调用 9ad7a52b-f610-4471-a341-553ec13065e6 · 尝试 04d1e5b6-0db1-40fd-896f-1eed05bd4bc3\\n' +\n  '\\n' +\n  '报价 未记录 · 计量待核对\\n' +\n  '\\n' +\n  '隔离夹具明确返回文字处理失败\\n' +\n  '\\n' +\n  '预检重试文字'\n\n    at file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-b/scope/p03-b-browser.mjs:455:11\n    at async verify (file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-b/scope/p03-b-browser.mjs:102:42)\n    at async offlineRun (file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-b/scope/p03-b-browser.mjs:443:2)\n    at async file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-b/scope/p03-b-browser.mjs:543:44"
+    },
+    "B-03-cross-window-retry-lost-reply-query-original-no-resend": {
+      "passed": true,
+      "coordinates": {
+        "batchId": "ae886ba3-cb4d-414e-9a66-08ddbe619cdb",
+        "childId": "64079159-d86e-4049-9870-c3276be29a74",
+        "previousAttemptId": "348c56cf-81e4-47d5-b539-022ef1f4c8f4",
+        "callId": "f4f2e01c-f4af-47bc-a34a-327689c2f19e",
+        "track": "text"
+      },
+      "firstPreview": {
+        "op": "preview-retry-one",
+        "childId": "64079159-d86e-4049-9870-c3276be29a74",
+        "callId": "f4f2e01c-f4af-47bc-a34a-327689c2f19e",
+        "previousAttemptId": "348c56cf-81e4-47d5-b539-022ef1f4c8f4",
+        "track": "text"
+      },
+      "retry": {
+        "op": "retry-one",
+        "childId": "64079159-d86e-4049-9870-c3276be29a74",
+        "callId": "f4f2e01c-f4af-47bc-a34a-327689c2f19e",
+        "previousAttemptId": "348c56cf-81e4-47d5-b539-022ef1f4c8f4",
+        "previewDigest": "a3b276bf99458f53e6433ce4cb3d9765deb2c5ba903c6e51945f75157c939b70",
+        "operationId": "bdcdb7f8-7d65-46a3-9c89-4246b14ec830"
+      },
+      "competing": {
+        "ok": false,
+        "error": "该尝试无法独立重试"
+      },
+      "originalQuery": {
+        "op": "query-operation",
+        "operationId": "bdcdb7f8-7d65-46a3-9c89-4246b14ec830"
+      },
+      "execution": [
+        {
+          "op": "execute",
+          "attemptId": "5f497c5f-930b-4a4d-bc2e-ed09d63b0503",
+          "categoryId": "wardrobe",
+          "track": "text",
+          "ordinal": 2
+        }
+      ],
+      "originalImage": {
+        "width": 2,
+        "height": 2,
+        "digest": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e"
+      },
+      "oldAttempt": {
+        "attemptId": "348c56cf-81e4-47d5-b539-022ef1f4c8f4",
+        "callId": "f4f2e01c-f4af-47bc-a34a-327689c2f19e",
+        "track": "text",
+        "state": "failed",
+        "charged": 1,
+        "quoted": 1,
+        "unit": "本地合成单位",
+        "error": "隔离夹具明确返回文字处理失败"
+      },
+      "newAttempt": {
+        "attemptId": "5f497c5f-930b-4a4d-bc2e-ed09d63b0503",
+        "callId": "cb4cbf25-8dba-4a9b-a372-569815def33d",
+        "track": "text",
+        "state": "succeeded",
+        "charged": 1,
+        "quoted": 1,
+        "unit": "本地合成单位",
+        "outputId": "0cf1ddc6-4207-4d22-a065-8adb0e9acde1"
+      },
+      "totalLocalUnits": 3,
+      "persistentQueryWrites": 0
+    },
+    "B-08-known-denial-is-not-an-unknown-operation": {
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: 已知拒绝不能留作状态未知\n\ntrue !== false\n\n    at file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-b/scope/p03-b-browser.mjs:523:10\n    at verify (file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-b/scope/p03-b-browser.mjs:102:48)\n    at offlineRun (file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-b/scope/p03-b-browser.mjs:521:8)\n    at async file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-b/scope/p03-b-browser.mjs:543:44"
+    },
+    "B-09-five-original-identities-on-normal-retry": {
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: 预检 batchId\n+ actual - expected\n\n+ undefined\n- 'ae886ba3-cb4d-414e-9a66-08ddbe619cdb'\n\n    at file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-b/scope/p03-b-browser.mjs:531:11\n    at verify (file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-b/scope/p03-b-browser.mjs:102:48)\n    at offlineRun (file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-b/scope/p03-b-browser.mjs:527:8)\n    at async file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-b/scope/p03-b-browser.mjs:543:44"
+    }
+  },
+  "previewBatchRace": {
+    "oldBatch": "ae886ba3-cb4d-414e-9a66-08ddbe619cdb",
+    "newBatch": "882bc51c-365b-47e7-9f05-ff3ead06b25c",
+    "late": {
+      "op": "preview-retry-one",
+      "childId": "64079159-d86e-4049-9870-c3276be29a74",
+      "callId": "f4f2e01c-f4af-47bc-a34a-327689c2f19e",
+      "previousAttemptId": "348c56cf-81e4-47d5-b539-022ef1f4c8f4",
+      "track": "text"
+    },
+    "dialogOnWrongBatch": true
+  },
+  "lateCheck": {
+    "queried": {
+      "op": "check",
+      "batchId": "d4c47b7f-bd42-4a48-97ea-b93693076c9b",
+      "childId": "eda759be-ab8e-4c15-893e-e840e0e2a87a",
+      "attemptId": "c1da0976-3eba-473a-a8f1-aa22ee30ebca"
+    },
+    "stayedOn": "d4c47b7f-bd42-4a48-97ea-b93693076c9b",
+    "desired": "882bc51c-365b-47e7-9f05-ff3ead06b25c",
+    "lateSuccess": {
+      "attemptId": "c1da0976-3eba-473a-a8f1-aa22ee30ebca",
+      "callId": "df1f6ba7-7d4c-44fc-b7be-0468baf3756b",
+      "track": "text",
+      "state": "succeeded",
+      "charged": 1,
+      "quoted": 1,
+      "unit": "本地合成单位",
+      "outputId": "5bdda21c-578b-40e0-9fbc-8e95bee1fe9a"
+    }
+  },
+  "legacyLedger": {
+    "batch": "882bc51c-365b-47e7-9f05-ff3ead06b25c",
+    "displayed": "文字 · 失败\n\n调用 9ad7a52b-f610-4471-a341-553ec13065e6 · 尝试 04d1e5b6-0db1-40fd-896f-1eed05bd4bc3\n\n报价 未记录 · 计量待核对\n\n隔离夹具明确返回文字处理失败\n\n预检重试文字"
+  },
+  "knownRejection": {
+    "request": {
+      "op": "retry-one",
+      "childId": "64079159-d86e-4049-9870-c3276be29a74",
+      "callId": "f4f2e01c-f4af-47bc-a34a-327689c2f19e",
+      "previousAttemptId": "348c56cf-81e4-47d5-b539-022ef1f4c8f4",
+      "previewDigest": "fde8b4b9de0b600ccd4befde04f4275bdb1e70c3b76fc4f8c245ffce3a1406ef",
+      "operationId": "2c124190-6b1c-4f77-b6ae-4b7564b27884"
+    },
+    "reply": {
+      "ok": false,
+      "error": "该尝试无法独立重试"
+    },
+    "pending": true,
+    "lostPending": true
+  },
+  "retryIdentity": {
+    "expected": {
+      "batchId": "ae886ba3-cb4d-414e-9a66-08ddbe619cdb",
+      "childId": "64079159-d86e-4049-9870-c3276be29a74",
+      "previousAttemptId": "348c56cf-81e4-47d5-b539-022ef1f4c8f4",
+      "callId": "f4f2e01c-f4af-47bc-a34a-327689c2f19e",
+      "track": "text"
+    },
+    "preview": {
+      "op": "preview-retry-one",
+      "childId": "64079159-d86e-4049-9870-c3276be29a74",
+      "callId": "f4f2e01c-f4af-47bc-a34a-327689c2f19e",
+      "previousAttemptId": "348c56cf-81e4-47d5-b539-022ef1f4c8f4",
+      "track": "text"
+    },
+    "submit": {
+      "op": "retry-one",
+      "childId": "64079159-d86e-4049-9870-c3276be29a74",
+      "callId": "f4f2e01c-f4af-47bc-a34a-327689c2f19e",
+      "previousAttemptId": "348c56cf-81e4-47d5-b539-022ef1f4c8f4",
+      "previewDigest": "a3b276bf99458f53e6433ce4cb3d9765deb2c5ba903c6e51945f75157c939b70",
+      "operationId": "bdcdb7f8-7d65-46a3-9c89-4246b14ec830"
+    }
+  }
+}

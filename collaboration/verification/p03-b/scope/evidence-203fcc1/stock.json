@@ -1,0 +1,44 @@
+{
+  "commit": "203fcc1656ebb02cc0f96d0d3e4e303360ff26e1",
+  "mode": "stock",
+  "unit": null,
+  "sessions": [
+    {
+      "stage": "p03-b",
+      "chromium": "148.0.7778.96",
+      "worker": "dcfd51ff94f5d462990b79322da816305a23e3cb2385dfc72a827745d4c8ce6c",
+      "ui": "09fb510e4191cd4b1d1bee10afda6b8ba450a70e9866f78cd6a7e5cacb74cc66",
+      "external": [],
+      "errors": []
+    }
+  ],
+  "checks": {
+    "stock-no-provider-no-retry-and-read-only-legacy": {
+      "passed": true,
+      "preflight": {
+        "ok": true,
+        "data": {
+          "previewId": "0ca7f2cc-71bd-400f-8b78-3bcb29ccf51f",
+          "previewDigest": "9973e3d3b2071215407981875bccf4de0e89fa17cb83d8a50fccc833395a738c",
+          "canDispatch": false,
+          "issues": [],
+          "rows": [
+            {
+              "id": "wardrobe",
+              "mode": "both",
+              "explicit": false,
+              "available": false,
+              "reason": "尚无已验证的图文联合调用或经确认的两次独立调用及报价。",
+              "plannedCalls": null
+            }
+          ],
+          "totalCost": null,
+          "unit": null
+        }
+      },
+      "oldStatus": "文字 · 失败\n\n调用 stock-old-call · 尝试 stock-old-attempt\n\n报价 1 本地合成单位 · 计量待核对（用量未记录）\n\n预检重试文字",
+      "dispatches": 0,
+      "historyWrites": 0
+    }
+  }
+}
