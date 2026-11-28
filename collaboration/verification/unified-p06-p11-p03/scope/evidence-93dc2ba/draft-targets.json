@@ -1,0 +1,117 @@
+{
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "uiSha256": "efde4cbebe20811aab4b0700a841679cb5c3c1b658fd5d87478deb120bebeedb",
+  "workerSha256": "5fb9c4c3158ed08166d0330f1393ae74312afc897c330250afe75a086c6b46b0",
+  "external": [],
+  "errors": [],
+  "cases": [
+    {
+      "case": "ED-01",
+      "drafts": [
+        "1adad632-ef7a-4d96-9292-0d437eb27276",
+        "ef5c3a30-8461-4b55-b139-3ac842417d60"
+      ],
+      "sourceId": "c32947ca-759f-40f2-a2b7-5d276a005998",
+      "revision": 1,
+      "staleBufferPreserved": true
+    },
+    {
+      "case": "ED-02",
+      "jobId": "b8eb5c5e-a66e-4175-9cda-d53c45e65183",
+      "operationId": "8572bc3c-182f-4283-9645-91cf29ca7dd6",
+      "originalDraftId": "1adad632-ef7a-4d96-9292-0d437eb27276",
+      "otherDraftEmpty": true,
+      "transport": {
+        "released": true,
+        "submits": 1,
+        "queries": 2
+      }
+    },
+    {
+      "case": "ED-10-localEdit",
+      "creationId": "88ee4396-e1fb-45ea-b5e6-cdd722d962f9",
+      "baseAssetId": "c0cde5e6-69ce-4d80-bf62-c7f2d378cda3",
+      "parentJob": "dffb22a0-9910-4bd0-b446-1f276633cf86",
+      "wrongBaseRejected": true,
+      "manualEditWhileLocked": true
+    },
+    {
+      "case": "ED-14",
+      "undoId": "1e4de209-37f7-4d3c-8b97-69b2f14fae8c",
+      "original": "0e04dee9-34b3-48a3-9e35-6b67d2954c67",
+      "restored": "甲逐字\n未删",
+      "foreignQuery": "unknown"
+    },
+    {
+      "case": "ED-20-recovery",
+      "rolledBackUIRetainsBuffer": true,
+      "lostCommittedReplyRecovered": true,
+      "recoveredRevision": 4
+    },
+    {
+      "case": "ED-20-ingress",
+      "firstLookup": "IndexedDB meta.get by original operationId",
+      "staleJobId": "cad1c740-526b-4bf1-b5f8-e58f46e57c83",
+      "staleEditId": "7c205363-e790-405a-abd9-f3acfab74072",
+      "staleCreateId": "cdb6f387-b7df-4846-b0fc-2b950205b772",
+      "staleCreateNoDraft": true,
+      "closedJobId": "bae10dc6-d501-4bec-8519-9dbb01cd0a2e",
+      "closedJobDenied": "SCOPE_MISMATCH",
+      "previewSameTargetAccepted": true,
+      "previewAfterReturnDenied": true,
+      "rejected": [
+        "SCOPE_MISMATCH",
+        "SCOPE_MISMATCH"
+      ],
+      "afterSwitch": {
+        "newJobs": 0,
+        "newSubmits": 0,
+        "draftRevision": 0,
+        "originalReceipts": 0
+      },
+      "sameTarget": {
+        "jobId": "a31c4c45-c813-46e6-bbc3-8e02bdffc452",
+        "operationIds": [
+          "cd2a7e00-6cce-411f-a40d-c3bdc8a92948",
+          "3181a4c5-fd45-4f75-b876-c321417dfb89"
+        ],
+        "newJobs": 1,
+        "newSubmits": 1,
+        "draftRevision": 1
+      },
+      "replayedReceiptsEqual": true
+    },
+    {
+      "case": "ED-20-reopen-UI",
+      "operationId": "3f9eaccc-4dc2-4ab9-b693-39bccf8f2d03",
+      "pendingDuringOriginalLookup": true,
+      "pendingAfterKnownRejection": false,
+      "reverseEnabledAfterKnownRejection": true,
+      "newJobs": 0,
+      "rejectionVisible": true
+    },
+    {
+      "case": "ED-20-distinct-pending",
+      "earlierId": "e0d85cd0-76cd-4a9d-92be-e08a4672933b",
+      "retainedId": "0a7a12e7-c87c-4d59-9c93-75855e2c9037",
+      "fixture": "different pending original number in sessionStorage",
+      "retained": true,
+      "newJobs": 0
+    },
+    {
+      "case": "ED-20",
+      "interrupted": "64bf60a1-2729-4264-a45a-0b7d2398d6d1",
+      "failure": "DRAFT_TRANSACTION_ROLLED_BACK",
+      "persistentAfterBrowserRestart": true
+    },
+    {
+      "case": "ED-10",
+      "planId": "synthetic-plan",
+      "stableShot": "right",
+      "from": 3,
+      "to": 1,
+      "priorRevisionRejected": true
+    }
+  ],
+  "chromium": "148.0.7778.96"
+}

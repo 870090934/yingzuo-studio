@@ -1,0 +1,145 @@
+{
+  "candidate": "93dc2ba3f39c624a601c460f892b40f306f2c070",
+  "workerDigest": "183c6b8a29bfb90739aec6a46e4dc7717ca213487aad23abc9eec81dd0b2c6c3",
+  "uiDigest": "efde4cbebe20811aab4b0700a841679cb5c3c1b658fd5d87478deb120bebeedb",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "A-同批显式分类覆写及整体入口": {
+      "passed": true,
+      "batchId": "1497485a-8e18-444a-a7bf-4c410feab072",
+      "sourceId": "a7cf20ff-b5e5-4c6e-b9bb-51f935e65fcb",
+      "payload": {
+        "op": "preview",
+        "intentId": "1795909676866",
+        "sourceAssetId": "a7cf20ff-b5e5-4c6e-b9bb-51f935e65fcb",
+        "categories": [
+          "white",
+          "wardrobe",
+          "makeup"
+        ],
+        "globalMode": "both",
+        "overrides": {
+          "makeup": "text"
+        },
+        "includeOverallPrompt": true,
+        "selectedRecipe": {
+          "recipeId": "reverse-photo",
+          "revision": 1,
+          "variables": {}
+        }
+      }
+    },
+    "B-只重试原文字轨并保留实际图像字节": {
+      "passed": true,
+      "operationId": "5bae805f-485f-4588-aa19-1e6f5ed9327a",
+      "originalAttempt": "2ca3fbd5-84c4-4f25-b187-a3154b313c2e",
+      "retryAttempt": "f438fb83-db9c-42ca-955f-d0819b16b001",
+      "image": {
+        "id": "4d4b58b2-c3ac-491a-8a94-f7c9b1bc9640",
+        "digest": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+        "width": 2,
+        "height": 2
+      }
+    },
+    "C-分类保存引用和专业采用与P06独立": {
+      "passed": true,
+      "receiptId": "7341092e-7f4c-4ee3-acff-3fa55576540b",
+      "actionOutputIds": [
+        "6bc5778f-62f0-481e-bd3a-6d3fc389619b",
+        "98a83088-9ebd-4d07-8fd3-fec911fe1198"
+      ],
+      "assetId": "classified-b7557dbca55576948708d35cf0c9221b6b780fed0805",
+      "optedInForSending": false
+    },
+    "D1-同批整体副本采用撤销仅变更指定P06草稿": {
+      "passed": true,
+      "batchId": "1497485a-8e18-444a-a7bf-4c410feab072",
+      "outputId": "85cb6fac-dc27-4b29-8bec-c606940d37f7",
+      "attemptId": "05cb4d0c-2994-4f52-9344-59be75792aae",
+      "copy": {
+        "op": "save-overall",
+        "operationId": "babf9ab4-acde-4aab-9098-9d9d307913e0",
+        "receiptId": "babf9ab4-acde-4aab-9098-9d9d307913e0",
+        "identity": {
+          "outputId": "85cb6fac-dc27-4b29-8bec-c606940d37f7",
+          "outputSetId": "bf156362-81d1-4aa3-a884-e75e5aba46b2",
+          "sourceId": "a7cf20ff-b5e5-4c6e-b9bb-51f935e65fcb",
+          "outputRevision": 1,
+          "sourceRevision": "398e0da2abf2d211d2bd18ae49280ebc714dde0c338c453c3d3b1322855fbf5c",
+          "track": "text",
+          "callId": "d4cae893-d805-492f-862d-1506cc645218",
+          "attemptId": "05cb4d0c-2994-4f52-9344-59be75792aae"
+        },
+        "resultRevision": 2,
+        "parentRevision": 1
+      },
+      "apply": {
+        "op": "apply-overall",
+        "operationId": "63e0f7f2-0778-46a1-96eb-40837561283c",
+        "receiptId": "63e0f7f2-0778-46a1-96eb-40837561283c",
+        "identity": {
+          "outputId": "85cb6fac-dc27-4b29-8bec-c606940d37f7",
+          "outputSetId": "bf156362-81d1-4aa3-a884-e75e5aba46b2",
+          "sourceId": "a7cf20ff-b5e5-4c6e-b9bb-51f935e65fcb",
+          "outputRevision": 1,
+          "sourceRevision": "398e0da2abf2d211d2bd18ae49280ebc714dde0c338c453c3d3b1322855fbf5c",
+          "track": "text",
+          "callId": "d4cae893-d805-492f-862d-1506cc645218",
+          "attemptId": "05cb4d0c-2994-4f52-9344-59be75792aae"
+        },
+        "resultRevision": 2,
+        "target": {
+          "draftId": "bfa1f348-86ee-443f-a24f-b5da70a744be",
+          "scope": {
+            "kind": "single"
+          },
+          "draftRevision": 2
+        },
+        "changed": true
+      },
+      "undo": {
+        "op": "undo-overall",
+        "operationId": "a8e7d1f7-1708-44d4-b8cf-a386d2d8cb9b",
+        "receiptId": "a8e7d1f7-1708-44d4-b8cf-a386d2d8cb9b",
+        "identity": {
+          "outputId": "85cb6fac-dc27-4b29-8bec-c606940d37f7",
+          "outputSetId": "bf156362-81d1-4aa3-a884-e75e5aba46b2",
+          "sourceId": "a7cf20ff-b5e5-4c6e-b9bb-51f935e65fcb",
+          "outputRevision": 1,
+          "sourceRevision": "398e0da2abf2d211d2bd18ae49280ebc714dde0c338c453c3d3b1322855fbf5c",
+          "track": "text",
+          "callId": "d4cae893-d805-492f-862d-1506cc645218",
+          "attemptId": "05cb4d0c-2994-4f52-9344-59be75792aae"
+        },
+        "resultRevision": 2,
+        "target": {
+          "draftId": "bfa1f348-86ee-443f-a24f-b5da70a744be",
+          "scope": {
+            "kind": "single"
+          },
+          "draftRevision": 3
+        },
+        "changed": true,
+        "previousReceiptId": "63e0f7f2-0778-46a1-96eb-40837561283c"
+      },
+      "revisions": [
+        1,
+        2,
+        3
+      ],
+      "originalBody": "单图合成验收，人物面向窗边。"
+    },
+    "P11-同一持久样片回收阻断正文并可恢复": {
+      "passed": true,
+      "sourceId": "a7cf20ff-b5e5-4c6e-b9bb-51f935e65fcb",
+      "outputId": "85cb6fac-dc27-4b29-8bec-c606940d37f7",
+      "denied": "所选整体正文版本或用途不可用",
+      "retained": "这张图片仍被草稿、人物卡或创作记录引用，已保留",
+      "recoveredVersion": 2,
+      "rejectedWrites": 0
+    }
+  },
+  "chromium": "148.0.7778.96"
+}

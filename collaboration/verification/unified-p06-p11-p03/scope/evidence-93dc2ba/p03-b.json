@@ -1,0 +1,524 @@
+{
+  "commit": "93dc2ba3f39c624a601c460f892b40f306f2c070",
+  "mode": "offline-fixture",
+  "unit": "本地合成单位",
+  "sessions": [
+    {
+      "stage": "p03-b",
+      "chromium": "148.0.7778.96",
+      "worker": "469234ff1097d066a2b3db6d19b61e641465f8f42739d681c7969876099ffc27",
+      "ui": "efde4cbebe20811aab4b0700a841679cb5c3c1b658fd5d87478deb120bebeedb",
+      "external": [],
+      "errors": []
+    }
+  ],
+  "checks": {
+    "B-01-paired-history-real-image-and-original-units": {
+      "passed": true,
+      "p06id": "68dbfa88-9bb2-4445-bead-f99229782b98",
+      "batch": {
+        "batchId": "80a095d5-6a7b-4fc1-8f75-9c81abeba73e",
+        "sourceAssetId": "7c44c588-b696-48eb-aba6-43e99e9ccb64",
+        "createdAt": 1795909414008,
+        "children": [
+          {
+            "categoryId": "wardrobe",
+            "childId": "c25258ea-9bba-46ed-894d-d15d30d412c6",
+            "outputSetId": "f4b6a784-c236-4b82-a014-5f49ff4d15c7",
+            "attempts": [
+              {
+                "attemptId": "472ea096-4b92-4657-8485-9ebb8662eaf8",
+                "callId": "b7da5c5a-1b51-45cb-afc9-1fc59743da9f",
+                "track": "image",
+                "state": "succeeded",
+                "measurement": "confirmed",
+                "charged": 1,
+                "quoted": 1,
+                "unit": "本地合成单位",
+                "outputId": "923f4170-cd19-4d8b-9bdb-78b6e8d3d596"
+              },
+              {
+                "attemptId": "c5714cbb-c423-43d8-b441-0de6379cb3fd",
+                "callId": "4d892149-4862-49e5-b3f0-17e049690b05",
+                "track": "text",
+                "state": "failed",
+                "measurement": "confirmed",
+                "charged": 1,
+                "quoted": 1,
+                "unit": "本地合成单位",
+                "error": "隔离夹具明确返回文字处理失败"
+              }
+            ]
+          }
+        ]
+      },
+      "comparisonBatch": "a2b81b50-8feb-45de-8557-3a0a30d71e56",
+      "image": {
+        "width": 2,
+        "height": 2,
+        "digest": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e"
+      },
+      "localUnits": 2
+    },
+    "B-02-late-retry-preview-must-not-open-on-another-batch": {
+      "passed": true,
+      "oldBatch": "80a095d5-6a7b-4fc1-8f75-9c81abeba73e",
+      "newBatch": "a2b81b50-8feb-45de-8557-3a0a30d71e56",
+      "late": {
+        "op": "preview-retry-one",
+        "batchId": "80a095d5-6a7b-4fc1-8f75-9c81abeba73e",
+        "childId": "c25258ea-9bba-46ed-894d-d15d30d412c6",
+        "callId": "4d892149-4862-49e5-b3f0-17e049690b05",
+        "previousAttemptId": "c5714cbb-c423-43d8-b441-0de6379cb3fd",
+        "track": "text",
+        "intentId": "1795909415566"
+      },
+      "dialogOnWrongBatch": false,
+      "zeroWrites": true
+    },
+    "B-04-pending-check-cancel-intent-and-unknown-measurement": {
+      "passed": true,
+      "request": {
+        "op": "cancel",
+        "batchId": "2251a050-df2e-45a7-a098-6aa4bda72ee2",
+        "childId": "e1e8eb0e-ed8b-48a9-ae80-04f128c5b2c1",
+        "attemptId": "52cd3118-7221-47f9-874d-27395f8e436c"
+      },
+      "attempt": {
+        "attemptId": "52cd3118-7221-47f9-874d-27395f8e436c",
+        "callId": "ba19ad19-b7c4-4b51-92e7-5407b5caaaaa",
+        "track": "text",
+        "state": "pendingCheck",
+        "measurement": "pending",
+        "charged": null,
+        "quoted": 1,
+        "unit": "本地合成单位",
+        "error": "本地合成回执待核对",
+        "cancelRequested": true
+      },
+      "rendered": "文字 · 结果待核对\n\n调用 ba19ad19-b7c4-4b51-92e7-5407b5caaaaa · 尝试 52cd3118-7221-47f9-874d-27395f8e436c\n\n报价 1 本地合成单位 · 计量待核对（待结算）\n\n已请求取消，等待核对原尝试。\n\n本地合成回执待核对\n\n核对原尝试\n取消文字",
+      "check": {
+        "op": "check",
+        "batchId": "2251a050-df2e-45a7-a098-6aa4bda72ee2",
+        "childId": "e1e8eb0e-ed8b-48a9-ae80-04f128c5b2c1",
+        "attemptId": "52cd3118-7221-47f9-874d-27395f8e436c"
+      },
+      "lookupDidNotResend": true,
+      "pendingNull": true
+    },
+    "B-05-late-real-success-while-current-batch-keeps-selection": {
+      "passed": true,
+      "queried": {
+        "op": "check",
+        "batchId": "2251a050-df2e-45a7-a098-6aa4bda72ee2",
+        "childId": "e1e8eb0e-ed8b-48a9-ae80-04f128c5b2c1",
+        "attemptId": "52cd3118-7221-47f9-874d-27395f8e436c"
+      },
+      "stayedOn": "a2b81b50-8feb-45de-8557-3a0a30d71e56",
+      "desired": "a2b81b50-8feb-45de-8557-3a0a30d71e56",
+      "lateSuccess": {
+        "attemptId": "52cd3118-7221-47f9-874d-27395f8e436c",
+        "callId": "ba19ad19-b7c4-4b51-92e7-5407b5caaaaa",
+        "track": "text",
+        "state": "succeeded",
+        "measurement": "confirmed",
+        "charged": 1,
+        "quoted": 1,
+        "unit": "本地合成单位",
+        "cancelRequested": true,
+        "outputId": "6aec31be-e018-4e05-941a-b7aae6fce466"
+      },
+      "originalOnly": true
+    },
+    "B-06-running-cancel-intent-late-success-same-attempt": {
+      "passed": true,
+      "whileRunning": {
+        "attemptId": "7871aef9-68fb-41cb-828e-654ea1737fe7",
+        "callId": "56276282-05cc-4e1a-a229-0fe61d7c2b3f",
+        "track": "text",
+        "state": "running",
+        "measurement": "pending",
+        "charged": null,
+        "quoted": 1,
+        "unit": "本地合成单位",
+        "cancelRequested": true
+      },
+      "lateAuthoritative": {
+        "attemptId": "7871aef9-68fb-41cb-828e-654ea1737fe7",
+        "callId": "56276282-05cc-4e1a-a229-0fe61d7c2b3f",
+        "track": "text",
+        "state": "succeeded",
+        "measurement": "confirmed",
+        "charged": 1,
+        "quoted": 1,
+        "unit": "本地合成单位",
+        "cancelRequested": true,
+        "outputId": "53a79caf-cf00-4f13-ad96-00933ecd6a22"
+      },
+      "request": {
+        "op": "cancel",
+        "batchId": "262934b4-685e-48a8-a4ee-d1e865202ede",
+        "childId": "bd72be34-e392-4130-8a8f-54a3e5c0c66b",
+        "attemptId": "7871aef9-68fb-41cb-828e-654ea1737fe7"
+      },
+      "dispatches": 1
+    },
+    "B-07-legacy-missing-charge-does-not-look-pending-or-zero": {
+      "passed": true,
+      "batch": "a2b81b50-8feb-45de-8557-3a0a30d71e56",
+      "displayed": "文字 · 失败\n\n调用 914640d3-4fe5-4685-9785-e3095882f125 · 尝试 978e252c-fc38-4b4f-bd0b-8f0efc5f3ee3\n\n报价 未记录 · 计量待核对（用量未记录）\n\n隔离夹具明确返回文字处理失败\n\n预检重试文字",
+      "persistentWrites": 0
+    },
+    "B-03-cross-window-retry-lost-reply-query-original-no-resend": {
+      "passed": true,
+      "coordinates": {
+        "batchId": "80a095d5-6a7b-4fc1-8f75-9c81abeba73e",
+        "childId": "c25258ea-9bba-46ed-894d-d15d30d412c6",
+        "previousAttemptId": "c5714cbb-c423-43d8-b441-0de6379cb3fd",
+        "callId": "4d892149-4862-49e5-b3f0-17e049690b05",
+        "track": "text"
+      },
+      "firstPreview": {
+        "op": "preview-retry-one",
+        "batchId": "80a095d5-6a7b-4fc1-8f75-9c81abeba73e",
+        "childId": "c25258ea-9bba-46ed-894d-d15d30d412c6",
+        "callId": "4d892149-4862-49e5-b3f0-17e049690b05",
+        "previousAttemptId": "c5714cbb-c423-43d8-b441-0de6379cb3fd",
+        "track": "text",
+        "intentId": "1795909420398"
+      },
+      "retry": {
+        "op": "retry-one",
+        "batchId": "80a095d5-6a7b-4fc1-8f75-9c81abeba73e",
+        "childId": "c25258ea-9bba-46ed-894d-d15d30d412c6",
+        "callId": "4d892149-4862-49e5-b3f0-17e049690b05",
+        "previousAttemptId": "c5714cbb-c423-43d8-b441-0de6379cb3fd",
+        "track": "text",
+        "previewDigest": "0f0b35ede19611b2046b951a69c17aecd40e34112c9743d4093a3b77b5e037dc",
+        "operationId": "5d8ecd80-1f20-4a05-9d59-a30b42ae7b18"
+      },
+      "competing": {
+        "ok": false,
+        "error": "该尝试无法独立重试",
+        "errorCode": "CATEGORY_NOT_COMMITTED"
+      },
+      "originalQuery": {
+        "op": "query-operation",
+        "operationId": "5d8ecd80-1f20-4a05-9d59-a30b42ae7b18",
+        "sourceAssetId": "7c44c588-b696-48eb-aba6-43e99e9ccb64"
+      },
+      "execution": [
+        {
+          "op": "execute",
+          "attemptId": "402b89c8-b946-4d49-91ac-834f2d0809d3",
+          "categoryId": "wardrobe",
+          "track": "text",
+          "ordinal": 2
+        }
+      ],
+      "originalImage": {
+        "width": 2,
+        "height": 2,
+        "digest": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e"
+      },
+      "oldAttempt": {
+        "attemptId": "c5714cbb-c423-43d8-b441-0de6379cb3fd",
+        "callId": "4d892149-4862-49e5-b3f0-17e049690b05",
+        "track": "text",
+        "state": "failed",
+        "measurement": "confirmed",
+        "charged": 1,
+        "quoted": 1,
+        "unit": "本地合成单位",
+        "error": "隔离夹具明确返回文字处理失败"
+      },
+      "newAttempt": {
+        "attemptId": "402b89c8-b946-4d49-91ac-834f2d0809d3",
+        "callId": "b9da5b44-0a03-46e5-9d13-38a0f5b0e525",
+        "track": "text",
+        "state": "succeeded",
+        "measurement": "confirmed",
+        "charged": 1,
+        "quoted": 1,
+        "unit": "本地合成单位",
+        "outputId": "ad4256a2-a87d-4719-90fa-990081401eb9"
+      },
+      "totalLocalUnits": 3,
+      "persistentQueryWrites": 0
+    },
+    "B-08-known-denial-is-not-an-unknown-operation": {
+      "passed": true,
+      "request": {
+        "op": "retry-one",
+        "batchId": "80a095d5-6a7b-4fc1-8f75-9c81abeba73e",
+        "childId": "c25258ea-9bba-46ed-894d-d15d30d412c6",
+        "callId": "4d892149-4862-49e5-b3f0-17e049690b05",
+        "previousAttemptId": "c5714cbb-c423-43d8-b441-0de6379cb3fd",
+        "track": "text",
+        "previewDigest": "646f9e3a53fb89f8d24f4bfbe04713e8fcd815c3311723da677da6b0daf8169c",
+        "operationId": "e9940ee1-24ea-4eb6-83eb-be1219f3cd7e"
+      },
+      "reply": {
+        "ok": false,
+        "error": "该尝试无法独立重试",
+        "errorCode": "CATEGORY_NOT_COMMITTED"
+      },
+      "pending": false,
+      "lostPending": true
+    },
+    "B-09-five-original-identities-on-normal-retry": {
+      "passed": true,
+      "expected": {
+        "batchId": "80a095d5-6a7b-4fc1-8f75-9c81abeba73e",
+        "childId": "c25258ea-9bba-46ed-894d-d15d30d412c6",
+        "previousAttemptId": "c5714cbb-c423-43d8-b441-0de6379cb3fd",
+        "callId": "4d892149-4862-49e5-b3f0-17e049690b05",
+        "track": "text"
+      },
+      "preview": {
+        "op": "preview-retry-one",
+        "batchId": "80a095d5-6a7b-4fc1-8f75-9c81abeba73e",
+        "childId": "c25258ea-9bba-46ed-894d-d15d30d412c6",
+        "callId": "4d892149-4862-49e5-b3f0-17e049690b05",
+        "previousAttemptId": "c5714cbb-c423-43d8-b441-0de6379cb3fd",
+        "track": "text",
+        "intentId": "1795909420398"
+      },
+      "submit": {
+        "op": "retry-one",
+        "batchId": "80a095d5-6a7b-4fc1-8f75-9c81abeba73e",
+        "childId": "c25258ea-9bba-46ed-894d-d15d30d412c6",
+        "callId": "4d892149-4862-49e5-b3f0-17e049690b05",
+        "previousAttemptId": "c5714cbb-c423-43d8-b441-0de6379cb3fd",
+        "track": "text",
+        "previewDigest": "0f0b35ede19611b2046b951a69c17aecd40e34112c9743d4093a3b77b5e037dc",
+        "operationId": "5d8ecd80-1f20-4a05-9d59-a30b42ae7b18"
+      }
+    },
+    "B-10-overall-only-normal-entry-leaves-original-draft-jobs-untouched": {
+      "passed": true,
+      "recipeId": "reverse-photo",
+      "p06id": "68dbfa88-9bb2-4445-bead-f99229782b98",
+      "batchId": "c6d05121-091c-4240-8dac-969f061a1798",
+      "attempt": {
+        "attemptId": "344f9b1d-534f-4f42-8f3f-2db410176495",
+        "callId": "1e79075f-4eea-4bd5-ab92-8e489cbad598",
+        "track": "text",
+        "state": "succeeded",
+        "measurement": "confirmed",
+        "charged": 1,
+        "quoted": 1,
+        "unit": "本地合成单位",
+        "outputId": "d1b4c284-3297-4e57-bd8d-99128cfa6260"
+      },
+      "run": [
+        {
+          "op": "execute",
+          "attemptId": "344f9b1d-534f-4f42-8f3f-2db410176495",
+          "categoryId": "overall",
+          "track": "text",
+          "ordinal": 1
+        }
+      ],
+      "ordinaryJobsAndDraftUnchanged": true
+    },
+    "B-11-authoritative-cancelled-track-allows-only-new-text-attempt": {
+      "passed": true,
+      "cancelIntent": {
+        "attemptId": "5c4c9787-acd1-4a44-a18c-82566fd0420b",
+        "callId": "74f56474-7d1d-4c7c-aedb-610abfb69800",
+        "track": "text",
+        "state": "pendingCheck",
+        "measurement": "pending",
+        "charged": null,
+        "quoted": 1,
+        "unit": "本地合成单位",
+        "error": "本地合成回执待核对",
+        "cancelRequested": true
+      },
+      "confirmed": {
+        "attemptId": "5c4c9787-acd1-4a44-a18c-82566fd0420b",
+        "callId": "74f56474-7d1d-4c7c-aedb-610abfb69800",
+        "track": "text",
+        "state": "cancelled",
+        "measurement": "confirmed",
+        "charged": 0,
+        "quoted": 1,
+        "unit": "本地合成单位",
+        "cancelRequested": true
+      },
+      "retry": {
+        "op": "retry-one",
+        "batchId": "8bb2ad38-8836-431b-b3ac-fd55b94f453f",
+        "childId": "62013034-dd73-4b60-8e54-1215d531558c",
+        "callId": "74f56474-7d1d-4c7c-aedb-610abfb69800",
+        "previousAttemptId": "5c4c9787-acd1-4a44-a18c-82566fd0420b",
+        "track": "text",
+        "previewDigest": "caa3b90718f44939989e8b573eceb47396e79a3242847dc71642ab3744a9abe6",
+        "operationId": "1730b04a-0e7c-4a0e-abd8-9e11396e7eb3"
+      },
+      "newAttempt": {
+        "attemptId": "c7b37cdf-46bb-4ee8-93f4-fe5a4f7b8e62",
+        "callId": "942ae51a-3b00-461a-a965-033e9e287468",
+        "track": "text",
+        "state": "succeeded",
+        "measurement": "confirmed",
+        "charged": 1,
+        "quoted": 1,
+        "unit": "本地合成单位",
+        "outputId": "653a117d-ea8a-48b8-a0e9-b4dfd604d5d8"
+      },
+      "run": [
+        {
+          "op": "execute",
+          "attemptId": "5c4c9787-acd1-4a44-a18c-82566fd0420b",
+          "categoryId": "scene",
+          "track": "text",
+          "ordinal": 1
+        },
+        {
+          "op": "lookup",
+          "attemptId": "5c4c9787-acd1-4a44-a18c-82566fd0420b"
+        },
+        {
+          "op": "execute",
+          "attemptId": "c7b37cdf-46bb-4ee8-93f4-fe5a4f7b8e62",
+          "categoryId": "scene",
+          "track": "text",
+          "ordinal": 2
+        }
+      ]
+    },
+    "B-12-late-original-receipt-while-another-batch-is-selected": {
+      "passed": true,
+      "query": {
+        "op": "query-operation",
+        "operationId": "24715c12-f2fe-456f-b958-7b1b0e4ed7f5",
+        "sourceAssetId": "7c44c588-b696-48eb-aba6-43e99e9ccb64"
+      },
+      "knownBatch": "ceac3c9b-df30-4b84-9d91-7c11292c07fe",
+      "selected": "a2b81b50-8feb-45de-8557-3a0a30d71e56",
+      "expected": "a2b81b50-8feb-45de-8557-3a0a30d71e56",
+      "persistentWrites": 0,
+      "channelWrites": 0
+    }
+  },
+  "previewBatchRace": {
+    "oldBatch": "80a095d5-6a7b-4fc1-8f75-9c81abeba73e",
+    "newBatch": "a2b81b50-8feb-45de-8557-3a0a30d71e56",
+    "late": {
+      "op": "preview-retry-one",
+      "batchId": "80a095d5-6a7b-4fc1-8f75-9c81abeba73e",
+      "childId": "c25258ea-9bba-46ed-894d-d15d30d412c6",
+      "callId": "4d892149-4862-49e5-b3f0-17e049690b05",
+      "previousAttemptId": "c5714cbb-c423-43d8-b441-0de6379cb3fd",
+      "track": "text",
+      "intentId": "1795909415566"
+    },
+    "dialogOnWrongBatch": false
+  },
+  "cancelIntent": {
+    "request": {
+      "op": "cancel",
+      "batchId": "2251a050-df2e-45a7-a098-6aa4bda72ee2",
+      "childId": "e1e8eb0e-ed8b-48a9-ae80-04f128c5b2c1",
+      "attemptId": "52cd3118-7221-47f9-874d-27395f8e436c"
+    },
+    "attempt": {
+      "attemptId": "52cd3118-7221-47f9-874d-27395f8e436c",
+      "callId": "ba19ad19-b7c4-4b51-92e7-5407b5caaaaa",
+      "track": "text",
+      "state": "pendingCheck",
+      "measurement": "pending",
+      "charged": null,
+      "quoted": 1,
+      "unit": "本地合成单位",
+      "error": "本地合成回执待核对",
+      "cancelRequested": true
+    },
+    "rendered": "文字 · 结果待核对\n\n调用 ba19ad19-b7c4-4b51-92e7-5407b5caaaaa · 尝试 52cd3118-7221-47f9-874d-27395f8e436c\n\n报价 1 本地合成单位 · 计量待核对（待结算）\n\n已请求取消，等待核对原尝试。\n\n本地合成回执待核对\n\n核对原尝试\n取消文字"
+  },
+  "lateCheck": {
+    "queried": {
+      "op": "check",
+      "batchId": "2251a050-df2e-45a7-a098-6aa4bda72ee2",
+      "childId": "e1e8eb0e-ed8b-48a9-ae80-04f128c5b2c1",
+      "attemptId": "52cd3118-7221-47f9-874d-27395f8e436c"
+    },
+    "stayedOn": "a2b81b50-8feb-45de-8557-3a0a30d71e56",
+    "desired": "a2b81b50-8feb-45de-8557-3a0a30d71e56",
+    "lateSuccess": {
+      "attemptId": "52cd3118-7221-47f9-874d-27395f8e436c",
+      "callId": "ba19ad19-b7c4-4b51-92e7-5407b5caaaaa",
+      "track": "text",
+      "state": "succeeded",
+      "measurement": "confirmed",
+      "charged": 1,
+      "quoted": 1,
+      "unit": "本地合成单位",
+      "cancelRequested": true,
+      "outputId": "6aec31be-e018-4e05-941a-b7aae6fce466"
+    }
+  },
+  "legacyLedger": {
+    "batch": "a2b81b50-8feb-45de-8557-3a0a30d71e56",
+    "displayed": "文字 · 失败\n\n调用 914640d3-4fe5-4685-9785-e3095882f125 · 尝试 978e252c-fc38-4b4f-bd0b-8f0efc5f3ee3\n\n报价 未记录 · 计量待核对（用量未记录）\n\n隔离夹具明确返回文字处理失败\n\n预检重试文字"
+  },
+  "knownRejection": {
+    "request": {
+      "op": "retry-one",
+      "batchId": "80a095d5-6a7b-4fc1-8f75-9c81abeba73e",
+      "childId": "c25258ea-9bba-46ed-894d-d15d30d412c6",
+      "callId": "4d892149-4862-49e5-b3f0-17e049690b05",
+      "previousAttemptId": "c5714cbb-c423-43d8-b441-0de6379cb3fd",
+      "track": "text",
+      "previewDigest": "646f9e3a53fb89f8d24f4bfbe04713e8fcd815c3311723da677da6b0daf8169c",
+      "operationId": "e9940ee1-24ea-4eb6-83eb-be1219f3cd7e"
+    },
+    "reply": {
+      "ok": false,
+      "error": "该尝试无法独立重试",
+      "errorCode": "CATEGORY_NOT_COMMITTED"
+    },
+    "pending": false,
+    "lostPending": true
+  },
+  "retryIdentity": {
+    "expected": {
+      "batchId": "80a095d5-6a7b-4fc1-8f75-9c81abeba73e",
+      "childId": "c25258ea-9bba-46ed-894d-d15d30d412c6",
+      "previousAttemptId": "c5714cbb-c423-43d8-b441-0de6379cb3fd",
+      "callId": "4d892149-4862-49e5-b3f0-17e049690b05",
+      "track": "text"
+    },
+    "preview": {
+      "op": "preview-retry-one",
+      "batchId": "80a095d5-6a7b-4fc1-8f75-9c81abeba73e",
+      "childId": "c25258ea-9bba-46ed-894d-d15d30d412c6",
+      "callId": "4d892149-4862-49e5-b3f0-17e049690b05",
+      "previousAttemptId": "c5714cbb-c423-43d8-b441-0de6379cb3fd",
+      "track": "text",
+      "intentId": "1795909420398"
+    },
+    "submit": {
+      "op": "retry-one",
+      "batchId": "80a095d5-6a7b-4fc1-8f75-9c81abeba73e",
+      "childId": "c25258ea-9bba-46ed-894d-d15d30d412c6",
+      "callId": "4d892149-4862-49e5-b3f0-17e049690b05",
+      "previousAttemptId": "c5714cbb-c423-43d8-b441-0de6379cb3fd",
+      "track": "text",
+      "previewDigest": "0f0b35ede19611b2046b951a69c17aecd40e34112c9743d4093a3b77b5e037dc",
+      "operationId": "5d8ecd80-1f20-4a05-9d59-a30b42ae7b18"
+    }
+  },
+  "lateOriginalReceipt": {
+    "query": {
+      "op": "query-operation",
+      "operationId": "24715c12-f2fe-456f-b958-7b1b0e4ed7f5",
+      "sourceAssetId": "7c44c588-b696-48eb-aba6-43e99e9ccb64"
+    },
+    "knownBatch": "ceac3c9b-df30-4b84-9d91-7c11292c07fe",
+    "selected": "a2b81b50-8feb-45de-8557-3a0a30d71e56",
+    "expected": "a2b81b50-8feb-45de-8557-3a0a30d71e56"
+  }
+}
