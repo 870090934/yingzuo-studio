@@ -77,7 +77,7 @@ async function gate(page,operation,before){
    const reply=await original(...args);
    if(message?.op==='state'&&reply?.ok)monitor.draftReads.push(reply.data.draft);
    if(message?.op==='asset.add'&&reply?.ok)monitor.uploadId=reply.data.id;
-   if(isSave)monitor.saves.push({ok:reply?.ok,saved:reply?.data?.saved??null});
+   if(isSave)monitor.saves.push({ok:reply?.ok,saved:reply?.data?.saved??null,error:reply?.error??null});
    if(target&&!before)await pause();
    if(target)monitor.settled=true;
    return reply;
@@ -96,6 +96,35 @@ async function patchDraft(page,patch){
 const reduced=draft=>({sourceId:draft.sourceId??null,prompt:draft.prompt??'',whiteId:draft.inputs?.whiteId??null,
  sourceExtras:draft.inputs?.extraSourceIds??[],whiteExtras:draft.inputs?.extraWhiteIds??[],whiteEnabled:draft.inputs?.white===true});
 
+async function changeSyntheticIdb(page,operation,args){
+ return page.evaluate(async ({operation,args})=>{
+  const db=await new Promise((resolve,reject)=>{const req=indexedDB.open('portrait-studio-v1');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
+  try{
+   if(operation==='missing-image'){
+    await new Promise((resolve,reject)=>{const tx=db.transaction('images','readwrite');tx.objectStore('images').delete(args.id);
+     tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error);});
+    return;
+   }
+   await new Promise((resolve,reject)=>{
+    const tx=db.transaction(['assets','meta'],'readwrite');
+    const assets=tx.objectStore('assets'),meta=tx.objectStore('meta');
+    const original=assets.get(args.source);
+    const image=assets.get(args.id);
+    image.onsuccess=()=>{
+     const key='category-reverse:material:fe-clip-output:1';
+     const sourceRevision=original.result.createdAt;
+     assets.put({...image.result,categoryReverseMaterial:{key,referenceOnly:false}});
+     meta.put({id:key,value:{assetId:args.id,outputId:'fe-clip-output',outputRevision:1,outputSetId:'fe-clip-set',
+      track:'image',categoryId:'white',sourceId:args.source,sourceRevision,grantRevision:1,digest:'a'.repeat(64),
+      listed:true,revision:1,callId:'fe-clip-call',attemptId:'fe-clip-attempt'}});
+     meta.put({id:'category-reverse:grant:fe-clip-output',value:{outputId:'fe-clip-output',outputRevision:1,sourceId:args.source,
+      sourceRevision,grantRevision:1,scopes:['localPreview']}});
+    };
+    tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error);
+   });
+  }finally{db.close();}
+ },{operation,args});
+}
 async function uploadThrough(page,channel,dialog,bytes,name){
  if(channel==='picker'||channel==='toolbar-upload'){
   const input=channel==='picker'?dialog.locator('input[type=file]'):page.locator('.source-toolbar:visible input[type=file]');
@@ -147,13 +176,15 @@ try{
   {key:'open-same-source-after-refocus',n:10,syncUi:true,patch:{prompt:'P11 同源且已同步的新正文',promptEdited:true},outcome:'preserve'},
   {key:'closed-while-draft-save-held',n:9,lateSave:true,close:true,outcome:'preserve'},
   {key:'open-draft-a-b-a',n:11,aba:true,outcome:'preserve'},
+  {key:'selected-recycled-before-save',n:18,lateSave:true,recycle:true,outcome:'preserve'},
+  {key:'selected-original-missing-before-save',n:19,lateSave:true,missingOriginal:true,outcome:'preserve'},
   ...['toolbar-upload','toolbar-paste','toolbar-drop'].flatMap((channel,i)=>[
    {key:channel+'-normal',n:12+i*2,channel,outcome:'append'},
    {key:channel+'-stale',n:13+i*2,channel,patch:{prompt:'P11 其他窗新正文 '+channel,promptEdited:true},outcome:'preserve'},
   ]),
  ];
  for(const entry of cases){
-  const {key,n,patch,close,lateSave,aba,channel='picker'}=entry;
+  const {key,n,patch,close,lateSave,aba,recycle,missingOriginal,channel='picker'}=entry;
   const initial=await patchDraft(peer,{sourceId:sourceA,prompt:'P11 原稿 '+n,inputs:{source:true,white:false}});
   const beforeVersion=(await state(peer)).referenceDraftVersion??null;
   const a=await pageOpen();
@@ -189,6 +220,8 @@ try{
     }
     if(channel==='picker')assert.equal(await dialog.isVisible(),true);
    }
+   if(recycle)await okay(peer,'asset.update',{ids:[uploaded],patch:{deletedAt:Date.now()}});
+   if(missingOriginal)await changeSyntheticIdb(peer,'missing-image',{id:uploaded});
    const readBefore=await state(peer),confirmed=readBefore.draft;
    const contenderVersion=readBefore.referenceDraftVersion??null;
    if(aba&&beforeVersion!==null)assert.notEqual(contenderVersion,beforeVersion);
@@ -202,11 +235,19 @@ try{
     await a.locator('.source-toolbar:visible > button:not(:disabled)').filter({hasText:'上传样片'}).waitFor();
    }
    const finalState=await state(peer),observed=finalState.draft,seen=await probe(a);
-   const landed=await imageReadback(peer,uploaded);
+   const retainedAsset=finalState.assets.find(asset=>asset.id===uploaded);
+   assert.equal(missingOriginal?retainedAsset?.id:uploaded,uploaded);
+   const landed=missingOriginal?{id:uploaded,assetMetadataRemains:true,originalRemovedByFixture:true}:await imageReadback(peer,uploaded);
    assert.equal(landed.id,uploaded);
-   assert.equal(landed.sha256,digest(bytes));
+   if(!missingOriginal)assert.equal(landed.sha256,digest(bytes));
+   if(recycle)assert.ok(retainedAsset.deletedAt);
+   if(recycle||missingOriginal){
+    assert.equal(seen.saves.length,1);
+    assert.equal(seen.saves[0].ok,false);
+    assert.match(seen.saves[0].error,/参考图已不可用/);
+   }
    cases[key]={initial:reduced(initial),expected:reduced(expected),observed:reduced(observed),uploaded:landed,saves:seen.saves,
-    pickerOpenAfter:await dialog.isVisible(),firstWindowRefocused:entry.syncUi===true,
+    pickerOpenAfter:await dialog.isVisible(),firstWindowRefocused:entry.syncUi===true,recycled:recycle?!!retainedAsset?.deletedAt:false,
     versions:{before:beforeVersion,contender:contenderVersion,final:finalState.referenceDraftVersion??null}};
    if(entry.outcome==='bind'){
     assert.equal(observed.inputs.whiteId,uploaded);assert.equal(observed.inputs.white,true);
@@ -245,6 +286,43 @@ try{
   report.cases['source-picker-sequential-selection']={passed:true,sourceId:sourceA,extraSourceIds:[sourceB]};
  }catch(error){report.cases['source-picker-sequential-selection']={passed:false,failure:error.stack};process.exitCode=1;}
  finally{await normalSource.close();}
+ const category=await add(20,'P11 分类仅预览 PNG.png');
+ const recycled=await add(21,'P11 已回收 PNG.png');
+ await changeSyntheticIdb(peer,'category-preview',{id:category,source:sourceA});
+ await okay(peer,'asset.update',{ids:[recycled],patch:{deletedAt:Date.now()}});
+ const filter=await pageOpen();
+ try{
+  const thumbnail=await okay(peer,'asset.get',{id:category,thumbnail:true});
+  assert.ok(thumbnail.url.startsWith('data:image/'));
+  const previous=await state(peer);
+  const slots=[];
+  for(const label of ['样片参考','拆解参考','白模参考','线稿参考']){
+   await button(filter,'添加'+label).click();
+   const dialog=popup(filter,label);await dialog.waitFor();
+   if(label!=='样片参考')await button(dialog,'本机资产').click();
+   const search=dialog.getByRole('searchbox');
+   for(const blocked of ['P11 分类仅预览 PNG.png','P11 已回收 PNG.png']){
+    await search.fill(blocked);
+    await dialog.getByText('暂无匹配图片',{exact:true}).waitFor();
+    assert.equal(await button(dialog,'选作'+label+'：'+blocked).count(),0);
+   }
+   await search.fill('P11 合成已有白模.png');
+   await button(dialog,'选作'+label+'：P11 合成已有白模.png').waitFor();
+   await button(dialog,'关闭').click();await dialog.waitFor({state:'hidden'});
+   slots.push(label);
+  }
+  const inputs={...previous.draft.inputs,white:true,whiteId:existing,extraWhiteIds:[category]};
+  const attempt=await rpc(peer,'draft.save',{...previous.draft,inputs,expectedDraft:previous.draft});
+  assert.equal(attempt.ok,false);
+  assert.match(attempt.error,/分类素材须通过已授权的分类结果采用/);
+  const after=await state(peer);
+  assert.equal(after.referenceDraftVersion,previous.referenceDraftVersion);
+  assert.deepEqual(after.draft,previous.draft);
+  const classifiedImage=await imageReadback(peer,category);
+  report.cases['ordinary-picker-classified-and-recycled']={passed:true,slots,classifiedPreviewReadable:true,
+   classifiedId:category,recycledId:recycled,mixedDraftRejected:attempt.error,originalHash:classifiedImage.sha256};
+ }catch(error){report.cases['ordinary-picker-classified-and-recycled']={passed:false,failure:error.stack};process.exitCode=1;}
+ finally{await filter.close();}
  const final=await state(peer);
  assert.equal(final.jobs.length,0);assert.equal(final.creations.length,0);
  assert.deepEqual(report.network,[]);assert.deepEqual(report.pageErrors,[]);
