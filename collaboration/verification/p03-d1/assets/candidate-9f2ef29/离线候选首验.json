@@ -1,0 +1,146 @@
+{
+  "candidate": "9f2ef291d9327d5de1957088bdc3a029ef496bfd",
+  "workerDigest": "d56c9b20938acb7554cc5d21d7c06174f9cf351d994bb4c52faf70f3dc683dd1",
+  "uiDigest": "aadee720f99c070fedd19b8dee14fae6cf9473f4f1c7508a83547a219d9a979b",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "eachOfFourActualSourcesHasItsOwnOverallAttempt": {
+      "passed": true,
+      "results": {
+        "current": {
+          "sourceId": "a691a7ae-39ca-4f74-95e8-b440aa36d515",
+          "outputId": "c7059cb6-6858-4b4e-9600-e67a5d0d069c",
+          "batchId": "c560244b-d78d-414c-85fe-fc9c30d4f62c",
+          "identity": {
+            "outputId": "c7059cb6-6858-4b4e-9600-e67a5d0d069c",
+            "outputSetId": "af256f6c-070b-4ccf-aabe-b8c72f890664",
+            "sourceId": "a691a7ae-39ca-4f74-95e8-b440aa36d515",
+            "outputRevision": 1,
+            "sourceRevision": "3916f44ecf57b57b98827ca44fd53601cc8f0894c2a12b17ee5e9fb55f9982e8",
+            "track": "text",
+            "callId": "0ee36844-3219-4b3d-9af3-2e979a91b10d",
+            "attemptId": "45a7521d-d625-43a8-a0f6-4e1141ffaaa3"
+          }
+        },
+        "library": {
+          "sourceId": "ee34f45a-c111-4c01-b5b0-3a8b484f0ba9",
+          "outputId": "2dc424a1-df54-4d43-81a4-a63c615fb7a6",
+          "batchId": "eaf621f1-f871-440b-a25e-719fc8202a1e",
+          "identity": {
+            "outputId": "2dc424a1-df54-4d43-81a4-a63c615fb7a6",
+            "outputSetId": "2c46f86d-4b87-4d38-8b3b-8bbfbb8f551b",
+            "sourceId": "ee34f45a-c111-4c01-b5b0-3a8b484f0ba9",
+            "outputRevision": 1,
+            "sourceRevision": "e539d9c8a2da2cbb8fb9708c5a76b69e89dd1ee2da47cfcd23e75a72389f52fa",
+            "track": "text",
+            "callId": "c2274d40-4561-4f45-b855-344d341febe0",
+            "attemptId": "d36f99de-f357-4664-8db6-ffe04a044226"
+          }
+        },
+        "recent": {
+          "sourceId": "e1b1c93e-4596-40ad-af16-a6767ff8f7bb",
+          "outputId": "dadff450-7abc-48c8-b7ea-a26cb3665d4a",
+          "batchId": "22f256e7-7855-43fb-befc-986ef130f462",
+          "identity": {
+            "outputId": "dadff450-7abc-48c8-b7ea-a26cb3665d4a",
+            "outputSetId": "ee4f3b91-cab3-419a-9670-4711d5a7af4a",
+            "sourceId": "e1b1c93e-4596-40ad-af16-a6767ff8f7bb",
+            "outputRevision": 1,
+            "sourceRevision": "a9debf2ceea0509cc5ed94231f9bd086120f01126bf87fdb631395d5742128ac",
+            "track": "text",
+            "callId": "31d66e23-afb1-49a8-9d4d-939848bab6ed",
+            "attemptId": "622f856d-75c3-46a0-b6a7-dbb2e9621cf4"
+          }
+        },
+        "upload": {
+          "sourceId": "a35811f3-6340-474b-a63d-39d7e505ae01",
+          "outputId": "51569ad0-b1a0-49c7-b1f0-6f88e6d7e5da",
+          "batchId": "1b30aa4d-88d8-4430-8770-3c890aa16dbb",
+          "identity": {
+            "outputId": "51569ad0-b1a0-49c7-b1f0-6f88e6d7e5da",
+            "outputSetId": "1958631a-3355-4b0d-98b5-e7be86e3bf3f",
+            "sourceId": "a35811f3-6340-474b-a63d-39d7e505ae01",
+            "outputRevision": 1,
+            "sourceRevision": "e4a47817add6a0d84246e696f459118457e6fd2913aedf12b26d76c4025833a5",
+            "track": "text",
+            "callId": "542fe92f-38e3-4a62-9032-3a4c1b484eb0",
+            "attemptId": "4d29fc75-64c7-47aa-a6ad-cb5734d1f853"
+          }
+        }
+      },
+      "ordinaryJobsAndWorksUnchanged": true,
+      "originalRecipeUnchanged": true
+    },
+    "twoSavedCopiesDoNotChangeOriginalOrDraft": {
+      "passed": true,
+      "originalResultId": "c7059cb6-6858-4b4e-9600-e67a5d0d069c",
+      "savedRevisions": [
+        2,
+        3
+      ],
+      "copyOperations": [
+        "bc944215-f436-4c58-812e-91e400e26f2f",
+        "642aaa6a-35c9-4cfd-8762-fad4cf029f1e"
+      ],
+      "magnificationZeroWrites": true,
+      "noOriginalOrDraftChange": true
+    },
+    "savingDoesNotGrantCopyAndAnExplicitGrantIsRevisionSpecific": {
+      "passed": false,
+      "error": "另存 v2 不得自动授权复制\n\ntrue !== false\n",
+      "at": "    at file:///D:/YingzuoStudio/worktrees/yingzuo-p03-d1-overall/collaboration/verification/p03-d1/assets/overall-assets.mjs:343:45"
+    },
+    "versionPurposeExactReceiptAndActualCopyButton": {
+      "passed": false,
+      "error": "整体只读元数据不得包含原文\n+ actual - expected\n\n+ '单图合成验收，人物面向窗边。'\n- undefined\n",
+      "at": "    at file:///D:/YingzuoStudio/worktrees/yingzuo-p03-d1-overall/collaboration/verification/p03-d1/assets/overall-assets.mjs:358:41"
+    },
+    "lateApprovedClipboardResultCannotTargetDifferentVersion": {
+      "passed": false,
+      "error": "locator.selectOption: Timeout 9000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: '分类反推', exact: true }).locator('.category-reverse-overall').locator('label').filter({ hasText: '正文版本' }).locator('select')\u001b[22m\n\u001b[2m    - locator resolved to <select>…</select>\u001b[22m\n\u001b[2m  - attempting select option action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - did not find some options\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m"
+    },
+    "legacyWithNoBodyRightsRemainsViewOnly": {
+      "passed": true,
+      "legacyOriginalAndCopyReadable": true,
+      "noCopyOrSaveAuthorityRestored": true,
+      "noWrites": true
+    },
+    "originalAndCopiesDeniedAfterSourceGrantExpiresOrByteIdentityChanges": {
+      "passed": false,
+      "error": "page.waitForFunction: Timeout 9000ms exceeded."
+    },
+    "overallMetadataDoesNotEnterOrdinaryZip": {
+      "passed": true,
+      "schema": 1,
+      "digest": "dee2e6999c78b2b179dad2f518db9bc69ff58b6fb3de604f12a1b7878183504c",
+      "temporaryOverallAndCopiedRightsExcluded": true,
+      "noWrite": true
+    },
+    "threeTraceSegmentsAreIndependentOfEachOtherAndCategoryC": {
+      "passed": true,
+      "chosenSegments": [
+        "originalInstruction",
+        "submittedPrompt",
+        "returnedDescription"
+      ],
+      "classificationTextAndImageRemainIndependent": true,
+      "dCopyExcludesSiblingsAndBodies": true,
+      "missingOverallReturnedDescription": "not-returned",
+      "sectionRevocationDoesNotChangeClassification": true,
+      "readZeroWrites": true
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "mode": "offline",
+  "clipboardWrites": 0,
+  "failure": {
+    "message": "见逐项浏览器证据",
+    "stack": [
+      "    at finish (file:///D:/YingzuoStudio/worktrees/yingzuo-p03-d1-overall/collaboration/verification/p03-d1/assets/overall-assets.mjs:76:26)",
+      "    at verify (file:///D:/YingzuoStudio/worktrees/yingzuo-p03-d1-overall/collaboration/verification/p03-d1/assets/overall-assets.mjs:523:2)",
+      "    at async file:///D:/YingzuoStudio/worktrees/yingzuo-p03-d1-overall/collaboration/verification/p06-s2/scope/s2-browser.mjs:90:3"
+    ]
+  }
+}
