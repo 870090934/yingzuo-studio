@@ -1,0 +1,28 @@
+{
+  "candidate": "8368a52728de980d541bcc960f8493b739df59d1",
+  "workerDigest": "8d425ba1bb275ebb79d8e28dcc656a84988a96b501422380ce23e27e47c982ab",
+  "uiDigest": "f2db5fc72f261e3ab3fafe987020139ef20d7bc80957e936a94473aa43795ea2",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "ED-05-17-pin-survives-person-switch": {
+      "oldRevision": 1,
+      "editedRevision": 2,
+      "sameRecipeSelected": true,
+      "adoptionRevisionAfterSwitch": null,
+      "zeroWrites": true,
+      "projection": "unadopted-current-version-emitted"
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "failure": {
+    "message": "Expected \"actual\" to be strictly unequal to:\n\n'unadopted-current-version-emitted'",
+    "stack": [
+      "",
+      "'unadopted-current-version-emitted'",
+      "    at verify (file:///D:/YingzuoStudio/worktrees/yingzuo-p06-contract-intake/collaboration/verification/p06-s3/scope/s3-recipe-person-switch.mjs:59:10)",
+      "    at async file:///D:/YingzuoStudio/worktrees/yingzuo-p06-contract-intake/collaboration/verification/p06-s2/scope/s2-browser.mjs:90:3"
+    ]
+  }
+}

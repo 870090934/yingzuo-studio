@@ -1,0 +1,77 @@
+{
+  "candidate": "26a596e32045fed684dd5ce438eaa72a10617b81",
+  "workerDigest": "88078593d69c78c5f6c72384f940ae2bf260284d51bd266d181e88f5ce7de90d",
+  "uiDigest": "f2db5fc72f261e3ab3fafe987020139ef20d7bc80957e936a94473aa43795ea2",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {},
+  "chromium": "148.0.7778.96",
+  "observedAdoptionAlert": [
+    "工作台草稿已变化，请重新核对"
+  ],
+  "adoptionProofPersisted": false,
+  "hostBefore": {
+    "sourceId": "d4fca386-92e1-4acc-ade3-4d1b837a8c62",
+    "inputs": {
+      "source": true,
+      "recipe": true,
+      "identity": false,
+      "decompose": false,
+      "white": false,
+      "generationRecipeId": "513caaf2-5bff-4281-89c0-a5436ce36222"
+    }
+  },
+  "hostAfter": {
+    "sourceId": "d4fca386-92e1-4acc-ade3-4d1b837a8c62",
+    "inputs": {
+      "source": true,
+      "recipe": true,
+      "identity": false,
+      "decompose": false,
+      "white": false,
+      "generationRecipeId": "513caaf2-5bff-4281-89c0-a5436ce36222"
+    }
+  },
+  "trace": [
+    {
+      "op": "state",
+      "ok": true,
+      "draft": {
+        "sourceId": "d4fca386-92e1-4acc-ade3-4d1b837a8c62",
+        "inputs": {
+          "source": true,
+          "recipe": true,
+          "identity": false,
+          "decompose": false,
+          "white": false,
+          "generationRecipeId": "513caaf2-5bff-4281-89c0-a5436ce36222"
+        }
+      }
+    },
+    {
+      "op": "state",
+      "ok": true,
+      "draft": {
+        "sourceId": "d4fca386-92e1-4acc-ade3-4d1b837a8c62",
+        "inputs": {
+          "source": true,
+          "recipe": true,
+          "identity": false,
+          "decompose": false,
+          "white": false,
+          "generationRecipeId": "513caaf2-5bff-4281-89c0-a5436ce36222"
+        }
+      }
+    }
+  ],
+  "failure": {
+    "message": "locator.waitFor: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: '确认采用指定方案版本', exact: true }) to be hidden\u001b[22m\n\u001b[2m    14 × locator resolved to visible <dialog open=\"\" class=\"modal \" aria-labelledby=\"_r_e_\">…</dialog>\u001b[22m\n",
+    "stack": [
+      "Call log:",
+      "\u001b[2m  - waiting for getByRole('dialog', { name: '确认采用指定方案版本', exact: true }) to be hidden\u001b[22m",
+      "\u001b[2m    14 × locator resolved to visible <dialog open=\"\" class=\"modal \" aria-labelledby=\"_r_e_\">…</dialog>\u001b[22m",
+      ""
+    ]
+  }
+}

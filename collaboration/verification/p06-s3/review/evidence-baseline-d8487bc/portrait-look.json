@@ -1,0 +1,105 @@
+{
+  "revision": "d8487bc3ddabfc16bf5e515fb8e590b2a9ce8065",
+  "baseline": "70a7d0db98ea2e9134d8fd9ceddcd2a022d687c6",
+  "browser": "148.0.7778.96",
+  "workers": {
+    "old": "fbebcd0270d22b061202c74197a2730980855153822534363c0d831423907bab",
+    "new": "403eb52024d0b88bf186fc87ba411aacd0238edac28875150fb063645b4ebfa8"
+  },
+  "steps": {
+    "professional": {
+      "sameTextIndependent": true,
+      "sameTextRemainsManual": true,
+      "latestSourceProposalKeptSeparate": true,
+      "untouchedSiblingUpdated": true,
+      "explicitManualKeepsLock": true,
+      "lockedAutoRestoreRejected": "LOCKED",
+      "ownerWithdrawalKeepsHandText": true,
+      "syntheticCoarseSourceOnly": true
+    },
+    "sourceRevocation": {
+      "authoritativeLightingCount": 0,
+      "undo": {
+        "previewAccepted": false,
+        "previewError": "SOURCE_STALE"
+      },
+      "explicitRestore": {
+        "previewAccepted": false,
+        "previewError": "SOURCE_STALE"
+      },
+      "invalidActiveSourceOnEither": false
+    },
+    "portraitFixture": {
+      "draftPrompt": "合成人像用途基线",
+      "draftSource": "7cfaf897-dc20-4aab-932d-d1759d4894ef",
+      "promptSource": "7cfaf897-dc20-4aab-932d-d1759d4894ef",
+      "inputs": {
+        "source": true,
+        "recipe": true,
+        "identity": true,
+        "decompose": false,
+        "white": false,
+        "parameters": [
+          {
+            "id": "lighting",
+            "name": "隔离合成光影",
+            "text": "持续不变的光影 SOURCE-CONTROL"
+          }
+        ]
+      }
+    },
+    "actualUnrelatedPortraitLook": {
+      "ledgerRevision": [
+        7,
+        8,
+        9
+      ],
+      "sourceWatermark": [
+        {
+          "revision": 7,
+          "lighting": 7,
+          "camera_variation": 6
+        },
+        {
+          "revision": 8,
+          "lighting": 7,
+          "camera_variation": 6
+        },
+        {
+          "revision": 9,
+          "lighting": 7,
+          "camera_variation": 6
+        }
+      ],
+      "ownersWritten": [
+        "photographic_color"
+      ],
+      "officialWriterApplied": "applied",
+      "officialUndo": "undone",
+      "unchangedLightCompiledBeforeAndAfterBoth": true,
+      "lightingParagraphStableIdAndSource": true,
+      "freshParagraphUndoOfSameLightAfterApplyAndUndo": true,
+      "preChangeUndoPreviewAvailable": true
+    },
+    "actualTouchingPortraitLook": {
+      "sameCameraBlockAfterLegitimateReadoption": true,
+      "withdrawalRemovedWholeCameraBlock": true,
+      "cameraGeneration": [
+        10,
+        11,
+        12
+      ],
+      "withdrawalRejectsFreshUndo": "SOURCE_STALE",
+      "priorConfirmationRejected": "SOURCE_STALE",
+      "zeroTargetOrReceiptWrites": true,
+      "explicitReadoptKeptStableIdAndNewGeneration": true,
+      "lightUnaffectedThroughout": true
+    }
+  },
+  "outbound": [],
+  "errors": [],
+  "uiBundles": {
+    "new": "cbdd51490da098d0da012625b87d6ea9addd2e90d344fa83f7023f78e153427f"
+  },
+  "status": "PASS"
+}

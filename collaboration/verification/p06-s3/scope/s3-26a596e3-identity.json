@@ -1,0 +1,25 @@
+{
+  "candidate": "26a596e32045fed684dd5ce438eaa72a10617b81",
+  "workerDigest": "88078593d69c78c5f6c72384f940ae2bf260284d51bd266d181e88f5ce7de90d",
+  "uiDigest": "f2db5fc72f261e3ab3fafe987020139ef20d7bc80957e936a94473aa43795ea2",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "ED-17-active-role-and-preserve": {
+      "identityOmitted": false,
+      "facialFeaturesPreserved": true,
+      "sampleWardrobeCompositionPreserved": true,
+      "extraSourcePresent": true,
+      "zeroWrites": true,
+      "passed": true
+    },
+    "ED-17-identity-deselection-and-local-only": {
+      "passed": true,
+      "identityDeselectKeptSampleProtection": true,
+      "localParentUnaffected": true,
+      "localNoGlobalExtra": true
+    }
+  },
+  "chromium": "148.0.7778.96"
+}

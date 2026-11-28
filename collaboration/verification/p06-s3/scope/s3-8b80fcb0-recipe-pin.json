@@ -1,0 +1,26 @@
+{
+  "candidate": "8b80fcb063855002fb809262ebd5a6a8f61be74b",
+  "workerDigest": "c4f8a02ed9b6953cfa921a797fa2e5146ed65f990b18b5b53ff04ac674ad44b5",
+  "uiDigest": "f2db5fc72f261e3ab3fafe987020139ef20d7bc80957e936a94473aa43795ea2",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "ED-05-17-adoption-version-before-first-sync": {
+      "pinnedVersion": 1,
+      "unadoptedVersion": 2,
+      "attemptedResult": "unadopted-current-version-emitted",
+      "zeroWrites": true
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "failure": {
+    "message": "An updated template must not replace the adopted version before paragraph sync\n\ntrue !== false\n",
+    "stack": [
+      "",
+      "true !== false",
+      "",
+      "    at verify (file:///D:/YingzuoStudio/worktrees/yingzuo-p06-contract-intake/collaboration/verification/p06-s3/scope/s3-recipe-adoption-before-sync.mjs:55:10)"
+    ]
+  }
+}

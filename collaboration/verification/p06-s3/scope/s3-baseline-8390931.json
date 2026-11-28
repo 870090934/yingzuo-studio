@@ -1,0 +1,51 @@
+{
+  "candidate": "839093149118e61b75453dde04fc9aa8a0f90354",
+  "workerDigest": "0a0b42b4518408cade41d1b74bdac4f2b2854a7608c356dc4550fb848e43f72a",
+  "uiDigest": "cbdd51490da098d0da012625b87d6ea9addd2e90d344fa83f7023f78e153427f",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "ED-04-05-existing-compiler-and-lock": {
+      "passed": true,
+      "repeatedSourceSameParagraph": true,
+      "professionalEmissionCount": 1,
+      "userEmissionCount": 1,
+      "lockedRejection": "LOCKED",
+      "readAndRejectedPreviewZeroWrites": true
+    },
+    "ED-09-four-targets-and-stable-shot": {
+      "passed": true,
+      "outputs": {
+        "seriesGlobal": 3,
+        "seriesShot": 1,
+        "localEdit": 1
+      },
+      "inheritedInitialShot": true,
+      "stale": "SOURCE_STALE",
+      "stableShotAfterReorder": "shot-c",
+      "wrongParentBase": "SCOPE_MISMATCH",
+      "localIsolated": true
+    },
+    "ED-09-two-real-windows-cas-and-zero-write-preview": {
+      "passed": true,
+      "sameStartingRevision": true,
+      "bothPreviewsZeroWrites": true,
+      "stale": "STALE_DRAFT",
+      "storedWinnerOnly": true
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "stage": "S3 scope fixture, upstream behavior and regression",
+  "pending": [
+    "S3 registered synchronization action",
+    "real adopted main and auxiliary sources",
+    "same-field equivalent-value collapse and same-rank conflict",
+    "S3 product acceptance"
+  ],
+  "syntheticEffects": {
+    "jobs": 0,
+    "creationsWrittenByProduct": 0,
+    "insertedParentFixtures": 1
+  }
+}

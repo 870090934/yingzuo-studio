@@ -1,0 +1,73 @@
+{
+  "candidate": "8b80fcb063855002fb809262ebd5a6a8f61be74b",
+  "workerDigest": "c4f8a02ed9b6953cfa921a797fa2e5146ed65f990b18b5b53ff04ac674ad44b5",
+  "uiDigest": "f2db5fc72f261e3ab3fafe987020139ef20d7bc80957e936a94473aa43795ea2",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "ED-07-existing-main-aux-review-and-S3-confirmed-source": {
+      "passed": true,
+      "mainAuxDiffEquivalentSources": 2,
+      "conflictingOptions": 2,
+      "unresolvedMixHasNoHandoff": true,
+      "reviewAndSyncPreviewZeroWrites": true,
+      "acceptedField": "lighting/CR",
+      "contributors": [
+        "professional",
+        "adoptedAdvice"
+      ],
+      "boundOriginalReceipt": true,
+      "paragraphStableOnRepeat": true,
+      "compiledOwnerOccurrences": 1
+    },
+    "ED-05-09-real-scope-authority-and-four-domain-output": {
+      "passed": true,
+      "crossShot": "SCOPE_MISMATCH",
+      "stableShot": "shot-c",
+      "isolatedSibling": true,
+      "localProfessional": "SOURCE_UNMAPPED",
+      "localRecipe": "SOURCE_UNMAPPED",
+      "localUniqueParent": true
+    },
+    "ED-04-17-hand-edit-keeps-owner-wrapper-and-reference": {
+      "passed": true,
+      "previousOwnerTextOmitted": true,
+      "manualOnce": true,
+      "wrapperPreserved": true,
+      "sourceIdentityRetained": true,
+      "multiLineBlocked": "SOURCE_UNMAPPED"
+    },
+    "ED-04-05-17-adopted-recipe-revision-participation-and-undo": {
+      "passed": true,
+      "recipeWasUnadopted": true,
+      "recipeOnce": true,
+      "excludeBeforeUndo": true,
+      "undoRestoredOnce": true,
+      "templateRevisionChanged": true,
+      "stale": "SOURCE_STALE",
+      "staleOutput": "SOURCE_STALE",
+      "staleSubmitZeroWrites": true
+    },
+    "ED-05-07-17-receipt-withdrawal-two-to-one-to-zero": {
+      "passed": false,
+      "error": "{\"ok\":false,\"reason\":\"BLOCKED_MAPPING\"}\n\nfalse !== true\n",
+      "at": "at unwrap (file:///D:/YingzuoStudio/worktrees/yingzuo-p06-contract-intake/collaboration/verification/p06-s3/scope/s3-scope-live.mjs:38:12)"
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "syntheticEffects": {
+    "jobs": 0,
+    "creationsWrittenByProduct": 0,
+    "parentFixtures": 1
+  },
+  "failure": {
+    "message": "Failed S3 browser scenarios\n+ actual - expected\n\n+ [\n+   'ED-05-07-17-receipt-withdrawal-two-to-one-to-zero'\n+ ]\n- []\n",
+    "stack": [
+      "+ actual - expected",
+      "",
+      "+ [",
+      "+   'ED-05-07-17-receipt-withdrawal-two-to-one-to-zero'"
+    ]
+  }
+}
