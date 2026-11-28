@@ -1,0 +1,26 @@
+{
+  "candidate": "e0e013789b917fc89eab252cef8b20f631bd5674",
+  "workerDigest": "25ffc5dc85f0d9d956b6dd2efc14fa94e3a281dded1b2c4638335ab4550f013b",
+  "uiDigest": "8805fc8c18371fbcc9fefec31c988a0b71e1e5a92c8d3494d31ac33b67d0f05f",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "ED-16-20-new-preflight-invalidates-in-flight-key-and-keeps-other-window": {
+      "passed": false,
+      "latePreview": "STALE_PREFLIGHT",
+      "latestOperation": "3f68d830-5b69-4f4a-8f54-eb508a1b8784",
+      "otherWindowOperation": "73e17b64-220b-483d-a588-95f7f1e084a9"
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "failure": {
+    "message": "STALE_PREFLIGHT\n\nfalse !== true\n",
+    "stack": [
+      "",
+      "false !== true",
+      "",
+      "    at verify (file:///D:/YingzuoStudio/worktrees/yingzuo-p06-contract-intake/collaboration/verification/p06-s5/scope/s5-late-preflight.mjs:57:10)"
+    ]
+  }
+}
