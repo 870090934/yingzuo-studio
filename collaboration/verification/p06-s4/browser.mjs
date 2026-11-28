@@ -1,0 +1,54 @@
+import assert from 'node:assert/strict';
+import {createHash,randomUUID} from 'node:crypto';
+import {cp,mkdir,mkdtemp,readFile,writeFile} from 'node:fs/promises';
+import {join,resolve} from 'node:path';
+import {createRequire} from 'node:module';
+
+const [extension,out]=process.argv.slice(2);
+const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+await mkdir(out,{recursive:true});
+const run=await mkdtemp(join(resolve(out),'s4-')),mount=join(run,'extension');
+await cp(resolve(extension),mount,{recursive:true});
+const manifest=JSON.parse(await readFile(join(mount,'manifest.json')));
+const worker=await readFile(join(mount,manifest.background.service_worker));
+manifest.permissions=manifest.permissions.filter(p=>p!=='nativeMessaging');
+manifest.background.service_worker='isolated-'+sha(worker).slice(0,16)+'.js';
+await writeFile(join(mount,manifest.background.service_worker),worker);
+await writeFile(join(mount,'manifest.json'),JSON.stringify(manifest));
+const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE);
+const browser=await chromium.launchPersistentContext(join(run,'profile'),{executablePath:process.env.CHROMIUM_PATH,headless:true,
+ args:['--disable-background-networking','--disable-sync','--no-first-run','--host-resolver-rules=MAP * ~NOTFOUND','--disable-extensions-except='+mount,'--load-extension='+mount]});
+const report={worker:sha(worker),ui:sha(await readFile(join(mount,'ui.js'))),version:browser.browser().version(),errors:[],external:[]};
+try{
+ await browser.route(/^https?:/,r=>{report.external.push(new URL(r.request().url()).origin);return r.abort();});
+ const page=await browser.newPage();page.on('pageerror',e=>report.errors.push(e.message));
+ const id=[...sha(Buffer.from(manifest.key,'base64')).slice(0,32)].map(c=>'abcdefghijklmnop'[parseInt(c,16)]).join('');
+ await page.goto('chrome-extension://'+id+'/index.html?standalone=1');
+ const button=name=>page.getByRole('button',{name,exact:true}).first();
+ await button('创作草稿').waitFor();
+ const send=(op,args={})=>page.evaluate(([op,args])=>chrome.runtime.sendMessage({portraitStudio:1,op,...args}),[op,args]);
+ const ok=async(op,args)=>{const r=await send(op,args);assert.ok(r.ok,r.error);return r.data;};
+ await button('创作草稿').click();await page.getByLabel('草稿名称').fill('S4 合成稿');await button('新建草稿').click();
+ await button('与导演讨论本稿').waitFor();
+ const selected=await page.getByLabel('打开草稿').inputValue();
+ const target={draftId:selected,scope:{kind:'single'}};
+ const read=()=>ok('draft.target',{request:{op:'read',target}});
+ const original=await read();assert.equal(original.text,'');
+ await button('与导演讨论本稿').click();
+ await page.getByLabel('允许读取所选段正文').check();await page.getByLabel('允许建议和差异预览').check();
+ await button('授权当前稿与范围').click();await button('读取已授权段落').click();
+ await page.getByLabel('本地建议正文').fill('静态窗光 S4');await button('预览本稿建议差异').click();
+ await button('选择此项并核对采用').waitFor();
+ await button('查看本稿导演建议').click();await button('选择此项并核对采用').click();await button('取消修改').click();
+ assert.deepEqual(await read(),original);
+ await button('选择此项并核对采用').click();await button('确认修改').click();
+ const until=async predicate=>{for(let i=0;i<80;i++){const v=await read();if(predicate(v))return v;await new Promise(r=>setTimeout(r,50));}throw Error('目标修订未推进');};
+ const applied=await until(v=>v.text==='静态窗光 S4');assert.equal(applied.draftRevision,original.draftRevision+1);
+ await button('核对撤销本次导演采用').click();await button('确认修改').click();
+ const undone=await until(v=>v.text===''&&v.draftRevision===applied.draftRevision+1);
+ await button('撤回本稿授权').click();await button('授权当前稿与范围').waitFor();
+ const state=await ok('state');assert.equal(state.jobs.length,0);assert.equal(state.creations.length,0);
+ Object.assign(report,{originalRevision:original.draftRevision,approvedRevision:applied.draftRevision,approvedOperation:applied.lastChange.operationId,undoRevision:undone.draftRevision,twoViewsOneDiff:true,cancelPreserved:true,closeGrant:true,jobs:state.jobs.length,creations:state.creations.length});
+ assert.deepEqual(report.errors,[]);assert.deepEqual(report.external,[]);
+ await writeFile(join(out,'browser.json'),JSON.stringify(report,null,2)+'\n');
+}finally{await browser.close();}

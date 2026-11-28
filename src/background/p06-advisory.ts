@@ -55,7 +55,7 @@ export class DraftAdvisory {
  async grant(document:string,authority:DraftAuthority,target:DraftBinding,ids:string[],body:boolean,edit:boolean,visit=this.targets.capture(document)){
   this.revoke(document);
   if(!Array.isArray(ids)||ids.length>200||typeof body!=='boolean'||typeof edit!=='boolean'||edit&&!body)denied();
-  const grant:Grant={ready:false,authority,target:binding(target),visit,paragraphs:new Set(ids),body,edit};
+  const grant:Grant={ready:false,authority:{...authority,grantId:crypto.randomUUID()},target:binding(target),visit,paragraphs:new Set(ids),body,edit};
   this.grants.set(document,grant);
   try{
    const view=await this.inspect(document,grant,target);
@@ -81,7 +81,7 @@ export class DraftAdvisory {
   try{
    const t=binding(q),v=await this.inspect(document,g,t);
    if(op==='p06.checkOperation'){
-    const found=await this.targets.check(q.operationId,t,sessionId);this.live(document,g);await g.authority.verify();this.live(document,g);
+    const found=await this.targets.check(q.operationId,t,sessionId,g.authority.grantId);this.live(document,g);await g.authority.verify();this.live(document,g);
     return found.state==='recorded'?{op,status:'recorded',...t,operationId:q.operationId,currentRevision:v.draftRevision,
      outcome:found.receipt.kind==='undo'?'undone':'applied'}:unavailable('UNKNOWN');
    }
@@ -106,7 +106,7 @@ export class DraftAdvisory {
   const proposal=g.proposal;
   let change:DraftChange;
   if(undoOperationId){
-   if((await this.targets.check(undoOperationId,t,sessionId)).state!=='recorded')denied();
+   if((await this.targets.check(undoOperationId,t,sessionId,g.authority.grantId)).state!=='recorded')denied();
    change={kind:'undo',originalOperationId:undoOperationId};
   }else{
    if(!proposal||!same(proposal.binding,t)||!same(proposal.changes,expected))throw Error('STALE_PREVIEW');

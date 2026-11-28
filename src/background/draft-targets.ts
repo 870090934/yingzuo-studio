@@ -17,8 +17,8 @@ import type {Store} from './store';
 type Writes=Parameters<Store['write']>[0];
 type Cell={editor?:ParagraphEditor;text?:string;locked?:boolean;textOwner?:string;lockOwner?:string};
 interface RecordDraft {id:string;revision:number;name:string;scope:DraftScope;sourceId?:string;sourceVersion?:number;ledgerId?:string;cells:Record<string,Cell>}
-interface RecordOp {adviceSessionId?:string;receipt:DraftReceipt;signature:string;before?:Cell;editorBefore?:ParagraphEditor;editorAfter?:ParagraphEditor;field?:'text'|'locked'}
-export interface DraftAuthority {sessionId:string;check:()=>void;verify:()=>Promise<void>;guards:Writes}
+interface RecordOp {adviceGrantId?:string;adviceSessionId?:string;receipt:DraftReceipt;signature:string;before?:Cell;editorBefore?:ParagraphEditor;editorAfter?:ParagraphEditor;field?:'text'|'locked'}
+export interface DraftAuthority {grantId?:string;sessionId:string;check:()=>void;verify:()=>Promise<void>;guards:Writes}
 interface Plan {authority?:DraftAuthority;view:DraftPreview;document:string;expires:number;identity:string}
 const draftKey=(id:string)=>'p06:s1:draft:'+id;
 const opKey=(id:string)=>'p06:s1:op:'+id;
@@ -255,7 +255,7 @@ export class DraftTargets {
    const original=await this.operation(change.originalOperationId);
    if(!original||original.receipt.kind!=='confirm'||!original.field||!original.receipt.changed||
     original.receipt.draftId!==d.id||!equal(original.receipt.scope,scope))fail('UNDO_UNAVAILABLE');
-   if(original.adviceSessionId&&original.adviceSessionId!==authority?.sessionId)fail('DENIED');
+   if(original.adviceSessionId&&(original.adviceSessionId!==authority?.sessionId||original.adviceGrantId!==authority?.grantId))fail('DENIED');
    field=original.field;const latest=cell[field==='text'?'textOwner':'lockOwner']===change.originalOperationId;
    if(original.editorBefore&&original.editorAfter){
     editor=undoParagraph(original.editorBefore,original.editorAfter,current,d.revision+1,latest);
@@ -365,14 +365,14 @@ export class DraftTargets {
    if(e.field==='text'){if(e.editor){cell.editor=e.editor;delete cell.text;}else delete cell.editor;}
    writes.push({table:'meta',value:{id:draftKey(e.d.id),value:{...e.d,revision:receipt.draftRevision,cells:{...e.d.cells,[slot(e.scope)]:cell}}}});
   }
-  const result=await this.record({...(plan.authority?{adviceSessionId:plan.authority.sessionId}:{}),signature,receipt,field:e.field,before:e.cell,...((plan.view.change.kind==='paragraph'||plan.view.change.kind==='text'||plan.view.change.kind==='adopt')&&e.editor?{editorBefore:currentEditor(e.d,e.scope),editorAfter:e.editor}:{})},writes);
+  const result=await this.record({...(plan.authority?{adviceSessionId:plan.authority.sessionId,adviceGrantId:plan.authority.grantId}:{}),signature,receipt,field:e.field,before:e.cell,...((plan.view.change.kind==='paragraph'||plan.view.change.kind==='text'||plan.view.change.kind==='adopt')&&e.editor?{editorBefore:currentEditor(e.d,e.scope),editorAfter:e.editor}:{})},writes);
   if(plan.authority)this.adviceReceipts.set(operationId,{document,authority:plan.authority});
   this.previews.delete(previewId);return result;
  }
- async check(operationId:string,target?:DraftTarget,adviceSessionId?:string){
+ async check(operationId:string,target?:DraftTarget,adviceSessionId?:string,grantId?:string){
   if(target)await this.sourceGuards(await this.row(target.draftId),scopeOf(target.scope),true);
   const unknown={state:'unknown' as const};
-  const op=await this.operation(operationId);if(!op||adviceSessionId&&adviceSessionId!==op.adviceSessionId)return unknown;
+  const op=await this.operation(operationId);if(!op||adviceSessionId&&(adviceSessionId!==op.adviceSessionId||grantId!==op.adviceGrantId))return unknown;
   if(target?(op.receipt.draftId!==target.draftId||!equal(target.scope,op.receipt.scope)):op.receipt.kind!=='create')return unknown;
   try{return {state:'recorded' as const,receipt:await this.replay(op,op.signature)};}
   catch(error){if(!target&&error instanceof Error&&['DENIED','SCOPE_MISMATCH','SOURCE_STALE'].includes(error.message))return unknown;throw error;}

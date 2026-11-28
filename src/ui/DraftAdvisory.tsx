@@ -19,7 +19,14 @@ export function DraftAdvisoryPanel({view,review,director}:{view:DraftView;direct
  const tool=(sessionId:string,op:string,args:object)=>rpc<Reply>('agent.p06',{sessionId,request:{...t,op,...args}});
  const close=()=>{++epoch.current;const s=currentSession.current;currentSession.current='';
   if(s)void human(s,{op:'revoke'}).catch(()=>{});};
- useEffect(()=>()=>close(),[]);
+ useEffect(()=>{
+  const invalidate=(m:{portraitStudio?:number;event?:string})=>{
+   if(m.portraitStudio!==1||!['changed','draft-target-changed'].includes(m.event??''))return;
+   ++epoch.current;setBusy(false);setReadText('');setRows([]);setChanges([]);setDeltas([]);review(undefined);
+  };
+  chrome.runtime.onMessage.addListener(invalidate);
+  return ()=>{chrome.runtime.onMessage.removeListener(invalidate);close();};
+ },[]);
  useEffect(()=>{setReadText('');setChanges([]);setDeltas([]);setRows([]);setMessage('');},[view.draftRevision]);
  async function run(fn:(verify:()=>void)=>Promise<void>){
   if(busy)return;const seq=epoch.current;setBusy(true);setMessage('');
@@ -34,7 +41,7 @@ export function DraftAdvisoryPanel({view,review,director}:{view:DraftView;direct
  }
  async function read(verify:()=>void){
   const r=await tool(session,'p06.readDraft',{view:'outline'});verify();
-  if(r.status!=='ready')throw Error('草稿授权已失效');
+  if(r.status!=='ready'){setRows([]);setReadText('');setDeltas([]);review(undefined);throw Error('草稿授权已失效');}
   setRows(r.projection?.paragraphs??[]);setReadText('');
  }
  async function propose(verify:()=>void){

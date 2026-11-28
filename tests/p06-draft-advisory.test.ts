@@ -53,6 +53,15 @@ test('撤权和切稿使人工确认失效；再次读取同名稿及历史原�
  assert.deepEqual(await db.all('meta'),before);
  assert.deepEqual(await tool(t,'p06.checkOperation',{operationId:'old'}),await tool(other,'p06.checkOperation',{operationId:'unknown'}));
 });
+test('同一角色会话收窄段授权后不能读或撤销上次授权的采用',async()=>{
+ const {targets,a,document,sessionId,t,grant,tool,prepare}=await setup();
+ await grant(t);const p=await prepare();const applied=await targets.confirm(t,p.previewId,p.previewDigest,'first',document);
+ const current={...t,draftRevision:applied.draftRevision};
+ await grant(current,[]);
+ assert.deepEqual(await tool(current,'p06.checkOperation',{operationId:'first'}),await tool(current,'p06.checkOperation',{operationId:'absent'}));
+ await assert.rejects(()=>a.prepare(document,sessionId,current,'',[],'first'),/DENIED/);
+ assert.equal((await targets.read(t)).draftRevision,applied.draftRevision);
+});
 test('按段区分目录与正文授权，锁、手改、排除不可由建议替换',async()=>{
  const {targets,t,grant,tool,document}=await setup();const p=await targets.preview(t,{kind:'text',text:'合成手稿'},document);
  await targets.confirm(t,p.previewId,p.previewDigest,'old-edit',document);const v=await targets.read(t);
