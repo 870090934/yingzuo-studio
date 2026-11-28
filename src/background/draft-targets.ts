@@ -2,8 +2,10 @@ import type {DraftScope,DraftTarget,DraftBinding,DraftView,DraftChange,DraftRece
 import {isSeries} from '../shared/draft-target';
 import {draftSignature} from '../shared/draft-comparison';
 import {isClassifiedAsset} from '../shared/category-reverse-actions';
-import {readStoryboardPlan} from '../shared/storyboard';
+import {readStoryboardPlan,storyboardInputs} from '../shared/storyboard';
 import {sha256} from '../shared/sha256';
+import {sourceProjection} from './p06-source-projection';
+import {recipeContribution} from './p06-recipe-source';
 import {compileParagraphOutput} from './paragraph-output';
 import {editorText,effectiveText,type ParagraphEditor} from '../shared/draft-paragraphs';
 import {applyParagraph,asFullText,fromLegacy,undoParagraph,updateSources,validateParagraph,validateSize,type Contribution} from './paragraph-edit';
@@ -163,10 +165,15 @@ export class DraftTargets {
  close(document:string){this.active.delete(document);for(const [k,p] of this.previews)if(p.document===document)this.previews.delete(k);}
  private selected(target:DraftTarget,document:string){const selection=this.active.get(document);if(!selection?.verified||selection.key!==draftSignature({draftId:target.draftId,scope:target.scope}))fail('SCOPE_MISMATCH');return selection;}
  private async approvedBlocks(d:RecordDraft,scope:DraftScope,guards:Writes,bound:{ledgerId:string;revision:number}[]):Promise<Contribution[]>{
-  if(scope.kind==='localEdit'||scope.kind==='seriesShot')fail('SOURCE_UNMAPPED');
+  if(scope.kind==='localEdit')fail('SOURCE_UNMAPPED');
   const ledger=(await this.db.get('meta',lookDraftId))?.value as Ledger|undefined;
   if(!ledger||!d.sourceId||ledger.draft.sourceId!==d.sourceId||isSeries(scope)&&d.ledgerId!==ledger.creationKey)fail('SOURCE_UNMAPPED');
-  const approved=(l:Ledger)=>l.draft.inputs?.parameters?.filter(p=>p.id==='lighting'||p.id==='camera_variation')??[];
+  const approved=(l:Ledger)=>{
+   const inputs=l.draft.inputs;if(!inputs)return [];
+   if(scope.kind!=='seriesShot')return inputs.parameters??[];
+   const shot=readStoryboardPlan(l.draft.storyboard).shots.find(s=>s.id===scope.shotId);
+   if(!shot)fail('SCOPE_MISMATCH');return storyboardInputs(inputs,shot).parameters??[];
+  };
   const blocks=approved(ledger),basis=draftSignature(blocks);
   bound.push({ledgerId:ledger.creationKey,revision:ledger.revision});
   guards.push({table:'meta',id:lookDraftId,update:r=>{
@@ -174,7 +181,23 @@ export class DraftTargets {
    if(now?.creationKey!==ledger.creationKey||now.revision!==ledger.revision||now.draft.sourceId!==d.sourceId||draftSignature(approved(now))!==basis)fail('SOURCE_STALE');
   }});
   if(currentEditor(d,scope).paragraphs.some(p=>p.source.kind==='professional'&&p.source.objectId!==ledger.creationKey))fail('SOURCE_STALE');
-  return Promise.all(blocks.map(async b=>({source:{kind:'professional' as const,objectId:ledger.creationKey,version:await sha256(new TextEncoder().encode(draftSignature(b)!)),contributionKey:b.id,generation:paragraphSourceRevision(ledger,b.id as ParagraphOwner)},text:b.text})));
+  return Promise.all(blocks.map(async b=>({mapping:await sourceProjection(this.db,ledger,{draftId:d.id,scope},b,guards),source:{kind:'professional' as const,objectId:ledger.creationKey,version:await sha256(new TextEncoder().encode(draftSignature(b)!)),contributionKey:b.id,generation:paragraphSourceRevision(ledger,b.id as ParagraphOwner)},text:b.text})));
+ }
+ private async approvedRecipe(d:RecordDraft,scope:DraftScope,guards:Writes,basis:{ledgerId:string;revision:number}[]):Promise<Contribution[]>{
+  if(scope.kind==='localEdit')fail('SOURCE_UNMAPPED');
+  const ledger=(await this.db.get('meta',lookDraftId))?.value as Ledger|undefined;
+  if(!ledger||!d.sourceId||ledger.draft.sourceId!==d.sourceId||isSeries(scope)&&ledger.creationKey!==d.ledgerId)fail('SOURCE_UNMAPPED');
+  basis.push({ledgerId:ledger.creationKey,revision:ledger.revision});
+  guards.push({table:'meta',id:lookDraftId,update:row=>{
+   const live=row?.value as Ledger|undefined;
+   if(live?.creationKey!==ledger.creationKey||live?.revision!==ledger.revision)fail('SOURCE_STALE');
+  }});
+  const id=ledger.draft.inputs?.generationRecipeId;
+  if(!id||!ledger.draft.inputs?.recipe)return [];
+  const template=await this.db.get('templates',id);
+  const contribution=await recipeContribution(ledger,template);
+  guards.push({table:'templates',id,update:row=>{if(!equal(row,template))fail('SOURCE_STALE');}});
+  return contribution?[contribution]:[];
  }
  private async reverseSource(d:RecordDraft,scope:DraftScope,jobId:string,guards:Writes,requireInitialRevision:boolean):Promise<Contribution>{
   const original=await this.db.get('jobs',id(jobId));
@@ -196,7 +219,7 @@ export class DraftTargets {
   const compile=async(currentScope:DraftScope)=>{
    const editor=currentEditor(d,currentScope);
    if(editor.paragraphs.some(p=>p.source.kind==='professional'&&p.participates&&p.state!=='removed'&&p.source.objectId!==ledgerId))fail('SOURCE_STALE');
-  return compileParagraphOutput(this.db,editor,currentScope,d.sourceId,host);
+   return compileParagraphOutput(this.db,editor,currentScope,d.sourceId,host,d.id);
   };
   let result;
   if(scope.kind==='seriesGlobal'&&Object.keys(d.cells).some(key=>key.startsWith('shot:'))){
@@ -205,7 +228,7 @@ export class DraftTargets {
    const outputs=perShot.flatMap(item=>item.outputs),globalEditor=currentEditor(d,scope);
    const inputs=host.draft.inputs;
    const show=inputs?.recipe!==false&&(!inputs?.generationRecipeId||inputs.includePanelPrompt===true);
-   result={text:show?effectiveText({...globalEditor,paragraphs:globalEditor.paragraphs.filter(p=>p.source.kind!=='professional')}):'',participates:globalEditor.participates,outputs,compiled:outputs.map(o=>o.compiled).join('\n\n')};
+   result={text:show?effectiveText({...globalEditor,paragraphs:globalEditor.paragraphs.filter(p=>p.source.kind!=='professional'&&p.source.kind!=='recipe')}):'',participates:globalEditor.participates,outputs,compiled:outputs.map(o=>o.compiled).join('\n\n')};
   }else result=await compile(scope);
   const currentLedger=await storedHost(),currentHost=currentLedger??await this.initialLedger();
   if(originalLedger?.revision!==currentLedger?.revision||ledgerId!==currentLedger?.creationKey||!equal(host.draft,currentHost.draft)||!equal(host.prefs,currentHost.prefs))fail('SOURCE_STALE');
@@ -215,6 +238,7 @@ export class DraftTargets {
   validateChange(change);const scope=scopeOf(binding.scope),d=await this.row(binding.draftId);
   const {guards}=await this.sourceGuards(d,scope);
   const sourceBasis:{ledgerId:string;revision:number}[]=[];
+  const recipe=()=>this.approvedRecipe(d,scope,guards,sourceBasis);
   const approved=()=>this.approvedBlocks(d,scope,guards,sourceBasis);
   if(binding.draftRevision!==d.revision)fail('STALE_DRAFT');
   const cell=d.cells[slot(scope)]??{}, inherited=scope.kind==='seriesShot'&&d.cells.root?.locked;
@@ -234,7 +258,7 @@ export class DraftTargets {
       if(!('objectId' in source)||p.state!=='active')continue;
       const old=current.paragraphs.find(row=>row.paragraphId===p.paragraphId);
       if(old?.state==='active'&&old.participates&&!current.clearIntent&&equal(old.source,source))continue;
-      const available=source.kind==='reverse'?[await this.reverseSource(d,scope,source.objectId,guards,false)]:(blocks??=await approved());
+      const available=source.kind==='reverse'?[await this.reverseSource(d,scope,source.objectId,guards,false)]:source.kind==='recipe'?await recipe():(blocks??=await approved());
       if(!available.some(item=>equal(item.source,source)))fail('SOURCE_STALE');
      }
     }
@@ -251,14 +275,16 @@ export class DraftTargets {
   }else if(change.kind==='lock'){field='locked';after=change.locked;}
   else if(change.kind==='paragraph'){
    const a=change.intent;
-   if((inherited||cell.locked)&&['sync','adoptReverse','restoreAuto'].includes(a.action))fail('LOCKED');
+   if((inherited||cell.locked)&&['sync','syncProfessional','syncRecipe','adoptReverse','restoreAuto'].includes(a.action))fail('LOCKED');
    let sources:Contribution[]|undefined;
-   if(a.action==='sync')sources=await approved();
+   if(a.action==='syncProfessional')sources=await approved();
+   if(a.action==='sync')sources=(await approved()).filter(b=>['lighting','camera_variation'].includes(b.source.contributionKey));
+   if(a.action==='syncRecipe')sources=await recipe();
    if(a.action==='adoptReverse')sources=[await this.reverseSource(d,scope,a.jobId,guards,false)];
    if(a.action==='restoreAuto'||a.action==='restore'){
     const p=current.paragraphs.find(p=>p.paragraphId===a.paragraphId);
     if(p&&'objectId' in p.source){
-     sources=p.source.kind==='reverse'?[await this.reverseSource(d,scope,p.source.objectId,guards,false)]:await approved();
+     sources=p.source.kind==='reverse'?[await this.reverseSource(d,scope,p.source.objectId,guards,false)]:p.source.kind==='recipe'?await recipe():await approved();
      const previous=p.source;
      if(a.action==='restore'&&!sources.some(({source})=>source.kind===previous.kind&&source.objectId===previous.objectId&&source.contributionKey===previous.contributionKey&&source.version===previous.version))fail('SOURCE_STALE');
     }else if(a.action==='restoreAuto')fail('SOURCE_UNMAPPED');
@@ -307,6 +333,7 @@ export class DraftTargets {
   const e=await this.effect(binding,plan.view.change,previewId);
   if(draftSignature({binding,change:plan.view.change,cell:e.cell,after:e.after,editor:e.editor,sourceBasis:e.sourceBasis})!==plan.identity)fail('STALE_PREVIEW');
   checkVisit();this.selected(binding,document);
+  if(e.editor?.paragraphs.some(p=>p.participates&&p.state==='active'&&p.mapping?.fields.some(f=>f.decision==='choose'||f.decision==='blocked')))fail('CONTRIBUTION_CONFLICT');
   const changed=e.field==='locked'?!!e.cell.locked!==!!e.after:e.editor?!equal(currentEditor(e.d,e.scope),e.editor):e.cell.text!==e.after||!!e.cell.editor;
   const receipt:DraftReceipt={...binding,operationId,...(plan.view.change.kind==='undo'?{originalOperationId:plan.view.change.originalOperationId}:{}),kind:plan.view.change.kind==='undo'?'undo':'confirm',draftRevision:e.d.revision+(changed?1:0),changed};
   const writes:Writes=[...e.guards,this.guardDraft(e.d),{table:'meta',id:'p06:s1:used:'+previewId,update:r=>{

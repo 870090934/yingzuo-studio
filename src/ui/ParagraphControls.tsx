@@ -55,13 +55,16 @@ export function ParagraphControls({view,prepare,readOutput,storageKey}:{storageK
    <label>新增段落正文<textarea value={insert} onChange={e=>setInsert(e.target.value)}/></label>
    <button onClick={()=>void prepare({action:'insert',text:insert})}>核对新增段落</button>
    <button onClick={()=>void prepare({action:'sync'})}>核对当前工作台已采用的镜头与光影</button>
+   <button onClick={()=>void prepare({action:'syncProfessional'})}>核对全部已采用的专业配置</button>
+   <button onClick={()=>void prepare({action:'syncRecipe'})}>核对已采用的生图配方</button>
    {doc.paragraphs.map((p,index)=>{
     const ref={paragraphId:p.paragraphId,expectedRevision:p.paragraphRevision};
     const retained=fields[p.paragraphId];
     const conflict=!!retained&&(retained.paragraphRevision!==p.paragraphRevision||retained.draftRevision!==view.draftRevision||retained.scopeRevision!==scopeRevision);
     const base={before:p.currentText,paragraphRevision:p.paragraphRevision,draftRevision:view.draftRevision,scopeRevision};
     return <fieldset key={p.paragraphId}><legend>段落 {index+1} · 修订 {p.paragraphRevision}</legend>
-     <p>{p.source.kind==='professional'?p.source.contributionKey:p.source.kind==='reverse'?'原反推结果':p.source.kind==='manual'?'手工新增':'原稿'} · {p.state==='removed'?'已删除':p.state==='detached'?'来源已解除':p.manuallyEdited?'已手改':'已保存'} · {p.participates?'参与':'排除'}{p.locked?' · 锁定自动覆盖':''}</p>
+     <p>{p.source.kind==='professional'?p.source.contributionKey:p.source.kind==='recipe'?'已采用生图配方':p.source.kind==='reverse'?'原反推结果':p.source.kind==='manual'?'手工新增':'原稿'} · {p.state==='removed'?'已删除':p.state==='detached'?'来源已解除':p.manuallyEdited?'已手改':'已保存'} · {p.participates?'参与':'排除'}{p.locked?' · 锁定自动覆盖':''}</p>
+     {p.mapping&&<details><summary>专业字段与共同来源</summary>{p.mapping.reason&&<p>{p.mapping.reason}</p>}{p.mapping.fields.map(f=><p key={JSON.stringify([f.key,f.instanceId])}>{f.key}{f.instanceId?' · '+f.instanceId:''} · {f.value} · {f.contributors.map(c=>c.receiptId?'已采用建议 '+c.receiptId:c.owner).join('、')}{f.decision==='choose'?' · 同级冲突，请在原配置器明确取舍':''}</p>)}</details>}
      <details><summary>采入原文和来源</summary><pre>{p.originalText}</pre>{'objectId' in p.source&&<p>{p.source.objectId} · {p.source.version}{p.source.generation!==undefined?' · 来源代次 '+p.source.generation:''}</p>}</details>
      {p.latestText!==undefined&&p.latestText!==p.currentText&&<p>来源当前正文：{p.latestText}</p>}
      <label>段落正文<textarea value={retained?.text??p.currentText} onChange={e=>update(p.paragraphId,{...(retained??base),text:e.target.value})}/></label>

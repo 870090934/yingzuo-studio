@@ -5,6 +5,7 @@ import {preparationChoices} from './preparation-routing';
 import {changeFunctionSettings,readSettingsReceipt} from './function-settings';
 import {EVOLINK_MODELS,evolinkOptions,probeEvolink} from '../shared/evolink';
 import {saveCharacterWithSources} from './character-source-write';
+import {templateContentHash} from './p06-recipe-source';
 import {draftSignature} from '../shared/draft-comparison';
 import {seriesFinalRequest} from './series-final';
 import {seriesFinalOperation} from '../shared/series-final';
@@ -537,7 +538,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
     else guards.push(...paletteGuards(template.photography?.modules??[]));
    }
    await workbench.start();
-   await workbench.set({draft:after},guards,{draft:before});
+   await workbench.set({draft:after},guards,{draft:before},template.kind==='generation'?{id:template.id,version:template.version,digest:await templateContentHash(template)}:undefined);
    return after;
   });
   await broadcast();return draft;

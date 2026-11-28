@@ -1,6 +1,7 @@
 import 'fake-indexeddb/auto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {templateContentHash} from '../src/background/p06-recipe-source';
 import {DraftTargets} from '../src/background/draft-targets';
 import {Store} from '../src/background/store';
 import {LookDraft,lookDraftId,type Ledger} from '../src/background/look-draft';
@@ -32,7 +33,7 @@ async function setup(){
   const row=(await db.get('meta',lookDraftId))!.value as Ledger;
   await board.set({draft:{...row.draft,inputs:{identity:false,source:false,decompose:false,white:false,recipe:true,useExtraPrompt:true,parameters:texts.map((text,i)=>({id:['lighting','camera_variation'][i],name:['用光','镜头'][i],text}))}}});
  }
- return {db,a,service,binding,read,save,act,blocks,ledger,plan};
+ return {db,a,service,binding,read,save,act,blocks,ledger,plan,board};
 }
 test('ED-04/05/06 已采用源、手改同文、候选版本、锁和来源退出',async()=>{
  const f=await setup();await f.blocks(['2:1','同文']);await f.act({action:'sync'});
@@ -140,4 +141,35 @@ test('稳定段、重排、跨稿拒绝、相同文本独立和精确撤销',asy
  assert.equal(rows[0].paragraphId,two.paragraphId);const b=await f.service.create('other','乙',{kind:'single'},'img');
  await f.service.read(b,'other');await assert.rejects(f.service.preview(f.binding(b),{kind:'paragraph',intent:{action:'remove',...ref(rows[0])}},'other'),/SCOPE_MISMATCH/);
  await f.db.close();
+});
+
+test('S3 精确配方走原编译器一次，显式排除不影响同文手稿，更新模板须重采',async()=>{
+ const f=await setup();
+ try{
+  const template={...structuredClone(DEFAULT_TEMPLATES[0]),kind:'generation' as const,id:'s3-template',version:1,instruction:'MARK_S3_RECIPE'};
+  await f.db.put('templates',template);
+  const draft={...f.ledger.draft,inputs:{identity:false,source:false,decompose:false,white:false,recipe:true,generationRecipeId:template.id,includePanelPrompt:true}};
+  await f.board.set({draft});
+  await assert.rejects(f.act({action:'syncRecipe'}),/SOURCE_UNMAPPED/);
+  const stamp={id:template.id,version:template.version,digest:await templateContentHash(template)};
+  await f.board.set({draft},[],{draft},stamp);
+  await f.act({action:'syncRecipe'});
+  const baseline=await f.read();
+  assert.equal(baseline.editor!.paragraphs.length,1);
+  const row=baseline.editor!.paragraphs[0];
+  assert.equal(row.originalText,'MARK_S3_RECIPE');
+  const out=async()=>f.service.output(f.binding(await f.read()),'tab');
+  assert.equal((await out()).compiled.split('MARK_S3_RECIPE').length-1,1);
+  await f.board.set({draft},[],{draft},stamp);
+  assert.equal((await f.act({action:'syncRecipe'})).changed,false);
+  await f.act({action:'insert',text:row.originalText});
+  assert.equal((await out()).compiled.split('MARK_S3_RECIPE').length-1,2);
+  await f.act({action:'participate',...ref(row),value:false});
+  assert.equal((await out()).compiled.split('MARK_S3_RECIPE').length-1,1);
+  const masked=(await f.read()).editor!.paragraphs[0];
+  await f.act({action:'participate',...ref(masked),value:true});
+  await f.db.put('templates',{...template,version:2,instruction:'NEW_CONTENT'});
+  await assert.rejects(out(),/SOURCE_STALE/);
+  await assert.rejects(f.act({action:'syncRecipe'}),/SOURCE_STALE/);
+ }finally{await f.db.close();}
 });

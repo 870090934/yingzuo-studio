@@ -3,7 +3,7 @@ import type {Template} from '../shared/types';
 import {photographyLibraries,validateSavedParameters,type SavedParameters} from '../shared/parameter-catalog';
 import {effective,type Choice,type Fields} from '../shared/configurator';
 import {retainLockedFields} from '../shared/parameter-locks';
-import {advanceLedgerRevision,effectiveBlocks,lookDraftId,type Ledger} from './look-draft';
+import {advanceLedgerRevision,paragraphSourceRevision,effectiveBlocks,lookDraftId,type Ledger} from './look-draft';
 import {compileOwner,recoverChoice} from './look-owners';
 import type {AgentAuthority,AgentPlan,AgentTransactions,DiffRow,Edit,MappedOwner,PlanApproval,
  DirectorUndoReceipt,DirectorUndoTransactions,TransactionPreview,TransactionReceipt,TxReason,TxResult} from '../shared/global-agent-g2';
@@ -185,6 +185,11 @@ export function createAgentTransactions(db:IDBDatabase,getAuthority:()=>AgentAut
     checkApproval(r,a);
     const receipt:TransactionReceipt={...next.preview,operationId:r.operationId,creationKey,
      committedDraftRevision:next.draft.revision,ownerRevisions:Object.fromEntries(next.updates.map(v=>[v.id,v.version]))};
+    const adopted=receipt.rows.map(row=>({owner:row.owner,field:row.field,optionId:row.optionId,
+     ...(row.instanceId?{instanceId:row.instanceId}:{}),operationId:r.operationId,receiptKey:key,
+     planId:receipt.planId,planRevision:receipt.planRevision,generation:paragraphSourceRevision(next.draft,row.owner)}));
+    next.draft.paragraphAdvice=[...(next.draft.paragraphAdvice??[]).filter(old=>!adopted.some(n=>
+     n.owner===old.owner&&n.field===old.field&&n.instanceId===old.instanceId&&n.optionId!==old.optionId)),...adopted];
     const writes=[...next.updates.map(row=>({id:ownerKey(row.id),value:row})),{id:lookDraftId,value:next.draft}];
     for(const row of writes)await request(store.put(row));
     await request(store.add({id:key,value:receipt}));
@@ -223,6 +228,7 @@ export function createAgentTransactions(db:IDBDatabase,getAuthority:()=>AgentAut
     else draft.draft.inputs=point.before.draft.draft.inputs;
     draft.prefs.quick.ratio=point.before.draft.prefs.quick.ratio;
     advanceLedgerRevision(current.draft,draft);
+    if(draft.paragraphAdvice)draft.paragraphAdvice=draft.paragraphAdvice.filter(row=>row.operationId!==originalOperationId);
     for(const [id,saved] of point.before.owners){
      const now=current.owners.get(id)!;
      await request(store.put({id:ownerKey(id),value:{...now,config:saved.config,version:now.version+1}}));

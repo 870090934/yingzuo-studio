@@ -1,13 +1,13 @@
 import {draftSignature} from '../shared/draft-comparison';
-import {editorText,type DraftParagraph,type ParagraphAction,type ParagraphEditor,type ParagraphSource} from '../shared/draft-paragraphs';
+import {editorText,type DraftParagraph,type ParagraphAction,type ParagraphEditor,type ParagraphMapping,type ParagraphSource} from '../shared/draft-paragraphs';
 
-export interface Contribution {source:Extract<ParagraphSource,{objectId:string}>;text:string}
+export interface Contribution {source:Extract<ParagraphSource,{objectId:string}>;text:string;mapping?:ParagraphMapping}
 const same=(a:unknown,b:unknown)=>draftSignature(a)===draftSignature(b);
 function fail(code:string):never{throw Error(code);}
 function validText(text:unknown){if(typeof text!=='string'||text.length>48000)fail('INVALID_CHANGE');}
 export function validateParagraph(a:ParagraphAction){
  if(!a||typeof a!=='object')fail('INVALID_CHANGE');
- const fields:Record<ParagraphAction['action'],string[]>={insert:['text'],edit:['paragraphId','expectedRevision','text'],lock:['paragraphId','expectedRevision','value'],participate:['paragraphId','expectedRevision','value'],remove:['paragraphId','expectedRevision'],restore:['paragraphId','expectedRevision'],restoreAuto:['paragraphId','expectedRevision'],adoptReverse:['jobId'],reorder:['order'],clear:[],restoreStructured:[],sync:[],panel:['value']};
+ const fields:Record<ParagraphAction['action'],string[]>={insert:['text'],edit:['paragraphId','expectedRevision','text'],lock:['paragraphId','expectedRevision','value'],participate:['paragraphId','expectedRevision','value'],remove:['paragraphId','expectedRevision'],restore:['paragraphId','expectedRevision'],restoreAuto:['paragraphId','expectedRevision'],adoptReverse:['jobId'],reorder:['order'],clear:[],restoreStructured:[],sync:[],syncProfessional:[],syncRecipe:[],panel:['value']};
  if(!Object.hasOwn(fields,a.action)||!same(Object.keys(a).sort(),['action',...fields[a.action]].sort()))fail('INVALID_CHANGE');
  if('text' in a)validText(a.text);
  if('jobId' in a&&(typeof a.jobId!=='string'||!/^[a-zA-Z0-9_-]{1,100}$/.test(a.jobId)))fail('INVALID_CHANGE');
@@ -26,19 +26,20 @@ export function asFullText(doc:ParagraphEditor,text:string,base:number):Paragrap
  return {...doc,mode:'fullText',clearIntent:text==='',fullText:{text,baseRevision:doc.mode==='fullText'?doc.fullText!.baseRevision:base}};
 }
 const sourceKey=(s:ParagraphSource)=>'objectId' in s?JSON.stringify([s.kind,s.objectId,s.contributionKey]):undefined;
-export function updateSources(doc:ParagraphEditor,sources:Contribution[],family:'professional'|'reverse',rev:number,seed:string){
+export function updateSources(doc:ParagraphEditor,sources:Contribution[],family:'professional'|'reverse'|'recipe',rev:number,seed:string,onlyOwners?:readonly string[]){
  if(doc.mode==='fullText'||doc.clearIntent)fail('EDITOR_CONFLICT');
  let nextId=0;
  for(const p of doc.paragraphs){
-  if(p.source.kind!==family)continue;
+  if(p.source.kind!==family||onlyOwners&&!onlyOwners.includes(p.source.contributionKey))continue;
   const src=sources.find(s=>sourceKey(s.source)===sourceKey(p.source));
   if(!src&&family==='reverse')continue;
   const before=structuredClone(p);
   if(src){
-   if(p.latestVersion!==src.source.version||p.latestGeneration!==src.source.generation||p.latestText!==src.text||p.sourcePresent!==true){
+   if(p.latestVersion!==src.source.version||p.latestGeneration!==src.source.generation||p.latestText!==src.text||p.sourcePresent!==true||!same(p.latestMapping,src.mapping)){
     p.sourcePresent=true;p.latestText=src.text;p.latestVersion=src.source.version;p.latestGeneration=src.source.generation;
+    if(src.mapping)p.latestMapping=src.mapping;
     if(p.state==='active'&&p.participates&&!p.locked&&!p.manuallyEdited){
-     p.currentText=src.text;p.originalText=src.text;p.source=src.source;
+     p.currentText=src.text;p.originalText=src.text;p.source=src.source;if(src.mapping)p.mapping=src.mapping;
     }
    }
   }else{
@@ -50,7 +51,7 @@ export function updateSources(doc:ParagraphEditor,sources:Contribution[],family:
  for(const s of sources){
   if(doc.paragraphs.some(p=>sourceKey(p.source)===sourceKey(s.source)))continue;
   const p=paragraph(seed+'-'+(++nextId),rev,s.source,s.text);
-  p.latestText=s.text;p.latestVersion=s.source.version;p.latestGeneration=s.source.generation;p.sourcePresent=true;doc.paragraphs.push(p);
+  p.latestText=s.text;p.latestVersion=s.source.version;p.latestGeneration=s.source.generation;p.sourcePresent=true;if(s.mapping){p.mapping=s.mapping;p.latestMapping=s.mapping;}doc.paragraphs.push(p);
  }
  return doc;
 }
@@ -61,7 +62,8 @@ export function applyParagraph(doc:ParagraphEditor,a:ParagraphAction,rev:number,
  if(a.action==='restoreStructured'){doc.mode='structured';doc.clearIntent=false;return doc;}
  if(doc.mode==='fullText'||doc.clearIntent)fail('EDITOR_CONFLICT');
  if(a.action==='adoptReverse')return updateSources(doc,sources??fail('SOURCE_STALE'),'reverse',rev,seed);
- if(a.action==='sync')return updateSources(doc,sources??fail('SOURCE_STALE'),'professional',rev,seed);
+ if(a.action==='syncRecipe')return updateSources(doc,sources??fail('SOURCE_STALE'),'recipe',rev,seed);
+ if(a.action==='sync'||a.action==='syncProfessional')return updateSources(doc,sources??fail('SOURCE_STALE'),'professional',rev,seed,a.action==='sync'?['lighting','camera_variation']:undefined);
  if(a.action==='insert'){doc.paragraphs.push(paragraph(seed,rev,{kind:'manual'},a.text));return doc;}
  if(a.action==='reorder'){
   const byId=new Map(doc.paragraphs.map(p=>[p.paragraphId,p]));
@@ -78,6 +80,7 @@ export function applyParagraph(doc:ParagraphEditor,a:ParagraphAction,rev:number,
   const live=sources?.find(s=>sourceKey(s.source)===sourceKey(p.source));
   if(live){
    if(p.locked&&!same(live.source,p.source))fail('LOCKED');
+   if(live.mapping){p.mapping=live.mapping;p.latestMapping=live.mapping;}
    p.source=live.source;p.originalText=live.text;p.latestText=live.text;
    p.latestVersion=live.source.version;p.latestGeneration=live.source.generation;p.sourcePresent=true;
   }
@@ -92,6 +95,7 @@ export function applyParagraph(doc:ParagraphEditor,a:ParagraphAction,rev:number,
    case 'restoreAuto':{
     const src=sources?.find(s=>sourceKey(s.source)===sourceKey(p.source));
     if(p.locked)fail('LOCKED');if(!src)fail('SOURCE_STALE');
+    if(src.mapping){p.mapping=src.mapping;p.latestMapping=src.mapping;}
     p.state='active';p.manuallyEdited=false;p.sourcePresent=true;p.source=src.source;p.latestText=src.text;p.latestVersion=src.source.version;p.latestGeneration=src.source.generation;p.currentText=src.text;p.originalText=src.text;break;
    }
   }

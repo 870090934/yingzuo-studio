@@ -1,8 +1,14 @@
 // Paragraph identity is scoped by the parent draft and target. Array order is display order.
 export type ParagraphSource =
  | {kind:'manual'|'unknown'}
- | {kind:'reverse'|'professional';objectId:string;version:string;contributionKey:string;generation?:number};
+ | {kind:'reverse'|'professional'|'recipe';objectId:string;version:string;contributionKey:string;generation?:number};
+export interface ParagraphMapping {
+ status:'mapped'|'opaque'|'omitted';reason?:string;libraryVersion?:string;
+ fields:{key:string;value:string;kind:string;optionIds?:string[];instanceId?:string;locked?:boolean;
+  decision:string;contributors:{kind:string;owner:string;objectId:string;version:string|number;contributionKey:string;receiptId?:string;value:string}[]}[];
+}
 export interface DraftParagraph {
+ mapping?:ParagraphMapping;latestMapping?:ParagraphMapping;
  paragraphId:string; paragraphRevision:number; source:ParagraphSource;
  originalText:string; currentText:string; manuallyEdited:boolean; locked:boolean; participates:boolean;
  state:'active'|'removed'|'detached'; latestText?:string; latestVersion?:string; latestGeneration?:number; sourcePresent?:boolean;
@@ -18,7 +24,7 @@ export type ParagraphAction =
  | {action:'remove'|'restore'|'restoreAuto';paragraphId:string;expectedRevision:number}
  | {action:'adoptReverse';jobId:string}
  | {action:'reorder';order:string[]}
- | {action:'clear'|'restoreStructured'|'sync'}
+ | {action:'clear'|'restoreStructured'|'sync'|'syncProfessional'|'syncRecipe'}
  | {action:'panel';value:boolean};
 export function structuredText(doc:ParagraphEditor,participating=false){
  return doc.paragraphs.filter(p=>p.state!=='removed'&&(!participating||p.participates)).map(p=>p.currentText).join('\n\n');

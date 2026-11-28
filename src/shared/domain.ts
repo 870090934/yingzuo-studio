@@ -376,7 +376,7 @@ export function renderGenerationPrompt(snapshot:Snapshot,prompt=snapshot.prompt,
   const from=effectivePreserveSelection(snapshot.preserveFrom??legacyPreserveSelection(snapshot.preserve),identityIds.length>0);
   const savedRecipe=snapshot.inputs?.recipe&&snapshot.generationRecipe;
   const panel=savedRecipe&&snapshot.inputs?.includePanelPrompt?snapshot.panelPrompt?.trim():'';
-  const panelSection=panel&&panel!==snapshot.prompt.trim()?`主面板提示词（补充细节）：\n${panel}\n\n`:'';
+  const panelSection=panel&&(snapshot.independentPanelText||panel!==snapshot.prompt.trim())?`主面板提示词（补充细节）：\n${panel}\n\n`:'';
   const recipeLabel=savedRecipe?'所选生图配方（主要画面要求）':'画面配方';
   const recipePriority=savedRecipe&&(panel||snapshot.generationExtraPrompt)?'所选生图配方优先于主面板提示词和固定附加提示词。对于同一画面属性有冲突时，采用所选生图配方的要求；其余兼容的细节照常采用。':'';
   const sceneInstruction=prompt.trim()?`${panelSection}${recipeLabel}：\n${prompt}`:snapshot.storyboard&&hasSelectedPreparationImage(snapshot.inputs)?'成片要求：按照本镜分镜与上述逐图用途拍摄一张真人摄影作品，保留各参考的实际分工。':hasSelectedPreparationImage(snapshot.inputs)?`成片要求：根据本次勾选的图片参考生成单张真人摄影作品，不输出拆解板或白模展示图。${identityIds.length?'使用人物卡的面部身份，造型和场景按上述逐图用途落实。':'呈现自然人物，不采用拆解图中局部面部的人物身份。'}${snapshot.inputs?.white?'沿用白模图的姿态、构图、场景和光照，人物恢复为自然肤色和完整五官。':snapshot.inputs?.sketch?'沿用线稿中的姿态与取景。':sourceSelected?'姿态、构图与场景参考已勾选的样片。':'拆解图未提供的姿态与场景采用自然协调的单人构图和简洁场景，不照搬分区排版。'}明确保留与本次修改要求仍按下方规则优先执行。`:'';

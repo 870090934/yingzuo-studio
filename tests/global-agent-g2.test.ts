@@ -2,6 +2,7 @@ import 'fake-indexeddb/auto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createG2Fixture} from '../collaboration/verification/global-agent-g2-host/fixture';
+import {sourceProjection} from '../src/background/p06-source-projection';
 import {lookDraftId,type Ledger} from '../src/background/look-draft';
 import {compileOwner} from '../src/background/look-owners';
 import {fromPreset} from '../src/shared/configurator';
@@ -25,6 +26,9 @@ test('GA15/23/24 confirmed batch is atomic, read back and discoverable after reo
  const receipt=unwrap(first);assert.deepEqual(receipt,unwrap(duplicate));
  assert.equal(receipt.committedDraftRevision,4);assert.deepEqual(receipt.ownerRevisions,{camera_variation:3,lighting:3});
  const d=await read<Ledger>(f,lookDraftId);
+ const projection=await sourceProjection(f.store,d,{draftId:'example',scope:{kind:'single'}},d.draft.inputs!.parameters!.find(b=>b.id==='lighting')!,[]);
+ const cr=projection.fields.find(field=>field.key==='CR');
+ assert.deepEqual(cr?.contributors.map(c=>[c.kind,c.value,c.receiptId]),[['professional','CR03',undefined],['adoptedAdvice','CR03','one']]);
  assert.equal(d.prefs.quick.ratio,'3:4');assert.equal(d.draft.prompt,'保留我的原文');
  assert.deepEqual(d.draft.inputs!.parameters!.map(b=>[b.id,b.optionIds]),[['camera_variation',['R02']],['lighting',['CR03']]]);
  assert.deepEqual((await read<SavedParameters>(f,ck)).config.choice.selections.aspect_ratio,['R02']);

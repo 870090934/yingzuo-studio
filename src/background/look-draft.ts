@@ -21,30 +21,42 @@ const workerEpoch=crypto.randomUUID();
 interface Intent {creationKey:string;requestId:string;action:Operation['action'];signature:string;worker:string}
 export interface Ledger extends LocalValues {
  schema:2; creationKey:string; revision:number; epoch:string; promptEditRevision?:number;
+ adoptedRecipe?:{id:string;version:number;digest:string;generation:number};
  // Revision watermark permits conservative reads after older writers update the ledger.
- paragraphSourceWrites?:{revision:number;lighting:number;camera_variation:number};
+ paragraphSourceWrites?:{revision:number;lighting:number;camera_variation:number;others?:Record<string,number>};
+ paragraphAdvice?:{owner:string;field:string;instanceId?:string;optionId:string;operationId:string;receiptKey:string;planId:string;planRevision:number;generation:number}[];
  journal:Entry[]; pending:Intent[]; results:{signature:string;outcome:Outcome}[];
  keys:Record<string,{generation:string; origin:Origin|null; owner:Owner}>;
 }
 const paragraphOwners=['lighting','camera_variation'] as const;
-export type ParagraphOwner=typeof paragraphOwners[number];
+export type ParagraphOwner=string;
 export function paragraphSourceRevision(ledger:Ledger,owner:ParagraphOwner){
   const writes=ledger.paragraphSourceWrites;
   if(writes?.revision!==ledger.revision)return ledger.revision;
-  const generation=writes[owner];
-  return Number.isSafeInteger(generation)&&generation>=0&&generation<=ledger.revision?generation:ledger.revision;
+  const generation=owner==='lighting'||owner==='camera_variation'?writes[owner]:writes.others?.[owner];
+  return typeof generation==='number'&&Number.isSafeInteger(generation)&&generation>=0&&generation<=ledger.revision?generation:ledger.revision;
 }
 // Called on the candidate ledger before committing a change to the authoritative workbench.
 export function advanceLedgerRevision(old:Ledger,next:Ledger,reassigned:readonly Owner[]=[]){
   next.revision=old.revision+1;
   const switched=old.creationKey!==next.creationKey||old.epoch!==next.epoch||
     old.draft.sourceId!==next.draft.sourceId||old.prefs.quick.characterId!==next.prefs.quick.characterId;
-  const writes={revision:next.revision,lighting:0,camera_variation:0};
-  for(const owner of paragraphOwners){
+  if(switched||old.draft.inputs?.generationRecipeId!==next.draft.inputs?.generationRecipeId)delete next.adoptedRecipe;
+  const writes:NonNullable<Ledger['paragraphSourceWrites']>={revision:next.revision,lighting:0,camera_variation:0};
+  const others=new Map<string,number>();
+  const owners=new Set<string>([...paragraphOwners,...effectiveBlocks(old).map(b=>b.id),...effectiveBlocks(next).map(b=>b.id),...Object.keys(old.paragraphSourceWrites?.others??{})]);
+  for(const owner of owners){
     const block=(state:Ledger)=>state.draft.inputs?.parameters?.find(item=>item.id===owner);
-    writes[owner]=switched||reassigned.includes(owner)||!same(block(old),block(next))?next.revision:paragraphSourceRevision(old,owner);
+    const generation=switched||reassigned.some(id=>id===owner)||!same(block(old),block(next))?next.revision:paragraphSourceRevision(old,owner);
+    if(owner==='lighting'||owner==='camera_variation')writes[owner]=generation;
+    else others.set(owner,generation);
   }
+  if(others.size)writes.others=Object.fromEntries(others);
   next.paragraphSourceWrites=writes;
+  if(next.paragraphAdvice){
+   const keep=next.paragraphAdvice.filter(a=>!switched&&a.generation===paragraphSourceRevision(next,a.owner));
+   if(keep.length)next.paragraphAdvice=keep;else delete next.paragraphAdvice;
+  }
 }
 type Legacy={get(key:string|string[]):Promise<Record<string,any>>;set(values:Record<string,unknown>):Promise<unknown>};
 export function effectiveBlocks(value:LocalValues){
@@ -124,7 +136,7 @@ export class LookDraft {
   return this.set(patch,[],{draft,character});
  }
  async set(patch:Partial<LocalValues>, guards:Parameters<Store['write']>[0]=[],
-     expected?:{draft:WorkbenchDraft|undefined;character?:string}){
+     expected?:{draft:WorkbenchDraft|undefined;character?:string},recipe?:{id:string;version:number;digest:string}){
   const verifyExpected=(draft:WorkbenchDraft|undefined,prefs?:Preferences)=>{
    if(!expected)return;
    if(!same(draft,expected.draft)||expected.character!==undefined&&(prefs?.quick?.characterId??'')!==expected.character)
@@ -143,10 +155,15 @@ export class LookDraft {
    verifyExpected(old.draft,old.prefs);
    if(observed.creationKey!==old.creationKey||observed.revision!==old.revision)throw Error('草稿已变化，请读取新版本');
    const next={...old,...patch};
-   if(Object.entries(patch).every(([key,value])=>same(old[key as keyof LocalValues],value)))return row!;
+   const sameRecipe=!recipe||(old.adoptedRecipe?.id===recipe.id&&old.adoptedRecipe.version===recipe.version&&old.adoptedRecipe.digest===recipe.digest);
+   if(sameRecipe&&Object.entries(patch).every(([key,value])=>same(old[key as keyof LocalValues],value)))return row!;
    const switched=old.draft.sourceId!==next.draft.sourceId||old.prefs.quick.characterId!==next.prefs.quick.characterId;
    if(switched)next.epoch=crypto.randomUUID();
    advanceLedgerRevision(old,next);
+   if(recipe){
+    if(recipe.id!==next.draft.inputs?.generationRecipeId||!next.draft.inputs.recipe)throw Error('配方目标已变化');
+    next.adoptedRecipe={...recipe,generation:next.revision};
+   }
    if(old.draft.sourceId!==next.draft.sourceId||old.draft.prompt!==next.draft.prompt||old.draft.promptSourceId!==next.draft.promptSourceId){
     next.promptEditRevision=next.revision;
    }

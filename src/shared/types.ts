@@ -70,6 +70,8 @@ export interface Snapshot {
   preparation?: PreparationSnapshot;
   generationExtraPrompt?: string;
   panelPrompt?: string;
+  /** The panel contains independently authored paragraphs alongside a nonempty saved recipe. */
+  independentPanelText?:true;
   bodyTemplate?: Pick<Template,'id'|'name'|'version'|'instruction'>;
   generationRecipe?: Pick<Template,'id'|'name'|'version'>&{photography?:true;photographicColor?:import('./photography-registry').ModuleSelection};
   mode: Mode; ratio: Ratio; count: number; batch: Batch; prompt: string;
