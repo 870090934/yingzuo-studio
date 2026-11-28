@@ -1,0 +1,120 @@
+{
+  "candidate": "7fff079d11c6c78ead8a9f551232900b82eebd5e",
+  "workerDigest": "d49857d5f8447a6629925d742a21fe4d360235ea4b29f43d0efa9ce95d1b80d2",
+  "uiDigest": "79a21f0fa93673f9af4f529778a813a6dbacbc1e3e417744e2062c03aef7eb64",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "sameGroupImageAndTextSaveIndependentlyWithExactIdentity": {
+      "passed": true,
+      "sameOutputSetId": "16a731ae-c2c7-472b-b339-8b01a1ccedb8",
+      "textOutputId": "e6435200-7132-4990-8ace-efcef58271c1",
+      "imageOutputId": "83dbcedc-82f7-46e4-a05a-4e46396be20b",
+      "assetId": "classified-fa92de2d5cb9cee159fb334a2458f32e27340df9db2d",
+      "photoSha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+      "textStoredWithoutImage": true,
+      "imageStoredWithoutText": true,
+      "traceByPurpose": true
+    },
+    "confirmAndSaveDeduplicateAcrossTwoWorkbenches": {
+      "passed": true,
+      "sameOperationSameReceipt": true,
+      "spentTicketNewOperationRejected": true,
+      "repeatedOutputNoNewAsset": true,
+      "originalMaterialUnchanged": true
+    },
+    "sameProfessionalWriteNeedsAllContributionsToUndo": {
+      "passed": false,
+      "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   inputs: {\n+     decompose: false,"
+    },
+    "saveAndReferenceWithoutSendingAndRespectP11Closure": {
+      "passed": true,
+      "referenceOnlyUnsavedRefused": true,
+      "combinedSaveAndReference": true,
+      "modelSendStillOff": true,
+      "originalDownloadAndColorDenied": true,
+      "assetId": "classified-c9d49ad6bc13b6acb73248ea435599978234e192574e",
+      "purgeRefusedForMaterialAndSource": true
+    },
+    "assetTraceViewAndCopyAreCurrentAndSeparate": {
+      "passed": true,
+      "savedSegmentCanBeViewedOnlyWithCurrentGrant": true,
+      "copyScopeSeparate": true,
+      "revocationZeroWrites": true
+    },
+    "actualZipContainsOnlyArchiveAuthorizedPartsAndSourceClosure": {
+      "passed": true,
+      "schema": 2,
+      "materials": [
+        {
+          "outputId": "284c731f-c476-4bf8-8a4b-a4a12c1f1478",
+          "track": "image",
+          "savedSha": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+          "traceKeys": [
+            "originalInstruction",
+            "submittedPrompt"
+          ]
+        },
+        {
+          "outputId": "83dbcedc-82f7-46e4-a05a-4e46396be20b",
+          "track": "image",
+          "savedSha": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+          "traceKeys": [
+            "submittedPrompt"
+          ]
+        },
+        {
+          "outputId": "e6435200-7132-4990-8ace-efcef58271c1",
+          "track": "text",
+          "traceKeys": [
+            "originalInstruction",
+            "returnedDescription"
+          ]
+        }
+      ],
+      "archiveDigest": "e9430e20d6bbb9e1f1738b30c2f103d21194a2299232a51ba8d76fbaabf10df4",
+      "sourceClosed": true,
+      "blockedWithoutArchivePermission": true,
+      "noRuntimeApprovalInArchive": true
+    },
+    "outputRevisionAndGrantInvalidationAfterPreview": {
+      "passed": true,
+      "saveScopeChangeAndOutputRevisionBothRefused": true,
+      "noPartialWrites": true
+    },
+    "lateChangeRefused_sourceBytes": {
+      "passed": false,
+      "error": "确认计划重算后换sourceBytes仍提交了处置\n\ntrue !== false\n"
+    },
+    "lateChangeRefused_outputRevision": {
+      "passed": false,
+      "error": "确认计划重算后换outputRevision仍提交了处置\n\ntrue !== false\n"
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "mode": "offline",
+  "sharedUndoShape": {
+    "beforeInputs": null,
+    "afterInputs": {
+      "source": true,
+      "recipe": true,
+      "identity": true,
+      "decompose": false,
+      "white": false,
+      "parameters": []
+    }
+  },
+  "unrelated": {
+    "jobs": 0,
+    "creations": 0
+  },
+  "failure": {
+    "message": "查看记录中的失败项",
+    "stack": [
+      "    at finish (file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-c/assets/result-assets.mjs:61:26)",
+      "    at verify (file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-c/assets/result-assets.mjs:509:2)",
+      "    at async file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p06-s2/scope/s2-browser.mjs:90:3"
+    ]
+  }
+}
