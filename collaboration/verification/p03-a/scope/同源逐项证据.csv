@@ -1,0 +1,13 @@
+用例键,范围,结果,受测制品,运行源码,原回执
+P03-A-stock-no-dispatch-and-readonly-history,原样无派发与费用、原 Job 正文可读,PASS,原样,534b048b32a213815eeefae387713d5dd26396e0,evidence-534b048/stock-browser.json
+P03-A-01-four-entry-and-late-local-upload,四来源、临时本地预览、切源时迟到入库,PASS,免费替身,534b048b32a213815eeefae387713d5dd26396e0,evidence-534b048/browser.json
+P03-A-03-04-ten-classes-explicit-equivalent-and-session-only,十类三模式、显式等值、继承及会话退出,PASS,免费替身,534b048b32a213815eeefae387713d5dd26396e0,evidence-534b048/browser.json
+P03-A-06-preflight-source-away-and-back-ignores-old-reply,切源再切回，旧回执和旧预检均失效,PASS,免费替身,534b048b32a213815eeefae387713d5dd26396e0,evidence-534b048/browser.json
+P03-A-05-06-host-missing-expired-revoked-and-stale-recipe,缺源缺配方、过期、回收、改版及失权,PASS,免费替身,534b048b32a213815eeefae387713d5dd26396e0,evidence-534b048/browser.json
+P03-A-05-overall-zero-categories-and-p06-isolation,仅整体零分类、两批各自原号、P06 无写,PASS,免费替身,534b048b32a213815eeefae387713d5dd26396e0,evidence-534b048/browser.json
+P03-A-history-same-asset-two-original-jobs-no-write,同图原 Job、旧字段、跨来源隔离及只读,PASS,免费替身,534b048b32a213815eeefae387713d5dd26396e0,evidence-534b048/browser.json
+P03-A-history-late-output-does-not-cross-batch,同图不同批与迟到详情,PASS,免费替身,534b048b32a213815eeefae387713d5dd26396e0,evidence-534b048/browser.json
+P03-A-history-legacy-batch-omitted-measurement-unknown,旧计量缺字段保持未知,PASS,免费替身,534b048b32a213815eeefae387713d5dd26396e0,evidence-534b048/browser.json
+P03-A-history-old-output-without-trace-keeps-known-text,缺追溯保留原文，三段明确未记录,PASS,免费替身,534b048b32a213815eeefae387713d5dd26396e0,evidence-534b048/browser.json
+P03-A-history-empty-attempt-not-executed,空尝试显示未执行，无补造,PASS,免费替身,534b048b32a213815eeefae387713d5dd26396e0,evidence-534b048/browser.json
+P03-A-delayed-preview-ingress-preserves-newer-confirmed-source,旧请求晚到，乙窗批准独立且仅生一批,PASS,免费替身,534b048b32a213815eeefae387713d5dd26396e0,evidence-534b048/late-request.json

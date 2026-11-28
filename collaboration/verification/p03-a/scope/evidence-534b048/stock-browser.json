@@ -1,0 +1,56 @@
+{
+  "commit": "534b048b32a213815eeefae387713d5dd26396e0",
+  "productVersion": "0.1.67.4",
+  "mode": "stock",
+  "adapter": null,
+  "sessions": [
+    {
+      "stage": "p03",
+      "chromium": "148.0.7778.96",
+      "worker": "eb46854fe70f856e1318166ab914525c7ae8b846277644ff7064fcc9beb0d0cf",
+      "ui": "6109014d30cc0d1278746827b4f8c50eadc222528979c5448dd34c4052230c84",
+      "external": [],
+      "errors": []
+    }
+  ],
+  "checks": {
+    "P03-A-stock-no-dispatch-and-readonly-history": {
+      "passed": true,
+      "requested": {
+        "op": "preview",
+        "intentId": "1795899406871",
+        "sourceAssetId": "c789977f-8ac3-4467-b8e8-cd7b0b76a766",
+        "categories": [],
+        "globalMode": "image",
+        "overrides": {},
+        "includeOverallPrompt": true,
+        "selectedRecipe": {
+          "recipeId": "reverse-photo",
+          "revision": 1,
+          "variables": {}
+        }
+      },
+      "reply": {
+        "previewId": "346a1f4c-1940-4ee7-8b77-f608678eaf7f",
+        "previewDigest": "49672b9061774d1a735a618eaf732054bd6760092aa21733f9cbe953797200a1",
+        "canDispatch": false,
+        "issues": [],
+        "rows": [
+          {
+            "id": "overall",
+            "mode": "text",
+            "explicit": false,
+            "available": false,
+            "reason": "原整体反推可在工作台使用；独立待确认结果与精确撤销尚未接通。",
+            "plannedCalls": null
+          }
+        ],
+        "totalCost": null,
+        "unit": null
+      },
+      "originalHistoryJob": "legacy-a-unknown",
+      "hostStartCalls": 0,
+      "persistentWrites": 0
+    }
+  }
+}

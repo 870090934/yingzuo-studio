@@ -1,0 +1,798 @@
+{
+  "commit": "0b2ab8c9d641e6f136bd99ff747487b492d874c1",
+  "productVersion": "0.1.67.4",
+  "adapter": "offline-synthetic",
+  "sessions": [
+    {
+      "stage": "p03",
+      "chromium": "148.0.7778.96",
+      "worker": "7652e7283c794e933c94477fb893dac69e1b80d7051cd773a2864220cd197572",
+      "ui": "9d19bae299deff3c431b7f4636ea4d4a85f17360ae6458fee8ae47d1c1b47318",
+      "external": [],
+      "errors": []
+    }
+  ],
+  "checks": {
+    "P03-A-01-four-entry-and-late-local-upload": {
+      "passed": true,
+      "sourceIds": [
+        "3ac1c750-3d16-4d1e-add9-33bfb67c4c56",
+        "bc12eaa6-e9f4-45c1-9460-d964ee71077b",
+        "l2-asset-new",
+        "11474891-eb1c-436d-bfeb-6408a3388f95"
+      ],
+      "lateLocalId": "ee548762-7afc-4e56-9e4d-f1a797ede844",
+      "temporaryHostPreview": 0,
+      "existingP06Drafts": [
+        "12116c63-6dfe-4f9b-bcdd-4d662a2425e8",
+        "592c236d-d165-4969-89b3-e5c9ad5415a3"
+      ],
+      "jobDelta": 0
+    },
+    "P03-A-03-04-ten-classes-explicit-equivalent-and-session-only": {
+      "passed": true,
+      "initial": {
+        "key": "preview",
+        "request": {
+          "op": "preview",
+          "sourceAssetId": "3ac1c750-3d16-4d1e-add9-33bfb67c4c56",
+          "categories": [
+            "white",
+            "sketch",
+            "wardrobe",
+            "hair",
+            "makeup",
+            "pose",
+            "scene",
+            "prop",
+            "lighting",
+            "composition"
+          ],
+          "globalMode": "image",
+          "overrides": {
+            "hair": "image"
+          },
+          "includeOverallPrompt": false,
+          "selectedRecipe": null
+        },
+        "reply": {
+          "ok": true,
+          "data": {
+            "previewId": "43e3b58b-a260-4e63-9d9b-5572fefed3ab",
+            "previewDigest": "ef445f02d36b0df16b48b8c2f580f0c5df3d8420ec50965896e0bd9510539a15",
+            "canDispatch": true,
+            "issues": [],
+            "rows": [
+              {
+                "id": "white",
+                "mode": "image",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 1
+              },
+              {
+                "id": "sketch",
+                "mode": "image",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 1
+              },
+              {
+                "id": "wardrobe",
+                "mode": "image",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 1
+              },
+              {
+                "id": "hair",
+                "mode": "image",
+                "explicit": true,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 1
+              },
+              {
+                "id": "makeup",
+                "mode": "image",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 1
+              },
+              {
+                "id": "pose",
+                "mode": "image",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 1
+              },
+              {
+                "id": "scene",
+                "mode": "image",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 1
+              },
+              {
+                "id": "prop",
+                "mode": "image",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 1
+              },
+              {
+                "id": "lighting",
+                "mode": "image",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 1
+              },
+              {
+                "id": "composition",
+                "mode": "image",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 1
+              }
+            ],
+            "totalCost": 10,
+            "unit": "本地合成单位"
+          }
+        }
+      },
+      "changed": {
+        "key": "preview",
+        "request": {
+          "op": "preview",
+          "sourceAssetId": "3ac1c750-3d16-4d1e-add9-33bfb67c4c56",
+          "categories": [
+            "white",
+            "sketch",
+            "wardrobe",
+            "hair",
+            "makeup",
+            "pose",
+            "scene",
+            "prop",
+            "lighting",
+            "composition"
+          ],
+          "globalMode": "both",
+          "overrides": {
+            "hair": "image"
+          },
+          "includeOverallPrompt": false,
+          "selectedRecipe": null
+        },
+        "reply": {
+          "ok": true,
+          "data": {
+            "previewId": "0d88ad96-1930-4a17-bc9b-4ab7b5ac58be",
+            "previewDigest": "3590479728335d262af5e845e4cefd54893c3ff55385945cdc8f2f74caedda0f",
+            "canDispatch": true,
+            "issues": [],
+            "rows": [
+              {
+                "id": "white",
+                "mode": "both",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 2
+              },
+              {
+                "id": "sketch",
+                "mode": "both",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 2
+              },
+              {
+                "id": "wardrobe",
+                "mode": "both",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 2
+              },
+              {
+                "id": "hair",
+                "mode": "image",
+                "explicit": true,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 1
+              },
+              {
+                "id": "makeup",
+                "mode": "both",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 2
+              },
+              {
+                "id": "pose",
+                "mode": "both",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 2
+              },
+              {
+                "id": "scene",
+                "mode": "both",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 2
+              },
+              {
+                "id": "prop",
+                "mode": "both",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 2
+              },
+              {
+                "id": "lighting",
+                "mode": "both",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 2
+              },
+              {
+                "id": "composition",
+                "mode": "both",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 2
+              }
+            ],
+            "totalCost": 19,
+            "unit": "本地合成单位"
+          }
+        }
+      },
+      "unselected": {
+        "key": "preview",
+        "request": {
+          "op": "preview",
+          "sourceAssetId": "3ac1c750-3d16-4d1e-add9-33bfb67c4c56",
+          "categories": [
+            "white",
+            "sketch",
+            "wardrobe",
+            "makeup",
+            "pose",
+            "scene",
+            "prop",
+            "lighting",
+            "composition"
+          ],
+          "globalMode": "both",
+          "overrides": {},
+          "includeOverallPrompt": false,
+          "selectedRecipe": null
+        },
+        "reply": {
+          "ok": true,
+          "data": {
+            "previewId": "04df1ea2-ad2c-423a-900b-05fb18bc88a6",
+            "previewDigest": "f6bd1b48c933a47a25ef94876deb04c0c4ae3e496afbc390d98d932033019ceb",
+            "canDispatch": true,
+            "issues": [],
+            "rows": [
+              {
+                "id": "white",
+                "mode": "both",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 2
+              },
+              {
+                "id": "sketch",
+                "mode": "both",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 2
+              },
+              {
+                "id": "wardrobe",
+                "mode": "both",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 2
+              },
+              {
+                "id": "makeup",
+                "mode": "both",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 2
+              },
+              {
+                "id": "pose",
+                "mode": "both",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 2
+              },
+              {
+                "id": "scene",
+                "mode": "both",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 2
+              },
+              {
+                "id": "prop",
+                "mode": "both",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 2
+              },
+              {
+                "id": "lighting",
+                "mode": "both",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 2
+              },
+              {
+                "id": "composition",
+                "mode": "both",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 2
+              }
+            ],
+            "totalCost": 18,
+            "unit": "本地合成单位"
+          }
+        }
+      },
+      "reset": {
+        "key": "preview",
+        "request": {
+          "op": "preview",
+          "sourceAssetId": "3ac1c750-3d16-4d1e-add9-33bfb67c4c56",
+          "categories": [
+            "white",
+            "sketch",
+            "wardrobe",
+            "hair",
+            "makeup",
+            "pose",
+            "scene",
+            "prop",
+            "lighting",
+            "composition"
+          ],
+          "globalMode": "text",
+          "overrides": {},
+          "includeOverallPrompt": false,
+          "selectedRecipe": null
+        },
+        "reply": {
+          "ok": true,
+          "data": {
+            "previewId": "697d342e-16d1-4182-8870-e93cacbd17b8",
+            "previewDigest": "a93308f9a7d3cd0b27553314de6f8a14b967347868894a6bdf24eaf500881318",
+            "canDispatch": true,
+            "issues": [],
+            "rows": [
+              {
+                "id": "white",
+                "mode": "text",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 1
+              },
+              {
+                "id": "sketch",
+                "mode": "text",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 1
+              },
+              {
+                "id": "wardrobe",
+                "mode": "text",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 1
+              },
+              {
+                "id": "hair",
+                "mode": "text",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 1
+              },
+              {
+                "id": "makeup",
+                "mode": "text",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 1
+              },
+              {
+                "id": "pose",
+                "mode": "text",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 1
+              },
+              {
+                "id": "scene",
+                "mode": "text",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 1
+              },
+              {
+                "id": "prop",
+                "mode": "text",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 1
+              },
+              {
+                "id": "lighting",
+                "mode": "text",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 1
+              },
+              {
+                "id": "composition",
+                "mode": "text",
+                "explicit": false,
+                "available": true,
+                "reason": "隔离合成通道",
+                "plannedCalls": 1
+              }
+            ],
+            "totalCost": 10,
+            "unit": "本地合成单位"
+          }
+        }
+      },
+      "workbenchWrites": 0,
+      "closedSessionRestoredDefaults": true
+    },
+    "P03-A-06-preflight-source-away-and-back-ignores-old-reply": {
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: 原预检回执不应在切源再切回后复活\n\ntrue !== false\n\n    at file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-a/scope/p03-scope-browser.mjs:400:11\n    at async verify (file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-a/scope/p03-scope-browser.mjs:115:42)\n    at async file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-a/scope/p03-scope-browser.mjs:384:2"
+    },
+    "P03-A-05-06-host-missing-expired-revoked-and-stale-recipe": {
+      "passed": true,
+      "wrongSource": {
+        "previewId": "6498f2df-0d4f-4084-aaa7-bccdb5673352",
+        "previewDigest": "0e50538ad5578e59622ea58c8f02371134ee70ff97d1f2fe986d8f9b81c4604e",
+        "canDispatch": false,
+        "issues": [
+          "请明确选择一张来源图片。"
+        ],
+        "rows": [
+          {
+            "id": "overall",
+            "mode": "text",
+            "explicit": false,
+            "available": false,
+            "reason": "隔离合成通道",
+            "plannedCalls": 1
+          }
+        ],
+        "totalCost": null,
+        "unit": null
+      },
+      "noRecipe": {
+        "previewId": "c50a0477-6c1b-45e0-b126-3dcebe54f47c",
+        "previewDigest": "f030fc615edc2b81ebd6d5520eece7fb3547623a44b3455bce2923737a08a4ee",
+        "canDispatch": false,
+        "issues": [
+          "请选取已保存的整体反推配方及其版本。",
+          "反推配方已变化，请重新选择。"
+        ],
+        "rows": [
+          {
+            "id": "overall",
+            "mode": "text",
+            "explicit": false,
+            "available": false,
+            "reason": "隔离合成通道",
+            "plannedCalls": 1
+          }
+        ],
+        "totalCost": null,
+        "unit": null
+      },
+      "expired": {
+        "ok": false,
+        "error": "预检无效，请重新预览"
+      },
+      "removed": {
+        "ok": false,
+        "error": "来源、能力或报价已变更"
+      },
+      "staleRecipe": {
+        "ok": false,
+        "error": "来源、能力或报价已变更"
+      },
+      "revoked": {
+        "ok": false,
+        "error": "来源、能力或报价已变更"
+      },
+      "afterRevocation": {
+        "previewId": "e91fe416-3d48-419d-aa15-6363ac806e83",
+        "previewDigest": "cdb960e1690ea64efaff1d460d1761ed6b354077658b9358c8444d3c2437c3c4",
+        "canDispatch": false,
+        "issues": [
+          "该分类素材未获本次发送授权。"
+        ],
+        "rows": [
+          {
+            "id": "overall",
+            "mode": "text",
+            "explicit": false,
+            "available": false,
+            "reason": "隔离合成通道",
+            "plannedCalls": 1
+          }
+        ],
+        "totalCost": null,
+        "unit": null
+      },
+      "noBatchOrJobCreated": true
+    },
+    "P03-A-05-overall-zero-categories-and-p06-isolation": {
+      "passed": true,
+      "activeLegacySource": "3ac1c750-3d16-4d1e-add9-33bfb67c4c56",
+      "independentP06Ids": [
+        "12116c63-6dfe-4f9b-bcdd-4d662a2425e8",
+        "592c236d-d165-4969-89b3-e5c9ad5415a3"
+      ],
+      "first": {
+        "batch": {
+          "batchId": "7507b1b5-0bab-4fc4-973a-fed79b6b6fcd",
+          "sourceAssetId": "3ac1c750-3d16-4d1e-add9-33bfb67c4c56",
+          "createdAt": 1795898999085,
+          "children": [
+            {
+              "categoryId": "overall",
+              "childId": "fc8d2814-1aa0-4845-aee9-183da0f9aa9e",
+              "outputSetId": "0d7b3f8c-0e16-43a4-87b3-524f9656d86e",
+              "attempts": [
+                {
+                  "attemptId": "6d62b0e5-b9f7-41d0-bcef-b0b050526e20",
+                  "callId": "8393a6cf-2a1c-4eb6-9989-7ae04cd4caed",
+                  "track": "text",
+                  "state": "succeeded",
+                  "charged": 1,
+                  "quoted": 1,
+                  "unit": "本地合成单位",
+                  "outputId": "1da88dd6-f67d-4c7b-ae5b-fc54ce4513ef"
+                }
+              ]
+            }
+          ]
+        },
+        "preview": {
+          "key": "preview",
+          "request": {
+            "op": "preview",
+            "sourceAssetId": "3ac1c750-3d16-4d1e-add9-33bfb67c4c56",
+            "categories": [],
+            "globalMode": "image",
+            "overrides": {},
+            "includeOverallPrompt": true,
+            "selectedRecipe": {
+              "recipeId": "0e1a18cc-92b5-4491-98a5-35493bdd9d10",
+              "revision": 2,
+              "variables": {}
+            }
+          },
+          "reply": {
+            "ok": true,
+            "data": {
+              "previewId": "4d6a7fc6-caa1-4e2b-9223-ff9c9cf60124",
+              "previewDigest": "cc9d4d50ef22d2b37849406bfdee695ce7ab85a540ecba70d1ba45f230386545",
+              "canDispatch": true,
+              "issues": [],
+              "rows": [
+                {
+                  "id": "overall",
+                  "mode": "text",
+                  "explicit": false,
+                  "available": true,
+                  "reason": "隔离合成通道",
+                  "plannedCalls": 1
+                }
+              ],
+              "totalCost": 1,
+              "unit": "本地合成单位"
+            }
+          }
+        },
+        "start": {
+          "op": "start",
+          "previewId": "4d6a7fc6-caa1-4e2b-9223-ff9c9cf60124",
+          "previewDigest": "cc9d4d50ef22d2b37849406bfdee695ce7ab85a540ecba70d1ba45f230386545",
+          "operationId": "3dfc2990-d180-4751-a45a-3d1b28dac5df"
+        }
+      },
+      "second": {
+        "batch": {
+          "batchId": "e6dab03b-47a2-468a-bd78-9d42d1040a32",
+          "sourceAssetId": "3ac1c750-3d16-4d1e-add9-33bfb67c4c56",
+          "createdAt": 1795899007086,
+          "children": [
+            {
+              "categoryId": "overall",
+              "childId": "a5f8567f-875f-498e-a128-45ddc75f7c0c",
+              "outputSetId": "df183673-c885-4310-b22d-e446159a2e96",
+              "attempts": [
+                {
+                  "attemptId": "ce9a8f5a-b64f-4824-8aad-1d16421e2dbd",
+                  "callId": "fa254522-095d-4df9-be50-c96501ee96b9",
+                  "track": "text",
+                  "state": "succeeded",
+                  "charged": 1,
+                  "quoted": 1,
+                  "unit": "本地合成单位",
+                  "outputId": "92fdb2ae-56b1-4049-9cb4-0e30c59d1d69"
+                }
+              ]
+            }
+          ]
+        },
+        "preview": {
+          "key": "preview",
+          "request": {
+            "op": "preview",
+            "sourceAssetId": "3ac1c750-3d16-4d1e-add9-33bfb67c4c56",
+            "categories": [],
+            "globalMode": "image",
+            "overrides": {},
+            "includeOverallPrompt": true,
+            "selectedRecipe": {
+              "recipeId": "0e1a18cc-92b5-4491-98a5-35493bdd9d10",
+              "revision": 2,
+              "variables": {}
+            }
+          },
+          "reply": {
+            "ok": true,
+            "data": {
+              "previewId": "b45b1e23-f4f3-44bb-8c22-d371eb31097f",
+              "previewDigest": "cc9d4d50ef22d2b37849406bfdee695ce7ab85a540ecba70d1ba45f230386545",
+              "canDispatch": true,
+              "issues": [],
+              "rows": [
+                {
+                  "id": "overall",
+                  "mode": "text",
+                  "explicit": false,
+                  "available": true,
+                  "reason": "隔离合成通道",
+                  "plannedCalls": 1
+                }
+              ],
+              "totalCost": 1,
+              "unit": "本地合成单位"
+            }
+          }
+        },
+        "start": {
+          "op": "start",
+          "previewId": "b45b1e23-f4f3-44bb-8c22-d371eb31097f",
+          "previewDigest": "cc9d4d50ef22d2b37849406bfdee695ce7ab85a540ecba70d1ba45f230386545",
+          "operationId": "720f9d62-c66d-4dca-be61-a6342f9e65fb"
+        }
+      },
+      "ordinaryJobDelta": 0,
+      "p06Writes": 0
+    },
+    "P03-A-history-same-asset-two-original-jobs-no-write": {
+      "passed": true,
+      "aJobIds": [
+        "legacy-a-recorded",
+        "legacy-a-unknown"
+      ],
+      "bJobIds": [
+        "legacy-b"
+      ],
+      "missingRecipe": "原配方未记录",
+      "persistentWrites": 0
+    },
+    "P03-A-history-late-output-does-not-cross-batch": {
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: 旧批次迟到结果不能显示于同图的新批次\n\ntrue !== false\n\n    at file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-a/scope/p03-scope-browser.mjs:526:11\n    at async verify (file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-a/scope/p03-scope-browser.mjs:115:42)\n    at async file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-a/scope/p03-scope-browser.mjs:505:2"
+    },
+    "P03-A-history-legacy-batch-omitted-measurement-unknown": {
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /undefined|NaN|(?:报价|已记)\\s+0(?:\\D|$)/. Input:\n\n'文字 · 成功\\n\\n调用 8393a6cf · 尝试 6d62b0e5\\n\\n报价 · 已记 undefined undefined\\n\\n查看文字结果'\n\n    at file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-a/scope/p03-scope-browser.mjs:548:11\n    at async verify (file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-a/scope/p03-scope-browser.mjs:115:42)\n    at async file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-a/scope/p03-scope-browser.mjs:533:2"
+    },
+    "P03-A-history-old-output-without-trace-keeps-known-text": {
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Cannot read properties of undefined (reading 'parts')\n\nfalse !== true\n\n    at file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-a/scope/p03-scope-browser.mjs:564:10\n    at async verify (file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-a/scope/p03-scope-browser.mjs:115:42)\n    at async file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-a/scope/p03-scope-browser.mjs:554:2"
+    },
+    "P03-A-history-empty-attempt-not-executed": {
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /未执行/. Input:\n\n'发型'\n\n    at file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-a/scope/p03-scope-browser.mjs:584:11\n    at async verify (file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-a/scope/p03-scope-browser.mjs:115:42)\n    at async file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-a/scope/p03-scope-browser.mjs:571:2"
+    }
+  },
+  "previewRace": {
+    "sourceA": "3ac1c750-3d16-4d1e-add9-33bfb67c4c56",
+    "sourceB": "bc12eaa6-e9f4-45c1-9460-d964ee71077b",
+    "request": {
+      "op": "preview",
+      "sourceAssetId": "3ac1c750-3d16-4d1e-add9-33bfb67c4c56",
+      "categories": [],
+      "globalMode": "image",
+      "overrides": {},
+      "includeOverallPrompt": true,
+      "selectedRecipe": {
+        "recipeId": "reverse-photo",
+        "revision": 1,
+        "variables": {}
+      }
+    },
+    "oldPreviewId": "bd77fdb7-d5d5-4e38-ba40-230866660913",
+    "revived": true
+  },
+  "batchRace": {
+    "oldBatch": "7507b1b5-0bab-4fc4-973a-fed79b6b6fcd",
+    "newBatch": "e6dab03b-47a2-468a-bd78-9d42d1040a32",
+    "oldOutput": "1da88dd6-f67d-4c7b-ae5b-fc54ce4513ef",
+    "visibleOnWrongBatch": true
+  },
+  "missingMeasurement": {
+    "batchId": "7507b1b5-0bab-4fc4-973a-fed79b6b6fcd",
+    "visible": "文字 · 成功\n\n调用 8393a6cf · 尝试 6d62b0e5\n\n报价 · 已记 undefined undefined\n\n查看文字结果"
+  },
+  "missingTrace": {
+    "outputId": "92fdb2ae-56b1-4049-9cb4-0e30c59d1d69",
+    "reply": {
+      "ok": false,
+      "error": "Cannot read properties of undefined (reading 'parts')"
+    }
+  },
+  "unexecuted": {
+    "batchId": "7507b1b5-0bab-4fc4-973a-fed79b6b6fcd",
+    "visible": "发型"
+  }
+}

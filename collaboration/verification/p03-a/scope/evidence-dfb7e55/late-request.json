@@ -1,0 +1,115 @@
+{
+  "commit": "dfb7e5558b71daa92d80e8b30980acd48b7d9a44",
+  "productVersion": "0.1.67.4",
+  "adapter": "offline-synthetic",
+  "sessions": [
+    {
+      "stage": "p03",
+      "chromium": "148.0.7778.96",
+      "worker": "8685a54cb3010d9440b2a526a5185006bf6355109ddf3e06e27708b2f26c1e15",
+      "ui": "6109014d30cc0d1278746827b4f8c50eadc222528979c5448dd34c4052230c84",
+      "external": [],
+      "errors": []
+    }
+  ],
+  "checks": {
+    "P03-A-delayed-preview-ingress-preserves-newer-confirmed-source": {
+      "passed": true,
+      "oldIntent": "1795899204788",
+      "newIntent": "1795899210803",
+      "sourceA": "78048914-4012-4e61-b057-6a4cac39279e",
+      "sourceB": "533b8c2e-b87f-41d6-a5b3-f1e92b90f6d2",
+      "late": {
+        "ok": false,
+        "error": "选项已变化，请重新预检"
+      },
+      "start": {
+        "key": "start",
+        "request": {
+          "op": "start",
+          "previewId": "2538835c-228d-4ee3-b08d-73289ba9c992",
+          "previewDigest": "49acd551e04022c6c3e60dd76b47ccfe6442104beab340aa08a8cdf9b3a04cb6",
+          "operationId": "fa7e74a0-7dc7-4e56-88c8-4facdefff9c4"
+        },
+        "reply": {
+          "ok": true,
+          "data": {
+            "batchId": "83a1d37b-49f3-4500-bd17-ed12881388b5",
+            "sourceAssetId": "533b8c2e-b87f-41d6-a5b3-f1e92b90f6d2",
+            "createdAt": 1795899216807,
+            "children": [
+              {
+                "categoryId": "overall",
+                "childId": "48d6b23b-53c7-4913-9ab6-ed5dc54fe341",
+                "outputSetId": "09d198e2-9095-4020-a5c7-4841d52c2684",
+                "attempts": [
+                  {
+                    "attemptId": "6c7ae24e-2ad7-46c7-a3ce-993063189167",
+                    "callId": "2fd2258a-4299-4231-a6bc-11bc9ab77b48",
+                    "track": "text",
+                    "state": "succeeded",
+                    "charged": 1,
+                    "quoted": 1,
+                    "unit": "本地合成单位",
+                    "outputId": "6186e49d-3ecc-4eaf-843f-ad8cf8870275"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "oldBatchCount": 0,
+      "newBatchCount": 1,
+      "p06Writes": 0
+    }
+  },
+  "delayedIngress": {
+    "oldIntent": "1795899204788",
+    "newIntent": "1795899210803",
+    "sourceA": "78048914-4012-4e61-b057-6a4cac39279e",
+    "sourceB": "533b8c2e-b87f-41d6-a5b3-f1e92b90f6d2",
+    "late": {
+      "ok": false,
+      "error": "选项已变化，请重新预检"
+    },
+    "start": {
+      "key": "start",
+      "request": {
+        "op": "start",
+        "previewId": "2538835c-228d-4ee3-b08d-73289ba9c992",
+        "previewDigest": "49acd551e04022c6c3e60dd76b47ccfe6442104beab340aa08a8cdf9b3a04cb6",
+        "operationId": "fa7e74a0-7dc7-4e56-88c8-4facdefff9c4"
+      },
+      "reply": {
+        "ok": true,
+        "data": {
+          "batchId": "83a1d37b-49f3-4500-bd17-ed12881388b5",
+          "sourceAssetId": "533b8c2e-b87f-41d6-a5b3-f1e92b90f6d2",
+          "createdAt": 1795899216807,
+          "children": [
+            {
+              "categoryId": "overall",
+              "childId": "48d6b23b-53c7-4913-9ab6-ed5dc54fe341",
+              "outputSetId": "09d198e2-9095-4020-a5c7-4841d52c2684",
+              "attempts": [
+                {
+                  "attemptId": "6c7ae24e-2ad7-46c7-a3ce-993063189167",
+                  "callId": "2fd2258a-4299-4231-a6bc-11bc9ab77b48",
+                  "track": "text",
+                  "state": "succeeded",
+                  "charged": 1,
+                  "quoted": 1,
+                  "unit": "本地合成单位",
+                  "outputId": "6186e49d-3ecc-4eaf-843f-ad8cf8870275"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "oldBatchCount": 0,
+    "newBatchCount": 1
+  }
+}

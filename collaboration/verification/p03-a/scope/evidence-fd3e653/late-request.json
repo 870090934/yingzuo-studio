@@ -1,0 +1,63 @@
+{
+  "commit": "fd3e653d5c7a1d3d4264a459c11c393d174feb58",
+  "productVersion": "0.1.67.4",
+  "adapter": "offline-synthetic",
+  "sessions": [
+    {
+      "stage": "p03",
+      "chromium": "148.0.7778.96",
+      "worker": "d262210c1075cda1dee73d81523a2693687933f8a31a5a646c2d7e01846534e5",
+      "ui": "2a0d2755509e7e31fdf8e51cd4e6cd50314c3d08bf420018a7a66723a8c43354",
+      "external": [],
+      "errors": []
+    }
+  ],
+  "checks": {
+    "P03-A-delayed-preview-ingress-preserves-newer-confirmed-source": {
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-a/scope/p03-scope-browser.mjs:338:11\n    at async verify (file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-a/scope/p03-scope-browser.mjs:116:42)\n    at async file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-a/scope/p03-scope-browser.mjs:304:2"
+    }
+  },
+  "delayedIngress": {
+    "oldIntent": "a4254f9c-0760-4918-9b02-d18af053eb54",
+    "newIntent": "3b1fe375-96e7-4e36-9cf2-5b05f033f5d4",
+    "sourceA": "7693d833-79d2-449b-9029-d5cce542ba51",
+    "sourceB": "0bf5d328-6497-4b0e-8e8f-411d9f1d4908",
+    "late": {
+      "ok": true,
+      "data": {
+        "previewId": "8408c221-ceb7-489b-9ed9-5b68154e090d",
+        "previewDigest": "d0f1dbf71c84976e516806c2dfb324a6caf7b003334c5f7efddc569effbd2597",
+        "canDispatch": true,
+        "issues": [],
+        "rows": [
+          {
+            "id": "overall",
+            "mode": "text",
+            "explicit": false,
+            "available": true,
+            "reason": "隔离合成通道",
+            "plannedCalls": 1
+          }
+        ],
+        "totalCost": 1,
+        "unit": "本地合成单位"
+      }
+    },
+    "start": {
+      "key": "start",
+      "request": {
+        "op": "start",
+        "previewId": "61d40429-4b1c-4748-92c2-1da6000a8bbf",
+        "previewDigest": "2c1d10f16ad180eab54daa28c51b8fb3184e8d6a02f6945ebb4e40a689ff4c60",
+        "operationId": "065eb0e1-59a0-492b-999c-25d0ffd55739"
+      },
+      "reply": {
+        "ok": false,
+        "error": "预检无效，请重新预览"
+      }
+    },
+    "oldBatchCount": 0,
+    "newBatchCount": 0
+  }
+}
