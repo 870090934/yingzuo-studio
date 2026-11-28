@@ -1,0 +1,31 @@
+{
+  "candidate": "b701bba9dd2afc114bd2ef828011c1c3419bb72c",
+  "workerDigest": "a1777466bd4cab7e1946e62f144728ec14ecb92791d2b0ea838392b95a52eac1",
+  "uiDigest": "79a21f0fa93673f9af4f529778a813a6dbacbc1e3e417744e2062c03aef7eb64",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "revoke": {
+      "approvedBeforeChange": true,
+      "ok": false,
+      "error": "来源、授权或配方已变化，请重新预检",
+      "receipt": null
+    },
+    "parentBytes": {
+      "approvedBeforeChange": true,
+      "ok": false,
+      "error": "来源、授权或配方已变化，请重新预检",
+      "receipt": null
+    },
+    "unrelated": {
+      "approvedBeforeChange": true,
+      "ok": true,
+      "receipt": {
+        "batchId": "e916b4d4-055a-4af8-9155-271531aa8d8e",
+        "operationId": "host-confirm-unrelated"
+      }
+    }
+  },
+  "chromium": "148.0.7778.96"
+}

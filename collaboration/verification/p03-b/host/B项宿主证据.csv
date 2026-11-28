@@ -1,0 +1,15 @@
+编号,场景,证据路径,实测结论
+B01,图成文败后单独补文成功,evidence-b701bba/b-offline.json,原图两次读取 SHA-256 相同，三次独立本地用量
+B02,重试文字再次失败,evidence-b701bba/b-retry-fails.json,两条失败文字和原成功图片各自保留
+B03,幂等与原号,evidence-b701bba/b-offline.json,原号同摘要重放，原批完整相同，尝试仍为三次
+B04,五项身份错配,evidence-b701bba/b-offline.json,逐字段替换，五次确认均被拒绝且无操作回执；成功轨拒绝另见专业实测
+B05,交接待核对,evidence-b701bba/b-pending-cancel.json,取消登记不形成终态，待核尝试不允许重试
+B06,源图、配方或价格变化,evidence-b701bba/targets.tap.gz,实际使用的模板或源图并发变更时拒绝，无关模板变更通过；分别验证无效报价与变价
+B07,取消后迟到终态,../scope/evidence-b701bba/browser.json,运行中取消意图和随后真实成功都归同一尝试
+B08,丢回包按原号查,../scope/evidence-b701bba/browser.json,实际成功后丢回包，重开按原号查回，回包不跨批显示
+B09,双窗竞争和跨批迟到,../scope/evidence-b701bba/browser.json,前后两个窗口的确认各自返回真实结果，保留当前所选批次
+B10,部分失败刷新重开,../assets/evidence-b701bba/default.json,原图持续可解码，原编号、字节与已确认用量一致
+B11,缺失、待结算、已确认,../professional/b701bba/offline/offline/browser.json,按原批次逐个实际调用核对，结果与报价独立
+B12,受信入口与来源用途,evidence-b701bba/p03a.json,嵌入页面拒绝、缺源图与撤权拒绝；错误来源查号和发送用途另见资产分片
+B13,真实事务中止,evidence-b701bba/b-rollback.json,在操作号或结果 put 成功之后中止，前者七表回滚，后者保留原尝试和未知用量
+B14,整体、旧记录及关联回归,evidence-b701bba/p03a.json,P03 A 原样与替身、P11 L1/L2、P06 S0 四阶段独立记录
