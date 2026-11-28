@@ -97,6 +97,45 @@ async function shut(){await context.close();context=undefined;}
 const inspect=()=>ok('draft.legacy.inspect');
 const copy=(v,patch={})=>rpc('draft.legacy.saveCopy',{expectedDigest:v.digest,expectedRevision:v.revision,...patch});
 const original=fixtures[0].old;
+
+async function verifyCopyActivation(method){
+ await seedDraft(original);await reload();
+ const panel=page.locator('details').filter({has:page.locator('summary',{hasText:'旧稿与兼容副本'})}).first();
+ const save=panel.getByRole('button',{name:'另存兼容副本',exact:true});
+ const editor=page.getByRole('textbox',{name:'创作提示词',exact:true}).first();
+ await panel.locator('summary').click();await save.waitFor();
+ const text='编辑框直接另存 · '+method;
+ await editor.fill(text);
+ await page.locator('.draft-save-state').filter({hasText:'仅可另存兼容副本'}).first().waitFor();
+ assert.ok(await editor.evaluate(el=>el===document.activeElement));
+ const previous=await inspect();
+ await page.evaluate(()=>{
+  globalThis.activationEvents=[];
+  for(const event of ['pointerdown','pointerup','click','keydown'])
+   document.addEventListener(event,e=>{
+    if(e.target instanceof HTMLButtonElement&&e.target.hasAttribute('data-save-legacy-copy'))
+     globalThis.activationEvents.push([event,e.isTrusted,e.type==='keydown'?e.key:null]);
+   },true);
+ });
+ if(method==='mouse'){
+  await save.click();
+ }else{
+  for(let i=0;i<16&&!await save.evaluate(el=>el===document.activeElement);i++)await page.keyboard.press('Tab');
+  assert.ok(await save.evaluate(el=>el===document.activeElement),'Tab reaches the native save button');
+  assert.equal(await db('meta','get',key),undefined,'Tab alone does not activate save');
+  await page.keyboard.press(method);
+ }
+ await panel.getByText('兼容副本已保存，原稿保留。',{exact:true}).waitFor();
+ const events=await page.evaluate(()=>globalThis.activationEvents);
+ assert.ok(events.every(e=>e[1]));assert.equal(events.filter(e=>e[0]==='click').length,1);
+ assert.deepEqual(events.map(e=>e[0]),method==='mouse'?['pointerdown','pointerup','click']:['keydown','click']);
+ const stored=(await db('meta','get',key)).value;
+ assert.equal(stored.revision,1);assert.equal(stored.draft.prompt,text);assert.deepEqual(stored.base.draft,original);
+ assert.deepEqual(await readDraft(),original);
+ const stale=await copy(previous,{text:'旧修订再次写入'});assert.equal(stale.ok,false);assert.match(stale.error,/副本已变化/);
+ assert.deepEqual((await db('meta','get',key)).value,stored);await db('meta','delete',key);
+ return {method,events,revision:stored.revision,originalPreserved:true,staleRevisionRejected:true};
+}
 try{
  await open(old,'old-baseline');await seedDraft(original);
  const base=await ok('state');assert.deepEqual(base.draft,original);
@@ -120,6 +159,24 @@ try{
   report.cases.push({fixture:row.id,jsonBytesSha256:row.sha256,readsWrote:0,sourceAndCopyExact:true});
   await db('meta','delete',key);
  }
+ // Two independent trusted documents inspect the same revision before either writes.
+ await seedDraft(original);await reload();
+ const peer=await context.newPage();
+ try{
+  await peer.goto(page.url());
+  const peerInspect=await peer.evaluate(()=>chrome.runtime.sendMessage({portraitStudio:1,op:'draft.legacy.inspect'}));
+  const local=await inspect();assert.equal(peerInspect.ok,true);assert.equal(peerInspect.data.digest,local.digest);
+  assert.equal(peerInspect.data.revision,0);assert.equal(local.revision,0);
+  const receipts=await Promise.all([copy(local,{text:'标签甲'}),peer.evaluate(v=>chrome.runtime.sendMessage({portraitStudio:1,
+   op:'draft.legacy.saveCopy',expectedDigest:v.digest,expectedRevision:v.revision,text:'标签乙'}),peerInspect.data)]);
+  assert.equal(receipts.filter(r=>r.ok).length,1);assert.match(receipts.find(r=>!r.ok).error,/副本已变化/);
+  const winner=(await db('meta','get',key)).value;assert.equal(winner.revision,1);
+  assert.equal(winner.draft.prompt,receipts[0].ok?'标签甲':'标签乙');assert.deepEqual(await readDraft(),original);
+  report.concurrent={documents:2,expectedRevision:0,successes:1,staleRejected:1,finalRevision:1};
+  await db('meta','delete',key);
+ }finally{await peer.close();}
+ report.activation=[];
+ for(const method of ['mouse','Enter','Space'])report.activation.push(await verifyCopyActivation(method));
  await seedDraft(fixtures[1].old);await reload();
  const late={...job,id:'late-reverse',kind:'reverse',reversePrompt:'同图旧反推',resultIds:[]};
  await db('jobs','put',late);await reload();assert.deepEqual(await readDraft(),fixtures[1].old);

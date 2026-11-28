@@ -1,0 +1,94 @@
+{
+  "sourceCommit": "400bfb1eadd90234e695c94fe3cf270e16c01f8a",
+  "sourceBranch": "codex/p06-s0-legacy",
+  "unfixedProductCommit": "ef65e55cb5a9a16b32f299c2071959e8da6e1363",
+  "typecheck": "passed",
+  "build": "passed",
+  "targeted": {
+    "log": "400bfb1-target.tap",
+    "sha256": "34e93ee68056ff479a9895bdca52d479ab17134001f6029f7c0e371227074a1a",
+    "tests": 22,
+    "pass": 22,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "full": {
+    "log": "400bfb1-full.tap",
+    "sha256": "fbca7e212353755f508efbebf09da630da0ca85b48b908be409dce41f652e97e",
+    "tests": 814,
+    "pass": 814,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "path": "D:\\YingzuoStudio\\verification\\p06-s0\\ebefe426b50d4cde9e1f79f8eb7c61f6\\pointer-review",
+  "probeSha256": "99c9e7d31682b9325f3b475cc60caa00fef511873cffa775d2a098d4c2146644",
+  "browserResultSha256": "8e5224618c199753891b0a22220bbcaa42ae43273de689b3a4f6eca6251146b7",
+  "originalReviewerProbe": {
+    "firstClickSavedBefore": false,
+    "firstClickSavedAfter": true,
+    "beforeEvents": [
+      [
+        "pointerdown",
+        "BUTTON",
+        "另存兼容副本"
+      ],
+      [
+        "focusout",
+        "TEXTAREA",
+        "创作提示词"
+      ],
+      [
+        "pointerup",
+        "DETAILS",
+        "旧稿与兼容副本\n当前原稿\n  原稿\r\n第二行💡  \n另存兼容副本重新读取旧稿和副本"
+      ],
+      [
+        "click",
+        "DETAILS",
+        "旧稿与兼容副本\n当前原稿\n  原稿\r\n第二行💡  \n另存兼容副本重新读取旧稿和副本"
+      ]
+    ],
+    "afterEvents": [
+      [
+        "pointerdown",
+        "BUTTON",
+        "另存兼容副本"
+      ],
+      [
+        "focusout",
+        "TEXTAREA",
+        "创作提示词"
+      ],
+      [
+        "pointerup",
+        "BUTTON",
+        "另存兼容副本"
+      ],
+      [
+        "click",
+        "BUTTON",
+        "另存兼容副本"
+      ],
+      [
+        "focusout",
+        "BUTTON",
+        "另存兼容副本"
+      ]
+    ],
+    "beforeButtonTopCssPixels": {
+      "pointerdown": 491.984375,
+      "pointerup": 508.984375
+    },
+    "beforeScrollTopCssPixels": {
+      "pointerdown": 199,
+      "pointerup": 182
+    }
+  },
+  "browserArtifacts": {
+    "另存旧稿副本.png": "e0bd88a1c4005c8206a87b7867fda521316b7fc36bca7cb6e1ff74bd5413675d",
+    "回退后原稿与副本分叉.png": "9b579f07d4089ee18799d313dbf676cfea8ef4ad8caeafaf9cc6dcd6a75b963e"
+  },
+  "browserDirectory": "D:\\YingzuoStudio\\verification\\p06-s0\\ebefe426b50d4cde9e1f79f8eb7c61f6\\pointer-review\\chromium-GR2zpW"
+}
