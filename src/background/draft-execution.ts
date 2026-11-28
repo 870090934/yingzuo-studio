@@ -37,11 +37,11 @@ function validateChoice(c:ExecChoice,t:DraftBinding){
 interface Ticket {key:ExecutionKey;document:string;visit:()=>void;choice:ExecChoice;effective:string;source:string;signature:string;expiry:number;revision:number;basis:unknown}
 export class DraftExecution{
  private tickets=new Map<string,Ticket>();
- private previews=new Map<string,object>();
+ private previews=new Map<string,{document:string;id:string}>();
  constructor(private db:Store,private targets:DraftTargets,private jobs:JobManager,private policy?:ExecutionAdapter){}
  cancel(operationId:string,key:ExecutionKey,document:string){
   const id=opKey(operationId),ticket=this.tickets.get(id);
-  if(ticket?.document===document&&same(ticket.key,key)){this.tickets.delete(id);this.previews.delete(id);}
+  if(ticket?.document===document&&same(ticket.key,key)){this.tickets.delete(id);if(this.previews.get(document)?.id===id)this.previews.delete(document);}
  }
  private async resolve(target:DraftBinding,c:ExecChoice,document:string,visit:()=>void){
   validateChoice(c,target);
@@ -114,10 +114,14 @@ export class DraftExecution{
  async preview(i:ExecutionIntent,doc:string,v:()=>void,controls:Controls={}){
   const id=opKey(i.operationId);
   v();await this.targets.selectedRevision(i,doc,v);
-  for(const [k,t] of this.tickets)if(t.expiry<=Date.now()){this.tickets.delete(k);this.previews.delete(k);}
+  for(const [k,t] of this.tickets)if(t.expiry<=Date.now()){this.tickets.delete(k);if(this.previews.get(t.document)?.id===k)this.previews.delete(t.document);}
   const previous=this.tickets.get(id);
   if(previous&&previous.document!==doc)throw Error('DENIED');
-  const marker={};this.previews.set(id,marker);this.tickets.delete(id);
+  // A document has one pending execution confirmation. Supersede its in-flight preflight even if the replacement has a different operation number.
+  const marker={document:doc,id};
+  const prior=this.previews.get(doc);
+  if(prior)this.tickets.delete(prior.id);
+  this.previews.set(doc,marker);this.tickets.delete(id);
   validateSelection(i.selection);
   const t={draftId:i.draftId,draftRevision:i.expectedRevision,scope:i.scope};
   const choice={action:i.action,outputs:i.selection.outputs,shotIds:i.selection.shotIds,controls};
@@ -132,7 +136,7 @@ export class DraftExecution{
   const bindingId=crypto.randomUUID();
   const key={bindingId,bindingDigest:await executionDigest('binding-v1',{...basis,bindingId})};
   const signature=await executionDigest('intent-v1',i);
-  v();if(this.previews.get(id)!==marker)throw Error('STALE_PREFLIGHT');
+  v();if(this.previews.get(doc)!==marker)throw Error('STALE_PREFLIGHT');
   this.tickets.set(id,{key,document:doc,visit:v,choice,source:r.source,effective:r.effective,signature,expiry:expiresAtMs,revision:p.revision,basis:json({...basis,key})});
   return {dispatchable:true as const,basis:{...basis,key}};
  }
@@ -186,6 +190,6 @@ export class DraftExecution{
    else if(isSeries(i.scope))await this.jobs.createBoundShots(r.snapshots,bind);
    else await this.jobs.create({kind:'generate',forceNew:true},r.snapshots[0],[],bind);
   }catch(e){const replay=await existing();if(replay)return replay;throw e;}
-  this.tickets.delete(id);this.previews.delete(id);return receipt!;
+  this.tickets.delete(id);if(this.previews.get(doc)?.id===id)this.previews.delete(doc);return receipt!;
  }
 }

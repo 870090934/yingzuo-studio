@@ -77,6 +77,13 @@ test('canceling the preview invalidates the host ticket and leaves the queue emp
  await assert.rejects(ex.submit(i,key,doc,visit()),/STALE_PREFLIGHT/);
  assert.equal((await db.all('jobs')).length,0);
 });
+test('a later preflight in the same document supersedes a different pending operation',async()=>{
+ const {ex,doc,preview,visit}=await setup();
+ const first=await preview('older'),second=await preview('newer');
+ await assert.rejects(ex.submit(first.i,first.key,doc,visit()),/STALE_PREFLIGHT/);
+ ex.cancel(first.i.operationId,first.key,doc);
+ assert.equal((await ex.submit(second.i,second.key,doc,visit())).jobIds.length,1);
+});
 test('authority changed during an asynchronous row comparison rolls back all writes',async()=>{
  const db=new Store('late-authority-'+crypto.randomUUID());
  let permitted=true,started!:()=>void,resume!:()=>void;
