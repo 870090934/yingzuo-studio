@@ -9,6 +9,8 @@ import {blank} from '../src/shared/configurator';
 import {LookDraft,lookDraftId,type Ledger} from '../src/background/look-draft';
 import {Store} from '../src/background/store';
 import type {Asset,AssetMeta} from '../src/shared/types';
+import {digest} from '../src/background/look-owners';
+import {categoryIdentity} from '../src/shared/category-reverse-actions';
 import type {CategoryActionRow,CategoryActionSelections} from '../src/shared/category-reverse-actions';
 
 const scope='isolated-actions-ui';
@@ -44,7 +46,7 @@ async function harness(context:{existing?:boolean;isOfflineFixture?:boolean}={})
  return {db,workbench,outputs,actions:make(),make};
 }
 function row(o:CategoryOutput,selections:Partial<CategoryActionSelections>,revision=1):CategoryActionRow{
- return {outputId:o.outputId,outputRevision:o.outputRevision,outputSetId:o.outputSetId,track:o.track,
+ return {sourceId:o.sourceId,sourceRevision:o.sourceRevision,callId:o.callId,attemptId:o.attemptId,outputId:o.outputId,outputRevision:o.outputRevision,outputSetId:o.outputSetId,track:o.track,
   selections:{...allFalse,...selections},...(selections.referenceImage?{referenceTarget:{targetId:'white',targetRevision:revision}}:{}),
   ...(selections.adoptParameters?{parameterTarget:{targetId:'makeup_styling',targetRevision:revision,keys:['eyeliner']}}:{})};
 }
@@ -220,6 +222,7 @@ test('classified ZIP checks source closure and restores only archival relationsh
  const savedDraft=(await workbench.current())!.draft,assetId=savedDraft.inputs!.whiteId!;
  await assert.rejects(exportBackup(db,DEFAULT_PREFS),/缺少导出授权/);
  for(const result of [image,text])await db.put('meta',{id:categoryGrantId(result.outputId),value:{
+  bodyRights:result.text?{identity:categoryIdentity(result),digest:await digest(result.text),purposes:['save-with-asset']}:undefined,
   outputId:result.outputId,outputRevision:1,sourceId:source.id,sourceRevision:source.createdAt,grantRevision:2,scopes:[...grants,'modelSend']}});
  const bytes=await exportBackup(db,DEFAULT_PREFS);
  const archive=await readBackup(bytes);

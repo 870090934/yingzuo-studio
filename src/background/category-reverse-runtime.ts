@@ -1,3 +1,6 @@
+import {categoryIdentity,matchesCategoryIdentity} from '../shared/category-reverse-actions';
+import {digest as materialDigest} from './look-owners';
+import type {CategoryOutputGrant} from './category-reverse-actions';
 import {preparationPlan} from '../shared/preparation-snapshot';
 import {buildCategoryInstruction,validateCategoryText} from '../shared/category-reverse-professional';
 import {categoryReversePreview,projectCategoryTrace,type CategoryTraceProjection} from '../shared/category-reverse-preview';
@@ -5,7 +8,7 @@ import type {CategorySelection,CategoryBatch,CategoryAttempt,CategoryChild,Categ
 import type {Preferences,Template} from '../shared/types';
 import {ANALYSIS_FORMAT,parseVisualResult} from '../shared/visual-analysis';
 import type {Store} from './store';
-import {assertCategoryMaterialSend,canViewCategoryMaterialAsset,type CategoryImageMeta} from './category-reverse-actions';
+import {permitsBodyTrace,assertCategoryMaterialSend,canViewCategoryMaterialAsset,type CategoryImageMeta} from './category-reverse-actions';
 import type {ClassifiedAdapter,ClassifiedCall,ClassifiedReturn} from './category-reverse-adapter';
 
 const prefix='categoryReverse:v1:';
@@ -15,7 +18,7 @@ const lifetime=5*60_000;
 const hex=(buf:ArrayBuffer)=>Array.from(new Uint8Array(buf),b=>b.toString(16).padStart(2,'0')).join('');
 async function digest(value:string|Blob){return hex(await crypto.subtle.digest('SHA-256',typeof value==='string'?new TextEncoder().encode(value):await value.arrayBuffer()));}
 function requireId(value:string){if(typeof value!=='string'||!value.trim()||value.length>256)throw Error('无效的操作或记录编号');}
-type Grant='localPreview'|'catalogSave'|'currentReference'|'parameterAdopt'|'archiveExport';
+type Grant='localPreview'|'catalogSave'|'currentReference'|'parameterAdopt'|'archiveExport'|'modelSend';
 type TracePurpose='view'|'copy'|'save-with-asset';
 type TraceRights=Partial<Record<keyof CategoryTraceProjection['parts'],TracePurpose[]>>;
 export interface ClassifiedOutput {
@@ -131,23 +134,53 @@ export class CategoryReverseHost {
   return new Promise<T[]>((resolve,reject)=>{const req=db.transaction('meta').objectStore('meta').getAll(IDBKeyRange.bound(start,start+'\uffff'));
    req.onsuccess=()=>resolve((req.result as Meta[]).map(row=>row.value as T));req.onerror=()=>reject(req.error);});
  }
- async getOutput(id:string){
+ async getOutput(id:string,checks?:Checks){
+  const reader=planReader(this.db);
   const output=await this.read<ClassifiedOutput>('output',id);if(!output)return;
-  const row=await this.db.get('meta','category-reverse:grant:'+id);
-  const grant=row?.value as {outputId:string;outputRevision:number;sourceId:string;sourceRevision:string;grantRevision:number;scopes:Grant[];traceRights?:TraceRights;revoked?:boolean;expiresAt?:number}|undefined;
+  const row=await reader.get('meta','category-reverse:grant:'+id);
+  const grant=row?.value as CategoryOutputGrant|undefined;
   if(!grant||grant.revoked||output.outputId!==id||grant.outputId!==id||grant.outputRevision!==output.outputRevision||grant.sourceId!==output.sourceId||
      grant.sourceRevision!==output.sourceRevision||!Number.isSafeInteger(grant.grantRevision)||!Number.isSafeInteger(output.grantRevision)||grant.grantRevision<output.grantRevision||!Array.isArray(grant.scopes)||
      !grant.scopes.includes('localPreview')||(grant.expiresAt!==undefined&&grant.expiresAt<=Date.now()))return;
-  const current=await this.readableSource(output.sourceId).catch(()=>undefined);
+  const current=await this.readableSource(output.sourceId,reader).catch(()=>undefined);
   if(!current||current.deletedAt||await digest(current.blob)!==output.sourceRevision)return;
   const trace=structuredClone(output.trace);
+  if(trace&&trace.attemptId!==output.attemptId)trace.parts={};
+  const purposes:TracePurpose[]=['view','copy','save-with-asset'];
+  const body=grant.bodyRights;
+  const bodyPurposes:TracePurpose[]=[];
+  if(output.track==='text'&&output.categoryId!=='overall'&&typeof output.text==='string'){
+   const allowed=body===undefined?['view']:matchesCategoryIdentity(body?.identity,output)&&body.digest===await materialDigest(output.text)&&Array.isArray(body.purposes)?body.purposes:[];
+   for(const purpose of purposes){
+    if(!allowed.includes(purpose))continue;
+    if(permitsBodyTrace(output,grant,purpose))bodyPurposes.push(purpose);
+   }
+  }
+  if(checks){
+   const batchId=await this.read<string>('child',output.childId);
+   if(!batchId)throw Error('结果原尝试未记录');
+   const assertBatch=(r:BatchRecord|undefined)=>{
+    const child=r?.batch.children.find(c=>c.childId===output.childId);
+    const attempt=child?.attempts.find(a=>a.attemptId===output.attemptId);
+    if(r?.batch.sourceAssetId!==output.sourceId||r.frozen.sourceRevision!==output.sourceRevision||child?.outputSetId!==output.outputSetId||
+     child.categoryId!==output.categoryId||attempt?.callId!==output.callId||attempt.track!==output.track||attempt.outputId!==id||attempt.state!=='succeeded')throw Error('结果的原调用或尝试已变化');
+   };
+   assertBatch(await this.read<BatchRecord>('batch',batchId));
+   const rawStamp=JSON.stringify(output),imageDigest=output.image&&await digest(output.image);
+   checks.push(...reader.checks,{table:'meta',id:key('child',output.childId),update:live=>{if(live?.value!==batchId)throw Error('结果集合已变化');}},
+    {table:'meta',id:key('batch',batchId),update:live=>assertBatch(live?.value)},
+    {table:'meta',id:key('output',id),verifyContent:async live=>{
+     const record=live?.value as ClassifiedOutput|undefined;
+     if(!record||JSON.stringify(record)!==rawStamp||(record.image&&await digest(record.image))!==imageDigest)throw Error('原结果已变化，请重新核对');
+    }});
+  }
   for(const segment of Object.keys(trace?.parts??{}) as (keyof TraceRights)[]){
    const entry=trace.parts[segment];if(!entry?.disclosed)continue;
    for(const purpose of ['view','copy','save-with-asset'] as const){
     if(!grant.traceRights?.[segment]?.includes(purpose))delete entry.disclosed[purpose];
    }
   }
-  return {...output,trace,grantRevision:grant.grantRevision,grants:[...grant.scopes]};
+  return {...output,bodyPurposes,trace,grantRevision:grant.grantRevision,grants:[...grant.scopes]};
  }
  private remember(preview:Preview){for(const [id,p] of this.previews)if(p.expires<Date.now())this.previews.delete(id);this.previews.set(preview.id,preview);}
  private async plan(selection:CategorySelection){
@@ -249,11 +282,14 @@ export class CategoryReverseHost {
    else if(call.categoryId==='overall'){const parsed=parseVisualResult(result.raw??'');if(!result.raw?.trim()||(!parsed&&call.instruction.includes(ANALYSIS_FORMAT)))throw Error('整体反推正文无效');output.text=parsed?.prompt??result.raw;output.recipe=frozen.recipe;}
    else {const parsed=validateCategoryText(call.categoryId,result.raw??'',{originalInstruction:call.instruction,submittedPrompt:result.submittedPrompt});output.text=parsed.text;output.observations=parsed.observations;}
   }catch(e){output=undefined;result={...result,state:'failed',error:e instanceof Error?e.message:'输出格式无效'};}
+  const bodyRights=output?.track==='text'&&output.categoryId!=='overall'&&output.text?{
+   identity:categoryIdentity(output),digest:await materialDigest(output.text),purposes:['view','copy','save-with-asset']
+  }:undefined;
   try{await this.change(batchId,row=>{const a=this.find(row,childId,attemptId);if(a.state!=='running'&&a.state!=='pendingCheck')throw new AttemptFinished();
    a.state=result.state;recordMeasurement(a,result);if(result.error)a.error=result.error;else delete a.error;if(output)a.outputId=output.outputId;
   },output?[{table:'meta',value:{id:key('output',output.outputId),value:output}},{table:'meta',value:{id:'category-reverse:grant:'+output.outputId,value:{
    outputId:output.outputId,outputRevision:output.outputRevision,sourceId:output.sourceId,sourceRevision:output.sourceRevision,
-   grantRevision:output.grantRevision,scopes:output.grants,
+   grantRevision:output.grantRevision,scopes:output.grants,...(bodyRights?{bodyRights}:{}),
    traceRights:Object.fromEntries(Object.keys(output.trace.parts).map(segment=>[segment,['view','copy','save-with-asset']]))}}}]:[]);}catch(error){if(!(error instanceof AttemptFinished))throw error;}
  }
  private find(row:BatchRecord,childId:string,attemptId:string){const a=row.batch.children.find(c=>c.childId===childId)?.attempts.find(a=>a.attemptId===attemptId);if(!a)throw Error('尝试不存在');return a;}
@@ -342,6 +378,14 @@ export class CategoryReverseHost {
    throw error;
   }
  }
+ async readBody(identity:import('../shared/category-reverse-actions').CategoryOutputIdentity,purpose:unknown){
+  const checks:Checks=[];
+  const output=await this.getOutput(identity?.outputId,checks);
+  if(!output||output.categoryId==='overall'||output.track!=='text'||!matchesCategoryIdentity(identity,output)||
+     purpose!=='copy'||!output.bodyPurposes.includes('copy'))throw Error('当前无权复制该版分类正文');
+  await this.db.write(checks);
+  return {text:output.text!};
+ }
  async handle(req:CategoryDispatchRequest,scope?:string){
   switch(req?.op){
    case 'preview':return this.preview(req,scope,req.intentId);
@@ -382,11 +426,20 @@ export class CategoryReverseHost {
     const row=await this.record(record.batchId);if(req.sourceAssetId&&req.sourceAssetId!==row.batch.sourceAssetId)return null;
     try{await this.source(row.frozen,false);}catch{return null;}
     return {batchId:record.batchId,operationId:record.operationId};}
-   case 'output-read':{const record=await this.getOutput(req.outputId);if(!record||record.outputRevision!==req.outputRevision||record.sourceId!==req.sourceAssetId||!record.grants.includes('localPreview'))throw Error('该结果不可读取');
+   case 'output-read':{const purpose=req.purpose??'view';
+    if(!['view','copy','save-with-asset'].includes(purpose))throw Error('追溯用途无效');
+    const checks:Checks=[];
+    const record=await this.getOutput(req.outputId,req.identity?checks:undefined);if(!record||record.outputRevision!==req.outputRevision||record.sourceId!==req.sourceAssetId||!record.grants.includes('localPreview'))throw Error('该结果不可读取');
     const src=await this.db.get('assets',record.sourceId);if(!src||src.deletedAt)throw Error('来源已失效');
     if(req.purpose==='save-with-asset'&&!record.grants.includes('catalogSave'))throw Error('没有随素材保存的权限');
     let imageUrl:string|undefined;if(record.image&&(!req.purpose||req.purpose==='view')){const reader=new FileReader();imageUrl=await new Promise<string>((resolve,reject)=>{reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(reader.error);reader.readAsDataURL(record.image!);});}
-    return {text:!req.purpose||req.purpose==='view'?record.text:undefined,imageUrl,outputId:record.outputId,outputRevision:record.outputRevision,categoryId:record.categoryId,sourceId:record.sourceId,sourceName:record.sourceName,recipe:record.recipe,trace:projectCategoryTrace(record.trace,record.outputId,record.outputRevision,req.purpose??'view')};}
+    if(req.identity&&!matchesCategoryIdentity(req.identity,record))throw Error('所选结果已变化');
+    const trace=projectCategoryTrace(record.trace,record.outputId,record.outputRevision,purpose).map(part=>{
+     if(req.segment&&part.key!==req.segment||record.categoryId!=='overall'&&purpose==='copy'&&(!req.identity||!req.segment))return {...part,status:'restricted' as const,text:undefined};
+     return part;
+    });
+    await this.db.write(checks);
+    return {identity:categoryIdentity(record),text:!req.segment&&(!req.purpose||req.purpose==='view')&&(record.categoryId==='overall'||record.bodyPurposes.includes('view'))?record.text:undefined,imageUrl,outputId:record.outputId,outputRevision:record.outputRevision,categoryId:record.categoryId,sourceId:record.sourceId,sourceName:record.sourceName,recipe:record.recipe,trace};}
    default:throw Error('未知分类反推操作');
   }
  }

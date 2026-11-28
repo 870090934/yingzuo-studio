@@ -1,11 +1,11 @@
-import {useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import {projectCategoryTrace} from '../../shared/category-reverse-preview';
 import {categoryRequest,type Output} from './client';
 
 type Segments=ReturnType<typeof projectCategoryTrace>;
 type SegmentKey=Segments[number]['key'];
 type TracePurpose='view'|'copy';
-type Reader=(purpose:TracePurpose)=>Promise<Segments|undefined>;
+type Reader=(purpose:TracePurpose,segment?:SegmentKey)=>Promise<Segments|undefined>;
 const statusText={available:'可查看','legacy-missing':'未记录','not-returned':'未返回',unverifiable:'不可核实',restricted:'受限'} as const;
 
 export function CategoryTraceView({initial,read}:{
@@ -15,12 +15,15 @@ export function CategoryTraceView({initial,read}:{
   const [segments,setSegments]=useState<Segments|undefined>(initial);
   const [notice,setNotice]=useState('');
   const [busy,setBusy]=useState(false);
+  const generation=useRef(0);
+  useEffect(()=>()=>{generation.current++;},[]);
   const visible=segments??projectCategoryTrace(null,'',0,'view');
 
   async function open(){
-    if(!read||initial||busy)return;
+    if(!read)return;
+    const token=++generation.current;setSegments(undefined);
     setBusy(true);setNotice('');
-    try{setSegments(await read('view'));}
+    try{const next=await read('view');if(token===generation.current)setSegments(next);}
     catch(error){setNotice(error instanceof Error?error.message:'无法读取当前记录。');}
     finally{setBusy(false);}
   }
@@ -29,7 +32,8 @@ export function CategoryTraceView({initial,read}:{
     if(!read||busy)return;
     setBusy(true);setNotice('');
     try{
-      const current=await read('copy');
+      const token=generation.current;
+      const current=await read('copy',key);if(token!==generation.current)return;
       const part=current?.find(segment=>segment.key===key&&segment.status==='available');
       if(!part?.text){setNotice('当前无权复制此段。');return;}
       await navigator.clipboard.writeText(part.text);
@@ -38,7 +42,7 @@ export function CategoryTraceView({initial,read}:{
     finally{setBusy(false);}
   }
 
-  return <details onToggle={event=>{if(event.currentTarget.open)void open();}}>
+  return <details onToggle={event=>{if(event.currentTarget.open)void open();else{generation.current++;setSegments(undefined);setBusy(false);}}}>
     <summary>提示词查看</summary>
     {busy&&!segments&&<p role="status">正在读取…</p>}
     <dl className="metadata category-reverse-trace">{visible.map(part=><div key={part.key}>
@@ -54,13 +58,13 @@ export function CategoryTraceView({initial,read}:{
 
 export function CategoryOutputTrace({output,sourceAssetId}:{output:Output;sourceAssetId:string}){
   return <CategoryTraceView initial={output.trace??projectCategoryTrace(null,output.outputId,output.outputRevision,'view')}
-    read={async purpose=>(await categoryRequest<Output>({
-      op:'output-read',outputId:output.outputId,outputRevision:output.outputRevision,sourceAssetId,purpose,
+    read={async (purpose,segment)=>(await categoryRequest<Output>({
+      op:'output-read',outputId:output.outputId,outputRevision:output.outputRevision,sourceAssetId,purpose,segment,identity:output.categoryId==='overall'?undefined:output.identity,
     })).trace}/>;
 }
 
 export function CategoryAssetTrace({assetId,hasRecord}:{assetId:string;hasRecord:boolean}){
-  return <CategoryTraceView read={hasRecord?async purpose=>(await categoryRequest<
+  return <CategoryTraceView read={hasRecord?async (purpose,segment)=>(await categoryRequest<
     {outputId:string;outputRevision:number;sourceAssetId:string;trace:Segments}|null
-  >({op:'asset-trace',assetId,purpose}))?.trace:undefined}/>;
+  >({op:'asset-trace',assetId,purpose,segment}))?.trace:undefined}/>;
 }

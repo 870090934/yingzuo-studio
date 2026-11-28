@@ -4,6 +4,7 @@ export type {CategoryDispatchPreview as RunPreview,CategoryBatch as Batch,Catego
 import {rpc} from '../api';
 
 export interface Output {
+  identity?:import('../../shared/category-reverse-actions').CategoryOutputIdentity;
   categoryId:string;
   outputId:string;
   outputRevision:number;

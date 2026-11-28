@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
 import type {CategoryActionDiscovery,CategoryActionEffect,CategoryActionPreview,CategoryActionReceipt,CategoryActionRow,CategoryActionSelections} from '../../shared/category-reverse-actions';
 import {Modal} from '../common';
-import {categoryRequest,clearPending,operationKind,pendingOperations,receiptOperations,rememberReceipt,runOperation,type Attempt,type Output} from './client';
+import {categoryRequest,clearPending,newPreviewIntent,operationKind,pendingOperations,receiptOperations,rememberReceipt,runOperation,type Attempt,type Output} from './client';
 import {categoryLabels} from './CategoryReverseRuns';
 
 export interface ActionOutput {output:Output;outputSetId:string;track:Attempt['track']}
@@ -17,7 +17,7 @@ function describe(value:unknown){
 function EffectList({rows,completed=false}:{rows:CategoryActionEffect[];completed?:boolean}){
   return <ul className="category-reverse-effects">{rows.map(row=><li key={row.actionId}>
     <strong>{actionLabels[row.action]} · {completed&&row.status==='ready'?'已执行':effectLabels[row.status]??row.status}</strong>
-    {row.key&&<p>{row.key}</p>}
+    {row.targetId&&<p>目标 {row.targetId} · 修订 {row.targetRevision} {row.key??''}</p>}
     {(row.before!==undefined||row.after!==undefined)&&<p>{describe(row.before)} → {describe(row.after)}</p>}
     {row.reason&&<p>{row.reason}</p>}
   </li>)}</ul>;
@@ -37,6 +37,13 @@ export function CategoryReverseActions({sourceAssetId,outputs,removeOutput,onDra
   const [undoIds,setUndoIds]=useState<string[]>([]);
   const writing=useRef(false);
   const pendingScope=sourceAssetId+'|actions';
+  const intent=useRef<string|undefined>(undefined);
+  function invalidate(){
+    const previous=intent.current;intent.current=undefined;
+    if(previous)void categoryRequest({op:'invalidate-actions',intentId:previous}).catch(()=>{});
+  }
+  function dismiss(){invalidate();setReview(undefined);}
+  useEffect(()=>()=>invalidate(),[outputs]);
 
   useEffect(()=>{
     if(!outputs.length)return;
@@ -63,7 +70,7 @@ export function CategoryReverseActions({sourceAssetId,outputs,removeOutput,onDra
 
   function change(id:string,patch:Partial<Choice>){
     setChoices(values=>({...values,[id]:{...values[id],...patch}}));
-    setReview(undefined);
+    dismiss();
   }
 
   async function execute(request:()=>Promise<void>){
@@ -83,7 +90,8 @@ export function CategoryReverseActions({sourceAssetId,outputs,removeOutput,onDra
       if(Object.entries(selections).some(([key,selected])=>selected&&!discovery.actions[key as keyof CategoryActionSelections].available)){
         throw Error('所选权限或目标已变化，请重新读取可用处置。');
       }
-      const row:CategoryActionRow={outputSetId,outputId:output.outputId,outputRevision:output.outputRevision,track,selections};
+      if(!output.identity)throw Error('缺少原结果身份，请重新读取结果。');
+      const row:CategoryActionRow={...output.identity,outputSetId,outputId:output.outputId,outputRevision:output.outputRevision,track,selections};
       if(selections.referenceImage){
         const target=discovery.referenceTargets.find(item=>item.targetId===choice.referenceId);
         if(!target)throw Error('请先选择当前参考槽。');
@@ -97,12 +105,15 @@ export function CategoryReverseActions({sourceAssetId,outputs,removeOutput,onDra
       rows.push(row);
     }
     if(!rows.length)return;
-    const preview=await categoryRequest<CategoryActionPreview>({op:'preview-actions',rows});
+    const intentId=newPreviewIntent();intent.current=intentId;
+    const preview=await categoryRequest<CategoryActionPreview>({op:'preview-actions',rows,intentId});
+    if(intent.current!==intentId)return;
     setReview({kind:'confirm',preview});
   }
 
   async function submitReview(){
-    if(!review?.preview.canConfirm||!review.preview.previewId||!review.preview.previewDigest||pendingOperations(pendingScope).length)return;
+    if(!review?.preview.canConfirm||!review.preview.previewId||!review.preview.previewDigest)return;
+    if(pendingOperations(pendingScope).length){dismiss();setMessage('同一来源有处置待核对，请先查询原操作。');return;}
     const {previewId,previewDigest}=review.preview;
     const request=review.kind==='undo'?{op:'undo-actions',previewId,previewDigest,receiptId:review.receiptId}:
       {op:'confirm-actions',previewId,previewDigest};
@@ -113,12 +124,14 @@ export function CategoryReverseActions({sourceAssetId,outputs,removeOutput,onDra
 
   async function previewUndo(){
     if(!receipt||!undoIds.length)return;
-    const preview=await categoryRequest<CategoryActionPreview>({op:'preview-undo-actions',receiptId:receipt.receiptId,actionIds:undoIds});
+    const intentId=newPreviewIntent();intent.current=intentId;
+    const preview=await categoryRequest<CategoryActionPreview>({op:'preview-undo-actions',receiptId:receipt.receiptId,actionIds:undoIds,intentId});
+    if(intent.current!==intentId)return;
     setReview({kind:'undo',preview,receiptId:receipt.receiptId});
   }
 
   async function lookup(operationId:string){
-    const next=await categoryRequest<CategoryActionReceipt|null>({op:'query-operation',operationId});
+    const next=await categoryRequest<CategoryActionReceipt|null>({op:'query-operation',operationId,sourceAssetId});
     if(!next?.receiptId){setMessage('暂未取得原处置回执，仍待核对。');return;}
     rememberReceipt(pendingScope,operationId,operationKind(operationId)??(next.kind==='undo'?'undo-actions':'confirm-actions'));
     clearPending(operationId);
@@ -174,7 +187,7 @@ export function CategoryReverseActions({sourceAssetId,outputs,removeOutput,onDra
       </fieldset>;
     })}
     {outputs.length>0&&<div className="category-reverse-modes">
-      <button type="button" className="button" disabled={busy||loading} onClick={()=>{setReview(undefined);setRefresh(value=>value+1);}}>重新读取可用处置</button>
+      <button type="button" className="button" disabled={busy||loading} onClick={()=>{dismiss();setRefresh(value=>value+1);}}>重新读取可用处置</button>
       <button type="button" className="primary" disabled={busy||loading||!haveSelected||pending.length>0}
         onClick={()=>void execute(previewActions)}>预览所选处置差异</button>
     </div>}
@@ -198,7 +211,7 @@ export function CategoryReverseActions({sourceAssetId,outputs,removeOutput,onDra
         onClick={()=>void execute(previewUndo)}>预览撤销所选处置</button>}
     </section>}
     {message&&<p role="alert">{message}</p>}
-    {review&&<Modal title={review.kind==='undo'?'确认撤销所选处置':'确认所选处置'} wide onClose={()=>setReview(undefined)}>
+    {review&&<Modal title={review.kind==='undo'?'确认撤销所选处置':'确认所选处置'} wide onClose={dismiss}>
       <EffectList rows={review.preview.rows}/>
       {review.preview.issues.map(issue=><p key={issue}>{issue}</p>)}
       <button type="button" className="primary" disabled={busy||!review.preview.canConfirm}

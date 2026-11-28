@@ -1,4 +1,5 @@
 import type {CategoryAction,CategoryActionConfirmation,CategoryActionDiscovery,CategoryActionEffect,CategoryActionPreview,CategoryActionReceipt,CategoryActionRow} from '../shared/category-reverse-actions';
+import {categoryIdentity,matchesCategoryIdentity,type CategoryOutputIdentity} from '../shared/category-reverse-actions';
 import {effective} from '../shared/configurator';
 import type {Asset,AssetMeta,WorkbenchDraft} from '../shared/types';
 import {makeAsset,sha256} from './images';
@@ -8,7 +9,7 @@ import {applyCategoryFields,applyCategorySlot,assertCategorySlotWritable,categor
 import type {Store} from './store';
 
 export type {CategoryOutput,CategoryGrantScope} from './category-reverse-actions-targets';
-export type CategoryOutputGrant={outputId:string;outputRevision:number;sourceId:string;sourceRevision:string|number;grantRevision:number;scopes:CategoryGrantScope[];expiresAt?:number;revoked?:boolean;traceRights?:CategoryTraceRights};
+export type CategoryOutputGrant={outputId:string;outputRevision:number;sourceId:string;sourceRevision:string|number;grantRevision:number;scopes:CategoryGrantScope[];expiresAt?:number;revoked?:boolean;traceRights?:CategoryTraceRights;bodyRights?:{identity:CategoryOutputIdentity;digest:string;purposes:CategoryTracePurpose[]}};
 export const categoryGrantId=(id:string)=>'category-reverse:grant:'+id;
 export const categoryCatalogPrefix='category-reverse:material:';
 const operationKey=(id:string)=>'category-reverse:operation:'+id;
@@ -35,9 +36,9 @@ type OutputView={item:CategoryOutput;scopes:CategoryGrantScope[];grantRevision:n
  key:string;material?:CategoryMaterial;assetId?:string;fixture:boolean;checks:Checks};
 type Plan={kind:'confirm'|'undo';rows:CategoryActionEffect[];groups:Group[];checks:Checks;writes:Checks;
  draft?:WorkbenchDraft;ledger?:Ledger;materialRevisions:Record<string,number>;beforeDraft?:WorkbenchDraft;binding:unknown;outputVersions:Record<string,number>;undoOf?:string};
-type Stored={scope:string;signature:string;receipt:CategoryActionReceipt;groups:Group[];ledger?:{key:string;revision:number};
+type Stored={identities?:Record<string,CategoryOutputIdentity>;scope:string;signature:string;receipt:CategoryActionReceipt;groups:Group[];ledger?:{key:string;revision:number};
  beforeDraft?:WorkbenchDraft;materialRevisions:Record<string,number>;outputVersions:Record<string,number>};
-type Pending={scope:string;kind:Plan['kind'];digest:string;expiresAt:number;rows?:CategoryActionRow[];receiptId?:string;actionIds?:string[]};
+type Pending={document:string;intent?:string;scope:string;kind:Plan['kind'];digest:string;expiresAt:number;rows?:CategoryActionRow[];receiptId?:string;actionIds?:string[]};
 const stale=()=>Error('预览已失效，请重新发现目标并核对差异');
 const validId=(v:unknown):v is string=>typeof v==='string'&&/^[A-Za-z0-9_-]{1,128}$/.test(v);
 const revisionValid=(v:unknown):v is number=>Number.isSafeInteger(v)&&Number(v)>0;
@@ -84,6 +85,17 @@ export async function categoryMaterialTrace(db:Store,item:CategoryMaterial,purpo
   return allowed&&text?[[segment,text]]:[];
  }));
 }
+export function permitsBodyTrace(item:CategoryOutput,grant:CategoryOutputGrant,purpose:CategoryTracePurpose){
+ const text=item.text;
+ if(!text)return false;
+ return categoryTraceSegments.every(key=>{
+  const trace=item.trace,part=trace?.parts?.[key];
+  if(!part)return true;
+  const containsMarker=Object.values(part.disclosed??{}).some(value=>typeof value==='string'&&value.trim()&&text.includes(value));
+  return !containsMarker||!!(trace&&trace.outputId===item.outputId&&trace.outputRevision===item.outputRevision&&
+    trace.attemptId===item.attemptId&&part.attemptId===item.attemptId&&part.status==='available'&&grant.traceRights?.[key]?.includes(purpose)&&part.disclosed?.[purpose]);
+ });
+}
 function traceForSave(item:CategoryOutput,grant:CategoryOutputGrant|undefined):CategoryTraceText{
  const trace=item.trace;
  if(!trace||trace.outputId!==item.outputId||trace.outputRevision!==item.outputRevision||trace.attemptId!==item.attemptId)return {};
@@ -120,8 +132,25 @@ function checkRow(row:CategoryActionRow){
 
 export class CategoryReverseActions {
  private plans=new Map<string,Pending>();
+ private intents=new Map<string,{sequence:number;active:boolean}>();
+ invalidate(document:string,intent:string){
+  const n=Number(intent),last=this.intents.get(document);
+  if(!Number.isSafeInteger(n)||String(n)!==intent||Math.abs(n-this.now())>=300000||last&&last.sequence>n)return;
+  this.intents.set(document,{sequence:n,active:false});
+ }
+ private begin(document:string,intent?:string){
+  if(!intent)return;
+  const now=this.now(),n=Number(intent);
+  for(const [key,entry] of this.intents)if(now-entry.sequence>=300000)this.intents.delete(key);
+  if(!Number.isSafeInteger(n)||String(n)!==intent||Math.abs(n-now)>=300000||n<=(this.intents.get(document)?.sequence??0))throw stale();
+  this.intents.set(document,{sequence:n,active:true});
+ }
+ private active(document:string,intent?:string){
+  const entry=this.intents.get(document);
+  return !intent||entry?.active&&entry.sequence===Number(intent);
+ }
  private now:()=>number;
- constructor(private workbench:LookDraft,private getOutput:(id:string)=>Promise<CategoryOutput|undefined|null>,private config:Config={}){
+ constructor(private workbench:LookDraft,private getOutput:(id:string,checks?:Checks)=>Promise<CategoryOutput|undefined|null>,private config:Config={}){
   this.now=config.now??Date.now;
  }
  private get db(){return this.workbench.db;}
@@ -130,7 +159,8 @@ export class CategoryReverseActions {
  }
  private async output(id:string,revision?:number):Promise<OutputView>{
   if(!validId(id)||revision!==undefined&&!revisionValid(revision))throw Error('分类结果编号无效');
-  const item=await this.getOutput(id);
+  const authorityChecks:Checks=[];
+  const item=await this.getOutput(id,authorityChecks);
   if(!item||item.outputId!==id||revision!==undefined&&item.outputRevision!==revision||
    !revisionValid(item.outputRevision)||!validId(item.outputSetId)||!validId(item.sourceId)||!sourceRevisionValid(item.sourceRevision)||!categories.has(item.categoryId)||
    (item.track==='text'?typeof item.text!=='string'||!item.text.trim()||item.text.length>12000:
@@ -158,7 +188,7 @@ export class CategoryReverseActions {
   const outputDigest=await (item.track==='image'?sha256(new Uint8Array(await item.image!.arrayBuffer())):digest(item.text));
   if(material&&outputDigest!==material.digest)throw stale();
   return {item,scopes,grantRevision:live?grant!.grantRevision:fixtureGrant?item.grantRevision!:0,grantStamp,sourceStamp,key,material,assetId,fixture,trace,outputDigest,
-   checks:[this.check('assets',item.sourceId,sourceStamp),this.check('meta',key,existing),
+   checks:[...authorityChecks,this.check('assets',item.sourceId,sourceStamp),this.check('meta',key,existing),
     ...(assetId?[this.check('assets',assetId,classifiedAsset)]:[]),{table:'meta',id:grantId,update:current=>{
     if(!same(current,grantStamp)||live&&grant?.expiresAt!==undefined&&grant.expiresAt<=this.now())throw stale();
    }}]};
@@ -168,7 +198,7 @@ export class CategoryReverseActions {
    const reason=!view.scopes.includes(rights[key])?'当前结果无此用途授权':check;
    return reason?{available:false,reason}:{available:true};
   };
-  const saveAsset=valid('saveAsset'),requiresSave=!view.material?.listed;
+  const saveAsset=valid('saveAsset',view.item.track==='text'&&view.item.bodyPurposes&&!view.item.bodyPurposes.includes('save-with-asset')?'该版分类正文未获随材保存权限':undefined),requiresSave=!view.material?.listed;
   const referenceImage=valid('referenceImage',!state.slot?'没有已验证的图片参考目标':
    requiresSave&&!saveAsset.available?'仅引用的图片宿主尚未接通':undefined);
   return {saveAsset,referenceImage:referenceImage.available&&requiresSave?{...referenceImage,requiresSave:true,reason:'此结果须先保存或同时选择保存素材'}:referenceImage,
@@ -208,7 +238,7 @@ export class CategoryReverseActions {
    if(seen.has(row.outputId))throw Error('分类输出重复，请合并该项操作');
    seen.add(row.outputId);
    const view=await this.output(row.outputId,row.outputRevision);
-   if(row.outputSetId!==view.item.outputSetId||row.track!==view.item.track)throw stale();
+   if(!matchesCategoryIdentity(row,view.item))throw stale();
    const state=await readCategoryTargets(this.workbench,view.item,ledger);
    views.set(row.outputId,view);targets.set(row.outputId,state);
    checks.push(...view.checks,...state.checks);
@@ -220,6 +250,7 @@ export class CategoryReverseActions {
     const base:CategoryActionEffect={actionId,outputId:row.outputId,action,status:'ready'};
     if(!view.scopes.includes(rights[action])){rows.push({...base,status:'blocked',reason:'当前结果无此用途授权'});continue;}
     if(action==='saveAsset'){
+     if(view.item.track==='text'&&view.item.bodyPurposes&&!view.item.bodyPurposes.includes('save-with-asset')){rows.push({...base,status:'blocked',reason:'该版分类正文未获随材保存权限'});continue;}
      const before=!!view.material?.listed;
      const effect={...base,before:asValue(before),after:asValue(true),status:before?'already-present' as const:'ready' as const};
      rows.push(effect);
@@ -309,6 +340,17 @@ export class CategoryReverseActions {
    if(index>=0){if(block)list[index]=block;else list.splice(index,1);}else if(block)list.push(block);
    draft={...draft,inputs:{...inputs,parameters:list}};
   }
+  if(undo&&old){
+   const canonical=(d:WorkbenchDraft)=>{
+    const inputs={...categoryInputs({ledger,draft:d,checks:[]})};
+    if(!inputs.parameters?.length)delete inputs.parameters;
+    return inputs;
+   };
+   if(same(canonical(draft),canonical(old))){
+    if(old.inputs===undefined)delete draft.inputs;else draft.inputs=structuredClone(old.inputs);
+   }
+   if(!old.preparationJobs&&!Object.keys(draft.preparationJobs??{}).length)delete draft.preparationJobs;
+  }
   return draft;
  }
  private async materialize(view:OutputView,listed:boolean,plan:Plan){
@@ -357,6 +399,7 @@ export class CategoryReverseActions {
    if(await this.db.get('meta',uk)){row.status='blocked';row.reason='本组已经撤销';continue;}
    try{
     const view=views.get(row.outputId)??await this.output(row.outputId,original.outputVersions[row.outputId]);
+    if(original.identities&&!matchesCategoryIdentity(original.identities[row.outputId],view.item))throw stale();
     views.set(row.outputId,view);
     if(!view.scopes.includes(rights[row.action]))throw Error('当前用途已撤回');
     if(group.kind!=='catalog'&&(!original.ledger||!ledger||original.ledger.key!==ledger.creationKey||
@@ -382,7 +425,7 @@ export class CategoryReverseActions {
   return plan;
  }
  private signature(plan:Plan){return digest([plan.kind,plan.rows,plan.groups,plan.binding,plan.draft,plan.materialRevisions,plan.undoOf]);}
- private async previewPlan(plan:Plan,scope:string,payload:Pick<Pending,'rows'|'receiptId'|'actionIds'>):Promise<CategoryActionPreview>{
+ private async previewPlan(plan:Plan,scope:string,payload:Pick<Pending,'rows'|'receiptId'|'actionIds'>,document:string,intent?:string):Promise<CategoryActionPreview>{
   if(!scope)throw Error('分类处置上下文不可用');
   const issues=[...new Set(plan.rows.flatMap(row=>row.reason?[row.reason]:[]))];
   const canConfirm=plan.rows.length>0&&!plan.rows.some(row=>row.status==='blocked'||row.status==='conflict');
@@ -391,31 +434,44 @@ export class CategoryReverseActions {
   const now=this.now();
   for(const [id,p] of this.plans)if(p.expiresAt<=now)this.plans.delete(id);
   if(this.plans.size>=128)this.plans.delete(this.plans.keys().next().value!);
-  this.plans.set(previewId,{...structuredClone(payload),scope,kind:plan.kind,digest:previewDigest,expiresAt:now+5*60_000});
+  if(!this.active(document,intent))throw stale();
+  this.plans.set(previewId,{...structuredClone(payload),document,intent,scope,kind:plan.kind,digest:previewDigest,expiresAt:now+5*60_000});
   return {previewId,previewDigest,rows:plan.rows,canConfirm,issues};
  }
- async preview(rows:CategoryActionRow[],scope:string){return this.previewPlan(await this.planConfirm(rows),scope,{rows});}
- async previewUndo(receiptId:string,actionIds:string[],scope:string){return this.previewPlan(await this.planUndo(receiptId,actionIds,scope),scope,{receiptId,actionIds});}
+ async preview(rows:CategoryActionRow[],scope:string,document=scope,intent?:string){
+  this.begin(document,intent);
+  return this.previewPlan(await this.planConfirm(rows),scope,{rows},document,intent);
+ }
+ async previewUndo(receiptId:string,actionIds:string[],scope:string,document=scope,intent?:string){
+  this.begin(document,intent);
+  return this.previewPlan(await this.planUndo(receiptId,actionIds,scope),scope,{receiptId,actionIds},document,intent);
+ }
  private async readOperation(id:string){return (await this.db.get('meta',operationKey(id)))?.value as Stored|undefined;}
  private async findReceipt(id:string){return (await this.db.get('meta','category-reverse:receipt:'+id))?.value as Stored|undefined;}
- async query(operationId:string,scope:string):Promise<CategoryActionReceipt|null>{
+ async query(operationId:string,scope:string,sourceId?:string):Promise<CategoryActionReceipt|null>{
   if(!scope||!validId(operationId))throw Error('原操作编号无效');
   const found=await this.readOperation(operationId);
   if(!found||found.scope!==scope)return null;
   const receipt=structuredClone(found.receipt);
   for(const row of receipt.rows){
-   try{await this.output(row.outputId,found.outputVersions[row.outputId]);}
+   try{
+    const expected=found.identities?.[row.outputId];
+    if(sourceId&&expected&&sourceId!==expected.sourceId)return null;
+    const view=await this.output(row.outputId,found.outputVersions[row.outputId]);
+    if(sourceId&&sourceId!==view.item.sourceId)return null;
+    if(expected&&!matchesCategoryIdentity(expected,view.item)||!view.scopes.includes(rights[row.action]))throw stale();
+   }
    catch{delete row.before;delete row.after;delete row.key;delete row.targetId;delete row.targetRevision;delete row.reason;}
   }
   return receipt;
  }
- async confirm(req:CategoryActionConfirmation,scope:string,trustedApproved:boolean){
-  return this.commit(req,scope,trustedApproved,'confirm');
+ async confirm(req:CategoryActionConfirmation,scope:string,trustedApproved:boolean,document=scope){
+  return this.commit(req,scope,trustedApproved,'confirm',document);
  }
- async undo(req:CategoryActionConfirmation&{receiptId:string},scope:string,trustedApproved:boolean){
-  return this.commit(req,scope,trustedApproved,'undo',req.receiptId);
+ async undo(req:CategoryActionConfirmation&{receiptId:string},scope:string,trustedApproved:boolean,document=scope){
+  return this.commit(req,scope,trustedApproved,'undo',document,req.receiptId);
  }
- private async commit(req:CategoryActionConfirmation,scope:string,ticket:boolean,kind:Plan['kind'],receiptId?:string){
+ private async commit(req:CategoryActionConfirmation,scope:string,ticket:boolean,kind:Plan['kind'],document:string,receiptId?:string){
   if(!scope||!validId(req?.operationId)||!validId(req.previewId)||!/^[a-f0-9]{64}$/.test(req.previewDigest)||
     kind==='undo'&&!validId(receiptId))throw Error('分类确认参数无效');
   const signature=await digest([kind,req.previewId,req.previewDigest,receiptId]);
@@ -429,16 +485,18 @@ export class CategoryReverseActions {
   if(previous)return previous;
   if(ticket!==true)throw Error('此操作需要在工作台明确确认');
   const pending=this.plans.get(req.previewId);
-  if(!pending||pending.scope!==scope||pending.kind!==kind||pending.digest!==req.previewDigest||
+  if(!pending||pending.document!==document||!this.active(document,pending.intent)||pending.scope!==scope||pending.kind!==kind||pending.digest!==req.previewDigest||
    pending.expiresAt<=this.now()||pending.receiptId!==receiptId)throw stale();
   const plan=kind==='confirm'?await this.planConfirm(pending.rows!):await this.planUndo(receiptId!,pending.actionIds!,scope);
   if(await this.signature(plan)!==pending.digest||plan.rows.some(row=>row.status==='blocked'||row.status==='conflict'))throw stale();
   const receipt:CategoryActionReceipt={receiptId:crypto.randomUUID(),operationId:req.operationId,kind,rows:plan.rows};
   const changed=!!plan.draft&&!same(plan.draft,plan.beforeDraft);
-  const stored:Stored={scope,signature,receipt,groups:plan.groups,beforeDraft:plan.beforeDraft,materialRevisions:plan.materialRevisions,outputVersions:plan.outputVersions,
+  const identities=pending.rows?Object.fromEntries(pending.rows.filter(r=>actionKinds.some(k=>r.selections[k])).map(r=>[r.outputId,categoryIdentity(r)])):(await this.findReceipt(receiptId!))?.identities;
+  const stored:Stored={identities,scope,signature,receipt,groups:plan.groups,beforeDraft:plan.beforeDraft,materialRevisions:plan.materialRevisions,outputVersions:plan.outputVersions,
    ledger:plan.ledger?{key:plan.ledger.creationKey,revision:plan.ledger.revision+(changed?1:0)}:undefined};
   const writes:Checks=[...plan.checks,...plan.writes,this.check('meta',useKey(req.previewId),undefined),
    this.check('meta',operationKey(req.operationId),undefined)];
+  writes.push({table:'meta',id:useKey(req.previewId),update:()=>{},beforeCommit:()=>{if(!this.active(document,pending.intent)||pending.expiresAt<=this.now())throw stale();}});
   writes.push({table:'meta',value:{id:useKey(req.previewId),value:req.operationId}},
    {table:'meta',value:{id:operationKey(req.operationId),value:stored}},
    {table:'meta',value:{id:'category-reverse:receipt:'+receipt.receiptId,value:stored}});

@@ -8,8 +8,19 @@ export type CategoryTrack='text'|'image';
 export interface CategoryActionSelections {saveAsset:boolean;referenceImage:boolean;adoptParameters:boolean}
 export type CategoryAction=keyof CategoryActionSelections;
 export interface CategoryActionTarget {targetId:string;targetRevision:number}
-export interface CategoryActionRow {
- outputSetId:string;outputId:string;outputRevision:number;track:CategoryTrack;selections:CategoryActionSelections;
+export interface CategoryOutputIdentity {
+ outputId:string;outputSetId:string;sourceId:string;outputRevision:number;sourceRevision:string|number;
+ track:CategoryTrack;callId:string;attemptId:string;
+}
+export function categoryIdentity(item:CategoryOutputIdentity):CategoryOutputIdentity {
+ const {outputId,outputSetId,sourceId,outputRevision,sourceRevision,track,callId,attemptId}=item;
+ return {outputId,outputSetId,sourceId,outputRevision,sourceRevision,track,callId,attemptId};
+}
+export function matchesCategoryIdentity(request:CategoryOutputIdentity|undefined,item:CategoryOutputIdentity){
+ return !!request && Object.entries(categoryIdentity(item)).every(([key,value])=>value!==undefined&&request[key as keyof CategoryOutputIdentity]===value);
+}
+export interface CategoryActionRow extends CategoryOutputIdentity {
+ selections:CategoryActionSelections;
  referenceTarget?:CategoryActionTarget;parameterTarget?:CategoryActionTarget&{keys:string[]};
 }
 export interface CategoryActionAvailability {available:boolean;reason?:string;requiresSave?:boolean}

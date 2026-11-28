@@ -1,7 +1,8 @@
+import {matchesCategoryIdentity} from '../shared/category-reverse-actions';
 import type {AssetMeta} from '../shared/types';
 import {digest} from './look-owners';
 import {same} from './look-draft';
-import {categoryCatalogPrefix,categoryMaterialAllows,categoryMaterialKey,categoryMaterialTrace,type CategoryImageMeta,type CategoryMaterial} from './category-reverse-actions';
+import {categoryCatalogPrefix,permitsBodyTrace,categoryMaterialAllows,categoryMaterialKey,categoryGrantId,categoryMaterialTrace,type CategoryOutputGrant,type CategoryImageMeta,type CategoryMaterial} from './category-reverse-actions';
 import {categoryTraceSegments} from './category-reverse-actions-targets';
 import type {Store} from './store';
 
@@ -28,6 +29,15 @@ export async function collectCategoryArchive(db:Store,assets:AssetMeta[],full:bo
   if(!item.listed||!names.has(item.sourceId)||item.track==='image'&&(!item.assetId||!names.has(item.assetId))||
    id!==categoryMaterialKey(item.outputId,item.outputRevision)||!await categoryMaterialAllows(db,item,'archiveExport'))
    throw error('素材「'+(names.get(item.assetId??'')??item.outputId)+'」缺少导出授权或完整来源，请检查范围');
+  if(item.track==='text'){
+   const grant=(await db.get('meta',categoryGrantId(item.outputId)))?.value as CategoryOutputGrant|undefined;
+   const body=grant?.bodyRights;
+   const original=(await db.get('meta','categoryReverse:v1:output:'+item.outputId))?.value as import('./category-reverse-actions').CategoryOutput|undefined;
+   if(original&&(!matchesCategoryIdentity(item,original)||original.text!==item.originalText||!grant||!permitsBodyTrace(original,grant,'save-with-asset')))throw error('正文包含受限追溯内容');
+   if(!original&&Object.entries(item.trace??{}).some(([key,text])=>item.originalText?.includes(text)&&!grant?.traceRights?.[key as keyof NonNullable<CategoryMaterial['trace']>]?.includes('save-with-asset')))throw error('正文包含受限追溯内容');
+   if(!body||!matchesCategoryIdentity(body.identity,item)||body.digest!==item.digest||!body.purposes.includes('save-with-asset')||
+    await digest(item.originalText)!==body.digest)throw error('该版分类正文缺少随材保存权限');
+  }
   const trace=await categoryMaterialTrace(db,item,'save-with-asset');
   materials.push(Object.keys(trace).length?{...entry,trace,traceDigest:await digest(trace)}:entry);
  }

@@ -230,7 +230,7 @@ async function showColorStudio(sourceId?:string){
 }
 const categoryReverseHost=new CategoryReverseHost(store,prefs,categoryReverseAdapter);
 const categoryOverall=new CategoryOverall(store,workbench,id=>categoryReverseHost.getOutput(id));
-const categoryActions=new CategoryReverseActions(workbench,id=>categoryReverseHost.getOutput(id));
+const categoryActions=new CategoryReverseActions(workbench,(id,checks)=>categoryReverseHost.getOutput(id,checks));
 const referencePickers=new Map<string,{documentId:string;id:string}>();
 const referenceWindow=(sender:chrome.runtime.MessageSender)=>String(sender.tab?.id??'extension')+':'+String(sender.frameId??0);
 chrome.tabs.onRemoved.addListener(tabId=>{
@@ -318,11 +318,16 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
   const req=m.request;
   if(typeof req?.op!=='string')throw Error('缺少分类反推操作');
   const scope='categoryReverse:'+chrome.runtime.id;
+  const document=String(sender.documentId??sender.tab?.id);
+  if(req.op==='invalidate-actions'){categoryActions.invalidate(document,req.intentId);return true;}
+  if(req.op==='body-read')return categoryReverseHost.readBody(req.identity,req.purpose);
   if(req.op==='discover-actions')return categoryActions.discover(req.outputId,req.outputRevision);
-  if(req.op==='preview-actions')return categoryActions.preview(req.rows,scope);
-  if(req.op==='preview-undo-actions')return categoryActions.previewUndo(req.receiptId,req.actionIds,scope);
+  if(req.op==='preview-actions')return categoryActions.preview(req.rows,scope,document,req.intentId);
+  if(req.op==='preview-undo-actions')return categoryActions.previewUndo(req.receiptId,req.actionIds,scope,document,req.intentId);
   if(req.op==='confirm-actions'||req.op==='undo-actions'){
-   const receipt=req.op==='confirm-actions'?await categoryActions.confirm(req,scope,isTrustedAgentPage(sender)):await categoryActions.undo(req,scope,isTrustedAgentPage(sender));
+   let receipt;
+   try{receipt=req.op==='confirm-actions'?await categoryActions.confirm(req,scope,true,document):await categoryActions.undo(req,scope,true,document);}
+   catch(error){throw new CategoryOperationRejected(error instanceof Error?error.message:'处置事务中断');}
    await broadcast();return receipt;
   }
   if(req.op==='asset-trace'){
@@ -332,6 +337,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
    const material=(await store.get('meta',asset.categoryReverseMaterial.key))!.value as CategoryMaterial;
    const purpose=req.purpose??'view';if(!['view','copy','save-with-asset'].includes(purpose))throw Error('追溯用途无效');
    const parts=await categoryMaterialTrace(store,material,purpose);
+   if(purpose==='copy')for(const key of Object.keys(parts) as (keyof typeof parts)[])if(key!==req.segment)delete parts[key];
    const output=await categoryReverseHost.getOutput(material.outputId);
    const trace=projectCategoryTrace(output?.trace??null,material.outputId,material.outputRevision,purpose).map(r=>({...r,
     status:parts[r.key]?'available':material.trace?.[r.key]||r.status==='available'?'restricted':r.status,text:parts[r.key]}));
@@ -343,7 +349,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
    return result;
   }
   if(req.op==='query-operation'){
-   const actions=await categoryActions.query(req.operationId,scope);if(actions)return actions;
+   const actions=await categoryActions.query(req.operationId,scope,req.sourceAssetId);if(actions)return actions;
    const result=await categoryOverall.query(req.operationId);if(result)return result;
   }
   const result=await categoryReverseHost.handle(req,String(sender.documentId??sender.tab?.id));

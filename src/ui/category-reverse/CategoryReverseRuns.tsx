@@ -216,7 +216,13 @@ export function CategoryReverseRuns({sourceAssetId,view,refreshVersion,onChooseO
     {shown&&(<div className="category-reverse-shown" data-output-id={shown.outputId}>
       {shown.imageUrl&&/^data:image\/(?:jpeg|png|webp);base64,/i.test(shown.imageUrl)&&<img src={shown.imageUrl} alt="本次离线图片结果"/>}
       {shown.categoryId==='overall'?<CategoryOverallResult key={shown.outputId} output={shown} sourceAssetId={id} onDraftChanged={onDraftChanged}/>:
-        shown.text!==undefined&&<pre className="prompt-record">{shown.text}</pre>}
+        shown.identity?.track==='text'&&<><pre className="prompt-record">{shown.text??'此版正文受限'}</pre>
+          <button type="button" className="button small" disabled={busy} onClick={()=>void withBusy(async()=>{
+            const token=detailVersion.current;
+            const result=await categoryRequest<{text:string}>({op:'body-read',identity:shown.identity,purpose:'copy'});
+            if(detailVersion.current!==token)throw Error('所选结果已变化');
+            await navigator.clipboard.writeText(result.text);
+          })}>复制分类正文</button></>}
       {shown.categoryId!=='overall'&&<CategoryOutputTrace key={shown.outputId} output={shown} sourceAssetId={id}/>}
       {shown.categoryId!=='overall'&&opened&&onChooseOutput&&<button type="button" className="button small" disabled={busy}
         onClick={()=>onChooseOutput(opened)}>选择处置此结果</button>}

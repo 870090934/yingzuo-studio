@@ -49,4 +49,4 @@ export type CategoryDispatchRequest =
  | ({op:'preview-retry-one';intentId?:string} & CategoryRetryTarget)
  | {op:'invalidate-retry-preview';intentId:string}
  | ({op:'retry-one';previewDigest:string;operationId:string} & CategoryRetryTarget)
- | {op:'output-read';outputId:string;outputRevision:number;sourceAssetId:string;purpose?:'view'|'copy'|'save-with-asset'};
+ | {op:'output-read';outputId:string;outputRevision:number;sourceAssetId:string;identity?:import('./category-reverse-actions').CategoryOutputIdentity;segment?:'originalInstruction'|'submittedPrompt'|'returnedDescription';purpose?:'view'|'copy'|'save-with-asset'};

@@ -23,7 +23,7 @@ export interface CategoryOutputTrace {
 export interface CategoryOutput {
  outputId:string;outputRevision:number;outputSetId:string;track:CategoryTrack;categoryId:string;sourceId:string;
  sourceRevision:string|number;callId:string;attemptId:string;sourceName?:string;attemptSource?:string;
- text?:string;image?:Blob;observations?:unknown[];grantRevision?:number;grants?:CategoryGrantScope[];trace?:CategoryOutputTrace;
+ bodyPurposes?:CategoryTracePurpose[];text?:string;image?:Blob;observations?:unknown[];grantRevision?:number;grants?:CategoryGrantScope[];trace?:CategoryOutputTrace;
 }
 export type Checks=Parameters<Store['write']>[0];
 type Slot='white'|'sketch';
