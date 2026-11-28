@@ -39,7 +39,7 @@ export function previewRequest(sourceAssetId:string,input:CategoryPreviewInput,v
 const pendingKey='yingzuo.category-reverse-operation.';
 const receiptKey='yingzuo.category-reverse-receipt.';
 
-type JournalEntry={operationId:string;op:string};
+type JournalEntry={operationId:string;op:string;resultRevision?:number};
 
 function pendingScope(key:string){
   const value=localStorage.getItem(key);
@@ -59,10 +59,12 @@ export function operationKind(operationId:string){
   catch{return undefined;}
 }
 
-export function rememberReceipt(scope:string,operationId:string,op:string){
+export function rememberReceipt(scope:string,operationId:string,op:string,resultRevision?:unknown){
   try{
     const remaining=receiptOperations(scope).filter(item=>item.operationId!==operationId).slice(0,19);
-    localStorage.setItem(receiptKey+scope,JSON.stringify([{operationId,op},...remaining]));
+    const entry:JournalEntry={operationId,op};
+    if(typeof resultRevision==='number'&&Number.isSafeInteger(resultRevision)&&resultRevision>0)entry.resultRevision=resultRevision;
+    localStorage.setItem(receiptKey+scope,JSON.stringify([entry,...remaining]));
   }catch{/* The authoritative receipt still belongs to the original operation. */}
 }
 export function pendingOperations(sourceAssetId:string){
@@ -88,7 +90,10 @@ export async function runOperation<T>(sourceAssetId:string,operation:Record<stri
     throw error;
   }
   const op=typeof operation.op==='string'?operation.op:'';
-  if(op.endsWith('-overall')||op==='confirm-actions'||op==='undo-actions')rememberReceipt(sourceAssetId,operationId,op);
+  if(op.endsWith('-overall')||op==='confirm-actions'||op==='undo-actions'){
+    const revision=op.endsWith('-overall')&&result&&typeof result==='object'&&'resultRevision' in result?result.resultRevision:undefined;
+    rememberReceipt(sourceAssetId,operationId,op,revision);
+  }
   clearPending(operationId);
   return result;
 }

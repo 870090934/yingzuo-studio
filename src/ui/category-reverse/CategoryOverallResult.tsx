@@ -81,11 +81,11 @@ export function CategoryOverallResult({output,sourceAssetId,onDraftChanged}:{out
    previewDigest:review.diff.previewDigest,applyReceiptId:undo?receipt?.receiptId:undefined});
   if(token===visit.current)applyReceipt(r);
  }
- async function query(operationId:string,token:number){
-  const r=await categoryRequest<Receipt|null>({...request,resultRevision:pendingOverallVersion(operationId)??version,op:'query-operation',operationId,target,sourceAssetId});
+ async function query(operationId:string,token:number,receiptRevision?:number){
+  const r=await categoryRequest<Receipt|null>({...request,resultRevision:receiptRevision??pendingOverallVersion(operationId)??version,op:'query-operation',operationId,target,sourceAssetId});
   if(token!==visit.current)return;
   if(!r){setMessage('当前版本和目标下未查到原操作。');return;}
-  rememberReceipt(scope,operationId,operationKind(operationId)??r.op);clearPending(operationId);applyReceipt(r);
+  rememberReceipt(scope,operationId,operationKind(operationId)??r.op,r.resultRevision);clearPending(operationId);applyReceipt(r);
  }
  return <section className="category-reverse-overall">
   <p>冻结来源 {output.sourceName??'未记录'} · {sourceAssetId}</p>
@@ -120,7 +120,7 @@ export function CategoryOverallResult({output,sourceAssetId,onDraftChanged}:{out
   <button type="button" disabled={busy||!target||text===undefined||scratch!==undefined||!!pendingOperations(scope).length} onClick={()=>void act(t=>prepare(false,t))}>预览采用正文</button>
   {receipt?.changed&&<button type="button" disabled={busy} onClick={()=>void act(t=>prepare(true,t))}>预览撤销本次正文采用</button>}
   {pendingOperations(scope).map(op=><button type="button" key={op} onClick={()=>void act(t=>query(op,t))}>核对原正文操作 {op.slice(0,8)}</button>)}
-  {receiptOperations(scope).filter(r=>r.op!=='save-overall').map(r=><button type="button" key={r.operationId} onClick={()=>void act(t=>query(r.operationId,t))}>查看正文回执 {r.operationId.slice(0,8)}</button>)}
+  {receiptOperations(scope).filter(r=>r.op!=='save-overall').map(r=><button type="button" key={r.operationId} onClick={()=>void act(t=>query(r.operationId,t,r.resultRevision))}>查看正文回执 {r.operationId.slice(0,8)}</button>)}
   {receipt&&<p>采用回执 {receipt.receiptId}</p>}{message&&<p role="status">{message}</p>}
   {large&&text!==undefined&&<Modal title="阅读整体提示词" wide onClose={()=>setLarge(false)}><pre>{text}</pre></Modal>}
   {review&&<Modal title={review.undo?'确认撤销整体正文':'确认采用整体正文'} wide onClose={()=>invalidate()}>
