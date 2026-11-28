@@ -1,0 +1,46 @@
+✔ ordinary assets keep thumbnail, original preview and original download paths (32.0794ms)
+✔ classified thumbnails require local preview; archive or reference rights never enable individual downloads (7.3796ms)
+✔ classified read rejects superseded rights and a legacy source without stored bytes (2.7924ms)
+✔ asset read rechecks classified rights after reading the thumbnail (5.2708ms)
+✔ asset metadata writers apply fields to the current row and cannot resurrect purged assets (4.5731ms)
+✔ card saves keep old sources and cannot add a classified image or persist a purged source (4.3865ms)
+✔ ordinary draft reference guards reject a mixed selection even when the classified member has preview and reference grants (1.4942ms)
+✔ ordinary reference guards recheck current classification, recycle state and image bytes at commit (1.6187ms)
+✔ discovery and selection previews are zero-write, isolated from stale/send-active slots (30.4388ms)
+✔ an approved batch materializes separate image/text and uses original owner once, without enabling sending (63.8584ms)
+✔ a shared change cannot be undone through one source, and existing values have no undo ownership (17.6344ms)
+✔ changed locks, permissions and stale approvals cannot leave partial assets or replace a later draft (6.4369ms)
+✔ white and sketch targets use independent slots, and conflicting or locked keys write neither track (23.0575ms)
+✔ asset trace discloses only saved and still permitted segments and does not recreate missing records (28.2535ms)
+✔ reference permissions never grant model sending, and revocation redacts persisted history (30.1617ms)
+✔ classified ZIP checks source closure and restores only archival relationships with remapped copies (80.3033ms)
+✔ GA01–04/12 same session discusses, binds only a host plan, never takes authority from quoted or asset prose (29.714ms)
+✔ GA05/06 registry discovers real owners + special host, explicit gaps and injected future owner (2.2913ms)
+✔ GA07/08/10 metadata discovery, duplicate labels, exact revision export only (5.2682ms)
+✔ GA09 revision, expiry and workspace are rechecked after asynchronous fetch (5.4387ms)
+✔ GA07/08 image catalogue scope does not imply access to either of two same-name cards (1.493ms)
+✔ GA11 history stays bound to frozen snapshot instead of the current draft (6.1312ms)
+✔ GA13 real IDB transactions stay readonly incl. missing ledger; scoped blocks, shots and job fields (5.3525ms)
+✔ the built-in director is an independent versioned advisory configuration with registered knowledge (1.7316ms)
+✔ director read bindings resolve through the installed host with the current document and separate asset grant (27.6206ms)
+✔ the native text channel binds the frozen director instructions and submits only the explicit question (13.0059ms)
+✔ I02 rejects content/embedded/other-tool senders and never seeds an empty legacy draft (31.8758ms)
+✔ I03 saved template and user-confirmed subset use real G2; two windows preserve original receipt and CAS (68.4708ms)
+✔ saved template content or reference mask changed after preview invalidates adoption (8.7211ms)
+✔ legacy workbench selection exposes scoped metadata, identical names stay distinct, and reconnection revokes the prior document session (15.4565ms)
+✔ AG-02 versioned director lanes, scoped suggestions, explicit probe and single-use question never grant image execution (27.7773ms)
+✔ G-01 catalogue filters denied rows before matching names and counting either page (58.1866ms)
+✔ G-01 detail treats expired, missing, scope-only and reference-only assets like unknown IDs (25.417ms)
+✔ G-01 repeats live checks when the same session loses a permission or its recorded source (14.6799ms)
+✔ G-01 revalidates a look-ahead match and detail before returning them (24.1176ms)
+✔ G-01 compares exact source bytes when permission binds a content revision (4.5986ms)
+✔ G-01 local synthetic frames fail as a whole when an earlier exact row becomes unusable (6.2823ms)
+✔ G-01 first ordinary page stops scanning after one bounded batch and opens no image or rights transaction (14.2019ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7255.5485
