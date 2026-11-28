@@ -39,7 +39,7 @@ export async function compileParagraphOutput(db:Store,doc:ParagraphEditor,scope:
   if(!live||draftSignature(live.source)!==draftSignature(row.source))throw Error('SOURCE_STALE');
   if(row.currentText!==live.text)throw Error('SOURCE_UNMAPPED');
  }
- if(recipeId&&host.adoptedRecipe){
+ if(recipeId){
   // Exact adoption binds the workbench immediately, including drafts without a materialized recipe paragraph.
   await recipeContribution(host,recipeTemplate);
  }
@@ -81,7 +81,7 @@ export async function compileParagraphOutput(db:Store,doc:ParagraphEditor,scope:
  if(isSeries(scope)){request.batch='series';request.storyboard=host.draft.storyboard;if(scope.kind==='seriesShot')request.storyboardShotIds=[scope.shotId];}
  if(scope.kind==='localEdit'){request.operation='edit';request.parentCreationId=scope.creationId;request.modifications=text;request.mode='reference';}
  const excluded=new Set(doc.paragraphs.flatMap(p=>p.source.kind==='professional'&&(p.state!=='active'||!p.participates||doc.clearIntent)?[p.source.contributionKey]:[]));
- const boundRecipe=!!recipeId&&recipeRows.some(r=>r.source.kind==='recipe'&&r.source.contributionKey===recipeId);
+ const boundRecipe=!!recipeId;
  const effectiveTemplate=boundRecipe&&recipeTemplate?recipeForEmission(recipeTemplate,selected?.parameters??[],excluded):recipeTemplate;
  const effectiveTemplates=templates.map(t=>t===recipeTemplate&&effectiveTemplate?effectiveTemplate:t);
  const snapshots=request.storyboard?makeStoryboardSnapshots(request,cards,effectiveTemplates,host.prefs,creations,true):[makeSnapshot(request,cards,effectiveTemplates,host.prefs,creations,{budgetPreview:true})];

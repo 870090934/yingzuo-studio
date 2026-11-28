@@ -91,7 +91,8 @@ try {
  await ok(one,'portraitLook.open',{schema:2});
  async function setLight(enabled){
   const current=(await ok(one,'state')).draft;
-  const inputs={...current.inputs,recipe:true,parameters:enabled?[{id:'lighting',name:'光影',text:'账本光位'}]:[]};
+  // This paragraph-only fixture has no selected character. Preserve an existing explicit selection.
+  const inputs={identity:false,...current.inputs,recipe:true,parameters:enabled?[{id:'lighting',name:'光影',text:'账本光位'}]:[]};
   assert.ok((await ok(one,'draft.save',{...current,inputs,expectedDraft:current})).saved);
  }
  await setLight(true);

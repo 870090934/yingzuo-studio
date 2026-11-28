@@ -259,7 +259,7 @@ export class DraftTargets {
       const old=current.paragraphs.find(row=>row.paragraphId===p.paragraphId);
       if(old?.state==='active'&&old.participates&&!current.clearIntent&&equal(old.source,source))continue;
       const available=source.kind==='reverse'?[await this.reverseSource(d,scope,source.objectId,guards,false)]:source.kind==='recipe'?await recipe():(blocks??=await approved());
-      if(!available.some(item=>equal(item.source,source)))fail('SOURCE_STALE');
+      if(!available.some(item=>equal(item.source,source)&&(!p.mapping||equal(item.mapping,p.mapping))))fail('SOURCE_STALE');
      }
     }
    if(scope.kind==='seriesShot'&&original.before?.text===undefined&&!original.before?.editor){
