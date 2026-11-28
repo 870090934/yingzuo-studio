@@ -12,8 +12,8 @@ type PlanChoice={id:string;version:number;name:string};
 type Connection={session:InstalledAgentOpen;binding:string};
 const generationReason='助手生成暂不可用。当前没有可验证的报价及隔离通道。';
 
-export function WorkbenchCreativeAgent({plans,contextKey,prepare,focusGeneration}:{
-  plans:readonly PlanChoice[];contextKey:string;prepare():Promise<void>;focusGeneration():void;
+export function WorkbenchCreativeAgent({plans,contextKey,prepare,focusGeneration,onDraftAdvice}:{
+  onDraftAdvice?:(sessionId:string,entry:string)=>void;plans:readonly PlanChoice[];contextKey:string;prepare():Promise<void>;focusGeneration():void;
 }){
   const [connection,setConnection]=useState<Connection>();
   const [choice,setChoice]=useState('');
@@ -119,6 +119,8 @@ export function WorkbenchCreativeAgent({plans,contextKey,prepare,focusGeneration
             {pending?'正在处理会话…':connected?'更新本地会话':'连接本地助手'}
           </button>
           {session&&<button type="button" className="button" disabled={pending} onClick={()=>void close()}>结束本地会话</button>}
+          {connected&&onDraftAdvice&&<><button type="button" onClick={()=>onDraftAdvice(sessionId,'对话')}>与导演讨论创作草稿</button>
+           <button type="button" onClick={()=>onDraftAdvice(sessionId,'建议')}>查看创作草稿建议</button></>}
           <CodexConsultation/>
           <DirectorProfiles changed={()=>{setConnection(undefined);setDisconnected(true);}}/>
         </div>

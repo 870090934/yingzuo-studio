@@ -19,6 +19,7 @@ import {readDirectorCatalog} from './director-profiles';
 import {directorDefinitionKey} from '../shared/director-profiles';
 import {createCodexConsult} from './codex-consult';
 import {DraftTargets} from './draft-targets';
+import {DraftAdvisory} from './p06-advisory';
 import {createInstalledAgent,isTrustedAgentPage} from './installed-agent';
 import {CategoryReverseHost} from './category-reverse-runtime';
 import {categoryReverseAdapter} from './category-reverse-adapter';
@@ -112,6 +113,7 @@ const tokens=new Map<number,string>();
 const overlays=new OverlayStateStore(chrome.storage.local,chrome.storage.session);
 const drafts=new DraftStore(workbench);
 const draftTargets=new DraftTargets(store,()=>workbench.initialLedger());
+const draftAdvisory=new DraftAdvisory(draftTargets);
 const legacyDraftCopy=new LegacyDraftCopy(store,workbench,async()=>(await chrome.storage.local.get('draft')).draft as WorkbenchDraft|undefined);
 const professionalReverse=new ProfessionalReverseAdoption(workbench);
 function enqueueCurrent<T>(requests:CreateRequest[],run:()=>Promise<T>,preparation=false){
@@ -219,16 +221,28 @@ const categoryReverseHost=new CategoryReverseHost(store,prefs,categoryReverseAda
 const categoryOverall=new CategoryOverall(store,workbench,id=>categoryReverseHost.getOutput(id));
 const categoryActions=new CategoryReverseActions(workbench,id=>categoryReverseHost.getOutput(id));
 async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
+ if(m.op==='draft.advisory'||m.op==='agent.p06'){
+  if(!isTrustedAgentPage(sender))throw Error('DENIED');
+  const document=sender.documentId!,q=m.request;
+  if(typeof m.sessionId!=='string'||Object.keys(m).some(k=>!['op','portraitStudio','sessionId','request'].includes(k)))throw Error('INVALID_REQUEST');
+  if(m.op==='agent.p06')return draftAdvisory.tool(document,m.sessionId,q);
+  if(q?.op==='revoke'){draftAdvisory.revoke(document,m.sessionId);return true;}
+  const authority=installedAgent.draftAuthority(m.sessionId,sender);
+  if(q?.op==='grant')return draftAdvisory.grant(document,authority,q.target,q.paragraphIds,q.readText,q.suggest);
+  if(q?.op==='prepare')return draftAdvisory.prepare(document,m.sessionId,q.target,q.changeId,q.changes,q.undoOperationId);
+  throw Error('INVALID_REQUEST');
+ }
  const targetedFields=['target','draftId','draftTarget','scope','expectedRevision','operationId'];
  if(m.op==='draft.target'||(m.op==='draft.save'||m.op==='job.create')&&targetedFields.some(k=>Object.hasOwn(m,k)||m.request&&Object.hasOwn(m.request,k))){
   if(!isTrustedAgentPage(sender))throw Error('DENIED');
   const document=sender.documentId!;
-  if(m.op==='draft.target'&&m.request?.op==='close')return draftTargets.close(document);
+  if(m.op==='draft.target'&&m.request?.op==='close'){draftAdvisory.revoke(document);return draftTargets.close(document);}
   const visit=m.op==='draft.target'&&m.request?.op==='read'?draftTargets.beginRead(m.request.target,document):draftTargets.capture(document);
   await ready;
   if(m.op==='draft.target'){
    const q=m.request;
    switch(q?.op){
+    case 'cancelPreview':draftTargets.cancelPreview(document,q.previewId);return true;
     case 'list':return draftTargets.list();
     case 'create':return drafts.serialize(()=>draftTargets.create(q.operationId,q.name,q.scope,q.sourceId,visit));
     case 'read':return draftTargets.read(q.target,document,visit);

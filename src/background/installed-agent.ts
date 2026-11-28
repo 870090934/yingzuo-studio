@@ -1,5 +1,5 @@
 import {readDirectorCatalog,changeDirectorCatalog} from './director-profiles';
-import {directorDefinitionKey,directorKey,directorFacets} from '../shared/director-profiles';
+import {directorDefinitionKey,directorKey,directorFacets,initialDirectorCatalog,type DirectorCatalog} from '../shared/director-profiles';
 import rolePackage from '../shared/global-agent-professional/role-package.json';
 import {directorReasoningModels,unboundDirectorModels,type DirectorModels,type DirectorReasoningModel} from '../shared/director-models';
 import {EVOLINK_MODELS} from '../shared/evolink';
@@ -148,7 +148,17 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({}),bridge
   }finally{if(opening.get(key)===id)opening.delete(key);}
  }
 
- return {async handle(message:any,sender:chrome.runtime.MessageSender){
+ function draftAuthority(sessionId:string,sender:chrome.runtime.MessageSender){
+  const s=documents.get(documentKey(sender));
+  if(!s||s.id!==sessionId||!active(s))throw Error('DENIED');
+  const check=()=>{if(!active(s))throw Error('DENIED');};
+  const validate=(catalog:DirectorCatalog)=>{
+   check();if(directorDefinitionKey(catalog)!==s.roleKey||catalog.revision!==s.roleRevision)throw Error('DENIED');
+  };
+  return {sessionId,check,verify:async()=>validate(await readDirectorCatalog(db)),
+   guards:[{table:'meta' as const,id:'directorProfiles:v1',update:(row:{value:DirectorCatalog}|undefined)=>validate(row?.value??initialDirectorCatalog())}]};
+ }
+ return {draftAuthority,async handle(message:any,sender:chrome.runtime.MessageSender){
   const key=documentKey(sender),op=message.op;
   if(op==='agent.roles.list')return readDirectorCatalog(db);
   if(op==='agent.roles.change'){

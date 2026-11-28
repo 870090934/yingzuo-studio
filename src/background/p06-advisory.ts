@@ -1,0 +1,124 @@
+import {draftSignature} from '../shared/draft-comparison';
+import type {DraftBinding,DraftChange,DraftView} from '../shared/draft-target';
+import type {DraftParagraph} from '../shared/draft-paragraphs';
+import {draftToolNames,validAdviceRequest,type AdviceChange,type AdviceDelta,type AdviceSource} from '../shared/p06-advisory';
+import {getDirectorDraftGuidance} from '../shared/global-agent-professional/professional-contract';
+import type {DraftAuthority,DraftTargets} from './draft-targets';
+
+type Grant={ready:boolean;authority:DraftAuthority;target:DraftBinding;visit:()=>void;paragraphs:Set<string>;body:boolean;edit:boolean;
+ proposal?:{binding:DraftBinding;changes:AdviceChange[]}};
+const same=(a:unknown,b:unknown)=>draftSignature(a)===draftSignature(b);
+const binding=(v:DraftBinding):DraftBinding=>({draftId:v.draftId,draftRevision:v.draftRevision,scope:v.scope});
+const targetMatches=(a:DraftBinding,b:DraftBinding)=>a.draftId===b.draftId&&same(a.scope,b.scope);
+function denied():never{throw Error('DENIED');}
+function wireSource(p:DraftParagraph):AdviceSource{
+ const s=p.source;
+ if(!('objectId' in s))return {kind:s.kind};
+ return {kind:s.kind,owner:s.kind==='professional'?s.contributionKey:s.kind,objectId:s.objectId,version:s.version,contributionKey:s.contributionKey};
+}
+function outline(p:DraftParagraph){
+ return {paragraphId:p.paragraphId,paragraphRevision:p.paragraphRevision,source:wireSource(p),
+  layer:p.manuallyEdited?'manual':p.source.kind==='unknown'?'unknown':p.source.kind==='reverse'?'original':'generated',
+  syncLock:p.locked,included:p.participates&&p.state!=='removed'};
+}
+function delta(view:DraftView,g:Grant,c:AdviceChange,index:number):AdviceDelta{
+ const result:AdviceDelta={changeId:'change-'+(index+1),change:c,selectable:false};
+ const blocked=(reason:string)=>({...result,reason});
+ if(c.kind==='advisory'||c.kind==='ownerValue')return blocked('UNMAPPED');
+ if(!g.edit||!g.body)return blocked('PREVIEW_ONLY');
+ const editor=view.editor;
+ if(!editor||!editor.participates||editor.clearIntent||view.locked||editor.mode==='fullText')return blocked('LOCKED');
+ if(c.kind==='freeText'){
+  if(c.source.kind!=='manual'||editor.paragraphs.length||!c.text.trim())return blocked('PREVIEW_ONLY');
+  result.previousValue='';
+ }else{
+  const p=editor.paragraphs.find(p=>p.paragraphId===c.paragraphId&&g.paragraphs.has(p.paragraphId));
+  if(!p)return blocked('UNAVAILABLE');
+  if(!same(wireSource(p),c.source)||p.paragraphRevision!==c.expectedParagraphRevision)return blocked('STALE_SOURCE');
+  if(p.locked||p.manuallyEdited||p.state!=='active'||!p.participates)return blocked('LOCKED');
+  if(p.sourcePresent===false)return blocked('STALE_SOURCE');
+  // A mapped library field has its own writer. A text edit cannot claim its option or change its send mask.
+  if(p.source.kind==='professional'||p.source.kind==='recipe')return blocked('UNMAPPED');
+  result.previousValue=p.currentText;
+ }
+ result.nextValue=c.text;result.selectable=true;
+ if(view.scope.kind==='seriesGlobal')result.affectedShotIds=view.shots;
+ if(view.scope.kind==='seriesShot')result.affectedShotIds=[view.scope.shotId];
+ return result;
+}
+export class DraftAdvisory {
+ private grants=new Map<string,Grant>();
+ constructor(private targets:DraftTargets){}
+ revoke(document:string,sessionId?:string){
+  if(sessionId===undefined||this.grants.get(document)?.authority.sessionId===sessionId)this.grants.delete(document);
+ }
+ async grant(document:string,authority:DraftAuthority,target:DraftBinding,ids:string[],body:boolean,edit:boolean,visit=this.targets.capture(document)){
+  this.revoke(document);
+  if(!Array.isArray(ids)||ids.length>200||typeof body!=='boolean'||typeof edit!=='boolean'||edit&&!body)denied();
+  const grant:Grant={ready:false,authority,target:binding(target),visit,paragraphs:new Set(ids),body,edit};
+  this.grants.set(document,grant);
+  try{
+   const view=await this.inspect(document,grant,target);
+   if(view.draftRevision!==target.draftRevision||ids.some(id=>!view.editor?.paragraphs.some(p=>p.paragraphId===id)))denied();
+   grant.ready=true;return getDirectorDraftGuidance(this.ops(grant));
+  }catch(error){if(this.grants.get(document)===grant)this.grants.delete(document);throw error;}
+ }
+ private ops(g:Grant){return g.edit?draftToolNames:['p06.readDraft'];}
+ private live(document:string,g:Grant){
+  g.visit();g.authority.check();if(this.grants.get(document)!==g)denied();
+ }
+ private async inspect(document:string,g:Grant,t:DraftBinding){
+  if(!targetMatches(g.target,t))denied();this.live(document,g);
+  const view=await this.targets.inspectSelected(t,document,g.visit);
+  await g.authority.verify();this.live(document,g);return view;
+ }
+ async tool(document:string,sessionId:string,input:unknown){
+  if(!validAdviceRequest(input))throw Error('INVALID_REQUEST');
+  const q=input,op=q.op;
+  const unavailable=(reason:string)=>({op,status:'unavailable' as const,reason});
+  const g=this.grants.get(document);
+  if(!g?.ready||sessionId!==g.authority.sessionId||!this.ops(g).includes(op))return unavailable('UNAVAILABLE');
+  try{
+   const t=binding(q),v=await this.inspect(document,g,t);
+   if(op==='p06.checkOperation'){
+    const found=await this.targets.check(q.operationId,t,sessionId);this.live(document,g);await g.authority.verify();this.live(document,g);
+    return found.state==='recorded'?{op,status:'recorded',...t,operationId:q.operationId,currentRevision:v.draftRevision,
+     outcome:found.receipt.kind==='undo'?'undone':'applied'}:unavailable('UNKNOWN');
+   }
+   if(q.draftRevision!==v.draftRevision)return unavailable('STALE_DRAFT');
+   if(op==='p06.readDraft'){
+    const rows=(v.editor?.paragraphs??[]).filter(p=>g.paragraphs.has(p.paragraphId));
+    if(q.view==='outline')return {op,status:'ready',...t,projection:{view:q.view,paragraphs:rows.map(outline)}};
+    const p=rows.find(p=>p.paragraphId===q.paragraphId);
+    if(q.view!=='paragraph'||!p||!g.body)return unavailable('UNAVAILABLE');
+    return {op,status:'ready',...t,projection:{view:q.view,paragraph:{...outline(p),text:p.currentText}}};
+   }
+   if(op==='p06.propose'){g.proposal={binding:t,changes:structuredClone(q.changes)};return {op,status:'advisory',...t,changes:q.changes};}
+   if(q.expectedRevision!==v.draftRevision)return unavailable('STALE_DRAFT');
+   const deltas=q.changes.map((c,i)=>delta(v,g,c,i));
+   return {op,status:'preview',...t,expectedRevision:q.expectedRevision,capability:deltas.some(d=>d.selectable)?'trustedConfirm':'previewOnly',deltas};
+  }catch{return unavailable('UNAVAILABLE');}
+ }
+ async prepare(document:string,sessionId:string,t:DraftBinding,changeId:string,expected:AdviceChange[],undoOperationId?:string){
+  const g=this.grants.get(document);if(!g?.ready||sessionId!==g.authority.sessionId||!g.edit)denied();
+  const v=await this.inspect(document,g,t);
+  if(v.draftRevision!==t.draftRevision)throw Error('STALE_DRAFT');
+  const proposal=g.proposal;
+  let change:DraftChange;
+  if(undoOperationId){
+   if((await this.targets.check(undoOperationId,t,sessionId)).state!=='recorded')denied();
+   change={kind:'undo',originalOperationId:undoOperationId};
+  }else{
+   if(!proposal||!same(proposal.binding,t)||!same(proposal.changes,expected))throw Error('STALE_PREVIEW');
+   const row=proposal.changes.map((c,i)=>delta(v,g,c,i)).find(d=>d.changeId===changeId);
+   if(!row?.selectable)denied();
+   const c=row.change;
+   if(c.kind==='paragraphText')change={kind:'paragraph',intent:{action:'edit',paragraphId:c.paragraphId,expectedRevision:c.expectedParagraphRevision,text:c.text}};
+   else if(c.kind==='freeText')change={kind:'paragraph',intent:{action:'insert',text:c.text}};
+   else return denied();
+  }
+  const check=()=>{this.live(document,g);if(!undoOperationId&&g.proposal!==proposal)throw Error('STALE_PREVIEW');};
+  const authority={...g.authority,check};check();
+  return this.targets.preview(t,change,document,check,authority);
+ }
+}

@@ -17,8 +17,9 @@ import type {Store} from './store';
 type Writes=Parameters<Store['write']>[0];
 type Cell={editor?:ParagraphEditor;text?:string;locked?:boolean;textOwner?:string;lockOwner?:string};
 interface RecordDraft {id:string;revision:number;name:string;scope:DraftScope;sourceId?:string;sourceVersion?:number;ledgerId?:string;cells:Record<string,Cell>}
-interface RecordOp {receipt:DraftReceipt;signature:string;before?:Cell;editorBefore?:ParagraphEditor;editorAfter?:ParagraphEditor;field?:'text'|'locked'}
-interface Plan {view:DraftPreview;document:string;expires:number;identity:string}
+interface RecordOp {adviceSessionId?:string;receipt:DraftReceipt;signature:string;before?:Cell;editorBefore?:ParagraphEditor;editorAfter?:ParagraphEditor;field?:'text'|'locked'}
+export interface DraftAuthority {sessionId:string;check:()=>void;verify:()=>Promise<void>;guards:Writes}
+interface Plan {authority?:DraftAuthority;view:DraftPreview;document:string;expires:number;identity:string}
 const draftKey=(id:string)=>'p06:s1:draft:'+id;
 const opKey=(id:string)=>'p06:s1:op:'+id;
 const equal=(a:unknown,b:unknown)=>draftSignature(a)===draftSignature(b);
@@ -64,6 +65,8 @@ function currentEditor(d:RecordDraft,scope:DraftScope):ParagraphEditor{
 
 export class DraftTargets {
  private previews=new Map<string,Plan>();
+ private adviceReceipts=new Map<string,{document:string;authority:DraftAuthority}>();
+ cancelPreview(document:string,id:string){if(this.previews.get(id)?.document===document)this.previews.delete(id);}
  private active=new Map<string,{key:string;verified:boolean}>();
  constructor(private db:Store,private initialLedger:()=>Promise<Ledger>){}
  private async row(draftId:string){
@@ -162,7 +165,11 @@ export class DraftTargets {
    editor:currentEditor(d,scope),text:editorText(currentEditor(d,scope)),inherited:scope.kind==='seriesShot'&&c.text===undefined&&!c.editor,
    history:history.map(j=>({jobId:j.id,draftRevision:j.draftTarget!.draftRevision,status:j.status}))};
  }
- close(document:string){this.active.delete(document);for(const [k,p] of this.previews)if(p.document===document)this.previews.delete(k);}
+ close(document:string){for(const [id,r] of this.adviceReceipts)if(r.document===document)this.adviceReceipts.delete(id);this.active.delete(document);for(const [k,p] of this.previews)if(p.document===document)this.previews.delete(k);}
+ async inspectSelected(target:DraftTarget,document:string,visit=this.capture(document)){
+  visit();this.selected(target,document);
+  const result=await this.read(target,undefined,visit);visit();this.selected(target,document);return result;
+ }
  private selected(target:DraftTarget,document:string){const selection=this.active.get(document);if(!selection?.verified||selection.key!==draftSignature({draftId:target.draftId,scope:target.scope}))fail('SCOPE_MISMATCH');return selection;}
  private async approvedBlocks(d:RecordDraft,scope:DraftScope,guards:Writes,bound:{ledgerId:string;revision:number}[]):Promise<Contribution[]>{
   if(scope.kind==='localEdit')fail('SOURCE_UNMAPPED');
@@ -234,7 +241,7 @@ export class DraftTargets {
   if(originalLedger?.revision!==currentLedger?.revision||ledgerId!==currentLedger?.creationKey||!equal(host.draft,currentHost.draft)||!equal(host.prefs,currentHost.prefs))fail('SOURCE_STALE');
   const latest=await this.row(target.draftId);await this.sourceGuards(latest,scope);visit();if(latest.revision!==d.revision)fail('STALE_DRAFT');return result;
  }
- private async effect(binding:DraftBinding,change:DraftChange,seed:string){
+ private async effect(binding:DraftBinding,change:DraftChange,seed:string,authority?:DraftAuthority){
   validateChange(change);const scope=scopeOf(binding.scope),d=await this.row(binding.draftId);
   const {guards}=await this.sourceGuards(d,scope);
   const sourceBasis:{ledgerId:string;revision:number}[]=[];
@@ -248,6 +255,7 @@ export class DraftTargets {
    const original=await this.operation(change.originalOperationId);
    if(!original||original.receipt.kind!=='confirm'||!original.field||!original.receipt.changed||
     original.receipt.draftId!==d.id||!equal(original.receipt.scope,scope))fail('UNDO_UNAVAILABLE');
+   if(original.adviceSessionId&&original.adviceSessionId!==authority?.sessionId)fail('DENIED');
    field=original.field;const latest=cell[field==='text'?'textOwner':'lockOwner']===change.originalOperationId;
    if(original.editorBefore&&original.editorAfter){
     editor=undoParagraph(original.editorBefore,original.editorAfter,current,d.revision+1,latest);
@@ -276,6 +284,11 @@ export class DraftTargets {
   else if(change.kind==='paragraph'){
    const a=change.intent;
    if((inherited||cell.locked)&&['sync','syncProfessional','syncRecipe','adoptReverse','restoreAuto'].includes(a.action))fail('LOCKED');
+   if(authority&&a.action==='edit'){
+    const p=current.paragraphs.find(row=>row.paragraphId===a.paragraphId);
+    if(!p||p.locked||p.manuallyEdited||!p.participates||p.state!=='active'||current.clearIntent||cell.locked||inherited)fail('LOCKED');
+    if(p.source.kind==='reverse'&&!equal((await this.reverseSource(d,scope,p.source.objectId,guards,false)).source,p.source))fail('SOURCE_STALE');
+   }
    let sources:Contribution[]|undefined;
    if(a.action==='syncProfessional')sources=await approved();
    if(a.action==='sync')sources=(await approved()).filter(b=>['lighting','camera_variation'].includes(b.source.contributionKey));
@@ -311,10 +324,10 @@ export class DraftTargets {
   if(scope.kind==='seriesGlobal'&&field==='text'&&Object.entries(d.cells).some(([k,c])=>k.startsWith('shot:')&&c.text===undefined&&!c.editor&&c.locked))fail('LOCKED');
   return {d,cell,scope,guards,field,after,editor,sourceBasis};
  }
- async preview(binding:DraftBinding,change:DraftChange,document:string,checkVisit=this.capture(document)){
+ async preview(binding:DraftBinding,change:DraftChange,document:string,checkVisit=this.capture(document),authority?:DraftAuthority){
   checkVisit();
   if(!binding||Object.keys(binding).sort().join(',')!=='draftId,draftRevision,scope'||!Number.isSafeInteger(binding.draftRevision))fail('INVALID_REQUEST');
-  const selection=this.selected(binding,document);const previewId=crypto.randomUUID();const e=await this.effect(binding,change,previewId);
+  const selection=this.selected(binding,document);const previewId=crypto.randomUUID();const e=await this.effect(binding,change,previewId,authority);
   const before=e.field==='locked'?!!e.cell.locked:editorText(currentEditor(e.d,e.scope));
   const identity=draftSignature({binding,change,cell:e.cell,after:e.after,editor:e.editor,sourceBasis:e.sourceBasis})!;
   const previewDigest=await sha256(new TextEncoder().encode(identity));
@@ -322,34 +335,44 @@ export class DraftTargets {
    previewId,previewDigest};
   for(const [k,p] of this.previews)if(p.expires<=Date.now())this.previews.delete(k);
   if(this.active.get(document)!==selection)fail('SCOPE_MISMATCH');
-  this.previews.set(previewId,{view,document,identity,expires:Date.now()+300000});return view;
+  authority?.check();this.previews.set(previewId,{authority,view,document,identity,expires:Date.now()+300000});return view;
  }
  async confirm(binding:DraftBinding,previewId:string,previewDigest:string,operationId:string,document:string,checkVisit=this.capture(document)){
   id(operationId);const signature=draftSignature({binding,previewId,previewDigest})!;
-  const old=await this.operation(operationId);if(old)return this.replay(old,signature);
+  const old=await this.operation(operationId);
+  if(old){
+   if(old.adviceSessionId){
+    const known=this.adviceReceipts.get(operationId);
+    if(!known||known.document!==document||known.authority.sessionId!==old.adviceSessionId)fail('DENIED');
+    await known.authority.verify();known.authority.check();checkVisit();this.selected(binding,document);
+   }
+   return this.replay(old,signature);
+  }
   checkVisit();this.selected(binding,document);
   const plan=this.previews.get(previewId);if(!plan||plan.document!==document||plan.expires<=Date.now()||
    plan.view.previewDigest!==previewDigest||plan.view.draftId!==binding.draftId||!equal(plan.view.scope,binding.scope)||plan.view.draftRevision!==binding.draftRevision)fail('STALE_PREVIEW');
-  const e=await this.effect(binding,plan.view.change,previewId);
+  await plan.authority?.verify();
+  const e=await this.effect(binding,plan.view.change,previewId,plan.authority);
   if(draftSignature({binding,change:plan.view.change,cell:e.cell,after:e.after,editor:e.editor,sourceBasis:e.sourceBasis})!==plan.identity)fail('STALE_PREVIEW');
   checkVisit();this.selected(binding,document);
   if(e.editor?.paragraphs.some(p=>p.participates&&p.state==='active'&&p.mapping?.fields.some(f=>f.decision==='choose'||f.decision==='blocked')))fail('CONTRIBUTION_CONFLICT');
   const changed=e.field==='locked'?!!e.cell.locked!==!!e.after:e.editor?!equal(currentEditor(e.d,e.scope),e.editor):e.cell.text!==e.after||!!e.cell.editor;
   const receipt:DraftReceipt={...binding,operationId,...(plan.view.change.kind==='undo'?{originalOperationId:plan.view.change.originalOperationId}:{}),kind:plan.view.change.kind==='undo'?'undo':'confirm',draftRevision:e.d.revision+(changed?1:0),changed};
-  const writes:Writes=[...e.guards,this.guardDraft(e.d),{table:'meta',id:'p06:s1:used:'+previewId,update:r=>{
-   checkVisit();this.selected(binding,document);if(r||plan.expires<=Date.now()||this.previews.get(previewId)!==plan)fail('STALE_PREVIEW');return {id:'p06:s1:used:'+previewId,value:operationId};}}];
+  const writes:Writes=[...(plan.authority?.guards??[]),...e.guards,this.guardDraft(e.d),{table:'meta',id:'p06:s1:used:'+previewId,update:r=>{
+   checkVisit();plan.authority?.check();this.selected(binding,document);if(r||plan.expires<=Date.now()||this.previews.get(previewId)!==plan)fail('STALE_PREVIEW');return {id:'p06:s1:used:'+previewId,value:operationId};}}];
   if(changed){
    const cell={...e.cell,[e.field]:e.after,[e.field==='text'?'textOwner':'lockOwner']:operationId};
    if(e.field==='text'){if(e.editor){cell.editor=e.editor;delete cell.text;}else delete cell.editor;}
    writes.push({table:'meta',value:{id:draftKey(e.d.id),value:{...e.d,revision:receipt.draftRevision,cells:{...e.d.cells,[slot(e.scope)]:cell}}}});
   }
-  const result=await this.record({signature,receipt,field:e.field,before:e.cell,...((plan.view.change.kind==='paragraph'||plan.view.change.kind==='text'||plan.view.change.kind==='adopt')&&e.editor?{editorBefore:currentEditor(e.d,e.scope),editorAfter:e.editor}:{})},writes);
+  const result=await this.record({...(plan.authority?{adviceSessionId:plan.authority.sessionId}:{}),signature,receipt,field:e.field,before:e.cell,...((plan.view.change.kind==='paragraph'||plan.view.change.kind==='text'||plan.view.change.kind==='adopt')&&e.editor?{editorBefore:currentEditor(e.d,e.scope),editorAfter:e.editor}:{})},writes);
+  if(plan.authority)this.adviceReceipts.set(operationId,{document,authority:plan.authority});
   this.previews.delete(previewId);return result;
  }
- async check(operationId:string,target?:DraftTarget){
+ async check(operationId:string,target?:DraftTarget,adviceSessionId?:string){
   if(target)await this.sourceGuards(await this.row(target.draftId),scopeOf(target.scope),true);
   const unknown={state:'unknown' as const};
-  const op=await this.operation(operationId);if(!op)return unknown;
+  const op=await this.operation(operationId);if(!op||adviceSessionId&&adviceSessionId!==op.adviceSessionId)return unknown;
   if(target?(op.receipt.draftId!==target.draftId||!equal(target.scope,op.receipt.scope)):op.receipt.kind!=='create')return unknown;
   try{return {state:'recorded' as const,receipt:await this.replay(op,op.signature)};}
   catch(error){if(!target&&error instanceof Error&&['DENIED','SCOPE_MISMATCH','SOURCE_STALE'].includes(error.message))return unknown;throw error;}
