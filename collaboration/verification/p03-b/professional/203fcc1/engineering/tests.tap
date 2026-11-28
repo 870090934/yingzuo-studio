@@ -1,0 +1,172 @@
+TAP version 13
+# Subtest: the runtime registry covers every category in the fixed specification, in the same four groups
+ok 1 - the runtime registry covers every category in the fixed specification, in the same four groups
+  ---
+  duration_ms: 3.004
+  type: 'test'
+  ...
+# Subtest: all thirty choices report the known path or missing adapter and never invent a price or call count
+ok 2 - all thirty choices report the known path or missing adapter and never invent a price or call count
+  ---
+  duration_ms: 0.8139
+  type: 'test'
+  ...
+# Subtest: equal-valued explicit overrides survive global changes and deselection until actively cleared
+ok 3 - equal-valued explicit overrides survive global changes and deselection until actively cleared
+  ---
+  duration_ms: 0.2451
+  type: 'test'
+  ...
+# Subtest: source, valid categories and actual overall recipe are independently required
+ok 4 - source, valid categories and actual overall recipe are independently required
+  ---
+  duration_ms: 0.3423
+  type: 'test'
+  ...
+# Subtest: view, copy and archive use only their own disclosures and never reconstruct missing text
+ok 5 - view, copy and archive use only their own disclosures and never reconstruct missing text
+  ---
+  duration_ms: 0.4136
+  type: 'test'
+  ...
+# Subtest: another output, stale revision or mixed attempt cannot disclose the original trace
+ok 6 - another output, stale revision or mixed attempt cannot disclose the original trace
+  ---
+  duration_ms: 0.2585
+  type: 'test'
+  ...
+# Subtest: white 复用已固定的正文、真实 V2、原库和正反例
+ok 7 - white 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 2.0497
+  type: 'test'
+  ...
+# Subtest: sketch 复用已固定的正文、真实 V2、原库和正反例
+ok 8 - sketch 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.322
+  type: 'test'
+  ...
+# Subtest: wardrobe 复用已固定的正文、真实 V2、原库和正反例
+ok 9 - wardrobe 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.6751
+  type: 'test'
+  ...
+# Subtest: hair 复用已固定的正文、真实 V2、原库和正反例
+ok 10 - hair 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.2957
+  type: 'test'
+  ...
+# Subtest: makeup 复用已固定的正文、真实 V2、原库和正反例
+ok 11 - makeup 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.2414
+  type: 'test'
+  ...
+# Subtest: pose 复用已固定的正文、真实 V2、原库和正反例
+ok 12 - pose 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.3378
+  type: 'test'
+  ...
+# Subtest: scene 复用已固定的正文、真实 V2、原库和正反例
+ok 13 - scene 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.344
+  type: 'test'
+  ...
+# Subtest: prop 复用已固定的正文、真实 V2、原库和正反例
+ok 14 - prop 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.1776
+  type: 'test'
+  ...
+# Subtest: lighting 复用已固定的正文、真实 V2、原库和正反例
+ok 15 - lighting 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.4794
+  type: 'test'
+  ...
+# Subtest: composition 复用已固定的正文、真实 V2、原库和正反例
+ok 16 - composition 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.504
+  type: 'test'
+  ...
+# Subtest: 按实际字段边界和样片证据校验；未知值保留原文，锁及采用交由原宿主
+ok 17 - 按实际字段边界和样片证据校验；未知值保留原文，锁及采用交由原宿主
+  ---
+  duration_ms: 3.6879
+  type: 'test'
+  ...
+# Subtest: 只选整体复用原配方；双窗异号单次批准；重新打开保存及精确撤销
+ok 18 - 只选整体复用原配方；双窗异号单次批准；重新打开保存及精确撤销
+  ---
+  duration_ms: 44.2367
+  type: 'test'
+  ...
+# Subtest: 图成功文字失败，刷新/丢回包仅查原号，两份重试预览只产生一个新文字调用
+ok 19 - 图成功文字失败，刷新/丢回包仅查原号，两份重试预览只产生一个新文字调用
+  ---
+  duration_ms: 15.6832
+  type: 'test'
+  ...
+# Subtest: 未映射生产通道、过期来源、交接未知均不能新派发
+ok 20 - 未映射生产通道、过期来源、交接未知均不能新派发
+  ---
+  duration_ms: 5.2549
+  type: 'test'
+  ...
+# Subtest: 未知交接仅按原尝试查回；追溯按用途返回，撤回授权后旧正文不可读
+ok 21 - 未知交接仅按原尝试查回；追溯按用途返回，撤回授权后旧正文不可读
+  ---
+  duration_ms: 7.4888
+  type: 'test'
+  ...
+# Subtest: 十类三种模式的真实宿主调度、单项回执、独立计量与来源
+ok 22 - 十类三种模式的真实宿主调度、单项回执、独立计量与来源
+  ---
+  duration_ms: 114.5913
+  type: 'test'
+  ...
+# Subtest: 面板选项返回原值后，已发和在途的旧预检都不能重新批准
+ok 23 - 面板选项返回原值后，已发和在途的旧预检都不能重新批准
+  ---
+  duration_ms: 6.8186
+  type: 'test'
+  ...
+# Subtest: 只读历史保留缺追溯的旧结果；移除实际源图后不能再读
+ok 24 - 只读历史保留缺追溯的旧结果；移除实际源图后不能再读
+  ---
+  duration_ms: 4.1151
+  type: 'test'
+  ...
+# Subtest: 批准入库在原事务重核选定配方、原图和来源；无关模板写入不阻断
+ok 25 - 批准入库在原事务重核选定配方、原图和来源；无关模板写入不阻断
+  ---
+  duration_ms: 9.5085
+  type: 'test'
+  ...
+# Subtest: 原批准绑定五项身份与文档；废弃旧意图、错坐标和变价都不落尝试
+ok 26 - 原批准绑定五项身份与文档；废弃旧意图、错坐标和变价都不落尝试
+  ---
+  duration_ms: 6.1798
+  type: 'test'
+  ...
+# Subtest: 交接待核对与取消请求均非终态；原号结算不重发，缺失用量和确认零分别持久化
+ok 27 - 交接待核对与取消请求均非终态；原号结算不重发，缺失用量和确认零分别持久化
+  ---
+  duration_ms: 12.252
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1795.9279
