@@ -824,6 +824,18 @@ async function recoverAdoptedCopy(page,r,fixture,target){
    assert.deepEqual(await snapshot(page),before);
    assert.deepEqual((await events(page)).slice(at).filter(row=>row.request.op==='apply-overall'),[]);
    await label(r.item,'预览撤销本次正文采用').waitFor();
+   await page.reload();await instrument(page);await r.open();
+   await r.select(fixture);await chooseDraft(r,target);
+   assert.equal(await r.version.inputValue(),'1');
+   const historical=label(r.item,'查看正文回执 '+operationId.slice(0,8));
+   const historyOffset=(await events(page)).length;
+   await historical.click();
+   const viewed=await observed(page,'query-operation',historyOffset,q=>q.operationId===operationId);
+   report.copyAdoptionRecovery.settledReread=viewed;
+   assert.equal(viewed.request.resultRevision,2,'已查回的原号转入回执列表后仍应保持 v2');
+   assert.deepEqual(viewed.reply.data,applied.reply.data);
+   assert.deepEqual(await snapshot(page),before);
+   await label(r.item,'预览撤销本次正文采用').waitFor();
    const planned=await r.preview(true);
    report.copyAdoptionRecovery.undoPreview=planned;
    assert.equal(planned.request.resultRevision,2,'按收据撤销必须仍绑定实际采用的版本');
@@ -869,6 +881,44 @@ async function sameTextDifferentGrant(lab,r,fixture){
   }finally{await r.close();}
  });
 }
+async function knownReceiptAcrossRefresh(page,r,fixture,target){
+ await verify('D1-17-acknowledged-copy-apply-and-undo-receipts-stay-bound-after-reload',async()=>{
+  const selected=seedTitle+' · 同图第一批\n  保留尾端  ';
+  async function reloadThenLookup(receipt){
+   await page.reload();await instrument(page);await r.open();await r.select(fixture);await chooseDraft(r,target);
+   const oldVersion=await r.version.inputValue();
+   assert.equal(oldVersion,'1');
+   const durable=await snapshot(page),offset=(await events(page)).length;
+   const button=label(r.item,'查看正文回执 '+receipt.operationId.slice(0,8));
+   await button.click();
+   const checked=await observed(page,'query-operation',offset,q=>q.operationId===receipt.operationId);
+   (report.historicalCopyReceipts??=[]).push({beforeVersion:oldVersion,originalReceipt:receipt,checked});
+   assert.equal(checked.request.resultRevision,2,'已收到过的历史回执仍应自动使用原 v2');
+   assert.deepEqual(checked.reply.data,receipt);
+   await until(async()=>await r.version.inputValue()==='2','历史回执已同步实际正文版本');
+   await waitText(r,selected);assert.deepEqual(await snapshot(page),durable);
+   assert.deepEqual((await events(page)).slice(offset).filter(row=>['apply-overall','save-overall','undo-overall'].includes(row.request.op)),[]);
+  }
+  await r.open();
+  try{
+   await r.select(fixture);await r.version.selectOption('2');await waitText(r,selected);
+   await chooseDraft(r,target);
+   const original=await readDraft(page,target);
+   await apply(page,r,fixture,target);
+   const applied=await r.confirm();assert.equal(applied.reply.ok,true,applied.reply.error);
+   await label(r.item,'预览撤销本次正文采用').waitFor();
+   assert.equal(await journal(page,applied.request.operationId),null);
+   await reloadThenLookup(applied.reply.data);
+   const undone=await undoApplied(page,r);
+   assert.equal(undone.reply.data.resultRevision,2);
+   assert.equal(await journal(page,undone.request.operationId),null);
+   await reloadThenLookup(undone.reply.data);
+   const restored=await readDraft(page,target);
+   assert.equal(restored.text,original.text);assert.deepEqual(restored.editor,original.editor);
+   return {receipts:report.historicalCopyReceipts,recoveredWithoutGuessing:true,lookupWrites:0};
+  }finally{await r.close();}
+ });
+}
 async function stockCase(page,r){
  await verify('D1-stock-no-overall-provider',async()=>{
   const before=await snapshot(page);await r.open();
@@ -908,6 +958,7 @@ try{
    await lateSave(page,r,two);
    await recoverAdoptedCopy(page,r,one,t.single);
    await sameTextDifferentGrant(lab,r,one);
+   await knownReceiptAcrossRefresh(page,r,one,t.single);
   }
  }
  assert.ok(report.sessions.every(item=>!item.external.length&&!item.errors.length));
