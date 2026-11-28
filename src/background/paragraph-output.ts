@@ -34,7 +34,7 @@ export async function compileParagraphOutput(db:Store,doc:ParagraphEditor,scope:
  const inputs:GenerationInputs={recipe:!!(text||selected?.recipe&&selected.generationRecipeId),identity:false,source:!!sourceId&&!!selected?.source,decompose:false,white:false,
   generationRecipeId:selected?.recipe?selected.generationRecipeId:undefined,includePanelPrompt:!!text,useExtraPrompt:selected?.useExtraPrompt,parameters};
  const request:CreateRequest={kind:'generate',sourceId,mode:inputs.source?'reference':'prompt',prompt:text,inputs,count:1,modifications:'',preserveFrom:{identity:[],reference:[]}};
- if(isSeries(scope)){request.storyboard=host.draft.storyboard;if(scope.kind==='seriesShot')request.storyboardShotIds=[scope.shotId];}
+ if(isSeries(scope)){request.batch='series';request.storyboard=host.draft.storyboard;if(scope.kind==='seriesShot')request.storyboardShotIds=[scope.shotId];}
  if(scope.kind==='localEdit'){request.operation='edit';request.parentCreationId=scope.creationId;request.modifications=text;request.mode='reference';}
  const [templates,creations]=await Promise.all([db.all('templates'),db.all('creations')]);
  const snapshots=request.storyboard?makeStoryboardSnapshots(request,[],templates,host.prefs,creations,true):[makeSnapshot(request,[],templates,host.prefs,creations,{budgetPreview:true})];

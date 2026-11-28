@@ -189,8 +189,13 @@ export class DraftTargets {
  async output(target:DraftBinding,document:string,visit=this.capture(document)){
   visit();this.selected(target,document);const d=await this.row(target.draftId),scope=scopeOf(target.scope);await this.sourceGuards(d,scope);
   if(d.revision!==target.draftRevision)fail('STALE_DRAFT');
-  const host=(await this.db.get('meta',lookDraftId))?.value as Ledger|undefined??await this.initialLedger();
-  const result=await compileParagraphOutput(this.db,currentEditor(d,scope),scope,d.sourceId,host);
+  const readHost=async()=>(await this.db.get('meta',lookDraftId))?.value as Ledger|undefined??await this.initialLedger();
+  const host=await readHost(),editor=currentEditor(d,scope);
+  const ledgerId='creationKey' in host?host.creationKey:undefined;
+  if(editor.paragraphs.some(p=>p.source.kind==='professional'&&p.participates&&p.state!=='removed'&&p.source.objectId!==ledgerId))fail('SOURCE_STALE');
+  const result=await compileParagraphOutput(this.db,editor,scope,d.sourceId,host);
+  const currentHost=await readHost();
+  if(!equal(currentHost,host))fail('SOURCE_STALE');
   const latest=await this.row(target.draftId);await this.sourceGuards(latest,scope);visit();if(latest.revision!==d.revision)fail('STALE_DRAFT');return result;
  }
  private async effect(binding:DraftBinding,change:DraftChange,seed:string){
@@ -224,14 +229,19 @@ export class DraftTargets {
    }
    editor=applyParagraph(current,a,d.revision+1,seed,sources);validateSize(editor);
   }else if(change.kind==='text'){
-   if(cell.editor||scope.kind==='seriesShot'&&d.cells.root?.editor||change.text==='')editor=asFullText(current,change.text,d.revision);
-   else after=change.text;
+   const p=current.paragraphs[0];
+   if(change.text===''||current.mode==='fullText'||current.clearIntent||current.paragraphs.length>1||p&&('objectId' in p.source||p.state!=='active'||!p.participates))editor=asFullText(current,change.text,d.revision);
+   else if(!p)editor=applyParagraph(current,{action:'insert',text:change.text},d.revision+1,seed);
+   else editor=applyParagraph(current,{action:'edit',paragraphId:p.paragraphId,expectedRevision:p.paragraphRevision,text:change.text},d.revision+1,seed);
   }
   else{
    const source=await this.reverseSource(d,scope,change.jobId,guards,true);
-   if(cell.editor||scope.kind==='seriesShot'&&d.cells.root?.editor){
-    editor=updateSources(current,[source],'reverse',d.revision+1,seed);
-   }else editor=updateSources(fromLegacy(undefined,''),[source],'reverse',d.revision+1,seed);
+   // This original S1 control explicitly replaces the simple panel text. Never retire protected structure implicitly.
+   const p=current.paragraphs[0];
+   if(current.paragraphs.length===1&&!('objectId' in p.source)&&p.state==='active'&&p.participates&&!p.locked){
+    p.state='removed';p.paragraphRevision=d.revision+1;
+   }
+   editor=updateSources(current,[source],'reverse',d.revision+1,seed);
   }
   // A manual edit names this field explicitly. The sync lock protects automatic adoption and rollback.
   if(change.kind!=='text'&&change.kind!=='paragraph'&&(inherited||field==='text'&&cell.locked))fail('LOCKED');
@@ -270,7 +280,7 @@ export class DraftTargets {
    if(e.field==='text'){if(e.editor){cell.editor=e.editor;delete cell.text;}else delete cell.editor;}
    writes.push({table:'meta',value:{id:draftKey(e.d.id),value:{...e.d,revision:receipt.draftRevision,cells:{...e.d.cells,[slot(e.scope)]:cell}}}});
   }
-  const result=await this.record({signature,receipt,field:e.field,before:e.cell,...(plan.view.change.kind==='paragraph'&&e.editor?{editorBefore:currentEditor(e.d,e.scope),editorAfter:e.editor}:{})},writes);
+  const result=await this.record({signature,receipt,field:e.field,before:e.cell,...((plan.view.change.kind==='paragraph'||plan.view.change.kind==='text'||plan.view.change.kind==='adopt')&&e.editor?{editorBefore:currentEditor(e.d,e.scope),editorAfter:e.editor}:{})},writes);
   this.previews.delete(previewId);return result;
  }
  async check(operationId:string,target?:DraftTarget){

@@ -72,6 +72,19 @@ test('ED-03/08/15 空值、清空、删除、排除与自由全文分开持久�
  assert.equal(tomb.state,'removed');await f.act({action:'restore',...ref(tomb)});const restored=(await f.read()).editor!.paragraphs[0];
  assert.equal(restored.paragraphId,p.paragraphId);assert.equal(restored.participates,false);await f.db.close();
 });
+test('相同照片和块摘要不能替代来源账本；逐镜预览按组照和指定镜号编译',async()=>{
+ const f=await setup();await f.blocks(['LIGHT_CHECK']);await f.act({action:'sync'});
+ const target=f.binding(await f.read());assert.match((await f.service.output(target,'tab')).compiled,/LIGHT_CHECK/);
+ const ledger=(await f.db.get('meta',lookDraftId))!.value as Ledger;
+ await f.db.put('meta',{id:lookDraftId,value:{...ledger,creationKey:'replacement'}});
+ await assert.rejects(f.service.output(target,'tab'),/SOURCE_STALE/);
+ const group=await f.service.create('series','组照',{kind:'seriesGlobal',planId:f.plan.id,planRevision:f.plan.revision},'img');
+ const shot=await f.service.read({...group,scope:{kind:'seriesShot',planId:f.plan.id,planRevision:f.plan.revision,shotId:f.plan.shots[0].id}},'shot');
+ const change=await f.service.preview(f.binding(shot),{kind:'paragraph',intent:{action:'insert',text:'SHOT_LOCAL'}},'shot');
+ await f.service.confirm(f.binding(shot),change.previewId,change.previewDigest,'shot-edit','shot');
+ const output=await f.service.output(await f.service.read({draftId:shot.draftId,scope:shot.scope},'shot'),'shot');
+ assert.equal(output.outputs.length,1);assert.match(output.compiled,/SHOT_LOCAL/);await f.db.close();
+});
 test('稳定段、重排、跨稿拒绝、相同文本独立和精确撤销',async()=>{
  const f=await setup();await f.act({action:'insert',text:'相同'});await f.act({action:'insert',text:'相同'});
  const [one,two]=(await f.read()).editor!.paragraphs;

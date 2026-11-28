@@ -23,7 +23,7 @@ export function fromLegacy(text:string|undefined,legacyId:string):ParagraphEdito
 }
 export function asFullText(doc:ParagraphEditor,text:string,base:number):ParagraphEditor{
  if(doc.mode==='fullText'&&doc.fullText?.text===text&&doc.clearIntent===(text===''))return doc;
- return {...doc,mode:'fullText',clearIntent:text==='',fullText:{text,baseRevision:doc.fullText?.baseRevision??base}};
+ return {...doc,mode:'fullText',clearIntent:text==='',fullText:{text,baseRevision:doc.mode==='fullText'?doc.fullText!.baseRevision:base}};
 }
 const sourceKey=(s:ParagraphSource)=>'objectId' in s?JSON.stringify([s.kind,s.objectId,s.contributionKey]):undefined;
 export function updateSources(doc:ParagraphEditor,sources:Contribution[],family:'professional'|'reverse',rev:number,seed:string){
@@ -58,7 +58,7 @@ export function applyParagraph(doc:ParagraphEditor,a:ParagraphAction,rev:number,
  validateParagraph(a);
  if(a.action==='clear'){doc.clearIntent=true;return doc;}
  if(a.action==='panel'){doc.participates=a.value;return doc;}
- if(a.action==='restoreStructured'){doc.mode='structured';doc.clearIntent=false;delete doc.fullText;return doc;}
+ if(a.action==='restoreStructured'){doc.mode='structured';doc.clearIntent=false;return doc;}
  if(doc.mode==='fullText'||doc.clearIntent)fail('EDITOR_CONFLICT');
  if(a.action==='adoptReverse')return updateSources(doc,sources??fail('SOURCE_STALE'),'reverse',rev,seed);
  if(a.action==='sync')return updateSources(doc,sources??fail('SOURCE_STALE'),'professional',rev,seed);

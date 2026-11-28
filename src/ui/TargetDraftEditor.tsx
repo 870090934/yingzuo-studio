@@ -3,10 +3,10 @@ import type {AppState} from '../shared/types';
 import type {DraftBinding,DraftChange,DraftPreview,DraftReceipt,DraftScope,DraftTarget,DraftView} from '../shared/draft-target';
 import {isSeries} from '../shared/draft-target';
 import {rpc} from './api';
-import {ParagraphControls} from './ParagraphControls';
+import {ParagraphControls,paragraphBufferKey,acknowledgeParagraph} from './ParagraphControls';
 
 type Choice=DraftTarget&{name:string};
-type Pending={operationId:string;target?:DraftTarget;textEdit?:boolean};
+type Pending={operationId:string;target?:DraftTarget;textEdit?:boolean;paragraphEdit?:{key:string;id:string;text:string}};
 const pendingKey='p06.s1.pending';
 const currentKey='p06.s1.current';
 const rejectionEvent='p06-draft-target-rejected';
@@ -64,12 +64,16 @@ export function TargetDraftEditor({state}:{state:AppState}){
  async function complete(receipt:DraftReceipt){
   if(!mounted.current||cached<Pending>(pendingKey)?.operationId!==receipt.operationId)return;
   if(receipt.kind==='confirm'&&cached<Pending>(pendingKey)?.textEdit)sessionStorage.removeItem(bufferKey(receipt));
+  const edit=cached<Pending>(pendingKey)?.paragraphEdit;
+  if(receipt.kind==='confirm'&&edit)acknowledgeParagraph(edit.key,edit.id,edit.text);
   clearPending(receipt.operationId);setChoices(await request<Choice[]>('list'));await select(receipt);if(receipt.changed&&receipt.kind==='confirm')setLast(receipt);
   setMessage('已核对原操作 '+receipt.operationId+'，草稿修订 '+receipt.draftRevision);
  }
  async function write(t:DraftTarget|undefined,send:(id:string)=>Promise<DraftReceipt>){
   if(cached<Pending>(pendingKey))return;
-  const p={target:t&&address(t),operationId:crypto.randomUUID(),textEdit:preview?.change.kind==='text'};
+  const a=preview?.change.kind==='paragraph'?preview.change.intent:undefined;
+  const paragraphEdit=t&&a&&(a.action==='edit'||a.action==='insert')?{key:paragraphBufferKey(bufferKey(t)),id:a.action==='insert'?'new':a.paragraphId,text:a.text}:undefined;
+  const p={target:t&&address(t),operationId:crypto.randomUUID(),textEdit:preview?.change.kind==='text',paragraphEdit};
   sessionStorage.setItem(pendingKey,JSON.stringify(p));setPending(p);
   let receipt:DraftReceipt;
   try{receipt=await send(p.operationId);}catch(e){
@@ -112,7 +116,7 @@ export function TargetDraftEditor({state}:{state:AppState}){
    <button onClick={()=>void run(()=>prepare({kind:'lock',locked:!view.locked}))}>{view.locked?'核对解锁':'核对锁定'}</button>
    <button onClick={()=>void run(async()=>{const list=await request<Choice[]>('list');setChoices(list);const latest=list.find(x=>x.draftId===view.draftId);if(!latest)throw Error('DENIED');const scope=view.scope.kind==='seriesShot'&&isSeries(latest.scope)?{...view.scope,planRevision:latest.scope.planRevision}:latest.scope;await select({...latest,scope});})}>刷新草稿</button>
    <button disabled={!view.sourceId} onClick={()=>void run(()=>write(view,operationId=>rpc('job.create',{target:binding(view),operationId,request:{kind:'reverse'}})))}>对本稿样片发起反推</button>
-   <ParagraphControls key={view.draftId+JSON.stringify(view.scope)+view.draftRevision} view={view} prepare={intent=>run(()=>prepare({kind:'paragraph',intent}))} readOutput={async()=>{const r=await request<{text:string;compiled?:string;reason?:string}>('output',{target:binding(view)});return r.compiled??r.reason??r.text;}}/>
+   <ParagraphControls key={bufferKey(view)} storageKey={paragraphBufferKey(bufferKey(view))} view={view} prepare={intent=>run(()=>prepare({kind:'paragraph',intent}))} readOutput={async()=>{const r=await request<{text:string;compiled?:string;reason?:string}>('output',{target:binding(view)});return r.compiled??r.reason??r.text;}}/>
    {view.history.filter(j=>j.status==='done'&&j.draftRevision!==view.draftRevision).map(j=><button key={'re-adopt-'+j.jobId} onClick={()=>void run(()=>prepare({kind:'paragraph',intent:{action:'adoptReverse',jobId:j.jobId}}))}>重新核对原反推 {j.jobId}</button>)}
    {view.history.map(j=><p key={j.jobId}>{j.jobId} · {j.status} · 修订 {j.draftRevision} <button disabled={j.status!=='done'||j.draftRevision!==view.draftRevision} onClick={()=>void run(()=>prepare({kind:'adopt',jobId:j.jobId}))}>核对采用反推</button></p>)}
    {last?.changed&&last.kind==='confirm'&&<button onClick={()=>void run(()=>prepare({kind:'undo',originalOperationId:last.operationId}))}>核对撤销本次修改</button>}
