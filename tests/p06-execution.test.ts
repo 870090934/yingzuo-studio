@@ -71,6 +71,18 @@ test('receipt commits with the queue, replay creates no second job, preparation 
  const mismatch=await readExecutionEvidence(db,policy,{jobId:r.jobIds[0],attemptId:'wrong',fields:['sentText']});
  assert.equal(mismatch.fields.sentText.state,'unrecorded');
 });
+test('receipt reads use current history rights and retain the original execution revision',async()=>{
+ const {ex,db,doc,targets,jobs,preview,visit,target,policy}=await setup();
+ const original=await preview('confirmed',{action:'prepare',outputs:['reverse'],shotIds:[]});
+ const receipt=await ex.submit(original.i,original.key,doc,visit());
+ const updatedPolicy={...policy,revision:2};
+ const updated=new DraftExecution(db,targets,jobs,updatedPolicy);
+ assert.deepEqual(await updated.check('confirmed',target,doc,visit()),{state:'recorded',receipt});
+ assert.deepEqual(await updated.submit(original.i,original.key,doc,visit()),receipt);
+ const restricted=new DraftExecution(db,targets,jobs,{...updatedPolicy,history:()=>undefined});
+ assert.deepEqual(await restricted.check('confirmed',target,doc,visit()),{state:'unknown'});
+ assert.equal((await db.all('jobs')).length,1);
+});
 test('canceling the preview invalidates the host ticket and leaves the queue empty',async()=>{
  const {ex,db,doc,preview,visit}=await setup();
  const {i,key}=await preview('cancel');ex.cancel(i.operationId,key,doc);

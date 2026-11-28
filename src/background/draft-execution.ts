@@ -143,9 +143,20 @@ export class DraftExecution{
  async check(operationId:string,target:DraftTarget,doc:string,v:()=>void){
   await this.targets.selectedRevision(target,doc,v);
   const stored=(await this.db.get('meta',opKey(operationId)))?.value as Stored|undefined;
-  v();if(!stored||stored.domain!==this.policy?.domain||stored.revision!==this.policy.revision||stored.receipt.draftId!==target.draftId||!same(stored.receipt.scope,target.scope))return {state:'unknown'} as const;
-  for(const id of stored.receipt.jobIds){const j=await this.db.get('jobs',id);if(!j||!this.policy.history(j)?.fields.includes('jobIdentity'))return {state:'unknown'} as const;}
-  v();return {state:'recorded',receipt:stored.receipt} as const;
+  v();
+  const unknown={state:'unknown'} as const;
+  if(!stored||!this.policy||stored.domain!==this.policy.domain)return unknown;
+  const receipt=stored.receipt;
+  if(receipt.operationId!==operationId||receipt.draftId!==target.draftId||!same(receipt.scope,target.scope)||!receipt.jobIds.length)return unknown;
+  const jobs=await Promise.all(receipt.jobIds.map(id=>this.db.get('jobs',id)));
+  v();
+  const policy=this.policy;
+  for(const job of jobs){
+   if(!job||job.draftOperationId!==operationId||job.draftTarget?.draftId!==receipt.draftId||
+      job.execution?.operationId!==operationId||job.execution.domain!==policy.domain||
+      job.execution.revision!==stored.revision||!policy.history(job)?.fields.includes('jobIdentity'))return unknown;
+  }
+  return {state:'recorded',receipt} as const;
  }
  async submit(i:ExecutionIntent,key:ExecutionKey,doc:string,v:()=>void){
   validateSelection(i.selection);
