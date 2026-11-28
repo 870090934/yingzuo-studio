@@ -75,13 +75,7 @@ export function CategoryOverallResult({output,sourceAssetId,onDraftChanged}:{out
     }
   }
 
-  async function copy(){
-    const current=await categoryRequest<Output>({op:'output-read',outputId:output.outputId,outputRevision:output.outputRevision,sourceAssetId,purpose:'copy'});
-    const picked=version===1?current.text:current.editedCopies?.find(item=>item.revision===version)?.text;
-    if(picked===undefined)throw Error('当前正文无法复制。');
-    await navigator.clipboard.writeText(picked);
-    setMessage('已复制所选正文。');
-  }
+
 
   return <div className="category-reverse-overall">
     <p className="muted">冻结来源 {output.sourceName||'未记录'}{output.sourceId&&<> · 编号 <code>{output.sourceId}</code></>}</p>
@@ -93,7 +87,7 @@ export function CategoryOverallResult({output,sourceAssetId,onDraftChanged}:{out
     <pre className="prompt-record">{text}</pre>
     <div className="category-reverse-modes">
       <button type="button" className="button small" onClick={()=>setReadLarge(true)}>放大阅读</button>
-      <button type="button" className="button small" disabled={pending} onClick={()=>void execute(copy)}>复制正文</button>
+      <button type="button" className="button small" disabled title="缺少本版本正文的独立复制授权">复制正文</button>
       <button type="button" className="button small" disabled={pending} onClick={()=>setScratch(text)}>编辑副本</button>
       <button type="button" className="button small" disabled={pending||unresolved.length>0}
         onClick={()=>void execute(()=>preview(false))}>预览采用正文</button>

@@ -111,3 +111,41 @@ test('十类三种模式的真实宿主调度、单项回执、独立计量与�
   }
  }
 });
+
+test('面板选项返回原值后，已发和在途的旧预检都不能重新批准',async()=>{
+ const {db,host,selection}=await setup(),scope='document-a';
+ const old=await host.preview(selection,scope,'old');
+ await host.handle({op:'invalidate-preview',intentId:'old'},scope);
+ const latest=await host.preview(selection,scope,'latest');
+ await assert.rejects(host.start(old.previewId,old.previewDigest,'stale',scope));
+ await assert.rejects(host.start(latest.previewId,latest.previewDigest,'foreign','document-b'));
+ let release!:()=>void,signal!:()=>void;
+ const gate=new Promise<void>(resolve=>{release=resolve;});
+ const entered=new Promise<void>(resolve=>{signal=resolve;});
+ const delayed=new CategoryReverseHost(db,async()=>{signal();await gate;return preferencesWithDefaults(undefined);},adapter);
+ const pending=delayed.preview(selection,scope,'in-flight');
+ await entered;
+ await delayed.handle({op:'invalidate-preview',intentId:'in-flight'},scope);
+ release();
+ await assert.rejects(pending,/重新预检/);
+ assert.equal(await host.handle({op:'query-operation',operationId:'stale'}),null);
+ const batch=await host.start(latest.previewId,latest.previewDigest,'current',scope);
+ assert.deepEqual(batch.children.map(child=>child.categoryId),['overall']);
+});
+test('只读历史保留缺追溯的旧结果；移除实际源图后不能再读',async()=>{
+ const {db,host,selection}=await setup(),preview=await host.preview(selection);
+ const batch=await host.start(preview.previewId,preview.previewDigest,'original');
+ const id=batch.children[0].attempts[0].outputId!;
+ const history=await host.handle({op:'history',sourceAssetId:'s'});
+ assert.ok(history&&'batches' in history);
+ assert.deepEqual(history.batches,[batch]);assert.deepEqual(history.jobs,[]);
+ const key='categoryReverse:v1:output:'+id;
+ await db.mutate('meta',key,row=>{const value={...row!.value as Record<string,unknown>};delete value.trace;return {id:key,value};});
+ const request={op:'output-read' as const,outputId:id,outputRevision:1,sourceAssetId:'s'};
+ const result=await host.handle(request);
+ assert.ok(result&&'trace' in result);assert.ok(result.text);
+ assert.deepEqual(result.trace.map(part=>part.status),Array(3).fill('legacy-missing'));
+ await db.write([{table:'images',id:'s'}]);
+ await assert.rejects(host.handle({op:'history',sourceAssetId:'s'}),/来源/);
+ await assert.rejects(host.handle(request));
+});

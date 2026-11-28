@@ -1,4 +1,4 @@
-import {useEffect,useId,useRef,useState} from 'react';
+import {useCallback,useEffect,useId,useLayoutEffect,useRef,useState} from 'react';
 import type {AppState} from '../../shared/types';
 import {CATEGORY_GROUPS,categoryReversePreview} from '../../shared/category-reverse-preview';
 import {Assets} from '../Assets';
@@ -6,9 +6,8 @@ import {upload} from '../api';
 import {VariableFields,variableDefaults} from '../Controls';
 import {AssetImage,ImagePicker,Modal} from '../common';
 import {categoryLabels,CategoryReverseRuns,RunPrice} from './CategoryReverseRuns';
-import {CategoryTraceView} from './CategoryTraceView';
 import {CategoryReverseActions,type ActionOutput} from './CategoryReverseActions';
-import {pendingOperations,previewRequest,runOperation,type Batch,type RunPreview} from './client';
+import {categoryRequest,pendingOperations,previewRequest,runOperation,type Batch,type RunPreview} from './client';
 
 type PreviewInput=Parameters<typeof categoryReversePreview>[0];
 type OutputMode=PreviewInput['globalMode'];
@@ -43,8 +42,7 @@ export function CategoryReversePanel({state,presetCategories=[],onDraftChanged,o
   const [recipeId,setRecipeId]=useState(state.prefs.quick.reverseTemplateId);
   const [recipeChoices,setRecipeChoices]=useState<Record<string,Record<string,string>>>({});
   const [view,setView]=useState<'category'|'overall'>('category');
-  const [resultId,setResultId]=useState('');
-  const [message,setMessage]=useState('');
+  const intent=useRef<string|undefined>(undefined);
   const [checked,setChecked]=useState<{signature:string;result:RunPreview}>();
   const [checking,setChecking]=useState(false);
   const [starting,setStarting]=useState(false);
@@ -76,10 +74,6 @@ export function CategoryReversePanel({state,presetCategories=[],onDraftChanged,o
   const recipe=recipes.find(template=>template.id===recipeId);
   const variables=includeOverallPrompt&&recipe?variableDefaults(recipe,recipeChoices[recipe.id]??
     (recipe.id===state.prefs.quick.reverseTemplateId?state.prefs.quick.variables:{})):undefined;
-  const history=sourceAsset?state.jobs.filter(job=>job.kind==='reverse'&&job.status==='done'&&
-    job.snapshot.sourceId===sourceAsset.id&&!job.snapshot.reverseMode&&!job.snapshot.professionalReverse&&!!job.reversePrompt?.trim())
-    .sort((left,right)=>right.updatedAt-left.updatedAt):[];
-  const existingResult=history.find(job=>job.id===resultId)??history[0];
   const sourcePreview=source?.kind==='upload'?{id:source.id,name:source.file.name}:
     sourceAsset?{id:sourceAsset.id,name:sourceAsset.name}:undefined;
   const categories=CATEGORY_GROUPS.flatMap(group=>group.items.filter(item=>selected.includes(item.id)).map(item=>item.id));
@@ -93,14 +87,27 @@ export function CategoryReversePanel({state,presetCategories=[],onDraftChanged,o
   const signature=JSON.stringify([input,variables]);
   const preflight=checked?.signature===signature?checked.result:undefined;
 
+  const invalidate=useCallback(()=>{
+    const previous=intent.current;
+    intent.current=undefined;
+    if(previous)void categoryRequest({op:'invalidate-preview',intentId:previous}).catch(()=>{});
+    setChecked(undefined);setChecking(false);setStartReview(false);
+  },[]);
+  useLayoutEffect(()=>{
+    invalidate();
+    return ()=>{const id=intent.current;intent.current=undefined;if(id)void categoryRequest({op:'invalidate-preview',intentId:id}).catch(()=>{});};
+  },[signature,invalidate]);
+
   async function checkPlan(){
     if(checking)return;
+    invalidate();
+    const id=crypto.randomUUID();intent.current=id;
     setChecking(true);setStartError('');
     try{
       const offline=categoryReversePreview(input);
       let result:RunPreview={previewId:'',previewDigest:'',...offline,unit:null};
       if(sourceAsset&&!offline.issues.length){
-        try{result=await previewRequest(sourceAsset.id,input,variables);}
+        try{result=await previewRequest(sourceAsset.id,input,variables,id);}
         catch(error){
           const issue=error instanceof Error?error.message:'未能读取宿主预检。';
           result={...result,issues:[...result.issues,issue]};
@@ -108,8 +115,8 @@ export function CategoryReversePanel({state,presetCategories=[],onDraftChanged,o
       }else if(localFile){
         result={...result,issues:[...result.issues,'临时本地图没有持久来源编号，仅供预览。']};
       }
-      setChecked({signature,result});
-    }finally{setChecking(false);}
+      if(intent.current===id)setChecked({signature,result});
+    }finally{if(intent.current===id)setChecking(false);}
   }
 
   async function confirmStart(){
@@ -131,14 +138,14 @@ export function CategoryReversePanel({state,presetCategories=[],onDraftChanged,o
     setFileIssue('');
     setUploadPending(false);
     setLibraryOpen(false);
-    setResultId('');
+    invalidate();
     setActionOutputs([]);
-    setMessage('');
     setChecked(undefined);
   }
 
   async function chooseFile(file:File){
     const attempt=++sourceAttempt.current;
+    invalidate();
     setFileIssue('');
     setUploadPending(true);
     try{
@@ -178,16 +185,6 @@ export function CategoryReversePanel({state,presetCategories=[],onDraftChanged,o
       else next[id]=mode;
       return next;
     });
-  }
-
-  async function copyExisting(){
-    if(!existingResult?.reversePrompt)return;
-    try{
-      await navigator.clipboard.writeText(existingResult.reversePrompt);
-      setMessage('已复制整体反推原文。');
-    }catch{
-      setMessage('复制失败，可手动选择原文。');
-    }
   }
 
   return <div className="category-reverse-panel">
@@ -284,27 +281,7 @@ export function CategoryReversePanel({state,presetCategories=[],onDraftChanged,o
           <button type="button" className="button small" aria-pressed={view==='category'} onClick={()=>setView('category')}>分类素材</button>
           <button type="button" className="button small" aria-pressed={view==='overall'} onClick={()=>setView('overall')}>提示词结果</button>
         </div>
-        {view==='category'?<>
-          <p className="muted">暂无分类结果。</p>
-          <CategoryTraceView/>
-        </>:existingResult?<>
-          <p className="muted">已有整体反推 · 来源编号 {existingResult.snapshot.sourceId??'未记录'}</p>
-          <label className="field">
-            <span className="field-label">已有反推记录</span>
-            <select value={existingResult.id} onChange={event=>{setResultId(event.target.value);setMessage('');}}>
-              {history.map(job=><option key={job.id} value={job.id}>
-                {job.snapshot.reverseTemplate?.name??'配方未记录'} · {new Date(job.updatedAt).toLocaleString()}
-              </option>)}
-            </select>
-          </label>
-          <p>{existingResult.snapshot.reverseTemplate?[
-            existingResult.snapshot.reverseTemplate.name,'v'+existingResult.snapshot.reverseTemplate.version,
-          ].join(' · '):'原配方未记录'}</p>
-          <pre className="prompt-record">{existingResult.reversePrompt}</pre>
-          <button type="button" className="button small" onClick={()=>void copyExisting()}>复制已有正文</button>
-          {message&&<p role="status">{message}</p>}
-        </>:<p className="muted">此来源暂无已完成的旧整体反推。</p>}
-        <CategoryReverseRuns key={sourceAsset?.id??'none'} sourceAssetId={sourceAsset?.id} view={view}
+        <CategoryReverseRuns key={JSON.stringify([sourceAsset?.id,view])} sourceAssetId={sourceAsset?.id} view={view}
           refreshVersion={readVersion} onDraftChanged={onDraftChanged}
           onChooseOutput={item=>setActionOutputs(values=>values.some(value=>value.output.outputId===item.output.outputId)?values:[...values,item])}/>
       </section>
@@ -315,7 +292,7 @@ export function CategoryReversePanel({state,presetCategories=[],onDraftChanged,o
       removeOutput={id=>setActionOutputs(values=>values.filter(item=>item.output.outputId!==id))} onDraftChanged={onDraftChanged}/>}
 
     <div className="category-reverse-preflight">
-      <button type="button" className="primary" disabled={checking||starting} onClick={()=>void checkPlan()}>预检调用及费用</button>
+      <button type="button" className="primary" disabled={uploadPending||checking||starting} onClick={()=>void checkPlan()}>预检调用及费用</button>
       {checked&&!preflight&&<p role="status">选项已变化，请重新预检。</p>}
       {preflight&&<div role="status" className="category-reverse-preview">
         <p><strong>{preflight.canDispatch?'离线预检通过':'当前不可派发'}</strong></p>
@@ -330,7 +307,7 @@ export function CategoryReversePanel({state,presetCategories=[],onDraftChanged,o
     {preflight?.canDispatch&&sourceAsset&&<button type="button" className="primary"
       disabled={starting||pendingOperations(sourceAsset.id).length>0} onClick={()=>setStartReview(true)}>核对离线任务</button>}
     {startError&&<p role="alert">{startError}</p>}
-    {startReview&&preflight?.canDispatch&&<Modal title="确认运行离线任务" onClose={()=>setStartReview(false)}>
+    {startReview&&preflight?.canDispatch&&<Modal title="确认运行离线任务" onClose={invalidate}>
       <RunPrice preview={preflight}/>
       <button type="button" className="primary" disabled={starting} onClick={()=>void confirmStart()}>确认运行离线任务</button>
     </Modal>}

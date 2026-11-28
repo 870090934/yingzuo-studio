@@ -91,7 +91,7 @@ export function projectCategoryTrace(record: CategoryTraceProjection | null, out
     if (record.outputId !== outputId || record.outputRevision !== revision) {
       return {...base, status: 'restricted' as const, text: undefined};
     }
-    const part = record.parts[key];
+    const part = record.parts?.[key];
     if (!part) return {...base, status: 'legacy-missing' as const, text: undefined};
     if (!record.attemptId || part.attemptId !== record.attemptId) {
       return {...base, status: 'unverifiable' as const, text: undefined};

@@ -30,8 +30,16 @@ export interface CategoryChild {
 export interface CategoryBatch {
  batchId:string; sourceAssetId:string; createdAt:number; children:CategoryChild[];
 }
+export interface LegacyReverseHistory {
+ jobId:string; sourceId:string; updatedAt?:number; text?:string;
+ recipe?:{name?:string;revision?:number};
+ sections:{label:string;value:string}[]; variant?:string;
+}
+export interface CategoryHistory {jobs:LegacyReverseHistory[];batches:CategoryBatch[]}
 export type CategoryDispatchRequest =
- | ({op:'preview'} & CategorySelection)
+ | ({op:'preview';intentId?:string} & CategorySelection)
+ | {op:'invalidate-preview';intentId:string}
+ | {op:'history';sourceAssetId:string}
  | {op:'start';previewId:string;previewDigest:string;operationId:string}
  | {op:'query-operation';operationId:string}
  | {op:'list';sourceAssetId:string}

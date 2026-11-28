@@ -1,4 +1,5 @@
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useLayoutEffect,useRef,useState} from 'react';
+import type {CategoryHistory,LegacyReverseHistory} from '../../shared/category-reverse-host';
 import {CATEGORY_GROUPS} from '../../shared/category-reverse-preview';
 import {Modal} from '../common';
 import {CategoryOverallResult} from './CategoryOverallResult';
@@ -18,7 +19,7 @@ export function RunPrice({preview}:{preview:RunPreview}){
 type RetryReview={target:AttemptTarget;preview:RunPreview};
 
 function latestAttempts(attempts:Attempt[]){
-  return Array.from(new Map(attempts.map(attempt=>[attempt.track,attempt])).values());
+  return Array.from(new Map((Array.isArray(attempts)?attempts:[]).filter(Boolean).map(attempt=>[attempt.track,attempt])).values());
 }
 
 export function CategoryReverseRuns({sourceAssetId,view,refreshVersion,onChooseOutput,onDraftChanged}:{
@@ -29,6 +30,10 @@ export function CategoryReverseRuns({sourceAssetId,view,refreshVersion,onChooseO
   onChooseOutput?:(selection:{output:Output;outputSetId:string;track:Attempt['track']})=>void;
 }){
   const [batches,setBatches]=useState<Batch[]>([]);
+  const [jobs,setJobs]=useState<LegacyReverseHistory[]>([]);
+  const [jobId,setJobId]=useState('');
+  const job=jobs.find(row=>row.jobId===jobId)??jobs[0];
+  const detailVersion=useRef(0);
   const [activeBatch,setActiveBatch]=useState('');
   const [pending,setPending]=useState<string[]>([]);
   const [busy,setBusy]=useState(false);
@@ -39,31 +44,52 @@ export function CategoryReverseRuns({sourceAssetId,view,refreshVersion,onChooseO
   const [opened,setOpened]=useState<{output:Output;outputSetId:string;track:Attempt['track']}>();
   const shown=opened&&((opened.output.categoryId==='overall')===(view==='overall'))?opened.output:undefined;
 
+  useLayoutEffect(()=>()=>{detailVersion.current++;},[]);
   useEffect(()=>{
     if(!sourceAssetId)return;
     let stopped=false;
     let next:number|undefined;
     const lookup=async()=>{
       try{
-        const list=await categoryRequest<Batch[]>({op:'list',sourceAssetId});
+        const {batches:list,jobs:legacy}=await categoryRequest<CategoryHistory>({op:'history',sourceAssetId});
         if(stopped)return;
-        setBatches(list);
-        if(list.some(batch=>batch.children.some(child=>latestAttempts(child.attempts).some(attempt=>attempt.state==='queued'||attempt.state==='running')))){
+        setBatches(list);setJobs(legacy);
+        if(list.some(batch=>(batch.children??[]).some(child=>latestAttempts(child.attempts).some(attempt=>attempt.state==='queued'||attempt.state==='running')))){
           next=window.setTimeout(()=>void lookup(),700);
-        }
-      }catch{/* Read-only deployments may not register the runtime. */}
+        }else if(list.length||legacy.length){next=window.setTimeout(()=>void lookup(),3000);}
+      }catch{
+        if(!stopped){detailVersion.current++;setBatches([]);setJobs([]);setOpened(undefined);}
+      }
     };
     setPending(pendingOperations(sourceAssetId));
     void lookup();
     return ()=>{stopped=true;window.clearTimeout(next);};
   },[sourceAssetId,refreshVersion,lookupVersion]);
 
+  useEffect(()=>{
+    if(!opened||!sourceAssetId)return;
+    const token=detailVersion.current;
+    let stopped=false;
+    let timer:number;
+    const refresh=async()=>{
+      try{
+        const output=await categoryRequest<Output>({op:'output-read',outputId:opened.output.outputId,outputRevision:opened.output.outputRevision,sourceAssetId});
+        if(!stopped&&detailVersion.current===token){
+          if(JSON.stringify(output)!==JSON.stringify(opened.output))setOpened({...opened,output});
+          else timer=window.setTimeout(refresh,3000);
+        }
+      }catch{if(!stopped&&detailVersion.current===token)setOpened(undefined);}
+    };
+    timer=window.setTimeout(refresh,3000);
+    return ()=>{stopped=true;window.clearTimeout(timer);};
+  },[opened,sourceAssetId]);
+
   if(!sourceAssetId)return null;
   const id=sourceAssetId;
-  const scope=(batch:Batch)=>batch.children.some(child=>view==='overall'?child.categoryId==='overall':child.categoryId!=='overall');
+  const scope=(batch:Batch)=>(batch.children??[]).some(child=>view==='overall'?child.categoryId==='overall':child.categoryId!=='overall');
   const visible=batches.filter(scope);
   const selected=visible.find(batch=>batch.batchId===activeBatch)??visible[0];
-  const children=selected?.children.filter(child=>view==='overall'?child.categoryId==='overall':child.categoryId!=='overall')??[];
+  const children=selected?.children?.filter(child=>view==='overall'?child.categoryId==='overall':child.categoryId!=='overall')??[];
 
   async function withBusy(work:()=>Promise<void>){
     if(submitting.current)return;submitting.current=true;
@@ -75,14 +101,16 @@ export function CategoryReverseRuns({sourceAssetId,view,refreshVersion,onChooseO
 
   function replaceBatch(batch:Batch){
     setBatches(values=>[batch,...values.filter(value=>value.batchId!==batch.batchId)]);
-    setActiveBatch(batch.batchId);
+    detailVersion.current++;setOpened(undefined);setActiveBatch(batch.batchId);
     setLookupVersion(value=>value+1);
   }
 
   async function show(child:{outputSetId:string;categoryId:string},attempt:Attempt){
     if(!attempt.outputId)return;
+    const token=++detailVersion.current;
     const output=await categoryRequest<Output>({op:'output-read',outputId:attempt.outputId,outputRevision:1,sourceAssetId:id});
-    setOpened({output,outputSetId:child.outputSetId,track:attempt.track});
+    if(token===detailVersion.current&&output.outputId===attempt.outputId&&output.categoryId===child.categoryId)
+      setOpened({output,outputSetId:child.outputSetId,track:attempt.track});
 
   }
 
@@ -106,10 +134,24 @@ export function CategoryReverseRuns({sourceAssetId,view,refreshVersion,onChooseO
     clearPending(operationId);
     const list=await categoryRequest<Batch[]>({op:'list',sourceAssetId:id});
     setBatches(list);
-    setActiveBatch(receipt.batchId);
+    detailVersion.current++;setOpened(undefined);setActiveBatch(receipt.batchId);
   }
 
   return <div className="category-reverse-runs">
+    {view==='overall'&&(job?<section>
+      <p>已有整体反推 · 来源编号 {job.sourceId}</p>
+      <label className="field"><span className="field-label">已有反推记录</span>
+        <select value={job.jobId} onChange={e=>setJobId(e.target.value)}>
+          {jobs.map(row=><option key={row.jobId} value={row.jobId}>{row.recipe?.name??'配方未记录'} · {row.jobId}</option>)}
+        </select>
+      </label>
+      <p>普通反推任务 {job.jobId} · <span>{job.recipe?.name??'原配方未记录'}</span> · {job.recipe?.revision===undefined?'版本未记录':'v'+job.recipe.revision} · 费用未记录</p>
+      <pre className="prompt-record">{job.text??'正文未记录'}</pre>
+      {job.sections.length>0&&<details><summary>原任务画面结构</summary>
+        {job.sections.map((s,i)=><p key={i}><strong>{s.label}</strong> {s.value}</p>)}
+      </details>}
+    </section>:<p>此来源暂无可读取的旧整体反推。</p>)}
+    {view==='category'&&!visible.length&&<p>暂无分类结果。</p>}
     {pending.length>0&&<div aria-label="原操作待核对">
       <p>结果待核对</p>
       {pending.map(operationId=><button key={operationId} type="button" className="button small" disabled={busy}
@@ -117,30 +159,31 @@ export function CategoryReverseRuns({sourceAssetId,view,refreshVersion,onChooseO
     </div>}
     {visible.length>0&&<label className="field">
       <span className="field-label">离线批次</span>
-      <select value={selected?.batchId??''} onChange={event=>{setActiveBatch(event.target.value);setOpened(undefined);}}>
-        {visible.map(batch=><option key={batch.batchId} value={batch.batchId}>{new Date(batch.createdAt).toLocaleString()} · {batch.batchId.slice(0,8)}</option>)}
+      <select value={selected?.batchId??''} onChange={event=>{detailVersion.current++;setActiveBatch(event.target.value);setOpened(undefined);setRetry(undefined);}}>
+        {visible.map(batch=><option key={batch.batchId} value={batch.batchId}>{Number.isFinite(batch.createdAt)?new Date(batch.createdAt).toLocaleString():'时间未记录'} · {batch.batchId??'编号未记录'}</option>)}
       </select>
     </label>}
     {children.map(child=><article className="category-reverse-run" key={child.childId} data-category={child.categoryId}>
       <h4>{categoryLabels.get(child.categoryId)??child.categoryId}</h4>
+      {!Array.isArray(child.attempts)?<p>尝试未记录</p>:child.attempts.length===0&&<p>未执行</p>}
       {latestAttempts(child.attempts).map(attempt=><article key={attempt.track} className="category-reverse-attempt" data-track={attempt.track}
         data-status={attempt.state}>
-        <p><strong>{trackLabel[attempt.track]} · {statusLabel[attempt.state]}</strong></p>
-        <p className="muted">调用 {attempt.callId.slice(0,8)} · 尝试 {attempt.attemptId.slice(0,8)}</p>
-        <p>报价 {attempt.quoted} {attempt.unit} · {attempt.charged===null?'计量待核对':`已记 ${attempt.charged} ${attempt.unit}`}</p>
+        <p><strong>{trackLabel[attempt.track]??'轨道未记录'} · {statusLabel[attempt.state]??'状态未记录'}</strong></p>
+        <p className="muted">调用 {attempt.callId??'未记录'} · 尝试 {attempt.attemptId??'未记录'}</p>
+        <p>报价 {Number.isFinite(attempt.quoted)?attempt.quoted:'未记录'} {attempt.unit??''} · {!Number.isFinite(attempt.charged)?'计量待核对':`已记 ${attempt.charged} ${attempt.unit??'单位未记录'}`}</p>
         {attempt.error&&<p>{attempt.error}</p>}
         {attempt.outputId&&attempt.state==='succeeded'&&<button type="button" className="button small" disabled={busy}
-          onClick={()=>void withBusy(()=>show(child,attempt))}>查看{trackLabel[attempt.track]}结果</button>}
-        {(attempt.state==='failed'||attempt.state==='cancelled')&&<button type="button" className="button small" disabled={busy}
-          onClick={()=>void withBusy(()=>previewRetry(child.childId,attempt))}>预检重试{trackLabel[attempt.track]}</button>}
-        {selected&&attempt.state==='pendingCheck'&&<button type="button" className="button small" disabled={busy}
+          onClick={()=>void withBusy(()=>show(child,attempt))}>查看{trackLabel[attempt.track]??'轨道未记录'}结果</button>}
+        {child.childId&&attempt.callId&&attempt.attemptId&&(attempt.state==='failed'||attempt.state==='cancelled')&&<button type="button" className="button small" disabled={busy}
+          onClick={()=>void withBusy(()=>previewRetry(child.childId,attempt))}>预检重试{trackLabel[attempt.track]??'轨道未记录'}</button>}
+        {selected&&child.childId&&attempt.attemptId&&attempt.state==='pendingCheck'&&<button type="button" className="button small" disabled={busy}
           onClick={()=>void withBusy(async()=>replaceBatch(await categoryRequest<Batch>({op:'check',batchId:selected.batchId,childId:child.childId,attemptId:attempt.attemptId})))}>核对原尝试</button>}
-        {selected&&(attempt.state==='queued'||attempt.state==='running')&&<button type="button" className="button small" disabled={busy}
-          onClick={()=>void withBusy(async()=>replaceBatch(await categoryRequest<Batch>({op:'cancel',batchId:selected.batchId,childId:child.childId,attemptId:attempt.attemptId})))}>取消{trackLabel[attempt.track]}</button>}
+        {selected&&child.childId&&attempt.attemptId&&(attempt.state==='queued'||attempt.state==='running')&&<button type="button" className="button small" disabled={busy}
+          onClick={()=>void withBusy(async()=>replaceBatch(await categoryRequest<Batch>({op:'cancel',batchId:selected.batchId,childId:child.childId,attemptId:attempt.attemptId})))}>取消{trackLabel[attempt.track]??'轨道未记录'}</button>}
       </article>)}
-      {child.attempts.length>latestAttempts(child.attempts).length&&<details>
+      {child.attempts?.length>latestAttempts(child.attempts).length&&<details>
         <summary>原尝试及计量</summary>
-        {child.attempts.map(attempt=><p key={attempt.attemptId}>{trackLabel[attempt.track]} · {statusLabel[attempt.state]} · {attempt.attemptId.slice(0,8)} · {attempt.charged===null?'计量待核对':`已记 ${attempt.charged} ${attempt.unit}`}</p>)}
+        {child.attempts.map(attempt=><p key={attempt.attemptId}>{trackLabel[attempt.track]??'轨道未记录'} · {statusLabel[attempt.state]??'状态未记录'} · {attempt.attemptId??'未记录'} · {!Number.isFinite(attempt.charged)?'计量待核对':`已记 ${attempt.charged} ${attempt.unit??'单位未记录'}`}</p>)}
       </details>}
     </article>)}
     {shown&&(<div className="category-reverse-shown" data-output-id={shown.outputId}>

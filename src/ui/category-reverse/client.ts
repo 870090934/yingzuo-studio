@@ -23,10 +23,10 @@ export function categoryRequest<T>(request:Record<string,unknown>){
   return rpc<T>('categoryReverse.request',{request});
 }
 
-export function previewRequest(sourceAssetId:string,input:CategoryPreviewInput,variables?:Record<string,string>){
+export function previewRequest(sourceAssetId:string,input:CategoryPreviewInput,variables?:Record<string,string>,intentId?:string){
   const {categories,globalMode,overrides,includeOverallPrompt,recipe}=input;
   return categoryRequest<import('../../shared/category-reverse-host').CategoryDispatchPreview>({
-    op:'preview',sourceAssetId,categories,globalMode,overrides,includeOverallPrompt,
+    op:'preview',intentId,sourceAssetId,categories,globalMode,overrides,includeOverallPrompt,
     selectedRecipe:includeOverallPrompt&&recipe?{recipeId:recipe.id,revision:recipe.version,variables}:null,
   });
 }

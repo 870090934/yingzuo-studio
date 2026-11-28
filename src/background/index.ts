@@ -346,8 +346,8 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
    const actions=await categoryActions.query(req.operationId,scope);if(actions)return actions;
    const result=await categoryOverall.query(req.operationId);if(result)return result;
   }
-  const result=await categoryReverseHost.handle(req);
-  if(req.op==='output-read'&&result&&'categoryId' in result&&result.categoryId==='overall')return {...result,editedCopies:await categoryOverall.edits(req.outputId)};
+  const result=await categoryReverseHost.handle(req,String(sender.documentId??sender.tab?.id));
+  if(req.op==='output-read'&&(!req.purpose||req.purpose==='view')&&result&&'categoryId' in result&&result.categoryId==='overall')return {...result,editedCopies:await categoryOverall.edits(req.outputId)};
   return result;
  }
  if(m.op===professionalMixReviewOperation){
