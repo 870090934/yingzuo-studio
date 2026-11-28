@@ -30,7 +30,7 @@ export function ParagraphControls({view,prepare,readOutput,storageKey}:{storageK
    <button onClick={()=>void prepare({action:'clear'})}>核对清空整稿</button>
    <button onClick={()=>void prepare({action:'panel',value:!doc.participates})}>{doc.participates?'排除面板正文':'恢复面板参与'}</button>
    {(doc.clearIntent||doc.mode==='fullText')&&<button onClick={()=>void prepare({action:'restoreStructured'})}>核对恢复结构基线</button>}
-   {doc.fullText&&<details><summary>查看已保存的自由全文</summary><p>结构基线修订 {doc.fullText.baseRevision}</p><pre>{doc.fullText.text}</pre></details>}
+   {doc.mode==='structured'&&doc.fullText&&<details><summary>查看已保存的自由全文</summary><p>结构基线修订 {doc.fullText.baseRevision}</p><pre>{doc.fullText.text}</pre></details>}
    <label>新增段落正文<textarea value={insert} onChange={e=>setInsert(e.target.value)}/></label>
    <button onClick={()=>void prepare({action:'insert',text:insert})}>核对新增段落</button>
    <button onClick={()=>void prepare({action:'sync'})}>核对当前工作台已采用的镜头与光影</button>
