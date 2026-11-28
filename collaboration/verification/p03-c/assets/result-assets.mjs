@@ -435,6 +435,97 @@ export async function verify({assert,report,page,worker,openWorkbench,rpc,okay,r
   return {savedSegmentCanBeViewedOnlyWithCurrentGrant:true,copyScopeSeparate:true,revocationZeroWrites:true};
  });
 
+ if(process.env.P03_C_TRACE_MATCH==='1')await check('savedTraceRequiresCurrentExactAttemptAndText',async()=>{
+  const saved=(await get('meta',materialKey(makeupImage.outputId))).value;
+  const output=await actual(makeupImage);
+  const path=['value','trace','parts','submittedPrompt','disclosed'];
+  const trace=()=>host({op:'asset-trace',assetId:saved.assetId,purpose:'view'});
+  const expected=(await trace()).trace.find(x=>x.key==='submittedPrompt');
+  assert.equal(expected.text,saved.trace.submittedPrompt);
+  const compare=async()=>{
+   const before=await snapshot();
+   const current=(await trace()).trace.find(x=>x.key==='submittedPrompt');
+   assert.deepEqual(await snapshot(),before);
+   assert.equal(current.text,undefined,'保存旧段与当前产物已不一致，仍有披露');
+   assert.equal(current.status,'restricted');
+  };
+  try{
+   await put({table:'meta',id:outputKey(makeupImage.outputId),at:['value'],patch:{attemptId:'c-trace-attempt-changed'}});
+   await compare();
+  }finally{
+   await put({table:'meta',id:outputKey(makeupImage.outputId),at:['value'],patch:{attemptId:output.attemptId}});
+  }
+  try{
+   await put({table:'meta',id:outputKey(makeupImage.outputId),at:path,patch:{view:'合成输出的新送达正文'}});
+   await compare();
+  }finally{
+   await put({table:'meta',id:outputKey(makeupImage.outputId),at:path,patch:{view:output.trace.parts.submittedPrompt.disclosed.view}});
+  }
+  assert.deepEqual((await trace()).trace.find(x=>x.key==='submittedPrompt'),expected);
+  return {attemptMismatchRedacted:true,currentTextMismatchRedacted:true,matchedSourceCanStillRead:true,zeroWrites:true};
+ });
+
+ if(process.env.P03_C_TRACE_MATCH==='1')await check('assetUiDropsLateCachedReturnedDescriptionAfterRevocation',async()=>{
+  const output=track(await startViaHost(source,['makeup'],'image'),'makeup','image');
+  const marker='合成图片可选返回描述的独立披露';
+  const part={attemptId:output.attemptId,status:'available',disclosed:{view:marker,'save-with-asset':marker}};
+  // Model-result fixture for an image track that actually supplied an optional description.
+  await put({table:'meta',id:outputKey(output.outputId),at:['value','trace','parts'],patch:{returnedDescription:part}});
+  const grantRecord=await get('meta',grantKey(output.outputId));
+  await grant(output,{traceRights:{...grantRecord.value.traceRights,returnedDescription:['view','save-with-asset']}});
+  const p=await preview([row(output,actionSelections(true))]);
+  assert.equal(p.canConfirm,true);assert.equal((await confirm(p)).ok,true);
+  const item=(await get('meta',materialKey(output.outputId))).value;
+  assert.equal(item.trace.returnedDescription,marker);
+  const saved=await get('assets',item.assetId);
+  const tab=await openWorkbench();
+  tab.setDefaultTimeout(8500);
+  try{
+   await tab.getByRole('navigation',{name:'主导航'}).getByRole('button',{name:'我的资产',exact:true}).click();
+   const surface=tab.getByRole('main').filter({has:tab.getByRole('heading',{name:'我的资产',exact:true})});
+   const tiles=surface.locator('.asset-tile[data-asset-id="'+item.assetId+'"]');
+   await tiles.getByRole('button',{name:saved.name,exact:true}).click();
+   const itemDetails=surface.locator('details').filter({has:tab.getByText('提示词查看',{exact:true})});
+   const summary=itemDetails.getByText('提示词查看',{exact:true});
+   await summary.click();
+   await itemDetails.getByText(marker,{exact:true}).waitFor();
+   await summary.click();
+   await tab.evaluate(({assetId,marker})=>{
+    const original=chrome.runtime.sendMessage.bind(chrome.runtime);
+    let once=true;
+    chrome.runtime.sendMessage=async (...args)=>{
+     const reply=await original(...args);
+     const action=args[0]?.request;
+     if(once&&args[0]?.op==='categoryReverse.request'&&action?.op==='asset-trace'&&action.assetId===assetId&&
+        action.purpose==='view'&&reply.data?.trace.some(x=>x.text===marker)){
+      once=false;await new Promise(resolve=>{window.p03cReleaseOldTrace=resolve;});window.p03cOldTraceReleased=true;
+     }
+     return reply;
+    };
+   },{assetId:item.assetId,marker});
+   await summary.click();
+   await tab.waitForFunction(()=>typeof window.p03cReleaseOldTrace==='function');
+   await summary.click();
+   await grant(output,{traceRights:{...grantRecord.value.traceRights,returnedDescription:[]},grantRevision:2});
+   const denied=(await host({op:'asset-trace',assetId:item.assetId,purpose:'view'})).trace.find(x=>x.key==='returnedDescription');
+   assert.equal(denied.text,undefined);assert.equal(denied.status,'restricted');
+   const afterRevocation=await snapshot();
+   await summary.click();
+   const returnedRow=itemDetails.locator('dl > div').filter({hasText:'模型返回的分类描述'});
+   await returnedRow.getByText('受限',{exact:true}).waitFor();
+   await tab.evaluate(()=>window.p03cReleaseOldTrace());
+   await tab.waitForFunction(()=>window.p03cOldTraceReleased===true);
+   await returnedRow.getByText('受限',{exact:true}).waitFor();
+   assert.equal(await itemDetails.getByText(marker,{exact:true}).count(),0);
+   assert.deepEqual(await snapshot(),afterRevocation);
+   return {actualAssetDetailReadBeforeRevocation:true,returnedDescriptionUnavailableOnReopen:true,lateAuthorizedReplyDiscarded:true,zeroWrites:true};
+  }finally{
+   await tab.evaluate(()=>window.p03cReleaseOldTrace?.()).catch(()=>{});
+   await tab.close();
+   await grant(output,{traceRights:{...grantRecord.value.traceRights,returnedDescription:['view','save-with-asset']},grantRevision:2});
+  }
+ });
+
  if(strict)await check('classificationTextRightsAndEightIdentitiesAreIndependent',async()=>{
   const output=track(await startViaHost(source,['makeup'],'text'),'makeup','text');
   const {selections,...identity}=row(output,actionSelections(true));
@@ -502,7 +593,16 @@ export async function verify({assert,report,page,worker,openWorkbench,rpc,okay,r
    if(exportResult.ok)await okay('backup.release',{token:exportResult.data.token});
    assert.equal(exportResult.ok,false,'已保存正文含当前无权随材的三段内容，仍可导出 ZIP');
    assert.deepEqual(await snapshot(),before);
-   return {bodyOverlapConfirmed:true,revokedTraceCannotLeakThroughArchive:true,zeroWrites:true};
+   await put({table:'meta',value:original});
+   await grant(makeupText,{bodyRights:{...original.value.bodyRights,purposes:['view']}});
+   const {selections,...identity}=row(makeupText,actionSelections(true));
+   const viewOnly=await snapshot();
+   assert.equal((await call({op:'body-read',purpose:'copy',identity})).ok,false);
+   const next=await rpc('backup.export',{scope:{type:'all'}});
+   if(next.ok)await okay('backup.release',{token:next.data.token});
+   assert.equal(next.ok,false);
+   assert.deepEqual(await snapshot(),viewOnly);
+   return {bodyOverlapConfirmed:true,revokedTraceCannotLeakThroughArchive:true,savedBodyViewOnlyCannotCopyOrArchive:true,zeroWrites:true};
   }finally{await put({table:'meta',value:original});}
  });
 

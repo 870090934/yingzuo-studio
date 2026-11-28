@@ -1,0 +1,146 @@
+{
+  "candidate": "2db589d01bbc7a09fcb985f098c6043aa102ae4a",
+  "workerDigest": "c4254cbb5d2853468570e4cdebbf6e55fe8f50c30dc6fe99c7a345255f3d2878",
+  "uiDigest": "5d52b0f8bbe27beee2b69e60404c976eb9b763b28277efe4e761221618892089",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "sameGroupImageAndTextSaveIndependentlyWithExactIdentity": {
+      "passed": true,
+      "sameOutputSetId": "75499404-ebe0-4fcc-bdc2-11ae64dcf06a",
+      "textOutputId": "ce768ebf-4c18-489f-8527-9585ce10281e",
+      "imageOutputId": "537d0993-5248-4c60-9696-aae62c6b08e4",
+      "assetId": "classified-c2479b3a54f627aeb82c781f6fd4e55d5c562da778db",
+      "photoSha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+      "textStoredWithoutImage": true,
+      "imageStoredWithoutText": true,
+      "traceByPurpose": true
+    },
+    "confirmAndSaveDeduplicateAcrossTwoWorkbenches": {
+      "passed": true,
+      "sameOperationSameReceipt": true,
+      "spentTicketNewOperationRejected": true,
+      "repeatedOutputNoNewAsset": true,
+      "originalMaterialUnchanged": true
+    },
+    "sameProfessionalWriteNeedsAllContributionsToUndo": {
+      "passed": true,
+      "sharedPhysicalEffect": true,
+      "oneContributorRefused": true,
+      "allContributorsReverted": true,
+      "repeatedUndoRefused": true
+    },
+    "saveAndReferenceWithoutSendingAndRespectP11Closure": {
+      "passed": true,
+      "referenceOnlyUnsavedRefused": true,
+      "combinedSaveAndReference": true,
+      "modelSendStillOff": true,
+      "originalDownloadAndColorDenied": true,
+      "assetId": "classified-ef3d126719f425832a8fb58818243893285340d77155",
+      "purgeRefusedForMaterialAndSource": true
+    },
+    "assetTraceViewAndCopyAreCurrentAndSeparate": {
+      "passed": true,
+      "savedSegmentCanBeViewedOnlyWithCurrentGrant": true,
+      "copyScopeSeparate": true,
+      "revocationZeroWrites": true
+    },
+    "savedTraceRequiresCurrentExactAttemptAndText": {
+      "passed": true,
+      "attemptMismatchRedacted": true,
+      "currentTextMismatchRedacted": true,
+      "matchedSourceCanStillRead": true,
+      "zeroWrites": true
+    },
+    "assetUiDropsLateCachedReturnedDescriptionAfterRevocation": {
+      "passed": true,
+      "actualAssetDetailReadBeforeRevocation": true,
+      "returnedDescriptionUnavailableOnReopen": true,
+      "lateAuthorizedReplyDiscarded": true,
+      "zeroWrites": true
+    },
+    "classificationTextRightsAndEightIdentitiesAreIndependent": {
+      "passed": true,
+      "exactEightFieldsChecked": true,
+      "classificationTextCopyUsesOwnPurpose": true,
+      "viewOnlyCannotSaveOrCopy": true,
+      "zeroWrites": true
+    },
+    "actualZipContainsOnlyArchiveAuthorizedPartsAndSourceClosure": {
+      "passed": true,
+      "schema": 2,
+      "materials": [
+        {
+          "outputId": "537d0993-5248-4c60-9696-aae62c6b08e4",
+          "track": "image",
+          "savedSha": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+          "traceKeys": [
+            "submittedPrompt"
+          ]
+        },
+        {
+          "outputId": "8e37def7-a0d2-4bce-8c89-ad05b78fa8fd",
+          "track": "image",
+          "savedSha": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+          "traceKeys": [
+            "originalInstruction",
+            "submittedPrompt",
+            "returnedDescription"
+          ]
+        },
+        {
+          "outputId": "baa17717-665e-49b9-a4a4-aa2277193ab3",
+          "track": "image",
+          "savedSha": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+          "traceKeys": [
+            "originalInstruction",
+            "submittedPrompt"
+          ]
+        },
+        {
+          "outputId": "ce768ebf-4c18-489f-8527-9585ce10281e",
+          "track": "text",
+          "traceKeys": [
+            "originalInstruction",
+            "returnedDescription"
+          ]
+        }
+      ],
+      "archiveDigest": "fcb32d074bf4b4d9cee09d82accf3bfce4f240ce3a505200cc124bf136b3e351",
+      "sourceClosed": true,
+      "blockedWithoutArchivePermission": true,
+      "noRuntimeApprovalInArchive": true
+    },
+    "archiveCannotDiscloseTraceThroughPreviouslySavedBody": {
+      "passed": true,
+      "bodyOverlapConfirmed": true,
+      "revokedTraceCannotLeakThroughArchive": true,
+      "savedBodyViewOnlyCannotCopyOrArchive": true,
+      "zeroWrites": true
+    },
+    "outputRevisionAndGrantInvalidationAfterPreview": {
+      "passed": true,
+      "saveScopeChangeAndOutputRevisionBothRefused": true,
+      "noPartialWrites": true
+    },
+    "lateChangeRefused_sourceBytes": {
+      "passed": true,
+      "realCommitDigestPaused": true,
+      "transactionRejectsChange": true,
+      "zeroWrites": true
+    },
+    "lateChangeRefused_outputRevision": {
+      "passed": true,
+      "realCommitDigestPaused": true,
+      "transactionRejectsChange": true,
+      "zeroWrites": true
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "mode": "offline",
+  "unrelated": {
+    "jobs": 0,
+    "creations": 0
+  }
+}
