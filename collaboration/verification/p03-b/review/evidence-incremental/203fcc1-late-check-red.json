@@ -1,0 +1,79 @@
+{
+  "commit": "203fcc1656ebb02cc0f96d0d3e4e303360ff26e1",
+  "worker": "2ec61d7140b32d53a3280207ba6b5a14b091efc5c6342f9ebad3b4674c347b74",
+  "ui": "09fb510e4191cd4b1d1bee10afda6b8ba450a70e9866f78cd6a7e5cacb74cc66",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "真实工作台图成文败与读取": {
+      "pass": true,
+      "expected": {
+        "sameBytes": true,
+        "states": [
+          "succeeded",
+          "failed"
+        ],
+        "writes": 2
+      },
+      "actual": {
+        "sameBytes": true,
+        "states": [
+          "succeeded",
+          "failed"
+        ],
+        "writes": 2
+      }
+    },
+    "刷新后重开原图片未改变": {
+      "pass": true,
+      "expected": {
+        "sha": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+        "id": "5b233bde-e2ee-4556-a6ac-105bcc7ad418"
+      },
+      "actual": {
+        "sha": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+        "id": "5b233bde-e2ee-4556-a6ac-105bcc7ad418"
+      }
+    },
+    "核对甲批次尚未回包时切乙，原回包不夺回当前批次": {
+      "pass": false,
+      "expected": {
+        "selectedBeforeRelease": "3c6bdd2d-4704-4446-823e-031cef6d1475",
+        "selectedAfter": "3c6bdd2d-4704-4446-823e-031cef6d1475",
+        "unchanged": true,
+        "execute": 0,
+        "attempt": "24b782a6-a678-4bd0-aa5c-a0bd91bf73a6"
+      },
+      "actual": {
+        "selectedBeforeRelease": "3c6bdd2d-4704-4446-823e-031cef6d1475",
+        "selectedAfter": "7d73d6aa-c2fc-401a-8c5f-cdc30a55e81b",
+        "unchanged": true,
+        "execute": 0,
+        "attempt": "24b782a6-a678-4bd0-aa5c-a0bd91bf73a6"
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "initial": {
+    "sourceAssetId": "f07ef134-363c-49e7-8068-b5d4af69a30d",
+    "batchId": "3c6bdd2d-4704-4446-823e-031cef6d1475",
+    "image": {
+      "attemptId": "ead1d221-b9d4-42f3-93ca-3c955070a7bb",
+      "callId": "fe73c075-71db-489d-ac38-e98af0a75365",
+      "outputId": "5b233bde-e2ee-4556-a6ac-105bcc7ad418",
+      "sha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e"
+    },
+    "text": {
+      "attemptId": "5a13c807-1a21-438c-bd91-464881c7d17c",
+      "callId": "85ccd3c0-18c7-4fc5-bd3f-1fe1ee24bce1",
+      "track": "text",
+      "state": "failed",
+      "measurement": "confirmed",
+      "charged": 1,
+      "quoted": 1,
+      "unit": "本地合成单位",
+      "error": "隔离夹具明确返回文字处理失败"
+    }
+  }
+}

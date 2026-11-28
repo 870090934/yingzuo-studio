@@ -1,0 +1,101 @@
+{
+  "commit": "b701bba9dd2afc114bd2ef828011c1c3419bb72c",
+  "worker": "2154e44214472fe9e8b84992c1edc3752ef8976295be1adb46f3699f3fe09f5f",
+  "ui": "79a21f0fa93673f9af4f529778a813a6dbacbc1e3e417744e2062c03aef7eb64",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "真实工作台图成文败与读取": {
+      "pass": true,
+      "expected": {
+        "sameBytes": true,
+        "states": [
+          "succeeded",
+          "failed"
+        ],
+        "writes": 2
+      },
+      "actual": {
+        "sameBytes": true,
+        "states": [
+          "succeeded",
+          "failed"
+        ],
+        "writes": 2
+      }
+    },
+    "刷新后重开原图片未改变": {
+      "pass": true,
+      "expected": {
+        "sha": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+        "id": "592b9c8f-7c07-48a2-9134-4d76592a0ed0"
+      },
+      "actual": {
+        "sha": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+        "id": "592b9c8f-7c07-48a2-9134-4d76592a0ed0"
+      }
+    },
+    "真实事务写入操作号后中止，回滚所有账本与计量": {
+      "pass": true,
+      "expected": {
+        "actually": true,
+        "ok": false,
+        "receipt": null,
+        "same": true,
+        "exec": 0
+      },
+      "actual": {
+        "actually": true,
+        "ok": false,
+        "receipt": null,
+        "same": true,
+        "exec": 0
+      }
+    },
+    "事务中断后明确重试仍只派发一条原文轨": {
+      "pass": true,
+      "expected": {
+        "ok": true,
+        "batch": "2f8cee8f-1f57-4842-8326-869b6afc085d",
+        "calls": [
+          "text"
+        ],
+        "receipt": "p03b-explicit-abort-before-dispatch"
+      },
+      "actual": {
+        "ok": true,
+        "batch": "2f8cee8f-1f57-4842-8326-869b6afc085d",
+        "calls": [
+          "text"
+        ],
+        "receipt": "p03b-explicit-abort-before-dispatch"
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "initial": {
+    "sourceAssetId": "4182f140-840d-42be-a849-006198174639",
+    "batchId": "2f8cee8f-1f57-4842-8326-869b6afc085d",
+    "image": {
+      "attemptId": "8026fff4-3f02-4422-856f-b49fe57fb48b",
+      "callId": "b8b6a3b8-57b1-4c23-8aa2-0768766b7c65",
+      "outputId": "592b9c8f-7c07-48a2-9134-4d76592a0ed0",
+      "sha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e"
+    },
+    "text": {
+      "attemptId": "0cd5ca0c-c56d-4267-ad5f-4f2486906401",
+      "callId": "6d9cc78b-bbc7-4c31-a337-55fca71ddcb6",
+      "track": "text",
+      "state": "failed",
+      "measurement": "confirmed",
+      "charged": 1,
+      "quoted": 1,
+      "unit": "本地合成单位",
+      "error": "隔离夹具明确返回文字处理失败"
+    }
+  },
+  "abort": {
+    "error": "资料库事务中断"
+  }
+}

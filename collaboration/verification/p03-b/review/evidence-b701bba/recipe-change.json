@@ -1,0 +1,77 @@
+{
+  "commit": "b701bba9dd2afc114bd2ef828011c1c3419bb72c",
+  "worker": "2154e44214472fe9e8b84992c1edc3752ef8976295be1adb46f3699f3fe09f5f",
+  "ui": "79a21f0fa93673f9af4f529778a813a6dbacbc1e3e417744e2062c03aef7eb64",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "真实工作台图成文败与读取": {
+      "pass": true,
+      "expected": {
+        "sameBytes": true,
+        "states": [
+          "succeeded",
+          "failed"
+        ],
+        "writes": 2
+      },
+      "actual": {
+        "sameBytes": true,
+        "states": [
+          "succeeded",
+          "failed"
+        ],
+        "writes": 2
+      }
+    },
+    "刷新后重开原图片未改变": {
+      "pass": true,
+      "expected": {
+        "sha": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+        "id": "e534b891-30ad-4eaf-859e-50d1b0de0662"
+      },
+      "actual": {
+        "sha": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+        "id": "e534b891-30ad-4eaf-859e-50d1b0de0662"
+      }
+    },
+    "仅整体失败后，已选反推配方预检至确认间升版": {
+      "pass": true,
+      "expected": {
+        "approved": false,
+        "same": true,
+        "extra": 0,
+        "known": null
+      },
+      "actual": {
+        "approved": false,
+        "same": true,
+        "extra": 0,
+        "known": null
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "initial": {
+    "sourceAssetId": "5ae4aa81-c175-4113-9f3d-f22a3c6d7ed2",
+    "batchId": "57367853-47e7-4e3c-a12a-7c572e4a05cc",
+    "image": {
+      "attemptId": "0ae93722-e0c3-4d16-b2c0-70e270dcc704",
+      "callId": "571120ad-90ed-4f8d-8191-3ac6355fd81b",
+      "outputId": "e534b891-30ad-4eaf-859e-50d1b0de0662",
+      "sha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e"
+    },
+    "text": {
+      "attemptId": "d7dd2e37-f39d-437f-89e8-bd9b7ca380db",
+      "callId": "64742484-13eb-4161-b652-97dc91730c88",
+      "track": "text",
+      "state": "failed",
+      "measurement": "confirmed",
+      "charged": 1,
+      "quoted": 1,
+      "unit": "本地合成单位",
+      "error": "隔离夹具明确返回文字处理失败"
+    }
+  }
+}

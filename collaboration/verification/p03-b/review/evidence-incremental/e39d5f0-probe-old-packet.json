@@ -1,0 +1,201 @@
+{
+  "commit": "e39d5f0d34c6f273b5a3e6ea7c76bf89955b6e55",
+  "worker": "2ec61d7140b32d53a3280207ba6b5a14b091efc5c6342f9ebad3b4674c347b74",
+  "ui": "79a21f0fa93673f9af4f529778a813a6dbacbc1e3e417744e2062c03aef7eb64",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "真实工作台图成文败与读取": {
+      "pass": true,
+      "expected": {
+        "sameBytes": true,
+        "states": [
+          "succeeded",
+          "failed"
+        ],
+        "writes": 2
+      },
+      "actual": {
+        "sameBytes": true,
+        "states": [
+          "succeeded",
+          "failed"
+        ],
+        "writes": 2
+      }
+    },
+    "刷新后重开原图片未改变": {
+      "pass": true,
+      "expected": {
+        "sha": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+        "id": "4fe234e5-3aeb-4636-941c-e95277e5904a"
+      },
+      "actual": {
+        "sha": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+        "id": "4fe234e5-3aeb-4636-941c-e95277e5904a"
+      }
+    },
+    "预检拒绝成功图": {
+      "pass": true,
+      "expected": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "actual": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "error": "该尝试无法独立重试"
+    },
+    "预检拒绝错误调用号": {
+      "pass": true,
+      "expected": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "actual": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "error": "该尝试无法独立重试"
+    },
+    "预检拒绝错误轨道": {
+      "pass": true,
+      "expected": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "actual": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "error": "该尝试无法独立重试"
+    },
+    "确认改轨必须拒绝": {
+      "pass": true,
+      "expected": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "actual": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "error": "重试预检已失效"
+    },
+    "缺报价保留未知": {
+      "pass": true,
+      "expected": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      },
+      "actual": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      }
+    },
+    "缺报价零落库": {
+      "pass": true,
+      "expected": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "actual": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "error": "预检无效，请重新预览"
+    },
+    "非有限报价保留未知": {
+      "pass": true,
+      "expected": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      },
+      "actual": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      }
+    },
+    "非有限报价零落库": {
+      "pass": true,
+      "expected": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "actual": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "error": "预检无效，请重新预览"
+    },
+    "首次确认报价变更拒绝": {
+      "pass": true,
+      "expected": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "actual": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "error": "来源、能力或报价已变更"
+    },
+    "单轨重试报价变更拒绝": {
+      "pass": true,
+      "expected": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "actual": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "error": "独立重试报价不可用"
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "initial": {
+    "sourceAssetId": "50462d6d-69be-4f9f-8737-f8f2ecb83e07",
+    "batchId": "01196e88-36bf-46f9-938f-f7d30b8e7054",
+    "image": {
+      "attemptId": "9892c904-95ef-4c9e-a1c5-99096c7e07d8",
+      "callId": "e7a5b3ec-5c95-4e2b-b85d-5aad401a09c2",
+      "outputId": "4fe234e5-3aeb-4636-941c-e95277e5904a",
+      "sha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e"
+    },
+    "text": {
+      "attemptId": "0b8b0bfc-73ad-40b4-9af0-97cffb6ea184",
+      "callId": "a56e5bf0-d77b-4f24-9d73-b9e6286a625b",
+      "track": "text",
+      "state": "failed",
+      "measurement": "confirmed",
+      "charged": 1,
+      "quoted": 1,
+      "unit": "本地合成单位",
+      "error": "隔离夹具明确返回文字处理失败"
+    }
+  },
+  "failure": "AssertionError [ERR_ASSERTION]: 独立重试报价不可用\n\nfalse !== true\n\n    at main (file:///D:/YingzuoStudio/verification/p03-b-independent/p03b-browser.mjs:379:9)\n    at async file:///D:/YingzuoStudio/verification/p03-b-independent/p03b-browser.mjs:437:2"
+}

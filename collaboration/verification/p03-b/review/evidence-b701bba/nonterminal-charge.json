@@ -1,0 +1,96 @@
+{
+  "commit": "b701bba9dd2afc114bd2ef828011c1c3419bb72c",
+  "worker": "2154e44214472fe9e8b84992c1edc3752ef8976295be1adb46f3699f3fe09f5f",
+  "ui": "79a21f0fa93673f9af4f529778a813a6dbacbc1e3e417744e2062c03aef7eb64",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "真实工作台图成文败与读取": {
+      "pass": true,
+      "expected": {
+        "sameBytes": true,
+        "states": [
+          "succeeded",
+          "failed"
+        ],
+        "writes": 2
+      },
+      "actual": {
+        "sameBytes": true,
+        "states": [
+          "succeeded",
+          "failed"
+        ],
+        "writes": 2
+      }
+    },
+    "刷新后重开原图片未改变": {
+      "pass": true,
+      "expected": {
+        "sha": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+        "id": "d7fcc7f9-3ea4-4a7f-95ca-979dc88d7e10"
+      },
+      "actual": {
+        "sha": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+        "id": "d7fcc7f9-3ea4-4a7f-95ca-979dc88d7e10"
+      }
+    },
+    "待核对的非终态数值不得变成已确认计量": {
+      "pass": true,
+      "expected": {
+        "id": "7192423c-6ed2-4a1a-a633-f71ff7868b36",
+        "status": "pendingCheck",
+        "charged": null,
+        "measurement": "pending",
+        "extra": 0
+      },
+      "actual": {
+        "id": "7192423c-6ed2-4a1a-a633-f71ff7868b36",
+        "status": "pendingCheck",
+        "charged": null,
+        "measurement": "pending",
+        "extra": 0
+      }
+    },
+    "原尝试有取消终态及明确用量时才确认": {
+      "pass": true,
+      "expected": {
+        "id": "7192423c-6ed2-4a1a-a633-f71ff7868b36",
+        "status": "cancelled",
+        "charged": 1,
+        "measurement": "confirmed",
+        "extra": 0
+      },
+      "actual": {
+        "id": "7192423c-6ed2-4a1a-a633-f71ff7868b36",
+        "status": "cancelled",
+        "charged": 1,
+        "measurement": "confirmed",
+        "extra": 0
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "initial": {
+    "sourceAssetId": "2060c5b3-83ce-4cfa-949b-15ce5ad3ff01",
+    "batchId": "1bbb8f7a-f72f-4b21-973b-504a22985887",
+    "image": {
+      "attemptId": "f4175ce2-941a-4aee-8fa3-68a3ed764efa",
+      "callId": "262d586b-f5ad-4d4d-8daf-883b101d6eb7",
+      "outputId": "d7fcc7f9-3ea4-4a7f-95ca-979dc88d7e10",
+      "sha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e"
+    },
+    "text": {
+      "attemptId": "bc94feec-b968-415e-95e1-8bdb16288a77",
+      "callId": "323a6d7b-bc2f-45e4-a8de-8ac4004b28f0",
+      "track": "text",
+      "state": "failed",
+      "measurement": "confirmed",
+      "charged": 1,
+      "quoted": 1,
+      "unit": "本地合成单位",
+      "error": "隔离夹具明确返回文字处理失败"
+    }
+  }
+}

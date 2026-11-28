@@ -1,0 +1,163 @@
+{
+  "commit": "b701bba9dd2afc114bd2ef828011c1c3419bb72c",
+  "worker": "2154e44214472fe9e8b84992c1edc3752ef8976295be1adb46f3699f3fe09f5f",
+  "ui": "79a21f0fa93673f9af4f529778a813a6dbacbc1e3e417744e2062c03aef7eb64",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "真实工作台图成文败与读取": {
+      "pass": true,
+      "expected": {
+        "sameBytes": true,
+        "states": [
+          "succeeded",
+          "failed"
+        ],
+        "writes": 2
+      },
+      "actual": {
+        "sameBytes": true,
+        "states": [
+          "succeeded",
+          "failed"
+        ],
+        "writes": 2
+      }
+    },
+    "刷新后重开原图片未改变": {
+      "pass": true,
+      "expected": {
+        "sha": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+        "id": "f00c15cc-f5f9-4e85-8e85-3ced55cc8da0"
+      },
+      "actual": {
+        "sha": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+        "id": "f00c15cc-f5f9-4e85-8e85-3ced55cc8da0"
+      }
+    },
+    "确认错误批次": {
+      "pass": true,
+      "expected": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "actual": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "error": "重试预检已失效"
+    },
+    "确认错误分类子项": {
+      "pass": true,
+      "expected": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "actual": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "error": "重试预检已失效"
+    },
+    "确认错误原尝试": {
+      "pass": true,
+      "expected": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "actual": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "error": "重试预检已失效"
+    },
+    "确认错误调用号": {
+      "pass": true,
+      "expected": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "actual": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "error": "重试预检已失效"
+    },
+    "隔离时钟推进五分钟预检失效": {
+      "pass": true,
+      "expected": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "actual": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "error": "重试预检已失效"
+    },
+    "两窗口各自新批准同一失败轨只有一个胜者": {
+      "pass": true,
+      "expected": {
+        "num": 1,
+        "events": [
+          "text"
+        ],
+        "receiptNum": 1
+      },
+      "actual": {
+        "num": 1,
+        "events": [
+          "text"
+        ],
+        "receiptNum": 1
+      }
+    },
+    "已有原号的异摘要重放拒绝": {
+      "pass": true,
+      "expected": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "actual": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "error": "操作号已绑定其他请求"
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "initial": {
+    "sourceAssetId": "49d39d6f-506f-433c-8878-37c75e8955ec",
+    "batchId": "8ab279db-eef2-4d93-8771-6e3f4017118e",
+    "image": {
+      "attemptId": "5cedad41-82da-4d9a-a5f7-c98157d336b8",
+      "callId": "77f4aeef-e6cc-453d-be30-0c907a351739",
+      "outputId": "f00c15cc-f5f9-4e85-8e85-3ced55cc8da0",
+      "sha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e"
+    },
+    "text": {
+      "attemptId": "bdf14053-bc75-41f0-abbf-cb0101c7fd15",
+      "callId": "47e07260-cd79-4ee6-89fb-f2d61ea00ff4",
+      "track": "text",
+      "state": "failed",
+      "measurement": "confirmed",
+      "charged": 1,
+      "quoted": 1,
+      "unit": "本地合成单位",
+      "error": "隔离夹具明确返回文字处理失败"
+    }
+  }
+}

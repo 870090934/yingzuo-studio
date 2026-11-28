@@ -1,0 +1,83 @@
+{
+  "commit": "b701bba9dd2afc114bd2ef828011c1c3419bb72c",
+  "worker": "2154e44214472fe9e8b84992c1edc3752ef8976295be1adb46f3699f3fe09f5f",
+  "ui": "79a21f0fa93673f9af4f529778a813a6dbacbc1e3e417744e2062c03aef7eb64",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "真实工作台图成文败与读取": {
+      "pass": true,
+      "expected": {
+        "sameBytes": true,
+        "states": [
+          "succeeded",
+          "failed"
+        ],
+        "writes": 2
+      },
+      "actual": {
+        "sameBytes": true,
+        "states": [
+          "succeeded",
+          "failed"
+        ],
+        "writes": 2
+      }
+    },
+    "刷新后重开原图片未改变": {
+      "pass": true,
+      "expected": {
+        "sha": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+        "id": "1b7546cf-316e-46bd-99ec-223684eebb2d"
+      },
+      "actual": {
+        "sha": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+        "id": "1b7546cf-316e-46bd-99ec-223684eebb2d"
+      }
+    },
+    "确未交接的排队文轨取消时才记零": {
+      "pass": true,
+      "expected": {
+        "cancelled": true,
+        "state": "cancelled",
+        "charged": 0,
+        "measurement": "confirmed",
+        "dispatched": [
+          "image"
+        ]
+      },
+      "actual": {
+        "cancelled": true,
+        "state": "cancelled",
+        "charged": 0,
+        "measurement": "confirmed",
+        "dispatched": [
+          "image"
+        ]
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "initial": {
+    "sourceAssetId": "2b4ea046-5ba8-49f4-a2f1-58486109fe37",
+    "batchId": "dcfa75d3-dbf2-45c7-909c-65cde7179b08",
+    "image": {
+      "attemptId": "f4ed1f2f-9227-4d09-91fe-83f51bad0cf0",
+      "callId": "d3a8cc89-26b9-482b-895a-7b26e692124a",
+      "outputId": "1b7546cf-316e-46bd-99ec-223684eebb2d",
+      "sha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e"
+    },
+    "text": {
+      "attemptId": "51d85e7a-c64e-46ac-89ba-c8ea9b722b6a",
+      "callId": "f6ebb913-269c-4d86-bf58-40d50b4008ed",
+      "track": "text",
+      "state": "failed",
+      "measurement": "confirmed",
+      "charged": 1,
+      "quoted": 1,
+      "unit": "本地合成单位",
+      "error": "隔离夹具明确返回文字处理失败"
+    }
+  }
+}

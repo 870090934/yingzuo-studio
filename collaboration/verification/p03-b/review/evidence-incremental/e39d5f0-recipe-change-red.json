@@ -1,0 +1,80 @@
+{
+  "commit": "e39d5f0d34c6f273b5a3e6ea7c76bf89955b6e55",
+  "worker": "7d945eb2e375f2367a22d1aa1d2c747360baea44955799d980afedc85879807b",
+  "ui": "79a21f0fa93673f9af4f529778a813a6dbacbc1e3e417744e2062c03aef7eb64",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "真实工作台图成文败与读取": {
+      "pass": true,
+      "expected": {
+        "sameBytes": true,
+        "states": [
+          "succeeded",
+          "failed"
+        ],
+        "writes": 2
+      },
+      "actual": {
+        "sameBytes": true,
+        "states": [
+          "succeeded",
+          "failed"
+        ],
+        "writes": 2
+      }
+    },
+    "刷新后重开原图片未改变": {
+      "pass": true,
+      "expected": {
+        "sha": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+        "id": "21642c56-dbec-48aa-a711-da661aef9fc1"
+      },
+      "actual": {
+        "sha": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+        "id": "21642c56-dbec-48aa-a711-da661aef9fc1"
+      }
+    },
+    "仅整体失败后，已选反推配方预检至确认间升版": {
+      "pass": false,
+      "expected": {
+        "approved": false,
+        "same": true,
+        "extra": 0,
+        "known": null
+      },
+      "actual": {
+        "approved": true,
+        "same": false,
+        "extra": 1,
+        "known": {
+          "batchId": "80ab1d8e-5261-492a-9d13-77c1cdc12cd2",
+          "operationId": "p03b-recipe-changed"
+        }
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "initial": {
+    "sourceAssetId": "86c9b4ec-f387-4414-88ca-3c526ed78f30",
+    "batchId": "5444eeb2-5264-4afb-8aea-3ba6f8d7ed76",
+    "image": {
+      "attemptId": "3b2808f9-c95a-422e-8270-f31d074764e5",
+      "callId": "a8b50c56-94d6-40ec-beba-abc71da9969d",
+      "outputId": "21642c56-dbec-48aa-a711-da661aef9fc1",
+      "sha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e"
+    },
+    "text": {
+      "attemptId": "405c1d44-ef58-44f8-b33a-5827c2176f26",
+      "callId": "66ae3620-493e-48f1-8f29-0248393d29b5",
+      "track": "text",
+      "state": "failed",
+      "measurement": "confirmed",
+      "charged": 1,
+      "quoted": 1,
+      "unit": "本地合成单位",
+      "error": "隔离夹具明确返回文字处理失败"
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "commit": "534b048b32a213815eeefae387713d5dd26396e0",
+  "worker": "0719abf75797bf3e3e1e62135b6704bbf563979eaae8d2ce392532087f40f5a6",
+  "ui": "6109014d30cc0d1278746827b4f8c50eadc222528979c5448dd34c4052230c84",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "真实工作台图成文败与读取": {
+      "pass": true,
+      "expected": {
+        "sameBytes": true,
+        "states": [
+          "succeeded",
+          "failed"
+        ],
+        "writes": 2
+      },
+      "actual": {
+        "sameBytes": true,
+        "states": [
+          "succeeded",
+          "failed"
+        ],
+        "writes": 2
+      }
+    },
+    "刷新后重开原图片未改变": {
+      "pass": true,
+      "expected": {
+        "sha": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+        "id": "d212754a-c9dd-4ce4-bf0a-ab7a2de2fe49"
+      },
+      "actual": {
+        "sha": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+        "id": "d212754a-c9dd-4ce4-bf0a-ab7a2de2fe49"
+      }
+    },
+    "预检拒绝成功图": {
+      "pass": true,
+      "expected": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "actual": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "error": "该尝试无法独立重试"
+    },
+    "预检拒绝错误调用号": {
+      "pass": true,
+      "expected": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "actual": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "error": "该尝试无法独立重试"
+    },
+    "预检拒绝错误轨道": {
+      "pass": true,
+      "expected": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "actual": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "error": "该尝试无法独立重试"
+    },
+    "确认改轨必须拒绝": {
+      "pass": false,
+      "expected": {
+        "accepted": false,
+        "stored": false,
+        "exec": 0
+      },
+      "actual": {
+        "accepted": true,
+        "stored": true,
+        "exec": 1
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "initial": {
+    "sourceAssetId": "e985a5c3-46fd-454d-adef-96301928290d",
+    "batchId": "ee188f01-3bf4-423e-baaf-a985a59275a0",
+    "image": {
+      "attemptId": "4ffc83fe-7c9c-4e6e-864a-c2f076ce5432",
+      "callId": "e1526c9f-ba48-410c-9bf6-be01cf77e76b",
+      "outputId": "d212754a-c9dd-4ce4-bf0a-ab7a2de2fe49",
+      "sha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e"
+    },
+    "text": {
+      "attemptId": "a4fd742b-aad3-43f3-a3b1-bb953055e3b2",
+      "callId": "a5b306fb-6499-47f5-bc10-5dcf228076a3",
+      "track": "text",
+      "state": "failed",
+      "charged": 1,
+      "quoted": 1,
+      "unit": "本地合成单位",
+      "error": "隔离夹具明确返回文字处理失败"
+    }
+  }
+}

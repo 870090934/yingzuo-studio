@@ -1,0 +1,108 @@
+{
+  "commit": "b701bba9dd2afc114bd2ef828011c1c3419bb72c",
+  "worker": "2154e44214472fe9e8b84992c1edc3752ef8976295be1adb46f3699f3fe09f5f",
+  "ui": "79a21f0fa93673f9af4f529778a813a6dbacbc1e3e417744e2062c03aef7eb64",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "真实工作台图成文败与读取": {
+      "pass": true,
+      "expected": {
+        "sameBytes": true,
+        "states": [
+          "succeeded",
+          "failed"
+        ],
+        "writes": 2
+      },
+      "actual": {
+        "sameBytes": true,
+        "states": [
+          "succeeded",
+          "failed"
+        ],
+        "writes": 2
+      }
+    },
+    "刷新后重开原图片未改变": {
+      "pass": true,
+      "expected": {
+        "sha": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+        "id": "a87886bd-b56a-4be8-a53b-cd606d907b9b"
+      },
+      "actual": {
+        "sha": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+        "id": "a87886bd-b56a-4be8-a53b-cd606d907b9b"
+      }
+    },
+    "交接中的取消仍是原尝试上的意图": {
+      "pass": true,
+      "expected": [
+        [
+          "running",
+          null,
+          true
+        ]
+      ],
+      "actual": [
+        [
+          "running",
+          null,
+          true
+        ]
+      ]
+    },
+    "取消后同一尝试迟到确认成功，不推测退款": {
+      "pass": true,
+      "expected": {
+        "id": "024e7afa-0205-485a-8640-7161a319f13c",
+        "state": "succeeded",
+        "charged": 1,
+        "requested": true,
+        "image": {
+          "attemptId": "59de6462-f1ee-4887-9d15-fa37ecaf3dc4",
+          "callId": "85652cc2-fe91-4645-83fa-5be0c86920c5",
+          "outputId": "8927fded-eb59-4351-b0fa-2804a6cd6d1b",
+          "sha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e"
+        },
+        "calls": 0
+      },
+      "actual": {
+        "id": "024e7afa-0205-485a-8640-7161a319f13c",
+        "state": "succeeded",
+        "charged": 1,
+        "requested": true,
+        "image": {
+          "attemptId": "59de6462-f1ee-4887-9d15-fa37ecaf3dc4",
+          "callId": "85652cc2-fe91-4645-83fa-5be0c86920c5",
+          "outputId": "8927fded-eb59-4351-b0fa-2804a6cd6d1b",
+          "sha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e"
+        },
+        "calls": 0
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "initial": {
+    "sourceAssetId": "fad39eaf-1752-4764-aedc-80de5582c09f",
+    "batchId": "7eba8bac-2503-49b3-9c0b-ef6323083732",
+    "image": {
+      "attemptId": "fb326b57-53a7-412c-bbe5-29ccbb5e65f1",
+      "callId": "8396a9da-479b-4108-a059-c7d77e1b3d46",
+      "outputId": "a87886bd-b56a-4be8-a53b-cd606d907b9b",
+      "sha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e"
+    },
+    "text": {
+      "attemptId": "48e5a2f5-72fb-49d9-9663-4f338fdbdfe4",
+      "callId": "2a8d62be-6529-4f4d-8a1f-aff0a5aefd47",
+      "track": "text",
+      "state": "failed",
+      "measurement": "confirmed",
+      "charged": 1,
+      "quoted": 1,
+      "unit": "本地合成单位",
+      "error": "隔离夹具明确返回文字处理失败"
+    }
+  }
+}

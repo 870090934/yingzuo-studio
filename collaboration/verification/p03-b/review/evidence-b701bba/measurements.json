@@ -1,0 +1,118 @@
+{
+  "commit": "b701bba9dd2afc114bd2ef828011c1c3419bb72c",
+  "worker": "2154e44214472fe9e8b84992c1edc3752ef8976295be1adb46f3699f3fe09f5f",
+  "ui": "79a21f0fa93673f9af4f529778a813a6dbacbc1e3e417744e2062c03aef7eb64",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "真实工作台图成文败与读取": {
+      "pass": true,
+      "expected": {
+        "sameBytes": true,
+        "states": [
+          "succeeded",
+          "failed"
+        ],
+        "writes": 2
+      },
+      "actual": {
+        "sameBytes": true,
+        "states": [
+          "succeeded",
+          "failed"
+        ],
+        "writes": 2
+      }
+    },
+    "刷新后重开原图片未改变": {
+      "pass": true,
+      "expected": {
+        "sha": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+        "id": "145f37a3-6b92-49be-8c94-5c0eb2bf5627"
+      },
+      "actual": {
+        "sha": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+        "id": "145f37a3-6b92-49be-8c94-5c0eb2bf5627"
+      }
+    },
+    "适配器未提供用量须区别于已确认的图片计量": {
+      "pass": true,
+      "expected": {
+        "textMissing": 1,
+        "imageConfirmed": 1,
+        "text": "missing",
+        "confirmed": "confirmed"
+      },
+      "actual": {
+        "textMissing": 1,
+        "imageConfirmed": 1,
+        "text": "missing",
+        "confirmed": "confirmed"
+      }
+    },
+    "文字再次明确失败，成功图片字节和计量不变": {
+      "pass": true,
+      "expected": {
+        "states": [
+          "failed",
+          "failed"
+        ],
+        "image": {
+          "attemptId": "4bd233c0-5af4-4c8d-9ba3-00b10f713711",
+          "callId": "efbd9518-cb49-44ef-9ea6-3d152f858812",
+          "outputId": "ba21b0a5-cfb7-4fdd-a19b-2a98d493c1f8",
+          "sha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e"
+        },
+        "executed": [
+          "text"
+        ],
+        "opt": {
+          "batchId": "914ed32f-be66-4df8-9d48-17ca07eb14d6",
+          "operationId": "p03b-retry-reports-failure"
+        }
+      },
+      "actual": {
+        "states": [
+          "failed",
+          "failed"
+        ],
+        "image": {
+          "attemptId": "4bd233c0-5af4-4c8d-9ba3-00b10f713711",
+          "callId": "efbd9518-cb49-44ef-9ea6-3d152f858812",
+          "outputId": "ba21b0a5-cfb7-4fdd-a19b-2a98d493c1f8",
+          "sha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e"
+        },
+        "executed": [
+          "text"
+        ],
+        "opt": {
+          "batchId": "914ed32f-be66-4df8-9d48-17ca07eb14d6",
+          "operationId": "p03b-retry-reports-failure"
+        }
+      }
+    }
+  },
+  "variant": "synthetic-only adapter",
+  "initial": {
+    "sourceAssetId": "08117078-abb1-4bff-9e1e-b4532ec94d6e",
+    "batchId": "fe9f6e7b-c634-4a8e-bf64-2a7a26fcde09",
+    "image": {
+      "attemptId": "160eeb55-c73e-4df2-b4da-4a9e6cbd1da4",
+      "callId": "09da8c9f-acc4-449b-badf-21955c111b24",
+      "outputId": "145f37a3-6b92-49be-8c94-5c0eb2bf5627",
+      "sha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e"
+    },
+    "text": {
+      "attemptId": "c92559eb-0bef-46d0-b591-eb5d6039c340",
+      "callId": "3a7bb190-9ef3-4aa7-a17d-a61abf411218",
+      "track": "text",
+      "state": "failed",
+      "measurement": "confirmed",
+      "charged": 1,
+      "quoted": 1,
+      "unit": "本地合成单位",
+      "error": "隔离夹具明确返回文字处理失败"
+    }
+  }
+}
