@@ -1,0 +1,459 @@
+{
+  "commit": "fd3e653d5c7a1d3d4264a459c11c393d174feb58",
+  "worker": "a1044a17a141bbedd7bd045e04beed85d85d5945ae5064040a23a5daa8f8c3b8",
+  "ui": "2a0d2755509e7e31fdf8e51cd4e6cd50314c3d08bf420018a7a66723a8c43354",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "A only trusted standalone message entry": {
+      "pass": true,
+      "expected": false,
+      "actual": false
+    },
+    "A current read-only initial source": {
+      "pass": true,
+      "expected": "8b48cf5c-7c4f-4f93-89aa-6756ab29f45b",
+      "actual": "8b48cf5c-7c4f-4f93-89aa-6756ab29f45b"
+    },
+    "A open, choose and switch zero writes": {
+      "pass": true,
+      "expected": "df16c32e2b52d2b1f37de2f0ce87c0147b5746c0ec80ddc639508756c356afd3",
+      "actual": "df16c32e2b52d2b1f37de2f0ce87c0147b5746c0ec80ddc639508756c356afd3"
+    },
+    "A ten categories via visible UI text": {
+      "pass": true,
+      "expected": {
+        "categories": [
+          "white",
+          "sketch",
+          "wardrobe",
+          "hair",
+          "makeup",
+          "pose",
+          "scene",
+          "prop",
+          "lighting",
+          "composition"
+        ],
+        "globalMode": "text",
+        "overrides": {}
+      },
+      "actual": {
+        "categories": [
+          "white",
+          "sketch",
+          "wardrobe",
+          "hair",
+          "makeup",
+          "pose",
+          "scene",
+          "prop",
+          "lighting",
+          "composition"
+        ],
+        "globalMode": "text",
+        "overrides": {}
+      }
+    },
+    "A ten categories via visible UI image": {
+      "pass": true,
+      "expected": {
+        "categories": [
+          "white",
+          "sketch",
+          "wardrobe",
+          "hair",
+          "makeup",
+          "pose",
+          "scene",
+          "prop",
+          "lighting",
+          "composition"
+        ],
+        "globalMode": "image",
+        "overrides": {}
+      },
+      "actual": {
+        "categories": [
+          "white",
+          "sketch",
+          "wardrobe",
+          "hair",
+          "makeup",
+          "pose",
+          "scene",
+          "prop",
+          "lighting",
+          "composition"
+        ],
+        "globalMode": "image",
+        "overrides": {}
+      }
+    },
+    "A ten categories via visible UI both": {
+      "pass": true,
+      "expected": {
+        "categories": [
+          "white",
+          "sketch",
+          "wardrobe",
+          "hair",
+          "makeup",
+          "pose",
+          "scene",
+          "prop",
+          "lighting",
+          "composition"
+        ],
+        "globalMode": "both",
+        "overrides": {}
+      },
+      "actual": {
+        "categories": [
+          "white",
+          "sketch",
+          "wardrobe",
+          "hair",
+          "makeup",
+          "pose",
+          "scene",
+          "prop",
+          "lighting",
+          "composition"
+        ],
+        "globalMode": "both",
+        "overrides": {}
+      }
+    },
+    "A invalid category": {
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    "A duplicate category": {
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    "A invalid global mode": {
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    "A unselected override": {
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    "A explicit equal-to-original override remains explicit": {
+      "pass": true,
+      "expected": {
+        "globalMode": "both",
+        "overrides": {
+          "hair": "text"
+        }
+      },
+      "actual": {
+        "globalMode": "both",
+        "overrides": {
+          "hair": "text"
+        }
+      }
+    },
+    "A unchecked override omitted": {
+      "pass": true,
+      "expected": {},
+      "actual": {}
+    },
+    "A reselect restores override": {
+      "pass": true,
+      "expected": {
+        "hair": "text"
+      },
+      "actual": {
+        "hair": "text"
+      }
+    },
+    "A restore global clears explicit key": {
+      "pass": true,
+      "expected": {},
+      "actual": {}
+    },
+    "A whole-only actual host coordinates": {
+      "pass": true,
+      "expected": {
+        "categories": [],
+        "overrides": {},
+        "sourceId": "8b48cf5c-7c4f-4f93-89aa-6756ab29f45b",
+        "recipeId": "reverse-photo",
+        "revision": 1
+      },
+      "actual": {
+        "categories": [],
+        "overrides": {},
+        "sourceId": "8b48cf5c-7c4f-4f93-89aa-6756ab29f45b",
+        "recipeId": "reverse-photo",
+        "revision": 1
+      }
+    },
+    "A stock whole-only no invented fees or track work": {
+      "pass": true,
+      "expected": {
+        "rows": [
+          "overall"
+        ],
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      },
+      "actual": {
+        "rows": [
+          "overall"
+        ],
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      }
+    },
+    "A old overall recipe version rejected": {
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    "A absent overall recipe rejected": {
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    "A missing source rejected": {
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    "A all preview paths zero persisted writes": {
+      "pass": true,
+      "expected": "df16c32e2b52d2b1f37de2f0ce87c0147b5746c0ec80ddc639508756c356afd3",
+      "actual": "df16c32e2b52d2b1f37de2f0ce87c0147b5746c0ec80ddc639508756c356afd3",
+      "diff": {
+        "tables": [],
+        "changedMeta": [],
+        "preferenceKeys": []
+      }
+    },
+    "A temporary upload makes no host preview": {
+      "pass": true,
+      "expected": 16,
+      "actual": 16
+    },
+    "A temporary upload zero writes": {
+      "pass": true,
+      "expected": "df16c32e2b52d2b1f37de2f0ce87c0147b5746c0ec80ddc639508756c356afd3",
+      "actual": "df16c32e2b52d2b1f37de2f0ce87c0147b5746c0ec80ddc639508756c356afd3"
+    },
+    "A temporary/unapproved start refused": {
+      "pass": true,
+      "expected": false,
+      "actual": false
+    },
+    "A explicit upload saves only independent source": {
+      "pass": true,
+      "expected": {
+        "draft": "8b48cf5c-7c4f-4f93-89aa-6756ab29f45b",
+        "hostSource": "73074d60-9109-4986-88ac-422a3c47f0c9"
+      },
+      "actual": {
+        "draft": "8b48cf5c-7c4f-4f93-89aa-6756ab29f45b",
+        "hostSource": "73074d60-9109-4986-88ac-422a3c47f0c9"
+      }
+    },
+    "A explicit upload changes only asset and its existing dedup index": {
+      "pass": true,
+      "expected": {
+        "tables": [
+          "assets",
+          "images",
+          "meta"
+        ],
+        "indexed": true
+      },
+      "actual": {
+        "tables": [
+          "assets",
+          "images",
+          "meta"
+        ],
+        "indexed": true
+      }
+    },
+    "A unknown legacy recipe stated without inventing": {
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    "A switch source keeps other old overall result hidden": {
+      "pass": true,
+      "expected": false,
+      "actual": false
+    },
+    "A browse old ordinary overall zero writes": {
+      "pass": true,
+      "expected": "c4fd96b921814f3580607354f7cd570da1b25741c0a9caec1b49a0b179c18fa1",
+      "actual": "c4fd96b921814f3580607354f7cd570da1b25741c0a9caec1b49a0b179c18fa1"
+    },
+    "A missing cost is never displayed as undefined or fabricated zero": {
+      "pass": true,
+      "expected": false,
+      "actual": false
+    },
+    "A historical failed, cancelled and unknown distinct": {
+      "pass": true,
+      "expected": [
+        true,
+        true,
+        true
+      ],
+      "actual": [
+        true,
+        true,
+        true
+      ]
+    },
+    "A unexecuted history is explicit": {
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    "A opposite classification history hidden": {
+      "pass": true,
+      "expected": false,
+      "actual": false
+    },
+    "A history inspection and source switch zero writes": {
+      "pass": true,
+      "expected": "891dbc327d4b6181c098ee006b3bcc76b66da217b8dad4da5924859288f44d3a",
+      "actual": "891dbc327d4b6181c098ee006b3bcc76b66da217b8dad4da5924859288f44d3a"
+    },
+    "A legacy output with missing trace remains readable": {
+      "pass": true,
+      "expected": {
+        "ok": true,
+        "traceKnown": false
+      },
+      "actual": {
+        "ok": true,
+        "traceKnown": false
+      },
+      "reply": {
+        "ok": true,
+        "data": {
+          "text": "旧分类只读片段",
+          "outputId": "p03-old-without-trace",
+          "outputRevision": 1,
+          "categoryId": "wardrobe",
+          "sourceId": "8b48cf5c-7c4f-4f93-89aa-6756ab29f45b",
+          "sourceName": "独审当前甲",
+          "trace": [
+            {
+              "key": "originalInstruction",
+              "label": "原始反推指令",
+              "status": "legacy-missing"
+            },
+            {
+              "key": "submittedPrompt",
+              "label": "实际发送的模型提示词",
+              "status": "legacy-missing"
+            },
+            {
+              "key": "returnedDescription",
+              "label": "模型返回的分类描述",
+              "status": "legacy-missing"
+            }
+          ]
+        }
+      }
+    },
+    "A output does not belong to a different source": {
+      "pass": true,
+      "expected": false,
+      "actual": false
+    },
+    "A preview refuses classified source without send scope": {
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    "A historical reads and missing rights checks zero writes": {
+      "pass": true,
+      "expected": "f22eb8ae264549c44ff77246a4c967acb976f494b7b74bbd40bd1bacc64ca1e5",
+      "actual": "f22eb8ae264549c44ff77246a4c967acb976f494b7b74bbd40bd1bacc64ca1e5"
+    },
+    "A host history remains source scoped across batches and ordinary jobs": {
+      "pass": true,
+      "expected": {
+        "a": [
+          "p03-batch-a",
+          "p03-j-legacy-a"
+        ],
+        "b": [
+          "p03-batch-b",
+          "p03-j-foreign-b"
+        ]
+      },
+      "actual": {
+        "a": [
+          "p03-batch-a",
+          "p03-j-legacy-a"
+        ],
+        "b": [
+          "p03-batch-b",
+          "p03-j-foreign-b"
+        ]
+      }
+    },
+    "A authorized empty history is explicit": {
+      "pass": true,
+      "expected": {
+        "ok": true,
+        "batches": [],
+        "jobs": []
+      },
+      "actual": {
+        "ok": true,
+        "batches": [],
+        "jobs": []
+      }
+    },
+    "A unavailable source history cannot show stale results": {
+      "pass": true,
+      "expected": false,
+      "actual": false
+    },
+    "A empty next-source UI keeps stale prior records hidden": {
+      "pass": true,
+      "expected": false,
+      "actual": false
+    },
+    "A late old-source history does not repaint new source": {
+      "pass": true,
+      "expected": {
+        "old": false,
+        "new": true
+      },
+      "actual": {
+        "old": false,
+        "new": true
+      }
+    },
+    "A full historical read replay remains zero write": {
+      "pass": true,
+      "expected": "f22eb8ae264549c44ff77246a4c967acb976f494b7b74bbd40bd1bacc64ca1e5",
+      "actual": "f22eb8ae264549c44ff77246a4c967acb976f494b7b74bbd40bd1bacc64ca1e5"
+    },
+    "A zero unrequested operations apart from controlled unapproved start": {
+      "pass": true,
+      "expected": false,
+      "actual": false
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "commit": "b378cb5afd8e578a68f1f327df323407aba6d124",
+  "worker": "7652e7283c794e933c94477fb893dac69e1b80d7051cd773a2864220cd197572",
+  "ui": "9d19bae299deff3c431b7f4636ea4d4a85f17360ae6458fee8ae47d1c1b47318",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "A prior source preview is refused before any new batch": {
+      "pass": false,
+      "expected": {
+        "ok": false,
+        "unchanged": true
+      },
+      "actual": {
+        "ok": true,
+        "unchanged": false
+      },
+      "outcome": {
+        "ok": true
+      }
+    },
+    "A closing the panel disarms its preview": {
+      "pass": false,
+      "expected": {
+        "ok": false,
+        "unchanged": true
+      },
+      "actual": {
+        "ok": true,
+        "unchanged": false
+      },
+      "outcome": {
+        "ok": true
+      }
+    },
+    "A other workbench cannot use the preview": {
+      "pass": false,
+      "expected": {
+        "ok": false,
+        "unchanged": true
+      },
+      "actual": {
+        "ok": true,
+        "unchanged": false
+      },
+      "outcome": {
+        "ok": true
+      }
+    },
+    "A isolated approved preview remains overall only": {
+      "pass": true,
+      "expected": {
+        "categories": [],
+        "overrides": {},
+        "oneTrack": "overall",
+        "sourceId": "154ba9e7-75e4-4e08-b920-214c0091ecd4",
+        "recipeId": "reverse-photo",
+        "revision": 1
+      },
+      "actual": {
+        "categories": [],
+        "overrides": {},
+        "oneTrack": "overall",
+        "sourceId": "154ba9e7-75e4-4e08-b920-214c0091ecd4",
+        "recipeId": "reverse-photo",
+        "revision": 1
+      }
+    },
+    "A approved overall creates one text attempt and no classification": {
+      "pass": true,
+      "expected": [
+        {
+          "id": "overall",
+          "track": "text",
+          "state": "succeeded"
+        }
+      ],
+      "actual": [
+        {
+          "id": "overall",
+          "track": "text",
+          "state": "succeeded"
+        }
+      ]
+    },
+    "A overall retains frozen source recipe and original body": {
+      "pass": true,
+      "expected": {
+        "sourceId": "154ba9e7-75e4-4e08-b920-214c0091ecd4",
+        "recipeId": "reverse-photo",
+        "revision": 1,
+        "text": true
+      },
+      "actual": {
+        "sourceId": "154ba9e7-75e4-4e08-b920-214c0091ecd4",
+        "recipeId": "reverse-photo",
+        "revision": 1,
+        "text": true
+      }
+    },
+    "A approved overall leaves ordinary jobs and workbench draft intact": {
+      "pass": true,
+      "expected": {
+        "jobs": 0,
+        "draft": {
+          "sourceId": "154ba9e7-75e4-4e08-b920-214c0091ecd4"
+        },
+        "otherChanged": false
+      },
+      "actual": {
+        "jobs": 0,
+        "draft": {
+          "sourceId": "154ba9e7-75e4-4e08-b920-214c0091ecd4"
+        },
+        "otherChanged": false
+      }
+    }
+  }
+}

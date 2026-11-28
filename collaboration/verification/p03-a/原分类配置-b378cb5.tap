@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: the runtime registry covers every category in the fixed specification, in the same four groups
+ok 1 - the runtime registry covers every category in the fixed specification, in the same four groups
+  ---
+  duration_ms: 3.0446
+  type: 'test'
+  ...
+# Subtest: all thirty choices report the known path or missing adapter and never invent a price or call count
+ok 2 - all thirty choices report the known path or missing adapter and never invent a price or call count
+  ---
+  duration_ms: 0.9231
+  type: 'test'
+  ...
+# Subtest: equal-valued explicit overrides survive global changes and deselection until actively cleared
+ok 3 - equal-valued explicit overrides survive global changes and deselection until actively cleared
+  ---
+  duration_ms: 0.1406
+  type: 'test'
+  ...
+# Subtest: source, valid categories and actual overall recipe are independently required
+ok 4 - source, valid categories and actual overall recipe are independently required
+  ---
+  duration_ms: 0.1397
+  type: 'test'
+  ...
+# Subtest: view, copy and archive use only their own disclosures and never reconstruct missing text
+ok 5 - view, copy and archive use only their own disclosures and never reconstruct missing text
+  ---
+  duration_ms: 0.2887
+  type: 'test'
+  ...
+# Subtest: another output, stale revision or mixed attempt cannot disclose the original trace
+ok 6 - another output, stale revision or mixed attempt cannot disclose the original trace
+  ---
+  duration_ms: 0.1299
+  type: 'test'
+  ...
+# Subtest: white 复用已固定的正文、真实 V2、原库和正反例
+ok 7 - white 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 2.1365
+  type: 'test'
+  ...
+# Subtest: sketch 复用已固定的正文、真实 V2、原库和正反例
+ok 8 - sketch 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.2366
+  type: 'test'
+  ...
+# Subtest: wardrobe 复用已固定的正文、真实 V2、原库和正反例
+ok 9 - wardrobe 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.4022
+  type: 'test'
+  ...
+# Subtest: hair 复用已固定的正文、真实 V2、原库和正反例
+ok 10 - hair 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.1804
+  type: 'test'
+  ...
+# Subtest: makeup 复用已固定的正文、真实 V2、原库和正反例
+ok 11 - makeup 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.18
+  type: 'test'
+  ...
+# Subtest: pose 复用已固定的正文、真实 V2、原库和正反例
+ok 12 - pose 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.1688
+  type: 'test'
+  ...
+# Subtest: scene 复用已固定的正文、真实 V2、原库和正反例
+ok 13 - scene 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.1452
+  type: 'test'
+  ...
+# Subtest: prop 复用已固定的正文、真实 V2、原库和正反例
+ok 14 - prop 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.1254
+  type: 'test'
+  ...
+# Subtest: lighting 复用已固定的正文、真实 V2、原库和正反例
+ok 15 - lighting 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.4004
+  type: 'test'
+  ...
+# Subtest: composition 复用已固定的正文、真实 V2、原库和正反例
+ok 16 - composition 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.3397
+  type: 'test'
+  ...
+# Subtest: 按实际字段边界和样片证据校验；未知值保留原文，锁及采用交由原宿主
+ok 17 - 按实际字段边界和样片证据校验；未知值保留原文，锁及采用交由原宿主
+  ---
+  duration_ms: 5.0188
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1250.7369

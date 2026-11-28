@@ -1,0 +1,610 @@
+TAP version 13
+# Subtest: discovery and selection previews are zero-write, isolated from stale/send-active slots
+ok 1 - discovery and selection previews are zero-write, isolated from stale/send-active slots
+  ---
+  duration_ms: 20.6402
+  type: 'test'
+  ...
+# Subtest: an approved batch materializes separate image/text and uses original owner once, without enabling sending
+ok 2 - an approved batch materializes separate image/text and uses original owner once, without enabling sending
+  ---
+  duration_ms: 50.7733
+  type: 'test'
+  ...
+# Subtest: a shared change cannot be undone through one source, and existing values have no undo ownership
+ok 3 - a shared change cannot be undone through one source, and existing values have no undo ownership
+  ---
+  duration_ms: 67.7159
+  type: 'test'
+  ...
+# Subtest: changed locks, permissions and stale approvals cannot leave partial assets or replace a later draft
+ok 4 - changed locks, permissions and stale approvals cannot leave partial assets or replace a later draft
+  ---
+  duration_ms: 91.4928
+  type: 'test'
+  ...
+# Subtest: white and sketch targets use independent slots, and conflicting or locked keys write neither track
+ok 5 - white and sketch targets use independent slots, and conflicting or locked keys write neither track
+  ---
+  duration_ms: 186.1954
+  type: 'test'
+  ...
+# Subtest: asset trace discloses only saved and still permitted segments and does not recreate missing records
+ok 6 - asset trace discloses only saved and still permitted segments and does not recreate missing records
+  ---
+  duration_ms: 15.1824
+  type: 'test'
+  ...
+# Subtest: reference permissions never grant model sending, and revocation redacts persisted history
+ok 7 - reference permissions never grant model sending, and revocation redacts persisted history
+  ---
+  duration_ms: 105.9328
+  type: 'test'
+  ...
+# Subtest: classified ZIP checks source closure and restores only archival relationships with remapped copies
+ok 8 - classified ZIP checks source closure and restores only archival relationships with remapped copies
+  ---
+  duration_ms: 528.5478
+  type: 'test'
+  ...
+# Subtest: the runtime registry covers every category in the fixed specification, in the same four groups
+ok 9 - the runtime registry covers every category in the fixed specification, in the same four groups
+  ---
+  duration_ms: 9.7981
+  type: 'test'
+  ...
+# Subtest: all thirty choices report the known path or missing adapter and never invent a price or call count
+ok 10 - all thirty choices report the known path or missing adapter and never invent a price or call count
+  ---
+  duration_ms: 0.6057
+  type: 'test'
+  ...
+# Subtest: equal-valued explicit overrides survive global changes and deselection until actively cleared
+ok 11 - equal-valued explicit overrides survive global changes and deselection until actively cleared
+  ---
+  duration_ms: 0.3628
+  type: 'test'
+  ...
+# Subtest: source, valid categories and actual overall recipe are independently required
+ok 12 - source, valid categories and actual overall recipe are independently required
+  ---
+  duration_ms: 0.3631
+  type: 'test'
+  ...
+# Subtest: view, copy and archive use only their own disclosures and never reconstruct missing text
+ok 13 - view, copy and archive use only their own disclosures and never reconstruct missing text
+  ---
+  duration_ms: 0.5455
+  type: 'test'
+  ...
+# Subtest: another output, stale revision or mixed attempt cannot disclose the original trace
+ok 14 - another output, stale revision or mixed attempt cannot disclose the original trace
+  ---
+  duration_ms: 0.2288
+  type: 'test'
+  ...
+# Subtest: white 复用已固定的正文、真实 V2、原库和正反例
+ok 15 - white 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 8.7745
+  type: 'test'
+  ...
+# Subtest: sketch 复用已固定的正文、真实 V2、原库和正反例
+ok 16 - sketch 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.641
+  type: 'test'
+  ...
+# Subtest: wardrobe 复用已固定的正文、真实 V2、原库和正反例
+ok 17 - wardrobe 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.7269
+  type: 'test'
+  ...
+# Subtest: hair 复用已固定的正文、真实 V2、原库和正反例
+ok 18 - hair 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.9949
+  type: 'test'
+  ...
+# Subtest: makeup 复用已固定的正文、真实 V2、原库和正反例
+ok 19 - makeup 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.4025
+  type: 'test'
+  ...
+# Subtest: pose 复用已固定的正文、真实 V2、原库和正反例
+ok 20 - pose 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.4432
+  type: 'test'
+  ...
+# Subtest: scene 复用已固定的正文、真实 V2、原库和正反例
+ok 21 - scene 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 4.8264
+  type: 'test'
+  ...
+# Subtest: prop 复用已固定的正文、真实 V2、原库和正反例
+ok 22 - prop 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.5173
+  type: 'test'
+  ...
+# Subtest: lighting 复用已固定的正文、真实 V2、原库和正反例
+ok 23 - lighting 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.7743
+  type: 'test'
+  ...
+# Subtest: composition 复用已固定的正文、真实 V2、原库和正反例
+ok 24 - composition 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.3803
+  type: 'test'
+  ...
+# Subtest: 按实际字段边界和样片证据校验；未知值保留原文，锁及采用交由原宿主
+ok 25 - 按实际字段边界和样片证据校验；未知值保留原文，锁及采用交由原宿主
+  ---
+  duration_ms: 7.3601
+  type: 'test'
+  ...
+# Subtest: 只选整体复用原配方；双窗异号单次批准；重新打开保存及精确撤销
+ok 26 - 只选整体复用原配方；双窗异号单次批准；重新打开保存及精确撤销
+  ---
+  duration_ms: 52.5588
+  type: 'test'
+  ...
+# Subtest: 图成功文字失败，刷新/丢回包仅查原号，两份重试预览只产生一个新文字调用
+ok 27 - 图成功文字失败，刷新/丢回包仅查原号，两份重试预览只产生一个新文字调用
+  ---
+  duration_ms: 102.6057
+  type: 'test'
+  ...
+# Subtest: 未映射生产通道、过期来源、交接未知均不能新派发
+ok 28 - 未映射生产通道、过期来源、交接未知均不能新派发
+  ---
+  duration_ms: 17.6295
+  type: 'test'
+  ...
+# Subtest: 未知交接仅按原尝试查回；追溯按用途返回，撤回授权后旧正文不可读
+ok 29 - 未知交接仅按原尝试查回；追溯按用途返回，撤回授权后旧正文不可读
+  ---
+  duration_ms: 17.9974
+  type: 'test'
+  ...
+# Subtest: 十类三种模式的真实宿主调度、单项回执、独立计量与来源
+ok 30 - 十类三种模式的真实宿主调度、单项回执、独立计量与来源
+  ---
+  duration_ms: 450.8405
+  type: 'test'
+  ...
+# Subtest: 面板选项返回原值后，已发和在途的旧预检都不能重新批准
+ok 31 - 面板选项返回原值后，已发和在途的旧预检都不能重新批准
+  ---
+  duration_ms: 17.7148
+  type: 'test'
+  ...
+# Subtest: 只读历史保留缺追溯的旧结果；移除实际源图后不能再读
+ok 32 - 只读历史保留缺追溯的旧结果；移除实际源图后不能再读
+  ---
+  duration_ms: 12.6424
+  type: 'test'
+  ...
+# Subtest: 批准入库在原事务重核选定配方、原图和来源；无关模板写入不阻断
+ok 33 - 批准入库在原事务重核选定配方、原图和来源；无关模板写入不阻断
+  ---
+  duration_ms: 57.2609
+  type: 'test'
+  ...
+# Subtest: hover preparation uses reverse controls and ignores invalid generation-only refs
+ok 34 - hover preparation uses reverse controls and ignores invalid generation-only refs
+  ---
+  duration_ms: 31.8378
+  type: 'test'
+  ...
+# Subtest: hover pipeline strips old derived IDs and recipe and freezes live controls before image download
+ok 35 - hover pipeline strips old derived IDs and recipe and freezes live controls before image download
+  ---
+  duration_ms: 28.0702
+  type: 'test'
+  ...
+# Subtest: hover one-click freezes the one selected whole recipe and the checked extra for the final image
+ok 36 - hover one-click freezes the one selected whole recipe and the checked extra for the final image
+  ---
+  duration_ms: 13.0716
+  type: 'test'
+  ...
+# Subtest: job.prepare is extension-only and selected derived images protect assets from purge
+ok 37 - job.prepare is extension-only and selected derived images protect assets from purge
+  ---
+  duration_ms: 9.2873
+  type: 'test'
+  ...
+# Subtest: regenerating a saved preparation retains its preparation job kind and original raw source
+ok 38 - regenerating a saved preparation retains its preparation job kind and original raw source
+  ---
+  duration_ms: 3.4957
+  type: 'test'
+  ...
+# Subtest: pending durable dependencies protect prepared outputs before final snapshot binding
+ok 39 - pending durable dependencies protect prepared outputs before final snapshot binding
+  ---
+  duration_ms: 3.6336
+  type: 'test'
+  ...
+# Subtest: draft RPC persists reverse prompt provenance and capture retains untagged manual text
+ok 40 - draft RPC persists reverse prompt provenance and capture retains untagged manual text
+  ---
+  duration_ms: 18.4078
+  type: 'test'
+  ...
+# Subtest: prepare RPC persists the exact returned image jobs against the unchanged current draft
+ok 41 - prepare RPC persists the exact returned image jobs against the unchanged current draft
+  ---
+  duration_ms: 25.1604
+  type: 'test'
+  ...
+# Subtest: prepare RPC cannot overwrite a draft edited while the batch is being recorded
+ok 42 - prepare RPC cannot overwrite a draft edited while the batch is being recorded
+  ---
+  duration_ms: 4.1524
+  type: 'test'
+  ...
+# Subtest: switchProvider rebinds only the exact failed preparation selected by the unchanged draft
+ok 43 - switchProvider rebinds only the exact failed preparation selected by the unchanged draft
+  ---
+  duration_ms: 4.878
+  type: 'test'
+  ...
+# Subtest: switchProvider cannot replace a reference manually changed during the retry request
+ok 44 - switchProvider cannot replace a reference manually changed during the retry request
+  ---
+  duration_ms: 11.43
+  type: 'test'
+  ...
+# Subtest: all final channels submit the selected whole recipe and fixed addition once after preparation, even when edited while queued
+ok 45 - all final channels submit the selected whole recipe and fixed addition once after preparation, even when edited while queued
+  ---
+  duration_ms: 117.9587
+  type: 'test'
+  ...
+# Subtest: optional character excludes its images and instructions from every provider submission and saved creation
+ok 46 - optional character excludes its images and instructions from every provider submission and saved creation
+  ---
+  duration_ms: 320.1188
+  type: 'test'
+  ...
+# Subtest: optional character oneclick carries no card from reverse through the completed final
+ok 47 - optional character oneclick carries no card from reverse through the completed final
+  ---
+  duration_ms: 31.6058
+  type: 'test'
+  ...
+# Subtest: ordinary imported images can be white or decompose references with empty recipe through all providers
+ok 48 - ordinary imported images can be white or decompose references with empty recipe through all providers
+  ---
+  duration_ms: 120.3999
+  type: 'test'
+  ...
+# Subtest: oneclick without reverse waits for the chosen new image before submitting a promptless final
+ok 49 - oneclick without reverse waits for the chosen new image before submitting a promptless final
+  ---
+  duration_ms: 64.2209
+  type: 'test'
+  ...
+# Subtest: all seven pure preparation combinations make exactly selected independent tasks from raw source only
+ok 50 - all seven pure preparation combinations make exactly selected independent tasks from raw source only
+  ---
+  duration_ms: 163.8294
+  type: 'test'
+  ...
+# Subtest: oneclick waits for all new results, replaces stale refs and freezes identity and defaults before any call
+ok 51 - oneclick waits for all new results, replaces stale refs and freezes identity and defaults before any call
+  ---
+  duration_ms: 90.152
+  type: 'test'
+  ...
+# Subtest: a failed preparation stops downstream explicitly without consuming previous images
+ok 52 - a failed preparation stops downstream explicitly without consuming previous images
+  ---
+  duration_ms: 16.7915
+  type: 'test'
+  ...
+# Subtest: a cancelled preparation stops downstream explicitly without consuming previous images
+ok 53 - a cancelled preparation stops downstream explicitly without consuming previous images
+  ---
+  duration_ms: 14.3005
+  type: 'test'
+  ...
+# Subtest: a interrupted preparation stops downstream explicitly without consuming previous images
+ok 54 - a interrupted preparation stops downstream explicitly without consuming previous images
+  ---
+  duration_ms: 31.1059
+  type: 'test'
+  ...
+# Subtest: invalid final image budget and missing refs reject the complete pipeline before creating preparation jobs
+ok 55 - invalid final image budget and missing refs reject the complete pipeline before creating preparation jobs
+  ---
+  duration_ms: 2.4037
+  type: 'test'
+  ...
+# Subtest: cancelling an uploading preparation stops its waiting final immediately without waiting for upload
+ok 56 - cancelling an uploading preparation stops its waiting final immediately without waiting for upload
+  ---
+  duration_ms: 71.2003
+  type: 'test'
+  ...
+# Subtest: explicit retries reuse dependencies and concurrent final retries submit once after fresh result succeeds
+ok 57 - explicit retries reuse dependencies and concurrent final retries submit once after fresh result succeeds
+  ---
+  duration_ms: 107.671
+  type: 'test'
+  ...
+# Subtest: restart marks a waiting final stopped while preserving the submitted prep ID for reconciliation
+ok 58 - restart marks a waiting final stopped while preserving the submitted prep ID for reconciliation
+  ---
+  duration_ms: 32.203
+  type: 'test'
+  ...
+# Subtest: switching an unresolved final to another provider keeps dependency gating instead of sending missing refs
+ok 59 - switching an unresolved final to another provider keeps dependency gating instead of sending missing refs
+  ---
+  duration_ms: 56.2532
+  type: 'test'
+  ...
+# Subtest: switching a failed preparation retargets only unconsumed dependents and final retry uses its new saved image
+ok 60 - switching a failed preparation retargets only unconsumed dependents and final retry uses its new saved image
+  ---
+  duration_ms: 61.9512
+  type: 'test'
+  ...
+# Subtest: a cancellation begun before dependency binding cannot overwrite the newly bound snapshot
+ok 61 - a cancellation begun before dependency binding cannot overwrite the newly bound snapshot
+  ---
+  duration_ms: 76.61
+  type: 'test'
+  ...
+# Subtest: reconciling invalid reverse output leaves a failed preparation and stops its final
+ok 62 - reconciling invalid reverse output leaves a failed preparation and stops its final
+  ---
+  duration_ms: 16.3384
+  type: 'test'
+  ...
+# Subtest: reconciling invalid white output leaves a failed preparation and stops its final
+ok 63 - reconciling invalid white output leaves a failed preparation and stops its final
+  ---
+  duration_ms: 13.6839
+  type: 'test'
+  ...
+# Subtest: repeated assets in different selected roles retain positional identity and source labels
+ok 64 - repeated assets in different selected roles retain positional identity and source labels
+  ---
+  duration_ms: 15.8668
+  type: 'test'
+  ...
+# Subtest: a confirmed invalid preparation output can explicitly retry without an orphaned active state
+ok 65 - a confirmed invalid preparation output can explicitly retry without an orphaned active state
+  ---
+  duration_ms: 29.9604
+  type: 'test'
+  ...
+# Subtest: a confirmed invalid preparation output can explicitly switch without an orphaned active state
+ok 66 - a confirmed invalid preparation output can explicitly switch without an orphaned active state
+  ---
+  duration_ms: 31.5209
+  type: 'test'
+  ...
+# Subtest: recipe-disabled final series sends distinct shot instructions without leaked recipe text
+ok 67 - recipe-disabled final series sends distinct shot instructions without leaked recipe text
+  ---
+  duration_ms: 15.91
+  type: 'test'
+  ...
+# Subtest: structured reverse and silhouette use only the primary sample; all final channels receive ordered references for distinct people
+ok 68 - structured reverse and silhouette use only the primary sample; all final channels receive ordered references for distinct people
+  ---
+  duration_ms: 60.4345
+  type: 'test'
+  ...
+# Subtest: declared preparation stages execute on the registered adapter and reject stale or unknown plans before dispatch
+ok 69 - declared preparation stages execute on the registered adapter and reject stale or unknown plans before dispatch
+  ---
+  duration_ms: 31.6519
+  type: 'test'
+  ...
+# Subtest: reviewed preparation freezes only the selected model overrides and consumes the exact saved revision
+ok 70 - reviewed preparation freezes only the selected model overrides and consumes the exact saved revision
+  ---
+  duration_ms: 44.4337
+  type: 'test'
+  ...
+# Subtest: one named recipe replaces the previous entire prompt and leaves the reverse scheme and manual draft independent
+ok 71 - one named recipe replaces the previous entire prompt and leaves the reverse scheme and manual draft independent
+  ---
+  duration_ms: 7.4117
+  type: 'test'
+  ...
+# Subtest: the fixed generation prompt is opt-in, independent of the reverse recipe and frozen for each task
+ok 72 - the fixed generation prompt is opt-in, independent of the reverse recipe and frozen for each task
+  ---
+  duration_ms: 1.1595
+  type: 'test'
+  ...
+# Subtest: the fixed prompt and the current selection survive preference normalization without enabling it for old data
+ok 73 - the fixed prompt and the current selection survive preference normalization without enabling it for old data
+  ---
+  duration_ms: 0.9341
+  type: 'test'
+  ...
+# Subtest: explicit references work without recipe, source or selected identity, with stable role order
+ok 74 - explicit references work without recipe, source or selected identity, with stable role order
+  ---
+  duration_ms: 0.7566
+  type: 'test'
+  ...
+# Subtest: explicit selected refs override legacy mode and preserve source, decompose, white, identity, mods order
+ok 75 - explicit selected refs override legacy mode and preserve source, decompose, white, identity, mods order
+  ---
+  duration_ms: 0.6157
+  type: 'test'
+  ...
+# Subtest: selected missing derived inputs reject but inactive character preservation does not require a card
+ok 76 - selected missing derived inputs reject but inactive character preservation does not require a card
+  ---
+  duration_ms: 0.418
+  type: 'test'
+  ...
+# Subtest: optional character uses only selected prompt or image inputs and never leaks inactive identity
+ok 77 - optional character uses only selected prompt or image inputs and never leaks inactive identity
+  ---
+  duration_ms: 0.571
+  type: 'test'
+  ...
+# Subtest: optional character is carried into reverse preparation as well as the final oneclick snapshot
+ok 78 - optional character is carried into reverse preparation as well as the final oneclick snapshot
+  ---
+  duration_ms: 0.5607
+  type: 'test'
+  ...
+# Subtest: fingerprints include masks and chosen derived images
+ok 79 - fingerprints include masks and chosen derived images
+  ---
+  duration_ms: 0.4078
+  type: 'test'
+  ...
+# Subtest: default preparation prompts preserve both supplied bodies verbatim and normalize masks and output order
+ok 80 - default preparation prompts preserve both supplied bodies verbatim and normalize masks and output order
+  ---
+  duration_ms: 8.9799
+  type: 'test'
+  ...
+# Subtest: draft CAS detects changed masks and switching source clears old derived assets
+ok 81 - draft CAS detects changed masks and switching source clears old derived assets
+  ---
+  duration_ms: 1.3826
+  type: 'test'
+  ...
+# Subtest: old absent and blank draft text remain equivalent during compare-and-save
+ok 82 - old absent and blank draft text remain equivalent during compare-and-save
+  ---
+  duration_ms: 0.4405
+  type: 'test'
+  ...
+# Subtest: empty selected recipe still rejects without selected prepared images, and missing identity rejects
+ok 83 - empty selected recipe still rejects without selected prepared images, and missing identity rejects
+  ---
+  duration_ms: 0.3333
+  type: 'test'
+  ...
+# Subtest: selected white images generate with an empty checked recipe and role-specific final instructions
+ok 84 - selected white images generate with an empty checked recipe and role-specific final instructions
+  ---
+  duration_ms: 0.788
+  type: 'test'
+  ...
+# Subtest: selected decompose images generate with an empty checked recipe and role-specific final instructions
+ok 85 - selected decompose images generate with an empty checked recipe and role-specific final instructions
+  ---
+  duration_ms: 0.4129
+  type: 'test'
+  ...
+# Subtest: selected both images generate with an empty checked recipe and role-specific final instructions
+ok 86 - selected both images generate with an empty checked recipe and role-specific final instructions
+  ---
+  duration_ms: 0.2268
+  type: 'test'
+  ...
+# Subtest: explicitly deselecting identity cannot silently redirect legacy preservation to the sample
+ok 87 - explicitly deselecting identity cannot silently redirect legacy preservation to the sample
+  ---
+  duration_ms: 0.3432
+  type: 'test'
+  ...
+# Subtest: preferences keep output selection and editable prompts but never retain hover derived IDs
+ok 88 - preferences keep output selection and editable prompts but never retain hover derived IDs
+  ---
+  duration_ms: 0.1714
+  type: 'test'
+  ...
+# Subtest: changing source preserves manual recipe but clears tagged automatic recipe and all old derived references
+ok 89 - changing source preserves manual recipe but clears tagged automatic recipe and all old derived references
+  ---
+  duration_ms: 0.6441
+  type: 'test'
+  ...
+# Subtest: draft CAS includes automatic recipe source and rejects carrying that text to another source
+ok 90 - draft CAS includes automatic recipe source and rejects carrying that text to another source
+  ---
+  duration_ms: 0.3578
+  type: 'test'
+  ...
+# Subtest: draft CAS includes exact preparation task bindings and source changes clear them
+ok 91 - draft CAS includes exact preparation task bindings and source changes clear them
+  ---
+  duration_ms: 0.4995
+  type: 'test'
+  ...
+# Subtest: new preparation job bindings preserve frozen draft fields and cannot overwrite edits while preparing
+ok 92 - new preparation job bindings preserve frozen draft fields and cannot overwrite edits while preparing
+  ---
+  duration_ms: 0.5999
+  type: 'test'
+  ...
+# Subtest: recipe-disabled series keeps independent shot directions while excluding all recipe text
+ok 93 - recipe-disabled series keeps independent shot directions while excluding all recipe text
+  ---
+  duration_ms: 0.2414
+  type: 'test'
+  ...
+# Subtest: an already applied normalized draft succeeds without writing despite an older CAS baseline
+ok 94 - an already applied normalized draft succeeds without writing despite an older CAS baseline
+  ---
+  duration_ms: 0.3538
+  type: 'test'
+  ...
+# Subtest: capturing the same source again preserves its inputs and other explicit preparation bindings
+ok 95 - capturing the same source again preserves its inputs and other explicit preparation bindings
+  ---
+  duration_ms: 0.1958
+  type: 'test'
+  ...
+# Subtest: palette ignores transparent padding and retains dominant area; unselected palette never reaches the generation prompt
+ok 96 - palette ignores transparent padding and retains dominant area; unselected palette never reaches the generation prompt
+  ---
+  duration_ms: 1.2245
+  type: 'test'
+  ...
+# Subtest: 反推模型独立保存，确认输出与一键生成分别冻结文字和图片通道
+ok 97 - 反推模型独立保存，确认输出与一键生成分别冻结文字和图片通道
+  ---
+  duration_ms: 0.9722
+  type: 'test'
+  ...
+# Subtest: sample aliases match attachment order and are excluded when that reference group is unchecked
+ok 98 - sample aliases match attachment order and are excluded when that reference group is unchecked
+  ---
+  duration_ms: 0.4707
+  type: 'test'
+  ...
+# Subtest: custom reverse accepts both structured formats including copied rich text
+ok 99 - custom reverse accepts both structured formats including copied rich text
+  ---
+  duration_ms: 1.7856
+  type: 'test'
+  ...
+# Subtest: legacy history projects structured results without rewriting the archived job
+ok 100 - legacy history projects structured results without rewriting the archived job
+  ---
+  duration_ms: 14.6861
+  type: 'test'
+  ...
+1..100
+# tests 100
+# suites 0
+# pass 100
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14957.7852

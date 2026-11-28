@@ -1,0 +1,138 @@
+{
+  "commit": "534b048b32a213815eeefae387713d5dd26396e0",
+  "worker": "165a174d4a7a6f33b3823419202dbd062080ec9604eae40d7783b33bf443767a",
+  "ui": "6109014d30cc0d1278746827b4f8c50eadc222528979c5448dd34c4052230c84",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "A prior source preview is refused before any new batch": {
+      "pass": true,
+      "expected": {
+        "ok": false,
+        "unchanged": true
+      },
+      "actual": {
+        "ok": false,
+        "unchanged": true
+      },
+      "outcome": {
+        "ok": false,
+        "error": "预检无效，请重新预览"
+      }
+    },
+    "A closing the panel disarms its preview": {
+      "pass": true,
+      "expected": {
+        "ok": false,
+        "unchanged": true
+      },
+      "actual": {
+        "ok": false,
+        "unchanged": true
+      },
+      "outcome": {
+        "ok": false,
+        "error": "预检无效，请重新预览"
+      }
+    },
+    "A other workbench cannot use the preview": {
+      "pass": true,
+      "expected": {
+        "ok": false,
+        "unchanged": true
+      },
+      "actual": {
+        "ok": false,
+        "unchanged": true
+      },
+      "outcome": {
+        "ok": false,
+        "error": "预检无效，请重新预览"
+      }
+    },
+    "A isolated approved preview remains overall only": {
+      "pass": true,
+      "expected": {
+        "categories": [],
+        "overrides": {},
+        "oneTrack": "overall",
+        "sourceId": "d11b5029-9b7d-4d13-afd4-67059ffe53a3",
+        "recipeId": "reverse-photo",
+        "revision": 1
+      },
+      "actual": {
+        "categories": [],
+        "overrides": {},
+        "oneTrack": "overall",
+        "sourceId": "d11b5029-9b7d-4d13-afd4-67059ffe53a3",
+        "recipeId": "reverse-photo",
+        "revision": 1
+      }
+    },
+    "A approved overall creates one text attempt and no classification": {
+      "pass": true,
+      "expected": [
+        {
+          "id": "overall",
+          "track": "text",
+          "state": "succeeded"
+        }
+      ],
+      "actual": [
+        {
+          "id": "overall",
+          "track": "text",
+          "state": "succeeded"
+        }
+      ]
+    },
+    "A overall retains frozen source recipe and original body": {
+      "pass": true,
+      "expected": {
+        "sourceId": "d11b5029-9b7d-4d13-afd4-67059ffe53a3",
+        "recipeId": "reverse-photo",
+        "revision": 1,
+        "text": true
+      },
+      "actual": {
+        "sourceId": "d11b5029-9b7d-4d13-afd4-67059ffe53a3",
+        "recipeId": "reverse-photo",
+        "revision": 1,
+        "text": true
+      }
+    },
+    "A approved overall leaves ordinary jobs and workbench draft intact": {
+      "pass": true,
+      "expected": {
+        "jobs": 0,
+        "draft": {
+          "sourceId": "d11b5029-9b7d-4d13-afd4-67059ffe53a3"
+        },
+        "otherChanged": false
+      },
+      "actual": {
+        "jobs": 0,
+        "draft": {
+          "sourceId": "d11b5029-9b7d-4d13-afd4-67059ffe53a3"
+        },
+        "otherChanged": false
+      }
+    },
+    "A revoked send grant before batch persistence rejects old approval": {
+      "pass": true,
+      "expected": {
+        "ok": false,
+        "unchanged": true
+      },
+      "actual": {
+        "ok": false,
+        "unchanged": true
+      },
+      "outcome": {
+        "ok": false,
+        "error": "来源、授权或配方已变化，请重新预检"
+      }
+    }
+  }
+}

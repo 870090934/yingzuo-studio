@@ -1,0 +1,233 @@
+{
+  "commit": "dfb7e5558b71daa92d80e8b30980acd48b7d9a44",
+  "worker": "8685a54cb3010d9440b2a526a5185006bf6355109ddf3e06e27708b2f26c1e15",
+  "ui": "6109014d30cc0d1278746827b4f8c50eadc222528979c5448dd34c4052230c84",
+  "chrome": "148.0.7778.96",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "A prior source preview is refused before any new batch": {
+      "pass": true,
+      "expected": {
+        "ok": false,
+        "unchanged": true
+      },
+      "actual": {
+        "ok": false,
+        "unchanged": true
+      },
+      "outcome": {
+        "ok": false,
+        "error": "预检无效，请重新预览"
+      }
+    },
+    "A closing the panel disarms its preview": {
+      "pass": true,
+      "expected": {
+        "ok": false,
+        "unchanged": true
+      },
+      "actual": {
+        "ok": false,
+        "unchanged": true
+      },
+      "outcome": {
+        "ok": false,
+        "error": "预检无效，请重新预览"
+      }
+    },
+    "A other workbench cannot use the preview": {
+      "pass": true,
+      "expected": {
+        "ok": false,
+        "unchanged": true
+      },
+      "actual": {
+        "ok": false,
+        "unchanged": true
+      },
+      "outcome": {
+        "ok": false,
+        "error": "预检无效，请重新预览"
+      }
+    },
+    "A mode change invalidates prior approval": {
+      "pass": true,
+      "expected": {
+        "ok": false,
+        "unchanged": true
+      },
+      "actual": {
+        "ok": false,
+        "unchanged": true
+      }
+    },
+    "A dismissing confirmation discards old approval": {
+      "pass": true,
+      "expected": {
+        "ok": false,
+        "unchanged": true
+      },
+      "actual": {
+        "ok": false,
+        "unchanged": true
+      }
+    },
+    "A elapsed ticket without approval cannot produce work": {
+      "pass": true,
+      "expected": {
+        "ok": false,
+        "unchanged": true
+      },
+      "actual": {
+        "ok": false,
+        "unchanged": true
+      }
+    },
+    "A recalled source invalidates held approved preview": {
+      "pass": true,
+      "expected": {
+        "ok": false,
+        "unchanged": true
+      },
+      "actual": {
+        "ok": false,
+        "unchanged": true
+      }
+    },
+    "A cancelled old preview landing late cannot replace the latest": {
+      "pass": true,
+      "expected": {
+        "oldAccepted": false,
+        "currentStillConfirmable": true,
+        "unchanged": true
+      },
+      "actual": {
+        "oldAccepted": false,
+        "currentStillConfirmable": true,
+        "unchanged": true
+      },
+      "outcome": {
+        "ok": false,
+        "error": "选项已变化，请重新预检"
+      }
+    },
+    "A isolated approved preview remains overall only": {
+      "pass": true,
+      "expected": {
+        "categories": [],
+        "overrides": {},
+        "oneTrack": "overall",
+        "sourceId": "b4872d9f-6e1b-4ee9-804f-d2478c022885",
+        "recipeId": "reverse-photo",
+        "revision": 1
+      },
+      "actual": {
+        "categories": [],
+        "overrides": {},
+        "oneTrack": "overall",
+        "sourceId": "b4872d9f-6e1b-4ee9-804f-d2478c022885",
+        "recipeId": "reverse-photo",
+        "revision": 1
+      }
+    },
+    "A approved overall creates one text attempt and no classification": {
+      "pass": true,
+      "expected": [
+        {
+          "id": "overall",
+          "track": "text",
+          "state": "succeeded"
+        }
+      ],
+      "actual": [
+        {
+          "id": "overall",
+          "track": "text",
+          "state": "succeeded"
+        }
+      ]
+    },
+    "A overall retains frozen source recipe and original body": {
+      "pass": true,
+      "expected": {
+        "sourceId": "b4872d9f-6e1b-4ee9-804f-d2478c022885",
+        "recipeId": "reverse-photo",
+        "revision": 1,
+        "text": true
+      },
+      "actual": {
+        "sourceId": "b4872d9f-6e1b-4ee9-804f-d2478c022885",
+        "recipeId": "reverse-photo",
+        "revision": 1,
+        "text": true
+      }
+    },
+    "A approved overall leaves ordinary jobs and workbench draft intact": {
+      "pass": true,
+      "expected": {
+        "jobs": 0,
+        "draft": {
+          "sourceId": "b4872d9f-6e1b-4ee9-804f-d2478c022885"
+        },
+        "otherChanged": false
+      },
+      "actual": {
+        "jobs": 0,
+        "draft": {
+          "sourceId": "b4872d9f-6e1b-4ee9-804f-d2478c022885"
+        },
+        "otherChanged": false
+      }
+    },
+    "A old batch output reply cannot replace selected batch view": {
+      "pass": true,
+      "expected": {
+        "shown": null,
+        "noWrites": true
+      },
+      "actual": {
+        "shown": null,
+        "noWrites": true
+      }
+    },
+    "A selecting current batch reads exact current output": {
+      "pass": true,
+      "expected": "3aeec5af-f231-41fc-a74d-51ec3ad53716",
+      "actual": "3aeec5af-f231-41fc-a74d-51ec3ad53716"
+    },
+    "A recycled source before batch persistence rejects old approval": {
+      "pass": false,
+      "expected": {
+        "ok": false,
+        "unchanged": true
+      },
+      "actual": {
+        "ok": true,
+        "unchanged": false
+      },
+      "outcome": {
+        "ok": true,
+        "batchId": "9be5a8cf-8417-4674-beaf-a039c33ce55a",
+        "states": [
+          "failed"
+        ]
+      }
+    },
+    "A replaced recipe before batch persistence rejects old approval": {
+      "pass": false,
+      "expected": {
+        "ok": false,
+        "unchanged": true
+      },
+      "actual": {
+        "ok": true,
+        "unchanged": false
+      },
+      "outcome": {
+        "ok": true,
+        "batchId": "9d6bea05-a51f-4e94-9b53-6d6da5ab1be4"
+      }
+    }
+  }
+}
