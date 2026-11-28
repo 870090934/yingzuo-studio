@@ -1,0 +1,90 @@
+{
+  "commit": "534b048b32a213815eeefae387713d5dd26396e0",
+  "typecheck": {
+    "status": "passed",
+    "report": "p03-a-independent/candidate-534b048/check.txt",
+    "sha256": "b2cbaab6b34bfc5f757fccf8a683718685fa23106670ca66c9370604bb43bca7"
+  },
+  "build": {
+    "status": "passed",
+    "report": "p03-a-independent/candidate-534b048/build.txt",
+    "sha256": "9daa864d79b66dcc16cdf5638c90c60ea3311a809a87faf9a25c0b87059f8d75"
+  },
+  "independentTargeted": {
+    "report": "p03-a-independent/candidate-534b048/targeted.tap",
+    "sha256": "e3f23f4c7193947061c89e095ccb11194c1c86c2751fa8a23399d508283ea96e",
+    "tests": 100,
+    "pass": 100,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "hostTargeted": {
+    "report": "p03-a-host-1795898515727/534b048b32a213815eeefae387713d5dd26396e0/targets.tap",
+    "sha256": "a373a782500d8a75dc4027c08fd449a8447e3895b78126851e3872089e992e7c",
+    "tests": 122,
+    "pass": 122,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "stockIndependentChromium": {
+    "report": "p03-a-independent/candidate-534b048/stock-final/chrome-FAR3Bu/report.json",
+    "sha256": "cde6a511f35d1ab2aa00dbe37195ab2a226ec4d4c0f8ff912a8ba483d50616b0",
+    "passed": 44
+  },
+  "offlineIndependentChromium": {
+    "report": "p03-a-independent/candidate-534b048/grant-race/chrome-1WyfiU/report.json",
+    "sha256": "c4afa7595bd55cfbcdab83d74e4eed0bba846244efdcc9b39fac030bc3b5deef",
+    "passed": 8
+  },
+  "sourceArchiveSha256": "1545f2574b7c1c64fd8d928c859dbaecad183834ccfb923d6dde197b0f08f0a7",
+  "hostChromiumCommitGuards": {
+    "report": "p03-a-host-1795898515727/534b048b32a213815eeefae387713d5dd26396e0/commit.json",
+    "sha256": "3af1f2d5fba4fbd8b2e368678625652540fa90353ffff07fe649aab3232fac03",
+    "checks": {
+      "revoke": {
+        "approvedBeforeChange": true,
+        "ok": false,
+        "error": "来源、授权或配方已变化，请重新预检",
+        "receipt": null
+      },
+      "parentBytes": {
+        "approvedBeforeChange": true,
+        "ok": false,
+        "error": "来源、授权或配方已变化，请重新预检",
+        "receipt": null
+      },
+      "unrelated": {
+        "approvedBeforeChange": true,
+        "ok": true,
+        "receipt": {
+          "batchId": "ab0a2b48-0e3c-4c72-bb98-3fda90b22684",
+          "operationId": "host-confirm-unrelated"
+        }
+      }
+    }
+  },
+  "hostFull": {
+    "report": "p03-a-host-1795898515727/534b048b32a213815eeefae387713d5dd26396e0/full.tap",
+    "sha256": "f1c2adcd46168de6bd7b20b31ebfa0e68ec0f03348ef622667fe5c5833f987cb",
+    "tests": 901,
+    "pass": 901,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "independentFull": {
+    "report": "p03-a-independent/candidate-534b048/full.tap",
+    "sha256": "0e1b5114138b6322331798d900c6f836acac6ded192f9342107f9f4111c37331",
+    "tests": 901,
+    "pass": 901,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  }
+}

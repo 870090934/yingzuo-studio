@@ -1,0 +1,111 @@
+{
+  "commit": "534b048b32a213815eeefae387713d5dd26396e0",
+  "variant": "stock",
+  "baselineCommit": "b378cb5afd8e578a68f1f327df323407aba6d124",
+  "unchangedGitBlobs": {
+    "src/shared/defaults.ts": "c5fe4950e12608572446907d5c1d24ccacbbf35e",
+    "src/shared/category-reverse-professional.json": "8770d9c012d6539e63eb989f2af7855d808e1972",
+    "src/shared/category-reverse-professional.ts": "6aa87e0c2b5436118a9df6dad67f57929c954eff",
+    "collaboration/specifications/category-reverse-intake/v1/processors.json": "bba36aeec81d91f257bae8a8ca592d839782fac2"
+  },
+  "configuration": {
+    "report": "p03-a-host-1795898515727/534b048b32a213815eeefae387713d5dd26396e0/panel-config.json",
+    "sha256": "ea65a0502ab8e0269a7461458f4a1261e832bc8fd222a3d8c1235ab499a6f108",
+    "inheritance": {
+      "passed": true,
+      "equalOverrideRetained": true,
+      "deselectionRemovedFromRequest": true,
+      "reselectionRestored": true,
+      "explicitResetRemovedKey": true
+    },
+    "overall": {
+      "passed": true,
+      "categories": [],
+      "overrides": {},
+      "selectedRecipe": {
+        "id": "reverse-detail",
+        "revision": 1,
+        "instructionSha256": "002b10ab817ac54b322cd536ce67a7eb2b4fe5648be86d0a935c160527d095fc"
+      },
+      "rows": [
+        "overall"
+      ]
+    },
+    "beforeAfter": {
+      "passed": true,
+      "recipeCount": 8,
+      "allRecipeRowsSha256": "3cacbe230250db42bc5e09221f81c6f5a84068fe09bf283591ad8ef7605c11b4",
+      "ordinaryJobs": 0
+    }
+  },
+  "legacyHistory": {
+    "report": "p03-a-host-1795898515727/534b048b32a213815eeefae387713d5dd26396e0/history-identities.json",
+    "sha256": "d4149c49c2f412ae74f08d8a942567d473e2d6df1a90220e4e5a0c93f4cce046",
+    "proof": {
+      "passed": true,
+      "jobIds": [
+        "pro-flat",
+        "pro-structured"
+      ],
+      "fieldsInOriginalOrder": [
+        {
+          "label": "边界",
+          "value": "细线遮挡背景"
+        },
+        {
+          "label": "光影",
+          "value": "右侧柔和"
+        }
+      ],
+      "originalRecipe": {
+        "name": "原作业冻结名",
+        "revision": 1
+      },
+      "unknownRecipe": true,
+      "unknownVariant": true,
+      "batchId": "pro-confirmed",
+      "overall": {
+        "childId": "pro-overall",
+        "categoryId": "overall",
+        "outputSetId": "overall-set",
+        "attempts": [
+          {
+            "callId": "original-call",
+            "attemptId": "original-attempt",
+            "track": "text",
+            "state": "succeeded",
+            "outputId": "original-output"
+          }
+        ]
+      },
+      "clothing": {
+        "childId": "pro-wardrobe",
+        "categoryId": "wardrobe",
+        "outputSetId": "wardrobe-set",
+        "attempts": []
+      },
+      "foreignSourceJobs": [
+        "pro-other"
+      ],
+      "identities": {
+        "ordinaryJob": "pro-flat",
+        "professionalJobsExcluded": [
+          "pro-out-of-scope",
+          "pro-frozen-profile"
+        ],
+        "vikoSectionsBelongToJob": "pro-structured",
+        "categoryOverallOutput": "original-output"
+      },
+      "missingSourceRejected": "来源不可读取",
+      "unchangedTables": [
+        "templates",
+        "jobs",
+        "assets",
+        "creations",
+        "meta",
+        "cards"
+      ]
+    }
+  },
+  "offlineAssetHistoryAlsoZeroWrites": true
+}
