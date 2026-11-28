@@ -6,7 +6,7 @@ import {dirname,join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const [proofPath,lab,mode]=process.argv.slice(2);
-assert.ok(mode===undefined||mode==='--toolbar-only');
+assert.ok(mode===undefined||['--toolbar-only','--recycle-race'].includes(mode));
 assert.ok(proofPath&&lab&&process.env.CHROMIUM_PATH&&process.env.PLAYWRIGHT_CORE);
 const sha=data=>createHash('sha256').update(data).digest('hex');
 const proof=JSON.parse((await readFile(proofPath,'utf8')).replace(/^\uFEFF/u,''));
@@ -203,6 +203,52 @@ async function check(name,body,continueOnFailure=false){
 }
 const only=(array,id)=>array.find(row=>row.id===id);
 const wire=value=>JSON.parse(JSON.stringify(value));
+
+async function checkRecycleRace(source){
+ const {page}=source;
+ await check('AR-P11-04-selected-image-recycled-before-commit',async()=>{
+  const peer=await open(source.context,source.origin);
+  const selected='window-two';
+  await page.reload();
+  const original=await ok(peer,'state');
+  await gate(page,'draft.save');
+  await label(page,'添加白模参考').click();
+  const picker=page.getByRole('dialog',{name:'添加白模参考',exact:true});
+  await label(picker,'本机资产').click();
+  await label(picker,'选作白模参考：'+selected).click();
+  await page.waitForFunction(()=>window.l1Gate.hit);
+  const attempted=(await gateState(page)).message;
+  assert.ok(attempted.inputs.extraWhiteIds.includes(selected));
+  assert.equal(attempted.expectedDraft.sourceId,original.draft.sourceId);
+  await ok(peer,'asset.update',{ids:[selected],patch:{deletedAt:8}});
+  const competingState=await ok(peer,'state');
+  const committed=await idb(peer);
+  const recycled=only(committed.assets,selected);
+  assert.ok(recycled.deletedAt);
+  assert.ok(only(committed.images,selected)?.blob);
+  assert.deepEqual(competingState.draft,original.draft);
+  await page.evaluate(()=>window.l1Gate.release());
+  await page.waitForFunction(()=>window.l1Gate.completed);
+  await page.waitForFunction(()=>{
+   const current=document.querySelector('.reference-picker');
+   return !current||current.getAttribute('aria-busy')==='false';
+  });
+  const reply=(await gateState(page)).reply;
+  const observed=await ok(peer,'state');
+  const after=await idb(peer);
+  report.recycleRace={selected,attemptedInputs:attempted.inputs,expectedDraft:attempted.expectedDraft,
+   reply,competingDraft:competingState.draft,observedDraft:observed.draft,expectedRevision:competingState.referenceDraftVersion,
+   observedRevision:observed.referenceDraftVersion,recycledAt:recycled.deletedAt,
+   retainedHash:only(after.images,selected)?.blob,changedTables:Object.keys(after).filter(name=>JSON.stringify(after[name])!==JSON.stringify(committed[name]))};
+  await peer.close();
+  assert.ok(!reply.ok||reply.data?.saved===false,'submit accepted an image already in the recycle bin');
+  assert.deepEqual(after,committed);
+  assert.deepEqual(observed.draft,competingState.draft);
+  assert.equal(observed.referenceDraftVersion,competingState.referenceDraftVersion);
+  if(!reply.ok)assert.match(reply.error,/图片|参考/);
+  return report.recycleRace;
+ },true);
+}
 
 async function checkToolbar(source){
  const {page}=source;
@@ -517,6 +563,7 @@ try{
  assert.equal(withSlots.saved,true);
  assert.equal((await ok(page,'state')).draft.inputs.decomposeId,'draft-decompose');
  if(mode==='--toolbar-only')await checkToolbar(source);
+ else if(mode==='--recycle-race')await checkRecycleRace(source);
  else await checkMixedScope(source);
  if(Object.values(report.checks).some(result=>!result.passed))process.exitCode=1;
  assert.ok(report.sessions.every(item=>!item.external.length&&!item.errors.length));
