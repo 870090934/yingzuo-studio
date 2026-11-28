@@ -31,17 +31,25 @@
 
 候选 `5e7747c9dbe6e43b6db610cbaacf5ce231b6a442` 独立重新构建并通过类型检查。同一六组资产路径全部复验通过，另新增工作台工具栏三个 A→B→A 用例。上传、粘贴按钮、拖入均走真实 `asset.add`；只暂停原消息回包。第二 Chromium 窗口通过真实 `draft.save` 从 A 切到 B 后还原完全相同的 A 字段，确认草稿修订不同。释放回包后三种入口均给出重新打开选择窗口的提示，被显式导入的图以原始 SHA-256 留在库中，未并入当前稿，任务及作品始终不变。工具栏测试使用普通草稿；原选择器及 IndexedDB 账本的相同边界由[原前端验证](../frontend/README.md)覆盖。所有页面请求为本地扩展请求，网络外联、页面错误各 0。[同版机器记录](browser-5e7747c.json)
 
-独审另在普通选择器发现仅有分类预览许可的图仍可加到白模栏。资产侧事务检查固定 `45b684bac45209e8f4e6370c123f776389322614`，对本次普通挂载或从关闭转为启用的实际 ID 检查当前资产、分类标记与原图字节；同批分类、失效来源及第二连接竞争拒绝。既有显式分类动作使用本来的授权检查。这个提交包含资产助手及定向测试，普通选择器和实际草稿 RPC 由主开发接入，需在联合候选上重新取证。
+独审另在普通选择器发现仅有分类预览许可的图仍可加到白模栏。资产侧事务检查固定 `45b684bac45209e8f4e6370c123f776389322614`，对本次普通挂载或从关闭转为启用的实际 ID 检查当前资产、分类标记与原图字节；同批分类、失效来源及第二连接竞争拒绝。既有显式分类动作使用本来的授权检查。这个提交包含资产助手及定向测试，普通选择器和实际草稿 RPC 由主开发接入。
+
+## 联合候选复验
+
+运行源码 `69698ecc5ddbdd22a2c2707596b701cb616e07ab` 从固定 Git 提交在另一 D 盘隔离目录重新构建。类型检查和构建均通过。Chromium 同一脚本八组通过，含前六组、工具栏三项 A→B→A 和普通选择器的分类权限拒绝。后者先经原 `asset.get` 读回获准缩略图，白模「本机资产」搜索同一图片无可选项，再在受信工作台用真实 `draft.save` 请求同一白模 ID，收到分类素材必须从已授权结果采用的拒绝。七表及当前稿逐项一致。L1 合成归档、资产关系及 P11 草稿修订的定向测试 56/56，包含资产提交时的回收、丢原图和分类混合守卫。外联、页面错误各 0。
+
+独立运行目录 `D:/YingzuoStudio/verification/p11-l1-assets-69698ec-57fc88c1/asset-yuLlWP`。[候选机器记录](browser-69698ec.json) · [候选定向测试](targeted-69698ec.tap)。本分片结果交宿主单写岗及总控汇总。
 
 ## 复跑
 
-先在 D 盘独立目录解包固定源码并构建。以下命令中的 `$run` 是以 `D:/YingzuoStudio/verification/p11-l1-assets-` 开头的独立目录，`$source` 指向其中的固定源码，`$env:PLAYWRIGHT_CORE` 和 `$env:CHROMIUM_PATH` 指向现有本机运行器。
+先在 D 盘独立目录解包固定源码并构建。以下命令中的 `$run` 是以 `D:/YingzuoStudio/verification/p11-l1-assets-` 开头的独立目录，`$source` 指向原始制品的固定源码，候选制品用 `$candidateSource`，`$env:PLAYWRIGHT_CORE` 和 `$env:CHROMIUM_PATH` 指向现有本机运行器。
 
 ```powershell
 $env:TEMP = Join-Path $run 'tmp'
 $env:TMP = $env:TEMP
 $env:TMPDIR = $env:TEMP
 node collaboration/verification/p11-l1/assets/browser.mjs $source $run 7d69266d3ef91f69202c357e263e1cb260e668a2
+# 联合候选已接通普通参考权限，因此启用分类负例。
+node collaboration/verification/p11-l1/assets/browser.mjs $candidateSource $run 69698ecc5ddbdd22a2c2707596b701cb616e07ab --ordinary-only
 ```
 
 [浏览器脚本](browser.mjs) · [浏览器机器记录](browser-7d69266.json) · [定向测试日志](targeted-7d69266.tap)。定向覆盖资产权限、入库、保护、旧形状、普通 ZIP 与正式片 ZIP，42/42。

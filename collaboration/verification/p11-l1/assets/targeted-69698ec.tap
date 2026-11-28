@@ -1,0 +1,346 @@
+TAP version 13
+# Subtest: ordinary assets keep thumbnail, original preview and original download paths
+ok 1 - ordinary assets keep thumbnail, original preview and original download paths
+  ---
+  duration_ms: 51.9449
+  type: 'test'
+  ...
+# Subtest: classified thumbnails require local preview; archive or reference rights never enable individual downloads
+ok 2 - classified thumbnails require local preview; archive or reference rights never enable individual downloads
+  ---
+  duration_ms: 4.7314
+  type: 'test'
+  ...
+# Subtest: classified read rejects superseded rights and a legacy source without stored bytes
+ok 3 - classified read rejects superseded rights and a legacy source without stored bytes
+  ---
+  duration_ms: 7.4323
+  type: 'test'
+  ...
+# Subtest: asset read rechecks classified rights after reading the thumbnail
+ok 4 - asset read rechecks classified rights after reading the thumbnail
+  ---
+  duration_ms: 13.6955
+  type: 'test'
+  ...
+# Subtest: asset metadata writers apply fields to the current row and cannot resurrect purged assets
+ok 5 - asset metadata writers apply fields to the current row and cannot resurrect purged assets
+  ---
+  duration_ms: 3.6444
+  type: 'test'
+  ...
+# Subtest: card saves keep old sources and cannot add a classified image or persist a purged source
+ok 6 - card saves keep old sources and cannot add a classified image or persist a purged source
+  ---
+  duration_ms: 4.9642
+  type: 'test'
+  ...
+# Subtest: ordinary draft reference guards reject a mixed selection even when the classified member has preview and reference grants
+ok 7 - ordinary draft reference guards reject a mixed selection even when the classified member has preview and reference grants
+  ---
+  duration_ms: 2.0724
+  type: 'test'
+  ...
+# Subtest: ordinary reference guards recheck current classification, recycle state and image bytes at commit
+ok 8 - ordinary reference guards recheck current classification, recycle state and image bytes at commit
+  ---
+  duration_ms: 2.3784
+  type: 'test'
+  ...
+# Subtest: source intake separates local, web, and different recorded pages even with identical bytes
+ok 9 - source intake separates local, web, and different recorded pages even with identical bytes
+  ---
+  duration_ms: 58.7405
+  type: 'test'
+  ...
+# Subtest: source intake reuses matching live legacy bytes, without rebinding a recycled image
+ok 10 - source intake reuses matching live legacy bytes, without rebinding a recycled image
+  ---
+  duration_ms: 25.3347
+  type: 'test'
+  ...
+# Subtest: concurrent source intake uses one stored asset and image for one exact source
+ok 11 - concurrent source intake uses one stored asset and image for one exact source
+  ---
+  duration_ms: 14.6437
+  type: 'test'
+  ...
+# Subtest: asset retention rechecks the persisted draft at commit and rolls back every deletion
+ok 12 - asset retention rechecks the persisted draft at commit and rolls back every deletion
+  ---
+  duration_ms: 16.6096
+  type: 'test'
+  ...
+# Subtest: asset retention preserves the legacy sample before draft migration
+ok 13 - asset retention preserves the legacy sample before draft migration
+  ---
+  duration_ms: 2.3031
+  type: 'test'
+  ...
+# Subtest: asset retention sees a classified source recorded between preparation and commit
+ok 14 - asset retention sees a classified source recorded between preparation and commit
+  ---
+  duration_ms: 1.9501
+  type: 'test'
+  ...
+# Subtest: asset retention protects archived works, active category attempts and local classified metadata
+ok 15 - asset retention protects archived works, active category attempts and local classified metadata
+  ---
+  duration_ms: 2.5207
+  type: 'test'
+  ...
+# Subtest: asset retention keeps latest job fields and rejects new job, draft or recycle references
+ok 16 - asset retention keeps latest job fields and rejects new job, draft or recycle references
+  ---
+  duration_ms: 74.8935
+  type: 'test'
+  ...
+# Subtest: backup round trip preserves binary data and character versions
+ok 17 - backup round trip preserves binary data and character versions
+  ---
+  duration_ms: 84.3677
+  type: 'test'
+  ...
+# Subtest: corrupt image is rejected before any writes
+ok 18 - corrupt image is rejected before any writes
+  ---
+  duration_ms: 99.2956
+  type: 'test'
+  ...
+# Subtest: unsupported schemas and injected paths fail validation
+ok 19 - unsupported schemas and injected paths fail validation
+  ---
+  duration_ms: 1.1435
+  type: 'test'
+  ...
+# Subtest: restored pending jobs retain reconciliation IDs and copied groups get separate IDs
+ok 20 - restored pending jobs retain reconciliation IDs and copied groups get separate IDs
+  ---
+  duration_ms: 17.9753
+  type: 'test'
+  ...
+# Subtest: modification attachment IDs are checked and remapped in snapshots and quick preferences
+ok 21 - modification attachment IDs are checked and remapped in snapshots and quick preferences
+  ---
+  duration_ms: 114.0897
+  type: 'test'
+  ...
+# Subtest: discovery and selection previews are zero-write, isolated from stale/send-active slots
+ok 22 - discovery and selection previews are zero-write, isolated from stale/send-active slots
+  ---
+  duration_ms: 210.7542
+  type: 'test'
+  ...
+# Subtest: an approved batch materializes separate image/text and uses original owner once, without enabling sending
+ok 23 - an approved batch materializes separate image/text and uses original owner once, without enabling sending
+  ---
+  duration_ms: 86.305
+  type: 'test'
+  ...
+# Subtest: a shared change cannot be undone through one source, and existing values have no undo ownership
+ok 24 - a shared change cannot be undone through one source, and existing values have no undo ownership
+  ---
+  duration_ms: 270.8386
+  type: 'test'
+  ...
+# Subtest: changed locks, permissions and stale approvals cannot leave partial assets or replace a later draft
+ok 25 - changed locks, permissions and stale approvals cannot leave partial assets or replace a later draft
+  ---
+  duration_ms: 54.9957
+  type: 'test'
+  ...
+# Subtest: white and sketch targets use independent slots, and conflicting or locked keys write neither track
+ok 26 - white and sketch targets use independent slots, and conflicting or locked keys write neither track
+  ---
+  duration_ms: 43.4455
+  type: 'test'
+  ...
+# Subtest: asset trace discloses only saved and still permitted segments and does not recreate missing records
+ok 27 - asset trace discloses only saved and still permitted segments and does not recreate missing records
+  ---
+  duration_ms: 139.0556
+  type: 'test'
+  ...
+# Subtest: reference permissions never grant model sending, and revocation redacts persisted history
+ok 28 - reference permissions never grant model sending, and revocation redacts persisted history
+  ---
+  duration_ms: 35.9548
+  type: 'test'
+  ...
+# Subtest: classified ZIP checks source closure and restores only archival relationships with remapped copies
+ok 29 - classified ZIP checks source closure and restores only archival relationships with remapped copies
+  ---
+  duration_ms: 140.301
+  type: 'test'
+  ...
+# Subtest: purge gives stable legacy reference errors before other retention reasons, after target checks
+ok 30 - purge gives stable legacy reference errors before other retention reasons, after target checks
+  ---
+  duration_ms: 101.149
+  type: 'test'
+  ...
+# Subtest: purge rechecks a legacy reference change committed by another connection
+ok 31 - purge rechecks a legacy reference change committed by another connection
+  ---
+  duration_ms: 2.9379
+  type: 'test'
+  ...
+# Subtest: read, keep and copy reject malformed v1 and v2 ZIP fields before altering any stored data
+ok 32 - read, keep and copy reject malformed v1 and v2 ZIP fields before altering any stored data
+  ---
+  duration_ms: 126.0087
+  type: 'test'
+  ...
+# Subtest: full export checks legacy shape and reference closure while a valid card selection stays readable
+ok 33 - full export checks legacy shape and reference closure while a valid card selection stays readable
+  ---
+  duration_ms: 27.6746
+  type: 'test'
+  ...
+# Subtest: export refuses a newly unknown closure observed after the image read began
+ok 34 - export refuses a newly unknown closure observed after the image read began
+  ---
+  duration_ms: 40.068
+  type: 'test'
+  ...
+# Subtest: valid keep and copy preserve opaque fields and remap each archived reference in its original order
+ok 35 - valid keep and copy preserve opaque fields and remap each archived reference in its original order
+  ---
+  duration_ms: 13.8017
+  type: 'test'
+  ...
+# Subtest: restore races roll back archive writes and preserve later claims and existing content
+ok 36 - restore races roll back archive writes and preserve later claims and existing content
+  ---
+  duration_ms: 21.2716
+  type: 'test'
+  ...
+# Subtest: a competing claim of the work image aborts ordinary v1 restore even with an explicit empty archived list
+ok 37 - a competing claim of the work image aborts ordinary v1 restore even with an explicit empty archived list
+  ---
+  duration_ms: 32.5816
+  type: 'test'
+  ...
+# Subtest: keep refuses to attach a restored work to identical bytes already owned by another work
+ok 38 - keep refuses to attach a restored work to identical bytes already owned by another work
+  ---
+  duration_ms: 9.5098
+  type: 'test'
+  ...
+# Subtest: keep binds a restored child only to the same historical parent, preserving unrelated parent fields
+ok 39 - keep binds a restored child only to the same historical parent, preserving unrelated parent fields
+  ---
+  duration_ms: 68.0082
+  type: 'test'
+  ...
+# Subtest: ordinary v1 and v2 restore reject concurrent claims of the actual work job, including copy remapping
+ok 40 - ordinary v1 and v2 restore reject concurrent claims of the actual work job, including copy remapping
+  ---
+  duration_ms: 40.4955
+  type: 'test'
+  ...
+# Subtest: keep reuses a matching work job without writing it and rejects a changed original attempt
+ok 41 - keep reuses a matching work job without writing it and rejects a changed original attempt
+  ---
+  duration_ms: 21.6669
+  type: 'test'
+  ...
+# Subtest: keep verifies S1 draft origin and frozen P06 attempt identity while preserving mutable job state
+ok 42 - keep verifies S1 draft origin and frozen P06 attempt identity while preserving mutable job state
+  ---
+  duration_ms: 386.0932
+  type: 'test'
+  ...
+# Subtest: a v3 archive with a formal shot still checks the original attempt for an ordinary work
+ok 43 - a v3 archive with a formal shot still checks the original attempt for an ordinary work
+  ---
+  duration_ms: 317.2722
+  type: 'test'
+  ...
+# Subtest: a legacy work with no job in the ZIP keeps its unknown history without binding to an unrelated local job
+ok 44 - a legacy work with no job in the ZIP keeps its unknown history without binding to an unrelated local job
+  ---
+  duration_ms: 103.4548
+  type: 'test'
+  ...
+# Subtest: export and reader share the per-entry ZIP size limit including the manifest
+ok 45 - export and reader share the per-entry ZIP size limit including the manifest
+  ---
+  duration_ms: 1075.8746
+  type: 'test'
+  ...
+# Subtest: ordinary reference save validates new slot IDs and retains historical bindings, ledger=false
+ok 46 - ordinary reference save validates new slot IDs and retains historical bindings, ledger=false
+  ---
+  duration_ms: 50.479
+  type: 'test'
+  ...
+# Subtest: reference selection keeps the opening revision through same-image edits and reversal, ledger=false
+ok 47 - reference selection keeps the opening revision through same-image edits and reversal, ledger=false
+  ---
+  duration_ms: 4.3813
+  type: 'test'
+  ...
+# Subtest: ordinary reference save validates new slot IDs and retains historical bindings, ledger=true
+ok 48 - ordinary reference save validates new slot IDs and retains historical bindings, ledger=true
+  ---
+  duration_ms: 7.4372
+  type: 'test'
+  ...
+# Subtest: reference selection keeps the opening revision through same-image edits and reversal, ledger=true
+ok 49 - reference selection keeps the opening revision through same-image edits and reversal, ledger=true
+  ---
+  duration_ms: 5.142
+  type: 'test'
+  ...
+# Subtest: legacy series without formal selections round-trips in the ordinary ZIP format
+ok 50 - legacy series without formal selections round-trips in the ordinary ZIP format
+  ---
+  duration_ms: 83.4431
+  type: 'test'
+  ...
+# Subtest: keep import preserves the current formal shot, older receipts and exact replay even after recycle
+ok 51 - keep import preserves the current formal shot, older receipts and exact replay even after recycle
+  ---
+  duration_ms: 78.266
+  type: 'test'
+  ...
+# Subtest: copy import creates a separate series and receipts resolve its actual remapped assets and tasks
+ok 52 - copy import creates a separate series and receipts resolve its actual remapped assets and tasks
+  ---
+  duration_ms: 31.3284
+  type: 'test'
+  ...
+# Subtest: keep rejects a conflicting referenced creation without applying any other asset or receipt
+ok 53 - keep rejects a conflicting referenced creation without applying any other asset or receipt
+  ---
+  duration_ms: 22.3704
+  type: 'test'
+  ...
+# Subtest: an invalid formal ZIP version, missing old receipt or modified image leaves the target untouched
+ok 54 - an invalid formal ZIP version, missing old receipt or modified image leaves the target untouched
+  ---
+  duration_ms: 47.3792
+  type: 'test'
+  ...
+# Subtest: an authorized category archive coexists with formal selections without restoring export permissions
+ok 55 - an authorized category archive coexists with formal selections without restoring export permissions
+  ---
+  duration_ms: 45.3228
+  type: 'test'
+  ...
+# Subtest: a concurrent claim of a candidate ID aborts the formal restore rather than overwriting it
+ok 56 - a concurrent claim of a candidate ID aborts the formal restore rather than overwriting it
+  ---
+  duration_ms: 11.771
+  type: 'test'
+  ...
+1..56
+# tests 56
+# suites 0
+# pass 56
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 19284.0015

@@ -5,7 +5,7 @@ import {cp,mkdir,mkdtemp,readFile,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {strFromU8,unzipSync} from 'fflate';
 
-const [source,target,revision]=process.argv.slice(2);
+const [source,target,revision,...flags]=process.argv.slice(2);
 assert.match(revision,/^[0-9a-f]{40}$/);
 const lab=path.resolve(target);
 assert.match(lab,/^D:[\\/]YingzuoStudio[\\/]verification[\\/]p11-l1-assets-/i);
@@ -285,8 +285,10 @@ try{
    inFlightApprovalRevoked:{request:'asset.get',reply:refused},jobDelta:0};
  });
  await verify('AR-P11-07 protected independent relations',async()=>{
+  await ok('asset.update',{ids:['current-draft'],patch:{deletedAt:null}});
   const {draft}=await state();
   assert.equal((await ok('draft.save',{...draft,sourceId:'current-draft',expectedDraft:draft})).saved,true);
+  await ok('asset.update',{ids:['current-draft'],patch:{deletedAt:8}});
   const before=await idb('read');
   const ids=['card-version','pending-category','active-snapshot','old-archived-ref','formal-receipt','current-draft'];
   const perId=[];
@@ -414,6 +416,26 @@ try{
    assert.deepEqual((await idb('read')).creations,tables.creations);
    return {entries:beforeAfter,jobDelta:0,creationDelta:0};
   }finally{await peer.close();}
+ });
+ if(flags.includes('--ordinary-only'))await verify('AR-P11-04 preview permission stays outside ordinary references',async()=>{
+  await page.goto(origin+'/index.html?standalone=1');await nav('工作台').waitFor();
+  const classified=await ok('asset.get',{id:'classified-art'});
+  const rows=await idb('read');
+  assert.equal(hash(pngBytes(classified.url)),rows.images.find(row=>row.id==='classified-art').thumb);
+  await page.getByRole('button',{name:'添加白模参考',exact:true}).click();
+  const picker=page.getByRole('region',{name:'添加白模参考窗口'});
+  await picker.getByRole('button',{name:'本机资产',exact:true}).click();
+  await picker.getByRole('searchbox',{name:'搜索参考图片'}).fill('合成授权缩略图');
+  await picker.getByText('暂无匹配图片',{exact:true}).waitFor();
+  assert.equal(await picker.getByRole('button',{name:/合成授权缩略图/}).count(),0);
+  await page.getByRole('dialog').getByRole('button',{name:'关闭',exact:true}).click();await picker.waitFor({state:'hidden'});
+  const before=await state();
+  const attempted=await send('draft.save',{...before.draft,inputs:{...before.draft.inputs,white:true,whiteId:'classified-art'},
+   expectedDraft:before.draft,expectedReferenceVersion:before.referenceDraftVersion,expectedCharacter:before.prefs.quick.characterId});
+  assert.equal(attempted.ok,false);assert.match(attempted.error,/分类素材须通过已授权的分类结果采用/);
+  assert.deepEqual(await idb('read'),rows);
+  assert.deepEqual((await state()).draft,before.draft);
+  return {classificationPreview:true,ordinaryPickerOffersAsset:false,directDraftSave:attempted,unchangedTables:Object.keys(rows)};
  });
  assert.deepEqual(report.network,[]);assert.deepEqual(report.errors,[]);
 }catch(error){report.failure=error.message;await page.screenshot({path:path.join(run,'failure.png')}).catch(()=>{});throw error;
