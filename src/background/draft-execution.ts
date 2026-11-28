@@ -1,0 +1,182 @@
+import type {DraftTargets} from './draft-targets';
+import type {ExecutionCapture} from './paragraph-output';
+import type {Store} from './store';
+import type {JobManager} from './jobs';
+import type {ExecutionAdapter} from './p06-execution-adapter';
+import {executionImageGuard,measureExecution,snapshotDigest} from './p06-dispatch';
+import type {FrozenEvidence} from './p06-history';
+import {draftSignature} from '../shared/draft-comparison';
+import type {DraftBinding,DraftTarget} from '../shared/draft-target';
+import {isSeries} from '../shared/draft-target';
+import type {CreateRequest,Job,PreparationKind,Snapshot} from '../shared/types';
+import {isClassifiedAsset} from '../shared/category-reverse-actions';
+import {maskNames,executionDigest,validateSelection,validExecutionScope,type ExecutionIntent,type ExecutionAction,type ExecutionKey,type ExecutionSelection,type FrozenAsset,type InputMasks} from '../shared/p06-execution';
+import type {PreparationPlan} from '../shared/preparation-snapshot';
+
+type Writes=Parameters<Store['write']>[0];
+type Controls=ExecutionCapture['controls'];
+export interface ExecChoice {action:ExecutionAction;outputs:PreparationKind[];shotIds:string[];controls?:Controls}
+type Stage={stage:string;snapshot:Snapshot;index:number;hash:string;evidence:FrozenEvidence};
+type Receipt={operationId:string;executionBinding:ExecutionKey;action:ExecutionAction;draftId:string;frozenDraftRevision:number;scope:DraftBinding['scope'];jobIds:string[]};
+type Stored={receipt:Receipt;signature:string;domain:string;revision:number};
+const json=<T>(value:T):T=>JSON.parse(JSON.stringify(value));
+const same=(a:unknown,b:unknown)=>draftSignature(a)===draftSignature(b);
+function opKey(id:string){
+ if(typeof id!=='string'||!/^[-a-zA-Z0-9_]{1,100}$/.test(id))throw Error('INVALID_REQUEST');
+ return 'p06:execution:'+id;
+}
+function validateChoice(c:ExecChoice,t:DraftBinding){
+ if(!validExecutionScope(t.scope)||!Number.isSafeInteger(t.draftRevision)||t.draftRevision<0||!c||
+   !['generate','pipeline','prepare'].includes(c.action)||!Array.isArray(c.outputs)||!Array.isArray(c.shotIds)||
+   c.shotIds.some(id=>typeof id!=='string')||new Set(c.outputs).size!==c.outputs.length||
+   c.outputs.some(k=>!['reverse','white','sketch','decompose'].includes(k))||
+   ((c.action==='generate')!==(c.outputs.length===0)))throw Error('INVALID_REQUEST');
+ if(c.action!=='generate'&&(isSeries(t.scope)||t.scope.kind==='localEdit'))throw Error('UNMAPPED');
+ if(c.controls&&Object.keys(c.controls).some(k=>!['provider','ratio','count','variables','evolink','modificationReferences'].includes(k)))throw Error('INVALID_REQUEST');
+}
+interface Ticket {key:ExecutionKey;document:string;visit:()=>void;choice:ExecChoice;effective:string;source:string;signature:string;expiry:number;revision:number}
+export class DraftExecution{
+ private tickets=new Map<string,Ticket>();
+ private previews=new Map<string,object>();
+ constructor(private db:Store,private targets:DraftTargets,private jobs:JobManager,private policy?:ExecutionAdapter){}
+ private async resolve(target:DraftBinding,c:ExecChoice,document:string,visit:()=>void){
+  validateChoice(c,target);
+  const guards:Writes=[];
+  // Catalogs may be edited independently of the target draft. Compare the same read-set at enqueue.
+  for(const table of ['templates','cards','creations'] as const){
+   const baseline=draftSignature(await this.db.all(table));
+   guards.push({table,verifyAll:rows=>{if(draftSignature(rows)!==baseline)throw Error('STALE_PREFLIGHT');}});
+  }
+  const snapshots:Snapshot[]=[],requests:CreateRequest[]=[];
+  const state=await this.targets.executionInputs(target,document,visit,c.shotIds,{controls:c.controls??{},
+   capture:(req,shots,readSet)=>{requests.push(json(req));snapshots.push(...shots);guards.push(...readSet);}});
+  guards.push(...state.guards);
+  const request=requests[0];if(!request||!snapshots.length)throw Error('UNMAPPED');
+  if(isSeries(target.scope))request.storyboardShotIds=c.shotIds.slice();
+  let plan:PreparationPlan|undefined;
+  if(c.action!=='generate'){
+   plan=await this.jobs.freezePreparation(request,c.outputs,c.action==='pipeline');
+   if(!same(plan.outputs,c.outputs))throw Error('INVALID_REQUEST');
+   if(plan.preparations.some(p=>p.kind==='reverse'&&request.reverseTemplateId&&p.snapshot.reverseTemplate?.id!==request.reverseTemplateId))throw Error('SOURCE_STALE');
+   if(plan.generation){
+    // Start from the actual selected P06 text, mask and owner compilation. Only checked processing outputs get slots.
+    const final=structuredClone(snapshots[0]);
+    if(!final.inputs)throw Error('UNMAPPED');
+    for(const kind of c.outputs){
+     if(kind==='reverse')continue;
+     final.inputs[kind]=true;delete final.inputs[`${kind}Id`];
+    }
+    plan.generation=final;
+   }
+  }
+  const stages:Stage[]=[];
+  const freeze=async(stage:string,snapshot:Snapshot)=>{
+   await this.jobs.freezePalette(snapshot);
+   const count=stage==='generate'&&!snapshot.storyboard?snapshot.count:1;
+   for(let i=0;i<count;i++){
+    const index=snapshot.storyboard?snapshot.storyboard.position-1:i;
+    const evidence=await measureExecution(this.db,snapshot,stage,index);
+    stages.push({stage,snapshot,index,hash:await snapshotDigest(snapshot),evidence});
+   }
+  };
+  if(plan){
+   for(const p of plan.preparations)await freeze(p.kind,p.snapshot);
+   if(plan.generation)await freeze('generate',plan.generation);
+  }else for(const snapshot of snapshots)await freeze('generate',snapshot);
+  const assets:FrozenAsset[]=[];
+  for(const s of stages){
+   for(const a of s.evidence.images??[]){
+    if(assets.some(other=>a.assetId===other.assetId&&a.role===other.role&&a.bytesSha256===other.bytesSha256))continue;
+    const meta=await this.db.get('assets',a.assetId);
+    if(!meta||meta.deletedAt||isClassifiedAsset(meta))throw Error('DENIED');
+    guards.push(executionImageGuard(a.assetId,a.bytesSha256),{table:'assets',id:a.assetId,update:r=>{if(!same(r,meta))throw Error('SOURCE_STALE');}});
+    assets.push({...a,ordinal:assets.length+1});
+   }
+  }
+  const policy=this.policy;
+  const stageNames=[...new Set(stages.map(s=>s.stage))];
+  const routes=stageNames.map(stageId=>({stageId,provider:policy?.domain??'unregistered',model:policy?.model(stageId)??'unregistered'}));
+  const masks=Object.fromEntries(maskNames.map(k=>[k,!!request.inputs?.[k]])) as InputMasks;
+  const selection={request,outputs:c.outputs.slice(),shotIds:c.shotIds.slice(),routes,count:snapshots[0].storyboard?c.shotIds.length:snapshots[0].count,masks,orderedAssets:assets};
+  validateSelection(selection);
+  const inputs=stages.map(s=>({stage:s.stage,index:s.index,snapshot:s.snapshot,evidence:s.evidence}));
+  const effective=await executionDigest('effective-v1',json({inputs,dependencies:plan?.generation?plan.outputs:[],controls:state.host.prefs.quick,requests,adoptedRecipe:state.host.adoptedRecipe}));
+  const source=await executionDigest('source-v1',json({assets,draft:target,creationKey:state.stored?state.host.creationKey:null,ledgerRevision:state.host.revision}));
+  const permission=()=>!!policy&&routes.every(r=>r.model!=='unregistered'&&policy.model(r.stageId)===r.model&&policy.allow(c.action,r.stageId,assets.map(a=>a.assetId)));
+  visit();
+  return {selection,source,effective,plan,stages,snapshots,guards,permission,mapped:state.stored};
+ }
+ async describe(t:DraftBinding,c:ExecChoice,doc:string,v:()=>void){return (await this.resolve(t,c,doc,v)).selection;}
+ async preview(i:ExecutionIntent,doc:string,v:()=>void,controls:Controls={}){
+  const id=opKey(i.operationId);
+  const marker={};this.previews.set(id,marker);this.tickets.delete(id);
+  validateSelection(i.selection);
+  const t={draftId:i.draftId,draftRevision:i.expectedRevision,scope:i.scope};
+  const choice={action:i.action,outputs:i.selection.outputs,shotIds:i.selection.shotIds,controls};
+  const r=await this.resolve(t,choice,doc,v);
+  if(!same(i.selection,r.selection))throw Error('STALE_PREFLIGHT');
+  if(!r.permission()||!r.mapped)return {dispatchable:false as const,reason:r.mapped?'当前阶段缺少可核验的免费通道和执行授权。':'旧草稿缺少可在入队事务内核对的工作台记录。'};
+  const p=this.policy!,expiresAtMs=Date.now()+120000;
+  const perShot=await Promise.all(r.snapshots.map(async snapshot=>({shotId:snapshot.storyboard?.shot.id??null,inputDigest:await executionDigest('input-v1',json(snapshot.inputs??null)),snapshotDigest:await snapshotDigest(snapshot)})));
+  const basis={operationId:i.operationId,...t,action:i.action,selection:i.selection,authorityDomain:p.domain,authorityRevision:p.revision,
+   sourceDigest:r.source,requestFormat:'create-request-v1',requestDigest:await executionDigest('raw-v1',i.selection.request),effectiveRequestDigest:r.effective,perShot,expiresAtMs,
+   stages:i.selection.routes.map(s=>({stageId:s.stageId,route:s.provider,model:s.model,permissionPurpose:'execute-'+s.stageId,fee:{kind:'free',basisId:p.domain,policyRevision:p.revision}}))};
+  const bindingId=crypto.randomUUID();
+  const key={bindingId,bindingDigest:await executionDigest('binding-v1',{...basis,bindingId})};
+  const signature=await executionDigest('intent-v1',i);
+  v();if(this.previews.get(id)!==marker)throw Error('STALE_PREFLIGHT');
+  this.tickets.set(id,{key,document:doc,visit:v,choice,source:r.source,effective:r.effective,signature,expiry:expiresAtMs,revision:p.revision});
+  return {dispatchable:true as const,basis:{...basis,key}};
+ }
+ async check(operationId:string,target:DraftTarget,doc:string,v:()=>void){
+  await this.targets.selectedRevision(target,doc,v);
+  const stored=(await this.db.get('meta',opKey(operationId)))?.value as Stored|undefined;
+  v();if(!stored||stored.domain!==this.policy?.domain||stored.revision!==this.policy.revision||stored.receipt.draftId!==target.draftId||!same(stored.receipt.scope,target.scope))return {state:'unknown'} as const;
+  for(const id of stored.receipt.jobIds){const j=await this.db.get('jobs',id);if(!j||!this.policy.history(j)?.fields.includes('jobIdentity'))return {state:'unknown'} as const;}
+  v();return {state:'recorded',receipt:stored.receipt} as const;
+ }
+ async submit(i:ExecutionIntent,key:ExecutionKey,doc:string,v:()=>void){
+  validateSelection(i.selection);
+  const id=opKey(i.operationId),signature=await executionDigest('intent-v1',i);
+  const existing=async()=>{
+   const found=await this.check(i.operationId,i,doc,v);
+   if(found.state!=='recorded')return;
+   const entry=(await this.db.get('meta',id))!.value as Stored;
+   if(entry.signature!==signature||!same(entry.receipt.executionBinding,key))throw Error('OPERATION_MISMATCH');
+   v();return found.receipt;
+  };
+  const previous=await existing();if(previous)return previous;
+  const ticket=this.tickets.get(id);
+  if(!ticket||ticket.document!==doc||!same(ticket.key,key)||signature!==ticket.signature)throw Error('STALE_PREFLIGHT');
+  const check=()=>{
+   v();ticket.visit();
+   if(ticket!==this.tickets.get(id)||Date.now()>=ticket.expiry||this.policy?.revision!==ticket.revision)throw Error('STALE_PREFLIGHT');
+  };
+  check();
+  const target={draftId:i.draftId,scope:i.scope,draftRevision:i.expectedRevision};
+  const r=await this.resolve(target,ticket.choice,doc,v);
+  if(!r.permission()||!r.mapped||r.source!==ticket.source||r.effective!==ticket.effective||!same(r.selection,i.selection))throw Error('STALE_PREFLIGHT');
+  let receipt:Receipt|undefined;
+  const bind=(rows:readonly Job[]):Writes=>{
+   if(rows.length!==r.stages.length)throw Error('STALE_PREFLIGHT');
+   for(const [n,j] of rows.entries()){
+    const s=r.stages[n];
+    if(j.kind!==s.stage||!same(j.snapshot,s.snapshot)||(j.kind==='generate'&&j.index!==s.index))throw Error('STALE_PREFLIGHT');
+    j.draftTarget={...target,...(j.snapshot.storyboard?{scope:{kind:'seriesShot',planId:j.snapshot.storyboard.planId,planRevision:j.snapshot.storyboard.revision,shotId:j.snapshot.storyboard.shot.id}}:{})};
+    j.draftOperationId=i.operationId;
+    j.execution={domain:this.policy!.domain,revision:ticket.revision,action:i.action,operationId:i.operationId,stage:j.kind,snapshotDigest:s.hash,frozen:s.evidence};
+   }
+   receipt={operationId:i.operationId,executionBinding:key,action:i.action,draftId:i.draftId,scope:i.scope,frozenDraftRevision:i.expectedRevision,jobIds:rows.map(j=>j.id)};
+   return [...r.guards,{table:'meta',id,update:current=>{
+    check();if(!r.permission())throw Error('DENIED');if(current)throw Error('OPERATION_USED');
+    return {id,value:{receipt:receipt!,signature,domain:this.policy!.domain,revision:ticket.revision} satisfies Stored};
+   }}];
+  };
+  try{
+   if(r.plan)await this.jobs.prepare(i.selection.request,i.selection.outputs,i.action==='pipeline',r.plan,undefined,undefined,bind);
+   else if(isSeries(i.scope))await this.jobs.createBoundShots(r.snapshots,bind);
+   else await this.jobs.create({kind:'generate',forceNew:true},r.snapshots[0],[],bind);
+  }catch(e){const replay=await existing();if(replay)return replay;throw e;}
+  this.tickets.delete(id);this.previews.delete(id);return receipt!;
+ }
+}

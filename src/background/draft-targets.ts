@@ -6,7 +6,7 @@ import {readStoryboardPlan,storyboardInputs} from '../shared/storyboard';
 import {sha256} from '../shared/sha256';
 import {sourceProjection} from './p06-source-projection';
 import {recipeContribution} from './p06-recipe-source';
-import {compileParagraphOutput} from './paragraph-output';
+import {compileParagraphOutput,type ExecutionCapture} from './paragraph-output';
 import {editorText,effectiveText,type ParagraphEditor} from '../shared/draft-paragraphs';
 import {applyParagraph,asFullText,fromLegacy,undoParagraph,updateSources,validateParagraph,validateSize,type Contribution} from './paragraph-edit';
 import type {AssetMeta,Job} from '../shared/types';
@@ -147,6 +147,7 @@ export class DraftTargets {
   return this.record({receipt,signature},[...guards,{table:'meta',id:draftKey(d.id),update:row=>{checkVisit?.();if(row)fail('OPERATION_USED');return {id:draftKey(d.id),value:d};}}]);
  }
  // Capture the document's current visit synchronously at RPC ingress, before readiness, queues or original-number I/O.
+ hasSelection(document:string){return !!this.active.get(document)?.key;}
  capture(document:string):()=>void{
   let visit=this.active.get(document);
   if(!visit){visit={key:'',verified:false};this.active.set(document,visit);}
@@ -233,6 +234,30 @@ export class DraftTargets {
   if(!op||op.receipt.kind!=='reverse'||op.receipt.jobId!==j.id||op.receipt.draftRevision!==j.draftTarget!.draftRevision||op.receipt.draftId!==d.id||!equal(op.receipt.scope,scope))fail('SOURCE_STALE');
   guards.push({table:'jobs',id:jobId,update:r=>{if(!equal(check(r),j))fail('SOURCE_STALE');}});
   return {source:{kind:'reverse',objectId:j.id,contributionKey:'prompt',version:await sha256(new TextEncoder().encode(j.reversePrompt!))},text:j.reversePrompt!};
+ }
+ async executionInputs(target:DraftBinding,document:string,visit:()=>void,shotIds:readonly string[],capture:ExecutionCapture){
+  visit();this.selected(target,document);
+  const d=await this.row(target.draftId),scope=scopeOf(target.scope);
+  const {guards,shots}=await this.sourceGuards(d,scope);
+  if(d.revision!==target.draftRevision)fail('STALE_DRAFT');
+  const stored=(await this.db.get('meta',lookDraftId))?.value as Ledger|undefined;
+  const host=stored??await this.initialLedger();
+  guards.push(this.guardDraft(d),{table:'meta',id:lookDraftId,update:row=>{
+   if(!stored||!equal(row?.value,stored))fail('STALE_PREFLIGHT');
+  }});
+  const scopes:DraftScope[]=[];
+  if(isSeries(scope)){
+   if(!shotIds.length||new Set(shotIds).size!==shotIds.length||!equal(shots.filter(id=>shotIds.includes(id)),shotIds)||
+      scope.kind==='seriesShot'&&(shotIds.length!==1||shotIds[0]!==scope.shotId))fail('SCOPE_MISMATCH');
+   scopes.push(...shotIds.map(shotId=>({...scope,kind:'seriesShot' as const,shotId})));
+  }else{if(shotIds.length)fail('SCOPE_MISMATCH');scopes.push(scope);}
+  for(const currentScope of scopes){
+   const editor=currentEditor(d,currentScope);
+   if(editor.paragraphs.some(p=>p.source.kind==='professional'&&p.participates&&p.state!=='removed'&&p.source.objectId!==stored?.creationKey))fail('SOURCE_STALE');
+   await compileParagraphOutput(this.db,editor,currentScope,d.sourceId,host,d.id,capture);
+  }
+  visit();this.selected(target,document);await this.verifyRevision(target,d.revision);visit();
+  return {guards,host,stored:!!stored};
  }
  async output(target:DraftBinding,document:string,visit=this.capture(document)){
   visit();this.selected(target,document);const d=await this.row(target.draftId),scope=scopeOf(target.scope);await this.sourceGuards(d,scope);

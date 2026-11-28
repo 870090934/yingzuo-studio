@@ -3,6 +3,7 @@ import type {AppState} from '../shared/types';
 import type {DraftBinding,DraftChange,DraftPreview,DraftReceipt,DraftScope,DraftTarget,DraftView} from '../shared/draft-target';
 import {isSeries} from '../shared/draft-target';
 import {rpc} from './api';
+import {DraftExecutionPanel} from './DraftExecutionPanel';
 import {DraftAdvisoryPanel} from './DraftAdvisory';
 import {ParagraphControls,paragraphBufferKey,acknowledgeParagraph} from './ParagraphControls';
 
@@ -117,6 +118,7 @@ export function TargetDraftEditor({state,advice}:{state:AppState;advice?:{sessio
    <button onClick={()=>void run(()=>prepare({kind:'lock',locked:!view.locked}))}>{view.locked?'核对解锁':'核对锁定'}</button>
    <button onClick={()=>void run(async()=>{const list=await request<Choice[]>('list');setChoices(list);const latest=list.find(x=>x.draftId===view.draftId);if(!latest)throw Error('DENIED');const scope=view.scope.kind==='seriesShot'&&isSeries(latest.scope)?{...view.scope,planRevision:latest.scope.planRevision}:latest.scope;await select({...latest,scope});})}>刷新草稿</button>
    <button disabled={!view.sourceId} onClick={()=>void run(()=>write(view,operationId=>rpc('job.create',{target:binding(view),operationId,request:{kind:'reverse'}})))}>对本稿样片发起反推</button>
+   <DraftExecutionPanel key={'exec-'+bufferKey(view)} view={view} dirty={!!buffer}/>
    <DraftAdvisoryPanel key={'advice-'+bufferKey(view)} view={view} director={advice} review={setPreview}/>
    <ParagraphControls key={bufferKey(view)} storageKey={paragraphBufferKey(bufferKey(view))} view={view} prepare={intent=>run(()=>prepare({kind:'paragraph',intent}))} readOutput={async()=>{const r=await request<{text:string;compiled?:string;reason?:string}>('output',{target:binding(view)});return r.compiled??r.reason??r.text;}}/>
    {view.history.filter(j=>j.status==='done'&&j.draftRevision!==view.draftRevision).map(j=><button key={'re-adopt-'+j.jobId} onClick={()=>void run(()=>prepare({kind:'paragraph',intent:{action:'adoptReverse',jobId:j.jobId}}))}>重新核对原反推 {j.jobId}</button>)}

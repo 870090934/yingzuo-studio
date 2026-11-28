@@ -9,14 +9,18 @@ import {draftSignature} from '../shared/draft-comparison';
 import {effectiveText,type ParagraphEditor} from '../shared/draft-paragraphs';
 import {isSeries,type DraftScope} from '../shared/draft-target';
 import {sha256} from '../shared/sha256';
-import type {CreateRequest,GenerationInputs} from '../shared/types';
+import type {CreateRequest,GenerationInputs,Snapshot} from '../shared/types';
 import {paragraphSourceRevision,type Ledger,type ParagraphOwner} from './look-draft';
 import {prepareBudget} from './prompt-budget';
 import type {SavedParameters} from '../shared/parameter-catalog';
 import type {Store} from './store';
 
+export interface ExecutionCapture {
+ controls:Pick<CreateRequest,'provider'|'ratio'|'count'|'variables'|'evolink'|'modificationReferences'>;
+ capture(request:CreateRequest,snapshots:Snapshot[],guards:Parameters<Store['write']>[0]):void;
+}
 // Read-only composition: reuse the original owner sections, snapshot compiler and local channel budget.
-export async function compileParagraphOutput(db:Store,doc:ParagraphEditor,scope:DraftScope,sourceId:string|undefined,host:Ledger,draftId:string){
+export async function compileParagraphOutput(db:Store,doc:ParagraphEditor,scope:DraftScope,sourceId:string|undefined,host:Ledger,draftId:string,execution?:ExecutionCapture){
  const guards:Parameters<Store['write']>[0]=[];
  const baseInputs=scope.kind!=='localEdit'&&host.draft.sourceId===sourceId?host.draft.inputs:undefined;
  const shot=scope.kind==='seriesShot'?readStoryboardPlan(host.draft.storyboard).shots.find(s=>s.id===scope.shotId):undefined;
@@ -78,6 +82,11 @@ export async function compileParagraphOutput(db:Store,doc:ParagraphEditor,scope:
   generationRecipeId:recipeId,includePanelPrompt:!!text,parameters};
  const preserveFrom=selected?effectivePreserveSelection(host.prefs.quick.preserveFrom??emptyPreserveSelection(),inputs.identity):emptyPreserveSelection();
  const request:CreateRequest={kind:'generate',sourceId,mode:inputs.source?'reference':'prompt',prompt:text,inputs,count:1,modifications:'',preserveFrom};
+ if(execution){
+  const q=host.prefs.quick;
+  Object.assign(request,{provider:q.provider??'codex',ratio:q.ratio,count:q.count,variables:q.variables,
+   characterId:q.characterId,reverseTemplateId:q.reverseTemplateId,batch:'variants',modificationReferences:[]},execution.controls);
+ }
  if(isSeries(scope)){request.batch='series';request.storyboard=host.draft.storyboard;if(scope.kind==='seriesShot')request.storyboardShotIds=[scope.shotId];}
  if(scope.kind==='localEdit'){request.operation='edit';request.parentCreationId=scope.creationId;request.modifications=text;request.mode='reference';}
  const excluded=new Set(doc.paragraphs.flatMap(p=>p.source.kind==='professional'&&(p.state!=='active'||!p.participates||doc.clearIntent)?[p.source.contributionKey]:[]));
@@ -102,5 +111,6 @@ export async function compileParagraphOutput(db:Store,doc:ParagraphEditor,scope:
   if(draftSignature(await db.get('cards',card.id))!==draftSignature(card))throw Error('SOURCE_STALE');
  }
  if((recipeRows.length||host.adoptedRecipe)&&recipeTemplate&&draftSignature(await db.get('templates',recipeTemplate.id))!==draftSignature(recipeTemplate))throw Error('SOURCE_STALE');
+ if(execution)execution.capture(request,snapshots,guards);
  return {text,participates:doc.participates,compiled:outputs.map(o=>o.compiled).join('\n\n'),outputs};
 }

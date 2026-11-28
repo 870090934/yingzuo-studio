@@ -18,6 +18,9 @@ import {ProfessionalReverseAdoption} from './professional-reverse-adoption';
 import {readDirectorCatalog} from './director-profiles';
 import {directorDefinitionKey} from '../shared/director-profiles';
 import {createCodexConsult} from './codex-consult';
+import {DraftExecution} from './draft-execution';
+import {executionAdapter} from './p06-execution-adapter';
+import {readExecutionEvidence} from './p06-history';
 import {DraftTargets} from './draft-targets';
 import {DraftAdvisory} from './p06-advisory';
 import {createInstalledAgent,isTrustedAgentPage} from './installed-agent';
@@ -114,6 +117,7 @@ const overlays=new OverlayStateStore(chrome.storage.local,chrome.storage.session
 const drafts=new DraftStore(workbench);
 const draftTargets=new DraftTargets(store,()=>workbench.initialLedger());
 const draftAdvisory=new DraftAdvisory(draftTargets);
+const draftExecution=new DraftExecution(store,draftTargets,jobs,executionAdapter);
 const legacyDraftCopy=new LegacyDraftCopy(store,workbench,async()=>(await chrome.storage.local.get('draft')).draft as WorkbenchDraft|undefined);
 const professionalReverse=new ProfessionalReverseAdoption(workbench);
 function enqueueCurrent<T>(requests:CreateRequest[],run:()=>Promise<T>,preparation=false){
@@ -232,6 +236,32 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
   if(q?.op==='prepare')return draftAdvisory.prepare(document,m.sessionId,q.target,q.changeId,q.changes,q.undoOperationId);
   throw Error('INVALID_REQUEST');
  }
+ if(m.op==='readEvidence'){
+  if(!isTrustedAgentPage(sender))throw Error('DENIED');
+  await ready;return readExecutionEvidence(store,executionAdapter,m.request);
+ }
+ const executionRead=['describeExecution','previewExecution','checkExecution','readCurrentEvidence'];
+ const executionSubmit=(m.op==='job.create'||m.op==='job.prepare')&&['executionBinding','selection','action'].some(k=>Object.hasOwn(m,k));
+ if(executionRead.includes(m.op)||executionSubmit){
+  if(!isTrustedAgentPage(sender))throw Error('DENIED');
+  const document=sender.documentId!,visit=draftTargets.capture(document);
+  await ready;visit();
+  if(m.op==='describeExecution')return draftExecution.describe(m.target,m.choice,document,visit);
+  if(m.op==='readCurrentEvidence'){
+   const v=await draftTargets.inspectSelected(m.target,document,visit);
+   if(v.draftRevision!==m.target.draftRevision)throw Error('STALE_DRAFT');
+   const out=await draftTargets.output(m.target,document,visit);
+   return {projection:'currentOnly',original:v.text,composed:out.compiled,preflight:out.outputs.map(row=>row.budget),frozen:null,sent:{state:'unknown'}};
+  }
+  if(m.op==='checkExecution')return draftExecution.check(m.operationId,m.target,document,visit);
+  const intent={operationId:m.operationId,draftId:m.draftId,scope:m.scope,expectedRevision:m.expectedRevision,action:m.action,selection:m.selection};
+  if(m.op==='previewExecution')return draftExecution.preview(intent,document,visit,m.controls);
+  const allowed=['portraitStudio','op','executionBinding',...Object.keys(intent),...(m.op==='job.prepare'?['generateAfter']:[])];
+  if(Object.keys(m).some(k=>!allowed.includes(k))||!m.executionBinding||
+    (m.op==='job.create'?m.action!=='generate':!['prepare','pipeline'].includes(m.action)||m.generateAfter!==(m.action==='pipeline')))throw Error('INVALID_REQUEST');
+  return draftExecution.submit(intent,m.executionBinding,document,visit);
+ }
+ if((m.op==='job.prepare'||m.op==='job.create'&&!m.target)&&sender.documentId&&draftTargets.hasSelection(sender.documentId))throw Error('EXECUTION_BINDING_REQUIRED');
  const targetedFields=['target','draftId','draftTarget','scope','expectedRevision','operationId'];
  if(m.op==='draft.target'||(m.op==='draft.save'||m.op==='job.create')&&targetedFields.some(k=>Object.hasOwn(m,k)||m.request&&Object.hasOwn(m.request,k))){
   if(!isTrustedAgentPage(sender))throw Error('DENIED');
