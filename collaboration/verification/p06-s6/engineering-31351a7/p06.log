@@ -1,0 +1,376 @@
+TAP version 13
+# Subtest: ED-06/09 原导演仅从当次宿主声明选择工具，16 种授权组合均可区分
+ok 1 - ED-06/09 原导演仅从当次宿主声明选择工具，16 种授权组合均可区分
+  ---
+  duration_ms: 1.44
+  type: 'test'
+  ...
+# Subtest: ED-09/19 人工操作、未知名称和历史调用不能扩权；撤权后结果独立
+ok 2 - ED-09/19 人工操作、未知名称和历史调用不能扩权；撤权后结果独立
+  ---
+  duration_ms: 0.419
+  type: 'test'
+  ...
+# Subtest: ED-14/20 差异与确认分离，锁、手改、排除、稳定镜和未知回执均有处置
+ok 3 - ED-14/20 差异与确认分离，锁、手改、排除、稳定镜和未知回执均有处置
+  ---
+  duration_ms: 0.1328
+  type: 'test'
+  ...
+# Subtest: 批准包里的工具请求保持封闭，人工预览与生成操作不进入注册表
+ok 4 - 批准包里的工具请求保持封闭，人工预览与生成操作不进入注册表
+  ---
+  duration_ms: 1.2546
+  type: 'test'
+  ...
+# Subtest: 双入口的纯读建议和预览不建账，明确确认和撤销只接受原稿/会话与原号
+ok 5 - 双入口的纯读建议和预览不建账，明确确认和撤销只接受原稿/会话与原号
+  ---
+  duration_ms: 33.9334
+  type: 'test'
+  ...
+# Subtest: 撤权和切稿使人工确认失效；再次读取同名稿及历史原号不会透露原稿
+ok 6 - 撤权和切稿使人工确认失效；再次读取同名稿及历史原号不会透露原稿
+  ---
+  duration_ms: 9.3084
+  type: 'test'
+  ...
+# Subtest: 同一角色会话收窄段授权后不能读或撤销上次授权的采用
+ok 7 - 同一角色会话收窄段授权后不能读或撤销上次授权的采用
+  ---
+  duration_ms: 4.431
+  type: 'test'
+  ...
+# Subtest: 另一窗口修改同一段后，已授权旧会话即使猜到新修订也不能读取新正文或准备确认
+ok 8 - 另一窗口修改同一段后，已授权旧会话即使猜到新修订也不能读取新正文或准备确认
+  ---
+  duration_ms: 9.5738
+  type: 'test'
+  ...
+# Subtest: 原导演授权在其他窗口改稿后仅可查询同号结果摘要
+ok 9 - 原导演授权在其他窗口改稿后仅可查询同号结果摘要
+  ---
+  duration_ms: 4.495
+  type: 'test'
+  ...
+# Subtest: 按段区分目录与正文授权，锁、手改、排除不可由建议替换
+ok 10 - 按段区分目录与正文授权，锁、手改、排除不可由建议替换
+  ---
+  duration_ms: 5.1732
+  type: 'test'
+  ...
+# Subtest: 原导演能力表、受限工具与本地对话只使用本次获准段，撤权即时失效
+ok 11 - 原导演能力表、受限工具与本地对话只使用本次获准段，撤权即时失效
+  ---
+  duration_ms: 15.4236
+  type: 'test'
+  ...
+# Subtest: ED-01/14 同图两稿、双窗 CAS、原号重放和后继撤销保护
+ok 12 - ED-01/14 同图两稿、双窗 CAS、原号重放和后继撤销保护
+  ---
+  duration_ms: 73.0778
+  type: 'test'
+  ...
+# Subtest: ED-20 原号首次查询暂停，离开再返回不能签出任务或修改；同目标重读及原收据重放有效
+ok 13 - ED-20 原号首次查询暂停，离开再返回不能签出任务或修改；同目标重读及原收据重放有效
+  ---
+  duration_ms: 19.2246
+  type: 'test'
+  ...
+# Subtest: ED-10 权威计划、换序、单镜继承和真实父作品
+ok 14 - ED-10 权威计划、换序、单镜继承和真实父作品
+  ---
+  duration_ms: 26.0455
+  type: 'test'
+  ...
+# Subtest: ED-20 换离再回、授权失效、原生事务中断及重开查号
+ok 15 - ED-20 换离再回、授权失效、原生事务中断及重开查号
+  ---
+  duration_ms: 18.7541
+  type: 'test'
+  ...
+# Subtest: ED-02 原 JobManager 一次提交、同图切稿后原作业回执仅能采用到原稿
+ok 16 - ED-02 原 JobManager 一次提交、同图切稿后原作业回执仅能采用到原稿
+  ---
+  duration_ms: 29.5812
+  type: 'test'
+  ...
+# Subtest: raw-v1 is wire compatible and preserves absence, false, order and empty strings
+ok 17 - raw-v1 is wire compatible and preserves absence, false, order and empty strings
+  ---
+  duration_ms: 8.2164
+  type: 'test'
+  ...
+# Subtest: same target revision with changed ratio or changed source bytes cannot consume a ticket
+ok 18 - same target revision with changed ratio or changed source bytes cannot consume a ticket
+  ---
+  duration_ms: 42.1579
+  type: 'test'
+  ...
+# Subtest: receipt commits with the queue, replay creates no second job, preparation runs only its selected stage
+ok 19 - receipt commits with the queue, replay creates no second job, preparation runs only its selected stage
+  ---
+  duration_ms: 46.4312
+  type: 'test'
+  ...
+# Subtest: receipt reads use current history rights and retain the original execution revision
+ok 20 - receipt reads use current history rights and retain the original execution revision
+  ---
+  duration_ms: 21.4053
+  type: 'test'
+  ...
+# Subtest: a completed preparation reverse can be explicitly adopted only by its original draft
+ok 21 - a completed preparation reverse can be explicitly adopted only by its original draft
+  ---
+  duration_ms: 49.3574
+  type: 'test'
+  ...
+# Subtest: completing an independent creation during a single-shot confirmation preserves the valid intent
+ok 22 - completing an independent creation during a single-shot confirmation preserves the valid intent
+  ---
+  duration_ms: 12.9844
+  type: 'test'
+  ...
+# Subtest: a selected recipe updated during enqueue still invalidates the confirmation
+ok 23 - a selected recipe updated during enqueue still invalidates the confirmation
+  ---
+  duration_ms: 17.6854
+  type: 'test'
+  ...
+# Subtest: canceling the preview invalidates the host ticket and leaves the queue empty
+ok 24 - canceling the preview invalidates the host ticket and leaves the queue empty
+  ---
+  duration_ms: 10.4277
+  type: 'test'
+  ...
+# Subtest: a later preflight in the same document supersedes a different pending operation
+ok 25 - a later preflight in the same document supersedes a different pending operation
+  ---
+  duration_ms: 14.5773
+  type: 'test'
+  ...
+# Subtest: authority changed during an asynchronous row comparison rolls back all writes
+ok 26 - authority changed during an asynchronous row comparison rolls back all writes
+  ---
+  duration_ms: 2.3008
+  type: 'test'
+  ...
+# Subtest: in-transaction byte mismatch rolls back the receipt and the job
+ok 27 - in-transaction byte mismatch rolls back the receipt and the job
+  ---
+  duration_ms: 7.1148
+  type: 'test'
+  ...
+# Subtest: 原样副本与旧键独立 · opaque
+ok 28 - 原样副本与旧键独立 · opaque
+  ---
+  duration_ms: 54.4123
+  type: 'test'
+  ...
+# Subtest: 原样副本与旧键独立 · empty
+ok 29 - 原样副本与旧键独立 · empty
+  ---
+  duration_ms: 2.7083
+  type: 'test'
+  ...
+# Subtest: 原样副本与旧键独立 · absent
+ok 30 - 原样副本与旧键独立 · absent
+  ---
+  duration_ms: 3.6887
+  type: 'test'
+  ...
+# Subtest: 原样副本与旧键独立 · historical
+ok 31 - 原样副本与旧键独立 · historical
+  ---
+  duration_ms: 2.7616
+  type: 'test'
+  ...
+# Subtest: 同图不同旧稿和中断的首次写入分别保全
+ok 32 - 同图不同旧稿和中断的首次写入分别保全
+  ---
+  duration_ms: 4.4766
+  type: 'test'
+  ...
+# Subtest: 已有 Look 账本优先且在写副本的同一事务重验
+ok 33 - 已有 Look 账本优先且在写副本的同一事务重验
+  ---
+  duration_ms: 3.291
+  type: 'test'
+  ...
+# Subtest: 不存在的原件、有空稿、无效输入及过长正文
+ok 34 - 不存在的原件、有空稿、无效输入及过长正文
+  ---
+  duration_ms: 3.6537
+  type: 'test'
+  ...
+# Subtest: 通常保存保留旧输入形状，未知原件拒绝丢字段，缺 inputs 历史按旧 mode 冻结
+ok 35 - 通常保存保留旧输入形状，未知原件拒绝丢字段，缺 inputs 历史按旧 mode 冻结
+  ---
+  duration_ms: 6.3946
+  type: 'test'
+  ...
+# Subtest: ED-04/05/06 已采用源、手改同文、候选版本、锁和来源退出
+ok 36 - ED-04/05/06 已采用源、手改同文、候选版本、锁和来源退出
+  ---
+  duration_ms: 72.5537
+  type: 'test'
+  ...
+# Subtest: ED-03/08/15 空值、清空、删除、排除与自由全文分开持久，真实请求编译保留独立输入
+ok 37 - ED-03/08/15 空值、清空、删除、排除与自由全文分开持久，真实请求编译保留独立输入
+  ---
+  duration_ms: 38.5767
+  type: 'test'
+  ...
+# Subtest: 相同照片和块摘要不能替代来源账本；逐镜预览按组照和指定镜号编译
+ok 38 - 相同照片和块摘要不能替代来源账本；逐镜预览按组照和指定镜号编译
+  ---
+  duration_ms: 24.0002
+  type: 'test'
+  ...
+# Subtest: 来源撤回的恢复与撤销拒绝整组，确认前换源同样零写
+ok 39 - 来源撤回的恢复与撤销拒绝整组，确认前换源同样零写
+  ---
+  duration_ms: 30.0057
+  type: 'test'
+  ...
+# Subtest: 普通未建账单张的有效正文只读，无临时账本身份冲突
+ok 40 - 普通未建账单张的有效正文只读，无临时账本身份冲突
+  ---
+  duration_ms: 3.8557
+  type: 'test'
+  ...
+# Subtest: 撤销本镜首个覆盖后恢复继承，之后系列修改继续作用到本镜
+ok 41 - 撤销本镜首个覆盖后恢复继承，之后系列修改继续作用到本镜
+  ---
+  duration_ms: 11.2087
+  type: 'test'
+  ...
+# Subtest: 稳定段、重排、跨稿拒绝、相同文本独立和精确撤销
+ok 42 - 稳定段、重排、跨稿拒绝、相同文本独立和精确撤销
+  ---
+  duration_ms: 7.8062
+  type: 'test'
+  ...
+# Subtest: S3 精确配方走原编译器一次，显式排除不影响同文手稿，更新模板须重采
+ok 43 - S3 精确配方走原编译器一次，显式排除不影响同文手稿，更新模板须重采
+  ---
+  duration_ms: 25.973
+  type: 'test'
+  ...
+# Subtest: S3 单张本地试算只读取已选择的身份、样片和保留项，撤回后不再展示
+ok 44 - S3 单张本地试算只读取已选择的身份、样片和保留项，撤回后不再展示
+  ---
+  duration_ms: 12.3819
+  type: 'test'
+  ...
+# Subtest: 专业字段同源与异源合流，撤下一项、撤到零、同级冲突及保护优先
+ok 45 - 专业字段同源与异源合流，撤下一项、撤到零、同级冲突及保护优先
+  ---
+  duration_ms: 1.9475
+  type: 'test'
+  ...
+# Subtest: 同值不能跨镜、跨稿、跨灯或借未确认回执
+ok 46 - 同值不能跨镜、跨稿、跨灯或借未确认回执
+  ---
+  duration_ms: 0.6078
+  type: 'test'
+  ...
+# Subtest: CR02 长短稿从同一选项投影；改文、旧自由块及局改不反解
+ok 47 - CR02 长短稿从同一选项投影；改文、旧自由块及局改不反解
+  ---
+  duration_ms: 3.2087
+  type: 'test'
+  ...
+# Subtest: 原库画幅保留原生路由、单灯稳定实例和关闭层
+ok 48 - 原库画幅保留原生路由、单灯稳定实例和关闭层
+  ---
+  duration_ms: 1.3899
+  type: 'test'
+  ...
+# Subtest: 单叶手改保全完整/精简原包装；锁、多项、补充及破损包装分开拒绝
+ok 49 - 单叶手改保全完整/精简原包装；锁、多项、补充及破损包装分开拒绝
+  ---
+  duration_ms: 2.9362
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 skin_surface
+ok 50 - 配置器实际采用块 skin_surface
+  ---
+  duration_ms: 1.174
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 image_quality
+ok 51 - 配置器实际采用块 image_quality
+  ---
+  duration_ms: 5.7628
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 female_body
+ok 52 - 配置器实际采用块 female_body
+  ---
+  duration_ms: 1.4689
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 photographic_color
+ok 53 - 配置器实际采用块 photographic_color
+  ---
+  duration_ms: 1.9962
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 makeup_styling
+ok 54 - 配置器实际采用块 makeup_styling
+  ---
+  duration_ms: 0.7157
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 face_morphology
+ok 55 - 配置器实际采用块 face_morphology
+  ---
+  duration_ms: 0.7518
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 pose_expression
+ok 56 - 配置器实际采用块 pose_expression
+  ---
+  duration_ms: 1.4042
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 wardrobe_styling
+ok 57 - 配置器实际采用块 wardrobe_styling
+  ---
+  duration_ms: 1.8064
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 scene_styling
+ok 58 - 配置器实际采用块 scene_styling
+  ---
+  duration_ms: 0.7128
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 visual_effects
+ok 59 - 配置器实际采用块 visual_effects
+  ---
+  duration_ms: 1.5566
+  type: 'test'
+  ...
+# Subtest: 背景丝印只显示所选区；艺术整人物须走原授权
+ok 60 - 背景丝印只显示所选区；艺术整人物须走原授权
+  ---
+  duration_ms: 11.7523
+  type: 'test'
+  ...
+# Subtest: 图像处理数值与已采用色板保留各自用途
+ok 61 - 图像处理数值与已采用色板保留各自用途
+  ---
+  duration_ms: 2.933
+  type: 'test'
+  ...
+1..61
+# tests 61
+# suites 0
+# pass 61
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6079.906
