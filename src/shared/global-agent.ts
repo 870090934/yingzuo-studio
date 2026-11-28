@@ -4,6 +4,7 @@ export interface VersionRef { id:string; revision:string }
 export interface DiscussionPlan { id:string; revision:number }
 export interface DiscussionInput { userText:string; untrusted?:{source:'asset'|'tool';text:string} }
 export interface Discussion {
+ draftAdvice?:{summary:string;changes:import('./p06-advisory').AdviceChange[]};
  intent:'advice'|'apply_request'|'clarify_plan'|'needs_auth';
  state:'DISCUSSING'|'PREVIEW_ONLY'|'NEEDS_AUTH'; plan?:DiscussionPlan;
 }

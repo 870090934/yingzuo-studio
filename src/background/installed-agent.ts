@@ -7,6 +7,8 @@ import {preparationChoices} from './preparation-routing';
 import {preparationImageStages} from '../shared/function-bindings';
 import {directorProfessionalContract,buildDirectorAdvisoryInstructions,type DirectorWorkflow} from '../shared/global-agent-professional/professional-contract';
 import {matchesDirectorSchema} from '../shared/director-schema';
+import type {DraftAdvisory} from './p06-advisory';
+import {draftToolNames} from '../shared/p06-advisory';
 import type {Store} from './store';
 import {createAgentSession,readonlyAgentReader,type AgentScope} from './global-agent';
 import {createAgentTransactions} from './global-agent-g2';
@@ -158,7 +160,7 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({}),bridge
   return {sessionId,check,verify:async()=>validate(await readDirectorCatalog(db)),
    guards:[{table:'meta' as const,id:'directorProfiles:v1',update:(row:{value:DirectorCatalog}|undefined)=>validate(row?.value??initialDirectorCatalog())}]};
  }
- return {draftAuthority,async handle(message:any,sender:chrome.runtime.MessageSender){
+ return {draftAuthority,async handle(message:any,sender:chrome.runtime.MessageSender,draftTools?:DraftAdvisory){
   const key=documentKey(sender),op=message.op;
   if(op==='agent.roles.list')return readDirectorCatalog(db);
   if(op==='agent.roles.change'){
@@ -282,11 +284,29 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({}),bridge
    }catch{return {ok:false,reason:'UNKNOWN'};}
   }
   if(op==='agent.read'||op==='agent.discuss'){
+   const doc=sender.documentId!,req=message.request;
+   const draftTool=req?.tool??req?.op;
+   if(draftTools&&op==='agent.read'&&draftToolNames.some(name=>name===draftTool)){
+    const {tool,...fields}=req;
+    if(tool&&Object.hasOwn(fields,'op'))return denied('DENIED');
+    const data=await draftTools.tool(doc,s.id,tool?{op:tool,...fields}:fields);
+    return {ok:true,sessionId:s.id,scopeRevision:s.scope.revision,data};
+   }
+   if(draftTools&&op==='agent.discuss'&&typeof message.userText==='string'&&message.userText.length<=4000&&/草稿|本稿|这段|本段|当前稿|所选段|当前段/.test(message.userText)){
+    const advice=await draftTools.discuss(doc,s.id,message.userText);
+    if(advice)return {ok:true,sessionId:s.id,scopeRevision:s.scope.revision,data:{intent:'advice',state:'DISCUSSING',draftAdvice:advice}};
+   }
    if(op==='agent.read'){
     const tool=directorProfessionalContract.tools.find(t=>t.tool===message.request?.tool);
     if(!tool||!s.reads.has(tool.tool)||!matchesDirectorSchema(message.request,tool.inputSchema))return denied('DENIED');
    }
    const reply=op==='agent.read'?await s.g1.read(message.request):s.g1.discuss({userText:message.userText});
+   if(draftTools&&op==='agent.read'&&req?.tool==='list_capabilities'&&reply.ok&&Array.isArray(reply.data)){
+    const additions=await draftTools.capabilities(doc,s.id);
+    const after=await current();
+    if(!active(s)||after.signature!==s.state.signature)return denied('STALE');
+    return {...reply,data:[...reply.data,...additions]};
+   }
    const after=await current();return active(s)&&after.signature===s.state.signature?reply:denied('STALE');
   }
   if(!s.tx||!s.state.mapped||!['agent.preview','agent.confirm'].includes(op))return denied('BLOCKED_MAPPING');

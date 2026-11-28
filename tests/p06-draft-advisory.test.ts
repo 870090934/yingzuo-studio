@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Store} from '../src/background/store';
 import {DraftTargets,type DraftAuthority} from '../src/background/draft-targets';
+import {createInstalledAgent} from '../src/background/installed-agent';
 import {DraftAdvisory} from '../src/background/p06-advisory';
 import {LookDraft} from '../src/background/look-draft';
 import type {DraftBinding} from '../src/shared/draft-target';
@@ -87,3 +88,30 @@ test('按段区分目录与正文授权，锁、手改、排除不可由建议�
  await grant(current,[row.paragraphId]);const diff=await tool(current,'p06.preview',{expectedRevision:current.draftRevision,changes:[{kind:'paragraphText',source:row.source,paragraphId:row.paragraphId,expectedParagraphRevision:row.paragraphRevision,text:'改写'}]});
  assert.ok('deltas' in diff);assert.equal(diff.deltas?.[0].reason,'LOCKED');assert.equal(diff.deltas?.[0].selectable,false);
 });
+
+test('原导演能力表、受限工具与本地对话只使用本次获准段，撤权即时失效',async()=>{
+ const {db,targets,a,t,document}=await setup();
+ const ext='abcdefghijklmnopabcdefghijklmnop';
+ Object.assign(globalThis,{chrome:{runtime:{id:ext}}});
+ const sender={id:ext,url:'chrome-extension://'+ext+'/index.html?standalone=1',documentId:document,frameId:0,tab:{id:1,windowId:1}} as chrome.runtime.MessageSender;
+ const agent=createInstalledAgent(db);
+ const {sessionId}=await agent.handle({op:'agent.open'},sender,a) as {sessionId:string};
+ const call=(op:string,args:object)=>agent.handle({op,sessionId,...args},sender,a) as Promise<any>;
+ const discovery=()=>call('agent.read',{request:{tool:'list_capabilities'}});
+ const entries=(rows:{capabilityId:string}[])=>rows.filter(r=>r.capabilityId.startsWith('p06.'));
+ assert.equal(entries((await discovery()).data).length,0);
+ const p=await targets.preview(t,{kind:'text',text:'傍晚暖光'},document);
+ const receipt=await targets.confirm(t,p.previewId,p.previewDigest,'prepare-fixture',document);
+ const b={...t,draftRevision:receipt.draftRevision},row=(await targets.read(t)).editor!.paragraphs[0];
+ await a.grant(document,agent.draftAuthority(sessionId,sender),b,[row.paragraphId],true,true);
+ assert.equal(entries((await discovery()).data).length,4);
+ const read=await call('agent.read',{request:{tool:'p06.readDraft',...b,view:'paragraph',paragraphId:row.paragraphId}});
+ assert.equal(read.data.projection.paragraph.text,'傍晚暖光');
+ const result=await call('agent.discuss',{userText:'请给本稿一条构图建议'});
+ assert.match(result.data.draftAdvice.summary,/傍晚暖光/);assert.equal(result.data.draftAdvice.changes[0].kind,'advisory');
+ const diff=await call('agent.read',{request:{tool:'p06.preview',...b,expectedRevision:b.draftRevision,changes:result.data.draftAdvice.changes}});
+ assert.equal(diff.data.capability,'previewOnly');assert.equal((await targets.read(t)).draftRevision,b.draftRevision);
+ a.revoke(document,sessionId);assert.equal(entries((await discovery()).data).length,0);
+ const cleared=await call('agent.discuss',{userText:'请给本稿一条构图建议'});assert.ok(!JSON.stringify(cleared).includes('傍晚暖光'));assert.equal((await db.all('jobs')).length,0);
+});
+

@@ -51,7 +51,7 @@ export function conversationPort(read:AgentSession['read'],discuss:DiscussionRea
           case 'clarify_plan':
             return {state:'discussion',text:'本轮还没有可确定的方案，请先明确要配置的方案。'};
           case 'advice':
-            return {state:'discussion',text:options.consultationText};
+            return {state:'discussion',text:result.draftAdvice?.summary??options.consultationText};
         }
       });
     },

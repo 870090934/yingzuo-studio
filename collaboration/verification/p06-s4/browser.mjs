@@ -37,13 +37,13 @@ try{
  await button('与导演讨论本稿').click();
  await page.getByLabel('允许读取所选段正文').check();await page.getByLabel('允许建议和差异预览').check();
  await button('授权当前稿与范围').click();await button('读取已授权段落').click();
- await page.getByLabel('本地建议正文').fill('静态窗光 S4');await button('预览本稿建议差异').click();
+ await page.getByLabel('本稿咨询问题').fill('请给本稿一条构图建议');await button('请导演分析本稿').click();
  await button('选择此项并核对采用').waitFor();
  await button('查看本稿导演建议').click();await button('选择此项并核对采用').click();await button('取消修改').click();
  assert.deepEqual(await read(),original);
  await button('选择此项并核对采用').click();await button('确认修改').click();
  const until=async predicate=>{for(let i=0;i<80;i++){const v=await read();if(predicate(v))return v;await new Promise(r=>setTimeout(r,50));}throw Error('目标修订未推进');};
- const applied=await until(v=>v.text==='静态窗光 S4');assert.equal(applied.draftRevision,original.draftRevision+1);
+ const applied=await until(v=>v.text==='主体与背景保留清楚的层次。');assert.equal(applied.draftRevision,original.draftRevision+1);
  await button('核对撤销本次导演采用').click();await button('确认修改').click();
  const undone=await until(v=>v.text===''&&v.draftRevision===applied.draftRevision+1);
  await button('撤回本稿授权').click();await button('授权当前稿与范围').waitFor();

@@ -8,7 +8,7 @@ export interface DraftTarget {draftId:string;scope:DraftScope}
 export interface DraftBinding extends DraftTarget {draftRevision:number}
 export type DraftChange={kind:'paragraph';intent:ParagraphAction}|{kind:'text';text:string}|{kind:'lock';locked:boolean}|{kind:'adopt';jobId:string}|{kind:'undo';originalOperationId:string};
 export interface DraftView extends DraftBinding {
- name:string;sourceId?:string;editor?:ParagraphEditor;text:string;inherited:boolean;locked:boolean;shots:string[];
+ name:string;sourceId?:string;inheritingShots?:string[];lockedInheritor?:boolean;editor?:ParagraphEditor;text:string;inherited:boolean;locked:boolean;shots:string[];
  lastChange?:DraftReceipt;
  history:{jobId:string;draftRevision:number;status:string}[];
 }

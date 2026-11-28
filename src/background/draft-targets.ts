@@ -160,7 +160,11 @@ export class DraftTargets {
    (isSeries(scope)&&isSeries(j.draftTarget.scope)?slot(j.draftTarget.scope)===slot(scope)&&scope.planId===j.draftTarget.scope.planId:equal(j.draftTarget.scope,scope)));
   const currentOwners=await Promise.all([c.textOwner,c.lockOwner].map(key=>key?this.operation(key):undefined));
   const lastChange=currentOwners.flatMap(op=>op?.receipt.kind==='confirm'&&op.receipt.changed?[op.receipt]:[]).sort((a,b)=>b.draftRevision-a.draftRevision)[0];
-  checkVisit?.();return {draftId:d.id,draftRevision:d.revision,scope,shots,name:d.name,sourceId:d.sourceId,lastChange,
+  const inheritingShots=scope.kind==='seriesGlobal'?shots.filter(id=>{
+   const shot=d.cells['shot:'+id];return shot?.text===undefined&&!shot?.editor;
+  }):undefined;
+  checkVisit?.();return {draftId:d.id,draftRevision:d.revision,scope,shots,
+   ...(inheritingShots?{inheritingShots,lockedInheritor:inheritingShots.some(id=>d.cells['shot:'+id]?.locked)}:{}),name:d.name,sourceId:d.sourceId,lastChange,
    locked:!!c.locked||scope.kind==='seriesShot'&&!!d.cells.root?.locked,
    editor:currentEditor(d,scope),text:editorText(currentEditor(d,scope)),inherited:scope.kind==='seriesShot'&&c.text===undefined&&!c.editor,
    history:history.map(j=>({jobId:j.id,draftRevision:j.draftTarget!.draftRevision,status:j.status}))};

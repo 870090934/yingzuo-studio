@@ -1,3 +1,4 @@
+import type {Capability,Discussion} from '../shared/global-agent';
 import {draftSignature} from '../shared/draft-comparison';
 import type {DraftBinding,DraftChange,DraftView} from '../shared/draft-target';
 import type {DraftParagraph} from '../shared/draft-paragraphs';
@@ -27,7 +28,7 @@ function delta(view:DraftView,g:Grant,c:AdviceChange,index:number):AdviceDelta{
  if(c.kind==='advisory'||c.kind==='ownerValue')return blocked('UNMAPPED');
  if(!g.edit||!g.body)return blocked('PREVIEW_ONLY');
  const editor=view.editor;
- if(!editor||!editor.participates||editor.clearIntent||view.locked||editor.mode==='fullText')return blocked('LOCKED');
+ if(!editor||!editor.participates||editor.clearIntent||view.locked||view.lockedInheritor||editor.mode==='fullText')return blocked('LOCKED');
  if(c.kind==='freeText'){
   if(c.source.kind!=='manual'||editor.paragraphs.length||!c.text.trim())return blocked('PREVIEW_ONLY');
   result.previousValue='';
@@ -42,7 +43,7 @@ function delta(view:DraftView,g:Grant,c:AdviceChange,index:number):AdviceDelta{
   result.previousValue=p.currentText;
  }
  result.nextValue=c.text;result.selectable=true;
- if(view.scope.kind==='seriesGlobal')result.affectedShotIds=view.shots;
+ if(view.scope.kind==='seriesGlobal')result.affectedShotIds=view.inheritingShots??[];
  if(view.scope.kind==='seriesShot')result.affectedShotIds=[view.scope.shotId];
  return result;
 }
@@ -72,6 +73,46 @@ export class DraftAdvisory {
   const view=await this.targets.inspectSelected(t,document,g.visit);
   await g.authority.verify();await this.targets.verifyRevision(t,g.target.draftRevision);this.live(document,g);
   if(view.draftRevision!==g.target.draftRevision)throw Error('STALE_DRAFT');return view;
+ }
+ async capabilities(document:string,sessionId:string):Promise<Capability[]>{
+  const g=this.grants.get(document);
+  if(!g?.ready||sessionId!==g.authority.sessionId)return [];
+  try{await this.inspect(document,g,g.target);}catch{return [];}
+  return getDirectorDraftGuidance(this.ops(g)).tools.map(t=>({
+   capabilityId:t.op,owner:'P06',domain:'draft',description:t.description,operations:[t.op],
+   inputSchema:['draftId','draftRevision','scope'],outputSchema:'p06.toolResult',scopeRequirements:'session and explicitly authorized draft projection',
+   revisionBindings:'grant / draft / paragraph',sideEffects:'none',authorizationLevel:'scoped',availability:'available',
+   adapterVersion:'g1.1',errorCodes:['UNAVAILABLE','STALE_DRAFT','UNKNOWN'],testEvidence:'p06-s4'
+  }));
+ }
+ async discuss(document:string,sessionId:string,question:string):Promise<Discussion['draftAdvice']>{
+  const g=this.grants.get(document);
+  if(!g?.ready||sessionId!==g.authority.sessionId)return;
+  const t=binding(g.target);
+  const result=await this.tool(document,sessionId,{op:'p06.readDraft',...t,view:'outline'});
+  if(!('projection' in result)||!('paragraphs' in result.projection))return {summary:'本稿授权已失效，请重新核对草稿。',changes:[]};
+  const rows=result.projection.paragraphs??[];
+  const row=rows.find(p=>p.included&&!p.syncLock&&p.layer!=='manual')??rows[0];
+  let visible:string|undefined;
+  if(row&&g.body){
+   const detail=await this.tool(document,sessionId,{op:'p06.readDraft',...t,view:'paragraph',paragraphId:row.paragraphId});
+   if(!('projection' in detail)||!detail.projection.paragraph)return {summary:'当前正文不可读取。',changes:[]};
+   visible=detail.projection.paragraph.text;
+  }
+  const basis=row?'当前获准段 '+row.paragraphId+'，修订 '+row.paragraphRevision+
+   (row.syncLock?'，同步已锁定':'')+(row.included?'，参与正文。':'，已排除。'):'当前授权未选段落。';
+  let changes:AdviceChange[]=[];
+  const note=/构图|主体|背景/.test(question)?'主体与背景保留清楚的层次。':/色彩|肤色/.test(question)?'保留自然肤色，统一画面色温。':'让主光方向与现场光源一致。';
+  if(g.edit&&/建议|调整|改善|改写|拟|优化/.test(question)){
+   if(row&&visible!==undefined&&row.included&&!row.syncLock&&row.layer!=='manual'&&visible.length+note.length+1<=48000)
+    changes=[{kind:'paragraphText',paragraphId:row.paragraphId,expectedParagraphRevision:row.paragraphRevision,source:row.source,text:visible+'\n'+note}];
+   else if(!row)changes=[{kind:'freeText',source:{kind:'manual'},text:note}];
+   else changes=[{kind:'advisory',source:row.source,summary:'保留这一段的编辑状态。可在原编辑器核对：'+note}];
+   const proposed=await this.tool(document,sessionId,{op:'p06.propose',...t,changes});
+   if(proposed.status!=='advisory')return {summary:'当前授权或版本已变化，请重新读取。',changes:[]};
+  }
+  await this.inspect(document,g,t);
+  return {summary:basis+(visible!==undefined?' 已读正文「'+visible.slice(0,240)+'」。':'')+(changes.length?' 建议：'+note:''),changes};
  }
  async tool(document:string,sessionId:string,input:unknown){
   if(!validAdviceRequest(input))throw Error('INVALID_REQUEST');

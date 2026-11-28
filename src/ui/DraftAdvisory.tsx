@@ -1,6 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
 import type {DraftBinding,DraftPreview,DraftView} from '../shared/draft-target';
 import type {AdviceChange,AdviceDelta,AdviceSource} from '../shared/p06-advisory';
+import type {Discussion,ReadResult} from '../shared/global-agent';
 import {rpc} from './api';
 
 type Row={paragraphId:string;paragraphRevision:number;source:AdviceSource;layer:string;included:boolean;syncLock:boolean};
@@ -12,22 +13,26 @@ export function DraftAdvisoryPanel({view,review,director}:{view:DraftView;direct
  const [ids,setIds]=useState<string[]>([]),[body,setBody]=useState(false),[suggest,setSuggest]=useState(false);
  const [rows,setRows]=useState<Row[]>([]),[paragraph,setParagraph]=useState(''),[readText,setReadText]=useState('');
  const [text,setText]=useState(''),[changes,setChanges]=useState<AdviceChange[]>([]),[deltas,setDeltas]=useState<AdviceDelta[]>([]);
+ const [question,setQuestion]=useState('请给本稿一条构图建议'),[answer,setAnswer]=useState('');
  const [message,setMessage]=useState(''),[busy,setBusy]=useState(false);
  const currentSession=useRef(''),epoch=useRef(0),revision=useRef(view.draftRevision);
  revision.current=view.draftRevision;
  const human=<T,>(sessionId:string,request:object)=>rpc<T>('draft.advisory',{sessionId,request});
- const tool=(sessionId:string,op:string,args:object)=>rpc<Reply>('agent.p06',{sessionId,request:{...t,op,...args}});
+ const tool=async(sessionId:string,tool:string,args:object)=>{
+  const r=await rpc<ReadResult<Reply>>('agent.read',{sessionId,request:{...t,tool,...args}});
+  if(!r.ok)throw Error('当前导演会话不可用');return r.data;
+ };
  const close=()=>{++epoch.current;const s=currentSession.current;currentSession.current='';
   if(s)void human(s,{op:'revoke'}).catch(()=>{});};
  useEffect(()=>{
   const invalidate=(m:{portraitStudio?:number;event?:string})=>{
    if(m.portraitStudio!==1||!['changed','draft-target-changed'].includes(m.event??''))return;
-   ++epoch.current;setBusy(false);setReadText('');setRows([]);setChanges([]);setDeltas([]);review(undefined);
+   ++epoch.current;setBusy(false);setAnswer('');setReadText('');setRows([]);setChanges([]);setDeltas([]);review(undefined);
   };
   chrome.runtime.onMessage.addListener(invalidate);
   return ()=>{chrome.runtime.onMessage.removeListener(invalidate);close();};
  },[]);
- useEffect(()=>{setReadText('');setChanges([]);setDeltas([]);setRows([]);setMessage('');},[view.draftRevision]);
+ useEffect(()=>{setAnswer('');setReadText('');setChanges([]);setDeltas([]);setRows([]);setMessage('');},[view.draftRevision]);
  async function run(fn:(verify:()=>void)=>Promise<void>){
   if(busy)return;const seq=epoch.current;setBusy(true);setMessage('');
   const verify=()=>{if(seq!==epoch.current||revision.current!==t.draftRevision)throw Error('草稿已变化，请重新读取');};
@@ -60,8 +65,16 @@ export function DraftAdvisoryPanel({view,review,director}:{view:DraftView;direct
  <label><input type="checkbox" checked={body} onChange={e=>setBody(e.target.checked)}/>允许读取所选段正文</label>
  <label><input type="checkbox" disabled={!body} checked={body&&suggest} onChange={e=>setSuggest(e.target.checked)}/>允许建议和差异预览</label>
  <button onClick={()=>void run(authorize)}>授权当前稿与范围</button></>:<>
- <button onClick={()=>{close();setSession('');setGuidance(undefined);setRows([]);setDeltas([]);setChanges([]);setReadText('');setParagraph('');review(undefined);}}>撤回本稿授权</button>
- <p>{guidance?.tools.map(x=>x.op).join('、')}</p>
+ <button onClick={()=>{close();setSession('');setGuidance(undefined);setAnswer('');setRows([]);setDeltas([]);setChanges([]);setReadText('');setParagraph('');review(undefined);}}>撤回本稿授权</button>
+ <details><summary>本次导演工具与权限</summary><p>{guidance?.instructions}</p></details>
+ <label>本稿咨询问题<input value={question} onChange={e=>setQuestion(e.target.value)} maxLength={4000}/></label>
+ <button disabled={!question.trim()} onClick={()=>void run(async verify=>{
+  const result=await rpc<ReadResult<Discussion>>('agent.discuss',{sessionId:session,userText:question});verify();
+  if(!result.ok||!result.data.draftAdvice)throw Error('请就当前草稿提问，或重新核对授权。');
+  const advice=result.data.draftAdvice;setAnswer(advice.summary);setChanges(advice.changes);setDeltas([]);
+  if(advice.changes.length){const diff=await tool(session,'p06.preview',{expectedRevision:t.draftRevision,changes:advice.changes});verify();
+   if(diff.status!=='preview')throw Error('建议已失效');setDeltas(diff.deltas??[]);}
+ })}>请导演分析本稿</button>{answer&&<p role="status">{answer}</p>}
  <button onClick={()=>void run(read)}>读取已授权段落</button>
  <label>建议目标<select value={paragraph} onChange={e=>{setParagraph(e.target.value);setReadText('');setDeltas([]);review(undefined);}}>
  <option value="">空稿正文</option>{rows.map(p=><option key={p.paragraphId} value={p.paragraphId}>{p.paragraphId} · {p.layer}</option>)}</select></label>
@@ -69,7 +82,7 @@ export function DraftAdvisoryPanel({view,review,director}:{view:DraftView;direct
  {readText&&<pre>{readText}</pre>}{suggest&&body&&<>
  <label>本地建议正文<textarea value={text} onChange={e=>{setText(e.target.value);setDeltas([]);review(undefined);}}/></label>
  <button disabled={!text} onClick={()=>void run(propose)}>预览本稿建议差异</button>
- {deltas.map(d=><section key={d.changeId}><p>{d.previousValue} → {d.nextValue??text}</p>{d.reason&&<p>{d.reason}</p>}
+ {deltas.map(d=><section key={d.changeId}><p>{d.previousValue} → {d.nextValue??(d.change.kind==='advisory'?d.change.summary:text)}</p>{d.affectedShotIds?.length? <p>影响镜头：{d.affectedShotIds.join('、')}</p>:null}{d.reason&&<p>{d.reason}</p>}
  <button disabled={!d.selectable} onClick={()=>void run(async verify=>{const p=await human<DraftPreview>(session,{op:'prepare',target:t,changes,changeId:d.changeId});verify();review(p);})}>选择此项并核对采用</button></section>)}
  {view.lastChange&&<button onClick={()=>void run(async verify=>{const p=await human<DraftPreview>(session,{op:'prepare',target:t,undoOperationId:view.lastChange!.operationId});verify();review(p);})}>核对撤销本次导演采用</button>}
  </>}</>}{message&&<p role="status">{message}</p>}</fieldset>}
