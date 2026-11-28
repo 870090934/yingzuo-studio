@@ -515,7 +515,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
   validatePicker?.();
   const result=await drafts.save({sourceId:m.sourceId,prompt:m.prompt,promptEdited:m.promptEdited,promptSourceId:m.promptSourceId,inputs:m.inputs,outputs:m.outputs,preparationJobs:m.preparationJobs,storyboard:m.storyboard,batch:m.batch},m.expectedDraft,typeof m.expectedColorRevision==='string'?{expectedRevision:m.expectedColorRevision,apply:m.colorAction==='apply'}:undefined,m.expectedCharacter,m.specialistAdoption,m.expectedReferenceVersion,validatePicker);if(result.saved)await broadcast();return result;}
  case 'asset.update':{
-  await updateAssetMetadata(store,m.ids,m.patch);
+  await drafts.serialize(()=>updateAssetMetadata(store,m.ids,m.patch));
   await broadcast();
   return true;
  }

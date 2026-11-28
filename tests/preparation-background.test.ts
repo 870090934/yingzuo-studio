@@ -6,7 +6,7 @@ import {native} from '../src/background/native';
 import {DEFAULT_PREFS,DEFAULT_TEMPLATES} from '../src/shared/defaults';
 const PNG='iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAADElEQVQImWP4z8AAAAMBAQCc479ZAAAAAElFTkSuQmCC';
 const local:any={prefs:structuredClone(DEFAULT_PREFS)},session:any={};let listener:any,captureReply:any;const events:any[]=[];
-const storage=(data:any)=>({get:async(key:string)=>({[key]:structuredClone(data[key])}),set:async(p:any)=>Object.assign(data,structuredClone(p)),remove:async(key:string)=>{delete data[key];}});
+const storage=(data:any)=>({get:async(key:string|string[])=>Object.fromEntries((Array.isArray(key)?key:[key]).map(k=>[k,structuredClone(data[k])])),set:async(p:any)=>Object.assign(data,structuredClone(p)),remove:async(key:string)=>{delete data[key];}});
 (globalThis as any).chrome={windows:{getAll:async()=>[]},runtime:{id:'testextension',getURL:(p:string)=>'chrome-extension://testextension/'+p,getManifest:()=>({version:'test'}),sendMessage:async(m:any)=>{events.push(m);return m.event==='quick-capture-settings'?structuredClone(captureReply):undefined},onMessage:{addListener:(f:any)=>listener=f}},storage:{local:storage(local),session:storage(session)},tabs:{query:async()=>[],sendMessage:async()=>{},onRemoved:{addListener:()=>{}},onActivated:{addListener:()=>{}},onUpdated:{addListener:()=>{}}},action:{onClicked:{addListener:()=>{}}}};
 (globalThis as any).createImageBitmap=async()=>({width:1,height:1,close(){}});(globalThis as any).OffscreenCanvas=class{getContext(){return{drawImage(){}}}async convertToBlob(){return new Blob(['thumb'],{type:'image/webp'})}};
 native.upload=async()=>await new Promise<string>(()=>{});
@@ -55,11 +55,12 @@ test('hover one-click freezes the one selected whole recipe and the checked extr
 test('job.prepare is extension-only and selected derived images protect assets from purge',async()=>{
  const source=(await store.all('assets')).find(a=>a.id!=='face')!;
  const response=await send('job.prepare',{request:{kind:'generate',sourceId:source.id},outputs:['white'],generateAfter:false});assert.equal(response.ok,true);assert.equal(response.data[0].kind,'white');assert.equal((await send('job.prepare',{request:{kind:'generate',sourceId:source.id},outputs:['white'],generateAfter:false},page)).ok,false);
- await store.saveAsset({id:'derived-only',kind:'result',name:'white',mime:'image/png',width:1,height:1,size:1,createdAt:1,deletedAt:2,favorite:false,tags:[],collection:'',blob:new Blob(['x']),thumb:new Blob(['x'])});
+ await store.saveAsset({id:'derived-only',kind:'result',name:'white',mime:'image/png',width:1,height:1,size:1,createdAt:1,favorite:false,tags:[],collection:'',blob:new Blob(['x']),thumb:new Blob(['x'])});
  // Switching samples clears old preparation bindings. Select the sample first, then bind this result.
  assert.equal((await send('draft.save',{sourceId:source.id})).ok,true);
  const saved=await send('draft.save',{sourceId:source.id,inputs:{source:false,recipe:false,identity:false,decompose:false,white:true,whiteId:'derived-only'}});
  assert.equal(saved.ok,true);assert.equal(local.draft.inputs.whiteId,'derived-only');
+ assert.equal((await send('asset.update',{ids:['derived-only'],patch:{deletedAt:2}})).ok,true);
  const purge=await send('asset.purge',{id:'derived-only'});assert.equal(purge.ok,false);assert.match(purge.error,/引用/);
 });
 test('regenerating a saved preparation retains its preparation job kind and original raw source',async()=>{
@@ -73,7 +74,9 @@ test('pending durable dependencies protect prepared outputs before final snapsho
  const response=await send('asset.purge',{id:'unbound-result'});assert.equal(response.ok,false);assert.match(response.error,/引用/);
 });
 test('draft RPC persists reverse prompt provenance and capture retains untagged manual text',async()=>{
- await send('draft.save',{sourceId:'old-manual',prompt:'MY MANUAL RECIPE'});const response=await send('asset.add',{dataUrl:'data:image/png;base64,'+PNG});assert.equal(response.ok,true);assert.equal(local.draft.prompt,'MY MANUAL RECIPE');
+ const previous=await store.asset('face');assert.ok(previous);
+ await store.saveAsset({...previous,id:'old-manual'});
+ assert.equal((await send('draft.save',{sourceId:'old-manual',prompt:'MY MANUAL RECIPE'})).ok,true);const response=await send('asset.add',{dataUrl:'data:image/png;base64,'+PNG});assert.equal(response.ok,true);assert.equal(local.draft.prompt,'MY MANUAL RECIPE');
  await send('draft.save',{sourceId:response.data.id,prompt:'AUTO RECIPE',promptSourceId:response.data.id});assert.equal(local.draft.promptSourceId,response.data.id);
 });
 test('prepare RPC persists the exact returned image jobs against the unchanged current draft',async()=>{
@@ -98,6 +101,7 @@ test('switchProvider rebinds only the exact failed preparation selected by the u
 
 test('switchProvider cannot replace a reference manually changed during the retry request',async()=>{
  const prep=(await store.all('jobs')).find(j=>j.kind==='white')!;
+ const other=await store.asset('face');assert.ok(other);await store.saveAsset({...other,id:'another-source'});
  for(const changeSource of [false,true]){
   const failed={...prep,id:`racing-white-${changeSource}`,status:'failed' as const,nativeId:undefined,nativeReverseId:undefined,snapshot:{...prep.snapshot,provider:'chatgpt' as const}};await store.put('jobs',failed);
   await selectFailedWhite(failed.snapshot.sourceId,failed.id);

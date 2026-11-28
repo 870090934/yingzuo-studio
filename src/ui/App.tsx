@@ -55,6 +55,7 @@ import {PalettePanel,StructurePanel} from './VisualAnalysis';
 import {GenerationReferences} from './GenerationReferences';
 import {CategoryReversePanel} from './category-reverse/CategoryReversePanel';
 import {GenerationExtraPromptEditor} from './GenerationExtraPromptEditor';
+import {isClassifiedAsset} from '../shared/category-reverse-actions';
 import {preparationReferences,type ImagePreparationKind} from './preparationReferences';
 import {ReferencePicker,referenceLabels,type ReferenceSlot} from './ReferencePicker';
 import {PortraitLookReadOnly} from './portrait-look/PortraitLookReadOnly';
@@ -218,7 +219,7 @@ function Workbench(){
  });}
  async function selectSource(id:string,afterSelect?:()=>void){await perform('source',async()=>{await saveDraft(id);await refresh();setDialog(undefined);afterSelect?.();},'已选择样片，可确认输出或一键生成');}
  async function selectReference(id:string,kind:ImagePreparationKind){await perform('reference',async()=>{
-  const current=stateRef.current;if(!current||!preparationReferences(current).some(item=>item.asset.id===id&&item.kind===kind))throw new Error('这张参考图已不可用，请重新选择');
+  const current=stateRef.current;if(!current||!preparationReferences(current).some(item=>item.asset.id===id&&!isClassifiedAsset(item.asset)&&item.kind===kind))throw new Error('这张参考图已不可用，请重新选择');
   changeInputs({[kind]:true,[`${kind}Id` as const]:id});
   if(!await flushDraft())throw new Error('其他网页的草稿已更新，本地参考选择已保留，请先选择要使用的草稿');
   setDialog(undefined);
@@ -262,7 +263,7 @@ function Workbench(){
    if(localEdit.current!==origin.edit||!sameDraft(localDraft.current,origin.draft)||!sameDraft(normalizeDraft(current.draft),origin.draft)||
       (current.referenceDraftVersion??'legacy:')!==origin.version||(current.prefs.quick.characterId??'')!==origin.character)
     throw Error('参考选择所属草稿已变化，请重新打开选择窗口');
-   if(ids.some(key=>!current.assets.some(asset=>asset.id===key&&!asset.deletedAt)))throw Error('这张参考图已不可用，请重新选择');
+   if(ids.some(key=>!current.assets.some(asset=>asset.id===key&&!asset.deletedAt&&!isClassifiedAsset(asset))))throw Error('这张参考图已不可用，请重新选择');
    const [id,...additional]=ids,inputs={...origin.inputs},next={...origin.draft,inputs};
    if(slot==='source'){
     const previous=next.sourceId?[next.sourceId,...inputs.extraSourceIds??[]]:[];

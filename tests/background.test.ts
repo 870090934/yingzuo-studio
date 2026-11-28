@@ -93,7 +93,9 @@ test('toolbar and floating button share a minimized popup when Chrome redacts ta
  popups.length=0;delete runtime.getContexts;delete session.studioPopupId;
 });
 test('draft compare-and-save protects a newer source from delayed blur in an older tab',async()=>{
- await send('draft.save',{sourceId:'latest',prompt:'new'});const result=await send('draft.save',{sourceId:'old',prompt:'stale',expectedDraft:{sourceId:'old',prompt:'previous'}});assert.equal(result.ok,true);assert.equal(result.data.saved,false);assert.equal(local.draft.prompt,'new');
+ const source=(await store.all('assets')).find(asset=>!asset.deletedAt);assert.ok(source);
+ const image=await store.asset(source.id);assert.ok(image);await store.saveAsset({...image,id:'latest'});
+ assert.equal((await send('draft.save',{sourceId:'latest',prompt:'new'})).ok,true);const result=await send('draft.save',{sourceId:'old',prompt:'stale',expectedDraft:{sourceId:'old',prompt:'previous'}});assert.equal(result.ok,true);assert.equal(result.data.saved,false);assert.equal(local.draft.prompt,'new');
  const saved=await send('draft.save',{sourceId:'latest',prompt:'edited',expectedDraft:{sourceId:'latest',prompt:'new'}});assert.equal(saved.data.saved,true);assert.equal(local.draft.prompt,'edited');
 });
 

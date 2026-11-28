@@ -1,3 +1,4 @@
+import {guardOrdinaryReferenceAssets} from './asset-access';
 import type {Store} from './store';
 import {effective,type Choice} from '../shared/configurator';
 import type {SavedParameters} from '../shared/parameter-catalog';
@@ -72,6 +73,33 @@ export function fieldValue(choice:Choice,values:Record<string,string[]>,variable
 export function storedOutcome(s:Ledger,op:Pick<Operation,'creationKey'|'requestId'>){
  return s.results.find(r=>r.outcome.creationKey===op.creationKey&&r.outcome.requestId===op.requestId);
 }
+// A reference already present in one slot is still a new attachment in a different slot.
+function ordinaryReferenceIds(before:WorkbenchDraft|undefined,after:WorkbenchDraft,fromPicker:boolean){
+ const additions=new Set<string>();
+ function compare(previous:(string|undefined)[],next:(string|undefined)[]){
+  for(const id of next)if(id&&!previous.includes(id))additions.add(id);
+ }
+ compare([before?.sourceId],[after.sourceId]);
+ compare(before?.inputs?.extraSourceIds??[],after.inputs?.extraSourceIds??[]);
+ for(const slot of ['white','decompose','sketch'] as const){
+  const key=`${slot}Id` as const;
+  compare([before?.inputs?.[key]],[after.inputs?.[key]]);
+ }
+ compare(before?.inputs?.extraDecomposeIds??[],after.inputs?.extraDecomposeIds??[]);
+ compare(before?.inputs?.extraWhiteIds??[],after.inputs?.extraWhiteIds??[]);
+ // A previous binding can also be selected again to enable sending from the ordinary picker.
+ if(fromPicker){
+  for(const slot of ['source','white','decompose','sketch'] as const){
+   if(!after.inputs?.[slot]||before?.inputs?.[slot])continue;
+   const main=slot==='source'?after.sourceId:after.inputs[`${slot}Id`];
+   if(main)additions.add(main);
+   const extra=slot==='source'?after.inputs.extraSourceIds:slot==='white'?after.inputs.extraWhiteIds:
+    slot==='decompose'?after.inputs.extraDecomposeIds:undefined;
+   for(const id of extra??[])additions.add(id);
+  }
+ }
+ return [...additions];
+}
 // All extension windows use the background writer. Existing profiles migrate on first B use.
 export class LookDraft {
  constructor(readonly db:Store,private legacy:Legacy,private readonly worker=workerEpoch){}
@@ -137,10 +165,11 @@ export class LookDraft {
   return Object.fromEntries((typeof keys==='string'?[keys]:keys).map(k=>[k,s[k as keyof LocalValues]]));
  }
  async setDraftIfCurrent(patch:Partial<LocalValues>,draft:WorkbenchDraft|undefined,character?:string,referenceVersion?:string,validatePicker?:()=>void){
-  return this.set(patch,[],{draft,character,referenceVersion,validatePicker});
+  const refs=patch.draft?ordinaryReferenceIds(draft,patch.draft,referenceVersion!==undefined):[];
+  return this.set(patch,[],{draft,character,referenceVersion,validatePicker},undefined,refs);
  }
  async set(patch:Partial<LocalValues>, guards:Parameters<Store['write']>[0]=[],
-     expected?:{draft:WorkbenchDraft|undefined;character?:string;referenceVersion?:string;validatePicker?:()=>void},recipe?:{id:string;version:number;digest:string}){
+     expected?:{draft:WorkbenchDraft|undefined;character?:string;referenceVersion?:string;validatePicker?:()=>void},recipe?:{id:string;version:number;digest:string},referenceIds:readonly string[]=[]){
   const verifyExpected=(draft:WorkbenchDraft|undefined,prefs:Preferences|undefined,referenceVersion:string)=>{
    if(!expected)return;
    expected.validatePicker?.();
@@ -152,7 +181,14 @@ export class LookDraft {
   if(!observed){
    if(guards.length)throw Error('草稿已变化，请重新预览');
    if(expected||patch.draft!==undefined){
+    // The original storage backend shares DraftStore's writer queue with recycling and purge.
+    // Check both asset and image rows before the final legacy CAS without migrating the draft.
     const live=await this.legacy.get(['draft','prefs','referenceDraftRevision']);
+    if(referenceIds.length){
+     await this.db.write([...guardOrdinaryReferenceAssets(referenceIds),{table:'meta',id:lookDraftId,update:row=>{
+      if(row)throw Error('参考选择所属草稿已变化，请重新选择');
+     }}]);
+    }
     verifyExpected(live.draft,live.prefs,referenceDraftVersion(undefined,live.referenceDraftRevision));
     // The single-key legacy draft has no ledger revision. Track new edits outside the old record.
     if(patch.draft!==undefined&&!same(live.draft,patch.draft)){
@@ -198,7 +234,7 @@ export class LookDraft {
    }
    return {id:lookDraftId,value:next};
   };
-  if(guards.length)await this.db.write([...guards,{table:'meta',id:lookDraftId,update}]);
+  if(guards.length||referenceIds.length)await this.db.write([...guards,...guardOrdinaryReferenceAssets(referenceIds),{table:'meta',id:lookDraftId,update}]);
   else await this.db.mutate('meta',lookDraftId,update);
  }
  async guardGeneration(request?:CreateRequest,preparation=false){

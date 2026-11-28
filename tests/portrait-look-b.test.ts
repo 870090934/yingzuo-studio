@@ -159,7 +159,7 @@ test('B: S02 reapply identical data, source ABA and neutral prompt conflict inva
  const undo=(id:string,receiptId:string)=>api.dispatch({action:'undo',creationKey:base.creationKey,requestId:id,receiptId});
  assert.equal((await undo('u1',color.receiptId)).state,'blocked');
  const a=await api.dispatch(await select('camera_variation'));assert.ok(a.state==='applied');
- await drafts.save({sourceId:'other'});await drafts.save({...s.draft,prompt:'保持中性色彩'});
+ await drafts.save({sourceId:'photo'});await drafts.save({...s.draft,prompt:'保持中性色彩'});
  assert.equal((await undo('u2',a.receiptId)).state,'blocked');
  const browse=await api.inspect(base),row=browse.differences.find(r=>r.owner==='photographic_color')!;
  const blocked=await api.inspect({...base,picked:[row.id]});

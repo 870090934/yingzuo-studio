@@ -2,6 +2,7 @@ import {useEffect,useRef,useState} from 'react';
 import type {AppState} from '../shared/types';
 import {AssetImage,Empty,Icon,ImageButton,ImagePicker} from './common';
 import {dateLabel,upload} from './api';
+import {isClassifiedAsset} from '../shared/category-reverse-actions';
 import {preparationReferences} from './preparationReferences';
 
 export type ReferenceSlot='source'|'decompose'|'white'|'sketch';
@@ -66,9 +67,9 @@ export function ReferencePicker({state,slot,onSelect,onToggleSource,unifiedHisto
   if(id===state.draft.sourceId)return '当前样片';
   return state.assets.find(asset=>asset.id===id&&!asset.deletedAt)?.name??'原样片不可用';
  };
- const assets=library==='assets'?state.assets.filter(asset=>!asset.deletedAt&&matches(asset)).sort((a,b)=>b.createdAt-a.createdAt):[];
+ const assets=library==='assets'?state.assets.filter(asset=>!asset.deletedAt&&!isClassifiedAsset(asset)&&matches(asset)).sort((a,b)=>b.createdAt-a.createdAt):[];
  const history=hasHistory&&library==='history'?preparationReferences(state).filter(item=>{
-  if(item.kind!==slot)return false;
+  if(item.kind!==slot||isClassifiedAsset(item.asset))return false;
   const current=!!item.sourceId&&item.sourceId===state.draft.sourceId;
   return (origin==='all'||(origin==='current'&&current)||(origin==='other'&&!!item.sourceId&&!current)||
    (origin==='unknown'&&!item.sourceId))&&matches(item.asset,sourceName(item.sourceId));
