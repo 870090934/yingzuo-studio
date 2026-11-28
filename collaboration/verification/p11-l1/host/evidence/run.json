@@ -1,0 +1,70 @@
+{
+  "revision": "69698ecc5ddbdd22a2c2707596b701cb616e07ab",
+  "verifiedGitFiles": 537,
+  "node": "v24.16.0",
+  "tests": {
+    "full": {
+      "tests": 890,
+      "pass": 890,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "sha256Uncompressed": "0e76ad9e8123452ee1a51725bef15e985f0c2ad39b41de3cb1dd43b1dd6d04ff"
+    },
+    "p06": {
+      "tests": 61,
+      "pass": 61,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "sha256Uncompressed": "d9285ecd9eb8a286f73f2c225835453578a8ba3332fd06ae8b815eb1375965dc"
+    },
+    "reference": {
+      "tests": 59,
+      "pass": 59,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "sha256Uncompressed": "182aaf9d88421c28bf9fa418a4711aff4897bc4f95141f8c71d39dff9161a0a5"
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "fingerprints": {
+    "extension/background.js": "f0776ca73fa9442688ab68c45c927edf04443fcb54640c2e13a6982402876909",
+    "extension/ui.js": "2f2a721bff9742215744bd6dfd6488c3649898cfa1e3ddaa2c113b41376ba762",
+    "extension/manifest.json": "6e67c68120ddc63d9530759339f2810098a76771ff00ef646e80755a3d8f1e21",
+    "native/host.cjs": "d621bafda00b641fb0e4b363b90c06ab8d6855612d4f046bf1bfa857e2b1fb8b",
+    "native/PortraitStudioHost.exe": "994515043d4edd13b149cc7866c5aa67552709715c8a21cac23f3a7ad7ae4c66"
+  },
+  "hostChecks": [
+    "mixed-cancel",
+    "mixed-confirm",
+    "metadata-after-delete",
+    "new-dependency",
+    "concurrent-restore",
+    "concurrent-unrelated-job-update",
+    "real-abort-and-retry",
+    "guard-new-reference-existing-profile",
+    "guard-new-reference-ledger"
+  ],
+  "toolbarChecks": 6,
+  "s0OldSource": "05decb897db999839a080b9d74c151b0b2b22ef6",
+  "files": {
+    "before-rights-and-fixtures.tap.gz": "2ab0d98f5c15d98386b5d83176a97707da283abef87788f2dc027b6b12666698",
+    "build.txt": "9daa864d79b66dcc16cdf5638c90c60ea3311a809a87faf9a25c0b87059f8d75",
+    "check.txt": "1624d2980a4c3f9f80292a7f0b21210aaa4c9c72ad2131e055ac7227a88c25ce",
+    "full-first.tap.gz": "ac32325a12921bf05f83ea18ae1a9d9f9f1d80890fe251709ad2b43368202a62",
+    "full.tap.gz": "63c1b1ad0c4d46b076b2bbcef138d632ed8d68f98e617f8d6eee167ebf06679b",
+    "mixed-host.json": "42e16fa85c50a367165c0a3f941827e51d4e2f2f5c706a7f285e95d7bc7fbfc9",
+    "p06-s0-browser.json": "7544bafad751b07671c327a29cd735b9d0e7ef08af2248af8246f6a73472446c",
+    "p06.tap.gz": "dcdc1440bb3a011ab65c348fe65286a737c8e773accb70510db57041aeb7b168",
+    "reference.tap.gz": "a9154ff9b470e318a8d5355974a2f9321fc53bd87f2b8e596f58df2dba0138c2",
+    "reverse-ui.tap.gz": "a5c951082a7f4faa28a179e02d3d66e62ec8f34a5d83e697d42b030d929bb177",
+    "startup-ui.tap.gz": "ac92a96c61fa4453245139b0d22b80cd473f6276c568d85fe0603bafd43be877",
+    "回退后原稿与副本分叉.png": "6690610e0bd2a67a3525f079bd2ae9a54defe18630bf5e4c976fd2e357f981d6",
+    "工作台混批删除.png": "20f992a8d1a6c1ca69863e77cf010013ec0c14d7b7b47ffb03a456322796efcb"
+  }
+}
