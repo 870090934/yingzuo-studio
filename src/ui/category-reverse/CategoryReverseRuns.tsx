@@ -225,7 +225,7 @@ export function CategoryReverseRuns({prefs,sourceAssetId,view,refreshVersion,onC
             if(detailVersion.current!==token)throw Error('所选结果已变化');
             await navigator.clipboard.writeText(result.text);
           })}>复制分类正文</button></>}
-      <CategoryOutputTrace key={shown.outputId} output={shown} sourceAssetId={id}/>
+      <CategoryOutputTrace key={'trace:'+shown.outputId} output={shown} sourceAssetId={id}/>
       {shown.categoryId!=='overall'&&opened&&onChooseOutput&&<button type="button" className="button small" disabled={busy}
         onClick={()=>onChooseOutput(opened)}>选择处置此结果</button>}
     </div>)}

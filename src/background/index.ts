@@ -358,6 +358,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
    return result;
   }
   if(req.op==='query-operation'){
+   if(req.resultRevision!==undefined||req.identity)return categoryOverall.query(req.operationId,req,document);
    const actions=await categoryActions.query(req.operationId,scope,req.sourceAssetId);if(actions)return actions;
    const result=await categoryOverall.query(req.operationId,req,document);if(result)return result;
   }
