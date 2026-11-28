@@ -342,8 +342,13 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
    const parts=await categoryMaterialTrace(store,material,purpose);
    if(purpose==='copy')for(const key of Object.keys(parts) as (keyof typeof parts)[])if(key!==req.segment)delete parts[key];
    const output=await categoryReverseHost.getOutput(material.outputId);
-   const trace=projectCategoryTrace(output?.trace??null,material.outputId,material.outputRevision,purpose).map(r=>({...r,
-    status:parts[r.key]?'available':material.trace?.[r.key]||r.status==='available'?'restricted':r.status,text:parts[r.key]}));
+   const trace=projectCategoryTrace(output?.trace??null,material.outputId,material.outputRevision,purpose).map(r=>{
+    const recorded=parts[r.key];
+    const visible=recorded&&output&&output.attemptId===material.attemptId&&output.callId===material.callId&&
+      output.outputSetId===material.outputSetId&&output.sourceId===material.sourceId&&output.sourceRevision===material.sourceRevision&&
+      output.track===material.track&&r.text===recorded?recorded:undefined;
+    return {...r,status:visible?'available':material.trace?.[r.key]||r.status==='available'?'restricted':r.status,text:visible};
+   });
    return {outputId:material.outputId,outputRevision:material.outputRevision,sourceAssetId:material.sourceId,trace};
   }
   if(req.op.endsWith('-overall')){

@@ -16,6 +16,9 @@ export function CategoryTraceView({initial,read}:{
   const [notice,setNotice]=useState('');
   const [busy,setBusy]=useState(false);
   const generation=useRef(0);
+  useEffect(()=>{
+    if(initial){generation.current++;setSegments(initial);setNotice('');setBusy(false);}
+  },[initial]);
   useEffect(()=>()=>{generation.current++;},[]);
   const visible=segments??projectCategoryTrace(null,'',0,'view');
 
@@ -48,7 +51,7 @@ export function CategoryTraceView({initial,read}:{
     <dl className="metadata category-reverse-trace">{visible.map(part=><div key={part.key}>
       <dt>{part.label}</dt>
       <dd><span className="category-reverse-trace-text">{part.text??statusText[part.status]}</span>
-        {part.text&&read&&<button type="button" className="text-button" disabled={busy}
+        {(part.text||part.status==='restricted')&&read&&<button type="button" className="text-button" disabled={busy}
           aria-label={'复制'+part.label} onClick={()=>void copy(part.key)}>复制此段</button>}
       </dd>
     </div>)}</dl>
