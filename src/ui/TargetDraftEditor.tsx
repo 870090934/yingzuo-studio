@@ -8,6 +8,7 @@ type Choice=DraftTarget&{name:string};
 type Pending={operationId:string;target?:DraftTarget;textEdit?:boolean};
 const pendingKey='p06.s1.pending';
 const currentKey='p06.s1.current';
+const rejectionEvent='p06-draft-target-rejected';
 type BufferEntry={base:DraftBinding;before:string;text:string};
 function bufferKey(t:DraftTarget){
  const s=t.scope;
@@ -28,7 +29,10 @@ export function TargetDraftEditor({state}:{state:AppState}){
  const [text,setText]=useState(''),[preview,setPreview]=useState<DraftPreview>(),[last,setLast]=useState<DraftReceipt>();
  const [pending,setPending]=useState(()=>cached<Pending>(pendingKey)),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
  const epoch=useRef(0),running=useRef(false),mounted=useRef(true);
- function clearPending(){sessionStorage.removeItem(pendingKey);setPending(undefined);}
+ function clearPending(operationId:string){
+  if(cached<Pending>(pendingKey)?.operationId!==operationId)return false;
+  sessionStorage.removeItem(pendingKey);if(mounted.current)setPending(undefined);return true;
+ }
  async function select(t:DraftTarget){
   if(!mounted.current)return;const sequence=++epoch.current;setPreview(undefined);setLast(undefined);
   const next=await request<DraftView>('read',{target:address(t)});
@@ -37,11 +41,19 @@ export function TargetDraftEditor({state}:{state:AppState}){
  }
  useEffect(()=>{
   let live=true;mounted.current=true;
+  // An earlier mount can receive a definitive rejection after this editor reopens in the same document.
+  const rejected=(event:Event)=>{
+   const {operationId,reason}=(event as CustomEvent<{operationId:string;reason:string}>).detail;
+   if(cached<Pending>(pendingKey))return;
+   setPending(current=>current?.operationId===operationId?undefined:current);
+   setPreview(undefined);setMessage(messages[reason]??reason);
+  };
+  window.addEventListener(rejectionEvent,rejected);setPending(cached<Pending>(pendingKey));
   void request<Choice[]>('list').then(async list=>{
    if(!live)return;setChoices(list);const t=cached<DraftTarget>(currentKey);
    if(t&&list.some(c=>c.draftId===t.draftId))await select(t);
   }).catch(e=>{if(live)setMessage(messages[e.message]??e.message);});
-  return ()=>{live=false;mounted.current=false;++epoch.current;void request('close').catch(()=>{});};
+  return ()=>{window.removeEventListener(rejectionEvent,rejected);live=false;mounted.current=false;++epoch.current;void request('close').catch(()=>{});};
  },[]);
  async function run(fn:()=>Promise<void>){
   if(running.current)return;running.current=true;setBusy(true);setMessage('');
@@ -49,9 +61,9 @@ export function TargetDraftEditor({state}:{state:AppState}){
   finally{running.current=false;setBusy(false);}
  }
  async function complete(receipt:DraftReceipt){
-  if(!mounted.current)return;
+  if(!mounted.current||cached<Pending>(pendingKey)?.operationId!==receipt.operationId)return;
   if(receipt.kind==='confirm'&&cached<Pending>(pendingKey)?.textEdit)sessionStorage.removeItem(bufferKey(receipt));
-  clearPending();setChoices(await request<Choice[]>('list'));await select(receipt);if(receipt.changed&&receipt.kind==='confirm')setLast(receipt);
+  clearPending(receipt.operationId);setChoices(await request<Choice[]>('list'));await select(receipt);if(receipt.changed&&receipt.kind==='confirm')setLast(receipt);
   setMessage('已核对原操作 '+receipt.operationId+'，草稿修订 '+receipt.draftRevision);
  }
  async function write(t:DraftTarget|undefined,send:(id:string)=>Promise<DraftReceipt>){
@@ -61,7 +73,9 @@ export function TargetDraftEditor({state}:{state:AppState}){
   let receipt:DraftReceipt;
   try{receipt=await send(p.operationId);}catch(e){
    const reason=e instanceof Error?e.message:'';
-   if(Object.hasOwn(messages,reason)||['INVALID_REQUEST','INVALID_CREATE','INVALID_ID','SOURCE_REQUIRED','OPERATION_MISMATCH','INVALID_CHANGE'].includes(reason)){clearPending();setPreview(undefined);}
+   if(Object.hasOwn(messages,reason)||['INVALID_REQUEST','INVALID_CREATE','INVALID_ID','SOURCE_REQUIRED','OPERATION_MISMATCH','INVALID_CHANGE'].includes(reason)){
+    if(clearPending(p.operationId))window.dispatchEvent(new CustomEvent(rejectionEvent,{detail:{operationId:p.operationId,reason}}));
+   }
    throw e;
   }
   await complete(receipt);
