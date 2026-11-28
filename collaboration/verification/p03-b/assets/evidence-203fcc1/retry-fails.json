@@ -1,0 +1,62 @@
+{
+  "candidate": "203fcc1656ebb02cc0f96d0d3e4e303360ff26e1",
+  "workerDigest": "26ee149124a5198baa5fe2301bb7d65d62f75f44ca1fc1901f7e7f4e12440a95",
+  "uiDigest": "09fb510e4191cd4b1d1bee10afda6b8ba450a70e9866f78cd6a7e5cacb74cc66",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "onlyFailedTrackAfterReloadAndLostReply": {
+      "passed": true,
+      "sourceId": "c5fd5173-faf8-4c5b-9d79-2e398ac7f061",
+      "batchId": "c9e40088-1797-417e-8364-a32c3cdfebee",
+      "childId": "33ea2739-209e-445d-a7e8-3f549060eb8e",
+      "outputSetId": "29526a5a-e3a2-4d64-bd3d-21c5225104f1",
+      "image": {
+        "id": "0b5183b4-ae70-4ae2-b623-95c3aaae692a",
+        "attemptId": "9ff3419e-f6fe-4d3c-87d8-29e5d0bc3f9f",
+        "callId": "42bbfef7-28b8-4a11-a053-eabc2a20240e",
+        "sha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+        "revision": 1,
+        "charged": 1
+      },
+      "previousText": {
+        "attemptId": "af2c882b-d7cd-45ae-ac99-8b8bf539d7e1",
+        "callId": "436afda7-404e-422f-b59b-03e79b3c8fba",
+        "state": "failed",
+        "charged": 1
+      },
+      "retried": {
+        "attemptId": "cdfe0759-8def-4155-ae74-e40fd2ea713c",
+        "callId": "9c73e36f-da9a-4308-8b4e-0d058c29016c",
+        "state": "failed",
+        "outputId": null,
+        "charged": 1
+      },
+      "binding": {
+        "batchIdOnWire": "c9e40088-1797-417e-8364-a32c3cdfebee",
+        "trackOnWire": "text",
+        "operationId": "edc2b7f8-4b5e-4ad2-bd2a-7ee149294570",
+        "previewDigest": "14f246eade0725e68a3526ac0d47a0b36690053fd3d2105bd21dd2ef63af73e1"
+      },
+      "priorBytesIdentityGrantAndChargeUnchanged": true,
+      "usedOriginalReceiptWithoutNewDispatch": true,
+      "unit": "本地合成单位",
+      "total": 3
+    },
+    "imageReadRespectsOwnGrantAndSource": {
+      "passed": true,
+      "wrongSourceDenied": true,
+      "wrongRevisionDenied": true,
+      "revokedExpiredAndArchiveOnlyDenied": true,
+      "restoredExactImageAndGrant": true
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "mode": "offline",
+  "scenario": "retry-fails",
+  "final": {
+    "ordinaryJobs": 0,
+    "creations": 0
+  }
+}

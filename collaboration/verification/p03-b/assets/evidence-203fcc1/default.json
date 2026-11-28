@@ -1,0 +1,103 @@
+{
+  "candidate": "203fcc1656ebb02cc0f96d0d3e4e303360ff26e1",
+  "workerDigest": "129fa1e538c6cd81b4c007b921adbea333a4b0ee899e1bc34fb53f8055355e6a",
+  "uiDigest": "09fb510e4191cd4b1d1bee10afda6b8ba450a70e9866f78cd6a7e5cacb74cc66",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "onlyFailedTrackAfterReloadAndLostReply": {
+      "passed": true,
+      "sourceId": "a7fde56c-9bd2-45e9-ad55-84d591517003",
+      "batchId": "dccd8898-abce-4458-a6a2-fc4890d0a6a2",
+      "childId": "36f1e32b-9a9f-4509-8cbc-84f240bbe8c9",
+      "outputSetId": "9215c0a2-6514-4ace-bdd6-acd608b3e01e",
+      "image": {
+        "id": "420965c9-c44b-4820-a11f-5d45871be072",
+        "attemptId": "6f554403-f231-4806-a0b5-809fb9cb9cc1",
+        "callId": "6f8dac71-3c33-44fa-a05e-449b2613fc2f",
+        "sha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+        "revision": 1,
+        "charged": 1
+      },
+      "previousText": {
+        "attemptId": "45741d33-74b6-463d-8bfc-4a6915bfecb1",
+        "callId": "e058476f-52db-4448-b3d1-b2b773040ee6",
+        "state": "failed",
+        "charged": 1
+      },
+      "retried": {
+        "attemptId": "ddd5c827-433c-4a78-8591-fd3e267246aa",
+        "callId": "b8b8cc98-6f20-47e6-8c98-e5a3c2c66328",
+        "state": "succeeded",
+        "outputId": "bb604294-4b17-4d26-88f1-a9f07a614ebe",
+        "charged": 1
+      },
+      "binding": {
+        "batchIdOnWire": "dccd8898-abce-4458-a6a2-fc4890d0a6a2",
+        "trackOnWire": "text",
+        "operationId": "12373821-6b38-49ed-9910-989ffa46d77b",
+        "previewDigest": "720584bb60967e1fa93b550f0aed9b28e620e32a7bd0eb3427c02a7d37efd07f"
+      },
+      "priorBytesIdentityGrantAndChargeUnchanged": true,
+      "usedOriginalReceiptWithoutNewDispatch": true,
+      "unit": "本地合成单位",
+      "total": 3
+    },
+    "imageReadRespectsOwnGrantAndSource": {
+      "passed": true,
+      "wrongSourceDenied": true,
+      "wrongRevisionDenied": true,
+      "revokedExpiredAndArchiveOnlyDenied": true,
+      "restoredExactImageAndGrant": true
+    },
+    "legacyZipExportArchiveWithoutRun": {
+      "passed": true,
+      "v1": {
+        "schema": 1,
+        "digest": "acbad33c460504ebb47bc8fdc67074dbd3f3ac5052b29de2ef14a2ae3210032e"
+      },
+      "v2": {
+        "schema": 2,
+        "digest": "e8fb9d8c24aebb2bb445435688114cdb029e88ec1a25ac633798343b3e8877e5"
+      },
+      "sourceAndBytesMatched": true,
+      "existingArchiveFixture": true,
+      "exportZeroWrites": true
+    },
+    "changedSourceBytesRefusesRetryBeforeWrites": {
+      "passed": true,
+      "differentSourceBytesUnderSameIdRefused": true,
+      "operationReceiptAbsent": true,
+      "zeroWrites": true
+    },
+    "wrongTrackOrBatchRefused": {
+      "passed": true,
+      "batchRefused": true,
+      "trackRefused": true,
+      "zeroWrites": true
+    },
+    "switchedSourceDisarmsOldRetry": {
+      "passed": true,
+      "switchInvalidatesApproval": true,
+      "zeroWrites": true
+    },
+    "sourceSendRevokedSeparatelyFromExistingImageView": {
+      "passed": true,
+      "preflightGranted": true,
+      "modelSendWithdrawn": true,
+      "localPreviewRetained": true,
+      "originalImageBytesGrantAndAttemptUnchanged": true,
+      "retryRefused": true,
+      "receiptAbsent": true,
+      "zeroWrites": true
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "mode": "offline",
+  "scenario": "default",
+  "final": {
+    "ordinaryJobs": 0,
+    "creations": 0
+  }
+}

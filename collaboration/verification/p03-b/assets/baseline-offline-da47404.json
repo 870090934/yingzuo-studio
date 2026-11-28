@@ -1,0 +1,95 @@
+{
+  "candidate": "da47404b3576eddf0a4df999e605041a06e04e48",
+  "workerDigest": "f9f0d2b76b995b8fd1bc79f0689f3ec02b5be52e3739b496fd1e4d3a3a99fc20",
+  "uiDigest": "6109014d30cc0d1278746827b4f8c50eadc222528979c5448dd34c4052230c84",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "onlyFailedTrackAfterReloadAndLostReply": {
+      "passed": true,
+      "sourceId": "6f611946-135f-432b-864a-c5d98e7f7054",
+      "batchId": "1dcebcbd-96bc-4231-9476-813a6b07993d",
+      "childId": "70c3bf14-e84f-4cc4-8fe4-946b574c8514",
+      "outputSetId": "794cfb7e-20bc-46b4-9656-f8deaf076370",
+      "image": {
+        "id": "462e4fa9-fe98-431a-91fd-f6f63b891527",
+        "attemptId": "f8832d5c-b3f4-4ad7-9273-ed1fa076b0e8",
+        "callId": "8f96ad48-8a9d-4b28-a57b-02845922622a",
+        "sha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+        "revision": 1,
+        "charged": 1
+      },
+      "failed": {
+        "attemptId": "eac8c574-79c3-4136-b735-c52e68b1e224",
+        "callId": "e2cd3729-2317-4dd3-8b42-6c3cbd7a269f",
+        "charged": 1
+      },
+      "retried": {
+        "attemptId": "f52e4197-d402-4988-a127-31961c4d375f",
+        "callId": "db090e45-668c-4e09-be2b-62ce21dea1cf",
+        "outputId": "4217de97-12dd-4c33-85d7-aee3d7f0c456",
+        "charged": 1
+      },
+      "binding": {
+        "batchIdOnWire": null,
+        "trackOnWire": null,
+        "operationId": "962e7b95-bd50-47ad-98cb-0b49f070a81e",
+        "previewDigest": "7827a81c9ba39384d454349ffaa340c15beae1141127b3cd17b4d63fb2abd91b"
+      },
+      "priorBytesIdentityGrantAndChargeUnchanged": true,
+      "usedOriginalReceiptWithoutNewDispatch": true,
+      "unit": "本地合成单位",
+      "total": 3
+    },
+    "imageReadRespectsOwnGrantAndSource": {
+      "passed": true,
+      "wrongSourceDenied": true,
+      "wrongRevisionDenied": true,
+      "revokedExpiredAndArchiveOnlyDenied": true,
+      "restoredExactImageAndGrant": true
+    },
+    "legacyZipExportArchiveWithoutRun": {
+      "passed": true,
+      "v1": {
+        "schema": 1,
+        "digest": "b381d54a8dbb20ee5aa7691ea58b4497ee0427ee2f633cd8100e67bfcdaae4aa"
+      },
+      "v2": {
+        "schema": 2,
+        "digest": "6aede0b80ea9de778227bb70bd72026eb95033ea10496c7cb71c8003122972a1"
+      },
+      "sourceAndBytesMatched": true,
+      "existingArchiveFixture": true,
+      "exportZeroWrites": true
+    },
+    "changedSourceBytesRefusesRetryBeforeWrites": {
+      "passed": true,
+      "differentSourceBytesUnderSameIdRefused": true,
+      "operationReceiptAbsent": true,
+      "zeroWrites": true
+    },
+    "wrongTrackOrBatchRefused": {
+      "passed": false,
+      "error": "后台接受了其他批次编号\n\ntrue !== false\n"
+    },
+    "switchedSourceDisarmsOldRetry": {
+      "passed": false,
+      "error": "换源后原文字重试预检仍能开新尝试\n\ntrue !== false\n"
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "mode": "offline",
+  "final": {
+    "ordinaryJobs": 0,
+    "creations": 0
+  },
+  "failure": {
+    "message": "详见回执中失败的具名用例",
+    "stack": [
+      "    at finish (file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-b/assets/asset-tracks.mjs:82:26)",
+      "    at verify (file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-b/assets/asset-tracks.mjs:430:2)",
+      "    at async file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p06-s2/scope/s2-browser.mjs:90:3"
+    ]
+  }
+}

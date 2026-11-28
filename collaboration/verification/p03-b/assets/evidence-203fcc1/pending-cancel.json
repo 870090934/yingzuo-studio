@@ -1,0 +1,71 @@
+{
+  "candidate": "203fcc1656ebb02cc0f96d0d3e4e303360ff26e1",
+  "workerDigest": "0d37223d2ec8b1dfa0c172d8c2f03a0e4c8cc565ea439f4a9d91870a5df5fa89",
+  "uiDigest": "09fb510e4191cd4b1d1bee10afda6b8ba450a70e9866f78cd6a7e5cacb74cc66",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "pendingCancellationChecksOriginalAndKeepsImage": {
+      "passed": true,
+      "sameCallAndAttempt": true,
+      "cancelWasOnlyIntent": true,
+      "authoritativeLaterState": "cancelled",
+      "pendingCharge": null,
+      "confirmedLocalCharge": 1,
+      "originalImageBytesAndGrantUnchanged": true
+    },
+    "onlyFailedTrackAfterReloadAndLostReply": {
+      "passed": true,
+      "sourceId": "95f976d2-1860-4780-a1e3-e8010cf2bcf9",
+      "batchId": "a876f9ee-8929-4362-b8c4-a480a410a6f4",
+      "childId": "8c6d0175-ad16-40af-8aa9-f8be31749262",
+      "outputSetId": "787762e7-2066-4766-839c-bc7dc743df4d",
+      "image": {
+        "id": "70c6a009-eccd-441a-8eba-4bb2205f1772",
+        "attemptId": "3d78a4df-4998-4f3b-a8c4-59a8f7ef2db7",
+        "callId": "0e06a68f-194a-4c74-9d18-baa20c63b205",
+        "sha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+        "revision": 1,
+        "charged": 1
+      },
+      "previousText": {
+        "attemptId": "cbc1eee6-f330-4b75-b94e-851955440b1b",
+        "callId": "88da178d-b781-40fa-a1fd-cfbc80d9612d",
+        "state": "cancelled",
+        "charged": 1
+      },
+      "retried": {
+        "attemptId": "3947285d-47a2-4a1a-a29d-beb027fc3e1d",
+        "callId": "dd9de389-d0ed-4e7e-b3e4-bd9c6b361a2c",
+        "state": "succeeded",
+        "outputId": "6ddc0f5a-38e0-487e-a6f4-2e33bcbc3d92",
+        "charged": 1
+      },
+      "binding": {
+        "batchIdOnWire": "a876f9ee-8929-4362-b8c4-a480a410a6f4",
+        "trackOnWire": "text",
+        "operationId": "cd65223d-09b9-4ce1-9e22-5a3103e720fe",
+        "previewDigest": "3c391a132ff55f0dc9c635d37056ab2b793f7585c2834ff011f90b0410ead90e"
+      },
+      "priorBytesIdentityGrantAndChargeUnchanged": true,
+      "usedOriginalReceiptWithoutNewDispatch": true,
+      "unit": "本地合成单位",
+      "total": 3
+    },
+    "imageReadRespectsOwnGrantAndSource": {
+      "passed": true,
+      "wrongSourceDenied": true,
+      "wrongRevisionDenied": true,
+      "revokedExpiredAndArchiveOnlyDenied": true,
+      "restoredExactImageAndGrant": true
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "mode": "offline",
+  "scenario": "pending-cancel",
+  "final": {
+    "ordinaryJobs": 0,
+    "creations": 0
+  }
+}
