@@ -155,3 +155,27 @@ test('只读历史保留缺追溯的旧结果；移除实际源图后不能再�
  await assert.rejects(host.handle({op:'history',sourceAssetId:'s'}),/来源/);
  await assert.rejects(host.handle(request));
 });
+
+test('批准入库在原事务重核选定配方、原图和来源；无关模板写入不阻断',async()=>{
+ for(const change of ['recipe','image','recycle','unrelated'] as const){
+  const {db,host,selection}=await setup(),ticket=await host.preview(selection);
+  const recipe=(await db.get('templates',selection.selectedRecipe!.recipeId))!;
+  const write=db.write.bind(db);
+  let intercept=true;
+  db.write=async(ops,...rest)=>{
+   if(intercept&&ops.some(op=>op.id?.startsWith('categoryReverse:v1:used:'))){
+    intercept=false;
+    if(change==='recipe')await write([{table:'templates',value:{...recipe,version:recipe.version+1}}]);
+    if(change==='image')await write([{table:'images',value:{...(await db.get('images','s')),id:'s',blob:new Blob(['new'])}}]);
+    if(change==='recycle')await db.mutate('assets','s',asset=>({...asset!,deletedAt:42}));
+    if(change==='unrelated')await write([{table:'templates',value:{...recipe,id:'other-template'}}]);
+   }
+   return write(ops,...rest);
+  };
+  const start=host.start(ticket.previewId,ticket.previewDigest,change);
+  if(change==='unrelated'){assert.equal((await start).children.length,1);continue;}
+  await assert.rejects(start,/重新预检/);
+  assert.equal(await host.handle({op:'query-operation',operationId:change}),null);
+  assert.ok(!(await db.all('meta')).some(row=>row.id.startsWith('categoryReverse:v1:')));
+ }
+});

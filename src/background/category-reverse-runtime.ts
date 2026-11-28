@@ -5,7 +5,7 @@ import type {CategorySelection,CategoryBatch,CategoryAttempt,CategoryChild,Categ
 import type {Preferences,Template} from '../shared/types';
 import {ANALYSIS_FORMAT,parseVisualResult} from '../shared/visual-analysis';
 import type {Store} from './store';
-import {assertCategoryMaterialSend,canViewCategoryMaterialAsset} from './category-reverse-actions';
+import {assertCategoryMaterialSend,canViewCategoryMaterialAsset,type CategoryImageMeta} from './category-reverse-actions';
 import type {ClassifiedAdapter,ClassifiedCall,ClassifiedReturn} from './category-reverse-adapter';
 
 const prefix='categoryReverse:v1:';
@@ -26,12 +26,40 @@ export interface ClassifiedOutput {
  recipe?:{id:string;revision:number;name:string;variables:Record<string,string>};
 }
 interface Frozen {
- selection:CategorySelection; sourceRevision:string; sourceName:string; calls:ClassifiedCall[]; quotes:number[]; adapterId?:string;unit?:string;recipe?:ClassifiedOutput['recipe'];
+ selection:CategorySelection; sourceAuthority?:string; sourceRevision:string; sourceName:string; calls:ClassifiedCall[]; quotes:number[]; adapterId?:string;unit?:string;recipe?:ClassifiedOutput['recipe'];
 }
 interface Preview {scope?:string;intentId?:string;id:string;digest:string;expires:number;frozen:Frozen;retry?:{batchId:string;childId:string;callId:string;previousAttemptId:string;track:CategoryTrack}}
 interface BatchRecord {batch:CategoryBatch;frozen:Frozen}
 interface Operation {operationId:string;batchId:string;signature:string}
 type Meta={id:string;value:unknown};
+type Checks=Parameters<Store['write']>[0];
+function sourceMetadata(asset:CategoryImageMeta|undefined){
+ return asset&&[asset.id,asset.createdAt,asset.deletedAt,asset.name,asset.categoryReverseMaterial];
+}
+// Read only the rows consumed by this plan. The same transaction validates them before claiming the preview.
+function planReader(db:Store){
+ const checks:Checks=[],authority=new Map<string,string>();
+ const stale=()=>Error('来源、授权或配方已变化，请重新预检');
+ const get:Store['get']=async(table,id)=>{
+  const row=await db.get(table,id);
+  if(table==='images'){
+   const image=row as {blob:Blob}|undefined;
+   const hash=image?.blob?.size?await digest(image.blob):undefined;
+   checks.push({table,id,verifyContent:async current=>{
+    if(!hash||!current?.blob?.size||await digest(current.blob)!==hash)throw stale();
+   }});
+  }else{
+   const stamp=(value:unknown)=>JSON.stringify(table==='assets'?sourceMetadata(value as CategoryImageMeta|undefined):value);
+   const expected=stamp(row);
+   const expires=id.startsWith('category-reverse:grant:')?(row as {value?:{expiresAt?:number}}|undefined)?.value?.expiresAt:undefined;
+   if(table==='meta')authority.set(id,expected);
+   checks.push({table,id,update:current=>{if(stamp(current)!==expected)throw stale();},
+    beforeCommit:expires===undefined?undefined:()=>{if(!(expires>Date.now()))throw stale();}});
+  }
+  return row;
+ };
+ return {get,checks,authority};
+}
 function attempt(call:ClassifiedCall,quoted:number,unit:string):CategoryAttempt{return {attemptId:uid(),callId:uid(),track:call.track,state:'queued',charged:null,quoted,unit};}
 function part(record:ClassifiedReturn,k:'submittedPrompt'|'returnedDescription',attemptId:string){
  const value=record[k];
@@ -53,11 +81,11 @@ export class CategoryReverseHost {
   }
   this.intents.set(scope,{sequence,id:open?id:undefined,expires:Math.max(now,sequence)+lifetime});
  }
- private async readableSource(id:string){
+ private async readableSource(id:string,reader:Pick<Store,'get'>=this.db){
   requireId(id);
-  const source=await this.db.asset(id);
-  if(!source?.blob?.size||source.deletedAt||!await canViewCategoryMaterialAsset(this.db,source))throw Error('来源不可读取');
-  return source;
+  const [source,image]=await Promise.all([reader.get('assets',id),reader.get('images',id)]);
+  if(!source||!image?.blob?.size||source.deletedAt||!await canViewCategoryMaterialAsset(reader,source))throw Error('来源不可读取');
+  return {...source,blob:image.blob};
  }
  private async history(sourceAssetId:string,withJobs:boolean){
   const source=await this.readableSource(sourceAssetId);
@@ -116,14 +144,18 @@ export class CategoryReverseHost {
   if(!Array.isArray(selection.categories)||selection.categories.length>10||!['text','image','both'].includes(selection.globalMode)||
      !selection.overrides||typeof selection.overrides!=='object'||Array.isArray(selection.overrides)||typeof selection.includeOverallPrompt!=='boolean')throw Error('分类选择格式无效');
   for(const [id,mode] of Object.entries(selection.overrides))if(!selection.categories.includes(id)||!['text','image','both'].includes(mode))throw Error('覆盖项必须属于已选分类');
-  const source=await this.readableSource(selection.sourceAssetId).catch(()=>undefined);
+  const reader=planReader(this.db);
+  const source=await this.readableSource(selection.sourceAssetId,reader).catch(()=>undefined);
   const recipe=selection.selectedRecipe;
   const checked=categoryReversePreview({source:source&&!source.deletedAt?source:undefined,categories:selection.categories,globalMode:selection.globalMode,overrides:selection.overrides,
    includeOverallPrompt:selection.includeOverallPrompt,recipe:recipe?{id:recipe.recipeId,version:recipe.revision,name:''}:undefined});
-  if(source)try{await assertCategoryMaterialSend(this.db,[source.id]);}catch{checked.issues.push('该分类素材未获本次发送授权。');}
-  const prefs=await this.prefs(), templates:Template[]=selection.includeOverallPrompt?await this.db.all('templates'):[];
+  if(source)try{await assertCategoryMaterialSend(reader,[source.id]);}catch{checked.issues.push('该分类素材未获本次发送授权。');}
+  const prefs=await this.prefs();
+  const chosen=selection.includeOverallPrompt&&recipe?await reader.get('templates',recipe.recipeId):undefined;
+  const templates:Template[]=chosen?[chosen]:[];
   if(selection.includeOverallPrompt&&!templates.some(t=>t.id===recipe?.recipeId&&t.version===recipe.revision&&t.kind==='reverse'&&!t.deletedAt))checked.issues.push('反推配方已变化，请重新选择。');
   const frozen:Frozen={selection,sourceName:source?.name??'',sourceRevision:source?await digest(source.blob):'',calls:[],quotes:[],adapterId:this.adapter?.id,unit:this.adapter?.unit};
+  if(reader.authority.size)frozen.sourceAuthority=await digest(JSON.stringify([...reader.authority]));
   const template=selection.includeOverallPrompt&&templates.find(t=>t.id===recipe?.recipeId&&t.version===recipe.revision);
   if(template)frozen.recipe={id:template.id,revision:template.version,name:template.name,
    variables:Object.fromEntries(template.variables.map(v=>[v.key,recipe?.variables?.[v.key]??v.defaultValue]))};
@@ -141,7 +173,7 @@ export class CategoryReverseHost {
    return {...row,available:available&&!checked.issues.length,plannedCalls:available?tracks.length:null,reason:available?'隔离合成通道':row.reason};
   });
   const canDispatch=rows.length>0&&!checked.issues.length&&rows.every(r=>r.available);
-  return {frozen,rows,issues:checked.issues,canDispatch};
+  return {frozen,rows,issues:checked.issues,canDispatch,checks:reader.checks};
  }
  async preview(selection:CategorySelection,scope?:string,intentId?:string){
   if(intentId!==undefined){
@@ -212,7 +244,7 @@ export class CategoryReverseHost {
  private async replay(op:string,signature:string){requireId(op);const original=await this.read<Operation>('operation',op);if(!original)return;
   if(original.signature!==signature)throw Error('操作号已绑定其他请求');return (await this.record(original.batchId)).batch;}
  private markers(p:Preview,operationId:string,batchId:string,signature:string):Parameters<Store['write']>[0]{
-  return [{table:'meta',id:key('used',p.id),update:current=>{if(current||!this.current(p))throw Error('预检已消费或过期');return {id:key('used',p.id),value:operationId};}},
+  return [{table:'meta',id:key('used',p.id),beforeCommit:()=>{if(!this.current(p))throw Error('预检已消费或过期');},update:current=>{if(current||!this.current(p))throw Error('预检已消费或过期');return {id:key('used',p.id),value:operationId};}},
    {table:'meta',id:key('operation',operationId),update:current=>{if(current)throw Error('操作已记录');return {id:key('operation',operationId),value:{operationId,batchId,signature}};}}];
  }
  async start(id:string,hash:string,op:string,scope?:string){
@@ -224,7 +256,7 @@ export class CategoryReverseHost {
    if(!child){child={categoryId:call.categoryId,childId:uid(),outputSetId:uid(),attempts:[]};batch.children.push(child);}
    child.attempts.push(attempt(call,f.quotes[i],this.adapter!.unit));
   });
-  try{await this.db.write([...this.markers(p,op,batch.batchId,signature),{table:'meta',value:{id:key('batch',batch.batchId),value:{batch,frozen:f}}},
+  try{await this.db.write([...check.checks,...this.markers(p,op,batch.batchId,signature),{table:'meta',value:{id:key('batch',batch.batchId),value:{batch,frozen:f}}},
    ...batch.children.map(c=>({table:'meta' as const,value:{id:key('child',c.childId),value:batch.batchId}}))]);}
   catch(e){const replay=await this.replay(op,signature);if(replay)return replay;throw e;}
   await Promise.all(batch.children.flatMap(c=>c.attempts.map(a=>this.run(batch.batchId,c.childId,a.attemptId))));

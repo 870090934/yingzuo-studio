@@ -93,7 +93,7 @@ function traceForSave(item:CategoryOutput,grant:CategoryOutputGrant|undefined):C
    part.status==='available'&&typeof text==='string'&&text.trim()&&text.length<=48000?[[segment,text]]:[];
  }));
 }
-export async function assertCategoryMaterialSend(db:Store,assetIds:readonly string[],isOfflineFixture=false){
+export async function assertCategoryMaterialSend(db:Pick<Store,'get'>,assetIds:readonly string[],isOfflineFixture=false){
  for(const id of new Set(assetIds)){
   const asset=await db.get('assets',id) as CategoryImageMeta|undefined;
   const marker=asset?.categoryReverseMaterial;
