@@ -1,0 +1,76 @@
+{
+  "candidate": "534b048b32a213815eeefae387713d5dd26396e0",
+  "workerDigest": "eb46854fe70f856e1318166ab914525c7ae8b846277644ff7064fcc9beb0d0cf",
+  "uiDigest": "6109014d30cc0d1278746827b4f8c50eadc222528979c5448dd34c4052230c84",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "history": {
+      "passed": true,
+      "jobIds": [
+        "pro-flat",
+        "pro-structured"
+      ],
+      "fieldsInOriginalOrder": [
+        {
+          "label": "边界",
+          "value": "细线遮挡背景"
+        },
+        {
+          "label": "光影",
+          "value": "右侧柔和"
+        }
+      ],
+      "originalRecipe": {
+        "name": "原作业冻结名",
+        "revision": 1
+      },
+      "unknownRecipe": true,
+      "unknownVariant": true,
+      "batchId": "pro-confirmed",
+      "overall": {
+        "childId": "pro-overall",
+        "categoryId": "overall",
+        "outputSetId": "overall-set",
+        "attempts": [
+          {
+            "callId": "original-call",
+            "attemptId": "original-attempt",
+            "track": "text",
+            "state": "succeeded",
+            "outputId": "original-output"
+          }
+        ]
+      },
+      "clothing": {
+        "childId": "pro-wardrobe",
+        "categoryId": "wardrobe",
+        "outputSetId": "wardrobe-set",
+        "attempts": []
+      },
+      "foreignSourceJobs": [
+        "pro-other"
+      ],
+      "identities": {
+        "ordinaryJob": "pro-flat",
+        "professionalJobsExcluded": [
+          "pro-out-of-scope",
+          "pro-frozen-profile"
+        ],
+        "vikoSectionsBelongToJob": "pro-structured",
+        "categoryOverallOutput": "original-output"
+      },
+      "missingSourceRejected": "来源不可读取",
+      "unchangedTables": [
+        "templates",
+        "jobs",
+        "assets",
+        "creations",
+        "meta",
+        "cards"
+      ]
+    }
+  },
+  "chromium": "148.0.7778.96"
+}
