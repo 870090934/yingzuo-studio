@@ -1073,6 +1073,9 @@
             ],
             "additionalProperties": false
           }
+        },
+        "request": {
+          "$ref": "#/$defs/req_CreateRequest_0"
         }
       },
       "required": [
@@ -1081,7 +1084,8 @@
         "routes",
         "count",
         "masks",
-        "orderedAssets"
+        "orderedAssets",
+        "request"
       ]
     },
     "executionBasis": {
@@ -1303,6 +1307,13 @@
               "fee"
             ]
           }
+        },
+        "requestFormat": {
+          "const": "create-request-v1"
+        },
+        "effectiveRequestDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
         }
       },
       "required": [
@@ -1319,7 +1330,9 @@
         "authorityDomain",
         "sourceDigest",
         "perShot",
-        "stages"
+        "stages",
+        "requestFormat",
+        "effectiveRequestDigest"
       ],
       "allOf": [
         {
@@ -1579,7 +1592,10 @@
                   "additionalProperties": false,
                   "properties": {
                     "state": {
-                      "const": "known"
+                      "enum": [
+                        "known",
+                        "partial"
+                      ]
                     },
                     "value": {
                       "type": "array",
@@ -1764,6 +1780,3186 @@
             ]
           }
         }
+      ]
+    },
+    "req_Values_3": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "req_Record_4": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "req_Record_9": {
+      "type": "object",
+      "additionalProperties": {}
+    },
+    "req_Color_8": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "hex": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "sourcePercent": {
+          "type": "number"
+        },
+        "legacyRole": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "weight": {
+          "type": "number"
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "alpha": {
+          "type": "number"
+        },
+        "original_color": {
+          "$ref": "#/$defs/req_Record_9"
+        }
+      },
+      "required": [
+        "id",
+        "hex",
+        "role",
+        "weight",
+        "locked"
+      ]
+    },
+    "req_Palette_7": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "number"
+        },
+        "colors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/req_Color_8"
+          }
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source": {
+          "$ref": "#/$defs/req_Record_9"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "version",
+        "colors"
+      ]
+    },
+    "req_Binding_6": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "module_id": {
+          "type": "string"
+        },
+        "parameter_id": {
+          "type": "string"
+        },
+        "target_id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "layer": {
+          "enum": [
+            "object",
+            "light",
+            "camera",
+            "grading",
+            "direction"
+          ]
+        },
+        "color_id": {
+          "type": "string"
+        },
+        "hex_snapshot": {
+          "type": "string"
+        },
+        "palette": {
+          "$ref": "#/$defs/req_Palette_7"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "module_id",
+        "parameter_id",
+        "target_id",
+        "label",
+        "layer",
+        "color_id",
+        "hex_snapshot",
+        "palette",
+        "value"
+      ]
+    },
+    "req_Record_5": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/req_Binding_6"
+      }
+    },
+    "req_AdoptedPalette_10": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "assetId": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "palette": {
+          "$ref": "#/$defs/req_Palette_7"
+        }
+      },
+      "required": [
+        "assetId",
+        "revision",
+        "palette"
+      ]
+    },
+    "req_Layer_11": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "selections": {
+          "$ref": "#/$defs/req_Values_3"
+        },
+        "custom_values": {
+          "$ref": "#/$defs/req_Record_4"
+        },
+        "colors": {
+          "$ref": "#/$defs/req_Record_5"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "instanceId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "selections",
+        "custom_values",
+        "enabled"
+      ]
+    },
+    "req_Wheel_14": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hue": {
+          "type": "number"
+        },
+        "strength": {
+          "type": "number"
+        },
+        "lightness": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "hue",
+        "strength",
+        "lightness"
+      ]
+    },
+    "req_Record_13": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "shadow": {
+          "$ref": "#/$defs/req_Wheel_14"
+        },
+        "mid": {
+          "$ref": "#/$defs/req_Wheel_14"
+        },
+        "highlight": {
+          "$ref": "#/$defs/req_Wheel_14"
+        },
+        "global": {
+          "$ref": "#/$defs/req_Wheel_14"
+        }
+      },
+      "required": [
+        "shadow",
+        "mid",
+        "highlight",
+        "global"
+      ]
+    },
+    "req_toString_17": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_toLocaleString_18": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_pop_19": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_push_20": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_concat_21": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_join_22": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_reverse_23": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_shift_24": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_slice_25": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_sort_26": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_splice_27": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_unshift_28": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_indexOf_29": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_lastIndexOf_30": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_every_31": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_some_32": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_forEach_33": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_map_34": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_filter_35": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_reduce_36": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_reduceRight_37": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_find_38": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_findIndex_39": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_fill_40": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_copyWithin_41": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_entries_42": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_keys_43": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_values_44": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_includes_45": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_flatMap_46": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_flat_47": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_at_48": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req____iterator_89_49": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req___type_50": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "length": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "toString": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "toLocaleString": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "pop": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "push": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "concat": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "join": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "reverse": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "shift": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "slice": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "sort": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "splice": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "unshift": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "indexOf": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "lastIndexOf": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "every": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "some": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "forEach": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "map": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "filter": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "reduce": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "reduceRight": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "find": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "findIndex": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "fill": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "copyWithin": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "entries": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "keys": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "values": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "includes": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "flatMap": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "flat": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "at": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "__@iterator@89": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "__@unscopables@91": {
+          "enum": [
+            false,
+            true
+          ]
+        }
+      }
+    },
+    "req_object_16": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "0": {
+          "type": "number"
+        },
+        "1": {
+          "type": "number"
+        },
+        "length": {
+          "const": 2
+        },
+        "toString": {
+          "$ref": "#/$defs/req_toString_17"
+        },
+        "toLocaleString": {
+          "$ref": "#/$defs/req_toLocaleString_18"
+        },
+        "pop": {
+          "$ref": "#/$defs/req_pop_19"
+        },
+        "push": {
+          "$ref": "#/$defs/req_push_20"
+        },
+        "concat": {
+          "$ref": "#/$defs/req_concat_21"
+        },
+        "join": {
+          "$ref": "#/$defs/req_join_22"
+        },
+        "reverse": {
+          "$ref": "#/$defs/req_reverse_23"
+        },
+        "shift": {
+          "$ref": "#/$defs/req_shift_24"
+        },
+        "slice": {
+          "$ref": "#/$defs/req_slice_25"
+        },
+        "sort": {
+          "$ref": "#/$defs/req_sort_26"
+        },
+        "splice": {
+          "$ref": "#/$defs/req_splice_27"
+        },
+        "unshift": {
+          "$ref": "#/$defs/req_unshift_28"
+        },
+        "indexOf": {
+          "$ref": "#/$defs/req_indexOf_29"
+        },
+        "lastIndexOf": {
+          "$ref": "#/$defs/req_lastIndexOf_30"
+        },
+        "every": {
+          "$ref": "#/$defs/req_every_31"
+        },
+        "some": {
+          "$ref": "#/$defs/req_some_32"
+        },
+        "forEach": {
+          "$ref": "#/$defs/req_forEach_33"
+        },
+        "map": {
+          "$ref": "#/$defs/req_map_34"
+        },
+        "filter": {
+          "$ref": "#/$defs/req_filter_35"
+        },
+        "reduce": {
+          "$ref": "#/$defs/req_reduce_36"
+        },
+        "reduceRight": {
+          "$ref": "#/$defs/req_reduceRight_37"
+        },
+        "find": {
+          "$ref": "#/$defs/req_find_38"
+        },
+        "findIndex": {
+          "$ref": "#/$defs/req_findIndex_39"
+        },
+        "fill": {
+          "$ref": "#/$defs/req_fill_40"
+        },
+        "copyWithin": {
+          "$ref": "#/$defs/req_copyWithin_41"
+        },
+        "entries": {
+          "$ref": "#/$defs/req_entries_42"
+        },
+        "keys": {
+          "$ref": "#/$defs/req_keys_43"
+        },
+        "values": {
+          "$ref": "#/$defs/req_values_44"
+        },
+        "includes": {
+          "$ref": "#/$defs/req_includes_45"
+        },
+        "flatMap": {
+          "$ref": "#/$defs/req_flatMap_46"
+        },
+        "flat": {
+          "$ref": "#/$defs/req_flat_47"
+        },
+        "at": {
+          "$ref": "#/$defs/req_at_48"
+        },
+        "__@iterator@89": {
+          "$ref": "#/$defs/req____iterator_89_49"
+        },
+        "__@unscopables@91": {
+          "$ref": "#/$defs/req___type_50"
+        }
+      },
+      "required": [
+        "0",
+        "1",
+        "length",
+        "toString",
+        "toLocaleString",
+        "pop",
+        "push",
+        "concat",
+        "join",
+        "reverse",
+        "shift",
+        "slice",
+        "sort",
+        "splice",
+        "unshift",
+        "indexOf",
+        "lastIndexOf",
+        "every",
+        "some",
+        "forEach",
+        "map",
+        "filter",
+        "reduce",
+        "reduceRight",
+        "find",
+        "findIndex",
+        "fill",
+        "copyWithin",
+        "entries",
+        "keys",
+        "values",
+        "includes",
+        "flatMap",
+        "flat",
+        "at",
+        "__@iterator@89",
+        "__@unscopables@91"
+      ]
+    },
+    "req_Record_15": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "RGB": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/req_object_16"
+          }
+        },
+        "R": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/req_object_16"
+          }
+        },
+        "G": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/req_object_16"
+          }
+        },
+        "B": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/req_object_16"
+          }
+        }
+      },
+      "required": [
+        "RGB",
+        "R",
+        "G",
+        "B"
+      ]
+    },
+    "req_toString_52": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_toLocaleString_53": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_pop_54": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_push_55": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_concat_56": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_join_57": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_reverse_58": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_shift_59": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_slice_60": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_sort_61": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_splice_62": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_unshift_63": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_indexOf_64": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_lastIndexOf_65": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_every_66": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_some_67": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_forEach_68": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_map_69": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_filter_70": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_reduce_71": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_reduceRight_72": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_find_73": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_findIndex_74": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_fill_75": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_copyWithin_76": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_entries_77": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_keys_78": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_values_79": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_includes_80": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_flatMap_81": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_flat_82": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req_at_83": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req____iterator_89_84": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "req___type_85": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "length": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "toString": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "toLocaleString": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "pop": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "push": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "concat": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "join": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "reverse": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "shift": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "slice": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "sort": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "splice": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "unshift": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "indexOf": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "lastIndexOf": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "every": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "some": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "forEach": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "map": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "filter": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "reduce": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "reduceRight": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "find": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "findIndex": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "fill": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "copyWithin": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "entries": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "keys": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "values": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "includes": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "flatMap": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "flat": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "at": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "__@iterator@89": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "__@unscopables@91": {
+          "enum": [
+            false,
+            true
+          ]
+        }
+      }
+    },
+    "req_Triple_51": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "0": {
+          "type": "number"
+        },
+        "1": {
+          "type": "number"
+        },
+        "2": {
+          "type": "number"
+        },
+        "length": {
+          "const": 3
+        },
+        "toString": {
+          "$ref": "#/$defs/req_toString_52"
+        },
+        "toLocaleString": {
+          "$ref": "#/$defs/req_toLocaleString_53"
+        },
+        "pop": {
+          "$ref": "#/$defs/req_pop_54"
+        },
+        "push": {
+          "$ref": "#/$defs/req_push_55"
+        },
+        "concat": {
+          "$ref": "#/$defs/req_concat_56"
+        },
+        "join": {
+          "$ref": "#/$defs/req_join_57"
+        },
+        "reverse": {
+          "$ref": "#/$defs/req_reverse_58"
+        },
+        "shift": {
+          "$ref": "#/$defs/req_shift_59"
+        },
+        "slice": {
+          "$ref": "#/$defs/req_slice_60"
+        },
+        "sort": {
+          "$ref": "#/$defs/req_sort_61"
+        },
+        "splice": {
+          "$ref": "#/$defs/req_splice_62"
+        },
+        "unshift": {
+          "$ref": "#/$defs/req_unshift_63"
+        },
+        "indexOf": {
+          "$ref": "#/$defs/req_indexOf_64"
+        },
+        "lastIndexOf": {
+          "$ref": "#/$defs/req_lastIndexOf_65"
+        },
+        "every": {
+          "$ref": "#/$defs/req_every_66"
+        },
+        "some": {
+          "$ref": "#/$defs/req_some_67"
+        },
+        "forEach": {
+          "$ref": "#/$defs/req_forEach_68"
+        },
+        "map": {
+          "$ref": "#/$defs/req_map_69"
+        },
+        "filter": {
+          "$ref": "#/$defs/req_filter_70"
+        },
+        "reduce": {
+          "$ref": "#/$defs/req_reduce_71"
+        },
+        "reduceRight": {
+          "$ref": "#/$defs/req_reduceRight_72"
+        },
+        "find": {
+          "$ref": "#/$defs/req_find_73"
+        },
+        "findIndex": {
+          "$ref": "#/$defs/req_findIndex_74"
+        },
+        "fill": {
+          "$ref": "#/$defs/req_fill_75"
+        },
+        "copyWithin": {
+          "$ref": "#/$defs/req_copyWithin_76"
+        },
+        "entries": {
+          "$ref": "#/$defs/req_entries_77"
+        },
+        "keys": {
+          "$ref": "#/$defs/req_keys_78"
+        },
+        "values": {
+          "$ref": "#/$defs/req_values_79"
+        },
+        "includes": {
+          "$ref": "#/$defs/req_includes_80"
+        },
+        "flatMap": {
+          "$ref": "#/$defs/req_flatMap_81"
+        },
+        "flat": {
+          "$ref": "#/$defs/req_flat_82"
+        },
+        "at": {
+          "$ref": "#/$defs/req_at_83"
+        },
+        "__@iterator@89": {
+          "$ref": "#/$defs/req____iterator_89_84"
+        },
+        "__@unscopables@91": {
+          "$ref": "#/$defs/req___type_85"
+        }
+      },
+      "required": [
+        "0",
+        "1",
+        "2",
+        "length",
+        "toString",
+        "toLocaleString",
+        "pop",
+        "push",
+        "concat",
+        "join",
+        "reverse",
+        "shift",
+        "slice",
+        "sort",
+        "splice",
+        "unshift",
+        "indexOf",
+        "lastIndexOf",
+        "every",
+        "some",
+        "forEach",
+        "map",
+        "filter",
+        "reduce",
+        "reduceRight",
+        "find",
+        "findIndex",
+        "fill",
+        "copyWithin",
+        "entries",
+        "keys",
+        "values",
+        "includes",
+        "flatMap",
+        "flat",
+        "at",
+        "__@iterator@89",
+        "__@unscopables@91"
+      ]
+    },
+    "req_object_86": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hue": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number"
+        },
+        "sMin": {
+          "type": "number"
+        },
+        "sMax": {
+          "type": "number"
+        },
+        "lMin": {
+          "type": "number"
+        },
+        "lMax": {
+          "type": "number"
+        },
+        "feather": {
+          "type": "number"
+        },
+        "shift": {
+          "type": "number"
+        },
+        "sat": {
+          "type": "number"
+        },
+        "light": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "hue",
+        "width",
+        "sMin",
+        "sMax",
+        "lMin",
+        "lMax",
+        "feather",
+        "shift",
+        "sat",
+        "light"
+      ]
+    },
+    "req_Region_88": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "w": {
+          "type": "number"
+        },
+        "h": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ]
+    },
+    "req_object_87": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hue": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number"
+        },
+        "sMin": {
+          "type": "number"
+        },
+        "sMax": {
+          "type": "number"
+        },
+        "lMin": {
+          "type": "number"
+        },
+        "lMax": {
+          "type": "number"
+        },
+        "feather": {
+          "type": "number"
+        },
+        "amount": {
+          "type": "number"
+        },
+        "rect": {
+          "$ref": "#/$defs/req_Region_88"
+        },
+        "regionOnly": {
+          "type": "boolean"
+        },
+        "maskMode": {
+          "enum": [
+            "range",
+            "rectangle",
+            "intersection"
+          ]
+        },
+        "spatialFeather": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "hue",
+        "width",
+        "sMin",
+        "sMax",
+        "lMin",
+        "lMax",
+        "feather",
+        "amount",
+        "rect",
+        "regionOnly"
+      ]
+    },
+    "req_Lut_89": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "size": {
+          "type": "number"
+        },
+        "min": {
+          "$ref": "#/$defs/req_Triple_51"
+        },
+        "max": {
+          "$ref": "#/$defs/req_Triple_51"
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "size",
+        "min",
+        "max",
+        "values"
+      ]
+    },
+    "req_Recipe_12": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "disabled": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "base",
+              "wheels",
+              "curves",
+              "hsl",
+              "select",
+              "protect",
+              "lut"
+            ]
+          }
+        },
+        "schemaVersion": {
+          "const": 2
+        },
+        "algorithmVersion": {
+          "type": "string"
+        },
+        "warmth": {
+          "type": "number"
+        },
+        "temperature": {
+          "type": "number"
+        },
+        "tint": {
+          "type": "number"
+        },
+        "saturation": {
+          "type": "number"
+        },
+        "vibrance": {
+          "type": "number"
+        },
+        "balance": {
+          "type": "number"
+        },
+        "blend": {
+          "type": "number"
+        },
+        "wheels": {
+          "$ref": "#/$defs/req_Record_13"
+        },
+        "curves": {
+          "$ref": "#/$defs/req_Record_15"
+        },
+        "hsl": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/req_Triple_51"
+          }
+        },
+        "select": {
+          "$ref": "#/$defs/req_object_86"
+        },
+        "protect": {
+          "$ref": "#/$defs/req_object_87"
+        },
+        "lut": {
+          "$ref": "#/$defs/req_Lut_89"
+        },
+        "lutStrength": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "algorithmVersion",
+        "temperature",
+        "tint",
+        "saturation",
+        "vibrance",
+        "balance",
+        "blend",
+        "wheels",
+        "curves",
+        "hsl",
+        "select",
+        "protect",
+        "lutStrength"
+      ]
+    },
+    "req_Choice_2": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "selections": {
+          "$ref": "#/$defs/req_Values_3"
+        },
+        "custom_values": {
+          "$ref": "#/$defs/req_Record_4"
+        },
+        "colors": {
+          "$ref": "#/$defs/req_Record_5"
+        },
+        "adoptedPalette": {
+          "$ref": "#/$defs/req_AdoptedPalette_10"
+        },
+        "layers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/req_Layer_11"
+          }
+        },
+        "supplement": {
+          "type": "string"
+        },
+        "gradingRecipe": {
+          "$ref": "#/$defs/req_Recipe_12"
+        }
+      },
+      "required": [
+        "selections",
+        "custom_values"
+      ]
+    },
+    "req___type_93": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "background",
+            "full",
+            "ornament"
+          ]
+        }
+      },
+      "required": [
+        "kind"
+      ]
+    },
+    "req___type_94": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "object",
+            "person",
+            "area"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "leaf": {
+          "enum": [
+            "clothing",
+            "hair",
+            "hands"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "revision",
+        "label"
+      ]
+    },
+    "req_Partial_95": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "V01": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "V02": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "V03": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "V04": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "V05": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "V06": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "V07": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "V08": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "V09": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "V10": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "V11": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "V12": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "V13": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "V14": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "V15": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "V16": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "V17": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "V18": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "V19": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "V20": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "V21": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "V22": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "V23": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "V24": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "V25": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "V26": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "V27": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "V28": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "V29": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "V30": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "V31": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "V32": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "V33": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "V34": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "req_ArtLayer_92": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "preset": {
+          "type": "string"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/req___type_93"
+            },
+            {
+              "$ref": "#/$defs/req___type_94"
+            }
+          ]
+        },
+        "picks": {
+          "$ref": "#/$defs/req_Partial_95"
+        }
+      },
+      "required": [
+        "preset",
+        "target",
+        "picks"
+      ]
+    },
+    "req_Partial_96": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "aux1": {
+          "$ref": "#/$defs/req_ArtLayer_92"
+        },
+        "aux2": {
+          "$ref": "#/$defs/req_ArtLayer_92"
+        }
+      }
+    },
+    "req_Record_97": {
+      "type": "object",
+      "additionalProperties": {
+        "enum": [
+          "primary",
+          "aux1",
+          "aux2"
+        ]
+      }
+    },
+    "req_ArtChoice_91": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "background",
+            "overlay",
+            "local",
+            "full"
+          ]
+        },
+        "fusion": {
+          "enum": [
+            "by-target",
+            "process-overlay",
+            "property-borrow"
+          ]
+        },
+        "primary": {
+          "$ref": "#/$defs/req_ArtLayer_92"
+        },
+        "auxiliaries": {
+          "$ref": "#/$defs/req_Partial_96"
+        },
+        "winners": {
+          "$ref": "#/$defs/req_Record_97"
+        },
+        "locks": {
+          "$ref": "#/$defs/req_Record_4"
+        },
+        "protect": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "background",
+              "ornament",
+              "clothing",
+              "hair",
+              "hands"
+            ]
+          }
+        },
+        "compact": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "mode",
+        "fusion",
+        "primary",
+        "auxiliaries",
+        "winners",
+        "locks",
+        "protect",
+        "compact"
+      ]
+    },
+    "req_ArtAdoption_90": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "1.0.0"
+        },
+        "choice": {
+          "$ref": "#/$defs/req_ArtChoice_91"
+        }
+      },
+      "required": [
+        "version",
+        "choice"
+      ]
+    },
+    "req_WardrobeAdoption_98": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "choice": {
+          "$ref": "#/$defs/req_Choice_2"
+        },
+        "locks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "compact": {
+          "type": "boolean"
+        },
+        "preset": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "version",
+        "choice",
+        "locks",
+        "compact",
+        "preset"
+      ]
+    },
+    "req_SceneHostInstance_100": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instanceId": {
+          "type": "string"
+        },
+        "field": {
+          "enum": [
+            "primary",
+            "opening",
+            "secondary",
+            "prop",
+            "reflection"
+          ]
+        },
+        "anchorId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "instanceId",
+        "field",
+        "anchorId"
+      ]
+    },
+    "req_SceneAdoption_99": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "choice": {
+          "$ref": "#/$defs/req_Choice_2"
+        },
+        "locks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "compact": {
+          "type": "boolean"
+        },
+        "preset": {
+          "type": "string"
+        },
+        "hostInstances": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/req_SceneHostInstance_100"
+          }
+        }
+      },
+      "required": [
+        "version",
+        "choice",
+        "locks",
+        "compact",
+        "preset"
+      ]
+    },
+    "req_EffectSceneBinding_101": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "scope": {
+          "const": "adopted_scene"
+        },
+        "instanceId": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "field": {
+          "enum": [
+            "opening",
+            "reflection"
+          ]
+        },
+        "anchorId": {
+          "type": "string"
+        },
+        "localScope": {
+          "type": "string"
+        },
+        "compact": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "scope",
+        "instanceId",
+        "label",
+        "field",
+        "anchorId",
+        "compact"
+      ]
+    },
+    "req___type_103": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "req_Partial_102": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "support_target": {
+          "$ref": "#/$defs/req___type_103"
+        },
+        "left_hand_target": {
+          "$ref": "#/$defs/req___type_103"
+        },
+        "right_hand_target": {
+          "$ref": "#/$defs/req___type_103"
+        }
+      }
+    },
+    "req___type_104": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cardId": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "cardId",
+        "revision"
+      ]
+    },
+    "req_ParameterBlock_1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "lookChoice": {
+          "$ref": "#/$defs/req_Choice_2"
+        },
+        "artStyle": {
+          "$ref": "#/$defs/req_ArtAdoption_90"
+        },
+        "wardrobe": {
+          "$ref": "#/$defs/req_WardrobeAdoption_98"
+        },
+        "scene": {
+          "$ref": "#/$defs/req_SceneAdoption_99"
+        },
+        "effectSceneBinding": {
+          "$ref": "#/$defs/req_EffectSceneBinding_101"
+        },
+        "poseSceneTargets": {
+          "$ref": "#/$defs/req_Partial_102"
+        },
+        "bodySubject": {
+          "$ref": "#/$defs/req___type_104"
+        },
+        "optionIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "libraryVersion": {
+          "type": "string"
+        },
+        "presetId": {
+          "type": "string"
+        },
+        "adoptedPalette": {
+          "$ref": "#/$defs/req_AdoptedPalette_10"
+        },
+        "gradingRecipe": {
+          "$ref": "#/$defs/req_Recipe_12"
+        },
+        "designPalette": {
+          "$ref": "#/$defs/req_Palette_7"
+        },
+        "ratio": {
+          "enum": [
+            "1:1",
+            "3:4",
+            "4:3",
+            "9:16",
+            "16:9",
+            "auto"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "text"
+      ]
+    },
+    "req_SharedFact_108": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "locked": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "text",
+        "locked"
+      ]
+    },
+    "req_Partial_107": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "light": {
+          "$ref": "#/$defs/req_SharedFact_108"
+        },
+        "scene": {
+          "$ref": "#/$defs/req_SharedFact_108"
+        },
+        "look": {
+          "$ref": "#/$defs/req_SharedFact_108"
+        },
+        "effect": {
+          "$ref": "#/$defs/req_SharedFact_108"
+        }
+      }
+    },
+    "req_StoryboardBrief_106": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "theme": {
+          "type": "string"
+        },
+        "ratio": {
+          "enum": [
+            "1:1",
+            "3:4",
+            "4:3",
+            "9:16",
+            "16:9",
+            "auto"
+          ]
+        },
+        "ratioLocked": {
+          "type": "boolean"
+        },
+        "facts": {
+          "$ref": "#/$defs/req_Partial_107"
+        }
+      },
+      "required": [
+        "name",
+        "theme",
+        "ratioLocked",
+        "facts"
+      ]
+    },
+    "req___type_111": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "const": "set"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "mode",
+        "text"
+      ]
+    },
+    "req___type_112": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "const": "omit"
+        }
+      },
+      "required": [
+        "mode"
+      ]
+    },
+    "req_Partial_110": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "light": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/req___type_111"
+            },
+            {
+              "$ref": "#/$defs/req___type_112"
+            }
+          ]
+        },
+        "scene": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/req___type_111"
+            },
+            {
+              "$ref": "#/$defs/req___type_112"
+            }
+          ]
+        },
+        "look": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/req___type_111"
+            },
+            {
+              "$ref": "#/$defs/req___type_112"
+            }
+          ]
+        },
+        "effect": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/req___type_111"
+            },
+            {
+              "$ref": "#/$defs/req___type_112"
+            }
+          ]
+        }
+      }
+    },
+    "req_StoryboardShot_109": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "purpose": {
+          "type": "string"
+        },
+        "camera": {
+          "type": "string"
+        },
+        "performance": {
+          "type": "string"
+        },
+        "focus": {
+          "type": "string"
+        },
+        "continuity": {
+          "type": "string"
+        },
+        "ratio": {
+          "enum": [
+            "1:1",
+            "3:4",
+            "4:3",
+            "9:16",
+            "16:9",
+            "auto"
+          ]
+        },
+        "exceptions": {
+          "$ref": "#/$defs/req_Partial_110"
+        },
+        "omit": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "source",
+              "decompose",
+              "white",
+              "sketch",
+              "modification"
+            ]
+          }
+        },
+        "omitAdoptedEffect": {
+          "enum": [
+            false,
+            true
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "purpose",
+        "camera",
+        "performance",
+        "focus",
+        "continuity",
+        "exceptions",
+        "omit"
+      ]
+    },
+    "req_StoryboardPlan_105": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "id": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "preset": {
+          "type": "string"
+        },
+        "brief": {
+          "$ref": "#/$defs/req_StoryboardBrief_106"
+        },
+        "shots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/req_StoryboardShot_109"
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "id",
+        "revision",
+        "brief",
+        "shots"
+      ]
+    },
+    "req_EvolinkOptions_113": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "enum": [
+            "doubao-seedream-5.5",
+            "gpt-image-2",
+            "doubao-seedream-4.5"
+          ]
+        },
+        "resolution": {
+          "enum": [
+            "1K",
+            "1.5K",
+            "2K",
+            "4K"
+          ]
+        },
+        "quality": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "required": [
+        "model",
+        "resolution",
+        "quality"
+      ]
+    },
+    "req_GenerationInputs_114": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "type": "boolean"
+        },
+        "recipe": {
+          "type": "boolean"
+        },
+        "identity": {
+          "type": "boolean"
+        },
+        "decompose": {
+          "type": "boolean"
+        },
+        "white": {
+          "type": "boolean"
+        },
+        "sketch": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "extraSourceIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "extraDecomposeIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "extraWhiteIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "additionalCardIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "usePalette": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "useExtraPrompt": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "generationRecipeId": {
+          "type": "string"
+        },
+        "bodyTemplateId": {
+          "type": "string"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/req_ParameterBlock_1"
+          }
+        },
+        "includePanelPrompt": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "decomposeId": {
+          "type": "string"
+        },
+        "whiteId": {
+          "type": "string"
+        },
+        "sketchId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "recipe",
+        "identity",
+        "decompose",
+        "white"
+      ]
+    },
+    "req_Partial_117": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "decompose": {
+          "$ref": "#/$defs/req_EvolinkOptions_113"
+        },
+        "white": {
+          "$ref": "#/$defs/req_EvolinkOptions_113"
+        },
+        "sketch": {
+          "$ref": "#/$defs/req_EvolinkOptions_113"
+        },
+        "generate": {
+          "$ref": "#/$defs/req_EvolinkOptions_113"
+        }
+      }
+    },
+    "req_PreparationRoutes_116": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "default": {
+          "$ref": "#/$defs/req_EvolinkOptions_113"
+        },
+        "stages": {
+          "$ref": "#/$defs/req_Partial_117"
+        }
+      }
+    },
+    "req_ModuleSelection_119": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "libraryVersion": {
+          "type": "string"
+        },
+        "preset": {
+          "type": "string"
+        },
+        "choice": {
+          "$ref": "#/$defs/req_Choice_2"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "libraryVersion",
+        "preset",
+        "choice"
+      ]
+    },
+    "req___type_118": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "modules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/req_ModuleSelection_119"
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "modules"
+      ]
+    },
+    "req_TemplateVariable_120": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "defaultValue": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "required",
+        "defaultValue"
+      ]
+    },
+    "req_PreserveSelection_121": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "identity": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reference": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "identity",
+        "reference"
+      ]
+    },
+    "req_Template_115": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "preparationRoutes": {
+          "$ref": "#/$defs/req_PreparationRoutes_116"
+        },
+        "photography": {
+          "$ref": "#/$defs/req___type_118"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "reverse",
+            "continue",
+            "generation",
+            "body"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "instruction": {
+          "type": "string"
+        },
+        "preserve": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "change": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "variables": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/req_TemplateVariable_120"
+          }
+        },
+        "preserveFrom": {
+          "$ref": "#/$defs/req_PreserveSelection_121"
+        },
+        "mode": {
+          "enum": [
+            "prompt",
+            "reference"
+          ]
+        },
+        "count": {
+          "type": "number"
+        },
+        "ratio": {
+          "enum": [
+            "1:1",
+            "3:4",
+            "4:3",
+            "9:16",
+            "16:9",
+            "auto"
+          ]
+        },
+        "batch": {
+          "enum": [
+            "variants",
+            "series"
+          ]
+        },
+        "identityStrategy": {
+          "enum": [
+            "inherit",
+            "selected",
+            "none"
+          ]
+        },
+        "version": {
+          "type": "number"
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "isDefault": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "number"
+        },
+        "deletedAt": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "name",
+        "description",
+        "category",
+        "instruction",
+        "preserve",
+        "change",
+        "variables",
+        "mode",
+        "count",
+        "ratio",
+        "identityStrategy",
+        "version",
+        "sortOrder",
+        "isDefault",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "req_ModificationReference_122": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "assetId": {
+          "type": "string"
+        },
+        "instruction": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "assetId",
+        "instruction"
+      ]
+    },
+    "req_FaceEditChange_124": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "enum": [
+            "alar_width",
+            "bridge_width",
+            "jaw_angle",
+            "chin_length",
+            "eyelid_fold",
+            "eye_length",
+            "cupid_bow",
+            "cheek_volume"
+          ]
+        },
+        "direction": {
+          "enum": [
+            "less",
+            "more",
+            "soften",
+            "define"
+          ]
+        },
+        "strength": {
+          "enum": [
+            "light",
+            "medium",
+            "strong"
+          ]
+        }
+      },
+      "required": [
+        "field",
+        "direction",
+        "strength"
+      ]
+    },
+    "req_FaceEdit_123": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "subject": {
+          "type": "string"
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/req_FaceEditChange_124"
+          }
+        }
+      },
+      "required": [
+        "subject",
+        "changes"
+      ]
+    },
+    "req_CreateRequest_0": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reverseMode": {
+          "const": "professional"
+        },
+        "editArtStyle": {
+          "$ref": "#/$defs/req_ParameterBlock_1"
+        },
+        "artStyleApproval": {
+          "type": "string"
+        },
+        "storyboard": {
+          "$ref": "#/$defs/req_StoryboardPlan_105"
+        },
+        "storyboardShotIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "inheritStoryboardParameters": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "inheritSceneEffectBinding": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "evolink": {
+          "$ref": "#/$defs/req_EvolinkOptions_113"
+        },
+        "provider": {
+          "enum": [
+            "codex",
+            "chatgpt",
+            "evolink"
+          ]
+        },
+        "inputs": {
+          "$ref": "#/$defs/req_GenerationInputs_114"
+        },
+        "kind": {
+          "const": "generate"
+        },
+        "sourceId": {
+          "type": "string"
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "characterId": {
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "prompt",
+            "reference"
+          ]
+        },
+        "ratio": {
+          "enum": [
+            "1:1",
+            "3:4",
+            "4:3",
+            "9:16",
+            "16:9",
+            "auto"
+          ]
+        },
+        "count": {
+          "type": "number"
+        },
+        "batch": {
+          "enum": [
+            "variants",
+            "series"
+          ]
+        },
+        "templateId": {
+          "type": "string"
+        },
+        "templateOverride": {
+          "$ref": "#/$defs/req_Template_115"
+        },
+        "reverseTemplateId": {
+          "type": "string"
+        },
+        "variables": {
+          "$ref": "#/$defs/req_Record_4"
+        },
+        "parentCreationId": {
+          "type": "string"
+        },
+        "referenceChoice": {
+          "enum": [
+            "current",
+            "initial"
+          ]
+        },
+        "preserve": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "forceNew": {
+          "enum": [
+            false,
+            true
+          ]
+        },
+        "operation": {
+          "enum": [
+            "create",
+            "edit"
+          ]
+        },
+        "preserveFrom": {
+          "$ref": "#/$defs/req_PreserveSelection_121"
+        },
+        "modifications": {
+          "type": "string"
+        },
+        "modificationReferences": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/req_ModificationReference_122"
+          }
+        },
+        "faceEdit": {
+          "$ref": "#/$defs/req_FaceEdit_123"
+        }
+      },
+      "required": [
+        "kind"
       ]
     }
   }

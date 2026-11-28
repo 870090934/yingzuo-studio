@@ -3153,7 +3153,23 @@
             "ordinal": 1,
             "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
           }
-        ]
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 1,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          }
+        }
       }
     }
   },
@@ -3204,12 +3220,28 @@
                 "ordinal": 1,
                 "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
               }
-            ]
+            ],
+            "request": {
+              "kind": "generate",
+              "sourceId": "asset-X",
+              "mode": "reference",
+              "count": 1,
+              "inputs": {
+                "source": true,
+                "identity": false,
+                "recipe": true,
+                "includePanelPrompt": true,
+                "useExtraPrompt": false,
+                "decompose": false,
+                "white": false,
+                "sketch": false
+              }
+            }
           },
           "authorityDomain": "fixture-workbench",
           "authorityRevision": 1,
           "sourceDigest": "06048f8eb412a8e39adc9dbc0a2d85c3716d1fcc60ad8b5383f2c28eaa6b7c6f",
-          "requestDigest": "e7fc1d3ffdb6d5cb44a8f6b6b0f95ff4d3a59a1058df7903207390314fb9531f",
+          "requestDigest": "d4488dbc5a1e196d3eb4007e755476c6c1b76e17f766eb4f9224246cf2c3bbcb",
           "perShot": [
             {
               "shotId": null,
@@ -3233,8 +3265,10 @@
           ],
           "key": {
             "bindingId": "ticket-prepare",
-            "bindingDigest": "67756075d94f0908024a2b249950dcd0ba2b9d00fc18334ef79e53c68bf51b5f"
-          }
+            "bindingDigest": "c7420aa19d9a53e6ee9fc0121bf8a5e19affd66767e8e703a2a8957fe19b569c"
+          },
+          "requestFormat": "create-request-v1",
+          "effectiveRequestDigest": "7afc092d1190c3ab0ebebe429b8004ddcb3fac75aabb4209d19d869c9489f3b5"
         }
       }
     }
@@ -3253,7 +3287,7 @@
       "operationId": "op-prepare",
       "executionBinding": {
         "bindingId": "ticket-prepare",
-        "bindingDigest": "67756075d94f0908024a2b249950dcd0ba2b9d00fc18334ef79e53c68bf51b5f"
+        "bindingDigest": "c7420aa19d9a53e6ee9fc0121bf8a5e19affd66767e8e703a2a8957fe19b569c"
       },
       "action": "prepare",
       "selection": {
@@ -3286,7 +3320,23 @@
             "ordinal": 1,
             "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
           }
-        ]
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 1,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          }
+        }
       },
       "generateAfter": false
     }
@@ -3302,7 +3352,7 @@
         "operationId": "op-prepare",
         "executionBinding": {
           "bindingId": "ticket-prepare",
-          "bindingDigest": "67756075d94f0908024a2b249950dcd0ba2b9d00fc18334ef79e53c68bf51b5f"
+          "bindingDigest": "c7420aa19d9a53e6ee9fc0121bf8a5e19affd66767e8e703a2a8957fe19b569c"
         },
         "action": "prepare",
         "draftId": "draft-1",
@@ -3329,7 +3379,7 @@
           "operationId": "op-prepare",
           "executionBinding": {
             "bindingId": "ticket-prepare",
-            "bindingDigest": "67756075d94f0908024a2b249950dcd0ba2b9d00fc18334ef79e53c68bf51b5f"
+            "bindingDigest": "c7420aa19d9a53e6ee9fc0121bf8a5e19affd66767e8e703a2a8957fe19b569c"
           },
           "action": "prepare",
           "draftId": "draft-1",
@@ -3398,7 +3448,23 @@
             "ordinal": 1,
             "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
           }
-        ]
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 1,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          }
+        }
       }
     }
   },
@@ -3460,12 +3526,28 @@
                 "ordinal": 1,
                 "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
               }
-            ]
+            ],
+            "request": {
+              "kind": "generate",
+              "sourceId": "asset-X",
+              "mode": "reference",
+              "count": 1,
+              "inputs": {
+                "source": true,
+                "identity": false,
+                "recipe": true,
+                "includePanelPrompt": true,
+                "useExtraPrompt": false,
+                "decompose": false,
+                "white": false,
+                "sketch": false
+              }
+            }
           },
           "authorityDomain": "fixture-workbench",
           "authorityRevision": 1,
           "sourceDigest": "06048f8eb412a8e39adc9dbc0a2d85c3716d1fcc60ad8b5383f2c28eaa6b7c6f",
-          "requestDigest": "0f05f8391037079e0d3001b9ed227ce70fae9fa483ac6913304393b4be5d2e19",
+          "requestDigest": "d4488dbc5a1e196d3eb4007e755476c6c1b76e17f766eb4f9224246cf2c3bbcb",
           "perShot": [
             {
               "shotId": null,
@@ -3511,8 +3593,10 @@
           ],
           "key": {
             "bindingId": "ticket-pipeline",
-            "bindingDigest": "45fa0a410af1882be178e78d82ac1fd4b80fae4467043cfb708bfb9abc1bebf9"
-          }
+            "bindingDigest": "54118e15fc376f0ccf8da36e229f66d1c05206db2e1c756bbf7bc932fb2708ee"
+          },
+          "requestFormat": "create-request-v1",
+          "effectiveRequestDigest": "13f4e99434dd5f8b48f7f95d15c2e438ea3693a4ae55d7cf3563652a3031648c"
         }
       }
     }
@@ -3531,7 +3615,7 @@
       "operationId": "op-pipeline",
       "executionBinding": {
         "bindingId": "ticket-pipeline",
-        "bindingDigest": "45fa0a410af1882be178e78d82ac1fd4b80fae4467043cfb708bfb9abc1bebf9"
+        "bindingDigest": "54118e15fc376f0ccf8da36e229f66d1c05206db2e1c756bbf7bc932fb2708ee"
       },
       "action": "pipeline",
       "selection": {
@@ -3575,7 +3659,23 @@
             "ordinal": 1,
             "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
           }
-        ]
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 1,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          }
+        }
       },
       "generateAfter": true
     }
@@ -3591,7 +3691,7 @@
         "operationId": "op-pipeline",
         "executionBinding": {
           "bindingId": "ticket-pipeline",
-          "bindingDigest": "45fa0a410af1882be178e78d82ac1fd4b80fae4467043cfb708bfb9abc1bebf9"
+          "bindingDigest": "54118e15fc376f0ccf8da36e229f66d1c05206db2e1c756bbf7bc932fb2708ee"
         },
         "action": "pipeline",
         "draftId": "draft-1",
@@ -3620,7 +3720,7 @@
           "operationId": "op-pipeline",
           "executionBinding": {
             "bindingId": "ticket-pipeline",
-            "bindingDigest": "45fa0a410af1882be178e78d82ac1fd4b80fae4467043cfb708bfb9abc1bebf9"
+            "bindingDigest": "54118e15fc376f0ccf8da36e229f66d1c05206db2e1c756bbf7bc932fb2708ee"
           },
           "action": "pipeline",
           "draftId": "draft-1",
@@ -3683,7 +3783,62 @@
             "ordinal": 1,
             "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
           }
-        ]
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "1:1",
+          "batch": "series",
+          "storyboardShotIds": [
+            "shot-B",
+            "shot-C"
+          ],
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
       }
     }
   },
@@ -3737,12 +3892,67 @@
                 "ordinal": 1,
                 "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
               }
-            ]
+            ],
+            "request": {
+              "kind": "generate",
+              "sourceId": "asset-X",
+              "mode": "reference",
+              "count": 2,
+              "inputs": {
+                "source": true,
+                "identity": false,
+                "recipe": true,
+                "includePanelPrompt": true,
+                "useExtraPrompt": false,
+                "decompose": false,
+                "white": false,
+                "sketch": false
+              },
+              "ratio": "1:1",
+              "batch": "series",
+              "storyboardShotIds": [
+                "shot-B",
+                "shot-C"
+              ],
+              "storyboard": {
+                "schema": 1,
+                "id": "plan-S",
+                "revision": 3,
+                "brief": {
+                  "name": "合成测试",
+                  "theme": "静物",
+                  "ratioLocked": false,
+                  "facts": {}
+                },
+                "shots": [
+                  {
+                    "id": "shot-B",
+                    "purpose": "静物",
+                    "camera": "固定",
+                    "performance": "静止",
+                    "focus": "主体",
+                    "continuity": "同场",
+                    "exceptions": {},
+                    "omit": []
+                  },
+                  {
+                    "id": "shot-C",
+                    "purpose": "静物",
+                    "camera": "固定",
+                    "performance": "静止",
+                    "focus": "主体",
+                    "continuity": "同场",
+                    "exceptions": {},
+                    "omit": []
+                  }
+                ]
+              }
+            }
           },
           "authorityDomain": "fixture-workbench",
           "authorityRevision": 1,
           "sourceDigest": "06048f8eb412a8e39adc9dbc0a2d85c3716d1fcc60ad8b5383f2c28eaa6b7c6f",
-          "requestDigest": "c6f425da9d960d535acdb70997a12ea60e48fe5d79519c40e0f916a2a7f91f11",
+          "requestDigest": "4f69f3da3ffe1038263647e542ba71eb131729677478af319d2f2c4cf2088748",
           "perShot": [
             {
               "shotId": "shot-B",
@@ -3771,8 +3981,10 @@
           ],
           "key": {
             "bindingId": "ticket-generate",
-            "bindingDigest": "422361b5405c372a877d341bde9ebcb319b888fed23fa6c9d1605b6c0061e012"
-          }
+            "bindingDigest": "ffa6bedacc67eb28a7e0144aa780933efef4b6eed19d6687c52ba67c2a523378"
+          },
+          "requestFormat": "create-request-v1",
+          "effectiveRequestDigest": "846f4929609ee3bbdcdd685a9ffed3d193814543910298da35a439ae2ec90d4b"
         }
       }
     }
@@ -3793,7 +4005,7 @@
       "operationId": "op-generate",
       "executionBinding": {
         "bindingId": "ticket-generate",
-        "bindingDigest": "422361b5405c372a877d341bde9ebcb319b888fed23fa6c9d1605b6c0061e012"
+        "bindingDigest": "ffa6bedacc67eb28a7e0144aa780933efef4b6eed19d6687c52ba67c2a523378"
       },
       "action": "generate",
       "selection": {
@@ -3827,7 +4039,62 @@
             "ordinal": 1,
             "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
           }
-        ]
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "1:1",
+          "batch": "series",
+          "storyboardShotIds": [
+            "shot-B",
+            "shot-C"
+          ],
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
       }
     }
   },
@@ -3842,7 +4109,7 @@
         "operationId": "op-generate",
         "executionBinding": {
           "bindingId": "ticket-generate",
-          "bindingDigest": "422361b5405c372a877d341bde9ebcb319b888fed23fa6c9d1605b6c0061e012"
+          "bindingDigest": "ffa6bedacc67eb28a7e0144aa780933efef4b6eed19d6687c52ba67c2a523378"
         },
         "action": "generate",
         "draftId": "draft-S",
@@ -3872,7 +4139,7 @@
           "operationId": "op-generate",
           "executionBinding": {
             "bindingId": "ticket-generate",
-            "bindingDigest": "422361b5405c372a877d341bde9ebcb319b888fed23fa6c9d1605b6c0061e012"
+            "bindingDigest": "ffa6bedacc67eb28a7e0144aa780933efef4b6eed19d6687c52ba67c2a523378"
           },
           "action": "generate",
           "draftId": "draft-S",
@@ -3976,7 +4243,62 @@
                 "ordinal": 1,
                 "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
               }
-            ]
+            ],
+            "request": {
+              "kind": "generate",
+              "sourceId": "asset-X",
+              "mode": "reference",
+              "count": 2,
+              "inputs": {
+                "source": true,
+                "identity": false,
+                "recipe": true,
+                "includePanelPrompt": true,
+                "useExtraPrompt": false,
+                "decompose": false,
+                "white": false,
+                "sketch": false
+              },
+              "ratio": "1:1",
+              "batch": "series",
+              "storyboardShotIds": [
+                "shot-B",
+                "shot-C"
+              ],
+              "storyboard": {
+                "schema": 1,
+                "id": "plan-S",
+                "revision": 3,
+                "brief": {
+                  "name": "合成测试",
+                  "theme": "静物",
+                  "ratioLocked": false,
+                  "facts": {}
+                },
+                "shots": [
+                  {
+                    "id": "shot-B",
+                    "purpose": "静物",
+                    "camera": "固定",
+                    "performance": "静止",
+                    "focus": "主体",
+                    "continuity": "同场",
+                    "exceptions": {},
+                    "omit": []
+                  },
+                  {
+                    "id": "shot-C",
+                    "purpose": "静物",
+                    "camera": "固定",
+                    "performance": "静止",
+                    "focus": "主体",
+                    "continuity": "同场",
+                    "exceptions": {},
+                    "omit": []
+                  }
+                ]
+              }
+            }
           },
           "authorityDomain": "fixture-workbench",
           "authorityRevision": 1,
@@ -4010,7 +4332,7 @@
           ],
           "key": {
             "bindingId": "ticket-generate",
-            "bindingDigest": "422361b5405c372a877d341bde9ebcb319b888fed23fa6c9d1605b6c0061e012"
+            "bindingDigest": "ffa6bedacc67eb28a7e0144aa780933efef4b6eed19d6687c52ba67c2a523378"
           }
         }
       }
@@ -4030,7 +4352,7 @@
       "operationId": "op-pipeline",
       "executionBinding": {
         "bindingId": "ticket-pipeline",
-        "bindingDigest": "45fa0a410af1882be178e78d82ac1fd4b80fae4467043cfb708bfb9abc1bebf9"
+        "bindingDigest": "54118e15fc376f0ccf8da36e229f66d1c05206db2e1c756bbf7bc932fb2708ee"
       },
       "action": "pipeline",
       "selection": {
@@ -4074,7 +4396,23 @@
             "ordinal": 1,
             "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
           }
-        ]
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 1,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          }
+        }
       },
       "generateAfter": false
     }
@@ -4095,7 +4433,7 @@
       "operationId": "op-generate",
       "executionBinding": {
         "bindingId": "ticket-generate",
-        "bindingDigest": "422361b5405c372a877d341bde9ebcb319b888fed23fa6c9d1605b6c0061e012"
+        "bindingDigest": "ffa6bedacc67eb28a7e0144aa780933efef4b6eed19d6687c52ba67c2a523378"
       },
       "action": "generate",
       "selection": {
@@ -4128,7 +4466,23 @@
             "ordinal": 1,
             "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
           }
-        ]
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 1,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          }
+        }
       }
     }
   },
@@ -4178,7 +4532,62 @@
             "ordinal": 1,
             "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
           }
-        ]
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "1:1",
+          "batch": "series",
+          "storyboardShotIds": [
+            "shot-B",
+            "shot-C"
+          ],
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
       }
     }
   },
@@ -4198,7 +4607,7 @@
       "operationId": "op-generate",
       "executionBinding": {
         "bindingId": "ticket-generate",
-        "bindingDigest": "422361b5405c372a877d341bde9ebcb319b888fed23fa6c9d1605b6c0061e012"
+        "bindingDigest": "ffa6bedacc67eb28a7e0144aa780933efef4b6eed19d6687c52ba67c2a523378"
       },
       "action": "generate",
       "selection": {
@@ -4232,7 +4641,62 @@
             "ordinal": 1,
             "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
           }
-        ]
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "1:1",
+          "batch": "series",
+          "storyboardShotIds": [
+            "shot-B",
+            "shot-C"
+          ],
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
       },
       "paidAuthorized": true
     }
@@ -4253,7 +4717,7 @@
       "operationId": "op-generate",
       "executionBinding": {
         "bindingId": "ticket-generate",
-        "bindingDigest": "422361b5405c372a877d341bde9ebcb319b888fed23fa6c9d1605b6c0061e012"
+        "bindingDigest": "ffa6bedacc67eb28a7e0144aa780933efef4b6eed19d6687c52ba67c2a523378"
       },
       "action": "generate",
       "selection": {
@@ -4287,7 +4751,62 @@
             "ordinal": 1,
             "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
           }
-        ]
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "1:1",
+          "batch": "series",
+          "storyboardShotIds": [
+            "shot-C",
+            "shot-B"
+          ],
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
       }
     }
   },
@@ -4307,7 +4826,7 @@
       "operationId": "op-generate",
       "executionBinding": {
         "bindingId": "ticket-generate",
-        "bindingDigest": "422361b5405c372a877d341bde9ebcb319b888fed23fa6c9d1605b6c0061e012"
+        "bindingDigest": "ffa6bedacc67eb28a7e0144aa780933efef4b6eed19d6687c52ba67c2a523378"
       },
       "action": "generate",
       "selection": {
@@ -4341,7 +4860,62 @@
             "ordinal": 1,
             "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
           }
-        ]
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "1:1",
+          "batch": "series",
+          "storyboardShotIds": [
+            "shot-B",
+            "shot-C"
+          ],
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
       }
     }
   },
@@ -4361,7 +4935,7 @@
       "operationId": "op-generate",
       "executionBinding": {
         "bindingId": "ticket-generate",
-        "bindingDigest": "422361b5405c372a877d341bde9ebcb319b888fed23fa6c9d1605b6c0061e012"
+        "bindingDigest": "ffa6bedacc67eb28a7e0144aa780933efef4b6eed19d6687c52ba67c2a523378"
       },
       "action": "generate",
       "selection": {
@@ -4395,7 +4969,62 @@
             "ordinal": 1,
             "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
           }
-        ]
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": false,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "1:1",
+          "batch": "series",
+          "storyboardShotIds": [
+            "shot-B",
+            "shot-C"
+          ],
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
       }
     }
   },
@@ -4444,12 +5073,67 @@
             "ordinal": 1,
             "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
           }
-        ]
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "1:1",
+          "batch": "series",
+          "storyboardShotIds": [
+            "shot-B",
+            "shot-C"
+          ],
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
       },
       "authorityDomain": "fixture-workbench",
       "authorityRevision": 1,
       "sourceDigest": "06048f8eb412a8e39adc9dbc0a2d85c3716d1fcc60ad8b5383f2c28eaa6b7c6f",
-      "requestDigest": "c6f425da9d960d535acdb70997a12ea60e48fe5d79519c40e0f916a2a7f91f11",
+      "requestDigest": "4f69f3da3ffe1038263647e542ba71eb131729677478af319d2f2c4cf2088748",
       "perShot": [
         {
           "shotId": "shot-B",
@@ -4485,8 +5169,10 @@
       ],
       "key": {
         "bindingId": "alt-bounded",
-        "bindingDigest": "67f24e2712d3b23275c455c88eb09d7d481947ca4770c4b6143ebdb8d65a4f8c"
-      }
+        "bindingDigest": "c8335fd7b1596cd073381b4f627b0e009412063e0673fdb302d89e0297200f15"
+      },
+      "requestFormat": "create-request-v1",
+      "effectiveRequestDigest": "846f4929609ee3bbdcdd685a9ffed3d193814543910298da35a439ae2ec90d4b"
     }
   },
   {
@@ -4535,7 +5221,1361 @@
             "ordinal": 1,
             "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
           }
-        ]
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "1:1",
+          "batch": "series",
+          "storyboardShotIds": [
+            "shot-A",
+            "shot-C"
+          ],
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "generate-preview-ratio-34",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "previewExecution",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-generate",
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-B",
+          "shot-C"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "3:4",
+          "batch": "series",
+          "storyboardShotIds": [
+            "shot-B",
+            "shot-C"
+          ],
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "generate-submit-ratio-34",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "job.create",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-generate",
+      "executionBinding": {
+        "bindingId": "ticket-generate",
+        "bindingDigest": "ffa6bedacc67eb28a7e0144aa780933efef4b6eed19d6687c52ba67c2a523378"
+      },
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-B",
+          "shot-C"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "3:4",
+          "batch": "series",
+          "storyboardShotIds": [
+            "shot-B",
+            "shot-C"
+          ],
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "changed-batch",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "job.create",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-generate",
+      "executionBinding": {
+        "bindingId": "ticket-generate",
+        "bindingDigest": "ffa6bedacc67eb28a7e0144aa780933efef4b6eed19d6687c52ba67c2a523378"
+      },
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-B",
+          "shot-C"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "1:1",
+          "batch": "variants",
+          "storyboardShotIds": [
+            "shot-B",
+            "shot-C"
+          ],
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "changed-variables",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "job.create",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-generate",
+      "executionBinding": {
+        "bindingId": "ticket-generate",
+        "bindingDigest": "ffa6bedacc67eb28a7e0144aa780933efef4b6eed19d6687c52ba67c2a523378"
+      },
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-B",
+          "shot-C"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "1:1",
+          "batch": "series",
+          "storyboardShotIds": [
+            "shot-B",
+            "shot-C"
+          ],
+          "variables": {
+            "season": "秋"
+          },
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "changed-evolink",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "job.create",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-generate",
+      "executionBinding": {
+        "bindingId": "ticket-generate",
+        "bindingDigest": "ffa6bedacc67eb28a7e0144aa780933efef4b6eed19d6687c52ba67c2a523378"
+      },
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-B",
+          "shot-C"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "1:1",
+          "batch": "series",
+          "storyboardShotIds": [
+            "shot-B",
+            "shot-C"
+          ],
+          "evolink": {
+            "model": "gpt-image-2",
+            "resolution": "4K",
+            "quality": "high"
+          },
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "changed-forceNew",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "job.create",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-generate",
+      "executionBinding": {
+        "bindingId": "ticket-generate",
+        "bindingDigest": "ffa6bedacc67eb28a7e0144aa780933efef4b6eed19d6687c52ba67c2a523378"
+      },
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-B",
+          "shot-C"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "1:1",
+          "batch": "series",
+          "storyboardShotIds": [
+            "shot-B",
+            "shot-C"
+          ],
+          "forceNew": false,
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "invalid-raw-ratio",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "previewExecution",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-generate",
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-B",
+          "shot-C"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "2:1",
+          "batch": "series",
+          "storyboardShotIds": [
+            "shot-B",
+            "shot-C"
+          ],
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "invalid-raw-forceNew",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "previewExecution",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-generate",
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-B",
+          "shot-C"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "1:1",
+          "batch": "series",
+          "storyboardShotIds": [
+            "shot-B",
+            "shot-C"
+          ],
+          "forceNew": null,
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "invalid-raw-unmappedOverride",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "previewExecution",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-generate",
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-B",
+          "shot-C"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "1:1",
+          "batch": "series",
+          "storyboardShotIds": [
+            "shot-B",
+            "shot-C"
+          ],
+          "unmappedOverride": "x",
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "invalid-raw-batch",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "previewExecution",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-generate",
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-B",
+          "shot-C"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "1:1",
+          "batch": "unknown",
+          "storyboardShotIds": [
+            "shot-B",
+            "shot-C"
+          ],
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "frozenImages-metadata-granted",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "readEvidence",
+      "ok": true,
+      "result": {
+        "projection": "historyOnly",
+        "fields": {
+          "frozenImages": {
+            "state": "partial",
+            "value": [
+              {
+                "assetId": "identity-X",
+                "role": "identity",
+                "ordinal": 2
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "frozenImages-private-position",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "readEvidence",
+      "ok": true,
+      "result": {
+        "projection": "historyOnly",
+        "fields": {
+          "frozenImages": {
+            "state": "denied"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "frozenImages-denied-rows",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "readEvidence",
+      "ok": true,
+      "result": {
+        "projection": "historyOnly",
+        "fields": {
+          "frozenImages": {
+            "state": "denied",
+            "value": [
+              {
+                "assetId": "identity-X",
+                "role": "identity",
+                "ordinal": 2
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "frozenImages-denied-count",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "readEvidence",
+      "ok": true,
+      "result": {
+        "projection": "historyOnly",
+        "fields": {
+          "frozenImages": {
+            "state": "denied",
+            "total": 2
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "frozenImages-leaking-hash",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "readEvidence",
+      "ok": true,
+      "result": {
+        "projection": "historyOnly",
+        "fields": {
+          "frozenImages": {
+            "state": "known",
+            "value": [
+              {
+                "assetId": "identity-X",
+                "role": "identity",
+                "ordinal": 2,
+                "bytesSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "sentImages-metadata-granted",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "readEvidence",
+      "ok": true,
+      "result": {
+        "projection": "historyOnly",
+        "fields": {
+          "sentImages": {
+            "state": "partial",
+            "value": [
+              {
+                "assetId": "identity-X",
+                "role": "identity",
+                "ordinal": 2
+              }
+            ],
+            "evidenceRef": "ev-visible"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "sentImages-private-position",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "readEvidence",
+      "ok": true,
+      "result": {
+        "projection": "historyOnly",
+        "fields": {
+          "sentImages": {
+            "state": "denied"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "sentImages-denied-rows",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "readEvidence",
+      "ok": true,
+      "result": {
+        "projection": "historyOnly",
+        "fields": {
+          "sentImages": {
+            "state": "denied",
+            "value": [
+              {
+                "assetId": "identity-X",
+                "role": "identity",
+                "ordinal": 2
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "sentImages-denied-count",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "readEvidence",
+      "ok": true,
+      "result": {
+        "projection": "historyOnly",
+        "fields": {
+          "sentImages": {
+            "state": "denied",
+            "total": 2
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "sentImages-leaking-hash",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "readEvidence",
+      "ok": true,
+      "result": {
+        "projection": "historyOnly",
+        "fields": {
+          "sentImages": {
+            "state": "partial",
+            "value": [
+              {
+                "assetId": "identity-X",
+                "role": "identity",
+                "ordinal": 2,
+                "bytesSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+              }
+            ],
+            "evidenceRef": "ev-visible"
+          }
+        }
       }
     }
   }

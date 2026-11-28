@@ -1,6 +1,7 @@
 """Reference checks for synthetic contract examples. No storage, product imports or network."""
 import copy
 import hashlib
+from execution_intent import fingerprint, effective_input, release_dependency
 import json
 from pathlib import Path
 
@@ -46,7 +47,15 @@ def admission(command, changes):
     purposes = changes.get("purposes", [stage["permissionPurpose"] for stage in basis["stages"]])
     if any(stage["permissionPurpose"] not in purposes for stage in basis["stages"]):
         return "DENIED", []
+    host = copy.deepcopy(fixtures["executionHost"][action])
+    for field, patch in changes.get("hostChanges", {}).items():
+        if isinstance(patch, dict):
+            host[field].update(patch)
+        else:
+            host[field] = patch
     checks = (
+        fingerprint("raw-v1", call["selection"]["request"]) == basis["requestDigest"],
+        fingerprint("effective-v1", effective_input(call, host)) == basis["effectiveRequestDigest"],
         call["executionBinding"] == basis["key"],
         changes.get("consumeAs", call["operationId"]) == basis["operationId"],
         call["draftId"] == basis["draftId"],
@@ -71,9 +80,9 @@ def admission(command, changes):
 
 for action in ("prepare", "pipeline", "generate"):
     basis = wire[action + "-ticket"]["result"]["basis"]
-    assert basis["requestDigest"] == digest(wire[action + "-preview"])
+    assert basis["requestDigest"] == fingerprint("raw-v1", basis["selection"]["request"])
     body = {k: v for k, v in basis.items() if k != "key"}
-    assert basis["key"]["bindingDigest"] == digest({**body, "bindingId": basis["key"]["bindingId"]})
+    assert basis["key"]["bindingDigest"] == fingerprint("binding-v1", {**body, "bindingId": basis["key"]["bindingId"]})
     assert [s["shotId"] for s in basis["perShot"]] == (basis["selection"]["shotIds"] or [None])
     assert wire[action + "-lookup"]["result"]["receipt"] == wire[action + "-receipt"]["result"]
     assert [(s["stageId"], s["route"], s["model"]) for s in basis["stages"]] == [
@@ -85,26 +94,48 @@ for case in fixtures["execution"]:
     assert bool(new_jobs) == (result == "NEW"), case["case"]
 
 
-def actual_images(ctx):
-    request, frozen, attempt, proof = (ctx[k] for k in ("request", "frozen", "attempt", "proof"))
-    if not (request["jobId"] == frozen["jobId"] == attempt["jobId"] == proof["jobId"]
-            and request["attemptId"] == attempt["attemptId"] == proof["attemptId"]
-            and attempt["channel"] == proof["channel"]
-            and proof["receiptId"] and proof["receiptId"] == attempt["receiptId"]):
-        return "UNKNOWN", []
-    allowed = set(ctx["allowed"])
-    visible = [a for a in proof["orderedAssets"] if a["assetId"] in allowed]
-    if not visible and proof["orderedAssets"]:
+def project_images(ctx, field):
+    permitted = set(ctx.get("metadataGrants", {}).get(field, []))
+    # The registered wire representation requires asset ID, role, original ordinal
+    # and an array (whose length is observable). Sent evidence needs a proof handle.
+    required = {"ordinal", "role", "count", "coverage"}
+    if field == "sentImages":
+        required.add("evidenceRef")
+    if not required <= permitted or not ctx["allowed"]:
         return "DENIED", []
-    # A real difference may be reported for visible rows only. A mismatch is not proof of the planned item.
-    planned = {a["ordinal"]: a for a in frozen["orderedAssets"]}
+    request, frozen = ctx["request"], ctx["frozen"]
+    if request["jobId"] != frozen["jobId"]:
+        return "UNKNOWN", []
+    actual = frozen
+    if field == "sentImages":
+        attempt, proof = ctx["attempt"], ctx["proof"]
+        if not (request["jobId"] == attempt["jobId"] == proof["jobId"]
+                and request["attemptId"] == attempt["attemptId"] == proof["attemptId"]
+                and attempt["channel"] == proof["channel"]
+                and proof["receiptId"] and proof["receiptId"] == attempt["receiptId"]):
+            return "UNKNOWN", []
+        actual = proof
+    allowed = set(ctx["allowed"])
+    visible = [a for a in actual["orderedAssets"] if a["assetId"] in allowed]
+    if not visible and actual["orderedAssets"]:
+        return "DENIED", []
+    # Preserve relative order, never leave placeholders. Original positions are
+    # disclosed only under the separate ordinal grant. Hashes remain internal.
+    rows = [{k: a[k] for k in ("assetId", "role", "ordinal")} for a in visible]
+    if field == "frozenImages":
+        return ("PARTIAL" if len(visible) < len(actual["orderedAssets"]) else "KNOWN"), rows
+    planned = {a["ordinal"]: a for a in frozen["orderedAssets"] if a["assetId"] in allowed}
     if any(planned.get(a["ordinal"]) != a for a in visible):
-        return "MISMATCH", visible
+        return "MISMATCH", rows
     if [a["ordinal"] for a in visible] != sorted(a["ordinal"] for a in visible):
-        return "MISMATCH", visible
-    if len(visible) != len(proof["orderedAssets"]) or not proof.get("complete", True):
-        return "PARTIAL", visible
-    return ("VERIFIED" if proof["orderedAssets"] == frozen["orderedAssets"] else "MISMATCH"), visible
+        return "MISMATCH", rows
+    if not actual.get("complete", True) or len(visible) < len(actual["orderedAssets"]):
+        return "PARTIAL", rows
+    return ("VERIFIED" if len(visible) == len(planned) else "MISMATCH"), rows
+
+
+def actual_images(ctx):
+    return project_images(ctx, "sentImages")
 
 
 fee = wire["synthetic-quoted-basis"]["stages"][0]["fee"]
@@ -124,6 +155,7 @@ for case in fixtures["feeCases"]:
 
 for case in fixtures["history"]:
     ctx = copy.deepcopy(fixtures["historyBasis"])
+    ctx["metadataGrants"] = fixtures["historyCaseMetadata"]
     if case["at"] == "rights":
         ctx.update(case["patch"])
     else:
@@ -134,3 +166,35 @@ for case in fixtures["history"]:
     assert state not in ("UNKNOWN", "DENIED") or not rows
 assert set(wire["readEvidence-reply"]["result"]["fields"]) == set(wire["readEvidence"]["fields"])
 print(f"Execution {len(fixtures['execution'])}, fee {len(fixtures['feeCases'])}, historical attempt/permission {len(fixtures['history'])}: reference checks passed (no product execution).")
+
+for case in fixtures["imageProjectionCases"]:
+    ctx = copy.deepcopy(fixtures["historyBasis"])
+    ctx["allowed"] = case["allowed"]
+    ctx["metadataGrants"] = {case["field"]: case["grants"]}
+    state, rows = project_images(ctx, case["field"])
+    assert (state, rows) == (case["expected"], case["rows"]), case
+    if state == "DENIED":
+        # The wire witness has exactly one key, including for frozen history.
+        witness = wire[case["field"] + "-private-position"]["result"]["fields"][case["field"]]
+        assert witness == {"state": "denied"}
+    else:
+        assert wire[case["field"] + "-metadata-granted"]["result"]["fields"][case["field"]]["value"] == rows
+for field in ("frozenImages", "sentImages"):
+    ctx = copy.deepcopy(fixtures["historyBasis"])
+    ctx["allowed"] = ["identity-X"]  # Reviewer's unchanged source of authority, no ordinal grant.
+    assert project_images(ctx, field) == ("DENIED", [])
+for case in fixtures["canonicalVectors"]:
+    assert fingerprint("raw-v1", case["value"]) == case["fingerprint"]
+assert fingerprint("raw-v1", {"b": 1, "a": -0.0}) == fingerprint("raw-v1", {"a": 0, "b": 1.0})
+assert fingerprint("raw-v1", ["a", "b"]) != fingerprint("raw-v1", ["b", "a"])
+assert fingerprint("raw-v1", {}) != fingerprint("raw-v1", {"forceNew": False})
+for name, path, changed, expected in fixtures["dependencyRelease"]["cases"]:
+    ctx = copy.deepcopy(fixtures["dependencyRelease"])
+    target = ctx
+    for key in path[:-1]:
+        target = target[key]
+    if path:
+        target[path[-1]] = changed
+    state, released = release_dependency(ctx["plan"], ctx["jobs"], ctx["material"], ctx["candidate"], ctx.get("authorized", True))
+    assert state == expected and released == (["final-1"] if expected == "RELEASE" else []), name
+print(f"Metadata projections {len(fixtures['imageProjectionCases'])}, canonical vectors {len(fixtures['canonicalVectors'])}, dependency releases {len(fixtures['dependencyRelease']['cases'])}: passed.")

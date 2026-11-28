@@ -178,6 +178,87 @@
       "command": "legacy-create",
       "observations": {},
       "expected": "LEGACY_PATH"
+    },
+    {
+      "case": "generate-submit-ratio-34",
+      "command": "generate-submit-ratio-34",
+      "observations": {},
+      "expected": "STALE_PREFLIGHT"
+    },
+    {
+      "case": "changed-batch",
+      "command": "changed-batch",
+      "observations": {},
+      "expected": "STALE_PREFLIGHT"
+    },
+    {
+      "case": "changed-variables",
+      "command": "changed-variables",
+      "observations": {},
+      "expected": "STALE_PREFLIGHT"
+    },
+    {
+      "case": "changed-evolink",
+      "command": "changed-evolink",
+      "observations": {},
+      "expected": "STALE_PREFLIGHT"
+    },
+    {
+      "case": "changed-forceNew",
+      "command": "changed-forceNew",
+      "observations": {},
+      "expected": "STALE_PREFLIGHT"
+    },
+    {
+      "case": "default-ratio",
+      "command": "pipeline-submit",
+      "observations": {
+        "hostChanges": {
+          "defaults": {
+            "ratio": "3:4"
+          }
+        }
+      },
+      "expected": "STALE_PREFLIGHT"
+    },
+    {
+      "case": "stage-revision",
+      "command": "pipeline-submit",
+      "observations": {
+        "hostChanges": {
+          "owners": {
+            "routeRevision": 2
+          }
+        }
+      },
+      "expected": "STALE_PREFLIGHT"
+    },
+    {
+      "case": "changed-slot",
+      "command": "pipeline-submit",
+      "observations": {
+        "hostChanges": {
+          "dependencySlots": [
+            "white",
+            "reverse"
+          ]
+        }
+      },
+      "expected": "STALE_PREFLIGHT"
+    },
+    {
+      "case": "same-request-changed-preparation-declaration",
+      "command": "pipeline-submit",
+      "observations": {
+        "hostChanges": {
+          "adapter": {
+            "declaration": {
+              "adapter": "changed"
+            }
+          }
+        }
+      },
+      "expected": "STALE_PREFLIGHT"
     }
   ],
   "historyBasis": {
@@ -469,5 +550,522 @@
       },
       "expected": "DENIED"
     }
-  ]
+  ],
+  "executionHost": {
+    "prepare": {
+      "defaults": {
+        "ratio": "1:1",
+        "batch": "variants",
+        "mode": "prompt",
+        "count": 1
+      },
+      "inputDefaults": {
+        "sketch": false,
+        "includePanelPrompt": true
+      },
+      "owners": {
+        "sourceRevision": 1,
+        "routeRevision": 1
+      },
+      "stageInputs": [
+        {
+          "id": null,
+          "snapshotDigest": "6082da20567cfbf96d28fb038c15e235ad454cfd94420955f292f2144119d2be",
+          "inputDigest": "c082e55fc60a9aafe84e4ca3ec36e12d02d31f9158c19cc01893b591251ab236"
+        }
+      ],
+      "dependencySlots": [],
+      "adapter": {
+        "op": "job.prepare",
+        "outputs": [
+          "white"
+        ],
+        "generateAfter": false,
+        "declaration": {
+          "adapter": "workbench.prepare.v1",
+          "steps": [
+            {
+              "output": "white",
+              "version": 1,
+              "origin": "preparation"
+            }
+          ],
+          "generateAfter": false
+        }
+      }
+    },
+    "pipeline": {
+      "defaults": {
+        "ratio": "1:1",
+        "batch": "variants",
+        "mode": "prompt",
+        "count": 1
+      },
+      "inputDefaults": {
+        "sketch": false,
+        "includePanelPrompt": true
+      },
+      "owners": {
+        "sourceRevision": 1,
+        "routeRevision": 1
+      },
+      "stageInputs": [
+        {
+          "id": null,
+          "snapshotDigest": "87d77fc0a93749ace6423987b1e5785dd3759583c50ec09abc72d47bfa93a321",
+          "inputDigest": "6194d49caf0762dab9ff253282bbc086f3f871448ebdec9b3e8dfbc9f2bc3ad9"
+        }
+      ],
+      "dependencySlots": [
+        "reverse",
+        "sketch"
+      ],
+      "adapter": {
+        "op": "job.prepare",
+        "outputs": [
+          "reverse",
+          "sketch"
+        ],
+        "generateAfter": true,
+        "declaration": {
+          "adapter": "workbench.prepare.v1",
+          "steps": [
+            {
+              "output": "reverse",
+              "version": 1,
+              "origin": "builtin"
+            },
+            {
+              "output": "sketch",
+              "version": 1,
+              "origin": "preparation"
+            }
+          ],
+          "generateAfter": true
+        }
+      }
+    },
+    "generate": {
+      "defaults": {
+        "ratio": "1:1",
+        "batch": "variants",
+        "mode": "prompt",
+        "count": 1
+      },
+      "inputDefaults": {
+        "sketch": false,
+        "includePanelPrompt": true
+      },
+      "owners": {
+        "sourceRevision": 1,
+        "routeRevision": 1
+      },
+      "stageInputs": [
+        {
+          "id": "shot-B",
+          "snapshotDigest": "47b77eada47a46c3e170fdda976f5eae3d0a4c4fd9877268e32e52c7fcc8feaf",
+          "inputDigest": "ece2abac467ffac90016106c1a98961b8b60a22ab20bf6d85196e84e8e53f2cc"
+        },
+        {
+          "id": "shot-C",
+          "snapshotDigest": "45534bf6a1c7592fd3d43200f6399f926bc5689e14e907baf95c759c07c76d3e",
+          "inputDigest": "1d8c0ac34740eca26e692254fbe91715965c7a3360756cd22f86957677ff17c0"
+        }
+      ],
+      "dependencySlots": [],
+      "adapter": {
+        "op": "job.create"
+      }
+    }
+  },
+  "imageProjectionCases": [
+    {
+      "field": "frozenImages",
+      "allowed": [
+        "identity-X"
+      ],
+      "grants": [
+        "role",
+        "count",
+        "coverage"
+      ],
+      "expected": "DENIED",
+      "rows": []
+    },
+    {
+      "field": "frozenImages",
+      "allowed": [
+        "identity-X"
+      ],
+      "grants": [
+        "ordinal",
+        "count",
+        "coverage"
+      ],
+      "expected": "DENIED",
+      "rows": []
+    },
+    {
+      "field": "frozenImages",
+      "allowed": [
+        "identity-X"
+      ],
+      "grants": [
+        "ordinal",
+        "role",
+        "coverage"
+      ],
+      "expected": "DENIED",
+      "rows": []
+    },
+    {
+      "field": "frozenImages",
+      "allowed": [
+        "identity-X"
+      ],
+      "grants": [
+        "ordinal",
+        "role",
+        "count"
+      ],
+      "expected": "DENIED",
+      "rows": []
+    },
+    {
+      "field": "frozenImages",
+      "allowed": [
+        "identity-X"
+      ],
+      "grants": [],
+      "expected": "DENIED",
+      "rows": []
+    },
+    {
+      "field": "frozenImages",
+      "allowed": [
+        "identity-X"
+      ],
+      "grants": [
+        "ordinal",
+        "role",
+        "count",
+        "coverage"
+      ],
+      "expected": "PARTIAL",
+      "rows": [
+        {
+          "assetId": "identity-X",
+          "role": "identity",
+          "ordinal": 2
+        }
+      ]
+    },
+    {
+      "field": "sentImages",
+      "allowed": [
+        "identity-X"
+      ],
+      "grants": [
+        "role",
+        "count",
+        "coverage",
+        "evidenceRef"
+      ],
+      "expected": "DENIED",
+      "rows": []
+    },
+    {
+      "field": "sentImages",
+      "allowed": [
+        "identity-X"
+      ],
+      "grants": [
+        "ordinal",
+        "count",
+        "coverage",
+        "evidenceRef"
+      ],
+      "expected": "DENIED",
+      "rows": []
+    },
+    {
+      "field": "sentImages",
+      "allowed": [
+        "identity-X"
+      ],
+      "grants": [
+        "ordinal",
+        "role",
+        "coverage",
+        "evidenceRef"
+      ],
+      "expected": "DENIED",
+      "rows": []
+    },
+    {
+      "field": "sentImages",
+      "allowed": [
+        "identity-X"
+      ],
+      "grants": [
+        "ordinal",
+        "role",
+        "count",
+        "evidenceRef"
+      ],
+      "expected": "DENIED",
+      "rows": []
+    },
+    {
+      "field": "sentImages",
+      "allowed": [
+        "identity-X"
+      ],
+      "grants": [
+        "ordinal",
+        "role",
+        "count",
+        "coverage"
+      ],
+      "expected": "DENIED",
+      "rows": []
+    },
+    {
+      "field": "sentImages",
+      "allowed": [
+        "identity-X"
+      ],
+      "grants": [],
+      "expected": "DENIED",
+      "rows": []
+    },
+    {
+      "field": "sentImages",
+      "allowed": [
+        "identity-X"
+      ],
+      "grants": [
+        "ordinal",
+        "role",
+        "count",
+        "coverage",
+        "evidenceRef"
+      ],
+      "expected": "PARTIAL",
+      "rows": [
+        {
+          "assetId": "identity-X",
+          "role": "identity",
+          "ordinal": 2
+        }
+      ]
+    }
+  ],
+  "canonicalVectors": [
+    {
+      "value": {},
+      "fingerprint": "7365fc52de4df36fc7301a33e03cc7f45e37caf1c4a55d1e5f218588c27d69a5"
+    },
+    {
+      "value": {
+        "forceNew": false
+      },
+      "fingerprint": "cdabb10616b865186344efb6f6cef40e3314e0a5ca392d8bd7e2d5e3a61473ac"
+    },
+    {
+      "value": {
+        "variables": {}
+      },
+      "fingerprint": "4c80dfe7a7bfa8032f55600e4b9f6c4c23969ace74ce55fdd8e596cb41bba690"
+    },
+    {
+      "value": {
+        "mode": "prompt",
+        "prompt": "a\r\nb"
+      },
+      "fingerprint": "ed54fdeca7987a0d372714bc68753a0de0fa626318ad8b56d061ffb30729bbf9"
+    },
+    {
+      "value": {
+        "v": 0.5,
+        "order": [
+          "b",
+          "a"
+        ]
+      },
+      "fingerprint": "ca080774d32ebf34b865322966be95c1b3a5229cbcd5c57b85682429b228e269"
+    }
+  ],
+  "dependencyRelease": {
+    "plan": {
+      "base": {
+        "request": {
+          "kind": "generate",
+          "ratio": "1:1",
+          "prompt": "原文",
+          "inputs": {
+            "recipe": true
+          }
+        },
+        "attachments": []
+      },
+      "finalJobId": "final-1",
+      "slots": [
+        {
+          "kind": "reverse",
+          "sourceId": "asset-X",
+          "jobId": "job-reverse",
+          "attemptId": "attempt-reverse"
+        },
+        {
+          "kind": "sketch",
+          "sourceId": "asset-X",
+          "jobId": "job-sketch",
+          "attemptId": "attempt-sketch"
+        }
+      ]
+    },
+    "jobs": {
+      "job-reverse": {
+        "kind": "reverse",
+        "sourceId": "asset-X",
+        "jobId": "job-reverse",
+        "attemptId": "attempt-reverse",
+        "state": "done",
+        "text": "本次真实加工返回"
+      },
+      "job-sketch": {
+        "kind": "sketch",
+        "sourceId": "asset-X",
+        "jobId": "job-sketch",
+        "attemptId": "attempt-sketch",
+        "state": "done",
+        "assetId": "line-1",
+        "bytesSha256": "dc944d31deb5bc9efc41126173537700764cc391f4b93e71667955035aafdc42"
+      }
+    },
+    "material": {
+      "line-1": "a7b3"
+    },
+    "candidate": {
+      "request": {
+        "kind": "generate",
+        "ratio": "1:1",
+        "prompt": "本次真实加工返回",
+        "inputs": {
+          "recipe": true,
+          "sketchId": "line-1"
+        }
+      },
+      "attachments": [
+        [
+          "sketch",
+          "line-1",
+          "dc944d31deb5bc9efc41126173537700764cc391f4b93e71667955035aafdc42"
+        ]
+      ]
+    },
+    "cases": [
+      [
+        "unchanged",
+        [],
+        null,
+        "RELEASE"
+      ],
+      [
+        "other-attempt",
+        [
+          "jobs",
+          "job-sketch",
+          "attemptId"
+        ],
+        "attempt-old",
+        "STALE_PREFLIGHT"
+      ],
+      [
+        "other-source",
+        [
+          "jobs",
+          "job-reverse",
+          "sourceId"
+        ],
+        "foreign",
+        "STALE_PREFLIGHT"
+      ],
+      [
+        "waiting",
+        [
+          "jobs",
+          "job-sketch",
+          "state"
+        ],
+        "running",
+        "DEPENDENCY_NOT_READY"
+      ],
+      [
+        "changed-output",
+        [
+          "material",
+          "line-1"
+        ],
+        "00",
+        "STALE_PREFLIGHT"
+      ],
+      [
+        "returned-text-changed",
+        [
+          "jobs",
+          "job-reverse",
+          "text"
+        ],
+        "另一个返回",
+        "STALE_PREFLIGHT"
+      ],
+      [
+        "unapproved-ratio",
+        [
+          "candidate",
+          "request",
+          "ratio"
+        ],
+        "3:4",
+        "STALE_PREFLIGHT"
+      ],
+      [
+        "wrong-ref",
+        [
+          "candidate",
+          "request",
+          "inputs",
+          "sketchId"
+        ],
+        "foreign",
+        "STALE_PREFLIGHT"
+      ],
+      [
+        "revoked",
+        [
+          "authorized"
+        ],
+        false,
+        "DENIED"
+      ]
+    ]
+  },
+  "historyCaseMetadata": {
+    "sentImages": [
+      "ordinal",
+      "role",
+      "count",
+      "coverage",
+      "evidenceRef"
+    ],
+    "frozenImages": [
+      "ordinal",
+      "role",
+      "count",
+      "coverage",
+      "evidenceRef"
+    ]
+  }
 }
