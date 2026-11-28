@@ -1,4 +1,4 @@
-﻿param([Parameter(Mandatory)][string]$Revision,[Parameter(Mandatory)][string]$RunDirectory,[Parameter(Mandatory)][string]$OldExtension,[switch]$BuildOnly)
+﻿param([Parameter(Mandatory)][string]$Revision,[Parameter(Mandatory)][string]$RunDirectory,[Parameter(Mandatory)][string]$OldExtension,[switch]$BuildOnly,[switch]$EngineeringOnly)
 $ErrorActionPreference = 'Stop'
 $run=[IO.Path]::GetFullPath($RunDirectory)
 if (!$run.StartsWith('D:\YingzuoStudio\verification\p03-d1-host-',[StringComparison]::OrdinalIgnoreCase)) {throw '需要独立的 D 盘验证目录'}
@@ -27,6 +27,11 @@ try {
  if($BuildOnly){return}
  node --import tsx --test --test-concurrency=1 --test-reporter=tap 'tests/category-reverse-*.test.ts' 'tests/p11-*.test.ts' 'tests/p06-*.test.ts' *> "$dir/targets.tap"
  if($LASTEXITCODE){throw 'P03/P11/P06 专项失败'}
+ if($EngineeringOnly){
+   node --import tsx --test --test-concurrency=1 --test-reporter=tap 'tests/*.test.ts' *> "$dir/full.tap"
+   if($LASTEXITCODE){throw '串行全量未通过'}
+   return
+ }
  node scripts/build-category-reverse-fixture.mjs "$dir/offline" *> "$dir/fixture.txt"
  if($LASTEXITCODE){throw '离线副本构建失败'}
  $cSpec=([uri](Join-Path $repo 'collaboration/verification/p03-c/host/处置事务.mjs')).AbsoluteUri

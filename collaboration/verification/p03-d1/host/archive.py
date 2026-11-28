@@ -28,8 +28,11 @@ s0=next((src/'s0').glob('chromium-*/result.json'));copy(s0,'s0.json')
 for n,path in [('stock',src/'source'/'dist'/'extension'),('offline',src/'offline'),('retry-fails',src/'retry-fails'),('pending-cancel',src/'pending-cancel')]:
  files=fingerprint(path)
  assert 'background.js' in files and 'ui.js' in files and len(files)==49,(n,list(files))
+ case={'stock':'d1-stock','offline':'d1-offline','retry-fails':'b-retry-fails','pending-cancel':'b-pending-cancel'}[n]
+ browser=json.loads((src/(case+'.json')).read_text(encoding='utf-8-sig'))
+ assert browser['workerDigest']==files['background.js'] and browser['uiDigest']==files['ui.js'],n
  dump('files-'+n+'.json',files)
-dump('engineering.json',{'sha':sha,'tests':checks,'runDirectory':str(src)})
+dump('engineering.json',{'productSha':sha,'tests':checks,'runDirectory':str(src),'verifiedLoadedArtifacts':4})
 names=[f for f in dst.iterdir() if f.name!='SHA256.txt']
 (dst/'SHA256.txt').write_text(''.join(hashlib.sha256(f.read_bytes()).hexdigest()+'  '+f.name+'\n' for f in sorted(names)),encoding='ascii')
 print(checks)

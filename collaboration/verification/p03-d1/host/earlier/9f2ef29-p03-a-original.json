@@ -1,0 +1,99 @@
+{
+  "commit": "9f2ef291d9327d5de1957088bdc3a029ef496bfd",
+  "version": "0.1.67.4",
+  "chrome": "148.0.7778.96",
+  "adapter": "offline-synthetic",
+  "bundles": {
+    "worker": "d56c9b20938acb7554cc5d21d7c06174f9cf351d994bb4c52faf70f3dc683dd1",
+    "ui": "aadee720f99c070fedd19b8dee14fae6cf9473f4f1c7508a83547a219d9a979b"
+  },
+  "external": [],
+  "errors": [],
+  "cases": {
+    "untrustedEmbeddedPage": {
+      "passed": true,
+      "refusedBeforeReadingHistory": true,
+      "zeroWrites": true
+    },
+    "readOnlyIdentity": {
+      "passed": true,
+      "sameLabelDifferentIds": true,
+      "readHistoryOnlyMatchingSource": true,
+      "rejectedFailedLegacy": true,
+      "explicitUnknownRecipe": true,
+      "emptyRecent": true,
+      "zeroWrites": true
+    },
+    "fourSources": {
+      "passed": true,
+      "matchedIds": [
+        "802ed4f0-7848-4670-8466-04a4c5b1e41f",
+        "a5e31923-ac02-433a-a8ba-9e7104d7d50f",
+        "1dd84c5a-93ae-47fd-8b56-6e3d6ad90159",
+        "f5f79a82-17c7-4150-9201-af2cfe0afce5"
+      ],
+      "localStagingZeroWrites": true,
+      "explicitSavedOneAssetAndImage": true,
+      "dedupIndexOnly": true,
+      "draftUnchanged": true,
+      "eachOnlyOverall": true,
+      "previewZeroWrites": true
+    },
+    "confirmedReadOnly": {
+      "passed": true,
+      "ordinaryJobDelta": 0,
+      "creationDelta": 0,
+      "children": [
+        "overall"
+      ],
+      "attempts": 1,
+      "sourceAndRecipeExact": true,
+      "readWrongSourceAndRevisionDenied": true,
+      "historyDoesNotWrite": true
+    },
+    "revokeOrExpireOutput": {
+      "passed": true,
+      "revoked": true,
+      "expired": true,
+      "wrongPurpose": true,
+      "recoveredView": true,
+      "noPayload": true,
+      "zeroWrites": true
+    },
+    "retiredPreviewCannotStartForPriorSource": {
+      "passed": true,
+      "previousConfirmedHistoryPreserved": true,
+      "switchedPreviewRejected": true,
+      "zeroWrites": true
+    },
+    "missingLegacySourceBytes": {
+      "passed": true,
+      "newOutputDenied": true,
+      "oldBodyHidden": true,
+      "zeroWrites": true
+    },
+    "staleRecipeAndMissingSourceReject": {
+      "passed": true,
+      "staleRevision": true,
+      "missingSource": true,
+      "deletedRecipe": true,
+      "zeroWrites": true
+    },
+    "revokedClassifiedSourceDoesNotDiscloseHistory": {
+      "passed": true,
+      "derivedSourcePreviewAllowed": true,
+      "sourceRevokedWhileOutputGrantActive": true,
+      "sourceAndOutputHistoryHidden": true,
+      "zeroWrites": true
+    },
+    "oldFeeDisplay": {
+      "passed": true,
+      "line": "文字 · 成功\n\n调用 5cb2ae99-3729-4aaa-b833-84ca5ad9a612 · 尝试 150faaa2-52ca-4caf-9aeb-85185629d207\n\n报价 未记录 · 计量待核对（用量未记录）\n\n查看文字结果"
+    },
+    "oldOutputWithoutTraceOrCost": {
+      "passed": false,
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- '单图合成验收，人物面向窗边。'\n"
+    }
+  },
+  "failure": "见证据中的具体反例"
+}

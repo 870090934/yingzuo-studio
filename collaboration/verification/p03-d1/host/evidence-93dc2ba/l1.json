@@ -1,0 +1,301 @@
+{
+  "revision": "93dc2ba3f39c624a601c460f892b40f306f2c070",
+  "chromium": "148.0.7778.96",
+  "worker": "5fb9c4c3158ed08166d0330f1393ae74312afc897c330250afe75a086c6b46b0",
+  "ui": "efde4cbebe20811aab4b0700a841679cb5c3c1b658fd5d87478deb120bebeedb",
+  "checks": [
+    {
+      "case": "mixed-cancel",
+      "ids": [
+        "card",
+        "dependency",
+        "draft",
+        "free",
+        "l2-asset-new",
+        "l2-asset-old",
+        "l2-source",
+        "pending",
+        "target-source"
+      ],
+      "before": "daaa28a1014e1e9a977f97f349d61a329552005dc76e715d947ab0e0c9358e1d",
+      "after": "daaa28a1014e1e9a977f97f349d61a329552005dc76e715d947ab0e0c9358e1d"
+    },
+    {
+      "case": "mixed-confirm",
+      "calls": [
+        {
+          "id": "l2-source",
+          "reply": {
+            "ok": false,
+            "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+          }
+        },
+        {
+          "id": "card",
+          "reply": {
+            "ok": false,
+            "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+          }
+        },
+        {
+          "id": "dependency",
+          "reply": {
+            "ok": false,
+            "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+          }
+        },
+        {
+          "id": "draft",
+          "reply": {
+            "ok": false,
+            "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+          }
+        },
+        {
+          "id": "free",
+          "reply": {
+            "ok": true,
+            "data": true
+          }
+        },
+        {
+          "id": "pending",
+          "reply": {
+            "ok": false,
+            "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+          }
+        },
+        {
+          "id": "target-source",
+          "reply": {
+            "ok": false,
+            "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+          }
+        },
+        {
+          "id": "l2-asset-new",
+          "reply": {
+            "ok": false,
+            "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+          }
+        },
+        {
+          "id": "l2-asset-old",
+          "reply": {
+            "ok": false,
+            "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+          }
+        }
+      ],
+      "before": "daaa28a1014e1e9a977f97f349d61a329552005dc76e715d947ab0e0c9358e1d",
+      "expected": "d5e8c30dabe59c84004c58857207fc1ab418172511d3bdbac01728d709a90e8d",
+      "after": "d5e8c30dabe59c84004c58857207fc1ab418172511d3bdbac01728d709a90e8d",
+      "targetReceipt": {
+        "kind": "create",
+        "operationId": "92dff84a-c8c0-44b1-8aab-0be3c5984625",
+        "draftId": "b55bb863-6635-4e84-8f8a-beac4b582641",
+        "draftRevision": 0,
+        "scope": {
+          "kind": "single"
+        },
+        "changed": true
+      },
+      "receiptIds": [
+        "l2-first-confirmation",
+        "l2-replacement"
+      ]
+    },
+    {
+      "case": "metadata-after-delete",
+      "after": "d5e8c30dabe59c84004c58857207fc1ab418172511d3bdbac01728d709a90e8d"
+    },
+    {
+      "case": "new-dependency",
+      "assetId": "late",
+      "result": {
+        "ok": false,
+        "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+      },
+      "before": "61822e3a87e93c873ed6808ed92d631a8b464da6fbf9ffbdc5d3cb8915f66c08",
+      "expected": "f53b2a9912c3cd69e4ca59fb818c6fb6c92f1678a08abe1260e26390063de1b4",
+      "actual": "f53b2a9912c3cd69e4ca59fb818c6fb6c92f1678a08abe1260e26390063de1b4"
+    },
+    {
+      "case": "concurrent-restore",
+      "assetId": "restored",
+      "result": {
+        "ok": false,
+        "error": "图片或引用记录已变化，请刷新后重新操作"
+      },
+      "before": "f53b2a9912c3cd69e4ca59fb818c6fb6c92f1678a08abe1260e26390063de1b4",
+      "expected": "e45499f4894c6b50e14cd49b9d14f7589b747d3e162d62d5bc2b82f25554c72d",
+      "actual": "e45499f4894c6b50e14cd49b9d14f7589b747d3e162d62d5bc2b82f25554c72d"
+    },
+    {
+      "case": "concurrent-unrelated-job-update",
+      "assetId": "merge",
+      "result": {
+        "ok": true,
+        "data": true
+      },
+      "before": "e45499f4894c6b50e14cd49b9d14f7589b747d3e162d62d5bc2b82f25554c72d",
+      "expected": "ca57b02395a9661846d84100c64b13c2ad6d68494e6670490ff37a6a886f93a0",
+      "actual": "ca57b02395a9661846d84100c64b13c2ad6d68494e6670490ff37a6a886f93a0"
+    },
+    {
+      "case": "real-abort-and-retry",
+      "aborted": {
+        "ok": false,
+        "error": "资料库事务中断"
+      },
+      "before": "ca57b02395a9661846d84100c64b13c2ad6d68494e6670490ff37a6a886f93a0",
+      "afterRollback": "ca57b02395a9661846d84100c64b13c2ad6d68494e6670490ff37a6a886f93a0",
+      "afterRetry": "3877a93add31e12766444993d9b94b734e6d0101105d0e306c430c6ff6da6a80"
+    },
+    {
+      "case": "guard-new-reference-existing-profile",
+      "mixedRefusals": 5,
+      "racedId": "new-white",
+      "rejected": {
+        "ok": false,
+        "error": "这张参考图已不可用，请重新选择"
+      },
+      "restoredSaved": true,
+      "rollback": "a0b424c4ca6709208e69c6dda67129415f632d60083ec85f503dd1c432f8823e"
+    },
+    {
+      "case": "guard-new-reference-ledger",
+      "mixedRefusals": 5,
+      "racedId": "new-decompose",
+      "rejected": {
+        "ok": false,
+        "error": "这张参考图已不可用，请重新选择"
+      },
+      "restoredSaved": true,
+      "rollback": "8925c90fb8cc4eda8cc5a16ba554c9498619a801a029bb7d74fd529e0e5d60f6"
+    }
+  ],
+  "external": [],
+  "pageErrors": [],
+  "fixtureSha256": "088adca59e19423740653784de2b8ae072bf78ac8b045578fab5f77ea0462351",
+  "toolbar": [
+    {
+      "kind": "drop",
+      "conflict": true,
+      "uploads": [
+        "298c4d27-86d1-4d7f-9e40-399fa24fb42f",
+        "37cf3a92-da8a-4b31-9d71-eb4fff41ef87"
+      ],
+      "saves": [],
+      "activeSource": "restored",
+      "body": "乙 drop-late",
+      "sourceMask": false,
+      "extras": [],
+      "unchangedJobCount": 8,
+      "unchangedCreationCount": 2
+    },
+    {
+      "kind": "paste",
+      "conflict": true,
+      "uploads": [
+        "6a111f80-2801-48e9-a432-cba4a7fbf710",
+        "dd5752b2-29e2-4f25-8458-a03517a17148"
+      ],
+      "saves": [],
+      "activeSource": "sibling",
+      "body": "乙 paste-late",
+      "sourceMask": false,
+      "extras": [],
+      "unchangedJobCount": 8,
+      "unchangedCreationCount": 2
+    },
+    {
+      "kind": "clipboard",
+      "conflict": true,
+      "uploads": [
+        "ea89b0cc-85d7-4a18-8139-9253b599f98b",
+        "9727b5cc-823c-45e0-ba7f-86486aa4e70f"
+      ],
+      "saves": [],
+      "activeSource": "sibling",
+      "body": "乙 clipboard-late",
+      "sourceMask": false,
+      "extras": [],
+      "unchangedJobCount": 8,
+      "unchangedCreationCount": 2
+    },
+    {
+      "kind": "drop",
+      "conflict": false,
+      "uploads": [
+        "bee555b8-45a3-4524-9e05-0232020e237c",
+        "4eff74d1-2198-4f56-bf37-b6bb7157c289"
+      ],
+      "saves": [
+        {
+          "reply": true,
+          "accepted": true,
+          "source": "sibling"
+        }
+      ],
+      "activeSource": "sibling",
+      "body": "甲 drop-current",
+      "sourceMask": true,
+      "extras": [
+        "bee555b8-45a3-4524-9e05-0232020e237c",
+        "4eff74d1-2198-4f56-bf37-b6bb7157c289"
+      ],
+      "unchangedJobCount": 8,
+      "unchangedCreationCount": 2
+    },
+    {
+      "kind": "paste",
+      "conflict": false,
+      "uploads": [
+        "70e2f7a4-4b20-4408-b7f6-7119e010650c",
+        "bd95dbe3-f9ef-42d0-8c12-17b8ae094b2d"
+      ],
+      "saves": [
+        {
+          "reply": true,
+          "accepted": true,
+          "source": "sibling"
+        }
+      ],
+      "activeSource": "sibling",
+      "body": "甲 paste-current",
+      "sourceMask": true,
+      "extras": [
+        "70e2f7a4-4b20-4408-b7f6-7119e010650c",
+        "bd95dbe3-f9ef-42d0-8c12-17b8ae094b2d"
+      ],
+      "unchangedJobCount": 8,
+      "unchangedCreationCount": 2
+    },
+    {
+      "kind": "clipboard",
+      "conflict": false,
+      "uploads": [
+        "7f1260af-aba9-4bb7-b7aa-46e95a77ea12",
+        "4e69e260-2204-4802-b34c-71203a2ffb17"
+      ],
+      "saves": [
+        {
+          "reply": true,
+          "accepted": true,
+          "source": "sibling"
+        }
+      ],
+      "activeSource": "sibling",
+      "body": "甲 clipboard-current",
+      "sourceMask": true,
+      "extras": [
+        "7f1260af-aba9-4bb7-b7aa-46e95a77ea12",
+        "4e69e260-2204-4802-b34c-71203a2ffb17"
+      ],
+      "unchangedJobCount": 8,
+      "unchangedCreationCount": 2
+    }
+  ],
+  "passed": true
+}
