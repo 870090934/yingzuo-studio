@@ -47,7 +47,7 @@ export class Store {
     if(failure!=null){reject(failure);return;}
     if(awaitAbortEvidence){reject(new Error('DRAFT_TRANSACTION_ROLLED_BACK'));return;}
     if(tx.error?.name==='QuotaExceededError'){reject(new Error('本地资料库空间不足，请导出备份并清理回收站'));return;}
-    reject(tx.error??new Error('资料库事务中断，请重新核对后重试'));
+    reject(tx.error??new Error('资料库事务中断'));
    };
   });
  }
