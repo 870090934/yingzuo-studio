@@ -94,7 +94,26 @@ async function patchDraft(page,patch){
  return result.draft;
 }
 const reduced=draft=>({sourceId:draft.sourceId??null,prompt:draft.prompt??'',whiteId:draft.inputs?.whiteId??null,
- whiteExtras:draft.inputs?.extraWhiteIds??[],whiteEnabled:draft.inputs?.white===true});
+ sourceExtras:draft.inputs?.extraSourceIds??[],whiteExtras:draft.inputs?.extraWhiteIds??[],whiteEnabled:draft.inputs?.white===true});
+
+async function uploadThrough(page,channel,dialog,bytes,name){
+ if(channel==='picker'||channel==='toolbar-upload'){
+  const input=channel==='picker'?dialog.locator('input[type=file]'):page.locator('.source-toolbar:visible input[type=file]');
+  await input.setInputFiles({name,mimeType:'image/png',buffer:bytes});
+  return;
+ }
+ await page.evaluate(({channel,data,name})=>{
+  const transfer=new DataTransfer();
+  transfer.items.add(new File([new Uint8Array(data)],name,{type:'image/png'}));
+  if(channel==='toolbar-paste'){
+   window.dispatchEvent(new ClipboardEvent('paste',{clipboardData:transfer,bubbles:true,cancelable:true}));
+  }else{
+   const surface=document.querySelector('.experience-references');
+   if(!surface)throw Error('正式工作台参考区域未找到');
+   surface.dispatchEvent(new DragEvent('drop',{dataTransfer:transfer,bubbles:true,cancelable:true}));
+  }
+ },{channel,data:[...bytes],name});
+}
 
 try{
  const peer=await pageOpen();
@@ -127,24 +146,36 @@ try{
   {key:'open-same-source-changed-slot',n:8,patch:{inputs:{source:true,white:true,whiteId:existing}},outcome:'preserve'},
   {key:'open-same-source-after-refocus',n:10,syncUi:true,patch:{prompt:'P11 同源且已同步的新正文',promptEdited:true},outcome:'preserve'},
   {key:'closed-while-draft-save-held',n:9,lateSave:true,close:true,outcome:'preserve'},
+  {key:'open-draft-a-b-a',n:11,aba:true,outcome:'preserve'},
+  ...['toolbar-upload','toolbar-paste','toolbar-drop'].flatMap((channel,i)=>[
+   {key:channel+'-normal',n:12+i*2,channel,outcome:'append'},
+   {key:channel+'-stale',n:13+i*2,channel,patch:{prompt:'P11 其他窗新正文 '+channel,promptEdited:true},outcome:'preserve'},
+  ]),
  ];
  for(const entry of cases){
-  const {key,n,patch,close,lateSave}=entry;
+  const {key,n,patch,close,lateSave,aba,channel='picker'}=entry;
   const initial=await patchDraft(peer,{sourceId:sourceA,prompt:'P11 原稿 '+n,inputs:{source:true,white:false}});
+  const beforeVersion=(await state(peer)).referenceDraftVersion??null;
   const a=await pageOpen();
   const {cases}=report;
   try{
    await gate(a,lateSave?'draft.save':'asset.add',!!lateSave);
-   await button(a,'添加白模参考').click();
-   const dialog=popup(a,'白模参考');await dialog.waitFor();
+   const dialog=popup(a,'白模参考');
+   if(channel==='picker'){await button(a,'添加白模参考').click();await dialog.waitFor();}
    const bytes=Buffer.from((await fixture(a,n)).split(',')[1],'base64');
-   await dialog.locator('input[type=file]').setInputFiles({name:'P11 合成上传 '+n+'.png',mimeType:'image/png',buffer:bytes});
+   await uploadThrough(a,channel,dialog,bytes,'P11 合成上传 '+n+'.png');
    await a.waitForFunction(()=>window.referenceBoundary?.held);
+   const toolbarUpload=a.locator('.source-toolbar:visible > button').filter({hasText:'上传样片'});
+   if(channel!=='picker')assert.equal(await toolbarUpload.isDisabled(),true);
    const uploaded=(await probe(a)).uploadId;
    assert.ok(uploaded);
    if(close){
     await button(dialog,'关闭').click();
     await dialog.waitFor({state:'hidden'});
+   }
+   if(aba){
+    await patchDraft(peer,{prompt:'P11 A→B→A 的中间草稿'});
+    assert.deepEqual(await patchDraft(peer,initial),initial);
    }
    const expected=patch?await patchDraft(peer,patch):initial;
    if(patch){
@@ -156,29 +187,64 @@ try{
      await a.evaluate(()=>window.dispatchEvent(new FocusEvent('focus')));
      await a.waitForFunction(text=>document.querySelector('textarea[aria-label="创作提示词"]')?.value===text,expected.prompt);
     }
-    assert.equal(await dialog.isVisible(),true);
+    if(channel==='picker')assert.equal(await dialog.isVisible(),true);
    }
-   const confirmed=(await state(peer)).draft;
+   const readBefore=await state(peer),confirmed=readBefore.draft;
+   const contenderVersion=readBefore.referenceDraftVersion??null;
+   if(aba&&beforeVersion!==null)assert.notEqual(contenderVersion,beforeVersion);
+
    await release(a);
    await a.waitForFunction(()=>window.referenceBoundary?.settled===true);
    await a.waitForFunction(()=>{
     const picker=document.querySelector('.reference-picker');return !picker||picker.getAttribute('aria-busy')==='false';
    });
-   const observed=(await state(peer)).draft,seen=await probe(a);
+   if(channel!=='picker'){
+    await a.locator('.source-toolbar:visible > button:not(:disabled)').filter({hasText:'上传样片'}).waitFor();
+   }
+   const finalState=await state(peer),observed=finalState.draft,seen=await probe(a);
    const landed=await imageReadback(peer,uploaded);
    assert.equal(landed.id,uploaded);
    assert.equal(landed.sha256,digest(bytes));
    cases[key]={initial:reduced(initial),expected:reduced(expected),observed:reduced(observed),uploaded:landed,saves:seen.saves,
-    pickerOpenAfter:await dialog.isVisible(),firstWindowRefocused:entry.syncUi===true};
+    pickerOpenAfter:await dialog.isVisible(),firstWindowRefocused:entry.syncUi===true,
+    versions:{before:beforeVersion,contender:contenderVersion,final:finalState.referenceDraftVersion??null}};
    if(entry.outcome==='bind'){
     assert.equal(observed.inputs.whiteId,uploaded);assert.equal(observed.inputs.white,true);
     assert.equal(observed.sourceId,expected.sourceId);assert.equal(observed.prompt,expected.prompt);
     assert.equal(await dialog.isVisible(),false);
-   }else assert.deepEqual(observed,confirmed);
+   }else if(entry.outcome==='append'){
+    assert.equal(observed.sourceId,expected.sourceId);assert.equal(observed.prompt,expected.prompt);
+    assert.deepEqual(observed.inputs.extraSourceIds,[uploaded]);
+   }else{
+    assert.deepEqual(observed,confirmed);
+    if(contenderVersion!==null)assert.equal(finalState.referenceDraftVersion,contenderVersion);
+   }
    cases[key].passed=true;
   }catch(error){cases[key]={...cases[key],passed:false,failure:error.stack};process.exitCode=1;}
   finally{await a.close();}
  }
+ const normalSource=await pageOpen();
+ try{
+  await patchDraft(peer,{sourceId:undefined,prompt:'P11 样片多选正文',inputs:{source:false,white:false}});
+  await normalSource.reload();
+  await normalSource.getByRole('textbox',{name:'创作提示词',exact:true}).first().waitFor();
+  await button(normalSource,'添加样片参考').click();
+  const selector=popup(normalSource,'样片参考');await selector.waitFor();
+  for(const name of ['P11 合成主样片 A.png','P11 合成主样片 B.png']){
+   await selector.getByRole('checkbox',{name:'同时选用 '+name,exact:true}).click();
+   await selector.getByRole('checkbox',{name:'同时选用 '+name,exact:true}).waitFor();
+   await normalSource.waitForFunction(name=>Array.from(document.querySelectorAll('.reference-picker input[type=checkbox]'))
+    .some(node=>node.getAttribute('aria-label')==='同时选用 '+name&&node.checked),name);
+   assert.equal(await selector.isVisible(),true);
+  }
+  const selected=(await state(peer)).draft;
+  assert.equal(selected.sourceId,sourceA);
+  assert.deepEqual(selected.inputs.extraSourceIds,[sourceB]);
+  await button(selector,'关闭').click();await selector.waitFor({state:'hidden'});
+  assert.deepEqual((await state(peer)).draft,selected);
+  report.cases['source-picker-sequential-selection']={passed:true,sourceId:sourceA,extraSourceIds:[sourceB]};
+ }catch(error){report.cases['source-picker-sequential-selection']={passed:false,failure:error.stack};process.exitCode=1;}
+ finally{await normalSource.close();}
  const final=await state(peer);
  assert.equal(final.jobs.length,0);assert.equal(final.creations.length,0);
  assert.deepEqual(report.network,[]);assert.deepEqual(report.pageErrors,[]);

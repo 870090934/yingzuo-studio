@@ -1,0 +1,610 @@
+{
+  "source": "5e7747c9dbe6e43b6db610cbaacf5ce231b6a442",
+  "version": "0.1.67.4",
+  "chromium": "148.0.7778.96",
+  "worker": "9dc402c56e8fb921e7af8bbdf00b4630326e0f101125ea9f1dafa7f565ec5bca",
+  "ui": "ffbe3a7fc2dca262d3d6b7af52feadd199208641bc21d2ae8a6338f6e693daec",
+  "draftStore": "ledger",
+  "network": [],
+  "pageErrors": [],
+  "cases": {
+    "normal-open": {
+      "initial": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 原稿 4",
+        "whiteId": null,
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "expected": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 原稿 4",
+        "whiteId": null,
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "observed": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 原稿 4",
+        "whiteId": "b3f36a70-24cd-4756-8b62-c51ec1e0ac3e",
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": true
+      },
+      "uploaded": {
+        "id": "b3f36a70-24cd-4756-8b62-c51ec1e0ac3e",
+        "name": "P11 合成上传 4.png",
+        "sha256": "11700ac85542d0207eb345851344570d2fa5851f568d0a6d946e17bc7a351842"
+      },
+      "saves": [
+        {
+          "ok": true,
+          "saved": true
+        }
+      ],
+      "pickerOpenAfter": false,
+      "firstWindowRefocused": false,
+      "versions": {
+        "before": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"25ef15be-1127-49b4-9a17-daac438f911a\",1]",
+        "contender": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"25ef15be-1127-49b4-9a17-daac438f911a\",1]",
+        "final": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"25ef15be-1127-49b4-9a17-daac438f911a\",2]"
+      },
+      "passed": true
+    },
+    "closed-while-upload-reply-held": {
+      "initial": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 原稿 5",
+        "whiteId": null,
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "expected": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 原稿 5",
+        "whiteId": null,
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "observed": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 原稿 5",
+        "whiteId": null,
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "uploaded": {
+        "id": "453e7ebc-a786-4198-ba16-a39f7abc6ca4",
+        "name": "P11 合成上传 5.png",
+        "sha256": "3e2bcb305a8300194a1300746457dcb021d94c1314a6e3e70428aa7b4a9c7e47"
+      },
+      "saves": [],
+      "pickerOpenAfter": false,
+      "firstWindowRefocused": false,
+      "versions": {
+        "before": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"25ef15be-1127-49b4-9a17-daac438f911a\",3]",
+        "contender": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"25ef15be-1127-49b4-9a17-daac438f911a\",3]",
+        "final": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"25ef15be-1127-49b4-9a17-daac438f911a\",3]"
+      },
+      "passed": true
+    },
+    "open-changed-source": {
+      "initial": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 原稿 6",
+        "whiteId": null,
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "expected": {
+        "sourceId": "ed626eff-4b4f-4b8a-be06-80135f273e33",
+        "prompt": "P11 原稿 6",
+        "whiteId": null,
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "observed": {
+        "sourceId": "ed626eff-4b4f-4b8a-be06-80135f273e33",
+        "prompt": "P11 原稿 6",
+        "whiteId": null,
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "uploaded": {
+        "id": "ec5ecec1-0304-4a92-9d33-a921279787e0",
+        "name": "P11 合成上传 6.png",
+        "sha256": "99ec6834e9a005a1d334babd5fbc0809a2517da7bc95f236e8e1499801b31873"
+      },
+      "saves": [],
+      "pickerOpenAfter": true,
+      "firstWindowRefocused": false,
+      "versions": {
+        "before": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"25ef15be-1127-49b4-9a17-daac438f911a\",4]",
+        "contender": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"d9f7fd9a-9713-4940-9532-798b8dbf3386\",5]",
+        "final": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"d9f7fd9a-9713-4940-9532-798b8dbf3386\",5]"
+      },
+      "passed": true
+    },
+    "open-same-source-new-prompt": {
+      "initial": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 原稿 7",
+        "whiteId": null,
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "expected": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 同源另一稿（正文）",
+        "whiteId": null,
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "observed": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 同源另一稿（正文）",
+        "whiteId": null,
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "uploaded": {
+        "id": "46a01272-a31c-43a0-b3cb-0be6a8518cc0",
+        "name": "P11 合成上传 7.png",
+        "sha256": "88ed87a6fd24f2c91aec8552b3c82d24328afdf7d70eade178d0b458806d914e"
+      },
+      "saves": [],
+      "pickerOpenAfter": true,
+      "firstWindowRefocused": false,
+      "versions": {
+        "before": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"580b21ee-fb66-41d8-9eed-e76ac4025a2a\",6]",
+        "contender": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"580b21ee-fb66-41d8-9eed-e76ac4025a2a\",7]",
+        "final": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"580b21ee-fb66-41d8-9eed-e76ac4025a2a\",7]"
+      },
+      "passed": true
+    },
+    "open-same-source-changed-slot": {
+      "initial": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 原稿 8",
+        "whiteId": null,
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "expected": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 原稿 8",
+        "whiteId": "87fcf8fa-0542-44b1-8917-3ad68ffcc466",
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": true
+      },
+      "observed": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 原稿 8",
+        "whiteId": "87fcf8fa-0542-44b1-8917-3ad68ffcc466",
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": true
+      },
+      "uploaded": {
+        "id": "fc156d96-f9b5-485e-ac32-3363b7476734",
+        "name": "P11 合成上传 8.png",
+        "sha256": "3ab5b4c5d6016ce3277c1fc46cf8e6d91c7aca92bbb42694649f68694212b6b3"
+      },
+      "saves": [],
+      "pickerOpenAfter": true,
+      "firstWindowRefocused": false,
+      "versions": {
+        "before": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"580b21ee-fb66-41d8-9eed-e76ac4025a2a\",8]",
+        "contender": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"580b21ee-fb66-41d8-9eed-e76ac4025a2a\",9]",
+        "final": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"580b21ee-fb66-41d8-9eed-e76ac4025a2a\",9]"
+      },
+      "passed": true
+    },
+    "open-same-source-after-refocus": {
+      "initial": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 原稿 10",
+        "whiteId": null,
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "expected": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 同源且已同步的新正文",
+        "whiteId": null,
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "observed": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 同源且已同步的新正文",
+        "whiteId": null,
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "uploaded": {
+        "id": "b3e0aed4-1ae7-43ba-8e6b-4468716411ee",
+        "name": "P11 合成上传 10.png",
+        "sha256": "0c0e195e0b76dfc45f763d69162e2ec9da0a4d67678950360b9ec50b35f872d3"
+      },
+      "saves": [],
+      "pickerOpenAfter": true,
+      "firstWindowRefocused": true,
+      "versions": {
+        "before": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"580b21ee-fb66-41d8-9eed-e76ac4025a2a\",10]",
+        "contender": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"580b21ee-fb66-41d8-9eed-e76ac4025a2a\",11]",
+        "final": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"580b21ee-fb66-41d8-9eed-e76ac4025a2a\",11]"
+      },
+      "passed": true
+    },
+    "closed-while-draft-save-held": {
+      "initial": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 原稿 9",
+        "whiteId": null,
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "expected": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 原稿 9",
+        "whiteId": null,
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "observed": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 原稿 9",
+        "whiteId": null,
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "uploaded": {
+        "id": "e6ae5921-422e-4f42-84eb-2982d02c1d95",
+        "name": "P11 合成上传 9.png",
+        "sha256": "95914e439aaad1ca81b38b0885477eb20934e499fd442c5be515a0ca927d47fb"
+      },
+      "saves": [
+        {
+          "ok": false,
+          "saved": null
+        }
+      ],
+      "pickerOpenAfter": false,
+      "firstWindowRefocused": false,
+      "versions": {
+        "before": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"580b21ee-fb66-41d8-9eed-e76ac4025a2a\",12]",
+        "contender": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"580b21ee-fb66-41d8-9eed-e76ac4025a2a\",12]",
+        "final": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"580b21ee-fb66-41d8-9eed-e76ac4025a2a\",12]"
+      },
+      "passed": true
+    },
+    "open-draft-a-b-a": {
+      "initial": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 原稿 11",
+        "whiteId": null,
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "expected": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 原稿 11",
+        "whiteId": null,
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "observed": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 原稿 11",
+        "whiteId": null,
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "uploaded": {
+        "id": "8fe6b466-02e7-4913-9b65-3fbf4e17d29e",
+        "name": "P11 合成上传 11.png",
+        "sha256": "6fc3b789396ca2f7f55b2774b9bf499e84a1b8c84aaefa6153fcbf976ab6c253"
+      },
+      "saves": [],
+      "pickerOpenAfter": true,
+      "firstWindowRefocused": false,
+      "versions": {
+        "before": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"580b21ee-fb66-41d8-9eed-e76ac4025a2a\",13]",
+        "contender": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"580b21ee-fb66-41d8-9eed-e76ac4025a2a\",15]",
+        "final": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"580b21ee-fb66-41d8-9eed-e76ac4025a2a\",15]"
+      },
+      "passed": true
+    },
+    "toolbar-upload-normal": {
+      "initial": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 原稿 12",
+        "whiteId": null,
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "expected": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 原稿 12",
+        "whiteId": null,
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "observed": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 原稿 12",
+        "whiteId": null,
+        "sourceExtras": [
+          "9cb90a43-6be8-4824-b1a3-05849523f3f9"
+        ],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "uploaded": {
+        "id": "9cb90a43-6be8-4824-b1a3-05849523f3f9",
+        "name": "P11 合成上传 12.png",
+        "sha256": "7680e49b84187149578d124e0a51e72fa210831805bef6ed4b643bd180c43ef9"
+      },
+      "saves": [
+        {
+          "ok": true,
+          "saved": true
+        }
+      ],
+      "pickerOpenAfter": false,
+      "firstWindowRefocused": false,
+      "versions": {
+        "before": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"580b21ee-fb66-41d8-9eed-e76ac4025a2a\",16]",
+        "contender": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"580b21ee-fb66-41d8-9eed-e76ac4025a2a\",16]",
+        "final": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"580b21ee-fb66-41d8-9eed-e76ac4025a2a\",17]"
+      },
+      "passed": true
+    },
+    "toolbar-upload-stale": {
+      "initial": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 原稿 13",
+        "whiteId": null,
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "expected": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 其他窗新正文 toolbar-upload",
+        "whiteId": null,
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "observed": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 其他窗新正文 toolbar-upload",
+        "whiteId": null,
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "uploaded": {
+        "id": "1edf14e0-acc1-400a-9f4c-a5aa3feae637",
+        "name": "P11 合成上传 13.png",
+        "sha256": "f74cc08a9183217652bdfc029ab6ee35343721134653bc0134bd56f22c73e090"
+      },
+      "saves": [],
+      "pickerOpenAfter": false,
+      "firstWindowRefocused": false,
+      "versions": {
+        "before": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"580b21ee-fb66-41d8-9eed-e76ac4025a2a\",18]",
+        "contender": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"580b21ee-fb66-41d8-9eed-e76ac4025a2a\",19]",
+        "final": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"580b21ee-fb66-41d8-9eed-e76ac4025a2a\",19]"
+      },
+      "passed": true
+    },
+    "toolbar-paste-normal": {
+      "initial": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 原稿 14",
+        "whiteId": null,
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "expected": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 原稿 14",
+        "whiteId": null,
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "observed": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 原稿 14",
+        "whiteId": null,
+        "sourceExtras": [
+          "572e0324-3db5-4125-95a6-6bd58c4aaadf"
+        ],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "uploaded": {
+        "id": "572e0324-3db5-4125-95a6-6bd58c4aaadf",
+        "name": "P11 合成上传 14.png",
+        "sha256": "d743d82425c8eafe622e2d362d6217d543048a4effa6b96c7bf43dcd54299cbd"
+      },
+      "saves": [
+        {
+          "ok": true,
+          "saved": true
+        }
+      ],
+      "pickerOpenAfter": false,
+      "firstWindowRefocused": false,
+      "versions": {
+        "before": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"580b21ee-fb66-41d8-9eed-e76ac4025a2a\",20]",
+        "contender": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"580b21ee-fb66-41d8-9eed-e76ac4025a2a\",20]",
+        "final": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"580b21ee-fb66-41d8-9eed-e76ac4025a2a\",21]"
+      },
+      "passed": true
+    },
+    "toolbar-paste-stale": {
+      "initial": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 原稿 15",
+        "whiteId": null,
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "expected": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 其他窗新正文 toolbar-paste",
+        "whiteId": null,
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "observed": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 其他窗新正文 toolbar-paste",
+        "whiteId": null,
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "uploaded": {
+        "id": "c178b945-fc4e-482f-819d-75c3979b6d0b",
+        "name": "P11 合成上传 15.png",
+        "sha256": "0f2a979cf1107a90521b895f97154cce1c1fe076f0ca86927ee39568f7e1dbff"
+      },
+      "saves": [],
+      "pickerOpenAfter": false,
+      "firstWindowRefocused": false,
+      "versions": {
+        "before": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"580b21ee-fb66-41d8-9eed-e76ac4025a2a\",22]",
+        "contender": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"580b21ee-fb66-41d8-9eed-e76ac4025a2a\",23]",
+        "final": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"580b21ee-fb66-41d8-9eed-e76ac4025a2a\",23]"
+      },
+      "passed": true
+    },
+    "toolbar-drop-normal": {
+      "initial": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 原稿 16",
+        "whiteId": null,
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "expected": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 原稿 16",
+        "whiteId": null,
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "observed": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 原稿 16",
+        "whiteId": null,
+        "sourceExtras": [
+          "d27cfa01-e1ea-4249-ac6a-f0d9a1a0f1f4"
+        ],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "uploaded": {
+        "id": "d27cfa01-e1ea-4249-ac6a-f0d9a1a0f1f4",
+        "name": "P11 合成上传 16.png",
+        "sha256": "116d7980b7a62624823be60d5e4d2ac25ffb5ad35c2898e655b538b29aebf7af"
+      },
+      "saves": [
+        {
+          "ok": true,
+          "saved": true
+        }
+      ],
+      "pickerOpenAfter": false,
+      "firstWindowRefocused": false,
+      "versions": {
+        "before": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"580b21ee-fb66-41d8-9eed-e76ac4025a2a\",24]",
+        "contender": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"580b21ee-fb66-41d8-9eed-e76ac4025a2a\",24]",
+        "final": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"580b21ee-fb66-41d8-9eed-e76ac4025a2a\",25]"
+      },
+      "passed": true
+    },
+    "toolbar-drop-stale": {
+      "initial": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 原稿 17",
+        "whiteId": null,
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "expected": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 其他窗新正文 toolbar-drop",
+        "whiteId": null,
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "observed": {
+        "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+        "prompt": "P11 其他窗新正文 toolbar-drop",
+        "whiteId": null,
+        "sourceExtras": [],
+        "whiteExtras": [],
+        "whiteEnabled": false
+      },
+      "uploaded": {
+        "id": "28d19c3e-7768-40c2-b4b1-0d77dc4b86e7",
+        "name": "P11 合成上传 17.png",
+        "sha256": "b0d762e6d51c55d1b114fd352c299c8fa9dab4b81ad060939a9d2ff2828b5c2d"
+      },
+      "saves": [],
+      "pickerOpenAfter": false,
+      "firstWindowRefocused": false,
+      "versions": {
+        "before": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"580b21ee-fb66-41d8-9eed-e76ac4025a2a\",26]",
+        "contender": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"580b21ee-fb66-41d8-9eed-e76ac4025a2a\",27]",
+        "final": "[\"960a9cab-2701-43a4-851b-276f9ec260d6\",\"580b21ee-fb66-41d8-9eed-e76ac4025a2a\",27]"
+      },
+      "passed": true
+    },
+    "source-picker-sequential-selection": {
+      "passed": true,
+      "sourceId": "fa41ef08-cdf5-4c2e-8316-c0835fcabe1f",
+      "extraSourceIds": [
+        "ed626eff-4b4f-4b8a-be06-80135f273e33"
+      ]
+    }
+  }
+}
