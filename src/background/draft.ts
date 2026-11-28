@@ -52,6 +52,10 @@ export function copyableLegacyDraft(value:unknown):value is Draft {
   if(d.preparationJobs!==undefined)normalizePreparationJobs(d.preparationJobs);
   if(d.storyboard!==undefined)readStoryboardPlan(d.storyboard);
  }catch{return false;}
+ return compatibleDraftFields(d);
+}
+
+function compatibleDraftFields(d:Draft){
  return (d.batch===undefined||d.batch==='variants'||d.batch==='series')&&
   (d.promptEdited===undefined||d.promptEdited===true)&&
   [d.sourceId,d.promptSourceId].every(id=>id===undefined||typeof id==='string')&&
@@ -100,7 +104,7 @@ export class DraftStore{
    const stored=(await this.storage.get('draft')).draft as Draft|undefined;
    if(typeof value.prompt==='string'&&value.prompt.length>48000)throw Error('草稿正文超过 48,000 字符，原件已保留');
    const current=normalize(stored),next=normalize(value),adoption=readSpecialistAdoption(specialistAdoption);
-   if(!copyableLegacyDraft(value))throw Error(readonlyLegacy);
+   if(!compatibleDraftFields(value))throw Error(readonlyLegacy);
    if(stored&&!Object.hasOwn(stored,'prompt')&&next.prompt===''&&!value.promptEdited)delete next.prompt;
    if(adoption&&expected===undefined)throw Error('草稿版本缺失，请重新打开专业配置');
    if(color&&colorRevision!==color.expectedRevision)return {saved:false,draft:current,colorRevision};
