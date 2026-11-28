@@ -1,0 +1,37 @@
+{
+  "candidate": "75b4689737fc4d30fe15acc0bd31aa3aae0e83c0",
+  "workerDigest": "55423420383ac491979cb4ffe2440011453805c9a245cd903d4b13ad66c89649",
+  "uiDigest": "829c22af09c1020cb48765b0f889f83345f498b1df772dfa7e998347576f51d6",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "keepAndCopyKeepBytesClosureAndStripGrants": {
+      "passed": true,
+      "schema": 2,
+      "materialCount": 3,
+      "keepAndCopy": true,
+      "archiveDigest": "fafd28fcc5b809fee7ec1754e246a54f12dc5a247f9f046e6a8adac3775b4209",
+      "oldTicketDenied": true,
+      "noRuntimeOrRightsRestored": true
+    },
+    "missingSourceImportAbortsWholeZip": {
+      "passed": true,
+      "missingSourceRejected": true,
+      "sevenTablesAndPreferencesUnchanged": true
+    },
+    "archiveSourceRetainedWithoutDraftOrRuntimeAuthority": {
+      "passed": true,
+      "sourceRetainedByArchivedMaterialOnly": true,
+      "noActiveDraftOrOrdinaryJobReferences": true,
+      "sevenTablesAndPreferencesUnchanged": true
+    },
+    "changedArchiveImageBytesAbortWholeZip": {
+      "passed": true,
+      "imageHashMismatchRejected": true,
+      "sevenTablesAndPreferencesUnchanged": true
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "mode": "restore"
+}
