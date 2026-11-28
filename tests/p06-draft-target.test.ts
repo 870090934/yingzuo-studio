@@ -39,7 +39,7 @@ test('ED-01/14 同图两稿、双窗 CAS、原号重放和后继撤销保护',as
  const winning=winner.operationId==='first'?p:q;
  assert.deepEqual(await service.confirm(t,winning.previewId,winning.previewDigest,winner.operationId,winner.operationId==='first'?'window-a':'window-b'),winner);
  await assert.rejects(service.confirm(t,winning.previewId,'different',winner.operationId,'window-a'),/OPERATION_MISMATCH/);
- await assert.rejects(service.check(winner.operationId,b),/DENIED/);
+ assert.deepEqual(await service.check(winner.operationId,b),await service.check('not-observed',b));
  assert.equal((await service.read(b)).text,'');
  const a1=await service.read(a,'window-a');
  const noop=await edit(a1,change);assert.equal(noop.changed,false);assert.equal(noop.draftRevision,1);
@@ -49,7 +49,10 @@ test('ED-01/14 同图两稿、双窗 CAS、原号重放和后继撤销保护',as
  const unlocked=await edit(lock,{kind:'undo',originalOperationId:lock.operationId});
  const undo=await edit(unlocked,{kind:'undo',originalOperationId:winner.operationId});assert.equal((await service.read(a)).text,'');
  await assert.rejects(edit(undo,{kind:'undo',originalOperationId:winner.operationId}),/SUCCESSOR/);
- const write1=await edit(undo,change);const write2=await edit(write1,{kind:'text',text:'other'});const write3=await edit(write2,change);
+ const locked=await edit(undo,{kind:'lock',locked:true});const manual=await edit(locked,{kind:'text',text:'锁内显式手改'});assert.equal((await service.read(a)).locked,true);
+ await assert.rejects(edit(manual,{kind:'undo',originalOperationId:manual.operationId}),/LOCKED/);
+ const reopened=await edit(manual,{kind:'lock',locked:false});
+ const write1=await edit(reopened,change);const write2=await edit(write1,{kind:'text',text:'other'});const write3=await edit(write2,change);
  await assert.rejects(edit(write3,{kind:'undo',originalOperationId:write1.operationId}),/SUCCESSOR/);
  await db.close();
 });
@@ -94,7 +97,8 @@ test('ED-20 换离再回、授权失效、原生事务中断及重开查号',asy
  assert.ok(injected);await db.close();assert.deepEqual(await service.check('abort',a),{state:'unknown'});assert.equal((await service.read(a)).draftRevision,0);
  await db.mutate('assets','img',r=>({...r!,deletedAt:2}));
  await assert.rejects(service.confirm(t,q.previewId,q.previewDigest,'revoked','tab'),/DENIED/);
- assert.deepEqual(await service.check('revoked',a),{state:'unknown'});await db.close();
+ await assert.rejects(service.check('revoked',a),/DENIED/);await assert.rejects(service.check(a.operationId,a),/DENIED/);
+ assert.equal(await db.get('meta','p06:s1:op:revoked'),undefined);await db.close();
 });
 test('ED-02 原 JobManager 一次提交、同图切稿后原作业回执仅能采用到原稿',async()=>{
  const {db,service,create,edit}=await fixture();await db.seed();

@@ -165,7 +165,8 @@ export class DraftTargets {
    if(!op||op.receipt.kind!=='reverse'||op.receipt.jobId!==change.jobId||op.receipt.draftId!==d.id||!equal(op.receipt.scope,scope)||op.receipt.draftRevision!==d.revision)fail('SOURCE_STALE');
    guards.push({table:'jobs',id:change.jobId,update:r=>{if(check(r)!==text)fail('SOURCE_STALE');}});
   }
-  if(inherited||field==='text'&&cell.locked)fail('LOCKED');
+  // A manual edit names this field explicitly. The sync lock protects automatic adoption and rollback.
+  if(change.kind!=='text'&&(inherited||field==='text'&&cell.locked))fail('LOCKED');
   // A global text edit also affects every inheriting shot. A locked inheritor vetoes the whole edit.
   if(scope.kind==='seriesGlobal'&&field==='text'&&Object.entries(d.cells).some(([k,c])=>k.startsWith('shot:')&&c.text===undefined&&c.locked))fail('LOCKED');
   return {d,cell,scope,guards,field,after};
@@ -202,9 +203,12 @@ export class DraftTargets {
   this.previews.delete(previewId);return result;
  }
  async check(operationId:string,target?:DraftTarget){
-  const op=await this.operation(operationId);if(!op)return {state:'unknown' as const};
-  if(target?(op.receipt.draftId!==target.draftId||!equal(target.scope,op.receipt.scope)):op.receipt.kind!=='create')fail('DENIED');
-  return {state:'recorded' as const,receipt:await this.replay(op,op.signature)};
+  if(target)await this.sourceGuards(await this.row(target.draftId),scopeOf(target.scope),true);
+  const unknown={state:'unknown' as const};
+  const op=await this.operation(operationId);if(!op)return unknown;
+  if(target?(op.receipt.draftId!==target.draftId||!equal(target.scope,op.receipt.scope)):op.receipt.kind!=='create')return unknown;
+  try{return {state:'recorded' as const,receipt:await this.replay(op,op.signature)};}
+  catch(error){if(!target&&error instanceof Error&&['DENIED','SCOPE_MISMATCH','SOURCE_STALE'].includes(error.message))return unknown;throw error;}
  }
  async reverse(binding:DraftBinding,operationId:string,document:string,jobs:JobManager){
   const signature=draftSignature({kind:'reverse',binding})!;const old=await this.operation(operationId);if(old)return this.replay(old,signature);

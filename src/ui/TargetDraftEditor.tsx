@@ -71,10 +71,10 @@ export function TargetDraftEditor({state}:{state:AppState}){
   {kind==='localEdit'&&<label>原作品<select value={parent} onChange={e=>setParent(e.target.value)}><option value="">选择作品</option>{state.creations.map(c=><option key={c.id} value={c.id}>{c.id}</option>)}</select></label>}
   <button disabled={!initial||!name.trim()} onClick={()=>void run(()=>write(undefined,operationId=>request('create',{operationId,name,scope:initial,sourceId:initial?.kind==='localEdit'?initial.baseAssetId:state.draft.sourceId})))}>新建草稿</button>
   <label>打开草稿<select value={view?.draftId??''} onChange={e=>{const t=choices.find(c=>c.draftId===e.target.value);if(t)void run(()=>select(t));}}><option value="">选择草稿</option>{choices.map(c=><option key={c.draftId} value={c.draftId}>{c.name} · {scopeNames[c.scope.kind]}</option>)}</select></label>
-  {view&&<><p>{view.name} · {scopeNames[view.scope.kind]} · 修订 {view.draftRevision}</p>
+  {view&&<><p>{view.name} · {scopeNames[view.scope.kind]} · 修订 {view.draftRevision}{view.locked?' · 已锁定自动覆盖':''}</p>
    {isSeries(view.scope)&&<label>编辑范围<select value={view.scope.kind==='seriesShot'?view.scope.shotId:''} onChange={e=>{if(!isSeries(view.scope))return;const {planId,planRevision}=view.scope,shotId=e.target.value;void run(()=>select({draftId:view.draftId,scope:shotId?{kind:'seriesShot',planId,planRevision,shotId}:{kind:'seriesGlobal',planId,planRevision}}));}}><option value="">全系列</option>{view.shots.map(id=><option key={id}>{id}</option>)}</select></label>}
-   <label>草稿正文<textarea value={text} readOnly={view.locked} onChange={e=>{setText(e.target.value);setPreview(undefined);}}/></label>
-   <button disabled={view.locked} onClick={()=>void run(()=>prepare({kind:'text',text}))}>核对正文修改</button>
+   <label>草稿正文<textarea value={text} onChange={e=>{setText(e.target.value);setPreview(undefined);}}/></label>
+   <button onClick={()=>void run(()=>prepare({kind:'text',text}))}>核对正文修改</button>
    <button onClick={()=>void run(()=>prepare({kind:'lock',locked:!view.locked}))}>{view.locked?'核对解锁':'核对锁定'}</button>
    <button onClick={()=>void run(async()=>{const list=await request<Choice[]>('list');setChoices(list);const latest=list.find(x=>x.draftId===view.draftId);if(!latest)throw Error('DENIED');const scope=view.scope.kind==='seriesShot'&&isSeries(latest.scope)?{...view.scope,planRevision:latest.scope.planRevision}:latest.scope;await select({...latest,scope});})}>刷新草稿</button>
    <button disabled={!view.sourceId} onClick={()=>void run(()=>write(view,operationId=>rpc('job.create',{target:binding(view),operationId,request:{kind:'reverse'}})))}>对本稿样片发起反推</button>
