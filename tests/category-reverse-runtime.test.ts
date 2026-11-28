@@ -39,6 +39,7 @@ test('只选整体复用原配方；双窗异号单次批准；重新打开保�
  const identity=categoryIdentity(output!),from={identity,resultRevision:1};
  const saved=await handler.handle({...from,op:'save-overall',operationId:'copy',baseResultRevision:1,editedText:'编辑后的副本'},'page');
  assert.equal('resultRevision' in saved&&saved.resultRevision,2);
+ await assert.rejects(handler.handle({identity,resultRevision:2,op:'read-overall',purpose:'copy'},'page'));
  assert.deepEqual(await handler.handle({...from,op:'read-overall',purpose:'copy'},'page'),{text:output!.text});
  assert.equal((await workbench.current())!.draft.prompt,'手写原文');
  const selected={identity,resultRevision:2,target,intentId:'1'};
@@ -162,8 +163,11 @@ test('只读历史保留缺追溯的旧结果；移除实际源图后不能再�
  await db.mutate('meta',key,row=>{const value={...row!.value as Record<string,unknown>};delete value.trace;return {id:key,value};});
  const request={op:'output-read' as const,outputId:id,outputRevision:1,sourceAssetId:'s'};
  const result=await host.handle(request);
- assert.ok(result&&'trace' in result);assert.ok(result.text);
- assert.deepEqual(result.trace.map(part=>part.status),Array(3).fill('legacy-missing'));
+ assert.ok(result&&'trace' in result);assert.equal(result.text,undefined);
+ const viewed=await host.handle({...request,purpose:'view'});assert.ok(viewed&&'trace' in viewed&&viewed.text===undefined);
+ const read=new CategoryOverall(db,new DraftTargets(db,async()=>{throw Error();}),(id,g)=>host.getOutput(id,g));
+ assert.ok('identity' in result&&await read.handle({op:'read-overall',identity:result.identity!,resultRevision:1,purpose:'view'},'legacy'));
+ assert.deepEqual(result.trace!.map(part=>part.status),Array(3).fill('legacy-missing'));
  await db.write([{table:'images',id:'s'}]);
  await assert.rejects(host.handle({op:'history',sourceAssetId:'s'}),/来源/);
  await assert.rejects(host.handle(request));

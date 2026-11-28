@@ -19,6 +19,7 @@ export function CategoryOverallResult({output,sourceAssetId,onDraftChanged}:{out
  const [review,setReview]=useState<{diff:Diff;undo:boolean}>(),[receipt,setReceipt]=useState<Receipt>();
  const [editBase,setEditBase]=useState(1);
  const [message,setMessage]=useState(''),[busy,setBusy]=useState(false);
+ const scratchRevision=useRef(0);
  const visit=useRef(0),readSequence=useRef(0),intent=useRef<string|undefined>(undefined),working=useRef(false);
  const identity=output.identity, id=output.outputId, scope=sourceAssetId+'|overall|'+id;
  const revs=Array.from(new Set([1,...(output.editedCopies??[]).map(c=>c.revision),latest,version])).sort((a,b)=>a-b);
@@ -91,18 +92,21 @@ export function CategoryOverallResult({output,sourceAssetId,onDraftChanged}:{out
   <Field label="正文版本"><select value={version} onChange={e=>chooseVersion(Number(e.target.value))}>{revs.map(r=><option key={r} value={r}>{r===1?'完整原文':'编辑副本 v'+r}</option>)}</select></Field>
   <pre className="prompt-record">{text??'此版正文受限或尚未读取'}</pre>
   <button type="button" disabled={text===undefined} onClick={()=>setLarge(true)}>放大阅读</button>
-  <button type="button" disabled={busy||text===undefined||scratch!==undefined} onClick={()=>void act(async token=>{
+  <button type="button" disabled={busy||scratch!==undefined} onClick={()=>void act(async token=>{
    const seq=readSequence.current;
    const v=await categoryRequest<{text:string}>({...request,op:'read-overall',purpose:'copy'});
    if(token===visit.current&&seq===readSequence.current)await navigator.clipboard.writeText(v.text);
   })}>复制正文</button>
   <button type="button" disabled={text===undefined||busy} onClick={()=>{invalidate();setEditBase(Math.max(...revs));setScratch(text);}}>编辑副本</button>
-  {scratch!==undefined&&<><Field label="编辑整体提示词副本"><textarea rows={6} maxLength={48000} value={scratch} onChange={e=>setScratch(e.target.value)}/></Field>
+  {scratch!==undefined&&<><Field label="编辑整体提示词副本"><textarea rows={6} maxLength={48000} value={scratch} onChange={e=>{scratchRevision.current++;setScratch(e.target.value);}}/></Field>
    <button type="button" onClick={()=>{invalidate();setScratch(undefined);}}>取消编辑</button>
    {editBase<Math.max(...revs)&&<button type="button" onClick={()=>{setEditBase(Math.max(...revs));setMessage('已保留手写内容，将另存新版。');}}>保留手写并以最新修订另存</button>}
    <button type="button" disabled={busy||!scratch.trim()||!!pendingOperations(scope).length} onClick={()=>void act(async token=>{
+    const submitted=scratchRevision.current;
     const r=await runOperation<Receipt>(scope,{...request,op:'save-overall',baseResultRevision:editBase,editedText:scratch});
-    if(token===visit.current)applyReceipt(r);
+    if(token!==visit.current)return;
+    if(submitted!==scratchRevision.current){setLatest(r.resultRevision);setEditBase(r.resultRevision);setMessage('上一笔已保存，后续手写仍在编辑框中。');}
+    else applyReceipt(r);
    })}>保存为副本</button></>}
   <Field label="采用目标草稿"><select value={target?.draftId??''} onChange={e=>void select(targets.find(t=>t.draftId===e.target.value))}>
    <option value="">选择目标草稿</option>{targets.map(t=><option value={t.draftId} key={t.draftId}>{t.name} · {t.draftId}</option>)}

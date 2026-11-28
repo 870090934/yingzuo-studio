@@ -19,7 +19,7 @@ import type {Store} from './store';
 type Writes=Parameters<Store['write']>[0];
 type Cell={editor?:ParagraphEditor;text?:string;locked?:boolean;textOwner?:string;lockOwner?:string};
 interface RecordDraft {id:string;revision:number;name:string;scope:DraftScope;sourceId?:string;sourceVersion?:number;ledgerId?:string;cells:Record<string,Cell>}
-interface RecordOp {overallOwner?:string;adviceGrantId?:string;adviceSessionId?:string;receipt:DraftReceipt;signature:string;before?:Cell;editorBefore?:ParagraphEditor;editorAfter?:ParagraphEditor;field?:'text'|'locked'}
+interface RecordOp {overallOwner?:string;beforeCellPresent?:boolean;adviceGrantId?:string;adviceSessionId?:string;receipt:DraftReceipt;signature:string;before?:Cell;editorBefore?:ParagraphEditor;editorAfter?:ParagraphEditor;field?:'text'|'locked'}
 export interface DraftAuthority {grantId?:string;sessionId:string;check:()=>void;verify:()=>Promise<void>;guards:Writes;committed?:(r:DraftReceipt)=>void}
 interface Plan {overallOwner?:string;authority?:DraftAuthority;view:DraftPreview;document:string;expires:number;identity:string}
 const draftKey=(id:string)=>'p06:s1:draft:'+id;
@@ -313,6 +313,7 @@ export class DraftTargets {
   const recipe=()=>this.approvedRecipe(d,scope,guards,sourceBasis);
   const approved=()=>this.approvedBlocks(d,scope,guards,sourceBasis);
   if(binding.draftRevision!==d.revision)fail('STALE_DRAFT');
+  let restoredCell:{present:boolean;value:Cell}|undefined;
   const cell=d.cells[slot(scope)]??{}, inherited=scope.kind==='seriesShot'&&d.cells.root?.locked;
   let field:'locked'|'text'='text',after:string|boolean|undefined,editor:ParagraphEditor|undefined;
   const current=currentEditor(d,scope);
@@ -321,6 +322,10 @@ export class DraftTargets {
    if(!original||original.receipt.kind!=='confirm'||!original.field||!original.receipt.changed||
     original.receipt.draftId!==d.id||!equal(original.receipt.scope,scope))fail('UNDO_UNAVAILABLE');
    if(original.overallOwner!==overallOwner)fail('UNDO_UNAVAILABLE');
+   if(overallOwner){
+    if(original.receipt.draftRevision!==d.revision||cell.textOwner!==original.receipt.operationId)fail('SUCCESSOR');
+    restoredCell={present:original.beforeCellPresent===true,value:original.before??{}};
+   }
    if(original.adviceSessionId&&(original.adviceSessionId!==authority?.sessionId||original.adviceGrantId!==authority?.grantId))fail('DENIED');
    field=original.field;const latest=cell[field==='text'?'textOwner':'lockOwner']===change.originalOperationId;
    if(original.editorBefore&&original.editorAfter){
@@ -388,7 +393,7 @@ export class DraftTargets {
   if(change.kind!=='text'&&change.kind!=='paragraph'&&(inherited||field==='text'&&cell.locked))fail('LOCKED');
   // A global text edit also affects every inheriting shot. A locked inheritor vetoes the whole edit.
   if(scope.kind==='seriesGlobal'&&field==='text'&&inheritingShotIds(d,shots).some(id=>d.cells['shot:'+id]?.locked))fail('LOCKED');
-  return {d,cell,scope,guards,field,after,editor,sourceBasis};
+  return {d,cell,scope,guards,field,after,editor,sourceBasis,restoredCell};
  }
  async preview(binding:DraftBinding,change:DraftChange,document:string,checkVisit=this.capture(document),authority?:DraftAuthority,overallOwner?:string){
   checkVisit();
@@ -430,9 +435,11 @@ export class DraftTargets {
   if(changed){
    const cell={...e.cell,[e.field]:e.after,[e.field==='text'?'textOwner':'lockOwner']:operationId};
    if(e.field==='text'){if(e.editor){cell.editor=e.editor;delete cell.text;}else delete cell.editor;}
-   writes.push({table:'meta',value:{id:draftKey(e.d.id),value:{...e.d,revision:receipt.draftRevision,cells:{...e.d.cells,[slot(e.scope)]:cell}}}});
+   const cells={...e.d.cells,[slot(e.scope)]:cell};
+   if(e.restoredCell){if(e.restoredCell.present)cells[slot(e.scope)]=e.restoredCell.value;else delete cells[slot(e.scope)];}
+   writes.push({table:'meta',value:{id:draftKey(e.d.id),value:{...e.d,revision:receipt.draftRevision,cells}}});
   }
-  const result=await this.record({...(overall?{overallOwner:overall.owner}:{}),...(plan.authority?{adviceSessionId:plan.authority.sessionId,adviceGrantId:plan.authority.grantId}:{}),signature,receipt,field:e.field,before:e.cell,...((plan.view.change.kind==='paragraph'||plan.view.change.kind==='text'||plan.view.change.kind==='adopt')&&e.editor?{editorBefore:currentEditor(e.d,e.scope),editorAfter:e.editor}:{})},writes);
+  const result=await this.record({...(overall?{overallOwner:overall.owner,beforeCellPresent:Object.hasOwn(e.d.cells,slot(e.scope))}:{}),...(plan.authority?{adviceSessionId:plan.authority.sessionId,adviceGrantId:plan.authority.grantId}:{}),signature,receipt,field:e.field,before:e.cell,...((plan.view.change.kind==='paragraph'||plan.view.change.kind==='text'||plan.view.change.kind==='adopt')&&e.editor?{editorBefore:currentEditor(e.d,e.scope),editorAfter:e.editor}:{})},writes);
   if(plan.authority){plan.authority.committed?.(result);this.adviceReceipts.set(operationId,{document,authority:plan.authority});}
   this.previews.delete(previewId);return result;
  }

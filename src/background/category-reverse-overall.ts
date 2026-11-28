@@ -80,10 +80,9 @@ export class CategoryOverall {
   }
   const {guards}=await this.version(saved,'view');await this.db.write(guards);return saved;
  }
- async handle(req:OverallRequest,document:string){
-  const visit=this.drafts.capture(document);
+ async handle(req:OverallRequest,document:string,visit=this.drafts.capture(document)){
   if(req.op==='invalidate-overall'){this.intent(document,req.intentId,true);return {invalidated:true};}
-  const check='intentId' in req?this.intent(document,req.intentId):()=>{};
+  let check=()=>{};
   if(req.op==='read-overall'){
    if(req.purpose!=='view'&&req.purpose!=='copy')denied();
    const {text,guards}=await this.version(req,req.purpose);await this.db.write(guards);return {text};
@@ -96,8 +95,8 @@ export class CategoryOverall {
     if(old){if(old.signature!==signature)throw Error('操作号已用于其他请求');
      const receipt=await this.query(req.operationId,{...req,resultRevision:old.receipt.resultRevision},document);
      if(!receipt)denied();return receipt;}
-    check();
    }
+   if('intentId' in req){check=this.intent(document,req.intentId);check();visit();}
    if(req.op==='save-overall'){
     const {raw,grant,guards,right,copies}=await this.version(req,'save-copy');
     const tail=Math.max(1,...copies.map(c=>c.revision));
@@ -105,7 +104,10 @@ export class CategoryOverall {
     if(!right||!permitsBodyTrace({...raw,text:req.editedText},grant,'save-with-asset'))denied();
     const resultRevision=tail+1,identity=categoryIdentity(raw);
     const copy={revision:resultRevision,text:req.editedText,parentRevision:req.resultRevision};
-    const issued:OverallRight={...right,resultRevision,digest:await digest(copy.text),purposes:[...right.purposes]};
+    // Editing creates a local version. Clipboard disclosure always needs a separate grant for its new digest.
+    const purposes:OverallPurpose[]=['view','save-copy'];
+    if(grant.scopes.includes('parameterAdopt')&&right.purposes.includes('adopt'))purposes.push('adopt');
+    const issued:OverallRight={identity,resultRevision,recipeId:right.recipeId,recipeRevision:right.recipeRevision,digest:await digest(copy.text),purposes};
     const receipt:Receipt={op:req.op,operationId:req.operationId,receiptId:req.operationId,identity,resultRevision,parentRevision:req.resultRevision};
     const id=key('copies',raw.outputId),g=categoryGrantId(raw.outputId);
     await this.db.write([...guards,{table:'meta',id,update:r=>{if(!same(r?.value??[],copies))throw Error('副本版本已变化');return {id,value:[...copies,copy]};}},
@@ -115,7 +117,7 @@ export class CategoryOverall {
    }
    const undo=req.op.includes('undo'),target=req.target;
    if(!target)throw Error('请选择实际目标草稿');
-   const {raw,guards,text}=await this.version(req,'adopt');
+   const {raw,guards,text,right,grant}=await this.version(req,'adopt');
    const view=await this.drafts.inspectSelected(target,document,visit);check();
    if(view.sourceId!==raw.sourceId||view.draftRevision!==target.draftRevision)throw Error('目标草稿或来源已变化');
    if(view.locked||view.lockedInheritor||view.editor?.paragraphs.some(p=>p.locked))throw Error('LOCKED');
@@ -123,7 +125,7 @@ export class CategoryOverall {
    const original=undo?((await this.db.get('meta',key('operation',req.applyReceiptId??'')))?.value as Stored|undefined)?.receipt:undefined;
    if(undo&&(!original||original.op!=='apply-overall'||!same(original.identity,req.identity)||original.resultRevision!==req.resultRevision||
     original.target?.draftId!==target.draftId||!same(original.target.scope,target.scope)||original.target.draftRevision!==target.draftRevision))throw Error('无法撤销，采用后目标已变化');
-   const selection=draftSignature({owner,identity:req.identity,target,undo,original:req.applyReceiptId})!;
+   const selection=draftSignature({owner,identity:req.identity,target,undo,original:req.applyReceiptId,recipe:raw.recipe,right,grantRevision:grant.grantRevision})!;
    if(req.op==='preview-apply-overall'||req.op==='preview-undo-overall'){
     // Append a separate paragraph to preserve existing manual and sourced text. An opaque full text retains every original character.
     if(!undo&&view.editor?.clearIntent)throw Error('草稿已明确清空，请先在草稿中恢复');
@@ -145,7 +147,14 @@ export class CategoryOverall {
    });
    this.plans.delete(req.previewDigest);return receiptFor(result);
   }catch(error){
-   if('operationId' in req&&!(await this.db.get('meta',key('operation',req.operationId))))throw new CategoryOperationRejected(error instanceof Error?error.message:'整体操作未提交');
+   if('operationId' in req){
+    const stored=(await this.db.get('meta',key('operation',req.operationId)))?.value as Stored|undefined;
+    if(!stored)throw new CategoryOperationRejected(error instanceof Error?error.message:'整体操作未提交');
+    if(stored.signature===signature){
+     const r=await this.query(req.operationId,{...req,resultRevision:stored.receipt.resultRevision},document);
+     if(r)return r;
+    }
+   }
    throw error;
   }
  }

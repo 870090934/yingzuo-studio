@@ -158,12 +158,6 @@ export class CategoryReverseHost {
     if(permitsBodyTrace(output,grant,purpose))bodyPurposes.push(purpose);
    }
   }
-  if(output.categoryId==='overall'&&output.track==='text'&&output.text&&permitsBodyTrace(output,grant,'view')){
-   const right=grant.overallRights?.find(r=>r.resultRevision===1);
-   if(grant.overallRights===undefined&&!output.overallVersioned||
-    right&&matchesCategoryIdentity(right.identity,output)&&right.recipeId===output.recipe?.id&&right.recipeRevision===output.recipe?.revision&&
-    right.digest===await materialDigest(output.text)&&right.purposes.includes('view'))bodyPurposes.push('view');
-  }
   if(checks){
    const batchId=await this.read<string>('child',output.childId);
    if(!batchId)throw Error('结果原尝试未记录');
@@ -451,7 +445,7 @@ export class CategoryReverseHost {
      return part;
     });
     await this.db.write(checks);
-    return {identity:categoryIdentity(record),text:!req.segment&&(!req.purpose||req.purpose==='view')&&record.bodyPurposes.includes('view')?record.text:undefined,imageUrl,outputId:record.outputId,outputRevision:record.outputRevision,categoryId:record.categoryId,sourceId:record.sourceId,sourceName:record.sourceName,recipe:record.recipe,trace};}
+    return {identity:categoryIdentity(record),text:!req.segment&&(!req.purpose||req.purpose==='view')&&record.categoryId!=='overall'&&record.bodyPurposes.includes('view')?record.text:undefined,imageUrl,outputId:record.outputId,outputRevision:record.outputRevision,categoryId:record.categoryId,sourceId:record.sourceId,sourceName:record.sourceName,recipe:record.recipe,trace};}
    default:throw Error('未知分类反推操作');
   }
  }

@@ -241,6 +241,7 @@ function checkPicker(sender:chrome.runtime.MessageSender,id:unknown){
  if(!current||current.documentId!==sender.documentId||current.id!==id)throw Error('参考选择窗口已关闭或更换，请重新选择');
 }
 async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
+ const overallVisit=m.op==='categoryReverse.request'&&isTrustedAgentPage(sender)&&['preview-apply-overall','preview-undo-overall','apply-overall','undo-overall'].includes(m.request?.op)?draftTargets.capture(String(sender.documentId??sender.tab?.id)):undefined;
  if(m.op==='draft.advisory'||m.op==='agent.p06'){
   if(!isTrustedAgentPage(sender))throw Error('DENIED');
   const document=sender.documentId!,q=m.request;
@@ -352,8 +353,8 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
    return {outputId:material.outputId,outputRevision:material.outputRevision,sourceAssetId:material.sourceId,trace};
   }
   if(req.op.endsWith('-overall')){
-   const result=await categoryOverall.handle(req,String(sender.documentId??sender.tab?.id));
-   if(req.op==='apply-overall'||req.op==='undo-overall')await broadcast();
+   const result=await categoryOverall.handle(req,document,overallVisit);
+   if(req.op==='apply-overall'||req.op==='undo-overall'){await broadcast();void chrome.runtime.sendMessage({portraitStudio:1,event:'draft-target-changed'}).catch(()=>{});}
    return result;
   }
   if(req.op==='query-operation'){
