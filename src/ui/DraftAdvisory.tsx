@@ -7,7 +7,7 @@ import {rpc} from './api';
 type Row={paragraphId:string;paragraphRevision:number;source:AdviceSource;layer:string;included:boolean;syncLock:boolean};
 type Guidance={instructions:string;tools:{op:string;description:string}[]};
 type Reply={status:string;reason?:string;projection?:{paragraphs?:Row[];paragraph?:Row&{text:string}};deltas?:AdviceDelta[];outcome?:string};
-export function DraftAdvisoryPanel({view,review,director}:{view:DraftView;director?:{sessionId:string;entry:string};review:(p:DraftPreview|undefined)=>void}){
+export function DraftAdvisoryPanel({view,review:setReview,director}:{view:DraftView;director?:{sessionId:string;entry:string};review:React.Dispatch<React.SetStateAction<DraftPreview|undefined>>}){
  const t:DraftBinding={draftId:view.draftId,draftRevision:view.draftRevision,scope:view.scope};
  const [entry,setEntry]=useState(director?.entry??''),[session,setSession]=useState(''),[guidance,setGuidance]=useState<Guidance>();
  const [ids,setIds]=useState<string[]>([]),[body,setBody]=useState(false),[suggest,setSuggest]=useState(false);
@@ -16,6 +16,12 @@ export function DraftAdvisoryPanel({view,review,director}:{view:DraftView;direct
  const [question,setQuestion]=useState('请给本稿一条构图建议'),[answer,setAnswer]=useState('');
  const [message,setMessage]=useState(''),[busy,setBusy]=useState(false);
  const currentSession=useRef(''),epoch=useRef(0),revision=useRef(view.draftRevision);
+ const ownPreview=useRef<string|undefined>(undefined);
+ function review(p:DraftPreview|undefined){
+  const previous=ownPreview.current;ownPreview.current=p?.previewId;
+  if(p)setReview(p);
+  else if(previous)setReview(current=>current?.previewId===previous?undefined:current);
+ }
  revision.current=view.draftRevision;
  const human=<T,>(sessionId:string,request:object)=>rpc<T>('draft.advisory',{sessionId,request});
  const tool=async(sessionId:string,tool:string,args:object)=>{
