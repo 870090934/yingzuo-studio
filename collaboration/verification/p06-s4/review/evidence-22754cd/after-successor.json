@@ -1,0 +1,96 @@
+{
+  "candidate": "22754cd7cb11e339179aa29cb831ac09a709ca22",
+  "workerDigest": "476d714b6def9e95d54609ecde94f4a339304f90c08d175005e758dba5ca254f",
+  "uiDigest": "b1254885254dd0dad16ad5393cefb44aba298ca3c008c2198c6e79e17d8b9309",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "S4-dual-entry-cancel-confirm-undo-original-id": {
+      "passed": true,
+      "lossRecoveredByNormalOriginalOperationButton": true,
+      "oneSendBeforeRetryCheck": true,
+      "grantRecovery": {
+        "revoked": {
+          "op": "p06.checkOperation",
+          "status": "unavailable",
+          "reason": "UNAVAILABLE"
+        },
+        "afterRegrant": {
+          "op": "p06.checkOperation",
+          "status": "unavailable",
+          "reason": "UNKNOWN"
+        },
+        "undoUnderDifferentGrant": "DENIED"
+      },
+      "sameSession": true,
+      "cancellationBlocked": "STALE_PREVIEW",
+      "identicalDiff": true,
+      "oldRevisionRecovered": true,
+      "idempotentReplay": true,
+      "adoptedOnce": true,
+      "exactUndo": true,
+      "actualDirectorInvocation": false,
+      "traceOps": [
+        "draft.target",
+        "agent.open",
+        "draft.advisory",
+        "agent.p06",
+        "draft.save"
+      ],
+      "registeredOriginalReadTools": [
+        "list_capabilities",
+        "read_context",
+        "search_library",
+        "search_cards",
+        "search_assets",
+        "read_asset",
+        "read_storyboard"
+      ]
+    },
+    "S4-selective-authorization-and-revision": {
+      "passed": true,
+      "onlySelectedVisible": true,
+      "otherSessionAndSameNameRejected": true,
+      "oldRequest": "STALE_DRAFT",
+      "afterForeignEditWithoutNewGrant": {
+        "status": "unavailable",
+        "returnedNewMarker": false
+      },
+      "noImagesReturned": true
+    },
+    "S4-original-role-registration-and-local-dialogue": {
+      "passed": true,
+      "grantReturnsCurrentP06Tools": true,
+      "dedicatedHostCanRead": true,
+      "originalRoleReceivesP06RegisteredTools": false,
+      "originalRoleToolResult": {
+        "ok": false,
+        "code": "DENIED",
+        "sessionId": "f4f26236-9461-4221-8dd0-36dfa90152a8",
+        "scopeRevision": 1
+      },
+      "originalRoleDialogueAcknowledged": true,
+      "originalDialogueUsedAuthorizedMarker": false,
+      "originalDialogueShape": [
+        "sessionId",
+        "scopeRevision",
+        "ok",
+        "data"
+      ]
+    },
+    "S4-original-receipt-after-independent-draft-change": {
+      "passed": true,
+      "originalReceiptBeforeForeignEdit": "recorded",
+      "otherWindowRevision": 2,
+      "originalReceiptAfterForeignEditByAgent": {
+        "op": "p06.checkOperation",
+        "status": "unavailable",
+        "reason": "STALE_DRAFT"
+      },
+      "originalReceiptAfterForeignEditByHuman": "recorded",
+      "affectedOperationMatches": true
+    }
+  },
+  "chromium": "148.0.7778.96"
+}

@@ -1,0 +1,42 @@
+{
+  "candidate": "22754cd7cb11e339179aa29cb831ac09a709ca22",
+  "workerDigest": "476d714b6def9e95d54609ecde94f4a339304f90c08d175005e758dba5ca254f",
+  "uiDigest": "b1254885254dd0dad16ad5393cefb44aba298ca3c008c2198c6e79e17d8b9309",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "ED-09-14-global-preview-only-lists-actual-inheriting-shots": {
+      "passed": false,
+      "previewAffected": [
+        "shot-c",
+        "shot-a",
+        "shot-b"
+      ],
+      "affectedAfterConfirmedWrite": [
+        "shot-a"
+      ],
+      "explicitOverridePreserved": "shot-c",
+      "clearOverridePreserved": "shot-b",
+      "preflightZeroWrites": true,
+      "oneDraftRevision": true
+    },
+    "ED-09-14-global-preview-reports-inheriting-shot-lock": {
+      "passed": false,
+      "previewSelectable": true,
+      "realPreparation": "LOCKED",
+      "lockedShot": "shot-b",
+      "zeroWrites": true
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "failure": {
+    "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'shot-c',\n    'shot-a',\n+   'shot-b'\n  ]\n",
+    "stack": [
+      "+ actual - expected",
+      "",
+      "  [",
+      "+   'shot-c',"
+    ]
+  }
+}

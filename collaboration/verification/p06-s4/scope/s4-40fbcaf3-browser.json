@@ -1,0 +1,45 @@
+{
+  "candidate": "40fbcaf39f309b3f6e7ae019cbcc21164bd25ab3",
+  "workerDigest": "444f879940315dac23316841de980c4dd028c3d2bc177eb9760134c226fb6c18",
+  "uiDigest": "de7e59b94e0f6e1ee0c4292ab0552c8ed841573da88833ff377b3ba2fca112dd",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "ED-06-09-grant-paragraph-scope-and-revocation": {
+      "passed": true,
+      "beforeGrant": "UNAVAILABLE",
+      "deniedDraft": "UNAVAILABLE",
+      "deniedParagraph": "UNAVAILABLE",
+      "revoked": "UNAVAILABLE",
+      "deniedShot": "UNAVAILABLE",
+      "outlineLimited": true,
+      "sameNameDistinct": true,
+      "seriesAndLocalScopeVerified": true,
+      "toolReadsZeroWrites": true,
+      "outlineOnlyDeniesTextAndHistory": true
+    },
+    "ED-14-19-20-dual-entry-confirm-undo-original-receipt": {
+      "passed": true,
+      "equalRequestAndDifferenceAcrossEntries": true,
+      "canceledZeroWrites": true,
+      "onlyOneAdoptionSend": true,
+      "originalReceiptRecovered": true,
+      "sameSessionReceiptRead": true,
+      "guessedOperationUnknown": true,
+      "wrongWindowDenied": true,
+      "exactUndoThroughUI": true,
+      "adoptedRevision": 1,
+      "undoneRevision": 2
+    },
+    "ED-06-14-19-late-cancel-and-replaced-grant": {
+      "passed": true,
+      "revokedPreparedWriteRejected": true,
+      "laterTargetSwitchRejected": true,
+      "malformedToolRejected": true,
+      "realLockedParagraphProtected": true,
+      "zeroWritesOnRejections": true
+    }
+  },
+  "chromium": "148.0.7778.96"
+}

@@ -1,0 +1,30 @@
+{
+  "candidate": "40fbcaf39f309b3f6e7ae019cbcc21164bd25ab3",
+  "workerDigest": "444f879940315dac23316841de980c4dd028c3d2bc177eb9760134c226fb6c18",
+  "uiDigest": "de7e59b94e0f6e1ee0c4292ab0552c8ed841573da88833ff377b3ba2fca112dd",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "ED-19-existing-session-regrant-cannot-read-or-replay-old-receipt": {
+      "passed": false,
+      "initial": "recorded",
+      "revoked": "UNAVAILABLE",
+      "regrant": "recorded",
+      "oldUndoUnderNewGrant": "PREPARED",
+      "duplicateOldWriteUnderNewGrant": "DENIED",
+      "humanOriginalReceiptReadable": true,
+      "sameSession": true
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "failure": {
+    "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   currentRevision: 1,\n+   draftId: '74dc1e81-6a56-4861-8e3e-740076d30fce',\n+   draftRevision: 1,\n    op: 'p06.checkOperation',\n+   operationId: '7f4ac59a-d6f8-4435-9546-e3a62af00212',\n+   outcome: 'applied',\n+   scope: {\n+     kind: 'single'\n+   },\n+   status: 'recorded'\n-   reason: 'UNKNOWN',\n-   status: 'unavailable'\n  }\n",
+    "stack": [
+      "+ actual - expected",
+      "",
+      "  {",
+      "+   currentRevision: 1,"
+    ]
+  }
+}

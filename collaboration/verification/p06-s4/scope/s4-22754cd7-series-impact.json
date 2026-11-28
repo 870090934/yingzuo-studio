@@ -1,0 +1,35 @@
+{
+  "candidate": "22754cd7cb11e339179aa29cb831ac09a709ca22",
+  "workerDigest": "1ce59b7fd896846145054f16a0f873da7564ac76f57d77bd65075be7db5652fc",
+  "uiDigest": "b1254885254dd0dad16ad5393cefb44aba298ca3c008c2198c6e79e17d8b9309",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "ED-09-14-global-preview-only-lists-actual-inheriting-shots": {
+      "passed": false,
+      "previewAffected": [
+        "shot-c",
+        "shot-a",
+        "shot-b"
+      ],
+      "affectedAfterConfirmedWrite": [
+        "shot-a"
+      ],
+      "explicitOverridePreserved": "shot-c",
+      "clearOverridePreserved": "shot-b",
+      "preflightZeroWrites": true,
+      "oneDraftRevision": true
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "failure": {
+    "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'shot-c',\n    'shot-a',\n+   'shot-b'\n  ]\n",
+    "stack": [
+      "+ actual - expected",
+      "",
+      "  [",
+      "+   'shot-c',"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "candidate": "09376ab24fd6068d060a1dcbf8341c0cbd00e460",
+  "workerDigest": "a42063b7034f1fc20c4811ee4ec3c5ef753dd554633a08c29a00be7e1edbc6be",
+  "uiDigest": "b1254885254dd0dad16ad5393cefb44aba298ca3c008c2198c6e79e17d8b9309",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "ED-06-20-held-previous-text-dropped-after-peer-change": {
+      "passed": false,
+      "actualOldReadWasAllowed": true,
+      "peerRevision": 2,
+      "oldTextVisibleAfterRelease": false,
+      "peerWriteRetained": true,
+      "oldGrantLatestResult": "RETURNED_NEW_TEXT"
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "failure": {
+    "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   draftId: 'a0429a84-e9d6-471a-8aa2-078af893b17f',\n+   draftRevision: 2,\n    op: 'p06.readDraft',\n+   projection: {\n+     paragraph: {\n+       included: true,\n+       layer: 'manual',\n+       paragraphId: '8952d7d1-fb95-44e0-b787-d11744b0b4db',\n+       paragraphRevision: 2,\n+       source: {\n+         kind: 'manual'\n+       },\n+       syncLock: false,\n+       text: 'S4 另一窗口已写入 D68'\n+     },\n+     view: 'paragraph'\n+   },\n+   scope: {\n+     kind: 'single'\n+   },\n+   status: 'ready'\n-   reason: 'STALE_DRAFT',\n-   status: 'unavailable'\n  }\n",
+    "stack": [
+      "+ actual - expected",
+      "",
+      "  {",
+      "+   draftId: 'a0429a84-e9d6-471a-8aa2-078af893b17f',"
+    ]
+  }
+}

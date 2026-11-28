@@ -1,0 +1,50 @@
+{
+  "candidate": "09376ab24fd6068d060a1dcbf8341c0cbd00e460",
+  "workerDigest": "a42063b7034f1fc20c4811ee4ec3c5ef753dd554633a08c29a00be7e1edbc6be",
+  "uiDigest": "b1254885254dd0dad16ad5393cefb44aba298ca3c008c2198c6e79e17d8b9309",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "ED-06-09-grant-paragraph-scope-and-revocation": {
+      "passed": true,
+      "beforeGrant": "UNAVAILABLE",
+      "deniedDraft": "UNAVAILABLE",
+      "deniedParagraph": "UNAVAILABLE",
+      "revoked": "UNAVAILABLE",
+      "deniedShot": "UNAVAILABLE",
+      "outlineLimited": true,
+      "sameNameDistinct": true,
+      "seriesAndLocalScopeVerified": true,
+      "toolReadsZeroWrites": true,
+      "outlineOnlyDeniesTextAndHistory": true
+    },
+    "ED-14-19-20-dual-entry-confirm-undo-original-receipt": {
+      "passed": false,
+      "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  [\n    [\n      {\n        id: 'p06:s1:draft:021f7a84-376e-40d0-91c5-80f99811d11c',\n        value: {\n...\n      },\n+     {\n+       id: 'web-sessions',\n+       value: {\n+         sessions: [],\n+         version: 1\n+       }\n+     }\n    ],\n    [\n      {\n        collection: '',\n        createdAt: 1795880089085,\n",
+      "at": [
+        "    at file:///D:/YingzuoStudio/worktrees/yingzuo-p06-contract-intake/collaboration/verification/p06-s4/scope/s4-director-live.mjs:133:12",
+        "    at async run (file:///D:/YingzuoStudio/worktrees/yingzuo-p06-contract-intake/collaboration/verification/p06-s4/scope/s4-director-live.mjs:15:47)",
+        "    at async verify (file:///D:/YingzuoStudio/worktrees/yingzuo-p06-contract-intake/collaboration/verification/p06-s4/scope/s4-director-live.mjs:54:3)"
+      ]
+    },
+    "ED-06-14-19-late-cancel-and-replaced-grant": {
+      "passed": true,
+      "revokedPreparedWriteRejected": true,
+      "laterTargetSwitchRejected": true,
+      "malformedToolRejected": true,
+      "realLockedParagraphProtected": true,
+      "zeroWritesOnRejections": true
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "failure": {
+    "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'ED-14-19-20-dual-entry-confirm-undo-original-receipt'\n+ ]\n- []\n",
+    "stack": [
+      "+ actual - expected",
+      "",
+      "+ [",
+      "+   'ED-14-19-20-dual-entry-confirm-undo-original-receipt'"
+    ]
+  }
+}

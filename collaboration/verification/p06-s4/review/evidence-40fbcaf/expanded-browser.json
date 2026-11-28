@@ -1,0 +1,91 @@
+{
+  "candidate": "40fbcaf39f309b3f6e7ae019cbcc21164bd25ab3",
+  "workerDigest": "a7e60b4e47fc072ce1fc3a3917c12f24a80fb7dce45e11630fc815b5308862ff",
+  "uiDigest": "de7e59b94e0f6e1ee0c4292ab0552c8ed841573da88833ff377b3ba2fca112dd",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "S4-dual-entry-cancel-confirm-undo-original-id": {
+      "passed": true,
+      "lossRecoveredByNormalOriginalOperationButton": true,
+      "oneSendBeforeRetryCheck": true,
+      "grantRecovery": {
+        "revoked": {
+          "op": "p06.checkOperation",
+          "status": "unavailable",
+          "reason": "UNAVAILABLE"
+        },
+        "afterRegrant": {
+          "op": "p06.checkOperation",
+          "status": "recorded",
+          "draftId": "164048e3-7b14-4ba1-8a23-f2d395d25140",
+          "draftRevision": 2,
+          "scope": {
+            "kind": "single"
+          },
+          "operationId": "cbd48ea2-3415-4d37-8a61-41153efa380b",
+          "currentRevision": 2,
+          "outcome": "applied"
+        },
+        "undoUnderDifferentGrant": "SUCCESSOR"
+      },
+      "sameSession": true,
+      "cancellationBlocked": "STALE_PREVIEW",
+      "identicalDiff": true,
+      "oldRevisionRecovered": true,
+      "idempotentReplay": true,
+      "adoptedOnce": true,
+      "exactUndo": true,
+      "actualDirectorInvocation": false,
+      "traceOps": [
+        "draft.target",
+        "agent.open",
+        "draft.advisory",
+        "agent.p06",
+        "draft.save"
+      ],
+      "registeredOriginalReadTools": [
+        "list_capabilities",
+        "read_context",
+        "search_library",
+        "search_cards",
+        "search_assets",
+        "read_asset",
+        "read_storyboard"
+      ]
+    },
+    "S4-selective-authorization-and-revision": {
+      "passed": true,
+      "onlySelectedVisible": true,
+      "otherSessionAndSameNameRejected": true,
+      "oldRequest": "STALE_DRAFT",
+      "afterForeignEditWithoutNewGrant": {
+        "status": "ready",
+        "returnedNewMarker": true
+      },
+      "noImagesReturned": true
+    },
+    "S4-original-role-registration-and-local-dialogue": {
+      "passed": true,
+      "grantReturnsCurrentP06Tools": true,
+      "dedicatedHostCanRead": true,
+      "originalRoleReceivesP06RegisteredTools": false,
+      "originalRoleToolResult": {
+        "ok": false,
+        "code": "DENIED",
+        "sessionId": "8c185557-d8dc-4dfd-8276-839e22cc260d",
+        "scopeRevision": 1
+      },
+      "originalRoleDialogueAcknowledged": true,
+      "originalDialogueUsedAuthorizedMarker": false,
+      "originalDialogueShape": [
+        "sessionId",
+        "scopeRevision",
+        "ok",
+        "data"
+      ]
+    }
+  },
+  "chromium": "148.0.7778.96"
+}

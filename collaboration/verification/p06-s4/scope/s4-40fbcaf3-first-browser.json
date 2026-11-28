@@ -1,0 +1,50 @@
+{
+  "candidate": "40fbcaf39f309b3f6e7ae019cbcc21164bd25ab3",
+  "workerDigest": "444f879940315dac23316841de980c4dd028c3d2bc177eb9760134c226fb6c18",
+  "uiDigest": "de7e59b94e0f6e1ee0c4292ab0552c8ed841573da88833ff377b3ba2fca112dd",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "ED-06-09-grant-paragraph-scope-and-revocation": {
+      "passed": true,
+      "beforeGrant": "UNAVAILABLE",
+      "deniedDraft": "UNAVAILABLE",
+      "deniedParagraph": "UNAVAILABLE",
+      "revoked": "UNAVAILABLE",
+      "deniedShot": "UNAVAILABLE",
+      "outlineLimited": true,
+      "sameNameDistinct": true,
+      "seriesAndLocalScopeVerified": true,
+      "toolReadsZeroWrites": true,
+      "outlineOnlyDeniesTextAndHistory": true
+    },
+    "ED-14-19-20-dual-entry-confirm-undo-original-receipt": {
+      "passed": false,
+      "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('complementary', { name: '创作助手' }).getByRole('button', { name: '连接本地助手', exact: true })\u001b[22m\n",
+      "at": [
+        "    at D:\\YingzuoStudio\\worktrees\\yingzuo-p06-contract-intake\\collaboration\\verification\\p06-s4\\scope\\s4-director-live.mjs:64:73",
+        "    at async run (D:\\YingzuoStudio\\worktrees\\yingzuo-p06-contract-intake\\collaboration\\verification\\p06-s4\\scope\\s4-director-live.mjs:15:47)",
+        "    at async verify (D:\\YingzuoStudio\\worktrees\\yingzuo-p06-contract-intake\\collaboration\\verification\\p06-s4\\scope\\s4-director-live.mjs:53:3)"
+      ]
+    },
+    "ED-06-14-19-late-cancel-and-replaced-grant": {
+      "passed": true,
+      "revokedPreparedWriteRejected": true,
+      "laterTargetSwitchRejected": true,
+      "malformedToolRejected": true,
+      "realLockedParagraphProtected": true,
+      "zeroWritesOnRejections": true
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "failure": {
+    "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'ED-14-19-20-dual-entry-confirm-undo-original-receipt'\n+ ]\n- []\n",
+    "stack": [
+      "+ actual - expected",
+      "",
+      "+ [",
+      "+   'ED-14-19-20-dual-entry-confirm-undo-original-receipt'"
+    ]
+  }
+}

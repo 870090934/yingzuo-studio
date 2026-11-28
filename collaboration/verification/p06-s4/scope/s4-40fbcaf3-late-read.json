@@ -1,0 +1,27 @@
+{
+  "candidate": "40fbcaf39f309b3f6e7ae019cbcc21164bd25ab3",
+  "workerDigest": "444f879940315dac23316841de980c4dd028c3d2bc177eb9760134c226fb6c18",
+  "uiDigest": "de7e59b94e0f6e1ee0c4292ab0552c8ed841573da88833ff377b3ba2fca112dd",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "ED-06-20-held-previous-text-dropped-after-peer-change": {
+      "passed": false,
+      "actualOldReadWasAllowed": true,
+      "peerRevision": 2,
+      "oldTextVisibleAfterRelease": true,
+      "peerWriteRetained": true
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "failure": {
+    "message": "Prior permitted response must not show once another window changes the draft\n\n1 !== 0\n",
+    "stack": [
+      "",
+      "1 !== 0",
+      "",
+      "    at verify (file:///D:/YingzuoStudio/worktrees/yingzuo-p06-contract-intake/collaboration/verification/p06-s4/scope/s4-late-read.mjs:60:12)"
+    ]
+  }
+}

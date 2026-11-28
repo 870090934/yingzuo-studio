@@ -1,0 +1,38 @@
+{
+  "candidate": "03c01ace43036f326d3e2d33ff5e1d0c1c33b1d5",
+  "workerDigest": "7c92135188ce60fdcda36916300afc815dd1c23248c7a759bb2c742ee63ef272",
+  "uiDigest": "9abd0628f964cc63970e25c1b4b50d02612e712b438b018c78cd5b5c18180863",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "S4-actual-four-scope-auth": {
+      "passed": true,
+      "beforeGrant": "UNAVAILABLE",
+      "deniedDraft": "UNAVAILABLE",
+      "deniedParagraph": "UNAVAILABLE",
+      "revoked": "UNAVAILABLE",
+      "deniedShot": "UNAVAILABLE",
+      "outlineLimited": true,
+      "sameNameDistinct": true,
+      "seriesAndLocalScopeVerified": true,
+      "toolReadsZeroWrites": true
+    },
+    "S4-actual-read-only-difference-and-protection": {
+      "passed": true,
+      "advisoryOnly": true,
+      "toolProvidedNoWriteToken": true,
+      "rejectedPermission": "INVALID_REQUEST",
+      "rejectedRevision": "STALE_DRAFT",
+      "lockedParagraphProtected": true,
+      "zeroWrites": true
+    },
+    "S4-closed-role-no-reuse": {
+      "passed": true,
+      "closedSession": "unavailable",
+      "zeroJobs": true,
+      "invalidShapeRejectedAtWire": 1
+    }
+  },
+  "chromium": "148.0.7778.96"
+}
