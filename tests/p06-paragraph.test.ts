@@ -85,6 +85,21 @@ test('相同照片和块摘要不能替代来源账本；逐镜预览按组照�
  const output=await f.service.output(await f.service.read({draftId:shot.draftId,scope:shot.scope},'shot'),'shot');
  assert.equal(output.outputs.length,1);assert.match(output.compiled,/SHOT_LOCAL/);await f.db.close();
 });
+test('来源撤回的恢复与撤销拒绝整组，确认前换源同样零写',async()=>{
+ const f=await setup();await f.blocks(['光影']);await f.act({action:'sync'});
+ const initial=(await f.read()).editor!.paragraphs[0];const op=await f.act({action:'remove',...ref(initial)});
+ const removed=await f.read(),row=removed.editor!.paragraphs[0];
+ const restore:DraftChange={kind:'paragraph',intent:{action:'restore',...ref(row)}};
+ const undo:DraftChange={kind:'undo',originalOperationId:op.operationId};
+ for(const change of [restore,undo]){
+  await f.blocks(['光影']);const t=f.binding(await f.read());const preview=await f.service.preview(t,change,'tab');
+  await f.blocks([]);const id=crypto.randomUUID();
+  await assert.rejects(f.service.confirm(t,preview.previewId,preview.previewDigest,id,'tab'),/SOURCE_STALE/);
+  await assert.rejects(f.service.preview(t,change,'tab'),/SOURCE_STALE/);
+  assert.deepEqual(await f.service.check(id,f.a),{state:'unknown'});assert.deepEqual((await f.read()).editor,removed.editor);
+ }
+ await f.blocks(['光影']);await f.save(restore);assert.equal((await f.read()).editor!.paragraphs[0].state,'active');await f.db.close();
+});
 test('普通未建账单张的有效正文只读，无临时账本身份冲突',async()=>{
  const f=await setup();await f.db.remove('meta',lookDraftId);
  await f.act({action:'insert',text:'LEGACY_PANEL'});const target=f.binding(await f.read());

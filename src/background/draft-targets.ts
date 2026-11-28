@@ -228,7 +228,7 @@ export class DraftTargets {
      let blocks:Contribution[]|undefined;
      for(const p of editor.paragraphs){
       const source=p.source;
-      if(!('objectId' in source)||p.state!=='active'||!p.participates)continue;
+      if(!('objectId' in source)||p.state!=='active')continue;
       const old=current.paragraphs.find(row=>row.paragraphId===p.paragraphId);
       if(old?.state==='active'&&old.participates&&!current.clearIntent&&equal(old.source,source))continue;
       const available=source.kind==='reverse'?[await this.reverseSource(d,scope,source.objectId,guards,false)]:(blocks??=await this.approvedBlocks(d,scope,guards));
@@ -252,9 +252,12 @@ export class DraftTargets {
    let sources:Contribution[]|undefined;
    if(a.action==='sync')sources=await this.approvedBlocks(d,scope,guards);
    if(a.action==='adoptReverse')sources=[await this.reverseSource(d,scope,a.jobId,guards,false)];
-   if(a.action==='restoreAuto'){
+   if(a.action==='restoreAuto'||a.action==='restore'){
     const p=current.paragraphs.find(p=>p.paragraphId===a.paragraphId);
-    sources=p?.source.kind==='reverse'?[await this.reverseSource(d,scope,p.source.objectId,guards,false)]:await this.approvedBlocks(d,scope,guards);
+    if(p&&'objectId' in p.source){
+     sources=p.source.kind==='reverse'?[await this.reverseSource(d,scope,p.source.objectId,guards,false)]:await this.approvedBlocks(d,scope,guards);
+     if(a.action==='restore'&&!sources.some(s=>equal(s.source,p.source)))fail('SOURCE_STALE');
+    }else if(a.action==='restoreAuto')fail('SOURCE_UNMAPPED');
    }
    editor=applyParagraph(current,a,d.revision+1,seed,sources);validateSize(editor);
   }else if(change.kind==='text'){
