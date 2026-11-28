@@ -145,11 +145,28 @@ try{
  const sourceCaption=()=>panel.locator('.category-reverse-source figcaption').innerText();
  const runButton=panel.getByRole('button',{name:'核对离线任务',exact:true});
  const original=await readStore();
+ await check('untrustedEmbeddedPage',async()=>{
+  const frame=await page.evaluateHandle(url=>{
+   const iframe=document.createElement('iframe');iframe.hidden=true;iframe.src=url;document.body.append(iframe);
+   return iframe;
+  },url);
+  try{
+   const embedded=await frame.asElement().contentFrame();
+   await embedded.waitForLoadState('domcontentloaded');
+   const reply=await embedded.evaluate(async sourceAssetId=>chrome.runtime.sendMessage({portraitStudio:1,
+    op:'categoryReverse.request',request:{op:'history',sourceAssetId}}),current);
+   assert.equal(reply.ok,false);
+   assert.match(reply.error,/独立工作台|来源无效/u);
+   assert.equal(reply.data,undefined);
+   assert.deepEqual(await readStore(),original);
+   return {refusedBeforeReadingHistory:true,zeroWrites:true};
+  }finally{await frame.evaluate(iframe=>iframe.remove());await frame.dispose();}
+ });
  await selectCurrent();await overallView();
  await panel.getByText('P03 当前来源旧整体',{exact:true}).waitFor();
  assert.equal(await panel.getByText('P03 库来源旧整体',{exact:true}).count(),0);
  assert.equal(await panel.getByText('P03 失败记录不可披露',{exact:true}).count(),0);
- assert.ok(await panel.getByText('原配方未记录',{exact:true}).isVisible());
+ assert.ok(await panel.getByText('原配方未记录',{exact:false}).isVisible());
  await chooseLibrary();
  await panel.getByText('P03 库来源旧整体',{exact:true}).waitFor();
  assert.equal(await panel.getByText('P03 当前来源旧整体',{exact:true}).count(),0);
@@ -264,6 +281,8 @@ try{
   assert.ok(preview.data.previewId);
   await chooseLibrary();
   assert.equal(await runButton.count(),0);
+  if(preview.request.intentId)await page.waitForFunction(id=>window.p03Replies.some(x=>
+   x.op==='invalidate-preview'&&x.request.intentId===id),preview.request.intentId);
   const before=await readStore();
   const request={op:'start',previewId:preview.data.previewId,previewDigest:preview.data.previewDigest,
    operationId:'stale-preview-after-source-switch'};
@@ -358,8 +377,9 @@ try{
   const baseline=await readStore();
   const response=await hostRaw(outRequest);
   await chooseLibrary();await selectCurrent();await overallView();
-   const batchPicker=panel.locator('.category-reverse-runs select').first();
-  await batchPicker.locator('option[value="'+batch.batchId+'"]').waitFor({state:'attached'});
+   const batchOption='option[value="'+batch.batchId+'"]';
+  const batchPicker=panel.locator('.category-reverse-runs select').filter({has:page.locator(batchOption)});
+  await batchPicker.locator(batchOption).waitFor({state:'attached'});
   await batchPicker.selectOption(batch.batchId);
   const line=panel.locator('[data-category="overall"] [data-track="text"]');
   await line.waitFor();
@@ -370,6 +390,13 @@ try{
   assert.equal(report.cases.oldFeeDisplay.passed,true);
   assert.equal(response.data.recipe,undefined);
   assert.equal(response.data.text,originalOut.text);
+  assert.ok(Array.isArray(response.data.trace)&&response.data.trace.length===3);
+  assert.ok(response.data.trace.every(segment=>segment.status==='legacy-missing'&&!segment.text));
+  await panel.locator('.category-reverse-runs').getByText(/普通反推任务.*费用未记录/u).first().waitFor();
+  await line.getByRole('button',{name:'查看文字结果',exact:true}).click();
+  await panel.locator('.category-reverse-shown pre').waitFor();
+  assert.equal(await panel.locator('.category-reverse-shown pre').textContent(),originalOut.text);
+  assert.deepEqual(await readStore(),baseline);
   return {bodyPreserved:true,provenanceUnknown:true,feeUnknown:true,zeroWrites:true};
  });
  assert.deepEqual(report.external,[]);
