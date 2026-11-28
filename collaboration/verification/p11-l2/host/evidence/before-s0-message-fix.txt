@@ -1,0 +1,13 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('details').filter({ has: locator('summary').filter({ hasText: '旧稿与兼容副本' }) }).first().getByText(/事务已中断/) to be visible
+
+    at D:\YingzuoStudio\verification\p11-l2-host-1795892248354\6e73d2533d76fd64067e688b64fb7b6c3007ed96\source\collaboration\verification\p06-s0\browser.mjs:195:35 {
+  name: 'TimeoutError'
+}
+
+Node.js v24.16.0

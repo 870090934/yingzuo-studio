@@ -1,0 +1,283 @@
+{
+  "sha": "0c1ff523a9f31a22a1efc98f4a6bc7fc9dd5f5e2",
+  "baseline": true,
+  "chromium": "148.0.7778.96",
+  "worker": "b6e23dd07b2798dcd737546152a9b6d32c3cd96bbaa7f6f725a4cf8d82c6ee04",
+  "ui": "8805fc8c18371fbcc9fefec31c988a0b71e1e5a92c8d3494d31ac33b67d0f05f",
+  "checks": [
+    {
+      "label": "missing",
+      "purge": {
+        "ok": false,
+        "error": "Cannot read properties of undefined (reading 'includes')"
+      },
+      "export": {
+        "ok": true
+      },
+      "replies": {
+        "inspect": {
+          "ok": false,
+          "error": "Cannot read properties of undefined (reading 'forEach')"
+        },
+        "keep": {
+          "ok": false,
+          "error": "Cannot read properties of undefined (reading 'forEach')"
+        },
+        "copy": {
+          "ok": false,
+          "error": "Cannot read properties of undefined (reading 'forEach')"
+        }
+      },
+      "archiveSha": "262edc392bfbd8cb81e52f579c6c54553356aaf0d0b9929077d313c41c5a8ec1",
+      "before": {
+        "tables": "e9a6ddec04b2546c83a25f2dcd5a18e195923a8e8dedfe2f86ca2528c58c9ee6",
+        "local": "16d9d48d29626e7366f6849135a2fe49062ef1f8c24e5e19956c2190e6ed6a30",
+        "counts": {
+          "assets": 2,
+          "cards": 0,
+          "creations": 1,
+          "images": 2,
+          "jobs": 1,
+          "meta": 2,
+          "templates": 8
+        }
+      },
+      "after": {
+        "tables": "e9a6ddec04b2546c83a25f2dcd5a18e195923a8e8dedfe2f86ca2528c58c9ee6",
+        "local": "16d9d48d29626e7366f6849135a2fe49062ef1f8c24e5e19956c2190e6ed6a30",
+        "counts": {
+          "assets": 2,
+          "cards": 0,
+          "creations": 1,
+          "images": 2,
+          "jobs": 1,
+          "meta": 2,
+          "templates": 8
+        }
+      }
+    },
+    {
+      "label": "null",
+      "purge": {
+        "ok": false,
+        "error": "Cannot read properties of null (reading 'includes')"
+      },
+      "export": {
+        "ok": true
+      },
+      "replies": {
+        "inspect": {
+          "ok": false,
+          "error": "Cannot read properties of null (reading 'forEach')"
+        },
+        "keep": {
+          "ok": false,
+          "error": "Cannot read properties of null (reading 'forEach')"
+        },
+        "copy": {
+          "ok": false,
+          "error": "Cannot read properties of null (reading 'forEach')"
+        }
+      },
+      "archiveSha": "486f9ba2aeeb0b25a417705600b3f86caac97e3bed1a544b3f987514970a1a77",
+      "before": {
+        "tables": "789c3906f585552450111a5b47c6a792cb680fdfecdaae2518b6f0385e0e7b93",
+        "local": "16d9d48d29626e7366f6849135a2fe49062ef1f8c24e5e19956c2190e6ed6a30",
+        "counts": {
+          "assets": 2,
+          "cards": 0,
+          "creations": 1,
+          "images": 2,
+          "jobs": 1,
+          "meta": 2,
+          "templates": 8
+        }
+      },
+      "after": {
+        "tables": "789c3906f585552450111a5b47c6a792cb680fdfecdaae2518b6f0385e0e7b93",
+        "local": "16d9d48d29626e7366f6849135a2fe49062ef1f8c24e5e19956c2190e6ed6a30",
+        "counts": {
+          "assets": 2,
+          "cards": 0,
+          "creations": 1,
+          "images": 2,
+          "jobs": 1,
+          "meta": 2,
+          "templates": 8
+        }
+      }
+    },
+    {
+      "label": "scalar",
+      "purge": {
+        "ok": false,
+        "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+      },
+      "export": {
+        "ok": true
+      },
+      "replies": {
+        "inspect": {
+          "ok": false,
+          "error": "c.actualReferenceIds.forEach is not a function"
+        },
+        "keep": {
+          "ok": false,
+          "error": "c.actualReferenceIds.forEach is not a function"
+        },
+        "copy": {
+          "ok": false,
+          "error": "c.actualReferenceIds.forEach is not a function"
+        }
+      },
+      "archiveSha": "c9e77fc0149091ef7b16597924e4b272990af3977266a1571b660a11c0e24354",
+      "before": {
+        "tables": "abad10e068e81fde8dba2d030bed0eb1e0e85901aadafdc6b3f934db9952f152",
+        "local": "16d9d48d29626e7366f6849135a2fe49062ef1f8c24e5e19956c2190e6ed6a30",
+        "counts": {
+          "assets": 2,
+          "cards": 0,
+          "creations": 1,
+          "images": 2,
+          "jobs": 1,
+          "meta": 2,
+          "templates": 8
+        }
+      },
+      "after": {
+        "tables": "abad10e068e81fde8dba2d030bed0eb1e0e85901aadafdc6b3f934db9952f152",
+        "local": "16d9d48d29626e7366f6849135a2fe49062ef1f8c24e5e19956c2190e6ed6a30",
+        "counts": {
+          "assets": 2,
+          "cards": 0,
+          "creations": 1,
+          "images": 2,
+          "jobs": 1,
+          "meta": 2,
+          "templates": 8
+        }
+      }
+    },
+    {
+      "label": "member",
+      "purge": {
+        "ok": true,
+        "data": true
+      },
+      "legacyDeletion": {
+        "tables": "2120f40d6bd20ce723e134d9538743be8b3c6eaf19053311d8a96752aec192ba",
+        "local": "16d9d48d29626e7366f6849135a2fe49062ef1f8c24e5e19956c2190e6ed6a30",
+        "counts": {
+          "assets": 1,
+          "cards": 0,
+          "creations": 1,
+          "images": 1,
+          "jobs": 1,
+          "meta": 2,
+          "templates": 8
+        }
+      },
+      "export": {
+        "ok": true
+      },
+      "replies": {
+        "inspect": {
+          "ok": false,
+          "error": "备份存在丢失的图片引用"
+        },
+        "keep": {
+          "ok": false,
+          "error": "备份存在丢失的图片引用"
+        },
+        "copy": {
+          "ok": false,
+          "error": "备份存在丢失的图片引用"
+        }
+      },
+      "archiveSha": "471d92cf4a9756a6330493fc595cc36c24fb4829d2436e746418be548997e8c3",
+      "before": {
+        "tables": "b840998c7ab908d9cc27c30ff752456679370398bc7ea176bb77ec39fcbbc532",
+        "local": "16d9d48d29626e7366f6849135a2fe49062ef1f8c24e5e19956c2190e6ed6a30",
+        "counts": {
+          "assets": 2,
+          "cards": 0,
+          "creations": 1,
+          "images": 2,
+          "jobs": 1,
+          "meta": 2,
+          "templates": 8
+        }
+      },
+      "after": {
+        "tables": "b840998c7ab908d9cc27c30ff752456679370398bc7ea176bb77ec39fcbbc532",
+        "local": "16d9d48d29626e7366f6849135a2fe49062ef1f8c24e5e19956c2190e6ed6a30",
+        "counts": {
+          "assets": 2,
+          "cards": 0,
+          "creations": 1,
+          "images": 2,
+          "jobs": 1,
+          "meta": 2,
+          "templates": 8
+        }
+      }
+    },
+    {
+      "label": "retained-reference-then-known-empty",
+      "held": {
+        "ok": false,
+        "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+      },
+      "after": {
+        "tables": "af004970eb09c2378af5d6d8d7ad8f1c733df0345195a72cc1ea4e11803ebf85",
+        "local": "16d9d48d29626e7366f6849135a2fe49062ef1f8c24e5e19956c2190e6ed6a30",
+        "counts": {
+          "assets": 1,
+          "cards": 0,
+          "creations": 1,
+          "images": 1,
+          "jobs": 1,
+          "meta": 2,
+          "templates": 8
+        }
+      }
+    },
+    {
+      "label": "valid-keep",
+      "state": {
+        "tables": "96e27dd4cf23891ca28fe9e75adec80390b933f7acfe3edead35a015100e9662",
+        "local": "16d9d48d29626e7366f6849135a2fe49062ef1f8c24e5e19956c2190e6ed6a30",
+        "counts": {
+          "assets": 2,
+          "cards": 0,
+          "creations": 1,
+          "images": 2,
+          "jobs": 1,
+          "meta": 2,
+          "templates": 8
+        }
+      },
+      "archiveSha": "762df2c154dcec0c48800e94ca2774273a4768802022b78a4ae157f60d38a717"
+    },
+    {
+      "label": "valid-copy",
+      "state": {
+        "tables": "d4f1ddf9a214b787eac492aff2e7c84046806df75ebe5c677a754e8ae3f255d4",
+        "local": "16d9d48d29626e7366f6849135a2fe49062ef1f8c24e5e19956c2190e6ed6a30",
+        "counts": {
+          "assets": 4,
+          "cards": 0,
+          "creations": 2,
+          "images": 4,
+          "jobs": 2,
+          "meta": 2,
+          "templates": 16
+        }
+      },
+      "archiveSha": "762df2c154dcec0c48800e94ca2774273a4768802022b78a4ae157f60d38a717"
+    }
+  ],
+  "external": [],
+  "pageErrors": [],
+  "passed": true
+}
