@@ -40,7 +40,19 @@ function part(record:ClassifiedReturn,k:'submittedPrompt'|'returnedDescription',
 }
 export class CategoryReverseHost {
  private previews=new Map<string,Preview>();
- private intents=new Map<string,{id:string;expires:number}>();
+ // One high-water mark per trusted document. Cancellation may arrive before the request it cancels.
+ private intents=new Map<string,{sequence:number;id?:string;expires:number}>();
+ private registerIntent(scope:string,id:string,open:boolean){
+  const now=Date.now(),sequence=Number(id);
+  if(!Number.isSafeInteger(sequence)||String(sequence)!==id||Math.abs(now-sequence)>=lifetime)throw Error('预检意图已过期，请重新预检');
+  for(const [document,intent] of this.intents)if(intent.expires<=now)this.intents.delete(document);
+  const previous=this.intents.get(scope);
+  if(previous&&(open?sequence<=previous.sequence:sequence<previous.sequence)){
+   if(open)throw Error('选项已变化，请重新预检');
+   return;
+  }
+  this.intents.set(scope,{sequence,id:open?id:undefined,expires:Math.max(now,sequence)+lifetime});
+ }
  private async readableSource(id:string){
   requireId(id);
   const source=await this.db.asset(id);
@@ -67,7 +79,7 @@ export class CategoryReverseHost {
   return {batches,jobs};
  }
  private invalidate(scope:string,intentId:string){
-  if(this.intents.get(scope)?.id===intentId)this.intents.delete(scope);
+  this.registerIntent(scope,intentId,false);
   for(const [key,p] of this.previews)if(p.scope===scope&&p.intentId===intentId)this.previews.delete(key);
  }
  private current(p:Preview){
@@ -135,8 +147,7 @@ export class CategoryReverseHost {
   if(intentId!==undefined){
    requireId(intentId);
    if(!scope)throw Error('预检来源无效');
-   for(const [k,v] of this.intents)if(v.expires<=Date.now())this.intents.delete(k);
-   this.intents.set(scope,{id:intentId,expires:Date.now()+lifetime});
+   this.registerIntent(scope,intentId,true);
   }
   // Store only the supported fields; message envelopes are never frozen as recipe data.
   const {sourceAssetId,categories,globalMode,overrides,includeOverallPrompt,selectedRecipe}=selection;

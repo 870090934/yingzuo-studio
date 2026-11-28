@@ -114,20 +114,26 @@ test('十类三种模式的真实宿主调度、单项回执、独立计量与�
 
 test('面板选项返回原值后，已发和在途的旧预检都不能重新批准',async()=>{
  const {db,host,selection}=await setup(),scope='document-a';
- const old=await host.preview(selection,scope,'old');
- await host.handle({op:'invalidate-preview',intentId:'old'},scope);
- const latest=await host.preview(selection,scope,'latest');
+ const epoch=Date.now(),oldId=String(epoch),newId=String(epoch+1),pendingId=String(epoch+2);
+ const old=await host.preview(selection,scope,oldId);
+ await host.handle({op:'invalidate-preview',intentId:oldId},scope);
+ const latest=await host.preview(selection,scope,newId);
+ await assert.rejects(host.preview(selection,scope,oldId),/重新预检/);
+ await host.handle({op:'invalidate-preview',intentId:oldId},scope);
  await assert.rejects(host.start(old.previewId,old.previewDigest,'stale',scope));
  await assert.rejects(host.start(latest.previewId,latest.previewDigest,'foreign','document-b'));
  let release!:()=>void,signal!:()=>void;
  const gate=new Promise<void>(resolve=>{release=resolve;});
  const entered=new Promise<void>(resolve=>{signal=resolve;});
  const delayed=new CategoryReverseHost(db,async()=>{signal();await gate;return preferencesWithDefaults(undefined);},adapter);
- const pending=delayed.preview(selection,scope,'in-flight');
+ const pending=delayed.preview(selection,scope,pendingId);
  await entered;
- await delayed.handle({op:'invalidate-preview',intentId:'in-flight'},scope);
+ await delayed.handle({op:'invalidate-preview',intentId:pendingId},scope);
  release();
  await assert.rejects(pending,/重新预检/);
+ const neverArrived=String(epoch+3);
+ await delayed.handle({op:'invalidate-preview',intentId:neverArrived},scope);
+ await assert.rejects(delayed.preview(selection,scope,neverArrived),/重新预检/);
  assert.equal(await host.handle({op:'query-operation',operationId:'stale'}),null);
  const batch=await host.start(latest.previewId,latest.previewDigest,'current',scope);
  assert.deepEqual(batch.children.map(child=>child.categoryId),['overall']);

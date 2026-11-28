@@ -17,6 +17,11 @@ type Source =
 
 const modeLabels:Record<OutputMode,string>={text:'仅提示词',image:'仅图片',both:'图文输出'};
 const modes=['text','image','both'] as const;
+let lastIntent=0;
+function newPreviewIntent(){
+  lastIntent=Math.max(Date.now(),lastIntent+1);
+  return String(lastIntent);
+}
 
 export interface CategoryReversePanelProps {
  state:AppState;
@@ -101,7 +106,7 @@ export function CategoryReversePanel({state,presetCategories=[],onDraftChanged,o
   async function checkPlan(){
     if(checking)return;
     invalidate();
-    const id=crypto.randomUUID();intent.current=id;
+    const id=newPreviewIntent();intent.current=id;
     setChecking(true);setStartError('');
     try{
       const offline=categoryReversePreview(input);
