@@ -1,5 +1,329 @@
 {
   "fixtureVersion": 1,
+  "sharedContributionReplay": {
+    "id": "P06-P19/ED-05/ED-07/ED-14",
+    "note": "各节点由 from 指向确切先态，分支独立。三层 contributors 使用下列固定来源的引用，包含主来源本身；无贡献记空集合。emitters 为该段实际出字行的贡献键，每次冻结试算检查同一段、同一作用域。手改仅替代原段一次；最后授权撤回时原文仍可显示，受管语义在执行层封止。历史冻结只读。",
+    "draftId": "synthetic-draft",
+    "paragraphId": "p-subject",
+    "scope": {
+      "kind": "single"
+    },
+    "sourceCatalog": {
+      "lighting-r7": {
+        "kind": "professional",
+        "owner": "lighting",
+        "objectId": "fixture-active-light",
+        "version": "fixture-choice-r7",
+        "contributionKey": "lighting.CR.global"
+      },
+      "g2-op-1": {
+        "kind": "adoptedAdvice",
+        "owner": "lighting",
+        "objectId": "fixture-active-light",
+        "version": "fixture-choice-r7",
+        "contributionKey": "lighting.CR.global",
+        "receiptId": "g2-op-1"
+      },
+      "g2-op-2": {
+        "kind": "adoptedAdvice",
+        "owner": "lighting",
+        "objectId": "fixture-active-light",
+        "version": "fixture-choice-r7",
+        "contributionKey": "lighting.CR.global",
+        "receiptId": "g2-op-2"
+      }
+    },
+    "initial": {
+      "revision": 12,
+      "text": "人物光比采用2:1。",
+      "activeSources": [
+        "lighting-r7",
+        "g2-op-1"
+      ]
+    },
+    "steps": [
+      {
+        "id": "both",
+        "from": "initial",
+        "action": "inspect",
+        "observe": {
+          "result": "read",
+          "revision": 12,
+          "paragraphText": "人物光比采用2:1。",
+          "originalContributors": [
+            "lighting-r7",
+            "g2-op-1"
+          ],
+          "composedContributors": [
+            "lighting-r7",
+            "g2-op-1"
+          ],
+          "frozenContributors": [
+            "lighting-r7",
+            "g2-op-1"
+          ],
+          "emitters": [
+            "lighting.CR.global"
+          ]
+        }
+      },
+      {
+        "id": "one",
+        "from": "both",
+        "action": "remove",
+        "sourceRef": "g2-op-1",
+        "operationId": "rm-advice",
+        "observe": {
+          "result": "removedSource",
+          "revision": 13,
+          "paragraphText": "人物光比采用2:1。",
+          "originalContributors": [
+            "lighting-r7"
+          ],
+          "composedContributors": [
+            "lighting-r7"
+          ],
+          "frozenContributors": [
+            "lighting-r7"
+          ],
+          "emitters": [
+            "lighting.CR.global"
+          ]
+        }
+      },
+      {
+        "id": "zero",
+        "from": "one",
+        "action": "remove",
+        "sourceRef": "lighting-r7",
+        "operationId": "rm-last",
+        "observe": {
+          "result": "removedSource",
+          "revision": 14,
+          "paragraphText": null,
+          "originalContributors": [],
+          "composedContributors": [],
+          "frozenContributors": [],
+          "emitters": []
+        }
+      },
+      {
+        "id": "restoreLast",
+        "from": "zero",
+        "action": "undo",
+        "originalOperationId": "rm-last",
+        "observe": {
+          "result": "restored",
+          "revision": 15,
+          "paragraphText": "人物光比采用2:1。",
+          "originalContributors": [
+            "lighting-r7"
+          ],
+          "composedContributors": [
+            "lighting-r7"
+          ],
+          "frozenContributors": [
+            "lighting-r7"
+          ],
+          "emitters": [
+            "lighting.CR.global"
+          ]
+        }
+      },
+      {
+        "id": "doubleUndo",
+        "from": "restoreLast",
+        "action": "undo",
+        "originalOperationId": "rm-last",
+        "observe": {
+          "result": "stale",
+          "revision": 15,
+          "paragraphText": "人物光比采用2:1。",
+          "originalContributors": [
+            "lighting-r7"
+          ],
+          "composedContributors": [
+            "lighting-r7"
+          ],
+          "frozenContributors": [
+            "lighting-r7"
+          ],
+          "emitters": [
+            "lighting.CR.global"
+          ]
+        }
+      },
+      {
+        "id": "undoOlder",
+        "from": "zero",
+        "action": "undo",
+        "originalOperationId": "rm-advice",
+        "observe": {
+          "result": "stale",
+          "revision": 14,
+          "paragraphText": null,
+          "originalContributors": [],
+          "composedContributors": [],
+          "frozenContributors": [],
+          "emitters": []
+        }
+      },
+      {
+        "id": "restoreBoth",
+        "from": "one",
+        "action": "undo",
+        "originalOperationId": "rm-advice",
+        "observe": {
+          "result": "restored",
+          "revision": 14,
+          "paragraphText": "人物光比采用2:1。",
+          "originalContributors": [
+            "lighting-r7",
+            "g2-op-1"
+          ],
+          "composedContributors": [
+            "lighting-r7",
+            "g2-op-1"
+          ],
+          "frozenContributors": [
+            "lighting-r7",
+            "g2-op-1"
+          ],
+          "emitters": [
+            "lighting.CR.global"
+          ]
+        }
+      },
+      {
+        "id": "successorEdit",
+        "from": "one",
+        "action": "edit",
+        "text": "保留手写的柔光要求。",
+        "observe": {
+          "result": "edited",
+          "revision": 14,
+          "paragraphText": "保留手写的柔光要求。",
+          "originalContributors": [
+            "lighting-r7"
+          ],
+          "composedContributors": [
+            "lighting-r7"
+          ],
+          "frozenContributors": [
+            "lighting-r7"
+          ],
+          "emitters": [
+            "lighting.CR.global"
+          ]
+        }
+      },
+      {
+        "id": "undoAfterEdit",
+        "from": "successorEdit",
+        "action": "undo",
+        "originalOperationId": "rm-advice",
+        "observe": {
+          "result": "stale",
+          "revision": 14,
+          "paragraphText": "保留手写的柔光要求。",
+          "originalContributors": [
+            "lighting-r7"
+          ],
+          "composedContributors": [
+            "lighting-r7"
+          ],
+          "frozenContributors": [
+            "lighting-r7"
+          ],
+          "emitters": [
+            "lighting.CR.global"
+          ]
+        }
+      },
+      {
+        "id": "addDependency",
+        "from": "one",
+        "action": "adopt",
+        "sourceRef": "g2-op-2",
+        "observe": {
+          "result": "adopted",
+          "revision": 14,
+          "paragraphText": "人物光比采用2:1。",
+          "originalContributors": [
+            "lighting-r7",
+            "g2-op-2"
+          ],
+          "composedContributors": [
+            "lighting-r7",
+            "g2-op-2"
+          ],
+          "frozenContributors": [
+            "lighting-r7",
+            "g2-op-2"
+          ],
+          "emitters": [
+            "lighting.CR.global"
+          ]
+        }
+      },
+      {
+        "id": "undoAfterDependency",
+        "from": "addDependency",
+        "action": "undo",
+        "originalOperationId": "rm-advice",
+        "observe": {
+          "result": "stale",
+          "revision": 14,
+          "paragraphText": "人物光比采用2:1。",
+          "originalContributors": [
+            "lighting-r7",
+            "g2-op-2"
+          ],
+          "composedContributors": [
+            "lighting-r7",
+            "g2-op-2"
+          ],
+          "frozenContributors": [
+            "lighting-r7",
+            "g2-op-2"
+          ],
+          "emitters": [
+            "lighting.CR.global"
+          ]
+        }
+      },
+      {
+        "id": "revoke",
+        "from": "successorEdit",
+        "action": "revoke",
+        "sourceRef": "lighting-r7",
+        "observe": {
+          "result": "executionBlocked",
+          "revision": 15,
+          "paragraphText": "保留手写的柔光要求。",
+          "originalContributors": [],
+          "composedContributors": [],
+          "frozenContributors": [],
+          "emitters": []
+        }
+      },
+      {
+        "id": "undoAfterRevocation",
+        "from": "revoke",
+        "action": "undo",
+        "originalOperationId": "rm-advice",
+        "observe": {
+          "result": "stale",
+          "revision": 15,
+          "paragraphText": "保留手写的柔光要求。",
+          "originalContributors": [],
+          "composedContributors": [],
+          "frozenContributors": [],
+          "emitters": []
+        }
+      }
+    ]
+  },
   "productRun": "NOT_RUN",
   "synthetic": true,
   "cases": [

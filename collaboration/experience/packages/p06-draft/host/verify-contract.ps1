@@ -44,4 +44,6 @@ foreach ($case in $legacy) {
   if (-not (Same $record $case.expectedRoundTrip)) { throw "Legacy closure: $($case.id)" }
   if ($case.id -eq 'opaque' -and $record.prompt -cne $seen.legacy.value.paragraphs[0].originalText) { throw 'Legacy text/line ending changed' }
 }
+& python -B (Join-Path $PSScriptRoot 'verify-review.py')
+if ($LASTEXITCODE -ne 0) { throw 'Review oracle failed' }
 "Wire examples: $pass accepted, $reject rejected. Legacy fixtures: $($legacy.Count). Receipt, undo, freeze and exclusion links checked. Specification only."

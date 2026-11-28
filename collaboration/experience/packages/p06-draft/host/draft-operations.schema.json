@@ -569,15 +569,20 @@
             "op": {
               "const": "readEvidence"
             },
-            "draftId": {
+            "jobId": {
               "type": "string",
               "minLength": 1,
               "maxLength": 256
             },
-            "scope": {
-              "$ref": "draft-data.schema.json#/$defs/scope"
+            "fields": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "draft-data.schema.json#/$defs/historyField"
+              },
+              "uniqueItems": true
             },
-            "jobId": {
+            "attemptId": {
               "type": "string",
               "minLength": 1,
               "maxLength": 256
@@ -585,9 +590,8 @@
           },
           "required": [
             "op",
-            "draftId",
-            "scope",
-            "jobId"
+            "jobId",
+            "fields"
           ]
         },
         {
@@ -670,6 +674,348 @@
           "properties": {
             "op": {
               "const": "checkCreate"
+            },
+            "operationId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          },
+          "required": [
+            "op",
+            "operationId"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "previewExecution"
+            },
+            "draftId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "scope": {
+              "$ref": "draft-data.schema.json#/$defs/scope"
+            },
+            "expectedRevision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "operationId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "action": {
+              "$ref": "draft-data.schema.json#/$defs/executionAction"
+            },
+            "selection": {
+              "$ref": "draft-data.schema.json#/$defs/selection"
+            }
+          },
+          "required": [
+            "op",
+            "draftId",
+            "scope",
+            "expectedRevision",
+            "operationId",
+            "action",
+            "selection"
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "action": {
+                    "const": "generate"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "selection": {
+                    "properties": {
+                      "outputs": {
+                        "maxItems": 0
+                      }
+                    }
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "selection": {
+                    "properties": {
+                      "outputs": {
+                        "minItems": 1
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "job.create"
+            },
+            "action": {
+              "const": "generate"
+            },
+            "executionBinding": {
+              "$ref": "draft-data.schema.json#/$defs/executionKey"
+            },
+            "draftId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "scope": {
+              "$ref": "draft-data.schema.json#/$defs/scope"
+            },
+            "expectedRevision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "operationId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "selection": {
+              "$ref": "draft-data.schema.json#/$defs/selection"
+            }
+          },
+          "required": [
+            "op",
+            "action",
+            "executionBinding",
+            "draftId",
+            "scope",
+            "expectedRevision",
+            "operationId",
+            "selection"
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "action": {
+                    "const": "generate"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "selection": {
+                    "properties": {
+                      "outputs": {
+                        "maxItems": 0
+                      }
+                    }
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "selection": {
+                    "properties": {
+                      "outputs": {
+                        "minItems": 1
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "op": {
+                  "const": "job.prepare"
+                },
+                "action": {
+                  "const": "prepare"
+                },
+                "executionBinding": {
+                  "$ref": "draft-data.schema.json#/$defs/executionKey"
+                },
+                "draftId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "scope": {
+                  "$ref": "draft-data.schema.json#/$defs/scope"
+                },
+                "expectedRevision": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "operationId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "generateAfter": {
+                  "const": false
+                },
+                "selection": {
+                  "$ref": "draft-data.schema.json#/$defs/selection"
+                }
+              },
+              "required": [
+                "op",
+                "action",
+                "executionBinding",
+                "draftId",
+                "scope",
+                "expectedRevision",
+                "operationId",
+                "generateAfter",
+                "selection"
+              ],
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "action": {
+                        "const": "generate"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "selection": {
+                        "properties": {
+                          "outputs": {
+                            "maxItems": 0
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "properties": {
+                      "selection": {
+                        "properties": {
+                          "outputs": {
+                            "minItems": 1
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "op": {
+                  "const": "job.prepare"
+                },
+                "action": {
+                  "const": "pipeline"
+                },
+                "executionBinding": {
+                  "$ref": "draft-data.schema.json#/$defs/executionKey"
+                },
+                "draftId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "scope": {
+                  "$ref": "draft-data.schema.json#/$defs/scope"
+                },
+                "expectedRevision": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "operationId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "generateAfter": {
+                  "const": true
+                },
+                "selection": {
+                  "$ref": "draft-data.schema.json#/$defs/selection"
+                }
+              },
+              "required": [
+                "op",
+                "action",
+                "executionBinding",
+                "draftId",
+                "scope",
+                "expectedRevision",
+                "operationId",
+                "generateAfter",
+                "selection"
+              ],
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "action": {
+                        "const": "generate"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "selection": {
+                        "properties": {
+                          "outputs": {
+                            "maxItems": 0
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "properties": {
+                      "selection": {
+                        "properties": {
+                          "outputs": {
+                            "minItems": 1
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "checkExecution"
             },
             "operationId": {
               "type": "string",
@@ -852,7 +1198,7 @@
               "const": true
             },
             "result": {
-              "$ref": "draft-data.schema.json#/$defs/evidence"
+              "$ref": "draft-data.schema.json#/$defs/historyProjection"
             }
           },
           "required": [
@@ -1091,6 +1437,162 @@
           "type": "object",
           "additionalProperties": false,
           "properties": {
+            "op": {
+              "const": "previewExecution"
+            },
+            "ok": {
+              "const": true
+            },
+            "result": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "dispatchable": {
+                      "const": true
+                    },
+                    "basis": {
+                      "$ref": "draft-data.schema.json#/$defs/executionBasis"
+                    }
+                  },
+                  "required": [
+                    "dispatchable",
+                    "basis"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "dispatchable": {
+                      "const": false
+                    },
+                    "reason": {
+                      "enum": [
+                        "UNSUPPORTED_ROUTE",
+                        "MISSING_AUTHORITY",
+                        "QUOTE_UNKNOWN",
+                        "QUOTE_EXPIRED",
+                        "BUDGET_EXCEEDED",
+                        "UNMAPPED",
+                        "STALE_PREFLIGHT"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "dispatchable",
+                    "reason"
+                  ]
+                }
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "ok",
+            "result"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "job.create"
+            },
+            "ok": {
+              "const": true
+            },
+            "result": {
+              "$ref": "#/$defs/executionReceipt"
+            }
+          },
+          "required": [
+            "op",
+            "ok",
+            "result"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "job.prepare"
+            },
+            "ok": {
+              "const": true
+            },
+            "result": {
+              "$ref": "#/$defs/executionReceipt"
+            }
+          },
+          "required": [
+            "op",
+            "ok",
+            "result"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "checkExecution"
+            },
+            "ok": {
+              "const": true
+            },
+            "result": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "state": {
+                      "const": "recorded"
+                    },
+                    "receipt": {
+                      "$ref": "#/$defs/executionReceipt"
+                    }
+                  },
+                  "required": [
+                    "state",
+                    "receipt"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "state": {
+                      "const": "unknown"
+                    },
+                    "operationId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    }
+                  },
+                  "required": [
+                    "state",
+                    "operationId"
+                  ]
+                }
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "ok",
+            "result"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
             "ok": {
               "const": false
             },
@@ -1107,7 +1609,11 @@
                 "listDrafts",
                 "readLegacy",
                 "create",
-                "checkCreate"
+                "checkCreate",
+                "previewExecution",
+                "job.create",
+                "job.prepare",
+                "checkExecution"
               ]
             },
             "code": {
@@ -1127,7 +1633,13 @@
                 "RESULT_UNKNOWN",
                 "UNSUPPORTED_LEGACY_WRITE",
                 "TEXT_LIMIT",
-                "INVALID_REQUEST"
+                "INVALID_REQUEST",
+                "STALE_PREFLIGHT",
+                "MISSING_AUTHORITY",
+                "QUOTE_UNKNOWN",
+                "QUOTE_EXPIRED",
+                "BUDGET_EXCEEDED",
+                "UNSUPPORTED_ROUTE"
               ]
             },
             "message": {
@@ -1144,6 +1656,32 @@
             "op",
             "code",
             "message"
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "code": {
+                    "enum": [
+                      "DENIED",
+                      "SCOPE_MISMATCH"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "not": {
+                  "required": [
+                    "currentRevision"
+                  ]
+                },
+                "properties": {
+                  "message": {
+                    "const": "无法读取或操作此对象。"
+                  }
+                }
+              }
+            }
           ]
         }
       ]
@@ -1627,6 +2165,55 @@
             "effects"
           ]
         }
+      ]
+    },
+    "executionReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "operationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "executionBinding": {
+          "$ref": "draft-data.schema.json#/$defs/executionKey"
+        },
+        "action": {
+          "$ref": "draft-data.schema.json#/$defs/executionAction"
+        },
+        "draftId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "frozenDraftRevision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "scope": {
+          "$ref": "draft-data.schema.json#/$defs/scope"
+        },
+        "jobIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "operationId",
+        "executionBinding",
+        "action",
+        "draftId",
+        "frozenDraftRevision",
+        "scope",
+        "jobIds"
       ]
     }
   }

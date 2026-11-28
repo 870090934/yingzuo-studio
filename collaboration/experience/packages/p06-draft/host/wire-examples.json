@@ -771,11 +771,15 @@
     "valid": true,
     "value": {
       "op": "readEvidence",
-      "draftId": "draft-A",
-      "scope": {
-        "kind": "single"
-      },
-      "jobId": "job-A"
+      "jobId": "job-A",
+      "attemptId": "attempt-A",
+      "fields": [
+        "jobIdentity",
+        "attemptIdentity",
+        "frozenText",
+        "sentText",
+        "sentImages"
+      ]
     }
   },
   {
@@ -1108,159 +1112,39 @@
       "op": "readEvidence",
       "ok": true,
       "result": {
-        "draftId": "draft-A",
-        "scope": {
-          "kind": "single"
-        },
-        "draftRevision": 0,
-        "original": {
-          "paragraphs": [
-            {
-              "paragraphId": "p-legacy",
-              "paragraphRevision": 0,
-              "source": {
-                "kind": "unknown"
-              },
-              "originalText": "  原稿\r\n第二行💡  ",
-              "currentText": "  原稿\r\n第二行💡  ",
-              "manuallyEdited": false,
-              "locked": false,
-              "participates": false,
-              "state": "active"
-            },
-            {
-              "paragraphId": "p-light",
-              "paragraphRevision": 0,
-              "source": {
-                "kind": "professional",
-                "owner": "lighting",
-                "objectId": "synth-light",
-                "version": 4,
-                "contributionKey": "layer-A/LH"
-              },
-              "originalText": "柔光",
-              "currentText": "柔光",
-              "manuallyEdited": false,
-              "locked": false,
-              "participates": true,
-              "state": "active"
-            }
-          ],
-          "editor": {
-            "mode": "structured"
-          }
-        },
-        "composed": {
-          "text": "柔光",
-          "lineage": [
-            {
-              "paragraphId": "p-light",
-              "paragraphRevision": 0,
-              "source": {
-                "kind": "professional",
-                "owner": "lighting",
-                "objectId": "synth-light",
-                "version": 4,
-                "contributionKey": "layer-A/LH"
-              }
-            }
-          ]
-        },
-        "preflight": {
-          "text": "柔光",
-          "images": [
-            {
-              "assetId": "synthetic-asset",
-              "role": "source",
-              "ordinal": 1
-            }
-          ],
-          "previewId": "preview-A",
-          "inputDigest": "abababababababababababababababababababababababababababababababab",
-          "route": "fixture",
-          "inputs": {
-            "panelPrompt": false,
-            "recipe": false,
-            "extraPrompt": false,
-            "sourceImages": true,
-            "identityImages": false,
-            "sourceVersions": [
-              {
-                "owner": "lighting",
-                "objectId": "synth-light",
-                "version": 4
-              }
-            ],
-            "orderedAssets": [
-              {
-                "ordinal": 1,
-                "assetId": "synthetic-asset",
-                "role": "source",
-                "bytesSha256": "afafafafafafafafafafafafafafafafafafafafafafafafafafafafafafafaf"
-              }
-            ],
-            "evidenceDigest": "acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac"
-          }
-        },
-        "frozen": {
-          "text": "柔光",
-          "images": [
-            {
-              "assetId": "synthetic-asset",
-              "role": "source",
-              "ordinal": 1
-            }
-          ],
-          "origin": {
-            "draftId": "draft-A",
-            "scope": {
-              "kind": "single"
-            },
-            "draftRevision": 0
+        "projection": "historyOnly",
+        "fields": {
+          "jobIdentity": {
+            "state": "known",
+            "value": "job-A"
           },
-          "jobId": "job-A",
-          "route": "fixture",
-          "inputDigest": "abababababababababababababababababababababababababababababababab",
-          "lineage": [
-            {
-              "paragraphId": "p-light",
-              "paragraphRevision": 0,
-              "source": {
-                "kind": "professional",
-                "owner": "lighting",
-                "objectId": "synth-light",
-                "version": 4,
-                "contributionKey": "layer-A/LH"
-              }
+          "attemptIdentity": {
+            "state": "known",
+            "value": {
+              "attemptId": "attempt-A",
+              "channel": "mock"
             }
-          ],
-          "inputs": {
-            "panelPrompt": false,
-            "recipe": false,
-            "extraPrompt": false,
-            "sourceImages": true,
-            "identityImages": false,
-            "sourceVersions": [
+          },
+          "frozenText": {
+            "state": "known",
+            "value": "合成测试正文"
+          },
+          "sentText": {
+            "state": "known",
+            "value": "合成发送正文",
+            "evidenceRef": "ev-local-1"
+          },
+          "sentImages": {
+            "state": "partial",
+            "value": [
               {
-                "owner": "lighting",
-                "objectId": "synth-light",
-                "version": 4
-              }
-            ],
-            "orderedAssets": [
-              {
-                "ordinal": 1,
-                "assetId": "synthetic-asset",
+                "assetId": "asset-X",
                 "role": "source",
-                "bytesSha256": "afafafafafafafafafafafafafafafafafafafafafafafafafafafafafafafaf"
+                "ordinal": 1
               }
             ],
-            "evidenceDigest": "acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac"
+            "evidenceRef": "ev-local-1"
           }
-        },
-        "sent": {
-          "state": "unknown",
-          "reason": "no-receipt"
         }
       }
     }
@@ -2555,6 +2439,2103 @@
       "sent": {
         "state": "unknown",
         "reason": "no-receipt"
+      }
+    }
+  },
+  {
+    "id": "history-only-minimum",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "readEvidence",
+      "ok": true,
+      "result": {
+        "projection": "historyOnly",
+        "fields": {
+          "frozenText": {
+            "state": "known",
+            "value": ""
+          },
+          "sentText": {
+            "state": "denied"
+          },
+          "sentImages": {
+            "state": "unrecorded"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "only-current-history-denied",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "readEvidence",
+      "ok": false,
+      "code": "DENIED",
+      "message": "无法读取或操作此对象。"
+    }
+  },
+  {
+    "id": "revoked-current-denied",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "readCurrentEvidence",
+      "ok": false,
+      "code": "DENIED",
+      "message": "无法读取或操作此对象。"
+    }
+  },
+  {
+    "id": "identities-only",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "readEvidence",
+      "ok": true,
+      "result": {
+        "projection": "historyOnly",
+        "fields": {
+          "jobIdentity": {
+            "state": "known",
+            "value": "job-A"
+          },
+          "attemptIdentity": {
+            "state": "denied"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "history-current-leak",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "readEvidence",
+      "ok": true,
+      "result": {
+        "projection": "historyOnly",
+        "fields": {
+          "jobIdentity": {
+            "state": "known",
+            "value": "job-A"
+          },
+          "attemptIdentity": {
+            "state": "known",
+            "value": {
+              "attemptId": "attempt-A",
+              "channel": "mock"
+            }
+          },
+          "frozenText": {
+            "state": "known",
+            "value": "合成测试正文"
+          },
+          "sentText": {
+            "state": "known",
+            "value": "合成发送正文",
+            "evidenceRef": "ev-local-1"
+          },
+          "sentImages": {
+            "state": "partial",
+            "value": [
+              {
+                "assetId": "asset-X",
+                "role": "source",
+                "ordinal": 1
+              }
+            ],
+            "evidenceRef": "ev-local-1"
+          }
+        },
+        "original": {
+          "schemaVersion": 1,
+          "draftId": "draft-A",
+          "scope": {
+            "kind": "single"
+          },
+          "draftRevision": 0,
+          "paragraphs": [
+            {
+              "paragraphId": "p-legacy",
+              "paragraphRevision": 0,
+              "source": {
+                "kind": "unknown"
+              },
+              "originalText": "  原稿\r\n第二行💡  ",
+              "currentText": "  原稿\r\n第二行💡  ",
+              "manuallyEdited": false,
+              "locked": false,
+              "participates": true,
+              "state": "active"
+            }
+          ],
+          "editor": {
+            "mode": "structured"
+          },
+          "clearIntent": false
+        }
+      }
+    }
+  },
+  {
+    "id": "current-reply-history-leak",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "readCurrentEvidence",
+      "ok": true,
+      "result": {
+        "projection": "historyOnly",
+        "fields": {
+          "jobIdentity": {
+            "state": "known",
+            "value": "job-A"
+          },
+          "attemptIdentity": {
+            "state": "known",
+            "value": {
+              "attemptId": "attempt-A",
+              "channel": "mock"
+            }
+          },
+          "frozenText": {
+            "state": "known",
+            "value": "合成测试正文"
+          },
+          "sentText": {
+            "state": "known",
+            "value": "合成发送正文",
+            "evidenceRef": "ev-local-1"
+          },
+          "sentImages": {
+            "state": "partial",
+            "value": [
+              {
+                "assetId": "asset-X",
+                "role": "source",
+                "ordinal": 1
+              }
+            ],
+            "evidenceRef": "ev-local-1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "history-requires-proof",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "readEvidence",
+      "ok": true,
+      "result": {
+        "projection": "historyOnly",
+        "fields": {
+          "sentText": {
+            "state": "known",
+            "value": "无同次证据"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "denied-value-leak",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "readEvidence",
+      "ok": true,
+      "result": {
+        "projection": "historyOnly",
+        "fields": {
+          "frozenText": {
+            "state": "denied",
+            "value": "私稿"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "no-revision-DENIED",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "read",
+      "ok": false,
+      "code": "DENIED",
+      "message": "无法读取或操作此对象。",
+      "currentRevision": 97
+    }
+  },
+  {
+    "id": "no-revision-SCOPE_MISMATCH",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "read",
+      "ok": false,
+      "code": "SCOPE_MISMATCH",
+      "message": "无法读取或操作此对象。",
+      "currentRevision": 97
+    }
+  },
+  {
+    "id": "denied-identity-via-message",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "read",
+      "ok": false,
+      "code": "DENIED",
+      "message": "某稿存在，版本 97"
+    }
+  },
+  {
+    "id": "history-cannot-request-current",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "readEvidence",
+      "jobId": "job-A",
+      "attemptId": "attempt-A",
+      "fields": [
+        "original"
+      ]
+    }
+  },
+  {
+    "id": "unproved-contributor-unknown",
+    "schema": "data",
+    "valid": false,
+    "value": {
+      "draftId": "draft-A",
+      "scope": {
+        "kind": "single"
+      },
+      "draftRevision": 0,
+      "original": {
+        "paragraphs": [
+          {
+            "paragraphId": "p-legacy",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "unknown"
+            },
+            "originalText": "  原稿\r\n第二行💡  ",
+            "currentText": "  原稿\r\n第二行💡  ",
+            "manuallyEdited": false,
+            "locked": false,
+            "participates": false,
+            "state": "active"
+          },
+          {
+            "paragraphId": "p-light",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "professional",
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4,
+              "contributionKey": "layer-A/LH"
+            },
+            "originalText": "柔光",
+            "currentText": "柔光",
+            "manuallyEdited": false,
+            "locked": false,
+            "participates": true,
+            "state": "active",
+            "contributors": [
+              {
+                "kind": "unknown"
+              }
+            ]
+          }
+        ],
+        "editor": {
+          "mode": "structured"
+        }
+      },
+      "composed": {
+        "text": "柔光",
+        "lineage": [
+          {
+            "paragraphId": "p-light",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "professional",
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4,
+              "contributionKey": "layer-A/LH"
+            },
+            "contributors": [
+              {
+                "kind": "professional",
+                "owner": "lighting",
+                "objectId": "synth-light",
+                "version": 4,
+                "contributionKey": "layer-A/LH"
+              },
+              {
+                "kind": "adoptedAdvice",
+                "owner": "lighting",
+                "objectId": "director-proposal-A",
+                "version": 4,
+                "contributionKey": "layer-A/LH",
+                "receiptId": "receipt-real-in-fixture"
+              }
+            ]
+          }
+        ]
+      },
+      "preflight": {
+        "text": "柔光",
+        "images": [
+          {
+            "assetId": "synthetic-asset",
+            "role": "source",
+            "ordinal": 1
+          }
+        ],
+        "previewId": "preview-A",
+        "inputDigest": "abababababababababababababababababababababababababababababababab",
+        "route": "fixture",
+        "inputs": {
+          "panelPrompt": false,
+          "recipe": false,
+          "extraPrompt": false,
+          "sourceImages": true,
+          "identityImages": false,
+          "sourceVersions": [
+            {
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4
+            }
+          ],
+          "orderedAssets": [
+            {
+              "ordinal": 1,
+              "assetId": "synthetic-asset",
+              "role": "source",
+              "bytesSha256": "afafafafafafafafafafafafafafafafafafafafafafafafafafafafafafafaf"
+            }
+          ],
+          "evidenceDigest": "acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac"
+        }
+      },
+      "frozen": {
+        "text": "柔光",
+        "images": [
+          {
+            "assetId": "synthetic-asset",
+            "role": "source",
+            "ordinal": 1
+          }
+        ],
+        "origin": {
+          "draftId": "draft-A",
+          "scope": {
+            "kind": "single"
+          },
+          "draftRevision": 0
+        },
+        "jobId": "job-A",
+        "route": "fixture",
+        "inputDigest": "abababababababababababababababababababababababababababababababab",
+        "lineage": [
+          {
+            "paragraphId": "p-light",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "professional",
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4,
+              "contributionKey": "layer-A/LH"
+            },
+            "contributors": [
+              {
+                "kind": "professional",
+                "owner": "lighting",
+                "objectId": "synth-light",
+                "version": 4,
+                "contributionKey": "layer-A/LH"
+              },
+              {
+                "kind": "adoptedAdvice",
+                "owner": "lighting",
+                "objectId": "director-proposal-A",
+                "version": 4,
+                "contributionKey": "layer-A/LH",
+                "receiptId": "receipt-real-in-fixture"
+              }
+            ]
+          }
+        ],
+        "inputs": {
+          "panelPrompt": false,
+          "recipe": false,
+          "extraPrompt": false,
+          "sourceImages": true,
+          "identityImages": false,
+          "sourceVersions": [
+            {
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4
+            }
+          ],
+          "orderedAssets": [
+            {
+              "ordinal": 1,
+              "assetId": "synthetic-asset",
+              "role": "source",
+              "bytesSha256": "afafafafafafafafafafafafafafafafafafafafafafafafafafafafafafafaf"
+            }
+          ],
+          "evidenceDigest": "acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac"
+        }
+      },
+      "sent": {
+        "state": "unknown",
+        "reason": "no-receipt"
+      }
+    }
+  },
+  {
+    "id": "unproved-contributor-manual",
+    "schema": "data",
+    "valid": false,
+    "value": {
+      "draftId": "draft-A",
+      "scope": {
+        "kind": "single"
+      },
+      "draftRevision": 0,
+      "original": {
+        "paragraphs": [
+          {
+            "paragraphId": "p-legacy",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "unknown"
+            },
+            "originalText": "  原稿\r\n第二行💡  ",
+            "currentText": "  原稿\r\n第二行💡  ",
+            "manuallyEdited": false,
+            "locked": false,
+            "participates": false,
+            "state": "active"
+          },
+          {
+            "paragraphId": "p-light",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "professional",
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4,
+              "contributionKey": "layer-A/LH"
+            },
+            "originalText": "柔光",
+            "currentText": "柔光",
+            "manuallyEdited": false,
+            "locked": false,
+            "participates": true,
+            "state": "active",
+            "contributors": [
+              {
+                "kind": "manual"
+              }
+            ]
+          }
+        ],
+        "editor": {
+          "mode": "structured"
+        }
+      },
+      "composed": {
+        "text": "柔光",
+        "lineage": [
+          {
+            "paragraphId": "p-light",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "professional",
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4,
+              "contributionKey": "layer-A/LH"
+            },
+            "contributors": [
+              {
+                "kind": "professional",
+                "owner": "lighting",
+                "objectId": "synth-light",
+                "version": 4,
+                "contributionKey": "layer-A/LH"
+              },
+              {
+                "kind": "adoptedAdvice",
+                "owner": "lighting",
+                "objectId": "director-proposal-A",
+                "version": 4,
+                "contributionKey": "layer-A/LH",
+                "receiptId": "receipt-real-in-fixture"
+              }
+            ]
+          }
+        ]
+      },
+      "preflight": {
+        "text": "柔光",
+        "images": [
+          {
+            "assetId": "synthetic-asset",
+            "role": "source",
+            "ordinal": 1
+          }
+        ],
+        "previewId": "preview-A",
+        "inputDigest": "abababababababababababababababababababababababababababababababab",
+        "route": "fixture",
+        "inputs": {
+          "panelPrompt": false,
+          "recipe": false,
+          "extraPrompt": false,
+          "sourceImages": true,
+          "identityImages": false,
+          "sourceVersions": [
+            {
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4
+            }
+          ],
+          "orderedAssets": [
+            {
+              "ordinal": 1,
+              "assetId": "synthetic-asset",
+              "role": "source",
+              "bytesSha256": "afafafafafafafafafafafafafafafafafafafafafafafafafafafafafafafaf"
+            }
+          ],
+          "evidenceDigest": "acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac"
+        }
+      },
+      "frozen": {
+        "text": "柔光",
+        "images": [
+          {
+            "assetId": "synthetic-asset",
+            "role": "source",
+            "ordinal": 1
+          }
+        ],
+        "origin": {
+          "draftId": "draft-A",
+          "scope": {
+            "kind": "single"
+          },
+          "draftRevision": 0
+        },
+        "jobId": "job-A",
+        "route": "fixture",
+        "inputDigest": "abababababababababababababababababababababababababababababababab",
+        "lineage": [
+          {
+            "paragraphId": "p-light",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "professional",
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4,
+              "contributionKey": "layer-A/LH"
+            },
+            "contributors": [
+              {
+                "kind": "professional",
+                "owner": "lighting",
+                "objectId": "synth-light",
+                "version": 4,
+                "contributionKey": "layer-A/LH"
+              },
+              {
+                "kind": "adoptedAdvice",
+                "owner": "lighting",
+                "objectId": "director-proposal-A",
+                "version": 4,
+                "contributionKey": "layer-A/LH",
+                "receiptId": "receipt-real-in-fixture"
+              }
+            ]
+          }
+        ],
+        "inputs": {
+          "panelPrompt": false,
+          "recipe": false,
+          "extraPrompt": false,
+          "sourceImages": true,
+          "identityImages": false,
+          "sourceVersions": [
+            {
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4
+            }
+          ],
+          "orderedAssets": [
+            {
+              "ordinal": 1,
+              "assetId": "synthetic-asset",
+              "role": "source",
+              "bytesSha256": "afafafafafafafafafafafafafafafafafafafafafafafafafafafafafafafaf"
+            }
+          ],
+          "evidenceDigest": "acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac"
+        }
+      },
+      "sent": {
+        "state": "unknown",
+        "reason": "no-receipt"
+      }
+    }
+  },
+  {
+    "id": "prepare-preview",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "previewExecution",
+      "draftId": "draft-1",
+      "scope": {
+        "kind": "single"
+      },
+      "expectedRevision": 8,
+      "operationId": "op-prepare",
+      "action": "prepare",
+      "selection": {
+        "shotIds": [],
+        "outputs": [
+          "white"
+        ],
+        "routes": [
+          {
+            "stageId": "white",
+            "provider": "mock",
+            "model": "model-white"
+          }
+        ],
+        "count": 1,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "prepare-ticket",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "previewExecution",
+      "ok": true,
+      "result": {
+        "dispatchable": true,
+        "basis": {
+          "operationId": "op-prepare",
+          "draftId": "draft-1",
+          "draftRevision": 8,
+          "scope": {
+            "kind": "single"
+          },
+          "action": "prepare",
+          "selection": {
+            "shotIds": [],
+            "outputs": [
+              "white"
+            ],
+            "routes": [
+              {
+                "stageId": "white",
+                "provider": "mock",
+                "model": "model-white"
+              }
+            ],
+            "count": 1,
+            "masks": {
+              "source": true,
+              "identity": false,
+              "recipe": true,
+              "includePanelPrompt": true,
+              "useExtraPrompt": false,
+              "decompose": false,
+              "white": false,
+              "sketch": false
+            },
+            "orderedAssets": [
+              {
+                "assetId": "asset-X",
+                "role": "source",
+                "ordinal": 1,
+                "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+              }
+            ]
+          },
+          "authorityDomain": "fixture-workbench",
+          "authorityRevision": 1,
+          "sourceDigest": "06048f8eb412a8e39adc9dbc0a2d85c3716d1fcc60ad8b5383f2c28eaa6b7c6f",
+          "requestDigest": "e7fc1d3ffdb6d5cb44a8f6b6b0f95ff4d3a59a1058df7903207390314fb9531f",
+          "perShot": [
+            {
+              "shotId": null,
+              "inputDigest": "c082e55fc60a9aafe84e4ca3ec36e12d02d31f9158c19cc01893b591251ab236",
+              "snapshotDigest": "6082da20567cfbf96d28fb038c15e235ad454cfd94420955f292f2144119d2be"
+            }
+          ],
+          "expiresAtMs": 2000,
+          "stages": [
+            {
+              "stageId": "white",
+              "route": "mock",
+              "model": "model-white",
+              "permissionPurpose": "execute-white",
+              "fee": {
+                "kind": "free",
+                "basisId": "mock-offline",
+                "policyRevision": 1
+              }
+            }
+          ],
+          "key": {
+            "bindingId": "ticket-prepare",
+            "bindingDigest": "67756075d94f0908024a2b249950dcd0ba2b9d00fc18334ef79e53c68bf51b5f"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "prepare-submit",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "job.prepare",
+      "draftId": "draft-1",
+      "scope": {
+        "kind": "single"
+      },
+      "expectedRevision": 8,
+      "operationId": "op-prepare",
+      "executionBinding": {
+        "bindingId": "ticket-prepare",
+        "bindingDigest": "67756075d94f0908024a2b249950dcd0ba2b9d00fc18334ef79e53c68bf51b5f"
+      },
+      "action": "prepare",
+      "selection": {
+        "shotIds": [],
+        "outputs": [
+          "white"
+        ],
+        "routes": [
+          {
+            "stageId": "white",
+            "provider": "mock",
+            "model": "model-white"
+          }
+        ],
+        "count": 1,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ]
+      },
+      "generateAfter": false
+    }
+  },
+  {
+    "id": "prepare-receipt",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "job.prepare",
+      "ok": true,
+      "result": {
+        "operationId": "op-prepare",
+        "executionBinding": {
+          "bindingId": "ticket-prepare",
+          "bindingDigest": "67756075d94f0908024a2b249950dcd0ba2b9d00fc18334ef79e53c68bf51b5f"
+        },
+        "action": "prepare",
+        "draftId": "draft-1",
+        "frozenDraftRevision": 8,
+        "scope": {
+          "kind": "single"
+        },
+        "jobIds": [
+          "job-prepare-0"
+        ]
+      }
+    }
+  },
+  {
+    "id": "prepare-lookup",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "checkExecution",
+      "ok": true,
+      "result": {
+        "state": "recorded",
+        "receipt": {
+          "operationId": "op-prepare",
+          "executionBinding": {
+            "bindingId": "ticket-prepare",
+            "bindingDigest": "67756075d94f0908024a2b249950dcd0ba2b9d00fc18334ef79e53c68bf51b5f"
+          },
+          "action": "prepare",
+          "draftId": "draft-1",
+          "frozenDraftRevision": 8,
+          "scope": {
+            "kind": "single"
+          },
+          "jobIds": [
+            "job-prepare-0"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "pipeline-preview",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "previewExecution",
+      "draftId": "draft-1",
+      "scope": {
+        "kind": "single"
+      },
+      "expectedRevision": 8,
+      "operationId": "op-pipeline",
+      "action": "pipeline",
+      "selection": {
+        "shotIds": [],
+        "outputs": [
+          "reverse",
+          "sketch"
+        ],
+        "routes": [
+          {
+            "stageId": "reverse",
+            "provider": "mock",
+            "model": "model-reverse"
+          },
+          {
+            "stageId": "sketch",
+            "provider": "mock",
+            "model": "model-sketch"
+          },
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 1,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "pipeline-ticket",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "previewExecution",
+      "ok": true,
+      "result": {
+        "dispatchable": true,
+        "basis": {
+          "operationId": "op-pipeline",
+          "draftId": "draft-1",
+          "draftRevision": 8,
+          "scope": {
+            "kind": "single"
+          },
+          "action": "pipeline",
+          "selection": {
+            "shotIds": [],
+            "outputs": [
+              "reverse",
+              "sketch"
+            ],
+            "routes": [
+              {
+                "stageId": "reverse",
+                "provider": "mock",
+                "model": "model-reverse"
+              },
+              {
+                "stageId": "sketch",
+                "provider": "mock",
+                "model": "model-sketch"
+              },
+              {
+                "stageId": "generate",
+                "provider": "mock",
+                "model": "model-generate"
+              }
+            ],
+            "count": 1,
+            "masks": {
+              "source": true,
+              "identity": false,
+              "recipe": true,
+              "includePanelPrompt": true,
+              "useExtraPrompt": false,
+              "decompose": false,
+              "white": false,
+              "sketch": false
+            },
+            "orderedAssets": [
+              {
+                "assetId": "asset-X",
+                "role": "source",
+                "ordinal": 1,
+                "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+              }
+            ]
+          },
+          "authorityDomain": "fixture-workbench",
+          "authorityRevision": 1,
+          "sourceDigest": "06048f8eb412a8e39adc9dbc0a2d85c3716d1fcc60ad8b5383f2c28eaa6b7c6f",
+          "requestDigest": "0f05f8391037079e0d3001b9ed227ce70fae9fa483ac6913304393b4be5d2e19",
+          "perShot": [
+            {
+              "shotId": null,
+              "inputDigest": "6194d49caf0762dab9ff253282bbc086f3f871448ebdec9b3e8dfbc9f2bc3ad9",
+              "snapshotDigest": "87d77fc0a93749ace6423987b1e5785dd3759583c50ec09abc72d47bfa93a321"
+            }
+          ],
+          "expiresAtMs": 2000,
+          "stages": [
+            {
+              "stageId": "reverse",
+              "route": "mock",
+              "model": "model-reverse",
+              "permissionPurpose": "execute-reverse",
+              "fee": {
+                "kind": "free",
+                "basisId": "mock-offline",
+                "policyRevision": 1
+              }
+            },
+            {
+              "stageId": "sketch",
+              "route": "mock",
+              "model": "model-sketch",
+              "permissionPurpose": "execute-sketch",
+              "fee": {
+                "kind": "free",
+                "basisId": "mock-offline",
+                "policyRevision": 1
+              }
+            },
+            {
+              "stageId": "generate",
+              "route": "mock",
+              "model": "model-generate",
+              "permissionPurpose": "execute-generate",
+              "fee": {
+                "kind": "free",
+                "basisId": "mock-offline",
+                "policyRevision": 1
+              }
+            }
+          ],
+          "key": {
+            "bindingId": "ticket-pipeline",
+            "bindingDigest": "45fa0a410af1882be178e78d82ac1fd4b80fae4467043cfb708bfb9abc1bebf9"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "pipeline-submit",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "job.prepare",
+      "draftId": "draft-1",
+      "scope": {
+        "kind": "single"
+      },
+      "expectedRevision": 8,
+      "operationId": "op-pipeline",
+      "executionBinding": {
+        "bindingId": "ticket-pipeline",
+        "bindingDigest": "45fa0a410af1882be178e78d82ac1fd4b80fae4467043cfb708bfb9abc1bebf9"
+      },
+      "action": "pipeline",
+      "selection": {
+        "shotIds": [],
+        "outputs": [
+          "reverse",
+          "sketch"
+        ],
+        "routes": [
+          {
+            "stageId": "reverse",
+            "provider": "mock",
+            "model": "model-reverse"
+          },
+          {
+            "stageId": "sketch",
+            "provider": "mock",
+            "model": "model-sketch"
+          },
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 1,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ]
+      },
+      "generateAfter": true
+    }
+  },
+  {
+    "id": "pipeline-receipt",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "job.prepare",
+      "ok": true,
+      "result": {
+        "operationId": "op-pipeline",
+        "executionBinding": {
+          "bindingId": "ticket-pipeline",
+          "bindingDigest": "45fa0a410af1882be178e78d82ac1fd4b80fae4467043cfb708bfb9abc1bebf9"
+        },
+        "action": "pipeline",
+        "draftId": "draft-1",
+        "frozenDraftRevision": 8,
+        "scope": {
+          "kind": "single"
+        },
+        "jobIds": [
+          "job-pipeline-0",
+          "job-pipeline-1",
+          "job-pipeline-2"
+        ]
+      }
+    }
+  },
+  {
+    "id": "pipeline-lookup",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "checkExecution",
+      "ok": true,
+      "result": {
+        "state": "recorded",
+        "receipt": {
+          "operationId": "op-pipeline",
+          "executionBinding": {
+            "bindingId": "ticket-pipeline",
+            "bindingDigest": "45fa0a410af1882be178e78d82ac1fd4b80fae4467043cfb708bfb9abc1bebf9"
+          },
+          "action": "pipeline",
+          "draftId": "draft-1",
+          "frozenDraftRevision": 8,
+          "scope": {
+            "kind": "single"
+          },
+          "jobIds": [
+            "job-pipeline-0",
+            "job-pipeline-1",
+            "job-pipeline-2"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "generate-preview",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "previewExecution",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-generate",
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-B",
+          "shot-C"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "generate-ticket",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "previewExecution",
+      "ok": true,
+      "result": {
+        "dispatchable": true,
+        "basis": {
+          "operationId": "op-generate",
+          "draftId": "draft-S",
+          "draftRevision": 8,
+          "scope": {
+            "kind": "seriesGlobal",
+            "planId": "plan-S",
+            "planRevision": 3
+          },
+          "action": "generate",
+          "selection": {
+            "shotIds": [
+              "shot-B",
+              "shot-C"
+            ],
+            "outputs": [],
+            "routes": [
+              {
+                "stageId": "generate",
+                "provider": "mock",
+                "model": "model-generate"
+              }
+            ],
+            "count": 2,
+            "masks": {
+              "source": true,
+              "identity": false,
+              "recipe": true,
+              "includePanelPrompt": true,
+              "useExtraPrompt": false,
+              "decompose": false,
+              "white": false,
+              "sketch": false
+            },
+            "orderedAssets": [
+              {
+                "assetId": "asset-X",
+                "role": "source",
+                "ordinal": 1,
+                "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+              }
+            ]
+          },
+          "authorityDomain": "fixture-workbench",
+          "authorityRevision": 1,
+          "sourceDigest": "06048f8eb412a8e39adc9dbc0a2d85c3716d1fcc60ad8b5383f2c28eaa6b7c6f",
+          "requestDigest": "c6f425da9d960d535acdb70997a12ea60e48fe5d79519c40e0f916a2a7f91f11",
+          "perShot": [
+            {
+              "shotId": "shot-B",
+              "inputDigest": "ece2abac467ffac90016106c1a98961b8b60a22ab20bf6d85196e84e8e53f2cc",
+              "snapshotDigest": "47b77eada47a46c3e170fdda976f5eae3d0a4c4fd9877268e32e52c7fcc8feaf"
+            },
+            {
+              "shotId": "shot-C",
+              "inputDigest": "1d8c0ac34740eca26e692254fbe91715965c7a3360756cd22f86957677ff17c0",
+              "snapshotDigest": "45534bf6a1c7592fd3d43200f6399f926bc5689e14e907baf95c759c07c76d3e"
+            }
+          ],
+          "expiresAtMs": 2000,
+          "stages": [
+            {
+              "stageId": "generate",
+              "route": "mock",
+              "model": "model-generate",
+              "permissionPurpose": "execute-generate",
+              "fee": {
+                "kind": "free",
+                "basisId": "mock-offline",
+                "policyRevision": 1
+              }
+            }
+          ],
+          "key": {
+            "bindingId": "ticket-generate",
+            "bindingDigest": "422361b5405c372a877d341bde9ebcb319b888fed23fa6c9d1605b6c0061e012"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "generate-submit",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "job.create",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-generate",
+      "executionBinding": {
+        "bindingId": "ticket-generate",
+        "bindingDigest": "422361b5405c372a877d341bde9ebcb319b888fed23fa6c9d1605b6c0061e012"
+      },
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-B",
+          "shot-C"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "generate-receipt",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "job.create",
+      "ok": true,
+      "result": {
+        "operationId": "op-generate",
+        "executionBinding": {
+          "bindingId": "ticket-generate",
+          "bindingDigest": "422361b5405c372a877d341bde9ebcb319b888fed23fa6c9d1605b6c0061e012"
+        },
+        "action": "generate",
+        "draftId": "draft-S",
+        "frozenDraftRevision": 8,
+        "scope": {
+          "kind": "seriesGlobal",
+          "planId": "plan-S",
+          "planRevision": 3
+        },
+        "jobIds": [
+          "job-generate-0",
+          "job-generate-1"
+        ]
+      }
+    }
+  },
+  {
+    "id": "generate-lookup",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "checkExecution",
+      "ok": true,
+      "result": {
+        "state": "recorded",
+        "receipt": {
+          "operationId": "op-generate",
+          "executionBinding": {
+            "bindingId": "ticket-generate",
+            "bindingDigest": "422361b5405c372a877d341bde9ebcb319b888fed23fa6c9d1605b6c0061e012"
+          },
+          "action": "generate",
+          "draftId": "draft-S",
+          "frozenDraftRevision": 8,
+          "scope": {
+            "kind": "seriesGlobal",
+            "planId": "plan-S",
+            "planRevision": 3
+          },
+          "jobIds": [
+            "job-generate-0",
+            "job-generate-1"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "check-run",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "checkExecution",
+      "operationId": "op-generate"
+    }
+  },
+  {
+    "id": "check-lost",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "checkExecution",
+      "ok": true,
+      "result": {
+        "state": "unknown",
+        "operationId": "op-generate"
+      }
+    }
+  },
+  {
+    "id": "expired-quote",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "previewExecution",
+      "ok": true,
+      "result": {
+        "dispatchable": false,
+        "reason": "QUOTE_EXPIRED"
+      }
+    }
+  },
+  {
+    "id": "blocked-no-ticket",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "previewExecution",
+      "ok": true,
+      "result": {
+        "dispatchable": false,
+        "reason": "QUOTE_UNKNOWN",
+        "basis": {
+          "operationId": "op-generate",
+          "draftId": "draft-S",
+          "draftRevision": 8,
+          "scope": {
+            "kind": "seriesGlobal",
+            "planId": "plan-S",
+            "planRevision": 3
+          },
+          "action": "generate",
+          "selection": {
+            "shotIds": [
+              "shot-B",
+              "shot-C"
+            ],
+            "outputs": [],
+            "routes": [
+              {
+                "stageId": "generate",
+                "provider": "mock",
+                "model": "model-generate"
+              }
+            ],
+            "count": 2,
+            "masks": {
+              "source": true,
+              "identity": false,
+              "recipe": true,
+              "includePanelPrompt": true,
+              "useExtraPrompt": false,
+              "decompose": false,
+              "white": false,
+              "sketch": false
+            },
+            "orderedAssets": [
+              {
+                "assetId": "asset-X",
+                "role": "source",
+                "ordinal": 1,
+                "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+              }
+            ]
+          },
+          "authorityDomain": "fixture-workbench",
+          "authorityRevision": 1,
+          "sourceDigest": "06048f8eb412a8e39adc9dbc0a2d85c3716d1fcc60ad8b5383f2c28eaa6b7c6f",
+          "requestDigest": "c6f425da9d960d535acdb70997a12ea60e48fe5d79519c40e0f916a2a7f91f11",
+          "perShot": [
+            {
+              "shotId": "shot-B",
+              "inputDigest": "ece2abac467ffac90016106c1a98961b8b60a22ab20bf6d85196e84e8e53f2cc",
+              "snapshotDigest": "47b77eada47a46c3e170fdda976f5eae3d0a4c4fd9877268e32e52c7fcc8feaf"
+            },
+            {
+              "shotId": "shot-C",
+              "inputDigest": "1d8c0ac34740eca26e692254fbe91715965c7a3360756cd22f86957677ff17c0",
+              "snapshotDigest": "45534bf6a1c7592fd3d43200f6399f926bc5689e14e907baf95c759c07c76d3e"
+            }
+          ],
+          "expiresAtMs": 2000,
+          "stages": [
+            {
+              "stageId": "generate",
+              "route": "mock",
+              "model": "model-generate",
+              "permissionPurpose": "execute-generate",
+              "fee": {
+                "kind": "free",
+                "basisId": "mock-offline",
+                "policyRevision": 1
+              }
+            }
+          ],
+          "key": {
+            "bindingId": "ticket-generate",
+            "bindingDigest": "422361b5405c372a877d341bde9ebcb319b888fed23fa6c9d1605b6c0061e012"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "wrong-pipeline-flag",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "job.prepare",
+      "draftId": "draft-1",
+      "scope": {
+        "kind": "single"
+      },
+      "expectedRevision": 8,
+      "operationId": "op-pipeline",
+      "executionBinding": {
+        "bindingId": "ticket-pipeline",
+        "bindingDigest": "45fa0a410af1882be178e78d82ac1fd4b80fae4467043cfb708bfb9abc1bebf9"
+      },
+      "action": "pipeline",
+      "selection": {
+        "shotIds": [],
+        "outputs": [
+          "reverse",
+          "sketch"
+        ],
+        "routes": [
+          {
+            "stageId": "reverse",
+            "provider": "mock",
+            "model": "model-reverse"
+          },
+          {
+            "stageId": "sketch",
+            "provider": "mock",
+            "model": "model-sketch"
+          },
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 1,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ]
+      },
+      "generateAfter": false
+    }
+  },
+  {
+    "id": "generate-with-prepare-outputs",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "job.create",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-generate",
+      "executionBinding": {
+        "bindingId": "ticket-generate",
+        "bindingDigest": "422361b5405c372a877d341bde9ebcb319b888fed23fa6c9d1605b6c0061e012"
+      },
+      "action": "generate",
+      "selection": {
+        "shotIds": [],
+        "outputs": [
+          "white"
+        ],
+        "routes": [
+          {
+            "stageId": "white",
+            "provider": "mock",
+            "model": "model-white"
+          }
+        ],
+        "count": 1,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "no-execution-key",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "job.create",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-generate",
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-B",
+          "shot-C"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "execution-self-cert",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "job.create",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-generate",
+      "executionBinding": {
+        "bindingId": "ticket-generate",
+        "bindingDigest": "422361b5405c372a877d341bde9ebcb319b888fed23fa6c9d1605b6c0061e012"
+      },
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-B",
+          "shot-C"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ]
+      },
+      "paidAuthorized": true
+    }
+  },
+  {
+    "id": "different-shots",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "job.create",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-generate",
+      "executionBinding": {
+        "bindingId": "ticket-generate",
+        "bindingDigest": "422361b5405c372a877d341bde9ebcb319b888fed23fa6c9d1605b6c0061e012"
+      },
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-C",
+          "shot-B"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "different-mode",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "job.create",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-generate",
+      "executionBinding": {
+        "bindingId": "ticket-generate",
+        "bindingDigest": "422361b5405c372a877d341bde9ebcb319b888fed23fa6c9d1605b6c0061e012"
+      },
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-B",
+          "shot-C"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "other",
+            "model": "alt"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "panel-excluded",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "job.create",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-generate",
+      "executionBinding": {
+        "bindingId": "ticket-generate",
+        "bindingDigest": "422361b5405c372a877d341bde9ebcb319b888fed23fa6c9d1605b6c0061e012"
+      },
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-B",
+          "shot-C"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": false,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "synthetic-quoted-basis",
+    "schema": "data",
+    "valid": true,
+    "value": {
+      "operationId": "op-generate",
+      "draftId": "draft-S",
+      "draftRevision": 8,
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-B",
+          "shot-C"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ]
+      },
+      "authorityDomain": "fixture-workbench",
+      "authorityRevision": 1,
+      "sourceDigest": "06048f8eb412a8e39adc9dbc0a2d85c3716d1fcc60ad8b5383f2c28eaa6b7c6f",
+      "requestDigest": "c6f425da9d960d535acdb70997a12ea60e48fe5d79519c40e0f916a2a7f91f11",
+      "perShot": [
+        {
+          "shotId": "shot-B",
+          "inputDigest": "ece2abac467ffac90016106c1a98961b8b60a22ab20bf6d85196e84e8e53f2cc",
+          "snapshotDigest": "47b77eada47a46c3e170fdda976f5eae3d0a4c4fd9877268e32e52c7fcc8feaf"
+        },
+        {
+          "shotId": "shot-C",
+          "inputDigest": "1d8c0ac34740eca26e692254fbe91715965c7a3360756cd22f86957677ff17c0",
+          "snapshotDigest": "45534bf6a1c7592fd3d43200f6399f926bc5689e14e907baf95c759c07c76d3e"
+        }
+      ],
+      "expiresAtMs": 2000,
+      "stages": [
+        {
+          "stageId": "generate",
+          "route": "mock",
+          "model": "model-generate",
+          "permissionPurpose": "execute-generate",
+          "fee": {
+            "kind": "bounded",
+            "billingDomain": "synthetic-account",
+            "unit": "fixture-credit",
+            "unitScale": 0,
+            "maxMinorUnits": 8,
+            "quoteId": "quote-free-test",
+            "quoteRevision": 1,
+            "validUntilMs": 1900,
+            "budgetGrantId": "fixture-grant",
+            "budgetRevision": 2
+          }
+        }
+      ],
+      "key": {
+        "bindingId": "alt-bounded",
+        "bindingDigest": "67f24e2712d3b23275c455c88eb09d7d481947ca4770c4b6143ebdb8d65a4f8c"
+      }
+    }
+  },
+  {
+    "id": "another-valid-preview",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "previewExecution",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-other",
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-A",
+          "shot-C"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ]
       }
     }
   }

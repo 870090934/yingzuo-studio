@@ -1,0 +1,473 @@
+{
+  "execution": [
+    {
+      "case": "generate-normal",
+      "command": "generate-submit",
+      "observations": {},
+      "expected": "NEW"
+    },
+    {
+      "case": "prepare-normal",
+      "command": "prepare-submit",
+      "observations": {},
+      "expected": "NEW"
+    },
+    {
+      "case": "pipeline-normal",
+      "command": "pipeline-submit",
+      "observations": {},
+      "expected": "NEW"
+    },
+    {
+      "case": "different-shots",
+      "command": "different-shots",
+      "observations": {},
+      "expected": "STALE_PREFLIGHT"
+    },
+    {
+      "case": "different-mode",
+      "command": "different-mode",
+      "observations": {},
+      "expected": "STALE_PREFLIGHT"
+    },
+    {
+      "case": "panel-excluded",
+      "command": "panel-excluded",
+      "observations": {},
+      "expected": "STALE_PREFLIGHT"
+    },
+    {
+      "case": "expiry",
+      "command": "generate-submit",
+      "observations": {
+        "now": 2001
+      },
+      "expected": "STALE_PREFLIGHT"
+    },
+    {
+      "case": "role-revoked",
+      "command": "generate-submit",
+      "observations": {
+        "authorized": false
+      },
+      "expected": "DENIED"
+    },
+    {
+      "case": "grant-advanced",
+      "command": "generate-submit",
+      "observations": {
+        "authorityRevision": 2
+      },
+      "expected": "STALE_PREFLIGHT"
+    },
+    {
+      "case": "source-advanced",
+      "command": "generate-submit",
+      "observations": {
+        "sourceDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      },
+      "expected": "STALE_PREFLIGHT"
+    },
+    {
+      "case": "plan-advanced",
+      "command": "generate-submit",
+      "observations": {
+        "scope": {
+          "kind": "seriesGlobal",
+          "planId": "plan-S",
+          "planRevision": 4
+        }
+      },
+      "expected": "STALE_PREFLIGHT"
+    },
+    {
+      "case": "permission-use",
+      "command": "generate-submit",
+      "observations": {
+        "purposes": [
+          "view"
+        ]
+      },
+      "expected": "DENIED"
+    },
+    {
+      "case": "old-draft",
+      "command": "generate-submit",
+      "observations": {
+        "draftRevision": 9
+      },
+      "expected": "STALE_PREFLIGHT"
+    },
+    {
+      "case": "stage-not-atomic",
+      "command": "generate-submit",
+      "observations": {
+        "atomic": false
+      },
+      "expected": "UNMAPPED"
+    },
+    {
+      "case": "after-put-abort",
+      "command": "generate-submit",
+      "observations": {
+        "abort": true
+      },
+      "expected": "ABORTED"
+    },
+    {
+      "case": "unknown-fee",
+      "command": "generate-submit",
+      "observations": {
+        "feeState": "unknown"
+      },
+      "expected": "QUOTE_UNKNOWN"
+    },
+    {
+      "case": "expired-quote",
+      "command": "generate-submit",
+      "observations": {
+        "feeState": "expired"
+      },
+      "expected": "QUOTE_EXPIRED"
+    },
+    {
+      "case": "over-limit",
+      "command": "generate-submit",
+      "observations": {
+        "feeState": "exceeded"
+      },
+      "expected": "BUDGET_EXCEEDED"
+    },
+    {
+      "case": "exact-replay",
+      "command": "generate-submit",
+      "observations": {
+        "existing": "generate-receipt",
+        "draftRevision": 9,
+        "now": 5000
+      },
+      "expected": "REPLAY"
+    },
+    {
+      "case": "replay-without-read",
+      "command": "generate-submit",
+      "observations": {
+        "existing": "generate-receipt",
+        "receiptReadable": false
+      },
+      "expected": "DENIED"
+    },
+    {
+      "case": "one-ticket-two-operations",
+      "command": "generate-submit",
+      "observations": {
+        "consumeAs": "alt-operation"
+      },
+      "expected": "STALE_PREFLIGHT"
+    },
+    {
+      "case": "reuse-operation-different-body",
+      "command": "different-shots",
+      "observations": {
+        "existing": "generate-receipt"
+      },
+      "expected": "OPERATION_ID_REUSED"
+    },
+    {
+      "case": "legacy-old-protocol",
+      "command": "legacy-create",
+      "observations": {},
+      "expected": "LEGACY_PATH"
+    }
+  ],
+  "historyBasis": {
+    "request": {
+      "op": "readEvidence",
+      "jobId": "job-A",
+      "attemptId": "attempt-A",
+      "fields": [
+        "jobIdentity",
+        "attemptIdentity",
+        "frozenText",
+        "sentText",
+        "sentImages"
+      ]
+    },
+    "frozen": {
+      "jobId": "job-A",
+      "orderedAssets": [
+        {
+          "assetId": "asset-X",
+          "role": "source",
+          "ordinal": 1,
+          "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+        },
+        {
+          "assetId": "identity-X",
+          "role": "identity",
+          "ordinal": 2,
+          "bytesSha256": "fad6f1d8b40deaee61346ecc01e92825120500b2d72752b7cc4ffa9876e25ac4"
+        }
+      ]
+    },
+    "attempt": {
+      "jobId": "job-A",
+      "attemptId": "attempt-A",
+      "channel": "mock",
+      "receiptId": "r1"
+    },
+    "proof": {
+      "jobId": "job-A",
+      "attemptId": "attempt-A",
+      "channel": "mock",
+      "receiptId": "r1",
+      "text": "合成发送正文",
+      "orderedAssets": [
+        {
+          "assetId": "asset-X",
+          "role": "source",
+          "ordinal": 1,
+          "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+        },
+        {
+          "assetId": "identity-X",
+          "role": "identity",
+          "ordinal": 2,
+          "bytesSha256": "fad6f1d8b40deaee61346ecc01e92825120500b2d72752b7cc4ffa9876e25ac4"
+        }
+      ]
+    },
+    "allowed": [
+      "asset-X",
+      "identity-X"
+    ]
+  },
+  "history": [
+    {
+      "case": "all-match",
+      "at": "proof",
+      "patch": {},
+      "expected": "VERIFIED"
+    },
+    {
+      "case": "other-job",
+      "at": "proof",
+      "patch": {
+        "jobId": "job-B"
+      },
+      "expected": "UNKNOWN"
+    },
+    {
+      "case": "other-frozen-job",
+      "at": "frozen",
+      "patch": {
+        "jobId": "job-B"
+      },
+      "expected": "UNKNOWN"
+    },
+    {
+      "case": "queried-wrong-attempt",
+      "at": "request",
+      "patch": {
+        "attemptId": "attempt-B"
+      },
+      "expected": "UNKNOWN"
+    },
+    {
+      "case": "same-job-other-attempt",
+      "at": "proof",
+      "patch": {
+        "attemptId": "attempt-B"
+      },
+      "expected": "UNKNOWN"
+    },
+    {
+      "case": "other-channel",
+      "at": "proof",
+      "patch": {
+        "channel": "different"
+      },
+      "expected": "UNKNOWN"
+    },
+    {
+      "case": "wrong-receipt",
+      "at": "proof",
+      "patch": {
+        "receiptId": "r2"
+      },
+      "expected": "UNKNOWN"
+    },
+    {
+      "case": "no-handoff",
+      "at": "proof",
+      "patch": {
+        "receiptId": null
+      },
+      "expected": "UNKNOWN"
+    },
+    {
+      "case": "same-image-different-role",
+      "at": "proof",
+      "patch": {
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "identity",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          },
+          {
+            "assetId": "identity-X",
+            "role": "identity",
+            "ordinal": 2,
+            "bytesSha256": "fad6f1d8b40deaee61346ecc01e92825120500b2d72752b7cc4ffa9876e25ac4"
+          }
+        ]
+      },
+      "expected": "MISMATCH"
+    },
+    {
+      "case": "same-id-different-bytes",
+      "at": "proof",
+      "patch": {
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "9999999999999999999999999999999999999999999999999999999999999999"
+          },
+          {
+            "assetId": "identity-X",
+            "role": "identity",
+            "ordinal": 2,
+            "bytesSha256": "fad6f1d8b40deaee61346ecc01e92825120500b2d72752b7cc4ffa9876e25ac4"
+          }
+        ]
+      },
+      "expected": "MISMATCH"
+    },
+    {
+      "case": "order-does-not-match",
+      "at": "proof",
+      "patch": {
+        "orderedAssets": [
+          {
+            "assetId": "identity-X",
+            "role": "identity",
+            "ordinal": 2,
+            "bytesSha256": "fad6f1d8b40deaee61346ecc01e92825120500b2d72752b7cc4ffa9876e25ac4"
+          },
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ]
+      },
+      "expected": "MISMATCH"
+    },
+    {
+      "case": "only-first-image-readable",
+      "at": "rights",
+      "patch": {
+        "allowed": [
+          "asset-X"
+        ]
+      },
+      "expected": "PARTIAL"
+    },
+    {
+      "case": "all-images-denied",
+      "at": "rights",
+      "patch": {
+        "allowed": []
+      },
+      "expected": "DENIED"
+    },
+    {
+      "case": "receipt-confirms-first-only",
+      "at": "proof",
+      "patch": {
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ],
+        "complete": false
+      },
+      "expected": "PARTIAL"
+    }
+  ],
+  "legacyCommand": {
+    "op": "job.create",
+    "request": {
+      "kind": "generate",
+      "mode": "prompt",
+      "prompt": "合成单稿测试",
+      "inputs": {
+        "recipe": true,
+        "source": false,
+        "identity": false
+      }
+    }
+  },
+  "legacyObservations": {
+    "profile": "legacy-single",
+    "p06Origin": false,
+    "originalSnapshot": "legacy-no-p06-binding"
+  },
+  "feeCases": [
+    {
+      "case": "bounded-current",
+      "live": {},
+      "expected": "ACCEPT"
+    },
+    {
+      "case": "different-domain",
+      "live": {
+        "billingDomain": "second"
+      },
+      "expected": "DENIED"
+    },
+    {
+      "case": "expired",
+      "live": {
+        "now": 1900
+      },
+      "expected": "QUOTE_EXPIRED"
+    },
+    {
+      "case": "required-cost-unknown",
+      "live": {
+        "cost": null
+      },
+      "expected": "QUOTE_UNKNOWN"
+    },
+    {
+      "case": "cost-over-ceiling",
+      "live": {
+        "cost": 9
+      },
+      "expected": "BUDGET_EXCEEDED"
+    },
+    {
+      "case": "grant-replaced",
+      "live": {
+        "budgetRevision": 3
+      },
+      "expected": "DENIED"
+    },
+    {
+      "case": "changed-quote",
+      "live": {
+        "quoteRevision": 2
+      },
+      "expected": "DENIED"
+    }
+  ]
+}
