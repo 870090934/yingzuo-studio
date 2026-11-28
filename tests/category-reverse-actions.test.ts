@@ -95,6 +95,7 @@ test('an approved batch materializes separate image/text and uses original owner
 
 test('a shared change cannot be undone through one source, and existing values have no undo ownership',async t=>{
  const {db,workbench,outputs,actions}=await harness();t.after(()=>db.close());
+ const before=structuredClone((await workbench.current())!.draft);
  const a=outputs.get('text1')!,b=outputs.get('text2')!;
  const p=await actions.preview([row(a,{adoptParameters:true}),row(b,{adoptParameters:true})],scope);
  assert.equal(p.canConfirm,true,JSON.stringify(p.issues));
@@ -112,7 +113,7 @@ test('a shared change cannot be undone through one source, and existing values h
  const undo=await actions.previewUndo(receipt.receiptId,receipt.rows.map(r=>r.actionId),scope);
  assert.equal(undo.canConfirm,true,JSON.stringify(undo.issues));
  await actions.undo({...req(undo,'shared-undo'),receiptId:receipt.receiptId},scope,true);
- assert.deepEqual((await workbench.current())!.draft.inputs?.parameters,[]);
+ assert.deepEqual((await workbench.current())!.draft,before);
 });
 
 test('changed locks, permissions and stale approvals cannot leave partial assets or replace a later draft',async t=>{
@@ -255,4 +256,20 @@ test('classified ZIP checks source closure and restores only archival relationsh
  assert.equal(copiedAsset.categoryReverseMaterial?.key,copy.id);
  assert.deepEqual(copyRow.archiveOrigin,first.archiveOrigin);
  assert.deepEqual((await target.get('meta',lookDraftId))?.value,restored);
+});
+
+test('处置只接受同一结果的八项身份，取消和跨窗口旧票均零写',async t=>{
+ const {db,outputs,actions}=await harness();t.after(()=>db.close());
+ const raw=outputs.get('image1')!,candidate=row(raw,{saveAsset:true});
+ const before=await db.all('meta');
+ for(const [key,value] of Object.entries(categoryIdentity(raw))){
+  const changed={...candidate,[key]:typeof value==='number'?value+1:key==='track'?'text':'different'};
+  await assert.rejects(actions.preview([changed],scope));
+ }
+ const intent=String(Date.now());
+ const preview=await actions.preview([candidate],scope,'window-a',intent);
+ await assert.rejects(actions.confirm(req(preview,'wrong-window'),scope,true,'window-b'),/失效/);
+ actions.invalidate('window-a',intent);
+ await assert.rejects(actions.confirm(req(preview,'cancelled'),scope,true,'window-a'),/失效/);
+ assert.deepEqual(await db.all('meta'),before);
 });

@@ -24,7 +24,7 @@ export function CategoryTraceView({initial,read}:{
     const token=++generation.current;setSegments(undefined);
     setBusy(true);setNotice('');
     try{const next=await read('view');if(token===generation.current)setSegments(next);}
-    catch(error){setNotice(error instanceof Error?error.message:'无法读取当前记录。');}
+    catch(error){if(token===generation.current)setNotice(error instanceof Error?error.message:'无法读取当前记录。');}
     finally{setBusy(false);}
   }
 

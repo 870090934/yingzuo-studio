@@ -91,9 +91,9 @@ export function permitsBodyTrace(item:CategoryOutput,grant:CategoryOutputGrant,p
  return categoryTraceSegments.every(key=>{
   const trace=item.trace,part=trace?.parts?.[key];
   if(!part)return true;
-  const containsMarker=Object.values(part.disclosed??{}).some(value=>typeof value==='string'&&value.trim()&&text.includes(value));
-  return !containsMarker||!!(trace&&trace.outputId===item.outputId&&trace.outputRevision===item.outputRevision&&
-    trace.attemptId===item.attemptId&&part.attemptId===item.attemptId&&part.status==='available'&&grant.traceRights?.[key]?.includes(purpose)&&part.disclosed?.[purpose]);
+  const included=Object.values(part.disclosed??{}).filter((value):value is string=>typeof value==='string'&&!!value.trim()&&text.includes(value));
+  return !included.length||!!(trace&&trace.outputId===item.outputId&&trace.outputRevision===item.outputRevision&&
+    trace.attemptId===item.attemptId&&part.attemptId===item.attemptId&&part.status==='available'&&grant.traceRights?.[key]?.includes(purpose)&&included.every(marker=>part.disclosed?.[purpose]?.includes(marker)));
  });
 }
 function traceForSave(item:CategoryOutput,grant:CategoryOutputGrant|undefined):CategoryTraceText{
@@ -178,7 +178,7 @@ export class CategoryReverseActions {
   const key=categoryMaterialKey(id,item.outputRevision);
   const existing=await this.db.get('meta',key);
   const material=existing?.value as CategoryMaterial|undefined;
-  if(material?.archiveOrigin)throw stale();
+  if(material&&(material.archiveOrigin||!matchesCategoryIdentity(material,item)||material.categoryId!==item.categoryId))throw stale();
   const assetId=item.track==='image'?'classified-'+(await digest([id,item.outputRevision])).slice(0,44):undefined;
   const classifiedAsset=assetId?await this.db.get('assets',assetId) as CategoryImageMeta|undefined:undefined;
   if(material&&assetId&&(!classifiedAsset||classifiedAsset.deletedAt||material.assetId!==assetId||
@@ -464,6 +464,9 @@ export class CategoryReverseActions {
    catch{delete row.before;delete row.after;delete row.key;delete row.targetId;delete row.targetRevision;delete row.reason;}
   }
   return receipt;
+ }
+ async hasReceipt(operationId:string){
+  return validId(operationId)&&!!await this.readOperation(operationId);
  }
  async confirm(req:CategoryActionConfirmation,scope:string,trustedApproved:boolean,document=scope){
   return this.commit(req,scope,trustedApproved,'confirm',document);

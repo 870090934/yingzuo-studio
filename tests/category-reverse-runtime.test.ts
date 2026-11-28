@@ -288,3 +288,28 @@ test('原号或输出事务中止后保留真实交接状态，原尝试核回�
   assert.equal(sent,1);assert.equal(after.filter(r=>r.id.startsWith('categoryReverse:v1:output:')).length,1);
  }
 });
+
+test('分类正文复制只发确切版本的正文，独立于追溯、查看和归档用途',async t=>{
+ const {db,host,selection}=await setup();t.after(()=>db.close());
+ const p=await host.preview({...selection,includeOverallPrompt:false,categories:['makeup'],globalMode:'text'});
+ const batch=await host.start(p.previewId,p.previewDigest,'category-body');
+ const outputId=batch.children[0].attempts[0].outputId!;
+ const read={op:'output-read' as const,outputId,outputRevision:1,sourceAssetId:'s'};
+ const view=await host.handle(read);
+ assert.ok(view&&'identity' in view&&view.identity&&view.text);
+ const identity=view.identity;
+ assert.deepEqual(await host.readBody(identity,'copy'),{text:view.text});
+ for(const [key,value] of Object.entries(identity)){
+  await assert.rejects(host.readBody({...identity,[key]:typeof value==='string'?'other':2},'copy'));
+ }
+ const key='category-reverse:grant:'+outputId;
+ await db.mutate('meta',key,current=>{
+  const grant=current!.value as import('../src/background/category-reverse-actions').CategoryOutputGrant;
+  return {id:key,value:{...grant,bodyRights:{...grant.bodyRights!,purposes:['view']}}};
+ });
+ await assert.rejects(host.readBody(identity,'copy'));
+ const part=await host.handle({...read,identity,purpose:'copy',segment:'originalInstruction'});
+ assert.ok(part&&'trace' in part&&part.trace);
+ assert.deepEqual(part.trace.filter(s=>s.text).map(s=>s.key),['originalInstruction']);
+ assert.equal(part.text,undefined);
+});

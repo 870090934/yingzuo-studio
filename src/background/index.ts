@@ -327,7 +327,10 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
   if(req.op==='confirm-actions'||req.op==='undo-actions'){
    let receipt;
    try{receipt=req.op==='confirm-actions'?await categoryActions.confirm(req,scope,true,document):await categoryActions.undo(req,scope,true,document);}
-   catch(error){throw new CategoryOperationRejected(error instanceof Error?error.message:'处置事务中断');}
+   catch(error){
+    if(await categoryActions.hasReceipt(req.operationId))throw error;
+    throw new CategoryOperationRejected(error instanceof Error?error.message:'处置事务中断');
+   }
    await broadcast();return receipt;
   }
   if(req.op==='asset-trace'){
