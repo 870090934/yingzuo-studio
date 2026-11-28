@@ -258,19 +258,24 @@ try{
   assert(worker);
   await worker.evaluate(async expectedThumb=>{
    const read=Blob.prototype.arrayBuffer;
+   let release;
+   const settled=new Promise(resolve=>{release=resolve;});
+   globalThis.classifiedReadGate={holding:false,release:()=>{Blob.prototype.arrayBuffer=read;release();}};
    Blob.prototype.arrayBuffer=async function(){
     const bytes=await read.call(this);
     const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
-    if(sha!==expectedThumb)return bytes;
-    Blob.prototype.arrayBuffer=read;
-    return new Promise(resolve=>{globalThis.releaseClassifiedThumb=()=>resolve(bytes);});
+    if(sha===expectedThumb){
+     if(globalThis.classifiedReadGate)globalThis.classifiedReadGate.holding=true;
+     await settled;
+    }
+    return bytes;
    };
   },rows.images.find(x=>x.id==='classified-art').thumb);
   const preview=send('asset.get',{id:'classified-art'});
-  await eventually(()=>worker.evaluate(()=>!!globalThis.releaseClassifiedThumb));
-  // Change the synthetic grant on a separate connection while the original preview is in flight.
+  await eventually(()=>worker.evaluate(()=>!!globalThis.classifiedReadGate?.holding));
+  // Revoke the synthetic grant while matching reads are in flight, including any UI refresh.
   await idb('put',{table:'meta',row:{...grant,value:{...grant.value,revoked:true}}});
-  await worker.evaluate(()=>{globalThis.releaseClassifiedThumb();delete globalThis.releaseClassifiedThumb;});
+  await worker.evaluate(()=>{globalThis.classifiedReadGate.release();delete globalThis.classifiedReadGate;});
   const refused=await preview;
   assert.equal(refused.ok,false);assert.equal(refused.data,undefined);assert.match(refused.error,/不可读取/);
   await idb('put',{table:'meta',row:grant});
@@ -335,6 +340,80 @@ try{
   assert.deepEqual(await idb('read'),before);
   return {fullArchiveDeniedWithoutExportScope:true,partialCard:manifest.cards[0].id,zipSha256:hash(zip),
    partialImageIds:manifest.images.map(item=>item.id),imageHashesVerified:true,noPersistentWrites:true};
+ });
+ if(typeof (await state()).referenceDraftVersion==='string')await verify('AR-P11-05 workbench uploads, paste and drop reject A→B→A',async()=>{
+  const tables=(await idb('read'));
+  const peer=await context.newPage();
+  const go=()=>page.goto(origin+'/index.html?standalone=1');
+  const beforeAfter=[];
+  try{
+   await peer.goto(origin+'/index.html?standalone=1');
+   for(const [entry,color] of [['上传','#db1a8c'],['粘贴','#33af50'],['拖入','#1daff4']]){
+    const prior=await ok('state',{},peer);
+    const draft={...prior.draft,sourceId:'asset-web',prompt:'资产回归草稿 A '+entry};
+    delete draft.promptEdited;
+    assert.equal((await ok('draft.save',{...draft,expectedDraft:prior.draft},peer)).saved,true);
+    const a=await ok('state',{},peer);
+    await go();await page.getByRole('textbox',{name:'创作提示词'}).waitFor();
+    const fixture=await page.evaluate(async color=>{
+     const canvas=document.createElement('canvas');canvas.width=10;canvas.height=10;
+     const c=canvas.getContext('2d');c.fillStyle=color;c.fillRect(0,0,10,10);
+     return canvas.toDataURL('image/png').split(',')[1];
+    },color);
+    await page.evaluate(()=>{
+     const send=chrome.runtime.sendMessage.bind(chrome.runtime);
+     window.assetAddGate={};
+     chrome.runtime.sendMessage=(msg,...args)=>{
+      const request=send(msg,...args);
+      if(msg.op!=='asset.add')return request;
+      return request.then(reply=>new Promise(resolve=>{
+       window.assetAddGate.reply=reply;
+       window.assetAddGate.release=()=>{chrome.runtime.sendMessage=send;resolve(reply);};
+      }));
+     };
+    });
+    if(entry==='上传'){
+     await page.locator('.source-toolbar input[type=file]').setInputFiles({name:'L1 上传 ABA.png',mimeType:'image/png',buffer:Buffer.from(fixture,'base64')});
+    }else if(entry==='粘贴'){
+     await page.evaluate(fixture=>{
+      const bytes=Uint8Array.from(atob(fixture),x=>x.charCodeAt(0));
+      const blob=new Blob([bytes],{type:'image/png'});
+      Object.defineProperty(navigator.clipboard,'read',{value:async()=>[{types:['image/png'],getType:async()=>blob}]});
+     },fixture);
+     await page.getByTitle('从剪贴板粘贴图片').click();
+    }else{
+     await page.locator('.experience-references').evaluate((element,fixture)=>{
+      const bytes=Uint8Array.from(atob(fixture),x=>x.charCodeAt(0));
+      const file=new File([bytes],'L1 拖入 ABA.png',{type:'image/png'});
+      const transfer=new DataTransfer();transfer.items.add(file);
+      element.dispatchEvent(new DragEvent('drop',{bubbles:true,cancelable:true,dataTransfer:transfer}));
+     },fixture);
+    }
+    const added=await eventually(()=>page.evaluate(()=>window.assetAddGate.reply));assert.equal(added.ok,true);
+    assert.equal(typeof added.data.id,'string');
+    const b=await ok('draft.save',{...a.draft,sourceId:'current-sample',prompt:'并发草稿 B',expectedDraft:a.draft},peer);
+    assert.equal(b.saved,true);
+    const back=await ok('state',{},peer);
+    assert.equal(back.draft.sourceId,'current-sample');
+    const restore=await ok('draft.save',{...a.draft,expectedDraft:back.draft},peer);
+    assert.equal(restore.saved,true);
+    const a2=await ok('state',{},peer);
+    assert.deepEqual(a2.draft,a.draft);
+    assert.notEqual(a2.referenceDraftVersion,a.referenceDraftVersion);
+    await page.evaluate(()=>window.assetAddGate.release());
+    await page.getByText('参考选择所属草稿已变化，请重新打开选择窗口',{exact:true}).waitFor();
+    const actual=await ok('state',{},peer);
+    assert.deepEqual(actual.draft,a2.draft);
+    assert.equal(actual.referenceDraftVersion,a2.referenceDraftVersion);
+    const uploaded=(await idb('read')).images.find(row=>row.id===added.data.id);
+    assert.equal(uploaded?.blob,hash(Buffer.from(fixture,'base64')));
+    beforeAfter.push({entry,oldVersion:a.referenceDraftVersion,backToSameFieldsVersion:a2.referenceDraftVersion,
+     appendedToDraft:false,uploadedSha256:uploaded.blob});
+   }
+   await sameJobs(tables.jobs);
+   assert.deepEqual((await idb('read')).creations,tables.creations);
+   return {entries:beforeAfter,jobDelta:0,creationDelta:0};
+  }finally{await peer.close();}
  });
  assert.deepEqual(report.network,[]);assert.deepEqual(report.errors,[]);
 }catch(error){report.failure=error.message;await page.screenshot({path:path.join(run,'failure.png')}).catch(()=>{});throw error;
