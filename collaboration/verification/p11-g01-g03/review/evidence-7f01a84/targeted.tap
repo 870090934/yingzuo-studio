@@ -1,0 +1,670 @@
+TAP version 13
+# Subtest: ordinary assets keep thumbnail, original preview and original download paths
+ok 1 - ordinary assets keep thumbnail, original preview and original download paths
+  ---
+  duration_ms: 74.7403
+  type: 'test'
+  ...
+# Subtest: classified thumbnails require local preview; archive or reference rights never enable individual downloads
+ok 2 - classified thumbnails require local preview; archive or reference rights never enable individual downloads
+  ---
+  duration_ms: 64.3143
+  type: 'test'
+  ...
+# Subtest: classified read rejects superseded rights and a legacy source without stored bytes
+ok 3 - classified read rejects superseded rights and a legacy source without stored bytes
+  ---
+  duration_ms: 13.3879
+  type: 'test'
+  ...
+# Subtest: asset read rechecks classified rights after reading the thumbnail
+ok 4 - asset read rechecks classified rights after reading the thumbnail
+  ---
+  duration_ms: 5.2334
+  type: 'test'
+  ...
+# Subtest: asset metadata writers apply fields to the current row and cannot resurrect purged assets
+ok 5 - asset metadata writers apply fields to the current row and cannot resurrect purged assets
+  ---
+  duration_ms: 12.0101
+  type: 'test'
+  ...
+# Subtest: card saves keep old sources and cannot add a classified image or persist a purged source
+ok 6 - card saves keep old sources and cannot add a classified image or persist a purged source
+  ---
+  duration_ms: 46.0725
+  type: 'test'
+  ...
+# Subtest: ordinary draft reference guards reject a mixed selection even when the classified member has preview and reference grants
+ok 7 - ordinary draft reference guards reject a mixed selection even when the classified member has preview and reference grants
+  ---
+  duration_ms: 26.1496
+  type: 'test'
+  ...
+# Subtest: ordinary reference guards recheck current classification, recycle state and image bytes at commit
+ok 8 - ordinary reference guards recheck current classification, recycle state and image bytes at commit
+  ---
+  duration_ms: 11.6384
+  type: 'test'
+  ...
+# Subtest: asset retention rechecks the persisted draft at commit and rolls back every deletion
+ok 9 - asset retention rechecks the persisted draft at commit and rolls back every deletion
+  ---
+  duration_ms: 56.2256
+  type: 'test'
+  ...
+# Subtest: asset retention preserves the legacy sample before draft migration
+ok 10 - asset retention preserves the legacy sample before draft migration
+  ---
+  duration_ms: 8.4745
+  type: 'test'
+  ...
+# Subtest: asset retention sees a classified source recorded between preparation and commit
+ok 11 - asset retention sees a classified source recorded between preparation and commit
+  ---
+  duration_ms: 10.396
+  type: 'test'
+  ...
+# Subtest: asset retention protects archived works, active category attempts and local classified metadata
+ok 12 - asset retention protects archived works, active category attempts and local classified metadata
+  ---
+  duration_ms: 9.8918
+  type: 'test'
+  ...
+# Subtest: asset retention keeps latest job fields and rejects new job, draft or recycle references
+ok 13 - asset retention keeps latest job fields and rejects new job, draft or recycle references
+  ---
+  duration_ms: 22.1305
+  type: 'test'
+  ...
+# Subtest: discovery and selection previews are zero-write, isolated from stale/send-active slots
+ok 14 - discovery and selection previews are zero-write, isolated from stale/send-active slots
+  ---
+  duration_ms: 21.8236
+  type: 'test'
+  ...
+# Subtest: an approved batch materializes separate image/text and uses original owner once, without enabling sending
+ok 15 - an approved batch materializes separate image/text and uses original owner once, without enabling sending
+  ---
+  duration_ms: 35.2378
+  type: 'test'
+  ...
+# Subtest: a shared change cannot be undone through one source, and existing values have no undo ownership
+ok 16 - a shared change cannot be undone through one source, and existing values have no undo ownership
+  ---
+  duration_ms: 14.1949
+  type: 'test'
+  ...
+# Subtest: changed locks, permissions and stale approvals cannot leave partial assets or replace a later draft
+ok 17 - changed locks, permissions and stale approvals cannot leave partial assets or replace a later draft
+  ---
+  duration_ms: 9.0084
+  type: 'test'
+  ...
+# Subtest: white and sketch targets use independent slots, and conflicting or locked keys write neither track
+ok 18 - white and sketch targets use independent slots, and conflicting or locked keys write neither track
+  ---
+  duration_ms: 8.7339
+  type: 'test'
+  ...
+# Subtest: asset trace discloses only saved and still permitted segments and does not recreate missing records
+ok 19 - asset trace discloses only saved and still permitted segments and does not recreate missing records
+  ---
+  duration_ms: 42.328
+  type: 'test'
+  ...
+# Subtest: reference permissions never grant model sending, and revocation redacts persisted history
+ok 20 - reference permissions never grant model sending, and revocation redacts persisted history
+  ---
+  duration_ms: 20.2159
+  type: 'test'
+  ...
+# Subtest: classified ZIP checks source closure and restores only archival relationships with remapped copies
+ok 21 - classified ZIP checks source closure and restores only archival relationships with remapped copies
+  ---
+  duration_ms: 45.9696
+  type: 'test'
+  ...
+# Subtest: 只选整体复用原配方；双窗异号单次批准；重新打开保存及精确撤销
+ok 22 - 只选整体复用原配方；双窗异号单次批准；重新打开保存及精确撤销
+  ---
+  duration_ms: 43.7868
+  type: 'test'
+  ...
+# Subtest: 图成功文字失败，刷新/丢回包仅查原号，两份重试预览只产生一个新文字调用
+ok 23 - 图成功文字失败，刷新/丢回包仅查原号，两份重试预览只产生一个新文字调用
+  ---
+  duration_ms: 24.8936
+  type: 'test'
+  ...
+# Subtest: 未映射生产通道、过期来源、交接未知均不能新派发
+ok 24 - 未映射生产通道、过期来源、交接未知均不能新派发
+  ---
+  duration_ms: 8.7657
+  type: 'test'
+  ...
+# Subtest: 未知交接仅按原尝试查回；追溯按用途返回，撤回授权后旧正文不可读
+ok 25 - 未知交接仅按原尝试查回；追溯按用途返回，撤回授权后旧正文不可读
+  ---
+  duration_ms: 8.428
+  type: 'test'
+  ...
+# Subtest: 十类三种模式的真实宿主调度、单项回执、独立计量与来源
+ok 26 - 十类三种模式的真实宿主调度、单项回执、独立计量与来源
+  ---
+  duration_ms: 188.0901
+  type: 'test'
+  ...
+# Subtest: GA01–04/12 same session discusses, binds only a host plan, never takes authority from quoted or asset prose
+ok 27 - GA01–04/12 same session discusses, binds only a host plan, never takes authority from quoted or asset prose
+  ---
+  duration_ms: 23.0922
+  type: 'test'
+  ...
+# Subtest: GA05/06 registry discovers real owners + special host, explicit gaps and injected future owner
+ok 28 - GA05/06 registry discovers real owners + special host, explicit gaps and injected future owner
+  ---
+  duration_ms: 2.6913
+  type: 'test'
+  ...
+# Subtest: GA07/08/10 metadata discovery, duplicate labels, exact revision export only
+ok 29 - GA07/08/10 metadata discovery, duplicate labels, exact revision export only
+  ---
+  duration_ms: 28.7216
+  type: 'test'
+  ...
+# Subtest: GA09 revision, expiry and workspace are rechecked after asynchronous fetch
+ok 30 - GA09 revision, expiry and workspace are rechecked after asynchronous fetch
+  ---
+  duration_ms: 3.897
+  type: 'test'
+  ...
+# Subtest: GA07/08 image catalogue scope does not imply access to either of two same-name cards
+ok 31 - GA07/08 image catalogue scope does not imply access to either of two same-name cards
+  ---
+  duration_ms: 1.3804
+  type: 'test'
+  ...
+# Subtest: GA11 history stays bound to frozen snapshot instead of the current draft
+ok 32 - GA11 history stays bound to frozen snapshot instead of the current draft
+  ---
+  duration_ms: 3.5697
+  type: 'test'
+  ...
+# Subtest: GA13 real IDB transactions stay readonly incl. missing ledger; scoped blocks, shots and job fields
+ok 33 - GA13 real IDB transactions stay readonly incl. missing ledger; scoped blocks, shots and job fields
+  ---
+  duration_ms: 13.3812
+  type: 'test'
+  ...
+# Subtest: the built-in director is an independent versioned advisory configuration with registered knowledge
+ok 34 - the built-in director is an independent versioned advisory configuration with registered knowledge
+  ---
+  duration_ms: 1.7251
+  type: 'test'
+  ...
+# Subtest: director read bindings resolve through the installed host with the current document and separate asset grant
+ok 35 - director read bindings resolve through the installed host with the current document and separate asset grant
+  ---
+  duration_ms: 18.5066
+  type: 'test'
+  ...
+# Subtest: the native text channel binds the frozen director instructions and submits only the explicit question
+ok 36 - the native text channel binds the frozen director instructions and submits only the explicit question
+  ---
+  duration_ms: 10.3136
+  type: 'test'
+  ...
+# Subtest: I02 rejects content/embedded/other-tool senders and never seeds an empty legacy draft
+ok 37 - I02 rejects content/embedded/other-tool senders and never seeds an empty legacy draft
+  ---
+  duration_ms: 15.5517
+  type: 'test'
+  ...
+# Subtest: I03 saved template and user-confirmed subset use real G2; two windows preserve original receipt and CAS
+ok 38 - I03 saved template and user-confirmed subset use real G2; two windows preserve original receipt and CAS
+  ---
+  duration_ms: 53.9201
+  type: 'test'
+  ...
+# Subtest: saved template content or reference mask changed after preview invalidates adoption
+ok 39 - saved template content or reference mask changed after preview invalidates adoption
+  ---
+  duration_ms: 6.7619
+  type: 'test'
+  ...
+# Subtest: legacy workbench selection exposes scoped metadata, identical names stay distinct, and reconnection revokes the prior document session
+ok 40 - legacy workbench selection exposes scoped metadata, identical names stay distinct, and reconnection revokes the prior document session
+  ---
+  duration_ms: 10.2274
+  type: 'test'
+  ...
+# Subtest: AG-02 versioned director lanes, scoped suggestions, explicit probe and single-use question never grant image execution
+ok 41 - AG-02 versioned director lanes, scoped suggestions, explicit probe and single-use question never grant image execution
+  ---
+  duration_ms: 22.3924
+  type: 'test'
+  ...
+# Subtest: ED-06/09 原导演仅从当次宿主声明选择工具，16 种授权组合均可区分
+ok 42 - ED-06/09 原导演仅从当次宿主声明选择工具，16 种授权组合均可区分
+  ---
+  duration_ms: 1.4238
+  type: 'test'
+  ...
+# Subtest: ED-09/19 人工操作、未知名称和历史调用不能扩权；撤权后结果独立
+ok 43 - ED-09/19 人工操作、未知名称和历史调用不能扩权；撤权后结果独立
+  ---
+  duration_ms: 0.3776
+  type: 'test'
+  ...
+# Subtest: ED-14/20 差异与确认分离，锁、手改、排除、稳定镜和未知回执均有处置
+ok 44 - ED-14/20 差异与确认分离，锁、手改、排除、稳定镜和未知回执均有处置
+  ---
+  duration_ms: 0.1149
+  type: 'test'
+  ...
+# Subtest: 批准包里的工具请求保持封闭，人工预览与生成操作不进入注册表
+ok 45 - 批准包里的工具请求保持封闭，人工预览与生成操作不进入注册表
+  ---
+  duration_ms: 2.5833
+  type: 'test'
+  ...
+# Subtest: 双入口的纯读建议和预览不建账，明确确认和撤销只接受原稿/会话与原号
+ok 46 - 双入口的纯读建议和预览不建账，明确确认和撤销只接受原稿/会话与原号
+  ---
+  duration_ms: 26.8909
+  type: 'test'
+  ...
+# Subtest: 撤权和切稿使人工确认失效；再次读取同名稿及历史原号不会透露原稿
+ok 47 - 撤权和切稿使人工确认失效；再次读取同名稿及历史原号不会透露原稿
+  ---
+  duration_ms: 28.2613
+  type: 'test'
+  ...
+# Subtest: 同一角色会话收窄段授权后不能读或撤销上次授权的采用
+ok 48 - 同一角色会话收窄段授权后不能读或撤销上次授权的采用
+  ---
+  duration_ms: 29.1323
+  type: 'test'
+  ...
+# Subtest: 另一窗口修改同一段后，已授权旧会话即使猜到新修订也不能读取新正文或准备确认
+ok 49 - 另一窗口修改同一段后，已授权旧会话即使猜到新修订也不能读取新正文或准备确认
+  ---
+  duration_ms: 14.3679
+  type: 'test'
+  ...
+# Subtest: 原导演授权在其他窗口改稿后仅可查询同号结果摘要
+ok 50 - 原导演授权在其他窗口改稿后仅可查询同号结果摘要
+  ---
+  duration_ms: 29.3158
+  type: 'test'
+  ...
+# Subtest: 按段区分目录与正文授权，锁、手改、排除不可由建议替换
+ok 51 - 按段区分目录与正文授权，锁、手改、排除不可由建议替换
+  ---
+  duration_ms: 27.7208
+  type: 'test'
+  ...
+# Subtest: 原导演能力表、受限工具与本地对话只使用本次获准段，撤权即时失效
+ok 52 - 原导演能力表、受限工具与本地对话只使用本次获准段，撤权即时失效
+  ---
+  duration_ms: 202.9716
+  type: 'test'
+  ...
+# Subtest: ED-01/14 同图两稿、双窗 CAS、原号重放和后继撤销保护
+ok 53 - ED-01/14 同图两稿、双窗 CAS、原号重放和后继撤销保护
+  ---
+  duration_ms: 40.7828
+  type: 'test'
+  ...
+# Subtest: ED-20 原号首次查询暂停，离开再返回不能签出任务或修改；同目标重读及原收据重放有效
+ok 54 - ED-20 原号首次查询暂停，离开再返回不能签出任务或修改；同目标重读及原收据重放有效
+  ---
+  duration_ms: 12.3221
+  type: 'test'
+  ...
+# Subtest: ED-10 权威计划、换序、单镜继承和真实父作品
+ok 55 - ED-10 权威计划、换序、单镜继承和真实父作品
+  ---
+  duration_ms: 21.4372
+  type: 'test'
+  ...
+# Subtest: ED-20 换离再回、授权失效、原生事务中断及重开查号
+ok 56 - ED-20 换离再回、授权失效、原生事务中断及重开查号
+  ---
+  duration_ms: 4.7098
+  type: 'test'
+  ...
+# Subtest: ED-02 原 JobManager 一次提交、同图切稿后原作业回执仅能采用到原稿
+ok 57 - ED-02 原 JobManager 一次提交、同图切稿后原作业回执仅能采用到原稿
+  ---
+  duration_ms: 32.8993
+  type: 'test'
+  ...
+# Subtest: raw-v1 is wire compatible and preserves absence, false, order and empty strings
+ok 58 - raw-v1 is wire compatible and preserves absence, false, order and empty strings
+  ---
+  duration_ms: 11.5469
+  type: 'test'
+  ...
+# Subtest: same target revision with changed ratio or changed source bytes cannot consume a ticket
+ok 59 - same target revision with changed ratio or changed source bytes cannot consume a ticket
+  ---
+  duration_ms: 49.8366
+  type: 'test'
+  ...
+# Subtest: receipt commits with the queue, replay creates no second job, preparation runs only its selected stage
+ok 60 - receipt commits with the queue, replay creates no second job, preparation runs only its selected stage
+  ---
+  duration_ms: 55.9838
+  type: 'test'
+  ...
+# Subtest: receipt reads use current history rights and retain the original execution revision
+ok 61 - receipt reads use current history rights and retain the original execution revision
+  ---
+  duration_ms: 19.8767
+  type: 'test'
+  ...
+# Subtest: a completed preparation reverse can be explicitly adopted only by its original draft
+ok 62 - a completed preparation reverse can be explicitly adopted only by its original draft
+  ---
+  duration_ms: 55.1108
+  type: 'test'
+  ...
+# Subtest: completing an independent creation during a single-shot confirmation preserves the valid intent
+ok 63 - completing an independent creation during a single-shot confirmation preserves the valid intent
+  ---
+  duration_ms: 14.6111
+  type: 'test'
+  ...
+# Subtest: a selected recipe updated during enqueue still invalidates the confirmation
+ok 64 - a selected recipe updated during enqueue still invalidates the confirmation
+  ---
+  duration_ms: 11.7298
+  type: 'test'
+  ...
+# Subtest: canceling the preview invalidates the host ticket and leaves the queue empty
+ok 65 - canceling the preview invalidates the host ticket and leaves the queue empty
+  ---
+  duration_ms: 8.0961
+  type: 'test'
+  ...
+# Subtest: a later preflight in the same document supersedes a different pending operation
+ok 66 - a later preflight in the same document supersedes a different pending operation
+  ---
+  duration_ms: 32.322
+  type: 'test'
+  ...
+# Subtest: authority changed during an asynchronous row comparison rolls back all writes
+ok 67 - authority changed during an asynchronous row comparison rolls back all writes
+  ---
+  duration_ms: 3.4171
+  type: 'test'
+  ...
+# Subtest: in-transaction byte mismatch rolls back the receipt and the job
+ok 68 - in-transaction byte mismatch rolls back the receipt and the job
+  ---
+  duration_ms: 8.3812
+  type: 'test'
+  ...
+# Subtest: 原样副本与旧键独立 · opaque
+ok 69 - 原样副本与旧键独立 · opaque
+  ---
+  duration_ms: 22.218
+  type: 'test'
+  ...
+# Subtest: 原样副本与旧键独立 · empty
+ok 70 - 原样副本与旧键独立 · empty
+  ---
+  duration_ms: 6.3249
+  type: 'test'
+  ...
+# Subtest: 原样副本与旧键独立 · absent
+ok 71 - 原样副本与旧键独立 · absent
+  ---
+  duration_ms: 6.3571
+  type: 'test'
+  ...
+# Subtest: 原样副本与旧键独立 · historical
+ok 72 - 原样副本与旧键独立 · historical
+  ---
+  duration_ms: 4.3098
+  type: 'test'
+  ...
+# Subtest: 同图不同旧稿和中断的首次写入分别保全
+ok 73 - 同图不同旧稿和中断的首次写入分别保全
+  ---
+  duration_ms: 6.8224
+  type: 'test'
+  ...
+# Subtest: 已有 Look 账本优先且在写副本的同一事务重验
+ok 74 - 已有 Look 账本优先且在写副本的同一事务重验
+  ---
+  duration_ms: 5.2354
+  type: 'test'
+  ...
+# Subtest: 不存在的原件、有空稿、无效输入及过长正文
+ok 75 - 不存在的原件、有空稿、无效输入及过长正文
+  ---
+  duration_ms: 4.1707
+  type: 'test'
+  ...
+# Subtest: 通常保存保留旧输入形状，未知原件拒绝丢字段，缺 inputs 历史按旧 mode 冻结
+ok 76 - 通常保存保留旧输入形状，未知原件拒绝丢字段，缺 inputs 历史按旧 mode 冻结
+  ---
+  duration_ms: 6.4635
+  type: 'test'
+  ...
+# Subtest: ED-04/05/06 已采用源、手改同文、候选版本、锁和来源退出
+ok 77 - ED-04/05/06 已采用源、手改同文、候选版本、锁和来源退出
+  ---
+  duration_ms: 107.2227
+  type: 'test'
+  ...
+# Subtest: ED-03/08/15 空值、清空、删除、排除与自由全文分开持久，真实请求编译保留独立输入
+ok 78 - ED-03/08/15 空值、清空、删除、排除与自由全文分开持久，真实请求编译保留独立输入
+  ---
+  duration_ms: 40.4021
+  type: 'test'
+  ...
+# Subtest: 相同照片和块摘要不能替代来源账本；逐镜预览按组照和指定镜号编译
+ok 79 - 相同照片和块摘要不能替代来源账本；逐镜预览按组照和指定镜号编译
+  ---
+  duration_ms: 33.1516
+  type: 'test'
+  ...
+# Subtest: 来源撤回的恢复与撤销拒绝整组，确认前换源同样零写
+ok 80 - 来源撤回的恢复与撤销拒绝整组，确认前换源同样零写
+  ---
+  duration_ms: 23.6404
+  type: 'test'
+  ...
+# Subtest: 普通未建账单张的有效正文只读，无临时账本身份冲突
+ok 81 - 普通未建账单张的有效正文只读，无临时账本身份冲突
+  ---
+  duration_ms: 3.5856
+  type: 'test'
+  ...
+# Subtest: 撤销本镜首个覆盖后恢复继承，之后系列修改继续作用到本镜
+ok 82 - 撤销本镜首个覆盖后恢复继承，之后系列修改继续作用到本镜
+  ---
+  duration_ms: 6.0883
+  type: 'test'
+  ...
+# Subtest: 稳定段、重排、跨稿拒绝、相同文本独立和精确撤销
+ok 83 - 稳定段、重排、跨稿拒绝、相同文本独立和精确撤销
+  ---
+  duration_ms: 19.6791
+  type: 'test'
+  ...
+# Subtest: S3 精确配方走原编译器一次，显式排除不影响同文手稿，更新模板须重采
+ok 84 - S3 精确配方走原编译器一次，显式排除不影响同文手稿，更新模板须重采
+  ---
+  duration_ms: 21.6945
+  type: 'test'
+  ...
+# Subtest: S3 单张本地试算只读取已选择的身份、样片和保留项，撤回后不再展示
+ok 85 - S3 单张本地试算只读取已选择的身份、样片和保留项，撤回后不再展示
+  ---
+  duration_ms: 11.5724
+  type: 'test'
+  ...
+# Subtest: 专业字段同源与异源合流，撤下一项、撤到零、同级冲突及保护优先
+ok 86 - 专业字段同源与异源合流，撤下一项、撤到零、同级冲突及保护优先
+  ---
+  duration_ms: 1.9406
+  type: 'test'
+  ...
+# Subtest: 同值不能跨镜、跨稿、跨灯或借未确认回执
+ok 87 - 同值不能跨镜、跨稿、跨灯或借未确认回执
+  ---
+  duration_ms: 0.6145
+  type: 'test'
+  ...
+# Subtest: CR02 长短稿从同一选项投影；改文、旧自由块及局改不反解
+ok 88 - CR02 长短稿从同一选项投影；改文、旧自由块及局改不反解
+  ---
+  duration_ms: 3.9997
+  type: 'test'
+  ...
+# Subtest: 原库画幅保留原生路由、单灯稳定实例和关闭层
+ok 89 - 原库画幅保留原生路由、单灯稳定实例和关闭层
+  ---
+  duration_ms: 1.4509
+  type: 'test'
+  ...
+# Subtest: 单叶手改保全完整/精简原包装；锁、多项、补充及破损包装分开拒绝
+ok 90 - 单叶手改保全完整/精简原包装；锁、多项、补充及破损包装分开拒绝
+  ---
+  duration_ms: 2.3894
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 skin_surface
+ok 91 - 配置器实际采用块 skin_surface
+  ---
+  duration_ms: 0.8877
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 image_quality
+ok 92 - 配置器实际采用块 image_quality
+  ---
+  duration_ms: 1.6315
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 female_body
+ok 93 - 配置器实际采用块 female_body
+  ---
+  duration_ms: 0.9361
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 photographic_color
+ok 94 - 配置器实际采用块 photographic_color
+  ---
+  duration_ms: 2.0728
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 makeup_styling
+ok 95 - 配置器实际采用块 makeup_styling
+  ---
+  duration_ms: 0.8918
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 face_morphology
+ok 96 - 配置器实际采用块 face_morphology
+  ---
+  duration_ms: 0.6679
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 pose_expression
+ok 97 - 配置器实际采用块 pose_expression
+  ---
+  duration_ms: 1.1302
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 wardrobe_styling
+ok 98 - 配置器实际采用块 wardrobe_styling
+  ---
+  duration_ms: 1.6241
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 scene_styling
+ok 99 - 配置器实际采用块 scene_styling
+  ---
+  duration_ms: 0.8155
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 visual_effects
+ok 100 - 配置器实际采用块 visual_effects
+  ---
+  duration_ms: 2.166
+  type: 'test'
+  ...
+# Subtest: 背景丝印只显示所选区；艺术整人物须走原授权
+ok 101 - 背景丝印只显示所选区；艺术整人物须走原授权
+  ---
+  duration_ms: 13.8659
+  type: 'test'
+  ...
+# Subtest: 图像处理数值与已采用色板保留各自用途
+ok 102 - 图像处理数值与已采用色板保留各自用途
+  ---
+  duration_ms: 2.2719
+  type: 'test'
+  ...
+# Subtest: G-01 catalogue filters denied rows before matching names and counting either page
+ok 103 - G-01 catalogue filters denied rows before matching names and counting either page
+  ---
+  duration_ms: 47.1257
+  type: 'test'
+  ...
+# Subtest: G-01 detail treats expired, missing, scope-only and reference-only assets like unknown IDs
+ok 104 - G-01 detail treats expired, missing, scope-only and reference-only assets like unknown IDs
+  ---
+  duration_ms: 28.5467
+  type: 'test'
+  ...
+# Subtest: G-01 repeats live checks when the same session loses a permission or its recorded source
+ok 105 - G-01 repeats live checks when the same session loses a permission or its recorded source
+  ---
+  duration_ms: 10.9236
+  type: 'test'
+  ...
+# Subtest: G-01 revalidates a look-ahead match and detail before returning them
+ok 106 - G-01 revalidates a look-ahead match and detail before returning them
+  ---
+  duration_ms: 22.8145
+  type: 'test'
+  ...
+# Subtest: G-01 compares exact source bytes when permission binds a content revision
+ok 107 - G-01 compares exact source bytes when permission binds a content revision
+  ---
+  duration_ms: 4.0001
+  type: 'test'
+  ...
+# Subtest: G-01 local synthetic frames fail as a whole when an earlier exact row becomes unusable
+ok 108 - G-01 local synthetic frames fail as a whole when an earlier exact row becomes unusable
+  ---
+  duration_ms: 3.8012
+  type: 'test'
+  ...
+# Subtest: G-01 first ordinary page stops scanning after one bounded batch and opens no image or rights transaction
+ok 109 - G-01 first ordinary page stops scanning after one bounded batch and opens no image or rights transaction
+  ---
+  duration_ms: 24.5506
+  type: 'test'
+  ...
+# Subtest: a compatibility copy made after purge preparation retains every real reference on a second connection
+ok 110 - a compatibility copy made after purge preparation retains every real reference on a second connection
+  ---
+  duration_ms: 22.224
+  type: 'test'
+  ...
+1..110
+# tests 110
+# suites 0
+# pass 110
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 31146.3786

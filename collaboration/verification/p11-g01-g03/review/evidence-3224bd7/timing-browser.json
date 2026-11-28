@@ -1,0 +1,511 @@
+{
+  "commit": "3224bd7bbe4c02b8f5f45d916f4f1da5f7c32f13",
+  "worker": "ce75e8f37c4cd07599e844f1b1a9e91512a6acdd4c91a90d497490c010229fbd",
+  "ui": "2f2a721bff9742215744bd6dfd6488c3649898cfa1e3ddaa2c113b41376ba762",
+  "chrome": "148.0.7778.96",
+  "external": [],
+  "pageErrors": [],
+  "cases": {
+    "G01 catalogue filters before pagination": {
+      "pass": false,
+      "expected": {
+        "count": 24,
+        "onlyOrdinary": true,
+        "nextPage": null,
+        "second": []
+      },
+      "actual": {
+        "count": 24,
+        "onlyOrdinary": false,
+        "nextPage": 1,
+        "second": [
+          "valid-22",
+          "valid-23"
+        ]
+      }
+    },
+    "G01 no named hit 撤销测试类": {
+      "pass": false,
+      "expected": {
+        "items": [],
+        "nextPage": null
+      },
+      "actual": {
+        "items": [
+          "denied-revoked"
+        ],
+        "nextPage": null
+      }
+    },
+    "G01 no named hit 引用测试类": {
+      "pass": false,
+      "expected": {
+        "items": [],
+        "nextPage": null
+      },
+      "actual": {
+        "items": [
+          "denied-ref"
+        ],
+        "nextPage": null
+      }
+    },
+    "G01 no named hit G01引用专用": {
+      "pass": false,
+      "expected": {
+        "items": [],
+        "nextPage": null
+      },
+      "actual": {
+        "items": [
+          "hidden-ref-preview"
+        ],
+        "nextPage": null
+      }
+    },
+    "G01 positive classified preview discovery": {
+      "pass": true,
+      "expected": [
+        "valid-class"
+      ],
+      "actual": [
+        "valid-class"
+      ]
+    },
+    "G01 positive scoped metadata read": {
+      "pass": true,
+      "expected": {
+        "ok": true,
+        "id": "valid-class"
+      },
+      "actual": {
+        "ok": true,
+        "id": "valid-class"
+      }
+    },
+    "G01 read only": {
+      "pass": true,
+      "expected": "8b0744237a97c317ef306d09f59605776a8e3118b870f812cef344d52ee8f273",
+      "actual": "8b0744237a97c317ef306d09f59605776a8e3118b870f812cef344d52ee8f273"
+    },
+    "G01 current revocation rechecked": {
+      "pass": false,
+      "expected": {
+        "ok": false,
+        "code": "DENIED",
+        "data": null
+      },
+      "actual": {
+        "ok": true,
+        "code": null,
+        "data": {
+          "id": "valid-class",
+          "name": "G01预览 对照类",
+          "kind": "result",
+          "revision": "9410d3ad134e951c603e6bce2cf2dbeb9220bbb153007567cfc23656c3e9077e"
+        }
+      }
+    },
+    "G01 same live session drops revoked name": {
+      "pass": false,
+      "expected": [],
+      "actual": [
+        "valid-class"
+      ]
+    },
+    "G01 post-revoke reads zero write": {
+      "pass": true,
+      "expected": "90dd4c8ba72d112688223c291cb5097ecb7bb7465c9d8a029895cb066b4365d8",
+      "actual": "90dd4c8ba72d112688223c291cb5097ecb7bb7465c9d8a029895cb066b4365d8"
+    },
+    "G01 revoke during detail digest": {
+      "pass": false,
+      "expected": {
+        "exposed": false,
+        "noChanges": true
+      },
+      "actual": {
+        "exposed": true,
+        "noChanges": true
+      },
+      "outcome": {
+        "sessionId": "0e60d50f-0486-4b88-92cb-731a6d36fa01",
+        "scopeRevision": 1,
+        "ok": true,
+        "data": {
+          "id": "valid-class",
+          "name": "G01预览 对照类",
+          "kind": "result",
+          "revision": "9410d3ad134e951c603e6bce2cf2dbeb9220bbb153007567cfc23656c3e9077e"
+        }
+      }
+    },
+    "G01 revoke during filtered page digest": {
+      "pass": false,
+      "expected": {
+        "exposed": false,
+        "noChanges": true
+      },
+      "actual": {
+        "exposed": true,
+        "noChanges": true
+      },
+      "outcome": {
+        "sessionId": "0e60d50f-0486-4b88-92cb-731a6d36fa01",
+        "scopeRevision": 1,
+        "ok": true,
+        "data": {
+          "items": [
+            {
+              "id": "valid-class",
+              "name": "G01预览 对照类",
+              "kind": "result",
+              "revision": "9410d3ad134e951c603e6bce2cf2dbeb9220bbb153007567cfc23656c3e9077e"
+            }
+          ],
+          "nextPage": null
+        }
+      }
+    },
+    "G03 original draft read": {
+      "pass": true,
+      "expected": {
+        "sourceId": "draft-source",
+        "draftRevision": 0
+      },
+      "actual": {
+        "sourceId": "draft-source",
+        "draftRevision": 0
+      }
+    },
+    "G03 unmapped S1 create denied": {
+      "pass": true,
+      "expected": {
+        "ok": false,
+        "error": "INVALID_CREATE"
+      },
+      "actual": {
+        "ok": false,
+        "error": "INVALID_CREATE"
+      }
+    },
+    "G03 unmapped S1 create zero persistent delta": {
+      "pass": true,
+      "expected": "00beffba500498fad1ea22892361d0a9182ef0a5aa724f2ba1cacbc667bc729a",
+      "actual": "00beffba500498fad1ea22892361d0a9182ef0a5aa724f2ba1cacbc667bc729a"
+    },
+    "G03 persisted main source delete rejected": {
+      "pass": true,
+      "expected": false,
+      "actual": false,
+      "outcome": {
+        "ok": false,
+        "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+      }
+    },
+    "G03 protected attempt zero writes": {
+      "pass": true,
+      "expected": "e30bb436769d917a5a29bab1b37896a22d3b36592f5b5999bcdff70c49259a0c",
+      "actual": "e30bb436769d917a5a29bab1b37896a22d3b36592f5b5999bcdff70c49259a0c"
+    },
+    "G03 unrelated asset purges": {
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    "G03 removes only unrelated rows": {
+      "pass": true,
+      "expected": {
+        "assets": [
+          "other-source"
+        ],
+        "images": [
+          "other-source"
+        ],
+        "otherUnchanged": true
+      },
+      "actual": {
+        "assets": [
+          "other-source"
+        ],
+        "images": [
+          "other-source"
+        ],
+        "otherUnchanged": true
+      }
+    },
+    "G03 copy retains copy-main": {
+      "pass": true,
+      "expected": {
+        "denied": true,
+        "noChanges": true
+      },
+      "actual": {
+        "denied": true,
+        "noChanges": true
+      },
+      "outcome": {
+        "ok": false,
+        "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+      }
+    },
+    "G03 copy retains copy-extra-source": {
+      "pass": true,
+      "expected": {
+        "denied": true,
+        "noChanges": true
+      },
+      "actual": {
+        "denied": true,
+        "noChanges": true
+      },
+      "outcome": {
+        "ok": false,
+        "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+      }
+    },
+    "G03 copy retains copy-white": {
+      "pass": true,
+      "expected": {
+        "denied": true,
+        "noChanges": true
+      },
+      "actual": {
+        "denied": true,
+        "noChanges": true
+      },
+      "outcome": {
+        "ok": false,
+        "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+      }
+    },
+    "G03 copy retains copy-white-extra": {
+      "pass": true,
+      "expected": {
+        "denied": true,
+        "noChanges": true
+      },
+      "actual": {
+        "denied": true,
+        "noChanges": true
+      },
+      "outcome": {
+        "ok": false,
+        "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+      }
+    },
+    "G03 copy retains copy-decompose": {
+      "pass": true,
+      "expected": {
+        "denied": true,
+        "noChanges": true
+      },
+      "actual": {
+        "denied": true,
+        "noChanges": true
+      },
+      "outcome": {
+        "ok": false,
+        "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+      }
+    },
+    "G03 copy retains copy-decompose-extra": {
+      "pass": true,
+      "expected": {
+        "denied": true,
+        "noChanges": true
+      },
+      "actual": {
+        "denied": true,
+        "noChanges": true
+      },
+      "outcome": {
+        "ok": false,
+        "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+      }
+    },
+    "G03 copy retains copy-sketch": {
+      "pass": true,
+      "expected": {
+        "denied": true,
+        "noChanges": true
+      },
+      "actual": {
+        "denied": true,
+        "noChanges": true
+      },
+      "outcome": {
+        "ok": false,
+        "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+      }
+    },
+    "G03 copy retains copy-bound-result": {
+      "pass": true,
+      "expected": {
+        "denied": true,
+        "noChanges": true
+      },
+      "actual": {
+        "denied": true,
+        "noChanges": true
+      },
+      "outcome": {
+        "ok": false,
+        "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+      }
+    },
+    "G03 text does not become an attachment": {
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    "G03 compatibility row stays identical": {
+      "pass": true,
+      "expected": {
+        "id": "p06:legacy-copy:v1",
+        "value": {
+          "schema": 1,
+          "base": {
+            "authority": "storage",
+            "draft": {
+              "inputs": {
+                "decompose": false,
+                "decomposeId": "copy-decompose",
+                "extraDecomposeIds": [
+                  "copy-decompose-extra"
+                ],
+                "extraSourceIds": [
+                  "copy-extra-source"
+                ],
+                "extraWhiteIds": [
+                  "copy-white-extra"
+                ],
+                "identity": false,
+                "recipe": true,
+                "sketch": false,
+                "sketchId": "copy-sketch",
+                "source": true,
+                "white": false,
+                "whiteId": "copy-white"
+              },
+              "preparationJobs": {
+                "white": "copy-completed-job"
+              },
+              "prompt": "copy-name-only",
+              "sourceId": "copy-main"
+            }
+          },
+          "baseDigest": "c69ca22cfeddcca33337eecd14a62aacd430f3958f6770aa2b1265b1b07ff278",
+          "revision": 1,
+          "draft": {
+            "inputs": {
+              "decompose": false,
+              "decomposeId": "copy-decompose",
+              "extraDecomposeIds": [
+                "copy-decompose-extra"
+              ],
+              "extraSourceIds": [
+                "copy-extra-source"
+              ],
+              "extraWhiteIds": [
+                "copy-white-extra"
+              ],
+              "identity": false,
+              "recipe": true,
+              "sketch": false,
+              "sketchId": "copy-sketch",
+              "source": true,
+              "white": false,
+              "whiteId": "copy-white"
+            },
+            "preparationJobs": {
+              "white": "copy-completed-job"
+            },
+            "prompt": "copy-name-only",
+            "sourceId": "copy-main"
+          }
+        }
+      },
+      "actual": {
+        "id": "p06:legacy-copy:v1",
+        "value": {
+          "schema": 1,
+          "base": {
+            "authority": "storage",
+            "draft": {
+              "inputs": {
+                "decompose": false,
+                "decomposeId": "copy-decompose",
+                "extraDecomposeIds": [
+                  "copy-decompose-extra"
+                ],
+                "extraSourceIds": [
+                  "copy-extra-source"
+                ],
+                "extraWhiteIds": [
+                  "copy-white-extra"
+                ],
+                "identity": false,
+                "recipe": true,
+                "sketch": false,
+                "sketchId": "copy-sketch",
+                "source": true,
+                "white": false,
+                "whiteId": "copy-white"
+              },
+              "preparationJobs": {
+                "white": "copy-completed-job"
+              },
+              "prompt": "copy-name-only",
+              "sourceId": "copy-main"
+            }
+          },
+          "baseDigest": "c69ca22cfeddcca33337eecd14a62aacd430f3958f6770aa2b1265b1b07ff278",
+          "revision": 1,
+          "draft": {
+            "inputs": {
+              "decompose": false,
+              "decomposeId": "copy-decompose",
+              "extraDecomposeIds": [
+                "copy-decompose-extra"
+              ],
+              "extraSourceIds": [
+                "copy-extra-source"
+              ],
+              "extraWhiteIds": [
+                "copy-white-extra"
+              ],
+              "identity": false,
+              "recipe": true,
+              "sketch": false,
+              "sketchId": "copy-sketch",
+              "source": true,
+              "white": false,
+              "whiteId": "copy-white"
+            },
+            "preparationJobs": {
+              "white": "copy-completed-job"
+            },
+            "prompt": "copy-name-only",
+            "sourceId": "copy-main"
+          }
+        }
+      }
+    },
+    "G03 current copy enters before real purge transaction": {
+      "pass": true,
+      "expected": {
+        "denied": true,
+        "onlyCompetingWrite": true
+      },
+      "actual": {
+        "denied": true,
+        "onlyCompetingWrite": true
+      },
+      "outcome": {
+        "ok": false,
+        "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+      }
+    }
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "commit": "e6b8c3d16638d3c3c61b68e19d53a3e4e2b6c99e",
+  "worker": "f0776ca73fa9442688ab68c45c927edf04443fcb54640c2e13a6982402876909",
+  "ui": "2f2a721bff9742215744bd6dfd6488c3649898cfa1e3ddaa2c113b41376ba762",
+  "chrome": "148.0.7778.96",
+  "external": [],
+  "pageErrors": [],
+  "cases": {
+    "G01 catalogue filters before pagination": {
+      "pass": false,
+      "expected": {
+        "count": 24,
+        "onlyOrdinary": true,
+        "nextPage": null,
+        "second": []
+      },
+      "actual": {
+        "count": 24,
+        "onlyOrdinary": false,
+        "nextPage": 1,
+        "second": [
+          "valid-22",
+          "valid-23"
+        ]
+      }
+    },
+    "G01 no named hit 撤销测试类": {
+      "pass": false,
+      "expected": {
+        "items": [],
+        "nextPage": null
+      },
+      "actual": {
+        "items": [
+          "denied-revoked"
+        ],
+        "nextPage": null
+      }
+    },
+    "G01 no named hit 引用测试类": {
+      "pass": false,
+      "expected": {
+        "items": [],
+        "nextPage": null
+      },
+      "actual": {
+        "items": [
+          "denied-ref"
+        ],
+        "nextPage": null
+      }
+    },
+    "G01 no named hit G01引用专用": {
+      "pass": false,
+      "expected": {
+        "items": [],
+        "nextPage": null
+      },
+      "actual": {
+        "items": [
+          "hidden-ref-preview"
+        ],
+        "nextPage": null
+      }
+    },
+    "G01 positive classified preview discovery": {
+      "pass": true,
+      "expected": [
+        "valid-class"
+      ],
+      "actual": [
+        "valid-class"
+      ]
+    },
+    "G01 positive scoped metadata read": {
+      "pass": true,
+      "expected": {
+        "ok": true,
+        "id": "valid-class"
+      },
+      "actual": {
+        "ok": true,
+        "id": "valid-class"
+      }
+    },
+    "G01 read only": {
+      "pass": true,
+      "expected": "ec03ca282d8ca09e5f326773490cfc07096233224cab414f72ed85c80cb30b6f",
+      "actual": "ec03ca282d8ca09e5f326773490cfc07096233224cab414f72ed85c80cb30b6f"
+    },
+    "G01 current revocation rechecked": {
+      "pass": false,
+      "expected": {
+        "ok": false,
+        "code": "DENIED",
+        "data": null
+      },
+      "actual": {
+        "ok": true,
+        "code": null,
+        "data": {
+          "id": "valid-class",
+          "name": "G01预览 对照类",
+          "kind": "result",
+          "revision": "9410d3ad134e951c603e6bce2cf2dbeb9220bbb153007567cfc23656c3e9077e"
+        }
+      }
+    },
+    "G01 same live session drops revoked name": {
+      "pass": false,
+      "expected": [],
+      "actual": [
+        "valid-class"
+      ]
+    },
+    "G01 post-revoke reads zero write": {
+      "pass": true,
+      "expected": "dede5d2662371702ca4f296fb1b194dd5fe5256c991fd1071cbbaaee4afb7e56",
+      "actual": "dede5d2662371702ca4f296fb1b194dd5fe5256c991fd1071cbbaaee4afb7e56"
+    },
+    "G03 original draft read": {
+      "pass": true,
+      "expected": {
+        "sourceId": "draft-source",
+        "draftRevision": 0
+      },
+      "actual": {
+        "sourceId": "draft-source",
+        "draftRevision": 0
+      }
+    },
+    "G03 persisted main source delete rejected": {
+      "pass": true,
+      "expected": false,
+      "actual": false,
+      "outcome": {
+        "ok": false,
+        "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+      }
+    },
+    "G03 protected attempt zero writes": {
+      "pass": true,
+      "expected": "f09d0cc100569c86c8678a37f64e2b50d7a60acdf4df64f3326a3f0ee3489e7c",
+      "actual": "f09d0cc100569c86c8678a37f64e2b50d7a60acdf4df64f3326a3f0ee3489e7c"
+    },
+    "G03 unrelated asset purges": {
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    "G03 removes only unrelated rows": {
+      "pass": true,
+      "expected": {
+        "assets": [
+          "other-source"
+        ],
+        "images": [
+          "other-source"
+        ],
+        "otherUnchanged": true
+      },
+      "actual": {
+        "assets": [
+          "other-source"
+        ],
+        "images": [
+          "other-source"
+        ],
+        "otherUnchanged": true
+      }
+    }
+  }
+}
