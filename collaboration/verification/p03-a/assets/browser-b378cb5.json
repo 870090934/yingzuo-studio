@@ -1,0 +1,87 @@
+{
+  "commit": "b378cb5afd8e578a68f1f327df323407aba6d124",
+  "version": "0.1.67.4",
+  "chrome": "148.0.7778.96",
+  "adapter": "offline-synthetic",
+  "bundles": {
+    "worker": "6562b29cb8892f6101587615e51cce9925e9f351704cf12fade1ff9ea42543c9",
+    "ui": "9d19bae299deff3c431b7f4636ea4d4a85f17360ae6458fee8ae47d1c1b47318"
+  },
+  "external": [],
+  "errors": [],
+  "cases": {
+    "readOnlyIdentity": {
+      "passed": true,
+      "sameLabelDifferentIds": true,
+      "readHistoryOnlyMatchingSource": true,
+      "rejectedFailedLegacy": true,
+      "explicitUnknownRecipe": true,
+      "emptyRecent": true,
+      "zeroWrites": true
+    },
+    "fourSources": {
+      "passed": true,
+      "matchedIds": [
+        "1a5f3a62-4228-4179-9ee9-7fb9c3845c6d",
+        "a2141b5c-ce93-4874-a8e8-5881e487beae",
+        "2e511adb-5634-4f0c-9bcc-c58708c63aaf",
+        "2615e01d-873b-448d-a699-07631e3c2235"
+      ],
+      "localStagingZeroWrites": true,
+      "explicitSavedOneAssetAndImage": true,
+      "dedupIndexOnly": true,
+      "draftUnchanged": true,
+      "eachOnlyOverall": true,
+      "previewZeroWrites": true
+    },
+    "confirmedReadOnly": {
+      "passed": true,
+      "ordinaryJobDelta": 0,
+      "creationDelta": 0,
+      "children": [
+        "overall"
+      ],
+      "attempts": 1,
+      "sourceAndRecipeExact": true,
+      "readWrongSourceAndRevisionDenied": true,
+      "historyDoesNotWrite": true
+    },
+    "revokeOrExpireOutput": {
+      "passed": true,
+      "revoked": true,
+      "expired": true,
+      "wrongPurpose": true,
+      "recoveredView": true,
+      "noPayload": true,
+      "zeroWrites": true
+    },
+    "retiredPreviewCannotStartForPriorSource": {
+      "passed": false,
+      "message": "换源后旧预检仍能确认，新增持久记录类型 [\"category-reverse:grant\",\"categoryReverse:v1:batch\",\"categoryReverse:v1:child\",\"categoryReverse:v1:operation\",\"categoryReverse:v1:output\",\"categoryReverse:v1:used\"]\n\ntrue !== false\n"
+    },
+    "missingLegacySourceBytes": {
+      "passed": false,
+      "message": "缺源图片只有资产元数据时，面板仍展示旧整体正文\n\ntrue !== false\n"
+    },
+    "staleRecipeAndMissingSourceReject": {
+      "passed": true,
+      "staleRevision": true,
+      "missingSource": true,
+      "deletedRecipe": true,
+      "zeroWrites": true
+    },
+    "revokedClassifiedSourceDoesNotDiscloseHistory": {
+      "passed": false,
+      "message": "来源分类权限撤销而输出自身 grant 仍在时，新历史正文被返回\n\ntrue !== false\n"
+    },
+    "oldFeeDisplay": {
+      "passed": false,
+      "line": "文字 · 成功\n\n调用 02e30ff4 · 尝试 fc74237d\n\n报价 · 已记 undefined undefined\n\n查看文字结果"
+    },
+    "oldOutputWithoutTraceOrCost": {
+      "passed": false,
+      "message": "旧产物缺 trace 时读取失败：Cannot read properties of undefined (reading 'parts')\n\nfalse !== true\n"
+    }
+  },
+  "failure": "见证据中的具体反例"
+}
