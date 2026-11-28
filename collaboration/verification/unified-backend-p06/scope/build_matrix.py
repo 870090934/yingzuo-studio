@@ -153,7 +153,7 @@ def main():
     rows = prepare_rows(workbook, scope)
     output = scope / "原60产品与15联动验收矩阵.csv"
     with output.open("w", encoding="utf-8-sig", newline="") as target:
-        writer = csv.DictWriter(target, fieldnames=ROW_FIELDS)
+        writer = csv.DictWriter(target, fieldnames=ROW_FIELDS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     assert len(load_csv(output)) == len(rows)
