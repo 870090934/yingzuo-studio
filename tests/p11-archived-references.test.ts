@@ -8,8 +8,12 @@ import {categoryGrantId,categoryMaterialKey,type CategoryMaterial} from '../src/
 import {lookDraftId} from '../src/background/look-draft';
 import {digest} from '../src/background/look-owners';
 import {Store,TABLES} from '../src/background/store';
+import {seriesFinalRequest} from '../src/background/series-final';
 import {ArchivedReferencesError} from '../src/shared/archived-references';
 import {DEFAULT_PREFS} from '../src/shared/defaults';
+import type {SeriesFinalReview} from '../src/shared/series-final';
+import {freezeStoryboard} from '../src/shared/storyboard';
+import {newStoryboard,storyboardPresets} from '../src/shared/storyboard-presets';
 import type {Asset,Creation,Job,Snapshot} from '../src/shared/types';
 
 const image=new Blob([Buffer.from(
@@ -435,6 +439,47 @@ test('keep verifies S1 draft origin and frozen P06 attempt identity while preser
  assert.deepEqual(copiedJob.draftTarget,original.draftTarget);
  assert.deepEqual(copiedJob.execution,original.execution);
  assert.deepEqual(await target.get('jobs',job.id),mutable);
+});
+
+test('a v3 archive with a formal shot still checks the original attempt for an ordinary work',async t=>{
+ const source=database(t);
+ await seedArchive(source,[]);
+ const archivedJob={...job,nativeId:'ordinary-original-attempt'};
+ await source.put('jobs',archivedJob);
+ const [shot]=freezeStoryboard(newStoryboard(storyboardPresets[0]));
+ const refs={source:true,recipe:false,identity:false,decompose:false,white:false};
+ const formalSnapshot:Snapshot={...snapshot,mode:'reference',batch:'series',ratio:shot.shot.ratio??shot.brief.ratio??'3:4',
+  count:shot.total,inputs:refs,sourceId:'ref-first',storyboard:shot};
+ const formalWork:Creation={...creation,id:'formal-work',assetId:'formal-image',jobId:'formal-job',snapshot:formalSnapshot,
+  actualReferenceIds:['ref-first']};
+ await source.saveAsset(asset(formalWork.assetId,{kind:'result',creationId:formalWork.id}));
+ await source.put('jobs',{...job,id:formalWork.jobId,groupId:'series-group',snapshot:formalSnapshot,resultIds:[formalWork.assetId]});
+ await source.put('creations',formalWork);
+ const coordinates={planId:shot.planId,shotId:shot.shot.id,creationId:formalWork.id};
+ const review=await seriesFinalRequest(source,{op:'read',...coordinates}) as SeriesFinalReview;
+ await seriesFinalRequest(source,{op:'select',...coordinates,requestId:'formal-confirm',
+  creationVersion:review.candidate!.creationVersion,expectedReviewRevision:review.reviewRevision});
+ const zip=await exportBackup(source,DEFAULT_PREFS),originalZip=zip.slice();
+ assert.equal((await readBackup(zip)).manifest.schema,3);
+
+ const target=database(t);
+ const unrelated={...archivedJob,nativeId:'unrelated-original-attempt',hidden:true};
+ await target.put('jobs',unrelated);
+ const before=await state(target);
+ await assert.rejects(importBackup(target,zip,'keep'),/作品关联任务已变化或被占用/);
+ assert.deepEqual(await state(target),before);
+ assert.deepEqual(zip,originalZip);
+
+ await importBackup(target,zip,'copy');
+ const ordinary=await target.get('creations',creation.id);
+ assert(ordinary&&ordinary.jobId!==job.id);
+ assert.equal((await target.get('jobs',ordinary.jobId))?.nativeId,archivedJob.nativeId);
+ assert.deepEqual(await target.get('jobs',job.id),unrelated);
+ const restoredFormal=await target.get('creations',formalWork.id);
+ assert(restoredFormal?.snapshot.storyboard&&restoredFormal.snapshot.storyboard.planId!==shot.planId);
+ const restoredReview=await seriesFinalRequest(target,{op:'read',...coordinates,
+  planId:restoredFormal.snapshot.storyboard.planId}) as SeriesFinalReview;
+ assert.equal(restoredReview.selection?.creationId,formalWork.id);
 });
 
 test('a legacy work with no job in the ZIP keeps its unknown history without binding to an unrelated local job',async t=>{

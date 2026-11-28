@@ -507,19 +507,18 @@ export async function importBackup(db:Store,bytes:Uint8Array,policy:'keep'|'copy
  const keptParentIds=new Set(restoredCreations.flatMap(c=>
   policy==='keep'&&c.parentId&&existing.creations.has(c.parentId)?[c.parentId]:[]));
  const linkedCreations=[...restoredCreations,...m.creations.filter(c=>keptParentIds.has(c.id))];
- if(!projected){
-  const jobsById=new Map(m.jobs.map(job=>[job.id,job]));
-  // Ordinary archives must guard the actual destination ID, including a remapped copy.
-  for(const id of new Set(linkedCreations.map(c=>c.jobId).filter(safeId))){
-   const kept=policy==='keep'&&existing.jobs.has(id)?jobsById.get(id):undefined;
-   const binding=kept&&archivedWorkJobBinding(kept);
-   ops.push({table:'jobs',id:remap('jobs',id),update:(row:Job|undefined)=>{
-    // An old work can lack a job in the ZIP. Keep that history unknown unless
-    // the actual target ID is already taken, in which case it cannot be linked safely.
-    if(binding? !row||!sameData(archivedWorkJobBinding(row),binding):row!==undefined)
-     throw Error('恢复期间作品关联任务已变化或被占用，请重新导入');
-   }});
-  }
+ const jobsById=new Map(m.jobs.map(job=>[job.id,job]));
+ const linkedJobIds=new Set(linkedCreations.map(c=>c.jobId).filter(safeId));
+ // Format 3 can contain ordinary works alongside its separately validated series.
+ for(const id of linkedJobIds){
+  const kept=policy==='keep'&&existing.jobs.has(id)?jobsById.get(id):undefined;
+  const binding=kept&&archivedWorkJobBinding(kept);
+  ops.push({table:'jobs',id:remap('jobs',id),update:(row:Job|undefined)=>{
+   // An old work can lack a job in the ZIP. An occupied destination cannot
+   // supply that missing history, and a copied job must get its planned ID.
+   if(binding? !row||!sameData(archivedWorkJobBinding(row),binding):row!==undefined)
+    throw Error('恢复期间作品关联任务已变化或被占用，请重新导入');
+  }});
  }
  const workImageIds=new Set(linkedCreations.map(c=>c.assetId));
  const archivedAssetIds=new Set(workImageIds);
@@ -581,7 +580,7 @@ export async function importBackup(db:Store,bytes:Uint8Array,policy:'keep'|'copy
   }
   if(projected&&(table==='assets'||table==='jobs'||table==='creations')){
    projected[table].set(v.id,value);
-   guardNewSeriesRow(table,value.id);
+   if(table!=='jobs'||!linkedJobIds.has(v.id))guardNewSeriesRow(table,value.id);
   }
   ops.push({table,value});counts[table]++;
  }}
