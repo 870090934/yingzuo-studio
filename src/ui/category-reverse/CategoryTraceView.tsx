@@ -16,17 +16,18 @@ export function CategoryTraceView({initial,read,refreshWhileOpen=false}:{
   const [notice,setNotice]=useState('');
   const [busy,setBusy]=useState(false);
   const generation=useRef(0);
+  const viewRequest=useRef(0);
   const [expanded,setExpanded]=useState(false);
   const reader=useRef(read);reader.current=read;
   useEffect(()=>{
     if(!expanded||!refreshWhileOpen)return;
     let active=true,timer:number;
     const refresh=async()=>{
-      const token=generation.current;
+      const token=generation.current,request=++viewRequest.current;
       try{
         const current=await reader.current?.('view');
-        if(active&&generation.current===token)setSegments(current);
-      }catch{if(active&&generation.current===token)setSegments(undefined);}
+        if(active&&generation.current===token&&viewRequest.current===request)setSegments(current);
+      }catch{if(active&&generation.current===token&&viewRequest.current===request)setSegments(undefined);}
       if(active)timer=window.setTimeout(refresh,2000);
     };
     timer=window.setTimeout(refresh,2000);
@@ -40,9 +41,9 @@ export function CategoryTraceView({initial,read,refreshWhileOpen=false}:{
 
   async function open(){
     if(!read)return;
-    const token=++generation.current;setSegments(undefined);
+    const token=++generation.current,request=++viewRequest.current;setSegments(undefined);
     setBusy(true);setNotice('');
-    try{const next=await read('view');if(token===generation.current)setSegments(next);}
+    try{const next=await read('view');if(token===generation.current&&viewRequest.current===request)setSegments(next);}
     catch(error){if(token===generation.current)setNotice(error instanceof Error?error.message:'无法读取当前记录。');}
     finally{setBusy(false);}
   }
