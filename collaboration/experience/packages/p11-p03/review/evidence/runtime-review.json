@@ -1,0 +1,24 @@
+{
+  "p03PurePreview": {
+    "vectors": 30,
+    "onlyOverallRows": 1,
+    "duplicateUnknownIssues": 2,
+    "explicitOverrideChecked": true,
+    "adapterExecution": false
+  },
+  "p11LegacyPurge": {
+    "old": {
+      "omitted": true,
+      "exists": true,
+      "bytes": "synthetic",
+      "error": "Cannot read properties of undefined (reading 'includes')"
+    },
+    "empty": {
+      "omitted": false,
+      "exists": false,
+      "bytes": null,
+      "error": null
+    },
+    "realm": "isolated fake IndexedDB, actual Store and prepareAssetPurge"
+  }
+}

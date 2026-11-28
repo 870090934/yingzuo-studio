@@ -1,0 +1,232 @@
+TAP version 13
+# Subtest: an existing library receives one optional body template and keeps user edits or deletions on restart
+ok 1 - an existing library receives one optional body template and keeps user edits or deletions on restart
+  ---
+  duration_ms: 9.2036
+  type: 'test'
+  ...
+# Subtest: copy import remaps derived assets and durable dependency job IDs together
+ok 2 - copy import remaps derived assets and durable dependency job IDs together
+  ---
+  duration_ms: 10.1392
+  type: 'test'
+  ...
+# Subtest: copy import restores the selected generation recipe, frozen text and extra prompt
+ok 3 - copy import restores the selected generation recipe, frozen text and extra prompt
+  ---
+  duration_ms: 4.6817
+  type: 'test'
+  ...
+# Subtest: keep import refuses to bind an incoming final to a different existing preparation with the same ID
+ok 4 - keep import refuses to bind an incoming final to a different existing preparation with the same ID
+  ---
+  duration_ms: 4.2784
+  type: 'test'
+  ...
+# Subtest: backup rejects invalid preparation asset references before import
+ok 5 - backup rejects invalid preparation asset references before import
+  ---
+  duration_ms: 7.008
+  type: 'test'
+  ...
+# Subtest: backup rejects invalid preparation dependency references before import
+ok 6 - backup rejects invalid preparation dependency references before import
+  ---
+  duration_ms: 4.6625
+  type: 'test'
+  ...
+# Subtest: backup rejects invalid preparation duplicate references before import
+ok 7 - backup rejects invalid preparation duplicate references before import
+  ---
+  duration_ms: 4.2508
+  type: 'test'
+  ...
+# Subtest: backup rejects invalid preparation kind references before import
+ok 8 - backup rejects invalid preparation kind references before import
+  ---
+  duration_ms: 4.3077
+  type: 'test'
+  ...
+# Subtest: backup rejects invalid preparation cycle references before import
+ok 9 - backup rejects invalid preparation cycle references before import
+  ---
+  duration_ms: 5.5454
+  type: 'test'
+  ...
+# Subtest: all final channels submit the selected whole recipe and fixed addition once after preparation, even when edited while queued
+ok 10 - all final channels submit the selected whole recipe and fixed addition once after preparation, even when edited while queued
+  ---
+  duration_ms: 64.0594
+  type: 'test'
+  ...
+# Subtest: optional character excludes its images and instructions from every provider submission and saved creation
+ok 11 - optional character excludes its images and instructions from every provider submission and saved creation
+  ---
+  duration_ms: 183.0553
+  type: 'test'
+  ...
+# Subtest: optional character oneclick carries no card from reverse through the completed final
+ok 12 - optional character oneclick carries no card from reverse through the completed final
+  ---
+  duration_ms: 15.9277
+  type: 'test'
+  ...
+# Subtest: ordinary imported images can be white or decompose references with empty recipe through all providers
+ok 13 - ordinary imported images can be white or decompose references with empty recipe through all providers
+  ---
+  duration_ms: 91.6896
+  type: 'test'
+  ...
+# Subtest: oneclick without reverse waits for the chosen new image before submitting a promptless final
+ok 14 - oneclick without reverse waits for the chosen new image before submitting a promptless final
+  ---
+  duration_ms: 62.1123
+  type: 'test'
+  ...
+# Subtest: all seven pure preparation combinations make exactly selected independent tasks from raw source only
+ok 15 - all seven pure preparation combinations make exactly selected independent tasks from raw source only
+  ---
+  duration_ms: 108.2533
+  type: 'test'
+  ...
+# Subtest: oneclick waits for all new results, replaces stale refs and freezes identity and defaults before any call
+ok 16 - oneclick waits for all new results, replaces stale refs and freezes identity and defaults before any call
+  ---
+  duration_ms: 61.9265
+  type: 'test'
+  ...
+# Subtest: a failed preparation stops downstream explicitly without consuming previous images
+ok 17 - a failed preparation stops downstream explicitly without consuming previous images
+  ---
+  duration_ms: 16.9142
+  type: 'test'
+  ...
+# Subtest: a cancelled preparation stops downstream explicitly without consuming previous images
+ok 18 - a cancelled preparation stops downstream explicitly without consuming previous images
+  ---
+  duration_ms: 15.5209
+  type: 'test'
+  ...
+# Subtest: a interrupted preparation stops downstream explicitly without consuming previous images
+ok 19 - a interrupted preparation stops downstream explicitly without consuming previous images
+  ---
+  duration_ms: 16.1642
+  type: 'test'
+  ...
+# Subtest: invalid final image budget and missing refs reject the complete pipeline before creating preparation jobs
+ok 20 - invalid final image budget and missing refs reject the complete pipeline before creating preparation jobs
+  ---
+  duration_ms: 2.3748
+  type: 'test'
+  ...
+# Subtest: cancelling an uploading preparation stops its waiting final immediately without waiting for upload
+ok 21 - cancelling an uploading preparation stops its waiting final immediately without waiting for upload
+  ---
+  duration_ms: 57.9911
+  type: 'test'
+  ...
+# Subtest: explicit retries reuse dependencies and concurrent final retries submit once after fresh result succeeds
+ok 22 - explicit retries reuse dependencies and concurrent final retries submit once after fresh result succeeds
+  ---
+  duration_ms: 91.7307
+  type: 'test'
+  ...
+# Subtest: restart marks a waiting final stopped while preserving the submitted prep ID for reconciliation
+ok 23 - restart marks a waiting final stopped while preserving the submitted prep ID for reconciliation
+  ---
+  duration_ms: 32.0045
+  type: 'test'
+  ...
+# Subtest: switching an unresolved final to another provider keeps dependency gating instead of sending missing refs
+ok 24 - switching an unresolved final to another provider keeps dependency gating instead of sending missing refs
+  ---
+  duration_ms: 30.8836
+  type: 'test'
+  ...
+# Subtest: switching a failed preparation retargets only unconsumed dependents and final retry uses its new saved image
+ok 25 - switching a failed preparation retargets only unconsumed dependents and final retry uses its new saved image
+  ---
+  duration_ms: 62.2772
+  type: 'test'
+  ...
+# Subtest: a cancellation begun before dependency binding cannot overwrite the newly bound snapshot
+ok 26 - a cancellation begun before dependency binding cannot overwrite the newly bound snapshot
+  ---
+  duration_ms: 76.4155
+  type: 'test'
+  ...
+# Subtest: reconciling invalid reverse output leaves a failed preparation and stops its final
+ok 27 - reconciling invalid reverse output leaves a failed preparation and stops its final
+  ---
+  duration_ms: 15.354
+  type: 'test'
+  ...
+# Subtest: reconciling invalid white output leaves a failed preparation and stops its final
+ok 28 - reconciling invalid white output leaves a failed preparation and stops its final
+  ---
+  duration_ms: 15.4024
+  type: 'test'
+  ...
+# Subtest: repeated assets in different selected roles retain positional identity and source labels
+ok 29 - repeated assets in different selected roles retain positional identity and source labels
+  ---
+  duration_ms: 16.0526
+  type: 'test'
+  ...
+# Subtest: a confirmed invalid preparation output can explicitly retry without an orphaned active state
+ok 30 - a confirmed invalid preparation output can explicitly retry without an orphaned active state
+  ---
+  duration_ms: 31.9624
+  type: 'test'
+  ...
+# Subtest: a confirmed invalid preparation output can explicitly switch without an orphaned active state
+ok 31 - a confirmed invalid preparation output can explicitly switch without an orphaned active state
+  ---
+  duration_ms: 30.4337
+  type: 'test'
+  ...
+# Subtest: recipe-disabled final series sends distinct shot instructions without leaked recipe text
+ok 32 - recipe-disabled final series sends distinct shot instructions without leaked recipe text
+  ---
+  duration_ms: 14.6883
+  type: 'test'
+  ...
+# Subtest: structured reverse and silhouette use only the primary sample; all final channels receive ordered references for distinct people
+ok 33 - structured reverse and silhouette use only the primary sample; all final channels receive ordered references for distinct people
+  ---
+  duration_ms: 62.986
+  type: 'test'
+  ...
+# Subtest: declared preparation stages execute on the registered adapter and reject stale or unknown plans before dispatch
+ok 34 - declared preparation stages execute on the registered adapter and reject stale or unknown plans before dispatch
+  ---
+  duration_ms: 16.2567
+  type: 'test'
+  ...
+# Subtest: reviewed preparation freezes only the selected model overrides and consumes the exact saved revision
+ok 35 - reviewed preparation freezes only the selected model overrides and consumes the exact saved revision
+  ---
+  duration_ms: 34.3354
+  type: 'test'
+  ...
+# Subtest: custom reverse accepts both structured formats including copied rich text
+ok 36 - custom reverse accepts both structured formats including copied rich text
+  ---
+  duration_ms: 1.1088
+  type: 'test'
+  ...
+# Subtest: legacy history projects structured results without rewriting the archived job
+ok 37 - legacy history projects structured results without rewriting the archived job
+  ---
+  duration_ms: 11.1444
+  type: 'test'
+  ...
+1..37
+# tests 37
+# suites 0
+# pass 37
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2420.2032

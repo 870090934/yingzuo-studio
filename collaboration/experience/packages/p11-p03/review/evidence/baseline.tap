@@ -1,0 +1,472 @@
+TAP version 13
+# Subtest: ordinary assets keep thumbnail, original preview and original download paths
+ok 1 - ordinary assets keep thumbnail, original preview and original download paths
+  ---
+  duration_ms: 15.0897
+  type: 'test'
+  ...
+# Subtest: classified thumbnails require local preview; archive or reference rights never enable individual downloads
+ok 2 - classified thumbnails require local preview; archive or reference rights never enable individual downloads
+  ---
+  duration_ms: 2.8656
+  type: 'test'
+  ...
+# Subtest: classified read rejects superseded rights and a legacy source without stored bytes
+ok 3 - classified read rejects superseded rights and a legacy source without stored bytes
+  ---
+  duration_ms: 1.7336
+  type: 'test'
+  ...
+# Subtest: asset read rechecks classified rights after reading the thumbnail
+ok 4 - asset read rechecks classified rights after reading the thumbnail
+  ---
+  duration_ms: 1.1666
+  type: 'test'
+  ...
+# Subtest: asset metadata writers apply fields to the current row and cannot resurrect purged assets
+ok 5 - asset metadata writers apply fields to the current row and cannot resurrect purged assets
+  ---
+  duration_ms: 2.3517
+  type: 'test'
+  ...
+# Subtest: card saves keep old sources and cannot add a classified image or persist a purged source
+ok 6 - card saves keep old sources and cannot add a classified image or persist a purged source
+  ---
+  duration_ms: 3.5245
+  type: 'test'
+  ...
+# Subtest: source intake separates local, web, and different recorded pages even with identical bytes
+ok 7 - source intake separates local, web, and different recorded pages even with identical bytes
+  ---
+  duration_ms: 11.807
+  type: 'test'
+  ...
+# Subtest: source intake reuses matching live legacy bytes, without rebinding a recycled image
+ok 8 - source intake reuses matching live legacy bytes, without rebinding a recycled image
+  ---
+  duration_ms: 3.1128
+  type: 'test'
+  ...
+# Subtest: concurrent source intake uses one stored asset and image for one exact source
+ok 9 - concurrent source intake uses one stored asset and image for one exact source
+  ---
+  duration_ms: 4.2596
+  type: 'test'
+  ...
+# Subtest: asset retention rechecks the persisted draft at commit and rolls back every deletion
+ok 10 - asset retention rechecks the persisted draft at commit and rolls back every deletion
+  ---
+  duration_ms: 21.185
+  type: 'test'
+  ...
+# Subtest: asset retention preserves the legacy sample before draft migration
+ok 11 - asset retention preserves the legacy sample before draft migration
+  ---
+  duration_ms: 1.9669
+  type: 'test'
+  ...
+# Subtest: asset retention sees a classified source recorded between preparation and commit
+ok 12 - asset retention sees a classified source recorded between preparation and commit
+  ---
+  duration_ms: 1.5148
+  type: 'test'
+  ...
+# Subtest: asset retention protects archived works, active category attempts and local classified metadata
+ok 13 - asset retention protects archived works, active category attempts and local classified metadata
+  ---
+  duration_ms: 6.2111
+  type: 'test'
+  ...
+# Subtest: asset retention keeps latest job fields and rejects new job, draft or recycle references
+ok 14 - asset retention keeps latest job fields and rejects new job, draft or recycle references
+  ---
+  duration_ms: 5.2009
+  type: 'test'
+  ...
+# Subtest: backup round trip preserves binary data and character versions
+ok 15 - backup round trip preserves binary data and character versions
+  ---
+  duration_ms: 18.4369
+  type: 'test'
+  ...
+# Subtest: corrupt image is rejected before any writes
+ok 16 - corrupt image is rejected before any writes
+  ---
+  duration_ms: 5.6987
+  type: 'test'
+  ...
+# Subtest: unsupported schemas and injected paths fail validation
+ok 17 - unsupported schemas and injected paths fail validation
+  ---
+  duration_ms: 0.5048
+  type: 'test'
+  ...
+# Subtest: restored pending jobs retain reconciliation IDs and copied groups get separate IDs
+ok 18 - restored pending jobs retain reconciliation IDs and copied groups get separate IDs
+  ---
+  duration_ms: 2.4329
+  type: 'test'
+  ...
+# Subtest: modification attachment IDs are checked and remapped in snapshots and quick preferences
+ok 19 - modification attachment IDs are checked and remapped in snapshots and quick preferences
+  ---
+  duration_ms: 7.0544
+  type: 'test'
+  ...
+# Subtest: discovery and selection previews are zero-write, isolated from stale/send-active slots
+ok 20 - discovery and selection previews are zero-write, isolated from stale/send-active slots
+  ---
+  duration_ms: 15.6274
+  type: 'test'
+  ...
+# Subtest: an approved batch materializes separate image/text and uses original owner once, without enabling sending
+ok 21 - an approved batch materializes separate image/text and uses original owner once, without enabling sending
+  ---
+  duration_ms: 28.365
+  type: 'test'
+  ...
+# Subtest: a shared change cannot be undone through one source, and existing values have no undo ownership
+ok 22 - a shared change cannot be undone through one source, and existing values have no undo ownership
+  ---
+  duration_ms: 10.6409
+  type: 'test'
+  ...
+# Subtest: changed locks, permissions and stale approvals cannot leave partial assets or replace a later draft
+ok 23 - changed locks, permissions and stale approvals cannot leave partial assets or replace a later draft
+  ---
+  duration_ms: 5.6744
+  type: 'test'
+  ...
+# Subtest: white and sketch targets use independent slots, and conflicting or locked keys write neither track
+ok 24 - white and sketch targets use independent slots, and conflicting or locked keys write neither track
+  ---
+  duration_ms: 5.1713
+  type: 'test'
+  ...
+# Subtest: asset trace discloses only saved and still permitted segments and does not recreate missing records
+ok 25 - asset trace discloses only saved and still permitted segments and does not recreate missing records
+  ---
+  duration_ms: 8.5601
+  type: 'test'
+  ...
+# Subtest: reference permissions never grant model sending, and revocation redacts persisted history
+ok 26 - reference permissions never grant model sending, and revocation redacts persisted history
+  ---
+  duration_ms: 8.0409
+  type: 'test'
+  ...
+# Subtest: classified ZIP checks source closure and restores only archival relationships with remapped copies
+ok 27 - classified ZIP checks source closure and restores only archival relationships with remapped copies
+  ---
+  duration_ms: 15.9497
+  type: 'test'
+  ...
+# Subtest: the runtime registry covers every category in the fixed specification, in the same four groups
+ok 28 - the runtime registry covers every category in the fixed specification, in the same four groups
+  ---
+  duration_ms: 2.0401
+  type: 'test'
+  ...
+# Subtest: all thirty choices report the known path or missing adapter and never invent a price or call count
+ok 29 - all thirty choices report the known path or missing adapter and never invent a price or call count
+  ---
+  duration_ms: 0.5603
+  type: 'test'
+  ...
+# Subtest: equal-valued explicit overrides survive global changes and deselection until actively cleared
+ok 30 - equal-valued explicit overrides survive global changes and deselection until actively cleared
+  ---
+  duration_ms: 0.1713
+  type: 'test'
+  ...
+# Subtest: source, valid categories and actual overall recipe are independently required
+ok 31 - source, valid categories and actual overall recipe are independently required
+  ---
+  duration_ms: 0.1796
+  type: 'test'
+  ...
+# Subtest: view, copy and archive use only their own disclosures and never reconstruct missing text
+ok 32 - view, copy and archive use only their own disclosures and never reconstruct missing text
+  ---
+  duration_ms: 0.3972
+  type: 'test'
+  ...
+# Subtest: another output, stale revision or mixed attempt cannot disclose the original trace
+ok 33 - another output, stale revision or mixed attempt cannot disclose the original trace
+  ---
+  duration_ms: 0.2222
+  type: 'test'
+  ...
+# Subtest: white 复用已固定的正文、真实 V2、原库和正反例
+ok 34 - white 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 1.6452
+  type: 'test'
+  ...
+# Subtest: sketch 复用已固定的正文、真实 V2、原库和正反例
+ok 35 - sketch 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.2407
+  type: 'test'
+  ...
+# Subtest: wardrobe 复用已固定的正文、真实 V2、原库和正反例
+ok 36 - wardrobe 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.4958
+  type: 'test'
+  ...
+# Subtest: hair 复用已固定的正文、真实 V2、原库和正反例
+ok 37 - hair 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.2102
+  type: 'test'
+  ...
+# Subtest: makeup 复用已固定的正文、真实 V2、原库和正反例
+ok 38 - makeup 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.2206
+  type: 'test'
+  ...
+# Subtest: pose 复用已固定的正文、真实 V2、原库和正反例
+ok 39 - pose 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.1616
+  type: 'test'
+  ...
+# Subtest: scene 复用已固定的正文、真实 V2、原库和正反例
+ok 40 - scene 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.1414
+  type: 'test'
+  ...
+# Subtest: prop 复用已固定的正文、真实 V2、原库和正反例
+ok 41 - prop 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.1152
+  type: 'test'
+  ...
+# Subtest: lighting 复用已固定的正文、真实 V2、原库和正反例
+ok 42 - lighting 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.2372
+  type: 'test'
+  ...
+# Subtest: composition 复用已固定的正文、真实 V2、原库和正反例
+ok 43 - composition 复用已固定的正文、真实 V2、原库和正反例
+  ---
+  duration_ms: 0.2148
+  type: 'test'
+  ...
+# Subtest: 按实际字段边界和样片证据校验；未知值保留原文，锁及采用交由原宿主
+ok 44 - 按实际字段边界和样片证据校验；未知值保留原文，锁及采用交由原宿主
+  ---
+  duration_ms: 3.5094
+  type: 'test'
+  ...
+# Subtest: 只选整体复用原配方；双窗异号单次批准；重新打开保存及精确撤销
+ok 45 - 只选整体复用原配方；双窗异号单次批准；重新打开保存及精确撤销
+  ---
+  duration_ms: 24.5062
+  type: 'test'
+  ...
+# Subtest: 图成功文字失败，刷新/丢回包仅查原号，两份重试预览只产生一个新文字调用
+ok 46 - 图成功文字失败，刷新/丢回包仅查原号，两份重试预览只产生一个新文字调用
+  ---
+  duration_ms: 9.8309
+  type: 'test'
+  ...
+# Subtest: 未映射生产通道、过期来源、交接未知均不能新派发
+ok 47 - 未映射生产通道、过期来源、交接未知均不能新派发
+  ---
+  duration_ms: 4.9735
+  type: 'test'
+  ...
+# Subtest: 未知交接仅按原尝试查回；追溯按用途返回，撤回授权后旧正文不可读
+ok 48 - 未知交接仅按原尝试查回；追溯按用途返回，撤回授权后旧正文不可读
+  ---
+  duration_ms: 3.345
+  type: 'test'
+  ...
+# Subtest: 十类三种模式的真实宿主调度、单项回执、独立计量与来源
+ok 49 - 十类三种模式的真实宿主调度、单项回执、独立计量与来源
+  ---
+  duration_ms: 71.8127
+  type: 'test'
+  ...
+# Subtest: R08/09 preview is read-only; merge a real camera field and eyeliner without changing locked fields, identity, prompt or reference order
+ok 50 - R08/09 preview is read-only; merge a real camera field and eyeliner without changing locked fields, identity, prompt or reference order
+  ---
+  duration_ms: 40.5537
+  type: 'test'
+  ...
+# Subtest: R10 and R16 refuse stale source, card version, changed draft or field locks; stale history still exposes observations
+ok 51 - R10 and R16 refuse stale source, card version, changed draft or field locks; stale history still exposes observations
+  ---
+  duration_ms: 23.8361
+  type: 'test'
+  ...
+# Subtest: R18 simultaneous overlap is blocked; one explicit colour owner updates the colour revision and prevents duplicating its output
+ok 52 - R18 simultaneous overlap is blocked; one explicit colour owner updates the colour revision and prevents duplicating its output
+  ---
+  duration_ms: 9.929
+  type: 'test'
+  ...
+# Subtest: opaque owner text requires its configurator, while an inactive identity preserves the historical readout and releases the current hair field
+ok 53 - opaque owner text requires its configurator, while an inactive identity preserves the historical readout and releases the current hair field
+  ---
+  duration_ms: 2.9865
+  type: 'test'
+  ...
+# Subtest: a lock installed after confirm revalidation aborts the actual IndexedDB write
+ok 54 - a lock installed after confirm revalidation aborts the actual IndexedDB write
+  ---
+  duration_ms: 5.1485
+  type: 'test'
+  ...
+# Subtest: creation-time explicit identity protections follow the same live card version; fields requiring contextual review still display their lock
+ok 55 - creation-time explicit identity protections follow the same live card version; fields requiring contextual review still display their lock
+  ---
+  duration_ms: 6.1914
+  type: 'test'
+  ...
+# Subtest: multi-person targets never apply a global hairstyle or skin change to an unspecified subject
+ok 56 - multi-person targets never apply a global hairstyle or skin change to an unspecified subject
+  ---
+  duration_ms: 2.1495
+  type: 'test'
+  ...
+# Subtest: existing custom reverse exact prompt and fingerprint stay byte-identical
+ok 57 - existing custom reverse exact prompt and fingerprint stay byte-identical
+  ---
+  duration_ms: 5.1883
+  type: 'test'
+  ...
+# Subtest: codex independently analyzes only one main image and retains a separate result
+ok 58 - codex independently analyzes only one main image and retains a separate result
+  ---
+  duration_ms: 30.2415
+  type: 'test'
+  ...
+# Subtest: chatgpt independently analyzes only one main image and retains a separate result
+ok 59 - chatgpt independently analyzes only one main image and retains a separate result
+  ---
+  duration_ms: 30.7452
+  type: 'test'
+  ...
+# Subtest: evolink independently analyzes only one main image and retains a separate result
+ok 60 - evolink independently analyzes only one main image and retains a separate result
+  ---
+  duration_ms: 31.5325
+  type: 'test'
+  ...
+# Subtest: malformed professional replies keep raw evidence and never become a paid fallback, a quick dependency or a legacy prompt
+ok 61 - malformed professional replies keep raw evidence and never become a paid fallback, a quick dependency or a legacy prompt
+  ---
+  duration_ms: 15.7856
+  type: 'test'
+  ...
+# Subtest: unknown professional attempt survives restart; repeated action and reconciliation reuse its original native job
+ok 62 - unknown professional attempt survives restart; repeated action and reconciliation reuse its original native job
+  ---
+  duration_ms: 16.3968
+  type: 'test'
+  ...
+# Subtest: backup validates the independent profile/result together and restores alongside old jobs
+ok 63 - backup validates the independent profile/result together and restores alongside old jobs
+  ---
+  duration_ms: 49.4404
+  type: 'test'
+  ...
+# Subtest: card binding and preservation freeze locally; changing identity masks or card revision changes the fingerprint
+ok 64 - card binding and preservation freeze locally; changing identity masks or card revision changes the fingerprint
+  ---
+  duration_ms: 27.9584
+  type: 'test'
+  ...
+# Subtest: late result on cancellation is parsed by the frozen professional mode
+ok 65 - late result on cancellation is parsed by the frozen professional mode
+  ---
+  duration_ms: 2.8476
+  type: 'test'
+  ...
+# Subtest: explicit switch after confirmed failure uses the original profile and exactly one submit on the new channel
+ok 66 - explicit switch after confirmed failure uses the original profile and exactly one submit on the new channel
+  ---
+  duration_ms: 39.1598
+  type: 'test'
+  ...
+# Subtest: R03: reviewed response resolves four field-scoped options and two observations
+ok 67 - R03: reviewed response resolves four field-scoped options and two observations
+  ---
+  duration_ms: 2.0874
+  type: 'test'
+  ...
+# Subtest: R04/06/07/16: same-field equality, ambiguity, physical quantities and registry changes
+ok 68 - R04/06/07/16: same-field equality, ambiguity, physical quantities and registry changes
+  ---
+  duration_ms: 1.8251
+  type: 'test'
+  ...
+# Subtest: R05/13/19: malformed, extra, empty, oversized and unknown candidates fail with no legacy fallback
+ok 69 - R05/13/19: malformed, extra, empty, oversized and unknown candidates fail with no legacy fallback
+  ---
+  duration_ms: 0.6039
+  type: 'test'
+  ...
+# Subtest: profile freezes bounded readable field index, independent preference and explicit preserve labels
+ok 70 - profile freezes bounded readable field index, independent preference and explicit preserve labels
+  ---
+  duration_ms: 1.2998
+  type: 'test'
+  ...
+# Subtest: legacy series without formal selections round-trips in the ordinary ZIP format
+ok 71 - legacy series without formal selections round-trips in the ordinary ZIP format
+  ---
+  duration_ms: 22.0357
+  type: 'test'
+  ...
+# Subtest: keep import preserves the current formal shot, older receipts and exact replay even after recycle
+ok 72 - keep import preserves the current formal shot, older receipts and exact replay even after recycle
+  ---
+  duration_ms: 14.2154
+  type: 'test'
+  ...
+# Subtest: copy import creates a separate series and receipts resolve its actual remapped assets and tasks
+ok 73 - copy import creates a separate series and receipts resolve its actual remapped assets and tasks
+  ---
+  duration_ms: 10.3214
+  type: 'test'
+  ...
+# Subtest: keep rejects a conflicting referenced creation without applying any other asset or receipt
+ok 74 - keep rejects a conflicting referenced creation without applying any other asset or receipt
+  ---
+  duration_ms: 5.5122
+  type: 'test'
+  ...
+# Subtest: an invalid formal ZIP version, missing old receipt or modified image leaves the target untouched
+ok 75 - an invalid formal ZIP version, missing old receipt or modified image leaves the target untouched
+  ---
+  duration_ms: 14.6675
+  type: 'test'
+  ...
+# Subtest: an authorized category archive coexists with formal selections without restoring export permissions
+ok 76 - an authorized category archive coexists with formal selections without restoring export permissions
+  ---
+  duration_ms: 6.6264
+  type: 'test'
+  ...
+# Subtest: a concurrent claim of a candidate ID aborts the formal restore rather than overwriting it
+ok 77 - a concurrent claim of a candidate ID aborts the formal restore rather than overwriting it
+  ---
+  duration_ms: 7.1213
+  type: 'test'
+  ...
+1..77
+# tests 77
+# suites 0
+# pass 77
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5674.6297
