@@ -1,5 +1,5 @@
 import {readProfessionalMix} from './professional-mix';
-import {ArchivedReferencesError} from '../shared/archived-references';
+import {ArchivedReferencesError,isArchivedReferenceList} from '../shared/archived-references';
 import {professionalMixReviewOperation} from '../shared/professional-mix';
 import {workspaceParameterLibraries} from '../shared/parameter-catalog';
 import {preparationChoices} from './preparation-routing';
@@ -136,7 +136,13 @@ const ready=(async()=>{await applyRequestedEvolinkDefault(chrome.storage.local);
 async function getState():Promise<AppState>{
  const [assets,cards,templates,records,creations,ledger]=await Promise.all([store.all('assets'),store.all('cards'),store.all('templates'),store.all('jobs'),store.all('creations'),workbench.current()]);
  const values:Partial<Pick<AppState,'prefs'|'draft'|'colorRevision'>>=ledger??await chrome.storage.local.get(['draft','colorRevision','prefs'])??{};
- return {lookGeneration:{supported:true,active:Object.values(ledger?.keys??{}).some(k=>k.origin?.kind==='look')},assets:await visibleAssets(assets),cards,templates,jobs:records.map(historicalVisualJob),creations,prefs:preferencesWithDefaults(values.prefs as Partial<Preferences>|undefined),
+ // Historical views show unknown references without changing the stored archive.
+ const history=creations.map(creation=>{
+  if(isArchivedReferenceList(creation.actualReferenceIds))return creation;
+  const {actualReferenceIds,...rest}=creation;
+  return rest;
+ });
+ return {lookGeneration:{supported:true,active:Object.values(ledger?.keys??{}).some(k=>k.origin?.kind==='look')},assets:await visibleAssets(assets),cards,templates,jobs:records.map(historicalVisualJob),creations:history,prefs:preferencesWithDefaults(values.prefs as Partial<Preferences>|undefined),
   connection:native.connection,draft:values.draft??{},colorRevision:typeof values.colorRevision==='string'?values.colorRevision:''};
 }
 async function visibleAssets(assets:AssetMeta[]){

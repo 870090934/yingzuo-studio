@@ -118,7 +118,7 @@ export interface Job {
 }
 export interface Creation {
   id: string; assetId: string; jobId: string; createdAt: number; parentId?: string;
-  snapshot: Snapshot; prompt: string; actualReferenceIds: string[];
+  snapshot: Snapshot; prompt: string; actualReferenceIds?: string[];
   effectivePrompt?: string;
   continuationPrompt?: string;
 }

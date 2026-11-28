@@ -58,7 +58,7 @@ export function FrozenPlanReview({creation,draft,assets,onReviewOwner}:{
    {shot?.shot?.id&&<><dt>原分镜</dt><dd>第 {shot.position} 镜 · 修订 {shot.revision} · {shot.shot.purpose}</dd></>}
    <dt>冻结选图</dt><dd>{references?references.length+' 张':'未知'}</dd>
   </dl>
-  {references?.length>0&&<ol aria-label="冻结选图及通道证据">{references.map((id,index)=>{
+  {references&&references.length>0&&<ol aria-label="冻结选图及通道证据">{references.map((id,index)=>{
    const visible=assets.find(asset=>asset.id===id&&asset.deletedAt===undefined);
    return <li key={index}>{visible?.name??'当前不可查看'} · 上传状态未知 · 通道用途未知</li>;
   })}</ol>}
