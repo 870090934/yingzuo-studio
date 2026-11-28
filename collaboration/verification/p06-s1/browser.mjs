@@ -100,7 +100,13 @@ try{
  await one.getByRole('dialog').getByText(/同图甲 · 单张 · 修订 2/).waitFor();
  const applied=await read(one,a);assert.equal(applied.text,'离线返回甲的正文');
  evidence.cases.push({case:'ED-02',jobId:done.id,operationId:done.draftOperationId,originalDraftId:done.draftTarget.draftId,otherDraftEmpty:true,transport:await worker.evaluate(()=>globalThis.p06probe)});
- const [picture]=await ok(two,'job.create',{request:{kind:'generate',mode:'prompt',provider:'codex',prompt:'合成测试方块',count:1,inputs:{recipe:true,identity:false,source:false,decompose:false,white:false}}});
+ // Create the original work from the legacy workbench. The two other documents are bound to structured drafts.
+ const legacyWindow=await context.newPage();
+ await legacyWindow.goto(url);
+ await btn(legacyWindow,'创作草稿').waitFor();
+ const parentRequest={request:{kind:'generate',mode:'prompt',provider:'codex',prompt:'合成测试方块',count:1,inputs:{recipe:true,identity:false,source:false,decompose:false,white:false}}};
+ const [picture]=await ok(legacyWindow,'job.create',parentRequest);
+ await legacyWindow.close();
  const parent=await waitFor(async()=>(await ok(two,'state')).creations.find(c=>c.jobId===picture.id));
  await two.getByLabel('新稿用途').selectOption('localEdit');await two.getByLabel('原作品').selectOption(parent.id);
  const local=await create(two,'局改草稿');assert.equal(local.scope.creationId,parent.id);assert.equal(local.scope.baseAssetId,parent.assetId);
