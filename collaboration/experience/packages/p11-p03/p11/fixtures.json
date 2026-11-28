@@ -548,13 +548,13 @@
                 "phase": "generation",
                 "freezeAssetIds": [
                   "asset_external_1",
-                  "asset_identity_stays",
-                  "asset_white_from_this_pipeline"
+                  "asset_white_from_this_pipeline",
+                  "asset_identity_stays"
                 ],
                 "requestAttachmentIds": [
                   "asset_external_1",
-                  "asset_identity_stays",
-                  "asset_white_from_this_pipeline"
+                  "asset_white_from_this_pipeline",
+                  "asset_identity_stays"
                 ]
               }
             ]
@@ -820,7 +820,7 @@
     },
     "E-10": {
       "condition": "同一新图另获当前 model_send 且用户明确勾选，三入口分别在隔离副本派发；随后在入队前或冻结后模拟撤权。",
-      "assert": "权限与 ID/视角/摘要/权威稿修订/用途绑定；按每阶段捕获实际附件。撤权不派发，不重用旧批准或改用旧图；本地挂载收据保持原发送关闭事实。"
+      "assert": "权限与 ID/视角/摘要/权威稿修订/用途绑定；按每阶段捕获实际附件，逐项核对 ID、序号和用途；一键生成最终阶段依次为新样片、本轮白模、人物，由本轮白模取代旧白模。撤权不派发，不重用旧批准或改用旧图；本地挂载收据保持原发送关闭事实。"
     },
     "E-11": {
       "condition": "原 source 开关也控制必须照原样参送的附加样片，真实宿主无独立参与映射。",
