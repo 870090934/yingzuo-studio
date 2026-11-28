@@ -1,0 +1,101 @@
+{
+  "commit": "a346f2bae7838583c6003f8f75ee2305ff78e558",
+  "version": "0.1.67.4",
+  "chrome": "148.0.7778.96",
+  "adapter": "offline-synthetic",
+  "bundles": {
+    "worker": "c4254cbb5d2853468570e4cdebbf6e55fe8f50c30dc6fe99c7a345255f3d2878",
+    "ui": "76ee4e35bf6004c4de6cd48c555e29cad18ba6f5d7a2a9a6adbd236a6d8bcbac"
+  },
+  "external": [],
+  "errors": [],
+  "cases": {
+    "untrustedEmbeddedPage": {
+      "passed": true,
+      "refusedBeforeReadingHistory": true,
+      "zeroWrites": true
+    },
+    "readOnlyIdentity": {
+      "passed": true,
+      "sameLabelDifferentIds": true,
+      "readHistoryOnlyMatchingSource": true,
+      "rejectedFailedLegacy": true,
+      "explicitUnknownRecipe": true,
+      "emptyRecent": true,
+      "zeroWrites": true
+    },
+    "fourSources": {
+      "passed": true,
+      "matchedIds": [
+        "5684037f-7809-40ab-ae11-213b5059c303",
+        "ea93f657-01fe-41a1-805d-814995d86bba",
+        "9520c3e5-7810-4bdd-8433-73b99e777cc2",
+        "3e4eb762-2519-4de9-aa58-5850eb383855"
+      ],
+      "localStagingZeroWrites": true,
+      "explicitSavedOneAssetAndImage": true,
+      "dedupIndexOnly": true,
+      "draftUnchanged": true,
+      "eachOnlyOverall": true,
+      "previewZeroWrites": true
+    },
+    "confirmedReadOnly": {
+      "passed": true,
+      "ordinaryJobDelta": 0,
+      "creationDelta": 0,
+      "children": [
+        "overall"
+      ],
+      "attempts": 1,
+      "sourceAndRecipeExact": true,
+      "readWrongSourceAndRevisionDenied": true,
+      "historyDoesNotWrite": true
+    },
+    "revokeOrExpireOutput": {
+      "passed": true,
+      "revoked": true,
+      "expired": true,
+      "wrongPurpose": true,
+      "recoveredView": true,
+      "noPayload": true,
+      "zeroWrites": true
+    },
+    "retiredPreviewCannotStartForPriorSource": {
+      "passed": true,
+      "previousConfirmedHistoryPreserved": true,
+      "switchedPreviewRejected": true,
+      "zeroWrites": true
+    },
+    "missingLegacySourceBytes": {
+      "passed": true,
+      "newOutputDenied": true,
+      "oldBodyHidden": true,
+      "zeroWrites": true
+    },
+    "staleRecipeAndMissingSourceReject": {
+      "passed": true,
+      "staleRevision": true,
+      "missingSource": true,
+      "deletedRecipe": true,
+      "zeroWrites": true
+    },
+    "revokedClassifiedSourceDoesNotDiscloseHistory": {
+      "passed": true,
+      "derivedSourcePreviewAllowed": true,
+      "sourceRevokedWhileOutputGrantActive": true,
+      "sourceAndOutputHistoryHidden": true,
+      "zeroWrites": true
+    },
+    "oldFeeDisplay": {
+      "passed": true,
+      "line": "文字 · 成功\n\n调用 49784d06-df61-44f4-99a8-ac9e8f83ebb8 · 尝试 8fb600a5-58b5-443c-83d0-e24b8b568e72\n\n报价 未记录 · 计量待核对（用量未记录）\n\n查看文字结果"
+    },
+    "oldOutputWithoutTraceOrCost": {
+      "passed": true,
+      "bodyPreserved": true,
+      "provenanceUnknown": true,
+      "feeUnknown": true,
+      "zeroWrites": true
+    }
+  }
+}

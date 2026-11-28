@@ -1,0 +1,141 @@
+not ok 804 - confirm, generate and oneclick have distinct semantics and pending reverse never reuses old recipe
+  ---
+  duration_ms: 1508.4856
+  type: 'test'
+  location: 'D:\\YingzuoStudio\\verification\\p03-c-host-1795903414622\\b2e44295649f0c353e9e5d6a4aea4723c11ca77a\\source\\tests\\requirements-ui.test.ts:1:102685'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\YingzuoStudio\verification\p03-c-host-1795903414622\b2e44295649f0c353e9e5d6a4aea4723c11ca77a\source\tests\requirements-ui.test.ts:914:99)
+    runNextTicks (node:internal/process/task_queues:65:5)
+    process.processTimers (node:internal/timers:538:9)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+not ok 821 - structured result opens its own panel and only the recipe enters the editor
+  ---
+  duration_ms: 1583.2553
+  type: 'test'
+  location: 'D:\\YingzuoStudio\\verification\\p03-c-host-1795903414622\\b2e44295649f0c353e9e5d6a4aea4723c11ca77a\\source\\tests\\requirements-ui.test.ts:1:126955'
+  failureType: 'testCodeFailure'
+  error: |-
+    ，开始你的下一张作品
+    展开创作助手
+    创作助手收起侧栏
+    未连接 · 工作台可继续使用 · 当前工作台
+    方案库还没有可供选择的摄影组合。 允许本次会话搜索本地目录元数据
+    连接本地助手Codex 文字咨询
+    管理导演岗位
+    当前范围与能力
+    能力列表仅说明已知入口，查看具体数据仍需当前范围授权。读取能力
+    查询授权资产
+    资产类型图片与作品
+    人物卡名称、类型或标签
+    搜索资产
+    创作消息
+    发送
+    上传样片粘贴截图色彩工作室样片色卡参考选用配色画面结构分析
+    画面配方01
+    存为生图配方
+    编辑方案
+    样片已就位
+    0 字使用反推／编辑后的配方尚无配方
+    提示词中的样片编号
+    参考图片1 · source
+    草稿已保存已有反推结果载入提示词查看画面结构
+    希望修改快捷旧要求修改只覆盖对应细节，其余保留；发色变化不会自动改变发型结构。
+    修改参考图可上传服装、眼镜等细节参考，为每张图填写用途。添加图片
+    视觉输入 2 / 99 张 · 还可添加 97 张样片、粉框选中的人物参考与修改参考图共用额度。
+    已保存为默认 · 当前网页快捷生成同步当前内容保存为默认快捷设置
+    生成参考
+    样片参考追加 / 粘贴 · 1 张×
+    拆解参考尚未添加添加 / 粘贴
+    白模参考尚未添加添加 / 粘贴
+    线稿参考尚未添加添加 / 粘贴
+    人物卡
+    不使用人物卡
+    全局当前人物管理
+    分类反推反推、拆解、白模与线稿使用第 1 张主样片。勾选样片参考后，成片使用整组样片。
+    同框人物卡 · 1 人
+    主角为「全局当前人物」，勾选其他人物即可同框。
+    生成张数1 张
+    2 张
+    3 张
+    4 张
+    5 张
+    6 张多图方式多个版本
+    拍一套 · 不同镜头继续创作选择已有作品…
+    result · 01/01 08:00拍一套 · 编辑分镜
+    人像风格预览身材参数姿态与表演场景布景与道具镜头方案光影方案肤质参数妆造方案面部形态摄影色彩画质参数艺术表现视觉特效服装与配饰
+    明确保留编辑标签
+    人物卡
+    取自人物卡选用的创作参考；使用已确认三视图时，发型结构与发色以三视图为主。
+    人物改
+    五官改
+    发型改
+    发色改
+    添加
+    参考图
+    从本次样片保留画面要素。
+    服装改
+    姿势改
+    构图改
+    背景改
+    画风改
+    添加
+    发型结构与发色可分别保留。下方修改只覆盖对应细节，其余保留要求继续生效。
+    身材模板不使用身材模板身材模板库
+    固定附加提示词填写
+    样片传入设置
+    不传样片原图使用下方勾选的配方与参考传入样片原图同时参考样片的画面
+    生图配方当前反推／手写配方配方库反推配方写真配方 · 默认操作提示 · 1
+    生成：配方为空，可选择拆解、白模或线稿参考、先反推，或取消使用配方
+    反推方式原版反推
+    专业参数反推
+    处理样片
+    反推文字配方拆解造型参考图白模姿态参考图线稿轮廓姿态图确认输出
+    核对提示词与参考预算生图模型 Codex ▾
+    生图模型与通道
+    CodexChatGPT 网页 试用EvoLink APIAPI 快速配置3:4 · 1 张 ▾
+    画幅与张数
+    画幅3:4
+    1:1
+    4:3
+    9:16
+    16:9
+    自动画幅张数1 张
+    2 张
+    3 张
+    4 张
+    5 张
+    6 张多图方式多个版本
+    拍一套反推模型跟随生图通道
+    Gemini 4 Neon（EvoLink API）
+    Codex 默认模型
+    ChatGPT 网页当前模型
+     生成 一键生成
+    任务状态空闲 
+    最近创作
+    映作 · 为同一个主角，留住不同的瞬间。本机资料 · vtest
+    
+    '' !== '复古室内肖像'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '复古室内肖像'
+  actual: ''
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\YingzuoStudio\verification\p03-c-host-1795903414622\b2e44295649f0c353e9e5d6a4aea4723c11ca77a\source\tests\requirements-ui.test.ts:1096:44)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...

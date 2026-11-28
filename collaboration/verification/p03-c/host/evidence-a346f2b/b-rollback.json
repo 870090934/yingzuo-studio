@@ -1,0 +1,43 @@
+{
+  "candidate": "a346f2bae7838583c6003f8f75ee2305ff78e558",
+  "workerDigest": "c4254cbb5d2853468570e4cdebbf6e55fe8f50c30dc6fe99c7a345255f3d2878",
+  "uiDigest": "76ee4e35bf6004c4de6cd48c555e29cad18ba6f5d7a2a9a6adbd236a6d8bcbac",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "operation": {
+      "reply": {
+        "ok": false,
+        "error": "资料库事务中断",
+        "errorCode": "CATEGORY_NOT_COMMITTED"
+      },
+      "receipt": null,
+      "sevenTablesEqual": true
+    },
+    "output": {
+      "reply": {
+        "ok": false,
+        "error": "资料库事务中断"
+      },
+      "receipt": {
+        "batchId": "2ce7457c-f80f-45b0-b0b6-324a963b4947",
+        "operationId": "f177954d-427a-41c7-bd9c-0f5c4c7261cd"
+      },
+      "attempt": {
+        "attemptId": "89a6627c-8eea-4283-91f2-f19e0665bbe7",
+        "callId": "f01135db-993c-4ec5-a62b-76e6dbea7d2f",
+        "track": "text",
+        "state": "running",
+        "measurement": "pending",
+        "charged": null,
+        "quoted": 1,
+        "unit": "本地合成单位"
+      },
+      "orphanOutputs": 0,
+      "orphanGrants": 0,
+      "afterReplayUnchanged": true
+    }
+  },
+  "chromium": "148.0.7778.96"
+}

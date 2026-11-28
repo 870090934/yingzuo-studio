@@ -1,0 +1,71 @@
+{
+  "candidate": "a346f2bae7838583c6003f8f75ee2305ff78e558",
+  "workerDigest": "88c9c85f2f8ab64e25b9862210da9ecf3d875b0cb4e9d3900de5b468135e6d2f",
+  "uiDigest": "76ee4e35bf6004c4de6cd48c555e29cad18ba6f5d7a2a9a6adbd236a6d8bcbac",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "singleRetry": {
+      "denied": {
+        "batchId": "重试预检已失效",
+        "childId": "重试预检已失效",
+        "previousAttemptId": "重试预检已失效",
+        "callId": "重试预检已失效",
+        "track": "重试预检已失效"
+      },
+      "operationId": "72bba412-61c8-425a-8b94-20b2de363af0",
+      "receipt": {
+        "batchId": "c276e3b3-118e-4d0f-b310-a878b6a99f87",
+        "operationId": "0fbea59b-2f5b-4dfb-b2a5-6403347facd2"
+      },
+      "target": {
+        "batchId": "c276e3b3-118e-4d0f-b310-a878b6a99f87",
+        "childId": "3db47650-46c4-4959-8b32-1808babd8fb9",
+        "previousAttemptId": "d9cd5ff8-08b8-4cce-870b-913be4467278",
+        "callId": "8ffb3563-b19e-47bf-8ee6-c20e32e1bfb4",
+        "track": "text"
+      },
+      "attempts": [
+        {
+          "attemptId": "f31f44e4-7178-44e3-9cda-23280096f32a",
+          "callId": "0f8ac39c-e1db-479e-8cb4-f2d6c79f4c2e",
+          "track": "image",
+          "state": "succeeded",
+          "measurement": "confirmed",
+          "charged": 1,
+          "quoted": 1,
+          "unit": "本地合成单位",
+          "outputId": "9d094401-8126-473a-92d9-52f730896b12"
+        },
+        {
+          "attemptId": "d9cd5ff8-08b8-4cce-870b-913be4467278",
+          "callId": "8ffb3563-b19e-47bf-8ee6-c20e32e1bfb4",
+          "track": "text",
+          "state": "failed",
+          "measurement": "confirmed",
+          "charged": 1,
+          "quoted": 1,
+          "unit": "本地合成单位",
+          "error": "隔离夹具明确返回文字处理失败"
+        },
+        {
+          "attemptId": "1425ce15-7aae-410b-abfe-4f0fa86b2fa3",
+          "callId": "86641f08-e583-45f3-9e4f-adaf1357ed9a",
+          "track": "text",
+          "state": "failed",
+          "measurement": "confirmed",
+          "charged": 1,
+          "quoted": 1,
+          "unit": "本地合成单位",
+          "error": "隔离夹具明确返回文字处理失败"
+        }
+      ],
+      "originalBytes": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+      "finalBytes": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+      "totalLocalUnits": 3
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "scenario": "retry-fails"
+}

@@ -1,0 +1,43 @@
+{
+  "candidate": "a346f2bae7838583c6003f8f75ee2305ff78e558",
+  "workerDigest": "c4254cbb5d2853468570e4cdebbf6e55fe8f50c30dc6fe99c7a345255f3d2878",
+  "uiDigest": "76ee4e35bf6004c4de6cd48c555e29cad18ba6f5d7a2a9a6adbd236a6d8bcbac",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "identities": {
+      "identity": {
+        "outputId": "cd7f7fe3-2e4a-4b1a-92aa-f64bfb434702",
+        "outputSetId": "ce7b214c-6ea5-408d-97db-282576a20624",
+        "sourceId": "796c2277-7e2d-4d0c-bebe-a56b5e611c9f",
+        "outputRevision": 1,
+        "sourceRevision": "bddb19b53fac7ff92017cd49065858cb1b6a25caa715173ff6cf48dc6386ade8",
+        "track": "text",
+        "callId": "270334dc-1250-4e09-86e8-f699783c94f3",
+        "attemptId": "547b2da1-e9b1-468e-ab8b-8fda324eac93"
+      },
+      "wrongCoordinatesRejected": 8
+    },
+    "rollback": {
+      "rejected": {
+        "ok": false,
+        "error": "资料库事务中断",
+        "errorCode": "CATEGORY_NOT_COMMITTED"
+      },
+      "sevenTablesUnchanged": true
+    },
+    "recovery": {
+      "operationId": "33c09973-91a2-4c46-baa6-abebd17ea260",
+      "receiptId": "93bf7127-42fd-4852-8119-3b7f458972c0",
+      "singleWrite": true
+    },
+    "copy": {
+      "selectedRevision": 1,
+      "returnedFields": [
+        "text"
+      ]
+    }
+  },
+  "chromium": "148.0.7778.96"
+}
