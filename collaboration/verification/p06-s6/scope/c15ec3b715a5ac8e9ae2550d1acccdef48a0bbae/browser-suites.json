@@ -1,0 +1,175 @@
+{
+  "candidate": "c15ec3b715a5ac8e9ae2550d1acccdef48a0bbae",
+  "product": {
+    "candidate": "c15ec3b715a5ac8e9ae2550d1acccdef48a0bbae",
+    "mode": "CANDIDATE_ONLY",
+    "productionWorker": "f81ff1b13d81d1de988ccee5faa86ba6854cd32f0c86ee556848c7488c638fd8",
+    "loadedWorker": "f81ff1b13d81d1de988ccee5faa86ba6854cd32f0c86ee556848c7488c638fd8",
+    "ui": "8805fc8c18371fbcc9fefec31c988a0b71e1e5a92c8d3494d31ac33b67d0f05f",
+    "fixture": null,
+    "realProvider": false
+  },
+  "offline": {
+    "candidate": "c15ec3b715a5ac8e9ae2550d1acccdef48a0bbae",
+    "mode": "CANDIDATE_WITH_SYNTHETIC_BRIDGE",
+    "productionWorker": "f81ff1b13d81d1de988ccee5faa86ba6854cd32f0c86ee556848c7488c638fd8",
+    "loadedWorker": "3ab007521c48772a6618e41f2d8de618a9a887ccbeb9a17a1352d76861d49d75",
+    "ui": "8805fc8c18371fbcc9fefec31c988a0b71e1e5a92c8d3494d31ac33b67d0f05f",
+    "fixture": "d6b7962df8d019fa424abbcc90c175420d96546cdcf63ea844db5c02926a4fce",
+    "realProvider": false
+  },
+  "suites": [
+    {
+      "name": "product-s6-s2-workbench",
+      "exit": 0,
+      "result": "product-s6-s2-workbench.json",
+      "passed": true,
+      "cases": 15,
+      "passedCases": 15
+    },
+    {
+      "name": "product-s2-portrait-writers",
+      "exit": 0,
+      "result": "product-s2-portrait-writers.json",
+      "passed": true,
+      "cases": 2,
+      "passedCases": 2
+    },
+    {
+      "name": "product-s3-scope-live",
+      "exit": 0,
+      "result": "product-s3-scope-live.json",
+      "passed": true,
+      "cases": 5,
+      "passedCases": 5
+    },
+    {
+      "name": "product-s3-scope-identity",
+      "exit": 0,
+      "result": "product-s3-scope-identity.json",
+      "passed": true,
+      "cases": 2,
+      "passedCases": 2
+    },
+    {
+      "name": "product-s3-legacy-recipe-ui",
+      "exit": 0,
+      "result": "product-s3-legacy-recipe-ui.json",
+      "passed": true,
+      "cases": 1,
+      "passedCases": 1
+    },
+    {
+      "name": "product-s4-director-live",
+      "exit": 0,
+      "result": "product-s4-director-live.json",
+      "passed": true,
+      "cases": 3,
+      "passedCases": 3
+    },
+    {
+      "name": "product-s4-director-discussion",
+      "exit": 0,
+      "result": "product-s4-director-discussion.json",
+      "passed": true,
+      "cases": 1,
+      "passedCases": 1
+    },
+    {
+      "name": "product-s4-grant-replacement",
+      "exit": 0,
+      "result": "product-s4-grant-replacement.json",
+      "passed": true,
+      "cases": 1,
+      "passedCases": 1
+    },
+    {
+      "name": "product-s4-receipt-after-successor",
+      "exit": 0,
+      "result": "product-s4-receipt-after-successor.json",
+      "passed": true,
+      "cases": 1,
+      "passedCases": 1
+    },
+    {
+      "name": "product-s4-series-impact",
+      "exit": 0,
+      "result": "product-s4-series-impact.json",
+      "passed": true,
+      "cases": 2,
+      "passedCases": 2
+    },
+    {
+      "name": "product-s5-ui-confirm",
+      "result": "product-s5-ui-confirm.json",
+      "cases": 1,
+      "passedCases": 1,
+      "passed": true,
+      "reused": "same-source-s5"
+    },
+    {
+      "name": "offline-s5-execution-live",
+      "exit": 0,
+      "result": "offline-s5-execution-live.json",
+      "passed": true,
+      "cases": 2,
+      "passedCases": 2
+    },
+    {
+      "name": "offline-s5-series-and-processing",
+      "exit": 0,
+      "result": "offline-s5-series-and-processing.json",
+      "passed": true,
+      "cases": 3,
+      "passedCases": 3
+    },
+    {
+      "name": "offline-s5-bytes-and-attempt",
+      "exit": 0,
+      "result": "offline-s5-bytes-and-attempt.json",
+      "passed": true,
+      "cases": 2,
+      "passedCases": 2
+    },
+    {
+      "name": "offline-s5-cancel-old-ticket",
+      "exit": 0,
+      "result": "offline-s5-cancel-old-ticket.json",
+      "passed": true,
+      "cases": 2,
+      "passedCases": 2
+    },
+    {
+      "name": "offline-s5-late-preflight",
+      "exit": 0,
+      "result": "offline-s5-late-preflight.json",
+      "passed": true,
+      "cases": 1,
+      "passedCases": 1
+    },
+    {
+      "name": "offline-s5-receipt-policy-revision",
+      "exit": 0,
+      "result": "offline-s5-receipt-policy-revision.json",
+      "passed": true,
+      "cases": 1,
+      "passedCases": 1
+    },
+    {
+      "name": "offline-s5-cross-draft-late-reverse",
+      "result": "offline-s5-cross-draft-late-reverse.json",
+      "cases": 1,
+      "passedCases": 1,
+      "passed": true,
+      "reused": "same-source-s5"
+    },
+    {
+      "name": "offline-s5-ui-confirm",
+      "exit": 0,
+      "result": "offline-s5-ui-confirm.json",
+      "passed": true,
+      "cases": 1,
+      "passedCases": 1
+    }
+  ]
+}

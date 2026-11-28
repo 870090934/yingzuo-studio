@@ -1,0 +1,29 @@
+{
+  "candidate": "e0e013789b917fc89eab252cef8b20f631bd5674",
+  "workerDigest": "4e03d7f6033638923c2d7d7bdac03b9abf942623389da72d548e2105d179a399",
+  "uiDigest": "8805fc8c18371fbcc9fefec31c988a0b71e1e5a92c8d3494d31ac33b67d0f05f",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "ED-02-16-late-preparation-reopens-only-in-origin-and-needs-explicit-adopt": {
+      "passed": false,
+      "sameImageDifferentDrafts": true,
+      "lateHistoryOnlyInA": true,
+      "jobId": "0c697aa7-0b00-4da8-ae1b-d10a78293860",
+      "attemptId": "2f92a891-6c06-48a3-bfc4-89712e1cc553",
+      "executionOperationId": "e5e9680d-1b82-4996-bb2d-5345557196f9",
+      "executionReceiptReadable": true,
+      "bothDraftsHadZeroAutomaticChangesBeforeAction": true,
+      "otherDraftHasNoAdoptionAction": true,
+      "normalAdoptReply": {
+        "op": "adopt",
+        "ok": false,
+        "error": "SOURCE_STALE"
+      },
+      "adoptedOriginalResult": false,
+      "actualIsolatedHandoffs": 1
+    }
+  },
+  "chromium": "148.0.7778.96"
+}

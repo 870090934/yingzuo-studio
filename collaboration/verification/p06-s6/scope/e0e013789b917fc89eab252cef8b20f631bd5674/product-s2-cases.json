@@ -1,0 +1,127 @@
+{
+  "candidate": "e0e013789b917fc89eab252cef8b20f631bd5674",
+  "workerDigest": "8fc6921c69b03b3d47be38b625bfa6329f69226f21b87a38db890cab52d41911",
+  "uiDigest": "8805fc8c18371fbcc9fefec31c988a0b71e1e5a92c8d3494d31ac33b67d0f05f",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "ED-03-clear-and-late": {
+      "passed": true,
+      "explicitClearPersisted": true,
+      "lateReadFromOriginalHistory": true,
+      "cleanOutput": "no-generation-input",
+      "rejectedLate": "EDITOR_CONFLICT",
+      "explicitRestore": true
+    },
+    "ED-05-08-distinct-segment-intents": {
+      "passed": true,
+      "sameTextNewIdentity": true,
+      "sourceTextRetained": true,
+      "maskedAfterRestore": true,
+      "explicitEmptyIsNotClear": true,
+      "legacyCompilationDidNotSeedLedger": true
+    },
+    "ED-15-unmapped-full-text": {
+      "passed": true,
+      "exactCodepointsAndCRLF": true,
+      "exactOldStructure": true,
+      "unmapped": "UNMAPPED_FULL_TEXT",
+      "oldExcludedAndLockedPersist": true
+    },
+    "ED-03-08-15-workbench-buttons": {
+      "passed": true,
+      "explicitClearViaUI": true,
+      "cancelKeptRevision": true,
+      "repeatedViewsZeroWrites": true,
+      "excludedParagraphPersists": true,
+      "storedFreeTextReadableFromStructuredWithoutWrites": true
+    },
+    "ED-06-cross-window-and-reordering": {
+      "passed": true,
+      "retainedLockThroughManualEdit": true,
+      "staleError": "STALE_DRAFT",
+      "staleParagraph": "STALE_PARAGRAPH",
+      "crossDraft": "SCOPE_MISMATCH",
+      "reorderRetainedIdentity": true
+    },
+    "ED-06-workbench-conflicting-buffer": {
+      "passed": true,
+      "bufferAndPersistedTextStayedDistinct": true,
+      "comparedBeforeConsent": true,
+      "keptAfterSameImageDraftSwitchAndReload": true
+    },
+    "ED-10-series-and-local-scope-regression": {
+      "passed": true,
+      "clearedOneStableShotOnly": true,
+      "stalePlan": "SOURCE_STALE",
+      "afterReorder": "shot-c",
+      "unchangedParent": true,
+      "localCompiled": true
+    },
+    "ED-08-series-local-compilation": {
+      "passed": true,
+      "globalOutputs": 3,
+      "exactShot": "shot-a",
+      "selectedOutputCount": 1,
+      "excludedFromCompiledText": true
+    },
+    "S1-regression-undo-restores-series-inheritance": {
+      "passed": true,
+      "noLocalOverrideAfterUndo": true,
+      "followsLaterGlobalEdit": true
+    },
+    "ED-04-05-owner-projection-withdrawal": {
+      "passed": true,
+      "twoSameTextSourcesStayedDistinct": true,
+      "manualFlagOnSameText": true,
+      "untouchedSourceUpdated": true,
+      "lockGuard": "LOCKED",
+      "explicitRestoreUsesCurrentVersion": true,
+      "withdrawnManualSurvives": true
+    },
+    "ED-08-identical-text-from-another-source-ledger": {
+      "passed": false,
+      "error": "已勾选人物卡参考，请先选择人物卡或取消该项\n\nfalse !== true\n",
+      "at": ""
+    },
+    "ED-05-06-restoration-rechecks-excluded-source": {
+      "passed": true,
+      "staleRestore": "SOURCE_STALE",
+      "staleUndo": "SOURCE_STALE",
+      "exactOriginalCanRestoreWithoutReenabling": true
+    },
+    "ED-05-same-value-readoption-rechecks-generation": {
+      "passed": true,
+      "original": 7,
+      "readopted": 9,
+      "staleRestore": "STALE_PREVIEW",
+      "staleUndoConfirm": "SOURCE_STALE",
+      "freshOldUndo": "SOURCE_STALE",
+      "zeroWritesBeforeExplicitConfirmation": true,
+      "confirmedNewGenerationAndKeptExclusion": true
+    },
+    "ED-04-08-unrelated-owner-generation-is-stable": {
+      "passed": false,
+      "error": "已勾选人物卡参考，请先选择人物卡或取消该项\n\nfalse !== true\n",
+      "at": ""
+    },
+    "ED-08-old-and-delayed-output-disappear": {
+      "passed": false,
+      "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: '草稿与作用域' }).getByRole('region', { name: '段落与参与' }).locator('pre[aria-label=\"本地有效正文\"]').filter({ hasText: '稍后排除的界面旧正文' }) to be visible\u001b[22m\n",
+      "at": "Call log:"
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "observations": {
+    "inheritedImmediatelyAfterUndo": true,
+    "inheritedTextAfterGlobalChange": "全局后续改版"
+  },
+  "failure": {
+    "message": "Cases with mismatches: ED-08-identical-text-from-another-source-ledger, ED-04-08-unrelated-owner-generation-is-stable, ED-08-old-and-delayed-output-disappear",
+    "stack": [
+      "    at verify (file:///D:/YingzuoStudio/worktrees/yingzuo-p06-contract-intake/collaboration/verification/p06-s2/scope/s2-cases.mjs:463:28)",
+      "    at async file:///D:/YingzuoStudio/worktrees/yingzuo-p06-contract-intake/collaboration/verification/p06-s2/scope/s2-browser.mjs:90:3"
+    ]
+  }
+}

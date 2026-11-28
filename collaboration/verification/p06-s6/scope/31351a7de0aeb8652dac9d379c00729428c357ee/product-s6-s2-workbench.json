@@ -1,0 +1,126 @@
+{
+  "candidate": "31351a7de0aeb8652dac9d379c00729428c357ee",
+  "workerDigest": "b6e23dd07b2798dcd737546152a9b6d32c3cd96bbaa7f6f725a4cf8d82c6ee04",
+  "uiDigest": "8805fc8c18371fbcc9fefec31c988a0b71e1e5a92c8d3494d31ac33b67d0f05f",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "ED-03-clear-and-late": {
+      "passed": true,
+      "explicitClearPersisted": true,
+      "lateReadFromOriginalHistory": true,
+      "cleanOutput": "no-generation-input",
+      "rejectedLate": "EDITOR_CONFLICT",
+      "explicitRestore": true
+    },
+    "ED-05-08-distinct-segment-intents": {
+      "passed": true,
+      "sameTextNewIdentity": true,
+      "sourceTextRetained": true,
+      "maskedAfterRestore": true,
+      "explicitEmptyIsNotClear": true,
+      "legacyCompilationDidNotSeedLedger": true
+    },
+    "ED-15-unmapped-full-text": {
+      "passed": true,
+      "exactCodepointsAndCRLF": true,
+      "exactOldStructure": true,
+      "unmapped": "UNMAPPED_FULL_TEXT",
+      "oldExcludedAndLockedPersist": true
+    },
+    "ED-03-08-15-workbench-buttons": {
+      "passed": true,
+      "explicitClearViaUI": true,
+      "cancelKeptRevision": true,
+      "repeatedViewsZeroWrites": true,
+      "excludedParagraphPersists": true,
+      "storedFreeTextReadableFromStructuredWithoutWrites": true
+    },
+    "ED-06-cross-window-and-reordering": {
+      "passed": true,
+      "retainedLockThroughManualEdit": true,
+      "staleError": "STALE_DRAFT",
+      "staleParagraph": "STALE_PARAGRAPH",
+      "crossDraft": "SCOPE_MISMATCH",
+      "reorderRetainedIdentity": true
+    },
+    "ED-06-workbench-conflicting-buffer": {
+      "passed": true,
+      "bufferAndPersistedTextStayedDistinct": true,
+      "comparedBeforeConsent": true,
+      "keptAfterSameImageDraftSwitchAndReload": true
+    },
+    "ED-10-series-and-local-scope-regression": {
+      "passed": true,
+      "clearedOneStableShotOnly": true,
+      "stalePlan": "SOURCE_STALE",
+      "afterReorder": "shot-c",
+      "unchangedParent": true,
+      "localCompiled": true
+    },
+    "ED-08-series-local-compilation": {
+      "passed": true,
+      "globalOutputs": 3,
+      "exactShot": "shot-a",
+      "selectedOutputCount": 1,
+      "excludedFromCompiledText": true
+    },
+    "S1-regression-undo-restores-series-inheritance": {
+      "passed": true,
+      "noLocalOverrideAfterUndo": true,
+      "followsLaterGlobalEdit": true
+    },
+    "ED-04-05-owner-projection-withdrawal": {
+      "passed": true,
+      "twoSameTextSourcesStayedDistinct": true,
+      "manualFlagOnSameText": true,
+      "untouchedSourceUpdated": true,
+      "lockGuard": "LOCKED",
+      "explicitRestoreUsesCurrentVersion": true,
+      "withdrawnManualSurvives": true
+    },
+    "ED-08-identical-text-from-another-source-ledger": {
+      "passed": true,
+      "ownLedgerCompiled": true,
+      "identicalTextDifferentLedgerRejected": "SOURCE_STALE",
+      "draftUnchanged": true
+    },
+    "ED-05-06-restoration-rechecks-excluded-source": {
+      "passed": true,
+      "staleRestore": "SOURCE_STALE",
+      "staleUndo": "SOURCE_STALE",
+      "exactOriginalCanRestoreWithoutReenabling": true
+    },
+    "ED-05-same-value-readoption-rechecks-generation": {
+      "passed": true,
+      "original": 7,
+      "readopted": 9,
+      "staleRestore": "STALE_PREVIEW",
+      "staleUndoConfirm": "SOURCE_STALE",
+      "freshOldUndo": "SOURCE_STALE",
+      "zeroWritesBeforeExplicitConfirmation": true,
+      "confirmedNewGenerationAndKeptExclusion": true
+    },
+    "ED-04-08-unrelated-owner-generation-is-stable": {
+      "passed": true,
+      "unchangedLightGeneration": 10,
+      "changedCameraGeneration": 11,
+      "exactSameOutputForUnaffectedSource": true,
+      "wholeLedgerRecheck": "STALE_PREVIEW",
+      "freshRestoreKeptOwnerGeneration": true
+    },
+    "ED-08-old-and-delayed-output-disappear": {
+      "passed": true,
+      "oldVisibleResultCleared": true,
+      "delayedResultIgnored": true,
+      "refreshedResultUsesNewRevision": true
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "fixtureIdentity": "explicit-synthetic-card",
+  "observations": {
+    "inheritedImmediatelyAfterUndo": true,
+    "inheritedTextAfterGlobalChange": "全局后续改版"
+  }
+}

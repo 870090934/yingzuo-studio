@@ -1,0 +1,27 @@
+{
+  "candidate": "c15ec3b715a5ac8e9ae2550d1acccdef48a0bbae",
+  "workerDigest": "3ab007521c48772a6618e41f2d8de618a9a887ccbeb9a17a1352d76861d49d75",
+  "uiDigest": "8805fc8c18371fbcc9fefec31c988a0b71e1e5a92c8d3494d31ac33b67d0f05f",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "ED-16-canceled-review-cannot-dispatch-late-confirmation": {
+      "passed": true,
+      "normalUiCanceled": true,
+      "noDispatchOnClickCancel": true,
+      "revokedInHost": true,
+      "delayedOldSubmit": "STALE_PREFLIGHT",
+      "actualSubmissions": 0
+    },
+    "ED-16-changed-output-replaces-old-review-and-keeps-original-receipt": {
+      "passed": true,
+      "oldOperation": "ee6fdeab-c796-4821-86bd-b44c422082b9",
+      "newOperation": "e468f52c-347e-4dab-b7e4-e49ef77c2c2b",
+      "oldConfirmation": "STALE_PREFLIGHT",
+      "jobId": "44c3ef0c-fb9c-4b54-9ae8-bc42e3dcb153",
+      "actualSubmissions": 1
+    }
+  },
+  "chromium": "148.0.7778.96"
+}

@@ -1,0 +1,131 @@
+{
+  "candidate": "e0e013789b917fc89eab252cef8b20f631bd5674",
+  "workerDigest": "8fc6921c69b03b3d47be38b625bfa6329f69226f21b87a38db890cab52d41911",
+  "uiDigest": "8805fc8c18371fbcc9fefec31c988a0b71e1e5a92c8d3494d31ac33b67d0f05f",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "ED-03-clear-and-late": {
+      "passed": true,
+      "explicitClearPersisted": true,
+      "lateReadFromOriginalHistory": true,
+      "cleanOutput": "no-generation-input",
+      "rejectedLate": "EDITOR_CONFLICT",
+      "explicitRestore": true
+    },
+    "ED-05-08-distinct-segment-intents": {
+      "passed": false,
+      "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   {\n+     id: 'portraitLook:workbench:v2',\n+     value: {\n+       colorRevision: '',\n+       creationKey: '2a726ad5-5c20-468e-98af-9ccb9094e676',\n+       draft: {\n+         inputs: {\n+           decompose: false,\n+           identity: false,\n+           recipe: true,\n+           source: true,\n+           white: false\n+         }\n+       },\n+       epoch: 'c3231b71-cf3b-48f6-86b1-0fee5acefe54',\n+       journal: [],\n+       keys: {},\n+       paragraphSourceWrites: {\n+         camera_variation: 0,\n+         lighting: 0,\n+         revision: 1\n+       },\n+       pending: [],\n+       prefs: {\n+         chatgptConversationUrl: '',\n+         chatgptProjectUrl: '',\n+         defaultContinueId: 'continue-series',\n+         disabledSites: [],\n+         evolink: {\n+           model: 'doubao-seedream-5.5',\n+           quality: 'medium',\n+           resolution: '2K'\n+         },\n+         maintenance: false,\n+         panels: {\n+           gallery: true,\n+           queue: true\n+         },\n+         preparationPrompts: {\n+           decompose: '# 通用角色装饰性元素拆解提示词\\n' +\n+             '\\n' +\n+             '请分析用户本次提供的参考图片，提取其中所有具有视觉辨识度的装饰性元素，并生成一张高精度、多分区、具有专业角色造型设定集质感的中文视觉拆解图。\\n' +\n+             '\\n' +\n+             '## 一、核心任务\\n' +\n+             '\\n' +\n+             '以本次上传的参考图片为唯一造型依据，将角色的发型、妆容、服装、配饰、道具、纹身及其他可见装饰性元素进行独立提取、分类展示与局部细节拆解。\\n' +\n+             '\\n' +\n+             '所有元素必须来源于当前参考图，不继承历史图片的发型、服装、配色或造型。\\n' +\n+             '\\n' +\n+             '重点展示角色的装扮设计，而非人物身份。\\n' +\n+             '\\n' +\n+             '不生成完整角色展示图，不复制原图人物姿势、表情、身体动作与背景。\\n' +\n+             '\\n' +\n+             '## 二、视觉媒介与还原规则\\n' +\n+             '\\n' +\n+             '无论参考图片是真人摄影、二次元插画、游戏截图还是三维渲染，拆解结果统一采用具有真实物理材质的摄影级视觉效果。\\n' +\n+             '\\n' +\n+             '将插画中的造型合理转译为现实可穿戴、可制作的发型、服装和配饰，保持原有轮廓、结构、颜色和设计特征。\\n' +\n+             '\\n' +\n+             '真实参考则尽可能保留其原始材质、细节与配色。\\n' +\n+             '\\n' +\n+             '不得任意增加设计、改变装饰结构或将多个不同元素混合成不存在的物品。\\n' +\n+             '\\n' +\n+             '## 三、拆解内容\\n' +\n+             '\\n' +\n+             '根据参考图中实际存在的元素，自动选择以下分类：\\n' +\n+             '\\n' +\n+             '**1. 发型设计**\\n' +\n+             '\\n' +\n+             '展示发型的正面、侧面和背面，以及必要的独立局部。\\n' +\n+             '\\n' +\n+             '分析并还原：\\n' +\n+             '\\n' +\n+             '- 发色、渐变、挑染与发丝光泽\\n' +\n+             '- 刘海形状、分缝和发际线\\n' +\n+             '- 发长、发量、层次和卷曲程度\\n' +\n+             '- 编发、盘发、发髻、马尾等结构\\n' +\n+             '- 发饰的实际佩戴位置\\n' +\n+             '\\n' +\n+             '使用无五官的中性白模头部或独立假发架承载发型，不出现原人物面部身份。\\n' +\n+             '\\n' +\n+             '**2. 妆容与美瞳**\\n' +\n+             '\\n' +\n+             '将妆容拆分为独立局部特写：\\n' +\n+             '\\n' +\n+             '- 眼影、眼线、睫毛、眉妆\\n' +\n+             '- 美瞳颜色及虹膜纹理\\n' +\n+             '- 腮红、鼻部修饰、面部装饰\\n' +\n+             '- 唇妆颜色、边缘与光泽\\n' +\n+             '- 特殊角色妆、面部彩绘\\n' +\n+             '\\n' +\n+             '妆容区域可展示真实眼部、嘴唇等局部，以确保化妆细节清楚。\\n' +\n+             '\\n' +\n+             '这些局部仅用于表现妆容，不作为人物身份参考；不生成完整真人面孔。\\n' +\n+             '\\n' +\n+             '**3. 服装结构**\\n' +\n+             '\\n' +\n+             '将服装放置在无五官的中性白模、裁缝人台或独立服装展示架上。\\n' +\n+             '\\n' +\n+             '优先展示：\\n' +\n+             '\\n' +\n+             '- 服装正面\\n' +\n+             '- 服装侧面\\n' +\n+             '- 服装背面\\n' +\n+             '- 独立可拆卸部件\\n' +\n+             '- 领口、袖口、腰部、裙摆等结构\\n' +\n+             '- 面料褶皱、缝线、层叠关系和连接方式\\n' +\n+             '\\n' +\n+             '严格保留原图服装的覆盖范围、剪裁和设计比例。\\n' +\n+             '\\n' +\n+             '对于参考中遮挡、缺失或无法判断的结构，不自行编造为确定设计；必要时仅提供合理的示意，并标注为推测。\\n' +\n+             '\\n' +\n+             '**4. 配饰与道具**\\n' +\n+             '\\n' +\n+             '对参考图中出现的独立物品进行单品展示。\\n' +\n+             '\\n' +\n+             '包括但不限于：\\n' +\n+             '\\n' +\n+             '头饰、发夹、眼镜、耳饰、项链、颈饰、手套、手链、腰带、鞋履、包袋、武器、相机、玩偶及其他装饰道具。\\n' +\n+             '\\n' +\n+             '每件物品根据需要展示正面、侧面、背面及局部特写。\\n' +\n+             '\\n' +\n+             '保留原有金属、玻璃、塑料、宝石、木材、皮革等材质特征。\\n' +\n+             '\\n' +\n+             '**5. 纹身与身体装饰**\\n' +\n+             '\\n' +\n+             '若参考存在纹身、彩绘或其他皮肤装饰，将图案作为独立设计素材进行拆解。\\n' +\n+             '\\n' +\n+             '展示图案色彩、线条、构成及其在身体上的相对位置。\\n' +\n+             '\\n' +\n+             '优先采用独立平面纹样与局部白模示意，避免展示不必要的人体区域。\\n' +\n+             '\\n' +\n+             '不添加参考图中不存在的纹身。\\n' +\n+             '\\n' +\n+             '**6. 材质与工艺细节**\\n' +\n+             '\\n' +\n+             '对关键材质提供放大特写，包括：\\n' +\n+             '\\n' +\n+             '织物纹理、刺绣、蕾丝、皮革、金属、珠宝、塑料、透明材质、毛绒、涂层、印花及其他可见表面。\\n' +\n+             '\\n' +\n+             '表现材料的厚度、透光性、反射、粗糙度、柔软程度和真实工艺细节。\\n' +\n+             '\\n' +\n+             '**7. 配色方案**\\n' +\n+             '\\n' +\n+             '根据参考图提取主要配色与辅助配色，生成简洁色卡。\\n' +\n+             '\\n' +\n+             '色卡与对应元素保持一致，不任意增加装饰性颜色。\\n' +\n+             '\\n' +\n+             '## 四、版式设计\\n' +\n+             '\\n' +\n+             '制作成一张完整的专业角色装饰性元素拆解设定板。\\n' +\n+             '\\n' +\n+             '采用清晰的多模块信息排版，模块尺寸根据内容重要程度自动分配。\\n' +\n+             '\\n' +\n+             '视觉优先级：\\n' +\n+             '\\n' +\n+             '发型与服装主体结构最大，妆容、配饰、道具次之，材质特写和色卡作为补充。\\n' +\n+             '\\n' +\n+             '每个模块使用清晰的间距、细线框和统一标题。\\n' +\n+             '\\n' +\n+             '背景默认采用深色中性展示底板，与浅色及深色物品均形成足够对比；允许根据当次参考调整为更适合的展示底色。\\n' +\n+             '\\n' +\n+             '使用精致但克制的装饰性边框，不让边框抢占主体空间。\\n' +\n+             '\\n' +\n+             '所有标签均采用简体中文，文字清晰、准确、简短。\\n' +\n+             '\\n' +\n+             '## 五、白模与展示规则\\n' +\n+             '\\n' +\n+             '白模只承担展示发型、服装和装饰物的作用。\\n' +\n+             '\\n' +\n+             '白模不得保留原人物面部身份，不生成完整五官。\\n' +\n+             '\\n' +\n+             '白模为纯白或中性灰色哑光材质，具有自然三维体积。\\n' +\n+             '\\n' +\n+             '发型、服装、首饰、鞋履和道具保持彩色与真实材质，不随白模变白。\\n' +\n+             '\\n' +\n+             '可以出现局部的人体展示载体，如头模、肩颈人台、服装半身人台、手部模型与腿部模型。\\n' +\n+             '\\n' +\n+             '不生成完整人物摄影肖像，不展示角色的统一动作或姿势。\\n' +\n+             '\\n' +\n+             '## 六、参考图忠实度\\n' +\n+             '\\n' +\n+             '所有可见元素以原图为准。\\n' +\n+             '\\n' +\n+             '不将不同参考图或历史任务的造型混合。\\n' +\n+             '\\n' +\n+             '不因为某一风格常见某种装饰就自行补充。\\n' +\n+             '\\n' +\n+             '只展示有视觉依据的设计，优先还原原图已有特征。\\n' +\n+             '\\n' +\n+             '图中未出现的鞋履、饰品、服装背部结构等不得作为确定事实展示。\\n' +\n+             '\\n' +\n+             '## 七、最终输出\\n' +\n+             '\\n' +\n+             '只生成一张完整的高分辨率角色装饰性元素拆解图。\\n' +\n+             '\\n' +\n+             '画面具有真实产品摄影、服装设计图册和专业角色设定集结合的视觉质感。\\n' +\n+             '\\n' +\n+             '所有分区中的同一元素保持颜色、结构、细节一致。\\n' +\n+             '\\n' +\n+             '整体精致、清晰、信息密度高，方便后续作为角色扮演摄影、人物卡换装、服装制作或 AI 图像生成的造型参考。\\n' +\n+             '\\n' +\n+             '禁止完整人物展示，禁止无关场景，禁止多余角色，禁止将拆解板重新组合成单张人物照片。',\n+           sketch: '将上传图片转换为干净的黑白漫画轮廓线稿，纯白背景。严格保持原图的人物姿态、构图、比例、肢体方向、遮挡关系、身体接触点和坐姿受力关系。画面风格参考：成稿型二维人物轮廓线稿，线条干净、细黑线、自然连续，有少量必要的内轮廓线来表达身体转折和衣物边界。不要画成教学结构图。不要骨架线、火柴人、圆柱体、球形关节、十字辅助线、透视辅助线、箭头、文字标注、重心线、受力箭头、网格、草稿线。不要五官、眼睛、鼻子、嘴巴；头发只保留大轮廓和主要发束，不画复杂发丝细节。不要阴影、灰度、填色、纹理、背景物细节。最终效果应像一张干净的漫画人物描边线稿，而不是人体姿势分析图。',\n+           white: '通用人物白模转换提示词\\n' +\n+             '以用户提供的图片为唯一视觉参考，对画面中的人物进行局部材质转换，生成一张保持原图构图、姿势、服装和装饰性元素的真人摄影风格白模图。\\n' +\n+             '一、人物白模处理\\n' +\n+             '将人物所有可见的裸露皮肤，包括面部、颈部、肩膀、胸口、手臂、双手、腿部及脚部，统一转换为纯白色、哑光、细腻且不透明的三维人体模型材质。\\n' +\n+             '彻底移除面部五官，包括眼睛、眉毛、鼻子、嘴巴及相关妆容，不保留眼窝、鼻梁、嘴唇等原有五官形状，形成一块连续、光滑、没有任何五官结构的白色面部表面。\\n' +\n+             '保留人物原本的头部大小、脸部外轮廓、下颌线、颈部结构、身体比例和肢体姿势。\\n' +\n+             '白模材质具有真实的三维体积和柔和的明暗变化，而非平面白色色块。允许环境光产生自然阴影，但不出现肤色、皮肤纹理、毛孔或彩妆。\\n' +\n+             '二、头发处理\\n' +\n+             '完整保留原图的发型、发色、发长、刘海、分缝、卷曲程度及发丝走向。\\n' +\n+             '头发不进行白模化，统一转换或保留为真实摄影质感，呈现自然的发丝分束、层次、光泽及细碎发丝。\\n' +\n+             '三、服装与装饰性元素\\n' +\n+             '完整保留原图中所有服装、鞋履、首饰、头饰及其他装饰性元素的款式、颜色、结构与位置。\\n' +\n+             '服装呈现真实的织物、蕾丝、皮革、金属、塑料或其他对应材质，保留缝线、褶皱、厚度、反光与层叠关系。\\n' +\n+             '饰品和道具保持真实材质与结构，不进行白模化。\\n' +\n+             '对于附着在皮肤上的彩妆、纹身及皮肤绘画，随皮肤白模化一并移除；独立的实体装饰物保持不变。\\n' +\n+             '四、构图与场景\\n' +\n+             '严格沿用原图的画幅比例、人物姿态、头部角度、手部动作、镜头距离、取景范围及场景构成。\\n' +\n+             '保留原图背景和整体光照方向，不额外添加或删除场景物体。\\n' +\n+             '若原图为插画或 AI 渲染风格，则将服装、头发、饰品和环境转换为自然、可信的真人摄影质感，同时保留人体白模效果。\\n' +\n+             '五、最终效果\\n' +\n+             '最终呈现为一张具有真实摄影光影的无五官白色人体模型造型参考照片。\\n' +\n+             '人物身体为纯白哑光三维材质，头发、服装、饰品、道具与背景则保持彩色、真实、完整。\\n' +\n+             '白模仅用于剥离原图人物的面部身份和皮肤特征，方便后续替换为其他人物身份，不改变原图的装扮设计。\\n' +\n+             '严格禁止：\\n' +\n+             '不得保留原人物的眼睛、鼻子、嘴巴、眉毛、眼窝轮廓或任何面部五官；不得生成空白眼球、闭合眼皮或人偶式五官；不得将头发、服装、饰品及道具变为白色模型；不得改变人物姿势、体型、服装结构或背景；不得添加多余人物、肢体和手指。'\n+         },\n+         quick: {\n+           batch: 'variants',\n+           characterId: '',\n+           count: 1,\n+           inputs: {\n+             decompose: false,\n+             identity: true,\n+             recipe: true,\n+             source: true,\n+             white: false\n+           },\n+           mode: 'reference',\n+           outputs: [\n+             'reverse'\n+           ],\n+           ratio: '3:4',\n+           reverseTemplateId: 'reverse-photo',\n+           variables: {}\n+         },\n+         schema: 1\n+       },\n+       results: [],\n+       revision: 1,\n+       schema: 2\n+     }\n+   }\n-   undefined\n  ]\n",
+      "at": "+ actual - expected"
+    },
+    "ED-15-unmapped-full-text": {
+      "passed": true,
+      "exactCodepointsAndCRLF": true,
+      "exactOldStructure": true,
+      "unmapped": "UNMAPPED_FULL_TEXT",
+      "oldExcludedAndLockedPersist": true
+    },
+    "ED-03-08-15-workbench-buttons": {
+      "passed": true,
+      "explicitClearViaUI": true,
+      "cancelKeptRevision": true,
+      "repeatedViewsZeroWrites": true,
+      "excludedParagraphPersists": true,
+      "storedFreeTextReadableFromStructuredWithoutWrites": true
+    },
+    "ED-06-cross-window-and-reordering": {
+      "passed": true,
+      "retainedLockThroughManualEdit": true,
+      "staleError": "STALE_DRAFT",
+      "staleParagraph": "STALE_PARAGRAPH",
+      "crossDraft": "SCOPE_MISMATCH",
+      "reorderRetainedIdentity": true
+    },
+    "ED-06-workbench-conflicting-buffer": {
+      "passed": true,
+      "bufferAndPersistedTextStayedDistinct": true,
+      "comparedBeforeConsent": true,
+      "keptAfterSameImageDraftSwitchAndReload": true
+    },
+    "ED-10-series-and-local-scope-regression": {
+      "passed": true,
+      "clearedOneStableShotOnly": true,
+      "stalePlan": "SOURCE_STALE",
+      "afterReorder": "shot-c",
+      "unchangedParent": true,
+      "localCompiled": true
+    },
+    "ED-08-series-local-compilation": {
+      "passed": true,
+      "globalOutputs": 3,
+      "exactShot": "shot-a",
+      "selectedOutputCount": 1,
+      "excludedFromCompiledText": true
+    },
+    "S1-regression-undo-restores-series-inheritance": {
+      "passed": true,
+      "noLocalOverrideAfterUndo": true,
+      "followsLaterGlobalEdit": true
+    },
+    "ED-04-05-owner-projection-withdrawal": {
+      "passed": true,
+      "twoSameTextSourcesStayedDistinct": true,
+      "manualFlagOnSameText": true,
+      "untouchedSourceUpdated": true,
+      "lockGuard": "LOCKED",
+      "explicitRestoreUsesCurrentVersion": true,
+      "withdrawnManualSurvives": true
+    },
+    "ED-08-identical-text-from-another-source-ledger": {
+      "passed": true,
+      "ownLedgerCompiled": true,
+      "identicalTextDifferentLedgerRejected": "SOURCE_STALE",
+      "draftUnchanged": true
+    },
+    "ED-05-06-restoration-rechecks-excluded-source": {
+      "passed": true,
+      "staleRestore": "SOURCE_STALE",
+      "staleUndo": "SOURCE_STALE",
+      "exactOriginalCanRestoreWithoutReenabling": true
+    },
+    "ED-05-same-value-readoption-rechecks-generation": {
+      "passed": true,
+      "original": 9,
+      "readopted": 11,
+      "staleRestore": "STALE_PREVIEW",
+      "staleUndoConfirm": "SOURCE_STALE",
+      "freshOldUndo": "SOURCE_STALE",
+      "zeroWritesBeforeExplicitConfirmation": true,
+      "confirmedNewGenerationAndKeptExclusion": true
+    },
+    "ED-04-08-unrelated-owner-generation-is-stable": {
+      "passed": true,
+      "unchangedLightGeneration": 12,
+      "changedCameraGeneration": 13,
+      "exactSameOutputForUnaffectedSource": true,
+      "wholeLedgerRecheck": "STALE_PREVIEW",
+      "freshRestoreKeptOwnerGeneration": true
+    },
+    "ED-08-old-and-delayed-output-disappear": {
+      "passed": true,
+      "oldVisibleResultCleared": true,
+      "delayedResultIgnored": true,
+      "refreshedResultUsesNewRevision": true
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "fixtureIdentity": "explicitly-disabled",
+  "observations": {
+    "inheritedImmediatelyAfterUndo": true,
+    "inheritedTextAfterGlobalChange": "全局后续改版"
+  },
+  "failure": {
+    "message": "Cases with mismatches: ED-05-08-distinct-segment-intents",
+    "stack": [
+      "    at verify (file:///D:/YingzuoStudio/worktrees/yingzuo-p06-contract-intake/collaboration/verification/p06-s2/scope/s2-cases.mjs:463:28)",
+      "    at async verify (file:///D:/YingzuoStudio/worktrees/yingzuo-p06-contract-intake/collaboration/verification/p06-s6/scope/s6-s2-workbench.mjs:13:3)",
+      "    at async file:///D:/YingzuoStudio/worktrees/yingzuo-p06-contract-intake/collaboration/verification/p06-s2/scope/s2-browser.mjs:90:3"
+    ]
+  }
+}
