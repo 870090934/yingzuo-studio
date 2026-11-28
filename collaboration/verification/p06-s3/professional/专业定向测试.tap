@@ -2,105 +2,111 @@ TAP version 13
 # Subtest: 专业字段同源与异源合流，撤下一项、撤到零、同级冲突及保护优先
 ok 1 - 专业字段同源与异源合流，撤下一项、撤到零、同级冲突及保护优先
   ---
-  duration_ms: 2.1807
+  duration_ms: 2.0698
   type: 'test'
   ...
 # Subtest: 同值不能跨镜、跨稿、跨灯或借未确认回执
 ok 2 - 同值不能跨镜、跨稿、跨灯或借未确认回执
   ---
-  duration_ms: 0.5528
+  duration_ms: 0.5356
   type: 'test'
   ...
 # Subtest: CR02 长短稿从同一选项投影；改文、旧自由块及局改不反解
 ok 3 - CR02 长短稿从同一选项投影；改文、旧自由块及局改不反解
   ---
-  duration_ms: 6.1225
+  duration_ms: 2.6119
   type: 'test'
   ...
 # Subtest: 原库画幅保留原生路由、单灯稳定实例和关闭层
 ok 4 - 原库画幅保留原生路由、单灯稳定实例和关闭层
   ---
-  duration_ms: 1.4415
+  duration_ms: 1.2717
+  type: 'test'
+  ...
+# Subtest: 单叶手改保全完整/精简原包装；锁、多项、补充及破损包装分开拒绝
+ok 5 - 单叶手改保全完整/精简原包装；锁、多项、补充及破损包装分开拒绝
+  ---
+  duration_ms: 2.7229
   type: 'test'
   ...
 # Subtest: 配置器实际采用块 skin_surface
-ok 5 - 配置器实际采用块 skin_surface
+ok 6 - 配置器实际采用块 skin_surface
   ---
-  duration_ms: 2.846
+  duration_ms: 0.9866
   type: 'test'
   ...
 # Subtest: 配置器实际采用块 image_quality
-ok 6 - 配置器实际采用块 image_quality
+ok 7 - 配置器实际采用块 image_quality
   ---
-  duration_ms: 2.1491
+  duration_ms: 1.3752
   type: 'test'
   ...
 # Subtest: 配置器实际采用块 female_body
-ok 7 - 配置器实际采用块 female_body
+ok 8 - 配置器实际采用块 female_body
   ---
-  duration_ms: 0.9957
+  duration_ms: 0.6401
   type: 'test'
   ...
 # Subtest: 配置器实际采用块 photographic_color
-ok 8 - 配置器实际采用块 photographic_color
+ok 9 - 配置器实际采用块 photographic_color
   ---
-  duration_ms: 5.6849
+  duration_ms: 1.1999
   type: 'test'
   ...
 # Subtest: 配置器实际采用块 makeup_styling
-ok 9 - 配置器实际采用块 makeup_styling
+ok 10 - 配置器实际采用块 makeup_styling
   ---
-  duration_ms: 1.0633
+  duration_ms: 0.9365
   type: 'test'
   ...
 # Subtest: 配置器实际采用块 face_morphology
-ok 10 - 配置器实际采用块 face_morphology
+ok 11 - 配置器实际采用块 face_morphology
   ---
-  duration_ms: 1.1632
+  duration_ms: 1.1993
   type: 'test'
   ...
 # Subtest: 配置器实际采用块 pose_expression
-ok 11 - 配置器实际采用块 pose_expression
+ok 12 - 配置器实际采用块 pose_expression
   ---
-  duration_ms: 4.3513
+  duration_ms: 0.9861
   type: 'test'
   ...
 # Subtest: 配置器实际采用块 wardrobe_styling
-ok 12 - 配置器实际采用块 wardrobe_styling
+ok 13 - 配置器实际采用块 wardrobe_styling
   ---
-  duration_ms: 1.7701
+  duration_ms: 0.9394
   type: 'test'
   ...
 # Subtest: 配置器实际采用块 scene_styling
-ok 13 - 配置器实际采用块 scene_styling
+ok 14 - 配置器实际采用块 scene_styling
   ---
-  duration_ms: 0.8868
+  duration_ms: 0.7109
   type: 'test'
   ...
 # Subtest: 配置器实际采用块 visual_effects
-ok 14 - 配置器实际采用块 visual_effects
+ok 15 - 配置器实际采用块 visual_effects
   ---
-  duration_ms: 1.6264
+  duration_ms: 0.7792
   type: 'test'
   ...
 # Subtest: 背景丝印只显示所选区；艺术整人物须走原授权
-ok 15 - 背景丝印只显示所选区；艺术整人物须走原授权
+ok 16 - 背景丝印只显示所选区；艺术整人物须走原授权
   ---
-  duration_ms: 10.2659
+  duration_ms: 7.5289
   type: 'test'
   ...
 # Subtest: 图像处理数值与已采用色板保留各自用途
-ok 16 - 图像处理数值与已采用色板保留各自用途
+ok 17 - 图像处理数值与已采用色板保留各自用途
   ---
-  duration_ms: 2.4085
+  duration_ms: 2.9887
   type: 'test'
   ...
-1..16
-# tests 16
+1..17
+# tests 17
 # suites 0
-# pass 16
+# pass 17
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1292.8877
+# duration_ms 778.1612

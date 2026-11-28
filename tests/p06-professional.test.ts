@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {projectProfessionalBlock,resolveProfessionalClaims,type ProfessionalClaim} from '../src/background/p06-professional';
+import {projectProfessionalBlock,replaceProfessionalLeaf,resolveProfessionalClaims,type ProfessionalClaim} from '../src/background/p06-professional';
 import {compileOwner} from '../src/background/look-owners';
 import {blank,fromPreset,type Choice} from '../src/shared/configurator';
 import {workspaceParameterLibraries as libs} from '../src/shared/parameter-catalog';
@@ -66,6 +66,25 @@ test('原库画幅保留原生路由、单灯稳定实例和关闭层',()=>{
   const p=projectProfessionalBlock(lights,scope);assert.equal(p.status,'mapped',p.reason??'');
   assert.ok(p.fields.some(f=>f.key==='LH'&&f.instanceId==='light-r'));assert.ok(!p.fields.some(f=>f.instanceId==='off'));
   assert.equal(projectProfessionalBlock(ownerBlock('lighting',{...blank(),layers:[{...layer,instanceId:undefined}]}),scope).status,'opaque');
+});
+test('单叶手改保全完整/精简原包装；锁、多项、补充及破损包装分开拒绝',()=>{
+  const lib=libs.lighting,choice={...blank(),selections:{CR:['CR02']}};
+  const replacement='保留人物右颊暗部的层次。';
+  for(const compact of [false,true]){
+    const block=ownerBlock('lighting',choice,compact);
+    const wrapped=replaceProfessionalLeaf(block,replacement,scope)!;
+    assert.equal(wrapped,'人物光比：'+replacement+'\n'+lib.template.suffix);
+    assert.equal(replaceProfessionalLeaf(block,wrapped,scope),wrapped);
+    assert.equal(replaceProfessionalLeaf(block,'人物光比：'+replacement,scope),undefined);
+    assert.equal(replaceProfessionalLeaf(block,replacement+'\n另加一句',scope),undefined);
+    const locked={id:'lighting',version:8,config:{choice,preset:'',favorites:[],cards:false,compact,lockedVariables:['CR']}};
+    assert.equal(replaceProfessionalLeaf(block,replacement,scope,locked),undefined);
+  }
+  const supplemented=ownerBlock('lighting',{...choice,supplement:'服装明暗以原图为准。'});
+  assert.equal(replaceProfessionalLeaf(supplemented,replacement,scope),undefined);
+  const second=lib.variables.find(v=>v.id==='SD')!.options[0].id;
+  const multi=ownerBlock('lighting',{...choice,selections:{...choice.selections,SD:[second]}});
+  assert.equal(replaceProfessionalLeaf(multi,replacement,scope),undefined);
 });
 for(const owner of ['skin_surface','image_quality','female_body','photographic_color','makeup_styling','face_morphology','pose_expression','wardrobe_styling','scene_styling','visual_effects']){
   test('配置器实际采用块 '+owner,()=>{

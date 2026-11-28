@@ -135,7 +135,7 @@ function projectionFromLibrary(block:ParameterBlock,lib:Library,saved?:SavedPara
   const adopted=block.wardrobe?.choice??block.scene?.choice??block.lookChoice;
   if(block.wardrobe&&block.wardrobe.version!==wardrobeLibrary.version)throw Error('服装库采用版本已变化');
   if(block.libraryVersion&&block.libraryVersion!==lib.version)throw Error('专业库采用版本已变化');
-  if(block.name!==lib.name&&block.id!==SCENE_ID)throw Error('参数库名称与采用记录不符');
+  if(block.name!==lib.name)throw Error('参数库名称与采用记录不符');
   if(block.id===WARDROBE_ID&&!block.wardrobe||block.id===SCENE_ID&&!block.scene||
     block.id===VISUAL_EFFECTS_ID&&(!adopted||block.effectSceneBinding)||block.poseSceneTargets)
     throw Error('须由原配置器核对专属来源或场景绑定');
@@ -223,4 +223,34 @@ export function projectProfessionalBlock(block:ParameterBlock,scope:DraftScope,s
   }catch(error){
     return {...base,status:'opaque',reason:error instanceof Error?error.message:'专业采用记录不可核对'};
   }
+}
+
+/** Keep the owner template around a single edited option. A caller can keep an
+ * unrepresentable edit on screen, but must not feed it back as a parameter block. */
+export function replaceProfessionalLeaf(block:ParameterBlock,edited:string,scope:DraftScope,saved?:SavedParameters):string|undefined {
+  if(block.id!=='lighting'||scope.kind==='localEdit'||!edited.trim())return;
+  const choice=block.lookChoice;
+  if(!choice||choice.supplement?.trim()||choice.layers?.length||Object.keys(choice.custom_values).length||
+    Object.keys(choice.colors??{}).length||Object.values(choice.selections).filter(ids=>ids.length).length!==1)return;
+  const projection=projectProfessionalBlock(block,scope,saved);
+  if(projection.status!=='mapped'||projection.fields.length!==1)return;
+  const [field]=projection.fields;
+  if(field.locked||field.kind!=='discrete'||field.instanceId||field.optionIds?.length!==1)return;
+  const library=saved?.config.library??workspaceParameterLibraries.lighting;
+  const variable=library.variables.find(v=>v.id===field.key);
+  const option=variable?.options.find(o=>o.id===field.optionIds![0]);
+  if(!option||!variable)return;
+  const {prefix,suffix}=library.template;
+  const start=(prefix?prefix+'\n':'')+variable.name+'：';
+  const end=suffix?'\n'+suffix:'';
+  const wraps=(text:string)=>text.startsWith(start)&&text.endsWith(end);
+  if(![option.prompt,option.short_prompt].some(value=>value&&!/[\r\n]/.test(value)&&block.text===start+value+end))return;
+  if(wraps(edited)){
+    const value=edited.slice(start.length,end?edited.length-end.length:undefined);
+    return value.trim()&&!/[\r\n]/.test(value)?edited:undefined;
+  }
+  // The editor may supply just the replacement sentence. Partial or damaged
+  // templates and multi-line free text cannot be attributed to one leaf.
+  if(/[\r\n]/.test(edited)||edited.startsWith(start)||suffix&&edited.includes(suffix)||prefix&&edited.includes(prefix))return;
+  return start+edited+end;
 }
