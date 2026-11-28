@@ -1,0 +1,174 @@
+{
+  "launches": [
+    {
+      "phase": "old-baseline",
+      "sourceVersion": "0.1.67.4",
+      "testManifestVersion": "0.1.67.100",
+      "id": "njiggaadepdfngcneidcciogcaiacpnc",
+      "chromium": "148.0.7778.96",
+      "workerSha256": "83f8fa72a67db0f6320950e097f97b30936b1ed857abf3ed5db949276a6978ff",
+      "uiSha256": "dc3c53daa0d01fc088db9f0c94c12689e08712a7720996dfface02443be7ff03"
+    },
+    {
+      "phase": "candidate",
+      "sourceVersion": "0.1.67.4",
+      "testManifestVersion": "0.1.67.101",
+      "id": "njiggaadepdfngcneidcciogcaiacpnc",
+      "chromium": "148.0.7778.96",
+      "workerSha256": "8fc6921c69b03b3d47be38b625bfa6329f69226f21b87a38db890cab52d41911",
+      "uiSha256": "8805fc8c18371fbcc9fefec31c988a0b71e1e5a92c8d3494d31ac33b67d0f05f"
+    },
+    {
+      "phase": "old-rollback",
+      "sourceVersion": "0.1.67.4",
+      "testManifestVersion": "0.1.67.102",
+      "id": "njiggaadepdfngcneidcciogcaiacpnc",
+      "chromium": "148.0.7778.96",
+      "workerSha256": "83f8fa72a67db0f6320950e097f97b30936b1ed857abf3ed5db949276a6978ff",
+      "uiSha256": "dc3c53daa0d01fc088db9f0c94c12689e08712a7720996dfface02443be7ff03"
+    },
+    {
+      "phase": "candidate-return",
+      "sourceVersion": "0.1.67.4",
+      "testManifestVersion": "0.1.67.103",
+      "id": "njiggaadepdfngcneidcciogcaiacpnc",
+      "chromium": "148.0.7778.96",
+      "workerSha256": "8fc6921c69b03b3d47be38b625bfa6329f69226f21b87a38db890cab52d41911",
+      "uiSha256": "8805fc8c18371fbcc9fefec31c988a0b71e1e5a92c8d3494d31ac33b67d0f05f"
+    }
+  ],
+  "registrationStarts": [
+    "candidate",
+    "old-rollback",
+    "candidate-return"
+  ],
+  "cases": [
+    {
+      "fixture": "opaque",
+      "jsonBytesSha256": "509e9b31bd9d52f25093773455a0c1fa6e1835ecfb84ac400144d9fc5a503149",
+      "readsWrote": 0,
+      "sourceAndCopyExact": true
+    },
+    {
+      "fixture": "empty",
+      "jsonBytesSha256": "02dc873fd4e03206a999afae8b27897315d372db3f3d3ed27e683449863b097a",
+      "readsWrote": 0,
+      "sourceAndCopyExact": true
+    },
+    {
+      "fixture": "absent",
+      "jsonBytesSha256": "a2f5f845de6ae14c2f0d27236977a145e8e72728668ab963f8e3702d5b8665a2",
+      "readsWrote": 0,
+      "sourceAndCopyExact": true
+    },
+    {
+      "fixture": "historical",
+      "jsonBytesSha256": "c63fa1eaf61f1e904fc19c497662d3b25cb6926eb3f867639e6cb0be1c8b67f2",
+      "readsWrote": 0,
+      "sourceAndCopyExact": true
+    }
+  ],
+  "external": [],
+  "pageErrors": [],
+  "baseline": {
+    "unknownDropped": true,
+    "inputsExpanded": true
+  },
+  "concurrent": {
+    "documents": 2,
+    "expectedRevision": 0,
+    "successes": 1,
+    "staleRejected": 1,
+    "finalRevision": 1
+  },
+  "activation": [
+    {
+      "method": "mouse",
+      "events": [
+        [
+          "pointerdown",
+          true,
+          null
+        ],
+        [
+          "pointerup",
+          true,
+          null
+        ],
+        [
+          "click",
+          true,
+          null
+        ]
+      ],
+      "revision": 1,
+      "originalPreserved": true,
+      "staleRevisionRejected": true
+    },
+    {
+      "method": "Enter",
+      "events": [
+        [
+          "keydown",
+          true,
+          "Enter"
+        ],
+        [
+          "click",
+          true,
+          null
+        ]
+      ],
+      "revision": 1,
+      "originalPreserved": true,
+      "staleRevisionRejected": true
+    },
+    {
+      "method": "Space",
+      "events": [
+        [
+          "keydown",
+          true,
+          " "
+        ],
+        [
+          "click",
+          true,
+          null
+        ]
+      ],
+      "revision": 1,
+      "originalPreserved": true,
+      "staleRevisionRejected": true
+    }
+  ],
+  "workbench": {
+    "regularSaveBlocked": true,
+    "editSurvivedAbort": true,
+    "explicitSaveRevision": 1,
+    "copyReadAfterReload": true,
+    "donorUntouched": true
+  },
+  "history": {
+    "originalJob": "historical-job",
+    "originalCreation": "historical-creation",
+    "explicitOfflineRegeneration": "12a9d373-b9fe-4b62-a2d6-00ed6c1f3a13",
+    "inputsAbsent": true,
+    "missingSourceExcludedInPromptMode": true,
+    "referenceModeMissingAssetRejected": true
+  },
+  "abort": {
+    "afterPut": true,
+    "copyAbsent": true,
+    "originalExact": true,
+    "error": "副本保存事务已中断，请重新读取旧稿和副本后重试"
+  },
+  "fork": {
+    "sameSourceId": true,
+    "diverged": true,
+    "oldText": "独立项目乙\n",
+    "liveDigest": "6eb08d446799a3e2584f549b172ff42511798d0fd220704f4ee6e89aba9032ec",
+    "copyRevision": 1,
+    "overwriteRejected": true
+  }
+}
