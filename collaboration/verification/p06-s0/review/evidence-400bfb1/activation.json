@@ -1,0 +1,220 @@
+{
+  "revision": "400bfb1eadd90234e695c94fe3cf270e16c01f8a",
+  "baseline": "05decb897db999839a080b9d74c151b0b2b22ef6",
+  "browser": "148.0.7778.96",
+  "workers": {
+    "old": "83f8fa72a67db0f6320950e097f97b30936b1ed857abf3ed5db949276a6978ff",
+    "new": "94b9609162f69c80590ce1c772ce15775c76644462457592aaaef1e882523968"
+  },
+  "steps": {
+    "mouse": {
+      "oneUserActivation": true,
+      "tabs": 0,
+      "copyRevision": 1,
+      "physicalWrites": {
+        "attempted": 1,
+        "committed": 1
+      },
+      "operations": [
+        {
+          "op": "draft.legacy.saveCopy",
+          "ok": true
+        }
+      ],
+      "events": [
+        [
+          "pointerdown",
+          "BUTTON",
+          true,
+          null
+        ],
+        [
+          "focusout",
+          "TEXTAREA",
+          false,
+          null
+        ],
+        [
+          "pointerup",
+          "BUTTON",
+          true,
+          null
+        ],
+        [
+          "click",
+          "BUTTON",
+          true,
+          null
+        ],
+        [
+          "focusout",
+          "BUTTON",
+          true,
+          null
+        ]
+      ],
+      "originalUnchanged": true,
+      "bufferUnchanged": true
+    },
+    "enter": {
+      "oneUserActivation": true,
+      "tabs": 3,
+      "copyRevision": 1,
+      "physicalWrites": {
+        "attempted": 1,
+        "committed": 1
+      },
+      "operations": [
+        {
+          "op": "draft.save",
+          "ok": false
+        },
+        {
+          "op": "draft.legacy.saveCopy",
+          "ok": true
+        }
+      ],
+      "events": [
+        [
+          "keydown",
+          "TEXTAREA",
+          false,
+          "Tab"
+        ],
+        [
+          "focusout",
+          "TEXTAREA",
+          false,
+          null
+        ],
+        [
+          "keydown",
+          "BUTTON",
+          false,
+          "Tab"
+        ],
+        [
+          "focusout",
+          "BUTTON",
+          false,
+          null
+        ],
+        [
+          "keydown",
+          "SUMMARY",
+          false,
+          "Tab"
+        ],
+        [
+          "focusout",
+          "SUMMARY",
+          false,
+          null
+        ],
+        [
+          "keydown",
+          "BUTTON",
+          true,
+          "Enter"
+        ],
+        [
+          "click",
+          "BUTTON",
+          true,
+          null
+        ],
+        [
+          "focusout",
+          "BUTTON",
+          true,
+          null
+        ]
+      ],
+      "originalUnchanged": true,
+      "bufferUnchanged": true
+    },
+    "space": {
+      "oneUserActivation": true,
+      "tabs": 3,
+      "copyRevision": 1,
+      "physicalWrites": {
+        "attempted": 1,
+        "committed": 1
+      },
+      "operations": [
+        {
+          "op": "draft.save",
+          "ok": false
+        },
+        {
+          "op": "draft.legacy.saveCopy",
+          "ok": true
+        }
+      ],
+      "events": [
+        [
+          "keydown",
+          "TEXTAREA",
+          false,
+          "Tab"
+        ],
+        [
+          "focusout",
+          "TEXTAREA",
+          false,
+          null
+        ],
+        [
+          "keydown",
+          "BUTTON",
+          false,
+          "Tab"
+        ],
+        [
+          "focusout",
+          "BUTTON",
+          false,
+          null
+        ],
+        [
+          "keydown",
+          "SUMMARY",
+          false,
+          "Tab"
+        ],
+        [
+          "focusout",
+          "SUMMARY",
+          false,
+          null
+        ],
+        [
+          "keydown",
+          "BUTTON",
+          true,
+          " "
+        ],
+        [
+          "click",
+          "BUTTON",
+          true,
+          null
+        ],
+        [
+          "focusout",
+          "BUTTON",
+          true,
+          null
+        ]
+      ],
+      "originalUnchanged": true,
+      "bufferUnchanged": true
+    }
+  },
+  "outbound": [],
+  "errors": [],
+  "uiBundles": {
+    "new": "021955087e9fc87ed98aeff36e4108591e42e86d33dae34eaddcbb003775d7d2"
+  },
+  "status": "PASS"
+}

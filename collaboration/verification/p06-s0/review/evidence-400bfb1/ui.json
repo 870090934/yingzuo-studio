@@ -1,0 +1,115 @@
+{
+  "revision": "400bfb1eadd90234e695c94fe3cf270e16c01f8a",
+  "baseline": "05decb897db999839a080b9d74c151b0b2b22ef6",
+  "browser": "148.0.7778.96",
+  "workers": {
+    "old": "83f8fa72a67db0f6320950e097f97b30936b1ed857abf3ed5db949276a6978ff",
+    "new": "94b9609162f69c80590ce1c772ce15775c76644462457592aaaef1e882523968"
+  },
+  "steps": {
+    "oldSeed": {
+      "rawSha": "f1defe04d93afac4cd71901106706ed83dc7e05374432ab205c1643334240313",
+      "frozen": [
+        "dd5f5fe59d551b965b7148643e4ab83a1b2f6e7b850595c2bb6b097ea3437fbd",
+        "73cff9484100af0af9944a7564c207fa58ff3b654c92471e5e2bf4d2e435e2df"
+      ]
+    },
+    "uiAbort": {
+      "message": "副本保存事务已中断，请重新读取旧稿和副本后重试",
+      "bufferPreserved": true,
+      "afterNativePut": true,
+      "writesPersisted": false,
+      "frozen": [
+        "dd5f5fe59d551b965b7148643e4ab83a1b2f6e7b850595c2bb6b097ea3437fbd",
+        "73cff9484100af0af9944a7564c207fa58ff3b654c92471e5e2bf4d2e435e2df"
+      ]
+    },
+    "uiRetry": {
+      "originalDigest": "f4072946b89ee8ccb5c26d495f5e83323f0d45d335553c5b929b03f320d51522",
+      "copyDigest": "bf30eb271efabb612d46048d5c7b66e5d315ccd25a1763607680eb46d80003a1",
+      "revision": 1,
+      "explicitControl": true
+    },
+    "uiReopen": {
+      "showedOriginalAndCopy": true,
+      "editorRemainsOriginal": true,
+      "zeroWrite": true
+    },
+    "uiFork": {
+      "message": "原稿与副本已分叉，请分别查看两份正文。",
+      "threeBodies": true,
+      "saveControlAvailable": false,
+      "backgroundRejected": "旧稿与副本已分叉，保留两个版本",
+      "frozen": [
+        "dd5f5fe59d551b965b7148643e4ab83a1b2f6e7b850595c2bb6b097ea3437fbd",
+        "73cff9484100af0af9944a7564c207fa58ff3b654c92471e5e2bf4d2e435e2df"
+      ]
+    },
+    "absentAndCleared": {
+      "absent": {
+        "present": false,
+        "source": "unknown",
+        "hasPrompt": false,
+        "text": null,
+        "explicitlyCleared": false,
+        "hasInputs": false
+      },
+      "empty": {
+        "present": true,
+        "source": "unknown",
+        "hasPrompt": false,
+        "text": null,
+        "explicitlyCleared": false,
+        "hasInputs": false
+      },
+      "cleared": {
+        "present": true,
+        "source": "unknown",
+        "hasPrompt": true,
+        "text": "",
+        "explicitlyCleared": true,
+        "hasInputs": true
+      }
+    },
+    "existingLedger": {
+      "authority": "ledger",
+      "sourceRevision": 7,
+      "copyRevision": 1,
+      "legacySlotUnaffected": true
+    },
+    "normalSparse": {
+      "ok": true,
+      "response": null,
+      "actual": {
+        "inputs": {
+          "extraSourceIds": [],
+          "futureBit": {
+            "style": "s0"
+          },
+          "includePanelPrompt": false,
+          "recipe": true
+        },
+        "prompt": "手改不重写掩码",
+        "sourceId": "old-a"
+      }
+    },
+    "unsupported": {
+      "canCopy": false
+    },
+    "referenceProfileA": {
+      "untouched": true,
+      "noSidecar": true,
+      "frozen": [
+        "dd5f5fe59d551b965b7148643e4ab83a1b2f6e7b850595c2bb6b097ea3437fbd",
+        "73cff9484100af0af9944a7564c207fa58ff3b654c92471e5e2bf4d2e435e2df"
+      ]
+    }
+  },
+  "outbound": [],
+  "errors": [],
+  "uiBundles": {
+    "old": "dc3c53daa0d01fc088db9f0c94c12689e08712a7720996dfface02443be7ff03",
+    "new": "021955087e9fc87ed98aeff36e4108591e42e86d33dae34eaddcbb003775d7d2"
+  },
+  "status": "PASS"
+}
