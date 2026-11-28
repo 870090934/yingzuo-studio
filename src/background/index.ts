@@ -291,7 +291,9 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
    switch(q?.op){
     case 'cancelPreview':draftTargets.cancelPreview(document,q.previewId);return true;
     case 'list':return draftTargets.list();
-    case 'create':return drafts.serialize(()=>draftTargets.create(q.operationId,q.name,q.scope,q.sourceId,visit));
+    case 'create':
+     if(Object.keys(q).some(key=>!['op','operationId','name','scope','sourceId'].includes(key)))throw Error('INVALID_CREATE');
+     return drafts.serialize(()=>draftTargets.create(q.operationId,q.name,q.scope,q.sourceId,visit));
     case 'read':return draftTargets.read(q.target,document,visit);
     case 'output':return draftTargets.output(q.target,document,visit);
     case 'preview':return draftTargets.preview(q.target,q.change,document,visit);

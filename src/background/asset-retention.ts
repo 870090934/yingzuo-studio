@@ -2,6 +2,7 @@ import {retainsSeriesFinalAsset} from './series-final';
 import {requireArchivedReferenceIds} from '../shared/archived-references';
 import type {CharacterCard,Creation,GenerationInputs,IdentitySnapshot,Job,Preferences,Snapshot,WorkbenchDraft} from '../shared/types';
 import {categoryCatalogPrefix,type CategoryImageMeta,type CategoryMaterial} from './category-reverse-actions';
+import {compatibilityDrafts,legacyCopyKey} from './legacy-draft-copy';
 import {lookDraftId,type Ledger} from './look-draft';
 import type {Store} from './store';
 
@@ -72,8 +73,10 @@ export async function prepareAssetPurge(db:Store,id:string,legacy:DraftContext):
    const authority=rows.find(row=>row.id===lookDraftId);
    const context=authority?authority.value as Ledger:legacy;
    if(!context?.prefs?.quick)throw stale();
-   boundPreparationJobs=new Set(Object.values(context.draft?.preparationJobs??{}));
-   if(context.draft?.sourceId===id||inputsUse(context.draft?.inputs,id)||
+   const drafts=compatibilityDrafts(rows.find(row=>row.id===legacyCopyKey)?.value);
+   if(context.draft)drafts.push(context.draft);
+   boundPreparationJobs=new Set(drafts.flatMap(draft=>Object.values(draft.preparationJobs??{})));
+   if(drafts.some(draft=>draft.sourceId===id||inputsUse(draft.inputs,id))||
       inputsUse(context.prefs.quick.inputs,id)||context.prefs.quick.modificationReferences?.some(ref=>ref.assetId===id)||
       rows.some(row=>row.id.startsWith('p06:s1:draft:')&&(row.value as {sourceId?:string})?.sourceId===id)||
       retainedByClassified(rows,id)||retainsSeriesFinalAsset(rows,id))throw retained();

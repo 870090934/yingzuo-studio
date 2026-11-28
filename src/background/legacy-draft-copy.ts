@@ -17,6 +17,12 @@ function storedCopy(value:unknown):Copy|undefined {
  return copy;
 }
 
+// Both the fork and its original base remain readable after the live draft changes.
+export function compatibilityDrafts(value:unknown):WorkbenchDraft[]{
+ const copy=storedCopy(value);
+ return copy?[copy.draft,...(copy.base.draft?[copy.base.draft]:[])]:[];
+}
+
 // Unlike JSON.stringify alone, distinguish absent keys from present undefined in IDB.
 function encode(value:unknown):unknown {
  if(value===undefined)return ['undefined'];
