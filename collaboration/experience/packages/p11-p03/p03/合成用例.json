@@ -1215,5 +1215,97 @@
         "仅呈已有正文，历史结构缺失"
       ]
     }
+  ],
+  "reviewCases": [
+    {
+      "id": "R01",
+      "matrix": "23",
+      "object": "overall/O1/r1",
+      "purpose": "view",
+      "given": "localPreview，无独立正文复制决定",
+      "expect": "显示获准原文；点击受控复制由宿主拒绝，响应无 text/editedCopies，剪贴板仍为哨兵",
+      "title": "原文仅可看",
+      "status": "NOT_RUN_PRODUCT"
+    },
+    {
+      "id": "R02",
+      "matrix": "23",
+      "object": "overall/O1/r1",
+      "purpose": "copy",
+      "given": "宿主明确许可该版原文，另有已保存 r2",
+      "expect": "只回原文一次；无 r2 或追溯正文，剪贴板等于获准 r1",
+      "title": "只复制原文",
+      "status": "NOT_RUN_PRODUCT"
+    },
+    {
+      "id": "R03",
+      "matrix": "18",
+      "object": "overall/O1/r2",
+      "purpose": "copy",
+      "given": "许可已保存 r2；r1、r3 和未保存临时稿未授权",
+      "expect": "只回 r2；切到其它版本发起复制均拒绝，剪贴板不变",
+      "title": "只复制编辑副本",
+      "status": "NOT_RUN_PRODUCT"
+    },
+    {
+      "id": "R04",
+      "matrix": "23",
+      "object": "overall/O1/r2",
+      "purpose": "copy",
+      "given": "显示时有权，点击前撤回或授权过期",
+      "expect": "拒绝重读，剪贴板仍为哨兵；禁止以缓存或保存回执替代",
+      "title": "查看后撤权",
+      "status": "NOT_RUN_PRODUCT"
+    },
+    {
+      "id": "R05",
+      "matrix": "12",
+      "object": "O2/r1/A1",
+      "purpose": "view,copy,save-with-asset",
+      "given": "原指令只可看；真实发送段只可复制；返回描述只可随图保存。另给所需源/图片查看与入库权",
+      "expect": "查看仅原指令；指定复制仅发送段；确认保存仅含返回描述，三段各用独特合成标记。资产重读仍须当前用途许可",
+      "title": "三段三用途",
+      "status": "NOT_RUN_PRODUCT"
+    },
+    {
+      "id": "R06",
+      "matrix": "12",
+      "object": "O2/r1/A2",
+      "purpose": "copy",
+      "given": "只有 A1 的确证发送标记，A2 无发送证据且描述未返回",
+      "expect": "A2 发送不可证，描述未返回；旧档缺三段显示未记录。无剪贴板写、无新尝试",
+      "title": "线上下文不全",
+      "status": "NOT_RUN_PRODUCT"
+    },
+    {
+      "id": "R07",
+      "matrix": "12",
+      "object": "wardrobe/O2/r1",
+      "purpose": "copy,save-with-asset",
+      "given": "两轨同组；图片允许入库；分类文字或编辑副本含受限指令标记，无该用途的安全投影",
+      "expect": "不得原样回显、复制或夹带入图片侧车；合法图及独立获准段可按原处置保存",
+      "title": "分类正文与敏感追溯",
+      "status": "NOT_RUN_PRODUCT"
+    },
+    {
+      "id": "R08",
+      "matrix": "05",
+      "object": "synthetic-source / recipe-v7",
+      "purpose": "read/check",
+      "given": "先沿原加工仅反推得到 jobs[J]，记录原尝试；再仅开分类整体；故意同图同文",
+      "expect": "普通 Job 可读原档；分类这一步 jobs 增量0，一个 overall/text、零分类；原号定位自己的批次和尝试，普通 Job 记录不变",
+      "title": "普通 Job 与分类整体对照",
+      "status": "NOT_RUN_PRODUCT"
+    },
+    {
+      "id": "R09",
+      "matrix": "05",
+      "object": "J / batch-B / op-C",
+      "purpose": "query-operation/checkPreparation",
+      "given": "跨用普通 ID 与分类操作号；合成 charged=1 本地单位，普通原 Job 费用字段缺省",
+      "expect": "不认领另一命名空间回执；无新 Job/尝试，普通费用未知，合成数独立列示；不得推断实扣或免费",
+      "title": "错号与费用",
+      "status": "NOT_RUN_PRODUCT"
+    }
   ]
 }

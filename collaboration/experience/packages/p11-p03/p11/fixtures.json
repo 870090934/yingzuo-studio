@@ -294,6 +294,7 @@
         "viewId": "front"
       },
       "target": {
+        "scope": "single",
         "draftId": "draft_A",
         "expectedRevision": 7,
         "slot": "source"
@@ -305,7 +306,7 @@
       "schemaVersion": 1,
       "operationId": "ext_01",
       "receiptId": "receipt_01",
-      "intentDigest": "c4ff3cb630612f4a3f6a4415e32b956a57ac2dae91c9c535cd93e7996ef897f5",
+      "intentDigest": "c50f8c8777a43c0b5990e1e91904ee4bd692f950916e406b1e90bfcfe5dbf576",
       "key": {
         "sourceId": "fixture_a",
         "collection": "scene",
@@ -315,6 +316,7 @@
         "viewId": "front"
       },
       "target": {
+        "scope": "single",
         "draftId": "draft_A",
         "expectedRevision": 7,
         "slot": "source"
@@ -327,10 +329,348 @@
         "use": "local_freeze",
         "grantRevision": 2,
         "evidenceId": "synthetic-e1"
+      },
+      "sendIsolation": {
+        "previous": {
+          "assetId": "asset_source_old",
+          "wasSelected": true,
+          "clearedApprovalIds": [
+            "send_approve_old"
+          ]
+        },
+        "newImageSelected": false,
+        "newImageApproval": "none"
       }
     },
     "receiptExampleNote": "夹具对 JSON 递归按键排序、UTF-8 紧凑序列化，再算 SHA-256。正式宿主的摘要规则需与原作业／收据协议对齐。",
-    "negativeRedirect": "https://redirect-fixture.invalid/content.png"
+    "negativeRedirect": "https://redirect-fixture.invalid/content.png",
+    "sendIsolationScenarios": {
+      "localOnly": {
+        "before": {
+          "draftId": "draft_A",
+          "scope": "single",
+          "revision": 7,
+          "sourceId": "asset_source_old",
+          "inputs": {
+            "source": true,
+            "white": true,
+            "whiteId": "asset_white_stays",
+            "identity": true
+          },
+          "independentReferenceIds": [
+            "asset_white_stays",
+            "asset_identity_stays"
+          ],
+          "activeApprovalIds": [
+            "send_approve_old",
+            "send_approve_white",
+            "send_approve_person"
+          ],
+          "outputSelection": [
+            "white"
+          ]
+        },
+        "after": {
+          "draftId": "draft_A",
+          "scope": "single",
+          "revision": 8,
+          "sourceId": "asset_external_1",
+          "inputs": {
+            "source": false,
+            "white": true,
+            "whiteId": "asset_white_stays",
+            "identity": true
+          },
+          "independentReferenceIds": [
+            "asset_white_stays",
+            "asset_identity_stays"
+          ],
+          "activeApprovalIds": [
+            "send_approve_white",
+            "send_approve_person"
+          ],
+          "outputSelection": [
+            "white"
+          ],
+          "externalModelSendPermission": "unknown"
+        },
+        "receipt": "receipt_01",
+        "oldArchivedTask": {
+          "jobId": "job_already_frozen",
+          "frozenAttachmentIds": [
+            "asset_source_old",
+            "asset_white_stays",
+            "asset_identity_stays"
+          ],
+          "approvalIdAtFreeze": "send_approve_old"
+        },
+        "executionRunsAreIndependent": true,
+        "runs": [
+          {
+            "entry": "生成",
+            "result": "accepted",
+            "newJobs": 1,
+            "adapterDispatches": 1,
+            "stages": [
+              {
+                "phase": "generation",
+                "freezeAssetIds": [
+                  "asset_white_stays",
+                  "asset_identity_stays"
+                ],
+                "requestAttachmentIds": [
+                  "asset_white_stays",
+                  "asset_identity_stays"
+                ]
+              }
+            ]
+          },
+          {
+            "entry": "确认输出",
+            "result": "blocked",
+            "newJobs": 0,
+            "adapterDispatches": 0,
+            "stages": [],
+            "reason": "CURRENT_SOURCE_SEND_NOT_AUTHORIZED",
+            "missing": [
+              "explicitSelection",
+              "model_send"
+            ],
+            "frozenJobIds": []
+          },
+          {
+            "entry": "一键生成",
+            "result": "blocked",
+            "newJobs": 0,
+            "adapterDispatches": 0,
+            "stages": [],
+            "reason": "CURRENT_SOURCE_SEND_NOT_AUTHORIZED",
+            "missing": [
+              "explicitSelection",
+              "model_send"
+            ],
+            "frozenJobIds": []
+          }
+        ]
+      },
+      "reauthorized": {
+        "usesSameLocalReceipt": true,
+        "currentDraft": {
+          "revision": 9,
+          "sourceId": "asset_external_1",
+          "sourceSelected": true,
+          "otherReferenceIds": [
+            "asset_white_stays",
+            "asset_identity_stays"
+          ]
+        },
+        "hostGrant": {
+          "assetId": "asset_external_1",
+          "externalKey": {
+            "sourceId": "fixture_a",
+            "collection": "scene",
+            "entryId": "entry_1",
+            "catalogVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "adapterVersion": "fixture.1",
+            "viewId": "front"
+          },
+          "contentSha256": "dbe8e6e4c8afba71ebad755e2ac7b33ab0518a3ac9d39bfbc04a490ca904f457",
+          "target": {
+            "scope": "single",
+            "draftId": "draft_A",
+            "revision": 9,
+            "slot": "source"
+          },
+          "purpose": "source",
+          "use": "model_send",
+          "status": "allowed",
+          "grantRevision": 3,
+          "evidenceId": "synthetic-send-e3",
+          "explicitUserEventId": "select_send_new",
+          "approvalId": "send_approve_new"
+        },
+        "executionRunsAreIndependent": true,
+        "runs": [
+          {
+            "entry": "生成",
+            "result": "accepted",
+            "newJobs": 1,
+            "adapterDispatches": 1,
+            "stages": [
+              {
+                "phase": "generation",
+                "freezeAssetIds": [
+                  "asset_external_1",
+                  "asset_white_stays",
+                  "asset_identity_stays"
+                ],
+                "requestAttachmentIds": [
+                  "asset_external_1",
+                  "asset_white_stays",
+                  "asset_identity_stays"
+                ]
+              }
+            ]
+          },
+          {
+            "entry": "确认输出",
+            "result": "accepted",
+            "newJobs": 1,
+            "adapterDispatches": 1,
+            "stages": [
+              {
+                "phase": "preparation",
+                "freezeAssetIds": [
+                  "asset_external_1"
+                ],
+                "requestAttachmentIds": [
+                  "asset_external_1"
+                ]
+              }
+            ]
+          },
+          {
+            "entry": "一键生成",
+            "result": "accepted",
+            "newJobs": 2,
+            "adapterDispatches": 2,
+            "stages": [
+              {
+                "phase": "preparation",
+                "freezeAssetIds": [
+                  "asset_external_1"
+                ],
+                "requestAttachmentIds": [
+                  "asset_external_1"
+                ]
+              },
+              {
+                "phase": "generation",
+                "freezeAssetIds": [
+                  "asset_external_1",
+                  "asset_identity_stays",
+                  "asset_white_from_this_pipeline"
+                ],
+                "requestAttachmentIds": [
+                  "asset_external_1",
+                  "asset_identity_stays",
+                  "asset_white_from_this_pipeline"
+                ]
+              }
+            ]
+          }
+        ],
+        "revokedBeforeEnqueue": {
+          "reason": "CURRENT_SOURCE_SEND_NOT_AUTHORIZED",
+          "newJobs": 0,
+          "adapterDispatches": 0,
+          "fallbackAssetIds": []
+        },
+        "revokedAfterFreezeBeforeDispatch": {
+          "existingJobId": "job_frozen_new",
+          "newJobs": 0,
+          "adapterDispatches": 0,
+          "newAttemptIds": [],
+          "fallbackAssetIds": []
+        }
+      },
+      "coupled": {
+        "before": {
+          "draftId": "draft_A",
+          "scope": "single",
+          "revision": 7,
+          "sourceId": "asset_source_old",
+          "inputs": {
+            "source": true,
+            "white": true,
+            "whiteId": "asset_white_stays",
+            "identity": true,
+            "extraSourceIds": [
+              "asset_sample_must_stay"
+            ]
+          },
+          "independentReferenceIds": [
+            "asset_white_stays",
+            "asset_identity_stays"
+          ],
+          "activeApprovalIds": [
+            "send_approve_old",
+            "send_approve_white",
+            "send_approve_person"
+          ],
+          "outputSelection": [
+            "white"
+          ],
+          "independentlyIsolatable": false
+        },
+        "refusal": "SEND_ISOLATION_UNAVAILABLE",
+        "after": "identical-to-before",
+        "approvalAndSelectionUpdates": 0,
+        "durableDelta": {
+          "assetRows": 0,
+          "imageRows": 0,
+          "sourceRelations": 0,
+          "draftUpdates": 0,
+          "receipts": 0,
+          "dispatches": 0
+        }
+      }
+    },
+    "x3SingleVsBatch": {
+      "byteIdentity": "dbe8e6e4c8afba71ebad755e2ac7b33ab0518a3ac9d39bfbc04a490ca904f457",
+      "intentA": {
+        "operationId": "ext_01",
+        "key": {
+          "sourceId": "fixture_a",
+          "collection": "scene",
+          "entryId": "entry_1",
+          "catalogVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "adapterVersion": "fixture.1",
+          "viewId": "front"
+        },
+        "targetRevision": 7,
+        "localFreeze": "allowed",
+        "committedRevision": 8,
+        "assetId": "asset_external_1",
+        "receiptId": "receipt_01"
+      },
+      "intentB": {
+        "operationId": "ext_02",
+        "key": {
+          "sourceId": "fixture_a",
+          "collection": "scene",
+          "entryId": "entry_1",
+          "catalogVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "adapterVersion": "fixture.1",
+          "viewId": "side"
+        },
+        "targetRevision": 8,
+        "localFreeze": "revokedAfterIndependentPreview",
+        "expectPreservedAssetId": "asset_external_1",
+        "expectPreservedReceiptId": "receipt_01",
+        "expectDraftRevision": 8,
+        "ownDurableDelta": {
+          "assetRows": 0,
+          "imageRows": 0,
+          "sourceRelations": 0,
+          "draftUpdates": 0,
+          "receipts": 0,
+          "dispatches": 0
+        }
+      },
+      "distinctRights": true,
+      "groupRequest": {
+        "support": "BLOCKED_MAPPING",
+        "durableDelta": {
+          "assetRows": 0,
+          "imageRows": 0,
+          "sourceRelations": 0,
+          "draftUpdates": 0,
+          "receipts": 0,
+          "dispatches": 0
+        }
+      }
+    }
   },
   "cases": {
     "L-01": {
@@ -362,8 +702,8 @@
       "assert": "未经权限投影的分类项不可返回或影响命中/分页；无图、写入、发任务。此项现源码仍需核差或补接。"
     },
     "G-02": {
-      "condition": "用无 actualReferenceIds 的旧作品形状替换 work_old，另用 [] 对照",
-      "assert": "缺字段时读为未知，涉及永久清理安全拒绝并事务零写；显式空列表独立解释。需组合用例和可识别错误。"
+      "condition": "对照实际 Store 中作品的缺字段、显式空、非法类型和有效引用。缺字段需包含与待清图片无关的旧作品。",
+      "assert": "未知与非法使用稳定、可解释的不同拒绝码且库零写，历史读取按权限保留。明确空数组通过本闭包条件；合法非空继续保护引用。"
     },
     "G-03": {
       "condition": "用 P06 持久草稿草案额外参考替换其主 sourceId，同权威稿已有引用对照",
@@ -382,7 +722,7 @@
       "assert": "有效范围按分类同页，失配或缺授权不发现结果；零媒体和模型调用。"
     },
     "E-02": {
-      "condition": "按 intentExample 选择确切前视，用合成 PNG 的真实 MIME、解码和哈希冻结",
+      "condition": "正式单稿 source 原先已选且有发送批准。按 intentExample 选择只获本地冻结的前视，并以真实 PNG 挂载。",
       "durableDelta": {
         "assetRows": 1,
         "imageRows": 1,
@@ -391,7 +731,7 @@
         "receipts": 1,
         "dispatches": 0
       },
-      "assert": "同事务看到一组新对象及修订 8；模型发送仍未知而阻断。"
+      "assert": "原发送选择与当前可用旧批准清除，保存新 ID 但发送未选/未批准。其他已选来源和旧冻结保留。读回权威稿、挂载收据、三入口冻结附件和本地适配器请求，证明后续均无新图。"
     },
     "E-03": {
       "condition": "本地许可缺失或撤回；比较精确视角与另一来源同字节；成人或分级未知",
@@ -465,6 +805,176 @@
         "dispatches": 0
       },
       "assert": "限域读取净化并拒绝无权对象，声明/字段不能授权，零文件读写和派发。"
+    },
+    "E-09": {
+      "condition": "按 x3SingleVsBatch 对同字节两个视角独立预检、独立确认。A 已成功，B 复核时撤权。另尝试一次多图组请求。",
+      "assert": "B 自身零写，A 原资产/授权/收据继续有效；组请求整笔阻断，B 的失败不回滚 A。",
+      "durableDelta": {
+        "assetRows": 0,
+        "imageRows": 0,
+        "sourceRelations": 0,
+        "draftUpdates": 0,
+        "receipts": 0,
+        "dispatches": 0
+      }
+    },
+    "E-10": {
+      "condition": "同一新图另获当前 model_send 且用户明确勾选，三入口分别在隔离副本派发；随后在入队前或冻结后模拟撤权。",
+      "assert": "权限与 ID/视角/摘要/权威稿修订/用途绑定；按每阶段捕获实际附件。撤权不派发，不重用旧批准或改用旧图；本地挂载收据保持原发送关闭事实。"
+    },
+    "E-11": {
+      "condition": "原 source 开关也控制必须照原样参送的附加样片，真实宿主无独立参与映射。",
+      "assert": "SEND_ISOLATION_UNAVAILABLE，草稿、已选其他源、旧批准、资产和字节均零写。",
+      "durableDelta": {
+        "assetRows": 0,
+        "imageRows": 0,
+        "sourceRelations": 0,
+        "draftUpdates": 0,
+        "receipts": 0,
+        "dispatches": 0
+      }
+    },
+    "G-04": {
+      "condition": "用相同已知合成图片生成有效 v1/v2 ZIP，分别构造缺字段、显式空、格式错误和有效非空的清单；并对照 v3 与不识别 v3 的旧读端。",
+      "assert": "按 legacyArchivedReferences.zipFixtures 分别独立核 readBackup、keep/copy 和旧本地库导出，不作隐式空值或部分恢复。坏形状及旧读端不支持时原 ZIP 摘要与目标库零变化，保留原件并仅以可读的有效旧格式在隔离副本回退。"
+    }
+  },
+  "legacyArchivedReferences": {
+    "proposedCodes": true,
+    "before": {
+      "purgeTargetId": "asset_free",
+      "existingLegacyWorkId": "work_old",
+      "storedImageAssetIds": [
+        "asset_free",
+        "asset_formal_old"
+      ],
+      "targetDraftRevision": 7,
+      "targetReceiptIds": [
+        "receipt_original"
+      ],
+      "targetPreferencesDigest": "fixture-local-pref",
+      "dispatches": 0
+    },
+    "rowVariants": [
+      {
+        "state": "missing",
+        "patch": {
+          "remove": "actualReferenceIds"
+        },
+        "historyRelation": "unknown",
+        "purge": "ARCHIVED_REFERENCES_UNKNOWN",
+        "readZip": "BACKUP_ARCHIVED_REFERENCES_UNKNOWN",
+        "exportZip": "BACKUP_ARCHIVED_REFERENCES_UNKNOWN",
+        "keepCopyWrites": 0
+      },
+      {
+        "state": "empty",
+        "patch": {
+          "actualReferenceIds": []
+        },
+        "historyRelation": "known-empty",
+        "purge": "delete-free-asset-when-other-guards-pass",
+        "readZip": "accepted",
+        "exportZip": "accepted",
+        "keepCopyWrites": "normal-only"
+      },
+      {
+        "state": "null",
+        "patch": {
+          "actualReferenceIds": null
+        },
+        "historyRelation": "unknown",
+        "purge": "ARCHIVED_REFERENCES_INVALID",
+        "readZip": "BACKUP_ARCHIVED_REFERENCES_INVALID",
+        "exportZip": "BACKUP_ARCHIVED_REFERENCES_INVALID",
+        "keepCopyWrites": 0
+      },
+      {
+        "state": "notArray",
+        "patch": {
+          "actualReferenceIds": "asset_free"
+        },
+        "historyRelation": "unknown",
+        "purge": "ARCHIVED_REFERENCES_INVALID",
+        "readZip": "BACKUP_ARCHIVED_REFERENCES_INVALID",
+        "exportZip": "BACKUP_ARCHIVED_REFERENCES_INVALID",
+        "keepCopyWrites": 0
+      },
+      {
+        "state": "invalidMember",
+        "patch": {
+          "actualReferenceIds": [
+            42
+          ]
+        },
+        "historyRelation": "unknown",
+        "purge": "ARCHIVED_REFERENCES_INVALID",
+        "readZip": "BACKUP_ARCHIVED_REFERENCES_INVALID",
+        "exportZip": "BACKUP_ARCHIVED_REFERENCES_INVALID",
+        "keepCopyWrites": 0
+      },
+      {
+        "state": "validNonempty",
+        "patch": {
+          "actualReferenceIds": [
+            "asset_free"
+          ]
+        },
+        "historyRelation": "known-reference",
+        "purge": "original-reference-protection",
+        "readZip": "accepted-if-closure-complete",
+        "exportZip": "accepted-if-closure-complete",
+        "keepCopyWrites": "normal-remap-only"
+      }
+    ],
+    "zipFixtures": {
+      "makeInMemoryOnly": true,
+      "separateSameBaselineRuns": true,
+      "manifestVariants": [
+        "missing",
+        "empty",
+        "null",
+        "notArray",
+        "invalidMember",
+        "validNonempty"
+      ],
+      "legacyFormats": [
+        1,
+        2
+      ],
+      "currentFormats": [
+        1,
+        2,
+        3
+      ],
+      "validationEntries": [
+        "readBackup",
+        "importBackup:keep",
+        "importBackup:copy",
+        "exportBackup"
+      ],
+      "onRejectedCompare": [
+        "inputZipSha256",
+        "assets",
+        "imagesAndContentSha256",
+        "jobs",
+        "creations",
+        "cards",
+        "metaAndReceipts",
+        "draftRevision",
+        "prefs",
+        "dispatches"
+      ],
+      "fallback": {
+        "olderReaderV3": "unsupported-format-zero-write",
+        "restoreUsing": "separately-preserved-valid-v1-v2-on-isolated-copy",
+        "ifNoCompatibleArchive": "read-only-review-no-restore",
+        "retainUnmodified": [
+          "v3",
+          "unknown-or-invalid-original",
+          "pre-restore-target-copy"
+        ]
+      }
     }
   }
 }

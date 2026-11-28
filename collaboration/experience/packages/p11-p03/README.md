@@ -17,3 +17,7 @@ Windows、Node 24.16.0，使用同依赖的隔离工作树。在本包根仓库�
 $cases = 'asset-retention','asset-intake','asset-access','backup','series-final-backup','category-reverse-preview','category-reverse-actions','category-reverse-runtime','category-reverse-professional','professional-reverse-protocol','professional-reverse-jobs','professional-reverse-adoption' | ForEach-Object { "tests/$_.test.ts" }
 node ./node_modules/tsx/dist/cli.mjs --test --test-reporter=tap --test-concurrency=1 @cases
 ```
+
+## 建议给负责人的第一项授权
+
+先授权 P11 L2 的旧作品引用与回退保护，只使用合成旧档。其验收要比较引用字段明确为空、缺失和类型错误三种形状，读回删除及 ZIP 导入前后的资产、字节、引用和原归档，批准范围以独审逐片结论为准。通过后再以 L1 混合引用组合回归收口。P03 A 的既有入口和 B 的隔离分轨回归可以独立安排；涉及跨模块保存、参考、发送及复制的动作先满足 P11 的对应访问条件。真实外图与远端供应商另设授权，不影响本地切片顺序。

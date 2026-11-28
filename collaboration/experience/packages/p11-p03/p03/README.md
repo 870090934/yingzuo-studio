@@ -1,6 +1,6 @@
 # P03 分类反推与结果收录配置包
 
-**准入建议**：沿用现有面板、独立工作台 RPC、IndexedDB 批次和分类处置入口。原样产品可做选择、预检及有权历史读取；生产分类模型尚无注册适配器。离线夹具已证明真实任务持久化和分轨恢复。正式供应商派发与结算、VIKO 现用配方的十二栏对应、结构历史批量收录应分别验收。
+**准入建议**：沿用现有面板、独立工作台 RPC、IndexedDB 批次和分类处置入口。原样产品可做选择、预检及有权历史读取；生产分类模型尚无注册适配器。离线夹具已证明分类批次与尝试持久化及分轨恢复。正文及编辑副本的独立复制权限待补。两种执行身份及字段权限见[正文权限与两类回执](正文权限与两类回执.md)。正式供应商派发与结算、VIKO 现用配方的十二栏对应、结构历史批量收录应分别验收。
 
 基线为统一后端 `0c1ff523a9f31a22a1efc98f4a6bc7fc9dd5f5e2`，产品行为 `31351a7de0aeb8652dac9d379c00729428c357ee`。本包只做源码、历史证据和合成用例的静态核对。下文“已证”均有以前的固定测试或浏览器记录；本轮没有运行产品。源码链接相对于本包所在仓库。
 
@@ -35,7 +35,7 @@
 | 取消、局部失败和重试 | queued 可取消，running/pendingCheck 只记意图。仅对该轨最后一个 failed/cancelled 尝试做 preview-retry-one，绑定 previousAttemptId、callId、childId、track；retry-one 携新预检摘要和原操作号。有效重试新增一条独立尝试；已成图 ID、字节、旧计量保持。 | 成功或未知禁止补发。同一联合付费调用若不能单独重试，只核对并保留成功轨；当前宿主只覆盖独立合成调用。远端任务 ID、取消竞争、晚到终态、失败仍计费均待实账证明。[任务界面](../../../../../src/ui/category-reverse/CategoryReverseRuns.tsx) · [既有浏览器记录](../../../../verification/category-reverse-panel/evidence/actions-browser.json) |
 | 分类保存及采用 | discover-actions(outputId,outputRevision) 先读权威目标。preview-actions(rows) → confirm-actions(previewId,previewDigest,operationId)。每行有 outputSetId/outputId/outputRevision/track，三布尔 saveAsset/referenceImage/adoptParameters 可独立选择。图保存与文字保存分别授权；专业参数只写实际草稿字段，经明确确认。撤销走 preview-undo-actions(receiptId,actionIds) → undo-actions，按具体变更组及后继版本复验。 | 保存默认选中可关闭，确认前不入库。首次图片“仅引用”缺持久隐藏宿主时须先保存或同批显式保存；不自动打开模型发送。已勾发送槽位换另一图须先处理原发送选择。无映射文字保原文；同值共同变更不可拆撤销，already-present 不回滚既有值。旧 Chrome 草稿无法跨存储原子写时阻断组合。[动作类型](../../../../../src/shared/category-reverse-actions.ts) · [目标/收据测试](../../../../../tests/category-reverse-actions.test.ts) |
 | 结果行和资产详情 | output-read 要求来源、输出及修订一致。原始指令 originalInstruction、确证发出的 submittedPrompt、可选实际返回 returnedDescription 按同一 attempt 与用途投影。素材详情走 asset-trace，保存、查看、复制的权利分别复核。 | 旧档显示 legacy-missing，未返回、不可证、受限分别显示；不得重编旧模板或补调模型。原图导出、模型发送与 localPreview 分开。来源撤回、权限过期/变化须拒绝相应用途。[三段投影](../../../../../src/shared/category-reverse-preview.ts) · [共享查看组件](../../../../../src/ui/category-reverse/CategoryTraceView.tsx) |
-| 整体反推 | 单独子项 overall/text 复用原 reverse 配方与变量生成指令，记录冻结来源、配方名/ID/修订。save-overall(outputId,baseResultRevision,editedText,operationId) 保存版本副本。preview-apply-overall / apply-overall 才写同源画面配方正文；preview-undo-overall / undo-overall 按原收据、版本、目标与当前后值撤销。 | 浏览、放大、复制和保存副本不写工作台；不走分类三动作。新 P06 稳定稿不能只凭同 sourceId 冒认旧 Look 草稿；若要互通须明确真实 draftId/scope/修订、批准与回执。原结果仍留历史。[整体实现](../../../../../src/background/category-reverse-overall.ts) · [正常工作台操作](../../../../../src/ui/category-reverse/CategoryOverallResult.tsx) |
+| 整体反推 | 单独子项 overall/text 复用原 reverse 配方与变量生成指令，记录冻结来源、配方名/ID/修订。save-overall(outputId,baseResultRevision,editedText,operationId) 保存版本副本。preview-apply-overall / apply-overall 才写同源画面配方正文；preview-undo-overall / undo-overall 按原收据、版本、目标与当前后值撤销。 | 浏览、放大及保存副本不写工作台。现有复制动作未独立授权原文或指定副本，暂缓准入；不走分类三动作。新 P06 稳定稿不能只凭同 sourceId 冒认旧 Look 草稿；若要互通须明确真实 draftId/scope/修订、批准与回执。原结果仍留历史。[整体实现](../../../../../src/background/category-reverse-overall.ts) · [正常工作台操作](../../../../../src/ui/category-reverse/CategoryOverallResult.tsx) |
 
 ## VIKO 历史、收录与旧档回退
 
@@ -51,7 +51,7 @@
 | --- | --- |
 | A 入口、十类配置与只读历史 | 直接复用受信入口、四来源和逐类覆盖，按原 P03-01/02 验仅整体零分类、跨源不串记录、已确认与未执行分开。无有效结果可明确显示空态。 |
 | B 分轨与预算 | 先复验离线批次的原号恢复及独立重试，再逐模型登记能力、报价、调用与费用域；先有每类正负样本、按次交接和分轨结算证据，才开放对应生产行。 |
-| C 保存、参考、专业采用 | 与 P11 共享 grant 和材料/关系记录，依赖资产保存事务、目标槽及字段白名单。分别覆盖撤权、回收、锁/冲突、两窗同号/异号、精确撤销及 ZIP 回退，再放对应动作。 |
-| D 整体与旧结构 | 先保留原 Job 只读、单项摘录和独立整体正文采用。获准取得模板及同次脱敏历史后核十二栏，再另审批量收录及更细的采用目标；只读历史零新增任务。 |
+| C 保存、参考、专业采用 | 与 P11 共享 grant 和材料/关系记录，依赖资产保存事务、目标槽及字段白名单。分类正文的逐版本复制与随材披露待宿主按用途验证。分别覆盖撤权、回收、锁/冲突、两窗同号/异号、精确撤销及 ZIP 回退，再放对应动作。 |
+| D 整体与旧结构 | 先保留原 Job 只读、单项摘录和分类整体正文的明确采用。原 Job 与批次 overall/text 各按原号核对。整体原文和编辑副本的受控复制待独立权限正反例通过。获准取得模板及同次脱敏历史后核十二栏，再另审批量收录及更细的采用目标；只读历史零新增任务。 |
 
 本包没有新的模型、报价、数据迁移或业务入口。逐行真实操作、前置、观测和状态见矩阵；未执行的合成向量只供后续独审使用。

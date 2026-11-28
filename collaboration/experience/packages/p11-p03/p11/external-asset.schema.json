@@ -80,11 +80,16 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
+        "scope",
         "draftId",
         "expectedRevision",
         "slot"
       ],
       "properties": {
+        "scope": {
+          "const": "single",
+          "description": "可信宿主须核当前权威正式单稿。"
+        },
         "draftId": {
           "$ref": "#/$defs/Id"
         },
@@ -94,13 +99,8 @@
           "maximum": 9007199254740991
         },
         "slot": {
-          "enum": [
-            "source",
-            "decompose",
-            "white",
-            "sketch"
-          ],
-          "description": "V1 首个候选仅 source。枚举用于核对真实既有槽，宿主逐槽开放，其他仍待映射。"
+          "const": "source",
+          "description": "E2 仅接受正式单稿的主样片槽。"
         }
       }
     },
@@ -156,7 +156,8 @@
         "purpose",
         "assetId",
         "contentSha256",
-        "rightsAtCommit"
+        "rightsAtCommit",
+        "sendIsolation"
       ],
       "properties": {
         "kind": {
@@ -211,6 +212,50 @@
               "$ref": "#/$defs/Key"
             }
           }
+        },
+        "sendIsolation": {
+          "$ref": "#/$defs/SendIsolation"
+        }
+      }
+    },
+    "SendIsolation": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "宿主提交时事实。历史收据可只读复查，当前权限按实时宿主记录核对。",
+      "required": [
+        "newImageSelected",
+        "newImageApproval"
+      ],
+      "properties": {
+        "previous": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "assetId",
+            "wasSelected",
+            "clearedApprovalIds"
+          ],
+          "properties": {
+            "assetId": {
+              "$ref": "#/$defs/Id"
+            },
+            "wasSelected": {
+              "type": "boolean"
+            },
+            "clearedApprovalIds": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Id"
+              },
+              "uniqueItems": true
+            }
+          }
+        },
+        "newImageSelected": {
+          "const": false
+        },
+        "newImageApproval": {
+          "const": "none"
         }
       }
     }
