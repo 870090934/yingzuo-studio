@@ -50,8 +50,24 @@ function archivedCreationBinding(c:Creation,references:readonly string[]){
  return [c.assetId,c.jobId,c.parentId,c.createdAt,c.snapshot,c.prompt,c.effectivePrompt,c.continuationPrompt,references];
 }
 function archivedWorkJobBinding(job:Job){
- return [job.kind,job.createdAt,job.index,job.snapshot,job.resultIds,job.nativeId,job.nativeReverseId,
-  job.evolinkReceipt?.taskId,job.evolinkReceipt?.quoteId,job.execution?.operationId,job.execution?.domain,job.execution?.plannedAttemptId];
+ const {execution}=job;
+ return {
+  kind:job.kind,createdAt:job.createdAt,index:job.index,groupId:job.groupId,
+  snapshot:job.snapshot,resultIds:job.resultIds,dependencies:job.dependencies,retryOf:job.retryOf,
+  nativeId:job.nativeId,nativeReverseId:job.nativeReverseId,
+  taskId:job.evolinkReceipt?.taskId,quoteId:job.evolinkReceipt?.quoteId,
+  draftOperationId:job.draftOperationId,draftTarget:job.draftTarget,
+  execution:execution&&{
+   operationId:execution.operationId,domain:execution.domain,revision:execution.revision,
+   action:execution.action,stage:execution.stage,plannedAttemptId:execution.plannedAttemptId,
+   snapshotDigest:execution.snapshotDigest,expectedDependencies:execution.expectedDependencies,
+   attempts:Array.isArray(execution.attempts)?execution.attempts.map(attempt=>({
+    jobId:attempt?.jobId,attemptId:attempt?.attemptId,channel:attempt?.channel,evidenceRef:attempt?.evidenceRef,
+   })):execution.attempts,
+   result:execution.result&&{assetId:execution.result.assetId,attemptId:execution.result.attemptId},
+   reverseAttemptId:execution.reverseResult?.attemptId,
+  },
+ };
 }
 const sameData=(a:unknown,b:unknown)=>draftSignature(a)===draftSignature(b);
 const libraryPrefix='parameter-library:';

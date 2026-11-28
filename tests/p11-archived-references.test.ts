@@ -387,6 +387,56 @@ test('keep reuses a matching work job without writing it and rejects a changed o
  assert.deepEqual(await target.get('jobs',job.id),changed);
 });
 
+test('keep verifies S1 draft origin and frozen P06 attempt identity while preserving mutable job state',async t=>{
+ const source=database(t);
+ await seedArchive(source,[]);
+ const draftTarget:NonNullable<Job['draftTarget']>={draftId:'original-draft',draftRevision:4,scope:{kind:'single'}};
+ const execution:NonNullable<Job['execution']>={
+  operationId:'execution-operation',domain:'isolated',revision:2,action:'generate',stage:'generate',
+  plannedAttemptId:'primary-attempt',snapshotDigest:'frozen-snapshot-digest',frozen:{text:'冻结的合成测试'},
+  attempts:[{jobId:job.id,attemptId:'primary-attempt',channel:'isolated',evidenceRef:'handoff-primary-attempt'}],
+  result:{assetId:creation.assetId,bytesSha256:'fixture-image-digest',attemptId:'primary-attempt'},
+ };
+ const original:Job={...job,draftOperationId:'draft-operation',draftTarget,execution,nativeId:'primary-attempt'};
+ await source.put('jobs',original);
+ const zip=await exportBackup(source,DEFAULT_PREFS);
+ const mutable:Job={...original,status:'interrupted',stage:'等待核对',hidden:true,updatedAt:20};
+ const target=database(t);
+ await target.put('jobs',mutable);
+ await importBackup(target,zip,'keep');
+ assert.deepEqual(await target.get('jobs',job.id),mutable);
+ assert.equal((await target.get('creations',creation.id))?.jobId,job.id);
+
+ for(const conflicting of [
+  {...mutable,draftOperationId:'other-draft-operation'},
+  {...mutable,draftTarget:{...draftTarget,draftId:'other-draft'}},
+  {...mutable,draftTarget:{...draftTarget,draftRevision:5}},
+  {...mutable,execution:{...execution,operationId:'different-execution-operation'}},
+  {...mutable,execution:{...execution,revision:3}},
+  {...mutable,execution:{...execution,plannedAttemptId:'another-plan-attempt'}},
+  {...mutable,execution:{...execution,expectedDependencies:[{kind:'white',jobId:'white',attemptId:'different-white-attempt'}]}},
+  {...mutable,execution:{...execution,snapshotDigest:'different-frozen-snapshot'}},
+  {...mutable,execution:{...execution,attempts:[{...execution.attempts![0],jobId:'other-work-job'}]}},
+  {...mutable,execution:{...execution,result:{...execution.result!,attemptId:'different-result-attempt'}}},
+ ]){
+  const occupied=database(t);
+  await occupied.put('jobs',conflicting);
+  const before=await state(occupied);
+  await assert.rejects(importBackup(occupied,zip,'keep'),/作品关联任务已变化或被占用/);
+  assert.deepEqual(await state(occupied),before);
+ }
+ await importBackup(target,zip,'copy');
+ const copy=(await target.all('creations')).find(work=>work.id!==creation.id);
+ assert(copy&&copy.jobId!==job.id);
+ const copiedJob=await target.get('jobs',copy.jobId);
+ assert(copiedJob&&copiedJob.groupId!==original.groupId);
+ assert.equal(copiedJob.nativeId,original.nativeId);
+ assert.equal(copiedJob.draftOperationId,original.draftOperationId);
+ assert.deepEqual(copiedJob.draftTarget,original.draftTarget);
+ assert.deepEqual(copiedJob.execution,original.execution);
+ assert.deepEqual(await target.get('jobs',job.id),mutable);
+});
+
 test('a legacy work with no job in the ZIP keeps its unknown history without binding to an unrelated local job',async t=>{
  const source=database(t);
  await seedArchive(source,[]);
