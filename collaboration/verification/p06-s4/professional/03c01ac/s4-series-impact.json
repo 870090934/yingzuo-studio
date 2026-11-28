@@ -1,0 +1,32 @@
+{
+  "candidate": "03c01ace43036f326d3e2d33ff5e1d0c1c33b1d5",
+  "workerDigest": "85b2f29a955122cfcc9588c11ff759252d0f902c120a7a0f94c4eb56ea079d84",
+  "uiDigest": "9abd0628f964cc63970e25c1b4b50d02612e712b438b018c78cd5b5c18180863",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "ED-09-14-global-preview-only-lists-actual-inheriting-shots": {
+      "passed": true,
+      "previewAffected": [
+        "shot-a"
+      ],
+      "affectedAfterConfirmedWrite": [
+        "shot-a"
+      ],
+      "explicitOverridePreserved": "shot-c",
+      "clearOverridePreserved": "shot-b",
+      "preflightZeroWrites": true,
+      "oneDraftRevision": true
+    },
+    "ED-09-14-global-preview-reports-inheriting-shot-lock": {
+      "passed": true,
+      "previewSelectable": false,
+      "previewReason": "LOCKED",
+      "realPreparation": "DENIED",
+      "lockedShot": "shot-b",
+      "zeroWrites": true
+    }
+  },
+  "chromium": "148.0.7778.96"
+}

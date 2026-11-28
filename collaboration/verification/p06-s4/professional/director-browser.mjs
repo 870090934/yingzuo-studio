@@ -2,11 +2,12 @@ import {createHash,randomUUID} from 'node:crypto';
 
 // Loaded by the common isolated-extension harness. Observe real RPCs without answering them.
 export async function verify({assert,report,page,okay,command,read,records,binding}) {
+  const discussion = process.env.P06_TEST_DISCUSSION === '1';
   page.setDefaultTimeout(7500);
   const button=name=>page.getByRole('button',{name,exact:true}).first();
   const snapshot=async()=>createHash('sha256').update(JSON.stringify(
     await records(['meta','jobs','assets'].map(table=>({table}))))).digest('hex');
-  const text='只改变背景窗帘的褶皱密度，保留主体光向。';
+  const text=discussion?'主体与背景保留清楚的层次。':'只改变背景窗帘的褶皱密度，保留主体光向。';
   const draft=await command('create',{operationId:randomUUID(),name:'岗位合成稿',scope:{kind:'single'}});
   for(const [index,entry] of ['与导演讨论创作草稿','查看创作草稿建议'].entries()) {
     const result=report.cases[entry]={};
@@ -17,7 +18,7 @@ export async function verify({assert,report,page,okay,command,read,records,bindi
       chrome.runtime.sendMessage=async function(...args){
         const response=await original(...args);
         const m=args[0];
-        if(['draft.advisory','agent.p06','draft.save'].includes(m.op)||(m.op==='draft.target'&&m.request?.op==='check')) {
+        if(['draft.advisory','agent.p06','agent.read','agent.discuss','draft.save'].includes(m.op)||(m.op==='draft.target'&&m.request?.op==='check')) {
           window.professionalTrace.push({op:m.op,request:m.request,operationId:m.operationId,sessionId:m.sessionId,data:response.data});
         }
         if(window.dropNextDraftReply&&m.op==='draft.save'&&response.ok){
@@ -34,7 +35,12 @@ export async function verify({assert,report,page,okay,command,read,records,bindi
     const b=name=>panel.getByRole('button',{name,exact:true});
     const trace=()=>page.evaluate(()=>window.professionalTrace);
     const original=binding(await read(draft));
-    const tool=(sessionId,op,params,t=original)=>okay('agent.p06',{sessionId,request:{...t,op,...params}});
+    const tool=async(sessionId,op,params,t=original)=>{
+      if(!discussion)return okay('agent.p06',{sessionId,request:{...t,op,...params}});
+      const response=await okay('agent.read',{sessionId,request:{...t,tool:op,...params}});
+      assert.equal(response.ok,true);
+      return response.data;
+    };
     await b('授权当前稿与范围').click();
     await b('撤回本稿授权').waitFor();
     let grant=(await trace()).filter(x=>x.request?.op==='grant').at(-1);
@@ -51,11 +57,26 @@ export async function verify({assert,report,page,okay,command,read,records,bindi
     grant=(await trace()).filter(x=>x.request?.op==='grant').at(-1);
     assert.equal(grant.data.tools.length,4);
     const before=await snapshot();
-    await panel.getByLabel('本地建议正文').fill(text);
-    await b('预览本稿建议差异').click();
+    if(discussion){
+      const question='请根据本稿给一条构图建议';
+      assert.equal(await panel.getByLabel('本地建议正文').inputValue(),'');
+      await panel.getByLabel('本稿咨询问题').fill(question);
+      await b('请导演分析本稿').click();
+      await b('选择此项并核对采用').waitFor();
+      const suggestion=(await trace()).find(x=>x.op==='agent.discuss').data.data.draftAdvice;
+      assert.deepEqual(suggestion.changes,changes);
+      assert.equal(await panel.getByLabel('本地建议正文').inputValue(),'');
+      result.fromDirectorDiscussion=true;
+    }else{
+      await panel.getByLabel('本地建议正文').fill(text);
+      await b('预览本稿建议差异').click();
+    }
     await b('选择此项并核对采用').click();await button('取消修改').click();
     assert.equal(await snapshot(),before);
-    const diff=(await trace()).find(x=>x.request?.op==='p06.preview').data.deltas[0];
+    const callsAtPreview=await trace();
+    const preview=discussion?callsAtPreview.find(x=>x.request?.tool==='p06.preview').data.data:
+      callsAtPreview.find(x=>x.request?.op==='p06.preview').data;
+    const diff=preview.deltas[0];
     assert.equal(diff.previousValue,'');assert.equal(diff.nextValue,text);assert.equal(diff.selectable,true);
     result.diff={old:diff.previousValue,next:diff.nextValue,selectable:diff.selectable};result.cancelZeroWrites=true;
     if(index===0)continue;
