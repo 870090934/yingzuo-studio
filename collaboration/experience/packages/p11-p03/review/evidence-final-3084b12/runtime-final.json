@@ -1,0 +1,129 @@
+{
+  "p03": {
+    "ordinaryRetained": true,
+    "classificationJobsDelta": 0,
+    "categoryChildren": 1,
+    "textAttempts": 1,
+    "sameSourceRecipeAndText": true,
+    "crossedIdsDenied": true,
+    "chargedSyntheticUnits": 1,
+    "ordinaryChargeRecorded": false
+  },
+  "realm": "fixed baseline, Fake IndexedDB, in-memory ZIP and isolated synthetic bridge",
+  "oldGenerate": [
+    "asset_white_stays",
+    "asset_identity_stays"
+  ],
+  "processingRules": [
+    {
+      "generateAfter": false,
+      "attachments": [
+        "asset_external_1"
+      ]
+    },
+    {
+      "generateAfter": true,
+      "attachments": [
+        "asset_external_1"
+      ]
+    }
+  ],
+  "oneClickOrder": {
+    "actualFrozen": [
+      "asset_external_1",
+      "asset_white_from_this_pipeline",
+      "asset_identity_stays"
+    ],
+    "actualSent": [
+      "asset_external_1",
+      "asset_white_from_this_pipeline",
+      "asset_identity_stays"
+    ],
+    "fixtureFrozen": [
+      "asset_external_1",
+      "asset_identity_stays",
+      "asset_white_from_this_pipeline"
+    ],
+    "fixtureSent": [
+      "asset_external_1",
+      "asset_identity_stays",
+      "asset_white_from_this_pipeline"
+    ],
+    "fixtureOrderMatches": false,
+    "localDispatches": 2
+  },
+  "zips": [
+    {
+      "variation": "empty",
+      "schema": 1,
+      "exportReturnedZip": true,
+      "hasArchivedReferences": true,
+      "outcomes": {
+        "read": "accepted",
+        "keep": "accepted",
+        "copy": "accepted"
+      },
+      "rejectedImportsZeroWrites": null
+    },
+    {
+      "variation": "missing",
+      "schema": 1,
+      "exportReturnedZip": true,
+      "hasArchivedReferences": false,
+      "outcomes": {
+        "read": "Cannot read properties of undefined (reading 'forEach')",
+        "keep": "Cannot read properties of undefined (reading 'forEach')",
+        "copy": "Cannot read properties of undefined (reading 'forEach')"
+      },
+      "rejectedImportsZeroWrites": true
+    },
+    {
+      "variation": "null",
+      "schema": 1,
+      "exportReturnedZip": true,
+      "hasArchivedReferences": true,
+      "outcomes": {
+        "read": "Cannot read properties of null (reading 'forEach')",
+        "keep": "Cannot read properties of null (reading 'forEach')",
+        "copy": "Cannot read properties of null (reading 'forEach')"
+      },
+      "rejectedImportsZeroWrites": true
+    },
+    {
+      "variation": "notArray",
+      "schema": 1,
+      "exportReturnedZip": true,
+      "hasArchivedReferences": true,
+      "outcomes": {
+        "read": "c.actualReferenceIds.forEach is not a function",
+        "keep": "c.actualReferenceIds.forEach is not a function",
+        "copy": "c.actualReferenceIds.forEach is not a function"
+      },
+      "rejectedImportsZeroWrites": true
+    },
+    {
+      "variation": "invalidMember",
+      "schema": 1,
+      "exportReturnedZip": true,
+      "hasArchivedReferences": true,
+      "outcomes": {
+        "read": "备份存在丢失的图片引用",
+        "keep": "备份存在丢失的图片引用",
+        "copy": "备份存在丢失的图片引用"
+      },
+      "rejectedImportsZeroWrites": true
+    },
+    {
+      "variation": "validNonempty",
+      "schema": 1,
+      "exportReturnedZip": true,
+      "hasArchivedReferences": true,
+      "outcomes": {
+        "read": "accepted",
+        "keep": "accepted",
+        "copy": "accepted"
+      },
+      "rejectedImportsZeroWrites": null
+    }
+  ]
+}
