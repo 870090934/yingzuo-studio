@@ -1,0 +1,1254 @@
+{
+  "fields": 23,
+  "options": 185,
+  "inventory": [
+    {
+      "category": "makeup",
+      "owner": "makeup_styling",
+      "ownerVersion": "1.0.0",
+      "field": "brow",
+      "label": "眉妆",
+      "type": "single",
+      "scope": "global",
+      "parent": null,
+      "options": [
+        {
+          "optionId": "MU_BROW_FEATHER",
+          "name": "轻描毛流",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_BROW_SOFT_ARC",
+          "name": "柔弧眉",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_BROW_LINEAR",
+          "name": "利落平缓眉",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_BROW_UP",
+          "name": "上梳分束眉",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_BROW_THIN_ARC",
+          "name": "细弧描眉",
+          "state": "compiled"
+        }
+      ]
+    },
+    {
+      "category": "makeup",
+      "owner": "makeup_styling",
+      "ownerVersion": "1.0.0",
+      "field": "eye_shadow",
+      "label": "眼影",
+      "type": "single",
+      "scope": "global",
+      "parent": null,
+      "options": [
+        {
+          "optionId": "MU_SHADOW_TAUPE",
+          "name": "浅灰棕贴睫晕染",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_SHADOW_PINK",
+          "name": "粉杏眼影",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_SHADOW_BRONZE",
+          "name": "铜棕缎光",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_SHADOW_COOL",
+          "name": "冷灰外晕",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_SHADOW_WINE",
+          "name": "酒红眼尾烟熏",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_SHADOW_PLUM",
+          "name": "梅紫外深内浅",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_SHADOW_SILVER",
+          "name": "冰银薄膜",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_SHADOW_OLIVE",
+          "name": "苔棕眼窝",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_SHADOW_PEACH",
+          "name": "杏棕上下过渡",
+          "state": "compiled"
+        }
+      ]
+    },
+    {
+      "category": "makeup",
+      "owner": "makeup_styling",
+      "ownerVersion": "1.0.0",
+      "field": "eyeliner",
+      "label": "眼线",
+      "type": "single",
+      "scope": "global",
+      "parent": null,
+      "options": [
+        {
+          "optionId": "MU_LINER_TIGHT",
+          "name": "棕色内收细线",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_LINER_UP",
+          "name": "短上扬眼尾",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_LINER_WING",
+          "name": "清晰挑翼",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_LINER_SOFT",
+          "name": "深棕柔化眼线",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_LINER_GRAPHIC",
+          "name": "悬浮双线",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_LINER_CRIMSON",
+          "name": "砖红细眼尾",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_LINER_ROLE",
+          "name": "按角色原设",
+          "state": "compiled"
+        }
+      ]
+    },
+    {
+      "category": "makeup",
+      "owner": "makeup_styling",
+      "ownerVersion": "1.0.0",
+      "field": "lashes",
+      "label": "睫毛",
+      "type": "single",
+      "scope": "global",
+      "parent": null,
+      "options": [
+        {
+          "optionId": "MU_LASH_SEPARATED",
+          "name": "自然分根",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_LASH_OUTER",
+          "name": "外眼角加密",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_LASH_SPIKE",
+          "name": "漫画分束",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_LASH_FAN",
+          "name": "展开扇形",
+          "state": "compiled"
+        }
+      ]
+    },
+    {
+      "category": "makeup",
+      "owner": "makeup_styling",
+      "ownerVersion": "1.0.0",
+      "field": "blush",
+      "label": "腮红",
+      "type": "single",
+      "scope": "global",
+      "parent": null,
+      "options": [
+        {
+          "optionId": "MU_BLUSH_PEACH",
+          "name": "杏桃颊心",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_BLUSH_PINK",
+          "name": "柔粉面中",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_BLUSH_PLUM",
+          "name": "高颧冷玫",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_BLUSH_DRAPE",
+          "name": "复古上扬腮红",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_BLUSH_DUST",
+          "name": "裸茶薄扫",
+          "state": "compiled"
+        }
+      ]
+    },
+    {
+      "category": "makeup",
+      "owner": "makeup_styling",
+      "ownerVersion": "1.0.0",
+      "field": "contour",
+      "label": "局部修饰",
+      "type": "single",
+      "scope": "global",
+      "parent": null,
+      "options": [
+        {
+          "optionId": "MU_CONTOUR_CHEEK",
+          "name": "柔化颧下阴影",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_CONTOUR_NOSE",
+          "name": "鼻侧微量修饰",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_CONTOUR_PEARL",
+          "name": "颧侧细珠光",
+          "state": "compiled"
+        }
+      ]
+    },
+    {
+      "category": "makeup",
+      "owner": "makeup_styling",
+      "ownerVersion": "1.0.0",
+      "field": "lip_color",
+      "label": "唇色",
+      "type": "single",
+      "scope": "global",
+      "parent": null,
+      "options": [
+        {
+          "optionId": "MU_LIPS_ROSE",
+          "name": "低饱和裸玫瑰",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_LIPS_PINK",
+          "name": "粉杏",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_LIPS_BRICK",
+          "name": "复古朱砖红",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_LIPS_RED",
+          "name": "正红",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_LIPS_WINE",
+          "name": "暗酒红",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_LIPS_MAUVE",
+          "name": "灰梅玫",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_LIPS_BERRY",
+          "name": "浆果红",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_LIPS_ROLE",
+          "name": "按角色原色",
+          "state": "compiled"
+        }
+      ]
+    },
+    {
+      "category": "makeup",
+      "owner": "makeup_styling",
+      "ownerVersion": "1.0.0",
+      "field": "lip_finish",
+      "label": "唇部质地",
+      "type": "single",
+      "scope": "global",
+      "parent": null,
+      "options": [
+        {
+          "optionId": "MU_FINISH_BALM",
+          "name": "薄润唇膏感",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_FINISH_SATIN",
+          "name": "均匀缎面",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_FINISH_MATTE",
+          "name": "柔哑丝绒",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_FINISH_GRADIENT",
+          "name": "内深外透渐变",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_FINISH_GLOSS",
+          "name": "唇心亮膜",
+          "state": "compiled"
+        }
+      ]
+    },
+    {
+      "category": "makeup",
+      "owner": "makeup_styling",
+      "ownerVersion": "1.0.0",
+      "field": "face_art",
+      "label": "面部彩绘与饰面",
+      "type": "single",
+      "scope": "global",
+      "parent": null,
+      "options": [
+        {
+          "optionId": "MU_ART_SILVER",
+          "name": "眼尾银闪",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_ART_STARS",
+          "name": "星点与星形贴饰",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_ART_PEARLS",
+          "name": "瓷糖釉珠",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_ART_FOIL",
+          "name": "碎金箔",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_ART_MOSS",
+          "name": "苔金细枝彩绘",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_ART_LILAC",
+          "name": "不对称粉紫划线",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_ART_TEAR",
+          "name": "冷灰短泪线",
+          "state": "compiled"
+        },
+        {
+          "optionId": "MU_ART_ROLE",
+          "name": "按设定彩绘",
+          "state": "compiled"
+        }
+      ]
+    },
+    {
+      "category": "hair",
+      "owner": "makeup_styling",
+      "ownerVersion": "1.0.0",
+      "field": "hair_form",
+      "label": "发型轮廓",
+      "type": "single",
+      "scope": "global",
+      "parent": null,
+      "options": [
+        {
+          "optionId": "HA_FORM_LAYER",
+          "name": "松散及肩层次",
+          "state": "compiled"
+        },
+        {
+          "optionId": "HA_FORM_S_WAVE",
+          "name": "松软长 S 波",
+          "state": "compiled"
+        },
+        {
+          "optionId": "HA_FORM_RETRO",
+          "name": "复古整齐大波",
+          "state": "compiled"
+        },
+        {
+          "optionId": "HA_FORM_BOB",
+          "name": "齐颌短波波",
+          "state": "compiled"
+        },
+        {
+          "optionId": "HA_FORM_BUN",
+          "name": "低盘发",
+          "state": "compiled"
+        },
+        {
+          "optionId": "HA_FORM_HIGH",
+          "name": "高马尾",
+          "state": "compiled"
+        },
+        {
+          "optionId": "HA_FORM_HALF",
+          "name": "半束披发",
+          "state": "compiled"
+        },
+        {
+          "optionId": "HA_FORM_TWIN",
+          "name": "双侧低束",
+          "state": "compiled"
+        },
+        {
+          "optionId": "HA_FORM_BRAID",
+          "name": "侧编辫",
+          "state": "compiled"
+        },
+        {
+          "optionId": "HA_FORM_ROLE",
+          "name": "按角色原发型",
+          "state": "compiled"
+        }
+      ]
+    },
+    {
+      "category": "hair",
+      "owner": "makeup_styling",
+      "ownerVersion": "1.0.0",
+      "field": "hair_part",
+      "label": "分缝与刘海",
+      "type": "single",
+      "scope": "global",
+      "parent": null,
+      "options": [
+        {
+          "optionId": "HA_PART_CENTER",
+          "name": "柔中分",
+          "state": "compiled"
+        },
+        {
+          "optionId": "HA_PART_DEEP",
+          "name": "深侧分",
+          "state": "compiled"
+        },
+        {
+          "optionId": "HA_PART_CURTAIN",
+          "name": "八字帘刘海",
+          "state": "compiled"
+        },
+        {
+          "optionId": "HA_PART_WISPY",
+          "name": "疏薄刘海",
+          "state": "compiled"
+        },
+        {
+          "optionId": "HA_PART_BLUNT",
+          "name": "齐刘海",
+          "state": "compiled"
+        },
+        {
+          "optionId": "HA_PART_BACK",
+          "name": "额前顺梳后收",
+          "state": "compiled"
+        }
+      ]
+    },
+    {
+      "category": "hair",
+      "owner": "makeup_styling",
+      "ownerVersion": "1.0.0",
+      "field": "hair_texture",
+      "label": "发丝造型",
+      "type": "single",
+      "scope": "global",
+      "parent": null,
+      "options": [
+        {
+          "optionId": "HA_TEX_AIR",
+          "name": "轻根蓬松",
+          "state": "compiled"
+        },
+        {
+          "optionId": "HA_TEX_POLISHED",
+          "name": "顺滑发束",
+          "state": "compiled"
+        },
+        {
+          "optionId": "HA_TEX_PIECY",
+          "name": "清楚束间空隙",
+          "state": "compiled"
+        },
+        {
+          "optionId": "HA_TEX_WISPS",
+          "name": "轻碎鬓发",
+          "state": "compiled"
+        }
+      ]
+    },
+    {
+      "category": "hair",
+      "owner": "makeup_styling",
+      "ownerVersion": "1.0.0",
+      "field": "hair_color",
+      "label": "发色",
+      "type": "single",
+      "scope": "global",
+      "parent": null,
+      "options": [
+        {
+          "optionId": "HA_COLOR_DARK",
+          "name": "自然黑棕",
+          "state": "observation-only",
+          "reason": "偏暖灯色或反光不能证明固有发色；发色锁优先。"
+        },
+        {
+          "optionId": "HA_COLOR_CHESTNUT",
+          "name": "栗棕",
+          "state": "compiled"
+        },
+        {
+          "optionId": "HA_COLOR_ASH",
+          "name": "冷茶灰棕",
+          "state": "compiled"
+        },
+        {
+          "optionId": "HA_COLOR_WINE",
+          "name": "黑樱桃发色",
+          "state": "compiled"
+        },
+        {
+          "optionId": "HA_COLOR_LILAC",
+          "name": "雾紫渐变",
+          "state": "compiled"
+        },
+        {
+          "optionId": "HA_COLOR_SILVER",
+          "name": "烟银发色",
+          "state": "compiled"
+        },
+        {
+          "optionId": "HA_COLOR_ROLE",
+          "name": "按角色原色",
+          "state": "compiled"
+        }
+      ]
+    },
+    {
+      "category": "composition",
+      "owner": "camera_variation",
+      "ownerVersion": "1.0.0",
+      "field": "shot_size",
+      "label": "拍摄景别",
+      "type": "single",
+      "scope": "global",
+      "parent": null,
+      "options": [
+        {
+          "optionId": "S01",
+          "name": "极远景",
+          "state": "compiled"
+        },
+        {
+          "optionId": "S02",
+          "name": "大远景",
+          "state": "compiled"
+        },
+        {
+          "optionId": "S03",
+          "name": "远景",
+          "state": "compiled"
+        },
+        {
+          "optionId": "S04",
+          "name": "环境全景",
+          "state": "compiled"
+        },
+        {
+          "optionId": "S05",
+          "name": "标准全身景",
+          "state": "compiled"
+        },
+        {
+          "optionId": "S06",
+          "name": "七分身景",
+          "state": "compiled"
+        },
+        {
+          "optionId": "S07",
+          "name": "中全景",
+          "state": "compiled"
+        },
+        {
+          "optionId": "S08",
+          "name": "美式中景",
+          "state": "compiled"
+        },
+        {
+          "optionId": "S09",
+          "name": "半身中景",
+          "state": "compiled"
+        },
+        {
+          "optionId": "S10",
+          "name": "中近景",
+          "state": "compiled"
+        },
+        {
+          "optionId": "S11",
+          "name": "头肩近景",
+          "state": "compiled"
+        },
+        {
+          "optionId": "S12",
+          "name": "面部特写",
+          "state": "compiled"
+        },
+        {
+          "optionId": "S13",
+          "name": "局部特写",
+          "state": "compiled"
+        },
+        {
+          "optionId": "S14",
+          "name": "极近特写",
+          "state": "compiled"
+        },
+        {
+          "optionId": "S15",
+          "name": "微距摄影",
+          "state": "compiled"
+        }
+      ]
+    },
+    {
+      "category": "composition",
+      "owner": "camera_variation",
+      "ownerVersion": "1.0.0",
+      "field": "height",
+      "label": "机位高度",
+      "type": "single",
+      "scope": "global",
+      "parent": null,
+      "options": [
+        {
+          "optionId": "H01",
+          "name": "贴地机位",
+          "state": "compiled"
+        },
+        {
+          "optionId": "H02",
+          "name": "膝盖机位",
+          "state": "compiled"
+        },
+        {
+          "optionId": "H03",
+          "name": "髋部机位",
+          "state": "compiled"
+        },
+        {
+          "optionId": "H04",
+          "name": "腰部机位",
+          "state": "compiled"
+        },
+        {
+          "optionId": "H05",
+          "name": "胸口机位",
+          "state": "compiled"
+        },
+        {
+          "optionId": "H06",
+          "name": "肩部机位",
+          "state": "compiled"
+        },
+        {
+          "optionId": "H07",
+          "name": "眼平机位",
+          "state": "observation-only",
+          "reason": "仅有正脸可由人物抬头、裁切产生；不能推出相机实际高度。"
+        },
+        {
+          "optionId": "H08",
+          "name": "高机位",
+          "state": "compiled"
+        },
+        {
+          "optionId": "H09",
+          "name": "超高机位",
+          "state": "compiled"
+        },
+        {
+          "optionId": "H10",
+          "name": "正上方机位",
+          "state": "compiled"
+        },
+        {
+          "optionId": "H11",
+          "name": "原始机位高度",
+          "state": "compiled"
+        }
+      ]
+    },
+    {
+      "category": "composition",
+      "owner": "camera_variation",
+      "ownerVersion": "1.0.0",
+      "field": "tilt",
+      "label": "俯仰角度",
+      "type": "single",
+      "scope": "global",
+      "parent": null,
+      "options": [
+        {
+          "optionId": "T01",
+          "name": "水平拍摄",
+          "state": "compiled"
+        },
+        {
+          "optionId": "T02",
+          "name": "轻微俯拍",
+          "state": "observation-only",
+          "reason": "低头、透视矫正或自拍裁切亦可相似。"
+        },
+        {
+          "optionId": "T03",
+          "name": "中度俯拍",
+          "state": "compiled"
+        },
+        {
+          "optionId": "T04",
+          "name": "45°俯拍",
+          "state": "compiled"
+        },
+        {
+          "optionId": "T05",
+          "name": "大角度俯拍",
+          "state": "compiled"
+        },
+        {
+          "optionId": "T06",
+          "name": "垂直顶拍",
+          "state": "compiled"
+        },
+        {
+          "optionId": "T07",
+          "name": "轻微仰拍",
+          "state": "observation-only",
+          "reason": "人物抬颏或单独露出鼻底不足；不写角度。"
+        },
+        {
+          "optionId": "T08",
+          "name": "中度仰拍",
+          "state": "compiled"
+        },
+        {
+          "optionId": "T09",
+          "name": "45°仰拍",
+          "state": "compiled"
+        },
+        {
+          "optionId": "T10",
+          "name": "大角度仰拍",
+          "state": "compiled"
+        },
+        {
+          "optionId": "T11",
+          "name": "垂直仰拍",
+          "state": "compiled"
+        },
+        {
+          "optionId": "T12",
+          "name": "原始俯仰角",
+          "state": "compiled"
+        }
+      ]
+    },
+    {
+      "category": "composition",
+      "owner": "camera_variation",
+      "ownerVersion": "1.0.0",
+      "field": "composition",
+      "label": "画面构图",
+      "type": "single",
+      "scope": "global",
+      "parent": null,
+      "options": [
+        {
+          "optionId": "C01",
+          "name": "中心构图",
+          "state": "compiled"
+        },
+        {
+          "optionId": "C02",
+          "name": "左三分构图",
+          "state": "compiled"
+        },
+        {
+          "optionId": "C03",
+          "name": "右三分构图",
+          "state": "compiled"
+        },
+        {
+          "optionId": "C04",
+          "name": "上部留白",
+          "state": "compiled"
+        },
+        {
+          "optionId": "C05",
+          "name": "下部留白",
+          "state": "compiled"
+        },
+        {
+          "optionId": "C06",
+          "name": "极简大留白",
+          "state": "compiled"
+        },
+        {
+          "optionId": "C07",
+          "name": "对称构图",
+          "state": "compiled"
+        },
+        {
+          "optionId": "C08",
+          "name": "对角线构图",
+          "state": "compiled"
+        },
+        {
+          "optionId": "C09",
+          "name": "框架式构图",
+          "state": "compiled"
+        },
+        {
+          "optionId": "C10",
+          "name": "前景遮挡构图",
+          "state": "compiled"
+        },
+        {
+          "optionId": "C11",
+          "name": "倾斜构图",
+          "state": "compiled"
+        },
+        {
+          "optionId": "C12",
+          "name": "随手抓拍构图",
+          "state": "compiled"
+        },
+        {
+          "optionId": "C13",
+          "name": "紧凑构图",
+          "state": "compiled"
+        },
+        {
+          "optionId": "C14",
+          "name": "环境主导构图",
+          "state": "compiled"
+        },
+        {
+          "optionId": "C15",
+          "name": "原始构图关系",
+          "state": "compiled"
+        }
+      ]
+    },
+    {
+      "category": "composition",
+      "owner": "camera_variation",
+      "ownerVersion": "1.0.0",
+      "field": "depth_of_field",
+      "label": "光圈与景深",
+      "type": "single",
+      "scope": "global",
+      "parent": null,
+      "options": [
+        {
+          "optionId": "P01",
+          "name": "极浅景深",
+          "state": "compiled"
+        },
+        {
+          "optionId": "P02",
+          "name": "浅景深",
+          "state": "compiled"
+        },
+        {
+          "optionId": "P03",
+          "name": "柔和浅景深",
+          "state": "compiled"
+        },
+        {
+          "optionId": "P04",
+          "name": "自然人像景深",
+          "state": "compiled"
+        },
+        {
+          "optionId": "P05",
+          "name": "中等景深",
+          "state": "compiled"
+        },
+        {
+          "optionId": "P06",
+          "name": "较深景深",
+          "state": "compiled"
+        },
+        {
+          "optionId": "P07",
+          "name": "环境深景深",
+          "state": "compiled"
+        },
+        {
+          "optionId": "P08",
+          "name": "大范围景深",
+          "state": "compiled"
+        },
+        {
+          "optionId": "P09",
+          "name": "手机自然景深",
+          "state": "compiled"
+        },
+        {
+          "optionId": "P10",
+          "name": "手机人像模式",
+          "state": "compiled"
+        },
+        {
+          "optionId": "P11",
+          "name": "原始景深",
+          "state": "compiled"
+        }
+      ]
+    },
+    {
+      "category": "lighting",
+      "owner": "lighting",
+      "ownerVersion": "1.0",
+      "field": "CR",
+      "label": "人物光比",
+      "type": "single",
+      "scope": "global",
+      "parent": null,
+      "options": [
+        {
+          "optionId": "CR01",
+          "name": "1:1",
+          "state": "compiled"
+        },
+        {
+          "optionId": "CR02",
+          "name": "2:1",
+          "state": "compiled"
+        },
+        {
+          "optionId": "CR03",
+          "name": "4:1",
+          "state": "compiled"
+        },
+        {
+          "optionId": "CR04",
+          "name": "8:1",
+          "state": "compiled"
+        },
+        {
+          "optionId": "CR05",
+          "name": "16:1",
+          "state": "compiled"
+        },
+        {
+          "optionId": "CR06",
+          "name": "32:1",
+          "state": "compiled"
+        }
+      ]
+    },
+    {
+      "category": "lighting",
+      "owner": "lighting",
+      "ownerVersion": "1.0",
+      "field": "SD",
+      "label": "阴影表现",
+      "type": "multi",
+      "scope": "global",
+      "parent": null,
+      "options": [
+        {
+          "optionId": "SD01",
+          "name": "浅阴影",
+          "state": "observation-only",
+          "reason": "当前字段需要多选或自定义选择"
+        },
+        {
+          "optionId": "SD02",
+          "name": "自然阴影",
+          "state": "observation-only",
+          "reason": "当前字段需要多选或自定义选择"
+        },
+        {
+          "optionId": "SD03",
+          "name": "深阴影",
+          "state": "observation-only",
+          "reason": "当前字段需要多选或自定义选择"
+        },
+        {
+          "optionId": "SD04",
+          "name": "极深阴影",
+          "state": "observation-only",
+          "reason": "当前字段需要多选或自定义选择"
+        },
+        {
+          "optionId": "SD05",
+          "name": "清晰投影",
+          "state": "observation-only",
+          "reason": "当前字段需要多选或自定义选择"
+        },
+        {
+          "optionId": "SD06",
+          "name": "柔和投影",
+          "state": "observation-only",
+          "reason": "当前字段需要多选或自定义选择"
+        },
+        {
+          "optionId": "SD07",
+          "name": "接触阴影",
+          "state": "observation-only",
+          "reason": "当前字段需要多选或自定义选择"
+        },
+        {
+          "optionId": "SD08",
+          "name": "环境遮蔽",
+          "state": "observation-only",
+          "reason": "当前字段需要多选或自定义选择"
+        },
+        {
+          "optionId": "SD09",
+          "name": "自然暗部色彩",
+          "state": "observation-only",
+          "reason": "当前字段需要多选或自定义选择"
+        },
+        {
+          "optionId": "SD10",
+          "name": "多光源投影",
+          "state": "observation-only",
+          "reason": "当前字段需要多选或自定义选择"
+        }
+      ]
+    },
+    {
+      "category": "lighting",
+      "owner": "lighting",
+      "ownerVersion": "1.0",
+      "field": "SR",
+      "label": "皮肤高光",
+      "type": "multi",
+      "scope": "global",
+      "parent": null,
+      "options": [
+        {
+          "optionId": "SR01",
+          "name": "自然漫反射",
+          "state": "observation-only",
+          "reason": "当前字段需要多选或自定义选择"
+        },
+        {
+          "optionId": "SR02",
+          "name": "克制局部高光",
+          "state": "observation-only",
+          "reason": "当前字段需要多选或自定义选择"
+        },
+        {
+          "optionId": "SR03",
+          "name": "柔和宽高光",
+          "state": "observation-only",
+          "reason": "当前字段需要多选或自定义选择"
+        },
+        {
+          "optionId": "SR04",
+          "name": "清晰小高光",
+          "state": "observation-only",
+          "reason": "当前字段需要多选或自定义选择"
+        },
+        {
+          "optionId": "SR05",
+          "name": "连续曲面反射",
+          "state": "observation-only",
+          "reason": "当前字段需要多选或自定义选择"
+        },
+        {
+          "optionId": "SR06",
+          "name": "侧逆光反射",
+          "state": "observation-only",
+          "reason": "当前字段需要多选或自定义选择"
+        },
+        {
+          "optionId": "SR07",
+          "name": "材质自适应反射",
+          "state": "observation-only",
+          "reason": "当前字段需要多选或自定义选择"
+        },
+        {
+          "optionId": "SR08",
+          "name": "高光细节保留",
+          "state": "observation-only",
+          "reason": "当前字段需要多选或自定义选择"
+        }
+      ]
+    },
+    {
+      "category": "lighting",
+      "owner": "lighting",
+      "ownerVersion": "1.0",
+      "field": "BG",
+      "label": "背景光比",
+      "type": "single",
+      "scope": "global",
+      "parent": null,
+      "options": [
+        {
+          "optionId": "BG01",
+          "name": "明亮背景",
+          "state": "compiled"
+        },
+        {
+          "optionId": "BG02",
+          "name": "略亮背景",
+          "state": "compiled"
+        },
+        {
+          "optionId": "BG03",
+          "name": "均衡亮度",
+          "state": "compiled"
+        },
+        {
+          "optionId": "BG04",
+          "name": "略暗背景",
+          "state": "compiled"
+        },
+        {
+          "optionId": "BG05",
+          "name": "暗背景",
+          "state": "compiled"
+        },
+        {
+          "optionId": "BG06",
+          "name": "明显暗背景",
+          "state": "compiled"
+        },
+        {
+          "optionId": "BG07",
+          "name": "深暗背景",
+          "state": "compiled"
+        },
+        {
+          "optionId": "BG08",
+          "name": "接近黑暗背景",
+          "state": "compiled"
+        },
+        {
+          "optionId": "BG09",
+          "name": "自然现场亮度",
+          "state": "compiled"
+        }
+      ]
+    },
+    {
+      "category": "lighting",
+      "owner": "lighting",
+      "ownerVersion": "1.0",
+      "field": "EL",
+      "label": "环境照度",
+      "type": "single",
+      "scope": "global",
+      "parent": null,
+      "options": [
+        {
+          "optionId": "EL01",
+          "name": "极低照度",
+          "state": "compiled"
+        },
+        {
+          "optionId": "EL02",
+          "name": "低照度",
+          "state": "compiled"
+        },
+        {
+          "optionId": "EL03",
+          "name": "偏暗环境",
+          "state": "compiled"
+        },
+        {
+          "optionId": "EL04",
+          "name": "普通室内照度",
+          "state": "compiled"
+        },
+        {
+          "optionId": "EL05",
+          "name": "明亮室内",
+          "state": "compiled"
+        },
+        {
+          "optionId": "EL06",
+          "name": "明亮户外",
+          "state": "compiled"
+        },
+        {
+          "optionId": "EL07",
+          "name": "强光环境",
+          "state": "compiled"
+        }
+      ]
+    }
+  ],
+  "negatives": {
+    "makeup/unknown": "no-adoptable-key",
+    "makeup/unconfirmed": "no-adoptable-key",
+    "makeup/crossOwner": "no-adoptable-key",
+    "makeup/conflicting": "no-adoptable-key",
+    "hair/unknown": "no-adoptable-key",
+    "hair/unconfirmed": "no-adoptable-key",
+    "hair/crossOwner": "no-adoptable-key",
+    "hair/conflicting": "no-adoptable-key",
+    "composition/unknown": "no-adoptable-key",
+    "composition/unconfirmed": "no-adoptable-key",
+    "composition/crossOwner": "no-adoptable-key",
+    "composition/conflicting": "no-adoptable-key",
+    "lighting/unknown": "no-adoptable-key",
+    "lighting/unconfirmed": "no-adoptable-key",
+    "lighting/crossOwner": "no-adoptable-key",
+    "lighting/conflicting": "no-adoptable-key",
+    "white": "text-only-no-parameter-target",
+    "sketch": "text-only-no-parameter-target",
+    "wardrobe": "text-only-no-parameter-target",
+    "pose": "text-only-no-parameter-target",
+    "scene": "text-only-no-parameter-target",
+    "prop": "text-only-no-parameter-target"
+  },
+  "ledgerUnchanged": true
+}

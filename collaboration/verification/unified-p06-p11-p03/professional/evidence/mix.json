@@ -1,0 +1,48 @@
+{
+  "candidate": "93dc2ba3f39c624a601c460f892b40f306f2c070",
+  "workerDigest": "5fb9c4c3158ed08166d0330f1393ae74312afc897c330250afe75a086c6b46b0",
+  "uiDigest": "efde4cbebe20811aab4b0700a841679cb5c3c1b658fd5d87478deb120bebeedb",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "mix": {
+      "sources": [
+        {
+          "id": "d9695878-fef9-411b-b90e-958a736faca3",
+          "version": 1,
+          "role": "main"
+        },
+        {
+          "id": "3cbe2426-2e39-46a7-bead-9ee4f387d099",
+          "version": 1,
+          "role": "auxiliary"
+        }
+      ],
+      "same": [
+        "camera_variation/aspect_ratio"
+      ],
+      "conflict": "camera_variation/focal_length",
+      "crossOwnerHandoff": false,
+      "zeroWriteTables": [
+        "templates",
+        "jobs",
+        "meta",
+        "creations",
+        "cards",
+        "assets"
+      ],
+      "applied": "union-mix-original",
+      "undoOf": "union-mix-original",
+      "staleTab": "STALE",
+      "ratio": [
+        "1:1",
+        "3:4",
+        "1:1"
+      ],
+      "handWritten": "保留手写灯位",
+      "protectedRecipes": 8
+    }
+  },
+  "chromium": "148.0.7778.96"
+}
