@@ -23,7 +23,8 @@ export interface Ledger extends LocalValues {
  schema:2; creationKey:string; revision:number; epoch:string; promptEditRevision?:number;
  adoptedRecipe?:{id:string;version:number;digest:string;generation:number};
  // Revision watermark permits conservative reads after older writers update the ledger.
- paragraphSourceWrites?:{revision:number;lighting:number;camera_variation:number;others?:Record<string,number>};
+ paragraphSourceWrites?:{revision:number;lighting:number;camera_variation:number};
+ additionalParagraphSourceWrites?:{revision:number;owners:Record<string,number>};
  paragraphAdvice?:{owner:string;field:string;instanceId?:string;optionId:string;operationId:string;receiptKey:string;planId:string;planRevision:number;generation:number}[];
  journal:Entry[]; pending:Intent[]; results:{signature:string;outcome:Outcome}[];
  keys:Record<string,{generation:string; origin:Origin|null; owner:Owner}>;
@@ -33,7 +34,7 @@ export type ParagraphOwner=string;
 export function paragraphSourceRevision(ledger:Ledger,owner:ParagraphOwner){
   const writes=ledger.paragraphSourceWrites;
   if(writes?.revision!==ledger.revision)return ledger.revision;
-  const generation=owner==='lighting'||owner==='camera_variation'?writes[owner]:writes.others?.[owner];
+  const generation=owner==='lighting'||owner==='camera_variation'?writes[owner]:ledger.additionalParagraphSourceWrites?.revision===ledger.revision?ledger.additionalParagraphSourceWrites.owners[owner]:undefined;
   return typeof generation==='number'&&Number.isSafeInteger(generation)&&generation>=0&&generation<=ledger.revision?generation:ledger.revision;
 }
 // Called on the candidate ledger before committing a change to the authoritative workbench.
@@ -44,14 +45,14 @@ export function advanceLedgerRevision(old:Ledger,next:Ledger,reassigned:readonly
   if(switched||old.draft.inputs?.generationRecipeId!==next.draft.inputs?.generationRecipeId)delete next.adoptedRecipe;
   const writes:NonNullable<Ledger['paragraphSourceWrites']>={revision:next.revision,lighting:0,camera_variation:0};
   const others=new Map<string,number>();
-  const owners=new Set<string>([...paragraphOwners,...effectiveBlocks(old).map(b=>b.id),...effectiveBlocks(next).map(b=>b.id),...Object.keys(old.paragraphSourceWrites?.others??{})]);
+  const owners=new Set<string>([...paragraphOwners,...effectiveBlocks(old).map(b=>b.id),...effectiveBlocks(next).map(b=>b.id),...Object.keys(old.additionalParagraphSourceWrites?.owners??{})]);
   for(const owner of owners){
     const block=(state:Ledger)=>state.draft.inputs?.parameters?.find(item=>item.id===owner);
     const generation=switched||reassigned.some(id=>id===owner)||!same(block(old),block(next))?next.revision:paragraphSourceRevision(old,owner);
     if(owner==='lighting'||owner==='camera_variation')writes[owner]=generation;
     else others.set(owner,generation);
   }
-  if(others.size)writes.others=Object.fromEntries(others);
+  if(others.size)next.additionalParagraphSourceWrites={revision:next.revision,owners:Object.fromEntries(others)};
   next.paragraphSourceWrites=writes;
   if(next.paragraphAdvice){
    const keep=next.paragraphAdvice.filter(a=>!switched&&a.generation===paragraphSourceRevision(next,a.owner));

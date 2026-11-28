@@ -153,6 +153,12 @@ test('S3 精确配方走原编译器一次，显式排除不影响同文手稿�
   await assert.rejects(f.act({action:'syncRecipe'}),/SOURCE_UNMAPPED/);
   const stamp={id:template.id,version:template.version,digest:await templateContentHash(template)};
   await f.board.set({draft},[],{draft},stamp);
+  const pinned=await f.read();
+  const newer={...template,version:2,instruction:'VERSION_TWO'};
+  await f.db.put('templates',newer);
+  await assert.rejects(f.service.output(f.binding(pinned),'tab'),/SOURCE_STALE/);
+  assert.equal((await f.read()).draftRevision,pinned.draftRevision);
+  await f.db.put('templates',template);
   await f.act({action:'syncRecipe'});
   const baseline=await f.read();
   assert.equal(baseline.editor!.paragraphs.length,1);
@@ -171,5 +177,25 @@ test('S3 精确配方走原编译器一次，显式排除不影响同文手稿�
   await f.db.put('templates',{...template,version:2,instruction:'NEW_CONTENT'});
   await assert.rejects(out(),/SOURCE_STALE/);
   await assert.rejects(f.act({action:'syncRecipe'}),/SOURCE_STALE/);
+ }finally{await f.db.close();}
+});
+
+test('S3 单张本地试算只读取已选择的身份、样片和保留项，撤回后不再展示',async()=>{
+ const f=await setup();
+ try{
+  const current=(await f.board.current())!;
+  await f.db.put('cards',{id:'card-s3',name:'隔离人物',description:'S3_CARD_DETAIL',tags:[],versions:[],sourceIds:['img'],mainSourceId:'img',createdAt:1,updatedAt:1});
+  const inputs={identity:true,source:false,decompose:false,white:false,recipe:true};
+  const prefs={...current.prefs,quick:{...current.prefs.quick,characterId:'card-s3',preserveFrom:{identity:['S3_IDENTITY_LOCK'],reference:[]}}};
+  await f.board.set({draft:{...current.draft,inputs},prefs});
+  await f.act({action:'insert',text:'S3_CONTENT'});
+  const compose=async()=>f.service.output(f.binding(await f.read()),'tab');
+  const active=await compose();
+  assert.match(active.compiled,/S3_IDENTITY_LOCK/);
+  assert.doesNotMatch(active.compiled,/第1张图是画面参考/);
+  await f.board.set({draft:{...current.draft,inputs:{...inputs,identity:false,source:true}}});
+  const switched=await compose();
+  assert.doesNotMatch(switched.compiled,/S3_IDENTITY_LOCK|S3_CARD_DETAIL/);
+  assert.match(switched.compiled,/第1张图是画面参考/);
  }finally{await f.db.close();}
 });

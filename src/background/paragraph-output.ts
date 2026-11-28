@@ -1,8 +1,10 @@
 import {replaceProfessionalLeaf} from './p06-professional';
 import {sourceProjection} from './p06-source-projection';
 import {recipeContribution,recipeForEmission} from './p06-recipe-source';
-import {makeSnapshot,makeStoryboardSnapshots} from '../shared/domain';
+import {makeSnapshot,makeStoryboardSnapshots,snapshotReferences} from '../shared/domain';
 import {readStoryboardPlan,storyboardInputs} from '../shared/storyboard';
+import {effectivePreserveSelection,emptyPreserveSelection} from '../shared/requirements';
+import {canViewCategoryMaterialAsset} from './category-reverse-actions';
 import {draftSignature} from '../shared/draft-comparison';
 import {effectiveText,type ParagraphEditor} from '../shared/draft-paragraphs';
 import {isSeries,type DraftScope} from '../shared/draft-target';
@@ -21,7 +23,7 @@ export async function compileParagraphOutput(db:Store,doc:ParagraphEditor,scope:
  const selected=baseInputs&&shot?storyboardInputs(baseInputs,shot):baseInputs;
  const omittedIds=new Set(baseInputs?.parameters?.filter(b=>!selected?.parameters?.some(active=>active.id===b.id)).map(b=>b.id));
  const panel={...doc,paragraphs:doc.paragraphs.filter(p=>p.source.kind!=='professional'&&p.source.kind!=='recipe')};
- const [templates,creations]=await Promise.all([db.all('templates'),db.all('creations')]);
+ const [templates,creations,cards]=await Promise.all([db.all('templates'),db.all('creations'),selected?.identity?db.all('cards'):[]]);
  let recipeId=selected?.recipe?selected.generationRecipeId:undefined;
  const recipeTemplate=recipeId?templates.find(t=>t.id===recipeId):undefined;
  const recipeRows=doc.paragraphs.filter(p=>p.source.kind==='recipe');
@@ -36,6 +38,10 @@ export async function compileParagraphOutput(db:Store,doc:ParagraphEditor,scope:
   const live=await recipeContribution(host,recipeTemplate);
   if(!live||draftSignature(live.source)!==draftSignature(row.source))throw Error('SOURCE_STALE');
   if(row.currentText!==live.text)throw Error('SOURCE_UNMAPPED');
+ }
+ if(recipeId&&host.adoptedRecipe){
+  // Exact adoption binds the workbench immediately, including drafts without a materialized recipe paragraph.
+  await recipeContribution(host,recipeTemplate);
  }
  if(doc.paragraphs.some(p=>p.participates&&p.state==='active'&&p.mapping?.fields.some(f=>f.decision==='choose'||f.decision==='blocked')))throw Error('CONTRIBUTION_CONFLICT');
  const allowed=selected?.recipe!==false&&(!selected?.generationRecipeId||selected.includePanelPrompt===true);
@@ -68,25 +74,33 @@ export async function compileParagraphOutput(db:Store,doc:ParagraphEditor,scope:
  for(const p of doc.paragraphs){
   if(!doc.clearIntent&&p.participates&&p.state!=='removed'&&p.source.kind==='professional'&&!omittedIds.has(p.source.contributionKey)&&!parameters.some(b=>b.id===('contributionKey' in p.source?p.source.contributionKey:undefined)))throw Error('SOURCE_UNMAPPED');
  }
- const inputs:GenerationInputs={recipe:!!(text||recipeId),identity:false,source:!!sourceId&&!!selected?.source,decompose:false,white:false,
-  generationRecipeId:recipeId,includePanelPrompt:!!text,useExtraPrompt:selected?.useExtraPrompt,parameters};
- const request:CreateRequest={kind:'generate',sourceId,mode:inputs.source?'reference':'prompt',prompt:text,inputs,count:1,modifications:'',preserveFrom:{identity:[],reference:[]}};
+ const inputs:GenerationInputs={identity:false,decompose:false,white:false,...selected,recipe:!!(text||recipeId),source:!!sourceId&&!!selected?.source,
+  generationRecipeId:recipeId,includePanelPrompt:!!text,parameters};
+ const preserveFrom=selected?effectivePreserveSelection(host.prefs.quick.preserveFrom??emptyPreserveSelection(),inputs.identity):emptyPreserveSelection();
+ const request:CreateRequest={kind:'generate',sourceId,mode:inputs.source?'reference':'prompt',prompt:text,inputs,count:1,modifications:'',preserveFrom};
  if(isSeries(scope)){request.batch='series';request.storyboard=host.draft.storyboard;if(scope.kind==='seriesShot')request.storyboardShotIds=[scope.shotId];}
  if(scope.kind==='localEdit'){request.operation='edit';request.parentCreationId=scope.creationId;request.modifications=text;request.mode='reference';}
  const excluded=new Set(doc.paragraphs.flatMap(p=>p.source.kind==='professional'&&(p.state!=='active'||!p.participates||doc.clearIntent)?[p.source.contributionKey]:[]));
  const boundRecipe=!!recipeId&&recipeRows.some(r=>r.source.kind==='recipe'&&r.source.contributionKey===recipeId);
  const effectiveTemplate=boundRecipe&&recipeTemplate?recipeForEmission(recipeTemplate,selected?.parameters??[],excluded):recipeTemplate;
  const effectiveTemplates=templates.map(t=>t===recipeTemplate&&effectiveTemplate?effectiveTemplate:t);
- const snapshots=request.storyboard?makeStoryboardSnapshots(request,[],effectiveTemplates,host.prefs,creations,true):[makeSnapshot(request,[],effectiveTemplates,host.prefs,creations,{budgetPreview:true})];
+ const snapshots=request.storyboard?makeStoryboardSnapshots(request,cards,effectiveTemplates,host.prefs,creations,true):[makeSnapshot(request,cards,effectiveTemplates,host.prefs,creations,{budgetPreview:true})];
  const outputs=await Promise.all(snapshots.map(async snapshot=>{
   if(boundRecipe&&effectiveTemplate?.instruction.trim()&&text&&snapshot.panelPrompt&&snapshot.generationRecipe)
    snapshot.independentPanelText=true;
-  const result=await prepareBudget(db,snapshot,{});
+  const visible=async()=>{for(const id of snapshotReferences(snapshot)){
+   const asset=await db.get('assets',id);
+   if(!asset||asset.deletedAt||!await canViewCategoryMaterialAsset(db,asset))throw Error('DENIED');
+  }};
+  await visible();const result=await prepareBudget(db,snapshot,{});await visible();
   return {compiled:result.prompt,budget:result.report};
  }));
  for(const guard of guards){
   if(guard.table==='meta'&&guard.id&&guard.update)guard.update(await db.get('meta',guard.id));
  }
- if(recipeRows.length&&recipeTemplate&&draftSignature(await db.get('templates',recipeTemplate.id))!==draftSignature(recipeTemplate))throw Error('SOURCE_STALE');
+ for(const card of cards.filter(c=>c.id===host.prefs.quick.characterId||inputs.additionalCardIds?.includes(c.id))){
+  if(draftSignature(await db.get('cards',card.id))!==draftSignature(card))throw Error('SOURCE_STALE');
+ }
+ if((recipeRows.length||host.adoptedRecipe)&&recipeTemplate&&draftSignature(await db.get('templates',recipeTemplate.id))!==draftSignature(recipeTemplate))throw Error('SOURCE_STALE');
  return {text,participates:doc.participates,compiled:outputs.map(o=>o.compiled).join('\n\n'),outputs};
 }
