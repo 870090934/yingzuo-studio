@@ -293,12 +293,24 @@ export class CategoryReverseHost {
      this.adapter.unit!==row.frozen.unit||!validCharge(quoted)||quoted!==row.frozen.quotes[i])throw Error('独立重试报价不可用');
   return {child,call,quoted,unit:this.adapter.unit};
  }
+ private async retryInputs(row:BatchRecord,target:CategoryRetryTarget){
+  const {child,call,quoted,unit}=this.retryCall(row,target);
+  const overall=child.categoryId==='overall';
+  const plan=await this.plan({
+   sourceAssetId:row.batch.sourceAssetId,categories:overall?[]:[child.categoryId],globalMode:target.track,
+   overrides:{},includeOverallPrompt:overall,selectedRecipe:overall?row.frozen.selection.selectedRecipe:null
+  });
+  if(!plan.canDispatch||plan.frozen.sourceRevision!==row.frozen.sourceRevision||
+     JSON.stringify(plan.frozen.calls[0])!==JSON.stringify(call)||plan.frozen.quotes[0]!==quoted||
+     (overall&&JSON.stringify(plan.frozen.recipe)!==JSON.stringify(row.frozen.recipe)))throw Error('原轨来源、配方或报价已变化，请重新预检');
+  return {child,call,quoted,unit,checks:plan.checks,authority:plan.frozen.sourceAuthority};
+ }
  async previewRetry(target:CategoryRetryTarget,scope?:string,intentId?:string){
   if(intentId){if(!scope)throw Error('预检来源无效');this.registerIntent(scope,intentId,true);}
   const {batchId,childId,previousAttemptId,callId,track}=target;
   const retry={batchId,childId,previousAttemptId,callId,track};
-  const row=await this.record(batchId),{child,call,quoted,unit}=this.retryCall(row,retry);
-  const input=await this.source(row.frozen);
+  const row=await this.record(batchId),input=await this.retryInputs(row,retry);
+  const {child,call,quoted,unit}=input;
   const hash=await digest(JSON.stringify([uid(),retry,call,quoted,unit,input.authority]));
   if(intentId&&this.intents.get(scope!)?.id!==intentId)throw Error('重试预检已失效');
   this.remember({id:hash,digest:hash,scope,intentId,retry,frozen:row.frozen,retryAuthority:input.authority,expires:Date.now()+lifetime});
@@ -311,7 +323,7 @@ export class CategoryReverseHost {
   const p=this.previews.get(previewDigest),r=p?.retry;
   if(!p||!r||!this.current(p)||p.scope!==scope||r.batchId!==batchId||r.childId!==childId||r.callId!==callId||
     r.track!==track||r.previousAttemptId!==previousAttemptId)throw Error('重试预检已失效');
-  const input=await this.source(p.frozen);
+  const input=await this.retryInputs(await this.record(batchId),r);
   if(input.authority!==p.retryAuthority)throw Error('来源授权已变化，请重新预检');
   let next='';
   try{await this.change(batchId,row=>{

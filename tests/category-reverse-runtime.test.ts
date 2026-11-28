@@ -228,3 +228,63 @@ test('交接待核对与取消请求均非终态；原号结算不重发，缺�
  assert.equal(await host.handle({op:'query-operation',operationId:'retry',sourceAssetId:'other'}),null);
  assert.equal((await db.all('jobs')).length,0);
 });
+
+test('单轨重试提交在同一事务拒绝已消费配方或来源变化，其他配方编辑不影响原轨',async()=>{
+ for(const change of ['selected','source','unrelated']){
+  let calls=0;
+  const {db,host,selection}=await setup({...adapter,execute:async()=>{calls++;return {state:'failed',charged:1};}});
+  const p=await host.preview(selection),batch=await host.start(p.previewId,p.previewDigest,'first');
+  const child=batch.children[0],previous=child.attempts[0];
+  const target={batchId:batch.batchId,childId:child.childId,callId:previous.callId,previousAttemptId:previous.attemptId,track:previous.track};
+  const rp=await host.previewRetry(target),write=db.write.bind(db);
+  const recipe=(await db.get('templates',selection.selectedRecipe!.recipeId))!;
+  let injected=false;
+  db.write=async(ops,...rest)=>{
+   if(!injected&&ops.some(o=>o.id?.startsWith('categoryReverse:v1:used:'))){
+    injected=true;
+    if(change==='source')await db.mutate('assets','s',row=>({...row!,deletedAt:42}));
+    else await write([{table:'templates',value:{...recipe,id:change==='selected'?recipe.id:'other',version:recipe.version+1}}]);
+   }
+   return write(ops,...rest);
+  };
+  const submit=host.retry({op:'retry-one',...target,previewDigest:rp.previewDigest,operationId:'retry'});
+  if(change==='unrelated'){assert.equal((await submit).children[0].attempts.length,2);assert.equal(calls,2);}
+  else{await assert.rejects(submit);assert.equal(calls,1);assert.equal(await db.get('meta','categoryReverse:v1:operation:retry'),undefined);}
+  assert.equal(injected,true);
+ }
+});
+
+test('原号或输出事务中止后保留真实交接状态，原尝试核回结果仅写一次',async()=>{
+ for(const phase of ['operation','output']){
+  let sent=0;
+  const {db,host,selection}=await setup({...adapter,
+   execute:async(...args)=>{sent++;return adapter.execute(...args);},
+   lookup:async()=>({state:'succeeded',charged:1,raw:JSON.stringify({prompt:'按原尝试查回',sections:[{label:'用途',value:'测试'}]})})
+  });
+  const p=await host.preview(selection),write=db.write.bind(db);
+  let interrupted=false;
+  db.write=async(ops,...rest)=>{
+   const matches=ops.some(o=>phase==='operation'?o.id?.startsWith('categoryReverse:v1:operation:'):(o.value as {id?:string})?.id?.startsWith('categoryReverse:v1:output:'));
+   if(matches&&!interrupted){
+    interrupted=true;
+    return write([...ops,{table:'meta',id:'abort-test',beforeCommit:()=>{throw Error('合成事务中止');},update:()=>undefined}],...rest);
+   }
+   return write(ops,...rest);
+  };
+  await assert.rejects(host.handle({op:'start',previewId:p.previewId,previewDigest:p.previewDigest,operationId:'op'}));
+  const rows=await db.all('meta');
+  assert.equal(interrupted,true);
+  assert.equal(rows.filter(r=>r.id.startsWith('categoryReverse:v1:output:')||r.id.startsWith('category-reverse:grant:')).length,0);
+  if(phase==='operation'){
+   assert.equal(sent,0);assert.equal(rows.filter(r=>r.id.startsWith('categoryReverse:v1:')).length,0);continue;
+  }
+  assert.equal(sent,1);
+  const recovered=await host.start(p.previewId,p.previewDigest,'op');
+  const child=recovered.children[0],a=child.attempts[0];
+  assert.equal(a.state,'running');assert.equal(a.charged,null);
+  const check={op:'check' as const,batchId:recovered.batchId,childId:child.childId,attemptId:a.attemptId};
+  await host.handle(check);await host.handle(check);
+  const after=await db.all('meta');
+  assert.equal(sent,1);assert.equal(after.filter(r=>r.id.startsWith('categoryReverse:v1:output:')).length,1);
+ }
+});
