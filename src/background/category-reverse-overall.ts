@@ -53,6 +53,8 @@ export class CategoryOverall {
   const legacy=grant.overallRights===undefined&&!raw.overallVersioned&&!copy?.parentRevision;
   if(!(legacy&&purpose==='view')&&(!right||!raw.recipe||right.recipeId!==raw.recipe.id||right.recipeRevision!==raw.recipe.revision||
     !matchesCategoryIdentity(right.identity,raw)||right.digest!==hash||!right.purposes.includes(purpose)))denied();
+  // The adoption diff exposes the selected text. It needs viewing permission as well as permission to write the target.
+  if(purpose==='adopt'&&(!right?.purposes.includes('view')||!permitsBodyTrace({...raw,text},grant,'view')))denied();
   if(purpose==='adopt'&&!o.grants.includes('parameterAdopt')||purpose==='save-copy'&&!o.grants.includes('catalogSave'))denied();
   if(!permitsBodyTrace({...raw,text},grant,tracePurpose(purpose)))denied();
   if(copy)guards.push({table:'meta',id:key('copies',o.outputId),update:r=>{

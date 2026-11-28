@@ -71,6 +71,7 @@ export function CategoryOverallResult({output,sourceAssetId,onDraftChanged}:{out
  }
  function applyReceipt(r:Receipt){
   if(r.op==='save-overall'){setLatest(r.resultRevision);chooseVersion(r.resultRevision);setMessage('已另存正文副本。');return;}
+  if(version!==r.resultRevision)chooseVersion(r.resultRevision);
   setReceipt(r.op==='apply-overall'?r:undefined);setTarget(r.target);setMessage(r.op==='apply-overall'?'已按原号采用到所选草稿。':'已撤销本次采用。');onDraftChanged();
  }
  async function confirm(token:number){

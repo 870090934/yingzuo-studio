@@ -164,7 +164,7 @@ export class CategoryReverseHost {
    const assertBatch=(r:BatchRecord|undefined)=>{
     const child=r?.batch.children.find(c=>c.childId===output.childId);
     const attempt=child?.attempts.find(a=>a.attemptId===output.attemptId);
-    if(r?.batch.sourceAssetId!==output.sourceId||r.frozen.sourceRevision!==output.sourceRevision||child?.outputSetId!==output.outputSetId||
+    if(r?.batch.sourceAssetId!==output.sourceId||r.frozen.sourceRevision!==output.sourceRevision||output.overallVersioned&&JSON.stringify(output.recipe)!==JSON.stringify(r.frozen.recipe)||child?.outputSetId!==output.outputSetId||
      child.categoryId!==output.categoryId||attempt?.callId!==output.callId||attempt.track!==output.track||attempt.outputId!==id||attempt.state!=='succeeded')throw Error('结果的原调用或尝试已变化');
    };
    assertBatch(await this.read<BatchRecord>('batch',batchId));
