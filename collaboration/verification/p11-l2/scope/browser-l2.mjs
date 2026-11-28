@@ -5,7 +5,7 @@ import {createRequire} from 'node:module';
 import {dirname,join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
-const [newProof,oldProof,laboratory,abortFlag]=process.argv.slice(2);
+const [newProof,oldProof,laboratory,...flags]=process.argv.slice(2);
 assert.ok(newProof&&oldProof&&laboratory&&process.env.CHROMIUM_PATH&&process.env.PLAYWRIGHT_CORE);
 const root=resolve(laboratory);
 assert.match(root,/^D:\\/iu);
@@ -39,7 +39,9 @@ async function launch(proof,stage,testEntry=false){
   await mkdir(test,{recursive:true});
   await copyFile(join(here,'store-zip-probe.ts'),join(test,'store-zip-probe.ts'));
   const {build}=dependencies('esbuild');
-  await build({absWorkingDir:our.source,stdin:{contents:"import {runL2} from './store-zip-probe.ts'; window.runL2=runL2;",resolveDir:test},
+  await build({absWorkingDir:our.source,stdin:{
+   contents:"import {runL2,runOrdinaryZipRaces,runP06ArchiveOrigins} from './store-zip-probe.ts'; Object.assign(window,{runL2,runOrdinaryZipRaces,runP06ArchiveOrigins});",
+   resolveDir:test},
    outfile:join(mount,'scope-probe.js'),target:'chrome120',platform:'browser',bundle:true,format:'esm'});
   await writeFile(join(mount,'scope-probe.html'),'<!doctype html><meta charset=utf-8><script type=module src=scope-probe.js></script>');
  }
@@ -120,7 +122,37 @@ try{
  const page=await current.browser.newPage();
  await page.goto(current.origin+'scope-probe.html');
  await page.waitForFunction(()=>typeof window.runL2==='function');
- const probe=await page.evaluate(expectReadableAbort=>window.runL2(expectReadableAbort),abortFlag==='--expect-readable-abort');
+ const mixed=flags.includes('--origins-and-mixed-zip');
+ if(flags.includes('--ordinary-zip-only')||mixed){
+  report.scope=mixed?'G-04 S1/S5 provenance and v3 with an ordinary work':'G-04 ordinary v1/v2 race, no seriesFinal sidecar';
+  const frozen=join(here,'evidence-ae5a6d2');
+  const previousReport=await json(join(frozen,'scope-browser.json'));
+  const inputs=[];
+  for(const version of mixed?[1,2,3]:[1,2]){
+   const file=join(frozen,'valid-v'+version+'.zip'),bytes=await readFile(file);
+   const digest=sha(bytes);
+   assert.equal(digest,previousReport.archives[version].sha256);
+   report.archives[version]={file,size:bytes.length,sha256:digest};
+   inputs.push({version,data:bytes.toString('base64')});
+  }
+  const output=await page.evaluate(async ({inputs,mixed})=>{
+   if(!mixed)return {cases:await window.runOrdinaryZipRaces(inputs),fixtures:{}};
+   const fixtures={};
+   const ordinary=await window.runP06ArchiveOrigins(inputs.filter(item=>item.version!==3),fixtures);
+   const withFormalHistory=await window.runOrdinaryZipRaces(inputs.filter(item=>item.version===3),fixtures);
+   return {cases:{...ordinary,...withFormalHistory},fixtures};
+  },{inputs,mixed});
+  Object.assign(report.cases,output.cases);
+  if(mixed)report.derivedArchives={};
+  for(const [name,archive] of Object.entries(output.fixtures)){
+   assert.match(name,/^[a-z0-9-]+$/);
+   const bytes=Buffer.from(archive.data,'base64'),file=join(run,name+'.zip');
+   assert.equal(sha(bytes),archive.sha256);
+   await writeFile(file,bytes);report.derivedArchives[name]={file,size:bytes.length,sha256:archive.sha256};
+  }
+  for(const original of Object.values(report.archives))assert.equal(sha(await readFile(original.file)),original.sha256);
+ }else{
+ const probe=await page.evaluate(expectReadableAbort=>window.runL2(expectReadableAbort),flags.includes('--expect-readable-abort'));
  Object.assign(report.cases,probe.cases);
  const files={};
  for(const [version,archive] of Object.entries(probe.archives)){
@@ -250,6 +282,7 @@ try{
   assert.deepEqual(after.rows.creations.find(creation=>creation.id==='old'),legacy);
   return {actualWorkbenchRpc:true,legacyDetailReadable:true,knownEmptyNormalPurge:true,codes};
  });
+ }
  for(const session of report.sessions){assert.deepEqual(session.requests,[]);assert.deepEqual(session.errors,[]);}
 }catch(error){
  report.failure={error:error.message,stack:error.stack?.split('\n').slice(1,5)};

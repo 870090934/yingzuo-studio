@@ -1,0 +1,374 @@
+{
+  "candidate": "ae5a6d2b42d6858eaf67770f39ec3737f43f7440",
+  "oldReader": {
+    "commit": "87329041be1d60fcc1386545abedf6ee3474023f",
+    "productVersion": "0.1.67.4"
+  },
+  "sessions": [
+    {
+      "stage": "candidate",
+      "commit": "ae5a6d2b42d6858eaf67770f39ec3737f43f7440",
+      "version": "0.1.67.4",
+      "browser": "148.0.7778.96",
+      "worker": "32c791fb4baa25a556d5a11815bd6dbaced7d8538d4dd47dda707d8f9c8b2fa6",
+      "ui": "1d65d4c216a631791d7bcd925c9514df9a9ad59c8cbfb4d6ac8aaa4e800e88e2",
+      "requests": [],
+      "errors": []
+    }
+  ],
+  "cases": {
+    "G-04-ordinary-v1-new-keep": {
+      "passed": false,
+      "policy": "keep",
+      "version": 1,
+      "inputSha256": "a929d499d3a09fa4a9309709db684c1fca8ce717cac2a06c0bd882918ecd245c",
+      "plannedId": "l2-job-new",
+      "originalId": "l2-job-new",
+      "boundWork": "new",
+      "actualRemap": false,
+      "existingJobAtRead": false,
+      "guardedJobRow": false,
+      "rejected": false,
+      "racerAttempt": "local-racer-1-new-keep",
+      "observedAttempt": "l2-attempt-new",
+      "racerPreserved": false,
+      "tableDelta": [
+        "assets",
+        "images",
+        "jobs",
+        "creations"
+      ],
+      "fileUnchanged": true,
+      "usedIndependentStoreConnections": true
+    },
+    "G-04-ordinary-v1-new-copy": {
+      "passed": false,
+      "policy": "copy",
+      "version": 1,
+      "inputSha256": "a929d499d3a09fa4a9309709db684c1fca8ce717cac2a06c0bd882918ecd245c",
+      "plannedId": "l2-job-new",
+      "originalId": "l2-job-new",
+      "boundWork": "new",
+      "actualRemap": false,
+      "existingJobAtRead": false,
+      "guardedJobRow": false,
+      "rejected": false,
+      "racerAttempt": "local-racer-1-new-copy",
+      "observedAttempt": "l2-attempt-new",
+      "racerPreserved": false,
+      "tableDelta": [
+        "assets",
+        "images",
+        "jobs",
+        "creations"
+      ],
+      "fileUnchanged": true,
+      "usedIndependentStoreConnections": true
+    },
+    "G-04-ordinary-v1-remapped-copy": {
+      "passed": false,
+      "policy": "copy",
+      "version": 1,
+      "inputSha256": "a929d499d3a09fa4a9309709db684c1fca8ce717cac2a06c0bd882918ecd245c",
+      "plannedId": "4478a36b-0ed0-4b7d-9714-7794650d2ef1",
+      "originalId": "l2-job-new",
+      "boundWork": "new",
+      "actualRemap": true,
+      "existingJobAtRead": true,
+      "guardedJobRow": false,
+      "rejected": false,
+      "racerAttempt": "local-racer-1-remapped-copy",
+      "observedAttempt": "l2-attempt-new",
+      "racerPreserved": false,
+      "tableDelta": [
+        "assets",
+        "images",
+        "jobs",
+        "creations"
+      ],
+      "fileUnchanged": true,
+      "usedIndependentStoreConnections": true
+    },
+    "G-04-ordinary-v1-kept-attempt-changed": {
+      "passed": false,
+      "policy": "keep",
+      "version": 1,
+      "inputSha256": "a929d499d3a09fa4a9309709db684c1fca8ce717cac2a06c0bd882918ecd245c",
+      "plannedId": "l2-job-new",
+      "originalId": "l2-job-new",
+      "boundWork": "new",
+      "actualRemap": false,
+      "existingJobAtRead": true,
+      "guardedJobRow": false,
+      "rejected": false,
+      "racerAttempt": "local-racer-1-kept-attempt-changed",
+      "observedAttempt": "local-racer-1-kept-attempt-changed",
+      "racerPreserved": true,
+      "tableDelta": [
+        "assets",
+        "images",
+        "jobs",
+        "creations"
+      ],
+      "fileUnchanged": true,
+      "usedIndependentStoreConnections": true
+    },
+    "G-04-ordinary-v1-kept-task-removed": {
+      "passed": false,
+      "policy": "keep",
+      "version": 1,
+      "inputSha256": "a929d499d3a09fa4a9309709db684c1fca8ce717cac2a06c0bd882918ecd245c",
+      "plannedId": "l2-job-new",
+      "originalId": "l2-job-new",
+      "boundWork": "new",
+      "actualRemap": false,
+      "existingJobAtRead": true,
+      "guardedJobRow": false,
+      "rejected": false,
+      "racerPreserved": true,
+      "tableDelta": [
+        "assets",
+        "images",
+        "jobs",
+        "creations"
+      ],
+      "fileUnchanged": true,
+      "usedIndependentStoreConnections": true
+    },
+    "G-04-ordinary-v1-incompatible-existing-keep": {
+      "passed": false,
+      "inputSha256": "a929d499d3a09fa4a9309709db684c1fca8ce717cac2a06c0bd882918ecd245c",
+      "version": 1,
+      "rejected": false,
+      "incompatibleOriginalAttempt": "local-different-original-attempt",
+      "existingRowPreserved": true,
+      "tableDelta": [
+        "assets",
+        "images",
+        "jobs",
+        "creations"
+      ],
+      "fileUnchanged": true
+    },
+    "G-04-ordinary-v1-normal-keep": {
+      "passed": true,
+      "version": 1,
+      "policy": "keep",
+      "inputSha256": "a929d499d3a09fa4a9309709db684c1fca8ce717cac2a06c0bd882918ecd245c",
+      "work": "new",
+      "boundJob": "l2-job-new",
+      "boundAttempt": "l2-attempt-new",
+      "existingRowPreserved": true,
+      "counts": {
+        "assets": 3,
+        "cards": 0,
+        "templates": 0,
+        "jobs": 1,
+        "creations": 2
+      }
+    },
+    "G-04-ordinary-v1-normal-copy": {
+      "passed": true,
+      "version": 1,
+      "policy": "copy",
+      "inputSha256": "a929d499d3a09fa4a9309709db684c1fca8ce717cac2a06c0bd882918ecd245c",
+      "work": "new",
+      "boundJob": "e4f0ed28-4af6-4987-b018-fa4d3deb8ade",
+      "boundAttempt": "l2-attempt-new",
+      "existingRowPreserved": true,
+      "counts": {
+        "assets": 3,
+        "cards": 0,
+        "templates": 0,
+        "jobs": 2,
+        "creations": 2
+      }
+    },
+    "G-04-ordinary-v2-new-keep": {
+      "passed": false,
+      "policy": "keep",
+      "version": 2,
+      "inputSha256": "975dd01d81d3f92a53287a9137e7f3b3ae2b2c082f7e88f0ff8ef33586df4a11",
+      "plannedId": "l2-job-new",
+      "originalId": "l2-job-new",
+      "boundWork": "new",
+      "actualRemap": false,
+      "existingJobAtRead": false,
+      "guardedJobRow": false,
+      "rejected": false,
+      "racerAttempt": "local-racer-2-new-keep",
+      "observedAttempt": "l2-attempt-new",
+      "racerPreserved": false,
+      "tableDelta": [
+        "assets",
+        "images",
+        "jobs",
+        "creations",
+        "meta"
+      ],
+      "fileUnchanged": true,
+      "usedIndependentStoreConnections": true
+    },
+    "G-04-ordinary-v2-new-copy": {
+      "passed": false,
+      "policy": "copy",
+      "version": 2,
+      "inputSha256": "975dd01d81d3f92a53287a9137e7f3b3ae2b2c082f7e88f0ff8ef33586df4a11",
+      "plannedId": "l2-job-new",
+      "originalId": "l2-job-new",
+      "boundWork": "new",
+      "actualRemap": false,
+      "existingJobAtRead": false,
+      "guardedJobRow": false,
+      "rejected": false,
+      "racerAttempt": "local-racer-2-new-copy",
+      "observedAttempt": "l2-attempt-new",
+      "racerPreserved": false,
+      "tableDelta": [
+        "assets",
+        "images",
+        "jobs",
+        "creations",
+        "meta"
+      ],
+      "fileUnchanged": true,
+      "usedIndependentStoreConnections": true
+    },
+    "G-04-ordinary-v2-remapped-copy": {
+      "passed": false,
+      "policy": "copy",
+      "version": 2,
+      "inputSha256": "975dd01d81d3f92a53287a9137e7f3b3ae2b2c082f7e88f0ff8ef33586df4a11",
+      "plannedId": "eb6bdce1-d804-4753-a6d7-edae5e19a87c",
+      "originalId": "l2-job-new",
+      "boundWork": "new",
+      "actualRemap": true,
+      "existingJobAtRead": true,
+      "guardedJobRow": false,
+      "rejected": false,
+      "racerAttempt": "local-racer-2-remapped-copy",
+      "observedAttempt": "l2-attempt-new",
+      "racerPreserved": false,
+      "tableDelta": [
+        "assets",
+        "images",
+        "jobs",
+        "creations",
+        "meta"
+      ],
+      "fileUnchanged": true,
+      "usedIndependentStoreConnections": true
+    },
+    "G-04-ordinary-v2-kept-attempt-changed": {
+      "passed": false,
+      "policy": "keep",
+      "version": 2,
+      "inputSha256": "975dd01d81d3f92a53287a9137e7f3b3ae2b2c082f7e88f0ff8ef33586df4a11",
+      "plannedId": "l2-job-new",
+      "originalId": "l2-job-new",
+      "boundWork": "new",
+      "actualRemap": false,
+      "existingJobAtRead": true,
+      "guardedJobRow": false,
+      "rejected": false,
+      "racerAttempt": "local-racer-2-kept-attempt-changed",
+      "observedAttempt": "local-racer-2-kept-attempt-changed",
+      "racerPreserved": true,
+      "tableDelta": [
+        "assets",
+        "images",
+        "jobs",
+        "creations",
+        "meta"
+      ],
+      "fileUnchanged": true,
+      "usedIndependentStoreConnections": true
+    },
+    "G-04-ordinary-v2-kept-task-removed": {
+      "passed": false,
+      "policy": "keep",
+      "version": 2,
+      "inputSha256": "975dd01d81d3f92a53287a9137e7f3b3ae2b2c082f7e88f0ff8ef33586df4a11",
+      "plannedId": "l2-job-new",
+      "originalId": "l2-job-new",
+      "boundWork": "new",
+      "actualRemap": false,
+      "existingJobAtRead": true,
+      "guardedJobRow": false,
+      "rejected": false,
+      "racerPreserved": true,
+      "tableDelta": [
+        "assets",
+        "images",
+        "jobs",
+        "creations",
+        "meta"
+      ],
+      "fileUnchanged": true,
+      "usedIndependentStoreConnections": true
+    },
+    "G-04-ordinary-v2-incompatible-existing-keep": {
+      "passed": false,
+      "inputSha256": "975dd01d81d3f92a53287a9137e7f3b3ae2b2c082f7e88f0ff8ef33586df4a11",
+      "version": 2,
+      "rejected": false,
+      "incompatibleOriginalAttempt": "local-different-original-attempt",
+      "existingRowPreserved": true,
+      "tableDelta": [
+        "assets",
+        "images",
+        "jobs",
+        "creations",
+        "meta"
+      ],
+      "fileUnchanged": true
+    },
+    "G-04-ordinary-v2-normal-keep": {
+      "passed": true,
+      "version": 2,
+      "policy": "keep",
+      "inputSha256": "975dd01d81d3f92a53287a9137e7f3b3ae2b2c082f7e88f0ff8ef33586df4a11",
+      "work": "new",
+      "boundJob": "l2-job-new",
+      "boundAttempt": "l2-attempt-new",
+      "existingRowPreserved": true,
+      "counts": {
+        "assets": 4,
+        "cards": 0,
+        "templates": 0,
+        "jobs": 1,
+        "creations": 2
+      }
+    },
+    "G-04-ordinary-v2-normal-copy": {
+      "passed": true,
+      "version": 2,
+      "policy": "copy",
+      "inputSha256": "975dd01d81d3f92a53287a9137e7f3b3ae2b2c082f7e88f0ff8ef33586df4a11",
+      "work": "new",
+      "boundJob": "28de2e14-fc7d-49f2-b172-455959eea4b8",
+      "boundAttempt": "l2-attempt-new",
+      "existingRowPreserved": true,
+      "counts": {
+        "assets": 4,
+        "cards": 0,
+        "templates": 0,
+        "jobs": 2,
+        "creations": 2
+      }
+    }
+  },
+  "archives": {
+    "1": {
+      "file": "D:\\YingzuoStudio\\worktrees\\yingzuo-p11-asset-lifecycle\\collaboration\\verification\\p11-l2\\scope\\evidence-ae5a6d2\\valid-v1.zip",
+      "size": 20347,
+      "sha256": "a929d499d3a09fa4a9309709db684c1fca8ce717cac2a06c0bd882918ecd245c"
+    },
+    "2": {
+      "file": "D:\\YingzuoStudio\\worktrees\\yingzuo-p11-asset-lifecycle\\collaboration\\verification\\p11-l2\\scope\\evidence-ae5a6d2\\valid-v2.zip",
+      "size": 22242,
+      "sha256": "975dd01d81d3f92a53287a9137e7f3b3ae2b2c082f7e88f0ff8ef33586df4a11"
+    }
+  },
+  "scope": "G-04 ordinary v1/v2 race, no seriesFinal sidecar"
+}

@@ -1,0 +1,477 @@
+{
+  "candidate": "ea834c190ad45fa8f5b86aa363937940ca9a39ce",
+  "oldReader": {
+    "commit": "87329041be1d60fcc1386545abedf6ee3474023f",
+    "productVersion": "0.1.67.4"
+  },
+  "sessions": [
+    {
+      "stage": "candidate",
+      "commit": "ea834c190ad45fa8f5b86aa363937940ca9a39ce",
+      "version": "0.1.67.4",
+      "browser": "148.0.7778.96",
+      "worker": "7c3d74214fb5de2053b7f43a1832b5dee4f0bcc010d896bb8e57405dc96191a4",
+      "ui": "1d65d4c216a631791d7bcd925c9514df9a9ad59c8cbfb4d6ac8aaa4e800e88e2",
+      "requests": [],
+      "errors": []
+    }
+  ],
+  "cases": {
+    "G-04-origin-v1-s1-operation": {
+      "passed": true,
+      "inputSha256": "2cdaee06380835d9de2cfa12ce67a8f13e125f5ddcb949396db090065793f04b",
+      "compare": "s1-operation",
+      "rejected": true,
+      "error": "恢复期间作品关联任务已变化或被占用，请重新导入",
+      "tableDelta": [],
+      "exactRow": true,
+      "inputUnchanged": true,
+      "timing": "already occupied before restore"
+    },
+    "G-04-origin-v1-s1-target-late": {
+      "passed": true,
+      "inputSha256": "2cdaee06380835d9de2cfa12ce67a8f13e125f5ddcb949396db090065793f04b",
+      "compare": "s1-target-late",
+      "rejected": true,
+      "error": "恢复期间作品关联任务已变化或被占用，请重新导入",
+      "tableDelta": [],
+      "exactRow": true,
+      "inputUnchanged": true,
+      "timing": "after planning, second Store connection"
+    },
+    "G-04-origin-v1-s5-operation": {
+      "passed": true,
+      "inputSha256": "2cdaee06380835d9de2cfa12ce67a8f13e125f5ddcb949396db090065793f04b",
+      "compare": "s5-operation",
+      "rejected": true,
+      "error": "恢复期间作品关联任务已变化或被占用，请重新导入",
+      "tableDelta": [],
+      "exactRow": true,
+      "inputUnchanged": true,
+      "timing": "already occupied before restore"
+    },
+    "G-04-origin-v1-s5-domain": {
+      "passed": true,
+      "inputSha256": "2cdaee06380835d9de2cfa12ce67a8f13e125f5ddcb949396db090065793f04b",
+      "compare": "s5-domain",
+      "rejected": true,
+      "error": "恢复期间作品关联任务已变化或被占用，请重新导入",
+      "tableDelta": [],
+      "exactRow": true,
+      "inputUnchanged": true,
+      "timing": "already occupied before restore"
+    },
+    "G-04-origin-v1-s5-revision": {
+      "passed": true,
+      "inputSha256": "2cdaee06380835d9de2cfa12ce67a8f13e125f5ddcb949396db090065793f04b",
+      "compare": "s5-revision",
+      "rejected": true,
+      "error": "恢复期间作品关联任务已变化或被占用，请重新导入",
+      "tableDelta": [],
+      "exactRow": true,
+      "inputUnchanged": true,
+      "timing": "already occupied before restore"
+    },
+    "G-04-origin-v1-s5-planned-attempt": {
+      "passed": true,
+      "inputSha256": "2cdaee06380835d9de2cfa12ce67a8f13e125f5ddcb949396db090065793f04b",
+      "compare": "s5-planned-attempt",
+      "rejected": true,
+      "error": "恢复期间作品关联任务已变化或被占用，请重新导入",
+      "tableDelta": [],
+      "exactRow": true,
+      "inputUnchanged": true,
+      "timing": "already occupied before restore"
+    },
+    "G-04-origin-v1-s5-snapshot": {
+      "passed": true,
+      "inputSha256": "2cdaee06380835d9de2cfa12ce67a8f13e125f5ddcb949396db090065793f04b",
+      "compare": "s5-snapshot",
+      "rejected": true,
+      "error": "恢复期间作品关联任务已变化或被占用，请重新导入",
+      "tableDelta": [],
+      "exactRow": true,
+      "inputUnchanged": true,
+      "timing": "already occupied before restore"
+    },
+    "G-04-origin-v1-s5-handoff": {
+      "passed": true,
+      "inputSha256": "2cdaee06380835d9de2cfa12ce67a8f13e125f5ddcb949396db090065793f04b",
+      "compare": "s5-handoff",
+      "rejected": true,
+      "error": "恢复期间作品关联任务已变化或被占用，请重新导入",
+      "tableDelta": [],
+      "exactRow": true,
+      "inputUnchanged": true,
+      "timing": "already occupied before restore"
+    },
+    "G-04-origin-v1-s5-result-attempt": {
+      "passed": true,
+      "inputSha256": "2cdaee06380835d9de2cfa12ce67a8f13e125f5ddcb949396db090065793f04b",
+      "compare": "s5-result-attempt",
+      "rejected": true,
+      "error": "恢复期间作品关联任务已变化或被占用，请重新导入",
+      "tableDelta": [],
+      "exactRow": true,
+      "inputUnchanged": true,
+      "timing": "already occupied before restore"
+    },
+    "G-04-origin-v1-normal-keep": {
+      "passed": true,
+      "inputSha256": "2cdaee06380835d9de2cfa12ce67a8f13e125f5ddcb949396db090065793f04b",
+      "policy": "keep",
+      "originalJob": "l2-job-new",
+      "restoredJob": "l2-job-new",
+      "originalDraftAndExecutionPreserved": true,
+      "keptMutableLocalRow": true
+    },
+    "G-04-origin-v1-normal-copy": {
+      "passed": true,
+      "inputSha256": "2cdaee06380835d9de2cfa12ce67a8f13e125f5ddcb949396db090065793f04b",
+      "policy": "copy",
+      "originalJob": "l2-job-new",
+      "restoredJob": "3b8dca65-0a52-4363-bd79-73302b93098a",
+      "originalDraftAndExecutionPreserved": true,
+      "keptMutableLocalRow": true
+    },
+    "G-04-origin-v2-s1-operation": {
+      "passed": true,
+      "inputSha256": "57ac5a8e0f2bf887f1a0cf8fc5f4e5e0c24ccf4a269918faa06be18f1f33eb25",
+      "compare": "s1-operation",
+      "rejected": true,
+      "error": "恢复期间作品关联任务已变化或被占用，请重新导入",
+      "tableDelta": [],
+      "exactRow": true,
+      "inputUnchanged": true,
+      "timing": "already occupied before restore"
+    },
+    "G-04-origin-v2-s1-target-late": {
+      "passed": true,
+      "inputSha256": "57ac5a8e0f2bf887f1a0cf8fc5f4e5e0c24ccf4a269918faa06be18f1f33eb25",
+      "compare": "s1-target-late",
+      "rejected": true,
+      "error": "恢复期间作品关联任务已变化或被占用，请重新导入",
+      "tableDelta": [],
+      "exactRow": true,
+      "inputUnchanged": true,
+      "timing": "after planning, second Store connection"
+    },
+    "G-04-origin-v2-s5-operation": {
+      "passed": true,
+      "inputSha256": "57ac5a8e0f2bf887f1a0cf8fc5f4e5e0c24ccf4a269918faa06be18f1f33eb25",
+      "compare": "s5-operation",
+      "rejected": true,
+      "error": "恢复期间作品关联任务已变化或被占用，请重新导入",
+      "tableDelta": [],
+      "exactRow": true,
+      "inputUnchanged": true,
+      "timing": "already occupied before restore"
+    },
+    "G-04-origin-v2-s5-domain": {
+      "passed": true,
+      "inputSha256": "57ac5a8e0f2bf887f1a0cf8fc5f4e5e0c24ccf4a269918faa06be18f1f33eb25",
+      "compare": "s5-domain",
+      "rejected": true,
+      "error": "恢复期间作品关联任务已变化或被占用，请重新导入",
+      "tableDelta": [],
+      "exactRow": true,
+      "inputUnchanged": true,
+      "timing": "already occupied before restore"
+    },
+    "G-04-origin-v2-s5-revision": {
+      "passed": true,
+      "inputSha256": "57ac5a8e0f2bf887f1a0cf8fc5f4e5e0c24ccf4a269918faa06be18f1f33eb25",
+      "compare": "s5-revision",
+      "rejected": true,
+      "error": "恢复期间作品关联任务已变化或被占用，请重新导入",
+      "tableDelta": [],
+      "exactRow": true,
+      "inputUnchanged": true,
+      "timing": "already occupied before restore"
+    },
+    "G-04-origin-v2-s5-planned-attempt": {
+      "passed": true,
+      "inputSha256": "57ac5a8e0f2bf887f1a0cf8fc5f4e5e0c24ccf4a269918faa06be18f1f33eb25",
+      "compare": "s5-planned-attempt",
+      "rejected": true,
+      "error": "恢复期间作品关联任务已变化或被占用，请重新导入",
+      "tableDelta": [],
+      "exactRow": true,
+      "inputUnchanged": true,
+      "timing": "already occupied before restore"
+    },
+    "G-04-origin-v2-s5-snapshot": {
+      "passed": true,
+      "inputSha256": "57ac5a8e0f2bf887f1a0cf8fc5f4e5e0c24ccf4a269918faa06be18f1f33eb25",
+      "compare": "s5-snapshot",
+      "rejected": true,
+      "error": "恢复期间作品关联任务已变化或被占用，请重新导入",
+      "tableDelta": [],
+      "exactRow": true,
+      "inputUnchanged": true,
+      "timing": "already occupied before restore"
+    },
+    "G-04-origin-v2-s5-handoff": {
+      "passed": true,
+      "inputSha256": "57ac5a8e0f2bf887f1a0cf8fc5f4e5e0c24ccf4a269918faa06be18f1f33eb25",
+      "compare": "s5-handoff",
+      "rejected": true,
+      "error": "恢复期间作品关联任务已变化或被占用，请重新导入",
+      "tableDelta": [],
+      "exactRow": true,
+      "inputUnchanged": true,
+      "timing": "already occupied before restore"
+    },
+    "G-04-origin-v2-s5-result-attempt": {
+      "passed": true,
+      "inputSha256": "57ac5a8e0f2bf887f1a0cf8fc5f4e5e0c24ccf4a269918faa06be18f1f33eb25",
+      "compare": "s5-result-attempt",
+      "rejected": true,
+      "error": "恢复期间作品关联任务已变化或被占用，请重新导入",
+      "tableDelta": [],
+      "exactRow": true,
+      "inputUnchanged": true,
+      "timing": "already occupied before restore"
+    },
+    "G-04-origin-v2-normal-keep": {
+      "passed": true,
+      "inputSha256": "57ac5a8e0f2bf887f1a0cf8fc5f4e5e0c24ccf4a269918faa06be18f1f33eb25",
+      "policy": "keep",
+      "originalJob": "l2-job-new",
+      "restoredJob": "l2-job-new",
+      "originalDraftAndExecutionPreserved": true,
+      "keptMutableLocalRow": true
+    },
+    "G-04-origin-v2-normal-copy": {
+      "passed": true,
+      "inputSha256": "57ac5a8e0f2bf887f1a0cf8fc5f4e5e0c24ccf4a269918faa06be18f1f33eb25",
+      "policy": "copy",
+      "originalJob": "l2-job-new",
+      "restoredJob": "411ad6fd-ea6b-43be-8d3d-eba6b2c3e8fd",
+      "originalDraftAndExecutionPreserved": true,
+      "keptMutableLocalRow": true
+    },
+    "G-04-mixed-v3-new-keep": {
+      "passed": true,
+      "policy": "keep",
+      "version": 3,
+      "inputSha256": "30b1081ac43f027e2af2e6ed7b7ad58a78bdee2a19af722493ec62977f825e91",
+      "plannedId": "l2-mixed-ordinary-job",
+      "originalId": "l2-mixed-ordinary-job",
+      "boundWork": "l2-mixed-ordinary-work",
+      "actualRemap": false,
+      "existingJobAtRead": false,
+      "guardedJobRow": true,
+      "rejected": true,
+      "error": "正式片备份的目标资料已改变，请重新导入",
+      "racerAttempt": "local-racer-3-new-keep",
+      "observedAttempt": "local-racer-3-new-keep",
+      "racerPreserved": true,
+      "tableDelta": [],
+      "fileUnchanged": true,
+      "usedIndependentStoreConnections": true
+    },
+    "G-04-mixed-v3-new-copy": {
+      "passed": true,
+      "policy": "copy",
+      "version": 3,
+      "inputSha256": "30b1081ac43f027e2af2e6ed7b7ad58a78bdee2a19af722493ec62977f825e91",
+      "plannedId": "l2-mixed-ordinary-job",
+      "originalId": "l2-mixed-ordinary-job",
+      "boundWork": "l2-mixed-ordinary-work",
+      "actualRemap": false,
+      "existingJobAtRead": false,
+      "guardedJobRow": true,
+      "rejected": true,
+      "error": "正式片备份的目标资料已改变，请重新导入",
+      "racerAttempt": "local-racer-3-new-copy",
+      "observedAttempt": "local-racer-3-new-copy",
+      "racerPreserved": true,
+      "tableDelta": [],
+      "fileUnchanged": true,
+      "usedIndependentStoreConnections": true
+    },
+    "G-04-mixed-v3-remapped-copy": {
+      "passed": true,
+      "policy": "copy",
+      "version": 3,
+      "inputSha256": "30b1081ac43f027e2af2e6ed7b7ad58a78bdee2a19af722493ec62977f825e91",
+      "plannedId": "49b04b41-07c3-4fd8-9bc8-440239f95aa3",
+      "originalId": "l2-mixed-ordinary-job",
+      "boundWork": "l2-mixed-ordinary-work",
+      "actualRemap": true,
+      "existingJobAtRead": true,
+      "guardedJobRow": true,
+      "rejected": true,
+      "error": "正式片备份的目标资料已改变，请重新导入",
+      "racerAttempt": "local-racer-3-remapped-copy",
+      "observedAttempt": "local-racer-3-remapped-copy",
+      "racerPreserved": true,
+      "tableDelta": [],
+      "fileUnchanged": true,
+      "usedIndependentStoreConnections": true
+    },
+    "G-04-mixed-v3-kept-attempt-changed": {
+      "passed": false,
+      "policy": "keep",
+      "version": 3,
+      "inputSha256": "30b1081ac43f027e2af2e6ed7b7ad58a78bdee2a19af722493ec62977f825e91",
+      "plannedId": "l2-mixed-ordinary-job",
+      "originalId": "l2-mixed-ordinary-job",
+      "boundWork": "l2-mixed-ordinary-work",
+      "actualRemap": false,
+      "existingJobAtRead": true,
+      "guardedJobRow": false,
+      "rejected": false,
+      "racerAttempt": "local-racer-3-kept-attempt-changed",
+      "observedAttempt": "local-racer-3-kept-attempt-changed",
+      "racerPreserved": true,
+      "tableDelta": [
+        "assets",
+        "images",
+        "jobs",
+        "creations",
+        "meta"
+      ],
+      "fileUnchanged": true,
+      "usedIndependentStoreConnections": true
+    },
+    "G-04-mixed-v3-kept-task-removed": {
+      "passed": false,
+      "policy": "keep",
+      "version": 3,
+      "inputSha256": "30b1081ac43f027e2af2e6ed7b7ad58a78bdee2a19af722493ec62977f825e91",
+      "plannedId": "l2-mixed-ordinary-job",
+      "originalId": "l2-mixed-ordinary-job",
+      "boundWork": "l2-mixed-ordinary-work",
+      "actualRemap": false,
+      "existingJobAtRead": true,
+      "guardedJobRow": false,
+      "rejected": false,
+      "racerPreserved": true,
+      "tableDelta": [
+        "assets",
+        "images",
+        "jobs",
+        "creations",
+        "meta"
+      ],
+      "fileUnchanged": true,
+      "usedIndependentStoreConnections": true
+    },
+    "G-04-mixed-v3-incompatible-existing-keep": {
+      "passed": false,
+      "inputSha256": "30b1081ac43f027e2af2e6ed7b7ad58a78bdee2a19af722493ec62977f825e91",
+      "version": 3,
+      "rejected": false,
+      "incompatibleOriginalAttempt": "local-different-original-attempt",
+      "existingRowPreserved": true,
+      "tableDelta": [
+        "assets",
+        "images",
+        "jobs",
+        "creations",
+        "meta"
+      ],
+      "fileUnchanged": true
+    },
+    "G-04-mixed-v3-normal-keep": {
+      "passed": true,
+      "version": 3,
+      "policy": "keep",
+      "inputSha256": "30b1081ac43f027e2af2e6ed7b7ad58a78bdee2a19af722493ec62977f825e91",
+      "work": "l2-mixed-ordinary-work",
+      "boundJob": "l2-mixed-ordinary-job",
+      "boundAttempt": "l2-mixed-ordinary-attempt",
+      "existingRowPreserved": true,
+      "counts": {
+        "assets": 4,
+        "cards": 0,
+        "templates": 0,
+        "jobs": 2,
+        "creations": 3
+      }
+    },
+    "G-04-mixed-v3-normal-copy": {
+      "passed": true,
+      "version": 3,
+      "policy": "copy",
+      "inputSha256": "30b1081ac43f027e2af2e6ed7b7ad58a78bdee2a19af722493ec62977f825e91",
+      "work": "l2-mixed-ordinary-work",
+      "boundJob": "50234359-7338-47fd-b405-06bdacfd2ae0",
+      "boundAttempt": "l2-mixed-ordinary-attempt",
+      "existingRowPreserved": true,
+      "counts": {
+        "assets": 4,
+        "cards": 0,
+        "templates": 0,
+        "jobs": 3,
+        "creations": 3
+      }
+    },
+    "G-04-mixed-v3-missing-job-keep-unknown": {
+      "passed": true,
+      "version": 3,
+      "policy": "keep",
+      "inputSha256": "81bce9a7be823708ffd805a291b9993947f8da1a7ffb8c2f67a9faffb4a35281",
+      "historicalWorkRetainsUnresolvedTaskId": true,
+      "jobWasNotFabricated": true
+    },
+    "G-04-mixed-v3-missing-job-keep-occupied": {
+      "passed": false,
+      "version": 3,
+      "policy": "keep",
+      "inputSha256": "81bce9a7be823708ffd805a291b9993947f8da1a7ffb8c2f67a9faffb4a35281",
+      "rejected": false,
+      "tableDelta": [
+        "assets",
+        "images",
+        "jobs",
+        "creations",
+        "meta"
+      ],
+      "fileUnchanged": true
+    },
+    "G-04-mixed-v3-missing-job-copy-unknown": {
+      "passed": true,
+      "version": 3,
+      "policy": "copy",
+      "inputSha256": "81bce9a7be823708ffd805a291b9993947f8da1a7ffb8c2f67a9faffb4a35281",
+      "historicalWorkRetainsUnresolvedTaskId": true,
+      "jobWasNotFabricated": true
+    },
+    "G-04-mixed-v3-missing-job-copy-occupied": {
+      "passed": false,
+      "version": 3,
+      "policy": "copy",
+      "inputSha256": "81bce9a7be823708ffd805a291b9993947f8da1a7ffb8c2f67a9faffb4a35281",
+      "rejected": false,
+      "tableDelta": [
+        "assets",
+        "images",
+        "jobs",
+        "creations",
+        "meta"
+      ],
+      "fileUnchanged": true
+    }
+  },
+  "archives": {
+    "1": {
+      "file": "D:\\YingzuoStudio\\worktrees\\yingzuo-p11-asset-lifecycle\\collaboration\\verification\\p11-l2\\scope\\evidence-ae5a6d2\\valid-v1.zip",
+      "size": 20347,
+      "sha256": "a929d499d3a09fa4a9309709db684c1fca8ce717cac2a06c0bd882918ecd245c"
+    },
+    "2": {
+      "file": "D:\\YingzuoStudio\\worktrees\\yingzuo-p11-asset-lifecycle\\collaboration\\verification\\p11-l2\\scope\\evidence-ae5a6d2\\valid-v2.zip",
+      "size": 22242,
+      "sha256": "975dd01d81d3f92a53287a9137e7f3b3ae2b2c082f7e88f0ff8ef33586df4a11"
+    },
+    "3": {
+      "file": "D:\\YingzuoStudio\\worktrees\\yingzuo-p11-asset-lifecycle\\collaboration\\verification\\p11-l2\\scope\\evidence-ae5a6d2\\valid-v3.zip",
+      "size": 22397,
+      "sha256": "088adca59e19423740653784de2b8ae072bf78ac8b045578fab5f77ea0462351"
+    }
+  },
+  "scope": "G-04 S1/S5 provenance and v3 with an ordinary work"
+}

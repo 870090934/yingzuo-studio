@@ -8,6 +8,7 @@ import {Store,TABLES} from '../../../../src/background/store';
 import {DEFAULT_PREFS} from '../../../../src/shared/defaults';
 import {freezeStoryboard} from '../../../../src/shared/storyboard';
 import {newStoryboard,storyboardPresets} from '../../../../src/shared/storyboard-presets';
+import type {Job} from '../../../../src/shared/types';
 
 const prefs=DEFAULT_PREFS;
 const encode=(bytes:Uint8Array)=>btoa(Array.from(bytes,byte=>String.fromCharCode(byte)).join(''));
@@ -51,10 +52,285 @@ async function checkpoint(db:Store){
 }
 function zipVariant(bytes:Uint8Array,edit:(manifest:any,files:Record<string,Uint8Array>)=>void){
  const files=unzipSync(bytes), manifest=JSON.parse(strFromU8(files['manifest.json']));
- edit(manifest,files);files['manifest.json']=strToU8(JSON.stringify(manifest));return zipSync(files);
+ edit(manifest,files);files['manifest.json']=strToU8(JSON.stringify(manifest));
+ return zipSync(files,{mtime:new Date(2020,0,1)});
 }
 async function imageHash(db:Store,id:string){
  const image=await db.get('images',id);check(image,'missing image '+id);return sha(await image.blob.arrayBuffer());
+}
+
+type OrdinaryCase='new-keep'|'new-copy'|'remapped-copy'|'kept-attempt-changed'|'kept-task-removed';
+type OrdinaryArchive={version:1|2|3;data:string};
+type FixtureArchiveLog=Record<string,{data:string;sha256:string}>;
+
+const decode=(base64:string)=>Uint8Array.from(atob(base64),letter=>letter.charCodeAt(0));
+function withOrdinaryWork(v3:Uint8Array){
+ const workId='l2-mixed-ordinary-work',jobId='l2-mixed-ordinary-job',assetId='l2-mixed-ordinary-image';
+ return zipVariant(v3,(manifest,files)=>{
+  check(manifest.schema===3&&manifest.seriesFinal,'expected a real v3 formal archive');
+  const previous=manifest.creations.find((row:any)=>row.id==='old');
+  const job=manifest.jobs.find((row:any)=>row.id===previous.jobId);
+  const asset=manifest.assets.find((row:any)=>row.id===previous.assetId);
+  const image=manifest.images.find((row:any)=>row.id===previous.assetId);
+  const snapshot={...previous.snapshot};
+  delete snapshot.storyboard;
+  Object.assign(snapshot,{mode:'prompt',batch:'variants',count:1,prompt:'附在 v3 中的普通旧作品'});
+  const path='images/'+assetId+'.bin',thumbPath='thumbnails/'+assetId+'.webp';
+  files[path]=files[image.path];files[thumbPath]=files[image.thumbPath];
+  manifest.images.push({...image,id:assetId,path,thumbPath});
+  manifest.assets.push({...asset,id:assetId,creationId:workId,deletedAt:undefined});
+  manifest.jobs.push({...job,id:jobId,snapshot,groupId:'l2-mixed-ordinary-group',
+   nativeId:'l2-mixed-ordinary-attempt',resultIds:[assetId]});
+  manifest.creations.push({...previous,id:workId,snapshot,jobId,assetId,prompt:snapshot.prompt,actualReferenceIds:[]});
+ });
+}
+
+export async function runOrdinaryZipRaces(inputs:OrdinaryArchive[],fixtures?:FixtureArchiveLog){
+ const cases:Record<string,unknown>={};
+ for(const {version,data} of inputs){
+  const source=decode(data);
+  const bytes=version===3?withOrdinaryWork(source):source;
+  const scope=version===3?'mixed-v3':'ordinary-v'+version;
+  const sha256=await sha(bytes);
+  if(version===3&&fixtures)fixtures['v3-with-ordinary-work']={data:encode(bytes),sha256};
+  const {manifest}=await readBackup(bytes);
+  equal(manifest.schema,version,'archive version');
+  equal(Boolean(manifest.seriesFinal),version===3,'formal sidecar');
+  const workId=version===3?'l2-mixed-ordinary-work':'new';
+  const work=manifest.creations.find(creation=>creation.id===workId);
+  check(work,'missing archived work');
+  const incoming=manifest.jobs.find(job=>job.id===work.jobId);
+  check(incoming?.nativeId,'missing archived attempt');
+  const patterns:OrdinaryCase[]=['new-keep','new-copy','remapped-copy','kept-attempt-changed','kept-task-removed'];
+  for(const pattern of patterns){
+   const label='G-04-'+scope+'-'+pattern;
+   const name='p11-ordinary-'+version+'-'+pattern+'-'+crypto.randomUUID();
+   const target=new Store(name),racer=new Store(name);
+   try{
+    const policy=pattern.endsWith('copy')?'copy':'keep';
+    const wasKept=pattern.startsWith('kept');
+    const remapped=pattern==='remapped-copy';
+    const firstOwner={...incoming,nativeId:'local-original-attempt',status:'failed' as const,stage:'合成的原占号者'};
+    if(wasKept||remapped)await target.put('jobs',wasKept?incoming:firstOwner);
+    await target.saveAsset(await asset('stable-local-sentinel',28));
+    await target.put('meta',{id:'l2-independent-local-meta',value:{unchanged:true}});
+    const originalWrite=target.write.bind(target);
+    let plannedId='';
+    let guardedJobRow=false;
+    let racingJob:typeof incoming|undefined;
+    let racedCheckpoint:Awaited<ReturnType<typeof checkpoint>>|undefined;
+    let calls=0;
+    const actor='local-racer-'+version+'-'+pattern;
+    target.write=async(ops,awaitAbortEvidence)=>{
+     check(++calls===1,'the restore must be planned as one transaction');
+     const planned=ops.find(op=>op.table==='jobs'&&(op.value as typeof incoming|undefined)?.nativeId===incoming.nativeId);
+     plannedId=wasKept?incoming.id:String((planned?.value as typeof incoming|undefined)?.id??'');
+     check(plannedId,'failed to locate actual target job');
+     if(remapped)check(plannedId!==incoming.id,'copy did not remap an already occupied original key');
+     else equal(plannedId,incoming.id,'direct restored job');
+     guardedJobRow=ops.some(op=>op.table==='jobs'&&op.id===plannedId&&!!op.update);
+     if(pattern==='kept-task-removed'){
+      await racer.remove('jobs',plannedId);
+     }else{
+      racingJob={...incoming,id:plannedId,nativeId:actor,status:'failed',stage:'规划后另一连接占号',updatedAt:incoming.updatedAt+9};
+      await racer.put('jobs',racingJob);
+     }
+     racedCheckpoint=await checkpoint(racer);
+     return originalWrite(ops,awaitAbortEvidence);
+    };
+    let rejected=false,error:string|undefined;
+    try{await importBackup(target,bytes,policy);}
+    catch(reason){rejected=true;error=String((reason as Error|null)?.message??reason);}
+    finally{target.write=originalWrite;}
+    check(racedCheckpoint,'the other connection did not write after planning');
+    const after=await checkpoint(target);
+    const tableDelta=TABLES.filter(table=>JSON.stringify(after[table])!==JSON.stringify(racedCheckpoint[table]));
+    const observed=await target.get('jobs',plannedId);
+    const racerPreserved=JSON.stringify(stable(racingJob))===JSON.stringify(stable(observed));
+    const fileUnchanged=await sha(bytes)===sha256;
+    const ordinaryError=rejected&&/恢复期间|目标.*(变更|变化)|冲突|重新导入/.test(error??'');
+    const passed=ordinaryError&&plannedId!==''&&racerPreserved&&!tableDelta.length&&fileUnchanged;
+    cases[label]={
+     passed,policy,version,inputSha256:sha256,plannedId,originalId:incoming.id,boundWork:work.id,
+     actualRemap:remapped,existingJobAtRead:wasKept||remapped,guardedJobRow,rejected,error,
+     racerAttempt:racingJob?.nativeId,observedAttempt:observed?.nativeId,
+     racerPreserved,tableDelta,fileUnchanged,usedIndependentStoreConnections:true,
+    };
+   }catch(error){cases[label]={passed:false,error:String((error as Error|null)?.message??error)};}
+   finally{await target.close();await racer.close();}
+  }
+
+  const preexisting='G-04-'+scope+'-incompatible-existing-keep';
+  const previousTarget=new Store('p11-ordinary-original-different-'+version+'-'+crypto.randomUUID());
+  try{
+   const owner={...incoming,nativeId:'local-different-original-attempt'};
+   await previousTarget.put('jobs',owner);
+   const before=await checkpoint(previousTarget);
+   let rejected=false,error:string|undefined;
+   try{await importBackup(previousTarget,bytes,'keep');}
+   catch(reason){rejected=true;error=String((reason as Error|null)?.message??reason);}
+   const after=await checkpoint(previousTarget);
+   const tableDelta=TABLES.filter(table=>JSON.stringify(after[table])!==JSON.stringify(before[table]));
+   const fileUnchanged=await sha(bytes)===sha256;
+   const unchanged=JSON.stringify(stable(await previousTarget.get('jobs',owner.id)))===JSON.stringify(stable(owner));
+   cases[preexisting]={passed:rejected&&/恢复期间|目标.*(变更|变化)|冲突|重新导入/.test(error??'')
+    &&!tableDelta.length&&fileUnchanged&&unchanged,inputSha256:sha256,version,rejected,error,
+    incompatibleOriginalAttempt:owner.nativeId,existingRowPreserved:unchanged,tableDelta,fileUnchanged};
+  }catch(error){cases[preexisting]={passed:false,error:String((error as Error|null)?.message??error)};}
+  finally{await previousTarget.close();}
+
+  for(const policy of ['keep','copy'] as const){
+   const label='G-04-'+scope+'-normal-'+policy;
+   const target=new Store('p11-ordinary-color-check-'+version+'-'+policy+'-'+crypto.randomUUID());
+   try{
+    const owner=policy==='keep'?incoming:{...incoming,nativeId:'local-copy-control',stage:'合成的旧任务'};
+    await target.put('jobs',owner);
+    const restored=await importBackup(target,bytes,policy);
+    const actual=await target.get('creations',work.id);
+    check(actual,'restored work not found');
+    const restoredJob=await target.get('jobs',actual.jobId);
+    check(restoredJob,'work lost its restored job');
+    equal(restoredJob.nativeId,incoming.nativeId,'bound attempt');
+    equal(await target.get('jobs',owner.id),owner,'existing original row preserved');
+    if(policy==='copy')check(restoredJob.id!==owner.id,'copy must bind the remapped job');
+    else equal(restoredJob.id,owner.id,'keep must bind the compatible existing job');
+    equal((await target.all('creations')).length,manifest.creations.length,'remaining ordinary works');
+    if(version===3)equal((await target.all('meta')).filter(row=>row.id.startsWith('seriesFinal:v1:receipt:')).length,
+     manifest.seriesFinal!.receipts.length,'formal sidecar preserved alongside the ordinary work');
+    equal(await sha(bytes),sha256,'raw ZIP unchanged');
+    cases[label]={passed:true,version,policy,inputSha256:sha256,work:actual.id,boundJob:restoredJob.id,
+     boundAttempt:restoredJob.nativeId,existingRowPreserved:true,counts:restored.counts};
+   }catch(error){cases[label]={passed:false,error:String((error as Error|null)?.message??error)};}
+   finally{await target.close();}
+  }
+  const dangling=zipVariant(bytes,archive=>{archive.jobs=archive.jobs.filter((job:any)=>job.id!==incoming.id);});
+  const danglingSha256=await sha(dangling);
+  for(const policy of ['keep','copy'] as const){
+   for(const occupied of [false,true]){
+    const label='G-04-'+scope+'-missing-job-'+policy+(occupied?'-occupied':'-unknown');
+    const target=new Store('p11-ordinary-dangling-'+version+'-'+policy+'-'+crypto.randomUUID());
+    try{
+     const other={...incoming,nativeId:'local-not-from-this-archive'};
+     if(occupied)await target.put('jobs',other);
+     const before=await checkpoint(target);
+     if(occupied){
+      let rejected=false,error:string|undefined;
+      try{await importBackup(target,dangling,policy);}
+      catch(reason){rejected=true;error=String((reason as Error|null)?.message??reason);}
+      const after=await checkpoint(target);
+      const tableDelta=TABLES.filter(table=>JSON.stringify(after[table])!==JSON.stringify(before[table]));
+      const fileUnchanged=await sha(dangling)===danglingSha256;
+      cases[label]={passed:rejected&&/恢复期间|目标.*(变更|变化)|冲突|重新导入/.test(error??'')
+       &&!tableDelta.length&&fileUnchanged,version,policy,inputSha256:danglingSha256,rejected,error,tableDelta,fileUnchanged};
+     }else{
+      await importBackup(target,dangling,policy);
+      equal((await target.get('creations',work.id))?.jobId,incoming.id,'missing task coordinate');
+      check(!await target.get('jobs',incoming.id),'the import fabricated an unknown task');
+      equal(await sha(dangling),danglingSha256,'raw altered legacy ZIP unchanged');
+      cases[label]={passed:true,version,policy,inputSha256:danglingSha256,
+       historicalWorkRetainsUnresolvedTaskId:true,jobWasNotFabricated:true};
+     }
+    }catch(error){cases[label]={passed:false,error:String((error as Error|null)?.message??error)};}
+    finally{await target.close();}
+   }
+  }
+ }
+ return cases;
+}
+
+export async function runP06ArchiveOrigins(inputs:OrdinaryArchive[],fixtures?:FixtureArchiveLog){
+ const cases:Record<string,unknown>={};
+ for(const {version,data} of inputs){
+  check(version!==3,'P06 origin checks use ordinary v1/v2');
+  const source=decode(data),{manifest,files}=await readBackup(source);
+  const work=manifest.creations.find(row=>row.id==='new');
+  const original=manifest.jobs.find(row=>row.id===work?.jobId);
+  check(work&&original?.snapshot.storyboard&&original.nativeId,'missing frozen P06 fixture prerequisites');
+  const shot=original.snapshot.storyboard;
+  const attemptId=original.nativeId;
+  const snapshotDigest=await sha(strToU8(JSON.stringify(stable(original.snapshot))));
+  const attachment=manifest.images.find(image=>image.id===work.assetId);
+  check(attachment&&files[attachment.path],'missing actual asset bytes');
+  const resultDigest=await sha(files[attachment.path]);
+  const draftTarget:NonNullable<Job['draftTarget']>={
+   draftId:'s1-original-draft',draftRevision:4,
+   scope:{kind:'seriesShot',planId:shot.planId,planRevision:shot.revision,shotId:shot.shot.id},
+  };
+  const execution:NonNullable<Job['execution']>={
+   operationId:'s5-original-execution',domain:'p06-synthetic-original',revision:2,action:'generate',stage:'generate',
+   plannedAttemptId:attemptId,snapshotDigest,frozen:{text:original.snapshot.prompt},
+   attempts:[{jobId:original.id,attemptId,channel:'p06-synthetic-original',evidenceRef:'handoff-'+attemptId}],
+   result:{assetId:work.assetId,attemptId,bytesSha256:resultDigest},
+  };
+  const intended={...original,draftTarget,draftOperationId:'s1-original-operation',execution};
+  const bytes=zipVariant(source,archive=>{
+   archive.jobs=archive.jobs.map((job:Job)=>job.id===intended.id?intended:job);
+  });
+  const inputSha256=await sha(bytes);
+  if(fixtures)fixtures['p06-origins-v'+version]={data:encode(bytes),sha256:inputSha256};
+  const compatible={...intended,hidden:true,stage:'本地待核对',status:'interrupted' as const,updatedAt:53};
+  const attacks:Array<[string,Job,boolean?]>=[
+   ['s1-operation',{...compatible,draftOperationId:'different-s1-operation'}],
+   ['s1-target-late',{...compatible,draftTarget:{...draftTarget,draftRevision:5}},true],
+   ['s5-operation',{...compatible,execution:{...execution,operationId:'different-s5-operation'}}],
+   ['s5-domain',{...compatible,execution:{...execution,domain:'different-authority'}}],
+   ['s5-revision',{...compatible,execution:{...execution,revision:3}}],
+   ['s5-planned-attempt',{...compatible,execution:{...execution,plannedAttemptId:'different-planned-attempt'}}],
+   ['s5-snapshot',{...compatible,execution:{...execution,snapshotDigest:'f'.repeat(64)}}],
+   ['s5-handoff',{...compatible,execution:{...execution,attempts:[{...execution.attempts![0],evidenceRef:'different-handoff'}]}}],
+   ['s5-result-attempt',{...compatible,execution:{...execution,result:{...execution.result!,attemptId:'different-result-attempt'}}}],
+  ];
+  for(const [condition,conflicting,late] of attacks){
+   const label='G-04-origin-v'+version+'-'+condition;
+   const database='p11-zip-origin-'+crypto.randomUUID(),target=new Store(database),racer=new Store(database);
+   try{
+    await target.put('jobs',late?compatible:conflicting);
+    const actualWrite=target.write.bind(target);
+    let before=await checkpoint(target);
+    let producedRace=false;
+    if(late)target.write=async(ops,awaitAbortEvidence)=>{
+     check(!producedRace,'unexpected second restore write');producedRace=true;
+     await racer.put('jobs',conflicting);
+     before=await checkpoint(racer);
+     return actualWrite(ops,awaitAbortEvidence);
+    };
+    let rejected=false,error:string|undefined;
+    try{await importBackup(target,bytes,'keep');}
+    catch(reason){rejected=true;error=String((reason as Error|null)?.message??reason);}
+    finally{target.write=actualWrite;}
+    const after=await checkpoint(target);
+    const tableDelta=TABLES.filter(table=>JSON.stringify(after[table])!==JSON.stringify(before[table]));
+    const observed=await target.get('jobs',intended.id);
+    const exactRow=JSON.stringify(stable(observed))===JSON.stringify(stable(conflicting));
+    const inputUnchanged=await sha(bytes)===inputSha256;
+    cases[label]={passed:rejected&&/作品关联任务已变化或被占用/.test(error??'')&&!tableDelta.length&&exactRow&&inputUnchanged&&(!late||producedRace),
+     inputSha256,compare:condition,rejected,error,tableDelta,exactRow,inputUnchanged,
+     timing:late?'after planning, second Store connection':'already occupied before restore'};
+   }catch(error){cases[label]={passed:false,error:String((error as Error|null)?.message??error)};}
+   finally{await target.close();await racer.close();}
+  }
+  for(const policy of ['keep','copy'] as const){
+   const label='G-04-origin-v'+version+'-normal-'+policy;
+   const target=new Store('p11-zip-origin-'+crypto.randomUUID());
+   try{
+    await target.put('jobs',compatible);
+    await importBackup(target,bytes,policy);
+    const restored=await target.get('creations',work.id);
+    const job=restored&&await target.get('jobs',restored.jobId);
+    check(job,'restored P06 work lost its job');
+    equal(await target.get('jobs',intended.id),compatible,'mutable local row');
+    equal(job.draftOperationId,intended.draftOperationId,'S1 original operation');
+    equal(job.draftTarget,intended.draftTarget,'S1 original target');
+    equal(job.execution,intended.execution,'S5 original snapshot and attempt metadata');
+    equal(job.id===intended.id,policy==='keep','actual job ID policy');
+    equal(await sha(bytes),inputSha256,'original P06 ZIP unchanged');
+    cases[label]={passed:true,inputSha256,policy,originalJob:intended.id,restoredJob:job.id,
+     originalDraftAndExecutionPreserved:true,keptMutableLocalRow:true};
+   }catch(error){cases[label]={passed:false,error:String((error as Error|null)?.message??error)};}
+   finally{await target.close();}
+  }
+ }
+ return cases;
 }
 
 export async function runL2(expectReadableAbort=false){
