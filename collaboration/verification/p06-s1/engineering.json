@@ -1,0 +1,71 @@
+{
+  "source": "70a7d0db98ea2e9134d8fd9ceddcd2a022d687c6",
+  "branch": "codex/p06-s1-draft-target",
+  "baseS1": "bc47f53243c19f84098d00de80879744b0dd9930",
+  "node": "24.16.0",
+  "npm": "11.13.0",
+  "typecheck": "passed",
+  "build": "passed",
+  "targeted": {
+    "tests": 18,
+    "pass": 18,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "failures": []
+  },
+  "serialFull": {
+    "tests": 819,
+    "pass": 819,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "failures": []
+  },
+  "fullLog": "full.tap.gz",
+  "fullLogSha256": "e5b443b74bbd9c439ceee4d74ec82b119325812963000688c0c6b822d021a633",
+  "originalLogs": "D:/YingzuoStudio/verification/p06-s1/70a7d0d",
+  "actualChromium": "148.0.7778.96",
+  "compiledAndLoaded": {
+    "uiSha256": "6e463f9eea123c3db2ae3434ad4bed150b978cfd94a813d3ba4aaab201e927f2",
+    "workerSha256": "fbebcd0270d22b061202c74197a2730980855153822534363c0d831423907bab"
+  },
+  "browserCases": [
+    "ED-01",
+    "ED-02",
+    "ED-10-localEdit",
+    "ED-14",
+    "ED-20-recovery",
+    "ED-20-ingress",
+    "ED-20-reopen-UI",
+    "ED-20-distinct-pending",
+    "ED-20",
+    "ED-10"
+  ],
+  "s0Launches": [
+    "old-baseline",
+    "candidate",
+    "old-rollback",
+    "candidate-return"
+  ],
+  "testNative": "local synthetic port in isolated extension only",
+  "previousRun": {
+    "source": "b8858f2f3f8a9c53f7d5ce97949cc741d7c32558",
+    "serialFull": {
+      "tests": 819,
+      "pass": 818,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "failures": [
+        "open task detail follows live completion, opens album details and returns to the same task\r"
+      ]
+    },
+    "tap": "D:/YingzuoStudio/verification/p06-s1/b8858f2/suite.tap",
+    "observation": "UI harness looked for .studio-task-toggle after fixed waits. Same test passed individually and in the complete final run.",
+    "focusedRerun": "D:/YingzuoStudio/verification/p06-s1/70a7d0d/prior-failure-rerun.log"
+  }
+}
