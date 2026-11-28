@@ -1,0 +1,29 @@
+{
+  "candidate": "9f2ef291d9327d5de1957088bdc3a029ef496bfd",
+  "workerDigest": "d56c9b20938acb7554cc5d21d7c06174f9cf351d994bb4c52faf70f3dc683dd1",
+  "uiDigest": "aadee720f99c070fedd19b8dee14fae6cf9473f4f1c7508a83547a219d9a979b",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "afterSave": [
+      {
+        "outputId": "5c2e69e1-b06a-408c-a4e3-7ca8944fd36b",
+        "base": 1,
+        "created": 2,
+        "copyGranted": true,
+        "returnedTextHash": "7a67e3767b9d440d471e078b92002d4332d0fe3b3315541888043856c1cc9a89"
+      }
+    ]
+  },
+  "chromium": "148.0.7778.96",
+  "failure": {
+    "message": "单独另存不应授予该副本复制权\n\ntrue !== false\n",
+    "stack": [
+      "",
+      "true !== false",
+      "",
+      "    at verify (file:///D:/YingzuoStudio/worktrees/yingzuo-p03-d1-overall/collaboration/verification/p03-d1/professional/overall.mjs:58:10)"
+    ]
+  }
+}

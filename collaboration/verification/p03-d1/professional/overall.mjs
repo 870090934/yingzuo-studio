@@ -53,6 +53,9 @@ export async function verify(runtime){
  for(const text of edits){
   const result=await host({op:'save-overall',identity,outputId:id,resultRevision:prev,baseResultRevision:prev,editedText:text,operationId:randomUUID()});
   assert.equal(result.resultRevision,prev+1);assert.equal((await okay('state')).draft.prompt,prompt);prev++;
+  const copyCheck=await rpc('categoryReverse.request',{request:body(prev,'copy')});
+  (report.cases.afterSave??=[]).push({outputId:id,base:prev-1,created:prev,copyGranted:copyCheck.ok,returnedTextHash:copyCheck.data?.text?hash(copyCheck.data.text):null});
+  assert.equal(copyCheck.ok,false,'单独另存不应授予该副本复制权');assert.equal(copyCheck.data,undefined);
  }
  const grantKey='category-reverse:grant:'+id;
  const current=await meta(grantKey);
