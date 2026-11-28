@@ -1,0 +1,85 @@
+{
+  "candidate": "a346f2bae7838583c6003f8f75ee2305ff78e558",
+  "workerDigest": "c4254cbb5d2853468570e4cdebbf6e55fe8f50c30dc6fe99c7a345255f3d2878",
+  "uiDigest": "76ee4e35bf6004c4de6cd48c555e29cad18ba6f5d7a2a9a6adbd236a6d8bcbac",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "assetOpenRevocation": {
+      "clearedWhileOpen": true,
+      "priorTextVisibleAfterSevenSeconds": false,
+      "openAndSiblingAllowed": true,
+      "clipboardUnchanged": true
+    },
+    "saved": {
+      "bodyAndDescriptionInitiallyVisible": true,
+      "bothRemovedByRefresh": true,
+      "independentBodyRevocation": true,
+      "originalSavedDigest": "511f49747def72b315b3ed44603a4f09804a5d3152bbfa538f5c531b13f8f583",
+      "assetId": "classified-0ccc759d0d061cc30f9cfa23012f6ea963e2462c3c35",
+      "savedImageSegment": "46b94aa1f7fd1e7895a03ac90c9573ad6ebde891af15788dfe02e9b8db9eac80",
+      "reopenedAssetRestricted": true
+    },
+    "offline": {
+      "batchId": "70d7e5fa-b455-4f40-9650-307cd898c2c3",
+      "results": [
+        {
+          "category": "wardrobe",
+          "identity": {
+            "outputId": "04f9d62b-9d7a-4cf2-a60f-3a4b87008221",
+            "outputSetId": "49316872-e11b-46d6-8ec3-3f2ac62ff418",
+            "sourceId": "f96b3b55-eebc-4bec-8831-eb96681db586",
+            "outputRevision": 1,
+            "sourceRevision": "d4e8a9d2cc920a9aa48687eafa62a026ee771488bc0fee3e522dc7806b0793ec",
+            "track": "image",
+            "callId": "d7bdb8d7-cd78-4619-9165-f76b0073e40c",
+            "attemptId": "62887e00-d7ab-4898-ba51-07c20dd58deb"
+          },
+          "state": "succeeded",
+          "imageOnly": true
+        },
+        {
+          "category": "wardrobe",
+          "attemptId": "29f5ce0d-b9a4-4c6f-b0e5-704ba4bd4bb5",
+          "track": "text",
+          "state": "failed"
+        },
+        {
+          "category": "makeup",
+          "identity": {
+            "outputId": "413f6978-8c76-4c8d-828b-f707177ea0c5",
+            "outputSetId": "20387695-ccfc-4b40-99c1-e7b90ef86699",
+            "sourceId": "f96b3b55-eebc-4bec-8831-eb96681db586",
+            "outputRevision": 1,
+            "sourceRevision": "d4e8a9d2cc920a9aa48687eafa62a026ee771488bc0fee3e522dc7806b0793ec",
+            "track": "image",
+            "callId": "4f0d0221-668e-43d7-94a8-29731193a12a",
+            "attemptId": "16366472-b429-4c21-a7b8-b8ea8a8d977a"
+          },
+          "state": "succeeded",
+          "imageOnly": true
+        },
+        {
+          "category": "makeup",
+          "identity": {
+            "outputId": "4efa880d-06dc-42e5-b8fa-ff08e252a3f6",
+            "outputSetId": "20387695-ccfc-4b40-99c1-e7b90ef86699",
+            "sourceId": "f96b3b55-eebc-4bec-8831-eb96681db586",
+            "outputRevision": 1,
+            "sourceRevision": "d4e8a9d2cc920a9aa48687eafa62a026ee771488bc0fee3e522dc7806b0793ec",
+            "track": "text",
+            "callId": "d8f02683-32b5-44f7-bdea-0f5335f8f113",
+            "attemptId": "da494b36-7b7a-4029-8460-922f7cc45ac6"
+          },
+          "state": "succeeded",
+          "textDigest": "511f49747def72b315b3ed44603a4f09804a5d3152bbfa538f5c531b13f8f583",
+          "targets": []
+        }
+      ],
+      "recipes": "3cacbe230250db42bc5e09221f81c6f5a84068fe09bf283591ad8ef7605c11b4",
+      "unit": "本地合成单位"
+    }
+  },
+  "chromium": "148.0.7778.96"
+}

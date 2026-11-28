@@ -1,0 +1,170 @@
+{
+  "candidate": "a346f2bae7838583c6003f8f75ee2305ff78e558",
+  "workerDigest": "5967cb3686bbe16c868529c4029ded38d0235b451545509955b5bb353bf61037",
+  "uiDigest": "76ee4e35bf6004c4de6cd48c555e29cad18ba6f5d7a2a9a6adbd236a6d8bcbac",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "uiAdopt": {
+      "passed": true,
+      "preview": "映作 / STUDIO\n确认所选处置\n专业配置采用 · 待确认\n\n目标 makeup_styling · 修订 1 eyeliner\n\n→ MU_LINER_SOFT\n\n确认处置",
+      "owner": "makeup_styling",
+      "options": [
+        "MU_LINER_SOFT"
+      ],
+      "receipt": "处置回执 · da38a331-12ea-46e6-9d7a-2c9b2aa3ded5\n专业配置采用 · 已执行\n\n目标 makeup_styling · 修订 1 eyeliner\n\n→ MU_LINER_SOFT\n\n专业配置采用 eyeliner预览撤销所选处置",
+      "failedImageOffered": false,
+      "onlyOneAction": true,
+      "originalRecipePreserved": true
+    },
+    "unmapped": {
+      "passed": true,
+      "outputId": "output-unmapped",
+      "bodyHash": "79c48873284a7d7ada5ac584ece30c778da055409039757c99048f79e84a2d72",
+      "savedTrace": {
+        "returnedDescription": "returnedDescription_save-with-asset_合成段"
+      },
+      "adoptable": false
+    },
+    "p06": {
+      "source": {
+        "kind": "professional",
+        "objectId": "02ac907d-1345-40fc-8614-b818646736a4",
+        "version": "8f3884803f799bebbc816340d5c882c347760521cf92e708025b67813103c6d3",
+        "contributionKey": "makeup_styling",
+        "generation": 1
+      },
+      "paragraphId": "0e16ab20-c972-45e9-b355-1a8654bd8575-1",
+      "manualText": "手写保留：眼线仅沿外眼角延伸。",
+      "lock": true,
+      "afterOwnerUndo": {
+        "paragraphId": "0e16ab20-c972-45e9-b355-1a8654bd8575-1",
+        "locked": true,
+        "manual": "手写保留：眼线仅沿外眼角延伸。"
+      }
+    },
+    "undo": {
+      "passed": true,
+      "ownerRemoved": true,
+      "unrelatedTextStillSaved": true
+    },
+    "trace": {
+      "view": {
+        "rotated": {
+          "originalInstruction": [
+            "view"
+          ],
+          "submittedPrompt": [
+            "copy"
+          ],
+          "returnedDescription": [
+            "save-with-asset"
+          ]
+        },
+        "got": {
+          "view": [
+            "originalInstruction"
+          ],
+          "copy": [
+            "submittedPrompt"
+          ],
+          "save-with-asset": [
+            "returnedDescription"
+          ]
+        }
+      },
+      "copy": {
+        "rotated": {
+          "originalInstruction": [
+            "copy"
+          ],
+          "submittedPrompt": [
+            "save-with-asset"
+          ],
+          "returnedDescription": [
+            "view"
+          ]
+        },
+        "got": {
+          "view": [
+            "returnedDescription"
+          ],
+          "copy": [
+            "originalInstruction"
+          ],
+          "save-with-asset": [
+            "submittedPrompt"
+          ]
+        }
+      },
+      "save-with-asset": {
+        "rotated": {
+          "originalInstruction": [
+            "save-with-asset"
+          ],
+          "submittedPrompt": [
+            "view"
+          ],
+          "returnedDescription": [
+            "copy"
+          ]
+        },
+        "got": {
+          "view": [
+            "submittedPrompt"
+          ],
+          "copy": [
+            "returnedDescription"
+          ],
+          "save-with-asset": [
+            "originalInstruction"
+          ]
+        }
+      }
+    },
+    "body": {
+      "outcomes": [
+        {
+          "purpose": "view",
+          "view": true,
+          "copy": false,
+          "save": false
+        },
+        {
+          "purpose": "copy",
+          "view": false,
+          "copy": true,
+          "save": false
+        },
+        {
+          "purpose": "save-with-asset",
+          "view": false,
+          "copy": false,
+          "save": true
+        }
+      ],
+      "saveDeniedBeforeWrite": true,
+      "uiCopy": true,
+      "cachedCopyWithRevokedRight": "clipboard-unchanged",
+      "sameTextNewRevision": true,
+      "deniedCoordinates": {
+        "outputId": "当前无权复制该版分类正文",
+        "outputRevision": "当前无权复制该版分类正文",
+        "outputSetId": "当前无权复制该版分类正文",
+        "sourceId": "当前无权复制该版分类正文",
+        "sourceRevision": "当前无权复制该版分类正文",
+        "track": "当前无权复制该版分类正文",
+        "callId": "当前无权复制该版分类正文",
+        "attemptId": "当前无权复制该版分类正文"
+      },
+      "restrictedTraceInBodyBlocked": true
+    },
+    "preservation": {
+      "templates": 8,
+      "templatesHash": "3cacbe230250db42bc5e09221f81c6f5a84068fe09bf283591ad8ef7605c11b4",
+      "missingRevisionRejected": "该结果不可读取"
+    }
+  },
+  "chromium": "148.0.7778.96"
+}

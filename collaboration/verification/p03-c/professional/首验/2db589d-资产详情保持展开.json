@@ -1,0 +1,22 @@
+{
+  "candidate": "2db589d01bbc7a09fcb985f098c6043aa102ae4a",
+  "workerDigest": "c4254cbb5d2853468570e4cdebbf6e55fe8f50c30dc6fe99c7a345255f3d2878",
+  "uiDigest": "5d52b0f8bbe27beee2b69e60404c976eb9b763b28277efe4e761221618892089",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "assetOpenRevocation": {
+      "clearedWhileOpen": false,
+      "priorTextVisibleAfterSevenSeconds": true
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "failure": {
+    "message": "资产详情保持展开时，撤去查看权后仍显示旧追溯文本；重新打开已受限",
+    "stack": [
+      "    at verify (file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p03-c/professional/live-output.mjs:112:9)",
+      "    at async <anonymous> (D:\\YingzuoStudio\\worktrees\\yingzuo-p11-asset-lifecycle\\collaboration\\verification\\p06-s2\\scope\\s2-browser.mjs:90:3)"
+    ]
+  }
+}
