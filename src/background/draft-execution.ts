@@ -18,7 +18,7 @@ type Controls=ExecutionCapture['controls'];
 export interface ExecChoice {action:ExecutionAction;outputs:PreparationKind[];shotIds:string[];controls?:Controls}
 type Stage={stage:string;snapshot:Snapshot;index:number;hash:string;evidence:FrozenEvidence};
 type Receipt={operationId:string;executionBinding:ExecutionKey;action:ExecutionAction;draftId:string;frozenDraftRevision:number;scope:DraftBinding['scope'];jobIds:string[]};
-type Stored={receipt:Receipt;signature:string;domain:string;revision:number};
+type Stored={basis:unknown;receipt:Receipt;signature:string;domain:string;revision:number};
 const json=<T>(value:T):T=>JSON.parse(JSON.stringify(value));
 const same=(a:unknown,b:unknown)=>draftSignature(a)===draftSignature(b);
 function opKey(id:string){
@@ -34,11 +34,15 @@ function validateChoice(c:ExecChoice,t:DraftBinding){
  if(c.action!=='generate'&&(isSeries(t.scope)||t.scope.kind==='localEdit'))throw Error('UNMAPPED');
  if(c.controls&&Object.keys(c.controls).some(k=>!['provider','ratio','count','variables','evolink','modificationReferences'].includes(k)))throw Error('INVALID_REQUEST');
 }
-interface Ticket {key:ExecutionKey;document:string;visit:()=>void;choice:ExecChoice;effective:string;source:string;signature:string;expiry:number;revision:number}
+interface Ticket {key:ExecutionKey;document:string;visit:()=>void;choice:ExecChoice;effective:string;source:string;signature:string;expiry:number;revision:number;basis:unknown}
 export class DraftExecution{
  private tickets=new Map<string,Ticket>();
  private previews=new Map<string,object>();
  constructor(private db:Store,private targets:DraftTargets,private jobs:JobManager,private policy?:ExecutionAdapter){}
+ cancel(operationId:string,key:ExecutionKey,document:string){
+  const id=opKey(operationId),ticket=this.tickets.get(id);
+  if(ticket?.document===document&&same(ticket.key,key)){this.tickets.delete(id);this.previews.delete(id);}
+ }
  private async resolve(target:DraftBinding,c:ExecChoice,document:string,visit:()=>void){
   validateChoice(c,target);
   const guards:Writes=[];
@@ -109,13 +113,17 @@ export class DraftExecution{
  async describe(t:DraftBinding,c:ExecChoice,doc:string,v:()=>void){return (await this.resolve(t,c,doc,v)).selection;}
  async preview(i:ExecutionIntent,doc:string,v:()=>void,controls:Controls={}){
   const id=opKey(i.operationId);
+  v();await this.targets.selectedRevision(i,doc,v);
+  for(const [k,t] of this.tickets)if(t.expiry<=Date.now()){this.tickets.delete(k);this.previews.delete(k);}
+  const previous=this.tickets.get(id);
+  if(previous&&previous.document!==doc)throw Error('DENIED');
   const marker={};this.previews.set(id,marker);this.tickets.delete(id);
   validateSelection(i.selection);
   const t={draftId:i.draftId,draftRevision:i.expectedRevision,scope:i.scope};
   const choice={action:i.action,outputs:i.selection.outputs,shotIds:i.selection.shotIds,controls};
   const r=await this.resolve(t,choice,doc,v);
   if(!same(i.selection,r.selection))throw Error('STALE_PREFLIGHT');
-  if(!r.permission()||!r.mapped)return {dispatchable:false as const,reason:r.mapped?'当前阶段缺少可核验的免费通道和执行授权。':'旧草稿缺少可在入队事务内核对的工作台记录。'};
+  if(!r.permission()||!r.mapped)return {dispatchable:false as const,reason:r.mapped?'当前阶段缺少可核验的免费通道和执行授权。':'请先在工作台打开「人像风格」建立执行记录，再重新预检。'};
   const p=this.policy!,expiresAtMs=Date.now()+120000;
   const perShot=await Promise.all(r.snapshots.map(async snapshot=>({shotId:snapshot.storyboard?.shot.id??null,inputDigest:await executionDigest('input-v1',json(snapshot.inputs??null)),snapshotDigest:await snapshotDigest(snapshot)})));
   const basis={operationId:i.operationId,...t,action:i.action,selection:i.selection,authorityDomain:p.domain,authorityRevision:p.revision,
@@ -125,7 +133,7 @@ export class DraftExecution{
   const key={bindingId,bindingDigest:await executionDigest('binding-v1',{...basis,bindingId})};
   const signature=await executionDigest('intent-v1',i);
   v();if(this.previews.get(id)!==marker)throw Error('STALE_PREFLIGHT');
-  this.tickets.set(id,{key,document:doc,visit:v,choice,source:r.source,effective:r.effective,signature,expiry:expiresAtMs,revision:p.revision});
+  this.tickets.set(id,{key,document:doc,visit:v,choice,source:r.source,effective:r.effective,signature,expiry:expiresAtMs,revision:p.revision,basis:json({...basis,key})});
   return {dispatchable:true as const,basis:{...basis,key}};
  }
  async check(operationId:string,target:DraftTarget,doc:string,v:()=>void){
@@ -158,18 +166,19 @@ export class DraftExecution{
   if(!r.permission()||!r.mapped||r.source!==ticket.source||r.effective!==ticket.effective||!same(r.selection,i.selection))throw Error('STALE_PREFLIGHT');
   let receipt:Receipt|undefined;
   const bind=(rows:readonly Job[]):Writes=>{
+   const attempts=new Map(rows.map(j=>[j.id,crypto.randomUUID()]));
    if(rows.length!==r.stages.length)throw Error('STALE_PREFLIGHT');
    for(const [n,j] of rows.entries()){
     const s=r.stages[n];
     if(j.kind!==s.stage||!same(j.snapshot,s.snapshot)||(j.kind==='generate'&&j.index!==s.index))throw Error('STALE_PREFLIGHT');
     j.draftTarget={...target,...(j.snapshot.storyboard?{scope:{kind:'seriesShot',planId:j.snapshot.storyboard.planId,planRevision:j.snapshot.storyboard.revision,shotId:j.snapshot.storyboard.shot.id}}:{})};
     j.draftOperationId=i.operationId;
-    j.execution={domain:this.policy!.domain,revision:ticket.revision,action:i.action,operationId:i.operationId,stage:j.kind,snapshotDigest:s.hash,frozen:s.evidence};
+    j.execution={plannedAttemptId:attempts.get(j.id)!,expectedDependencies:j.dependencies?.map(d=>({...d,attemptId:attempts.get(d.jobId)!})),domain:this.policy!.domain,revision:ticket.revision,action:i.action,operationId:i.operationId,stage:j.kind,snapshotDigest:s.hash,frozen:s.evidence};
    }
    receipt={operationId:i.operationId,executionBinding:key,action:i.action,draftId:i.draftId,scope:i.scope,frozenDraftRevision:i.expectedRevision,jobIds:rows.map(j=>j.id)};
-   return [...r.guards,{table:'meta',id,update:current=>{
+   return [...r.guards,{table:'meta',id,beforeCommit:()=>{check();if(!r.permission())throw Error('DENIED');},update:current=>{
     check();if(!r.permission())throw Error('DENIED');if(current)throw Error('OPERATION_USED');
-    return {id,value:{receipt:receipt!,signature,domain:this.policy!.domain,revision:ticket.revision} satisfies Stored};
+    return {id,value:{basis:ticket.basis,receipt:receipt!,signature,domain:this.policy!.domain,revision:ticket.revision} satisfies Stored};
    }}];
   };
   try{

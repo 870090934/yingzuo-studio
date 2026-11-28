@@ -240,12 +240,13 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
   if(!isTrustedAgentPage(sender))throw Error('DENIED');
   await ready;return readExecutionEvidence(store,executionAdapter,m.request);
  }
- const executionRead=['describeExecution','previewExecution','checkExecution','readCurrentEvidence'];
+ const executionRead=['cancelExecutionPreview','describeExecution','previewExecution','checkExecution','readCurrentEvidence'];
  const executionSubmit=(m.op==='job.create'||m.op==='job.prepare')&&['executionBinding','selection','action'].some(k=>Object.hasOwn(m,k));
  if(executionRead.includes(m.op)||executionSubmit){
   if(!isTrustedAgentPage(sender))throw Error('DENIED');
   const document=sender.documentId!,visit=draftTargets.capture(document);
   await ready;visit();
+  if(m.op==='cancelExecutionPreview'){draftExecution.cancel(m.operationId,m.executionBinding,document);return true;}
   if(m.op==='describeExecution')return draftExecution.describe(m.target,m.choice,document,visit);
   if(m.op==='readCurrentEvidence'){
    const v=await draftTargets.inspectSelected(m.target,document,visit);

@@ -483,7 +483,8 @@ export class JobManager {
   if(before!==record.snapshotDigest)throw Error('STALE_PREFLIGHT');
   const guards:QueueWrites=[];
   const allowed=new Set((record.frozen.images??[]).map(a=>a.assetId));
-  for(const dep of j.dependencies??[]){
+  if(!j.dependencies?.length||!record.expectedDependencies||draftSignature(j.dependencies)!==draftSignature(record.expectedDependencies.map(({kind,jobId})=>({kind,jobId}))))throw Error('STALE_PREFLIGHT');
+  for(const dep of j.dependencies){
    const source=await this.db.get('jobs',dep.jobId);
    validateDependency(j,dep,source,snapshot);
    guards.push({table:'jobs',id:dep.jobId,update:row=>{validateDependency(j,dep,row,snapshot);}});
@@ -493,7 +494,11 @@ export class JobManager {
    }
   }
   const evidence=await measureExecution(this.db,snapshot,'generate',j.index);
-  if(!this.executionPolicy?.allow(record.action,'generate',evidence.images!.map(a=>a.assetId)))throw Error('DENIED');
+  const permitted=()=>{
+   const p=this.executionPolicy;
+   if(!p||p.domain!==record.domain||p.revision!==record.revision||!p.allow(record.action,'generate',evidence.images.map(a=>a.assetId)))throw Error('DENIED');
+  };
+  permitted();
   for(const image of evidence.images!){
    if(!allowed.has(image.assetId))throw Error('SOURCE_STALE');
    const previous=record.frozen.images?.find(a=>a.assetId===image.assetId);
@@ -501,7 +506,7 @@ export class JobManager {
    guards.push(executionImageGuard(image.assetId,image.bytesSha256));
   }
   const digest=await executionDigest('snapshot-v1',JSON.parse(JSON.stringify(snapshot)));
-  guards.push({table:'jobs',id:j.id,update:current=>{
+  guards.push({table:'jobs',id:j.id,beforeCommit:permitted,update:current=>{
    if(!current||current.status!=='queued'||current.dependenciesResolved||current.nativeId||draftSignature(current)!==draftSignature(j))throw Error('STALE_PREFLIGHT');
    if(!this.executionPolicy?.allow(record.action,'generate',evidence.images!.map(a=>a.assetId)))throw Error('DENIED');
    return {...current,snapshot,dependenciesResolved:true,execution:{...record,frozen:evidence,snapshotDigest:digest}};
@@ -577,7 +582,7 @@ export class JobManager {
   if(j.execution)await validateFrozenDispatch(this.db,j,this.executionPolicy);
   const refs=await this.reverseImages(j);
   await this.checkCancelled(j);
-  j.nativeReverseId=uid();j.status='reversing';j.stage=j.snapshot.reverseMode?'正在分析专业参数':'正在反推图片';
+  j.nativeReverseId=j.execution?.plannedAttemptId??uid();j.status='reversing';j.stage=j.snapshot.reverseMode?'正在分析专业参数':'正在反推图片';
   await this.save(j);await this.checkCancelled(j);
   const bridge=this.connection(j);
   if(j.snapshot.reverseMode)await bridge.submit(j.nativeReverseId,'reverse',prompt,refs,j.snapshot.ratio,undefined,j.snapshot.reverseMode);
@@ -597,7 +602,7 @@ export class JobManager {
    if(j.kind==='reverse'){j.status='done';j.stage='反推完成';await this.save(j);return;}
    await this.checkCancelled(j);
    // Allocate the actual web marker before measuring. An unsubmitted attempt has no persisted channel ID.
-   const attemptId=uid(),bridge=this.connection(j);
+   const attemptId=j.execution?.plannedAttemptId??uid(),bridge=this.connection(j);
    await assertCategoryMaterialSend(this.db,snapshotReferences(j.snapshot));
    const measured=await prepareBudget(this.db,j.snapshot,{index:j.index,reversePrompt:j.reversePrompt,attemptId},
     bridge.prepareUpload?.bind(bridge));
@@ -608,7 +613,7 @@ export class JobManager {
    for(const image of measured.report.orderedImages){
     await this.checkCancelled(j);
     await assertCategoryMaterialSend(this.db,[image.assetId]);
-    refs.push({role:image.role,key:await bridge.upload(measured.blobs[image.ordinal-1]!)});
+    refs.push({role:image.role,key:await this.connection(j).upload(measured.blobs[image.ordinal-1]!)});
    }
    await this.checkCancelled(j);
    j.nativeId=attemptId;j.effectivePrompt=measured.envelope;j.status='generating';j.stage=j.snapshot.operation==='edit'?'正在局部修改图片':'正在生成图片';await this.save(j);

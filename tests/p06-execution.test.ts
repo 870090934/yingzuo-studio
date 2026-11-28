@@ -8,7 +8,7 @@ import {JobManager,type JobBridge} from '../src/background/jobs';
 import {Store} from '../src/background/store';
 import {DEFAULT_PREFS} from '../src/shared/defaults';
 import {executionDigest} from '../src/shared/p06-execution';
-import {executionImageGuard,attestHandoff} from '../src/background/p06-dispatch';
+import {executionImageGuard} from '../src/background/p06-dispatch';
 import {readExecutionEvidence} from '../src/background/p06-history';
 import {historyFields,type ExecutionAdapter} from '../src/background/p06-execution-adapter';
 import type {NativeJob} from '../src/shared/types';
@@ -70,6 +70,21 @@ test('receipt commits with the queue, replay creates no second job, preparation 
  assert.equal(projected.fields.sentImages.state,'known');
  const mismatch=await readExecutionEvidence(db,policy,{jobId:r.jobIds[0],attemptId:'wrong',fields:['sentText']});
  assert.equal(mismatch.fields.sentText.state,'unrecorded');
+});
+test('canceling the preview invalidates the host ticket and leaves the queue empty',async()=>{
+ const {ex,db,doc,preview,visit}=await setup();
+ const {i,key}=await preview('cancel');ex.cancel(i.operationId,key,doc);
+ await assert.rejects(ex.submit(i,key,doc,visit()),/STALE_PREFLIGHT/);
+ assert.equal((await db.all('jobs')).length,0);
+});
+test('authority changed during an asynchronous row comparison rolls back all writes',async()=>{
+ const db=new Store('late-authority-'+crypto.randomUUID());
+ let permitted=true,started!:()=>void,resume!:()=>void;
+ const entered=new Promise<void>(r=>started=r),held=new Promise<void>(r=>resume=r);
+ const work=db.write([{table:'meta',id:'authority',verifyContent:async()=>{started();await held;}},
+  {table:'meta',value:{id:'receipt',value:1},beforeCommit:()=>{if(!permitted)throw Error('DENIED');}}],true);
+ await entered;permitted=false;resume();await assert.rejects(work,/DENIED/);
+ assert.equal(await db.get('meta','receipt'),undefined);await db.close();
 });
 test('in-transaction byte mismatch rolls back the receipt and the job',async()=>{
  const {db}=await setup();

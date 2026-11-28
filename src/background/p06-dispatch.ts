@@ -46,6 +46,8 @@ export function attestHandoff(job:Job,ack:NativeJob,id:string,text:string,refs:N
 }
 export function validateDependency(parent:Job,dep:NonNullable<Job['dependencies']>[number],child:Job|undefined,next:Snapshot){
  const record=child?.execution;
+ const expected=parent.execution?.expectedDependencies?.find(d=>d.kind===dep.kind&&d.jobId===dep.jobId);
+ if(!expected||expected.attemptId!==(child?.nativeId??child?.nativeReverseId)||expected.attemptId!==record?.plannedAttemptId)throw Error('ATTEMPT_MISMATCH');
  if(!record||!child||child.id!==dep.jobId||child.kind!==dep.kind||child.status!=='done'||child.groupId!==parent.groupId||
     record.domain!==parent.execution?.domain||record.operationId!==parent.execution.operationId||record.revision!==parent.execution.revision||
     child.snapshot.sourceId!==parent.snapshot.sourceId)throw Error('SOURCE_STALE');
