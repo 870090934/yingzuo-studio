@@ -37,6 +37,9 @@ for(const row of gold)test('原样副本与旧键独立 · '+row.id,async t=>{
 test('同图不同旧稿和中断的首次写入分别保全',async t=>{
  const {db,service,data}=fixture(cases[0].old);t.after(()=>db.close());
  const initial=await service.inspect(),write=db.write.bind(db);
+ db.write=async()=>{throw null;};
+ await assert.rejects(service.save(initial.digest,0,'中断后的输入'),/保存事务已中断/);
+ assert.equal(await db.get('meta',legacyCopyKey),undefined);
  db.write=ops=>write([...ops,{table:'meta',id:'fault',update(){throw Error('合成写入中断');}}]);
  await assert.rejects(service.save(initial.digest,0,'新副本'),/合成写入中断/);
  assert.equal(await db.get('meta',legacyCopyKey),undefined);assert.deepEqual(data.draft,cases[0].old);db.write=write;
@@ -73,6 +76,8 @@ test('通常保存保留旧输入形状，未知原件拒绝丢字段，缺 inpu
  data.draft={...cases[1].old,inputs:{recipe:true,includePanelPrompt:false,extraSourceIds:[]}};
  await drafts.save({...data.draft,prompt:'明确手改'},data.draft);
  assert.deepEqual(data.draft.inputs,{recipe:true,includePanelPrompt:false,extraSourceIds:[]});
+ const beforeInvalid=structuredClone(data.draft);await assert.rejects(drafts.save({...data.draft,prompt:0} as never),/保留原件/);
+ assert.deepEqual(data.draft,beforeInvalid);
  const frozen=structuredClone(cases[2].old) as Snapshot;
  assert.deepEqual(snapshotReferences(frozen),[]);assert.deepEqual(snapshotReferences({...frozen,mode:'reference'}),[frozen.sourceId]);
  assert.equal(Object.hasOwn(frozen,'inputs'),false);

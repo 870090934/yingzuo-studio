@@ -22,7 +22,7 @@ function encode(value:unknown):unknown {
  if(value===undefined)return ['undefined'];
  if(value===null||typeof value==='string'||typeof value==='boolean')return value;
  if(typeof value==='number'&&Number.isFinite(value))return ['number',Object.is(value,-0)?'-0':String(value)];
- if(Array.isArray(value)&&Object.keys(value).length===value.length)return ['array',value.map(encode)];
+ if(Array.isArray(value)&&Object.keys(value).length===value.length&&Object.keys(value).every((key,index)=>key===String(index)))return ['array',value.map(encode)];
  if(value&&typeof value==='object'&&Object.getPrototypeOf(value)===Object.prototype){
   const obj=value as Record<string,unknown>;
   return ['object',Object.keys(obj).sort().map(key=>[key,encode(obj[key])])];
@@ -76,7 +76,11 @@ export class LegacyDraftCopy {
    }
    const copy:Copy={schema:1,base:previous?.base??source,baseDigest:digest,revision:(previous?.revision??0)+1,draft:next};
    return {id:legacyCopyKey,value:copy};
-  }}]);
+  }}]).catch((error:unknown)=>{
+   if(error==null||error instanceof Error&&(error.name==='AbortError'||error.message==='资料库事务中断'))
+    throw Error('副本保存事务已中断，请重新读取旧稿和副本后重试');
+   throw error;
+  });
   return this.inspect();
  }
 }
