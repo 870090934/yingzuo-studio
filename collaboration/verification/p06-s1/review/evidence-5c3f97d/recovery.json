@@ -1,0 +1,35 @@
+{
+  "revision": "5c3f97dd047969aa9f9c1874d549ff9bc2d61d97",
+  "baseline": "400bfb1eadd90234e695c94fe3cf270e16c01f8a",
+  "browser": "148.0.7778.96",
+  "workers": {
+    "old": "94b9609162f69c80590ce1c772ce15775c76644462457592aaaef1e882523968",
+    "new": "d5537fe50db630f3aa7ddb601e8ff89455c002b40b9cd8aafb1097743d560d2c"
+  },
+  "steps": {
+    "lostReply": {
+      "operationId": "5b2e17ff-c1b3-4cbe-9c7a-1b80184a6cdb",
+      "recoveredByOriginalId": true,
+      "confirmedRevision": 1,
+      "noNewRows": true
+    },
+    "confirmedRollback": {
+      "operationId": "dcc4783a-cedd-45a4-9c0f-150fac3bf529",
+      "initialMessage": "后台已确认事务回滚，修改未保存。手稿已保留，请重新核对。",
+      "confirmedAbortZeroWrites": true,
+      "noPendingAfterKnownRollback": true,
+      "retainedAfterSameTabReload": true,
+      "freshPreviewOnly": true,
+      "retryRevision": 2,
+      "retryOperationId": "978fbe5e-0b1d-4437-907d-76a1f1ca887a",
+      "reopenedOriginalUnknown": true,
+      "reopenedRetryRecorded": true
+    }
+  },
+  "outbound": [],
+  "errors": [],
+  "uiBundles": {
+    "new": "f6f62fa4a26afd59cbef28b75d679e2de49d2e47d53a6b6e0f8d02877c8d22f5"
+  },
+  "status": "PASS"
+}

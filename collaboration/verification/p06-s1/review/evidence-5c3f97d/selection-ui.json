@@ -1,0 +1,45 @@
+{
+  "revision": "5c3f97dd047969aa9f9c1874d549ff9bc2d61d97",
+  "baseline": "400bfb1eadd90234e695c94fe3cf270e16c01f8a",
+  "browser": "148.0.7778.96",
+  "workers": {
+    "old": "94b9609162f69c80590ce1c772ce15775c76644462457592aaaef1e882523968",
+    "new": "d5537fe50db630f3aa7ddb601e8ff89455c002b40b9cd8aafb1097743d560d2c"
+  },
+  "steps": {
+    "selection": {
+      "slowPreviewRejected": "SCOPE_MISMATCH",
+      "sameTargetRepeatReadAccepted": true,
+      "confirmedRevision": 1,
+      "lateConfirmRejected": "STALE_PREVIEW",
+      "lateConfirmZeroWrites": true
+    },
+    "reverseSelection": {
+      "lateGateRejected": "SCOPE_MISMATCH",
+      "lateGateZeroWrites": true,
+      "earlyGateAccepted": true,
+      "earlyGateReceipt": "recorded",
+      "earlyGateJobId": "3e1805a6-380d-4c21-beba-4a23f9a2e884",
+      "earlyGateJobCountDelta": 1,
+      "localBridgeSubmissions": 1
+    },
+    "sameReverse": {
+      "sameTargetRepeatedReads": 2,
+      "jobCountDelta": 1,
+      "receiptMatched": true
+    },
+    "normalUIReopen": {
+      "closedWhilePending": true,
+      "reopenedOriginalDraft": true,
+      "originalOperationId": "0157b8f6-ac49-477b-8b1f-534087c3cf28",
+      "recordedAfterReopen": true,
+      "jobCountDelta": 1
+    }
+  },
+  "outbound": [],
+  "errors": [],
+  "uiBundles": {
+    "new": "f6f62fa4a26afd59cbef28b75d679e2de49d2e47d53a6b6e0f8d02877c8d22f5"
+  },
+  "status": "PASS"
+}

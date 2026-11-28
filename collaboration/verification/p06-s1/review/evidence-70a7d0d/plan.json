@@ -1,0 +1,48 @@
+{
+  "revision": "70a7d0db98ea2e9134d8fd9ceddcd2a022d687c6",
+  "baseline": "400bfb1eadd90234e695c94fe3cf270e16c01f8a",
+  "browser": "148.0.7778.96",
+  "workers": {
+    "old": "94b9609162f69c80590ce1c772ce15775c76644462457592aaaef1e882523968",
+    "new": "fbebcd0270d22b061202c74197a2730980855153822534363c0d831423907bab"
+  },
+  "steps": {
+    "plan": {
+      "legacyOldPreviewAccepted": true,
+      "staleDraftRevisionUnchanged": true,
+      "stalePlanShotConfirm": "SOURCE_STALE",
+      "stalePlanGlobalConfirm": "SOURCE_STALE",
+      "zeroWritesOrReceipts": true,
+      "stableOrder": [
+        "shot-c",
+        "shot-b",
+        "shot-a"
+      ],
+      "stableTargetResult": [
+        "只写重排后的稳定 shot-c",
+        "",
+        "",
+        ""
+      ],
+      "noQueueOrAssetChanges": true,
+      "ordinalRefused": true,
+      "replayMatched": true,
+      "differentPayload": "OPERATION_MISMATCH",
+      "anotherId": "STALE_PREVIEW"
+    },
+    "localEdit": {
+      "capturedBaseAsset": true,
+      "crossParentSameImage": "SCOPE_MISMATCH",
+      "wrongBase": "DENIED",
+      "revokedDuringPreview": "DENIED",
+      "permittedWrite": 1,
+      "unchangedFrozenAndAssets": true
+    }
+  },
+  "outbound": [],
+  "errors": [],
+  "uiBundles": {
+    "new": "6e463f9eea123c3db2ae3434ad4bed150b978cfd94a813d3ba4aaab201e927f2"
+  },
+  "status": "PASS"
+}

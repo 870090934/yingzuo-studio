@@ -1,0 +1,142 @@
+{
+  "candidate": "8a36c36be8584c0d9afcb329c194dbf5297c3271",
+  "old": "05decb897db999839a080b9d74c151b0b2b22ef6",
+  "phases": [
+    {
+      "phase": "old-baseline",
+      "sourceVersion": "0.1.67.4",
+      "testManifestVersion": "0.1.67.100",
+      "id": "njiggaadepdfngcneidcciogcaiacpnc",
+      "chromium": "148.0.7778.96",
+      "workerSha256": "83f8fa72a67db0f6320950e097f97b30936b1ed857abf3ed5db949276a6978ff",
+      "uiSha256": "dc3c53daa0d01fc088db9f0c94c12689e08712a7720996dfface02443be7ff03"
+    },
+    {
+      "phase": "candidate",
+      "sourceVersion": "0.1.67.4",
+      "testManifestVersion": "0.1.67.101",
+      "id": "njiggaadepdfngcneidcciogcaiacpnc",
+      "chromium": "148.0.7778.96",
+      "workerSha256": "8a2f5a505efbb6be975a6ba8c4d8dfb3a0a0b1c6fe5e434b1e6acc1d3c0196ac",
+      "uiSha256": "68db6dd98748a03d4005c7268a31e925f5864a80c8916277604831c44a1d2862"
+    },
+    {
+      "phase": "old-rollback",
+      "sourceVersion": "0.1.67.4",
+      "testManifestVersion": "0.1.67.102",
+      "id": "njiggaadepdfngcneidcciogcaiacpnc",
+      "chromium": "148.0.7778.96",
+      "workerSha256": "83f8fa72a67db0f6320950e097f97b30936b1ed857abf3ed5db949276a6978ff",
+      "uiSha256": "dc3c53daa0d01fc088db9f0c94c12689e08712a7720996dfface02443be7ff03"
+    },
+    {
+      "phase": "candidate-return",
+      "sourceVersion": "0.1.67.4",
+      "testManifestVersion": "0.1.67.103",
+      "id": "njiggaadepdfngcneidcciogcaiacpnc",
+      "chromium": "148.0.7778.96",
+      "workerSha256": "8a2f5a505efbb6be975a6ba8c4d8dfb3a0a0b1c6fe5e434b1e6acc1d3c0196ac",
+      "uiSha256": "68db6dd98748a03d4005c7268a31e925f5864a80c8916277604831c44a1d2862"
+    }
+  ],
+  "caseCount": 4,
+  "concurrent": {
+    "documents": 2,
+    "expectedRevision": 0,
+    "successes": 1,
+    "staleRejected": 1,
+    "finalRevision": 1
+  },
+  "activation": [
+    {
+      "method": "mouse",
+      "events": [
+        [
+          "pointerdown",
+          true,
+          null
+        ],
+        [
+          "pointerup",
+          true,
+          null
+        ],
+        [
+          "click",
+          true,
+          null
+        ]
+      ],
+      "revision": 1,
+      "originalPreserved": true,
+      "staleRevisionRejected": true
+    },
+    {
+      "method": "Enter",
+      "events": [
+        [
+          "keydown",
+          true,
+          "Enter"
+        ],
+        [
+          "click",
+          true,
+          null
+        ]
+      ],
+      "revision": 1,
+      "originalPreserved": true,
+      "staleRevisionRejected": true
+    },
+    {
+      "method": "Space",
+      "events": [
+        [
+          "keydown",
+          true,
+          " "
+        ],
+        [
+          "click",
+          true,
+          null
+        ]
+      ],
+      "revision": 1,
+      "originalPreserved": true,
+      "staleRevisionRejected": true
+    }
+  ],
+  "workbench": {
+    "regularSaveBlocked": true,
+    "editSurvivedAbort": true,
+    "explicitSaveRevision": 1,
+    "copyReadAfterReload": true,
+    "donorUntouched": true
+  },
+  "abort": {
+    "afterPut": true,
+    "copyAbsent": true,
+    "originalExact": true,
+    "error": "副本保存事务已中断，请重新读取旧稿和副本后重试"
+  },
+  "fork": {
+    "sameSourceId": true,
+    "diverged": true,
+    "oldText": "独立项目乙\n",
+    "liveDigest": "6eb08d446799a3e2584f549b172ff42511798d0fd220704f4ee6e89aba9032ec",
+    "copyRevision": 1,
+    "overwriteRejected": true
+  },
+  "recentHistory": {
+    "originalJob": "historical-job",
+    "originalCreation": "historical-creation",
+    "explicitOfflineRegeneration": "651b0994-0d6c-434e-a1ab-47b45ed1c8b1",
+    "inputsAbsent": true,
+    "missingSourceExcludedInPromptMode": true,
+    "referenceModeMissingAssetRejected": true
+  },
+  "external": 0,
+  "pageErrors": 0
+}

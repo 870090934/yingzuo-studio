@@ -1,0 +1,69 @@
+{
+  "exercise": "existing standalone workbench RPC, synthetic fixture",
+  "chromium": "148.0.7778.96",
+  "workerDigest": "456aacafe3843fc942915a30f66b3618774623d9f96aaedd273c45369aa0dcd7",
+  "uiDigest": "f6f62fa4a26afd59cbef28b75d679e2de49d2e47d53a6b6e0f8d02877c8d22f5",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "heldPlan": {
+    "id": "plan-fixture",
+    "revision": 4
+  },
+  "currentPreview": [
+    {
+      "shotId": "shot-c",
+      "position": 1
+    }
+  ],
+  "suppliedOldPlanPreview": [
+    {
+      "shotId": "shot-c",
+      "position": 3
+    }
+  ],
+  "revisionZeroRejected": true,
+  "unchanged": [
+    "draft",
+    "assets",
+    "jobs",
+    "creations"
+  ],
+  "externalRequestCount": 0,
+  "pageErrorCount": 0,
+  "s1": {
+    "sameSourceSeparateDrafts": true,
+    "oldWindow": "STALE_DRAFT",
+    "collision": "OPERATION_MISMATCH",
+    "unknownOperation": "unknown",
+    "successor": "SUCCESSOR",
+    "lateInA": "SOURCE_STALE",
+    "lateInB": "SOURCE_STALE",
+    "lateResultFixtureOnly": true,
+    "stableShotIds": [
+      "shot-c",
+      "shot-b",
+      "shot-a"
+    ],
+    "staleShot": "SOURCE_STALE",
+    "unknownShot": "SCOPE_MISMATCH",
+    "switchedShot": "SCOPE_MISMATCH",
+    "undoEffectiveText": {
+      "previewAfter": "应继承的全局正文",
+      "committedText": "应继承的全局正文",
+      "matches": true
+    },
+    "mismatchedParent": "DENIED",
+    "abortedAfterReceiptPut": true,
+    "draftAndReceiptRolledBack": true,
+    "legacyDraftAndQueueUnchanged": true,
+    "revisedChecks": {
+      "foreignAndAbsentReceiptIndistinguishable": true,
+      "manualUnderLock": true,
+      "manualUndo": "LOCKED",
+      "staleWindowTextRetainedAfterRefreshAndReload": true,
+      "currentAndLocalTextComparedBeforeConsent": true,
+      "knownRollbackRetainsBuffer": true,
+      "knownRollbackRequiresNewPreviewAndConfirmation": true,
+      "lostReplyReadsOriginalWithoutResubmit": true
+    }
+  }
+}
