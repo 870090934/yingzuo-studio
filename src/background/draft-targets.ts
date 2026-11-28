@@ -54,6 +54,12 @@ function validateChange(change:DraftChange){
  fail('INVALID_CHANGE');
 }
 
+function inheritingShotIds(d:RecordDraft,shots:string[]){
+ return shots.filter(id=>{
+  const cell=d.cells['shot:'+id];
+  return cell?.text===undefined&&!cell?.editor;
+ });
+}
 function currentEditor(d:RecordDraft,scope:DraftScope):ParagraphEditor{
  const local=d.cells[slot(scope)];
  const inherit=scope.kind==='seriesShot'&&local?.text===undefined&&!local?.editor;
@@ -160,9 +166,7 @@ export class DraftTargets {
    (isSeries(scope)&&isSeries(j.draftTarget.scope)?slot(j.draftTarget.scope)===slot(scope)&&scope.planId===j.draftTarget.scope.planId:equal(j.draftTarget.scope,scope)));
   const currentOwners=await Promise.all([c.textOwner,c.lockOwner].map(key=>key?this.operation(key):undefined));
   const lastChange=currentOwners.flatMap(op=>op?.receipt.kind==='confirm'&&op.receipt.changed?[op.receipt]:[]).sort((a,b)=>b.draftRevision-a.draftRevision)[0];
-  const inheritingShots=scope.kind==='seriesGlobal'?shots.filter(id=>{
-   const shot=d.cells['shot:'+id];return shot?.text===undefined&&!shot?.editor;
-  }):undefined;
+  const inheritingShots=scope.kind==='seriesGlobal'?inheritingShotIds(d,shots):undefined;
   checkVisit?.();return {draftId:d.id,draftRevision:d.revision,scope,shots,
    ...(inheritingShots?{inheritingShots,lockedInheritor:inheritingShots.some(id=>d.cells['shot:'+id]?.locked)}:{}),name:d.name,sourceId:d.sourceId,lastChange,
    locked:!!c.locked||scope.kind==='seriesShot'&&!!d.cells.root?.locked,
@@ -170,6 +174,12 @@ export class DraftTargets {
    history:history.map(j=>({jobId:j.id,draftRevision:j.draftTarget!.draftRevision,status:j.status}))};
  }
  close(document:string){for(const [id,r] of this.adviceReceipts)if(r.document===document)this.adviceReceipts.delete(id);this.active.delete(document);for(const [k,p] of this.previews)if(p.document===document)this.previews.delete(k);}
+ async selectedRevision(target:DraftTarget,document:string,visit:()=>void){
+  visit();this.selected(target,document);
+  const draft=await this.row(target.draftId);
+  await this.sourceGuards(draft,scopeOf(target.scope));
+  visit();this.selected(target,document);return draft.revision;
+ }
  async verifyRevision(target:DraftTarget,expected:number){
   if((await this.row(target.draftId)).revision!==expected)fail('STALE_DRAFT');
  }
@@ -250,7 +260,7 @@ export class DraftTargets {
  }
  private async effect(binding:DraftBinding,change:DraftChange,seed:string,authority?:DraftAuthority){
   validateChange(change);const scope=scopeOf(binding.scope),d=await this.row(binding.draftId);
-  const {guards}=await this.sourceGuards(d,scope);
+  const {guards,shots}=await this.sourceGuards(d,scope);
   const sourceBasis:{ledgerId:string;revision:number}[]=[];
   const recipe=()=>this.approvedRecipe(d,scope,guards,sourceBasis);
   const approved=()=>this.approvedBlocks(d,scope,guards,sourceBasis);
@@ -328,7 +338,7 @@ export class DraftTargets {
   // A manual edit names this field explicitly. The sync lock protects automatic adoption and rollback.
   if(change.kind!=='text'&&change.kind!=='paragraph'&&(inherited||field==='text'&&cell.locked))fail('LOCKED');
   // A global text edit also affects every inheriting shot. A locked inheritor vetoes the whole edit.
-  if(scope.kind==='seriesGlobal'&&field==='text'&&Object.entries(d.cells).some(([k,c])=>k.startsWith('shot:')&&c.text===undefined&&!c.editor&&c.locked))fail('LOCKED');
+  if(scope.kind==='seriesGlobal'&&field==='text'&&inheritingShotIds(d,shots).some(id=>d.cells['shot:'+id]?.locked))fail('LOCKED');
   return {d,cell,scope,guards,field,after,editor,sourceBasis};
  }
  async preview(binding:DraftBinding,change:DraftChange,document:string,checkVisit=this.capture(document),authority?:DraftAuthority){

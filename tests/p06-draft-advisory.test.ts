@@ -79,6 +79,22 @@ test('另一窗口修改同一段后，已授权旧会话即使猜到新修订�
  }
  await grant(newer,[row.paragraphId]);assert.match(JSON.stringify(await tool(newer,'p06.readDraft',{view:'paragraph',paragraphId:row.paragraphId})),/新修订私有正文/);
 });
+test('原导演授权在其他窗口改稿后仅可查询同号结果摘要',async()=>{
+ const {targets,a,t,document,sessionId,grant,tool,prepare}=await setup();
+ await grant(t);const first=await prepare();
+ const applied=await targets.confirm(t,first.previewId,first.previewDigest,'director-first',document);
+ const later={...t,draftRevision:applied.draftRevision};
+ await targets.read(later,'other');
+ const p=await targets.preview(later,{kind:'text',text:'另一窗口的正文'},'other');
+ const next=await targets.confirm(later,p.previewId,p.previewDigest,'other-edit','other');
+ const summary=await tool(t,'p06.checkOperation',{operationId:'director-first'});
+ assert.deepEqual(summary,{...t,op:'p06.checkOperation',operationId:'director-first',status:'recorded',currentRevision:next.draftRevision,outcome:'applied'});
+ assert.deepEqual((await a.capabilities(document,sessionId)).map(c=>c.capabilityId),['p06.checkOperation']);
+ assert.equal((await tool(t,'p06.readDraft',{view:'outline'})).status,'unavailable');
+ assert.equal((await tool(t,'p06.checkOperation',{operationId:'other-edit'})).status,'unavailable');
+ a.revoke(document,sessionId);
+ assert.equal((await tool(t,'p06.checkOperation',{operationId:'director-first'})).status,'unavailable');
+});
 test('按段区分目录与正文授权，锁、手改、排除不可由建议替换',async()=>{
  const {targets,t,grant,tool,document}=await setup();const p=await targets.preview(t,{kind:'text',text:'合成手稿'},document);
  await targets.confirm(t,p.previewId,p.previewDigest,'old-edit',document);const v=await targets.read(t);

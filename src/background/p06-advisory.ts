@@ -77,8 +77,13 @@ export class DraftAdvisory {
  async capabilities(document:string,sessionId:string):Promise<Capability[]>{
   const g=this.grants.get(document);
   if(!g?.ready||sessionId!==g.authority.sessionId)return [];
-  try{await this.inspect(document,g,g.target);}catch{return [];}
-  return getDirectorDraftGuidance(this.ops(g)).tools.map(t=>({
+  let ops:readonly string[]=this.ops(g);
+  try{
+   const revision=await this.targets.selectedRevision(g.target,document,g.visit);
+   await g.authority.verify();this.live(document,g);
+   if(revision!==g.target.draftRevision)ops=g.edit?['p06.checkOperation']:[];
+  }catch{return [];}
+  return getDirectorDraftGuidance(ops).tools.map(t=>({
    capabilityId:t.op,owner:'P06',domain:'draft',description:t.description,operations:[t.op],
    inputSchema:['draftId','draftRevision','scope'],outputSchema:'p06.toolResult',scopeRequirements:'session and explicitly authorized draft projection',
    revisionBindings:'grant / draft / paragraph',sideEffects:'none',authorizationLevel:'scoped',availability:'available',
@@ -121,12 +126,17 @@ export class DraftAdvisory {
   const g=this.grants.get(document);
   if(!g?.ready||sessionId!==g.authority.sessionId||!this.ops(g).includes(op))return unavailable('UNAVAILABLE');
   try{
-   const t=binding(q),v=await this.inspect(document,g,t);
+   const t=binding(q);
    if(op==='p06.checkOperation'){
-    const found=await this.targets.check(q.operationId,t,sessionId,g.authority.grantId);this.live(document,g);await g.authority.verify();this.live(document,g);
-    return found.state==='recorded'?{op,status:'recorded',...t,operationId:q.operationId,currentRevision:v.draftRevision,
+    this.live(document,g);await g.authority.verify();this.live(document,g);
+    if(!targetMatches(g.target,t))return unavailable('UNAVAILABLE');
+    const found=await this.targets.check(q.operationId,t,sessionId,g.authority.grantId);
+    const currentRevision=await this.targets.selectedRevision(t,document,g.visit);
+    await g.authority.verify();this.live(document,g);
+    return found.state==='recorded'?{op,status:'recorded',...t,operationId:q.operationId,currentRevision,
      outcome:found.receipt.kind==='undo'?'undone':'applied'}:unavailable('UNKNOWN');
    }
+   const v=await this.inspect(document,g,t);
    if(q.draftRevision!==v.draftRevision)return unavailable('STALE_DRAFT');
    if(op==='p06.readDraft'){
     const rows=(v.editor?.paragraphs??[]).filter(p=>g.paragraphs.has(p.paragraphId));
@@ -153,7 +163,7 @@ export class DraftAdvisory {
   }else{
    if(!proposal||!same(proposal.binding,t)||!same(proposal.changes,expected))throw Error('STALE_PREVIEW');
    const row=proposal.changes.map((c,i)=>delta(v,g,c,i)).find(d=>d.changeId===changeId);
-   if(!row?.selectable)denied();
+   if(!row?.selectable){if(row?.reason==='LOCKED')throw Error('LOCKED');denied();}
    const c=row.change;
    if(c.kind==='paragraphText')change={kind:'paragraph',intent:{action:'edit',paragraphId:c.paragraphId,expectedRevision:c.expectedParagraphRevision,text:c.text}};
    else if(c.kind==='freeText')change={kind:'paragraph',intent:{action:'insert',text:c.text}};
