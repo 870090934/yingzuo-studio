@@ -3,6 +3,7 @@ import type {AppState} from '../shared/types';
 import type {DraftBinding,DraftChange,DraftPreview,DraftReceipt,DraftScope,DraftTarget,DraftView} from '../shared/draft-target';
 import {isSeries} from '../shared/draft-target';
 import {rpc} from './api';
+import {ParagraphControls} from './ParagraphControls';
 
 type Choice=DraftTarget&{name:string};
 type Pending={operationId:string;target?:DraftTarget;textEdit?:boolean};
@@ -21,7 +22,7 @@ const request=<T,>(op:string,args:Record<string,unknown>={})=>rpc<T>('draft.targ
 const binding=(v:DraftBinding):DraftBinding=>({draftId:v.draftId,scope:v.scope,draftRevision:v.draftRevision});
 const address=(v:DraftTarget):DraftTarget=>({draftId:v.draftId,scope:v.scope});
 const scopeNames={single:'单张',seriesGlobal:'系列全局',seriesShot:'系列单镜',localEdit:'局部修改'};
-const messages:Record<string,string>={DRAFT_TRANSACTION_ROLLED_BACK:'后台已确认事务回滚，修改未保存。手稿已保留，请重新核对。',STALE_DRAFT:'草稿已被其他窗口修改，请先刷新核对。',SCOPE_MISMATCH:'目标已切换或失效，请重新选择。',SOURCE_STALE:'来源或计划版本已变化，请重新核对。',DENIED:'当前资料或权限已失效。',LOCKED:'正文已锁定。',SUCCESSOR:'字段已有后续修改，无法撤销。',UNDO_UNAVAILABLE:'这次操作没有可撤销的修改。',STALE_PREVIEW:'预览已失效，请重新核对。'};
+const messages:Record<string,string>={STALE_PARAGRAPH:'段落已更新，请重新核对。',SOURCE_UNMAPPED:'当前范围尚无可核对的已采用来源。',EDITOR_CONFLICT:'请先核对自由全文或清空意图，再恢复结构编辑。',UNMAPPED_FULL_TEXT:'自由全文无法隔离受保护内容，请排除全文或核对恢复结构。',PARAGRAPH_REMOVED:'该段已删除，请先明确恢复。',DRAFT_TRANSACTION_ROLLED_BACK:'后台已确认事务回滚，修改未保存。手稿已保留，请重新核对。',STALE_DRAFT:'草稿已被其他窗口修改，请先刷新核对。',SCOPE_MISMATCH:'目标已切换或失效，请重新选择。',SOURCE_STALE:'来源或计划版本已变化，请重新核对。',DENIED:'当前资料或权限已失效。',LOCKED:'正文已锁定。',SUCCESSOR:'字段已有后续修改，无法撤销。',UNDO_UNAVAILABLE:'这次操作没有可撤销的修改。',STALE_PREVIEW:'预览已失效，请重新核对。'};
 export function TargetDraftEditor({state}:{state:AppState}){
  const [choices,setChoices]=useState<Choice[]>([]),[view,setView]=useState<DraftView>(),[name,setName]=useState('');
  const [kind,setKind]=useState<'single'|'seriesGlobal'|'localEdit'>('single'),[parent,setParent]=useState('');
@@ -111,9 +112,11 @@ export function TargetDraftEditor({state}:{state:AppState}){
    <button onClick={()=>void run(()=>prepare({kind:'lock',locked:!view.locked}))}>{view.locked?'核对解锁':'核对锁定'}</button>
    <button onClick={()=>void run(async()=>{const list=await request<Choice[]>('list');setChoices(list);const latest=list.find(x=>x.draftId===view.draftId);if(!latest)throw Error('DENIED');const scope=view.scope.kind==='seriesShot'&&isSeries(latest.scope)?{...view.scope,planRevision:latest.scope.planRevision}:latest.scope;await select({...latest,scope});})}>刷新草稿</button>
    <button disabled={!view.sourceId} onClick={()=>void run(()=>write(view,operationId=>rpc('job.create',{target:binding(view),operationId,request:{kind:'reverse'}})))}>对本稿样片发起反推</button>
+   <ParagraphControls key={view.draftId+JSON.stringify(view.scope)+view.draftRevision} view={view} prepare={intent=>run(()=>prepare({kind:'paragraph',intent}))} readOutput={async()=>{const r=await request<{text:string;compiled?:string;reason?:string}>('output',{target:binding(view)});return r.compiled??r.reason??r.text;}}/>
+   {view.history.filter(j=>j.status==='done'&&j.draftRevision!==view.draftRevision).map(j=><button key={'re-adopt-'+j.jobId} onClick={()=>void run(()=>prepare({kind:'paragraph',intent:{action:'adoptReverse',jobId:j.jobId}}))}>重新核对原反推 {j.jobId}</button>)}
    {view.history.map(j=><p key={j.jobId}>{j.jobId} · {j.status} · 修订 {j.draftRevision} <button disabled={j.status!=='done'||j.draftRevision!==view.draftRevision} onClick={()=>void run(()=>prepare({kind:'adopt',jobId:j.jobId}))}>核对采用反推</button></p>)}
    {last?.changed&&last.kind==='confirm'&&<button onClick={()=>void run(()=>prepare({kind:'undo',originalOperationId:last.operationId}))}>核对撤销本次修改</button>}
-   {preview&&<section aria-label="确认差异"><p>原值 {String(preview.before)}</p><p>拟改为 {String(preview.after)}</p><button onClick={()=>void run(()=>write(view,operationId=>rpc('draft.save',{target:binding(preview),previewId:preview.previewId,previewDigest:preview.previewDigest,operationId})))}>确认修改</button><button onClick={()=>setPreview(undefined)}>取消修改</button></section>}
+   {preview&&<section aria-label="确认差异">{preview.change.kind==='paragraph'&&<><p>段落操作 · {preview.change.intent.action}</p>{preview.editorAfter?.paragraphs.filter(p=>JSON.stringify(p)!==JSON.stringify(view.editor?.paragraphs.find(old=>old.paragraphId===p.paragraphId))).map(p=><p key={p.paragraphId}>{p.currentText} · {p.state} · {p.participates?'参与':'排除'}{p.locked?' · 锁定':''}{p.latestText!==undefined&&p.latestText!==p.currentText?' · 来源差异 '+p.latestText:''}</p>)}</>}<p>原值 {String(preview.before)}</p><p>拟改为 {String(preview.after)}</p><button onClick={()=>void run(()=>write(view,operationId=>rpc('draft.save',{target:binding(preview),previewId:preview.previewId,previewDigest:preview.previewDigest,operationId})))}>确认修改</button><button onClick={()=>setPreview(undefined)}>取消修改</button></section>}
   </>}</fieldset>
   {pending&&<button disabled={busy} onClick={()=>void run(async()=>{const r=await request<{state:string;receipt?:DraftReceipt}>('check',pending);if(r.receipt)await complete(r.receipt);else setMessage('结果待核对。原操作 '+pending.operationId+' 尚无回执。');})}>核对原操作</button>}
   <p role="status">{message}</p>

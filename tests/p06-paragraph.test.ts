@@ -1,0 +1,86 @@
+import 'fake-indexeddb/auto';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {DraftTargets} from '../src/background/draft-targets';
+import {Store} from '../src/background/store';
+import {LookDraft,lookDraftId,type Ledger} from '../src/background/look-draft';
+import {DEFAULT_PREFS,DEFAULT_TEMPLATES} from '../src/shared/defaults';
+import type {DraftBinding,DraftChange} from '../src/shared/draft-target';
+import type {DraftParagraph,ParagraphAction} from '../src/shared/draft-paragraphs';
+import {newStoryboard,storyboardPresets} from '../src/shared/storyboard-presets';
+
+const ref=(p:DraftParagraph)=>({paragraphId:p.paragraphId,expectedRevision:p.paragraphRevision});
+async function setup(){
+ const db=new Store('paragraph-'+crypto.randomUUID());
+ const prefs=structuredClone(DEFAULT_PREFS);prefs.generationExtraPrompt='EXTRA_A';
+ const plan=newStoryboard(storyboardPresets[0]);
+ const board=new LookDraft(db,{get:async()=>({prefs,draft:{sourceId:'img',storyboard:plan}}),set:async()=>{}});
+ const ledger=await board.start();
+ const blob=new Blob(['s2'],{type:'image/png'});await db.saveAsset({id:'img',name:'合成',kind:'source',mime:blob.type,width:1,height:1,size:2,createdAt:1,tags:[],collection:'',favorite:false,blob,thumb:blob});
+ const service=new DraftTargets(db,()=>board.initialLedger());
+ const a=await service.create('create','测试',{kind:'single'},'img');
+ const read=()=>service.read(a,'tab');
+ const binding=(v:DraftBinding)=>({draftId:v.draftId,scope:v.scope,draftRevision:v.draftRevision});
+ async function save(change:DraftChange){
+  const t=binding(await read());const p=await service.preview(t,change,'tab'),op=crypto.randomUUID();
+  const r=await service.confirm(t,p.previewId,p.previewDigest,op,'tab');
+  assert.deepEqual(await service.confirm(t,p.previewId,p.previewDigest,op,'tab'),r);
+  return r;
+ }
+ const act=(intent:ParagraphAction)=>save({kind:'paragraph',intent});
+ async function blocks(texts:string[]){
+  const row=(await db.get('meta',lookDraftId))!.value as Ledger;
+  await db.put('meta',{id:lookDraftId,value:{...row,revision:row.revision+1,draft:{...row.draft,inputs:{identity:false,source:false,decompose:false,white:false,recipe:true,useExtraPrompt:true,parameters:texts.map((text,i)=>({id:['lighting','camera_variation'][i],name:['用光','镜头'][i],text}))}}}});
+ }
+ return {db,a,service,binding,read,save,act,blocks,ledger,plan};
+}
+test('ED-04/05/06 已采用源、手改同文、候选版本、锁和来源退出',async()=>{
+ const f=await setup();await f.blocks(['2:1','同文']);await f.act({action:'sync'});
+ let [light,camera]=(await f.read()).editor!.paragraphs;
+ await f.act({action:'edit',...ref(light),text:'2:1'});const r7=light.source;
+ await f.blocks(['4:1','新镜']);await f.act({action:'sync'});
+ [light,camera]=(await f.read()).editor!.paragraphs;
+ assert.equal(light.manuallyEdited,true);assert.equal(light.originalText,'2:1');assert.equal(light.currentText,'2:1');assert.deepEqual(light.source,r7);
+ assert.equal(light.latestText,'4:1');assert.equal(camera.currentText,'新镜');
+ await f.act({action:'restoreAuto',...ref(light)});light=(await f.read()).editor!.paragraphs[0];
+ assert.equal(light.originalText,'4:1');assert.equal(light.currentText,'4:1');assert.notDeepEqual(light.source,r7);
+ await f.act({action:'lock',...ref(light),value:true});light=(await f.read()).editor!.paragraphs[0];
+ await f.act({action:'edit',...ref(light),text:'锁内手写'});await f.blocks([]);await f.act({action:'sync'});
+ [light,camera]=(await f.read()).editor!.paragraphs;
+ assert.equal(light.state,'detached');assert.equal(light.currentText,'锁内手写');assert.equal(camera.state,'removed');
+ await f.blocks(['重选','重选镜']);await f.act({action:'sync'});assert.equal((await f.read()).editor!.paragraphs[1].state,'removed');
+ await assert.rejects(f.act({action:'restoreAuto',...ref((await f.read()).editor!.paragraphs[0])}),/LOCKED/);await f.db.close();
+});
+test('ED-03/08/15 空值、清空、删除、排除与自由全文分开持久，真实请求编译保留独立输入',async()=>{
+ const f=await setup();await f.blocks([]);
+ await f.act({action:'insert',text:'EXCLUDED'});await f.act({action:'insert',text:'KEEP'});
+ let [p,q]=(await f.read()).editor!.paragraphs;
+ await f.act({action:'participate',...ref(p),value:false});
+ let output=await f.service.output(f.binding(await f.read()),'tab');
+ assert.match(output.compiled,/KEEP/);assert.match(output.compiled,/EXTRA_A/);assert.doesNotMatch(output.compiled,/EXCLUDED/);
+ const full='  EXCLUDED\r\n\r\nKEEP é🌗  ';
+ await f.save({kind:'text',text:full});const unmapped=await f.read();
+ assert.equal(unmapped.text,full);assert.equal(unmapped.editor!.paragraphs[0].participates,false);
+ await assert.rejects(f.service.output(f.binding(unmapped),'tab'),/UNMAPPED_FULL_TEXT/);
+ await f.act({action:'panel',value:false});output=await f.service.output(f.binding(await f.read()),'tab');
+ assert.match(output.compiled,/EXTRA_A/);assert.doesNotMatch(output.compiled,/EXCLUDED|KEEP/);
+ await f.act({action:'restoreStructured'});await f.act({action:'panel',value:true});[p,q]=(await f.read()).editor!.paragraphs;
+ await f.act({action:'edit',...ref(q),text:''});assert.equal((await f.read()).editor!.clearIntent,false);
+ await f.act({action:'clear'});const reopened=await f.service.read(f.a,'fresh');
+ assert.ok(reopened.editor!.clearIntent);assert.equal(reopened.text,'');assert.equal(reopened.editor!.paragraphs.length,2);
+ await f.act({action:'restoreStructured'});await f.act({action:'remove',...ref(p)});const tomb=(await f.read()).editor!.paragraphs[0];
+ assert.equal(tomb.state,'removed');await f.act({action:'restore',...ref(tomb)});const restored=(await f.read()).editor!.paragraphs[0];
+ assert.equal(restored.paragraphId,p.paragraphId);assert.equal(restored.participates,false);await f.db.close();
+});
+test('稳定段、重排、跨稿拒绝、相同文本独立和精确撤销',async()=>{
+ const f=await setup();await f.act({action:'insert',text:'相同'});await f.act({action:'insert',text:'相同'});
+ const [one,two]=(await f.read()).editor!.paragraphs;
+ const op=await f.act({action:'edit',...ref(one),text:'独立'});await f.act({action:'edit',...ref(two),text:'后来'});
+ await f.save({kind:'undo',originalOperationId:op.operationId});let rows=(await f.read()).editor!.paragraphs;
+ assert.deepEqual(rows.map(p=>p.currentText),['相同','后来']);assert.ok(rows[0].paragraphRevision>op.draftRevision);
+ await assert.rejects(f.act({action:'edit',...ref(one),text:'过期'}),/STALE_PARAGRAPH/);
+ await f.act({action:'reorder',order:[two.paragraphId,one.paragraphId]});rows=(await f.read()).editor!.paragraphs;
+ assert.equal(rows[0].paragraphId,two.paragraphId);const b=await f.service.create('other','乙',{kind:'single'},'img');
+ await f.service.read(b,'other');await assert.rejects(f.service.preview(f.binding(b),{kind:'paragraph',intent:{action:'remove',...ref(rows[0])}},'other'),/SCOPE_MISMATCH/);
+ await f.db.close();
+});
