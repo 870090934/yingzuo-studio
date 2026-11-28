@@ -503,6 +503,28 @@ export async function verify({assert,report,page,worker,openWorkbench,rpc,okay,r
    retryRefused:true,receiptAbsent:true,zeroWrites:true};
  });
 
+ if(strict)await record('legacyUsageStaysMissingWithoutChangingConfirmedImage',async()=>{
+  const record=await get('meta',runKey('batch',first.batch.batchId));
+  const oldId='p03-b-usage-legacy';
+  await patchRows([{table:'meta',value:{id:runKey('batch',oldId),value:{
+   frozen:record.value.frozen,batch:{batchId:oldId,sourceAssetId:source,createdAt:1,
+    children:[{categoryId:'wardrobe',childId:'p03-b-usage-child',outputSetId:'p03-b-usage-set',
+     attempts:[{track:'text',state:'failed',callId:'p03-b-usage-call',attemptId:'p03-b-usage-attempt',quoted:1,unit:image.unit}]}]}
+  }}}]);
+  const baseline=await digestRows();
+  panel=await open(page,true);
+  const option='option[value="'+oldId+'"]';
+  await panel.locator('.category-reverse-runs select').filter({has:page.locator(option)}).selectOption(oldId);
+  const missing=await line('text','failed').innerText();
+  assert.match(missing,/用量未记录/u);assert.doesNotMatch(missing,/已记|undefined|退款/u);
+  const original='option[value="'+first.batch.batchId+'"]';
+  await panel.locator('.category-reverse-runs select').filter({has:page.locator(original)}).selectOption(first.batch.batchId);
+  assert.match(await line('image','succeeded').innerText(),/已记\s*1\s*本地合成单位/u);
+  assert.deepEqual(await artifact(image.outputId),originalImage);
+  assert.deepEqual(await digestRows(),baseline);
+  return {missingRemainsMissing:true,confirmedOriginalCharge:1,unit:image.unit,zeroWrites:true};
+ });
+
  report.final={ordinaryJobs:await jobCount(),creations:await count('creations',()=>true)};
  assert.deepEqual(report.final,{ordinaryJobs:0,creations:0});
  finish();
