@@ -1,4 +1,5 @@
 import {readProfessionalMix} from './professional-mix';
+import {ArchivedReferencesError} from '../shared/archived-references';
 import {professionalMixReviewOperation} from '../shared/professional-mix';
 import {workspaceParameterLibraries} from '../shared/parameter-catalog';
 import {preparationChoices} from './preparation-routing';
@@ -693,4 +694,14 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  default:throw new Error('不支持的操作');
  }
 }
-chrome.runtime.onMessage.addListener((m,sender,reply)=>{if(m?.portraitStudio!==1||!m.op)return;void handler(m,sender).then(data=>reply({ok:true,data}),error=>reply({ok:false,error:String(error?.message??error)}));return true;});
+chrome.runtime.onMessage.addListener((m,sender,reply)=>{
+ if(m?.portraitStudio!==1||!m.op)return;
+ void handler(m,sender).then(data=>reply({ok:true,data}),error=>{
+  if(error instanceof ArchivedReferencesError){
+   reply({ok:false,error:error.message,errorCode:error.code});
+  }else{
+   reply({ok:false,error:String(error?.message??error)});
+  }
+ });
+ return true;
+});
