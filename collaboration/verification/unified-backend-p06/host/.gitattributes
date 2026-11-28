@@ -1,0 +1,3 @@
+# Preserve the byte stream covered by evidence/run.json on every checkout.
+evidence/*.txt -text -diff
+evidence/*.json -text whitespace=cr-at-eol

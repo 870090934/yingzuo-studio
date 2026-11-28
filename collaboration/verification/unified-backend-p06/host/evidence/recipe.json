@@ -1,0 +1,64 @@
+{
+  "commit": "4d6d3dd8b1ac556dd9c3ee23202b52fda56fb613",
+  "browser": "148.0.7778.96",
+  "manifest": "0.1.67.4",
+  "transport": "test-only local Native bridge; real UI/worker/JobManager/IndexedDB",
+  "sourceId": "3dea4008-a4c5-4c18-9b9e-c2bec48a66e8",
+  "first": {
+    "job": "433adbcd-241f-4080-9961-03e1b21cb669",
+    "attempt": "8fc24393-1d5a-42d3-ae99-3653863ed028",
+    "creation": "14e2eff7-d9b2-4fc9-ad7c-a446597947dd",
+    "template": "df5fcf38-03dd-4ba2-93b2-a2525be4b5ff",
+    "revision": 1,
+    "confirmedInVersionDialog": true,
+    "professional": "camera_variation",
+    "roles": [
+      "source"
+    ]
+  },
+  "continued": {
+    "job": "8711ea0f-0f8a-47fc-b6e8-d3c3173634bf",
+    "attempt": "25ce3b8b-e5b6-4ece-96a1-deead9854469",
+    "creation": "8a195df3-f07f-49bb-a8d4-a3cb376b7bb2",
+    "parent": "14e2eff7-d9b2-4fc9-ad7c-a446597947dd",
+    "submits": 1,
+    "queries": 2
+  },
+  "fixedPreparation": {
+    "single": "070d1309-2035-49fa-ac0c-98cbe51a0a07",
+    "parallel": [
+      {
+        "kind": "reverse",
+        "jobId": "7e50e38b-faec-4378-aaa5-efced3b1fa82"
+      },
+      {
+        "kind": "sketch",
+        "jobId": "5173117e-a71f-45a9-adbf-bdc6b26e279a"
+      }
+    ],
+    "final": "ec1636db-078c-4f7e-a7e6-ff99cc897a3e",
+    "boundSketch": "9c292a3e-3eee-4189-a3a2-379bff6005e4",
+    "reverseTemplate": {
+      "id": "reverse-photo",
+      "revision": 1
+    }
+  },
+  "jobs": 6,
+  "creations": 5,
+  "attempts": 6,
+  "rejectedWithoutDispatch": [
+    "no-source",
+    "empty-output",
+    "source-missing",
+    "professional-entry",
+    "provider-missing",
+    "arbitrary-dag"
+  ],
+  "externalRequests": 0,
+  "pageErrors": 0,
+  "nativePermission": false,
+  "digests": {
+    "worker": "3ec2da152bec8ed5939598b0b3ac5e274be8d4f26efc8a2d2f56278dc0d43698",
+    "ui": "0d43d8063670cbb36274eff96f99946d14ab7e216439325073f12590f4f454cc"
+  }
+}

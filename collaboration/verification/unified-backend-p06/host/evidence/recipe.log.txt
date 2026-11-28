@@ -1,0 +1,18 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^[A-Z]:\\YingzuoStudio\\verification\\full-experience-spec\\/i. Input:
+
+'D:\\YingzuoStudio\\verification\\unified-p06-host-20261129-013739\\fixed'
+
+    at file:///D:/YingzuoStudio/verification/unified-p06-host-20261129-013739/fixed/collaboration/experience/spec/P14/offline-loop.mjs:14:46 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'D:\\YingzuoStudio\\verification\\unified-p06-host-20261129-013739\\fixed',
+  expected: /^[A-Z]:\\YingzuoStudio\\verification\\full-experience-spec\\/i,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v24.16.0

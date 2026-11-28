@@ -1,0 +1,14 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 9000ms exceeded.
+Call log:
+  - waiting for getByRole('complementary', { name: '创作助手', exact: true }).getByText('预检差异（1 项）', { exact: true }) to be visible
+
+    at verifyDirectorAdoption (D:\YingzuoStudio\verification\unified-p06-host-20261129-013739\fixed\collaboration\verification\full-experience-fe\verify-director-adoption.mjs:37:51)
+    at async file:///D:/YingzuoStudio/verification/unified-p06-host-20261129-013739/fixed/collaboration/verification/full-experience-fe/verify-installed.mjs:215:71 {
+  name: 'TimeoutError'
+}
+
+Node.js v24.16.0

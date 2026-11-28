@@ -1,0 +1,15 @@
+{"visible":"创作助手\n收起侧栏\n\n本地规则 · 已保存工作台 · 范围 1\n\n摄影组合\n沿用当前生图配方\nP05 同源合成摄影组合 · v1\n 允许本次会话搜索本地目录元数据\n更新本地会话\n结束本地会话\n与导演讨论创作草稿\n查看创作草稿建议\nCodex 文字咨询\n管理导演岗位\n人像创作导演 · v1.0.0\n\n当前方案 P05 同源合成摄影组合 · v1\n\n助手生成暂不可用。当前没有可验证的报价及隔离通道。\n\n查看工作台原生成入口\n当前范围与能力\n查询授权资产\n导演建议\n查看当前方案的采用差异\n整套配置\n\n方案 497ef33c-0227-4651-ac28-5067d362768d · 修订 1\n\n选择本次应用项\n镜头 · 画幅比例（aspect_ratio） · R02\n光影 · 人物光比（CR） · CR03\n预检所选差异\n\n所选项缺少已核实的宿主映射。请检查范围。\n\n授权范围已变化，旧助手结果已隐藏。\n\n创作消息\n发送","draftKeys":["batch","inputs","preparationJobs","prompt","promptEdited","sourceId","storyboard"],"storyboard":"82a32038-22c6-41ec-85a4-d2d8d1eea8bf","ratio":"1:1"}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 9000ms exceeded.
+Call log:
+  - waiting for getByRole('complementary', { name: '创作助手', exact: true }).getByText('预检差异（1 项）', { exact: true }) to be visible
+
+    at verifyDirectorAdoption (D:\YingzuoStudio\verification\unified-p06-host-20261129-013739\fixed\collaboration\verification\full-experience-fe\verify-director-adoption.mjs:37:51)
+    at async file:///D:/YingzuoStudio/verification/unified-p06-host-20261129-013739/fixed/collaboration/verification/full-experience-fe/verify-installed.mjs:215:71 {
+  name: 'TimeoutError'
+}
+
+Node.js v24.16.0
