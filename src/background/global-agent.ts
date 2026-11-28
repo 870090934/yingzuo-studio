@@ -7,6 +7,8 @@ import type {Library} from '../shared/configurator';
 import type {AssetMeta, CharacterCard, Creation, Job} from '../shared/types';
 import {effectiveBlocks, lookDraftId, type Ledger} from './look-draft';
 import {digest} from './look-owners';
+import {allowsAgentAssetMetadata,classificationMarker,type AgentAssetPurpose} from './asset-access';
+import {draftSignature} from '../shared/draft-comparison';
 
 export interface AgentScope {
  sessionId:string; workspaceId:string; revision:number; expiresAt:number;
@@ -17,7 +19,9 @@ export interface AgentScope {
 export interface AgentReader {
  asset(id:string):Promise<AssetMeta|undefined>;
  card?(id:string):Promise<CharacterCard|undefined>;
- scanAssets(visit:(asset:AssetMeta)=>boolean):Promise<void>;
+ scanAssets(visit:(asset:AssetMeta)=>boolean|Promise<boolean>):Promise<void>;
+ assetRows(ids:readonly string[],inspect?:boolean):Promise<(AssetMeta|undefined)[]>;
+ allowsAsset?(asset:AssetMeta,purpose:AgentAssetPurpose):Promise<boolean>;
  saved(owner:string):Promise<SavedParameters|undefined>;
  ledger():Promise<Ledger|undefined>;
  job(id:string):Promise<Job|undefined>;
@@ -25,24 +29,44 @@ export interface AgentReader {
 }
 /** Requires an already-open workspace DB. Cannot open/upgrade a database, seed, settle or enqueue. */
 export function readonlyAgentReader(db:IDBDatabase):AgentReader {
- function get<T>(table:string,id:string):Promise<T|undefined>{
+ function request<T>(op:IDBRequest<T>):Promise<T>{
   return new Promise((resolve,reject)=>{
-   const request=db.transaction(table,'readonly').objectStore(table).get(id);
-   request.onsuccess=()=>resolve(request.result); request.onerror=()=>reject(request.error);
+   op.onsuccess=()=>resolve(op.result);op.onerror=()=>reject(op.error);
   });
+ }
+ function get<T>(table:string,id:string):Promise<T|undefined>{
+  return request(db.transaction(table,'readonly').objectStore(table).get(id));
  }
  return {
   asset:id=>get('assets',id),card:id=>get('cards',id),job:id=>get('jobs',id),creation:id=>get('creations',id),
+  assetRows(ids,inspect){
+   if(!ids.length)return Promise.resolve([]);
+   const tx=db.transaction(inspect?['assets','meta','images']:'assets','readonly');
+   const read=<T>(table:string,id:string)=>request<T|undefined>(tx.objectStore(table).get(id));
+   return Promise.all(ids.map(async id=>{
+    const asset=await read<AssetMeta>('assets',id);
+    if(!inspect||!asset)return asset;
+    return await allowsAgentAssetMetadata({get:read},asset,'inspect')?asset:undefined;
+   }));
+  },
+  allowsAsset:(asset,purpose)=>{
+   const tx=db.transaction(['assets','meta','images'],'readonly');
+   return allowsAgentAssetMetadata({get:(table,id)=>request(tx.objectStore(table).get(id))},asset,purpose);
+  },
   saved:async owner=>(await get<{value:SavedParameters}>('meta','parameter-library:'+owner))?.value,
   ledger:async ()=>(await get<{value:Ledger}>('meta',lookDraftId))?.value,
-  scanAssets:visit=>new Promise((resolve,reject)=>{
-   const request=db.transaction('assets','readonly').objectStore('assets').openCursor();
-   request.onerror=()=>reject(request.error);
-   request.onsuccess=()=>{try {
-    const cursor=request.result;
-    if(cursor&&visit(cursor.value))cursor.continue();else resolve();
-   }catch(error){reject(error);}};
-  })
+  async scanAssets(visit){
+   // Keep cursor-sized reads bounded without holding an IDB transaction open during permission checks.
+   let start:string|undefined;
+   const batchSize=48;
+   for(;;){
+    const assets=db.transaction('assets','readonly').objectStore('assets');
+    const batch:AssetMeta[]=await request(assets.getAll(start===undefined?undefined:IDBKeyRange.lowerBound(start,true),batchSize));
+    for(const asset of batch)if(!await visit(asset))return;
+    if(batch.length<batchSize)return;
+    start=batch[batch.length-1].id;
+   }
+  },
  };
 }
 const pageSize=24;
@@ -54,10 +78,16 @@ function page<T>(rows:T[],n:number):Page<T>{
  return {items:rows.slice(n*pageSize,(n+1)*pageSize),nextPage:rows.length>(n+1)*pageSize?n+1:null};
 }
 function needle(value:string){if(typeof value!=='string'||value.length>200)refuse('DENIED');return value.trim().toLowerCase();}
+function metadataView(asset:AssetMeta){
+ return [asset.id,asset.name,asset.kind,asset.tags,asset.createdAt,asset.width,asset.height,asset.size];
+}
 export async function assetSummary(asset:AssetMeta):Promise<AssetSummary>{
- // No mutable metadata revision in the asset table. This digest only identifies the metadata view.
+ // The metadata revision is not a permission token.
  const {id,name,kind}=asset;
- return {id,name,kind,revision:await digest([id,name,kind,asset.tags,asset.createdAt,asset.width,asset.height,asset.size])};
+ return {id,name,kind,revision:await digest(metadataView(asset))};
+}
+export interface LocalAgentSession extends AgentSession {
+ readSyntheticAssetFrame(refs:readonly VersionRef[]):Promise<ReadResult<AssetSummary[]>>;
 }
 export async function creationRef(c:Creation):Promise<VersionRef>{
  return {id:c.id,revision:await digest([c.id,c.jobId,c.assetId,c.snapshot,c.actualReferenceIds,c.createdAt])};
@@ -75,8 +105,8 @@ const bindings:Record<Tool,readonly [string,string]>={
  search_library:['registered owner allowlist','library version / saved record version'],
  read_context:['draft + owner allowlist','creationKey / draft revision / owner record version'],
  search_cards:['separate character ID allowlist','character.updatedAt / activeVersionId'],
- search_assets:['selected image IDs or local catalogue grant','metadata view digest'],
- read_asset:['local image scope + explicit exact export reference for synthetic export','metadata view digest'],
+ search_assets:['selected image IDs or local catalogue grant; listed classifications require live localPreview','metadata view digest'],
+ read_asset:['scoped asset inspection; synthetic metadata export needs exact ordinary asset reference','metadata view digest and current authority'],
  read_storyboard:['draft + plan + permitted shot IDs','creationKey / draft revision / plan revision'],
  read_task:['visible local job ID allowlist','job.updatedAt'],
  read_history:['exact frozen creation reference','frozen snapshot digest']
@@ -128,7 +158,7 @@ function discussText(input:DiscussionInput,plan:DiscussionPlan|undefined):Discus
  return advice;
 }
 export function createAgentSession(db:AgentReader,getScope:()=>AgentScope|undefined,
- libraries:Record<string,Library>=workspaceParameterLibraries,clock:()=>number=Date.now):AgentSession{
+ libraries:Record<string,Library>=workspaceParameterLibraries,clock:()=>number=Date.now):LocalAgentSession{
  const initial=getScope();if(!initial)refuse('DENIED');
  const {sessionId,workspaceId}=initial;
  function scope(){
@@ -150,6 +180,57 @@ export function createAgentSession(db:AgentReader,getScope:()=>AgentScope|undefi
   const d=await db.ledger();if(!d||d.schema!==2)refuse('BLOCKED_MAPPING');
   if(!same(s.draft,{id:d.creationKey,revision:String(d.revision)}))refuse('STALE');
   return d;
+ }
+ function scoped(id:string,s:AgentScope){return s.assets.catalogue||s.assets.selected.includes(id);}
+ function ordinaryVisible(asset:AssetMeta|undefined):asset is AssetMeta{
+  return !!asset&&asset.deletedAt===undefined&&classificationMarker(asset)===undefined;
+ }
+ async function inspectable(asset:AssetMeta|undefined):Promise<boolean>{
+  if(!asset||asset.deletedAt!==undefined)return false;
+  return classificationMarker(asset)===undefined||await db.allowsAsset?.(asset,'inspect')===true;
+ }
+ function sameView(a:AssetMeta,b:AssetMeta){return draftSignature(metadataView(a))===draftSignature(metadataView(b));}
+ async function searchAssets(r:Extract<ReadRequest,{tool:'search_assets'}>,s:AgentScope,revision:number){
+  const q=needle(r.query),n=pageNumber(r.page),offset=n*pageSize;
+  for(let attempt=0;attempt<2;attempt++){
+   const matches:AssetMeta[]=[],earlierClassified:AssetMeta[]=[];
+   let count=0;
+   const visit=async(a:AssetMeta)=>{
+    current(revision);
+    if(r.types&&!r.types.includes(a.kind)||!await inspectable(a)||
+       ![a.id,a.name,...a.tags,a.kind].some(v=>v.toLowerCase().includes(q)))return true;
+    if(count++>=offset)matches.push(a);
+    else if(classificationMarker(a)!==undefined)earlierClassified.push(a);
+    return matches.length<=pageSize;
+   };
+   if(s.assets.catalogue)await db.scanAssets(visit);
+   else for(const id of [...new Set(s.assets.selected)].sort()){
+    const asset=await db.asset(id);if(asset&&!await visit(asset))break;
+   }
+   const items=await Promise.all(matches.slice(0,pageSize).map(assetSummary));
+   const observed=[...earlierClassified,...matches];
+   const inspect=observed.some(row=>classificationMarker(row)!==undefined);
+   // Every visible page entry, skipped classification and look-ahead share the final authority snapshot.
+   const now=await db.assetRows(observed.map(row=>row.id),inspect);
+   if(now.every((asset,index)=>asset&&asset.deletedAt===undefined&&
+      (inspect||ordinaryVisible(asset))&&sameView(observed[index],asset))){
+    return {items,nextPage:matches.length>pageSize?n+1:null};
+   }
+  }
+  // A changing authorization never contributes a cached hit or a next-page hint.
+  return {items:[],nextPage:null};
+ }
+ async function syntheticFrame(refs:readonly VersionRef[],s:AgentScope){
+  if(refs.some(ref=>!scoped(ref.id,s)||!s.assets.syntheticExport.some(a=>same(a,ref))))refuse('DENIED');
+  const ids=refs.map(ref=>ref.id);
+  const rows=await db.assetRows(ids);
+  if(!rows.every(ordinaryVisible))refuse('DENIED');
+  const views=await Promise.all(rows.map(assetSummary));
+  // Re-read the complete frame in a single readonly transaction after hashing any summaries.
+  const currentRows=await db.assetRows(ids);
+  if(!currentRows.every(ordinaryVisible))refuse('DENIED');
+  if(currentRows.some((row,index)=>!sameView(row,rows[index])||!same(views[index],refs[index])))refuse('STALE');
+  return views;
  }
  async function run(r:ReadRequest,s:AgentScope,revision:number){
   switch(r.tool){
@@ -182,25 +263,19 @@ export function createAgentSession(db:AgentReader,getScope:()=>AgentScope|undefi
     }
     return {...page(options.filter(o=>[o.variable,o.id,o.name].some(v=>v.toLowerCase().includes(q))),n),owner:r.owner,revision:version};
    }
-   case 'search_assets':{
-    const q=needle(r.query),n=pageNumber(r.page),matches:AssetMeta[]=[];let count=0;
-    const visit=(a:AssetMeta)=>{
-     current(revision);
-     if(a.deletedAt===undefined&&(!r.types||r.types.includes(a.kind))&&[a.id,a.name,...a.tags,a.kind].some(v=>v.toLowerCase().includes(q))){
-      if(count++>=n*pageSize)matches.push(a);
-     }
-     return matches.length<=pageSize;
-    };
-    if(s.assets.catalogue)await db.scanAssets(visit);
-    else for(const id of [...new Set(s.assets.selected)].sort()){const a=await db.asset(id);if(a&&!visit(a))break;}
-    return {items:await Promise.all(matches.slice(0,pageSize).map(assetSummary)),nextPage:matches.length>pageSize?n+1:null};
-   }
+   case 'search_assets':return searchAssets(r,s,revision);
    case 'read_asset':{
-    if(r.purpose!=='inspect'&&r.purpose!=='synthetic-export')refuse('DENIED');
-    if(!s.assets.catalogue&&!s.assets.selected.includes(r.assetRef.id))refuse('DENIED');
-    if(r.purpose==='synthetic-export'&&!s.assets.syntheticExport.some(a=>same(a,r.assetRef)))refuse('DENIED');
-    const a=await db.asset(r.assetRef.id);if(!a||a.deletedAt!==undefined)refuse('DENIED');
-    const result=await assetSummary(a);if(!same(result,r.assetRef))refuse('STALE');
+    const ref=r.assetRef;
+    if(!ref||typeof ref.id!=='string'||typeof ref.revision!=='string'||!scoped(ref.id,s))refuse('DENIED');
+    if(r.purpose==='synthetic-export')return (await syntheticFrame([ref],s))[0];
+    if(r.purpose!=='inspect')refuse('DENIED');
+    const a=await db.asset(ref.id);
+    if(!a||!await inspectable(a))refuse('DENIED');
+    const result=await assetSummary(a);
+    const inspect=classificationMarker(a)!==undefined;
+    const [live]=await db.assetRows([ref.id],inspect);
+    if(!live||live.deletedAt!==undefined||(!inspect&&!ordinaryVisible(live)))refuse('DENIED');
+    if(!sameView(a,live)||!same(result,ref))refuse('STALE');
     return result;
    }
    case 'read_context':{
@@ -241,6 +316,15 @@ export function createAgentSession(db:AgentReader,getScope:()=>AgentScope|undefi
     const s=scope();rev=s.revision;
     const data=await run(structuredClone(request),structuredClone(s),rev);current(rev);
     return {sessionId,scopeRevision:rev,ok:true,data:structuredClone(data) as ReadOutputs[R['tool']]};
+   }catch(error){return failure(error,rev);}
+  },
+  async readSyntheticAssetFrame(refs){
+   let rev=-1;
+   try{
+    const s=scope();rev=s.revision;
+    const data=await syntheticFrame(structuredClone(refs),structuredClone(s));
+    current(rev);
+    return {sessionId,scopeRevision:rev,ok:true,data};
    }catch(error){return failure(error,rev);}
   },
   discuss(input){let rev=-1;try{

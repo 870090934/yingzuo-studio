@@ -1,10 +1,32 @@
-import {canViewCategoryMaterialAsset,type CategoryImageMeta} from './category-reverse-actions';
+import {canViewCategoryMaterialAsset,type CategoryImageMeta,type CategoryMaterial} from './category-reverse-actions';
 import {dataUrl} from './images';
 import {isClassifiedAsset} from '../shared/category-reverse-actions';
 import type {AssetMeta} from '../shared/types';
 import type {Store} from './store';
 
 type ImagePurpose='thumbnail'|'preview'|'download'|'color-source';
+export type AgentAssetPurpose='inspect'|'synthetic-export';
+
+export function classificationMarker(asset:AssetMeta):unknown{
+ return (asset as CategoryImageMeta).categoryReverseMaterial;
+}
+
+/** Asset metadata uses the same source/preview evidence as the local classified thumbnail. */
+export async function allowsAgentAssetMetadata(db:Pick<Store,'get'>,asset:AssetMeta,purpose:AgentAssetPurpose):Promise<boolean>{
+ if(asset.deletedAt!==undefined)return false;
+ const marker=(asset as CategoryImageMeta).categoryReverseMaterial;
+ if(marker===undefined)return true;
+ if(purpose!=='inspect'||marker?.referenceOnly!==false||typeof marker.key!=='string')return false;
+ try{
+  const material=(await db.get('meta',marker.key))?.value as CategoryMaterial|undefined;
+  if(material?.listed!==true)return false;
+  if(!(await db.get('images',asset.id))?.thumb?.size)return false;
+  return await canViewCategoryMaterialAsset(db,asset);
+ }catch{
+  // A malformed or unavailable permission record must have the same outcome as a missing asset.
+  return false;
+ }
+}
 const unavailable=()=>Error('图片不可读取');
 
 async function authorizeImage(db:Store,id:string,purpose:ImagePurpose){

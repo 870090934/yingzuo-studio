@@ -49,7 +49,7 @@ function currentGrant(grant:CategoryOutputGrant|undefined,item:OutputCoordinates
   grant.sourceId===item.sourceId&&grant.sourceRevision===item.sourceRevision&&revisionValid(grant.grantRevision)&&
   !grant.revoked&&(grant.expiresAt===undefined||grant.expiresAt>now)&&Array.isArray(grant.scopes);
 }
-async function matchesSource(db:Store,item:OutputCoordinates,source:AssetMeta|undefined){
+async function matchesSource(db:Pick<Store,'get'>,item:OutputCoordinates,source:AssetMeta|undefined){
  if(!source||source.deletedAt)return false;
  const image=await db.get('images',item.sourceId);
  if(!image)return false;
@@ -57,7 +57,7 @@ async function matchesSource(db:Store,item:OutputCoordinates,source:AssetMeta|un
  return sourceRevisionValid(item.sourceRevision)&&
   await sha256(new Uint8Array(await image.blob.arrayBuffer()))===item.sourceRevision;
 }
-export async function categoryMaterialAllows(db:Store,item:CategoryMaterial,scope:CategoryGrantScope,allowFixture=false){
+export async function categoryMaterialAllows(db:Pick<Store,'get'>,item:CategoryMaterial,scope:CategoryGrantScope,allowFixture=false){
  const [record,source]=await Promise.all([db.get('meta',categoryGrantId(item.outputId)),db.get('assets',item.sourceId)]);
  const grant=record?.value as CategoryOutputGrant|undefined;
  if(item.archiveOrigin&&scope==='modelSend'&&(!grant||grant.grantRevision<=item.grantRevision))return false;
@@ -65,7 +65,7 @@ export async function categoryMaterialAllows(db:Store,item:CategoryMaterial,scop
   allowFixture&&!record&&item.fixture===true?item.fixtureGrants:undefined;
  return scopes?.includes(scope)===true&&await matchesSource(db,item,source);
 }
-export async function canViewCategoryMaterialAsset(db:Store,asset:AssetMeta,isOfflineFixture=false){
+export async function canViewCategoryMaterialAsset(db:Pick<Store,'get'>,asset:AssetMeta,isOfflineFixture=false){
  const marker=(asset as CategoryImageMeta).categoryReverseMaterial;
  if(!marker)return true;
  const material=(await db.get('meta',marker.key))?.value as CategoryMaterial|undefined;
