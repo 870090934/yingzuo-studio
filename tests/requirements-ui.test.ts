@@ -784,6 +784,7 @@ test('task details remain available for text-only jobs and missing source images
 for(const kind of ['prompt','reverse','edit'] as const)test(`task ${kind} details distinguish reference roles without replaying unrelated settings`,async()=>{
  const state=stateFixture();const job=detailJob(state);job.snapshot.mode=kind==='prompt'?'prompt':'reference';if(kind==='reverse')job.kind='reverse';if(kind==='edit')job.snapshot.operation='edit';state.jobs=[job];
  const p=await page(appHarness,state);try{
+  await waitForUiState(()=>!!p.w.document.querySelector('.studio-task-toggle'),'等待工作台挂载原任务入口');
   await p.click('.studio-task-toggle');
   await p.click('.queue-panel .job-detail-link');const detail=p.query('.job-detail');const refs=Array.from(detail.querySelectorAll('.job-reference-list [data-preview-asset]')).map((el:any)=>el.getAttribute('data-preview-asset'));
   if(kind==='prompt'){assert.match(detail.textContent,/样片（不传入生图）/);assert.deepEqual(refs,['source','old-identity','old-portrait','coat']);}

@@ -18,7 +18,7 @@ type Writes=Parameters<Store['write']>[0];
 type Cell={editor?:ParagraphEditor;text?:string;locked?:boolean;textOwner?:string;lockOwner?:string};
 interface RecordDraft {id:string;revision:number;name:string;scope:DraftScope;sourceId?:string;sourceVersion?:number;ledgerId?:string;cells:Record<string,Cell>}
 interface RecordOp {adviceGrantId?:string;adviceSessionId?:string;receipt:DraftReceipt;signature:string;before?:Cell;editorBefore?:ParagraphEditor;editorAfter?:ParagraphEditor;field?:'text'|'locked'}
-export interface DraftAuthority {grantId?:string;sessionId:string;check:()=>void;verify:()=>Promise<void>;guards:Writes}
+export interface DraftAuthority {grantId?:string;sessionId:string;check:()=>void;verify:()=>Promise<void>;guards:Writes;committed?:(r:DraftReceipt)=>void}
 interface Plan {authority?:DraftAuthority;view:DraftPreview;document:string;expires:number;identity:string}
 const draftKey=(id:string)=>'p06:s1:draft:'+id;
 const opKey=(id:string)=>'p06:s1:op:'+id;
@@ -166,6 +166,9 @@ export class DraftTargets {
    history:history.map(j=>({jobId:j.id,draftRevision:j.draftTarget!.draftRevision,status:j.status}))};
  }
  close(document:string){for(const [id,r] of this.adviceReceipts)if(r.document===document)this.adviceReceipts.delete(id);this.active.delete(document);for(const [k,p] of this.previews)if(p.document===document)this.previews.delete(k);}
+ async verifyRevision(target:DraftTarget,expected:number){
+  if((await this.row(target.draftId)).revision!==expected)fail('STALE_DRAFT');
+ }
  async inspectSelected(target:DraftTarget,document:string,visit=this.capture(document)){
   visit();this.selected(target,document);
   const result=await this.read(target,undefined,visit);visit();this.selected(target,document);return result;
@@ -366,7 +369,7 @@ export class DraftTargets {
    writes.push({table:'meta',value:{id:draftKey(e.d.id),value:{...e.d,revision:receipt.draftRevision,cells:{...e.d.cells,[slot(e.scope)]:cell}}}});
   }
   const result=await this.record({...(plan.authority?{adviceSessionId:plan.authority.sessionId,adviceGrantId:plan.authority.grantId}:{}),signature,receipt,field:e.field,before:e.cell,...((plan.view.change.kind==='paragraph'||plan.view.change.kind==='text'||plan.view.change.kind==='adopt')&&e.editor?{editorBefore:currentEditor(e.d,e.scope),editorAfter:e.editor}:{})},writes);
-  if(plan.authority)this.adviceReceipts.set(operationId,{document,authority:plan.authority});
+  if(plan.authority){plan.authority.committed?.(result);this.adviceReceipts.set(operationId,{document,authority:plan.authority});}
   this.previews.delete(previewId);return result;
  }
  async check(operationId:string,target?:DraftTarget,adviceSessionId?:string,grantId?:string){

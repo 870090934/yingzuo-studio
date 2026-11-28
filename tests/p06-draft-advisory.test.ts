@@ -62,6 +62,22 @@ test('同一角色会话收窄段授权后不能读或撤销上次授权的采�
  await assert.rejects(()=>a.prepare(document,sessionId,current,'',[],'first'),/DENIED/);
  assert.equal((await targets.read(t)).draftRevision,applied.draftRevision);
 });
+test('另一窗口修改同一段后，已授权旧会话即使猜到新修订也不能读取新正文或准备确认',async()=>{
+ const {targets,t,document,sessionId,a,grant,tool}=await setup();
+ const other='window-b';await targets.read(t,other);
+ const put=async(base:DraftBinding,text:string)=>{
+  const p=await targets.preview(base,{kind:'text',text},other);return targets.confirm(base,p.previewId,p.previewDigest,crypto.randomUUID(),other);
+ };
+ const first=await put(t,'公开草稿');const granted={...t,draftRevision:first.draftRevision};
+ const row=(await targets.read(t)).editor!.paragraphs[0];await grant(granted,[row.paragraphId]);
+ const next=await put(granted,'新修订私有正文');const newer={...t,draftRevision:next.draftRevision};
+ for(const b of [granted,newer]){
+  const denied=await tool(b,'p06.readDraft',{view:'paragraph',paragraphId:row.paragraphId});
+  assert.equal(denied.status,'unavailable');assert.deepEqual(Object.keys(denied).sort(),['op','reason','status']);
+  assert.ok(!JSON.stringify(denied).includes('私有'));await assert.rejects(()=>a.prepare(document,sessionId,b,'change-1',changes),/STALE_DRAFT/);
+ }
+ await grant(newer,[row.paragraphId]);assert.match(JSON.stringify(await tool(newer,'p06.readDraft',{view:'paragraph',paragraphId:row.paragraphId})),/新修订私有正文/);
+});
 test('按段区分目录与正文授权，锁、手改、排除不可由建议替换',async()=>{
  const {targets,t,grant,tool,document}=await setup();const p=await targets.preview(t,{kind:'text',text:'合成手稿'},document);
  await targets.confirm(t,p.previewId,p.previewDigest,'old-edit',document);const v=await targets.read(t);

@@ -70,7 +70,8 @@ export class DraftAdvisory {
  private async inspect(document:string,g:Grant,t:DraftBinding){
   if(!targetMatches(g.target,t))denied();this.live(document,g);
   const view=await this.targets.inspectSelected(t,document,g.visit);
-  await g.authority.verify();this.live(document,g);return view;
+  await g.authority.verify();await this.targets.verifyRevision(t,g.target.draftRevision);this.live(document,g);
+  if(view.draftRevision!==g.target.draftRevision)throw Error('STALE_DRAFT');return view;
  }
  async tool(document:string,sessionId:string,input:unknown){
   if(!validAdviceRequest(input))throw Error('INVALID_REQUEST');
@@ -97,7 +98,7 @@ export class DraftAdvisory {
    if(q.expectedRevision!==v.draftRevision)return unavailable('STALE_DRAFT');
    const deltas=q.changes.map((c,i)=>delta(v,g,c,i));
    return {op,status:'preview',...t,expectedRevision:q.expectedRevision,capability:deltas.some(d=>d.selectable)?'trustedConfirm':'previewOnly',deltas};
-  }catch{return unavailable('UNAVAILABLE');}
+  }catch(e){return unavailable(e instanceof Error&&e.message==='STALE_DRAFT'?'STALE_DRAFT':'UNAVAILABLE');}
  }
  async prepare(document:string,sessionId:string,t:DraftBinding,changeId:string,expected:AdviceChange[],undoOperationId?:string){
   const g=this.grants.get(document);if(!g?.ready||sessionId!==g.authority.sessionId||!g.edit)denied();
@@ -118,7 +119,13 @@ export class DraftAdvisory {
    else return denied();
   }
   const check=()=>{this.live(document,g);if(!undoOperationId&&g.proposal!==proposal)throw Error('STALE_PREVIEW');};
-  const authority={...g.authority,check};check();
+  const authority:DraftAuthority={...g.authority,check,
+   verify:async()=>{await this.inspect(document,g,t);check();},
+   committed:receipt=>{
+    if(this.grants.get(document)===g&&g.target.draftRevision===t.draftRevision)
+     g.target={...g.target,draftRevision:receipt.draftRevision};
+   }};
+  check();
   return this.targets.preview(t,change,document,check,authority);
  }
 }
