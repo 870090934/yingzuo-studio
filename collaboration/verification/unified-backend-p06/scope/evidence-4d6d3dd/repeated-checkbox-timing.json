@@ -1,0 +1,28 @@
+{
+  "candidate": "4d6d3dd8b1ac556dd9c3ee23202b52fda56fb613",
+  "workerDigest": "b74c17eb876eed26c372d83374c43b643795020b8c1c00d26480bb8db99b3867",
+  "uiDigest": "8805fc8c18371fbcc9fefec31c988a0b71e1e5a92c8d3494d31ac33b67d0f05f",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "ED-16-canceled-review-cannot-dispatch-late-confirmation": {
+      "passed": true,
+      "normalUiCanceled": true,
+      "noDispatchOnClickCancel": true,
+      "revokedInHost": true,
+      "delayedOldSubmit": "STALE_PREFLIGHT",
+      "actualSubmissions": 0
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "failure": {
+    "message": "locator.uncheck: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: '草稿与作用域' }).locator('details').filter({ has: getByText('草稿执行与历史', { exact: true }) }).getByRole('checkbox', { name: '反推', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input checked type=\"checkbox\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n",
+    "stack": [
+      "Call log:",
+      "\u001b[2m  - waiting for getByRole('region', { name: '草稿与作用域' }).locator('details').filter({ has: getByText('草稿执行与历史', { exact: true }) }).getByRole('checkbox', { name: '反推', exact: true })\u001b[22m",
+      "\u001b[2m    - locator resolved to <input checked type=\"checkbox\"/>\u001b[22m",
+      "\u001b[2m  - attempting click action\u001b[22m"
+    ]
+  }
+}

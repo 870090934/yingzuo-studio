@@ -1,0 +1,137 @@
+{
+  "integration": "4d6d3dd8b1ac556dd9c3ee23202b52fda56fb613",
+  "product": "31351a7de0aeb8652dac9d379c00729428c357ee",
+  "originalWorker": "b6e23dd07b2798dcd737546152a9b6d32c3cd96bbaa7f6f725a4cf8d82c6ee04",
+  "bridgeWorker": "b74c17eb876eed26c372d83374c43b643795020b8c1c00d26480bb8db99b3867",
+  "ui": "8805fc8c18371fbcc9fefec31c988a0b71e1e5a92c8d3494d31ac33b67d0f05f",
+  "fixtureSha256": "d6b7962df8d019fa424abbcc90c175420d96546cdcf63ea844db5c02926a4fce",
+  "results": [
+    {
+      "name": "product-s6-s2-workbench",
+      "mode": "product",
+      "file": "product-s6-s2-workbench.json",
+      "exit": 0,
+      "passed": true,
+      "scenarios": 15,
+      "successes": 15
+    },
+    {
+      "name": "product-s3-scope-live",
+      "mode": "product",
+      "file": "product-s3-scope-live.json",
+      "exit": 0,
+      "passed": true,
+      "scenarios": 5,
+      "successes": 5
+    },
+    {
+      "name": "product-s3-scope-identity",
+      "mode": "product",
+      "file": "product-s3-scope-identity.json",
+      "exit": 0,
+      "passed": true,
+      "scenarios": 2,
+      "successes": 2
+    },
+    {
+      "name": "product-s4-director-live",
+      "mode": "product",
+      "file": "product-s4-director-live.json",
+      "exit": 0,
+      "passed": true,
+      "scenarios": 3,
+      "successes": 3
+    },
+    {
+      "name": "product-s4-series-impact",
+      "mode": "product",
+      "file": "product-s4-series-impact.json",
+      "exit": 0,
+      "passed": true,
+      "scenarios": 2,
+      "successes": 2
+    },
+    {
+      "name": "product-s5-ui-confirm",
+      "mode": "product",
+      "file": "product-s5-ui-confirm.json",
+      "exit": 0,
+      "passed": true,
+      "scenarios": 1,
+      "successes": 1
+    },
+    {
+      "name": "bridge-s5-execution-live",
+      "mode": "bridge",
+      "file": "bridge-s5-execution-live.json",
+      "exit": 0,
+      "passed": true,
+      "scenarios": 2,
+      "successes": 2
+    },
+    {
+      "name": "bridge-s5-series-and-processing",
+      "mode": "bridge",
+      "file": "bridge-s5-series-and-processing.json",
+      "exit": 0,
+      "passed": true,
+      "scenarios": 3,
+      "successes": 3
+    },
+    {
+      "name": "bridge-s5-bytes-and-attempt",
+      "mode": "bridge",
+      "file": "bridge-s5-bytes-and-attempt.json",
+      "exit": 0,
+      "passed": true,
+      "scenarios": 2,
+      "successes": 2
+    },
+    {
+      "name": "bridge-s5-cross-draft-late-reverse",
+      "mode": "bridge",
+      "file": "bridge-s5-cross-draft-late-reverse.json",
+      "exit": 0,
+      "passed": true,
+      "scenarios": 1,
+      "successes": 1
+    },
+    {
+      "name": "bridge-s5-receipt-policy-revision",
+      "mode": "bridge",
+      "file": "bridge-s5-receipt-policy-revision.json",
+      "exit": 0,
+      "passed": true,
+      "scenarios": 1,
+      "successes": 1
+    },
+    {
+      "name": "bridge-execution-checkbox",
+      "mode": "bridge",
+      "file": "bridge-execution-checkbox.json",
+      "exit": 0,
+      "passed": true,
+      "scenarios": 2,
+      "successes": 2,
+      "detail": "Real mouse click replay waits for the background cancellation acknowledgment; original synchronous timing reports retained."
+    },
+    {
+      "name": "bridge-s6-catalog-guards",
+      "mode": "bridge",
+      "file": "bridge-s6-catalog-guards.json",
+      "exit": 0,
+      "passed": true,
+      "scenarios": 1,
+      "successes": 1
+    },
+    {
+      "name": "bridge-s5-ui-confirm",
+      "mode": "bridge",
+      "file": "bridge-s5-ui-confirm.json",
+      "exit": 0,
+      "passed": true,
+      "scenarios": 1,
+      "successes": 1
+    }
+  ]
+}
