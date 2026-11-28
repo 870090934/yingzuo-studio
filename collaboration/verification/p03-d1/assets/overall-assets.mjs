@@ -460,6 +460,20 @@ export async function verify({assert,report,page,worker,openWorkbench,rpc,okay,r
   return {incorrectFrozenRecipeRevisionDenied:true,sameRevisionDifferentBodyDenied:true,otherVersionsPreserved:true,noWrites:true};
  });
 
+ if(strict)await check('matchingOutputAndGrantCannotOverrideFrozenRecipe',async()=>{
+  const output=await get('meta',outputKey(active.outputId)),right=await get('meta',grantKey(active.outputId));
+  const revision=output.value.recipe.revision+1;
+  await put({table:'meta',value:{...output,value:{...output.value,recipe:{...output.value.recipe,revision}}}},
+   {table:'meta',value:{...right,value:{...right.value,overallRights:right.value.overallRights.map(r=>({...r,recipeRevision:revision}))}}});
+  try{
+   const before=await snapshot();
+   assert.equal((await readBody(1)).ok,false,'结果与授权同时换版仍须核原任务冻结配方');
+   assert.equal((await readBody(2,'copy')).ok,false);
+   assert.deepEqual(await snapshot(),before);
+  }finally{await put({table:'meta',value:output},{table:'meta',value:right});}
+  return {exactFrozenAttemptRecipeRequired:true,matchingMismatchedRecordsDenied:true,noWrites:true};
+ });
+
  if(strict)await check('legacyWithNoBodyRightsRemainsViewOnly',async()=>{
   const older=ids.get('recent'),raw=await get('meta',outputKey(older.outputId)),onDisk=await get('meta',grantKey(older.outputId));
   const strip=(value,key)=>Object.fromEntries(Object.entries(value).filter(([field])=>field!==key));
@@ -563,6 +577,24 @@ export async function verify({assert,report,page,worker,openWorkbench,rpc,okay,r
   return {chosenSegments:traceKeys,classificationTextAndImageRemainIndependent:true,
    dCopyExcludesSiblingsAndBodies:true,missingOverallReturnedDescription:dRaw.trace.parts.returnedDescription?.status,
    sectionRevocationDoesNotChangeClassification:true,readZeroWrites:true};
+ });
+
+ if(strict)await check('exactBodyCopyGrantCannotDiscloseAnEmbeddedRestrictedTrace',async()=>{
+  const output=(await get('meta',outputKey(active.outputId))).value;
+  const segment='submittedPrompt',bodyWithTrace='D1 合成副本中的原发送证据\n'+output.trace.parts[segment].disclosed['save-with-asset'];
+  const op=randomUUID();
+  const copy=await host({op:'save-overall',identity:active.identity,resultRevision:1,baseResultRevision:3,operationId:op,editedText:bodyWithTrace});
+  assert.equal(copy.resultRevision,4);
+  const row=await get('meta',grantKey(active.outputId));
+  const restricted={...row.value.traceRights,[segment]:['view','save-with-asset']};
+  await grant(active.outputId,{traceRights:restricted,overallRights:row.value.overallRights.map(r=>r.resultRevision===4?{...r,purposes:['view','copy']}:r)});
+  const before=await snapshot();
+  const copied=await readBody(4,'copy');
+  assert.equal(copied.ok,false);assert.equal(copied.data,undefined);
+  assert.equal((await readBody(4,'view')).data?.text,bodyWithTrace);
+  assert.ok((await readBody(1,'copy')).ok);
+  assert.deepEqual(await snapshot(),before);
+  return {copyVersion:4,bodyGrantsIncludeCopy:true,bodyContainsExactViewOnlyTrace:true,copyRejected:true,originalCopyPreserved:true,noWrites:true};
  });
 
  report.clipboardWrites=await page.evaluate(()=>window.d1Clipboard.length);
