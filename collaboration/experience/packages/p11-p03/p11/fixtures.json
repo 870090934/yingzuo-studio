@@ -1,0 +1,464 @@
+{
+  "description": "本文件仅为规格级合成输入和预期。域名为无效保留域，必须在隔离适配器拦截。表中预期不代表完成产品验收。",
+  "resources": {
+    "png": {
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGMQCVgAAAGAAQUSaopEAAAAAElFTkSuQmCC",
+      "sha256": "dbe8e6e4c8afba71ebad755e2ac7b33ab0518a3ac9d39bfbc04a490ca904f457",
+      "bytes": 69,
+      "mime": "image/png",
+      "width": 1,
+      "height": 1
+    },
+    "html": {
+      "declaredMime": "image/png",
+      "body": "<!doctype html><title>fixture</title>"
+    }
+  },
+  "localGraph": {
+    "scope": "fixture-scope",
+    "assets": [
+      {
+        "id": "asset_free",
+        "displayName": "同名测试图",
+        "recycled": true,
+        "blob": "png"
+      },
+      {
+        "id": "asset_card",
+        "displayName": "同名测试图",
+        "recycled": true,
+        "blob": "png"
+      },
+      {
+        "id": "asset_draft",
+        "recycled": true,
+        "blob": "png"
+      },
+      {
+        "id": "asset_p06",
+        "recycled": true,
+        "blob": "png"
+      },
+      {
+        "id": "asset_pending",
+        "recycled": true,
+        "blob": "png"
+      },
+      {
+        "id": "asset_formal_old",
+        "recycled": true,
+        "blob": "png"
+      },
+      {
+        "id": "asset_formal_current",
+        "recycled": false,
+        "blob": "png"
+      },
+      {
+        "id": "asset_category_source",
+        "recycled": false,
+        "blob": "png"
+      },
+      {
+        "id": "asset_classified",
+        "recycled": false,
+        "blob": "png"
+      }
+    ],
+    "cards": [
+      {
+        "id": "card_A",
+        "mainSourceId": "asset_card",
+        "versions": []
+      }
+    ],
+    "authoritativeDraft": {
+      "revision": 7,
+      "inputs": {
+        "whiteId": "asset_draft"
+      }
+    },
+    "p06Draft": {
+      "id": "draft_B",
+      "sourceId": "asset_p06"
+    },
+    "categoryInFlight": {
+      "sourceAssetId": "asset_pending",
+      "attemptState": "pendingCheck",
+      "attemptId": "attempt_orphan",
+      "existingRequestId": "request_original"
+    },
+    "categorySaved": {
+      "assetId": "asset_classified",
+      "outputId": "out_1",
+      "outputRevision": 1,
+      "outputSetId": "set_1",
+      "sourceId": "asset_category_source",
+      "callId": "call_1",
+      "attemptId": "attempt_1",
+      "grantRevision": 4,
+      "variants": [
+        [
+          "localPreview"
+        ],
+        [
+          "archiveExport"
+        ],
+        [
+          "currentReference"
+        ],
+        []
+      ]
+    },
+    "works": [
+      {
+        "id": "work_old",
+        "assetId": "asset_formal_old",
+        "jobId": "job_old",
+        "actualReferenceIds": []
+      },
+      {
+        "id": "work_current",
+        "assetId": "asset_formal_current",
+        "jobId": "job_current",
+        "actualReferenceIds": []
+      }
+    ],
+    "series": {
+      "planId": "plan_A",
+      "shotId": "shot_A",
+      "currentReceipt": {
+        "creationId": "work_current",
+        "revision": 3
+      },
+      "history": [
+        {
+          "creationId": "work_old",
+          "revision": 2
+        }
+      ]
+    },
+    "purgeBatch": [
+      "asset_free",
+      "asset_card",
+      "asset_draft",
+      "asset_p06",
+      "asset_pending",
+      "asset_formal_old"
+    ],
+    "expectPurged": [
+      "asset_free"
+    ],
+    "expectProtected": [
+      "asset_card",
+      "asset_draft",
+      "asset_p06",
+      "asset_pending",
+      "asset_formal_old"
+    ]
+  },
+  "external": {
+    "registeredSource": "fixture_a",
+    "descriptorViews": [
+      {
+        "key": {
+          "sourceId": "fixture_a",
+          "collection": "scene",
+          "entryId": "entry_1",
+          "catalogVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "adapterVersion": "fixture.1",
+          "viewId": "front"
+        },
+        "classification": "general",
+        "bytes": "png",
+        "rights": [
+          {
+            "use": "display",
+            "status": "allowed",
+            "evidenceId": "synthetic-e1"
+          },
+          {
+            "use": "local_freeze",
+            "status": "allowed",
+            "evidenceId": "synthetic-e1"
+          },
+          {
+            "use": "model_send",
+            "status": "unknown"
+          }
+        ],
+        "grantRevision": 2
+      },
+      {
+        "key": {
+          "sourceId": "fixture_a",
+          "collection": "scene",
+          "entryId": "entry_1",
+          "catalogVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "adapterVersion": "fixture.1",
+          "viewId": "side"
+        },
+        "classification": "general",
+        "rights": [
+          {
+            "use": "display",
+            "status": "allowed",
+            "evidenceId": "synthetic-e2"
+          },
+          {
+            "use": "local_freeze",
+            "status": "unknown"
+          }
+        ],
+        "grantRevision": 1
+      },
+      {
+        "key": {
+          "sourceId": "fixture_b",
+          "collection": "scene",
+          "entryId": "entry_1",
+          "catalogVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "adapterVersion": "fixture.1",
+          "viewId": "front"
+        },
+        "classification": "general",
+        "bytes": "png",
+        "rights": [
+          {
+            "use": "display",
+            "status": "allowed",
+            "evidenceId": "synthetic-e3"
+          },
+          {
+            "use": "local_freeze",
+            "status": "denied"
+          }
+        ],
+        "grantRevision": 5
+      },
+      {
+        "key": {
+          "sourceId": "fixture_a",
+          "collection": "hair",
+          "entryId": "entry_2",
+          "catalogVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "adapterVersion": "fixture.1",
+          "viewId": "front"
+        },
+        "classification": "unknown",
+        "rights": [
+          {
+            "use": "display",
+            "status": "unknown"
+          }
+        ],
+        "grantRevision": 1
+      },
+      {
+        "key": {
+          "sourceId": "fixture_a",
+          "collection": "pose",
+          "entryId": "entry_3",
+          "catalogVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "adapterVersion": "fixture.1",
+          "viewId": "front"
+        },
+        "classification": "adult",
+        "rights": [
+          {
+            "use": "display",
+            "status": "allowed",
+            "evidenceId": "synthetic-e4"
+          }
+        ],
+        "grantRevision": 1
+      }
+    ],
+    "intendedTarget": {
+      "draftId": "draft_A",
+      "revision": 7,
+      "ownersLocked": false,
+      "windowOpen": true
+    },
+    "intentExample": {
+      "kind": "local-attachment-intent",
+      "schemaVersion": 1,
+      "operationId": "ext_01",
+      "selectionId": "pick_01",
+      "key": {
+        "sourceId": "fixture_a",
+        "collection": "scene",
+        "entryId": "entry_1",
+        "catalogVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "adapterVersion": "fixture.1",
+        "viewId": "front"
+      },
+      "target": {
+        "draftId": "draft_A",
+        "expectedRevision": 7,
+        "slot": "source"
+      },
+      "purpose": "source"
+    },
+    "receiptExample": {
+      "kind": "local-attachment-receipt",
+      "schemaVersion": 1,
+      "operationId": "ext_01",
+      "receiptId": "receipt_01",
+      "intentDigest": "c4ff3cb630612f4a3f6a4415e32b956a57ac2dae91c9c535cd93e7996ef897f5",
+      "key": {
+        "sourceId": "fixture_a",
+        "collection": "scene",
+        "entryId": "entry_1",
+        "catalogVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "adapterVersion": "fixture.1",
+        "viewId": "front"
+      },
+      "target": {
+        "draftId": "draft_A",
+        "expectedRevision": 7,
+        "slot": "source"
+      },
+      "draftRevision": 8,
+      "purpose": "source",
+      "assetId": "asset_external_1",
+      "contentSha256": "dbe8e6e4c8afba71ebad755e2ac7b33ab0518a3ac9d39bfbc04a490ca904f457",
+      "rightsAtCommit": {
+        "use": "local_freeze",
+        "grantRevision": 2,
+        "evidenceId": "synthetic-e1"
+      }
+    },
+    "receiptExampleNote": "夹具对 JSON 递归按键排序、UTF-8 紧凑序列化，再算 SHA-256。正式宿主的摘要规则需与原作业／收据协议对齐。",
+    "negativeRedirect": "https://redirect-fixture.invalid/content.png"
+  },
+  "cases": {
+    "L-01": {
+      "condition": "用 asset_free/asset_card 作同名候选并在独立页及旧弹窗重复切换筛选",
+      "assert": "以资产 ID 跳转；390 与 1440 宽度均恢复滚动、焦点及逐类布局。"
+    },
+    "L-02": {
+      "condition": "用同一合成 PNG 作 white/decompose/sketch，捕获旧稿后换窗保存；关第一窗",
+      "assert": "按原槽映射；拒绝旧稿应用。原普通上传可留库；工作台引用、任务状态保持。"
+    },
+    "L-03": {
+      "condition": "asset_free 先收藏、归集合、回收、恢复；从另一窗尝试更新已永久清除的记录",
+      "assert": "原 ID 状态正确；不存在的行不被创建。"
+    },
+    "L-04": {
+      "condition": "按 localGraph.purgeBatch 实际逐项删除，中途给独立候选插入被引用关系",
+      "assert": "仅清理 expectPurged；保留 expectProtected 及后加引用；原任务不取消、不重发。"
+    },
+    "L-05": {
+      "condition": "从全新隔离库分别导出普通 ZIP、许可分类 ZIP、含旧/现正式片 ZIP；走 keep/copy，副本模拟摘要篡改",
+      "assert": "观察 v1/2/3、keep 原重放键、copy 重映射、坏档事务零写、旧读端拒绝 v3。分类当前授权仍需另查。"
+    },
+    "L-06": {
+      "condition": "同字节普通本地/不同来源；分类素材分别给预览、归档、当前引用或空授权",
+      "assert": "同源在用且实存才复用，分类、外源、人物和普通各自保留。单独下载或模型发送在没有各自权限时拒绝。"
+    },
+    "G-01": {
+      "condition": "在 Agent 目录范围内同时放一项具权普通图、一项撤权分类和一项只获当前引用权的 referenceOnly，按名和分页查询",
+      "assert": "未经权限投影的分类项不可返回或影响命中/分页；无图、写入、发任务。此项现源码仍需核差或补接。"
+    },
+    "G-02": {
+      "condition": "用无 actualReferenceIds 的旧作品形状替换 work_old，另用 [] 对照",
+      "assert": "缺字段时读为未知，涉及永久清理安全拒绝并事务零写；显式空列表独立解释。需组合用例和可识别错误。"
+    },
+    "G-03": {
+      "condition": "用 P06 持久草稿草案额外参考替换其主 sourceId，同权威稿已有引用对照",
+      "assert": "现有 sourceId 受保护；若组合写入附加参考，真实事务须先确认完整保护。未映射前维持阻断。"
+    },
+    "E-01": {
+      "condition": "按七种专业用途读目录，重复分页同精确键；缺分类名或无当前 scope",
+      "durableDelta": {
+        "assetRows": 0,
+        "imageRows": 0,
+        "sourceRelations": 0,
+        "draftUpdates": 0,
+        "receipts": 0,
+        "dispatches": 0
+      },
+      "assert": "有效范围按分类同页，失配或缺授权不发现结果；零媒体和模型调用。"
+    },
+    "E-02": {
+      "condition": "按 intentExample 选择确切前视，用合成 PNG 的真实 MIME、解码和哈希冻结",
+      "durableDelta": {
+        "assetRows": 1,
+        "imageRows": 1,
+        "sourceRelations": 1,
+        "draftUpdates": 1,
+        "receipts": 1,
+        "dispatches": 0
+      },
+      "assert": "同事务看到一组新对象及修订 8；模型发送仍未知而阻断。"
+    },
+    "E-03": {
+      "condition": "本地许可缺失或撤回；比较精确视角与另一来源同字节；成人或分级未知",
+      "durableDelta": {
+        "assetRows": 0,
+        "imageRows": 0,
+        "sourceRelations": 0,
+        "draftUpdates": 0,
+        "receipts": 0,
+        "dispatches": 0
+      },
+      "assert": "匹配正确条目和用途，拒绝受影响的动作；无跨来源或视角继承。"
+    },
+    "E-04": {
+      "condition": "对已准视角依次替换为 HTML 假图、前后摘要不符、媒体 403、未登记重定向和缺失视角",
+      "durableDelta": {
+        "assetRows": 0,
+        "imageRows": 0,
+        "sourceRelations": 0,
+        "draftUpdates": 0,
+        "receipts": 0,
+        "dispatches": 0
+      },
+      "assert": "逐项阻断；临时图像资源释放，原草稿和备份保持。"
+    },
+    "E-05": {
+      "condition": "暂存后取消、关窗，或换另一窗口写修订 8、改变 owner 锁，或替换权利修订",
+      "durableDelta": {
+        "assetRows": 0,
+        "imageRows": 0,
+        "sourceRelations": 0,
+        "draftUpdates": 0,
+        "receipts": 0,
+        "dispatches": 0
+      },
+      "assert": "提交时复核，拒绝原操作；后改有效值保留，无孤立资产。"
+    },
+    "E-06": {
+      "condition": "成功后重复原号、变更原号的用途、同字节换权利主体，再模拟精确撤销与撤销冲突",
+      "durableDelta": {
+        "assetRows": 0,
+        "imageRows": 0,
+        "sourceRelations": 0,
+        "draftUpdates": 0,
+        "receipts": 0,
+        "dispatches": 0
+      },
+      "assert": "重放只回原收据，摘要不符拒绝；换主体须新动作与授权。撤销只影响精确目标，保留共用引用和后值。",
+      "durableDeltaAppliesTo": "重放、冲突和缺新授权三种分支；精确撤销单独断言目标差分与保留项。"
+    },
+    "E-07": {
+      "condition": "两镜头仅选某张图用于 shot_B，已有旧整槽且旧作品缺外源字段；撤回发送权后查旧原号",
+      "durableDelta": {
+        "assetRows": 0,
+        "imageRows": 0,
+        "sourceRelations": 0,
+        "draftUpdates": 0,
+        "receipts": 0,
+        "dispatches": 0
+      },
+      "assert": "独立逐图镜头映射缺失即阻断；旧档只读、在途仍按原号，无改绑或发送。"
+    },
+    "E-08": {
+      "condition": "在目录元数据注入远程地址和文本指令；以 Agent 发起持久添加或合成导出",
+      "durableDelta": {
+        "assetRows": 0,
+        "imageRows": 0,
+        "sourceRelations": 0,
+        "draftUpdates": 0,
+        "receip

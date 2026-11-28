@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "P11 B17 V1 单个精确视角本地挂载候选",
+  "description": "配置包候选。B17 搜索与详情仍使用 #116 固定 schema。本文件无新增 RPC、权限或实现。",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/SelectionIntent"
+    },
+    {
+      "$ref": "#/$defs/AttachmentReceipt"
+    }
+  ],
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,100}$",
+      "maxLength": 100
+    },
+    "Key": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_.-]{1,100}$",
+      "maxLength": 100
+    },
+    "Digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "maxLength": 64
+    },
+    "Revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "ExternalAssetKey": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceId",
+        "collection",
+        "entryId",
+        "catalogVersion",
+        "adapterVersion",
+        "viewId"
+      ],
+      "properties": {
+        "sourceId": {
+          "$ref": "#/$defs/Id"
+        },
+        "collection": {
+          "enum": [
+            "pose",
+            "depth",
+            "costume",
+            "anime",
+            "portrait",
+            "expr",
+            "hair",
+            "dyn",
+            "scene",
+            "light",
+            "prop",
+            "furn"
+          ]
+        },
+        "entryId": {
+          "$ref": "#/$defs/Key"
+        },
+        "catalogVersion": {
+          "$ref": "#/$defs/Digest"
+        },
+        "adapterVersion": {
+          "$ref": "#/$defs/Key"
+        },
+        "viewId": {
+          "$ref": "#/$defs/Key"
+        }
+      }
+    },
+    "DraftTarget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "draftId",
+        "expectedRevision",
+        "slot"
+      ],
+      "properties": {
+        "draftId": {
+          "$ref": "#/$defs/Id"
+        },
+        "expectedRevision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "slot": {
+          "enum": [
+            "source",
+            "decompose",
+            "white",
+            "sketch"
+          ],
+          "description": "V1 首个候选仅 source。枚举用于核对真实既有槽，宿主逐槽开放，其他仍待映射。"
+        }
+      }
+    },
+    "SelectionIntent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "schemaVersion",
+        "operationId",
+        "selectionId",
+        "key",
+        "target",
+        "purpose"
+      ],
+      "properties": {
+        "kind": {
+          "const": "local-attachment-intent"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "operationId": {
+          "$ref": "#/$defs/Id"
+        },
+        "selectionId": {
+          "$ref": "#/$defs/Id"
+        },
+        "key": {
+          "$ref": "#/$defs/ExternalAssetKey"
+        },
+        "target": {
+          "$ref": "#/$defs/DraftTarget"
+        },
+        "purpose": {
+          "$ref": "#/$defs/Key",
+          "description": "按已登记用途核对，不接受提示词或自由用途映射。"
+        }
+      }
+    },
+    "AttachmentReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "schemaVersion",
+        "operationId",
+        "receiptId",
+        "intentDigest",
+        "key",
+        "target",
+        "draftRevision",
+        "purpose",
+        "assetId",
+        "contentSha256",
+        "rightsAtCommit"
+      ],
+      "properties": {
+        "kind": {
+          "const": "local-attachment-receipt"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "operationId": {
+          "$ref": "#/$defs/Id"
+        },
+        "receiptId": {
+          "$ref": "#/$defs/Id"
+        },
+        "intentDigest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "key": {
+          "$ref": "#/$defs/ExternalAssetKey"
+        },
+        "target": {
+          "$ref": "#/$defs/DraftTarget"
+        },
+        "draftRevision": {
+          "$ref": "#/$defs/Revision"
+        },
+        "purpose": {
+          "$ref": "#/$defs/Key"
+        },
+        "assetId": {
+          "$ref": "#/$defs/Id"
+        },
+        "contentSha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "rightsAtCommit": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "use",
+            "grantRevision",
+            "evidenceId"
+          ],
+          "properties": {
+            "use": {
+              "const": "local_freeze"
+            },
+            "grantRevision": {
+              "$ref": "#/$defs/Revision"
+            },
+            "evidenceId": {
+              "$ref": "#/$defs/Key"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1219 @@
+{
+  "scope": "纯合成、未执行的规格向量。占位符由以后验证时的真实上一步响应绑定；不作为真实人员、资产、批准或模型输出。",
+  "categoryIds": [
+    "white",
+    "sketch",
+    "wardrobe",
+    "hair",
+    "makeup",
+    "pose",
+    "scene",
+    "prop",
+    "lighting",
+    "composition"
+  ],
+  "modes": [
+    "text",
+    "image",
+    "both"
+  ],
+  "capabilityVectors": [
+    {
+      "request": {
+        "portraitStudio": 1,
+        "op": "categoryReverse.request",
+        "request": {
+          "op": "preview",
+          "sourceAssetId": "fixture-source-a",
+          "categories": [
+            "white"
+          ],
+          "globalMode": "text",
+          "overrides": {},
+          "includeOverallPrompt": false
+        }
+      },
+      "expectedTracks": [
+        "text"
+      ],
+      "syntheticPlannedCalls": 1,
+      "production": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      }
+    },
+    {
+      "request": {
+        "portraitStudio": 1,
+        "op": "categoryReverse.request",
+        "request": {
+          "op": "preview",
+          "sourceAssetId": "fixture-source-a",
+          "categories": [
+            "white"
+          ],
+          "globalMode": "image",
+          "overrides": {},
+          "includeOverallPrompt": false
+        }
+      },
+      "expectedTracks": [
+        "image"
+      ],
+      "syntheticPlannedCalls": 1,
+      "production": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      }
+    },
+    {
+      "request": {
+        "portraitStudio": 1,
+        "op": "categoryReverse.request",
+        "request": {
+          "op": "preview",
+          "sourceAssetId": "fixture-source-a",
+          "categories": [
+            "white"
+          ],
+          "globalMode": "both",
+          "overrides": {},
+          "includeOverallPrompt": false
+        }
+      },
+      "expectedTracks": [
+        "image",
+        "text"
+      ],
+      "syntheticPlannedCalls": 2,
+      "production": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      }
+    },
+    {
+      "request": {
+        "portraitStudio": 1,
+        "op": "categoryReverse.request",
+        "request": {
+          "op": "preview",
+          "sourceAssetId": "fixture-source-a",
+          "categories": [
+            "sketch"
+          ],
+          "globalMode": "text",
+          "overrides": {},
+          "includeOverallPrompt": false
+        }
+      },
+      "expectedTracks": [
+        "text"
+      ],
+      "syntheticPlannedCalls": 1,
+      "production": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      }
+    },
+    {
+      "request": {
+        "portraitStudio": 1,
+        "op": "categoryReverse.request",
+        "request": {
+          "op": "preview",
+          "sourceAssetId": "fixture-source-a",
+          "categories": [
+            "sketch"
+          ],
+          "globalMode": "image",
+          "overrides": {},
+          "includeOverallPrompt": false
+        }
+      },
+      "expectedTracks": [
+        "image"
+      ],
+      "syntheticPlannedCalls": 1,
+      "production": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      }
+    },
+    {
+      "request": {
+        "portraitStudio": 1,
+        "op": "categoryReverse.request",
+        "request": {
+          "op": "preview",
+          "sourceAssetId": "fixture-source-a",
+          "categories": [
+            "sketch"
+          ],
+          "globalMode": "both",
+          "overrides": {},
+          "includeOverallPrompt": false
+        }
+      },
+      "expectedTracks": [
+        "image",
+        "text"
+      ],
+      "syntheticPlannedCalls": 2,
+      "production": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      }
+    },
+    {
+      "request": {
+        "portraitStudio": 1,
+        "op": "categoryReverse.request",
+        "request": {
+          "op": "preview",
+          "sourceAssetId": "fixture-source-a",
+          "categories": [
+            "wardrobe"
+          ],
+          "globalMode": "text",
+          "overrides": {},
+          "includeOverallPrompt": false
+        }
+      },
+      "expectedTracks": [
+        "text"
+      ],
+      "syntheticPlannedCalls": 1,
+      "production": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      }
+    },
+    {
+      "request": {
+        "portraitStudio": 1,
+        "op": "categoryReverse.request",
+        "request": {
+          "op": "preview",
+          "sourceAssetId": "fixture-source-a",
+          "categories": [
+            "wardrobe"
+          ],
+          "globalMode": "image",
+          "overrides": {},
+          "includeOverallPrompt": false
+        }
+      },
+      "expectedTracks": [
+        "image"
+      ],
+      "syntheticPlannedCalls": 1,
+      "production": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      }
+    },
+    {
+      "request": {
+        "portraitStudio": 1,
+        "op": "categoryReverse.request",
+        "request": {
+          "op": "preview",
+          "sourceAssetId": "fixture-source-a",
+          "categories": [
+            "wardrobe"
+          ],
+          "globalMode": "both",
+          "overrides": {},
+          "includeOverallPrompt": false
+        }
+      },
+      "expectedTracks": [
+        "image",
+        "text"
+      ],
+      "syntheticPlannedCalls": 2,
+      "production": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      }
+    },
+    {
+      "request": {
+        "portraitStudio": 1,
+        "op": "categoryReverse.request",
+        "request": {
+          "op": "preview",
+          "sourceAssetId": "fixture-source-a",
+          "categories": [
+            "hair"
+          ],
+          "globalMode": "text",
+          "overrides": {},
+          "includeOverallPrompt": false
+        }
+      },
+      "expectedTracks": [
+        "text"
+      ],
+      "syntheticPlannedCalls": 1,
+      "production": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      }
+    },
+    {
+      "request": {
+        "portraitStudio": 1,
+        "op": "categoryReverse.request",
+        "request": {
+          "op": "preview",
+          "sourceAssetId": "fixture-source-a",
+          "categories": [
+            "hair"
+          ],
+          "globalMode": "image",
+          "overrides": {},
+          "includeOverallPrompt": false
+        }
+      },
+      "expectedTracks": [
+        "image"
+      ],
+      "syntheticPlannedCalls": 1,
+      "production": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      }
+    },
+    {
+      "request": {
+        "portraitStudio": 1,
+        "op": "categoryReverse.request",
+        "request": {
+          "op": "preview",
+          "sourceAssetId": "fixture-source-a",
+          "categories": [
+            "hair"
+          ],
+          "globalMode": "both",
+          "overrides": {},
+          "includeOverallPrompt": false
+        }
+      },
+      "expectedTracks": [
+        "image",
+        "text"
+      ],
+      "syntheticPlannedCalls": 2,
+      "production": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      }
+    },
+    {
+      "request": {
+        "portraitStudio": 1,
+        "op": "categoryReverse.request",
+        "request": {
+          "op": "preview",
+          "sourceAssetId": "fixture-source-a",
+          "categories": [
+            "makeup"
+          ],
+          "globalMode": "text",
+          "overrides": {},
+          "includeOverallPrompt": false
+        }
+      },
+      "expectedTracks": [
+        "text"
+      ],
+      "syntheticPlannedCalls": 1,
+      "production": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      }
+    },
+    {
+      "request": {
+        "portraitStudio": 1,
+        "op": "categoryReverse.request",
+        "request": {
+          "op": "preview",
+          "sourceAssetId": "fixture-source-a",
+          "categories": [
+            "makeup"
+          ],
+          "globalMode": "image",
+          "overrides": {},
+          "includeOverallPrompt": false
+        }
+      },
+      "expectedTracks": [
+        "image"
+      ],
+      "syntheticPlannedCalls": 1,
+      "production": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      }
+    },
+    {
+      "request": {
+        "portraitStudio": 1,
+        "op": "categoryReverse.request",
+        "request": {
+          "op": "preview",
+          "sourceAssetId": "fixture-source-a",
+          "categories": [
+            "makeup"
+          ],
+          "globalMode": "both",
+          "overrides": {},
+          "includeOverallPrompt": false
+        }
+      },
+      "expectedTracks": [
+        "image",
+        "text"
+      ],
+      "syntheticPlannedCalls": 2,
+      "production": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      }
+    },
+    {
+      "request": {
+        "portraitStudio": 1,
+        "op": "categoryReverse.request",
+        "request": {
+          "op": "preview",
+          "sourceAssetId": "fixture-source-a",
+          "categories": [
+            "pose"
+          ],
+          "globalMode": "text",
+          "overrides": {},
+          "includeOverallPrompt": false
+        }
+      },
+      "expectedTracks": [
+        "text"
+      ],
+      "syntheticPlannedCalls": 1,
+      "production": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      }
+    },
+    {
+      "request": {
+        "portraitStudio": 1,
+        "op": "categoryReverse.request",
+        "request": {
+          "op": "preview",
+          "sourceAssetId": "fixture-source-a",
+          "categories": [
+            "pose"
+          ],
+          "globalMode": "image",
+          "overrides": {},
+          "includeOverallPrompt": false
+        }
+      },
+      "expectedTracks": [
+        "image"
+      ],
+      "syntheticPlannedCalls": 1,
+      "production": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      }
+    },
+    {
+      "request": {
+        "portraitStudio": 1,
+        "op": "categoryReverse.request",
+        "request": {
+          "op": "preview",
+          "sourceAssetId": "fixture-source-a",
+          "categories": [
+            "pose"
+          ],
+          "globalMode": "both",
+          "overrides": {},
+          "includeOverallPrompt": false
+        }
+      },
+      "expectedTracks": [
+        "image",
+        "text"
+      ],
+      "syntheticPlannedCalls": 2,
+      "production": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      }
+    },
+    {
+      "request": {
+        "portraitStudio": 1,
+        "op": "categoryReverse.request",
+        "request": {
+          "op": "preview",
+          "sourceAssetId": "fixture-source-a",
+          "categories": [
+            "scene"
+          ],
+          "globalMode": "text",
+          "overrides": {},
+          "includeOverallPrompt": false
+        }
+      },
+      "expectedTracks": [
+        "text"
+      ],
+      "syntheticPlannedCalls": 1,
+      "production": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      }
+    },
+    {
+      "request": {
+        "portraitStudio": 1,
+        "op": "categoryReverse.request",
+        "request": {
+          "op": "preview",
+          "sourceAssetId": "fixture-source-a",
+          "categories": [
+            "scene"
+          ],
+          "globalMode": "image",
+          "overrides": {},
+          "includeOverallPrompt": false
+        }
+      },
+      "expectedTracks": [
+        "image"
+      ],
+      "syntheticPlannedCalls": 1,
+      "production": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      }
+    },
+    {
+      "request": {
+        "portraitStudio": 1,
+        "op": "categoryReverse.request",
+        "request": {
+          "op": "preview",
+          "sourceAssetId": "fixture-source-a",
+          "categories": [
+            "scene"
+          ],
+          "globalMode": "both",
+          "overrides": {},
+          "includeOverallPrompt": false
+        }
+      },
+      "expectedTracks": [
+        "image",
+        "text"
+      ],
+      "syntheticPlannedCalls": 2,
+      "production": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      }
+    },
+    {
+      "request": {
+        "portraitStudio": 1,
+        "op": "categoryReverse.request",
+        "request": {
+          "op": "preview",
+          "sourceAssetId": "fixture-source-a",
+          "categories": [
+            "prop"
+          ],
+          "globalMode": "text",
+          "overrides": {},
+          "includeOverallPrompt": false
+        }
+      },
+      "expectedTracks": [
+        "text"
+      ],
+      "syntheticPlannedCalls": 1,
+      "production": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      }
+    },
+    {
+      "request": {
+        "portraitStudio": 1,
+        "op": "categoryReverse.request",
+        "request": {
+          "op": "preview",
+          "sourceAssetId": "fixture-source-a",
+          "categories": [
+            "prop"
+          ],
+          "globalMode": "image",
+          "overrides": {},
+          "includeOverallPrompt": false
+        }
+      },
+      "expectedTracks": [
+        "image"
+      ],
+      "syntheticPlannedCalls": 1,
+      "production": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      }
+    },
+    {
+      "request": {
+        "portraitStudio": 1,
+        "op": "categoryReverse.request",
+        "request": {
+          "op": "preview",
+          "sourceAssetId": "fixture-source-a",
+          "categories": [
+            "prop"
+          ],
+          "globalMode": "both",
+          "overrides": {},
+          "includeOverallPrompt": false
+        }
+      },
+      "expectedTracks": [
+        "image",
+        "text"
+      ],
+      "syntheticPlannedCalls": 2,
+      "production": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      }
+    },
+    {
+      "request": {
+        "portraitStudio": 1,
+        "op": "categoryReverse.request",
+        "request": {
+          "op": "preview",
+          "sourceAssetId": "fixture-source-a",
+          "categories": [
+            "lighting"
+          ],
+          "globalMode": "text",
+          "overrides": {},
+          "includeOverallPrompt": false
+        }
+      },
+      "expectedTracks": [
+        "text"
+      ],
+      "syntheticPlannedCalls": 1,
+      "production": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      }
+    },
+    {
+      "request": {
+        "portraitStudio": 1,
+        "op": "categoryReverse.request",
+        "request": {
+          "op": "preview",
+          "sourceAssetId": "fixture-source-a",
+          "categories": [
+            "lighting"
+          ],
+          "globalMode": "image",
+          "overrides": {},
+          "includeOverallPrompt": false
+        }
+      },
+      "expectedTracks": [
+        "image"
+      ],
+      "syntheticPlannedCalls": 1,
+      "production": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      }
+    },
+    {
+      "request": {
+        "portraitStudio": 1,
+        "op": "categoryReverse.request",
+        "request": {
+          "op": "preview",
+          "sourceAssetId": "fixture-source-a",
+          "categories": [
+            "lighting"
+          ],
+          "globalMode": "both",
+          "overrides": {},
+          "includeOverallPrompt": false
+        }
+      },
+      "expectedTracks": [
+        "image",
+        "text"
+      ],
+      "syntheticPlannedCalls": 2,
+      "production": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      }
+    },
+    {
+      "request": {
+        "portraitStudio": 1,
+        "op": "categoryReverse.request",
+        "request": {
+          "op": "preview",
+          "sourceAssetId": "fixture-source-a",
+          "categories": [
+            "composition"
+          ],
+          "globalMode": "text",
+          "overrides": {},
+          "includeOverallPrompt": false
+        }
+      },
+      "expectedTracks": [
+        "text"
+      ],
+      "syntheticPlannedCalls": 1,
+      "production": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      }
+    },
+    {
+      "request": {
+        "portraitStudio": 1,
+        "op": "categoryReverse.request",
+        "request": {
+          "op": "preview",
+          "sourceAssetId": "fixture-source-a",
+          "categories": [
+            "composition"
+          ],
+          "globalMode": "image",
+          "overrides": {},
+          "includeOverallPrompt": false
+        }
+      },
+      "expectedTracks": [
+        "image"
+      ],
+      "syntheticPlannedCalls": 1,
+      "production": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      }
+    },
+    {
+      "request": {
+        "portraitStudio": 1,
+        "op": "categoryReverse.request",
+        "request": {
+          "op": "preview",
+          "sourceAssetId": "fixture-source-a",
+          "categories": [
+            "composition"
+          ],
+          "globalMode": "both",
+          "overrides": {},
+          "includeOverallPrompt": false
+        }
+      },
+      "expectedTracks": [
+        "image",
+        "text"
+      ],
+      "syntheticPlannedCalls": 2,
+      "production": {
+        "canDispatch": false,
+        "totalCost": null,
+        "unit": null
+      }
+    }
+  ],
+  "flows": [
+    {
+      "id": "mode-inheritance",
+      "matrix": [
+        "03",
+        "04"
+      ],
+      "steps": [
+        {
+          "input": {
+            "portraitStudio": 1,
+            "op": "categoryReverse.request",
+            "request": {
+              "op": "preview",
+              "sourceAssetId": "fixture-source-a",
+              "categories": [
+                "wardrobe",
+                "hair"
+              ],
+              "globalMode": "text",
+              "overrides": {
+                "hair": "text"
+              },
+              "includeOverallPrompt": false
+            }
+          },
+          "expectedModes": {
+            "wardrobe": "text",
+            "hair": "text"
+          },
+          "explicit": [
+            "hair"
+          ]
+        },
+        {
+          "input": {
+            "portraitStudio": 1,
+            "op": "categoryReverse.request",
+            "request": {
+              "op": "preview",
+              "sourceAssetId": "fixture-source-a",
+              "categories": [
+                "wardrobe",
+                "hair"
+              ],
+              "globalMode": "image",
+              "overrides": {
+                "hair": "text"
+              },
+              "includeOverallPrompt": false
+            }
+          },
+          "expectedModes": {
+            "wardrobe": "image",
+            "hair": "text"
+          }
+        },
+        {
+          "input": {
+            "portraitStudio": 1,
+            "op": "categoryReverse.request",
+            "request": {
+              "op": "preview",
+              "sourceAssetId": "fixture-source-a",
+              "categories": [
+                "wardrobe"
+              ],
+              "globalMode": "image",
+              "overrides": {
+                "hair": "text"
+              },
+              "includeOverallPrompt": false
+            }
+          },
+          "expected": "原始 RPC 拒未选项；正常 UI 排除 hair；同一面板重选可找回显式覆盖。"
+        }
+      ]
+    },
+    {
+      "id": "overall-and-split",
+      "matrix": [
+        "05",
+        "06"
+      ],
+      "steps": [
+        {
+          "input": {
+            "portraitStudio": 1,
+            "op": "categoryReverse.request",
+            "request": {
+              "op": "preview",
+              "sourceAssetId": "fixture-source-a",
+              "categories": [],
+              "globalMode": "both",
+              "overrides": {},
+              "includeOverallPrompt": true,
+              "selectedRecipe": {
+                "recipeId": "fixture-reverse",
+                "revision": 7,
+                "variables": {}
+              }
+            }
+          },
+          "fixture": "预置未删除的 fixture-reverse@7 与可读单图",
+          "expected": "整体一子项、一条 text；分类零。"
+        },
+        {
+          "input": {
+            "portraitStudio": 1,
+            "op": "categoryReverse.request",
+            "request": {
+              "op": "preview",
+              "sourceAssetId": "fixture-source-a",
+              "categories": [
+                "wardrobe"
+              ],
+              "globalMode": "both",
+              "overrides": {},
+              "includeOverallPrompt": true,
+              "selectedRecipe": {
+                "recipeId": "fixture-reverse",
+                "revision": 7,
+                "variables": {}
+              }
+            }
+          },
+          "expected": "独立 overall/text 加 wardrobe/image、wardrobe/text，共3次本地报价；原样构建不批准。"
+        }
+      ]
+    },
+    {
+      "id": "only-retry-failed",
+      "matrix": [
+        "07",
+        "08",
+        "09",
+        "10"
+      ],
+      "steps": [
+        {
+          "input": {
+            "portraitStudio": 1,
+            "op": "categoryReverse.request",
+            "request": {
+              "op": "preview",
+              "sourceAssetId": "fixture-source-a",
+              "categories": [
+                "wardrobe"
+              ],
+              "globalMode": "both",
+              "overrides": {},
+              "includeOverallPrompt": false
+            }
+          },
+          "expected": "本地报价2。本地图片首成、文字首败；每次尝试各记一个本地单位。"
+        },
+        {
+          "input": {
+            "portraitStudio": 1,
+            "op": "categoryReverse.request",
+            "request": {
+              "op": "start",
+              "previewId": "$preview.previewId",
+              "previewDigest": "$preview.previewDigest",
+              "operationId": "fixture-op-start"
+            }
+          },
+          "expected": "记录 batch、child、outputSet 与两条实际尝试身份；图片摘要记 H。"
+        },
+        {
+          "input": {
+            "portraitStudio": 1,
+            "op": "categoryReverse.request",
+            "request": {
+              "op": "list",
+              "sourceAssetId": "fixture-source-a"
+            }
+          },
+          "expected": "刷新仍显示原批；保留图 H。"
+        },
+        {
+          "input": {
+            "portraitStudio": 1,
+            "op": "categoryReverse.request",
+            "request": {
+              "op": "preview-retry-one",
+              "childId": "$child.childId",
+              "previousAttemptId": "$failedText.attemptId",
+              "callId": "$failedText.callId",
+              "track": "text"
+            }
+          },
+          "expected": "仅文轨报价1"
+        },
+        {
+          "input": {
+            "portraitStudio": 1,
+            "op": "categoryReverse.request",
+            "request": {
+              "op": "retry-one",
+              "childId": "$child.childId",
+              "previousAttemptId": "$failedText.attemptId",
+              "callId": "$failedText.callId",
+              "previewDigest": "$retry.previewDigest",
+              "operationId": "fixture-op-retry"
+            }
+          },
+          "expected": "累计3次本地计量；图一次，ID与H相同；文本失败→成功。"
+        },
+        {
+          "input": {
+            "portraitStudio": 1,
+            "op": "categoryReverse.request",
+            "request": {
+              "op": "query-operation",
+              "operationId": "fixture-op-retry"
+            }
+          },
+          "expected": "查到记录；不追加调用。"
+        },
+        {
+          "input": {
+            "portraitStudio": 1,
+            "op": "categoryReverse.request",
+            "request": {
+              "op": "preview-retry-one",
+              "childId": "$child.childId",
+              "previousAttemptId": "$pending.attemptId",
+              "callId": "$pending.callId",
+              "track": "text"
+            }
+          },
+          "expected": "未知交接拒新尝试，仅可 check 原号。"
+        }
+      ]
+    },
+    {
+      "id": "three-actions",
+      "matrix": [
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "23"
+      ],
+      "steps": [
+        {
+          "input": {
+            "portraitStudio": 1,
+            "op": "categoryReverse.request",
+            "request": {
+              "op": "discover-actions",
+              "outputId": "$white.outputId",
+              "outputRevision": 1
+            }
+          },
+          "expected": "返回目标和用途授权；requiresSave 由宿主决定。"
+        },
+        {
+          "input": {
+            "portraitStudio": 1,
+            "op": "categoryReverse.request",
+            "request": {
+              "op": "preview-actions",
+              "rows": [
+                {
+                  "outputSetId": "$white.outputSetId",
+                  "outputId": "$white.outputId",
+                  "outputRevision": 1,
+                  "track": "image",
+                  "selections": {
+                    "saveAsset": true,
+                    "referenceImage": true,
+                    "adoptParameters": false
+                  },
+                  "referenceTarget": {
+                    "targetId": "$discovery.targetId",
+                    "targetRevision": "$discovery.targetRevision"
+                  }
+                }
+              ]
+            }
+          },
+          "expected": "逐行预览。经用户确认才可写，不能自动选入模型发送。"
+        },
+        {
+          "input": {
+            "portraitStudio": 1,
+            "op": "categoryReverse.request",
+            "request": {
+              "op": "confirm-actions",
+              "operationId": "fixture-action",
+              "previewId": "$actionPreview.previewId",
+              "previewDigest": "$actionPreview.previewDigest"
+            }
+          },
+          "negative": "预览后撤回 currentReference；整项不得半写。"
+        },
+        {
+          "input": {
+            "portraitStudio": 1,
+            "op": "categoryReverse.request",
+            "request": {
+              "op": "preview-undo-actions",
+              "receiptId": "$receipt.receiptId",
+              "actionIds": [
+                "$oneOfSharedGroup"
+              ]
+            }
+          },
+          "expected": "共同变更组未选齐时不得回滚其余来源。"
+        }
+      ]
+    },
+    {
+      "id": "history-viko",
+      "matrix": [
+        "18",
+        "19",
+        "20",
+        "21"
+      ],
+      "labels": [
+        "图像类型",
+        "构图与画幅",
+        "可见人物与造型",
+        "身形与轮廓",
+        "动作与视线",
+        "微表情与五官可见性",
+        "发型妆容与配饰",
+        "服装结构与贴合",
+        "服装材质",
+        "场景与道具",
+        "光线与色彩",
+        "表面质感与清晰度"
+      ],
+      "syntheticSameJob": {
+        "id": "fixture-job-structure",
+        "reversePrompt": "合成正文",
+        "analysis": {
+          "sections": [
+            {
+              "label": "图像类型",
+              "value": "合成栏目 1"
+            },
+            {
+              "label": "构图与画幅",
+              "value": "合成栏目 2"
+            },
+            {
+              "label": "可见人物与造型",
+              "value": "合成栏目 3"
+            },
+            {
+              "label": "身形与轮廓",
+              "value": "合成栏目 4"
+            },
+            {
+              "label": "动作与视线",
+              "value": "合成栏目 5"
+            },
+            {
+              "label": "微表情与五官可见性",
+              "value": "合成栏目 6"
+            },
+            {
+              "label": "发型妆容与配饰",
+              "value": "合成栏目 7"
+            },
+            {
+              "label": "服装结构与贴合",
+              "value": "合成栏目 8"
+            },
+            {
+              "label": "服装材质",
+              "value": "合成栏目 9"
+            },
+            {
+              "label": "场景与道具",
+              "value": "合成栏目 10"
+            },
+            {
+              "label": "光线与色彩",
+              "value": "合成栏目 11"
+            },
+            {
+              "label": "表面质感与清晰度",
+              "value": "合成栏目 12"
+            }
+          ],
+          "variant": "另一份合成变体"
+        }
+      },
+      "legacyPartial": {
+        "prompt": "旧稿示例",
+        "imageType": {
+          "label": "合成静态图"
+        },
+        "breakdown": [
+          {
+            "label": "可见光源",
+            "value": "窗边的亮面"
+          }
+        ]
+      },
+      "collectOne": {
+        "portraitStudio": 1,
+        "op": "structure.collect",
+        "label": "可见光源",
+        "value": "窗边",
+        "enabled": true
+      },
+      "expected": "核对同一 Job 与冻结模板；旧两栏按原样；不得把缺项自动补成十二栏。structure.collect 是旧摘录操作，无分类处置权限。"
+    },
+    {
+      "id": "absent-rights",
+      "matrix": [
+        "11",
+        "12",
+        "22",
+        "24"
+      ],
+      "inputs": [
+        "仅有 localPreview 无 archiveExport",
+        "供应商A与B使用同名积分",
+        "旧 output 无 submittedPrompt",
+        "只有 output 文本，没有原 Job.analysis"
+      ],
+      "expected": [
+        "不能导出分类档或获得发送权",
+        "分别列示，不报合并预算",
+        "显示未记录/不可证，复制同样过滤",
+        "仅呈已有正文，历史结构缺失"
+      ]
+    }
+  ]
+}
