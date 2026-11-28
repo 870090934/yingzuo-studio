@@ -1,5 +1,6 @@
 // Chromium uses a disposable profile and a copy of the compiled extension with Native Messaging removed.
 import assert from 'node:assert/strict';
+import {verifyLookOwners} from './look-owner-cases.mjs';
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {cp,mkdir,mkdtemp,readFile,writeFile} from 'node:fs/promises';
@@ -191,6 +192,7 @@ try {
  const fromHost=await read(two,outputDraft);
  assert.equal(fromHost.editor.paragraphs[1].currentText,markers[1]);
  evidence.cases.push({case:'ED-08 opened output and delayed successful reply',crossWindowTargetChange:true,dirtyBufferRetained:true,excludedMarker:markers[0],retainedMarker:markers[1],clearedAfterCommit:true,clearedAfterSecondWindowChangedSource:true,oldReplyAfterHostWriteDiscarded:true,explicitRecalculation:true});
+ evidence.cases.push(await verifyLookOwners({page:one,sourceId,ok,send,req,read,bind,stage,commit}));
  assert.equal((await ok(one,'state')).jobs.length,0);
  evidence.cases.push({case:'ED-06 transaction abort',operationId:failedId,reason:rejected.error,unchangedDraftRevision:first.draftRevision},
   {case:'ED-08 masked paragraph after browser restart',paragraphId:basis.paragraphId,operationId:receipt.operationId,participates:false},

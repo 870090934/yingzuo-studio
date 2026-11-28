@@ -1,0 +1,292 @@
+TAP version 13
+# Subtest: GA15/23/24 confirmed batch is atomic, read back and discoverable after reopening; concurrent duplicate sends get one receipt
+ok 1 - GA15/23/24 confirmed batch is atomic, read back and discoverable after reopening; concurrent duplicate sends get one receipt
+  ---
+  duration_ms: 27.9242
+  type: 'test'
+  ...
+# Subtest: GA16/20 omitted unsupported owner stays untouched; an included unsupported target rejects whole preview
+ok 2 - GA16/20 omitted unsupported owner stays untouched; an included unsupported target rejects whole preview
+  ---
+  duration_ms: 10.9599
+  type: 'test'
+  ...
+# Subtest: GA17/19 all targets and authorization rechecked at commit, reject without overwriting another window
+ok 3 - GA17/19 all targets and authorization rechecked at commit, reject without overwriting another window
+  ---
+  duration_ms: 23.2673
+  type: 'test'
+  ...
+# Subtest: GA18 layer edits follow a stable ID despite opposite editor/draft ordering and preserve locked RGB
+ok 4 - GA18 layer edits follow a stable ID despite opposite editor/draft ordering and preserve locked RGB
+  ---
+  duration_ms: 24.6939
+  type: 'test'
+  ...
+# Subtest: GA21/22 actual IDB abort after first queued put leaves all rows and concurrent edits intact
+ok 5 - GA21/22 actual IDB abort after first queued put leaves all rows and concurrent edits intact
+  ---
+  duration_ms: 4.5616
+  type: 'test'
+  ...
+# Subtest: GA15/21 trusted approval withdrawn during the local transaction aborts all writes
+ok 6 - GA15/21 trusted approval withdrawn during the local transaction aborts all writes
+  ---
+  duration_ms: 10.1969
+  type: 'test'
+  ...
+# Subtest: GA25 real optical conflict yields a warning, never a synthetic semantic lock
+ok 7 - GA25 real optical conflict yields a warning, never a synthetic semantic lock
+  ---
+  duration_ms: 8.0583
+  type: 'test'
+  ...
+# Subtest: GA23/25 operation ID cannot bind to another preview; handwritten art direction remains verbatim
+ok 8 - GA23/25 operation ID cannot bind to another preview; handwritten art direction remains verbatim
+  ---
+  duration_ms: 25.4974
+  type: 'test'
+  ...
+# Subtest: director undo restores exactly the approved batch with new revisions and a queryable receipt
+ok 9 - director undo restores exactly the approved batch with new revisions and a queryable receipt
+  ---
+  duration_ms: 7.2848
+  type: 'test'
+  ...
+# Subtest: director undo refuses another window edit, a changed lock or a revoked approval without writes
+ok 10 - director undo refuses another window edit, a changed lock or a revoked approval without writes
+  ---
+  duration_ms: 52.8997
+  type: 'test'
+  ...
+# Subtest: ED-01/14 同图两稿、双窗 CAS、原号重放和后继撤销保护
+ok 11 - ED-01/14 同图两稿、双窗 CAS、原号重放和后继撤销保护
+  ---
+  duration_ms: 90.8552
+  type: 'test'
+  ...
+# Subtest: ED-20 原号首次查询暂停，离开再返回不能签出任务或修改；同目标重读及原收据重放有效
+ok 12 - ED-20 原号首次查询暂停，离开再返回不能签出任务或修改；同目标重读及原收据重放有效
+  ---
+  duration_ms: 53.8883
+  type: 'test'
+  ...
+# Subtest: ED-10 权威计划、换序、单镜继承和真实父作品
+ok 13 - ED-10 权威计划、换序、单镜继承和真实父作品
+  ---
+  duration_ms: 28.4657
+  type: 'test'
+  ...
+# Subtest: ED-20 换离再回、授权失效、原生事务中断及重开查号
+ok 14 - ED-20 换离再回、授权失效、原生事务中断及重开查号
+  ---
+  duration_ms: 8.0873
+  type: 'test'
+  ...
+# Subtest: ED-02 原 JobManager 一次提交、同图切稿后原作业回执仅能采用到原稿
+ok 15 - ED-02 原 JobManager 一次提交、同图切稿后原作业回执仅能采用到原稿
+  ---
+  duration_ms: 59.8771
+  type: 'test'
+  ...
+# Subtest: 原样副本与旧键独立 · opaque
+ok 16 - 原样副本与旧键独立 · opaque
+  ---
+  duration_ms: 15.1873
+  type: 'test'
+  ...
+# Subtest: 原样副本与旧键独立 · empty
+ok 17 - 原样副本与旧键独立 · empty
+  ---
+  duration_ms: 3.4527
+  type: 'test'
+  ...
+# Subtest: 原样副本与旧键独立 · absent
+ok 18 - 原样副本与旧键独立 · absent
+  ---
+  duration_ms: 5.2779
+  type: 'test'
+  ...
+# Subtest: 原样副本与旧键独立 · historical
+ok 19 - 原样副本与旧键独立 · historical
+  ---
+  duration_ms: 14.383
+  type: 'test'
+  ...
+# Subtest: 同图不同旧稿和中断的首次写入分别保全
+ok 20 - 同图不同旧稿和中断的首次写入分别保全
+  ---
+  duration_ms: 27.5895
+  type: 'test'
+  ...
+# Subtest: 已有 Look 账本优先且在写副本的同一事务重验
+ok 21 - 已有 Look 账本优先且在写副本的同一事务重验
+  ---
+  duration_ms: 8.8902
+  type: 'test'
+  ...
+# Subtest: 不存在的原件、有空稿、无效输入及过长正文
+ok 22 - 不存在的原件、有空稿、无效输入及过长正文
+  ---
+  duration_ms: 19.0513
+  type: 'test'
+  ...
+# Subtest: 通常保存保留旧输入形状，未知原件拒绝丢字段，缺 inputs 历史按旧 mode 冻结
+ok 23 - 通常保存保留旧输入形状，未知原件拒绝丢字段，缺 inputs 历史按旧 mode 冻结
+  ---
+  duration_ms: 5.2126
+  type: 'test'
+  ...
+# Subtest: ED-04/05/06 已采用源、手改同文、候选版本、锁和来源退出
+ok 24 - ED-04/05/06 已采用源、手改同文、候选版本、锁和来源退出
+  ---
+  duration_ms: 132.9029
+  type: 'test'
+  ...
+# Subtest: ED-03/08/15 空值、清空、删除、排除与自由全文分开持久，真实请求编译保留独立输入
+ok 25 - ED-03/08/15 空值、清空、删除、排除与自由全文分开持久，真实请求编译保留独立输入
+  ---
+  duration_ms: 150.7699
+  type: 'test'
+  ...
+# Subtest: 相同照片和块摘要不能替代来源账本；逐镜预览按组照和指定镜号编译
+ok 26 - 相同照片和块摘要不能替代来源账本；逐镜预览按组照和指定镜号编译
+  ---
+  duration_ms: 59.2454
+  type: 'test'
+  ...
+# Subtest: 来源撤回的恢复与撤销拒绝整组，确认前换源同样零写
+ok 27 - 来源撤回的恢复与撤销拒绝整组，确认前换源同样零写
+  ---
+  duration_ms: 61.1218
+  type: 'test'
+  ...
+# Subtest: 普通未建账单张的有效正文只读，无临时账本身份冲突
+ok 28 - 普通未建账单张的有效正文只读，无临时账本身份冲突
+  ---
+  duration_ms: 18.9211
+  type: 'test'
+  ...
+# Subtest: 撤销本镜首个覆盖后恢复继承，之后系列修改继续作用到本镜
+ok 29 - 撤销本镜首个覆盖后恢复继承，之后系列修改继续作用到本镜
+  ---
+  duration_ms: 26.9029
+  type: 'test'
+  ...
+# Subtest: 稳定段、重排、跨稿拒绝、相同文本独立和精确撤销
+ok 30 - 稳定段、重排、跨稿拒绝、相同文本独立和精确撤销
+  ---
+  duration_ms: 47.0878
+  type: 'test'
+  ...
+# Subtest: B: migrate old workbench, camera and color apply, edit text, exact undo, restart and restore offline
+ok 31 - B: migrate old workbench, camera and color apply, edit text, exact undo, restart and restore offline
+  ---
+  duration_ms: 296.9963
+  type: 'test'
+  ...
+# Subtest: B: same operation across two writers is idempotent; different payload and stale preview refuse
+ok 32 - B: same operation across two writers is idempotent; different payload and stale preview refuse
+  ---
+  duration_ms: 197.2886
+  type: 'test'
+  ...
+# Subtest: B: undo only confirmed Camera keys after a different Camera field was edited
+ok 33 - B: undo only confirmed Camera keys after a different Camera field was edited
+  ---
+  duration_ms: 65.4796
+  type: 'test'
+  ...
+# Subtest: B: selected mode matches persisted compiler output; preserve preset origin and reject unknown legacy preset
+ok 34 - B: selected mode matches persisted compiler output; preserve preset origin and reject unknown legacy preset
+  ---
+  duration_ms: 117.2549
+  type: 'test'
+  ...
+# Subtest: black and white sensor and color science both respect the current subject colour lock
+ok 35 - black and white sensor and color science both respect the current subject colour lock
+  ---
+  duration_ms: 80.8387
+  type: 'test'
+  ...
+# Subtest: B: explicit reference color protection blocks the global hue change
+ok 36 - B: explicit reference color protection blocks the global hue change
+  ---
+  duration_ms: 23.6568
+  type: 'test'
+  ...
+# Subtest: B: worker ended after durable registration and before commit; recovery proves the operation expired
+ok 37 - B: worker ended after durable registration and before commit; recovery proves the operation expired
+  ---
+  duration_ms: 24.5672
+  type: 'test'
+  ...
+# Subtest: B: simultaneous independent windows commit once on the same revision
+ok 38 - B: simultaneous independent windows commit once on the same revision
+  ---
+  duration_ms: 78.4235
+  type: 'test'
+  ...
+# Subtest: B: S02 reapply identical data, source ABA and neutral prompt conflict invalidate permissions
+ok 39 - B: S02 reapply identical data, source ABA and neutral prompt conflict invalidate permissions
+  ---
+  duration_ms: 79.9558
+  type: 'test'
+  ...
+# Subtest: BC: end a never-delivered request, reject late delivery and resume with a new request after restart
+ok 40 - BC: end a never-delivered request, reject late delivery and resume with a new request after restart
+  ---
+  duration_ms: 29.4378
+  type: 'test'
+  ...
+# Subtest: BC: two windows race to register or close a missing request; an already registered operation stays pending
+ok 41 - BC: two windows race to register or close a missing request; an already registered operation stays pending
+  ---
+  duration_ms: 15.2372
+  type: 'test'
+  ...
+# Subtest: BC: authoritative history survives a retired suggestion, unavailable library, and subject switch
+ok 42 - BC: authoritative history survives a retired suggestion, unavailable library, and subject switch
+  ---
+  duration_ms: 39.6729
+  type: 'test'
+  ...
+# Subtest: BC: ordinary requests and continuation can use independent inputs while current Look remains gated
+ok 43 - BC: ordinary requests and continuation can use independent inputs while current Look remains gated
+  ---
+  duration_ms: 38.1972
+  type: 'test'
+  ...
+# Subtest: BC: restore eligibility is read-only and separates empty, legacy and authoritative targets
+ok 44 - BC: restore eligibility is read-only and separates empty, legacy and authoritative targets
+  ---
+  duration_ms: 1.9425
+  type: 'test'
+  ...
+# Subtest: D: bind saved workbench inputs and current card revision; reject stale queue transaction
+ok 45 - D: bind saved workbench inputs and current card revision; reject stale queue transaction
+  ---
+  duration_ms: 36.3015
+  type: 'test'
+  ...
+# Subtest: D: alternate channel and attachment order cannot silently change a frozen send
+ok 46 - D: alternate channel and attachment order cannot silently change a frozen send
+  ---
+  duration_ms: 23.8043
+  type: 'test'
+  ...
+# Subtest: six libraries opt in independently, keep a person-bound body block and undo without dropping the other owners
+ok 47 - six libraries opt in independently, keep a person-bound body block and undo without dropping the other owners
+  ---
+  duration_ms: 117.5109
+  type: 'test'
+  ...
+1..47
+# tests 47
+# suites 0
+# pass 47
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2037.0071

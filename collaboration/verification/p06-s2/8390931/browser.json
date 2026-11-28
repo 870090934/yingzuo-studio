@@ -1,0 +1,66 @@
+{
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "uiSha256": "cbdd51490da098d0da012625b87d6ea9addd2e90d344fa83f7023f78e153427f",
+  "workerSha256": "dc74ab6a983f409111a49210faa8046dccd88ae7e639f5aa59b6e1d28a20513f",
+  "external": [],
+  "errors": [],
+  "cases": [
+    {
+      "case": "ED-05 same bytes withdrawn and readopted",
+      "oldGeneration": 1,
+      "newGeneration": 3,
+      "staleApprovalsRejected": 4,
+      "continuousUndoAndRestore": true,
+      "freshRestoreConfirmed": true,
+      "failedReceipts": 0
+    },
+    {
+      "case": "ED-08 opened output and delayed successful reply",
+      "crossWindowTargetChange": true,
+      "dirtyBufferRetained": true,
+      "excludedMarker": "甲段预览标记",
+      "retainedMarker": "乙段有效标记",
+      "clearedAfterCommit": true,
+      "clearedAfterSecondWindowChangedSource": true,
+      "oldReplyAfterHostWriteDiscarded": true,
+      "explicitRecalculation": true
+    },
+    {
+      "case": "P1-03 official Look apply and undo",
+      "colorActions": [
+        "applied",
+        "undone"
+      ],
+      "lightingGeneration": 7,
+      "retainedOutput": true,
+      "freshDeletionUndoSucceededAfterEach": true,
+      "priorApprovalsRejected": 2,
+      "cameraGeneration": [
+        10,
+        12
+      ],
+      "sameCameraBytes": true,
+      "withdrawnAndReappliedCameraBothRejected": true
+    },
+    {
+      "case": "ED-06 transaction abort",
+      "operationId": "a097e7a3-ad07-4a57-be60-3a7263e5e234",
+      "reason": "DRAFT_TRANSACTION_ROLLED_BACK",
+      "unchangedDraftRevision": 1
+    },
+    {
+      "case": "ED-08 masked paragraph after browser restart",
+      "paragraphId": "c92e2682-92cb-4166-bd36-7b68b825c6ea",
+      "operationId": "ec165346-be40-4dde-b3b5-2b09e0fd1629",
+      "participates": false
+    },
+    {
+      "case": "ED-15 exact free text with retained structured baseline",
+      "freeUtf16": 21,
+      "freeSha256": "1878000c745c97fa14f322c0941bde91dda1de24e4900e0e8693204d7edf9bdd",
+      "blocked": "UNMAPPED_FULL_TEXT",
+      "revision": 3
+    }
+  ],
+  "chromium": "148.0.7778.96"
+}

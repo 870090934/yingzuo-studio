@@ -1,0 +1,90 @@
+{
+  "revision": "d267eaa4d3e1d894e6c1c1f019e1839cdf5e6001",
+  "baseline": "70a7d0db98ea2e9134d8fd9ceddcd2a022d687c6",
+  "browser": "148.0.7778.96",
+  "workers": {
+    "old": "83f8fa72a67db0f6320950e097f97b30936b1ed857abf3ed5db949276a6978ff",
+    "new": "dc74ab6a983f409111a49210faa8046dccd88ae7e639f5aa59b6e1d28a20513f"
+  },
+  "steps": {
+    "professional": {
+      "sameTextIndependent": true,
+      "sameTextRemainsManual": true,
+      "latestSourceProposalKeptSeparate": true,
+      "untouchedSiblingUpdated": true,
+      "explicitManualKeepsLock": true,
+      "lockedAutoRestoreRejected": "LOCKED",
+      "ownerWithdrawalKeepsHandText": true,
+      "syntheticCoarseSourceOnly": true
+    },
+    "sourceRevocation": {
+      "authoritativeLightingCount": 0,
+      "undo": {
+        "previewAccepted": false,
+        "previewError": "SOURCE_STALE"
+      },
+      "explicitRestore": {
+        "previewAccepted": false,
+        "previewError": "SOURCE_STALE"
+      },
+      "invalidActiveSourceOnEither": false
+    },
+    "portraitFixture": {
+      "draftPrompt": "合成人像用途基线",
+      "draftSource": "8bbe0cd9-26f1-4def-b425-4b158a683c7c",
+      "promptSource": "8bbe0cd9-26f1-4def-b425-4b158a683c7c",
+      "inputs": {
+        "source": true,
+        "recipe": true,
+        "identity": true,
+        "decompose": false,
+        "white": false,
+        "parameters": [
+          {
+            "id": "lighting",
+            "name": "隔离合成光影",
+            "text": "持续不变的光影 SOURCE-CONTROL"
+          }
+        ]
+      }
+    },
+    "actualUnrelatedPortraitLook": {
+      "officialWriterApplied": "applied",
+      "selectedOnly": "photographic_color",
+      "ownersWritten": [
+        "photographic_color"
+      ],
+      "beforeOutputContainsLightMarker": true,
+      "beforeFreshUndoAllowed": true,
+      "ledgerRevision": [
+        7,
+        8
+      ],
+      "sourceWatermark": [
+        {
+          "revision": 7,
+          "lighting": 7,
+          "camera_variation": 6
+        },
+        {
+          "revision": 8,
+          "lighting": 7,
+          "camera_variation": 6
+        }
+      ],
+      "lightingBlockByteEqual": true,
+      "lightingParagraphUnchanged": true,
+      "localOutputStillValid": true,
+      "localOutputError": null,
+      "freshUndoStillValid": true,
+      "freshUndoError": null,
+      "removedParagraphStillRemoved": true
+    }
+  },
+  "outbound": [],
+  "errors": [],
+  "uiBundles": {
+    "new": "cbdd51490da098d0da012625b87d6ea9addd2e90d344fa83f7023f78e153427f"
+  },
+  "status": "PASS"
+}

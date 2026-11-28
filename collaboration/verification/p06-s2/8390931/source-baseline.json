@@ -1,0 +1,88 @@
+{
+  "source": "839093149118e61b75453dde04fc9aa8a0f90354",
+  "hashes": {
+    "src/background/paragraph-edit.ts": "815fbf35565d4810af3f20ef0083ab84ffc07589066c6fb0845b4e6d391598b1",
+    "src/shared/draft-comparison.ts": "1587c34866488d3bf573055fa203f872c8923874dde11726f450061d651890bb",
+    "src/shared/draft-paragraphs.ts": "282168d17a498ff9308047b3f809433a2ec79d29e421f2194d578aaacd93187e"
+  },
+  "checks": [
+    {
+      "label": "旧同文保留未知来源",
+      "pass": true,
+      "value": "unknown",
+      "wanted": "unknown"
+    },
+    {
+      "label": "未确认候选时保留用户文字",
+      "pass": true,
+      "value": [
+        "保留左侧补光",
+        true
+      ],
+      "wanted": [
+        "保留左侧补光",
+        true
+      ]
+    },
+    {
+      "label": "可区分旧基线与候选文字及版本",
+      "pass": true,
+      "value": [
+        "人物光比采用2:1。",
+        "人物光比采用4:1。",
+        "r8"
+      ],
+      "wanted": [
+        "人物光比采用2:1。",
+        "人物光比采用4:1。",
+        "r8"
+      ]
+    },
+    {
+      "label": "基线版本与原文成对保存",
+      "pass": true,
+      "value": "r7",
+      "wanted": "r7"
+    },
+    {
+      "label": "锁定拒绝恢复",
+      "pass": true,
+      "value": "LOCKED",
+      "wanted": "LOCKED"
+    },
+    {
+      "label": "无有效来源拒绝恢复",
+      "pass": true,
+      "value": "SOURCE_STALE",
+      "wanted": "SOURCE_STALE"
+    },
+    {
+      "label": "显式恢复后原值、现值及来源版一致",
+      "pass": true,
+      "value": [
+        "人物光比采用4:1。",
+        "人物光比采用4:1。",
+        "r8",
+        false
+      ],
+      "wanted": [
+        "人物光比采用4:1。",
+        "人物光比采用4:1。",
+        "r8",
+        false
+      ]
+    },
+    {
+      "label": "恢复自动不重开参与",
+      "pass": true,
+      "value": [
+        false,
+        ""
+      ],
+      "wanted": [
+        false,
+        ""
+      ]
+    }
+  ]
+}
