@@ -1,0 +1,74 @@
+[
+  {
+    "case": "untouched-legacy",
+    "old": {
+      "sourceId": "asset-fixture-01",
+      "prompt": "  主体 A\r\n\r\n光影：暖。\r\n光影：暖。\n",
+      "promptSourceId": "asset-fixture-01",
+      "inputs": {
+        "recipe": false,
+        "identity": false,
+        "source": true,
+        "useExtraPrompt": true
+      },
+      "futureProperty": {
+        "revision": "r旧",
+        "tags": [
+          "重复",
+          "重复"
+        ]
+      }
+    },
+    "expected": {
+      "readWrites": 0,
+      "origin": "unknown",
+      "preserveRaw": true,
+      "inheritUserTemplate": false
+    }
+  },
+  {
+    "case": "cleared-legacy",
+    "old": {
+      "sourceId": "asset-fixture-01",
+      "prompt": "",
+      "promptEdited": true,
+      "inputs": {
+        "recipe": true
+      }
+    },
+    "expected": {
+      "readWrites": 0,
+      "explicitEmpty": true,
+      "lateWrites": 0
+    }
+  },
+  {
+    "case": "historical-missing-inputs",
+    "old": {
+      "mode": "prompt",
+      "prompt": "不发送样片",
+      "sourceId": "asset-fixture-01"
+    },
+    "expected": {
+      "readWrites": 0,
+      "shadowOnly": true,
+      "keepAbsent": [
+        "inputs",
+        "promptSourceId"
+      ],
+      "historyRecompile": false
+    }
+  },
+  {
+    "case": "same-source-other-draft",
+    "old": {
+      "sourceId": "asset-fixture-01",
+      "prompt": "独立项目乙\n",
+      "promptEdited": true
+    },
+    "expected": {
+      "readWrites": 0,
+      "noAutoAdoptFrom": "untouched-legacy"
+    }
+  }
+]

@@ -1,0 +1,1562 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "P06 本地请求与回复（拟议契约）",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/request"
+    },
+    {
+      "$ref": "#/$defs/response"
+    }
+  ],
+  "$defs": {
+    "change": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "insertManual"
+            },
+            "afterParagraphId": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "afterParagraphId",
+            "text"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "editText"
+            },
+            "paragraphId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "expectedParagraphRevision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "paragraphId",
+            "expectedParagraphRevision",
+            "text"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "setLock"
+            },
+            "paragraphId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "expectedParagraphRevision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "locked": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "action",
+            "paragraphId",
+            "expectedParagraphRevision",
+            "locked"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "setParticipation"
+            },
+            "paragraphId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "expectedParagraphRevision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "participates": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "action",
+            "paragraphId",
+            "expectedParagraphRevision",
+            "participates"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "remove"
+            },
+            "paragraphId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "expectedParagraphRevision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "action",
+            "paragraphId",
+            "expectedParagraphRevision"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "restoreAuto"
+            },
+            "paragraphId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "expectedParagraphRevision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "source": {
+              "allOf": [
+                {
+                  "$ref": "draft-data.schema.json#/$defs/source"
+                },
+                {
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "professional",
+                        "recipe",
+                        "reverse",
+                        "adoptedAdvice"
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "required": [
+            "action",
+            "paragraphId",
+            "expectedParagraphRevision",
+            "source"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "syncSource"
+            },
+            "source": {
+              "allOf": [
+                {
+                  "$ref": "draft-data.schema.json#/$defs/source"
+                },
+                {
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "professional",
+                        "recipe",
+                        "reverse",
+                        "adoptedAdvice"
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "required": [
+            "action",
+            "source"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "withdrawSource"
+            },
+            "source": {
+              "allOf": [
+                {
+                  "$ref": "draft-data.schema.json#/$defs/source"
+                },
+                {
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "professional",
+                        "recipe",
+                        "reverse",
+                        "adoptedAdvice"
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "required": [
+            "action",
+            "source"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "clearText"
+            }
+          },
+          "required": [
+            "action"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "editFullText"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "text"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "setFullParticipation"
+            },
+            "participates": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "action",
+            "participates"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "restoreStructured"
+            }
+          },
+          "required": [
+            "action"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "restoreFromHistory"
+            },
+            "creationId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "jobId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "snapshotDigest": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "action",
+            "creationId",
+            "jobId",
+            "snapshotDigest"
+          ]
+        }
+      ]
+    },
+    "request": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "read"
+            },
+            "draftId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "scope": {
+              "$ref": "draft-data.schema.json#/$defs/scope"
+            }
+          },
+          "required": [
+            "op",
+            "draftId",
+            "scope"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "preview"
+            },
+            "draftId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "scope": {
+              "$ref": "draft-data.schema.json#/$defs/scope"
+            },
+            "expectedRevision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "changes": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/change"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "op",
+            "draftId",
+            "scope",
+            "expectedRevision",
+            "changes"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "confirm"
+            },
+            "draftId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "scope": {
+              "$ref": "draft-data.schema.json#/$defs/scope"
+            },
+            "expectedRevision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "operationId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "previewId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "previewDigest": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "op",
+            "draftId",
+            "scope",
+            "expectedRevision",
+            "operationId",
+            "previewId",
+            "previewDigest"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "check"
+            },
+            "draftId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "scope": {
+              "$ref": "draft-data.schema.json#/$defs/scope"
+            },
+            "operationId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          },
+          "required": [
+            "op",
+            "draftId",
+            "scope",
+            "operationId"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "previewUndo"
+            },
+            "draftId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "scope": {
+              "$ref": "draft-data.schema.json#/$defs/scope"
+            },
+            "expectedRevision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "originalOperationId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          },
+          "required": [
+            "op",
+            "draftId",
+            "scope",
+            "expectedRevision",
+            "originalOperationId"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "undo"
+            },
+            "draftId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "scope": {
+              "$ref": "draft-data.schema.json#/$defs/scope"
+            },
+            "expectedRevision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "originalOperationId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "operationId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "previewId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "previewDigest": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "op",
+            "draftId",
+            "scope",
+            "expectedRevision",
+            "originalOperationId",
+            "operationId",
+            "previewId",
+            "previewDigest"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "readEvidence"
+            },
+            "draftId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "scope": {
+              "$ref": "draft-data.schema.json#/$defs/scope"
+            },
+            "jobId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          },
+          "required": [
+            "op",
+            "draftId",
+            "scope",
+            "jobId"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "readCurrentEvidence"
+            },
+            "draftId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "scope": {
+              "$ref": "draft-data.schema.json#/$defs/scope"
+            },
+            "expectedRevision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "op",
+            "draftId",
+            "scope",
+            "expectedRevision"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "listDrafts"
+            }
+          },
+          "required": [
+            "op"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "readLegacy"
+            }
+          },
+          "required": [
+            "op"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "create"
+            },
+            "operationId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "scope": {
+              "$ref": "draft-data.schema.json#/$defs/scope"
+            }
+          },
+          "required": [
+            "op",
+            "operationId",
+            "scope"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "checkCreate"
+            },
+            "operationId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          },
+          "required": [
+            "op",
+            "operationId"
+          ]
+        }
+      ]
+    },
+    "response": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "read"
+            },
+            "ok": {
+              "const": true
+            },
+            "result": {
+              "$ref": "draft-data.schema.json#/$defs/draft"
+            }
+          },
+          "required": [
+            "op",
+            "ok",
+            "result"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "preview"
+            },
+            "ok": {
+              "const": true
+            },
+            "result": {
+              "$ref": "#/$defs/preview"
+            }
+          },
+          "required": [
+            "op",
+            "ok",
+            "result"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "previewUndo"
+            },
+            "ok": {
+              "const": true
+            },
+            "result": {
+              "$ref": "#/$defs/preview"
+            }
+          },
+          "required": [
+            "op",
+            "ok",
+            "result"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "confirm"
+            },
+            "ok": {
+              "const": true
+            },
+            "result": {
+              "$ref": "#/$defs/applyReceipt"
+            }
+          },
+          "required": [
+            "op",
+            "ok",
+            "result"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "undo"
+            },
+            "ok": {
+              "const": true
+            },
+            "result": {
+              "$ref": "#/$defs/undoReceipt"
+            }
+          },
+          "required": [
+            "op",
+            "ok",
+            "result"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "check"
+            },
+            "ok": {
+              "const": true
+            },
+            "result": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "state": {
+                      "const": "recorded"
+                    },
+                    "receipt": {
+                      "$ref": "#/$defs/receipt"
+                    }
+                  },
+                  "required": [
+                    "state",
+                    "receipt"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "state": {
+                      "const": "unknown"
+                    },
+                    "operationId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    }
+                  },
+                  "required": [
+                    "state",
+                    "operationId"
+                  ]
+                }
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "ok",
+            "result"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "readEvidence"
+            },
+            "ok": {
+              "const": true
+            },
+            "result": {
+              "$ref": "draft-data.schema.json#/$defs/evidence"
+            }
+          },
+          "required": [
+            "op",
+            "ok",
+            "result"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "readCurrentEvidence"
+            },
+            "ok": {
+              "const": true
+            },
+            "result": {
+              "allOf": [
+                {
+                  "$ref": "draft-data.schema.json#/$defs/evidence"
+                },
+                {
+                  "properties": {
+                    "frozen": {
+                      "type": "null"
+                    },
+                    "sent": {
+                      "properties": {
+                        "state": {
+                          "const": "unknown"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "ok",
+            "result"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "listDrafts"
+            },
+            "ok": {
+              "const": true
+            },
+            "result": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "draftId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "draftRevision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "scope": {
+                    "$ref": "draft-data.schema.json#/$defs/scope"
+                  }
+                },
+                "required": [
+                  "draftId",
+                  "draftRevision",
+                  "scope"
+                ]
+              }
+            }
+          },
+          "required": [
+            "op",
+            "ok",
+            "result"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "readLegacy"
+            },
+            "ok": {
+              "const": true
+            },
+            "result": {
+              "oneOf": [
+                {
+                  "$ref": "draft-data.schema.json#/$defs/draft"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "ok",
+            "result"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "create"
+            },
+            "ok": {
+              "const": true
+            },
+            "result": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "operationId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "draft": {
+                  "$ref": "draft-data.schema.json#/$defs/draft"
+                }
+              },
+              "required": [
+                "operationId",
+                "draft"
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "ok",
+            "result"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "checkCreate"
+            },
+            "ok": {
+              "const": true
+            },
+            "result": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "state": {
+                      "const": "recorded"
+                    },
+                    "operationId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    },
+                    "draft": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "draftId": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 256
+                        },
+                        "draftRevision": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "scope": {
+                          "$ref": "draft-data.schema.json#/$defs/scope"
+                        }
+                      },
+                      "required": [
+                        "draftId",
+                        "draftRevision",
+                        "scope"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "state",
+                    "operationId",
+                    "draft"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "state": {
+                      "const": "unknown"
+                    },
+                    "operationId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    }
+                  },
+                  "required": [
+                    "state",
+                    "operationId"
+                  ]
+                }
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "ok",
+            "result"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ok": {
+              "const": false
+            },
+            "op": {
+              "enum": [
+                "read",
+                "preview",
+                "confirm",
+                "check",
+                "previewUndo",
+                "undo",
+                "readEvidence",
+                "readCurrentEvidence",
+                "listDrafts",
+                "readLegacy",
+                "create",
+                "checkCreate"
+              ]
+            },
+            "code": {
+              "enum": [
+                "DENIED",
+                "SCOPE_MISMATCH",
+                "STALE_DRAFT",
+                "STALE_PARAGRAPH",
+                "SOURCE_STALE",
+                "LOCKED",
+                "MANUAL_CONFLICT",
+                "EXCLUDED",
+                "UNMAPPED",
+                "OPERATION_ID_REUSED",
+                "PREVIEW_CONSUMED",
+                "UNDO_CONFLICT",
+                "RESULT_UNKNOWN",
+                "UNSUPPORTED_LEGACY_WRITE",
+                "TEXT_LIMIT",
+                "INVALID_REQUEST"
+              ]
+            },
+            "message": {
+              "type": "string"
+            },
+            "currentRevision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "ok",
+            "op",
+            "code",
+            "message"
+          ]
+        }
+      ]
+    },
+    "effect": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "enum": [
+            "paragraph",
+            "editor",
+            "clearIntent"
+          ]
+        },
+        "paragraphId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "before": {
+          "oneOf": [
+            {
+              "$ref": "draft-data.schema.json#/$defs/paragraph"
+            },
+            {
+              "$ref": "draft-data.schema.json#/$defs/editor"
+            },
+            {
+              "type": "null"
+            },
+            {
+              "type": "boolean"
+            }
+          ]
+        },
+        "after": {
+          "oneOf": [
+            {
+              "$ref": "draft-data.schema.json#/$defs/paragraph"
+            },
+            {
+              "$ref": "draft-data.schema.json#/$defs/editor"
+            },
+            {
+              "type": "null"
+            },
+            {
+              "type": "boolean"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "ready",
+            "unchanged",
+            "blocked"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "mutationGroupId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "writeGeneration": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "target",
+        "before",
+        "after",
+        "status"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "target": {
+                "const": "paragraph"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "paragraphId"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "paragraphId"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "blocked"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason"
+            ]
+          }
+        }
+      ]
+    },
+    "receipt": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/applyReceipt"
+        },
+        {
+          "$ref": "#/$defs/undoReceipt"
+        }
+      ]
+    },
+    "applyReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "draftId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "scope": {
+          "$ref": "draft-data.schema.json#/$defs/scope"
+        },
+        "baseRevision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "resultRevision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "kind": {
+          "const": "confirm"
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/effect"
+              },
+              {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "ready",
+                      "unchanged"
+                    ]
+                  }
+                },
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "ready"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "mutationGroupId",
+                    "writeGeneration"
+                  ]
+                },
+                "else": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "mutationGroupId"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "writeGeneration"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "minItems": 1
+        },
+        "requestDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "draftId",
+        "scope",
+        "baseRevision",
+        "resultRevision",
+        "operationId",
+        "kind",
+        "effects",
+        "requestDigest"
+      ]
+    },
+    "undoReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "draftId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "scope": {
+          "$ref": "draft-data.schema.json#/$defs/scope"
+        },
+        "baseRevision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "resultRevision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "kind": {
+          "const": "undo"
+        },
+        "originalOperationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/effect"
+              },
+              {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "ready",
+                      "unchanged"
+                    ]
+                  }
+                },
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "ready"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "mutationGroupId",
+                    "writeGeneration"
+                  ]
+                },
+                "else": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "mutationGroupId"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "writeGeneration"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "minItems": 1
+        },
+        "requestDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "draftId",
+        "scope",
+        "baseRevision",
+        "resultRevision",
+        "operationId",
+        "kind",
+        "originalOperationId",
+        "effects",
+        "requestDigest"
+      ]
+    },
+    "preview": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "draftId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "scope": {
+              "$ref": "draft-data.schema.json#/$defs/scope"
+            },
+            "draftRevision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "confirmable": {
+              "const": false
+            },
+            "effects": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/effect"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "draftId",
+            "scope",
+            "draftRevision",
+            "confirmable",
+            "effects"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "draftId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "scope": {
+              "$ref": "draft-data.schema.json#/$defs/scope"
+            },
+            "draftRevision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "confirmable": {
+              "const": true
+            },
+            "previewId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "previewDigest": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "effects": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/effect"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "draftId",
+            "scope",
+            "draftRevision",
+            "confirmable",
+            "previewId",
+            "previewDigest",
+            "effects"
+          ]
+        }
+      ]
+    }
+  }
+}

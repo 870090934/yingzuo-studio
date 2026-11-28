@@ -1,0 +1,64 @@
+[
+  {
+    "id": "opaque",
+    "preservedUtf8": "ew0KICAic291cmNlSWQiOiAibGVnYWN5LXNvdXJjZSIsDQogICJwcm9tcHQiOiAiICDljp/nqL9cclxu56ys5LqM6KGM8J+SoSAgIiwNCiAgImlucHV0cyI6IHsNCiAgICAicmVjaXBlIjogZmFsc2UsDQogICAgInNvdXJjZSI6IHRydWUNCiAgfSwNCiAgInVua25vd25WZW5kb3JGaWVsZCI6IHsNCiAgICAicmV2aXNpb24iOiAiUjAxIiwNCiAgICAiaXRlbXMiOiBbDQogICAgICAi4oKpIiwNCiAgICAgIGZhbHNlLA0KICAgICAgMA0KICAgIF0NCiAgfQ0KfQ==",
+    "sha256": "509e9b31bd9d52f25093773455a0c1fa6e1835ecfb84ac400144d9fc5a503149",
+    "expectedRoundTrip": {
+      "sourceId": "legacy-source",
+      "prompt": "  原稿\r\n第二行💡  ",
+      "inputs": {
+        "recipe": false,
+        "source": true
+      },
+      "unknownVendorField": {
+        "revision": "R01",
+        "items": [
+          "₩",
+          false,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "id": "empty",
+    "preservedUtf8": "ew0KICAicHJvbXB0IjogIiIsDQogICJwcm9tcHRFZGl0ZWQiOiB0cnVlLA0KICAiaW5wdXRzIjogew0KICAgICJzb3VyY2UiOiBmYWxzZSwNCiAgICAicmVjaXBlIjogdHJ1ZSwNCiAgICAiaW5jbHVkZVBhbmVsUHJvbXB0IjogZmFsc2UNCiAgfSwNCiAgInByZXBhcmF0aW9uSm9icyI6IHsNCiAgICAid2hpdGUiOiAibGVnYWN5LWpvYiINCiAgfQ0KfQ==",
+    "sha256": "02dc873fd4e03206a999afae8b27897315d372db3f3d3ed27e683449863b097a",
+    "expectedRoundTrip": {
+      "prompt": "",
+      "promptEdited": true,
+      "inputs": {
+        "source": false,
+        "recipe": true,
+        "includePanelPrompt": false
+      },
+      "preparationJobs": {
+        "white": "legacy-job"
+      }
+    }
+  },
+  {
+    "id": "absent",
+    "preservedUtf8": "ew0KICAic291cmNlSWQiOiAibGVnYWN5LXNvdXJjZSIsDQogICJvdXRwdXRzIjogW10NCn0=",
+    "sha256": "a2f5f845de6ae14c2f0d27236977a145e8e72728668ab963f8e3702d5b8665a2",
+    "expectedRoundTrip": {
+      "sourceId": "legacy-source",
+      "outputs": []
+    }
+  },
+  {
+    "id": "historical",
+    "preservedUtf8": "ew0KICAic291cmNlSWQiOiAib2xkIiwNCiAgInByb21wdCI6ICLnlKjmiLfml6fmqKHmnb/lrp7pmYXmraPmlociLA0KICAicHJvbXB0U291cmNlSWQiOiAib2xkIiwNCiAgImlucHV0cyI6IHsNCiAgICAiZ2VuZXJhdGlvblJlY2lwZUlkIjogInJlbW92ZWQtdXNlci1yZWNpcGUiLA0KICAgICJyZWNpcGUiOiB0cnVlDQogIH0sDQogICJ1bmtub3duRmxhZyI6IG51bGwNCn0=",
+    "sha256": "c63fa1eaf61f1e904fc19c497662d3b25cb6926eb3f867639e6cb0be1c8b67f2",
+    "expectedRoundTrip": {
+      "sourceId": "old",
+      "prompt": "用户旧模板实际正文",
+      "promptSourceId": "old",
+      "inputs": {
+        "generationRecipeId": "removed-user-recipe",
+        "recipe": true
+      },
+      "unknownFlag": null
+    }
+  }
+]

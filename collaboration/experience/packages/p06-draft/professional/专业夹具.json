@@ -1,0 +1,1540 @@
+{
+  "fixtureVersion": 1,
+  "productRun": "NOT_RUN",
+  "synthetic": true,
+  "cases": [
+    {
+      "caseId": "P06-P01",
+      "label": "活动参数在编辑器显示与原参数段单次发射",
+      "input": {
+        "draftId": "synthetic-draft",
+        "draftRevision": 12,
+        "scope": {
+          "kind": "single"
+        },
+        "paragraphId": "p-subject",
+        "source": {
+          "kind": "professional",
+          "owner": "lighting",
+          "objectId": "fixture-active-light",
+          "version": "fixture-choice-r7",
+          "contributionKey": "lighting.CR.global"
+        },
+        "expectedRevision": 12,
+        "operationId": "op-P06-P01",
+        "operation": "freeze",
+        "initial": {
+          "parameter": "人物光比采用2:1。",
+          "projected": "人物光比采用2:1。"
+        },
+        "sourceEvidence": {
+          "kind": "professional",
+          "owner": "lighting",
+          "field": "CR",
+          "optionId": "CR02",
+          "revision": "fixture-choice-r7"
+        }
+      },
+      "expected": {
+        "state": "frozen",
+        "paragraphText": "人物光比采用2:1。",
+        "contributions": {
+          "parameter": 1,
+          "panel": 0
+        },
+        "occurrences": 1
+      }
+    },
+    {
+      "caseId": "P06-P02",
+      "label": "显式追加，仅正文发射",
+      "input": {
+        "draftId": "synthetic-draft",
+        "draftRevision": 12,
+        "scope": {
+          "kind": "single"
+        },
+        "paragraphId": "p-subject",
+        "source": {
+          "kind": "professional",
+          "owner": "lighting",
+          "objectId": "fixture-active-light",
+          "version": "fixture-choice-r7",
+          "contributionKey": "lighting.CR.global"
+        },
+        "expectedRevision": 12,
+        "operationId": "op-P06-P02",
+        "operation": "appendAndFreeze",
+        "initial": {
+          "parameter": "人物光比采用2:1。",
+          "manual": "左袖保留双层袖口。"
+        },
+        "sourceEvidence": {
+          "kind": "professional",
+          "owner": "lighting",
+          "field": "CR",
+          "optionId": "CR02",
+          "revision": "fixture-choice-r7"
+        }
+      },
+      "expected": {
+        "state": "frozen",
+        "paragraphText": "左袖保留双层袖口。\n\n人物光比采用2:1。",
+        "contributions": {
+          "parameter": 0,
+          "panel": 1
+        },
+        "occurrences": 1
+      }
+    },
+    {
+      "caseId": "P06-P03",
+      "label": "采用建议与 owner 后值同源",
+      "input": {
+        "draftId": "synthetic-draft",
+        "draftRevision": 12,
+        "scope": {
+          "kind": "single"
+        },
+        "paragraphId": "p-subject",
+        "source": {
+          "kind": "adoptedAdvice",
+          "owner": "lighting",
+          "objectId": "fixture-active-light",
+          "version": "fixture-choice-r7",
+          "contributionKey": "lighting.CR.global",
+          "receiptId": "g2-op-1"
+        },
+        "expectedRevision": 12,
+        "operationId": "op-P06-P03",
+        "operation": "freeze",
+        "initial": {
+          "parameter": "人物光比采用2:1。",
+          "receiptAfter": "人物光比采用2:1。",
+          "projection": "人物光比采用2:1。"
+        },
+        "sourceEvidence": {
+          "kind": "acceptedSuggestion",
+          "owner": "lighting",
+          "field": "CR",
+          "optionId": "CR02",
+          "receiptId": "g2-op-1"
+        }
+      },
+      "expected": {
+        "state": "frozen",
+        "paragraphText": "人物光比采用2:1。",
+        "contributions": {
+          "parameter": 1,
+          "suggestion": 0
+        },
+        "lineage": [
+          "lighting.CR",
+          "g2-op-1"
+        ]
+      }
+    },
+    {
+      "caseId": "P06-P04",
+      "label": "只有建议，未有收据",
+      "input": {
+        "draftId": "synthetic-draft",
+        "draftRevision": 12,
+        "scope": {
+          "kind": "single"
+        },
+        "paragraphId": "p-subject",
+        "source": {
+          "kind": "unknown"
+        },
+        "expectedRevision": 12,
+        "operationId": "op-P06-P04",
+        "operation": "receive",
+        "initial": {
+          "receiptExists": false,
+          "proposed": "人物光比采用2:1。",
+          "body": "左袖保留双层袖口。"
+        },
+        "sourceEvidence": {
+          "kind": "acceptedSuggestion",
+          "owner": "lighting",
+          "field": "CR",
+          "optionId": "CR02",
+          "receiptId": null
+        }
+      },
+      "expected": {
+        "state": "previewOnly",
+        "paragraphText": "左袖保留双层袖口。",
+        "contributions": {
+          "suggestion": 0
+        },
+        "draftRevision": 12
+      }
+    },
+    {
+      "caseId": "P06-P05",
+      "label": "缺失灯实例",
+      "input": {
+        "draftId": "synthetic-draft",
+        "draftRevision": 12,
+        "scope": {
+          "kind": "single"
+        },
+        "paragraphId": "p-subject",
+        "source": {
+          "kind": "unknown"
+        },
+        "expectedRevision": 12,
+        "operationId": "op-P06-P05",
+        "operation": "preview",
+        "initial": {
+          "field": "LH",
+          "instanceId": null,
+          "current": "左袖保留双层袖口。"
+        },
+        "sourceEvidence": {
+          "kind": "acceptedSuggestion",
+          "owner": "lighting",
+          "field": "LH",
+          "optionId": null,
+          "receiptId": null
+        }
+      },
+      "expected": {
+        "state": "blockedMapping",
+        "paragraphText": "左袖保留双层袖口。",
+        "contributions": {
+          "suggestion": 0
+        },
+        "draftRevision": 12
+      }
+    },
+    {
+      "caseId": "P06-P06",
+      "label": "配方与明确参与的补充正文",
+      "input": {
+        "draftId": "synthetic-draft",
+        "draftRevision": 12,
+        "scope": {
+          "kind": "single"
+        },
+        "paragraphId": "p-subject",
+        "source": {
+          "kind": "recipe",
+          "owner": "generation",
+          "objectId": "fixture-generation",
+          "version": 3,
+          "contributionKey": "recipe.scene"
+        },
+        "expectedRevision": 12,
+        "operationId": "op-P06-P06",
+        "operation": "freeze",
+        "initial": {
+          "participates": true,
+          "includePanelPrompt": true,
+          "recipe": "雨夜窗边",
+          "panel": "左袖保留双层袖口。"
+        },
+        "sourceEvidence": {
+          "kind": "quickRecipe",
+          "id": "fixture-generation",
+          "templateKind": "generation",
+          "version": 3
+        }
+      },
+      "expected": {
+        "state": "frozen",
+        "paragraphText": "左袖保留双层袖口。",
+        "contributions": {
+          "recipe": 1,
+          "panel": 1
+        },
+        "fragments": [
+          "雨夜窗边",
+          "左袖保留双层袖口。"
+        ]
+      }
+    },
+    {
+      "caseId": "P06-P07",
+      "label": "关闭附带主面板",
+      "input": {
+        "draftId": "synthetic-draft",
+        "draftRevision": 12,
+        "scope": {
+          "kind": "single"
+        },
+        "paragraphId": "p-subject",
+        "source": {
+          "kind": "recipe",
+          "owner": "generation",
+          "objectId": "fixture-generation",
+          "version": 3,
+          "contributionKey": "recipe.scene"
+        },
+        "expectedRevision": 12,
+        "operationId": "op-P06-P07",
+        "operation": "freeze",
+        "initial": {
+          "participates": true,
+          "includePanelPrompt": false,
+          "recipe": "雨夜窗边",
+          "panel": "左袖保留双层袖口。"
+        },
+        "sourceEvidence": {
+          "kind": "quickRecipe",
+          "id": "fixture-generation",
+          "templateKind": "generation",
+          "version": 3
+        }
+      },
+      "expected": {
+        "state": "frozen",
+        "paragraphText": "左袖保留双层袖口。",
+        "contributions": {
+          "recipe": 1,
+          "panel": 0
+        },
+        "fragments": [
+          "雨夜窗边"
+        ]
+      }
+    },
+    {
+      "caseId": "P06-P08",
+      "label": "移除配方参与，选项可恢复",
+      "input": {
+        "draftId": "synthetic-draft",
+        "draftRevision": 12,
+        "scope": {
+          "kind": "single"
+        },
+        "paragraphId": "p-subject",
+        "source": {
+          "kind": "recipe",
+          "owner": "generation",
+          "objectId": "fixture-generation",
+          "version": 3,
+          "contributionKey": "recipe.scene"
+        },
+        "expectedRevision": 12,
+        "operationId": "op-P06-P08",
+        "operation": "excludeRecipe",
+        "initial": {
+          "selectedVersion": 3,
+          "body": "左袖保留双层袖口。"
+        },
+        "sourceEvidence": {
+          "kind": "quickRecipe",
+          "id": "fixture-generation",
+          "templateKind": "generation",
+          "version": 3
+        }
+      },
+      "expected": {
+        "state": "excluded",
+        "paragraphText": "左袖保留双层袖口。",
+        "contributions": {
+          "recipe": 0
+        },
+        "selectedVersion": 3
+      }
+    },
+    {
+      "caseId": "P06-P09",
+      "label": "模板版本已变化",
+      "input": {
+        "draftId": "synthetic-draft",
+        "draftRevision": 12,
+        "scope": {
+          "kind": "single"
+        },
+        "paragraphId": "p-subject",
+        "source": {
+          "kind": "recipe",
+          "owner": "generation",
+          "objectId": "fixture-generation",
+          "version": 3,
+          "contributionKey": "recipe.scene"
+        },
+        "expectedRevision": 12,
+        "operationId": "op-P06-P09",
+        "operation": "confirm",
+        "initial": {
+          "currentVersion": 4,
+          "current": "左袖保留双层袖口。"
+        },
+        "sourceEvidence": {
+          "kind": "quickRecipe",
+          "id": "fixture-generation",
+          "templateKind": "generation",
+          "version": 3
+        }
+      },
+      "expected": {
+        "state": "stale",
+        "paragraphText": "左袖保留双层袖口。",
+        "contributions": {
+          "write": 0
+        },
+        "draftRevision": 12
+      }
+    },
+    {
+      "caseId": "P06-P10",
+      "label": "整体反推明确采用正确来源与结果版",
+      "input": {
+        "draftId": "synthetic-draft",
+        "draftRevision": 12,
+        "scope": {
+          "kind": "single"
+        },
+        "paragraphId": "p-subject",
+        "source": {
+          "kind": "reverse",
+          "owner": "overall",
+          "objectId": "out-R",
+          "version": 2,
+          "contributionKey": "body.reverse"
+        },
+        "expectedRevision": 12,
+        "operationId": "op-P06-P10",
+        "operation": "confirm",
+        "initial": {
+          "actualSource": "asset-A",
+          "validPreview": true,
+          "grants": [
+            "localPreview",
+            "parameterAdopt"
+          ],
+          "selectedText": "雨夜窗边",
+          "before": "左袖保留双层袖口。"
+        },
+        "sourceEvidence": {
+          "kind": "reverseOverall",
+          "outputId": "out-R",
+          "resultRevision": 2,
+          "sourceId": "asset-A"
+        }
+      },
+      "expected": {
+        "state": "applied",
+        "paragraphText": "雨夜窗边",
+        "contributions": {
+          "body": 1,
+          "rawResult": 0
+        },
+        "historyBefore": "左袖保留双层袖口。"
+      }
+    },
+    {
+      "caseId": "P06-P11",
+      "label": "换源拒绝旧反推",
+      "input": {
+        "draftId": "synthetic-draft",
+        "draftRevision": 12,
+        "scope": {
+          "kind": "single"
+        },
+        "paragraphId": "p-subject",
+        "source": {
+          "kind": "reverse",
+          "owner": "overall",
+          "objectId": "out-R",
+          "version": 2,
+          "contributionKey": "body.reverse"
+        },
+        "expectedRevision": 12,
+        "operationId": "op-P06-P11",
+        "operation": "confirm",
+        "initial": {
+          "actualSource": "asset-B",
+          "selectedText": "雨夜窗边",
+          "before": "左袖保留双层袖口。"
+        },
+        "sourceEvidence": {
+          "kind": "reverseOverall",
+          "outputId": "out-R",
+          "resultRevision": 2,
+          "sourceId": "asset-A"
+        }
+      },
+      "expected": {
+        "state": "stale",
+        "paragraphText": "左袖保留双层袖口。",
+        "contributions": {
+          "rawResult": 0
+        },
+        "draftRevision": 12
+      }
+    },
+    {
+      "caseId": "P06-P12",
+      "label": "手动清空后的晚到反推",
+      "input": {
+        "draftId": "synthetic-draft",
+        "draftRevision": 12,
+        "scope": {
+          "kind": "single"
+        },
+        "paragraphId": "p-subject",
+        "source": {
+          "kind": "unknown"
+        },
+        "expectedRevision": 12,
+        "operationId": "op-P06-P12",
+        "operation": "receive",
+        "initial": {
+          "promptEdited": true,
+          "body": "",
+          "selectedText": "雨夜窗边"
+        },
+        "sourceEvidence": {
+          "kind": "originalReverse",
+          "jobId": "job-late",
+          "sourceId": "asset-A"
+        }
+      },
+      "expected": {
+        "state": "previewOnly",
+        "paragraphText": "",
+        "contributions": {
+          "rawResult": 0
+        },
+        "draftRevision": 12
+      }
+    },
+    {
+      "caseId": "P06-P13",
+      "label": "加工图与三段追溯仅供查看",
+      "input": {
+        "draftId": "synthetic-draft",
+        "draftRevision": 12,
+        "scope": {
+          "kind": "single"
+        },
+        "paragraphId": "p-subject",
+        "source": {
+          "kind": "unknown"
+        },
+        "expectedRevision": 12,
+        "operationId": "op-P06-P13",
+        "operation": "inspect",
+        "initial": {
+          "imageId": "image-1",
+          "originalInstruction": "用线稿记录姿势",
+          "submittedPrompt": "绘制姿势",
+          "returnedDescription": "人物侧身",
+          "body": "左袖保留双层袖口。"
+        },
+        "sourceEvidence": {
+          "kind": "categoryResult",
+          "categoryId": "sketch",
+          "outputId": "out-I"
+        }
+      },
+      "expected": {
+        "state": "previewOnly",
+        "paragraphText": "左袖保留双层袖口。",
+        "contributions": {
+          "image": 0,
+          "instruction": 0,
+          "description": 0
+        }
+      }
+    },
+    {
+      "caseId": "P06-P14",
+      "label": "主题重编只改目标镜干净依赖段",
+      "input": {
+        "draftId": "synthetic-draft",
+        "draftRevision": 12,
+        "scope": {
+          "kind": "seriesShot",
+          "planId": "plan-1",
+          "planRevision": 2,
+          "shotId": "shot-B"
+        },
+        "paragraphId": "p-subject",
+        "source": {
+          "kind": "unknown"
+        },
+        "expectedRevision": 12,
+        "operationId": "op-P06-P14",
+        "operation": "recompile",
+        "initial": {
+          "old": "雨夜窗边",
+          "next": "清晨窗前",
+          "selected": [
+            "shot-B"
+          ],
+          "shots": {
+            "shot-A": "雨夜窗边",
+            "shot-B": "雨夜窗边"
+          },
+          "other": "左袖保留双层袖口。",
+          "frozen": "雨夜窗边"
+        },
+        "sourceEvidence": {
+          "kind": "seriesTheme",
+          "planId": "plan-1",
+          "revision": 2
+        }
+      },
+      "expected": {
+        "state": "updated",
+        "paragraphText": "清晨窗前",
+        "contributions": {
+          "shotBTheme": 1
+        },
+        "shotA": "雨夜窗边",
+        "other": "左袖保留双层袖口。",
+        "frozen": "雨夜窗边"
+      }
+    },
+    {
+      "caseId": "P06-P15",
+      "label": "主题差异保手改",
+      "input": {
+        "draftId": "synthetic-draft",
+        "draftRevision": 12,
+        "scope": {
+          "kind": "seriesShot",
+          "planId": "plan-1",
+          "planRevision": 2,
+          "shotId": "shot-B"
+        },
+        "paragraphId": "p-subject",
+        "source": {
+          "kind": "unknown"
+        },
+        "expectedRevision": 12,
+        "operationId": "op-P06-P15",
+        "operation": "recompile",
+        "initial": {
+          "old": "雨夜窗边",
+          "next": "清晨窗前",
+          "edited": true,
+          "current": "左袖保留双层袖口。"
+        },
+        "sourceEvidence": {
+          "kind": "seriesTheme",
+          "planId": "plan-1",
+          "revision": 2
+        }
+      },
+      "expected": {
+        "state": "difference",
+        "paragraphText": "左袖保留双层袖口。",
+        "contributions": {
+          "replacement": 0
+        },
+        "candidate": "清晨窗前"
+      }
+    },
+    {
+      "caseId": "P06-P16",
+      "label": "锁定主题段保留",
+      "input": {
+        "draftId": "synthetic-draft",
+        "draftRevision": 12,
+        "scope": {
+          "kind": "seriesShot",
+          "planId": "plan-1",
+          "planRevision": 2,
+          "shotId": "shot-B"
+        },
+        "paragraphId": "p-subject",
+        "source": {
+          "kind": "unknown"
+        },
+        "expectedRevision": 12,
+        "operationId": "op-P06-P16",
+        "operation": "recompile",
+        "initial": {
+          "old": "雨夜窗边",
+          "next": "清晨窗前",
+          "locked": true,
+          "current": "雨夜窗边",
+          "other": "左袖保留双层袖口。"
+        },
+        "sourceEvidence": {
+          "kind": "seriesTheme",
+          "planId": "plan-1",
+          "revision": 2
+        }
+      },
+      "expected": {
+        "state": "locked",
+        "paragraphText": "雨夜窗边",
+        "contributions": {
+          "replacement": 0
+        },
+        "other": "左袖保留双层袖口。"
+      }
+    },
+    {
+      "caseId": "P06-P17",
+      "label": "撤下唯一的干净自动段",
+      "input": {
+        "draftId": "synthetic-draft",
+        "draftRevision": 12,
+        "scope": {
+          "kind": "single"
+        },
+        "paragraphId": "p-subject",
+        "source": {
+          "kind": "professional",
+          "owner": "lighting",
+          "objectId": "fixture-active-light",
+          "version": "fixture-choice-r7",
+          "contributionKey": "lighting.CR.global"
+        },
+        "expectedRevision": 12,
+        "operationId": "op-P06-P17",
+        "operation": "remove",
+        "initial": {
+          "current": "人物光比采用2:1。",
+          "lastGenerated": "人物光比采用2:1。",
+          "other": "左袖保留双层袖口。"
+        },
+        "sourceEvidence": {
+          "kind": "professional",
+          "owner": "lighting",
+          "field": "CR",
+          "optionId": "CR02",
+          "revision": "fixture-choice-r7"
+        }
+      },
+      "expected": {
+        "state": "removed",
+        "paragraphText": null,
+        "contributions": {
+          "parameter": 0
+        },
+        "other": "左袖保留双层袖口。"
+      }
+    },
+    {
+      "caseId": "P06-P18",
+      "label": "移除后保手改和顺序",
+      "input": {
+        "draftId": "synthetic-draft",
+        "draftRevision": 12,
+        "scope": {
+          "kind": "single"
+        },
+        "paragraphId": "p-subject",
+        "source": {
+          "kind": "professional",
+          "owner": "lighting",
+          "objectId": "fixture-active-light",
+          "version": "fixture-choice-r7",
+          "contributionKey": "lighting.CR.global"
+        },
+        "expectedRevision": 12,
+        "operationId": "op-P06-P18",
+        "operation": "remove",
+        "initial": {
+          "current": "左袖保留双层袖口。",
+          "lastGenerated": "人物光比采用2:1。",
+          "order": [
+            "p-start",
+            "p-subject"
+          ]
+        },
+        "sourceEvidence": {
+          "kind": "professional",
+          "owner": "lighting",
+          "field": "CR",
+          "optionId": "CR02",
+          "revision": "fixture-choice-r7"
+        }
+      },
+      "expected": {
+        "state": "detached",
+        "paragraphText": "左袖保留双层袖口。",
+        "contributions": {
+          "parameter": 0,
+          "panel": 1
+        },
+        "order": [
+          "p-start",
+          "p-subject"
+        ]
+      }
+    },
+    {
+      "caseId": "P06-P19",
+      "label": "撤下来源但仍有现行等价 owner",
+      "input": {
+        "draftId": "synthetic-draft",
+        "draftRevision": 12,
+        "scope": {
+          "kind": "single"
+        },
+        "paragraphId": "p-subject",
+        "source": {
+          "kind": "adoptedAdvice",
+          "owner": "lighting",
+          "objectId": "fixture-active-light",
+          "version": "fixture-choice-r7",
+          "contributionKey": "lighting.CR.global",
+          "receiptId": "g2-op-1"
+        },
+        "expectedRevision": 12,
+        "operationId": "op-P06-P19",
+        "operation": "removeAttribution",
+        "initial": {
+          "current": "人物光比采用2:1。",
+          "activeOwner": "lighting.CR",
+          "lineage": [
+            "lighting.CR",
+            "g2-op-1"
+          ]
+        },
+        "sourceEvidence": {
+          "kind": "acceptedSuggestion",
+          "owner": "lighting",
+          "field": "CR",
+          "optionId": "CR02",
+          "receiptId": "g2-op-1"
+        }
+      },
+      "expected": {
+        "state": "retained",
+        "paragraphText": "人物光比采用2:1。",
+        "contributions": {
+          "parameter": 1,
+          "suggestion": 0
+        },
+        "lineage": [
+          "lighting.CR"
+        ]
+      }
+    },
+    {
+      "caseId": "P06-P20",
+      "label": "保护优先于当次覆盖",
+      "input": {
+        "draftId": "synthetic-draft",
+        "draftRevision": 12,
+        "scope": {
+          "kind": "single"
+        },
+        "paragraphId": "p-subject",
+        "source": {
+          "kind": "adoptedAdvice",
+          "owner": "lighting",
+          "objectId": "fixture-active-light",
+          "version": "fixture-choice-r7",
+          "contributionKey": "lighting.CR.global",
+          "receiptId": "g2-op-1"
+        },
+        "expectedRevision": 12,
+        "operationId": "op-P06-P20",
+        "operation": "confirm",
+        "initial": {
+          "current": "人物光比采用2:1。",
+          "locks": [
+            "lighting.CR"
+          ],
+          "proposed": "CR03"
+        },
+        "sourceEvidence": {
+          "kind": "acceptedSuggestion",
+          "owner": "lighting",
+          "field": "CR",
+          "optionId": "CR02",
+          "receiptId": "g2-op-1"
+        }
+      },
+      "expected": {
+        "state": "locked",
+        "paragraphText": "人物光比采用2:1。",
+        "contributions": {
+          "override": 0
+        },
+        "draftRevision": 12
+      }
+    },
+    {
+      "caseId": "P06-P21",
+      "label": "独立手写同文保留两处",
+      "input": {
+        "draftId": "synthetic-draft",
+        "draftRevision": 12,
+        "scope": {
+          "kind": "single"
+        },
+        "paragraphId": "p-subject",
+        "source": {
+          "kind": "professional",
+          "owner": "lighting",
+          "objectId": "fixture-active-light",
+          "version": "fixture-choice-r7",
+          "contributionKey": "lighting.CR.global"
+        },
+        "expectedRevision": 12,
+        "operationId": "op-P06-P21",
+        "operation": "freeze",
+        "initial": {
+          "confirmedIndependentManual": "人物光比采用2:1。",
+          "parameter": "人物光比采用2:1。"
+        },
+        "sourceEvidence": {
+          "kind": "professional",
+          "owner": "lighting",
+          "field": "CR",
+          "optionId": "CR02",
+          "revision": "fixture-choice-r7"
+        }
+      },
+      "expected": {
+        "state": "frozen",
+        "paragraphText": "人物光比采用2:1。",
+        "contributions": {
+          "manual": 1,
+          "parameter": 1
+        },
+        "occurrences": 2
+      }
+    },
+    {
+      "caseId": "P06-P22",
+      "label": "跨镜同值各一次",
+      "input": {
+        "draftId": "synthetic-draft",
+        "draftRevision": 12,
+        "scope": {
+          "kind": "seriesGlobal",
+          "planId": "plan-1",
+          "planRevision": 2
+        },
+        "paragraphId": "p-subject",
+        "source": {
+          "kind": "professional",
+          "owner": "lighting",
+          "objectId": "fixture-active-light",
+          "version": "fixture-choice-r7",
+          "contributionKey": "lighting.CR.global"
+        },
+        "expectedRevision": 12,
+        "operationId": "op-P06-P22",
+        "operation": "freezeShots",
+        "initial": {
+          "selected": [
+            "shot-A",
+            "shot-B"
+          ],
+          "each": "人物光比采用2:1。"
+        },
+        "sourceEvidence": {
+          "kind": "professional",
+          "owner": "lighting",
+          "field": "CR",
+          "optionId": "CR02",
+          "revision": "fixture-choice-r7"
+        }
+      },
+      "expected": {
+        "state": "frozen",
+        "paragraphText": "人物光比采用2:1。",
+        "contributions": {
+          "shotA": 1,
+          "shotB": 1
+        },
+        "shotOrder": [
+          "shot-A",
+          "shot-B"
+        ]
+      }
+    },
+    {
+      "caseId": "P06-P23",
+      "label": "同级同目标互斥",
+      "input": {
+        "draftId": "synthetic-draft",
+        "draftRevision": 12,
+        "scope": {
+          "kind": "single"
+        },
+        "paragraphId": "p-subject",
+        "source": {
+          "kind": "professional",
+          "owner": "lighting",
+          "objectId": "fixture-active-light",
+          "version": "fixture-choice-r7",
+          "contributionKey": "lighting.CR.global"
+        },
+        "expectedRevision": 12,
+        "operationId": "op-P06-P23",
+        "operation": "preview",
+        "initial": {
+          "level": "professional-or-manual",
+          "candidates": [
+            "CR01",
+            "CR02"
+          ],
+          "current": "左袖保留双层袖口。"
+        },
+        "sourceEvidence": {
+          "kind": "professional",
+          "owner": "lighting",
+          "field": "CR",
+          "optionId": "CR02",
+          "revision": "fixture-choice-r7"
+        }
+      },
+      "expected": {
+        "state": "requiresChoice",
+        "paragraphText": "左袖保留双层袖口。",
+        "contributions": {
+          "unresolved": 0
+        },
+        "draftRevision": 12
+      }
+    },
+    {
+      "caseId": "P06-P24",
+      "label": "原回执之后用户已改稿",
+      "input": {
+        "draftId": "synthetic-draft",
+        "draftRevision": 12,
+        "scope": {
+          "kind": "single"
+        },
+        "paragraphId": "p-subject",
+        "source": {
+          "kind": "reverse",
+          "owner": "overall",
+          "objectId": "out-R",
+          "version": 2,
+          "contributionKey": "body.reverse"
+        },
+        "expectedRevision": 12,
+        "operationId": "op-P06-P24",
+        "operation": "undo",
+        "initial": {
+          "receiptId": "reverse-applied",
+          "receiptAfter": "雨夜窗边",
+          "current": "左袖保留双层袖口。"
+        },
+        "sourceEvidence": {
+          "kind": "reverseOverall",
+          "outputId": "out-R",
+          "resultRevision": 2,
+          "sourceId": "asset-A"
+        }
+      },
+      "expected": {
+        "state": "stale",
+        "paragraphText": "左袖保留双层袖口。",
+        "contributions": {
+          "restore": 0
+        },
+        "draftRevision": 12
+      }
+    },
+    {
+      "caseId": "P06-P25",
+      "label": "同号同载荷，回读",
+      "input": {
+        "draftId": "synthetic-draft",
+        "draftRevision": 12,
+        "scope": {
+          "kind": "single"
+        },
+        "paragraphId": "p-subject",
+        "source": {
+          "kind": "adoptedAdvice",
+          "owner": "lighting",
+          "objectId": "fixture-active-light",
+          "version": "fixture-choice-r7",
+          "contributionKey": "lighting.CR.global",
+          "receiptId": "g2-op-1"
+        },
+        "expectedRevision": 12,
+        "operationId": "op-P06-P25",
+        "operation": "retry",
+        "initial": {
+          "storedOperationId": "op-P06-P25",
+          "samePayload": true,
+          "current": "人物光比采用2:1。"
+        },
+        "sourceEvidence": {
+          "kind": "acceptedSuggestion",
+          "owner": "lighting",
+          "field": "CR",
+          "optionId": "CR02",
+          "receiptId": "g2-op-1"
+        }
+      },
+      "expected": {
+        "state": "replayed",
+        "paragraphText": "人物光比采用2:1。",
+        "contributions": {
+          "parameter": 1,
+          "suggestion": 0
+        },
+        "newReceipts": 0,
+        "draftRevision": 12
+      }
+    },
+    {
+      "caseId": "P06-P26",
+      "label": "同号异载荷拒绝",
+      "input": {
+        "draftId": "synthetic-draft",
+        "draftRevision": 12,
+        "scope": {
+          "kind": "single"
+        },
+        "paragraphId": "p-subject",
+        "source": {
+          "kind": "adoptedAdvice",
+          "owner": "lighting",
+          "objectId": "fixture-active-light",
+          "version": "fixture-choice-r7",
+          "contributionKey": "lighting.CR.global",
+          "receiptId": "g2-op-1"
+        },
+        "expectedRevision": 12,
+        "operationId": "op-P06-P26",
+        "operation": "retry",
+        "initial": {
+          "storedOperationId": "op-P06-P26",
+          "samePayload": false,
+          "current": "人物光比采用2:1。"
+        },
+        "sourceEvidence": {
+          "kind": "acceptedSuggestion",
+          "owner": "lighting",
+          "field": "CR",
+          "optionId": "CR02",
+          "receiptId": "g2-op-1"
+        }
+      },
+      "expected": {
+        "state": "conflict",
+        "paragraphText": "人物光比采用2:1。",
+        "contributions": {
+          "newWrite": 0
+        },
+        "draftRevision": 12
+      }
+    },
+    {
+      "caseId": "P06-P27",
+      "label": "旧自由文无段落证据",
+      "input": {
+        "draftId": "synthetic-draft",
+        "draftRevision": 12,
+        "scope": {
+          "kind": "single"
+        },
+        "paragraphId": "p-subject",
+        "source": {
+          "kind": "unknown"
+        },
+        "expectedRevision": 12,
+        "operationId": "op-P06-P27",
+        "operation": "recompile",
+        "initial": {
+          "legacyBody": "  侧脸。\n留出窗棂。",
+          "provenance": null
+        },
+        "sourceEvidence": {
+          "kind": "professional",
+          "owner": "lighting",
+          "field": "CR",
+          "optionId": "CR02",
+          "revision": "fixture-choice-r7"
+        }
+      },
+      "expected": {
+        "state": "manualReview",
+        "paragraphText": "  侧脸。\n留出窗棂。",
+        "contributions": {
+          "replacement": 0
+        },
+        "draftRevision": 12
+      }
+    },
+    {
+      "caseId": "P06-P28",
+      "label": "局改唯一底图",
+      "input": {
+        "draftId": "synthetic-draft",
+        "draftRevision": 12,
+        "scope": {
+          "kind": "localEdit",
+          "creationId": "creation-7",
+          "baseAssetId": "base-7"
+        },
+        "paragraphId": "p-subject",
+        "source": {
+          "kind": "professional",
+          "owner": "lighting",
+          "objectId": "fixture-active-light",
+          "version": "fixture-choice-r7",
+          "contributionKey": "lighting.CR.global"
+        },
+        "expectedRevision": 12,
+        "operationId": "op-P06-P28",
+        "operation": "freezeEdit",
+        "initial": {
+          "baseCreation": "creation-7",
+          "modification": "只改发色",
+          "generationBlock": "人物光比采用2:1。",
+          "legacyRecipe": "雨夜窗边",
+          "referenceRoles": [
+            "modification"
+          ]
+        },
+        "sourceEvidence": {
+          "kind": "professional",
+          "owner": "lighting",
+          "field": "CR",
+          "optionId": "CR02",
+          "revision": "fixture-choice-r7"
+        }
+      },
+      "expected": {
+        "state": "frozen",
+        "paragraphText": "只改发色",
+        "contributions": {
+          "generationRecipe": 0,
+          "parameter": 0,
+          "editInstruction": 1
+        },
+        "baseCreations": [
+          "creation-7"
+        ],
+        "referenceRoles": [
+          "modification"
+        ]
+      }
+    },
+    {
+      "caseId": "P06-P29",
+      "label": "旧稿版本比较失败",
+      "input": {
+        "draftId": "synthetic-draft",
+        "draftRevision": 12,
+        "scope": {
+          "kind": "single"
+        },
+        "paragraphId": "p-subject",
+        "source": {
+          "kind": "professional",
+          "owner": "lighting",
+          "objectId": "fixture-active-light",
+          "version": "fixture-choice-r7",
+          "contributionKey": "lighting.CR.global"
+        },
+        "expectedRevision": 12,
+        "operationId": "op-P06-P29",
+        "operation": "confirm",
+        "initial": {
+          "actualDraftRevision": 13,
+          "current": "左袖保留双层袖口。"
+        },
+        "sourceEvidence": {
+          "kind": "professional",
+          "owner": "lighting",
+          "field": "CR",
+          "optionId": "CR02",
+          "revision": "fixture-choice-r7"
+        }
+      },
+      "expected": {
+        "state": "stale",
+        "paragraphText": "左袖保留双层袖口。",
+        "contributions": {
+          "write": 0
+        },
+        "draftRevision": 13
+      }
+    },
+    {
+      "caseId": "P06-P30",
+      "label": "历史任务不重编",
+      "input": {
+        "draftId": "synthetic-draft",
+        "draftRevision": 12,
+        "scope": {
+          "kind": "single"
+        },
+        "paragraphId": "p-subject",
+        "source": {
+          "kind": "recipe",
+          "owner": "generation",
+          "objectId": "fixture-generation",
+          "version": 3,
+          "contributionKey": "recipe.scene"
+        },
+        "expectedRevision": 12,
+        "operationId": "op-P06-P30",
+        "operation": "recompile",
+        "initial": {
+          "frozenText": "雨夜窗边",
+          "frozenVersion": 2,
+          "currentVersion": 3,
+          "newText": "清晨窗前"
+        },
+        "sourceEvidence": {
+          "kind": "quickRecipe",
+          "id": "fixture-generation",
+          "templateKind": "generation",
+          "version": 3
+        }
+      },
+      "expected": {
+        "state": "frozenHistory",
+        "paragraphText": "雨夜窗边",
+        "contributions": {
+          "recompiledHistory": 0
+        },
+        "frozenVersion": 2
+      }
+    },
+    {
+      "caseId": "P06-P31",
+      "label": "无法隔离受管贡献，暂缓冲突项冻结",
+      "input": {
+        "draftId": "synthetic-draft",
+        "draftRevision": 12,
+        "scope": {
+          "kind": "single"
+        },
+        "paragraphId": "p-subject",
+        "source": {
+          "kind": "professional",
+          "owner": "lighting",
+          "objectId": "fixture-active-light",
+          "version": "fixture-choice-r7",
+          "contributionKey": "lighting.CR.global"
+        },
+        "expectedRevision": 12,
+        "operationId": "op-P06-P31",
+        "operation": "freeze",
+        "initial": {
+          "activeOwnerText": "人物光比采用2:1。",
+          "manualReplacement": "左袖保留双层袖口。",
+          "ownerHasSafetyWrapper": true,
+          "isolatableContribution": false
+        },
+        "sourceEvidence": {
+          "kind": "professional",
+          "owner": "lighting",
+          "field": "CR",
+          "optionId": "CR02",
+          "revision": "fixture-choice-r7"
+        }
+      },
+      "expected": {
+        "state": "requiresOwnerReview",
+        "paragraphText": "左袖保留双层袖口。",
+        "contributions": {
+          "doubleEmission": 0
+        },
+        "newJobs": 0
+      }
+    },
+    {
+      "caseId": "P06-P32",
+      "label": "局部授权撤权，保留显示但不编译",
+      "input": {
+        "draftId": "synthetic-draft",
+        "draftRevision": 12,
+        "scope": {
+          "kind": "single"
+        },
+        "paragraphId": "p-subject",
+        "source": {
+          "kind": "professional",
+          "owner": "art_style",
+          "objectId": "fixture-art",
+          "version": 1,
+          "contributionKey": "art.hair-edge.hatching"
+        },
+        "expectedRevision": 12,
+        "operationId": "op-P06-P32",
+        "operation": "freeze",
+        "initial": {
+          "current": "发丝边缘采用石墨排线。",
+          "grantRevoked": true,
+          "locked": true
+        },
+        "sourceEvidence": {
+          "kind": "regional",
+          "owner": "art_style",
+          "characterId": "person-a",
+          "characterRevision": 1,
+          "cardId": "card-a",
+          "cardRevision": 2,
+          "leafId": "hair-edge",
+          "leafRevision": 3,
+          "operation": "translate",
+          "property": "hatching",
+          "optionId": "synthetic-hatch",
+          "channel": "generate",
+          "grantId": "synthetic-grant",
+          "grantRevision": 1
+        }
+      },
+      "expected": {
+        "state": "blockedForExecution",
+        "paragraphText": "发丝边缘采用石墨排线。",
+        "contributions": {
+          "regional": 0
+        },
+        "newJobs": 0
+      }
+    },
+    {
+      "caseId": "P06-P33",
+      "label": "同图不同草稿，结果归原稿历史",
+      "input": {
+        "draftId": "synthetic-draft",
+        "draftRevision": 12,
+        "scope": {
+          "kind": "single"
+        },
+        "paragraphId": "p-subject",
+        "source": {
+          "kind": "reverse",
+          "owner": "overall",
+          "objectId": "out-R",
+          "version": 2,
+          "contributionKey": "body.reverse"
+        },
+        "expectedRevision": 12,
+        "operationId": "op-P06-P33",
+        "operation": "receive",
+        "initial": {
+          "originDraftId": "synthetic-other",
+          "actualSource": "asset-A",
+          "current": "手改。"
+        },
+        "sourceEvidence": {
+          "kind": "reverseOverall",
+          "outputId": "out-R",
+          "resultRevision": 2,
+          "sourceId": "asset-A"
+        }
+      },
+      "expected": {
+        "state": "historyOnly",
+        "paragraphText": "手改。",
+        "contributions": {
+          "rawResult": 0
+        },
+        "draftRevision": 12
+      }
+    },
+    {
+      "caseId": "P06-P34",
+      "label": "按原操作撤销一次，保留其他段",
+      "input": {
+        "draftId": "synthetic-draft",
+        "draftRevision": 12,
+        "scope": {
+          "kind": "single"
+        },
+        "paragraphId": "p-subject",
+        "source": {
+          "kind": "reverse",
+          "owner": "overall",
+          "objectId": "out-R",
+          "version": 2,
+          "contributionKey": "body.reverse"
+        },
+        "expectedRevision": 12,
+        "operationId": "op-P06-P34",
+        "operation": "undo",
+        "initial": {
+          "receiptId": "rev-R",
+          "receiptAfter": "窗边侧身。",
+          "current": "窗边侧身。",
+          "receiptBefore": "原稿。",
+          "sameScope": true,
+          "activeGrant": true,
+          "unchangedAfter": true,
+          "other": "保留胸针。"
+        },
+        "sourceEvidence": {
+          "kind": "reverseOverall",
+          "outputId": "out-R",
+          "resultRevision": 2,
+          "sourceId": "asset-A"
+        }
+      },
+      "expected": {
+        "state": "restored",
+        "paragraphText": "原稿。",
+        "contributions": {
+          "restored": 1,
+          "rawResult": 0
+        },
+        "other": "保留胸针。",
+        "newUndoReceipts": 1
+      }
+    },
+    {
+      "caseId": "P06-P35",
+      "label": "明确排除正文后不经预算、冻结或出站再进入",
+      "input": {
+        "draftId": "synthetic-draft",
+        "draftRevision": 12,
+        "scope": {
+          "kind": "single"
+        },
+        "paragraphId": "p-subject",
+        "source": {
+          "kind": "recipe",
+          "owner": "generation",
+          "objectId": "fixture-generation",
+          "version": 3,
+          "contributionKey": "recipe.scene"
+        },
+        "expectedRevision": 12,
+        "operationId": "op-P06-P35",
+        "operation": "preflight",
+        "initial": {
+          "participates": true,
+          "includePanelPrompt": false,
+          "recipe": "有雨滴。",
+          "panel": "仅手写标记。",
+          "useExtraPrompt": true,
+          "extra": "保留双层袖口。"
+        },
+        "sourceEvidence": {
+          "kind": "quickRecipe",
+          "id": "fixture-generation",
+          "templateKind": "generation",
+          "version": 3
+        }
+      },
+      "expected": {
+        "state": "previewOnly",
+        "paragraphText": "仅手写标记。",
+        "contributions": {
+          "panel": 0,
+          "recipe": 1,
+          "extra": 1
+        },
+        "excludedFrom": [
+          "preview",
+          "budget",
+          "frozenText",
+          "controlledPayload"
+        ],
+        "submissions": 0
+      }
+    }
+  ],
+  "note": "input 是合成场景；scope、source 为 host/draft-data.schema.json 投影。sourceEvidence 是独审输入，不透传为 RPC；未采用建议、未知来源及尚无已登记来源的系列命题均不伪造写凭据。expected 为拟验合同。"
+}
