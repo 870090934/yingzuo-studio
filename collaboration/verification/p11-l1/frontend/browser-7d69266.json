@@ -1,0 +1,73 @@
+{
+  "baseline": "7d69266d3ef91f69202c357e263e1cb260e668a2",
+  "spec": "2238747f01465797f9586467369bffc606c18eee",
+  "version": "0.1.67.4",
+  "chromium": "148.0.7778.96",
+  "worker": "3c22310b93cf15347ea359edd267babe600d9884bfca669c6f985574a453fe3b",
+  "ui": "1d65d4c216a631791d7bcd925c9514df9a9ad59c8cbfb4d6ac8aaa4e800e88e2",
+  "requests": [],
+  "pageErrors": [],
+  "cases": {
+    "assets": {
+      "exactIds": [
+        "c56adb02-fc3c-425f-b6fa-fb6d9397f983",
+        "bfc96bb4-900a-4fe0-ab2e-040e3ca00e6b"
+      ],
+      "tags": [
+        "L1 标签甲",
+        "L1 标签乙"
+      ],
+      "collection": "L1 参考集合",
+      "idbHashes": [
+        "d990f838d73f8a6c443561bd886f537cd8e524a90f81646d415f7279d5076fc6",
+        "fc4bf9582c59ec50580a64719b8c2da3af33b584ef6546e693b27c5b7cd05667"
+      ],
+      "focusAndSearchRestored": true
+    },
+    "picker": {
+      "ordinaryExactId": "c56adb02-fc3c-425f-b6fa-fb6d9397f983",
+      "slots": {
+        "white": [
+          "72213aa1-f29e-4865-9b40-8280e4705a4c",
+          "c9424fb0-bd17-44b2-ae0f-037f93eb09d9"
+        ],
+        "decompose": "c9424fb0-bd17-44b2-ae0f-037f93eb09d9",
+        "sketch": "1a76b232-1d6c-4e5a-a87e-12f302ce821e"
+      },
+      "closedStagedBatchKeptDraft": true
+    },
+    "lateUpload": {
+      "id": "9bcd38e9-5e0a-4255-b69e-5852e5ebfe11",
+      "sha": "b8796ec8c04b87ba6735fe45d0e36bfa1bdda643190fa0ddab72898275d8710f",
+      "unchangedDraft": true
+    },
+    "conflict": {
+      "secondWindowSaved": true,
+      "firstWindowSaved": false,
+      "loadedLatest": true,
+      "originalSketch": "1a76b232-1d6c-4e5a-a87e-12f302ce821e"
+    },
+    "mixedOrdinary": {
+      "cancelNoWrites": true,
+      "removed": [
+        "bfc96bb4-900a-4fe0-ab2e-040e3ca00e6b"
+      ],
+      "kept": [
+        "c56adb02-fc3c-425f-b6fa-fb6d9397f983"
+      ],
+      "requests": [
+        {
+          "id": "c56adb02-fc3c-425f-b6fa-fb6d9397f983",
+          "ok": false
+        },
+        {
+          "id": "bfc96bb4-900a-4fe0-ab2e-040e3ca00e6b",
+          "ok": true
+        }
+      ],
+      "assetAndBlobReadback": true,
+      "restoredSameId": true
+    }
+  },
+  "result": "PASS"
+}
