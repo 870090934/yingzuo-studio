@@ -1,6 +1,7 @@
 import 'fake-indexeddb/auto';
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {strFromU8,strToU8,unzipSync,zipSync} from 'fflate';
 import {exportBackup,importBackup,readBackup} from '../src/background/backup';
 import {listColors,saveColor} from '../src/background/color-studio';
 import {Store} from '../src/background/store';
@@ -56,18 +57,30 @@ test('full backup preserves a replaced color-only recipe with independent subjec
    assert.equal(job.snapshot.prompt,'');assert.deepEqual(job.snapshot.inputs?.parameters,inputs.parameters);
   }
   assert.equal((await b.get('creations','result'))?.snapshot.prompt,'');
+  const assertInvalidBackup=async(patch:(manifest:Awaited<ReturnType<typeof readBackup>>['manifest'])=>void,message:RegExp)=>{
+   await assert.rejects(exportBackup(a,prefs),message);
+   const files=unzipSync(bytes);
+   const manifest=JSON.parse(strFromU8(files['manifest.json']));
+   patch(manifest);
+   files['manifest.json']=strToU8(JSON.stringify(manifest));
+   await assert.rejects(readBackup(zipSync(files)),message);
+  };
   for(const bad of [
    {...source,inputs:{...source.inputs!,parameters:undefined}},
    {...source,inputs:{...source.inputs!,source:false}},
    {...source,generationRecipe:{...source.generationRecipe!,photographicColor:row}},
    {...source,inputs:{...source.inputs!,parameters:[{...inputs.parameters[0],text:''}]}},
   ]){
-   await a.put('jobs',makeJob('invalid',bad));
-   await assert.rejects(readBackup(await exportBackup(a,prefs)),/配方快照无效|参数/);
+   const invalid=makeJob('invalid',bad);
+   await a.put('jobs',invalid);
+   await assertInvalidBackup(manifest=>{manifest.jobs.push(invalid);},/配方快照无效|参数/);
   }
   await a.remove('jobs','invalid');
-  await a.put('templates',{...t,instruction:'与色彩独立的明确场景'});
-  await assert.rejects(readBackup(await exportBackup(a,prefs)),/配方快照无效/);
+  const incompatible={...t,instruction:'与色彩独立的明确场景'};
+  await a.put('templates',incompatible);
+  await assertInvalidBackup(manifest=>{
+   manifest.templates=manifest.templates.map(item=>item.id===t.id?incompatible:item);
+  },/配方快照无效/);
   await a.put('templates',{...t,version:t.version+1,instruction:'后续版本修改后的场景'});
   assert.equal((await readBackup(await exportBackup(a,prefs))).manifest.creations[0].snapshot.prompt,'');
  }finally{await a.close();await b.close();}
