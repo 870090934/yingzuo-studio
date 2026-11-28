@@ -1,3 +1,4 @@
+import {replaceProfessionalLeaf} from './p06-professional';
 import {sourceProjection} from './p06-source-projection';
 import {recipeContribution,recipeForEmission} from './p06-recipe-source';
 import {makeSnapshot,makeStoryboardSnapshots} from '../shared/domain';
@@ -9,6 +10,7 @@ import {sha256} from '../shared/sha256';
 import type {CreateRequest,GenerationInputs} from '../shared/types';
 import {paragraphSourceRevision,type Ledger,type ParagraphOwner} from './look-draft';
 import {prepareBudget} from './prompt-budget';
+import type {SavedParameters} from '../shared/parameter-catalog';
 import type {Store} from './store';
 
 // Read-only composition: reuse the original owner sections, snapshot compiler and local channel budget.
@@ -55,7 +57,10 @@ export async function compileParagraphOutput(db:Store,doc:ParagraphEditor,scope:
    }
    if(version!==p.source.version)throw Error('SOURCE_STALE');
    if(p.currentText!==block.text){
-    throw Error('SOURCE_UNMAPPED');
+    const saved=(await db.get('meta','parameter-library:'+block.id))?.value as SavedParameters|undefined;
+    const replacement=p.manuallyEdited&&p.mapping?replaceProfessionalLeaf(block,p.currentText,scope,saved):undefined;
+    if(!replacement)throw Error('SOURCE_UNMAPPED');
+    parameters.push({...block,text:replacement});continue;
    }
   }
   parameters.push(block);
