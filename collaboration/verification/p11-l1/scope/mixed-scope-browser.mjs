@@ -5,7 +5,8 @@ import {createRequire} from 'node:module';
 import {dirname,join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
-const [proofPath,lab]=process.argv.slice(2);
+const [proofPath,lab,mode]=process.argv.slice(2);
+assert.ok(mode===undefined||mode==='--toolbar-only');
 assert.ok(proofPath&&lab&&process.env.CHROMIUM_PATH&&process.env.PLAYWRIGHT_CORE);
 const sha=data=>createHash('sha256').update(data).digest('hex');
 const proof=JSON.parse((await readFile(proofPath,'utf8')).replace(/^\uFEFF/u,''));
@@ -203,20 +204,67 @@ async function check(name,body,continueOnFailure=false){
 const only=(array,id)=>array.find(row=>row.id===id);
 const wire=value=>JSON.parse(JSON.stringify(value));
 
-try{
- const source=await launch('source'),{page}=source;
- const fixtureRows=fixture();
- await idb(page,fixtureRows,'seed');
- await page.reload();
- const stateBefore=await ok(page,'state');
- const initial={...stateBefore.draft,sourceId:'window-one',prompt:'L1 当前稿起点',inputs:{source:true,identity:false,recipe:false,
-  decompose:true,decomposeId:'draft-decompose',white:false,whiteId:'white-existing',sketch:false,sketchId:'sketch-existing'}};
- const firstDraft=await ok(page,'draft.save',{...initial,expectedDraft:stateBefore.draft});
- assert.equal(firstDraft.saved,true);
- // The ordinary source-change rule clears old derived slots. Set the fixture slots after choosing the source.
- const withSlots=await ok(page,'draft.save',{...firstDraft.draft,inputs:initial.inputs,expectedDraft:firstDraft.draft});
- assert.equal(withSlots.saved,true);
- assert.equal((await ok(page,'state')).draft.inputs.decomposeId,'draft-decompose');
+async function checkToolbar(source){
+ const {page}=source;
+ for(const ingress of ['file','paste','drop']){
+  await check('AR-P11-05-toolbar-'+ingress,async()=>{
+   await page.reload();
+   await nav(page,'工作台').click();
+   const peer=await open(source.context,source.origin);
+   const original=(await ok(peer,'state')).draft;
+   const beforeUpload=await idb(peer);
+   await gate(page,'asset.add');
+   const input=page.locator('.source-toolbar input[type=file]');
+   const png=await uploadPng(page,({file:'#a9c723',paste:'#a61660',drop:'#017c56'})[ingress]);
+   const name='L1 工具栏 '+ingress+'.png';
+   if(ingress==='file'){
+    await input.setInputFiles({name,mimeType:'image/png',buffer:png});
+   }else{
+    await page.evaluate(({name,bytes,ingress})=>{
+     const data=new DataTransfer();
+     data.items.add(new File([new Uint8Array(bytes)],name,{type:'image/png'}));
+     if(ingress==='paste'){
+      window.dispatchEvent(new ClipboardEvent('paste',{clipboardData:data,bubbles:true,cancelable:true}));
+     }else{
+      const target=document.querySelector('.experience-references,.creator-panel');
+      if(!target)throw Error('workbench sample drop area not found');
+      target.dispatchEvent(new DragEvent('drop',{dataTransfer:data,bubbles:true,cancelable:true}));
+     }
+    },{name,bytes:Array.from(png),ingress});
+   }
+   await page.waitForFunction(()=>window.l1Gate.completed);
+   const upload=(await gateState(page)).reply;
+   assert.equal(upload.ok,true,upload.error);
+   const sourceId=original.sourceId==='window-one'?'window-two':'window-one';
+   const winner=await ok(peer,'draft.save',{...original,sourceId,expectedDraft:original});
+   assert.equal(winner.saved,true);
+   await page.waitForFunction(id=>document.querySelector('.slot-source img')?.getAttribute('data-preview-asset')===id,sourceId);
+   const committed=await idb(peer);
+   const storage=await peer.evaluate(()=>chrome.storage.local.get(['draft','colorRevision','referenceDraftRevision']));
+   await page.evaluate(()=>window.l1Gate.release());
+   await page.waitForFunction(()=>!document.querySelector('.source-toolbar input[type=file]')?.disabled);
+   const observed=(await ok(peer,'state')).draft;
+   const after=await idb(peer);
+   const postStorage=await peer.evaluate(()=>chrome.storage.local.get(['draft','colorRevision','referenceDraftRevision']));
+   const attempt=(await gateState(page)).saves;
+   const evidence={ingress,originalSource:original.sourceId,winningSource:sourceId,winner:winner.draft,observed,
+    uploadId:upload.data.id,imageHash:only(committed.images,upload.data.id)?.blob,attempts:attempt,
+    samePersistence:JSON.stringify(storage)===JSON.stringify(postStorage),
+    changedTables:Object.keys(after).filter(name=>JSON.stringify(after[name])!==JSON.stringify(committed[name]))};
+   report.toolbarEvidence??={};report.toolbarEvidence[ingress]=evidence;
+   await peer.close();
+   assert.ok(evidence.imageHash);
+   assert.deepEqual(after.jobs,beforeUpload.jobs);
+   assert.deepEqual(observed,winner.draft);
+   assert.deepEqual(after,committed);assert.deepEqual(postStorage,storage);
+   assert.ok(attempt.every(step=>step.reply.data?.saved===false),'late toolbar upload may not save');
+   return evidence;
+  },true);
+ }
+}
+
+async function checkMixedScope(source){
+ const {page}=source;
  const first=await selectFormal(page,'formal-old','l1-first');
  const last=await selectFormal(page,'formal-now','l1-replace');
  assert.equal(last.receipt.previousSelection.assetId,first.receipt.selection.assetId);
@@ -396,6 +444,7 @@ try{
    const reset=await ok(peer,'draft.save',{...prior,inputs:{...stillSelected,white:false},expectedDraft:prior});
    assert.equal(reset.saved,true);
    const target=reset.draft;
+   const targeted=(await ok(peer,'state')).referenceDraftVersion;
    await page.reload();
    await nav(page,'工作台').click();
    await gate(page,'asset.add');
@@ -425,29 +474,53 @@ try{
     winner=restored;
    }
    const committed=await idb(peer);
-   const storedBefore=await peer.evaluate(()=>chrome.storage.local.get(['draft','colorRevision']));
+   const winningVersion=(await ok(peer,'state')).referenceDraftVersion;
+   if(targeted!==undefined){assert.ok(winningVersion);assert.notEqual(winningVersion,targeted);}
+   const storedBefore=await peer.evaluate(()=>chrome.storage.local.get(['draft','colorRevision','referenceDraftRevision']));
    await page.evaluate(()=>window.l1Gate.release());
    await page.waitForFunction(()=>{
     const current=document.querySelector('.reference-picker');
     return !current||current.getAttribute('aria-busy')==='false';
    });
-   const observed=(await ok(peer,'state')).draft,after=await idb(peer);
+   const finalState=await ok(peer,'state');
+   const observed=finalState.draft,after=await idb(peer);
    const attempt=(await gateState(page)).saves;
    const evidence={variant,originalDraft:target,authoritativeDraft:winner.draft,observedDraft:observed,
+    versions:{targeted,winning:winningVersion,observed:finalState.referenceDraftVersion},
     uploadId:upload.data.id,imageHash:only(after.images,upload.data.id)?.blob,attempts:attempt,
     changedTables:Object.keys(after).filter(name=>JSON.stringify(after[name])!==JSON.stringify(committed[name])),storedBefore,
-    storedAfter:await peer.evaluate(()=>chrome.storage.local.get(['draft','colorRevision']))};
+    storedAfter:await peer.evaluate(()=>chrome.storage.local.get(['draft','colorRevision','referenceDraftRevision']))};
    await peer.close();
    report.lateEvidence??={};report.lateEvidence[variant]=evidence;
    assert.deepEqual(observed,winner.draft,'late upload must preserve the draft committed by the other window');
    assert.deepEqual(evidence.changedTables,[]);
+   assert.equal(finalState.referenceDraftVersion,winningVersion);
    assert.deepEqual(evidence.storedAfter,evidence.storedBefore);
    assert.ok(attempt.every(step=>step.reply.data?.saved===false),'late operation may not save');
    return evidence;
   },true);
  }
+}
+
+try{
+ const source=await launch('source'),{page}=source;
+ const fixtureRows=fixture();
+ await idb(page,fixtureRows,'seed');
+ await page.reload();
+ const stateBefore=await ok(page,'state');
+ const initial={...stateBefore.draft,sourceId:'window-one',prompt:'L1 当前稿起点',inputs:{source:true,identity:false,recipe:false,
+  decompose:true,decomposeId:'draft-decompose',white:false,whiteId:'white-existing',sketch:false,sketchId:'sketch-existing'}};
+ const firstDraft=await ok(page,'draft.save',{...initial,expectedDraft:stateBefore.draft});
+ assert.equal(firstDraft.saved,true);
+ // The ordinary source-change rule clears old derived slots. Set the fixture slots after choosing the source.
+ const withSlots=await ok(page,'draft.save',{...firstDraft.draft,inputs:initial.inputs,expectedDraft:firstDraft.draft});
+ assert.equal(withSlots.saved,true);
+ assert.equal((await ok(page,'state')).draft.inputs.decomposeId,'draft-decompose');
+ if(mode==='--toolbar-only')await checkToolbar(source);
+ else await checkMixedScope(source);
  if(Object.values(report.checks).some(result=>!result.passed))process.exitCode=1;
  assert.ok(report.sessions.every(item=>!item.external.length&&!item.errors.length));
+
 }catch(error){report.failure=error.stack??String(error);process.exitCode=1;}
 finally{
  for(const context of contexts.reverse())await context.close();

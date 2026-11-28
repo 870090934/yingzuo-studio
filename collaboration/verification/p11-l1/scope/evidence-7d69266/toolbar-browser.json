@@ -1,0 +1,230 @@
+{
+  "commit": "7d69266d3ef91f69202c357e263e1cb260e668a2",
+  "oldFixture": {
+    "sha256": "3a27182c86419671e9ba0031e0be4a0f126cb615bd03b9fe8acfd5ab18251c09",
+    "planId": "2521e953-836f-40ab-9e73-93281adbc6d9",
+    "shotId": "db4a84c2-4c8a-41ed-bde8-1b4d633014b3"
+  },
+  "sessions": [
+    {
+      "stage": "source",
+      "chromium": "148.0.7778.96",
+      "worker": "3c22310b93cf15347ea359edd267babe600d9884bfca669c6f985574a453fe3b",
+      "ui": "1d65d4c216a631791d7bcd925c9514df9a9ad59c8cbfb4d6ac8aaa4e800e88e2",
+      "external": [],
+      "errors": []
+    }
+  ],
+  "checks": {
+    "AR-P11-05-toolbar-file": {
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    inputs: {\n      decompose: false,\n+     extraSourceIds: [\n+       '83b0a26e-7300-4acb-8f9d-d48961a02ddb'\n+     ],\n      identity: false,\n      recipe: false,\n      source: true,\n      white: false\n    },\n\n    at file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p11-l1/scope/mixed-scope-browser.mjs:258:11\n    at async check (file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p11-l1/scope/mixed-scope-browser.mjs:201:42)\n    at async checkToolbar (file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p11-l1/scope/mixed-scope-browser.mjs:210:3)\n    at async file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p11-l1/scope/mixed-scope-browser.mjs:513:29"
+    },
+    "AR-P11-05-toolbar-paste": {
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    inputs: {\n      decompose: false,\n      extraSourceIds: [\n        '83b0a26e-7300-4acb-8f9d-d48961a02ddb',\n+       'cbc86220-fd1f-4fbe-8554-8e1c41a547f8'\n      ],\n      identity: false,\n      recipe: false,\n      source: true,\n      white: false\n\n    at file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p11-l1/scope/mixed-scope-browser.mjs:258:11\n    at async check (file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p11-l1/scope/mixed-scope-browser.mjs:201:42)\n    at async checkToolbar (file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p11-l1/scope/mixed-scope-browser.mjs:210:3)\n    at async file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p11-l1/scope/mixed-scope-browser.mjs:513:29"
+    },
+    "AR-P11-05-toolbar-drop": {
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    inputs: {\n      decompose: false,\n      extraSourceIds: [\n        '83b0a26e-7300-4acb-8f9d-d48961a02ddb',\n        'cbc86220-fd1f-4fbe-8554-8e1c41a547f8',\n+       'b492b611-3051-4806-b110-250fefce40d4'\n      ],\n      identity: false,\n      recipe: false,\n      source: true,\n      white: false\n\n    at file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p11-l1/scope/mixed-scope-browser.mjs:258:11\n    at async check (file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p11-l1/scope/mixed-scope-browser.mjs:201:42)\n    at async checkToolbar (file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p11-l1/scope/mixed-scope-browser.mjs:210:3)\n    at async file:///D:/YingzuoStudio/worktrees/yingzuo-p11-asset-lifecycle/collaboration/verification/p11-l1/scope/mixed-scope-browser.mjs:513:29"
+    }
+  },
+  "toolbarEvidence": {
+    "file": {
+      "ingress": "file",
+      "originalSource": "window-one",
+      "winningSource": "window-two",
+      "winner": {
+        "inputs": {
+          "decompose": false,
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 当前稿起点",
+        "sourceId": "window-two"
+      },
+      "observed": {
+        "inputs": {
+          "decompose": false,
+          "extraSourceIds": [
+            "83b0a26e-7300-4acb-8f9d-d48961a02ddb"
+          ],
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 当前稿起点",
+        "sourceId": "window-two"
+      },
+      "uploadId": "83b0a26e-7300-4acb-8f9d-d48961a02ddb",
+      "imageHash": "d216eba3f68b1ba6dcc47f8c18bf9bcf4e353fd89401e36fdd8b5d2d82f33231",
+      "attempts": [
+        {
+          "sourceId": "window-two",
+          "expectedSourceId": "window-two",
+          "reply": {
+            "ok": true,
+            "data": {
+              "saved": true,
+              "draft": {
+                "inputs": {
+                  "decompose": false,
+                  "identity": false,
+                  "recipe": false,
+                  "source": true,
+                  "white": false,
+                  "extraSourceIds": [
+                    "83b0a26e-7300-4acb-8f9d-d48961a02ddb"
+                  ]
+                },
+                "prompt": "L1 当前稿起点",
+                "sourceId": "window-two"
+              },
+              "colorRevision": "0fc69a48-6841-4b0b-983d-fb5d69d4637f"
+            }
+          }
+        }
+      ],
+      "samePersistence": false,
+      "changedTables": []
+    },
+    "paste": {
+      "ingress": "paste",
+      "originalSource": "window-two",
+      "winningSource": "window-one",
+      "winner": {
+        "inputs": {
+          "decompose": false,
+          "extraSourceIds": [
+            "83b0a26e-7300-4acb-8f9d-d48961a02ddb"
+          ],
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 当前稿起点",
+        "sourceId": "window-one"
+      },
+      "observed": {
+        "inputs": {
+          "decompose": false,
+          "extraSourceIds": [
+            "83b0a26e-7300-4acb-8f9d-d48961a02ddb",
+            "cbc86220-fd1f-4fbe-8554-8e1c41a547f8"
+          ],
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 当前稿起点",
+        "sourceId": "window-one"
+      },
+      "uploadId": "cbc86220-fd1f-4fbe-8554-8e1c41a547f8",
+      "imageHash": "718e4ea16109d10d43176c08a7466baa9f23aad801a8ee62eee66b37c37ef078",
+      "attempts": [
+        {
+          "sourceId": "window-one",
+          "expectedSourceId": "window-one",
+          "reply": {
+            "ok": true,
+            "data": {
+              "saved": true,
+              "draft": {
+                "inputs": {
+                  "decompose": false,
+                  "extraSourceIds": [
+                    "83b0a26e-7300-4acb-8f9d-d48961a02ddb",
+                    "cbc86220-fd1f-4fbe-8554-8e1c41a547f8"
+                  ],
+                  "identity": false,
+                  "recipe": false,
+                  "source": true,
+                  "white": false
+                },
+                "prompt": "L1 当前稿起点",
+                "sourceId": "window-one"
+              },
+              "colorRevision": "7a200d97-6500-434c-83bc-f218672e184b"
+            }
+          }
+        }
+      ],
+      "samePersistence": false,
+      "changedTables": []
+    },
+    "drop": {
+      "ingress": "drop",
+      "originalSource": "window-one",
+      "winningSource": "window-two",
+      "winner": {
+        "inputs": {
+          "decompose": false,
+          "extraSourceIds": [
+            "83b0a26e-7300-4acb-8f9d-d48961a02ddb",
+            "cbc86220-fd1f-4fbe-8554-8e1c41a547f8"
+          ],
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 当前稿起点",
+        "sourceId": "window-two"
+      },
+      "observed": {
+        "inputs": {
+          "decompose": false,
+          "extraSourceIds": [
+            "83b0a26e-7300-4acb-8f9d-d48961a02ddb",
+            "cbc86220-fd1f-4fbe-8554-8e1c41a547f8",
+            "b492b611-3051-4806-b110-250fefce40d4"
+          ],
+          "identity": false,
+          "recipe": false,
+          "source": true,
+          "white": false
+        },
+        "prompt": "L1 当前稿起点",
+        "sourceId": "window-two"
+      },
+      "uploadId": "b492b611-3051-4806-b110-250fefce40d4",
+      "imageHash": "967d8eb2bc949366a3b20e8e57fb597d0cd896bd681d926ce03f6ed221b7b0ef",
+      "attempts": [
+        {
+          "sourceId": "window-two",
+          "expectedSourceId": "window-two",
+          "reply": {
+            "ok": true,
+            "data": {
+              "saved": true,
+              "draft": {
+                "inputs": {
+                  "decompose": false,
+                  "extraSourceIds": [
+                    "83b0a26e-7300-4acb-8f9d-d48961a02ddb",
+                    "cbc86220-fd1f-4fbe-8554-8e1c41a547f8",
+                    "b492b611-3051-4806-b110-250fefce40d4"
+                  ],
+                  "identity": false,
+                  "recipe": false,
+                  "source": true,
+                  "white": false
+                },
+                "prompt": "L1 当前稿起点",
+                "sourceId": "window-two"
+              },
+              "colorRevision": "f9c722a8-1d21-4ecb-9f0b-3ff3f66fa46a"
+            }
+          }
+        }
+      ],
+      "samePersistence": false,
+      "changedTables": []
+    }
+  }
+}
