@@ -14,7 +14,7 @@ export interface Output {
   text?:string;
   imageUrl?:string;
   trace?:ReturnType<typeof projectCategoryTrace>;
-  editedCopies?:{revision:number;text:string}[];
+  editedCopies?:{revision:number}[];
 }
 
 export interface RunReceipt {batchId:string;operationId:string}

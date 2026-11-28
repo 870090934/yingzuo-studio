@@ -2,6 +2,7 @@ import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import type {CategoryHistory,LegacyReverseHistory} from '../../shared/category-reverse-host';
 import {CATEGORY_GROUPS} from '../../shared/category-reverse-preview';
 import {Modal} from '../common';
+import {StructurePanel} from '../VisualAnalysis';
 import {CategoryOverallResult} from './CategoryOverallResult';
 import {CategoryOutputTrace} from './CategoryTraceView';
 import {categoryRequest,clearPending,newPreviewIntent,pendingOperations,runOperation,type Attempt,type AttemptTarget,type Batch,type Output,type RunPreview,type RunReceipt} from './client';
@@ -28,7 +29,8 @@ function latestAttempts(attempts:Attempt[]){
   return Array.from(new Map((Array.isArray(attempts)?attempts:[]).filter(Boolean).map(attempt=>[attempt.track,attempt])).values());
 }
 
-export function CategoryReverseRuns({sourceAssetId,view,refreshVersion,onChooseOutput,onDraftChanged}:{
+export function CategoryReverseRuns({prefs,sourceAssetId,view,refreshVersion,onChooseOutput,onDraftChanged}:{
+  prefs:import('../../shared/types').Preferences;
   sourceAssetId?:string;
   view:'category'|'overall';
   refreshVersion:number;
@@ -174,7 +176,7 @@ export function CategoryReverseRuns({sourceAssetId,view,refreshVersion,onChooseO
       <p>普通反推任务 {job.jobId} · <span>{job.recipe?.name??'原配方未记录'}</span> · {job.recipe?.revision===undefined?'版本未记录':'v'+job.recipe.revision} · 费用未记录</p>
       <pre className="prompt-record">{job.text??'正文未记录'}</pre>
       {job.sections.length>0&&<details><summary>原任务画面结构</summary>
-        {job.sections.map((s,i)=><p key={i}><strong>{s.label}</strong> {s.value}</p>)}
+        <StructurePanel analysis={{sections:job.sections,variant:job.variant}} prefs={prefs} notify={setProblem}/>
       </details>}
     </section>:<p>此来源暂无可读取的旧整体反推。</p>)}
     {view==='category'&&!visible.length&&<p>暂无分类结果。</p>}
@@ -223,7 +225,7 @@ export function CategoryReverseRuns({sourceAssetId,view,refreshVersion,onChooseO
             if(detailVersion.current!==token)throw Error('所选结果已变化');
             await navigator.clipboard.writeText(result.text);
           })}>复制分类正文</button></>}
-      {shown.categoryId!=='overall'&&<CategoryOutputTrace key={shown.outputId} output={shown} sourceAssetId={id}/>}
+      <CategoryOutputTrace key={shown.outputId} output={shown} sourceAssetId={id}/>
       {shown.categoryId!=='overall'&&opened&&onChooseOutput&&<button type="button" className="button small" disabled={busy}
         onClick={()=>onChooseOutput(opened)}>选择处置此结果</button>}
     </div>)}

@@ -1,4 +1,5 @@
 import {categoryIdentity,matchesCategoryIdentity} from '../shared/category-reverse-actions';
+import {historicalVisualJob} from './draft';
 import {digest as materialDigest} from './look-owners';
 import type {CategoryOutputGrant} from './category-reverse-actions';
 import {preparationPlan} from '../shared/preparation-snapshot';
@@ -22,6 +23,7 @@ type Grant='localPreview'|'catalogSave'|'currentReference'|'parameterAdopt'|'arc
 type TracePurpose='view'|'copy'|'save-with-asset';
 type TraceRights=Partial<Record<keyof CategoryTraceProjection['parts'],TracePurpose[]>>;
 export interface ClassifiedOutput {
+ overallVersioned?:true;
  outputId:string;outputRevision:1;childId:string;outputSetId:string;track:CategoryTrack;categoryId:string;
  sourceId:string;sourceRevision:string;sourceName:string;attemptSource:'offline-synthetic';
  grants:Grant[];grantRevision:number;attemptId:string;callId:string;trace:CategoryTraceProjection;
@@ -109,7 +111,7 @@ export class CategoryReverseHost {
     .map(row=>row.batch).sort((a,b)=>b.createdAt-a.createdAt);
   const jobs=withJobs?(await this.db.all('jobs')).filter(j=>j.kind==='reverse'&&j.status==='done'&&
     j.snapshot?.sourceId===sourceAssetId&&!j.snapshot.reverseMode&&!j.snapshot.professionalReverse)
-    .sort((a,b)=>b.updatedAt-a.updatedAt).map(j=>({
+    .sort((a,b)=>b.updatedAt-a.updatedAt).map(historicalVisualJob).map(j=>({
      jobId:j.id,sourceId:sourceAssetId,updatedAt:j.updatedAt,text:j.reversePrompt,
      recipe:j.snapshot.reverseTemplate?{name:j.snapshot.reverseTemplate.name,revision:j.snapshot.reverseTemplate.version}:undefined,
      sections:Array.isArray(j.analysis?.sections)?j.analysis.sections.filter(s=>s&&typeof s.label==='string'&&typeof s.value==='string'):[],
@@ -155,6 +157,12 @@ export class CategoryReverseHost {
     if(!allowed.includes(purpose))continue;
     if(permitsBodyTrace(output,grant,purpose))bodyPurposes.push(purpose);
    }
+  }
+  if(output.categoryId==='overall'&&output.track==='text'&&output.text&&permitsBodyTrace(output,grant,'view')){
+   const right=grant.overallRights?.find(r=>r.resultRevision===1);
+   if(grant.overallRights===undefined&&!output.overallVersioned||
+    right&&matchesCategoryIdentity(right.identity,output)&&right.recipeId===output.recipe?.id&&right.recipeRevision===output.recipe?.revision&&
+    right.digest===await materialDigest(output.text)&&right.purposes.includes('view'))bodyPurposes.push('view');
   }
   if(checks){
    const batchId=await this.read<string>('child',output.childId);
@@ -279,17 +287,21 @@ export class CategoryReverseHost {
     if(typeof createImageBitmap==='function'){const decoded=await createImageBitmap(result.image);decoded.close();}
     output.image=result.image;
    }
-   else if(call.categoryId==='overall'){const parsed=parseVisualResult(result.raw??'');if(!result.raw?.trim()||(!parsed&&call.instruction.includes(ANALYSIS_FORMAT)))throw Error('整体反推正文无效');output.text=parsed?.prompt??result.raw;output.recipe=frozen.recipe;}
+   else if(call.categoryId==='overall'){const parsed=parseVisualResult(result.raw??'');if(!result.raw?.trim()||(!parsed&&call.instruction.includes(ANALYSIS_FORMAT)))throw Error('整体反推正文无效');output.text=parsed?.prompt??result.raw;output.recipe=frozen.recipe;output.overallVersioned=true;}
    else {const parsed=validateCategoryText(call.categoryId,result.raw??'',{originalInstruction:call.instruction,submittedPrompt:result.submittedPrompt});output.text=parsed.text;output.observations=parsed.observations;}
   }catch(e){output=undefined;result={...result,state:'failed',error:e instanceof Error?e.message:'输出格式无效'};}
   const bodyRights=output?.track==='text'&&output.categoryId!=='overall'&&output.text?{
    identity:categoryIdentity(output),digest:await materialDigest(output.text),purposes:['view','copy','save-with-asset']
   }:undefined;
+  const overallRights=output?.categoryId==='overall'&&output.recipe&&output.text?[{
+   identity:categoryIdentity(output),resultRevision:1,recipeId:output.recipe.id,recipeRevision:output.recipe.revision,
+   digest:await materialDigest(output.text),purposes:['view','copy','save-copy','adopt']
+  }]:undefined;
   try{await this.change(batchId,row=>{const a=this.find(row,childId,attemptId);if(a.state!=='running'&&a.state!=='pendingCheck')throw new AttemptFinished();
    a.state=result.state;recordMeasurement(a,result);if(result.error)a.error=result.error;else delete a.error;if(output)a.outputId=output.outputId;
   },output?[{table:'meta',value:{id:key('output',output.outputId),value:output}},{table:'meta',value:{id:'category-reverse:grant:'+output.outputId,value:{
    outputId:output.outputId,outputRevision:output.outputRevision,sourceId:output.sourceId,sourceRevision:output.sourceRevision,
-   grantRevision:output.grantRevision,scopes:output.grants,...(bodyRights?{bodyRights}:{}),
+   grantRevision:output.grantRevision,scopes:output.grants,...(bodyRights?{bodyRights}:{}),...(overallRights?{overallRights}:{}),
    traceRights:Object.fromEntries(Object.keys(output.trace.parts).map(segment=>[segment,['view','copy','save-with-asset']]))}}}]:[]);}catch(error){if(!(error instanceof AttemptFinished))throw error;}
  }
  private find(row:BatchRecord,childId:string,attemptId:string){const a=row.batch.children.find(c=>c.childId===childId)?.attempts.find(a=>a.attemptId===attemptId);if(!a)throw Error('尝试不存在');return a;}
@@ -435,11 +447,11 @@ export class CategoryReverseHost {
     let imageUrl:string|undefined;if(record.image&&(!req.purpose||req.purpose==='view')){const reader=new FileReader();imageUrl=await new Promise<string>((resolve,reject)=>{reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(reader.error);reader.readAsDataURL(record.image!);});}
     if(req.identity&&!matchesCategoryIdentity(req.identity,record))throw Error('所选结果已变化');
     const trace=projectCategoryTrace(record.trace,record.outputId,record.outputRevision,purpose).map(part=>{
-     if(req.segment&&part.key!==req.segment||record.categoryId!=='overall'&&purpose==='copy'&&(!req.identity||!req.segment))return {...part,status:'restricted' as const,text:undefined};
+     if(req.segment&&part.key!==req.segment||purpose==='copy'&&(!req.identity||!req.segment))return {...part,status:'restricted' as const,text:undefined};
      return part;
     });
     await this.db.write(checks);
-    return {identity:categoryIdentity(record),text:!req.segment&&(!req.purpose||req.purpose==='view')&&(record.categoryId==='overall'||record.bodyPurposes.includes('view'))?record.text:undefined,imageUrl,outputId:record.outputId,outputRevision:record.outputRevision,categoryId:record.categoryId,sourceId:record.sourceId,sourceName:record.sourceName,recipe:record.recipe,trace};}
+    return {identity:categoryIdentity(record),text:!req.segment&&(!req.purpose||req.purpose==='view')&&record.bodyPurposes.includes('view')?record.text:undefined,imageUrl,outputId:record.outputId,outputRevision:record.outputRevision,categoryId:record.categoryId,sourceId:record.sourceId,sourceName:record.sourceName,recipe:record.recipe,trace};}
    default:throw Error('未知分类反推操作');
   }
  }

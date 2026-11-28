@@ -79,7 +79,7 @@ export function CategoryTraceView({initial,read,refreshWhileOpen=false}:{
 export function CategoryOutputTrace({output,sourceAssetId}:{output:Output;sourceAssetId:string}){
   return <CategoryTraceView initial={output.trace??projectCategoryTrace(null,output.outputId,output.outputRevision,'view')}
     read={async (purpose,segment)=>(await categoryRequest<Output>({
-      op:'output-read',outputId:output.outputId,outputRevision:output.outputRevision,sourceAssetId,purpose,segment,identity:output.categoryId==='overall'?undefined:output.identity,
+      op:'output-read',outputId:output.outputId,outputRevision:output.outputRevision,sourceAssetId,purpose,segment,identity:output.identity,
     })).trace}/>;
 }
 

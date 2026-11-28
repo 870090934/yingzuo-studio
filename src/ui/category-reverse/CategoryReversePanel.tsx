@@ -280,7 +280,7 @@ export function CategoryReversePanel({state,presetCategories=[],onDraftChanged,o
           <button type="button" className="button small" aria-pressed={view==='category'} onClick={()=>setView('category')}>分类素材</button>
           <button type="button" className="button small" aria-pressed={view==='overall'} onClick={()=>setView('overall')}>提示词结果</button>
         </div>
-        <CategoryReverseRuns key={JSON.stringify([source?.kind,sourceAsset?.id,view,signature])} sourceAssetId={sourceAsset?.id} view={view}
+        <CategoryReverseRuns prefs={state.prefs} key={JSON.stringify([source?.kind,sourceAsset?.id,view,signature])} sourceAssetId={sourceAsset?.id} view={view}
           refreshVersion={readVersion} onDraftChanged={onDraftChanged}
           onChooseOutput={item=>setActionOutputs(values=>values.some(value=>value.output.outputId===item.output.outputId)?values:[...values,item])}/>
       </section>

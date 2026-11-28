@@ -229,7 +229,7 @@ async function showColorStudio(sourceId?:string){
  const win=await chrome.windows.create({url:url.href,type:'popup',width:1230,height:840});if(win?.id!==undefined)await chrome.storage.session.set({colorStudioWindow:win.id,colorStudioTab:win.tabs?.[0]?.id,colorStudioIncoming:{sourceId,at:Date.now(),request:crypto.randomUUID()}});
 }
 const categoryReverseHost=new CategoryReverseHost(store,prefs,categoryReverseAdapter);
-const categoryOverall=new CategoryOverall(store,workbench,id=>categoryReverseHost.getOutput(id));
+const categoryOverall=new CategoryOverall(store,draftTargets,(id,checks)=>categoryReverseHost.getOutput(id,checks));
 const categoryActions=new CategoryReverseActions(workbench,(id,checks)=>categoryReverseHost.getOutput(id,checks));
 const referencePickers=new Map<string,{documentId:string;id:string}>();
 const referenceWindow=(sender:chrome.runtime.MessageSender)=>String(sender.tab?.id??'extension')+':'+String(sender.frameId??0);
@@ -358,10 +358,12 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
   }
   if(req.op==='query-operation'){
    const actions=await categoryActions.query(req.operationId,scope,req.sourceAssetId);if(actions)return actions;
-   const result=await categoryOverall.query(req.operationId);if(result)return result;
+   const result=await categoryOverall.query(req.operationId,req,document);if(result)return result;
   }
   const result=await categoryReverseHost.handle(req,String(sender.documentId??sender.tab?.id));
-  if(req.op==='output-read'&&(!req.purpose||req.purpose==='view')&&result&&'categoryId' in result&&result.categoryId==='overall')return {...result,editedCopies:await categoryOverall.edits(req.outputId)};
+  if(req.op==='output-read'&&!req.segment&&!req.purpose&&result&&'categoryId' in result&&result.categoryId==='overall'){
+   return {...result,editedCopies:await categoryOverall.listVersions(req.outputId)};
+  }
   return result;
  }
  if(m.op===professionalMixReviewOperation){

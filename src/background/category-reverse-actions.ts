@@ -9,7 +9,9 @@ import {applyCategoryFields,applyCategorySlot,assertCategorySlotWritable,categor
 import type {Store} from './store';
 
 export type {CategoryOutput,CategoryGrantScope} from './category-reverse-actions-targets';
-export type CategoryOutputGrant={outputId:string;outputRevision:number;sourceId:string;sourceRevision:string|number;grantRevision:number;scopes:CategoryGrantScope[];expiresAt?:number;revoked?:boolean;traceRights?:CategoryTraceRights;bodyRights?:{identity:CategoryOutputIdentity;digest:string;purposes:CategoryTracePurpose[]}};
+export type OverallPurpose='view'|'copy'|'save-copy'|'adopt';
+export interface OverallRight {identity:CategoryOutputIdentity;resultRevision:number;recipeId:string;recipeRevision:number;digest:string;purposes:OverallPurpose[]}
+export type CategoryOutputGrant={overallRights?:OverallRight[];outputId:string;outputRevision:number;sourceId:string;sourceRevision:string|number;grantRevision:number;scopes:CategoryGrantScope[];expiresAt?:number;revoked?:boolean;traceRights?:CategoryTraceRights;bodyRights?:{identity:CategoryOutputIdentity;digest:string;purposes:CategoryTracePurpose[]}};
 export const categoryGrantId=(id:string)=>'category-reverse:grant:'+id;
 export const categoryCatalogPrefix='category-reverse:material:';
 const operationKey=(id:string)=>'category-reverse:operation:'+id;
