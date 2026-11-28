@@ -1,5 +1,7 @@
 import {canViewCategoryMaterialAsset,type CategoryImageMeta} from './category-reverse-actions';
 import {dataUrl} from './images';
+import {isClassifiedAsset} from '../shared/category-reverse-actions';
+import type {AssetMeta} from '../shared/types';
 import type {Store} from './store';
 
 type ImagePurpose='thumbnail'|'preview'|'download'|'color-source';
@@ -31,6 +33,22 @@ export async function readAssetImage(db:Store,id:string,purpose:ImagePurpose):Pr
  if(current.createdAt!==asset.createdAt||current.deletedAt!==asset.deletedAt||
     oldMarker?.key!==newMarker?.key||oldMarker?.referenceOnly!==newMarker?.referenceOnly)throw unavailable();
  return {url};
+}
+
+/** Add to the draft transaction for the IDs introduced or enabled by an ordinary reference action. */
+export function guardOrdinaryReferenceAssets(ids:readonly string[]):Parameters<Store['write']>[0]{
+ const guards:Parameters<Store['write']>[0]=[];
+ const missing=()=>Error('这张参考图已不可用，请重新选择');
+ for(const id of new Set(ids)){
+  if(typeof id!=='string'||!id.trim())throw missing();
+  guards.push({table:'assets',id,update:(row:AssetMeta|undefined)=>{
+   if(!row||row.deletedAt)throw missing();
+   if(isClassifiedAsset(row))throw Error('分类素材须通过已授权的分类结果采用，请重新选择');
+  }},{table:'images',id,update:(row:{blob:Blob}|undefined)=>{
+   if(!row?.blob?.size)throw missing();
+  }});
+ }
+ return guards;
 }
 
 /** Apply metadata edits to the latest rows. In particular, never recreate an asset already purged. */

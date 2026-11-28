@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {readAssetImage,updateAssetMetadata} from '../src/background/asset-access';
+import {guardOrdinaryReferenceAssets,readAssetImage,updateAssetMetadata} from '../src/background/asset-access';
 import {saveCharacterWithSources} from '../src/background/character-source-write';
 import {prepareAssetPurge} from '../src/background/asset-retention';
 import {categoryGrantId,categoryMaterialKey,type CategoryImageMeta,type CategoryMaterial,type CategoryOutputGrant} from '../src/background/category-reverse-actions';
@@ -118,4 +118,35 @@ test('card saves keep old sources and cannot add a classified image or persist a
  await db.write(await prepareAssetPurge(db,identity.id,{prefs:DEFAULT_PREFS}));
  await assert.rejects(saveCharacterWithSources(db,card.id,card.sourceIds,()=>card),/源照片不存在/);
  assert.equal(await db.get('cards',card.id),undefined);
+});
+
+test('ordinary draft reference guards reject a mixed selection even when the classified member has preview and reference grants',async t=>{
+ const db=await sandbox();t.after(()=>db.close());await classify(db);
+ const pending={table:'meta' as const,value:{id:'fixture-draft',value:{ids:[source.id,category.id]}}};
+ const draftWrite=[pending,...guardOrdinaryReferenceAssets([source.id,category.id,source.id])];
+ await assert.rejects(db.write(draftWrite),/分类素材须通过已授权的分类结果采用/);
+ assert.equal(await db.get('meta','fixture-draft'),undefined);
+ assert.equal(await (await db.get('images',category.id))?.blob.text(),'original');
+ await db.write([pending,...guardOrdinaryReferenceAssets([source.id])]);
+ assert.deepEqual(await db.get('meta','fixture-draft'),pending.value);
+});
+
+test('ordinary reference guards recheck current classification, recycle state and image bytes at commit',async t=>{
+ const name=crypto.randomUUID(),db=new Store(name),peer=new Store(name);
+ t.after(()=>Promise.all([db.close(),peer.close()]));
+ await db.saveAsset(source);
+ const guards=guardOrdinaryReferenceAssets([source.id]);
+ const pending={table:'meta' as const,value:{id:'fixture-draft',value:source.id}};
+ await peer.saveAsset({...source,categoryReverseMaterial:marker} as Asset&CategoryImageMeta);
+ await assert.rejects(db.write([pending,...guards]),/分类素材须通过已授权的分类结果采用/);
+ assert.equal(await db.get('meta','fixture-draft'),undefined);
+ await peer.saveAsset({...source,deletedAt:12});
+ await assert.rejects(db.write([pending,...guards]),/参考图已不可用/);
+ assert.equal(await db.get('meta','fixture-draft'),undefined);
+ await peer.saveAsset(source);await peer.remove('images',source.id);
+ await assert.rejects(db.write([pending,...guards]),/参考图已不可用/);
+ assert.equal(await db.get('meta','fixture-draft'),undefined);
+ await peer.saveAsset(source);
+ await db.write([pending,...guards]);
+ assert.deepEqual(await db.get('meta','fixture-draft'),pending.value);
 });
