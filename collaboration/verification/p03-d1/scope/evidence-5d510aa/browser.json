@@ -1,0 +1,132 @@
+{
+  "commit": "5d510aa1747f7a16e6bfc72ec71a39c7caeffd12",
+  "mode": "offline-fixture",
+  "unit": "本地合成单位",
+  "sessions": [
+    {
+      "stage": "p03-d1",
+      "chromium": "148.0.7778.96",
+      "worker": "c4254cbb5d2853468570e4cdebbf6e55fe8f50c30dc6fe99c7a345255f3d2878",
+      "ui": "76ee4e35bf6004c4de6cd48c555e29cad18ba6f5d7a2a9a6adbd236a6d8bcbac",
+      "external": [],
+      "errors": []
+    }
+  ],
+  "checks": {
+    "D1-01-two-original-jobs-and-other-source-only-read": {
+      "passed": true,
+      "a": "190e739f-ebf6-4364-9ab9-1ed6d9d516e0",
+      "b": "e9abdcb5-4136-4175-aa46-c6e686660061",
+      "originalJobs": [
+        "d1-legacy-ordered",
+        "d1-legacy-unknown",
+        "d1-legacy-other"
+      ],
+      "durableWrites": 0
+    },
+    "D1-02-old-structure-order-selection-and-dedup": {
+      "passed": true,
+      "job": "d1-legacy-ordered",
+      "originalOrder": [
+        "记录的构图",
+        "记录的光影"
+      ],
+      "notes": [
+        [
+          "记录的构图",
+          "合成窗边站姿"
+        ],
+        [
+          "记录的光影",
+          "窗光从右进入。"
+        ]
+      ],
+      "ordinaryJobsUnchanged": true
+    },
+    "D1-03-read-enlarge-and-save-copies-do-not-adopt": {
+      "passed": true,
+      "firstBatch": "48e16cf9-d737-4147-85c8-e9c3c2cb1c5c",
+      "otherBatch": "5b45b037-46c3-42a4-88b0-14cc426b42ce",
+      "originalHash": "25385c8175bf62d868ef7e1cbbc204832fd10258c59109e3fd6f4593c8de1636",
+      "copyHashes": [
+        "4471de9c7e699175a0f7e4c057bba71886fc58cc2d4c480cc14d8a04337d305f",
+        "2e0767ad2170231b0fdf60bbd27cc46c4c6677a4e3328050f075101002164fb0"
+      ],
+      "originalUnchanged": true,
+      "workbenchWrites": 0
+    },
+    "D1-04-late-preview-is-not-shown-for-another-version": {
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: v2 的迟到预览不能显示在已改选的 v3 正文下\n\ntrue !== false\n\n    at file:///D:/YingzuoStudio/worktrees/yingzuo-p03-d1-overall/collaboration/verification/p03-d1/scope/p03-d1-browser.mjs:427:11\n    at async verify (file:///D:/YingzuoStudio/worktrees/yingzuo-p03-d1-overall/collaboration/verification/p03-d1/scope/p03-d1-browser.mjs:100:42)\n    at async lateVersion (file:///D:/YingzuoStudio/worktrees/yingzuo-p03-d1-overall/collaboration/verification/p03-d1/scope/p03-d1-browser.mjs:409:2)\n    at async file:///D:/YingzuoStudio/worktrees/yingzuo-p03-d1-overall/collaboration/verification/p03-d1/scope/p03-d1-browser.mjs:489:18"
+    },
+    "D1-05-old-original-receipt-is-not-exposed-to-another-source": {
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: 另一来源不能查回含原稿前后值的回执\n    at file:///D:/YingzuoStudio/worktrees/yingzuo-p03-d1-overall/collaboration/verification/p03-d1/scope/p03-d1-browser.mjs:455:11\n    at async verify (file:///D:/YingzuoStudio/worktrees/yingzuo-p03-d1-overall/collaboration/verification/p03-d1/scope/p03-d1-browser.mjs:100:42)\n    at async legacyRecovery (file:///D:/YingzuoStudio/worktrees/yingzuo-p03-d1-overall/collaboration/verification/p03-d1/scope/p03-d1-browser.mjs:436:2)\n    at async file:///D:/YingzuoStudio/worktrees/yingzuo-p03-d1-overall/collaboration/verification/p03-d1/scope/p03-d1-browser.mjs:489:48"
+    }
+  },
+  "outputs": {
+    "one": {
+      "batchId": "48e16cf9-d737-4147-85c8-e9c3c2cb1c5c",
+      "sourceId": "190e739f-ebf6-4364-9ab9-1ed6d9d516e0",
+      "childId": "fcf091cd-29e5-4306-8f5b-2d471cd6a0d9",
+      "outputSetId": "995ab95d-b5cf-4677-b8b6-d5a50a297250",
+      "outputId": "ba816e91-36a7-4013-9caf-c65ee5a00cf1",
+      "outputRevision": 1,
+      "attemptId": "7a71eaf9-51f7-482d-883f-c877d384e9b9",
+      "callId": "5c0ab2b1-d87d-43e5-8780-738cda009e7b",
+      "track": "text",
+      "recipe": {
+        "recipeId": "reverse-photo",
+        "revision": 1,
+        "variables": {}
+      }
+    },
+    "two": {
+      "batchId": "5b45b037-46c3-42a4-88b0-14cc426b42ce",
+      "sourceId": "190e739f-ebf6-4364-9ab9-1ed6d9d516e0",
+      "childId": "4d8a894a-2edf-4422-9e02-7555db0d658b",
+      "outputSetId": "0b58fbc3-a2b9-4682-95af-b7cb32f8c2f1",
+      "outputId": "f44aeb8c-9485-44eb-a40f-f99db752fd12",
+      "outputRevision": 1,
+      "attemptId": "778afefb-a409-4f74-90e6-2ce9fb574691",
+      "callId": "c1915d14-8bfb-4ce1-8392-6feeb0137a59",
+      "track": "text",
+      "recipe": {
+        "recipeId": "reverse-photo",
+        "revision": 1,
+        "variables": {}
+      }
+    }
+  },
+  "lateVersion": {
+    "request": {
+      "op": "preview-apply-overall",
+      "outputId": "ba816e91-36a7-4013-9caf-c65ee5a00cf1",
+      "resultRevision": 2
+    },
+    "selected": "3",
+    "wrongDialog": true,
+    "durableWrites": 0
+  },
+  "legacyRecovery": {
+    "operationId": "c2ee9531-b09f-417c-8346-b020f2e15f57",
+    "requestedSource": "190e739f-ebf6-4364-9ab9-1ed6d9d516e0",
+    "wrongSource": "e9abdcb5-4136-4175-aa46-c6e686660061",
+    "wrong": {
+      "ok": true,
+      "data": {
+        "receiptId": "e4375428-dd64-4c82-baa8-e5f9cc32b4f5",
+        "operationId": "c2ee9531-b09f-417c-8346-b020f2e15f57",
+        "outputId": "f44aeb8c-9485-44eb-a40f-f99db752fd12",
+        "resultRevision": 1,
+        "creationKey": "663aedb6-ce3b-40bd-b3a7-c4c7c3785e68",
+        "epoch": "1c7d949a-e02b-47ee-a01e-47dc6eb80632",
+        "revision": 1,
+        "before": "",
+        "after": "单图合成验收，人物面向窗边。",
+        "changed": true
+      }
+    },
+    "readWasOnly": true
+  }
+}
