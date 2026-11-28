@@ -3,7 +3,7 @@ import type {Template} from '../shared/types';
 import {photographyLibraries,validateSavedParameters,type SavedParameters} from '../shared/parameter-catalog';
 import {effective,type Choice,type Fields} from '../shared/configurator';
 import {retainLockedFields} from '../shared/parameter-locks';
-import {effectiveBlocks,lookDraftId,type Ledger} from './look-draft';
+import {advanceLedgerRevision,effectiveBlocks,lookDraftId,type Ledger} from './look-draft';
 import {compileOwner,recoverChoice} from './look-owners';
 import type {AgentAuthority,AgentPlan,AgentTransactions,DiffRow,Edit,MappedOwner,PlanApproval,
  DirectorUndoReceipt,DirectorUndoTransactions,TransactionPreview,TransactionReceipt,TxReason,TxResult} from '../shared/global-agent-g2';
@@ -100,7 +100,8 @@ function stage(records:Records,edits:readonly Edit[],excluded:readonly string[],
   const next={...record,version:record.version+1,config:{...record.config,choice:editor,preset:''}};
   validateSavedParameters(next);updates.push(next);
  }
- draft.draft.inputs={...(draft.draft.inputs??draft.prefs.quick.inputs)!,parameters:blocks};draft.revision++;
+ draft.draft.inputs={...(draft.draft.inputs??draft.prefs.quick.inputs)!,parameters:blocks};
+ advanceLedgerRevision(old,draft);
  const preview:TransactionPreview={token,creationKey:auth.creationKey,planId:auth.plan.id,planRevision:auth.plan.revision,draftRevision:old.revision,
   rows,excluded:[...excluded],warnings:[...warnings]};
  return {preview,draft,updates};
@@ -220,7 +221,8 @@ export function createAgentTransactions(db:IDBDatabase,getAuthority:()=>AgentAut
     const draft=structuredClone(current.draft);
     if(point.before.draft.draft.inputs===undefined)delete draft.draft.inputs;
     else draft.draft.inputs=point.before.draft.draft.inputs;
-    draft.prefs.quick.ratio=point.before.draft.prefs.quick.ratio;draft.revision++;
+    draft.prefs.quick.ratio=point.before.draft.prefs.quick.ratio;
+    advanceLedgerRevision(current.draft,draft);
     for(const [id,saved] of point.before.owners){
      const now=current.owners.get(id)!;
      await request(store.put({id:ownerKey(id),value:{...now,config:saved.config,version:now.version+1}}));

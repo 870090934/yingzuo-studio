@@ -42,6 +42,10 @@ test('GA16/20 omitted unsupported owner stays untouched; an included unsupported
  const preview=unwrap(await h.preview(plan,['remote','contrast']));const op={token:preview.token,operationId:'subset'};
  f.approve(op);assert.deepEqual(unwrap(await h.apply(op)).excluded,['remote','contrast']);
  assert.equal((await read<SavedParameters>(f,lk)).version,2);
+ assert.deepEqual((await read<Ledger>(f,lookDraftId)).paragraphSourceWrites,{revision:4,lighting:3,camera_variation:4});
+ const undo={token:unwrap(await h.previewUndo(op.operationId)).token,operationId:'undo-subset'};
+ f.approve(undo);unwrap(await h.undo(op.operationId,undo));
+ assert.deepEqual((await read<Ledger>(f,lookDraftId)).paragraphSourceWrites,{revision:5,lighting:3,camera_variation:5});
 });
 test('GA17/19 all targets and authorization rechecked at commit, reject without overwriting another window',async()=>{
  const f=await createG2Fixture(),h=f.host(),p=unwrap(await h.preview(f.plan));
@@ -125,7 +129,8 @@ test('director undo restores exactly the approved batch with new revisions and a
  f.approve(approval);const undone=unwrap(await h.undo(apply.operationId,approval));
  assert.deepEqual(unwrap(await h.checkUndo(approval.operationId)),undone);
  assert.deepEqual(unwrap(await h.undo(apply.operationId,approval)),undone);
- const draft=await read<Ledger>(f,lookDraftId);assert.deepEqual(draft,{...oldDraft,revision:oldDraft.revision+2});
+ const draft=await read<Ledger>(f,lookDraftId);assert.deepEqual(draft,{...oldDraft,revision:oldDraft.revision+2,
+  paragraphSourceWrites:{revision:oldDraft.revision+2,lighting:oldDraft.revision+2,camera_variation:oldDraft.revision+2}});
  for(const [key,old] of [[ck,oldCamera],[lk,oldLighting]] as const)
   assert.deepEqual(await read<SavedParameters>(f,key),{...old,version:old.version+2});
  denied(await h.previewUndo(apply.operationId),'STALE');

@@ -38,12 +38,16 @@ test('B: migrate old workbench, camera and color apply, edit text, exact undo, r
  const {repo,api,base,select,db,local,legacy}=await fixture();
  const camera=await select('camera_variation'),a=await api.dispatch(camera);
  assert.equal(a.state,'applied');assert.equal((await repo.get('prefs')).prefs.quick.ratio,'3:4');
+ const afterCamera=(await repo.current())!;
+ assert.deepEqual(afterCamera.paragraphSourceWrites,{revision:1,lighting:0,camera_variation:1});
  const color=await select('photographic_color'),b=await api.dispatch(color);assert.ok(b.state==='applied');
+ assert.deepEqual((await repo.current())!.paragraphSourceWrites,{revision:2,lighting:0,camera_variation:1});
  const drafts=new DraftStore(repo),before=(await repo.current())!.draft;
  assert.equal((await drafts.save({...before,prompt:'撤销等待期间的新文字'},before)).saved,true);
  const undo={action:'undo' as const,creationKey:base.creationKey,requestId:'undo-color',receiptId:b.receiptId};
  const c=await api.dispatch(undo);assert.equal(c.state,'undone');
  const s=(await repo.current())!;
+ assert.deepEqual(s.paragraphSourceWrites,{revision:s.revision,lighting:0,camera_variation:1});
  assert.equal(s.prefs.quick.ratio,'3:4');assert.equal(s.draft.prompt,'撤销等待期间的新文字');
  assert.deepEqual(s.draft.inputs?.parameters?.map(b=>b.id),['lighting','camera_variation']);
  assert.deepEqual(s.draft.inputs?.parameters?.[0],legacy.draft.inputs.parameters[0]);
@@ -57,6 +61,8 @@ test('B: migrate old workbench, camera and color apply, edit text, exact undo, r
  assert.equal(result.counts.lookDraft,1);
  const restoredRepo=new LookDraft(target,local),restored=new LookWriter(restoredRepo);
  assert.equal((await restored.open()).creationKey,base.creationKey);
+ const recovered=(await restoredRepo.current())!;
+ assert.deepEqual(recovered.paragraphSourceWrites,{revision:recovered.revision,lighting:recovered.revision,camera_variation:recovered.revision});
  assert.deepEqual(await restored.check(base.creationKey,camera.requestId),a);
  assert.deepEqual((await restoredRepo.current())!.draft,JSON.parse(JSON.stringify(s.draft)));
  assert.equal((await restored.inspect(base)).receipts.some(r=>r.canUndo),false);

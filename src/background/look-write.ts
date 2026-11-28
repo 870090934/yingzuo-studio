@@ -1,6 +1,6 @@
 import {generationPrompt} from '../shared/domain';
 import { readLookContext, type LookHost } from './look-context';
-import { LookDraft, effectiveBlocks, lookDraftId, same, storedOutcome, type Ledger, type OwnerPatch, type Entry } from './look-draft';
+import { LookDraft, advanceLedgerRevision, effectiveBlocks, lookDraftId, same, storedOutcome, type Ledger, type OwnerPatch, type Entry } from './look-draft';
 import { compileOwner, digest, owners, recoverChoice, visibleLooks } from './look-owners';
 import { inspectLook,protectedKeys,monochromeConflict } from './portrait-look';
 import { Store } from './store';
@@ -163,10 +163,11 @@ export class LookWriter implements PortraitLookWriteAPI {
    if(s.creationKey!==op.creationKey)stale();
    const h=await hostFor(this.repo.db,s,guards),entry=await this.change(op,s,h,guards);
    const outcome:Outcome={...base,state:op.action==='apply'?'applied':'undone',receiptId:entry.receipt.id,draftRevision:String(s.revision+1)};
-   const expected=s.revision;s.revision++;
+   const expected=s.revision;
    await this.repo.db.write([...guards,{table:'meta',id:lookDraftId,update:row=>{
     const live=row?.value as Ledger|undefined;
     if(!live||live.creationKey!==s.creationKey||live.revision!==expected||storedOutcome(live,op)||!live.pending?.some(matches))return stale();
+    advanceLedgerRevision(live,s,entry.receipt.writes.map(write=>write.difference.owner));
     s.pending=live.pending.filter(p=>!matches(p));
     s.results=[...live.results,{signature,outcome}];s.journal.push(entry);return {id:lookDraftId,value:s};
    }}]);

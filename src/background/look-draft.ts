@@ -30,15 +30,21 @@ const paragraphOwners=['lighting','camera_variation'] as const;
 export type ParagraphOwner=typeof paragraphOwners[number];
 export function paragraphSourceRevision(ledger:Ledger,owner:ParagraphOwner){
   const writes=ledger.paragraphSourceWrites;
-  return writes?.revision===ledger.revision?writes[owner]:ledger.revision;
+  if(writes?.revision!==ledger.revision)return ledger.revision;
+  const generation=writes[owner];
+  return Number.isSafeInteger(generation)&&generation>=0&&generation<=ledger.revision?generation:ledger.revision;
 }
-function trackParagraphSources(old:Ledger,next:Ledger,switched:boolean){
+// Called on the candidate ledger before committing a change to the authoritative workbench.
+export function advanceLedgerRevision(old:Ledger,next:Ledger,reassigned:readonly Owner[]=[]){
+  next.revision=old.revision+1;
+  const switched=old.creationKey!==next.creationKey||old.epoch!==next.epoch||
+    old.draft.sourceId!==next.draft.sourceId||old.prefs.quick.characterId!==next.prefs.quick.characterId;
   const writes={revision:next.revision,lighting:0,camera_variation:0};
   for(const owner of paragraphOwners){
     const block=(state:Ledger)=>state.draft.inputs?.parameters?.find(item=>item.id===owner);
-    writes[owner]=switched||!same(block(old),block(next))?next.revision:paragraphSourceRevision(old,owner);
+    writes[owner]=switched||reassigned.includes(owner)||!same(block(old),block(next))?next.revision:paragraphSourceRevision(old,owner);
   }
-  return writes;
+  next.paragraphSourceWrites=writes;
 }
 type Legacy={get(key:string|string[]):Promise<Record<string,any>>;set(values:Record<string,unknown>):Promise<unknown>};
 export function effectiveBlocks(value:LocalValues){
@@ -140,8 +146,7 @@ export class LookDraft {
    if(Object.entries(patch).every(([key,value])=>same(old[key as keyof LocalValues],value)))return row!;
    const switched=old.draft.sourceId!==next.draft.sourceId||old.prefs.quick.characterId!==next.prefs.quick.characterId;
    if(switched)next.epoch=crypto.randomUUID();
-   ++next.revision;
-   next.paragraphSourceWrites=trackParagraphSources(old,next,switched);
+   advanceLedgerRevision(old,next);
    if(old.draft.sourceId!==next.draft.sourceId||old.draft.prompt!==next.draft.prompt||old.draft.promptSourceId!==next.draft.promptSourceId){
     next.promptEditRevision=next.revision;
    }

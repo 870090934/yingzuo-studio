@@ -6,7 +6,7 @@ import {blank,original,type Fields,type Library} from '../shared/configurator';
 import {matchesAdoption,validateAdoption,type AdoptedPalette} from '../shared/color/photographic';
 import {validateRecipe} from '../shared/color/grading';
 import {validateBinding} from '../shared/color/mapping';
-import {lookDraftId,type Ledger} from './look-draft';
+import {advanceLedgerRevision,lookDraftId,type Ledger} from './look-draft';
 import {readFrozenStoryboard,readStoryboardPlan,storyboardRatios} from '../shared/storyboard';
 import {draftSignature} from '../shared/draft-comparison';
 import {photographyLibraries,workspaceParameterLibraries,validateSavedParameters,type SavedParameters} from '../shared/parameter-catalog';
@@ -427,7 +427,9 @@ export async function importBackup(db:Store,bytes:Uint8Array,policy:'keep'|'copy
   if(s.pending.length)throw Error('备份含未完成的人像风格操作，请先完成原操作查询并重新导出');
   ops.push({table:'meta',id:lookDraftId,update:row=>{
    if(row)throw Error('已有权威草稿，无法覆盖。请在空资料中恢复');
-   return {id:lookDraftId,value:{...s,prefs:cleanPrefs(s.prefs),epoch:crypto.randomUUID(),colorRevision:crypto.randomUUID(),revision:s.revision+1}};
+   const restored={...s,prefs:cleanPrefs(s.prefs),epoch:crypto.randomUUID(),colorRevision:crypto.randomUUID()};
+   advanceLedgerRevision(s,restored);
+   return {id:lookDraftId,value:restored};
   }});counts.lookDraft=1;
  }
  for(const mkr of m.colorMigration??[]){const {id,...value}=mkr;ops.push({table:'meta',id,update:existing=>existing??{id,value}});}
