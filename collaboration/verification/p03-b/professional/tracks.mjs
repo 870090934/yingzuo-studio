@@ -245,6 +245,19 @@ export async function verify(runtime) {
   assert.equal(child.attempts.length,1);assert.equal(child.attempts[0].track,'text');
   const full=await output(child.attempts[0]);
   assert.ok(full.text);assert.equal(full.recipe.id,recipe.id);assert.equal(full.recipe.revision,recipe.version);
+  const previousReceipt=await host({op:'query-operation',operationId:retry.request.operationId,sourceAssetId:source});
+  const newReceipt=await host({op:'query-operation',operationId:overall.request.operationId,sourceAssetId:source});
+  assert.equal(previousReceipt.batchId,batch.batchId);assert.equal(newReceipt.batchId,overall.data.batchId);
+  assert.deepEqual(await row('batch',previousReceipt.batchId),stored);
+  const all=stored.batch.children.flatMap(item=>item.attempts);
+  const distinct=new Set(all.map(a=>a.callId));
+  assert.equal(distinct.size,21);assert.equal(all.length,21);
+  assert.ok(all.every(a=>a.measurement==='confirmed'&&a.unit===preview.data.unit));
+  assert.equal(all.reduce((sum,a)=>sum+a.charged,0),21);
+  const extra=child.attempts[0];
+  assert.equal(extra.measurement,'confirmed');assert.equal(extra.charged,1);assert.ok(!distinct.has(extra.callId));
+  report.cases.separateLedgers={firstBatch:previousReceipt.batchId,calls:21,confirmedUnits:21,
+    overallBatch:newReceipt.batchId,overallCalls:1,overallConfirmedUnits:1,unit:preview.data.unit};
   assert.equal((await records([{table:'jobs'}]))[0].length,0);
   assert.equal(jsonHash((await okay('state')).templates),before);
   report.cases.overall={batchId:overall.data.batchId,operationId:overall.request.operationId,child,bodySha256:sha(full.text),

@@ -1,0 +1,686 @@
+{
+  "candidate": "b701bba9dd2afc114bd2ef828011c1c3419bb72c",
+  "workerDigest": "9bd09078122c7bfcb9184a14401ee835121b8bad67e5ba9e6dc3b560f52265ed",
+  "uiDigest": "79a21f0fa93673f9af4f529778a813a6dbacbc1e3e417744e2062c03aef7eb64",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "matrixPreview": {
+      "canDispatch": true,
+      "rows": [
+        {
+          "id": "white",
+          "mode": "both",
+          "explicit": false,
+          "available": true,
+          "reason": "隔离合成通道",
+          "plannedCalls": 2
+        },
+        {
+          "id": "sketch",
+          "mode": "both",
+          "explicit": false,
+          "available": true,
+          "reason": "隔离合成通道",
+          "plannedCalls": 2
+        },
+        {
+          "id": "wardrobe",
+          "mode": "both",
+          "explicit": false,
+          "available": true,
+          "reason": "隔离合成通道",
+          "plannedCalls": 2
+        },
+        {
+          "id": "hair",
+          "mode": "both",
+          "explicit": false,
+          "available": true,
+          "reason": "隔离合成通道",
+          "plannedCalls": 2
+        },
+        {
+          "id": "makeup",
+          "mode": "both",
+          "explicit": false,
+          "available": true,
+          "reason": "隔离合成通道",
+          "plannedCalls": 2
+        },
+        {
+          "id": "pose",
+          "mode": "both",
+          "explicit": false,
+          "available": true,
+          "reason": "隔离合成通道",
+          "plannedCalls": 2
+        },
+        {
+          "id": "scene",
+          "mode": "both",
+          "explicit": false,
+          "available": true,
+          "reason": "隔离合成通道",
+          "plannedCalls": 2
+        },
+        {
+          "id": "prop",
+          "mode": "both",
+          "explicit": false,
+          "available": true,
+          "reason": "隔离合成通道",
+          "plannedCalls": 2
+        },
+        {
+          "id": "lighting",
+          "mode": "both",
+          "explicit": false,
+          "available": true,
+          "reason": "隔离合成通道",
+          "plannedCalls": 2
+        },
+        {
+          "id": "composition",
+          "mode": "both",
+          "explicit": false,
+          "available": true,
+          "reason": "隔离合成通道",
+          "plannedCalls": 2
+        }
+      ],
+      "unit": "本地合成单位",
+      "totalCost": 20
+    },
+    "firstBatch": {
+      "operationId": "002970c3-ac68-41bc-bf96-cb3898835383",
+      "batchId": "356c3739-79d0-43e7-9055-22e17d55af6f",
+      "images": {
+        "white": {
+          "outputId": "7797751a-2b1f-4e61-bf83-a48df62ffe8d",
+          "revision": 1,
+          "attemptId": "950a80fd-9e67-4e97-9452-3424495278b5",
+          "callId": "606e4660-e663-424b-b08f-b7628550cf14",
+          "sourceRevision": "d4e8a9d2cc920a9aa48687eafa62a026ee771488bc0fee3e522dc7806b0793ec",
+          "sha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+          "size": 96
+        },
+        "sketch": {
+          "outputId": "b85ce140-203e-496d-880f-d7ee70c110d8",
+          "revision": 1,
+          "attemptId": "4dc60081-a342-4af4-b474-fc427e001e56",
+          "callId": "13ddbc2d-42a6-4570-b592-e5775b8faeac",
+          "sourceRevision": "d4e8a9d2cc920a9aa48687eafa62a026ee771488bc0fee3e522dc7806b0793ec",
+          "sha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+          "size": 96
+        },
+        "wardrobe": {
+          "outputId": "4fe10cdd-b92c-4438-a0b5-a51bf08d45a6",
+          "revision": 1,
+          "attemptId": "8bdd08eb-36d2-4448-af35-2e604f4790e1",
+          "callId": "a1a11f6f-ffa9-4c54-a105-a3df7045e886",
+          "sourceRevision": "d4e8a9d2cc920a9aa48687eafa62a026ee771488bc0fee3e522dc7806b0793ec",
+          "sha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+          "size": 96
+        },
+        "hair": {
+          "outputId": "bd122444-56c1-4555-a57a-02f8a44fcbce",
+          "revision": 1,
+          "attemptId": "7ddcac91-a4d2-470c-bcf6-4874b7587cda",
+          "callId": "5418554e-733e-4144-a9e0-07d60ddafba5",
+          "sourceRevision": "d4e8a9d2cc920a9aa48687eafa62a026ee771488bc0fee3e522dc7806b0793ec",
+          "sha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+          "size": 96
+        },
+        "makeup": {
+          "outputId": "8080f106-6726-4a1e-8335-848e4ad22e09",
+          "revision": 1,
+          "attemptId": "d4fa5566-0a91-4c6a-82dd-bb9e31ea142b",
+          "callId": "c6cc72cb-507f-4d62-83ba-18da3eaea0d5",
+          "sourceRevision": "d4e8a9d2cc920a9aa48687eafa62a026ee771488bc0fee3e522dc7806b0793ec",
+          "sha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+          "size": 96
+        },
+        "pose": {
+          "outputId": "50b076c0-0c5f-401d-b688-53f1cdfe28c8",
+          "revision": 1,
+          "attemptId": "a4a1e1d7-5151-4f9a-be9b-38b51ecbc398",
+          "callId": "1bf9e023-71a9-447d-bda7-3ad71c300785",
+          "sourceRevision": "d4e8a9d2cc920a9aa48687eafa62a026ee771488bc0fee3e522dc7806b0793ec",
+          "sha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+          "size": 96
+        },
+        "scene": {
+          "outputId": "b722f315-3243-4236-8211-8836eecd6034",
+          "revision": 1,
+          "attemptId": "5f6c0183-b3c1-4552-9e88-ccba5ee3465c",
+          "callId": "70b1e1e2-f676-4e6a-a507-3009f63da914",
+          "sourceRevision": "d4e8a9d2cc920a9aa48687eafa62a026ee771488bc0fee3e522dc7806b0793ec",
+          "sha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+          "size": 96
+        },
+        "prop": {
+          "outputId": "b1fd7778-0f7a-4862-b502-092feecd88f1",
+          "revision": 1,
+          "attemptId": "48053349-66c4-4237-9a9c-37a2a308c7ff",
+          "callId": "857d0fd1-9037-481f-98eb-e49f5cf6792d",
+          "sourceRevision": "d4e8a9d2cc920a9aa48687eafa62a026ee771488bc0fee3e522dc7806b0793ec",
+          "sha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+          "size": 96
+        },
+        "lighting": {
+          "outputId": "87492dc1-d361-46e7-8e9a-997a69063750",
+          "revision": 1,
+          "attemptId": "7427569b-60bd-4808-87b5-e2d207694d22",
+          "callId": "a85fe4ce-ab5a-4601-8742-8e0b44808943",
+          "sourceRevision": "d4e8a9d2cc920a9aa48687eafa62a026ee771488bc0fee3e522dc7806b0793ec",
+          "sha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+          "size": 96
+        },
+        "composition": {
+          "outputId": "7e4a6a76-b2c2-4ffd-b8c6-383cd3e6e208",
+          "revision": 1,
+          "attemptId": "ede80a9b-e8f6-454d-84e9-a8609d4c487d",
+          "callId": "04ed77e9-4370-4e8f-81f9-3d7aecf42338",
+          "sourceRevision": "d4e8a9d2cc920a9aa48687eafa62a026ee771488bc0fee3e522dc7806b0793ec",
+          "sha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+          "size": 96
+        }
+      },
+      "texts": {
+        "white": {
+          "outputId": "88893841-417e-4a6c-8a08-32d83faeee95",
+          "bodySha256": "a2a2bfcdbb8a5cac5adcedca97f2e0ee6c949fae8f3a1b5828c1cea6ffe26178",
+          "group": "other",
+          "owner": null
+        },
+        "sketch": {
+          "outputId": "02d4f907-24b0-4396-ab6b-bd05d2dcb1cb",
+          "bodySha256": "86bc4b2b62ba23504cbdeeb8d609afbcd6e47697ebb6235cb751976ab83b97d1",
+          "group": "other",
+          "owner": null
+        },
+        "hair": {
+          "outputId": "1d920e55-bdb9-4136-bec4-a25fd2ca8c1f",
+          "bodySha256": "222553ff92db58ff850f48d67ab3f2e5f9285aa79060cd9f466e301671a646b3",
+          "group": "hair",
+          "owner": "makeup_styling"
+        },
+        "makeup": {
+          "outputId": "fc9d1318-257e-4529-befa-7d8cd88887be",
+          "bodySha256": "76dbc702e1e1fe110c6a12e896e7ffb04a3e9b2caefbc29093e2322ea25257ed",
+          "group": "makeup",
+          "owner": "makeup_styling"
+        },
+        "pose": {
+          "outputId": "40bd5ce1-3da8-4f5c-a00d-5af415afaed5",
+          "bodySha256": "b75af0b9701faf5e20110458c43fb15fcaecc9790f69b496d152cfdc8fd4132b",
+          "group": "pose",
+          "owner": "pose_expression"
+        },
+        "scene": {
+          "outputId": "2ab205e7-7da8-4d8b-b460-5c3090f26692",
+          "bodySha256": "14973e1930a1703fa7a5173df7256b75863c88bbf947e7175d2c7dc1e04ce307",
+          "group": "scene",
+          "owner": "scene_styling"
+        },
+        "prop": {
+          "outputId": "52fa4de1-10ce-4adb-b44a-e6f96bd458da",
+          "bodySha256": "788fbd8ef7feebd9fe2b1f7b310f6cf6cd6721917ebff1ade419c7842ee467c6",
+          "group": "other",
+          "owner": null
+        },
+        "lighting": {
+          "outputId": "a6416b8f-9f6b-4d43-9037-ac63ff0ea60d",
+          "bodySha256": "f186ca592c09e2f0d0fb8e7b076a3358e264c9649143b45dc98bedb9534035ac",
+          "group": "lighting",
+          "owner": "lighting"
+        },
+        "composition": {
+          "outputId": "1696e712-aebc-41b8-bdf9-c56842307be9",
+          "bodySha256": "fb8013c1964a23d6d2f34431b95c4b86a3582d65cb448a2493938352fcc3f397",
+          "group": "composition_camera",
+          "owner": "camera_variation"
+        }
+      },
+      "instructions": {
+        "white:image": "6b7f6fdd34169afaf5c3a2cfaa39209817a1199ce9acfc0b5e28a82658aa57d6",
+        "white:text": "b2929e43905c45fa75b5c012520d7e5f61d18ab388fb73a7192fc165671b3434",
+        "sketch:image": "947984fac8061d9afa51456b0ed04156e178423be81b529b20cc375809a61b59",
+        "sketch:text": "f5a4dfdf3acec4da8ee55de496f4c574ab0fb1030574823fcab4ef2a77914730",
+        "wardrobe:image": "2865b85b47d778dc0582b4a50819e1b4900c6a85eeeb5280469a3e354b0e73ec",
+        "wardrobe:text": "2ef2bf9a8ddba874328f9258b063fbc55ca006cd99880d37b4ce9112d374c0c1",
+        "hair:image": "5eadb74d230d441458b5059707ebbd1516cd76236f24e5965ad7850442cf9d94",
+        "hair:text": "12c00c861990a69f6607c3b0389678801058bc863cdf855186ce13c6fd31cc75",
+        "makeup:image": "7ff4f0d49ca0ef97967503e768db089d97b1d4b395bcd849eb36d2aaa4dceb4e",
+        "makeup:text": "7bcb33956ab4735ad38fc64642f036720ae493220dd1acc12cdb0a1cb65ee9d7",
+        "pose:image": "0476ed517d570e37c57d2829649849ef97afa91fa7ce911de661b599cbbe28bc",
+        "pose:text": "05f552014e774c677981d35a6242524b7e6925f0bf62804be7c4f2b8cd8e4245",
+        "scene:image": "a9fc7115029fd3c3c54e0e52fdd9edd6ddf6503c6eb6dd6ccfc2a88dfb76007a",
+        "scene:text": "e5537664df005874796aad5d2c1db52a7b831d1ddd96a8027d3860f114a6d6c9",
+        "prop:image": "d9ef65cf6f66225527049e2a95fb8f590e80af3abd40f8c958457ef65ddc254b",
+        "prop:text": "3e68477a81fddb81f780c2975842097bc408e6162794a5c3b50b3efa77079855",
+        "lighting:image": "39e0b1c9fa2ccb79fe69918b8a8f3faad26f0702a9cc66e3e7ba144dedc50f27",
+        "lighting:text": "22a5d040b346907d9073ad16a5a70ea77ef2fc44e28be4410faf594f2c4d7df3",
+        "composition:image": "68fe5055706ebb0135849bfc30f579d6acf2282e0517ca2be036e1eb64d117a4",
+        "composition:text": "14c25158e4ae70b839c98f2e946d275b14faed500ca88b8eb1b1d70068dc7971"
+      },
+      "children": [
+        {
+          "categoryId": "white",
+          "childId": "31a92fae-891d-425d-b24f-8999fa2e73d3",
+          "outputSetId": "eadef43f-e0ee-44f7-bdd4-7e9f2939cc47",
+          "attempts": [
+            {
+              "attemptId": "950a80fd-9e67-4e97-9452-3424495278b5",
+              "callId": "606e4660-e663-424b-b08f-b7628550cf14",
+              "track": "image",
+              "state": "succeeded",
+              "measurement": "confirmed",
+              "charged": 1,
+              "quoted": 1,
+              "unit": "本地合成单位",
+              "outputId": "7797751a-2b1f-4e61-bf83-a48df62ffe8d"
+            },
+            {
+              "attemptId": "c1faa0ae-c64c-4dc7-a6da-ea5cce2debc2",
+              "callId": "faf4083b-004c-4ebf-8f34-e607d0bd28da",
+              "track": "text",
+              "state": "succeeded",
+              "measurement": "confirmed",
+              "charged": 1,
+              "quoted": 1,
+              "unit": "本地合成单位",
+              "outputId": "88893841-417e-4a6c-8a08-32d83faeee95"
+            }
+          ]
+        },
+        {
+          "categoryId": "sketch",
+          "childId": "be3b8070-fa2e-45f2-a15e-ce320a9affcd",
+          "outputSetId": "7b0e6af2-48df-4aed-8f34-651ed195a165",
+          "attempts": [
+            {
+              "attemptId": "4dc60081-a342-4af4-b474-fc427e001e56",
+              "callId": "13ddbc2d-42a6-4570-b592-e5775b8faeac",
+              "track": "image",
+              "state": "succeeded",
+              "measurement": "confirmed",
+              "charged": 1,
+              "quoted": 1,
+              "unit": "本地合成单位",
+              "outputId": "b85ce140-203e-496d-880f-d7ee70c110d8"
+            },
+            {
+              "attemptId": "c73d694d-3f6f-489d-8c36-1da6f4e21f65",
+              "callId": "22c35135-53c0-4f1f-91e8-75e18d830e66",
+              "track": "text",
+              "state": "succeeded",
+              "measurement": "confirmed",
+              "charged": 1,
+              "quoted": 1,
+              "unit": "本地合成单位",
+              "outputId": "02d4f907-24b0-4396-ab6b-bd05d2dcb1cb"
+            }
+          ]
+        },
+        {
+          "categoryId": "wardrobe",
+          "childId": "57c462e7-f557-4076-8c51-c472ce80f86a",
+          "outputSetId": "232e9b19-4cdb-4c13-9fd3-bbf997b2d94c",
+          "attempts": [
+            {
+              "attemptId": "8bdd08eb-36d2-4448-af35-2e604f4790e1",
+              "callId": "a1a11f6f-ffa9-4c54-a105-a3df7045e886",
+              "track": "image",
+              "state": "succeeded",
+              "measurement": "confirmed",
+              "charged": 1,
+              "quoted": 1,
+              "unit": "本地合成单位",
+              "outputId": "4fe10cdd-b92c-4438-a0b5-a51bf08d45a6"
+            },
+            {
+              "attemptId": "aea78898-03e1-4e9d-8cdf-92b8d5195bdf",
+              "callId": "3b84356f-1868-4cc4-9334-04ada5ae5cbc",
+              "track": "text",
+              "state": "failed",
+              "measurement": "confirmed",
+              "charged": 1,
+              "quoted": 1,
+              "unit": "本地合成单位",
+              "error": "隔离夹具明确返回文字处理失败"
+            }
+          ]
+        },
+        {
+          "categoryId": "hair",
+          "childId": "168444a8-5c3c-42a8-a7c9-9b0270154fdc",
+          "outputSetId": "de2fbaf3-ed13-48eb-8b86-e2b9e62e2267",
+          "attempts": [
+            {
+              "attemptId": "7ddcac91-a4d2-470c-bcf6-4874b7587cda",
+              "callId": "5418554e-733e-4144-a9e0-07d60ddafba5",
+              "track": "image",
+              "state": "succeeded",
+              "measurement": "confirmed",
+              "charged": 1,
+              "quoted": 1,
+              "unit": "本地合成单位",
+              "outputId": "bd122444-56c1-4555-a57a-02f8a44fcbce"
+            },
+            {
+              "attemptId": "ff500ece-f7b0-40b4-b093-6a257463b5d6",
+              "callId": "b9572ce9-413a-41bb-905c-86b7eade505f",
+              "track": "text",
+              "state": "succeeded",
+              "measurement": "confirmed",
+              "charged": 1,
+              "quoted": 1,
+              "unit": "本地合成单位",
+              "outputId": "1d920e55-bdb9-4136-bec4-a25fd2ca8c1f"
+            }
+          ]
+        },
+        {
+          "categoryId": "makeup",
+          "childId": "57bcd251-6e32-47da-9566-227e81fc2a91",
+          "outputSetId": "5966d36d-7058-411e-a571-f56a6b863762",
+          "attempts": [
+            {
+              "attemptId": "d4fa5566-0a91-4c6a-82dd-bb9e31ea142b",
+              "callId": "c6cc72cb-507f-4d62-83ba-18da3eaea0d5",
+              "track": "image",
+              "state": "succeeded",
+              "measurement": "confirmed",
+              "charged": 1,
+              "quoted": 1,
+              "unit": "本地合成单位",
+              "outputId": "8080f106-6726-4a1e-8335-848e4ad22e09"
+            },
+            {
+              "attemptId": "490f76f6-c810-487e-bbc1-f9ea6db0a5ac",
+              "callId": "5c0d65c5-cfcf-4167-8efb-3b1867238082",
+              "track": "text",
+              "state": "succeeded",
+              "measurement": "confirmed",
+              "charged": 1,
+              "quoted": 1,
+              "unit": "本地合成单位",
+              "outputId": "fc9d1318-257e-4529-befa-7d8cd88887be"
+            }
+          ]
+        },
+        {
+          "categoryId": "pose",
+          "childId": "3227d9d0-1e0f-446b-a1fd-83ba8132c93a",
+          "outputSetId": "d2994582-66d9-4ca1-9f8d-f45d6a0d39a1",
+          "attempts": [
+            {
+              "attemptId": "a4a1e1d7-5151-4f9a-be9b-38b51ecbc398",
+              "callId": "1bf9e023-71a9-447d-bda7-3ad71c300785",
+              "track": "image",
+              "state": "succeeded",
+              "measurement": "confirmed",
+              "charged": 1,
+              "quoted": 1,
+              "unit": "本地合成单位",
+              "outputId": "50b076c0-0c5f-401d-b688-53f1cdfe28c8"
+            },
+            {
+              "attemptId": "249c1671-c8a0-41c5-a6e0-34b58883624a",
+              "callId": "885401fd-61da-4a98-af15-acb7ba158616",
+              "track": "text",
+              "state": "succeeded",
+              "measurement": "confirmed",
+              "charged": 1,
+              "quoted": 1,
+              "unit": "本地合成单位",
+              "outputId": "40bd5ce1-3da8-4f5c-a00d-5af415afaed5"
+            }
+          ]
+        },
+        {
+          "categoryId": "scene",
+          "childId": "d655b074-c3c9-46db-ab16-415f6c58daf1",
+          "outputSetId": "174a1e70-d9b5-4603-aa2e-baf111163277",
+          "attempts": [
+            {
+              "attemptId": "5f6c0183-b3c1-4552-9e88-ccba5ee3465c",
+              "callId": "70b1e1e2-f676-4e6a-a507-3009f63da914",
+              "track": "image",
+              "state": "succeeded",
+              "measurement": "confirmed",
+              "charged": 1,
+              "quoted": 1,
+              "unit": "本地合成单位",
+              "outputId": "b722f315-3243-4236-8211-8836eecd6034"
+            },
+            {
+              "attemptId": "07c10d79-31d8-42b5-ba44-7212614f54ae",
+              "callId": "d2ddb73c-7170-4c1d-90cb-f90def554af5",
+              "track": "text",
+              "state": "succeeded",
+              "measurement": "confirmed",
+              "charged": 1,
+              "quoted": 1,
+              "unit": "本地合成单位",
+              "outputId": "2ab205e7-7da8-4d8b-b460-5c3090f26692"
+            }
+          ]
+        },
+        {
+          "categoryId": "prop",
+          "childId": "e020ee98-41f3-49b5-a023-0b521149ca7e",
+          "outputSetId": "8e9a49e7-61e2-436d-a17d-a0d745ab3e7a",
+          "attempts": [
+            {
+              "attemptId": "48053349-66c4-4237-9a9c-37a2a308c7ff",
+              "callId": "857d0fd1-9037-481f-98eb-e49f5cf6792d",
+              "track": "image",
+              "state": "succeeded",
+              "measurement": "confirmed",
+              "charged": 1,
+              "quoted": 1,
+              "unit": "本地合成单位",
+              "outputId": "b1fd7778-0f7a-4862-b502-092feecd88f1"
+            },
+            {
+              "attemptId": "068ebe8d-9204-414c-893b-806330b8a454",
+              "callId": "96722281-f718-48c0-a0f3-c0d8b0e61c1a",
+              "track": "text",
+              "state": "succeeded",
+              "measurement": "confirmed",
+              "charged": 1,
+              "quoted": 1,
+              "unit": "本地合成单位",
+              "outputId": "52fa4de1-10ce-4adb-b44a-e6f96bd458da"
+            }
+          ]
+        },
+        {
+          "categoryId": "lighting",
+          "childId": "b9bfd430-da5c-4cbb-b21d-f97e60785795",
+          "outputSetId": "2da73da9-53f0-40af-af53-4f0b834424fb",
+          "attempts": [
+            {
+              "attemptId": "7427569b-60bd-4808-87b5-e2d207694d22",
+              "callId": "a85fe4ce-ab5a-4601-8742-8e0b44808943",
+              "track": "image",
+              "state": "succeeded",
+              "measurement": "confirmed",
+              "charged": 1,
+              "quoted": 1,
+              "unit": "本地合成单位",
+              "outputId": "87492dc1-d361-46e7-8e9a-997a69063750"
+            },
+            {
+              "attemptId": "3aa5b019-4f27-4de5-94df-90d847c6fe79",
+              "callId": "7602749a-db27-4c46-98b2-ae1068dab7ed",
+              "track": "text",
+              "state": "succeeded",
+              "measurement": "confirmed",
+              "charged": 1,
+              "quoted": 1,
+              "unit": "本地合成单位",
+              "outputId": "a6416b8f-9f6b-4d43-9037-ac63ff0ea60d"
+            }
+          ]
+        },
+        {
+          "categoryId": "composition",
+          "childId": "104b7bd3-19e9-46a6-b5e6-836a3c39501c",
+          "outputSetId": "6289d75c-642e-46bd-9763-7af15522af68",
+          "attempts": [
+            {
+              "attemptId": "ede80a9b-e8f6-454d-84e9-a8609d4c487d",
+              "callId": "04ed77e9-4370-4e8f-81f9-3d7aecf42338",
+              "track": "image",
+              "state": "succeeded",
+              "measurement": "confirmed",
+              "charged": 1,
+              "quoted": 1,
+              "unit": "本地合成单位",
+              "outputId": "7e4a6a76-b2c2-4ffd-b8c6-383cd3e6e208"
+            },
+            {
+              "attemptId": "7a52d5c3-f164-42f9-b1a2-e111d1f0aefe",
+              "callId": "319a9dc5-1984-44e0-b662-837b331b3fcc",
+              "track": "text",
+              "state": "succeeded",
+              "measurement": "confirmed",
+              "charged": 1,
+              "quoted": 1,
+              "unit": "本地合成单位",
+              "outputId": "1696e712-aebc-41b8-bdf9-c56842307be9"
+            }
+          ]
+        }
+      ]
+    },
+    "retry": {
+      "successRetryDenied": "该尝试无法独立重试",
+      "rejectedIdentities": {
+        "batchId": "批次不存在",
+        "childId": "该尝试无法独立重试",
+        "track": "该尝试无法独立重试",
+        "previousAttemptId": "该尝试无法独立重试",
+        "callId": "该尝试无法独立重试"
+      },
+      "previewRequest": {
+        "op": "preview-retry-one",
+        "batchId": "356c3739-79d0-43e7-9055-22e17d55af6f",
+        "childId": "57c462e7-f557-4076-8c51-c472ce80f86a",
+        "callId": "3b84356f-1868-4cc4-9334-04ada5ae5cbc",
+        "previousAttemptId": "aea78898-03e1-4e9d-8cdf-92b8d5195bdf",
+        "track": "text",
+        "intentId": "1795900857803"
+      },
+      "request": {
+        "op": "retry-one",
+        "batchId": "356c3739-79d0-43e7-9055-22e17d55af6f",
+        "childId": "57c462e7-f557-4076-8c51-c472ce80f86a",
+        "callId": "3b84356f-1868-4cc4-9334-04ada5ae5cbc",
+        "previousAttemptId": "aea78898-03e1-4e9d-8cdf-92b8d5195bdf",
+        "track": "text",
+        "previewDigest": "34ddb638803a6d3ff343322dad9e77dcc00671c6ad3256d4cd2a36a5cbadcf4f",
+        "operationId": "2ad21a37-c2f7-4d9f-b6b8-205f79de8468"
+      },
+      "metrics": [
+        {
+          "attemptId": "8bdd08eb-36d2-4448-af35-2e604f4790e1",
+          "callId": "a1a11f6f-ffa9-4c54-a105-a3df7045e886",
+          "track": "image",
+          "state": "succeeded",
+          "measurement": "confirmed",
+          "quoted": 1,
+          "charged": 1,
+          "unit": "本地合成单位"
+        },
+        {
+          "attemptId": "aea78898-03e1-4e9d-8cdf-92b8d5195bdf",
+          "callId": "3b84356f-1868-4cc4-9334-04ada5ae5cbc",
+          "track": "text",
+          "state": "failed",
+          "measurement": "confirmed",
+          "quoted": 1,
+          "charged": 1,
+          "unit": "本地合成单位"
+        },
+        {
+          "attemptId": "d2ac2d9d-d431-4268-bcbc-0c4e86db24d6",
+          "callId": "48fba1ea-d372-466d-adf0-0d9811776cb8",
+          "track": "text",
+          "state": "failed",
+          "measurement": "confirmed",
+          "quoted": 1,
+          "charged": 1,
+          "unit": "本地合成单位"
+        }
+      ],
+      "unchangedImage": {
+        "outputId": "4fe10cdd-b92c-4438-a0b5-a51bf08d45a6",
+        "revision": 1,
+        "attemptId": "8bdd08eb-36d2-4448-af35-2e604f4790e1",
+        "callId": "a1a11f6f-ffa9-4c54-a105-a3df7045e886",
+        "sourceRevision": "d4e8a9d2cc920a9aa48687eafa62a026ee771488bc0fee3e522dc7806b0793ec",
+        "sha256": "eb72959d5ab9714587a3f09bd59b5116a228e8177efca096c89ae89477ee626e",
+        "size": 96
+      },
+      "returnedText": null,
+      "readOriginalAndReplayUnchanged": true
+    },
+    "separateLedgers": {
+      "firstBatch": "356c3739-79d0-43e7-9055-22e17d55af6f",
+      "calls": 21,
+      "confirmedUnits": 21,
+      "overallBatch": "26c46e52-0870-4a15-ac09-4064c1d8b314",
+      "overallCalls": 1,
+      "overallConfirmedUnits": 1,
+      "unit": "本地合成单位"
+    },
+    "overall": {
+      "batchId": "26c46e52-0870-4a15-ac09-4064c1d8b314",
+      "operationId": "c706f5e0-1bb9-433b-b278-8b5438605160",
+      "child": {
+        "categoryId": "overall",
+        "childId": "fff801c2-a499-4f2e-a4ea-be1295ab4a5f",
+        "outputSetId": "591b0e77-12f8-42a9-9277-399cc21dceea",
+        "attempts": [
+          {
+            "attemptId": "1705ac69-b332-4089-a158-0ecfbc0e3164",
+            "callId": "848e515e-df35-405e-9cf1-b722d5bd6984",
+            "track": "text",
+            "state": "succeeded",
+            "measurement": "confirmed",
+            "charged": 1,
+            "quoted": 1,
+            "unit": "本地合成单位",
+            "outputId": "4031537d-efbe-4298-a431-9ced57132820"
+          }
+        ]
+      },
+      "bodySha256": "25385c8175bf62d868ef7e1cbbc204832fd10258c59109e3fd6f4593c8de1636",
+      "recipe": {
+        "id": "reverse-detail",
+        "revision": 1,
+        "name": "细节拆解",
+        "variables": {}
+      },
+      "ordinaryJobs": 0,
+      "templateRowsSha256": "3cacbe230250db42bc5e09221f81c6f5a84068fe09bf283591ad8ef7605c11b4"
+    },
+    "archivedMeasurement": {
+      "syntheticReadOnly": true,
+      "visible": {
+        "hair": "文字 · 失败\n\n调用 call-hair · 尝试 attempt-hair\n\n报价 1 本地合成单位 · 计量待核对（用量未记录）\n\n预检重试文字",
+        "lighting": "文字 · 失败\n\n调用 call-lighting · 尝试 attempt-lighting\n\n报价 1 本地合成单位 · 计量待核对（待结算）\n\n预检重试文字\n核对原尝试",
+        "pose": "文字 · 失败\n\n调用 call-pose · 尝试 attempt-pose\n\n报价 1 本地合成单位 · 已记 1 本地合成单位\n\n预检重试文字"
+      },
+      "identitiesPreserved": true
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "buildVariant": "retry-fails"
+}

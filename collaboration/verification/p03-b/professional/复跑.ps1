@@ -6,7 +6,8 @@ param(
 $ErrorActionPreference = 'Stop'
 $Source = (Resolve-Path -LiteralPath $Source).Path
 $Output = [IO.Path]::GetFullPath($Output)
-if ((git -C $Source rev-parse HEAD) -ne $Revision -or (git -C $Source status --porcelain --untracked-files=no)) {
+git -C $Source diff --quiet HEAD --
+if ($LASTEXITCODE -ne 0 -or (git -C $Source rev-parse HEAD) -ne $Revision) {
     throw '需要独立且受测源文件干净的固定版本检出'
 }
 if (-not $Output.StartsWith('D:\YingzuoStudio\verification\p03-b-', [StringComparison]::OrdinalIgnoreCase) -or (Test-Path -LiteralPath $Output)) {
