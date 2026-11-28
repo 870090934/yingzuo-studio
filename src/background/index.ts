@@ -25,7 +25,7 @@ import {readExecutionEvidence} from './p06-history';
 import {DraftTargets} from './draft-targets';
 import {DraftAdvisory} from './p06-advisory';
 import {createInstalledAgent,isTrustedAgentPage} from './installed-agent';
-import {CategoryReverseHost} from './category-reverse-runtime';
+import {CategoryOperationRejected,CategoryReverseHost} from './category-reverse-runtime';
 import {categoryReverseAdapter} from './category-reverse-adapter';
 import {CategoryOverall} from './category-reverse-overall';
 import {CategoryReverseActions,canViewCategoryMaterialAsset,isCategoryReferenceOnly,categoryMaterialTrace,type CategoryImageMeta,type CategoryMaterial} from './category-reverse-actions';
@@ -725,7 +725,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
 chrome.runtime.onMessage.addListener((m,sender,reply)=>{
  if(m?.portraitStudio!==1||!m.op)return;
  void handler(m,sender).then(data=>reply({ok:true,data}),error=>{
-  if(error instanceof ArchivedReferencesError){
+  if(error instanceof ArchivedReferencesError||error instanceof CategoryOperationRejected){
    reply({ok:false,error:error.message,errorCode:error.code});
   }else{
    reply({ok:false,error:String(error?.message??error)});

@@ -23,7 +23,9 @@ export interface CategoryAttempt {
  state:'queued'|'running'|'failed'|'succeeded'|'cancelled'|'pendingCheck';
  quoted:number; charged:number|null; unit:string; error?:string; outputId?:string;
  cancelRequested?:boolean;
+ measurement?:'missing'|'pending'|'confirmed';
 }
+export interface CategoryRetryTarget {batchId:string;childId:string;callId:string;previousAttemptId:string;track:CategoryTrack}
 export interface CategoryChild {
  childId:string; categoryId:string; outputSetId:string; attempts:CategoryAttempt[];
 }
@@ -41,9 +43,10 @@ export type CategoryDispatchRequest =
  | {op:'invalidate-preview';intentId:string}
  | {op:'history';sourceAssetId:string}
  | {op:'start';previewId:string;previewDigest:string;operationId:string}
- | {op:'query-operation';operationId:string}
+ | {op:'query-operation';operationId:string;sourceAssetId?:string}
  | {op:'list';sourceAssetId:string}
  | {op:'check'|'cancel';batchId:string;childId:string;attemptId:string}
- | {op:'preview-retry-one';childId:string;previousAttemptId:string;callId:string;track:CategoryTrack}
- | {op:'retry-one';childId:string;previousAttemptId:string;callId:string;previewDigest:string;operationId:string}
+ | ({op:'preview-retry-one';intentId?:string} & CategoryRetryTarget)
+ | {op:'invalidate-retry-preview';intentId:string}
+ | ({op:'retry-one';previewDigest:string;operationId:string} & CategoryRetryTarget)
  | {op:'output-read';outputId:string;outputRevision:number;sourceAssetId:string;purpose?:'view'|'copy'|'save-with-asset'};

@@ -50,10 +50,10 @@ test('图成功文字失败，刷新/丢回包仅查原号，两份重试预览�
  const reopened=new CategoryReverseHost(db,async()=>preferencesWithDefaults(undefined),adapter);
  assert.deepEqual(await reopened.handle({op:'query-operation',operationId:'start1'}),{operationId:'start1',batchId:started.batchId});
  assert.deepEqual(await reopened.start(p.previewId,p.previewDigest,'start1'),started);
- const rq={op:'preview-retry-one' as const,childId:c.childId,previousAttemptId:text.attemptId,callId:text.callId,track:'text' as const};
- const r1=await reopened.previewRetry(rq.childId,rq.previousAttemptId,rq.callId,rq.track),r2=await reopened.previewRetry(rq.childId,rq.previousAttemptId,rq.callId,rq.track);
+ const rq={op:'preview-retry-one' as const,batchId:started.batchId,childId:c.childId,previousAttemptId:text.attemptId,callId:text.callId,track:'text' as const};
+ const r1=await reopened.previewRetry(rq),r2=await reopened.previewRetry(rq);
  assert.equal(r1.totalCost,1);
- const retry={op:'retry-one' as const,childId:c.childId,previousAttemptId:text.attemptId,callId:text.callId,previewDigest:r1.previewDigest,operationId:'retry1'};
+ const retry={op:'retry-one' as const,batchId:started.batchId,track:'text' as const,childId:c.childId,previousAttemptId:text.attemptId,callId:text.callId,previewDigest:r1.previewDigest,operationId:'retry1'};
  const final=await reopened.retry(retry);
  await assert.rejects(reopened.retry({...retry,previewDigest:r2.previewDigest,operationId:'other'}));
  assert.deepEqual(final.children[0].attempts.filter(a=>a.track==='image'),[image]);
@@ -67,7 +67,7 @@ test('未映射生产通道、过期来源、交接未知均不能新派发',asy
  const unknown=new CategoryReverseHost(db,async()=>preferencesWithDefaults(undefined),{...adapter,execute:async()=>{throw Error('断开');}});
  const p=await unknown.preview(selection),batch=await unknown.start(p.previewId,p.previewDigest,'unknown');
  const c=batch.children[0],a=c.attempts[0];assert.equal(a.state,'pendingCheck');assert.equal(a.charged,null);
- await assert.rejects(unknown.previewRetry(c.childId,a.attemptId,a.callId,a.track));
+ await assert.rejects(unknown.previewRetry({batchId:batch.batchId,childId:c.childId,previousAttemptId:a.attemptId,callId:a.callId,track:a.track}));
  const old=await host.preview(selection);await db.mutate('assets','s',row=>({...row!,deletedAt:1}));
  await assert.rejects(host.start(old.previewId,old.previewDigest,'stale'));
  assert.equal(await host.handle({op:'query-operation',operationId:'stale'}),null);
@@ -178,4 +178,53 @@ test('批准入库在原事务重核选定配方、原图和来源；无关模�
   assert.equal(await host.handle({op:'query-operation',operationId:change}),null);
   assert.ok(!(await db.all('meta')).some(row=>row.id.startsWith('categoryReverse:v1:')));
  }
+});
+
+test('原批准绑定五项身份与文档；废弃旧意图、错坐标和变价都不落尝试',async()=>{
+ let quote:number|null=1;
+ const {db,host,selection}=await setup({...adapter,quote:()=>quote});
+ const p=await host.preview({...selection,categories:['wardrobe'],includeOverallPrompt:false});
+ const batch=await host.start(p.previewId,p.previewDigest,'initial'),child=batch.children[0],a=child.attempts.find(x=>x.track==='text')!;
+ const target={batchId:batch.batchId,childId:child.childId,callId:a.callId,previousAttemptId:a.attemptId,track:a.track};
+ const n=Date.now(),scope='document/retry';
+ const old=await host.previewRetry(target,scope,String(n));
+ const confirm={op:'retry-one' as const,...target,previewDigest:old.previewDigest,operationId:'wrong'};
+ await assert.rejects(host.retry(confirm,'other'));
+ for(const field of ['batchId','childId','callId','previousAttemptId','track'] as const){
+  const wrong={...target,[field]:field==='track'?'image':'unused'};
+  await assert.rejects(host.previewRetry(wrong));
+  await assert.rejects(host.retry({...confirm,...wrong},scope));
+ }
+ await host.handle({op:'invalidate-retry-preview',intentId:String(n)},'document');
+ await assert.rejects(host.retry(confirm,scope));
+ const newer=await host.previewRetry(target,scope,String(n+1));
+ await assert.rejects(host.retry(confirm,scope));
+ quote=2;await assert.rejects(host.retry({...confirm,previewDigest:newer.previewDigest},scope));
+ for(const value of [null,-1,Infinity,NaN]){quote=value;await assert.rejects(host.previewRetry(target));}
+ assert.equal(await host.handle({op:'query-operation',operationId:'wrong'}),null);
+ assert.equal(((await db.get('meta','categoryReverse:v1:batch:'+batch.batchId))!.value as {batch:typeof batch}).batch.children[0].attempts.length,2);
+});
+
+test('交接待核对与取消请求均非终态；原号结算不重发，缺失用量和确认零分别持久化',async()=>{
+ let executions=0,lookups=0,settled=false;
+ const {db,host,selection}=await setup({...adapter,execute:async()=>{
+  executions++;
+  return executions===1?{state:'pendingCheck',charged:null}:{state:'failed'};
+ },lookup:async()=>{lookups++;return settled?{state:'cancelled',charged:0}:undefined;}});
+ const p=await host.preview({...selection,categories:['wardrobe'],globalMode:'text',includeOverallPrompt:false});
+ const batch=await host.start(p.previewId,p.previewDigest,'queued'),child=batch.children[0],a=child.attempts[0];
+ const pointer={batchId:batch.batchId,childId:child.childId,attemptId:a.attemptId};
+ const target={batchId:batch.batchId,childId:child.childId,previousAttemptId:a.attemptId,callId:a.callId,track:a.track};
+ const cancel=await host.handle({op:'cancel',...pointer});assert.ok(cancel&&'children' in cancel);
+ assert.deepEqual(cancel.children[0].attempts[0],{...a,cancelRequested:true});
+ await assert.rejects(host.previewRetry(target));await host.handle({op:'check',...pointer});
+ assert.equal(lookups,1);assert.equal(executions,1);settled=true;
+ const result=await host.handle({op:'check',...pointer});assert.ok(result&&'children' in result);
+ assert.equal(result.children[0].attempts[0].state,'cancelled');assert.equal(result.children[0].attempts[0].measurement,'confirmed');
+ assert.equal(result.children[0].attempts[0].charged,0);
+ const rp=await host.previewRetry(target),req={op:'retry-one' as const,...target,operationId:'retry',previewDigest:rp.previewDigest};
+ const retried=await host.retry(req);assert.equal(retried.children[0].attempts[1].measurement,'missing');
+ assert.deepEqual(await host.retry(req),retried);assert.equal(executions,2);
+ assert.equal(await host.handle({op:'query-operation',operationId:'retry',sourceAssetId:'other'}),null);
+ assert.equal((await db.all('jobs')).length,0);
 });

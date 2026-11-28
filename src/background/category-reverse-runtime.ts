@@ -1,7 +1,7 @@
 import {preparationPlan} from '../shared/preparation-snapshot';
 import {buildCategoryInstruction,validateCategoryText} from '../shared/category-reverse-professional';
 import {categoryReversePreview,projectCategoryTrace,type CategoryTraceProjection} from '../shared/category-reverse-preview';
-import type {CategorySelection,CategoryBatch,CategoryAttempt,CategoryChild,CategoryDispatchRequest,CategoryTrack} from '../shared/category-reverse-host';
+import type {CategorySelection,CategoryBatch,CategoryAttempt,CategoryChild,CategoryDispatchRequest,CategoryRetryTarget,CategoryTrack} from '../shared/category-reverse-host';
 import type {Preferences,Template} from '../shared/types';
 import {ANALYSIS_FORMAT,parseVisualResult} from '../shared/visual-analysis';
 import type {Store} from './store';
@@ -28,7 +28,7 @@ export interface ClassifiedOutput {
 interface Frozen {
  selection:CategorySelection; sourceAuthority?:string; sourceRevision:string; sourceName:string; calls:ClassifiedCall[]; quotes:number[]; adapterId?:string;unit?:string;recipe?:ClassifiedOutput['recipe'];
 }
-interface Preview {scope?:string;intentId?:string;id:string;digest:string;expires:number;frozen:Frozen;retry?:{batchId:string;childId:string;callId:string;previousAttemptId:string;track:CategoryTrack}}
+interface Preview {scope?:string;intentId?:string;id:string;digest:string;expires:number;frozen:Frozen;retryAuthority?:string;retry?:CategoryRetryTarget}
 interface BatchRecord {batch:CategoryBatch;frozen:Frozen}
 interface Operation {operationId:string;batchId:string;signature:string}
 type Meta={id:string;value:unknown};
@@ -60,7 +60,17 @@ function planReader(db:Store){
  };
  return {get,checks,authority};
 }
-function attempt(call:ClassifiedCall,quoted:number,unit:string):CategoryAttempt{return {attemptId:uid(),callId:uid(),track:call.track,state:'queued',charged:null,quoted,unit};}
+function validCharge(amount:unknown):amount is number{return typeof amount==='number'&&Number.isFinite(amount)&&amount>=0;}
+function recordMeasurement(a:CategoryAttempt,result:ClassifiedReturn){
+ if(result.state==='pendingCheck'){if(a.measurement!=='confirmed'){a.charged=null;a.measurement='pending';}return;}
+ if(validCharge(result.charged)){a.charged=result.charged;a.measurement='confirmed';}
+ else if(a.measurement!=='confirmed'){a.charged=null;a.measurement=result.charged===null?'pending':'missing';}
+}
+class AttemptFinished extends Error {}
+export class CategoryOperationRejected extends Error {
+ readonly code='CATEGORY_NOT_COMMITTED';
+}
+function attempt(call:ClassifiedCall,quoted:number,unit:string):CategoryAttempt{return {attemptId:uid(),callId:uid(),track:call.track,state:'queued',measurement:'pending',charged:null,quoted,unit};}
 function part(record:ClassifiedReturn,k:'submittedPrompt'|'returnedDescription',attemptId:string){
  const value=record[k];
  return value?{attemptId,status:'available' as const,disclosed:{view:value,copy:value,'save-with-asset':value}}:
@@ -161,7 +171,7 @@ export class CategoryReverseHost {
    variables:Object.fromEntries(template.variables.map(v=>[v.key,recipe?.variables?.[v.key]??v.defaultValue]))};
   const rows=checked.rows.map(row=>{
    const tracks:CategoryTrack[]=row.mode==='both'?['image','text']:[row.mode];
-   let available=!!this.adapter&&!checked.issues.length;
+   let available=!!this.adapter?.unit?.trim()&&!checked.issues.length;
    if(!checked.issues.length)for(const track of tracks){
     const legacy=row.id==='overall'?'reverse':track==='image'&&(row.id==='white'||row.id==='sketch')?row.id:null;
     const preparation=legacy?preparationPlan({kind:'reverse',sourceId:selection.sourceAssetId,reverseTemplateId:recipe?.recipeId,variables:recipe?.variables},[legacy],false,[],templates,prefs,[]).preparations[0].snapshot.preparation:undefined;
@@ -193,23 +203,29 @@ export class CategoryReverseHost {
  private async change(batchId:string,fn:(row:BatchRecord)=>void,extra:Parameters<Store['write']>[0]=[]){
   const id=key('batch',batchId);await this.db.write([{table:'meta',id,update:row=>{if(!row)throw Error('批次不存在');fn(row.value);return row;}},...extra]);
  }
- private async source(frozen:Frozen){const src=await this.db.asset(frozen.selection.sourceAssetId);
-  await assertCategoryMaterialSend(this.db,[frozen.selection.sourceAssetId]);
-  if(!src||src.deletedAt||await digest(src.blob)!==frozen.sourceRevision)throw Error('来源图片已变更');return src.blob;}
+ private async source(frozen:Frozen,send=true){
+  const reader=planReader(this.db);
+  const src=await this.readableSource(frozen.selection.sourceAssetId,reader);
+  if(send)await assertCategoryMaterialSend(reader,[src.id]);
+  if(await digest(src.blob)!==frozen.sourceRevision)throw Error('来源图片已变更');
+  return {blob:src.blob,checks:reader.checks,authority:reader.authority.size?await digest(JSON.stringify([...reader.authority])):undefined};
+ }
  private async run(batchId:string,childId:string,attemptId:string){
   const {batch,frozen}=await this.record(batchId),child=batch.children.find(c=>c.childId===childId)!;
   const original=child.attempts.find(a=>a.attemptId===attemptId)!;
   const call=frozen.calls.find(c=>c.categoryId===child.categoryId&&c.track===original.track)!;
-  let source:Blob;
-  try{source=await this.source(frozen);}catch{await this.change(batchId,row=>{const a=this.find(row,childId,attemptId);if(a.state==='queued'){a.state='failed';a.charged=0;a.error='来源图片已变更，未派发';}});return;}
-  let claimed=false;
+  let source:Blob,claimed=false;
   try{
-   await this.change(batchId,row=>{const a=this.find(row,childId,attemptId);if(a.state==='queued'){a.state='running';claimed=true;}},
-    [{table:'assets',id:batch.sourceAssetId,update:current=>{if(!current||current.deletedAt)throw Error('来源已撤回');}}]);
-  }catch(e){
-   if(!(e instanceof Error)||e.message!=='来源已撤回')throw e;
-   await this.change(batchId,row=>{const a=this.find(row,childId,attemptId);if(a.state==='queued'){a.state='failed';a.charged=0;a.error=e.message;}});
-   return;
+   const input=await this.source(frozen);source=input.blob;
+   await this.change(batchId,row=>{
+    const a=this.find(row,childId,attemptId);
+    if(a.state==='queued'){a.state='running';claimed=true;}
+   },input.checks);
+  }catch{
+   await this.change(batchId,row=>{
+    const a=this.find(row,childId,attemptId);
+    if(a.state==='queued'){a.state='failed';recordMeasurement(a,{state:'failed',charged:0});a.error='未能核验来源，未派发';}
+   });return;
   }
   if(!claimed)return;
   let result:ClassifiedReturn;
@@ -233,19 +249,19 @@ export class CategoryReverseHost {
    else if(call.categoryId==='overall'){const parsed=parseVisualResult(result.raw??'');if(!result.raw?.trim()||(!parsed&&call.instruction.includes(ANALYSIS_FORMAT)))throw Error('整体反推正文无效');output.text=parsed?.prompt??result.raw;output.recipe=frozen.recipe;}
    else {const parsed=validateCategoryText(call.categoryId,result.raw??'',{originalInstruction:call.instruction,submittedPrompt:result.submittedPrompt});output.text=parsed.text;output.observations=parsed.observations;}
   }catch(e){output=undefined;result={...result,state:'failed',error:e instanceof Error?e.message:'输出格式无效'};}
-  await this.change(batchId,row=>{const a=this.find(row,childId,attemptId);if(a.state!=='running'&&a.state!=='pendingCheck')throw Error('原尝试已核对');
-   a.state=result.state;a.charged=result.charged;if(result.error)a.error=result.error;else delete a.error;if(output)a.outputId=output.outputId;
+  try{await this.change(batchId,row=>{const a=this.find(row,childId,attemptId);if(a.state!=='running'&&a.state!=='pendingCheck')throw new AttemptFinished();
+   a.state=result.state;recordMeasurement(a,result);if(result.error)a.error=result.error;else delete a.error;if(output)a.outputId=output.outputId;
   },output?[{table:'meta',value:{id:key('output',output.outputId),value:output}},{table:'meta',value:{id:'category-reverse:grant:'+output.outputId,value:{
    outputId:output.outputId,outputRevision:output.outputRevision,sourceId:output.sourceId,sourceRevision:output.sourceRevision,
    grantRevision:output.grantRevision,scopes:output.grants,
-   traceRights:Object.fromEntries(Object.keys(output.trace.parts).map(segment=>[segment,['view','copy','save-with-asset']]))}}}]:[]);
+   traceRights:Object.fromEntries(Object.keys(output.trace.parts).map(segment=>[segment,['view','copy','save-with-asset']]))}}}]:[]);}catch(error){if(!(error instanceof AttemptFinished))throw error;}
  }
  private find(row:BatchRecord,childId:string,attemptId:string){const a=row.batch.children.find(c=>c.childId===childId)?.attempts.find(a=>a.attemptId===attemptId);if(!a)throw Error('尝试不存在');return a;}
  private async replay(op:string,signature:string){requireId(op);const original=await this.read<Operation>('operation',op);if(!original)return;
-  if(original.signature!==signature)throw Error('操作号已绑定其他请求');return (await this.record(original.batchId)).batch;}
- private markers(p:Preview,operationId:string,batchId:string,signature:string):Parameters<Store['write']>[0]{
+  if(original.signature!==signature)throw Error('操作号已绑定其他请求');const row=await this.record(original.batchId);await this.source(row.frozen,false);return row.batch;}
+ private markers(p:Preview,operationId:string,batchId:string,signature:string,retriedAttempt?:()=>string):Parameters<Store['write']>[0]{
   return [{table:'meta',id:key('used',p.id),beforeCommit:()=>{if(!this.current(p))throw Error('预检已消费或过期');},update:current=>{if(current||!this.current(p))throw Error('预检已消费或过期');return {id:key('used',p.id),value:operationId};}},
-   {table:'meta',id:key('operation',operationId),update:current=>{if(current)throw Error('操作已记录');return {id:key('operation',operationId),value:{operationId,batchId,signature}};}}];
+   {table:'meta',id:key('operation',operationId),update:current=>{if(current)throw Error('操作已记录');return {id:key('operation',operationId),value:{operationId,batchId,signature,...(retriedAttempt?{target:p.retry,attemptId:retriedAttempt()}: {})}};}}];
  }
  async start(id:string,hash:string,op:string,scope?:string){
   const signature=JSON.stringify(['start',id,hash]),existing=await this.replay(op,signature);if(existing)return existing;
@@ -262,51 +278,98 @@ export class CategoryReverseHost {
   await Promise.all(batch.children.flatMap(c=>c.attempts.map(a=>this.run(batch.batchId,c.childId,a.attemptId))));
   return (await this.record(batch.batchId)).batch;
  }
- private last(child:CategoryChild|undefined,track:CategoryTrack,callId:string,attemptId:string){
+ private retryCall(row:BatchRecord,target:CategoryRetryTarget){
+  const {batchId,childId,previousAttemptId,callId,track}=target;
+  for(const id of [batchId,childId,previousAttemptId,callId])requireId(id);
+  if(row.batch.batchId!==batchId||!['image','text'].includes(track))throw Error('重试目标无效');
+  const child=row.batch.children.find(c=>c.childId===childId);
   const last=child?.attempts.filter(a=>a.track===track).at(-1);
-  if(!last||last.callId!==callId||last.attemptId!==attemptId||!['failed','cancelled'].includes(last.state))throw Error('该尝试无法独立重试');
+  if(!child||!last||last.attemptId!==previousAttemptId||last.callId!==callId||
+     !['failed','cancelled'].includes(last.state))throw Error('该尝试无法独立重试');
+  if(row.batch.children.flatMap(c=>c.attempts).filter(a=>a.callId===callId).length!==1)throw Error('该调用不能独立重试');
+  const i=row.frozen.calls.findIndex(c=>c.categoryId===child.categoryId&&c.track===track);
+  const call=row.frozen.calls[i],quoted=call&&this.adapter?.quote(call);
+  if(!call||!this.adapter||this.adapter.id!==row.frozen.adapterId||!this.adapter.unit?.trim()||
+     this.adapter.unit!==row.frozen.unit||!validCharge(quoted)||quoted!==row.frozen.quotes[i])throw Error('独立重试报价不可用');
+  return {child,call,quoted,unit:this.adapter.unit};
  }
- async previewRetry(childId:string,previousAttemptId:string,callId:string,track:CategoryTrack){
-  const batchId=await this.read<string>('child',childId);if(!batchId)throw Error('分类项不存在');
-  const row=await this.record(batchId),child=row.batch.children.find(c=>c.childId===childId)!;this.last(child,track,callId,previousAttemptId);
-  await this.source(row.frozen);const call=row.frozen.calls.find(c=>c.categoryId===child.categoryId&&c.track===track)!;
-  const quoted=this.adapter?.quote(call);if(!this.adapter||this.adapter.id!==row.frozen.adapterId||quoted!==row.frozen.quotes[row.frozen.calls.indexOf(call)])throw Error('独立重试报价不可用');
-  const id=uid(),retry={batchId,childId,callId,previousAttemptId,track};const hash=await digest(JSON.stringify([id,retry,quoted]));
-  this.remember({id:hash,digest:hash,frozen:row.frozen,retry,expires:Date.now()+lifetime});
-  return {previewId:hash,previewDigest:hash,canDispatch:true,issues:[],totalCost:quoted,unit:this.adapter.unit,rows:[{id:child.categoryId,mode:track,explicit:true,available:true,reason:'仅重试该轨',plannedCalls:1}]};
+ async previewRetry(target:CategoryRetryTarget,scope?:string,intentId?:string){
+  if(intentId){if(!scope)throw Error('预检来源无效');this.registerIntent(scope,intentId,true);}
+  const {batchId,childId,previousAttemptId,callId,track}=target;
+  const retry={batchId,childId,previousAttemptId,callId,track};
+  const row=await this.record(batchId),{child,call,quoted,unit}=this.retryCall(row,retry);
+  const input=await this.source(row.frozen);
+  const hash=await digest(JSON.stringify([uid(),retry,call,quoted,unit,input.authority]));
+  if(intentId&&this.intents.get(scope!)?.id!==intentId)throw Error('重试预检已失效');
+  this.remember({id:hash,digest:hash,scope,intentId,retry,frozen:row.frozen,retryAuthority:input.authority,expires:Date.now()+lifetime});
+  return {previewId:hash,previewDigest:hash,canDispatch:true,issues:[],totalCost:quoted,unit,rows:[{id:child.categoryId,mode:track,explicit:true,available:true,reason:'仅重试该轨',plannedCalls:1}]};
  }
- async retry(req:Extract<CategoryDispatchRequest,{op:'retry-one'}>){
-  const {childId,previousAttemptId,callId,previewDigest,operationId}=req,signature=JSON.stringify(['retry',childId,previousAttemptId,callId,previewDigest]);
+ async retry(req:Extract<CategoryDispatchRequest,{op:'retry-one'}>,scope?:string){
+  const {batchId,childId,previousAttemptId,callId,track,previewDigest,operationId}=req;
+  const signature=JSON.stringify(['retry',batchId,childId,previousAttemptId,callId,track,previewDigest]);
   const existing=await this.replay(operationId,signature);if(existing)return existing;
   const p=this.previews.get(previewDigest),r=p?.retry;
-  if(!p||!r||r.childId!==childId||r.callId!==callId||r.previousAttemptId!==previousAttemptId||p.expires<Date.now())throw Error('重试预检已失效');
-  await this.source(p.frozen);let next='';
-  try{await this.change(r.batchId,row=>{const child=row.batch.children.find(c=>c.childId===childId)!;this.last(child,r.track,callId,previousAttemptId);
-   const i=row.frozen.calls.findIndex(c=>c.categoryId===child.categoryId&&c.track===r.track),c=row.frozen.calls[i];
-   if(!this.adapter||this.adapter.quote(c)!==row.frozen.quotes[i])throw Error('重试报价已变更');
-   const a=attempt(c,row.frozen.quotes[i],this.adapter.unit);next=a.attemptId;child.attempts.push(a);
-  },this.markers(p,operationId,r.batchId,signature));}catch(e){const replay=await this.replay(operationId,signature);if(replay)return replay;throw e;}
-  await this.run(r.batchId,childId,next);return (await this.record(r.batchId)).batch;
+  if(!p||!r||!this.current(p)||p.scope!==scope||r.batchId!==batchId||r.childId!==childId||r.callId!==callId||
+    r.track!==track||r.previousAttemptId!==previousAttemptId)throw Error('重试预检已失效');
+  const input=await this.source(p.frozen);
+  if(input.authority!==p.retryAuthority)throw Error('来源授权已变化，请重新预检');
+  let next='';
+  try{await this.change(batchId,row=>{
+   if(JSON.stringify(row.frozen)!==JSON.stringify(p.frozen))throw Error('原批次已变化');
+   const {child,call,quoted,unit}=this.retryCall(row,r);
+   const a=attempt(call,quoted,unit);next=a.attemptId;child.attempts.push(a);
+  },[...input.checks,...this.markers(p,operationId,batchId,signature,()=>next)]);}
+  catch(e){const replay=await this.replay(operationId,signature);if(replay)return replay;throw e;}
+  await this.run(batchId,childId,next);return (await this.record(batchId)).batch;
+ }
+ private async submit(id:string,send:()=>Promise<CategoryBatch>){
+  try{return await send();}
+  catch(error){
+   // Only a completed host rejection with no durable operation may clear the client's journal.
+   if(!await this.read<Operation>('operation',id))throw new CategoryOperationRejected(error instanceof Error?error.message:'未能提交分类操作');
+   throw error;
+  }
  }
  async handle(req:CategoryDispatchRequest,scope?:string){
   switch(req?.op){
    case 'preview':return this.preview(req,scope,req.intentId);
    case 'invalidate-preview':requireId(req.intentId);if(scope)this.invalidate(scope,req.intentId);return {invalidated:true};
    case 'history':return this.history(req.sourceAssetId,true);
-   case 'start':return this.start(req.previewId,req.previewDigest,req.operationId,scope);
+   case 'start':return this.submit(req.operationId,()=>this.start(req.previewId,req.previewDigest,req.operationId,scope));
    case 'list':return (await this.history(req.sourceAssetId,false)).batches;
-   case 'check':{const row=await this.record(req.batchId),a=this.find(row,req.childId,req.attemptId);
-    if((a.state==='running'||a.state==='pendingCheck')&&this.adapter?.id===row.frozen.adapterId&&this.adapter?.lookup){
-     const reply=await this.adapter.lookup(a.attemptId);if(reply&&reply.state!=='pendingCheck'){
-      try{await this.finish(row,row.batch.children.find(c=>c.childId===req.childId)!,a,reply);}
-      catch(e){if((await this.record(req.batchId)).batch.children.find(c=>c.childId===req.childId)?.attempts.find(x=>x.attemptId===a.attemptId)?.outputId===undefined)throw e;}
+   case 'check':{
+    const row=await this.record(req.batchId),a=this.find(row,req.childId,req.attemptId);
+    await this.source(row.frozen,false);
+    const active=a.state==='running'||a.state==='pendingCheck';
+    if((active||a.measurement==='pending')&&this.adapter?.id===row.frozen.adapterId&&this.adapter?.lookup){
+     const reply=await this.adapter.lookup(a.attemptId);
+     if(reply){
+      if(active)await this.finish(row,row.batch.children.find(c=>c.childId===req.childId)!,a,reply);
+      else if(reply.state===a.state&&validCharge(reply.charged))await this.change(req.batchId,current=>{
+       const live=this.find(current,req.childId,req.attemptId);
+       if(live.state===a.state&&live.measurement==='pending')recordMeasurement(live,reply);
+      });
      }
     }
-    return (await this.record(req.batchId)).batch;}
-   case 'cancel':await this.change(req.batchId,row=>{const a=this.find(row,req.childId,req.attemptId);if(a.state==='queued'){a.state='cancelled';a.charged=0;}else if(a.state==='running'||a.state==='pendingCheck')a.cancelRequested=true;});return (await this.record(req.batchId)).batch;
-   case 'preview-retry-one':return this.previewRetry(req.childId,req.previousAttemptId,req.callId,req.track);
-   case 'retry-one':return this.retry(req);
-   case 'query-operation':{const record=await this.read<Operation>('operation',req.operationId);return record?{batchId:record.batchId,operationId:record.operationId}:null;}
+    await this.source(row.frozen,false);
+    return (await this.record(req.batchId)).batch;
+   }
+   case 'cancel':{
+    const record=await this.record(req.batchId),input=await this.source(record.frozen,false);
+    await this.change(req.batchId,row=>{
+     const a=this.find(row,req.childId,req.attemptId);
+     if(a.state==='queued'){a.state='cancelled';recordMeasurement(a,{state:'cancelled',charged:0});}
+     else if(a.state==='running'||a.state==='pendingCheck')a.cancelRequested=true;
+    },input.checks);
+    return (await this.record(req.batchId)).batch;
+   }
+   case 'preview-retry-one':return this.previewRetry(req,scope&&scope+'/retry',req.intentId);
+   case 'invalidate-retry-preview':if(scope)this.invalidate(scope+'/retry',req.intentId);return {invalidated:true};
+   case 'retry-one':return this.submit(req.operationId,()=>this.retry(req,scope&&scope+'/retry'));
+   case 'query-operation':{const record=await this.read<Operation>('operation',req.operationId);if(!record)return null;
+    const row=await this.record(record.batchId);if(req.sourceAssetId&&req.sourceAssetId!==row.batch.sourceAssetId)return null;
+    try{await this.source(row.frozen,false);}catch{return null;}
+    return {batchId:record.batchId,operationId:record.operationId};}
    case 'output-read':{const record=await this.getOutput(req.outputId);if(!record||record.outputRevision!==req.outputRevision||record.sourceId!==req.sourceAssetId||!record.grants.includes('localPreview'))throw Error('该结果不可读取');
     const src=await this.db.get('assets',record.sourceId);if(!src||src.deletedAt)throw Error('来源已失效');
     if(req.purpose==='save-with-asset'&&!record.grants.includes('catalogSave'))throw Error('没有随素材保存的权限');

@@ -4,7 +4,7 @@ export interface ClassifiedCall {
  categoryId:string; track:CategoryTrack; instruction:string; revision:number;
 }
 export interface ClassifiedReturn {
- state:'succeeded'|'failed'|'pendingCheck'; charged:number|null; raw?:string; image?:Blob;
+ state:'succeeded'|'failed'|'cancelled'|'pendingCheck'; charged?:number|null; raw?:string; image?:Blob;
  submittedPrompt?:string; returnedDescription?:string; error?:string;
 }
 export interface ClassifiedAdapter {

@@ -1,5 +1,5 @@
 import {projectCategoryTrace,type CategoryPreviewInput} from '../../shared/category-reverse-preview';
-import type {CategoryAttempt as Attempt} from '../../shared/category-reverse-host';
+export type {CategoryRetryTarget as AttemptTarget} from '../../shared/category-reverse-host';
 export type {CategoryDispatchPreview as RunPreview,CategoryBatch as Batch,CategoryAttempt as Attempt} from '../../shared/category-reverse-host';
 import {rpc} from '../api';
 
@@ -17,7 +17,11 @@ export interface Output {
 }
 
 export interface RunReceipt {batchId:string;operationId:string}
-export interface AttemptTarget {childId:string;callId:string;previousAttemptId:string;track:Attempt['track']}
+let lastIntent=0;
+export function newPreviewIntent(){
+  lastIntent=Math.max(Date.now(),lastIntent+1);
+  return String(lastIntent);
+}
 
 export function categoryRequest<T>(request:Record<string,unknown>){
   return rpc<T>('categoryReverse.request',{request});
@@ -71,7 +75,12 @@ export async function runOperation<T>(sourceAssetId:string,operation:Record<stri
   const operationId=crypto.randomUUID();
   try{localStorage.setItem(pendingKey+operationId,JSON.stringify({scope:sourceAssetId,op:operation.op}));}
   catch{throw Error('无法保留原操作编号，当前未提交。');}
-  const result=await categoryRequest<T>({...operation,operationId});
+  let result:T;
+  try{result=await categoryRequest<T>({...operation,operationId});}
+  catch(error){
+    if(error instanceof Error&&'code' in error&&error.code==='CATEGORY_NOT_COMMITTED')clearPending(operationId);
+    throw error;
+  }
   const op=typeof operation.op==='string'?operation.op:'';
   if(op.endsWith('-overall')||op==='confirm-actions'||op==='undo-actions')rememberReceipt(sourceAssetId,operationId,op);
   clearPending(operationId);

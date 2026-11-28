@@ -7,7 +7,7 @@ import {VariableFields,variableDefaults} from '../Controls';
 import {AssetImage,ImagePicker,Modal} from '../common';
 import {categoryLabels,CategoryReverseRuns,RunPrice} from './CategoryReverseRuns';
 import {CategoryReverseActions,type ActionOutput} from './CategoryReverseActions';
-import {categoryRequest,pendingOperations,previewRequest,runOperation,type Batch,type RunPreview} from './client';
+import {categoryRequest,newPreviewIntent,pendingOperations,previewRequest,runOperation,type Batch,type RunPreview} from './client';
 
 type PreviewInput=Parameters<typeof categoryReversePreview>[0];
 type OutputMode=PreviewInput['globalMode'];
@@ -17,12 +17,6 @@ type Source =
 
 const modeLabels:Record<OutputMode,string>={text:'仅提示词',image:'仅图片',both:'图文输出'};
 const modes=['text','image','both'] as const;
-let lastIntent=0;
-function newPreviewIntent(){
-  lastIntent=Math.max(Date.now(),lastIntent+1);
-  return String(lastIntent);
-}
-
 export interface CategoryReversePanelProps {
  state:AppState;
  presetCategories?:readonly string[];
@@ -126,7 +120,7 @@ export function CategoryReversePanel({state,presetCategories=[],onDraftChanged,o
 
   async function confirmStart(){
     if(!sourceAsset||!preflight?.canDispatch||submitting.current||pendingOperations(sourceAsset.id).length)return;
-    submitting.current=true;setStarting(true);setStartError('');setStartReview(false);
+    submitting.current=true;setReadVersion(value=>value+1);setStarting(true);setStartError('');setStartReview(false);
     try{
       await runOperation<Batch>(sourceAsset.id,{op:'start',previewId:preflight.previewId,previewDigest:preflight.previewDigest});
       setView(categories.length?'category':'overall');
@@ -286,7 +280,7 @@ export function CategoryReversePanel({state,presetCategories=[],onDraftChanged,o
           <button type="button" className="button small" aria-pressed={view==='category'} onClick={()=>setView('category')}>分类素材</button>
           <button type="button" className="button small" aria-pressed={view==='overall'} onClick={()=>setView('overall')}>提示词结果</button>
         </div>
-        <CategoryReverseRuns key={JSON.stringify([sourceAsset?.id,view])} sourceAssetId={sourceAsset?.id} view={view}
+        <CategoryReverseRuns key={JSON.stringify([source?.kind,sourceAsset?.id,view,signature])} sourceAssetId={sourceAsset?.id} view={view}
           refreshVersion={readVersion} onDraftChanged={onDraftChanged}
           onChooseOutput={item=>setActionOutputs(values=>values.some(value=>value.output.outputId===item.output.outputId)?values:[...values,item])}/>
       </section>
