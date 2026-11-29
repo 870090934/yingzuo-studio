@@ -1,0 +1,19 @@
+{
+  "candidate": "aebe7f0c029544f7b37f430423759471b8fb88d7",
+  "workerDigest": "f3025d8e850d23ba69d6e42d1240f33d7c36b8e89ac10863b356670a456e927d",
+  "uiDigest": "05685145074b3f84904700ab5513392b8429b61f16d1c46b654b1361ea6c9156",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {},
+  "chromium": "148.0.7778.96",
+  "failure": {
+    "message": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: '创作草稿' }) to be visible\u001b[22m\n",
+    "stack": [
+      "Call log:",
+      "\u001b[2m  - waiting for getByRole('dialog', { name: '创作草稿' }) to be visible\u001b[22m",
+      "",
+      "    at verify (D:\\YingzuoStudio\\worktrees\\yingzuo-dev-b-backend-development\\collaboration\\verification\\backend-development-first\\dev-b\\draft-startup.mjs:33:16)"
+    ]
+  }
+}

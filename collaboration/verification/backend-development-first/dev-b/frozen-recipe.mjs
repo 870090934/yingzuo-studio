@@ -52,7 +52,25 @@ export async function verify(h) {
   assert.equal(saved.ratio,'3:4');
   assert.equal(saved.isDefault,false);
   assert.deepEqual(await page.evaluate(()=>chrome.storage.local.get(['draft','prefs'])),local);
+  await review.getByLabel(/新配方名称/).fill('不应落库的旧版本');
+  await button('预览另存配方',review).click();
+  await preview.waitFor();
+  await h.worker.evaluate(async creation=>{
+    const db=await new Promise((resolve,reject)=>{
+      const open=indexedDB.open('portrait-studio-v1');open.onsuccess=()=>resolve(open.result);open.onerror=()=>reject(open.error);
+    });
+    try {
+      await new Promise((resolve,reject)=>{
+        const tx=db.transaction('creations','readwrite');tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error);
+        tx.objectStore('creations').put({...creation,createdAt:creation.createdAt+1});
+      });
+    } finally {db.close();}
+  },first.creation);
+  await button('确认另存新配方',preview).click();
+  await review.getByText('作品已不可读取或冻结版本已变化',{exact:true}).waitFor();
+  assert.equal(await check.count(),0);
+  assert.deepEqual((await records([{table:'templates'},{table:'meta'}])),updated.slice(5));
   report.cases.frozenRecipe={creationId:first.creation.id,operationId:operations[0].operationId,recipeId:saved.id,
     selected:'panel',cancelZeroWrites:true,dropAfterCommitQueriedWithoutReplay:true,mode:'prompt',ratio:saved.ratio,
-    oldCreationsAndDraftUnchanged:true};
+    oldCreationsAndDraftUnchanged:true,staleSourceDoesNotCreateOrKeepPending:true};
 }
