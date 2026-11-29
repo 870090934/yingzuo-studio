@@ -1,7 +1,7 @@
 import {draftSignature} from '../shared/draft-comparison';
 import type {Template} from '../shared/types';
 import {photographyLibraries,validateSavedParameters,type SavedParameters} from '../shared/parameter-catalog';
-import {effective,type Choice,type Fields} from '../shared/configurator';
+import {effective,layerContributes,type Library,type Choice,type Fields} from '../shared/configurator';
 import {retainLockedFields} from '../shared/parameter-locks';
 import {advanceLedgerRevision,paragraphSourceRevision,effectiveBlocks,lookDraftId,type Ledger} from './look-draft';
 import {compileOwner,recoverChoice} from './look-owners';
@@ -61,12 +61,12 @@ async function readRecords(store:IDBObjectStore,edits:readonly Edit[],a:AgentAut
  });
  return {draft,owners:map};
 }
-function target(c:Choice,e:Edit):Fields{
+function target(lib:Library,c:Choice,e:Edit):Fields{
  if(!e.instanceId)return c;
  const layers=c.layers??[],ids=layers.map(l=>l.instanceId);
  if(ids.some(id=>!id)||new Set(ids).size!==ids.length)reject('BLOCKED_MAPPING');
  const layer=layers.find(l=>l.instanceId===e.instanceId);
- if(!layer||!layer.enabled||!layer.selections.LS?.length)reject('BLOCKED_MAPPING');
+ if(!layer||!layer.selections.LS?.length||!layerContributes(lib,c,layer))reject('BLOCKED_MAPPING');
  return layer;
 }
 function stage(records:Records,edits:readonly Edit[],excluded:readonly string[],auth:AgentAuthority,token:string){
@@ -84,7 +84,7 @@ function stage(records:Records,edits:readonly Edit[],excluded:readonly string[],
    if(record.config.library&&!equal(record.config.library,photographyLibraries[owner]))reject('BLOCKED_MAPPING');
    if(!variable||!variable.options.some(o=>o.id===e.optionId)||variable.selection_type!=='single')reject('BLOCKED_MAPPING');
    if(locks.includes(e.field)||variable.parent_variable&&locks.includes(variable.parent_variable))reject('LOCKED');
-   const a=target(active,e),b=target(editor,e);
+   const a=target(lib,active,e),b=target(lib,editor,e);
    if([a,b].some(f=>f.custom_values[e.field]||f.colors?.[e.field]))reject('BLOCKED_MAPPING');
    const diff:DiffRow={...e,before:[...(effective(lib,a)[e.field]??[])],editorBefore:[...(effective(lib,b)[e.field]??[])],
     after:[e.optionId],ownerRevision:record.version,libraryVersion:lib.version};

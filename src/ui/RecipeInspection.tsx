@@ -1,12 +1,13 @@
 import {useState} from 'react';
 import {checkedPrompt,renderTemplate} from '../shared/domain';
 import type {Template} from '../shared/types';
+import {ProfessionalRatioReview} from './ProfessionalRatioReview';
 import {VariableFields,variableDefaults} from './Controls';
 
 export type RecipeIdentity=Pick<Template,'id'|'kind'|'version'>;
 
-export function RecipeInspection({identity,templates,onBack}:{
-  identity:RecipeIdentity;templates:readonly Template[];onBack():void;
+export function RecipeInspection({identity,templates,onBack,standalone}:{
+  standalone?:boolean;identity:RecipeIdentity;templates:readonly Template[];onBack():void;
 }){
   const recipe=templates.find(item=>!item.deletedAt&&item.id===identity.id&&
     item.kind===identity.kind&&item.version===identity.version);
@@ -24,6 +25,8 @@ export function RecipeInspection({identity,templates,onBack}:{
   return <section aria-label="配方只读预检">
     <button type="button" className="text-button" onClick={onBack}>返回方案库</button>
     {recipe?<><h3>{recipe.name}</h3><p>方案库原件 · {recipe.id} · v{recipe.version}</p>
+      {standalone&&recipe.kind==='generation'&&recipe.photography?.modules.some(module=>module.id==='camera_variation'&&module.choice.selections.aspect_ratio?.length)&&
+        <ProfessionalRatioReview key={JSON.stringify([identity.id,identity.version])} identity={identity}/>}
       <details><summary>查看原始指令</summary><pre className="prompt-record">{recipe.instruction}</pre></details>
       {(recipe.kind==='reverse'||recipe.kind==='continue')&&<VariableFields template={recipe} values={values}
         onChange={next=>{setValues(next);setPreview(undefined);}}/>}

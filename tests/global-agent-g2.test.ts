@@ -76,6 +76,16 @@ test('GA18 layer edits follow a stable ID despite opposite editor/draft ordering
  await mutate<Ledger>(f,lookDraftId,r=>{r.draft.inputs!.parameters=[compileOwner({lib,locks:['rgb']},active,false).block];});
  const plan={...f.plan,edits:[{id:'hardness',owner:'lighting',field:'LH',instanceId:'A',optionId:'LH05'}]};
  denied(await h.preview({...plan,edits:[{...plan.edits[0],instanceId:'C'}]}),'BLOCKED_MAPPING');
+ for(const side of ['editor','active']){
+  const blocked=structuredClone(side==='editor'?editor:active);
+  blocked.selections.LM=['LM10'];delete blocked.custom_values.LM;
+  if(side==='editor')await mutate<SavedParameters>(f,lk,r=>{r.config.choice=blocked;});
+  else await mutate<Ledger>(f,lookDraftId,r=>{r.draft.inputs!.parameters=[compileOwner({lib,locks:['rgb']},blocked,false).block];});
+  const baseline=await f.store.all('meta');denied(await h.preview(plan),'BLOCKED_MAPPING');
+  assert.deepEqual(await f.store.all('meta'),baseline);
+  if(side==='editor')await mutate<SavedParameters>(f,lk,r=>{r.config.choice=editor;});
+  else await mutate<Ledger>(f,lookDraftId,r=>{r.draft.inputs!.parameters=[compileOwner({lib,locks:['rgb']},active,false).block];});
+ }
  const op={token:unwrap(await h.preview(plan)).token,operationId:'lamps'};f.approve(op);unwrap(await h.apply(op));
  const ed=(await read<SavedParameters>(f,lk)).config.choice.layers!,ad=(await read<Ledger>(f,lookDraftId)).draft.inputs!.parameters![0].lookChoice!.layers!;
  assert.deepEqual(ed.map(x=>x.instanceId),['A','B']);assert.deepEqual(ad.map(x=>x.instanceId),['B','A']);

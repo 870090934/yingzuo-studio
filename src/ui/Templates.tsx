@@ -104,7 +104,7 @@ export function Templates({state,notify,initialKind='reverse',initialTemplate,in
   }));
  };
  if(pendingSave)return <section aria-label="核对方案保存"><p>等待核对「{pendingSave.form.name}」的保存结果。</p><button disabled={busy} onClick={()=>void perform(recoverSave)}>按原号核对保存</button></section>;
- if(inspection)return <RecipeInspection identity={inspection} templates={state.templates} onBack={()=>setInspection(undefined)}/>;
+ if(inspection)return <RecipeInspection standalone={!!onUseExact} identity={inspection} templates={state.templates} onBack={()=>setInspection(undefined)}/>;
  if(history){
   const {template,missing,moduleError}=history;
   return <section className="template-editor" aria-label="历史方案只读预览">

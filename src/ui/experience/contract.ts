@@ -55,7 +55,8 @@ export interface ExperienceShellProps {
   readonly pages: Readonly<Record<Exclude<ExperiencePage, 'workbench'>, (context: ExperienceSurfaceContext) => ReactNode>>;
   /** App keeps the authoritative pick-flow meaning and records the original trigger. */
   readonly pageEntry?: {
-    readonly page: 'characters' | 'assets';
+    readonly page: 'characters' | 'assets' | 'libraries';
+    readonly focusOnEntry?: HTMLElement | null;
     readonly intent: ExperienceEntryIntent;
     readonly origin?: HTMLElement | null;
   };
