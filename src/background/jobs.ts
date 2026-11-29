@@ -198,7 +198,7 @@ export class JobManager {
    requireLocalBudget(report);
    imageBudgets.push({stage:kind,report});
   }
-  return {...checked,...(flow?{registeredFlow:flow,sources,previewDigest:await executionDigest('registered-preparation-v1',{digest:checked.previewDigest,sources})}:{}),imageBudgets,price:null,dependentGeneration:plan.generation?'awaiting-stage-outputs':null};
+  return {...checked,...(flow?{registeredFlow:flow,sources,previewDigest:await executionDigest('registered-preparation-v1',{digest:checked.previewDigest,sources,flow,values:[...plan.preparations.map(p=>p.snapshot.typedVariables??[]),plan.generation?.typedVariables??[]]})}:{}),imageBudgets,price:null,dependentGeneration:plan.generation?'awaiting-stage-outputs':null};
  }
  async preparationReceipt(operationId:string){
   return (await this.db.get('meta',operationKey(operationId)))?.value as PreparationReceipt|undefined;

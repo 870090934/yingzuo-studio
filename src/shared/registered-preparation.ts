@@ -1,3 +1,4 @@
+import {variableValue} from './template-variables';
 import {draftSignature} from './draft-comparison';
 import {inspectRecipeTopology} from './recipe-topology';
 import type {PreparationPlan} from './preparation-snapshot';
@@ -13,7 +14,7 @@ export interface PreparationFlowStep {
 }
 export interface PreparationFlow {
   schemaVersion:1;
-  variables:{key:string;type:NonNullable<FrozenVariable['definition']['type']>;required:boolean}[];
+  variables:(Omit<FrozenVariable['definition'],'defaultValue'|'type'>&{type:NonNullable<FrozenVariable['definition']['type']>;default?:string|number|boolean})[];
   flow:{kind:'single'|'dag';steps:PreparationFlowStep[]};
 }
 
@@ -33,8 +34,11 @@ export function registeredPreparation(plan:PreparationPlan,requested:unknown):Pr
       const {key,type,required}=v.definition;
       if(!type)continue;
       const prior=declarations.get(key);
-      if(prior&&(prior.type!==type||prior.required!==required))throw Error('同名变量的阶段声明不一致：'+key);
-      declarations.set(key,{key,type,required});
+      const {defaultValue,...constraints}=v.definition;
+      const fallback=variableValue(v.definition,defaultValue,false);
+      const declaration={...constraints,key,type,required,...(fallback!==null?{default:fallback}:{})};
+      if(prior&&draftSignature(prior)!==draftSignature(declaration))throw Error('同名变量的阶段声明不一致：'+key);
+      declarations.set(key,declaration);
       if(!step.inputs.some(p=>p.variableKey===key))step.inputs.push({port:'variable-'+(step.inputs.length+1),from:'variable',variableKey:key});
     }
   }
