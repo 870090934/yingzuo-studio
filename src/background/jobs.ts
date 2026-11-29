@@ -497,7 +497,7 @@ export class JobManager {
    if((j.snapshot.provider??'codex')===provider)throw new Error('请选择另一生成通道');
    if(j.draftTarget)throw Error('请在原草稿刷新后重新确认反推');
    if(j.execution||j.snapshot.registeredPreparation)throw Error('此任务已冻结通道，请回到执行预检确认新的加工请求');
-   const previous=(await this.db.all('jobs')).find(x=>x.retryOf===id&&x.snapshot.provider===provider&&ACTIVE_STATUSES.has(x.status));if(previous)return [previous];
+   const previous=(await this.db.all('jobs')).find(x=>x.retryOf===id&&x.snapshot.provider===provider&&ACTIVE_STATUSES.has(x.status));if(previous)throw Error('已有活动的换通道任务，请从任务中心核对其原尝试');
    const oldId=j.nativeId??j.nativeReverseId;
    if(oldId){let remote:NativeJob;
     try{
