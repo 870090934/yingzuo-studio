@@ -1,3 +1,4 @@
+import {reviewDirectorSuggestion,type ReviewedSuggestion} from '../src/shared/global-agent-professional/suggestion-preview';
 import 'fake-indexeddb/auto';
 import assert from 'node:assert/strict';
 import test from 'node:test';
@@ -135,6 +136,21 @@ test('P04-04 / B11-04 the isolated mix hands exact selected fields to the existi
   const preview=unwrap(await call<TxResult<TransactionPreview>>('preview',{sessionId:first.sessionId,excluded}));
   const other=unwrap(await call<TxResult<TransactionPreview>>('preview',{sessionId:second.sessionId,excluded},2));
   assertProfessionalMixPreview(prepared,preview);
+  for(const area of ['profession','plan']){
+   const candidate:ReviewedSuggestion={candidateId:'synthetic-suggestion',revision:2,suggestionIndex:0,
+    suggestion:{target:area,change:'采用已选择方案的画幅',criterion:'核对人物取景边界'}};
+   const selected={kind:'professional',selection:structuredClone(candidate),handoff:prepared,preview} as const;
+   const reviewed=reviewDirectorSuggestion(candidate,selected);
+   assert.equal(reviewed.state,'owner-preview');assert.deepEqual(reviewed.differences[0].after,['R02']);
+   assert.ok(!JSON.stringify(reviewed).includes(preview.token));
+   assert.equal(reviewDirectorSuggestion({...candidate,revision:3},selected).state,'advice');
+   assert.equal(reviewDirectorSuggestion(candidate,{...selected,preview:{...preview,draftRevision:preview.draftRevision+1}}).state,'advice');
+   for(const target of ['reference','generation_options','editor','local_edit','旧目标']){
+    const other={...candidate,suggestion:{...candidate.suggestion,target}};
+    const unmapped=reviewDirectorSuggestion(other,{...selected,selection:other});
+    assert.equal(unmapped.state,'advice');assert.deepEqual(unmapped.differences,[]);assert.deepEqual(unmapped.suggestion,other.suggestion);
+   }
+  }
   assert.throws(()=>assertProfessionalMixPreview(prepared,{...preview,rows:preview.rows.map(row=>({...row,after:['R03']}))}),/已变化/);
   assert.throws(()=>assertProfessionalMixPreview(prepared,{...preview,rows:preview.rows.map(row=>({...row,libraryVersion:'old'}))}),/已变化/);
   assert.throws(()=>assertProfessionalMixPreview(prepared,{...preview,creationKey:undefined}),/已变化/);
