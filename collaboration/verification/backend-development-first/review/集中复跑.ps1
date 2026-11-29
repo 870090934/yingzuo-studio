@@ -148,7 +148,9 @@ switch($row[0].驱动){
  'scope'{
   $harness=Join-Path $source 'collaboration/verification/p06-s2/scope/s2-browser.mjs'
   $asset=([Uri](Get-Item -LiteralPath $program).FullName).AbsoluteUri
-  Invoke-Recorded 'node' @($harness,$proof.extension,$report,$Revision,$asset) $log
+  Push-Location $source
+  try{Invoke-Recorded 'node' @('--import','tsx',$harness,$proof.extension,$report,$Revision,$asset) $log}
+  finally{Pop-Location}
   $observed=Get-Content -LiteralPath $report -Raw|ConvertFrom-Json
   if($observed.candidate -cne $Revision -or $observed.workerDigest -cne $proof.worker -or $observed.uiDigest -cne $proof.ui -or
      $observed.failure -or @($observed.externalRequests).Count -ne 0 -or @($observed.pageErrors).Count -ne 0 -or

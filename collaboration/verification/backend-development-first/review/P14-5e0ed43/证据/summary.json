@@ -1,0 +1,137 @@
+{
+  "integration": "5e0ed43d011a2fd2044aa1b0714c523d3fccd4e3",
+  "product": "5e0ed43d011a2fd2044aa1b0714c523d3fccd4e3",
+  "originalWorker": "2418ef060d2cf2770a6315997da51101546f52bfe225f2f014ca5b51948bfcd8",
+  "bridgeWorker": "a374390a545eb5f83772c90d9143a05e8fc5e43ec3e4bc0511af2f37e11d1733",
+  "ui": "3c80a8aeee1434d99dcdf067479ddb1182e297c87b115fb2e64ab31fedea30a9",
+  "fixtureSha256": "1330846ad8b1550060040cf32fff4d6782d5639efcb63267ef169bd0dccbc066",
+  "results": [
+    {
+      "name": "product-s6-s2-workbench",
+      "mode": "product",
+      "file": "product-s6-s2-workbench.json",
+      "exit": 1,
+      "passed": false,
+      "scenarios": 15,
+      "successes": 14,
+      "detail": "Cases with mismatches: ED-06-workbench-conflicting-buffer"
+    },
+    {
+      "name": "product-s3-scope-live",
+      "mode": "product",
+      "file": "product-s3-scope-live.json",
+      "exit": 0,
+      "passed": true,
+      "scenarios": 5,
+      "successes": 5
+    },
+    {
+      "name": "product-s3-scope-identity",
+      "mode": "product",
+      "file": "product-s3-scope-identity.json",
+      "exit": 0,
+      "passed": true,
+      "scenarios": 2,
+      "successes": 2
+    },
+    {
+      "name": "product-s4-director-live",
+      "mode": "product",
+      "file": "product-s4-director-live.json",
+      "exit": 0,
+      "passed": true,
+      "scenarios": 3,
+      "successes": 3
+    },
+    {
+      "name": "product-s4-series-impact",
+      "mode": "product",
+      "file": "product-s4-series-impact.json",
+      "exit": 0,
+      "passed": true,
+      "scenarios": 2,
+      "successes": 2
+    },
+    {
+      "name": "product-s5-ui-confirm",
+      "mode": "product",
+      "file": "product-s5-ui-confirm.json",
+      "exit": 0,
+      "passed": true,
+      "scenarios": 1,
+      "successes": 1
+    },
+    {
+      "name": "bridge-s5-execution-live",
+      "mode": "bridge",
+      "file": "bridge-s5-execution-live.json",
+      "exit": 0,
+      "passed": true,
+      "scenarios": 2,
+      "successes": 2
+    },
+    {
+      "name": "bridge-s5-series-and-processing",
+      "mode": "bridge",
+      "file": "bridge-s5-series-and-processing.json",
+      "exit": 0,
+      "passed": true,
+      "scenarios": 3,
+      "successes": 3
+    },
+    {
+      "name": "bridge-s5-bytes-and-attempt",
+      "mode": "bridge",
+      "file": "bridge-s5-bytes-and-attempt.json",
+      "exit": 0,
+      "passed": true,
+      "scenarios": 2,
+      "successes": 2
+    },
+    {
+      "name": "bridge-s5-cross-draft-late-reverse",
+      "mode": "bridge",
+      "file": "bridge-s5-cross-draft-late-reverse.json",
+      "exit": 0,
+      "passed": true,
+      "scenarios": 1,
+      "successes": 1
+    },
+    {
+      "name": "bridge-s5-receipt-policy-revision",
+      "mode": "bridge",
+      "file": "bridge-s5-receipt-policy-revision.json",
+      "exit": 0,
+      "passed": true,
+      "scenarios": 1,
+      "successes": 1
+    },
+    {
+      "name": "bridge-execution-checkbox",
+      "mode": "bridge",
+      "file": "bridge-execution-checkbox.json",
+      "exit": 0,
+      "passed": true,
+      "scenarios": 2,
+      "successes": 2
+    },
+    {
+      "name": "bridge-s6-catalog-guards",
+      "mode": "bridge",
+      "file": "bridge-s6-catalog-guards.json",
+      "exit": 0,
+      "passed": true,
+      "scenarios": 1,
+      "successes": 1
+    },
+    {
+      "name": "bridge-s5-ui-confirm",
+      "mode": "bridge",
+      "file": "bridge-s5-ui-confirm.json",
+      "exit": 0,
+      "passed": true,
+      "scenarios": 1,
+      "successes": 1
+    }
+  ]
+}

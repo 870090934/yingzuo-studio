@@ -1,0 +1,133 @@
+{
+  "candidate": "5e0ed43d011a2fd2044aa1b0714c523d3fccd4e3",
+  "workerDigest": "2418ef060d2cf2770a6315997da51101546f52bfe225f2f014ca5b51948bfcd8",
+  "uiDigest": "3c80a8aeee1434d99dcdf067479ddb1182e297c87b115fb2e64ab31fedea30a9",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "ED-03-clear-and-late": {
+      "passed": true,
+      "explicitClearPersisted": true,
+      "lateReadFromOriginalHistory": true,
+      "cleanOutput": "no-generation-input",
+      "rejectedLate": "EDITOR_CONFLICT",
+      "explicitRestore": true
+    },
+    "ED-05-08-distinct-segment-intents": {
+      "passed": true,
+      "sameTextNewIdentity": true,
+      "sourceTextRetained": true,
+      "maskedAfterRestore": true,
+      "explicitEmptyIsNotClear": true,
+      "legacyCompilationDidNotSeedLedger": true
+    },
+    "ED-15-unmapped-full-text": {
+      "passed": true,
+      "exactCodepointsAndCRLF": true,
+      "exactOldStructure": true,
+      "unmapped": "UNMAPPED_FULL_TEXT",
+      "oldExcludedAndLockedPersist": true
+    },
+    "ED-03-08-15-workbench-buttons": {
+      "passed": true,
+      "explicitClearViaUI": true,
+      "cancelKeptRevision": true,
+      "repeatedViewsZeroWrites": true,
+      "excludedParagraphPersists": true,
+      "storedFreeTextReadableFromStructuredWithoutWrites": true
+    },
+    "ED-06-cross-window-and-reordering": {
+      "passed": true,
+      "retainedLockThroughManualEdit": true,
+      "staleError": "STALE_DRAFT",
+      "staleParagraph": "STALE_PARAGRAPH",
+      "crossDraft": "SCOPE_MISMATCH",
+      "reorderRetainedIdentity": true
+    },
+    "ED-06-workbench-conflicting-buffer": {
+      "passed": false,
+      "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '创作草稿', exact: true }).first()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" class=\"text-button\">创作草稿</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <fieldset>…</fieldset> from <dialog open=\"\" class=\"modal wide\" aria-labelledby=\"_r_1_\">…</dialog> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <label>…</label> from <dialog open=\"\" class=\"modal wide\" aria-labelledby=\"_r_1_\">…</dialog> subtree intercepts pointer events\u001b[22m\n\u001b[2m  2 × retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <fieldset>…</fieldset> from <dialog open=\"\" class=\"modal wide\" aria-labelledby=\"_r_1_\">…</dialog> subtree intercepts pointer events\u001b[22m\n\u001b[2m  56 × retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <fieldset>…</fieldset> from <dialog open=\"\" class=\"modal wide\" aria-labelledby=\"_r_1_\">…</dialog> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n",
+      "at": "Call log:"
+    },
+    "ED-10-series-and-local-scope-regression": {
+      "passed": true,
+      "clearedOneStableShotOnly": true,
+      "stalePlan": "SOURCE_STALE",
+      "afterReorder": "shot-c",
+      "unchangedParent": true,
+      "localCompiled": true
+    },
+    "ED-08-series-local-compilation": {
+      "passed": true,
+      "globalOutputs": 3,
+      "exactShot": "shot-a",
+      "selectedOutputCount": 1,
+      "excludedFromCompiledText": true
+    },
+    "S1-regression-undo-restores-series-inheritance": {
+      "passed": true,
+      "noLocalOverrideAfterUndo": true,
+      "followsLaterGlobalEdit": true
+    },
+    "ED-04-05-owner-projection-withdrawal": {
+      "passed": true,
+      "twoSameTextSourcesStayedDistinct": true,
+      "manualFlagOnSameText": true,
+      "untouchedSourceUpdated": true,
+      "lockGuard": "LOCKED",
+      "explicitRestoreUsesCurrentVersion": true,
+      "withdrawnManualSurvives": true
+    },
+    "ED-08-identical-text-from-another-source-ledger": {
+      "passed": true,
+      "ownLedgerCompiled": true,
+      "identicalTextDifferentLedgerRejected": "SOURCE_STALE",
+      "draftUnchanged": true
+    },
+    "ED-05-06-restoration-rechecks-excluded-source": {
+      "passed": true,
+      "staleRestore": "SOURCE_STALE",
+      "staleUndo": "SOURCE_STALE",
+      "exactOriginalCanRestoreWithoutReenabling": true
+    },
+    "ED-05-same-value-readoption-rechecks-generation": {
+      "passed": true,
+      "original": 7,
+      "readopted": 9,
+      "staleRestore": "STALE_PREVIEW",
+      "staleUndoConfirm": "SOURCE_STALE",
+      "freshOldUndo": "SOURCE_STALE",
+      "zeroWritesBeforeExplicitConfirmation": true,
+      "confirmedNewGenerationAndKeptExclusion": true
+    },
+    "ED-04-08-unrelated-owner-generation-is-stable": {
+      "passed": true,
+      "unchangedLightGeneration": 10,
+      "changedCameraGeneration": 11,
+      "exactSameOutputForUnaffectedSource": true,
+      "wholeLedgerRecheck": "STALE_PREVIEW",
+      "freshRestoreKeptOwnerGeneration": true
+    },
+    "ED-08-old-and-delayed-output-disappear": {
+      "passed": true,
+      "oldVisibleResultCleared": true,
+      "delayedResultIgnored": true,
+      "refreshedResultUsesNewRevision": true
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "fixtureIdentity": "explicit-synthetic-card",
+  "observations": {
+    "inheritedImmediatelyAfterUndo": true,
+    "inheritedTextAfterGlobalChange": "全局后续改版"
+  },
+  "failure": {
+    "message": "Cases with mismatches: ED-06-workbench-conflicting-buffer",
+    "stack": [
+      "    at verify (D:\\YingzuoStudio\\verification\\backend-development-first-independent\\p14-5e0ed43\\source\\collaboration\\verification\\p06-s2\\scope\\s2-cases.mjs:463:28)",
+      "    at async verify (file:///D:/YingzuoStudio/verification/backend-development-first-independent/p14-5e0ed43/source/collaboration/verification/p06-s6/scope/s6-s2-workbench.mjs:19:3)",
+      "    at async <anonymous> (D:\\YingzuoStudio\\verification\\backend-development-first-independent\\p14-5e0ed43\\source\\collaboration\\verification\\p06-s2\\scope\\s2-browser.mjs:90:3)"
+    ]
+  }
+}

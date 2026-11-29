@@ -1,0 +1,160 @@
+{
+  "revision": "5e0ed43d011a2fd2044aa1b0714c523d3fccd4e3",
+  "chromium": "148.0.7778.96",
+  "worker": "2418ef060d2cf2770a6315997da51101546f52bfe225f2f014ca5b51948bfcd8",
+  "ui": "3c80a8aeee1434d99dcdf067479ddb1182e297c87b115fb2e64ab31fedea30a9",
+  "checks": [
+    {
+      "case": "mixed-cancel",
+      "ids": [
+        "card",
+        "dependency",
+        "draft",
+        "free",
+        "l2-asset-new",
+        "l2-asset-old",
+        "l2-source",
+        "pending",
+        "target-source"
+      ],
+      "before": "f695a2185dc90988a9ff2467552aa0a04eb523a5e1ed0c0ae299978db26bdcf0",
+      "after": "f695a2185dc90988a9ff2467552aa0a04eb523a5e1ed0c0ae299978db26bdcf0"
+    },
+    {
+      "case": "mixed-confirm",
+      "calls": [
+        {
+          "id": "l2-source",
+          "reply": {
+            "ok": false,
+            "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+          }
+        },
+        {
+          "id": "card",
+          "reply": {
+            "ok": false,
+            "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+          }
+        },
+        {
+          "id": "dependency",
+          "reply": {
+            "ok": false,
+            "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+          }
+        },
+        {
+          "id": "draft",
+          "reply": {
+            "ok": false,
+            "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+          }
+        },
+        {
+          "id": "free",
+          "reply": {
+            "ok": true,
+            "data": true
+          }
+        },
+        {
+          "id": "pending",
+          "reply": {
+            "ok": false,
+            "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+          }
+        },
+        {
+          "id": "target-source",
+          "reply": {
+            "ok": false,
+            "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+          }
+        },
+        {
+          "id": "l2-asset-new",
+          "reply": {
+            "ok": false,
+            "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+          }
+        },
+        {
+          "id": "l2-asset-old",
+          "reply": {
+            "ok": false,
+            "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+          }
+        }
+      ],
+      "before": "f695a2185dc90988a9ff2467552aa0a04eb523a5e1ed0c0ae299978db26bdcf0",
+      "expected": "34b72e2ca26f6ad01d0b9ead10f75fbef5e7dd54f8bd9c1df6a1d7827c089dda",
+      "after": "34b72e2ca26f6ad01d0b9ead10f75fbef5e7dd54f8bd9c1df6a1d7827c089dda",
+      "targetReceipt": {
+        "kind": "create",
+        "operationId": "f1390202-051d-48b9-b41f-8f89ae232741",
+        "draftId": "bd5f93d1-3841-4b4a-98c5-419215741a8d",
+        "draftRevision": 0,
+        "scope": {
+          "kind": "single"
+        },
+        "changed": true
+      },
+      "receiptIds": [
+        "l2-first-confirmation",
+        "l2-replacement"
+      ]
+    },
+    {
+      "case": "metadata-after-delete",
+      "after": "34b72e2ca26f6ad01d0b9ead10f75fbef5e7dd54f8bd9c1df6a1d7827c089dda"
+    },
+    {
+      "case": "new-dependency",
+      "assetId": "late",
+      "result": {
+        "ok": false,
+        "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+      },
+      "before": "801346944cba9a9817962d8768b03b8771b535d99cf4220f9fe3f25345e251f4",
+      "expected": "864e0a923bc6464e9d5b8a20b7c96056c70b8c22be50bcfbee56b8bdb45c1296",
+      "actual": "864e0a923bc6464e9d5b8a20b7c96056c70b8c22be50bcfbee56b8bdb45c1296"
+    },
+    {
+      "case": "concurrent-restore",
+      "assetId": "restored",
+      "result": {
+        "ok": false,
+        "error": "图片或引用记录已变化，请刷新后重新操作"
+      },
+      "before": "864e0a923bc6464e9d5b8a20b7c96056c70b8c22be50bcfbee56b8bdb45c1296",
+      "expected": "a9251b36b7af9c50b2e5bf11e3c58a9e67c0f35b5cefc06bd7462058f9b0638c",
+      "actual": "a9251b36b7af9c50b2e5bf11e3c58a9e67c0f35b5cefc06bd7462058f9b0638c"
+    },
+    {
+      "case": "concurrent-unrelated-job-update",
+      "assetId": "merge",
+      "result": {
+        "ok": true,
+        "data": true
+      },
+      "before": "a9251b36b7af9c50b2e5bf11e3c58a9e67c0f35b5cefc06bd7462058f9b0638c",
+      "expected": "835b4614fb6db78c62b7b8c434da548e84c84df47b57a335f46a2b6894037971",
+      "actual": "835b4614fb6db78c62b7b8c434da548e84c84df47b57a335f46a2b6894037971"
+    },
+    {
+      "case": "real-abort-and-retry",
+      "aborted": {
+        "ok": false,
+        "error": "资料库事务中断"
+      },
+      "before": "835b4614fb6db78c62b7b8c434da548e84c84df47b57a335f46a2b6894037971",
+      "afterRollback": "835b4614fb6db78c62b7b8c434da548e84c84df47b57a335f46a2b6894037971",
+      "afterRetry": "ecd339245586dc6ecf678a146e1b1aca864c89f30663dabfc53041fc638ddd67"
+    }
+  ],
+  "external": [],
+  "pageErrors": [],
+  "fixtureSha256": "088adca59e19423740653784de2b8ae072bf78ac8b045578fab5f77ea0462351",
+  "passed": true
+}

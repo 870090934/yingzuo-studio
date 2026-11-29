@@ -1,0 +1,571 @@
+{
+  "commit": "5e0ed43d011a2fd2044aa1b0714c523d3fccd4e3",
+  "productVersion": "0.1.67.4",
+  "sessions": [
+    {
+      "stage": "s0-storage",
+      "chromium": "148.0.7778.96",
+      "worker": "2418ef060d2cf2770a6315997da51101546f52bfe225f2f014ca5b51948bfcd8",
+      "ui": "3c80a8aeee1434d99dcdf067479ddb1182e297c87b115fb2e64ab31fedea30a9",
+      "external": [],
+      "errors": []
+    },
+    {
+      "stage": "s0-ledger",
+      "chromium": "148.0.7778.96",
+      "worker": "2418ef060d2cf2770a6315997da51101546f52bfe225f2f014ca5b51948bfcd8",
+      "ui": "3c80a8aeee1434d99dcdf067479ddb1182e297c87b115fb2e64ab31fedea30a9",
+      "external": [],
+      "errors": []
+    },
+    {
+      "stage": "s0-late-storage",
+      "chromium": "148.0.7778.96",
+      "worker": "2418ef060d2cf2770a6315997da51101546f52bfe225f2f014ca5b51948bfcd8",
+      "ui": "3c80a8aeee1434d99dcdf067479ddb1182e297c87b115fb2e64ab31fedea30a9",
+      "external": [],
+      "errors": []
+    },
+    {
+      "stage": "s0-late-ledger",
+      "chromium": "148.0.7778.96",
+      "worker": "2418ef060d2cf2770a6315997da51101546f52bfe225f2f014ca5b51948bfcd8",
+      "ui": "3c80a8aeee1434d99dcdf067479ddb1182e297c87b115fb2e64ab31fedea30a9",
+      "external": [],
+      "errors": []
+    },
+    {
+      "stage": "unmapped",
+      "chromium": "148.0.7778.96",
+      "worker": "2418ef060d2cf2770a6315997da51101546f52bfe225f2f014ca5b51948bfcd8",
+      "ui": "3c80a8aeee1434d99dcdf067479ddb1182e297c87b115fb2e64ab31fedea30a9",
+      "external": [],
+      "errors": []
+    }
+  ],
+  "checks": {
+    "G-03-S0-compatibility-copy-storage": {
+      "passed": true,
+      "authority": "storage",
+      "savedCopy": {
+        "id": "p06:legacy-copy:v1",
+        "value": {
+          "schema": 1,
+          "base": {
+            "authority": "storage",
+            "draft": {
+              "inputs": {
+                "decompose": false,
+                "decomposeId": "8703cead-7041-4013-b9d0-a6eb0c2cd6bd",
+                "extraDecomposeIds": [
+                  "b5c56524-1cd5-4507-b268-2dd53f22c9b2"
+                ],
+                "extraSourceIds": [
+                  "b14d8458-6c0b-401c-9fa0-2a86f2a41850"
+                ],
+                "extraWhiteIds": [
+                  "5bdf6aea-e62e-4400-a1c4-d3b6467f3e2e"
+                ],
+                "identity": false,
+                "recipe": true,
+                "sketch": false,
+                "sketchId": "2135bd0e-f048-4668-b580-3a7c285c1185",
+                "source": true,
+                "white": false,
+                "whiteId": "8c075730-d82d-49c0-9182-38c252a94660"
+              },
+              "prompt": "G03 S0 正常工作台原稿",
+              "sourceId": "1ff46bcf-36d2-4473-8943-da4b9da66fe0"
+            }
+          },
+          "baseDigest": "16cc337e149e572860a31c41b6ef847d1e08e36ca5a72ddfa4cf86510dadac25",
+          "revision": 1,
+          "draft": {
+            "inputs": {
+              "decompose": false,
+              "decomposeId": "8703cead-7041-4013-b9d0-a6eb0c2cd6bd",
+              "extraDecomposeIds": [
+                "b5c56524-1cd5-4507-b268-2dd53f22c9b2"
+              ],
+              "extraSourceIds": [
+                "b14d8458-6c0b-401c-9fa0-2a86f2a41850"
+              ],
+              "extraWhiteIds": [
+                "5bdf6aea-e62e-4400-a1c4-d3b6467f3e2e"
+              ],
+              "identity": false,
+              "recipe": true,
+              "sketch": false,
+              "sketchId": "2135bd0e-f048-4668-b580-3a7c285c1185",
+              "source": true,
+              "white": false,
+              "whiteId": "8c075730-d82d-49c0-9182-38c252a94660"
+            },
+            "prompt": "G03 S0 正常工作台原稿",
+            "sourceId": "1ff46bcf-36d2-4473-8943-da4b9da66fe0"
+          }
+        }
+      },
+      "activeSource": "44f3d2c7-e17c-4b2b-a44c-04646aa0e13b",
+      "attempts": {
+        "main": {
+          "ok": false,
+          "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+        },
+        "extraSource": {
+          "ok": false,
+          "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+        },
+        "decompose": {
+          "ok": false,
+          "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+        },
+        "extraDecompose": {
+          "ok": false,
+          "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+        },
+        "white": {
+          "ok": false,
+          "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+        },
+        "extraWhite": {
+          "ok": false,
+          "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+        },
+        "sketch": {
+          "ok": false,
+          "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+        }
+      },
+      "visibility": true,
+      "originalHashes": {
+        "main": "e6bd93c379a1c9cfe27f4ef6e6260ce6d756d082af4ffc2d69b3a7297e51530c",
+        "extraSource": "13ed59b2b92a34e1962c15ca0c7778a86d51d55e6206a8823cd4c83bea80373c",
+        "decompose": "28d052b9f36f9895cd1ea95c0e5490c78b60865ba5a9ffcbbbaa0b5f443f19f9",
+        "extraDecompose": "9dea174769ae9eba10f09dc20a5041568c2086e41cc10c875166a3cbe5f49186",
+        "white": "1de8b8f0c6f28d75bcd4a978362d82c5fb72fa8d1646432e3437baae2e444f5a",
+        "extraWhite": "d5d8d8f4ece3611514252e7c4da93fc8471bd0f6693bc24d38491c8aefae7697",
+        "sketch": "f6a61df42645b18966bf69f94a71f55db8482f2f4a849f0bd161b0e1ad56c3c7"
+      },
+      "deletedImageSlots": [],
+      "tableDelta": [],
+      "originalPreparation": null,
+      "freeAlsoPurged": true
+    },
+    "G-03-S0-compatibility-copy-ledger": {
+      "passed": true,
+      "authority": "ledger",
+      "savedCopy": {
+        "id": "p06:legacy-copy:v1",
+        "value": {
+          "schema": 1,
+          "base": {
+            "authority": "ledger",
+            "creationKey": "5b72b170-8971-4b67-868f-6b146885fa0d",
+            "draft": {
+              "inputs": {
+                "decompose": false,
+                "decomposeId": "89d24dd8-cac9-4047-a3d9-80838bde472a",
+                "extraDecomposeIds": [
+                  "4fcc4b42-c282-4ac4-a13c-1403886a394d"
+                ],
+                "extraSourceIds": [
+                  "d82aa866-f1ff-4f30-acf6-b70127d20ca5"
+                ],
+                "extraWhiteIds": [
+                  "00c7283a-2c29-45b0-a36a-93636cf65111"
+                ],
+                "identity": false,
+                "recipe": true,
+                "sketch": false,
+                "sketchId": "2fb22896-82e6-4ec8-ac15-becd976fba07",
+                "source": true,
+                "white": false,
+                "whiteId": "8629b53b-544f-43d7-9a3c-3b717f0f928f"
+              },
+              "prompt": "G03 S0 正常工作台原稿",
+              "sourceId": "f877b47d-6e5d-4104-9ee4-663a607f1596",
+              "preparationJobs": {
+                "white": "42b4defe-ca44-40c3-9f4b-c667e8749173"
+              }
+            }
+          },
+          "baseDigest": "23891ea34d5b6b1ed0a3122001222cb96290faddc8e264507a29fe56020134ca",
+          "revision": 1,
+          "draft": {
+            "inputs": {
+              "decompose": false,
+              "decomposeId": "89d24dd8-cac9-4047-a3d9-80838bde472a",
+              "extraDecomposeIds": [
+                "4fcc4b42-c282-4ac4-a13c-1403886a394d"
+              ],
+              "extraSourceIds": [
+                "d82aa866-f1ff-4f30-acf6-b70127d20ca5"
+              ],
+              "extraWhiteIds": [
+                "00c7283a-2c29-45b0-a36a-93636cf65111"
+              ],
+              "identity": false,
+              "recipe": true,
+              "sketch": false,
+              "sketchId": "2fb22896-82e6-4ec8-ac15-becd976fba07",
+              "source": true,
+              "white": false,
+              "whiteId": "8629b53b-544f-43d7-9a3c-3b717f0f928f"
+            },
+            "prompt": "G03 S0 正常工作台原稿",
+            "sourceId": "f877b47d-6e5d-4104-9ee4-663a607f1596",
+            "preparationJobs": {
+              "white": "42b4defe-ca44-40c3-9f4b-c667e8749173"
+            }
+          }
+        }
+      },
+      "activeSource": "a683b963-50e1-497f-9b7f-b232c9588225",
+      "attempts": {
+        "main": {
+          "ok": false,
+          "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+        },
+        "extraSource": {
+          "ok": false,
+          "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+        },
+        "decompose": {
+          "ok": false,
+          "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+        },
+        "extraDecompose": {
+          "ok": false,
+          "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+        },
+        "white": {
+          "ok": false,
+          "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+        },
+        "extraWhite": {
+          "ok": false,
+          "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+        },
+        "sketch": {
+          "ok": false,
+          "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+        },
+        "boundOutput": {
+          "ok": false,
+          "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+        }
+      },
+      "visibility": true,
+      "originalHashes": {
+        "main": "e6bd93c379a1c9cfe27f4ef6e6260ce6d756d082af4ffc2d69b3a7297e51530c",
+        "extraSource": "13ed59b2b92a34e1962c15ca0c7778a86d51d55e6206a8823cd4c83bea80373c",
+        "decompose": "28d052b9f36f9895cd1ea95c0e5490c78b60865ba5a9ffcbbbaa0b5f443f19f9",
+        "extraDecompose": "9dea174769ae9eba10f09dc20a5041568c2086e41cc10c875166a3cbe5f49186",
+        "white": "1de8b8f0c6f28d75bcd4a978362d82c5fb72fa8d1646432e3437baae2e444f5a",
+        "extraWhite": "d5d8d8f4ece3611514252e7c4da93fc8471bd0f6693bc24d38491c8aefae7697",
+        "sketch": "f6a61df42645b18966bf69f94a71f55db8482f2f4a849f0bd161b0e1ad56c3c7",
+        "boundOutput": "87f098876910e201c2e5b436bf777012576420f3b910b43e5888576086c12bc7"
+      },
+      "deletedImageSlots": [],
+      "tableDelta": [],
+      "originalPreparation": {
+        "jobId": "42b4defe-ca44-40c3-9f4b-c667e8749173",
+        "attempt": "6bf77d1a-c9de-49af-805c-608ad233d4bc",
+        "resultId": "74bac14b-66ab-4e3b-936e-e83638a58ab1"
+      },
+      "freeAlsoPurged": true
+    },
+    "G-03-S0-purge-wins-against-copy-storage": {
+      "passed": true,
+      "authority": "storage",
+      "oldSource": "0a44ecde-b61e-4463-80ab-f1745c4544b5",
+      "winningDraft": {
+        "prompt": "G03 另一窗先保存",
+        "sourceId": "3acd57eb-03b8-498e-b76b-68414f5ff0ff"
+      },
+      "oldRequest": {
+        "expectedDigest": "c4d21de6f4f9fc8bc985d9febacb2ecd85d08ae5a8f8a862ba4787d4d5d9d7b9",
+        "expectedRevision": 0
+      },
+      "reply": {
+        "ok": false,
+        "error": "旧稿已变化，请重新查看原件"
+      },
+      "storedCopy": null,
+      "zeroAdditionalWrites": true
+    },
+    "G-03-S0-purge-wins-against-copy-ledger": {
+      "passed": true,
+      "authority": "ledger",
+      "oldSource": "13bd5356-fb45-4306-8717-165e37efeb54",
+      "winningDraft": {
+        "prompt": "G03 另一窗先保存",
+        "sourceId": "6a9965ce-dd50-456a-a784-1e0a8cf881b4"
+      },
+      "oldRequest": {
+        "expectedDigest": "385bdc7a8c9504ba39bf3bb9fdc070d48c038aa08b700a7b554baf097bdbcc03",
+        "expectedRevision": 0
+      },
+      "reply": {
+        "ok": false,
+        "error": "旧稿已变化，请重新查看原件"
+      },
+      "storedCopy": null,
+      "zeroAdditionalWrites": true
+    },
+    "G-03-S1-new-draft-rejects-unmapped-fields": {
+      "passed": true,
+      "reply": {
+        "ok": false,
+        "error": "INVALID_CREATE"
+      },
+      "original": {
+        "state": "unknown"
+      },
+      "changedTables": []
+    }
+  },
+  "compatibility": {
+    "storage": {
+      "authority": "storage",
+      "savedCopy": {
+        "id": "p06:legacy-copy:v1",
+        "value": {
+          "schema": 1,
+          "base": {
+            "authority": "storage",
+            "draft": {
+              "inputs": {
+                "decompose": false,
+                "decomposeId": "8703cead-7041-4013-b9d0-a6eb0c2cd6bd",
+                "extraDecomposeIds": [
+                  "b5c56524-1cd5-4507-b268-2dd53f22c9b2"
+                ],
+                "extraSourceIds": [
+                  "b14d8458-6c0b-401c-9fa0-2a86f2a41850"
+                ],
+                "extraWhiteIds": [
+                  "5bdf6aea-e62e-4400-a1c4-d3b6467f3e2e"
+                ],
+                "identity": false,
+                "recipe": true,
+                "sketch": false,
+                "sketchId": "2135bd0e-f048-4668-b580-3a7c285c1185",
+                "source": true,
+                "white": false,
+                "whiteId": "8c075730-d82d-49c0-9182-38c252a94660"
+              },
+              "prompt": "G03 S0 正常工作台原稿",
+              "sourceId": "1ff46bcf-36d2-4473-8943-da4b9da66fe0"
+            }
+          },
+          "baseDigest": "16cc337e149e572860a31c41b6ef847d1e08e36ca5a72ddfa4cf86510dadac25",
+          "revision": 1,
+          "draft": {
+            "inputs": {
+              "decompose": false,
+              "decomposeId": "8703cead-7041-4013-b9d0-a6eb0c2cd6bd",
+              "extraDecomposeIds": [
+                "b5c56524-1cd5-4507-b268-2dd53f22c9b2"
+              ],
+              "extraSourceIds": [
+                "b14d8458-6c0b-401c-9fa0-2a86f2a41850"
+              ],
+              "extraWhiteIds": [
+                "5bdf6aea-e62e-4400-a1c4-d3b6467f3e2e"
+              ],
+              "identity": false,
+              "recipe": true,
+              "sketch": false,
+              "sketchId": "2135bd0e-f048-4668-b580-3a7c285c1185",
+              "source": true,
+              "white": false,
+              "whiteId": "8c075730-d82d-49c0-9182-38c252a94660"
+            },
+            "prompt": "G03 S0 正常工作台原稿",
+            "sourceId": "1ff46bcf-36d2-4473-8943-da4b9da66fe0"
+          }
+        }
+      },
+      "activeSource": "44f3d2c7-e17c-4b2b-a44c-04646aa0e13b",
+      "attempts": {
+        "main": {
+          "ok": false,
+          "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+        },
+        "extraSource": {
+          "ok": false,
+          "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+        },
+        "decompose": {
+          "ok": false,
+          "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+        },
+        "extraDecompose": {
+          "ok": false,
+          "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+        },
+        "white": {
+          "ok": false,
+          "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+        },
+        "extraWhite": {
+          "ok": false,
+          "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+        },
+        "sketch": {
+          "ok": false,
+          "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+        }
+      },
+      "visibility": true,
+      "originalHashes": {
+        "main": "e6bd93c379a1c9cfe27f4ef6e6260ce6d756d082af4ffc2d69b3a7297e51530c",
+        "extraSource": "13ed59b2b92a34e1962c15ca0c7778a86d51d55e6206a8823cd4c83bea80373c",
+        "decompose": "28d052b9f36f9895cd1ea95c0e5490c78b60865ba5a9ffcbbbaa0b5f443f19f9",
+        "extraDecompose": "9dea174769ae9eba10f09dc20a5041568c2086e41cc10c875166a3cbe5f49186",
+        "white": "1de8b8f0c6f28d75bcd4a978362d82c5fb72fa8d1646432e3437baae2e444f5a",
+        "extraWhite": "d5d8d8f4ece3611514252e7c4da93fc8471bd0f6693bc24d38491c8aefae7697",
+        "sketch": "f6a61df42645b18966bf69f94a71f55db8482f2f4a849f0bd161b0e1ad56c3c7"
+      },
+      "deletedImageSlots": [],
+      "tableDelta": [],
+      "originalPreparation": null,
+      "freeAlsoPurged": true
+    },
+    "ledger": {
+      "authority": "ledger",
+      "savedCopy": {
+        "id": "p06:legacy-copy:v1",
+        "value": {
+          "schema": 1,
+          "base": {
+            "authority": "ledger",
+            "creationKey": "5b72b170-8971-4b67-868f-6b146885fa0d",
+            "draft": {
+              "inputs": {
+                "decompose": false,
+                "decomposeId": "89d24dd8-cac9-4047-a3d9-80838bde472a",
+                "extraDecomposeIds": [
+                  "4fcc4b42-c282-4ac4-a13c-1403886a394d"
+                ],
+                "extraSourceIds": [
+                  "d82aa866-f1ff-4f30-acf6-b70127d20ca5"
+                ],
+                "extraWhiteIds": [
+                  "00c7283a-2c29-45b0-a36a-93636cf65111"
+                ],
+                "identity": false,
+                "recipe": true,
+                "sketch": false,
+                "sketchId": "2fb22896-82e6-4ec8-ac15-becd976fba07",
+                "source": true,
+                "white": false,
+                "whiteId": "8629b53b-544f-43d7-9a3c-3b717f0f928f"
+              },
+              "prompt": "G03 S0 正常工作台原稿",
+              "sourceId": "f877b47d-6e5d-4104-9ee4-663a607f1596",
+              "preparationJobs": {
+                "white": "42b4defe-ca44-40c3-9f4b-c667e8749173"
+              }
+            }
+          },
+          "baseDigest": "23891ea34d5b6b1ed0a3122001222cb96290faddc8e264507a29fe56020134ca",
+          "revision": 1,
+          "draft": {
+            "inputs": {
+              "decompose": false,
+              "decomposeId": "89d24dd8-cac9-4047-a3d9-80838bde472a",
+              "extraDecomposeIds": [
+                "4fcc4b42-c282-4ac4-a13c-1403886a394d"
+              ],
+              "extraSourceIds": [
+                "d82aa866-f1ff-4f30-acf6-b70127d20ca5"
+              ],
+              "extraWhiteIds": [
+                "00c7283a-2c29-45b0-a36a-93636cf65111"
+              ],
+              "identity": false,
+              "recipe": true,
+              "sketch": false,
+              "sketchId": "2fb22896-82e6-4ec8-ac15-becd976fba07",
+              "source": true,
+              "white": false,
+              "whiteId": "8629b53b-544f-43d7-9a3c-3b717f0f928f"
+            },
+            "prompt": "G03 S0 正常工作台原稿",
+            "sourceId": "f877b47d-6e5d-4104-9ee4-663a607f1596",
+            "preparationJobs": {
+              "white": "42b4defe-ca44-40c3-9f4b-c667e8749173"
+            }
+          }
+        }
+      },
+      "activeSource": "a683b963-50e1-497f-9b7f-b232c9588225",
+      "attempts": {
+        "main": {
+          "ok": false,
+          "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+        },
+        "extraSource": {
+          "ok": false,
+          "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+        },
+        "decompose": {
+          "ok": false,
+          "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+        },
+        "extraDecompose": {
+          "ok": false,
+          "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+        },
+        "white": {
+          "ok": false,
+          "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+        },
+        "extraWhite": {
+          "ok": false,
+          "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+        },
+        "sketch": {
+          "ok": false,
+          "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+        },
+        "boundOutput": {
+          "ok": false,
+          "error": "这张图片仍被草稿、人物卡或创作记录引用，已保留"
+        }
+      },
+      "visibility": true,
+      "originalHashes": {
+        "main": "e6bd93c379a1c9cfe27f4ef6e6260ce6d756d082af4ffc2d69b3a7297e51530c",
+        "extraSource": "13ed59b2b92a34e1962c15ca0c7778a86d51d55e6206a8823cd4c83bea80373c",
+        "decompose": "28d052b9f36f9895cd1ea95c0e5490c78b60865ba5a9ffcbbbaa0b5f443f19f9",
+        "extraDecompose": "9dea174769ae9eba10f09dc20a5041568c2086e41cc10c875166a3cbe5f49186",
+        "white": "1de8b8f0c6f28d75bcd4a978362d82c5fb72fa8d1646432e3437baae2e444f5a",
+        "extraWhite": "d5d8d8f4ece3611514252e7c4da93fc8471bd0f6693bc24d38491c8aefae7697",
+        "sketch": "f6a61df42645b18966bf69f94a71f55db8482f2f4a849f0bd161b0e1ad56c3c7",
+        "boundOutput": "87f098876910e201c2e5b436bf777012576420f3b910b43e5888576086c12bc7"
+      },
+      "deletedImageSlots": [],
+      "tableDelta": [],
+      "originalPreparation": {
+        "jobId": "42b4defe-ca44-40c3-9f4b-c667e8749173",
+        "attempt": "6bf77d1a-c9de-49af-805c-608ad233d4bc",
+        "resultId": "74bac14b-66ab-4e3b-936e-e83638a58ab1"
+      },
+      "freeAlsoPurged": true
+    }
+  },
+  "unknownCreate": {
+    "reply": {
+      "ok": false,
+      "error": "INVALID_CREATE"
+    },
+    "original": {
+      "state": "unknown"
+    },
+    "changedTables": []
+  }
+}
