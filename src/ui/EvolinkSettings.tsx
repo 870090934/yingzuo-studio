@@ -33,6 +33,16 @@ function FunctionSettings({prefs,notify}:{prefs:Preferences;notify:(message:stri
   <button className="button small" disabled={busy||!saved} onClick={()=>void commit(true)}>恢复通道默认</button>
  </details>;
 }
+export function ConnectionEvidence({status}:{status?:EvolinkStatus}){
+ if(!status)return <p>连接尚未检查</p>;
+ if(!status.connected)return <p role="status" className="job-error">连接未通过，请在本机检查 EvoLink 登录或连接器状态。</p>;
+ const keyState=status.reverseKeyConfigured===undefined?'未报告':status.reverseKeyConfigured?'连接器已读取':'连接器尚未读取 EVOLINK_API_KEY';
+ return <>
+  <p role="status" className="evolink-connected">已连接{status.version&&` · CLI ${status.version}`}</p>
+  <p>账户余额：{status.balanceCredits!==undefined&&`${status.balanceCredits} 积分`}{status.balanceCredits!==undefined&&status.balanceUsd!==undefined?' · ':''}{status.balanceUsd!==undefined&&`${status.balanceUsd} USD`}{status.balanceCredits===undefined&&status.balanceUsd===undefined?'未报告':''}</p>
+  <p>Gemini 4 Neon 密钥：{keyState}</p>
+ </>;
+}
 export function EvolinkSettings({prefs,notify}:{prefs:Preferences;notify:(message:string,error?:boolean)=>void}){
  const [status,setStatus]=useState<EvolinkStatus>(),[busy,setBusy]=useState(false);
  const [verified,setVerified]=useState<{basis:string;summary:string}>();
@@ -53,8 +63,7 @@ export function EvolinkSettings({prefs,notify}:{prefs:Preferences;notify:(messag
  <EvolinkOptionsFields value={prefs.evolink} disabled={busy} onChange={value=>void save(value)}/>
  <button type="button" className="button small" disabled={busy} onClick={verifyLocal}>核验本地请求参数</button>
  {verified?.basis===JSON.stringify(current)&&<p role="status">本地请求参数校验通过 · {verified?.summary}</p>}
- {status&&<p role="status" className={status.connected?'evolink-connected':'job-error'}>{status.connected?`已连接${status.version?` · CLI ${status.version}`:''}${status.balanceCredits!==undefined?` · 余额 ${status.balanceCredits} 积分`:''}`:'连接未通过，请在本机检查 EvoLink 登录或连接器状态。'}</p>}
- {status?.connected&&<p>Gemini 4 Neon 密钥：{status.reverseKeyConfigured?'连接器已读取':'连接器尚未读取 EVOLINK_API_KEY'}</p>}
+ <ConnectionEvidence status={status}/>
  <p className="settings-footnote">默认 Seedream 5.5：最多 10 张参考图，支持 1K、1.5K 和 2K。GPT Image 2 最多 16 张；Seedream 4.5 最多 14 张、单图 10 MiB，提示词也有较短上限。超限会提示，不自动删图或截断。已提交的 API 任务不能通过关闭工作台停止；远端结果不明时只核对原任务。</p>
  <FunctionSettings prefs={prefs} notify={notify}/>
  <a className="text-button" href={EVOLINK_DASHBOARD} target="_blank" rel="noreferrer">打开 EvoLink 控制台</a>
