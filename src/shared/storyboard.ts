@@ -1,6 +1,7 @@
 import type {GenerationInputs,Ratio,Snapshot} from './types';
 import {VISUAL_EFFECTS_ID} from './visual-effects';
 import {referencePoseLocked,POSE_LIBRARY_ID} from './pose-expression';
+import {draftSignature} from './draft-comparison';
 
 export const storyboardRatios:Ratio[]=['auto','1:1','3:4','4:3','9:16','16:9'];
 export const storyboardFacts={scene:'场景与道具',look:'人物造型连续性',light:'光线与色彩',effect:'视觉特效'} as const;
@@ -18,6 +19,7 @@ export interface StoryboardBrief {
 }
 export interface StoryboardShot {
  id:string;
+ locked?:true;
  purpose:string;
  camera:string;
  performance:string;
@@ -90,6 +92,7 @@ function readBrief(value:unknown):StoryboardBrief {
 }
 function readShot(value:unknown):StoryboardShot {
  const s=object(value),raw=object(s.exceptions);
+ if(s.locked!==undefined&&typeof s.locked!=='boolean')throw invalid();
  if(s.omitAdoptedEffect!==undefined&&typeof s.omitAdoptedEffect!=='boolean')throw invalid();
  if(!safeId(s.id)||!Array.isArray(s.omit)||s.omit.some(k=>!referenceKeys.includes(k)))throw invalid();
  const exceptions:StoryboardShot['exceptions']={};
@@ -101,7 +104,7 @@ function readShot(value:unknown):StoryboardShot {
   else throw invalid();
  }
  const format=ratio(s.ratio);
- return {id:s.id,purpose:text(s.purpose,storyboardTextLimits.purpose),camera:text(s.camera,storyboardTextLimits.camera),performance:text(s.performance,storyboardTextLimits.performance),focus:text(s.focus,storyboardTextLimits.focus),continuity:text(s.continuity,storyboardTextLimits.continuity),...(format?{ratio:format}:{}),exceptions,...(s.omitAdoptedEffect?{omitAdoptedEffect:true}:{}),omit:referenceKeys.filter(key=>(s.omit as Ref[]).includes(key))};
+ return {id:s.id,...(s.locked===true?{locked:true as const}:{}),purpose:text(s.purpose,storyboardTextLimits.purpose),camera:text(s.camera,storyboardTextLimits.camera),performance:text(s.performance,storyboardTextLimits.performance),focus:text(s.focus,storyboardTextLimits.focus),continuity:text(s.continuity,storyboardTextLimits.continuity),...(format?{ratio:format}:{}),exceptions,...(s.omitAdoptedEffect?{omitAdoptedEffect:true}:{}),omit:referenceKeys.filter(key=>(s.omit as Ref[]).includes(key))};
 }
 export function readStoryboardPlan(value:unknown):StoryboardPlan {
  const p=object(value);
@@ -111,6 +114,30 @@ export function readStoryboardPlan(value:unknown):StoryboardPlan {
  const shots=p.shots.map(readShot);
  if(new Set(shots.map(s=>s.id)).size!==shots.length)throw Error('分镜编号重复');
  return {schema:1,id:p.id,revision,...(p.preset?{preset:p.preset as string}:{}),brief:readBrief(p.brief),shots};
+}
+
+/** Apply to the persisted old plan inside the original draft CAS as well as local editor updates. */
+export function assertStoryboardEdit(previous:StoryboardPlan|undefined,next:StoryboardPlan|undefined):void {
+ if(!previous||!next||previous.id!==next.id)return;
+ const before=readStoryboardPlan(previous),after=readStoryboardPlan(next);
+ if(before.brief.ratioLocked&&before.brief.ratio!==after.brief.ratio)throw Error('全组画幅已锁定，请先明确解锁');
+ for(const key of factKeys){
+  const old=before.brief.facts[key];
+  if(old?.locked&&old.text!==after.brief.facts[key]?.text)throw Error(storyboardFacts[key]+'已锁定，请先明确解锁');
+ }
+ const indexes=new Map(after.shots.map((shot,index)=>[shot.id,index] as const));
+ for(const [index,shot] of before.shots.entries()){
+  if(!shot.locked)continue;
+  const nextIndex=indexes.get(shot.id);
+  if(nextIndex===undefined)throw Error('不能删除锁定的镜头');
+  const withoutLock=(item:StoryboardShot)=>{const {locked,...editable}=item;return editable;};
+  if(draftSignature(withoutLock(shot))!==draftSignature(withoutLock(after.shots[nextIndex])))
+   throw Error('镜头已锁定，请先明确解锁');
+  if(before.shots.some((candidate,originalIndex)=>{
+   const currentIndex=indexes.get(candidate.id);
+   return currentIndex!==undefined&&originalIndex!==index&&(originalIndex<index)!==(currentIndex<nextIndex);
+  }))throw Error('不能改变锁定镜头的相对顺序');
+ }
 }
 export function readFrozenStoryboard(value:unknown):FrozenStoryboardShot {
  const f=object(value),position=f.position as number,total=f.total as number;
