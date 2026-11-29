@@ -146,7 +146,7 @@ export function WorkbenchCreativeAgent({plans,contextKey,prepare,focusGeneration
           {session&&<button type="button" className="button" disabled={pending} onClick={()=>void close()}>结束本地会话</button>}
           {connected&&onDraftAdvice&&<><button type="button" onClick={()=>onDraftAdvice(sessionId,'对话')}>与导演讨论创作草稿</button>
            <button type="button" onClick={()=>onDraftAdvice(sessionId,'建议')}>查看创作草稿建议</button></>}
-          {connected&&<DirectorSuggestionReview key={sessionId} sessionId={sessionId} hasPlan={!!transaction}/>}
+          {connected&&<DirectorSuggestionReview key={sessionId} sessionId={sessionId} transaction={transaction} scopeRevision={session?.scopeRevision}/>}
           <CodexConsultation/>
           <DirectorProfiles changed={()=>{setConnection(undefined);setDisconnected(true);}}/>
         </div>

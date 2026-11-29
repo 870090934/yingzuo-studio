@@ -74,6 +74,11 @@ export class DraftAdvisory {
   await g.authority.verify();await this.targets.verifyRevision(t,g.target.draftRevision);this.live(document,g);
   if(view.draftRevision!==g.target.draftRevision)throw Error('STALE_DRAFT');return view;
  }
+ suggestionAccess(document:string,sessionId:string){
+  const grant=this.grants.get(document);
+  if(!grant?.ready||!grant.body||!grant.edit||grant.authority.sessionId!==sessionId)return;
+  return ()=>this.live(document,grant);
+ }
  async suggestionTarget(document:string,sessionId:string){
   const grant=this.grants.get(document);
   if(!grant?.ready||!grant.body||!grant.edit||sessionId!==grant.authority.sessionId)return;
@@ -159,7 +164,7 @@ export class DraftAdvisory {
    return {op,status:'preview',...t,expectedRevision:q.expectedRevision,capability:deltas.some(d=>d.selectable)?'trustedConfirm':'previewOnly',deltas};
   }catch(e){return unavailable(e instanceof Error&&e.message==='STALE_DRAFT'?'STALE_DRAFT':'UNAVAILABLE');}
  }
- async prepare(document:string,sessionId:string,t:DraftBinding,changeId:string,expected:AdviceChange[],undoOperationId?:string){
+ async prepare(document:string,sessionId:string,t:DraftBinding,changeId:string,expected:AdviceChange[],undoOperationId?:string,verifySource?:()=>void){
   const g=this.grants.get(document);if(!g?.ready||sessionId!==g.authority.sessionId||!g.edit)denied();
   const v=await this.inspect(document,g,t);
   if(v.draftRevision!==t.draftRevision)throw Error('STALE_DRAFT');
@@ -177,7 +182,7 @@ export class DraftAdvisory {
    else if(c.kind==='freeText')change={kind:'paragraph',intent:{action:'insert',text:c.text}};
    else return denied();
   }
-  const check=()=>{this.live(document,g);if(!undoOperationId&&g.proposal!==proposal)throw Error('STALE_PREVIEW');};
+  const check=()=>{verifySource?.();this.live(document,g);if(!undoOperationId&&g.proposal!==proposal)throw Error('STALE_PREVIEW');};
   const authority:DraftAuthority={...g.authority,check,
    verify:async()=>{await this.inspect(document,g,t);check();},
    committed:receipt=>{

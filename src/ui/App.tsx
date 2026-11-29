@@ -40,7 +40,7 @@ import {DEFAULT_EVOLINK,EVOLINK_MODELS} from '../shared/evolink';
 import {ProviderSwitch,providerName} from './ProviderSwitch';
 import {Settings} from './Settings';
 import {EvolinkSettings} from './EvolinkSettings';
-import {draftStartupPreference} from './draft-startup';
+import {shouldOpenDraftStartup} from './draft-startup';
 import {CountSelect,RatioSelect,VariableFields,variableDefaults} from './Controls';
 import {effectivePreserveSelection,emptyPreserveSelection,modificationText,normalizeModificationReferences,normalizePreserveSelection} from '../shared/requirements';
 import {PreserveEditor,preserveError,preserveOptionsFor} from './PreserveEditor';
@@ -111,7 +111,7 @@ function Workbench(){
   info:Awaited<ReturnType<import('../background/jobs').JobManager['previewPreparation']>>}>();
  const [stageOperation,setStageOperation]=useState(()=>{try{return window.sessionStorage.getItem('yz:reviewed-preparation')??'';}catch{return '';}});
  const [lookReview,setLookReview]=useState<{request:CreateRequest;view:LookGenerationPreview}>();
- const [provider,setProvider]=useState<Provider>('codex');const [state,setState]=useState<AppState>();const [loadError,setLoadError]=useState('');const [dialog,setDialog]=useState<DialogState|undefined>(()=>experienceWindow&&draftStartupPreference()!=='restore'?{kind:'target-draft'}:undefined);const [toasts,setToasts]=useState<Toast[]>([]);const [prompt,setPrompt]=useState('');const [mode,setMode]=useState<Mode>('reference');const [ratio,setRatio]=useState<Ratio>('3:4');const [count,setCount]=useState(1);const [batch,setBatch]=useState<Batch>('variants');const [variables,setVariables]=useState<Record<string,string>>({});const [preserveFrom,setPreserveFrom]=useState<PreserveSelection>(emptyPreserveSelection);const [preserveOptions,setPreserveOptions]=useState<PreserveSelection>(()=>preserveOptionsFor(emptyPreserveSelection()));const [modifications,setModifications]=useState('');const [modificationReferences,setModificationReferences]=useState<ModificationReference[]>([]);const [modificationUploading,setModificationUploading]=useState(false);const [savedRequirements,setSavedRequirements]=useState('');const [busy,setBusy]=useState('');const [dragging,setDragging]=useState(false);const [collapsed,setCollapsed]=useState(false);const [galleryFavorites,setGalleryFavorites]=useState(false);const [queueExpanded,setQueueExpanded]=useState(false);const [queueFilter,setQueueFilter]=useState<'all'|'attention'>('all');const [mobilePanel,setMobilePanel]=useState<'gallery'|'queue'>();
+ const [provider,setProvider]=useState<Provider>('codex');const [state,setState]=useState<AppState>();const [loadError,setLoadError]=useState('');const [dialog,setDialog]=useState<DialogState|undefined>(()=>experienceWindow&&shouldOpenDraftStartup()?{kind:'target-draft'}:undefined);const [toasts,setToasts]=useState<Toast[]>([]);const [prompt,setPrompt]=useState('');const [mode,setMode]=useState<Mode>('reference');const [ratio,setRatio]=useState<Ratio>('3:4');const [count,setCount]=useState(1);const [batch,setBatch]=useState<Batch>('variants');const [variables,setVariables]=useState<Record<string,string>>({});const [preserveFrom,setPreserveFrom]=useState<PreserveSelection>(emptyPreserveSelection);const [preserveOptions,setPreserveOptions]=useState<PreserveSelection>(()=>preserveOptionsFor(emptyPreserveSelection()));const [modifications,setModifications]=useState('');const [modificationReferences,setModificationReferences]=useState<ModificationReference[]>([]);const [modificationUploading,setModificationUploading]=useState(false);const [savedRequirements,setSavedRequirements]=useState('');const [busy,setBusy]=useState('');const [dragging,setDragging]=useState(false);const [collapsed,setCollapsed]=useState(false);const [galleryFavorites,setGalleryFavorites]=useState(false);const [queueExpanded,setQueueExpanded]=useState(false);const [queueFilter,setQueueFilter]=useState<'all'|'attention'>('all');const [mobilePanel,setMobilePanel]=useState<'gallery'|'queue'>();
  const requirements={preserveFrom,preserveOptions,modifications:modifications.trim(),modificationReferences:modificationReferences.map(reference=>({...reference,instruction:reference.instruction.trim()}))};const requirementsKey=JSON.stringify(requirements);
  const [photographicUndo,setPhotographicUndo]=useState<ColorUndoEntry>();
  const undoToken=useRef<symbol|undefined>(undefined),undoWriting=useRef(false);
@@ -1050,6 +1050,8 @@ function Workbench(){
  </Modal>}
  {stageReview&&<Modal title="核对加工阶段" onClose={()=>setStageReview(undefined)}>
   <ol>{stageReview.info.registeredFlow?.flow.steps.map(step=><li key={step.stepId}>{step.stepId} · {step.outputs[0].type} · {step.dependsOn.length?'等待 '+step.dependsOn.join('、'):'使用原样片'}</li>)}</ol>
+  {stageReview.info.rows.flatMap(row=>(row.variables??[]).map(v=>
+    <p key={row.stage+'/'+v.key}>{v.key} · {('type' in v&&v.type)||'文字'} · {v.value===null?'未填写':String(v.value)}</p>))}
   <p>费用未核实。确认后按原工作台通道排队。</p>
   <button className="button" onClick={()=>setStageReview(undefined)}>取消</button>
   <button className="primary" disabled={!!busy||stageReview.context!==agentContextKey||!!stageOperation} onClick={()=>void confirmStages()}>确认本轮阶段</button>

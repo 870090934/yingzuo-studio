@@ -232,6 +232,7 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({}),bridge
    const req=message.request,doc=sender.documentId!;
    if(!req||typeof req!=='object'||Array.isArray(req))return denied('DENIED');
    const authority=draftAuthority(s.id,sender);
+   const checkDraft=draftTools?.suggestionAccess(doc,s.id);
    await authority.verify();
    const plan=s.state.mapped?.plan;
    if(req.op==='fromPlan'&&Object.keys(req).length===1){
@@ -243,10 +244,11 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({}),bridge
     const target=await draftTools?.suggestionTarget(doc,s.id);
     await authority.verify();
     if(!await unchanged('signature'))return denied('STALE');
+    if(target)checkDraft?.();
     return {ok:true,candidate:s.suggestions??null,fields:s.tx?plan?.edits??[]:[],draft:target??null};
    }
    const record=s.suggestions;
-   if(req.op!=='review'||Object.keys(req).some(k=>!['op','candidateId','revision','suggestionIndex','fieldId','draftSelection'].includes(k))||
+   if(!['review','prepareDraft'].includes(req.op)||Object.keys(req).some(k=>!['op','candidateId','revision','suggestionIndex','fieldId','draftSelection'].includes(k))||
     !record||req.candidateId!==record.candidateId||req.revision!==record.revision||!Number.isSafeInteger(req.suggestionIndex)||
     !record.rows[req.suggestionIndex]||(req.fieldId!==undefined&&typeof req.fieldId!=='string')||
     (req.fieldId!==undefined&&req.draftSelection!==undefined))return denied('DENIED');
@@ -260,7 +262,8 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({}),bridge
      if(result.ok)input={kind:'professional',selection:candidate,handoff:mix.handoff,preview:result.value};
     }
    }
-   if((area==='editor'||area==='local_edit')&&req.draftSelection&&draftTools){
+   if((area==='editor'||area==='local_edit')&&req.draftSelection&&draftTools&&checkDraft){
+    checkDraft();
     const selected=req.draftSelection;
     const target=await draftTools.suggestionTarget(doc,s.id);
     if(target&&Object.keys(selected).every(k=>['binding','paragraphId'].includes(k))&&draftSignature(selected.binding)===draftSignature(target.binding)){
@@ -277,7 +280,22 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({}),bridge
    }
    await authority.verify();
    if(!await unchanged('signature')||s.suggestions!==record)return denied('STALE');
-   return {ok:true,review:reviewDirectorSuggestion(candidate,input)};
+   if(input?.kind==='draft')checkDraft!();
+   const review=reviewDirectorSuggestion(candidate,input);
+   if(req.op==='prepareDraft'){
+    if(!draftTools||input?.kind!=='draft'||review.state!=='owner-preview'||review.owner!=='draft')return denied('DENIED');
+    const {binding,requested}=input;
+    const proposal=await draftTools.tool(doc,s.id,{op:'p06.propose',...binding,changes:[requested]});
+    if(proposal.status!=='advisory'||s.suggestions!==record)return denied('STALE');
+    checkDraft!();
+    const prepared=await draftTools.prepare(doc,s.id,binding,review.differences[0].key,[requested],undefined,()=>{
+     checkDraft!();if(s.suggestions!==record)throw Error('STALE_PREVIEW');
+    });
+    checkDraft!();
+    if(s.suggestions!==record)return denied('STALE');
+    return {ok:true,review,prepared};
+   }
+   return {ok:true,review};
   }
   if(typeof op==='string'&&op.startsWith('agent.models.')){
    const action=op.slice('agent.models.'.length);

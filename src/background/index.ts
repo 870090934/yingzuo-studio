@@ -760,7 +760,10 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
   const result=await drafts.serialize(()=>professionalReverse.confirm({jobId:m.jobId,selected:m.selected,token:m.token}));
   await broadcast();return result;
  }
- case 'storyboard.preview':return enqueueCurrent([m.request],()=>jobs.storyboardPreview(m.request));
+ case 'storyboard.preview':return drafts.serialize(async()=>{
+  await workbench.guardGeneration(m.request,false);
+  return jobs.storyboardPreview(m.request);
+ });
  case 'job.create':{
   if(m.lookBinding!==undefined)return drafts.serialize(async()=>{
    const plan=await planLookGeneration(workbench,m.request);
