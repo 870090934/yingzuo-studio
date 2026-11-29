@@ -74,6 +74,14 @@ export class DraftAdvisory {
   await g.authority.verify();await this.targets.verifyRevision(t,g.target.draftRevision);this.live(document,g);
   if(view.draftRevision!==g.target.draftRevision)throw Error('STALE_DRAFT');return view;
  }
+ async suggestionTarget(document:string,sessionId:string){
+  const grant=this.grants.get(document);
+  if(!grant?.ready||!grant.body||!grant.edit||sessionId!==grant.authority.sessionId)return;
+  const target=binding(grant.target);
+  const result=await this.tool(document,sessionId,{op:'p06.readDraft',...target,view:'outline'});
+  if(!('projection' in result)||!result.projection?.paragraphs)return;
+  return {binding:target,paragraphs:result.projection.paragraphs};
+ }
  async capabilities(document:string,sessionId:string):Promise<Capability[]>{
   const g=this.grants.get(document);
   if(!g?.ready||sessionId!==g.authority.sessionId)return [];

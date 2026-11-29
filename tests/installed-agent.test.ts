@@ -112,7 +112,7 @@ test('AG-02 versioned director lanes, scoped suggestions, explicit probe and sin
   probeReasoning:async model=>{calls.push('probe '+model);return true;},
   probeExecution:async()=>{calls.push('account');return true;},
   advice:async(_model,text,workflow)=>text==='bad'?{status:'execute'}:{
-    status:'advice',advice:workflow,observations:[],suggestions:[],unknowns:['无图']},
+    status:'advice',advice:workflow,observations:[],suggestions:[{target:'profession',change:'核对摄影参数',criterion:'参考当前方案'}],unknowns:['无图']},
 
   ask:async(model,text)=>{calls.push(model+' '+text);return '合成建议';}
  });
@@ -156,7 +156,20 @@ test('AG-02 versioned director lanes, scoped suggestions, explicit probe and sin
   const preview=await models('previewQuestion',{text,workflow:'series'});
   const result=await models('confirmQuestion',{token:preview.token});
   assert.equal(result.ok,ok);
-  if(ok)assert.equal(result.advice.advice,'series');else assert.equal(result.reason,'INVALID_OUTPUT');
+  if(ok){
+   assert.equal(result.advice.advice,'series');
+   const review=(request:object,page=1)=>run('suggestions',{sessionId:opened.sessionId,request},page);
+   const list=await review({op:'list'});
+   const id={op:'review',candidateId:list.candidate.candidateId,revision:1,suggestionIndex:0};
+   assert.equal((await review(id)).review.state,'advice');
+   assert.equal((await review({...id,preview:{token:'fake'}})).reason,'DENIED');
+   assert.equal((await review(id,2)).reason,'DENIED');
+   const selected=list.fields.find((f:any)=>f.field==='aspect_ratio')??list.fields[0];
+   assert.ok(selected);
+   const bound=await review({...id,fieldId:selected.id});
+   assert.equal(bound.review.state,'owner-preview');
+   assert.equal(bound.review.differences.length,1);
+  }else assert.equal(result.reason,'INVALID_OUTPUT');
  }
  assert.equal((await store.all('jobs')).length,0);
  assert.deepEqual((await models('discover')).verifiedResponses,['text','series']);

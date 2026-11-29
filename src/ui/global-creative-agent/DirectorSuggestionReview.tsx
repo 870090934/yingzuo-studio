@@ -1,0 +1,106 @@
+import {useRef,useState} from 'react';
+import type {DirectorWorkflow} from '../../shared/global-agent-professional/professional-contract';
+import type {DirectorAdvice} from '../../shared/installed-agent';
+import type {DraftBinding} from '../../shared/draft-target';
+import {describeDirectorSuggestionArea} from '../../shared/global-agent-professional/suggestion-areas';
+import type {reviewDirectorSuggestion} from '../../shared/global-agent-professional/suggestion-preview';
+import {rpc} from '../api';
+
+interface Source {
+ candidate:{candidateId:string;revision:number;rows:DirectorAdvice['suggestions']}|null;
+ fields:{id:string;field:string;optionId:string}[];
+ draft:{binding:DraftBinding;paragraphs:{paragraphId:string;paragraphRevision:number}[]}|null;
+}
+type Review=ReturnType<typeof reviewDirectorSuggestion>;
+
+export function DirectorSuggestionReview({sessionId,hasPlan}:{sessionId:string;hasPlan:boolean}){
+ const [source,setSource]=useState<Source>();
+ const [index,setIndex]=useState(0);
+ const [field,setField]=useState('');
+ const [paragraph,setParagraph]=useState('');
+ const [review,setReview]=useState<Review>();
+ const [error,setError]=useState('');
+ const [question,setQuestion]=useState('');
+ const [workflow,setWorkflow]=useState<DirectorWorkflow>('portrait');
+ const [ticket,setTicket]=useState<{token:string;model:string;text:string}>();
+ const [busy,setBusy]=useState(false);
+ const generation=useRef(0);
+ function clear(){generation.current++;setReview(undefined);setError('');}
+ function reset(){clear();setTicket(undefined);setBusy(false);setSource(undefined);setIndex(0);setField('');setParagraph('');}
+ async function refresh(fromPlan=false){
+  reset();const visit=generation.current;
+  try{
+   if(fromPlan){
+    const reply=await rpc<{ok:boolean}>('agent.suggestions',{sessionId,request:{op:'fromPlan'}});
+    if(visit!==generation.current)return;
+    if(!reply.ok)throw Error('当前摄影方案无法提供建议。');
+   }
+   const list=await rpc<Source & {ok:boolean}>('agent.suggestions',{sessionId,request:{op:'list'}});
+   if(visit!==generation.current)return;
+   if(!list.ok)throw Error('建议来源已变化，请重新连接导演。');
+   setSource(list);
+  }catch(e){if(visit===generation.current)setError(e instanceof Error?e.message:'读取建议失败。');}
+ }
+ async function consult(submit=false){
+  if(busy||!question.trim())return;
+  const visit=generation.current;
+  setBusy(true);setError('');
+  try{
+   if(submit&&ticket){
+    setTicket(undefined);
+    const result=await rpc<{ok:boolean}>('agent.models.confirmQuestion',{sessionId,token:ticket.token});
+    if(visit!==generation.current)return;
+    if(!result.ok)throw Error('本次咨询未返回可核对的建议。');
+    await refresh();return;
+   }
+   const probe=await rpc<{ok:boolean;status:string}>('agent.models.probe',{sessionId,lane:'reasoning'});
+   if(visit!==generation.current)return;
+   if(!probe.ok||probe.status!=='isolated-thread')throw Error('当前导演未绑定可用的文字推理模型。');
+   const result=await rpc<{ok:boolean;token:string;model:string;text:string}>('agent.models.previewQuestion',{sessionId,text:question,workflow});
+   if(visit!==generation.current)return;
+   if(!result.ok)throw Error('当前岗位无法受理此类咨询。');
+   setTicket(result);
+  }catch(e){if(visit===generation.current)setError(e instanceof Error?e.message:'咨询状态未知，请核对原问题。');}
+  finally{if(visit===generation.current)setBusy(false);}
+ }
+ const candidate=source?.candidate;
+ const row=candidate?.rows[index];
+ const professional=row?.target==='profession'||row?.target==='plan';
+ const editor=row?.target==='editor'||row?.target==='local_edit';
+ async function compare(){
+  if(!candidate||!row)return;
+  clear();const visit=generation.current;
+  try{
+   const reply=await rpc<{ok:boolean;review:Review}>('agent.suggestions',{sessionId,request:{op:'review',candidateId:candidate.candidateId,
+    revision:candidate.revision,suggestionIndex:index,...(professional&&field?{fieldId:field}:{}),
+    ...(editor&&source?.draft&&paragraph?{draftSelection:{binding:source.draft.binding,paragraphId:paragraph==='new'?null:paragraph}}:{})}});
+   if(visit!==generation.current)return;
+   if(!reply.ok)throw Error('建议已失效，请重新读取。');
+   setReview(reply.review);
+  }catch(e){if(visit===generation.current)setError(e instanceof Error?e.message:'核对建议失败。');}
+ }
+ return <details onToggle={e=>{if(!e.currentTarget.open)reset();}}>
+  <summary>核对导演建议</summary>
+  <label>咨询方向<select value={workflow} disabled={busy} onChange={e=>{reset();setWorkflow(e.target.value as DirectorWorkflow);}}>
+   <option value="portrait">人像</option><option value="regional">局部</option><option value="mix">专业混合</option><option value="series">组照</option><option value="review">评片</option>
+  </select></label>
+  <label>发给已绑定模型的问题<textarea maxLength={4000} disabled={busy} value={question} onChange={e=>{reset();setQuestion(e.target.value);}}/></label>
+  {ticket?<button type="button" disabled={busy} onClick={()=>void consult(true)}>确认向 {ticket.model} 发送上述问题</button>:
+   <button type="button" disabled={busy||!question.trim()} onClick={()=>void consult()}>检查连接并预览问题</button>}
+  <button type="button" onClick={()=>void refresh()}>读取本次建议</button>
+  {hasPlan&&<button type="button" onClick={()=>void refresh(true)}>从当前摄影方案提出建议</button>}
+  {source&&!candidate?.rows.length&&<p>本次会话暂无可核对的建议。</p>}
+  {candidate&&row&&<><label>建议<select value={index} onChange={e=>{clear();setField('');setParagraph('');setIndex(Number(e.target.value));}}>
+   {candidate.rows.map((s,i)=><option key={i} value={i}>{describeDirectorSuggestionArea(s.target)?.name??s.target} · {i+1}</option>)}</select></label>
+   <p>{row.change}</p><p>{row.criterion}</p>
+   {professional&&<label>核对方案字段<select value={field} onChange={e=>{clear();setField(e.target.value);}}><option value="">保留原建议</option>
+    {source?.fields.map(f=><option key={f.id} value={f.id}>{f.field} · {f.optionId}</option>)}</select></label>}
+   {editor&&source?.draft&&<label>已授权正文<select value={paragraph} onChange={e=>{clear();setParagraph(e.target.value);}}><option value="">保留原建议</option>
+    {source.draft.paragraphs.map(p=><option key={p.paragraphId} value={p.paragraphId}>{p.paragraphId} · r{p.paragraphRevision}</option>)}
+    {!source.draft.paragraphs.length&&<option value="new">核对空稿正文</option>}</select></label>}
+   <button type="button" onClick={()=>void compare()}>核对所选差异</button></>}
+  {review?.state==='advice'&&<p role="status">{review.reason}</p>}
+  {review?.state==='owner-preview'&&<ul>{review.differences.map(d=><li key={d.key}>{d.key} · {String(d.before)||'空'} → {String(d.after)}</li>)}</ul>}
+  {error&&<p role="status">{error}</p>}
+ </details>;
+}
