@@ -4,7 +4,7 @@ import type {AgentConversationPort,AssetView,CreativeAgentReply,PlanView} from '
 const assetKinds:Record<AssetSummary['kind'],string>={portrait:'人物卡',source:'参考资产',result:'作品'};
 function assetView(asset:AssetSummary):AssetView{
   return {key:asset.id+'@'+asset.revision,name:asset.name,type:assetKinds[asset.kind],
-    revision:asset.revision,detail:asset.id};
+    revision:asset.revision,detail:asset.id,ref:{id:asset.id,revision:asset.revision}};
 }
 function map<T,U>(value:ReadResult<T>,convert:(data:T)=>U):ReadResult<U>{
   return value.ok?{...value,data:convert(value.data)}:value;

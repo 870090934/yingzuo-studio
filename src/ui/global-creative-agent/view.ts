@@ -21,6 +21,7 @@ export type AssetView = {
   type: string;
   revision: string;
   detail?: string;
+  ref?: import('../../shared/global-agent').VersionRef;
 };
 export type CapabilityView = {
   id: string;
@@ -43,7 +44,7 @@ export type Scope = Pick<ReadResult<unknown>,'sessionId'|'scopeRevision'>;
 export type AgentSessionView = Scope & {connected:boolean; scopeLabel:string;connectionLabel?:string;stale?:boolean};
 export type AssetSearchTarget = 'images'|'cards';
 export type AgentConversationPort = {
-  discuss(text:string):Promise<ReadResult<CreativeAgentReply>>;
+  discuss(text:string,localReference?:string):Promise<ReadResult<CreativeAgentReply>>;
   readCapabilities():Promise<ReadResult<CapabilityView[]>>;
   searchAssets(target:AssetSearchTarget,query:string,page?:number):Promise<ReadResult<Page<AssetView>>>;
 };

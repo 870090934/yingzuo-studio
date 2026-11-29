@@ -94,13 +94,15 @@ export function WorkbenchCreativeAgent({plans,contextKey,prepare,focusGeneration
 
   const sessionId=session?.sessionId??'';
   const read:AgentSession['read']=request=>rpc('agent.read',{sessionId,request});
+  const brief=session?.role?.brief;
+  const detail=workspace.view?.preferences.items.find(item=>item.key==='detail')?.value;
   const localPort=conversationPort(read,({userText})=>rpc<ReadResult<Discussion>>('agent.discuss',{sessionId,userText}),{
     transactionPlan:session?.canApply?session.plan:undefined,
-    consultationText:session?.role?.brief?[session.role.brief,...session.role.guidance??[]].join('\n\n'):'已识别为咨询。当前使用映作本地规则，可查看已获授权的范围与能力。',
+    consultationText:brief?(detail==='concise'?brief:[brief,...session?.role?.guidance??[]].join('\n\n')):'已识别为咨询。当前使用映作本地规则，可查看已获授权的范围与能力。',
   });
-  const port={...localPort,async discuss(text:string){
+  const port={...localPort,async discuss(text:string,localReference?:string){
     const visit=workspace.selected.current;
-    await workspace.archive('user',text,visit);
+    await workspace.archive('user',text+(localReference??''),visit);
     if(visit!==workspace.selected.current)return {ok:false as const,code:'STALE' as const,sessionId,scopeRevision:session?.scopeRevision??0};
     const result=await localPort.discuss(text);
     if(result.ok)await workspace.archive('assistant',result.data.text,visit);
@@ -121,7 +123,9 @@ export function WorkbenchCreativeAgent({plans,contextKey,prepare,focusGeneration
   return <div className="workbench-creative-agent">
     <CreativeAgentPanel session={{sessionId,scopeRevision:session?.scopeRevision??0,connected,stale,
       scopeLabel:session?'已保存工作台 · 范围 '+session.scopeRevision:'当前工作台',connectionLabel:'本地规则'}}
-      port={port} transaction={transaction} suggestCurrentPlan onExpand={()=>{workspace.enable();if(!session&&!pending)void connect();}}
+      port={port} transaction={transaction} suggestCurrentPlan
+      verifyAssetMention={assetRef=>read({tool:'read_asset',assetRef,purpose:'inspect'})}
+      onExpand={()=>{workspace.enable();if(!session&&!pending)void connect();}}
       sessionControls={<>
         <DirectorWorkspaceControls workspace={workspace}/>
         <div className="creative-agent-composer">

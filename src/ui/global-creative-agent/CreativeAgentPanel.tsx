@@ -2,13 +2,14 @@ import {useCallback,useEffect,useId,useLayoutEffect,useRef,useState} from 'react
 import type {FormEvent,ReactNode} from 'react';
 import {Conversation} from './Conversation';
 import {PlanTransactionReview,type ActivePlanTransaction} from './PlanTransactionReview';
-import type {DiscussionPlan,Page,ReadResult} from '../../shared/global-agent';
+import type {AssetSummary,DiscussionPlan,Page,ReadResult,VersionRef} from '../../shared/global-agent';
 import {statusText,type Scope,type AgentSessionView,type AgentConversationPort,type AssetView,
   type AssetSearchTarget,type CapabilityView,type ConversationEntry} from './view';
 
 type Props = {session:AgentSessionView; port:AgentConversationPort; transaction?:ActivePlanTransaction;
   task?:{plan:DiscussionPlan;render(offered:boolean,session:AgentSessionView):ReactNode};
-  onExpand?:()=>void; sessionControls?:ReactNode; suggestCurrentPlan?:boolean};
+  onExpand?:()=>void; sessionControls?:ReactNode; suggestCurrentPlan?:boolean;
+  verifyAssetMention?:(ref:VersionRef)=>Promise<ReadResult<AssetSummary>>};
 type RequestKind = 'turn'|'capabilities'|'assets';
 type Request = Scope & {id:number;kind:RequestKind};
 type TranscriptEntry = Scope & ConversationEntry;
@@ -17,7 +18,7 @@ type VisibleRead<T> = Scope & {data:T};
 function sameSession(a:Scope,b:Scope){return a.sessionId===b.sessionId;}
 function sameScope(a:Scope,b:Scope){return sameSession(a,b)&&a.scopeRevision===b.scopeRevision;}
 
-export function CreativeAgentPanel({session,port,transaction,task,onExpand,sessionControls,suggestCurrentPlan=false}:Props){
+export function CreativeAgentPanel({session,port,transaction,task,onExpand,sessionControls,suggestCurrentPlan=false,verifyAssetMention}:Props){
   const regionId=useId(),titleId=useId(),inputId=useId(),queryId=useId(),targetId=useId();
   const opener=useRef<HTMLButtonElement>(null),title=useRef<HTMLHeadingElement>(null);
   const history=useRef<HTMLDivElement>(null);
@@ -33,6 +34,7 @@ export function CreativeAgentPanel({session,port,transaction,task,onExpand,sessi
   const [query,setQuery]=useState('');
   const [assetTarget,setAssetTarget]=useState<AssetSearchTarget>('images');
   const [assets,setAssets]=useState<VisibleRead<Page<AssetView>&{query:string;target:AssetSearchTarget;page:number}>>();
+  const [mention,setMention]=useState<VisibleRead<{ref:VersionRef;name:string}>>();
   const [capabilities,setCapabilities]=useState<VisibleRead<CapabilityView[]>>();
   const [working,setWorking]=useState<RequestKind>();
   const [notice,setNotice]=useState('');
@@ -98,6 +100,7 @@ export function CreativeAgentPanel({session,port,transaction,task,onExpand,sessi
       setEntries(items=>items.filter(item=>item.role==='user'));
     }
     if(!sameScope(previous,session)){
+      setMention(undefined);
       active.current=undefined;
       setWorking(undefined);
       setCapabilities(undefined);
@@ -162,10 +165,25 @@ export function CreativeAgentPanel({session,port,transaction,task,onExpand,sessi
     const text=input.trim();
     if(!text||active.current||!session.connected)return;
     keepAtEnd.current=true;
-    setInput('');
-    void request('turn',token=>{
-      setEntries(items=>[...items,{...token,id:'user-'+token.id,role:'user',text}]);
-      return port.discuss(text);
+    const selected=mention&&sameScope(mention,session)?mention.data:undefined;
+    void request('turn',async token=>{
+      let localReference:string|undefined;
+      if(selected&&verifyAssetMention){
+        const current=await verifyAssetMention(selected.ref);
+        if(!current.ok)return current;
+        if(active.current!==token||!sameScope(token,current)||
+          current.data.id!==selected.ref.id||current.data.revision!==selected.ref.revision)
+          return {ok:false,code:'STALE',sessionId:token.sessionId,scopeRevision:token.scopeRevision};
+        localReference='\n\n@'+current.data.name+'〔'+selected.ref.id+' · '+selected.ref.revision+' · 本地查看〕';
+        if(text.length+localReference.length>12000){
+          setNotice('消息和本地引用合计过长，请缩短消息。');
+          return {ok:false,code:'BLOCKED_MAPPING',sessionId:token.sessionId,scopeRevision:token.scopeRevision};
+        }
+        setMention(undefined);
+      }
+      setInput('');
+      setEntries(items=>[...items,{...token,id:'user-'+token.id,role:'user',text:text+(localReference??'')}]);
+      return port.discuss(text,localReference);
     },(reply,token)=>setEntries(items=>[...items,{...token,id:'agent-'+token.id,role:'agent',reply}]));
   }
   function search(target:AssetSearchTarget,text:string,page=0){
@@ -230,6 +248,9 @@ export function CreativeAgentPanel({session,port,transaction,task,onExpand,sessi
           {assets.data.items.length===0?<p>当前范围没有匹配的资产。</p>:<ul aria-label="资产结果">
             {assets.data.items.map(asset=><li key={asset.key}><strong>{asset.name}</strong>
               <div>{asset.type} · {asset.detail}</div><div>版本 {asset.revision}</div>
+              {verifyAssetMention&&asset.ref&&<button type="button" disabled={!!working} onClick={()=>
+                setMention({sessionId:session.sessionId,scopeRevision:session.scopeRevision,
+                  data:{ref:asset.ref!,name:asset.name}})}>在本地对话引用</button>}
             </li>)}
           </ul>}
           <p>检索结果未加入生成参考。</p>
@@ -253,6 +274,8 @@ export function CreativeAgentPanel({session,port,transaction,task,onExpand,sessi
       <p role="status" className="creative-agent-status">{working==='turn'?'正在等待本地回复…':working?'正在读取当前范围…':notice}</p>
       <form onSubmit={submit} className="creative-agent-composer">
         <label htmlFor={inputId}>创作消息</label>
+        {mention&&sameScope(mention,session)&&<p>@{mention.data.name} · {mention.data.ref.id} · {mention.data.ref.revision} · 本地查看
+          <button type="button" onClick={()=>setMention(undefined)}>移除此引用</button></p>}
         <textarea id={inputId} rows={2} value={input} maxLength={12000} onChange={event=>setInput(event.target.value)} onKeyDown={event=>{
           if(event.key==='Enter'&&event.ctrlKey&&!event.nativeEvent.isComposing&&input.trim()){
             event.preventDefault();
