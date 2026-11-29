@@ -8,7 +8,7 @@ const receiptPrefix='media:template-cover-op:';
 const templateCoverKey=({id,version}:TemplateCoverTarget)=>templateCoverPrefix+encodeURIComponent(id)+':'+version;
 const changed=()=>Error('方案或封面已变化，请重新预览');
 const previewLifetime=120_000;
-type OperationRow={target:TemplateCoverTarget;previewId:string;receipt:TemplateCoverReceipt};
+type OperationRow={document:string;target:TemplateCoverTarget;previewId:string;receipt:TemplateCoverReceipt};
 type Preview={document:string;target:TemplateCoverTarget;expectedRevision:number;media:RegisteredMedia|null;until:number};
 
 function validateTarget(target:TemplateCoverTarget){
@@ -60,7 +60,7 @@ export class TemplateCovers {
 
  async receipt(target:TemplateCoverTarget,operationId:string):Promise<TemplateCoverReceipt|null>{
   validateTarget(target);
-  checkTarget(await this.db.get('templates',target.id),target);
+  if(typeof operationId!=='string'||!/^[a-f\d-]{36}$/i.test(operationId))return null;
   const row=(await this.db.get('meta',receiptPrefix+operationId))?.value as OperationRow|undefined;
   return row&&sameTarget(row.target,target)?row.receipt:null;
  }
@@ -72,7 +72,7 @@ export class TemplateCovers {
   const operationKey=receiptPrefix+operationId;
   const binding=async()=>{
    const saved=(await this.db.get('meta',operationKey))?.value as OperationRow|undefined;
-   if(saved&&(!sameTarget(saved.target,target)||saved.previewId!==previewId))throw changed();
+   if(saved&&(saved.document!==document||!sameTarget(saved.target,target)||saved.previewId!==previewId))throw changed();
    return saved?.receipt;
   };
   const existing=await binding();
@@ -92,7 +92,7 @@ export class TemplateCovers {
     }},
     {table:'meta',id:operationKey,update:(entry:unknown)=>{
      if(entry)throw changed();
-     return {id:operationKey,value:{target,previewId,receipt} satisfies OperationRow};
+     return {id:operationKey,value:{document,target,previewId,receipt} satisfies OperationRow};
     },beforeCommit:()=>{
      if(this.previews.get(previewId)!==preview||preview.until<=Date.now())throw changed();
     }},

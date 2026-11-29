@@ -1,4 +1,4 @@
-import {useEffect,useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import type {HistoryMedia as Media,HistoryMediaSlot} from '../shared/history-media';
 import {rpc} from './api';
 
@@ -10,6 +10,10 @@ export function HistoryMedia({creationId,workAssetId,slot,role,thumbnail=false,c
  const index='index' in slot?slot.index:undefined;
  const key=JSON.stringify([creationId,workAssetId,kind,index,thumbnail]);
  const [entry,setEntry]=useState<{key:string;media:Media}>();
+ const liveKey=useRef(key);liveKey.current=key;
+ const mounted=useRef(false);
+ const load=()=>rpc<Media>('assetWorkbench.request',{request:{op:'history.read',request:{creationId,workAssetId,slot,thumbnail}}});
+ useEffect(()=>{mounted.current=true;return ()=>{mounted.current=false;};},[]);
 
  useEffect(()=>{
   let active=true,sequence=0;
@@ -37,6 +41,13 @@ export function HistoryMedia({creationId,workAssetId,slot,role,thumbnail=false,c
  const media=entry?.key===key?entry.media:undefined;
  if(media?.status!=='available')return <span className={className} role="status">{media?.status==='unknown'?'历史图片未记录':media?'关联图片不可用':'正在核对历史图片'}</span>;
  const alt=role+' · '+media.name;
+ const assetId=media.assetId;
  const image=<img className={className} src={media.url} alt={alt}/>;
- return onOpen?<button type="button" className="image-button" title={alt} onClick={()=>onOpen(media.assetId)}>{image}</button>:image;
+ async function open(){
+  const current=await load().catch(()=>({status:'unavailable'} as const));
+  if(!mounted.current||liveKey.current!==key||document.hidden)return;
+  setEntry({key,media:current});
+  if(current.status==='available'&&current.assetId===assetId)onOpen?.(current.assetId);
+ }
+ return onOpen?<button type="button" className="image-button" title={alt} onClick={()=>void open()}>{image}</button>:image;
 }
