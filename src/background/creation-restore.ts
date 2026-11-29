@@ -1,15 +1,18 @@
 import type {DraftBinding, DraftChange, DraftReceipt, DraftTarget} from '../shared/draft-target';
 import {draftSignature} from '../shared/draft-comparison';
 import {isClassifiedAsset} from '../shared/category-reverse-actions';
+import {renderTemplate,validateTemplate} from '../shared/domain';
+import {sha256} from '../shared/sha256';
 import type {
-  CreationRestoreRequest, FrozenTextIdentity, FrozenTextReceipt, FrozenTextSection, FrozenTextSource,
+  CreationRestoreRequest, FrozenRecipePreview, FrozenRecipeReceipt, FrozenTextIdentity, FrozenTextReceipt, FrozenTextSection, FrozenTextSource,
 } from '../shared/creation-restore';
-import type {AssetMeta, Creation, Job} from '../shared/types';
+import type {AssetMeta, Creation, Job, Template} from '../shared/types';
 import {seriesFinalCreationVersion} from './series-final';
 import type {DraftTargets} from './draft-targets';
 import type {Store} from './store';
 
 const receiptKey = (id: string) => 'creationRestore:v1:' + id;
+const recipeReceiptKey = (id: string) => 'creationFrozenRecipe:v1:' + id;
 type Writes = Parameters<Store['write']>[0];
 
 function denied(): never {
@@ -21,6 +24,76 @@ const same = (a: unknown, b: unknown) => draftSignature(a) === draftSignature(b)
 interface SavedRestore {
   requestSignature: string;
   receipt: FrozenTextReceipt;
+}
+interface SavedRecipe {
+  requestSignature: string;
+  receipt: FrozenRecipeReceipt;
+}
+type RecipeRequest = Extract<CreationRestoreRequest, {op: 'recipe-preview'|'recipe-save'|'recipe-check'}>;
+
+function recipeConflict(): never {
+  throw Object.assign(new Error('作品方案预览或原操作号已变化，请重新核对'), {code:'CREATION_RECIPE_CONFLICT'});
+}
+
+async function recipeRequest(db: Store, request: RecipeRequest, document: string) {
+  if (!request.source || !validHash(request.source.version)) return denied();
+  const {source, creation, guards} = await artifact(db, request.source.creationId);
+  const identity = {creationId: source.creationId, version: source.version};
+  const selected = source.sections.find(item => item.id === request.section);
+  if (!selected || !same(identity, request.source)) return denied();
+  const receiptId = request.op === 'recipe-preview' ? '' : recipeReceiptKey(request.operationId);
+  if (request.op !== 'recipe-preview' && !id(request.operationId)) return denied();
+  const receiptFrom = (row: {value: unknown}|undefined) => {
+    const saved = row?.value as SavedRecipe | undefined;
+    return saved && saved.receipt.section === selected.id && same(saved.receipt.source, identity) ? saved : undefined;
+  };
+  if (request.op === 'recipe-check') return receiptFrom(await db.get('meta',receiptId))?.receipt ?? null;
+  if (typeof request.name !== 'string' || !request.name.trim() || request.name.trim().length > 80)
+    throw new Error('请填写 1–80 个字的方案名称');
+  const name = request.name.trim();
+  const ratio = creation.snapshot.ratio;
+  const now = Date.now();
+  const recipe: Template = {id: crypto.randomUUID(), kind:'generation', name, ratio, mode:'prompt', count:1,
+    batch:'variants', identityStrategy:'none', isDefault:false, version:1, sortOrder:now, createdAt:now, updatedAt:now,
+    category:'作品正文', description:'取自作品 '+source.creationId+' · 冻结版本 '+source.version+' · '+(selected.id==='panel'?'面板正文':'配方正文'),
+    instruction:selected.text, preserve:[], change:[], variables:[]};
+  validateTemplate(recipe);
+  try {
+    if (renderTemplate(recipe,{}) !== selected.text) throw new Error('变更了原文');
+  } catch {
+    throw Object.assign(new Error('冻结正文中有未解释的方案变量，请保留原作品正文'), {code:'CREATION_RECIPE_UNMAPPED'});
+  }
+  const digest = await sha256(new TextEncoder().encode(draftSignature([document,identity,selected.id,name,ratio,selected.text])!));
+  if (request.op === 'recipe-preview')
+    return {source:identity,section:selected.id,name,ratio,instruction:selected.text,digest} satisfies FrozenRecipePreview;
+  const expected = draftSignature(request)!;
+  const past = await db.get('meta',receiptId);
+  if (past) {
+    const saved = receiptFrom(past);
+    if (saved?.requestSignature!==expected) return recipeConflict();
+    return saved.receipt;
+  }
+  if (request.digest !== digest) return recipeConflict();
+  const receipt: FrozenRecipeReceipt = {source:identity,section:selected.id,operationId:request.operationId,
+    recipeId:recipe.id,name,version:recipe.version};
+  let known: FrozenRecipeReceipt|undefined;
+  await db.write([...guards,
+    {table:'meta',id:receiptId,update:row=>{
+      if (row) {
+        const original = receiptFrom(row);
+        if (original?.requestSignature!==expected) return recipeConflict();
+        known=original.receipt;
+        return;
+      }
+      return {id:receiptId,value:{requestSignature:expected,receipt} satisfies SavedRecipe};
+    }},
+    {table:'templates',id:recipe.id,update:row=>{
+      if(known)return;
+      if(row)return recipeConflict();
+      return recipe;
+    }},
+  ],true);
+  return known??receipt;
 }
 
 async function artifact(db: Store, creationId: string) {
@@ -71,6 +144,8 @@ export class CreationRestore {
     const request = input as CreationRestoreRequest | null;
     if (!request || typeof request !== 'object') return denied();
     if (request.op === 'read') return (await artifact(this.db, request.creationId)).source;
+    if (request.op === 'recipe-preview' || request.op === 'recipe-save' || request.op === 'recipe-check')
+      return recipeRequest(this.db,request,document);
     if (request.op === 'cancel') {
       if (!id(request.previewId)) return denied();
       this.drafts.cancelPreview(document, request.previewId);

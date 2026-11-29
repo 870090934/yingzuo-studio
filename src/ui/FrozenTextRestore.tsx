@@ -6,6 +6,7 @@ import {
 import {draftSignature} from '../shared/draft-comparison';
 import type {DraftBinding, DraftTarget, DraftView} from '../shared/draft-target';
 import {rpc} from './api';
+import {FrozenRecipeSave} from './FrozenRecipeSave';
 
 type Choice = DraftTarget & {name: string};
 type Confirmation = Extract<CreationRestoreRequest, {op: 'confirm'}>;
@@ -164,6 +165,7 @@ export function FrozenTextRestore({creationId, shot}: {creationId: string; shot?
         <option value="">选择片段</option>
         {source.sections.map(item => <option key={item.id} value={item.id}>{item.id === 'panel' ? '冻结的面板正文' : '冻结的配方正文'}</option>)}
       </select></label>
+      {section&&<FrozenRecipeSave key={section} source={{creationId:source.creationId,version:source.version}} section={section}/>}
       <label>还原到草稿 <select value={target?.draftId ?? ''} disabled={busy || !!pending} onChange={event => chooseTarget(event.target.value)}>
         <option value="">选择目标</option>
         {choices.map(item => <option key={item.draftId} value={item.draftId}>{item.name} · {item.draftId.slice(0, 6)}</option>)}
