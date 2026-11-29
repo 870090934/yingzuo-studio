@@ -1,0 +1,991 @@
+{
+  "version": 1,
+  "state": "intake-only",
+  "synthetic": true,
+  "plans": {
+    "plan-a-v1": {
+      "kind": "template",
+      "templateKind": "generation",
+      "id": "sample-recipe",
+      "revision": "1"
+    },
+    "plan-a-v2": {
+      "kind": "template",
+      "templateKind": "generation",
+      "id": "sample-recipe",
+      "revision": "2"
+    },
+    "private-plan": {
+      "kind": "template",
+      "templateKind": "generation",
+      "id": "sample-private",
+      "revision": "1"
+    },
+    "preset-a": {
+      "kind": "library-preset",
+      "id": "sample-preset",
+      "revision": "saved-3",
+      "libraryId": "mock-library",
+      "libraryDigest": "9999999999999999999999999999999999999999999999999999999999999999"
+    },
+    "old-work": {
+      "kind": "work-archive",
+      "id": "sample-work",
+      "revision": "archived-1"
+    }
+  },
+  "media": {
+    "built-figure": {
+      "kind": "bundle-illustration",
+      "id": "sample-figure",
+      "version": "bytes-v1",
+      "source": {
+        "kind": "bundle",
+        "id": "bundled-source",
+        "revision": "build-1"
+      },
+      "contentSha256": "802a9f3230b931f81493092c22ba4fc31189dd5bdd911ce5a118d8b77883ea47",
+      "payload": "pixel-figure"
+    },
+    "local-cover": {
+      "kind": "ordinary-asset",
+      "id": "sample-cover",
+      "version": "bytes-v1",
+      "source": {
+        "kind": "local",
+        "id": "cover-origin",
+        "revision": "4"
+      },
+      "contentSha256": "5b7a3eac82b21e4a4151e2df6b4988898456d5c3ecc5b538a0aa7f45e21cb61e",
+      "assetId": "sample-cover",
+      "payload": "pixel-cover"
+    },
+    "same-bytes-other-source": {
+      "kind": "ordinary-asset",
+      "id": "sample-other",
+      "version": "bytes-v1",
+      "source": {
+        "kind": "local",
+        "id": "different-origin",
+        "revision": "1"
+      },
+      "contentSha256": "5b7a3eac82b21e4a4151e2df6b4988898456d5c3ecc5b538a0aa7f45e21cb61e",
+      "assetId": "sample-other",
+      "payload": "pixel-cover"
+    },
+    "catalog-pointer": {
+      "kind": "external-pointer",
+      "id": "sample-link",
+      "version": "bytes-v1",
+      "source": {
+        "kind": "external",
+        "id": "publisher-page",
+        "revision": "citation-2"
+      },
+      "locator": "https://publisher.example.invalid/example/record"
+    },
+    "legacy-address": {
+      "kind": "legacy-pointer",
+      "id": "sample-legacy",
+      "version": "bytes-v1",
+      "source": {
+        "kind": "legacy-unknown",
+        "id": "old-pointer",
+        "revision": "unknown"
+      }
+    },
+    "classified-image": {
+      "kind": "classified-output",
+      "id": "sample-class",
+      "version": "bytes-v1",
+      "source": {
+        "kind": "classified",
+        "id": "sample-origin",
+        "revision": "attempt-1"
+      },
+      "contentSha256": "c8954bcb20673a35109bb5ff33ca11ab00854570e48c7535e9db331690b2c324",
+      "assetId": "sample-class",
+      "classified": {
+        "outputId": "out-a",
+        "outputSetId": "set-a",
+        "sourceId": "sample-origin",
+        "outputRevision": 1,
+        "sourceRevision": "4444444444444444444444444444444444444444444444444444444444444444",
+        "track": "image",
+        "callId": "call-a",
+        "attemptId": "try-a"
+      },
+      "payload": "pixel-classified"
+    }
+  },
+  "targets": {
+    "workbench-ref": {
+      "draftId": "sample-draft",
+      "scope": "single",
+      "revision": 4,
+      "slot": "white"
+    },
+    "different-slot": {
+      "draftId": "sample-draft",
+      "scope": "single",
+      "revision": 4,
+      "slot": "source"
+    },
+    "shot-reference": {
+      "draftId": "sample-series",
+      "scope": "seriesShot",
+      "revision": 7,
+      "slot": "white",
+      "planId": "series-a",
+      "planRevision": "4",
+      "shotId": "shot-two"
+    }
+  },
+  "grants": {
+    "figure-view": {
+      "plan": "preset-a",
+      "media": "built-figure",
+      "purpose": "illustrationDisplay",
+      "scope": "exact-plan",
+      "revision": 1,
+      "state": "valid"
+    },
+    "source-page": {
+      "plan": "plan-a-v1",
+      "media": "catalog-pointer",
+      "purpose": "sourceOpen",
+      "scope": "explicit-source-page",
+      "revision": 1,
+      "state": "valid"
+    },
+    "cover-display": {
+      "plan": "plan-a-v1",
+      "media": "local-cover",
+      "purpose": "coverDisplay",
+      "scope": "exact-plan",
+      "revision": 1,
+      "state": "valid"
+    },
+    "cover-revoked": {
+      "plan": "plan-a-v1",
+      "media": "local-cover",
+      "purpose": "coverDisplay",
+      "scope": "exact-plan",
+      "revision": 2,
+      "state": "revoked"
+    },
+    "cover-expired": {
+      "plan": "plan-a-v1",
+      "media": "local-cover",
+      "purpose": "coverDisplay",
+      "scope": "exact-plan",
+      "revision": 2,
+      "state": "expired"
+    },
+    "cover-bind": {
+      "plan": "plan-a-v1",
+      "media": "local-cover",
+      "purpose": "coverBind",
+      "scope": "exact-plan",
+      "revision": 1,
+      "state": "valid"
+    },
+    "cover-provenance": {
+      "plan": "plan-a-v1",
+      "media": "local-cover",
+      "purpose": "provenanceCopy",
+      "scope": "exact-plan",
+      "revision": 1,
+      "state": "valid"
+    },
+    "cover-metadata": {
+      "plan": "plan-a-v1",
+      "media": "local-cover",
+      "purpose": "metadata",
+      "scope": "exact-plan",
+      "revision": 1,
+      "state": "valid"
+    },
+    "old-source-ref": {
+      "plan": "plan-a-v1",
+      "media": "local-cover",
+      "purpose": "localReference",
+      "scope": "exact-slot",
+      "revision": 1,
+      "state": "historical-only",
+      "target": "workbench-ref"
+    },
+    "ordinary-ref": {
+      "plan": "plan-a-v1",
+      "media": "local-cover",
+      "purpose": "localReference",
+      "scope": "exact-slot",
+      "revision": 1,
+      "state": "valid",
+      "target": "workbench-ref"
+    },
+    "trial-send": {
+      "plan": "plan-a-v1",
+      "media": "local-cover",
+      "purpose": "modelSend",
+      "scope": "exact-slot",
+      "revision": 1,
+      "state": "valid",
+      "target": "workbench-ref"
+    },
+    "trial-revoked": {
+      "plan": "plan-a-v1",
+      "media": "local-cover",
+      "purpose": "modelSend",
+      "scope": "exact-slot",
+      "revision": 2,
+      "state": "revoked",
+      "target": "workbench-ref"
+    },
+    "class-view": {
+      "plan": "plan-a-v1",
+      "media": "classified-image",
+      "purpose": "illustrationDisplay",
+      "scope": "exact-plan",
+      "revision": 1,
+      "state": "valid"
+    },
+    "local-zip": {
+      "plan": "plan-a-v1",
+      "media": "local-cover",
+      "purpose": "archiveExport",
+      "scope": "exact-plan",
+      "revision": 1,
+      "state": "valid"
+    }
+  },
+  "cases": [
+    {
+      "id": "P09-AS-01",
+      "operation": "discover",
+      "plan": "preset-a",
+      "grants": [],
+      "variant": "same-library-and-route",
+      "expected": {
+        "outcome": "allow-projection",
+        "businessWrites": 0,
+        "networkRequests": 0,
+        "modelAttempts": 0,
+        "effects": [
+          "原目录输出真实 ID",
+          "依精确库版本定位原配置器",
+          "返回草稿零写"
+        ]
+      }
+    },
+    {
+      "id": "P09-AS-02",
+      "operation": "openMedia",
+      "plan": "preset-a",
+      "media": "built-figure",
+      "purpose": "illustrationDisplay",
+      "grants": [
+        "figure-view"
+      ],
+      "variant": "verified-bundled-figure",
+      "expected": {
+        "outcome": "allow-projection",
+        "businessWrites": 0,
+        "networkRequests": 0,
+        "modelAttempts": 0,
+        "effects": [
+          "显示已固定的本地图例",
+          "素材未被选为模型附件"
+        ]
+      }
+    },
+    {
+      "id": "P09-AS-03",
+      "operation": "openSource",
+      "plan": "plan-a-v1",
+      "media": "catalog-pointer",
+      "purpose": "sourceOpen",
+      "grants": [
+        "source-page"
+      ],
+      "variant": "explicit-publisher-page-only",
+      "expected": {
+        "outcome": "source-only",
+        "businessWrites": 0,
+        "networkRequests": 0,
+        "modelAttempts": 0,
+        "effects": [
+          "限定已证的可点击来源说明",
+          "本地测试不导航且不抓取缩图或原图"
+        ]
+      }
+    },
+    {
+      "id": "P09-AS-04",
+      "operation": "openMedia",
+      "plan": "plan-a-v1",
+      "media": "local-cover",
+      "purpose": "coverDisplay",
+      "grants": [
+        "cover-display"
+      ],
+      "variant": "exact-authorized-cover-derivative",
+      "expected": {
+        "outcome": "allow-projection",
+        "businessWrites": 0,
+        "networkRequests": 0,
+        "modelAttempts": 0,
+        "effects": [
+          "候选仅显示获准派生图",
+          "确认模板版本和媒体版本各自准确"
+        ]
+      }
+    },
+    {
+      "id": "P09-AS-05",
+      "operation": "openMedia",
+      "plan": "preset-a",
+      "media": "built-figure",
+      "purpose": "coverDisplay",
+      "grants": [
+        "figure-view"
+      ],
+      "variant": "view-does-not-allow-cover",
+      "expected": {
+        "outcome": "placeholder",
+        "businessWrites": 0,
+        "networkRequests": 0,
+        "modelAttempts": 0,
+        "effects": [
+          "图例许可仅用于原图例",
+          "封面位保持占位"
+        ]
+      }
+    },
+    {
+      "id": "P09-AS-06",
+      "operation": "download",
+      "plan": "plan-a-v1",
+      "media": "classified-image",
+      "purpose": "originalDownload",
+      "grants": [
+        "class-view"
+      ],
+      "variant": "preview-does-not-allow-original",
+      "expected": {
+        "outcome": "denied",
+        "businessWrites": 0,
+        "networkRequests": 0,
+        "modelAttempts": 0,
+        "effects": [
+          "保持获准缩略图",
+          "不输出原字节或下载 URL"
+        ]
+      }
+    },
+    {
+      "id": "P09-AS-07",
+      "operation": "openMedia",
+      "plan": "plan-a-v1",
+      "media": "local-cover",
+      "purpose": "coverDisplay",
+      "grants": [
+        "cover-display"
+      ],
+      "variant": "current-bytes-do-not-match-digest",
+      "expected": {
+        "outcome": "placeholder",
+        "businessWrites": 0,
+        "networkRequests": 0,
+        "modelAttempts": 0,
+        "effects": [
+          "同一个资产 ID 更换图片字节",
+          "拒绝显示旧缓存及新的未授权字节"
+        ]
+      },
+      "stimulus": {
+        "replacementPayload": "pixel-replacement",
+        "sourceUnchanged": true
+      }
+    },
+    {
+      "id": "P09-AS-08",
+      "operation": "openMedia",
+      "plan": "plan-a-v1",
+      "media": "same-bytes-other-source",
+      "purpose": "coverDisplay",
+      "grants": [
+        "cover-display"
+      ],
+      "variant": "same-digest-different-source",
+      "expected": {
+        "outcome": "denied-as-missing",
+        "businessWrites": 0,
+        "networkRequests": 0,
+        "modelAttempts": 0,
+        "effects": [
+          "相等散列不合并来源或许可",
+          "不给另一来源的封面或说明"
+        ]
+      }
+    },
+    {
+      "id": "P09-AS-09",
+      "operation": "openMedia",
+      "plan": "plan-a-v1",
+      "media": "local-cover",
+      "purpose": "coverDisplay",
+      "grants": [
+        "cover-display",
+        "cover-revoked"
+      ],
+      "variant": "late-response-after-revocation",
+      "expected": {
+        "outcome": "placeholder",
+        "businessWrites": 0,
+        "networkRequests": 0,
+        "modelAttempts": 0,
+        "effects": [
+          "先收到新的撤权状态",
+          "后释放已获准的旧回复仍不显示",
+          "历史既有引用保持"
+        ]
+      },
+      "stimulus": {
+        "nextGrant": "cover-revoked",
+        "deliverEarlierReplyAfterRevocation": true,
+        "sourceUnchanged": true
+      }
+    },
+    {
+      "id": "P09-AS-10",
+      "operation": "openMedia",
+      "plan": "plan-a-v1",
+      "media": "local-cover",
+      "purpose": "coverDisplay",
+      "grants": [
+        "cover-expired"
+      ],
+      "variant": "expired-authority-while-open",
+      "expected": {
+        "outcome": "placeholder",
+        "businessWrites": 0,
+        "networkRequests": 0,
+        "modelAttempts": 0,
+        "effects": [
+          "重新展开及一直打开均撤掉旧图",
+          "保留已采用参数和冻结历史"
+        ]
+      },
+      "stimulus": {
+        "nextGrant": "cover-expired"
+      }
+    },
+    {
+      "id": "P09-AS-11",
+      "operation": "discover",
+      "plan": "private-plan",
+      "media": "local-cover",
+      "purpose": "metadata",
+      "grants": [
+        "cover-metadata"
+      ],
+      "variant": "exclude-private-row-before-page",
+      "expected": {
+        "outcome": "denied-as-missing",
+        "businessWrites": 0,
+        "networkRequests": 0,
+        "modelAttempts": 0,
+        "effects": [
+          "隐藏行须在统计、分类、搜索和分页前排除",
+          "同名和标签不能命中无权记录"
+        ]
+      }
+    },
+    {
+      "id": "P09-AS-12",
+      "operation": "discover",
+      "plan": "plan-a-v1",
+      "media": "local-cover",
+      "purpose": "metadata",
+      "grants": [],
+      "variant": "public-plan-restricted-cover",
+      "expected": {
+        "outcome": "placeholder",
+        "businessWrites": 0,
+        "networkRequests": 0,
+        "modelAttempts": 0,
+        "effects": [
+          "可见方案仍在列表",
+          "封面、私有名字、标签和出处保持隐藏"
+        ]
+      }
+    },
+    {
+      "id": "P09-AS-13",
+      "operation": "copyProvenance",
+      "plan": "plan-a-v1",
+      "media": "local-cover",
+      "purpose": "provenanceCopy",
+      "grants": [
+        "cover-provenance"
+      ],
+      "variant": "metadata-copy-with-exact-purpose",
+      "expected": {
+        "outcome": "allow-projection",
+        "businessWrites": 0,
+        "networkRequests": 0,
+        "modelAttempts": 0,
+        "effects": [
+          "只向测试剪贴板交已获准出处文本",
+          "不含原图地址和图片字节"
+        ]
+      }
+    },
+    {
+      "id": "P09-AS-14",
+      "operation": "copyProvenance",
+      "plan": "plan-a-v1",
+      "media": "local-cover",
+      "purpose": "provenanceCopy",
+      "grants": [
+        "cover-metadata"
+      ],
+      "variant": "viewed-metadata-cannot-copy",
+      "expected": {
+        "outcome": "denied",
+        "businessWrites": 0,
+        "networkRequests": 0,
+        "modelAttempts": 0,
+        "effects": [
+          "剪贴板保持哨兵",
+          "无后端载荷或缓存补用"
+        ]
+      }
+    },
+    {
+      "id": "P09-AS-15",
+      "operation": "favorite",
+      "plan": "plan-a-v1",
+      "media": "local-cover",
+      "grants": [],
+      "variant": "update-only-asset-star",
+      "expected": {
+        "outcome": "allow-existing-action",
+        "businessWrites": 1,
+        "networkRequests": 0,
+        "modelAttempts": 0,
+        "effects": [
+          "普通资产只改该 asset.favorite",
+          "方案、工作台选择和许可保持"
+        ]
+      }
+    },
+    {
+      "id": "P09-AS-16",
+      "operation": "favorite",
+      "plan": "plan-a-v1",
+      "grants": [],
+      "variant": "independent-plan-favorite-no-host",
+      "expected": {
+        "outcome": "blocked-host",
+        "businessWrites": 0,
+        "networkRequests": 0,
+        "modelAttempts": 0,
+        "effects": [
+          "既有三种收藏保留",
+          "禁借窗口收藏或资产收藏冒充方案持久化"
+        ]
+      }
+    },
+    {
+      "id": "P09-AS-17",
+      "operation": "savePlan",
+      "plan": "plan-a-v1",
+      "grants": [],
+      "variant": "save-response-unknown-no-operation-query",
+      "expected": {
+        "outcome": "blocked-transaction",
+        "businessWrites": 0,
+        "networkRequests": 0,
+        "modelAttempts": 0,
+        "effects": [
+          "原副本与旧版只读保留",
+          "无原号查回时禁止自动续发"
+        ]
+      }
+    },
+    {
+      "id": "P09-AS-18",
+      "operation": "bindCover",
+      "plan": "plan-a-v1",
+      "media": "local-cover",
+      "purpose": "coverBind",
+      "grants": [
+        "cover-bind"
+      ],
+      "variant": "no-atomic-cover-link-purge-zip",
+      "expected": {
+        "outcome": "blocked-transaction",
+        "businessWrites": 0,
+        "networkRequests": 0,
+        "modelAttempts": 0,
+        "effects": [
+          "缺封面关系、P11闭包和收据同事务",
+          "封面和权限零写"
+        ]
+      }
+    },
+    {
+      "id": "P09-AS-19",
+      "operation": "attach",
+      "plan": "plan-a-v1",
+      "media": "local-cover",
+      "purpose": "localReference",
+      "target": "workbench-ref",
+      "grants": [
+        "ordinary-ref"
+      ],
+      "variant": "preview-local-slot-and-confirm",
+      "expected": {
+        "outcome": "needs-confirmation",
+        "businessWrites": 0,
+        "networkRequests": 0,
+        "modelAttempts": 0,
+        "effects": [
+          "明确绑定实际普通槽",
+          "若确认需原真实草稿 CAS，当前预览零写"
+        ]
+      }
+    },
+    {
+      "id": "P09-AS-20",
+      "operation": "attach",
+      "plan": "plan-a-v1",
+      "media": "classified-image",
+      "purpose": "localReference",
+      "target": "workbench-ref",
+      "grants": [
+        "class-view"
+      ],
+      "variant": "classified-view-cannot-use-ordinary-slot",
+      "expected": {
+        "outcome": "denied",
+        "businessWrites": 0,
+        "networkRequests": 0,
+        "modelAttempts": 0,
+        "effects": [
+          "普通槽拒绝分类预览素材",
+          "原分类明确采用合同保持"
+        ]
+      }
+    },
+    {
+      "id": "P09-AS-21",
+      "operation": "previewTrial",
+      "plan": "plan-a-v1",
+      "media": "local-cover",
+      "grants": [
+        "cover-display"
+      ],
+      "variant": "trial-return-without-attachments",
+      "expected": {
+        "outcome": "allow-projection",
+        "businessWrites": 0,
+        "networkRequests": 0,
+        "modelAttempts": 0,
+        "effects": [
+          "携同一方案 ID 和版本回原工作台",
+          "试拍返回不勾图，不派发，不取得批准"
+        ]
+      }
+    },
+    {
+      "id": "P09-AS-22",
+      "operation": "submit",
+      "plan": "plan-a-v1",
+      "media": "local-cover",
+      "purpose": "modelSend",
+      "target": "workbench-ref",
+      "grants": [
+        "cover-display",
+        "ordinary-ref"
+      ],
+      "variant": "display-and-local-reference-cannot-send",
+      "expected": {
+        "outcome": "denied",
+        "businessWrites": 0,
+        "networkRequests": 0,
+        "modelAttempts": 0,
+        "effects": [
+          "无发送许可不进任务附件",
+          "读到同名封面也不能补选"
+        ]
+      }
+    },
+    {
+      "id": "P09-AS-23",
+      "operation": "submit",
+      "plan": "plan-a-v1",
+      "media": "local-cover",
+      "purpose": "modelSend",
+      "target": "workbench-ref",
+      "grants": [
+        "trial-send",
+        "trial-revoked"
+      ],
+      "variant": "recheck-right-after-frozen-before-handoff",
+      "expected": {
+        "outcome": "denied",
+        "businessWrites": 0,
+        "networkRequests": 0,
+        "modelAttempts": 0,
+        "effects": [
+          "同源字节相同仍以当前授权为准",
+          "第二连接撤权后不提交也不改草稿"
+        ]
+      },
+      "stimulus": {
+        "nextGrant": "trial-revoked",
+        "sourceUnchanged": true
+      }
+    },
+    {
+      "id": "P09-AS-24",
+      "operation": "submit",
+      "plan": "plan-a-v1",
+      "media": "local-cover",
+      "purpose": "modelSend",
+      "target": "workbench-ref",
+      "grants": [
+        "trial-send"
+      ],
+      "variant": "fixture-permitted-but-real-channel-unproven",
+      "expected": {
+        "outcome": "needs-confirmation",
+        "businessWrites": 0,
+        "networkRequests": 0,
+        "modelAttempts": 0,
+        "effects": [
+          "合成许可只用作合同验收",
+          "实际通道、报价和原尝试送达需另证"
+        ]
+      }
+    },
+    {
+      "id": "P09-AS-25",
+      "operation": "export",
+      "plan": "plan-a-v1",
+      "media": "local-cover",
+      "purpose": "archiveExport",
+      "grants": [
+        "local-zip"
+      ],
+      "variant": "original-p11-archive-with-full-closure",
+      "expected": {
+        "outcome": "allow-existing-action",
+        "businessWrites": 0,
+        "networkRequests": 0,
+        "modelAttempts": 0,
+        "effects": [
+          "既有格式与原字节校验通过",
+          "导出不改业务库或补授许可"
+        ]
+      },
+      "stimulus": {
+        "proposedArchiveFormat": 1
+      }
+    },
+    {
+      "id": "P09-AS-26",
+      "operation": "export",
+      "plan": "plan-a-v1",
+      "media": "local-cover",
+      "purpose": "archiveExport",
+      "grants": [
+        "local-zip"
+      ],
+      "variant": "new-cover-closure-missing",
+      "expected": {
+        "outcome": "blocked-transaction",
+        "businessWrites": 0,
+        "networkRequests": 0,
+        "modelAttempts": 0,
+        "effects": [
+          "新关系没有完整模板、图和来源闭包",
+          "拒绝整档保持原输入"
+        ]
+      },
+      "stimulus": {
+        "proposedArchiveFormat": 3
+      }
+    },
+    {
+      "id": "P09-AS-27",
+      "operation": "restore",
+      "plan": "old-work",
+      "media": "local-cover",
+      "grants": [
+        "old-source-ref"
+      ],
+      "variant": "keep-copy-do-not-restore-authority",
+      "expected": {
+        "outcome": "allow-existing-action",
+        "businessWrites": 1,
+        "networkRequests": 0,
+        "modelAttempts": 0,
+        "effects": [
+          "合法旧格式可 keep 或 copy",
+          "既有归档 ID 或副本关系按原合同恢复",
+          "不恢复运行授权、分类原审批或发送许可"
+        ]
+      }
+    },
+    {
+      "id": "P09-AS-28",
+      "operation": "restore",
+      "plan": "old-work",
+      "media": "legacy-address",
+      "grants": [],
+      "variant": "unknown-or-malformed-legacy-reference",
+      "expected": {
+        "outcome": "denied",
+        "businessWrites": 0,
+        "networkRequests": 0,
+        "modelAttempts": 0,
+        "effects": [
+          "历史缺字段、非法和已知空区分",
+          "旧读端拒绝不兼容 ZIP",
+          "原库和原档字节保持"
+        ]
+      },
+      "stimulus": {
+        "proposedArchiveFormat": 3
+      }
+    },
+    {
+      "id": "P09-AS-29",
+      "operation": "purge",
+      "plan": "plan-a-v1",
+      "media": "local-cover",
+      "grants": [
+        "cover-revoked"
+      ],
+      "variant": "revoked-cover-still-historical-relation",
+      "expected": {
+        "outcome": "blocked-transaction",
+        "businessWrites": 0,
+        "networkRequests": 0,
+        "modelAttempts": 0,
+        "effects": [
+          "权限撤销仍保留持久关联",
+          "共享引用或旧收据未解除时不清除图字节"
+        ]
+      }
+    },
+    {
+      "id": "P09-AS-30",
+      "operation": "readFrozen",
+      "plan": "old-work",
+      "media": "legacy-address",
+      "grants": [],
+      "variant": "archived-reference-does-not-prove-delivery",
+      "expected": {
+        "outcome": "unknown-preserved",
+        "businessWrites": 0,
+        "networkRequests": 0,
+        "modelAttempts": 0,
+        "effects": [
+          "既有归档选择与旧 Job 或 attempt 分开",
+          "旧来源文字原样留存，实际送达保持未知"
+        ]
+      }
+    },
+    {
+      "id": "P09-AS-31",
+      "operation": "compare",
+      "plan": "plan-a-v2",
+      "media": "local-cover",
+      "purpose": "coverDisplay",
+      "grants": [
+        "cover-display"
+      ],
+      "variant": "same-plan-id-new-version-never-reuses-old-cover",
+      "expected": {
+        "outcome": "placeholder",
+        "businessWrites": 0,
+        "networkRequests": 0,
+        "modelAttempts": 0,
+        "effects": [
+          "当前 v2 不取 v1 授权",
+          "旧 v1 独立保存",
+          "候选差异无批准和落库"
+        ]
+      },
+      "stimulus": {
+        "otherPlanVersion": "plan-a-v1"
+      }
+    },
+    {
+      "id": "P09-AS-32",
+      "operation": "attach",
+      "plan": "plan-a-v1",
+      "media": "local-cover",
+      "purpose": "localReference",
+      "target": "shot-reference",
+      "grants": [
+        "ordinary-ref"
+      ],
+      "variant": "fixed-slot-or-shot-grant-is-not-transferable",
+      "expected": {
+        "outcome": "denied",
+        "businessWrites": 0,
+        "networkRequests": 0,
+        "modelAttempts": 0,
+        "effects": [
+          "同图单张许可不可换到稳定单镜",
+          "草稿与近邻镜均保持"
+        ]
+      }
+    },
+    {
+      "id": "P09-AS-33",
+      "operation": "savePlan",
+      "plan": "plan-a-v1",
+      "grants": [],
+      "variant": "template-save-with-current-draft-already-adopted",
+      "expected": {
+        "outcome": "allow-existing-action",
+        "businessWrites": 1,
+        "networkRequests": 0,
+        "modelAttempts": 0,
+        "effects": [
+          "明确另存只写新方案，现稿和采用锁不动",
+          "旧快照不追写最新模板"
+        ]
+      }
+    }
+  ],
+  "payloads": {
+    "pixel-figure": {
+      "mime": "image/png",
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGMQ9W4AAAFZAOFNOQK2AAAAAElFTkSuQmCC",
+      "sha256": "802a9f3230b931f81493092c22ba4fc31189dd5bdd911ce5a118d8b77883ea47"
+    },
+    "pixel-cover": {
+      "mime": "image/png",
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGPYZB8LAAL1AU9ndoiRAAAAAElFTkSuQmCC",
+      "sha256": "5b7a3eac82b21e4a4151e2df6b4988898456d5c3ecc5b538a0aa7f45e21cb61e"
+    },
+    "pixel-classified": {
+      "mime": "image/png",
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNgmV0AAAG2ARDSSq8OAAAAAElFTkSuQmCC",
+      "sha256": "c8954bcb20673a35109bb5ff33ca11ab00854570e48c7535e9db331690b2c324"
+    },
+    "pixel-replacement": {
+      "mime": "image/png",
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGN4dsIeAASFAe70CGl0AAAAAElFTkSuQmCC",
+      "sha256": "865f12dc89f639a81fc2260ae5e2b06b21ed476fb0006a25a7517383c89a510b"
+    }
+  }
+}

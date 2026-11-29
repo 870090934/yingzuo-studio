@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "state": "intake-only",
+  "base": "47725967fb2facc2d418dba2472e5e7a5cdea686",
+  "business": "93dc2ba3f39c624a601c460f892b40f306f2c070",
+  "owner": "资产岗",
+  "sharedRuntimeOwner": "主开发",
+  "operationsAreCandidateOnly": true,
+  "statusCodes": ["VERIFIED_SUBCONTRACT", "PARTIAL", "MISSING_HOST", "MISSING_TRANSACTION", "BLOCKED_AUTHORITY", "REMOTE_UNVERIFIED"],
+  "intake": [
+    {"id": "P09-01", "status": "PARTIAL", "present": ["ExperienceLibraries", "workspaceParameterLibraries", "Templates", "template.adoptExact"], "required": ["exact-entry-version", "custom-library-view", "cancel-and-focus"]},
+    {"id": "P09-02", "status": "VERIFIED_SUBCONTRACT", "present": ["catalogIllustrationPath", "asset.get", "read_asset"], "required": ["new-p09-media-projection", "no-restricted-metadata-in-search", "late-right-recheck"]},
+    {"id": "P09-02", "status": "MISSING_HOST", "present": ["Option/Preset.preview_image", "ReferenceImage.src"], "required": ["cover-binding", "trusted-per-purpose-authorization", "signed-safe-read"]},
+    {"id": "P09-02", "status": "BLOCKED_AUTHORITY", "present": ["E1-E3 original plan", "provenance-only locator"], "required": ["verified-per-object-source", "verified-per-purpose-usage", "verified-bytes-for-selected-view"]},
+    {"id": "P09-03", "status": "PARTIAL", "present": ["asset.update", "ConfigState.favorites", "StyleCatalog window-only stars", "Template name/category/description search"], "required": ["plan-favorite-scope", "new-save-operation-receipt", "stable-historical-version"]},
+    {"id": "P09-04", "status": "PARTIAL", "present": ["original workbench return", "P06 original execution and explicit input slots"], "required": ["exact trial return contract", "explicit selected attachment role"]},
+    {"id": "P09-04", "status": "REMOTE_UNVERIFIED", "present": ["P06 offline fixture"], "required": ["commercial adapter and live authority", "price", "actual handoff attempt evidence"]},
+    {"id": "P04-03/P11", "status": "MISSING_TRANSACTION", "present": ["professionalMix.review", "approved single-owner receipts", "P11 existing purge and backup closure"], "required": ["new-media-link closure", "receipt-and-reference atomicity", "exact rollback after shared use"]}
+  ],
+  "purposes": {
+    "metadata": {"projection": "minimum allowed metadata", "existing": "P11 search_assets/read_asset; P09 builtin search has no P11 media projection"},
+    "illustrationDisplay": {"projection": "verified local illustrative bytes or restricted thumbnail", "existing": "shipped catalog illustration path or P11 asset.get within its original gate"},
+    "sourceOpen": {"projection": "verified permitted source page for explicit open", "existing": "ordinary AssetDetail source link; no generic P09 external asset adapter"},
+    "provenanceCopy": {"projection": "allowed attribution text only", "existing": "no generic P09 media-copy authority; P03 trace rights are separate"},
+    "coverDisplay": {"projection": "verified allowed display derivative bound to exact plan/version", "existing": "legacy preview_image rendering; no new authoritative cover binding"},
+    "coverBind": {"projection": "previewable trusted association with explicit transaction and receipt", "existing": "no registered template media field or P11 closure for logical P09 cover"},
+    "localReference": {"projection": "explicit original reference ID in an actually supported target", "existing": "ordinary slot CAS; classified currentReference only through P03 authority"},
+    "originalDownload": {"projection": "authorized original only", "existing": "asset.download for ordinary assets; classified originals blocked"},
+    "archiveExport": {"projection": "authorized ZIP projection with full supported relation closure", "existing": "backup.* with P11 and P03 current checks; no new media fields in v1/v2/v3"},
+    "modelSend": {"projection": "only the explicitly selected attachment at its permitted slot and bytes", "existing": "P06 original execution preflight, jobs and purpose enforcement; P03 modelSend separate"}
+  },
+  "scopeIdentity": {
+    "plan": ["kind", "id", "revision"],
+    "libraryPresetExtra": ["libraryId", "exact saved revision or immutable builtin version", "library content digest"],
+    "media": ["kind", "id", "version", "source identity and revision", "contentSha256 when bytes are used"],
+    "permission": ["purpose", "exact plan and media identity", "scope", "grant revision", "current validity"],
+    "classified": ["outputId", "outputSetId", "sourceId", "outputRevision", "sourceRevision", "track", "callId", "attemptId"],
+    "frozenOnly": ["Creation.id", "Job.id", "original attempt evidence when available"]
+  },
+  "favoriteDomains": {
+    "ordinaryAsset": {"identity": "asset ID", "owner": "原 asset.update", "persistence": "assets.favorite"},
+    "configuratorPreset": {"identity": "actual config library and preset ID", "owner": "原 parameters.save", "persistence": "SavedParameters.config.favorites"},
+    "styleCatalogWindow": {"identity": "Look catalog card ID", "owner": "StyleCatalog UI", "persistence": "window-only"},
+    "p09PlanCandidate": {"identity": "actual plan domain and explicitly defined version behavior", "owner": "主开发", "persistence": "MISSING_HOST"}
+  },
+  "invariants": [
+    "Metadata visibility, favorite, same bytes, URL, publisher link, old grant and cover display do not imply a different purpose.",
+    "Different authorization remains separate even when bytes or titles match.",
+    "Keep a public card with a fixed unavailable placeholder while withholding restricted media metadata; filter a private card before search totals and pagination.",
+    "Keep declared media and historical reference relations on revocation; clear current visibility and refuse new use, preserve frozen history.",
+    "No media relation writes without exact target CAS, authority and bytes at commit, declared closure, and original operation receipt.",
+    "Read-only paths have no business writes, approval, background fetch, or model transfer; no render can claim an actual model handoff.",
+    "Known empty differs from missing, malformed or unavailable legacy relationships; never synthesize a historical grant or restore one from archive.",
+    "Unknown save and execution only query an existing original operation; absence of a query host blocks automatic retry."
+  ]
+}
