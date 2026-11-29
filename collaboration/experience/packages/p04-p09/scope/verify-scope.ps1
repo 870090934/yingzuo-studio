@@ -53,8 +53,15 @@ function Resolve-Fixture($request, $environment) {
             if ($scope.kind -ne 'single') { return 'host-missing' }
             if ($environment.locked) { return 'locked' }
             if ($environment.unresolvedConflict) { return 'conflict' }
+            if (!$request.fields.Count) { return 'schema-denied' }
+            $owner = $request.fields[0].owner
+            $targets = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
             foreach ($field in $request.fields) {
-                $mapped = switch ($field.owner) {
+                if ($field.owner -cne $owner) { return 'owner-mismatch' }
+                $targetKey = @($field.owner, $field.instanceId, $field.leaf) -join '/'
+                if (!$targets.Add($targetKey)) { return 'duplicate-target' }
+                if ($field.libraryId -cne $field.owner) { return 'wrong-library' }
+                $mapped = switch -CaseSensitive ($field.owner) {
                     'camera_variation' { $field.leaf -cin @('aspect_ratio', 'focal_length') -and !$field.instanceId }
                     'lighting' { ($field.leaf -ceq 'CR' -and !$field.instanceId) -or ($field.leaf -ceq 'LH' -and !!$field.instanceId) }
                     default { $false }

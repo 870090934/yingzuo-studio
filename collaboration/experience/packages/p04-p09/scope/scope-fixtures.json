@@ -1173,6 +1173,189 @@
       },
       "environment": {},
       "expect": "schema-denied"
+    },
+    {
+      "id": "single-mixed-owner",
+      "matrixId": "B49-02-01",
+      "request": {
+        "kind": "confirm-single",
+        "sources": [
+          {
+            "kind": "generationTemplate",
+            "id": "fixture-camera",
+            "revision": 2,
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "role": "main"
+          }
+        ],
+        "target": {
+          "draftId": "fixture-draft-a",
+          "draftRevision": 4,
+          "creationKey": "fixture-ledger-a",
+          "scope": {
+            "kind": "single"
+          }
+        },
+        "fields": [
+          {
+            "owner": "camera_variation",
+            "leaf": "aspect_ratio",
+            "ownerRevision": 9,
+            "libraryId": "camera_variation",
+            "libraryRevision": 3,
+            "libraryDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "value": "R02"
+          },
+          {
+            "owner": "lighting",
+            "leaf": "CR",
+            "ownerRevision": 9,
+            "libraryId": "lighting",
+            "libraryRevision": 3,
+            "libraryDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "value": "CR02"
+          }
+        ],
+        "operationId": "fixture-operation",
+        "previewDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      },
+      "environment": {},
+      "expect": "owner-mismatch"
+    },
+    {
+      "id": "single-duplicate-leaf",
+      "matrixId": "B49-02-01",
+      "request": {
+        "kind": "confirm-single",
+        "sources": [
+          {
+            "kind": "generationTemplate",
+            "id": "fixture-camera",
+            "revision": 2,
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "role": "main"
+          }
+        ],
+        "target": {
+          "draftId": "fixture-draft-a",
+          "draftRevision": 4,
+          "creationKey": "fixture-ledger-a",
+          "scope": {
+            "kind": "single"
+          }
+        },
+        "fields": [
+          {
+            "owner": "camera_variation",
+            "leaf": "aspect_ratio",
+            "ownerRevision": 9,
+            "libraryId": "camera_variation",
+            "libraryRevision": 3,
+            "libraryDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "value": "R02"
+          },
+          {
+            "owner": "camera_variation",
+            "leaf": "aspect_ratio",
+            "ownerRevision": 9,
+            "libraryId": "camera_variation",
+            "libraryRevision": 3,
+            "libraryDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "value": "R03"
+          }
+        ],
+        "operationId": "fixture-operation",
+        "previewDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      },
+      "environment": {},
+      "expect": "duplicate-target"
+    },
+    {
+      "id": "single-wrong-library",
+      "matrixId": "B49-02-01",
+      "request": {
+        "kind": "confirm-single",
+        "sources": [
+          {
+            "kind": "generationTemplate",
+            "id": "fixture-camera",
+            "revision": 2,
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "role": "main"
+          }
+        ],
+        "target": {
+          "draftId": "fixture-draft-a",
+          "draftRevision": 4,
+          "creationKey": "fixture-ledger-a",
+          "scope": {
+            "kind": "single"
+          }
+        },
+        "fields": [
+          {
+            "owner": "camera_variation",
+            "leaf": "aspect_ratio",
+            "ownerRevision": 9,
+            "libraryId": "lighting",
+            "libraryRevision": 3,
+            "libraryDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "value": "R02"
+          }
+        ],
+        "operationId": "fixture-operation",
+        "previewDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      },
+      "environment": {},
+      "expect": "wrong-library"
+    },
+    {
+      "id": "single-distinct-registered-leaves",
+      "matrixId": "B49-02-01",
+      "request": {
+        "kind": "confirm-single",
+        "sources": [
+          {
+            "kind": "generationTemplate",
+            "id": "fixture-camera",
+            "revision": 2,
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "role": "main"
+          }
+        ],
+        "target": {
+          "draftId": "fixture-draft-a",
+          "draftRevision": 4,
+          "creationKey": "fixture-ledger-a",
+          "scope": {
+            "kind": "single"
+          }
+        },
+        "fields": [
+          {
+            "owner": "camera_variation",
+            "leaf": "aspect_ratio",
+            "ownerRevision": 9,
+            "libraryId": "camera_variation",
+            "libraryRevision": 3,
+            "libraryDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "value": "R02"
+          },
+          {
+            "owner": "camera_variation",
+            "leaf": "focal_length",
+            "ownerRevision": 9,
+            "libraryId": "camera_variation",
+            "libraryRevision": 3,
+            "libraryDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "value": "F05"
+          }
+        ],
+        "operationId": "fixture-operation",
+        "previewDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      },
+      "environment": {},
+      "expect": "ready-for-owner-review"
     }
   ]
 }
