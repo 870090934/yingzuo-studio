@@ -1,6 +1,6 @@
 import {useRef,useState} from 'react';
 import type {AppState,Job,Ratio,Snapshot} from '../shared/types';
-import {emptyStoryboardShot,readStoryboardPlan,storyboardDirection,storyboardFacts,storyboardRatios,storyboardRefs,storyboardTextLimits,type StoryboardPlan,type StoryboardPreview,type StoryboardShot} from '../shared/storyboard';
+import {assertStoryboardEdit,emptyStoryboardShot,readStoryboardPlan,storyboardDirection,storyboardFacts,storyboardRatios,storyboardRefs,storyboardTextLimits,type StoryboardPlan,type StoryboardPreview,type StoryboardShot} from '../shared/storyboard';
 import {newStoryboard,storyboardPresets} from '../shared/storyboard-presets';
 import {Field,AssetImage} from './common';
 import {jobStatusNames} from './jobDetails';
@@ -63,7 +63,7 @@ export function StoryboardEditor({value:plan,onChange,onPreview,onShoot,onShootS
  function update(patch:Partial<StoryboardPlan>){
   if(!plan)return;
   const next={...plan,...patch,revision:plan.revision+1};
-  try{readStoryboardPlan(next);setFileError('');setUndo(plan);onChange(next);}catch(error){setFileError((error as Error).message);}
+  try{assertStoryboardEdit(plan,next);setFileError('');setUndo(plan);onChange(next);}catch(error){setFileError((error as Error).message);}
  }
  function shotPatch(patch:Partial<StoryboardShot>){
   if(!plan||!shot)return;
@@ -126,7 +126,10 @@ export function StoryboardEditor({value:plan,onChange,onPreview,onShoot,onShootS
    <div><h3>{plan?.brief.name||'选择分镜起点'}</h3><p className="muted">{plan?plan.shots.length+' 镜 · 编辑版本 '+plan.revision:'选择预设，或写下自己的主题并逐镜设计。'}</p></div>
    <div className="actions">
     {plan&&undo?.id===plan.id&&undo.revision+1===plan.revision&&
-     <button type="button" className="button small" disabled={disabled} onClick={()=>{onChange({...undo,revision:plan.revision+1});setUndo(undefined);}}>撤销上一步</button>}
+     <button type="button" className="button small" disabled={disabled} onClick={()=>{
+      const restored={...undo,revision:plan.revision+1};
+      try{assertStoryboardEdit(plan,restored);onChange(restored);setUndo(undefined);}catch(error){setFileError((error as Error).message);}
+     }}>撤销上一步</button>}
    {plan&&<button type="button" className="button small" onClick={saveFile}>导出分镜方案</button>}
    {plan&&location.protocol==='chrome-extension:'&&new URLSearchParams(location.search).get('standalone')==='1'&&
     <SeriesExportControl plan={plan} shotIds={runIds} disabled={disabled}/>}
@@ -153,7 +156,7 @@ export function StoryboardEditor({value:plan,onChange,onPreview,onShoot,onShootS
     <fieldset disabled={disabled}>
      <div className="storyboard-fields">
       <Field label="系列名称"><input value={plan.brief.name} maxLength={storyboardTextLimits.name} onChange={e=>update({brief:{...plan.brief,name:e.target.value}})}/></Field>
-      <Field label="全组画幅"><Format value={plan.brief.ratio} inherit="沿用工作台或作品画幅" onChange={ratio=>update({brief:{...plan.brief,ratio}})}/></Field>
+      <Field label="全组画幅"><Format value={plan.brief.ratio} disabled={plan.brief.ratioLocked} inherit="沿用工作台或作品画幅" onChange={ratio=>update({brief:{...plan.brief,ratio}})}/></Field>
      </div>
      <label className="check"><input type="checkbox" checked={plan.brief.ratioLocked} onChange={e=>update({brief:{...plan.brief,ratioLocked:e.target.checked}})}/>锁定全组画幅</label>
      <Field label="创作命题"><textarea aria-label="全组创作命题" value={plan.brief.theme} rows={2} maxLength={storyboardTextLimits.theme} onChange={e=>update({brief:{...plan.brief,theme:e.target.value}})}/></Field>
@@ -162,7 +165,7 @@ export function StoryboardEditor({value:plan,onChange,onPreview,onShoot,onShootS
        const fact=plan.brief.facts[f]??{text:'',locked:false};
        const write=(patch:Partial<typeof fact>)=>update({brief:{...plan.brief,facts:{...plan.brief.facts,[f]:{...fact,...patch}}}});
        return <div key={f}>
-        <Field label={storyboardFacts[f]}><textarea rows={2} maxLength={storyboardTextLimits.fact} value={fact.text} onChange={e=>write({text:e.target.value})}/></Field>
+        <Field label={storyboardFacts[f]}><textarea rows={2} disabled={fact.locked} maxLength={storyboardTextLimits.fact} value={fact.text} onChange={e=>write({text:e.target.value})}/></Field>
         <label className="check"><input type="checkbox" checked={fact.locked} onChange={e=>write({locked:e.target.checked})}/>锁定{storyboardFacts[f]}</label>
        </div>;
       })}
@@ -188,11 +191,13 @@ export function StoryboardEditor({value:plan,onChange,onPreview,onShoot,onShootS
     </nav>
     <div className="storyboard-shot">
      <div className="storyboard-heading"><h4>第 {number} 镜</h4><div className="actions">
-      <button type="button" className="button small" disabled={disabled||number===1} onClick={()=>move(-1)}>上移</button>
-      <button type="button" className="button small" disabled={disabled||number===plan.shots.length} onClick={()=>move(1)}>下移</button>
-      <button type="button" className="button small" disabled={disabled||plan.shots.length===1} onClick={remove}>删除此镜</button>
+      <button type="button" className="button small" disabled={disabled||shot.locked||number===1||plan.shots[number-2]?.locked} onClick={()=>move(-1)}>上移</button>
+      <button type="button" className="button small" disabled={disabled||shot.locked||number===plan.shots.length||plan.shots[number]?.locked} onClick={()=>move(1)}>下移</button>
+      <button type="button" className="button small" disabled={disabled||shot.locked||plan.shots.length===1} onClick={remove}>删除此镜</button>
      </div></div>
-     <fieldset disabled={disabled}>
+     <label className="check"><input type="checkbox" checked={!!shot.locked} disabled={disabled}
+      onChange={event=>shotPatch({locked:event.target.checked?true:undefined})}/>锁定此镜内容与顺序</label>
+     <fieldset disabled={disabled||shot.locked}>
       {shotFields.map(([field,label])=><Field key={field} label={label}>{field==='purpose'?
        <input value={shot[field]} maxLength={storyboardTextLimits[field]} onChange={e=>shotPatch({[field]:e.target.value})}/>:
        <textarea rows={2} value={shot[field]} maxLength={storyboardTextLimits[field]} onChange={e=>shotPatch({[field]:e.target.value})}/>}</Field>)}
