@@ -7,6 +7,10 @@ import {preparationChoices} from './preparation-routing';
 import {preparationImageStages} from '../shared/function-bindings';
 import {directorProfessionalContract,buildDirectorAdvisoryInstructions,type DirectorWorkflow} from '../shared/global-agent-professional/professional-contract';
 import {matchesDirectorSchema} from '../shared/director-schema';
+import {reviewDirectorSuggestion,type SuggestionReviewInput} from '../shared/global-agent-professional/suggestion-preview';
+import type {DirectorAdvice} from '../shared/installed-agent';
+import {readProfessionalMix} from './professional-mix';
+import {professionalMixExclusions} from '../shared/professional-mix';
 import type {DraftAdvisory} from './p06-advisory';
 import {draftToolNames} from '../shared/p06-advisory';
 import type {Store} from './store';
@@ -36,6 +40,7 @@ export interface DirectorModelBridge {
  advice?(model:DirectorReasoningModel,text:string,workflow:DirectorWorkflow):Promise<unknown>;
 }
 type Session={
+ suggestions?:{candidateId:string;revision:number;rows:DirectorAdvice['suggestions']};
  id:string; key:string; expires:number; scope:AgentScope; state:Context; g1:AgentSession;
  tx?:ReturnType<typeof createAgentTransactions>; undoOps:Map<string,string>; approval?:PlanApproval; tokens:Set<string>; ops:Map<string,string>; valid:boolean;
  catalog:boolean; planId?:string; roleKey:string; roleRevision:number; facets?:string[]; models:DirectorModels; reads:Set<string>;
@@ -222,6 +227,58 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({}),bridge
    return {ok:false,reason:'INTERRUPTED'};
   }
   if(observed.signature!==s.state.signature)return denied('STALE');
+  if(op==='agent.suggestions'){
+   if(Object.keys(message).some(k=>!['portraitStudio','op','sessionId','request'].includes(k)))return denied('DENIED');
+   const req=message.request,doc=sender.documentId!;
+   if(!req||typeof req!=='object'||Array.isArray(req))return denied('DENIED');
+   const authority=draftAuthority(s.id,sender);
+   await authority.verify();
+   const plan=s.state.mapped?.plan;
+   if(req.op==='fromPlan'&&Object.keys(req).length===1){
+    if(!s.tx||!plan?.edits.length)return denied('BLOCKED_MAPPING');
+    s.suggestions={candidateId:crypto.randomUUID(),revision:1,rows:[{target:'plan',change:'核对当前摄影方案中要采用的字段。',criterion:'依据原配置器的当前值、目标值和方案修订逐项检查。'}]};
+    return {ok:true};
+   }
+   if(req.op==='list'&&Object.keys(req).length===1){
+    const target=await draftTools?.suggestionTarget(doc,s.id);
+    await authority.verify();
+    if(!await unchanged('signature'))return denied('STALE');
+    return {ok:true,candidate:s.suggestions??null,fields:s.tx?plan?.edits??[]:[],draft:target??null};
+   }
+   const record=s.suggestions;
+   if(req.op!=='review'||Object.keys(req).some(k=>!['op','candidateId','revision','suggestionIndex','fieldId','draftSelection'].includes(k))||
+    !record||req.candidateId!==record.candidateId||req.revision!==record.revision||!Number.isSafeInteger(req.suggestionIndex)||
+    !record.rows[req.suggestionIndex]||(req.fieldId!==undefined&&typeof req.fieldId!=='string')||
+    (req.fieldId!==undefined&&req.draftSelection!==undefined))return denied('DENIED');
+   const candidate={candidateId:record.candidateId,revision:record.revision,suggestionIndex:req.suggestionIndex,suggestion:record.rows[req.suggestionIndex]};
+   const area=candidate.suggestion.target;
+   let input:SuggestionReviewInput|undefined;
+   if((area==='profession'||area==='plan')&&req.fieldId&&s.tx&&plan&&plan.edits.some(e=>e.id===req.fieldId)){
+    const mix=await readProfessionalMix(db,{sources:[{id:plan.id,version:plan.revision,role:'main'}],scope:{kind:'workbench'},selected:[req.fieldId]},new Set(owners));
+    if(mix.handoff){
+     const result=await s.tx.preview(plan,professionalMixExclusions(mix.handoff,plan));
+     if(result.ok)input={kind:'professional',selection:candidate,handoff:mix.handoff,preview:result.value};
+    }
+   }
+   if((area==='editor'||area==='local_edit')&&req.draftSelection&&draftTools){
+    const selected=req.draftSelection;
+    const target=await draftTools.suggestionTarget(doc,s.id);
+    if(target&&Object.keys(selected).every(k=>['binding','paragraphId'].includes(k))&&draftSignature(selected.binding)===draftSignature(target.binding)){
+     const row=target.paragraphs.find(p=>p.paragraphId===selected.paragraphId);
+     const text=candidate.suggestion.change;
+     const requested=row?{kind:'paragraphText' as const,paragraphId:row.paragraphId,expectedParagraphRevision:row.paragraphRevision,source:row.source,text}:
+      selected.paragraphId===null&&!target.paragraphs.length?{kind:'freeText' as const,source:{kind:'manual' as const},text}:undefined;
+     if(requested){
+      const preview=await draftTools.tool(doc,s.id,{op:'p06.preview',...target.binding,expectedRevision:target.binding.draftRevision,changes:[requested]});
+      if(preview.status==='preview'&&'deltas' in preview&&preview.deltas&&preview.capability)
+       input={kind:'draft',selection:candidate,binding:target.binding,requested,preview:{...target.binding,status:'preview',capability:preview.capability==='trustedConfirm'?'trustedConfirm':'previewOnly',deltas:preview.deltas}};
+     }
+    }
+   }
+   await authority.verify();
+   if(!await unchanged('signature')||s.suggestions!==record)return denied('STALE');
+   return {ok:true,review:reviewDirectorSuggestion(candidate,input)};
+  }
   if(typeof op==='string'&&op.startsWith('agent.models.')){
    const action=op.slice('agent.models.'.length);
    const inputs:Record<string,string[]>={discover:[],suggest:['stage'],professional:['workflow'],probe:['lane'],previewQuestion:['text','workflow'],confirmQuestion:['token']};
@@ -261,7 +318,7 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({}),bridge
     const model=s.models[lane];if(!model)return denied('BLOCKED_MAPPING');
     if(s.probes.has(lane))return denied('DENIED');
     s.probes.add(lane);s.evidence[lane]='unchecked';
-    if(lane==='reasoning'){delete s.question;s.observedReplies.clear();}
+    if(lane==='reasoning'){delete s.question;delete s.suggestions;s.observedReplies.clear();}
     let reachable=false;
     try{reachable=lane==='reasoning'?await bridge.probeReasoning(s.models.reasoning!):await bridge.probeExecution();}catch{/* Public evidence only. */}finally{s.probes.delete(lane);}
     if(!await roleUnchanged()||!await unchanged('signature'))return denied('STALE');
@@ -287,6 +344,7 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({}),bridge
      if(!await roleUnchanged()||!await unchanged('signature'))return denied('STALE');
      if(!advice||!matchesDirectorSchema(advice,directorProfessionalContract.roleOutputSchema)||
         (advice as import('../shared/installed-agent').DirectorAdvice).observations.some(o=>o.basis==='visible'))return {ok:false,reason:'INVALID_OUTPUT'};
+     s.suggestions={candidateId:crypto.randomUUID(),revision:1,rows:structuredClone((advice as DirectorAdvice).suggestions)};
      s.observedReplies.add(question.workflow);return {ok:true,model,workflow:question.workflow,advice};
     }
     const text=await bridge.ask(model,question.text);
