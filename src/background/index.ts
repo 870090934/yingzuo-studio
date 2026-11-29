@@ -26,6 +26,8 @@ import {executionAdapter} from './p06-execution-adapter';
 import {readExecutionEvidence} from './p06-history';
 import {DraftTargets} from './draft-targets';
 import {DraftAdvisory} from './p06-advisory';
+import {LocalAssetWorkbench} from './local-asset-workbench';
+import {CreationRestore} from './creation-restore';
 import {professionalNavigationOperation} from '../shared/professional-navigation';
 import {professionalNavigationRequest} from './professional-navigation';
 import {directorWorkspaceRequest} from './director-workspace';
@@ -124,6 +126,8 @@ const tokens=new Map<number,string>();
 const overlays=new OverlayStateStore(chrome.storage.local,chrome.storage.session);
 const drafts=new DraftStore(workbench);
 const draftTargets=new DraftTargets(store,()=>workbench.initialLedger(),executionAdapter);
+const creationRestore=new CreationRestore(store,draftTargets);
+const localAssetWorkbench=new LocalAssetWorkbench(store);
 const draftAdvisory=new DraftAdvisory(draftTargets);
 const draftExecution=new DraftExecution(store,draftTargets,jobs,executionAdapter);
 const legacyDraftCopy=new LegacyDraftCopy(store,workbench,async()=>(await chrome.storage.local.get('draft')).draft as WorkbenchDraft|undefined);
@@ -248,6 +252,14 @@ function checkPicker(sender:chrome.runtime.MessageSender,id:unknown){
  if(!current||current.documentId!==sender.documentId||current.id!==id)throw Error('参考选择窗口已关闭或更换，请重新选择');
 }
 async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
+ if(m.op==='creation.restore'){
+  if(!isTrustedAgentPage(sender))throw Error('请从独立工作台核对作品恢复');
+  const document=sender.documentId!,visit=draftTargets.capture(document);
+  await ready;
+  const result=await creationRestore.handle(m.request,document,visit);
+  if(m.request.op==='confirm')await broadcast();
+  return result;
+ }
  const overallVisit=m.op==='categoryReverse.request'&&isTrustedAgentPage(sender)&&['preview-apply-overall','preview-undo-overall','apply-overall','undo-overall'].includes(m.request?.op)?draftTargets.capture(String(sender.documentId??sender.tab?.id)):undefined;
  if(m.op==='draft.advisory'||m.op==='agent.p06'){
   if(!isTrustedAgentPage(sender))throw Error('DENIED');
@@ -374,6 +386,10 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
    return {...result,editedCopies:await categoryOverall.listVersions(req.outputId)};
   }
   return result;
+ }
+ if(m.op==='assetWorkbench.request'){
+  if(!isTrustedAgentPage(sender))throw Error('请从独立工作台操作本地素材');
+  return localAssetWorkbench.handle(sender.documentId!,m.request);
  }
  if(m.op===professionalNavigationOperation){
   if(!isTrustedAgentPage(sender))throw Error('请从独立工作台读取专业目录');
