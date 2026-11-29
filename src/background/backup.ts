@@ -1,4 +1,5 @@
 import {readFunctionDefaults} from '../shared/function-bindings';
+import {assertLegacyArchiveKeepsMedia} from './registered-media-relations';
 import {parseProfessionalResult,readProfessionalProfile} from '../shared/professional-reverse';
 import {readFaceDesignSource,readFaceEdit} from '../shared/face-morphology';
 import {approvedLibraries,checkModule,checkPhotographyBatch,paletteReviewNote,photographyReviewNote,type ModuleSelection,type PhotographyRegistry} from '../shared/photography-registry';
@@ -180,6 +181,7 @@ export function cleanPrefs(v:Partial<Preferences>|undefined):Preferences {
 }
 export async function exportBackup(db:Store,prefs:Preferences,scope:BackupScope={type:'all'}):Promise<Uint8Array>{
  const full=scope.type==='all';
+ assertLegacyArchiveKeepsMedia(await db.all('meta'),scope);
  const [allAssets,allCards,allTemplates,jobs,creations]=await Promise.all([
   db.all('assets'),db.all('cards'),db.all('templates'),full?db.all('jobs'):[],full?db.all('creations'):[],
  ]);
@@ -240,6 +242,7 @@ export async function exportBackup(db:Store,prefs:Preferences,scope:BackupScope=
   throw Error('正式片或原回执在导出期间变化，请重新导出');
  if(full&&!sameData(archivedReferenceClosure(await db.all('creations')),archivedReferences))
   throw new Error('作品归档参考在导出期间变化，请重新导出');
+ assertLegacyArchiveKeepsMedia(await db.all('meta'),scope);
  const bytes=zipSync(files,{level:0});
  checkBackupSize(bytes.length);
  return bytes;

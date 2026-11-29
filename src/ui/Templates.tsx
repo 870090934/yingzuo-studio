@@ -13,6 +13,8 @@ import {legacyPreserveSelection,normalizePreserveSelection} from '../shared/requ
 import {PreserveEditor,preserveError,preserveOptionsFor} from './PreserveEditor';
 import {draftSignature} from '../shared/draft-comparison';
 import {RecipeAdoptionReview} from './experience/RecipeAdoptionReview';
+import {TemplateCoverControl} from './TemplateCoverControl';
+import {canOpenLocalAssetWorkbench} from './localAssetWorkbench';
 function TemplatePreserve({template,onChange,disabled}:{template:Template;onChange:(patch:Partial<Template>)=>void;disabled:boolean}){const value=normalizePreserveSelection(template.preserveFrom??legacyPreserveSelection(template.preserve));const [options,setOptions]=useState(()=>preserveOptionsFor(value));return <PreserveEditor value={value} options={options} onOptionsChange={setOptions} onChange={preserveFrom=>onChange({preserveFrom,preserve:[...new Set([...preserveFrom.identity,...preserveFrom.reference])]})} disabled={disabled} mode={template.mode}/>;}
 export function blankTemplate(kind:Template['kind']):Template{return {id:'',kind,name:'',description:'',category:'自定义',instruction:'',preserve:[],change:[],variables:[],mode:'reference',count:1,ratio:'3:4',batch:'variants',identityStrategy:'inherit',version:0,sortOrder:0,isDefault:false,createdAt:0,updatedAt:0};}
 const pendingSaveSlot='workbench.template.save.v1';
@@ -104,7 +106,13 @@ export function Templates({state,notify,initialKind='reverse',initialTemplate,in
   }));
  };
  if(pendingSave)return <section aria-label="核对方案保存"><p>等待核对「{pendingSave.form.name}」的保存结果。</p><button disabled={busy} onClick={()=>void perform(recoverSave)}>按原号核对保存</button></section>;
- if(inspection)return <RecipeInspection standalone={!!onUseExact} identity={inspection} templates={state.templates} onBack={()=>setInspection(undefined)}/>;
+ if(inspection){
+  const {id,kind:inspectionKind,version}=inspection;
+  return <><RecipeInspection standalone={!!onUseExact} identity={inspection} templates={state.templates} onBack={()=>setInspection(undefined)}/>
+   {(inspectionKind==='generation'||inspectionKind==='body')&&canOpenLocalAssetWorkbench()&&
+    state.templates.some(t=>t.id===id&&t.version===version&&t.kind===inspectionKind&&!t.deletedAt)&&
+    <TemplateCoverControl key={id+':'+version} target={{id,kind:inspectionKind,version}} assets={state.assets}/>}</>;
+ }
  if(history){
   const {template,missing,moduleError}=history;
   return <section className="template-editor" aria-label="历史方案只读预览">

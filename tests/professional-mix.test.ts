@@ -106,6 +106,12 @@ test('P04-03 B04-01 B05-02 B06-01 scopes locks, stable light instances, saved re
   const options=await f.read({selected:[RATIO,FOCAL],resolutions:{[FOCAL]:'F05'},saveName:'精确选择'});
   assert.deepEqual(options.draftForSave?.photography?.modules[0].choice.selections,{aspect_ratio:['R02'],focal_length:['F05']});
   validateTemplate(options.draftForSave!);
+  assert.equal(options.draftForSave?.ratio,'3:4');
+  const origins=options.draftForSave!.description.split('\n');
+  assert.ok(origins.some(line=>line.includes('aspect_ratio = R02')&&line.includes('主 main · v3')&&line.includes('辅 aux · v3')));
+  assert.ok(origins.some(line=>line.includes('focal_length = F05')&&line.includes('辅 aux · v3')&&!line.includes('主 main')));
+  assert.ok(!options.draftForSave!.instruction.includes('aux · v3'));
+
   assert.equal(options.draftForSave?.id,'');
   assert.equal(await f.store.get('templates',''),undefined);
   const plan=newStoryboard(storyboardPresets[0]);
@@ -129,6 +135,7 @@ test('P04-04 / B11-04 the isolated mix hands exact selected fields to the existi
   const preview=unwrap(await call<TxResult<TransactionPreview>>('preview',{sessionId:first.sessionId,excluded}));
   const other=unwrap(await call<TxResult<TransactionPreview>>('preview',{sessionId:second.sessionId,excluded},2));
   assertProfessionalMixPreview(prepared,preview);
+  assert.throws(()=>assertProfessionalMixPreview(prepared,{...preview,rows:preview.rows.map(row=>({...row,after:['R03']}))}),/已变化/);
   assert.throws(()=>assertProfessionalMixPreview(prepared,{...preview,rows:preview.rows.map(row=>({...row,libraryVersion:'old'}))}),/已变化/);
   assert.throws(()=>assertProfessionalMixPreview(prepared,{...preview,creationKey:undefined}),/已变化/);
   assert.throws(()=>assertProfessionalMixPreview(prepared,{...preview,creationKey:'another-workbench'}),/已变化/);

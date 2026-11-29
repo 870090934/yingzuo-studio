@@ -1,3 +1,4 @@
+import {blockRatio} from './camera-ratio';
 import {blank,effective,layerContributes,preview,type Choice,type Fields,type Library} from './configurator';
 import {describeProfessionalField} from './professional-directory';
 import {draftSignature} from './draft-comparison';
@@ -198,7 +199,7 @@ export function assertProfessionalMixPreview(handoff:BoundProfessionalMixHandoff
     !preview.creationKey||preview.creationKey!==handoff.creationKey||
     preview.draftRevision!==handoff.expectedDraftRevision||preview.rows.length!==handoff.edits.length||
     handoff.edits.some(edit=>!preview.rows.some(row=>row.id===edit.id&&row.owner===edit.owner&&row.ownerRevision===handoff.ownerVersions[edit.owner]&&
-     row.libraryVersion===handoff.observed[edit.id]?.libraryVersion&&row.field===edit.field&&row.instanceId===edit.instanceId&&row.optionId===edit.optionId&&
+     row.libraryVersion===handoff.observed[edit.id]?.libraryVersion&&row.field===edit.field&&row.instanceId===edit.instanceId&&row.optionId===edit.optionId&&same(row.after,[edit.optionId])&&
      same(row.before,handoff.observed[edit.id]?.before)&&same(row.editorBefore,handoff.observed[edit.id]?.editorBefore))))
   throw Error('草稿或采用范围已变化，请重新预览');
 }
@@ -214,9 +215,13 @@ export function professionalMixTemplate(review:ProfessionalMixReview,keys:readon
  if(!text.trim())throw Error('所选专业字段未形成可保存的方案');
  const photography={schema:1 as const,modules:[{id,libraryVersion:library.version,preset:'',choice,text}]};
  validatePhotography(photography);
- const origins=new Set(rows.flatMap(row=>row.options.find(option=>option.id===row.selectedOption)!.sources.map(source=>source.id+' · v'+source.version)));
- return {id:'',kind:'generation',name:label,category:'专业混合',description:'所选专业字段的来源 '+[...origins].join('、'),instruction:text,
-  preserve:[],change:[],variables:[],mode:'prompt',ratio:'auto',count:1,batch:'variants',identityStrategy:'none',
+ const origins=rows.map(row=>{
+  const option=row.options.find(item=>item.id===row.selectedOption)!;
+  const sources=option.sources.map(source=>(source.role==='main'?'主':'辅')+' '+source.id+' · v'+source.version);
+  return row.target.field+' = '+option.id+'（'+option.label+'） ← '+sources.join('、');
+ });
+ return {id:'',kind:'generation',name:label,category:'专业混合',description:[library.name+' · '+library.version,...origins].join('\n'),instruction:text,
+  preserve:[],change:[],variables:[],mode:'prompt',ratio:blockRatio(library,choice)??'auto',count:1,batch:'variants',identityStrategy:'none',
   version:0,sortOrder:0,isDefault:false,createdAt:0,updatedAt:0,photography};
 }
 

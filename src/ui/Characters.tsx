@@ -4,6 +4,8 @@ import {AssetImage,ImageButton,Empty,Field,Icon,ImagePicker,splitList} from './c
 import {dateLabel,exportZip,rpc,upload} from './api';
 import {FaceDesigner} from './FaceDesigner';
 import {BodyViewReview} from './BodyViewReview';
+import {CharacterMaterials} from './CharacterMaterials';
+import {canOpenLocalAssetWorkbench} from './localAssetWorkbench';
 import {CHARACTER_RECIPE} from '../shared/defaults';
 
 export interface CharactersProps {
@@ -75,6 +77,7 @@ export function Characters({state,notify,onClose,onPickForWorkbench}:CharactersP
    {saved&&<><div className="section-heading"><h3>三视图版本</h3><span className="muted">确认后可点击图片开关</span></div><div className="versions">{versions.map((version,index)=><div className={`version-card ${selected.includes(version.assetId)?'selected':''}`} key={version.id}><ImageButton className="image-button character-reference-toggle" aria-label={`参与创作：三视图 ${index+1}`} aria-pressed={selected.includes(version.assetId)} disabled={busy||!version.confirmed} title={version.confirmed?'点击切换是否参与创作':'请先预览确认此版本'} onClick={()=>toggleReference(version.assetId)}><AssetImage id={version.assetId} alt={`人物三视图 ${index+1}`}/>{selected.includes(version.assetId)&&<span className="reference-selection-mark"><Icon name="check" size={14}/>参与创作</span>}</ImageButton><div className="version-card-caption"><span>{dateLabel(version.createdAt)} · {version.confirmed?'已确认':'待确认'}</span><button className="text-button" aria-label={`预览三视图 ${index+1}`} disabled={busy} data-character-version={version.id} onClick={()=>{versionOpener.current=version.id;nextFocus.current='preview';setPreview({cardId:saved.id,versionId:version.id,assetId:version.assetId});}}>{version.confirmed?'预览':'预览并确认'}</button></div></div>)}{!versions.length&&<p className="muted">生成完成后会出现在这里，源照片始终保留。</p>}</div></>}
    {saved&&!saved.deletedAt&&<div className="section-heading"><button ref={bodyReviewButton} type="button" className="button small" disabled={busy}
     onClick={()=>setBodyReview(true)}>全身参考预审</button><span className="muted">正面、侧面、背面 · 本窗口临时查看</span></div>}
+   {saved&&!saved.deletedAt&&canOpenLocalAssetWorkbench()&&<CharacterMaterials key={saved.id} card={saved} assets={state.assets}/>}
    {!selected.length&&<p className="requirements-error" role="alert">尚未选中创作参考。可以保存，但创作前请至少选中一张原照或已确认三视图。</p>}
    <div className="recipe-note"><Icon name="person"/><div><strong>标准人物卡 · 横向三视图</strong><p>{CHARACTER_RECIPE.split('横向三联图')[0]}</p></div></div><div className="actions"><button className="button" disabled={busy} onClick={()=>void save()}>保存人物卡</button><button className="primary" disabled={busy||!edit.sourceIds?.length} onClick={()=>void save(true)}><Icon name="spark"/>保存并制作三视图</button></div>
   </div>;
