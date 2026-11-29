@@ -195,3 +195,26 @@ test('removing the last inherited owner restores absence and keeps a disjoint su
   assert.equal(((await f.store.get('meta','parameter-library:lighting'))!.value as SavedParameters).version,5);
  }finally{await f.store.close();}
 });
+
+test('2:3 stays a camera description, while the winning 3:4 changes and restores the actual output ratio',async()=>{
+ const f=await setup();
+ try{
+  await f.store.mutate('templates','aux',row=>{
+   const mod=row!.photography!.modules.find(m=>m.id==='camera_variation')!;
+   mod.choice.selections.aspect_ratio=['R03'];
+   return row!;
+  });
+  const before=await f.read(), oldRatio=(await f.ledger()).prefs.quick.ratio;
+  await assert.rejects(f.h.planGroup({...f.q,resolutions:{[A]:'R03'}}),/BLOCKED_MAPPING/);
+  assert.deepEqual(await f.read(),before);
+  const preview=await f.h.planGroup({...f.q,resolutions:{[A]:'R02'}});
+  const change=preview.changes.find(item=>item.effectId===A)!;
+  assert.deepEqual(change.ratio,{before:oldRatio,after:'3:4'});
+  assert.deepEqual(change.afterSources.map(item=>item.id),['main']);
+  const receipt=await f.confirm(preview,'choose-main');
+  assert.equal((await f.ledger()).prefs.quick.ratio,'3:4');
+  const undo=await f.h.planUndo(receipt.operationId,receipt.intentDigest,[{effectId:A,sourceIds:['main']}]);
+  await f.confirm(undo,'restore-ratio');
+  assert.equal((await f.ledger()).prefs.quick.ratio,oldRatio);
+ }finally{await f.store.close();}
+});
