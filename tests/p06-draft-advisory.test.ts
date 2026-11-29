@@ -1,3 +1,5 @@
+import type {Creation} from '../src/shared/types';
+import {reviewDirectorSuggestion,type SuggestionReviewInput} from '../src/shared/global-agent-professional/suggestion-preview';
 import 'fake-indexeddb/auto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -131,3 +133,44 @@ test('原导演能力表、受限工具与本地对话只使用本次获准段�
  const cleared=await call('agent.discuss',{userText:'请给本稿一条构图建议'});assert.ok(!JSON.stringify(cleared).includes('傍晚暖光'));assert.equal((await db.all('jobs')).length,0);
 });
 
+
+test('B13 显式正文只投影原稿的可采用差异，换稿、改字或撤权保留建议',async()=>{
+ const {db,t,targets,document,grant,tool}=await setup();
+ try{
+  await grant(t);
+  const requested={kind:'freeText',source:{kind:'manual'},text:'只保留窗边自然光。'} as const;
+  const candidate={candidateId:'local-note',revision:1,suggestionIndex:0,
+    suggestion:{target:'editor',change:requested.text,criterion:'亮面服从窗光方向'}};
+  const before=await db.all('meta');
+  await tool(t,'p06.propose',{changes:[requested]});
+  const result=await tool(t,'p06.preview',{expectedRevision:t.draftRevision,changes:[requested]});
+  assert.ok(result.status==='preview'&&'deltas' in result&&result.capability==='trustedConfirm');
+  const input:SuggestionReviewInput={kind:'draft',selection:structuredClone(candidate),binding:t,requested,
+    preview:{draftId:result.draftId,draftRevision:result.draftRevision,scope:result.scope,status:'preview',capability:result.capability,deltas:result.deltas!}};
+  assert.deepEqual(reviewDirectorSuggestion(candidate,input).differences,[{key:'change-1',before:'',after:requested.text}]);
+  assert.deepEqual(await db.all('meta'),before);
+  assert.equal(reviewDirectorSuggestion(candidate,{...input,binding:{...t,draftRevision:t.draftRevision+1}}).state,'advice');
+  assert.equal(reviewDirectorSuggestion(candidate,{...input,requested:{...requested,text:'另一段'}}).state,'advice');
+  const local={...candidate,suggestion:{...candidate.suggestion,target:'local_edit'}};
+  assert.equal(reviewDirectorSuggestion(local,{...input,selection:local}).state,'advice');
+  await grant(t,[],true,false);
+  const denied=await tool(t,'p06.preview',{expectedRevision:t.draftRevision,changes:[requested]});
+  assert.equal(denied.status,'unavailable');
+  assert.deepEqual(reviewDirectorSuggestion(candidate).differences,[]);
+  const bytes=new Blob(['synthetic'],{type:'image/png'});
+  await db.saveAsset({id:'base',name:'合成底图',kind:'source',mime:bytes.type,width:1,height:1,size:bytes.size,createdAt:1,
+    tags:[],collection:'',favorite:false,blob:bytes,thumb:bytes});
+  await db.put('creations',{id:'parent',assetId:'base',createdAt:1} as Creation);
+  const scope={kind:'localEdit',creationId:'parent',baseAssetId:'base'} as const;
+  const created=await targets.create(crypto.randomUUID(),'仅改善衣领阴影',scope);
+  const binding={draftId:created.draftId,draftRevision:created.draftRevision,scope};
+  await targets.read(binding,document);await grant(binding);
+  await tool(binding,'p06.propose',{changes:[requested]});
+  const localResult=await tool(binding,'p06.preview',{expectedRevision:binding.draftRevision,changes:[requested]});
+  assert.ok(localResult.status==='preview'&&'deltas' in localResult&&localResult.capability==='trustedConfirm');
+  const localInput:SuggestionReviewInput={kind:'draft',selection:local,binding,requested,
+    preview:{draftId:localResult.draftId,draftRevision:localResult.draftRevision,scope:localResult.scope,status:'preview',capability:localResult.capability,deltas:localResult.deltas!}};
+  assert.equal(reviewDirectorSuggestion(local,localInput).state,'owner-preview');
+  assert.equal(reviewDirectorSuggestion(local,{...localInput,binding:{...binding,scope:{...scope,creationId:'other'}}}).state,'advice');
+ }finally{await db.close();}
+});
