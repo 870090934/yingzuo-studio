@@ -7,6 +7,7 @@ import type {TransactionReceipt} from '../shared/global-agent-g2';
 import {paragraphSourceRevision,type Ledger} from './look-draft';
 import {projectProfessionalBlock,resolveProfessionalClaims,type ProfessionalClaim} from './p06-professional';
 import type {Store} from './store';
+import {groupSourceKey,type GroupFieldSource} from './professional-group-source';
 
 type Guards=Parameters<Store['write']>[0];
 
@@ -24,6 +25,18 @@ export async function sourceProjection(db:Store,ledger:Ledger,target:DraftTarget
   target,owner:block.id,field:field.key,instanceId:field.instanceId,purpose:'parameterSection',valueKey:field.value,level:'professional-or-manual',
   source:{kind:'professional',owner:block.id,objectId:ledger.creationKey,version:generation,contributionKey:field.key}
  }));
+ if(target.scope.kind==='single'&&!ledger.draft.storyboard&&(block.id==='camera_variation'||block.id==='lighting')){
+  const key=groupSourceKey(ledger,block.id);
+  const entry=(await db.get('meta',key))?.value as GroupFieldSource|undefined;
+  protect(key,entry);
+  if(entry){
+   const e=entry.effect,field=fields.find(f=>f.key===e.field&&f.instanceId===e.instanceId);
+   if(e.owner!==block.id||!field||field.value!==e.optionId)throw Error('SOURCE_STALE');
+   for(const origin of e.sources)claims.push({target,owner:e.owner,field:e.field,instanceId:e.instanceId,
+    purpose:'parameterSection',valueKey:e.optionId,level:'professional-or-manual',
+    source:{kind:'professional',owner:e.owner,objectId:origin.id,version:origin.version,contributionKey:e.field,receiptId:entry.operationId}});
+  }
+ }
  for(const entry of ledger.paragraphAdvice??[]){
   if(entry.owner!==block.id||entry.generation!==generation)continue;
   const receipt=(await db.get('meta',entry.receiptKey))?.value as TransactionReceipt|undefined;
