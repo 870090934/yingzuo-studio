@@ -30,7 +30,7 @@ export async function verify({assert,page,okay,read,report,records}) {
   await editor.getByLabel('草稿正文',{exact:true}).waitFor();
   await startup.selectOption('restore');
   await page.reload();
-  await button(page,'创作草稿').click();
+  await editor.waitFor();
   await editor.getByLabel('草稿正文',{exact:true}).waitFor();
   assert.equal(await editor.getByLabel(/打开草稿/).inputValue(),current);
   assert.deepEqual((await okay('state')).draft,before);
