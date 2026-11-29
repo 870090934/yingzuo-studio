@@ -66,23 +66,23 @@ export function retainsSeriesDependencyAsset(rows:readonly Meta[],assetId:string
 }
 
 function imageAvailable(image:{blob?:Blob}|undefined):image is {blob:Blob} {
- return !!image?.blob?.size&&['image/png','image/jpeg','image/webp'].includes(image.blob.type);
+ return image?.blob instanceof Blob&&image.blob.size>0&&['image/png','image/jpeg','image/webp'].includes(image.blob.type);
 }
 
 function candidateRows(creation:Creation,asset:AssetMeta|undefined,job:Job|undefined) {
- const frozen=creation.snapshot.storyboard;
- return !!frozen&&!!job&&!!asset&&!isClassifiedAsset(asset)&&seriesCandidates(frozen,[creation],[job],[asset]).length===1;
+ const frozen=creation.snapshot?.storyboard;
+ return !!frozen?.shot&&!!job?.snapshot&&!!asset&&!isClassifiedAsset(asset)&&seriesCandidates(frozen,[creation],[job],[asset]).length===1;
 }
 
 async function candidateProof(store:Store,planId:string,sourceShotId:string,ref:SeriesCandidateRef):Promise<CandidateProof|undefined> {
  const creation=await store.get('creations',ref.creationId);
- const frozen=creation?.snapshot.storyboard;
- if(!creation||!frozen||frozen.planId!==planId||frozen.shot.id!==sourceShotId||
+ const frozen=creation?.snapshot?.storyboard;
+ if(!creation||!frozen||frozen.planId!==planId||frozen.shot?.id!==sourceShotId||
     await seriesFinalCreationVersion(creation)!==ref.creationVersion)return;
  const [asset,job,image]=await Promise.all([store.get('assets',creation.assetId),store.get('jobs',creation.jobId),store.get('images',creation.assetId)]);
  if(!job||!candidateRows(creation,asset,job)||!imageAvailable(image))return;
  const assetVersion=await blobDigest(image.blob);
- const currentJob=(row:Job|undefined)=>row&&same([row.kind,row.status,row.resultIds,row.snapshot.storyboard,row.nativeId],
+ const currentJob=(row:Job|undefined)=>row&&same([row.kind,row.status,row.resultIds,row.snapshot?.storyboard,row.nativeId],
   [job.kind,job.status,job.resultIds,job.snapshot.storyboard,job.nativeId]);
  return {
   anchor:{creationId:ref.creationId,creationVersion:ref.creationVersion,planId,shotId:sourceShotId,planRevision:frozen.revision,jobId:job.id,
@@ -124,11 +124,11 @@ export class SeriesDependencies {
  private async candidates(plan:StoryboardPlan,sourceShotId:string):Promise<SeriesDependencyCandidate[]> {
   if(!plan.shots.some(shot=>shot.id===sourceShotId))throw stale();
   const [creations,jobs,assets]=await Promise.all([this.store.all('creations'),this.store.all('jobs'),this.store.all('assets')]);
-  const related=creations.filter(item=>item.snapshot.storyboard?.planId===plan.id&&item.snapshot.storyboard.shot.id===sourceShotId);
+  const related=creations.filter(item=>item.snapshot?.storyboard?.planId===plan.id&&item.snapshot.storyboard.shot?.id===sourceShotId);
   const frozen=related[0]?.snapshot.storyboard;
   if(!frozen)return [];
   const result:SeriesDependencyCandidate[]=[];
-  for(const {asset,creation,job,revision} of seriesCandidates(frozen,related,jobs,assets)){
+  for(const {asset,creation,job,revision} of seriesCandidates(frozen,related,jobs.filter(job=>job.snapshot),assets)){
    if(isClassifiedAsset(asset)||!imageAvailable(await this.store.get('images',asset.id)))continue;
    result.push({creationId:creation.id,creationVersion:await seriesFinalCreationVersion(creation),jobId:job.id,
     assetId:asset.id,name:asset.name,frozenRevision:revision});
