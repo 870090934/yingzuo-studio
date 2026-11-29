@@ -130,8 +130,8 @@ export function FrozenTextRestore({creationId, shot}: {creationId: string; shot?
         setReceipt(result);
       } catch (reason) {
         if (active.current !== visit) return;
-        const code = reason instanceof Error && 'code' in reason ? String(reason.code) : '';
-        if (code && /^(?:CREATION_|STALE_|SCOPE_|LOCKED|SUCCESSOR|OPERATION_USED|DRAFT_TRANSACTION_ROLLED_BACK)/.test(code)) clear(request);
+        const code = reason instanceof Error ? ('code' in reason&&reason.code ? String(reason.code) : reason.message) : '';
+        if (/^(?:CREATION_|STALE_|SCOPE_|LOCKED$|SUCCESSOR$|DENIED$|OPERATION_USED$|DRAFT_TRANSACTION_ROLLED_BACK$)/.test(code)) clear(request);
         throw reason;
       }
     });
