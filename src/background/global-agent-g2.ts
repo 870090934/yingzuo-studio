@@ -1,3 +1,4 @@
+import {registeredCameraRatio} from '../shared/camera-ratio';
 import {draftSignature} from '../shared/draft-comparison';
 import type {Template} from '../shared/types';
 import {photographyLibraries,validateSavedParameters,type SavedParameters} from '../shared/parameter-catalog';
@@ -96,7 +97,7 @@ export function stageProfessionalEdits(records:Records,edits:readonly Edit[],exc
   const compiled=compileOwner(data,active,compact);compiled.issues.forEach(s=>warnings.add(s));
   if(index<0)blocks.push(compiled.block);else blocks[index]=compiled.block;
   const ratio=rows.find(r=>r.owner===owner&&r.field==='aspect_ratio');
-  if(ratio){if(!compiled.block.ratio)reject('BLOCKED_MAPPING');ratio.ratio={before:draft.prefs.quick.ratio,after:compiled.block.ratio};draft.prefs.quick.ratio=compiled.block.ratio;}
+  if(ratio){if(!registeredCameraRatio(lib,ratio.after[0])||!compiled.block.ratio)reject('BLOCKED_MAPPING');ratio.ratio={before:draft.prefs.quick.ratio,after:compiled.block.ratio};draft.prefs.quick.ratio=compiled.block.ratio;}
   const next={...record,version:record.version+1,config:{...record.config,choice:editor,preset:''}};
   validateSavedParameters(next);updates.push(next);
  }

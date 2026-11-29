@@ -4,7 +4,7 @@ import type {GroupReceipt,GroupTicket} from '../shared/professional-group';
 import type {Template} from '../shared/types';
 import {rpc} from './api';
 
-type Visit={visitId:string;creationKey:string;draftRevision:number;rows:ProfessionalMixRow[]};
+type Visit={visitId:string;creationKey:string;draftRevision:number;rows:ProfessionalMixRow[];currentOutputRatio:string;outputRatios:Record<string,string|null>};
 type Pointer={operationId:string;intentDigest:string;creationKey:string;sources:ProfessionalMixSource[]};
 const call=<T,>(request:object)=>rpc<T>('professionalMix.group',{request});
 function journal(key:string):Pointer[]{
@@ -44,7 +44,10 @@ export function ProfessionalGroupReview({recipe,templates}:{recipe:Template;temp
  const selected=Object.values(choice).filter(Boolean);
  const selectedRows=visit?.rows.filter(row=>selected.includes(row.key))??[];
  const conflicts=selectedRows.filter(row=>row.status==='conflict');
- const ready=selectedRows.length===2&&conflicts.every(row=>row.options.some(option=>option.id===winners[row.key]));
+ const ratioRow=selectedRows.find(row=>row.target.owner==='camera_variation'&&row.target.field==='aspect_ratio');
+ const ratioOption=ratioRow&&(ratioRow.selectedOption??winners[ratioRow.key]);
+ const mappedRatio=ratioOption&&visit?.outputRatios[ratioOption];
+ const ready=(!ratioOption||!!mappedRatio)&&selectedRows.length===2&&conflicts.every(row=>row.options.some(option=>option.id===winners[row.key]));
  async function preview(live:()=>boolean){
   if(!visit||!ready)return;
   const resolutions=Object.fromEntries(conflicts.map(row=>[row.key,winners[row.key]]));
@@ -79,8 +82,10 @@ export function ProfessionalGroupReview({recipe,templates}:{recipe:Template;temp
      <option value="">请选择本次采用的值</option>
      {row.options.map(option=><option key={option.id} value={option.id}>{option.label} · {option.sources.map(s=>s.name+' v'+s.version).join('、')}</option>)}
     </select></label>)}
+   {ratioOption&&<p>{mappedRatio?'输出画幅 '+visit.currentOutputRatio+' → '+mappedRatio:
+    (ratioRow?.options.find(option=>option.id===ratioOption)?.label??ratioOption)+' 仅登记为镜头描述，当前输出画幅 '+visit.currentOutputRatio+'。请选择可用于输出的画幅。'}</p>}
    <button type="button" disabled={busy||!ready} onClick={()=>void run(preview)}>核对两项差异</button></>}
-  {ticket&&<><ul>{ticket.changes.map(c=><li key={c.effectId}>{c.owner} / {c.field} · {c.before.join('、')||'空'} → {c.after.join('、')||'空'} · {c.afterSources.map(s=>s.id+' v'+s.version).join('、')}</li>)}</ul>
+  {ticket&&<><ul>{ticket.changes.map(c=><li key={c.effectId}>{c.owner} / {c.field} · {c.before.join('、')||'空'} → {c.after.join('、')||'空'}{c.ratio&&(' · 输出画幅 '+c.ratio.before+' → '+c.ratio.after)} · {c.afterSources.map(s=>s.id+' v'+s.version).join('、')}</li>)}</ul>
    <button type="button" disabled={busy} onClick={()=>void run(confirm)}>{ticket.action==='apply'?'确认采用组合':'确认撤销所选来源'}</button>
    <button type="button" disabled={busy} onClick={()=>void run(async live=>{await call({op:'cancel',visitId:visit!.visitId});if(live())setTicket(undefined);})}>取消核对</button></>}
   {history.filter(p=>JSON.stringify(p.sources)===scopeKey).map(p=><button type="button" key={p.operationId} disabled={busy||!!ticket}

@@ -1,3 +1,5 @@
+import {registeredCameraRatio} from '../shared/camera-ratio';
+import {photographyLibraries} from '../shared/parameter-catalog';
 import {lookDraftId,type Ledger} from './look-draft';
 import {createProfessionalGroupHost,type GroupGrant,type GroupConfirmation,type Withdrawal} from './professional-group';
 import type {Store} from './store';
@@ -47,7 +49,10 @@ export class WorkbenchGroup {
    session.grant={workspaceId:'local-workbench',actorId:'local-user',visitId,creationKey:ledger.creationKey,
     scopeRevision:ledger.revision,expiresAt:Date.now()+15*60_000,owners:[...groupOwners],sourceIds:sources.map(s=>s.id),purposes:['read','apply','undo']};
    session.rows=view.rows;
-   return {visitId,creationKey:ledger.creationKey,draftRevision:ledger.revision,rows:view.rows};
+   const ratios=view.rows.filter(r=>r.target.owner==='camera_variation'&&r.target.field==='aspect_ratio').flatMap(row=>
+    row.options.map(option=>[option.id,registeredCameraRatio(photographyLibraries.camera_variation,option.id)??null]));
+   return {visitId,creationKey:ledger.creationKey,draftRevision:ledger.revision,rows:view.rows,
+    currentOutputRatio:ledger.prefs.quick.ratio,outputRatios:Object.fromEntries(ratios)};
   }
   const s=this.sessions.get(documentId);
   if(!s?.grant||message.visitId!==s.grant.visitId||s.grant.expiresAt<=Date.now())throw Error('核对会话已过期，请重新打开');
