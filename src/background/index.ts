@@ -79,6 +79,7 @@ import {generationInputMasks,normalizeGenerationInputs,normalizeOutputs} from '.
 import type {PreparationPlan} from '../shared/preparation-snapshot';
 import type {OverlayPatch} from '../shared/overlay';
 import type {AppState,AssetMeta,CharacterCard,Preferences,Template,CreateRequest,WorkbenchDraft} from '../shared/types';
+class SwitchNotCommitted extends Error {readonly code='SWITCH_NOT_COMMITTED';}
 class PreparationRejected extends Error {readonly code='PREPARATION_REJECTED';}
 const workbench=new LookDraft(store,chrome.storage.local);
 const professionalGroups=new WorkbenchGroup(store);
@@ -803,7 +804,11 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  case 'job.retry':await jobs.retry(m.id);return true;
  case 'job.checkSwitch':return jobs.checkSwitch(m.id,m.expectedAttempt,m.provider);
  case 'job.switchProvider':{
-  const expected:WorkbenchDraft=(await workbench.get('draft')).draft??{};const replacements=await jobs.switchProvider(m.id,m.provider,m.expectedAttempt);
+  const expected:WorkbenchDraft=(await workbench.get('draft')).draft??{};const replacements=await jobs.switchProvider(m.id,m.provider,m.expectedAttempt).catch(async error=>{
+   if(m.expectedAttempt!==undefined&&(await jobs.checkSwitch(m.id,m.expectedAttempt,m.provider)).state==='unknown')
+    throw new SwitchNotCommitted(error instanceof Error?error.message:'本次换通道未提交');
+   throw error;
+  });
   const bound=replacements.filter(job=>(job.kind==='decompose'||job.kind==='white'||job.kind==='sketch')&&job.retryOf===m.id&&expected.preparationJobs?.[job.kind]===m.id);
   if(bound.length&&expected.sourceId&&await drafts.bindPreparationJobs(expected.sourceId,bound,expected))await broadcast();
   return replacements;
@@ -827,7 +832,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
 chrome.runtime.onMessage.addListener((m,sender,reply)=>{
  if(m?.portraitStudio!==1||!m.op)return;
  void handler(m,sender).then(data=>reply({ok:true,data}),error=>{
-  if(error instanceof ArchivedReferencesError||error instanceof CategoryOperationRejected||error instanceof PreparationRejected){
+  if(error instanceof ArchivedReferencesError||error instanceof CategoryOperationRejected||error instanceof PreparationRejected||error instanceof SwitchNotCommitted){
    reply({ok:false,error:error.message,errorCode:error.code});
   }else{
    reply({ok:false,error:String(error?.message??error)});
