@@ -1,3 +1,4 @@
+import {checkVariable,freezeVariables} from './template-variables';
 import {freezeImageRoute,readPreparationRoutes} from './function-bindings';
 import {validatePhotography,type PhotographyRegistry} from './photography-registry';
 import {makeProfessionalProfile,professionalInstruction,readProfessionalProfile} from './professional-reverse';
@@ -41,12 +42,15 @@ export function identitySnapshot(card:CharacterCard):IdentitySnapshot {
   const portrait=version&&referenceIds.includes(version.assetId)?version:card.versions.find(v=>v.confirmed&&referenceIds.includes(v.assetId));
   return {cardId:card.id,name:card.name,description:card.description,versionId:portrait?.id,referenceIds,portraitAssetId:portrait?.assetId,portraitAssetIds:referenceIds.filter(id=>card.versions.some(v=>v.confirmed&&v.assetId===id)),sourceAssetId:referenceIds.includes(card.mainSourceId)?card.mainSourceId:referenceIds.find(id=>card.sourceIds.includes(id))};
 }
-export function renderTemplate(t:Template,values:Record<string,string>):string {
+export function renderTemplate(t:Template,values:Record<string,unknown>):string {
+  const typed=new Map(freezeVariables(t,values).map(v=>[v.definition.key,v.value]));
   const conflict=templatePreservation(t).filter(p=>t.change.includes(p));
   if(conflict.length) throw new Error(`保留与修改要求冲突：${conflict.join('、')}`);
   return t.instruction.replace(/\{\{\s*([^{}]+?)\s*\}\}/g,(_,raw:string)=>{
     const key=raw.trim(),def=t.variables.find(v=>v.key===key);
-    const value=values[key]??def?.defaultValue??'';
+    if(typed.has(key))return String(typed.get(key)??'');
+    const value=(Object.hasOwn(values,key)?values[key]:undefined)??def?.defaultValue??'';
+    if(typeof value!=='string')throw Error('变量需要文字：'+key);
     if(!value.trim()&&(def?.required??true)) throw new Error(`请填写模板变量：${key}`);
     if(value.length>16000) throw new Error(`变量内容过长：${key}`);
     return value;
@@ -69,6 +73,7 @@ export function validateTemplate(t:Template,registry?:PhotographyRegistry):void 
   if(!['auto','1:1','3:4','4:3','16:9','9:16'].includes(t.ratio))throw new Error('画幅无效');
   if(templatePreservation(t).some(p=>t.change.includes(p))) throw new Error('保留内容与允许变化内容冲突');
   if(t.preserveFrom){validatePreserveSelection(normalizePreserveSelection(t.preserveFrom));if([...t.preserveFrom.identity,...t.preserveFrom.reference].some(p=>t.change.includes(p)))throw new Error('保留内容与允许变化内容冲突');}
+  t.variables.forEach(checkVariable);
   if(new Set(t.variables.map(v=>v.key)).size!==t.variables.length) throw new Error('变量名称重复');
 }
 const colorRecipeConflict='摄影配方的旧色彩段与本次色彩块冲突。请移除本次色彩块，或将手写主体另存为纯文字配方后再应用。';
@@ -234,7 +239,11 @@ export function makeSnapshot(req:CreateRequest,cards:CharacterCard[],templates:T
    inputs.extraSourceIds=inputs.extraSourceIds.filter(id=>id!==sourceId);
    if(analysisOnly||!inputs.source||!inputs.extraSourceIds.length)delete inputs.extraSourceIds;
   }
-  const variables=clone(req.variables??((req.kind==='quick'||req.kind==='reverse')?prefs.quick.variables:{}));
+  const supplied=req.variables??((req.kind==='quick'||req.kind==='reverse')?prefs.quick.variables:{});
+  const variables=Object.fromEntries(Object.entries(supplied).map(([key,value])=>{
+   if(!['string','number','boolean'].includes(typeof value))throw Error('变量需要文字、数值或布尔值：'+key);
+   return [key,String(value)];
+  }));
   const explicitColor=!!inputs?.parameters?.some(b=>b.id==='photographic_color');
   const resolved=recipe?resolvePhotographyColor(recipe,explicitColor):undefined;
   // Older callers can supply a photographic recipe through the generic template slot.
@@ -242,7 +251,8 @@ export function makeSnapshot(req:CreateRequest,cards:CharacterCard[],templates:T
    resolvePhotographyColor(template,explicitColor).text:'';
   const additions=template&&templateText?renderTemplate({...template,instruction:templateText},variables):'';
   const parentContext=parent&&(storyboard&&parent.snapshot.storyboard?creationContext({...parent,prompt:parent.snapshot.prompt,continuationPrompt:undefined}):creationContext(parent));
-  const prompt=editing||analysisOnly||inputs?.recipe===false?'':recipe?(resolved?.text.trim()?resolved.text:((inputs?.includePanelPrompt&&req.prompt)||'')):[parent?`前作画面基线（可按本次要求调整）：\n${parentContext}`:'',additions?`本次创作方案：\n${additions}`:'',req.prompt].filter(Boolean).join('\n\n');
+  const recipeText=recipe&&resolved?.text&&recipe.variables.some(v=>v.type!==undefined)?renderTemplate({...recipe,instruction:resolved.text},supplied):resolved?.text;
+  const prompt=editing||analysisOnly||inputs?.recipe===false?'':recipe?(recipeText?.trim()?recipeText:((inputs?.includePanelPrompt&&req.prompt)||'')):[parent?`前作画面基线（可按本次要求调整）：\n${parentContext}`:'',additions?`本次创作方案：\n${additions}`:'',req.prompt].filter(Boolean).join('\n\n');
   const count=storyboard?.total??(editing||analysisOnly?1:req.count??(candidate?1:template?.count??prefs.quick.count));
   if(!Number.isInteger(count)||count<1||!storyboard&&count>6) throw new Error('每次请选择1–6张');
   const mode=editing?'reference':req.mode??template?.mode??parent?.snapshot.mode??prefs.quick.mode;
@@ -301,7 +311,15 @@ export function makeSnapshot(req:CreateRequest,cards:CharacterCard[],templates:T
   }
   if(generationExtraPrompt)snapshot.generationExtraPrompt=generationExtraPrompt;
   if(recipe&&inputs?.includePanelPrompt&&req.prompt?.trim())snapshot.panelPrompt=req.prompt.trim();
-  if(body)snapshot.bodyTemplate={id:body.id,name:body.name,version:body.version,instruction:body.instruction};
+  const consumed=[...(template&&templateText?[template]:[]),...(recipe?[recipe]:[]),...(selectedBody?[selectedBody]:[]),
+   ...(reverseTemplate&&(req.kind==='reverse'||req.kind==='quick')?[reverseTemplate]:[])];
+  const frozen=consumed.flatMap(t=>freezeVariables(t,supplied));
+  for(const [key,value] of Object.entries(supplied)){
+   if(typeof value!=='string'&&!frozen.some(v=>v.definition.key===key))throw Error('原文字变量不接受该类型：'+key);
+  }
+  if(frozen.length)snapshot.typedVariables=frozen;
+  if(body)snapshot.bodyTemplate={id:body.id,name:body.name,version:body.version,
+   instruction:selectedBody?.variables.some(v=>v.type!==undefined)?renderTemplate(selectedBody,supplied):body.instruction};
   if(recipe)snapshot.generationRecipe={id:recipe.id,name:recipe.name,version:recipe.version,...(recipe.photography?{photography:true as const}:{}),...(resolved?.color?{photographicColor:clone(resolved.color)}:{})};
   const colorGuidanceOnly=colorOnlyRecipe(recipe??template);
   const hasSceneText=recipe?snapshot.panelPrompt:inputs?.recipe!==false&&(req.prompt?.trim()||parent&&creationContext(parent).trim());
@@ -431,5 +449,5 @@ export function cardSnapshot(card:CharacterCard):Snapshot {
   return {mode:'prompt',ratio:'16:9',count:1,batch:'variants',prompt:CHARACTER_RECIPE,identity:{cardId:card.id,name:card.name,referenceIds:[...card.sourceIds],description:card.description},variables:{},preserve:['人物']};
 }
 export function jobFingerprint(kind:string,s:Snapshot):string {
-  return JSON.stringify({kind,preparationRecipe:s.preparationRecipe,functionBinding:s.functionBinding,reverseMode:s.reverseMode,professionalReverse:s.professionalReverse,professionalSubject:s.professionalSubject,storyboard:s.storyboard,frozenLook:s.frozenLook,editArtStyle:s.editArtStyle,reverseModel:s.reverseModel,inputs:s.inputs,additionalIdentities:s.additionalIdentities,palette:s.palette,preparation:s.preparation,provider:s.provider??'codex',evolink:s.provider==='evolink'?s.evolink:undefined,operation:s.operation,source:s.sourceId,identity:s.identity,mode:s.mode,ratio:s.ratio,count:s.count,batch:s.batch,prompt:s.prompt,generationRecipe:s.generationRecipe&&{...s.generationRecipe,photography:undefined},bodyTemplate:s.bodyTemplate,panelPrompt:s.panelPrompt,generationExtraPrompt:s.generationExtraPrompt,template:s.template,reverse:s.reverseTemplate,variables:s.variables,parent:s.parentCreationId,preserve:s.preserve,preserveFrom:s.preserveFrom,modifications:s.modifications,modificationReferences:s.modificationReferences,faceEdit:s.faceEdit,faceIdentityProtected:s.faceIdentityProtected});
+  return JSON.stringify({kind,preparationRecipe:s.preparationRecipe,typedVariables:s.typedVariables,functionBinding:s.functionBinding,reverseMode:s.reverseMode,professionalReverse:s.professionalReverse,professionalSubject:s.professionalSubject,storyboard:s.storyboard,frozenLook:s.frozenLook,editArtStyle:s.editArtStyle,reverseModel:s.reverseModel,inputs:s.inputs,additionalIdentities:s.additionalIdentities,palette:s.palette,preparation:s.preparation,provider:s.provider??'codex',evolink:s.provider==='evolink'?s.evolink:undefined,operation:s.operation,source:s.sourceId,identity:s.identity,mode:s.mode,ratio:s.ratio,count:s.count,batch:s.batch,prompt:s.prompt,generationRecipe:s.generationRecipe&&{...s.generationRecipe,photography:undefined},bodyTemplate:s.bodyTemplate,panelPrompt:s.panelPrompt,generationExtraPrompt:s.generationExtraPrompt,template:s.template,reverse:s.reverseTemplate,variables:s.variables,parent:s.parentCreationId,preserve:s.preserve,preserveFrom:s.preserveFrom,modifications:s.modifications,modificationReferences:s.modificationReferences,faceEdit:s.faceEdit,faceIdentityProtected:s.faceIdentityProtected});
 }
