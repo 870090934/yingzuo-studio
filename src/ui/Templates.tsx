@@ -11,6 +11,8 @@ import {legacyPreserveSelection,normalizePreserveSelection} from '../shared/requ
 import {PreserveEditor,preserveError,preserveOptionsFor} from './PreserveEditor';
 import {draftSignature} from '../shared/draft-comparison';
 import {RecipeAdoptionReview} from './experience/RecipeAdoptionReview';
+import {TemplateCoverControl} from './TemplateCoverControl';
+import {canOpenLocalAssetWorkbench} from './localAssetWorkbench';
 function TemplatePreserve({template,onChange,disabled}:{template:Template;onChange:(patch:Partial<Template>)=>void;disabled:boolean}){const value=normalizePreserveSelection(template.preserveFrom??legacyPreserveSelection(template.preserve));const [options,setOptions]=useState(()=>preserveOptionsFor(value));return <PreserveEditor value={value} options={options} onOptionsChange={setOptions} onChange={preserveFrom=>onChange({preserveFrom,preserve:[...new Set([...preserveFrom.identity,...preserveFrom.reference])]})} disabled={disabled} mode={template.mode}/>;}
 export function blankTemplate(kind:Template['kind']):Template{return {id:'',kind,name:'',description:'',category:'自定义',instruction:'',preserve:[],change:[],variables:[],mode:'reference',count:1,ratio:'3:4',batch:'variants',identityStrategy:'inherit',version:0,sortOrder:0,isDefault:false,createdAt:0,updatedAt:0};}
 export function Templates({state,notify,initialKind='reverse',initialTemplate,initialInspection,onUseRecipe,onUseBody,onUseExact,onScheme,persistedDraft}:{
@@ -53,7 +55,13 @@ export function Templates({state,notify,initialKind='reverse',initialTemplate,in
   ?'此方案版本已变化或已移除，请回到方案库重新选择。'
   :draftSignature(adoption.expectedDraft)!==draftSignature(persistedDraft??state.draft)?'当前工作台已变化，请重新核对差异。':undefined);
  const save=async(copy=false,use=false)=>{if(!edit)return;await perform(()=>review(edit,async()=>{const preserveFrom=normalizePreserveSelection(edit.preserveFrom??legacyPreserveSelection(edit.preserve));const t={...edit,preserveFrom,preserve:[...new Set([...preserveFrom.identity,...preserveFrom.reference])],batch:edit.batch??'variants',...(copy?{id:'',isDefault:false}: {})};await validateCurrentTemplate(t);const saved=await rpc<Template>('template.save',{template:t});if(use&&useTemplate)await useTemplate(saved.id);setEdit(undefined);notify(copy?'已另存为新方案':'方案已保存，历史任务保留原版本');}));};
- if(inspection)return <RecipeInspection identity={inspection} templates={state.templates} onBack={()=>setInspection(undefined)}/>;
+ if(inspection){
+  const {id,kind:inspectionKind,version}=inspection;
+  return <><RecipeInspection identity={inspection} templates={state.templates} onBack={()=>setInspection(undefined)}/>
+   {(inspectionKind==='generation'||inspectionKind==='body')&&canOpenLocalAssetWorkbench()&&
+    state.templates.some(t=>t.id===id&&t.version===version&&t.kind===inspectionKind&&!t.deletedAt)&&
+    <TemplateCoverControl key={id+':'+version} target={{id,kind:inspectionKind,version}} assets={state.assets}/>}</>;
+ }
  if(history){
   const {template,missing,moduleError}=history;
   return <section className="template-editor" aria-label="历史方案只读预览">
