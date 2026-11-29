@@ -127,7 +127,7 @@ export function makeStoryboardSnapshots(req:CreateRequest,cards:CharacterCard[],
   catch(error){throw Error('第 '+storyboard.position+' 镜：'+(error as Error).message);}
  });
 }
-export function makeSnapshot(req:CreateRequest,cards:CharacterCard[],templates:Template[],prefs:Preferences,creations:Creation[],options:{budgetPreview?:boolean;ignoreGenericInstruction?:boolean;storyboard?:FrozenStoryboardShot;professionalLibraries?:Record<string,Library>}={}):Snapshot {
+export function makeSnapshot(req:CreateRequest,cards:CharacterCard[],templates:Template[],prefs:Preferences,creations:Creation[],options:{combinedPreparation?:boolean;budgetPreview?:boolean;ignoreGenericInstruction?:boolean;storyboard?:FrozenStoryboardShot;professionalLibraries?:Record<string,Library>}={}):Snapshot {
   const imageProvider=req.provider??prefs.quick.provider??'codex';
   const provider=req.kind==='reverse'?(prefs.quick.reverseProvider??imageProvider):imageProvider;if(!['codex','chatgpt','evolink'].includes(provider))throw new Error('生成通道无效');
   if(req.reverseMode!==undefined){
@@ -315,7 +315,12 @@ export function makeSnapshot(req:CreateRequest,cards:CharacterCard[],templates:T
    ...(reverseTemplate&&(req.kind==='reverse'||req.kind==='quick')?[reverseTemplate]:[])];
   const frozen=consumed.flatMap(t=>freezeVariables(t,supplied));
   for(const [key,value] of Object.entries(supplied)){
-   if(typeof value!=='string'&&!frozen.some(v=>v.definition.key===key))throw Error('原文字变量不接受该类型：'+key);
+   if(typeof value==='string')continue;
+   if(consumed.some(t=>t.variables.some(v=>v.key===key&&v.type===undefined)))throw Error('原文字变量不接受该类型：'+key);
+   if(!frozen.some(v=>v.definition.key===key)){
+    if(!options.combinedPreparation)throw Error('原文字变量不接受该类型：'+key);
+    delete snapshot.variables[key];
+   }
   }
   if(frozen.length)snapshot.typedVariables=frozen;
   if(body)snapshot.bodyTemplate={id:body.id,name:body.name,version:body.version,

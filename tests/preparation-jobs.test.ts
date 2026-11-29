@@ -340,12 +340,21 @@ test('registered preparation uses real dependency job IDs, frozen output types a
  const db=await fixture(),calls:any[]=[];
  const bridge={upload:async()=> 'reference',submit:async(...args:any[])=>{calls.push(args);},query:async(id:string)=>calls.find(c=>c[0]===id)?.[1]==='reverse'?{state:'done',text:'合成输出'}:done,download:async()=>new Blob([PNG],{type:'image/png'})} as unknown as NativeClient;
  const manager=new JobManager(db,bridge,async()=>structuredClone(DEFAULT_PREFS),bridge,bridge);
- const request={kind:'generate' as const,sourceId:'source',provider:'codex' as const,inputs:{...mask,identity:false,recipe:true}};
+ const base=(await db.get('templates','reverse-photo'))!;
+ const typed={...base,id:'typed-reverse',instruction:'count={{count}} enabled={{enabled}}',variables:[
+  {key:'count',type:'integer' as const,required:true,defaultValue:'1'},
+  {key:'enabled',type:'boolean' as const,required:true,defaultValue:'true'}]};
+ await db.put('templates',typed);
+ const request={kind:'generate' as const,sourceId:'source',provider:'codex' as const,reverseTemplateId:typed.id,
+  variables:{count:0,enabled:false},inputs:{...mask,identity:false,recipe:true}};
  try{
   await db.put('images',{id:'source',blob:new Blob([PNG],{type:'image/png'}),thumb:new Blob([PNG],{type:'image/png'})});
   const outputs=['reverse','white'] as const;
   const preflight=await manager.previewPreparation(request,[...outputs],true,{},true);
   const graph=preflight.registeredFlow!;
+  assert.deepEqual(preflight.rows[0].variables?.map(v=>[v.key,v.value,v.from]),[['count',0,'explicit'],['enabled',false,'explicit']]);
+  assert.deepEqual(graph.variables.map(v=>[v.type,v.default]),[['integer',1],['boolean',true]]);
+  await assert.rejects(manager.previewPreparation({...request,variables:{...request.variables,count:0.5}},[...outputs],true,{},true),/变量/);
   assert.deepEqual(graph.flow.steps.map(s=>s.stepId),['reverse','white','generate']);
   const input={operationId:'registered-job',previewDigest:preflight.previewDigest,routing:{},registeredFlow:graph};
   for(const mutation of [(g:typeof graph)=>{g.flow.steps[0].outputs[0].type='image';},(g:typeof graph)=>{g.flow.steps[2].dependsOn=[];},(g:typeof graph)=>{g.flow.steps[0].dependsOn=['reverse'];}]){
@@ -359,6 +368,9 @@ test('registered preparation uses real dependency job IDs, frozen output types a
   assert.deepEqual(await db.all('jobs'),[]);assert.deepEqual(calls,[]);
   await db.put('images',image);
   const jobs=await manager.prepare(request,[...outputs],true,undefined,preflight.declaration,input);
+  const reverse=jobs.find(j=>j.kind==='reverse')!;
+  assert.deepEqual(reverse.snapshot.typedVariables?.map(v=>v.value),[0,false]);
+  assert.match(reverse.snapshot.preparation!.instruction,/count=0 enabled=false/);
   const final=jobs.find(j=>j.kind==='generate')!;
   assert.deepEqual(final.dependencies?.map(d=>d.jobId),jobs.filter(j=>j.kind!=='generate').map(j=>j.id));
   await until(async()=>(await db.get('jobs',final.id))?.status==='done');

@@ -22,7 +22,7 @@ export function preparationPlan(req:CreateRequest,selection:unknown,generateAfte
   if(outputs.includes('decompose')){inputs.decompose=true;inputs.decomposeId='awaiting-decompose';}
   if(outputs.includes('sketch')){inputs.sketch=true;inputs.sketchId='awaiting-sketch';}
   if(outputs.includes('white')){inputs.white=true;inputs.whiteId='awaiting-white';}
-  generation=makeSnapshot({...req,kind:'generate',inputs,prompt:useReverseResult?'等待本轮反推结果':req.prompt},cards,templates,prefs,creations,{ignoreGenericInstruction:useReverseResult});
+  generation=makeSnapshot({...req,kind:'generate',inputs,prompt:useReverseResult?'等待本轮反推结果':req.prompt},cards,templates,prefs,creations,{ignoreGenericInstruction:useReverseResult,combinedPreparation:true});
   if(useReverseResult){
    generation.prompt='';
    // The reverse result replaces this generic recipe; keep its other creation settings.
@@ -35,7 +35,7 @@ export function preparationPlan(req:CreateRequest,selection:unknown,generateAfte
  const preparations=outputs.map(kind=>{
   let snapshot:Snapshot;
   if(kind==='reverse'){
-   snapshot=makeSnapshot({kind:'reverse',provider,evolink:req.evolink,sourceId:req.sourceId,inputs:req.inputs,characterId:req.characterId,reverseTemplateId:req.reverseTemplateId,variables:req.variables,preserveFrom:req.preserveFrom},cards,templates,prefs,creations);
+   snapshot=makeSnapshot({kind:'reverse',provider,evolink:req.evolink,sourceId:req.sourceId,inputs:req.inputs,characterId:req.characterId,reverseTemplateId:req.reverseTemplateId,variables:req.variables,preserveFrom:req.preserveFrom},cards,templates,prefs,creations,{combinedPreparation:true});
    const instruction=reversePrompt(snapshot);snapshot={...snapshot,mode:'reference',count:1,batch:'variants',identity:undefined,template:undefined,modifications:undefined,modificationReferences:undefined,preparation:{kind,instruction,version:snapshot.reverseTemplate?.version??1,referencePolicy:'source-only'}};
   }else{
    const body=prefs.preparationPrompts?.[kind]??DEFAULT_PREPARATION_PROMPTS[kind];
@@ -45,5 +45,9 @@ export function preparationPlan(req:CreateRequest,selection:unknown,generateAfte
   }
   return {kind,snapshot};
  });
+ const frozen=[...preparations.flatMap(p=>p.snapshot.typedVariables??[]),...generation?.typedVariables??[]];
+ for(const [key,value] of Object.entries(req.variables??{})){
+  if(typeof value!=='string'&&!frozen.some(v=>v.definition.key===key))throw Error('加工阶段未登记该类型的变量：'+key);
+ }
  return {outputs,preparations,generation};
 }
