@@ -7,6 +7,7 @@ import {DirectorProfiles} from './DirectorProfiles';
 import {CodexConsultation} from './CodexConsultation';
 import {CreativeAgentPanel} from './CreativeAgentPanel';
 import {conversationPort} from './conversationPort';
+import {DirectorWorkspaceControls,useDirectorWorkspace} from './DirectorWorkspaceControls';
 
 type PlanChoice={id:string;version:number;name:string};
 type Connection={session:InstalledAgentOpen;binding:string};
@@ -26,6 +27,13 @@ export function WorkbenchCreativeAgent({plans,contextKey,prepare,focusGeneration
   const current=useRef(binding);
   const inFlight=useRef<object|undefined>(undefined);
   const session=connection?.session;
+  const workspace=useDirectorWorkspace(()=>{
+    inFlight.current=undefined;
+    setPending(false);
+    setConnection(undefined);
+    setDisconnected(false);
+    if(session)void rpc('agent.close',{sessionId:session.sessionId}).catch(()=>{});
+  });
   const stale=!!session&&connection?.binding!==binding;
   const connected=!!session&&!stale&&!disconnected&&!pending;
 
@@ -45,7 +53,10 @@ export function WorkbenchCreativeAgent({plans,contextKey,prepare,focusGeneration
       const opened=await rpc<InstalledAgentOpen>('agent.open',{
         ...(catalogue?{catalogue:true}:{}),...(plan?{planId:plan.id}:{}),
       });
-      if(inFlight.current!==attempt)return;
+      if(inFlight.current!==attempt){
+        void rpc('agent.close',{sessionId:opened.sessionId}).catch(()=>{});
+        return;
+      }
       if(current.current!==captured){
         void rpc('agent.close',{sessionId:opened.sessionId}).catch(()=>{});
         setNotice('建立会话时工作台已变化，请重新连接。');
@@ -83,10 +94,18 @@ export function WorkbenchCreativeAgent({plans,contextKey,prepare,focusGeneration
 
   const sessionId=session?.sessionId??'';
   const read:AgentSession['read']=request=>rpc('agent.read',{sessionId,request});
-  const port=conversationPort(read,({userText})=>rpc<ReadResult<Discussion>>('agent.discuss',{sessionId,userText}),{
+  const localPort=conversationPort(read,({userText})=>rpc<ReadResult<Discussion>>('agent.discuss',{sessionId,userText}),{
     transactionPlan:session?.canApply?session.plan:undefined,
     consultationText:session?.role?.brief?[session.role.brief,...session.role.guidance??[]].join('\n\n'):'已识别为咨询。当前使用映作本地规则，可查看已获授权的范围与能力。',
   });
+  const port={...localPort,async discuss(text:string){
+    const visit=workspace.selected.current;
+    await workspace.archive('user',text,visit);
+    if(visit!==workspace.selected.current)return {ok:false as const,code:'STALE' as const,sessionId,scopeRevision:session?.scopeRevision??0};
+    const result=await localPort.discuss(text);
+    if(result.ok)await workspace.archive('assistant',result.data.text,visit);
+    return result;
+  }};
   const transaction=session?.canApply&&session.plan?{plan:session.plan,canCheck:!disconnected&&!pending,
     undo:{
       previewUndo:originalOperationId=>rpc<InstalledAgentCalls['agent.undoPreview']['result']>('agent.undoPreview',{sessionId,originalOperationId}),
@@ -102,8 +121,9 @@ export function WorkbenchCreativeAgent({plans,contextKey,prepare,focusGeneration
   return <div className="workbench-creative-agent">
     <CreativeAgentPanel session={{sessionId,scopeRevision:session?.scopeRevision??0,connected,stale,
       scopeLabel:session?'已保存工作台 · 范围 '+session.scopeRevision:'当前工作台',connectionLabel:'本地规则'}}
-      port={port} transaction={transaction} suggestCurrentPlan onExpand={()=>{if(!session&&!pending)void connect();}}
+      port={port} transaction={transaction} suggestCurrentPlan onExpand={()=>{workspace.enable();if(!session&&!pending)void connect();}}
       sessionControls={<>
+        <DirectorWorkspaceControls workspace={workspace}/>
         <div className="creative-agent-composer">
           {plans.length>0?<label>摄影组合<select value={plan?.id??''} disabled={pending} onChange={event=>setChoice(event.target.value)}>
             <option value="">沿用当前生图配方</option>
