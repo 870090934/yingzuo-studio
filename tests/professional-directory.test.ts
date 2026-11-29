@@ -1,3 +1,4 @@
+import {blank,validateChoice,type Choice,type Fields} from '../src/shared/configurator';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {workspaceParameterLibraries} from '../src/shared/parameter-catalog';
@@ -40,4 +41,31 @@ test('P09 ArtStyle strength and borrowable options belong to the specified nativ
   assert.equal(graphite.fields.some(f=>f.fieldId==='V28'),false);
   const dots=schemes.find(s=>s.presetId==='screenprint')!.fields.find(f=>f.fieldId==='V25')!;
   assert.deepEqual(dots.options.map(o=>o.id),['dots','fineDots','broadDots']);
+});
+
+test('P04/P09 每一项离散值均回到原库的实际校验器，灯层与肤质层字段留在各自实例',()=>{
+  let leaves=0,options=0;
+  for(const lib of Object.values(workspaceParameterLibraries)){
+    for(const v of lib.variables){
+      if(!v.options.length)continue;
+      leaves++;
+      const descriptor=describeProfessionalField(lib,v.id)!;
+      const choice:Choice=blank();
+      let target:Fields=choice;
+      if(descriptor.layerAnchor){
+        const layer={...blank(),enabled:true,instanceId:'fixture-layer'};
+        choice.layers=[layer];target=layer;
+        const misplaced={...blank(),selections:{[v.id]:[v.options[0].id]}};
+        assert.throws(()=>validateChoice(lib,misplaced),/无效/);
+      }
+      for(const id of descriptor.optionIds){
+        target.selections[v.id]=[id];
+        validateChoice(lib,choice);
+        options++;
+      }
+      target.selections[v.id]=['unregistered-fixture-option'];
+      assert.throws(()=>validateChoice(lib,choice),/无效/);
+    }
+  }
+  assert.deepEqual([leaves,options],[276,1868]);
 });
