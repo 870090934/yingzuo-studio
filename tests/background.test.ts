@@ -216,3 +216,36 @@ test('FE03 v1 transport exposes only open and inspect and reads selected saved w
   assert.equal((await send('portraitLook.open',{schema:0})).ok,false);
  }finally{Object.assign(local,previous);await store.remove('assets','look-source');await store.remove('cards','look-person');}
 });
+
+
+test('P09 exact save binds the original request, returns its receipt after an unknown reply, and guards a copied parent',async()=>{
+ const {templateSaveDigest}=await import('../src/shared/template-save');
+ const {templateContentHash}=await import('../src/background/p06-recipe-source');
+ const ctx={id:'testextension',url:'chrome-extension://testextension/index.html',frameId:0,documentId:'journal-doc',tab:{id:3,windowId:1}};
+ const form={...structuredClone(DEFAULT_TEMPLATES[0]),kind:'generation' as const,variables:[],instruction:'合成光影',id:'',version:0,name:'合成原号方案'};
+ const key={operationId:crypto.randomUUID(),digest:await templateSaveDigest(form)};
+ await send('state',{},ctx);
+ const before=(await store.all('templates')).length;
+ const request={key,template:form};
+ const [one,two]=await Promise.all([send('template.saveExact',request,ctx),send('template.saveExact',request,ctx)]);
+ assert.equal(one.data.state,'recorded',one.data.reason);assert.deepEqual(two,one);
+ assert.equal((await store.all('templates')).length,before+1);
+ const receipt=one.data.receipt;
+ assert.deepEqual((await send('template.checkSave',{key},ctx)).data,receipt);
+ const other={...form,name:'另一份内容'};
+ assert.equal((await send('template.saveExact',{template:other,key:{...key,digest:await templateSaveDigest(other)}},ctx)).data.state,'rejected');
+ assert.equal((await send('template.checkSave',{key},{...ctx,frameId:1})).ok,false);
+ const parent=(await store.get('templates',receipt.stored.id))!;
+ const derivedFrom={...receipt.stored,digest:await templateContentHash(parent)};
+ const copy={template:form,derivedFrom,key:{operationId:crypto.randomUUID(),digest:await templateSaveDigest(form,derivedFrom)}};
+ const copied=await send('template.saveExact',copy,ctx);
+ assert.deepEqual(copied.data.receipt.derivedFrom,derivedFrom);
+ assert.notEqual(copied.data.receipt.stored.id,parent.id);
+ const updated={...parent,name:'原方案第二版'};
+ const update=await send('template.saveExact',{template:updated,key:{operationId:crypto.randomUUID(),digest:await templateSaveDigest(updated)}},ctx);
+ assert.equal(update.data.receipt.stored.version,2);
+ const stale={...copy,key:{...copy.key,operationId:crypto.randomUUID()}};
+ assert.equal((await send('template.saveExact',stale,ctx)).data.state,'rejected');
+ assert.equal((await send('template.checkSave',{key:stale.key},ctx)).data,null);
+ assert.equal((await store.all('templates')).length,before+2);
+});

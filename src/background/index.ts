@@ -6,6 +6,8 @@ import {preparationChoices} from './preparation-routing';
 import {changeFunctionSettings,readSettingsReceipt} from './function-settings';
 import {EVOLINK_MODELS,evolinkOptions,probeEvolink} from '../shared/evolink';
 import {saveCharacterWithSources} from './character-source-write';
+import {checkTemplateSave,writeTemplateSave} from './template-save';
+import {templateSaveDigest,validTemplateSaveKey} from '../shared/template-save';
 import {templateContentHash} from './p06-recipe-source';
 import {draftSignature} from '../shared/draft-comparison';
 import {seriesFinalRequest} from './series-final';
@@ -565,7 +567,23 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  }
  case 'card.confirm':{const c=await store.mutate('cards',m.id,c=>{if(!c)throw new Error('找不到人物卡');const v=c.versions.find(v=>v.id===m.versionId);if(!v)throw new Error('找不到人物版本');v.confirmed=true;return {...c,activeVersionId:v.id,referenceAssetIds:[v.assetId],updatedAt:Date.now()};});await broadcast();return c;}
  case 'card.trash':{const c=await store.get('cards',m.id);if(c){c.deletedAt=m.restore?undefined:Date.now();await store.put('cards',c);const p=await prefs();if(!m.restore&&p.quick.characterId===c.id){p.quick.characterId='';await savePrefs(p);}}await broadcast();return true;}
+ case 'template.checkSave':{
+  if(!isTrustedAgentPage(sender))throw Error('请在独立工作台核对方案保存原号');
+  return checkTemplateSave(store,m.key);
+ }
+ case 'template.saveExact':
  case 'template.save':{
+  const exact=m.op==='template.saveExact';
+  if(exact&&!isTrustedAgentPage(sender))throw Error('请在独立工作台保存方案');
+  try{
+  if(exact){
+   if(!validTemplateSaveKey(m.key)||!['generation','body'].includes(m.template?.kind)||
+      (m.derivedFrom&&(m.template.id||Object.keys(m.derivedFrom).length!==4||m.derivedFrom.kind!==m.template.kind||typeof m.derivedFrom.id!=='string'||
+        !Number.isSafeInteger(m.derivedFrom.version)||m.derivedFrom.version<1||!/^[a-f0-9]{64}$/.test(m.derivedFrom.digest)))||
+      m.key.digest!==await templateSaveDigest(m.template,m.derivedFrom,m.clearPreparationRoutes===true))throw Error('方案保存身份或内容摘要不匹配');
+   const prior=await checkTemplateSave(store,m.key);
+   if(prior)return {state:'recorded',receipt:prior};
+  }
   const v=m.template as Template;validateTemplate(v.photography?{...v,photography:undefined}:v);
   const moduleGuards=await checkCurrentPhotography(store,v),old=v.id?await store.get('templates',v.id):undefined;
   const t:Template={id:old?.id??uid(),kind:v.kind,name:v.name.trim().slice(0,80),category:String(v.category??'自定义').slice(0,60),description:String(v.description??'').slice(0,1000),instruction:v.instruction,preserve:v.preserve.map(String).slice(0,30),change:v.change.map(String).slice(0,30),variables:v.variables.map(x=>({key:String(x.key).slice(0,80),required:!!x.required,defaultValue:String(x.defaultValue??'').slice(0,4000)})).slice(0,30),mode:v.mode,count:v.count,ratio:v.ratio,batch:v.batch??'variants',identityStrategy:v.identityStrategy,version:(old?.version??0)+1,sortOrder:old?.sortOrder??Date.now(),isDefault:!!v.isDefault,createdAt:old?.createdAt??Date.now(),updatedAt:Date.now()};
@@ -579,15 +597,25 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
   if(old&&old.kind!==v.kind)throw new Error('方案类型已变化，请重新打开');
   if(t.kind==='generation'||t.kind==='body'){
    const guards=[...moduleGuards,...paletteGuards(t.photography?.modules)];
-   await store.write([...guards,{table:'templates',id:t.id,update:(previous:Template|undefined)=>{
+   const writes:Parameters<typeof store.write>[0]=[...guards,{table:'templates',id:t.id,update:(previous:Template|undefined)=>{
     if(v.id&&(!previous||previous.deletedAt||previous.version!==v.version))throw new Error(`这套${t.kind==='body'?'身材模板':'生图配方'}已在其他窗口更改，请重新打开或另存一套`);
     t.isDefault=previous?.isDefault??false;t.sortOrder=previous?.sortOrder??t.sortOrder;
     return t;
-   }}]);
+   }}];
+   if(exact){
+    const receipt=await writeTemplateSave(store,m.key,t,writes,m.derivedFrom);
+    await broadcast().catch(()=>undefined);
+    return {state:'recorded',receipt};
+   }
+   await store.write(writes);
    await broadcast();return t;
   }
   if(old?.isDefault&&!t.isDefault){const p=await prefs();if(t.kind==='reverse'&&p.quick.reverseTemplateId===t.id){p.quick.reverseTemplateId='';p.quick.variables={};}if(t.kind==='continue'&&p.defaultContinueId===t.id)p.defaultContinueId='';await savePrefs(p);}
   if(t.isDefault){for(const other of await store.all('templates'))if(other.kind===t.kind&&other.isDefault&&other.id!==t.id)await store.put('templates',{...other,isDefault:false});const p=await prefs();setDefaultTemplate(p,t);await savePrefs(p);}await store.put('templates',t);await broadcast();return t;
+  }catch(error){
+   if(exact)return {state:'rejected',reason:error instanceof Error?error.message:'方案保存事务未完成'};
+   throw error;
+  }
  }
  case 'template.default':{
   const t=await store.get('templates',m.id);if(!t||t.deletedAt)throw new Error('找不到方案');
