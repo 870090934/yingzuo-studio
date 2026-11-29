@@ -1,6 +1,7 @@
 import {useState} from 'react';
 import {checkedPrompt,renderTemplate} from '../shared/domain';
 import type {Template} from '../shared/types';
+import {ProfessionalGroupReview} from './ProfessionalGroupReview';
 import {ProfessionalRatioReview} from './ProfessionalRatioReview';
 import {VariableFields,variableDefaults} from './Controls';
 
@@ -27,6 +28,8 @@ export function RecipeInspection({identity,templates,onBack,standalone}:{
     {recipe?<><h3>{recipe.name}</h3><p>方案库原件 · {recipe.id} · v{recipe.version}</p>
       {standalone&&recipe.kind==='generation'&&recipe.photography?.modules.some(module=>module.id==='camera_variation'&&module.choice.selections.aspect_ratio?.length)&&
         <ProfessionalRatioReview key={JSON.stringify([identity.id,identity.version])} identity={identity}/>}
+      {standalone&&recipe.kind==='generation'&&recipe.photography?.modules.some(m=>m.id==='camera_variation'||m.id==='lighting')&&
+        <ProfessionalGroupReview key={JSON.stringify([identity.id,identity.version])} recipe={recipe} templates={templates}/>}
       <details><summary>查看原始指令</summary><pre className="prompt-record">{recipe.instruction}</pre></details>
       {(recipe.kind==='reverse'||recipe.kind==='continue')&&<VariableFields template={recipe} values={values}
         onChange={next=>{setValues(next);setPreview(undefined);}}/>}
