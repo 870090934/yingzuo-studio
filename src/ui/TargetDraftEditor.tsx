@@ -6,7 +6,7 @@ import {rpc} from './api';
 import {DraftExecutionPanel} from './DraftExecutionPanel';
 import {DraftAdvisoryPanel} from './DraftAdvisory';
 import {ParagraphControls,paragraphBufferKey,acknowledgeParagraph} from './ParagraphControls';
-import {draftStartupPreference,lastDraftSelection,rememberDraftSelection,storeDraftStartup,type DraftStartupPreference} from './draft-startup';
+import {draftStartupPreference,lastDraftSelection,rememberDraftSelection,storeDraftStartup,storedDraftTarget,type DraftStartupPreference} from './draft-startup';
 
 type Choice=DraftTarget&{name:string};
 type Pending={operationId:string;target?:DraftTarget;textEdit?:boolean;paragraphEdit?:{key:string;id:string;text:string}};
@@ -60,7 +60,7 @@ export function TargetDraftEditor({state,advice}:{state:AppState;advice?:{sessio
    if(!live)return;setChoices(list);
    const mode=draftStartupPreference();
    if(mode!=='restore')return;
-   const t=cached<DraftTarget>(currentKey)??lastDraftSelection() as DraftTarget|undefined;
+   const t=storedDraftTarget(cached<unknown>(currentKey))??lastDraftSelection();
    if(t?.scope&&list.some(c=>c.draftId===t.draftId))await select(t);
   }).catch(e=>{if(live)setMessage(messages[e.message]??e.message);});
   return ()=>{window.removeEventListener(rejectionEvent,rejected);live=false;mounted.current=false;++epoch.current;void request('close').catch(()=>{});};
