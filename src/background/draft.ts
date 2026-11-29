@@ -1,4 +1,4 @@
-import {readStoryboardPlan} from '../shared/storyboard';
+import {assertStoryboardEdit,readStoryboardPlan} from '../shared/storyboard';
 import {draftSignature} from '../shared/draft-comparison';
 import {parseVisualResult} from '../shared/visual-analysis';
 import type {Job,WorkbenchDraft as Draft} from '../shared/types';
@@ -115,6 +115,7 @@ export class DraftStore{
    if(expected!==undefined){const base=normalize(expected);if((current.sourceId??'')!==(base.sourceId??'')||(current.prompt??'')!==(base.prompt??'')||current.promptEdited!==base.promptEdited||(current.promptSourceId??'')!==(base.promptSourceId??'')||draftSignature(current.inputs)!==draftSignature(base.inputs)||draftSignature(current.outputs)!==draftSignature(base.outputs)||draftSignature(current.preparationJobs)!==draftSignature(base.preparationJobs)||draftSignature(current.storyboard)!==draftSignature(base.storyboard)||current.batch!==base.batch)return {saved:false,draft:current,colorRevision};}
    if(expected===undefined&&value.storyboard===undefined)next.storyboard=current.storyboard;
    if(expected===undefined&&value.batch===undefined)next.batch=current.batch;
+   assertStoryboardEdit(current.storyboard,next.storyboard);
    const sourceChanged=current.sourceId!==next.sourceId;
    if(!sourceChanged&&Object.keys(value).every(key=>key==='sourceId'))return {saved:true,draft:stored??current,colorRevision};
    if(!sourceChanged&&value.promptEdited===undefined&&current.promptEdited)next.promptEdited=true;
