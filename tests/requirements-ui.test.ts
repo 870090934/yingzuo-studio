@@ -327,7 +327,7 @@ test('manual recipe survives a new sample and clears its old automatic provenanc
 test('reopening fills only the exact bound output and a failed binding never falls back to old success',async()=>{
  const state=stateFixture();state.draft.preparationJobs={white:'finished-while-closed'};const ready=detailJob(state,{id:'finished-while-closed',kind:'white',status:'done',createdAt:10,resultIds:['new-white']});ready.snapshot.sourceId='source';state.jobs=[ready];state.assets.push({...state.assets[0],id:'new-white',name:'已完成白模'});
  let p=await page(appHarness,state);try{await p.settle();assert.equal(p.query('[aria-label="选择白模参考"]').value,'new-white',JSON.stringify(p.calls.filter(c=>c.op==='draft.save')));assert.equal(p.query('[aria-label="使用白模参考"]').checked,false);}finally{await p.close();}
- state.draft.preparationJobs={white:'newer-failed'};state.jobs.push({...ready,id:'newer-failed',createdAt:20,status:'failed',resultIds:[]});p=await page(appHarness,state);try{assert.equal(p.query('[aria-label="选择白模参考"]').value,'');assert.equal(p.query('[aria-label="使用白模参考"]').disabled,true);}finally{await p.close();}
+ state.draft.preparationJobs={white:'newer-failed'};state.jobs.push({...ready,id:'newer-failed',createdAt:20,status:'failed',resultIds:[]});p=await page(appHarness,state);try{await waitForUiState(()=>!!p.w.document.querySelector('[aria-label="选择白模参考"]'),'重新打开工作台后应挂载白模选择器');assert.equal(p.query('[aria-label="选择白模参考"]').value,'');assert.equal(p.query('[aria-label="使用白模参考"]').disabled,true);}finally{await p.close();}
  delete state.draft.preparationJobs;p=await page(appHarness,state);try{await p.settle();assert.equal(p.query('[aria-label="选择白模参考"]').value,'');}finally{await p.close();}
 });
 
@@ -640,8 +640,17 @@ test('checkbox attaches the latest panel text for generation and one-click witho
    await p.click('[aria-label="'+label+'"]');const req=p.calls.filter(c=>c.op===op).at(-1).request;
    assert.equal(req.inputs.generationRecipeId,'b');assert.equal(req.inputs.includePanelPrompt,true);assert.equal(req.prompt,'彩色，手持相机');
   }
-  await p.click('[aria-label="附带主面板提示词"]');await p.click('[aria-label="生成"]');
-  assert.equal(p.calls.filter(c=>c.op==='job.create').at(-1).request.prompt,'');
+  const sendButton=()=>p.query('[aria-label="生成"]');
+  const checkbox=()=>p.query('[aria-label="附带主面板提示词"]');
+  const sent=()=>p.calls.filter(c=>c.op==='job.create');
+  const previousCount=sent().length;
+  await waitForUiState(()=>!checkbox().disabled&&!sendButton().disabled,'上次加工应释放工作台');
+  await p.click('[aria-label="附带主面板提示词"]');
+  await waitForUiState(()=>!checkbox().checked&&!sendButton().disabled,'取消附带后可再次生成');
+  await p.click('[aria-label="生成"]');
+  await waitForUiState(()=>sent().length>previousCount,'应收到此次生成请求');
+  assert.equal(sent().length,previousCount+1);
+  assert.equal(sent().at(-1).request.prompt,'');
   assert.equal(p.query('[aria-label="创作提示词"]').value,'彩色，手持相机');
  }finally{await p.close();}
 });
