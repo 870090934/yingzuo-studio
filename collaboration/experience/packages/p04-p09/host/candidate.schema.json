@@ -1,0 +1,749 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "P04/P09 未注册候选合同 v1",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "message",
+        "domain",
+        "expectedDraftRevision",
+        "effects"
+      ],
+      "properties": {
+        "message": {
+          "const": "planGroup"
+        },
+        "domain": {
+          "$ref": "#/$defs/domain"
+        },
+        "expectedDraftRevision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "effects": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/effect"
+          },
+          "allOf": [
+            {
+              "contains": {
+                "properties": {
+                  "target": {
+                    "properties": {
+                      "owner": {
+                        "const": "lighting"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "target": {
+                    "properties": {
+                      "owner": {
+                        "const": "camera_variation"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "message",
+        "domain",
+        "originalOperationId",
+        "effectIds"
+      ],
+      "properties": {
+        "message": {
+          "const": "planUndo"
+        },
+        "domain": {
+          "$ref": "#/$defs/domain"
+        },
+        "originalOperationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "effectIds": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "message",
+        "domain",
+        "save"
+      ],
+      "properties": {
+        "message": {
+          "const": "planSave"
+        },
+        "domain": {
+          "$ref": "#/$defs/domain"
+        },
+        "save": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "action",
+                "kind",
+                "contentDigest"
+              ],
+              "properties": {
+                "action": {
+                  "const": "createTemplate"
+                },
+                "kind": {
+                  "enum": [
+                    "generation",
+                    "body"
+                  ]
+                },
+                "contentDigest": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "action",
+                "base",
+                "contentDigest"
+              ],
+              "properties": {
+                "action": {
+                  "const": "updateTemplate"
+                },
+                "base": {
+                  "$ref": "#/$defs/record"
+                },
+                "contentDigest": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "action",
+                "source",
+                "contentDigest"
+              ],
+              "properties": {
+                "action": {
+                  "const": "copyTemplate"
+                },
+                "source": {
+                  "$ref": "#/$defs/record"
+                },
+                "contentDigest": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "message",
+        "domain",
+        "action",
+        "token",
+        "operationId",
+        "intentDigest"
+      ],
+      "properties": {
+        "message": {
+          "const": "commit"
+        },
+        "domain": {
+          "$ref": "#/$defs/domain"
+        },
+        "action": {
+          "$ref": "#/$defs/writeKind"
+        },
+        "token": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "intentDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "message",
+        "domain",
+        "action",
+        "operationId",
+        "intentDigest"
+      ],
+      "properties": {
+        "message": {
+          "const": "check"
+        },
+        "domain": {
+          "$ref": "#/$defs/domain"
+        },
+        "action": {
+          "$ref": "#/$defs/writeKind"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "intentDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "message",
+        "domain",
+        "action",
+        "token",
+        "intentDigest"
+      ],
+      "properties": {
+        "message": {
+          "const": "previewed"
+        },
+        "domain": {
+          "$ref": "#/$defs/domain"
+        },
+        "action": {
+          "$ref": "#/$defs/writeKind"
+        },
+        "token": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "intentDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "message",
+        "domain",
+        "operationId",
+        "intentDigest",
+        "committedDraftRevision",
+        "effects"
+      ],
+      "properties": {
+        "message": {
+          "const": "groupReceipt"
+        },
+        "domain": {
+          "$ref": "#/$defs/domain"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "intentDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "committedDraftRevision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "effects": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/receiptEffect"
+          },
+          "allOf": [
+            {
+              "contains": {
+                "properties": {
+                  "target": {
+                    "properties": {
+                      "owner": {
+                        "const": "lighting"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "target": {
+                    "properties": {
+                      "owner": {
+                        "const": "camera_variation"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "message",
+        "domain",
+        "operationId",
+        "intentDigest",
+        "originalOperationId",
+        "reverted",
+        "committedDraftRevision"
+      ],
+      "properties": {
+        "message": {
+          "const": "undoReceipt"
+        },
+        "domain": {
+          "$ref": "#/$defs/domain"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "intentDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "originalOperationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "reverted": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "committedDraftRevision": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "message",
+        "domain",
+        "operationId",
+        "intentDigest",
+        "action",
+        "stored",
+        "contentDigest"
+      ],
+      "properties": {
+        "message": {
+          "const": "saveReceipt"
+        },
+        "domain": {
+          "$ref": "#/$defs/domain"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "intentDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "action": {
+          "enum": [
+            "createTemplate",
+            "updateTemplate",
+            "copyTemplate"
+          ]
+        },
+        "stored": {
+          "$ref": "#/$defs/record"
+        },
+        "contentDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "message"
+      ],
+      "properties": {
+        "message": {
+          "const": "unknown"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "message",
+        "reason"
+      ],
+      "properties": {
+        "message": {
+          "const": "rejected"
+        },
+        "reason": {
+          "enum": [
+            "DENIED",
+            "STALE",
+            "LOCKED",
+            "CONFLICT",
+            "UNMAPPED",
+            "DEPENDENCY",
+            "ROLLED_BACK",
+            "NOT_ATOMIC"
+          ]
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "domain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workspaceId",
+        "creationKey"
+      ],
+      "properties": {
+        "workspaceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "creationKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    },
+    "owner": {
+      "enum": [
+        "camera_variation",
+        "lighting"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "version",
+        "contentDigest"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "kind": {
+          "const": "generation"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "contentDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "target": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "owner",
+            "field"
+          ],
+          "properties": {
+            "owner": {
+              "const": "camera_variation"
+            },
+            "field": {
+              "enum": [
+                "aspect_ratio",
+                "focal_length"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "owner",
+            "field"
+          ],
+          "properties": {
+            "owner": {
+              "const": "lighting"
+            },
+            "field": {
+              "const": "CR"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "owner",
+            "instanceId",
+            "field"
+          ],
+          "properties": {
+            "owner": {
+              "const": "lighting"
+            },
+            "instanceId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "field": {
+              "const": "LH"
+            }
+          }
+        }
+      ]
+    },
+    "effect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "effectId",
+        "target",
+        "source",
+        "libraryVersion",
+        "ownerRevision",
+        "beforeDigest",
+        "editorBeforeDigest",
+        "optionId",
+        "dependsOn"
+      ],
+      "properties": {
+        "effectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "libraryVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "ownerRevision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "beforeDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "editorBeforeDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "optionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "dependsOn": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        }
+      }
+    },
+    "receiptEffect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "effectId",
+        "target",
+        "priorDigest",
+        "afterDigest",
+        "priorGeneration",
+        "generation",
+        "dependsOn"
+      ],
+      "properties": {
+        "effectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "priorDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "afterDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "priorGeneration": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "generation": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dependsOn": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        }
+      }
+    },
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "kind": {
+          "enum": [
+            "generation",
+            "body"
+          ]
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "writeKind": {
+      "enum": [
+        "applyGroup",
+        "undoItems",
+        "createTemplate",
+        "updateTemplate",
+        "copyTemplate"
+      ]
+    }
+  }
+}

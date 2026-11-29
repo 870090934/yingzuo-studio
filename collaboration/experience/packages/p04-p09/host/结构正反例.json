@@ -1,0 +1,750 @@
+[
+  {
+    "id": "只读混合",
+    "schema": "existing",
+    "valid": true,
+    "payload": {
+      "portraitStudio": 1,
+      "op": "professionalMix.review",
+      "request": {
+        "scope": {
+          "kind": "workbench"
+        },
+        "sources": [
+          {
+            "id": "main-a",
+            "role": "main",
+            "version": 2
+          },
+          {
+            "id": "aux-b",
+            "role": "auxiliary",
+            "version": 1
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "没有主源",
+    "schema": "existing",
+    "valid": false,
+    "payload": {
+      "portraitStudio": 1,
+      "op": "professionalMix.review",
+      "request": {
+        "scope": {
+          "kind": "workbench"
+        },
+        "sources": [
+          {
+            "id": "aux-b",
+            "role": "auxiliary",
+            "version": 1
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "双主源",
+    "schema": "existing",
+    "valid": false,
+    "payload": {
+      "portraitStudio": 1,
+      "op": "professionalMix.review",
+      "request": {
+        "scope": {
+          "kind": "workbench"
+        },
+        "sources": [
+          {
+            "id": "main-a",
+            "role": "main",
+            "version": 2
+          },
+          {
+            "id": "aux-b",
+            "role": "main",
+            "version": 1
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "逐镜少稳定号",
+    "schema": "existing",
+    "valid": false,
+    "payload": {
+      "portraitStudio": 1,
+      "op": "professionalMix.review",
+      "request": {
+        "scope": {
+          "kind": "shot",
+          "planId": "plan"
+        },
+        "sources": [
+          {
+            "id": "main-a",
+            "role": "main",
+            "version": 2
+          },
+          {
+            "id": "aux-b",
+            "role": "auxiliary",
+            "version": 1
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "agent.open",
+    "schema": "existing",
+    "valid": true,
+    "payload": {
+      "portraitStudio": 1,
+      "op": "agent.open",
+      "planId": "main-a"
+    }
+  },
+  {
+    "id": "agent.preview",
+    "schema": "existing",
+    "valid": true,
+    "payload": {
+      "portraitStudio": 1,
+      "op": "agent.preview",
+      "sessionId": "s",
+      "excluded": [
+        "lighting/CR"
+      ]
+    }
+  },
+  {
+    "id": "agent.confirm",
+    "schema": "existing",
+    "valid": true,
+    "payload": {
+      "portraitStudio": 1,
+      "op": "agent.confirm",
+      "sessionId": "s",
+      "token": "t",
+      "operationId": "adopt"
+    }
+  },
+  {
+    "id": "agent.check",
+    "schema": "existing",
+    "valid": true,
+    "payload": {
+      "portraitStudio": 1,
+      "op": "agent.check",
+      "sessionId": "s",
+      "operationId": "adopt"
+    }
+  },
+  {
+    "id": "agent.undoPreview",
+    "schema": "existing",
+    "valid": true,
+    "payload": {
+      "portraitStudio": 1,
+      "op": "agent.undoPreview",
+      "sessionId": "s",
+      "originalOperationId": "adopt"
+    }
+  },
+  {
+    "id": "agent.undoConfirm",
+    "schema": "existing",
+    "valid": true,
+    "payload": {
+      "portraitStudio": 1,
+      "op": "agent.undoConfirm",
+      "sessionId": "s",
+      "token": "tu",
+      "operationId": "undo",
+      "originalOperationId": "adopt"
+    }
+  },
+  {
+    "id": "agent.undoCheck",
+    "schema": "existing",
+    "valid": true,
+    "payload": {
+      "portraitStudio": 1,
+      "op": "agent.undoCheck",
+      "sessionId": "s",
+      "operationId": "undo"
+    }
+  },
+  {
+    "id": "template.adoptExact",
+    "schema": "existing",
+    "valid": true,
+    "payload": {
+      "portraitStudio": 1,
+      "op": "template.adoptExact",
+      "identity": {
+        "id": "main-a",
+        "kind": "generation",
+        "version": 2
+      },
+      "expectedDraft": {
+        "prompt": ""
+      }
+    }
+  },
+  {
+    "id": "拓扑不能当模板",
+    "schema": "existing",
+    "valid": false,
+    "payload": {
+      "portraitStudio": 1,
+      "op": "template.adoptExact",
+      "identity": {
+        "id": "main-a",
+        "kind": "flow",
+        "version": 2
+      },
+      "expectedDraft": {}
+    }
+  },
+  {
+    "id": "双owner",
+    "schema": "candidate",
+    "valid": true,
+    "payload": {
+      "message": "planGroup",
+      "domain": {
+        "workspaceId": "local-fixture",
+        "creationKey": "look-a"
+      },
+      "expectedDraftRevision": 7,
+      "effects": [
+        {
+          "effectId": "ratio",
+          "target": {
+            "owner": "camera_variation",
+            "field": "aspect_ratio"
+          },
+          "source": {
+            "id": "main-a",
+            "kind": "generation",
+            "version": 2,
+            "contentDigest": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "libraryVersion": "1.0.0",
+          "ownerRevision": 3,
+          "beforeDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+          "editorBeforeDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+          "optionId": "R02",
+          "dependsOn": []
+        },
+        {
+          "effectId": "light",
+          "target": {
+            "owner": "lighting",
+            "field": "CR"
+          },
+          "source": {
+            "id": "main-a",
+            "kind": "generation",
+            "version": 2,
+            "contentDigest": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "libraryVersion": "1.0.0",
+          "ownerRevision": 3,
+          "beforeDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+          "editorBeforeDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+          "optionId": "CR02",
+          "dependsOn": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "单行不成组",
+    "schema": "candidate",
+    "valid": false,
+    "payload": {
+      "message": "planGroup",
+      "domain": {
+        "workspaceId": "local-fixture",
+        "creationKey": "look-a"
+      },
+      "expectedDraftRevision": 7,
+      "effects": [
+        {
+          "effectId": "ratio",
+          "target": {
+            "owner": "camera_variation",
+            "field": "aspect_ratio"
+          },
+          "source": {
+            "id": "main-a",
+            "kind": "generation",
+            "version": 2,
+            "contentDigest": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "libraryVersion": "1.0.0",
+          "ownerRevision": 3,
+          "beforeDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+          "editorBeforeDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+          "optionId": "R02",
+          "dependsOn": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "灯层无实例",
+    "schema": "candidate",
+    "valid": false,
+    "payload": {
+      "message": "planGroup",
+      "domain": {
+        "workspaceId": "local-fixture",
+        "creationKey": "look-a"
+      },
+      "expectedDraftRevision": 7,
+      "effects": [
+        {
+          "effectId": "ratio",
+          "target": {
+            "owner": "camera_variation",
+            "field": "aspect_ratio"
+          },
+          "source": {
+            "id": "main-a",
+            "kind": "generation",
+            "version": 2,
+            "contentDigest": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "libraryVersion": "1.0.0",
+          "ownerRevision": 3,
+          "beforeDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+          "editorBeforeDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+          "optionId": "R02",
+          "dependsOn": []
+        },
+        {
+          "effectId": "light",
+          "target": {
+            "owner": "lighting",
+            "field": "LH"
+          },
+          "source": {
+            "id": "main-a",
+            "kind": "generation",
+            "version": 2,
+            "contentDigest": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "libraryVersion": "1.0.0",
+          "ownerRevision": 3,
+          "beforeDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+          "editorBeforeDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+          "optionId": "CR02",
+          "dependsOn": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "未登记目标",
+    "schema": "candidate",
+    "valid": false,
+    "payload": {
+      "message": "planGroup",
+      "domain": {
+        "workspaceId": "local-fixture",
+        "creationKey": "look-a"
+      },
+      "expectedDraftRevision": 7,
+      "effects": [
+        {
+          "effectId": "ratio",
+          "target": {
+            "owner": "camera_variation",
+            "field": "aspect_ratio"
+          },
+          "source": {
+            "id": "main-a",
+            "kind": "generation",
+            "version": 2,
+            "contentDigest": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "libraryVersion": "1.0.0",
+          "ownerRevision": 3,
+          "beforeDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+          "editorBeforeDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+          "optionId": "R02",
+          "dependsOn": []
+        },
+        {
+          "effectId": "light",
+          "target": {
+            "owner": "any",
+            "field": "prompt"
+          },
+          "source": {
+            "id": "main-a",
+            "kind": "generation",
+            "version": 2,
+            "contentDigest": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "libraryVersion": "1.0.0",
+          "ownerRevision": 3,
+          "beforeDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+          "editorBeforeDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+          "optionId": "CR02",
+          "dependsOn": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "逐镜未准入",
+    "schema": "candidate",
+    "valid": false,
+    "payload": {
+      "message": "planGroup",
+      "domain": {
+        "workspaceId": "local-fixture",
+        "creationKey": "look-a"
+      },
+      "expectedDraftRevision": 7,
+      "effects": [
+        {
+          "effectId": "ratio",
+          "target": {
+            "owner": "camera_variation",
+            "field": "aspect_ratio"
+          },
+          "source": {
+            "id": "main-a",
+            "kind": "generation",
+            "version": 2,
+            "contentDigest": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "libraryVersion": "1.0.0",
+          "ownerRevision": 3,
+          "beforeDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+          "editorBeforeDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+          "optionId": "R02",
+          "dependsOn": []
+        },
+        {
+          "effectId": "light",
+          "target": {
+            "owner": "lighting",
+            "field": "CR"
+          },
+          "source": {
+            "id": "main-a",
+            "kind": "generation",
+            "version": 2,
+            "contentDigest": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "libraryVersion": "1.0.0",
+          "ownerRevision": 3,
+          "beforeDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+          "editorBeforeDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+          "optionId": "CR02",
+          "dependsOn": []
+        }
+      ],
+      "scope": {
+        "kind": "shot",
+        "shotId": "b"
+      }
+    }
+  },
+  {
+    "id": "createTemplate",
+    "schema": "candidate",
+    "valid": true,
+    "payload": {
+      "message": "planSave",
+      "domain": {
+        "workspaceId": "local-fixture",
+        "creationKey": "look-a"
+      },
+      "save": {
+        "action": "createTemplate",
+        "kind": "generation",
+        "contentDigest": "3333333333333333333333333333333333333333333333333333333333333333"
+      }
+    }
+  },
+  {
+    "id": "updateTemplate",
+    "schema": "candidate",
+    "valid": true,
+    "payload": {
+      "message": "planSave",
+      "domain": {
+        "workspaceId": "local-fixture",
+        "creationKey": "look-a"
+      },
+      "save": {
+        "action": "updateTemplate",
+        "base": {
+          "id": "main-a",
+          "kind": "generation",
+          "version": 2
+        },
+        "contentDigest": "3333333333333333333333333333333333333333333333333333333333333333"
+      }
+    }
+  },
+  {
+    "id": "copyTemplate",
+    "schema": "candidate",
+    "valid": true,
+    "payload": {
+      "message": "planSave",
+      "domain": {
+        "workspaceId": "local-fixture",
+        "creationKey": "look-a"
+      },
+      "save": {
+        "action": "copyTemplate",
+        "source": {
+          "id": "main-a",
+          "kind": "generation",
+          "version": 2
+        },
+        "contentDigest": "3333333333333333333333333333333333333333333333333333333333333333"
+      }
+    }
+  },
+  {
+    "id": "更新缺旧版本",
+    "schema": "candidate",
+    "valid": false,
+    "payload": {
+      "message": "planSave",
+      "domain": {
+        "workspaceId": "local-fixture",
+        "creationKey": "look-a"
+      },
+      "save": {
+        "action": "updateTemplate",
+        "base": {
+          "id": "main-a",
+          "kind": "generation"
+        },
+        "contentDigest": "3333333333333333333333333333333333333333333333333333333333333333"
+      }
+    }
+  },
+  {
+    "id": "错误结果域",
+    "schema": "candidate",
+    "valid": false,
+    "payload": {
+      "message": "unknown",
+      "domain": {
+        "workspaceId": "local-fixture",
+        "creationKey": "look-a"
+      }
+    }
+  },
+  {
+    "id": "拒绝泄漏行",
+    "schema": "candidate",
+    "valid": false,
+    "payload": {
+      "message": "rejected",
+      "reason": "DENIED",
+      "stored": {
+        "id": "main-a",
+        "kind": "generation",
+        "version": 2
+      }
+    }
+  },
+  {
+    "id": "只按号查询",
+    "schema": "candidate",
+    "valid": true,
+    "payload": {
+      "message": "check",
+      "domain": {
+        "workspaceId": "local-fixture",
+        "creationKey": "look-a"
+      },
+      "action": "copyTemplate",
+      "intentDigest": "4444444444444444444444444444444444444444444444444444444444444444",
+      "operationId": "copy-a"
+    }
+  },
+  {
+    "id": "确认缺预览",
+    "schema": "candidate",
+    "valid": false,
+    "payload": {
+      "message": "commit",
+      "domain": {
+        "workspaceId": "local-fixture",
+        "creationKey": "look-a"
+      },
+      "action": "applyGroup",
+      "intentDigest": "4444444444444444444444444444444444444444444444444444444444444444",
+      "operationId": "apply-a"
+    }
+  },
+  {
+    "id": "选择性撤销",
+    "schema": "candidate",
+    "valid": true,
+    "payload": {
+      "message": "planUndo",
+      "domain": {
+        "workspaceId": "local-fixture",
+        "creationKey": "look-a"
+      },
+      "originalOperationId": "apply-a",
+      "effectIds": [
+        "light"
+      ]
+    }
+  },
+  {
+    "id": "组收据",
+    "schema": "candidate",
+    "valid": true,
+    "payload": {
+      "message": "groupReceipt",
+      "domain": {
+        "workspaceId": "local-fixture",
+        "creationKey": "look-a"
+      },
+      "operationId": "apply-a",
+      "intentDigest": "4444444444444444444444444444444444444444444444444444444444444444",
+      "committedDraftRevision": 8,
+      "effects": [
+        {
+          "target": {
+            "owner": "camera_variation",
+            "field": "aspect_ratio"
+          },
+          "effectId": "ratio",
+          "priorDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+          "afterDigest": "4444444444444444444444444444444444444444444444444444444444444444",
+          "priorGeneration": 1,
+          "generation": 2,
+          "dependsOn": []
+        },
+        {
+          "target": {
+            "owner": "lighting",
+            "field": "CR"
+          },
+          "effectId": "light",
+          "priorDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+          "afterDigest": "4444444444444444444444444444444444444444444444444444444444444444",
+          "priorGeneration": 1,
+          "generation": 2,
+          "dependsOn": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "保存收据",
+    "schema": "candidate",
+    "valid": true,
+    "payload": {
+      "message": "saveReceipt",
+      "domain": {
+        "workspaceId": "local-fixture",
+        "creationKey": "look-a"
+      },
+      "operationId": "save-a",
+      "intentDigest": "3333333333333333333333333333333333333333333333333333333333333333",
+      "action": "createTemplate",
+      "stored": {
+        "id": "new",
+        "kind": "generation",
+        "version": 1
+      },
+      "contentDigest": "3333333333333333333333333333333333333333333333333333333333333333"
+    }
+  },
+  {
+    "id": "部分撤销收据",
+    "schema": "candidate",
+    "valid": true,
+    "payload": {
+      "message": "undoReceipt",
+      "domain": {
+        "workspaceId": "local-fixture",
+        "creationKey": "look-a"
+      },
+      "operationId": "undo-a",
+      "originalOperationId": "apply-a",
+      "intentDigest": "4444444444444444444444444444444444444444444444444444444444444444",
+      "reverted": [
+        "light"
+      ],
+      "committedDraftRevision": 9
+    }
+  },
+  {
+    "id": "两行仍是同一owner",
+    "schema": "candidate",
+    "valid": false,
+    "payload": {
+      "message": "planGroup",
+      "domain": {
+        "workspaceId": "local-fixture",
+        "creationKey": "look-a"
+      },
+      "expectedDraftRevision": 7,
+      "effects": [
+        {
+          "effectId": "ratio",
+          "target": {
+            "owner": "camera_variation",
+            "field": "aspect_ratio"
+          },
+          "source": {
+            "id": "main-a",
+            "kind": "generation",
+            "version": 2,
+            "contentDigest": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "libraryVersion": "1.0.0",
+          "ownerRevision": 3,
+          "beforeDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+          "editorBeforeDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+          "optionId": "R02",
+          "dependsOn": []
+        },
+        {
+          "effectId": "light",
+          "target": {
+            "owner": "camera_variation",
+            "field": "focal_length"
+          },
+          "source": {
+            "id": "main-a",
+            "kind": "generation",
+            "version": 2,
+            "contentDigest": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "libraryVersion": "1.0.0",
+          "ownerRevision": 3,
+          "beforeDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+          "editorBeforeDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+          "optionId": "CR02",
+          "dependsOn": []
+        }
+      ]
+    }
+  }
+]

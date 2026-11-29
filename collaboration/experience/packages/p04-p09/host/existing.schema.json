@@ -1,0 +1,435 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "现行注册调用的包内规范示例子集，expectedDraft 另以原 WorkbenchDraft 及宿主校验",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "portraitStudio",
+        "op",
+        "request"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "portraitStudio": {
+          "const": 1
+        },
+        "op": {
+          "const": "professionalMix.review"
+        },
+        "request": {
+          "type": "object",
+          "required": [
+            "sources",
+            "scope"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "version",
+                  "role"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                  },
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "role": {
+                    "enum": [
+                      "main",
+                      "auxiliary"
+                    ]
+                  },
+                  "strength": {
+                    "type": "number"
+                  },
+                  "targets": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "owner",
+                        "field"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "owner": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                        },
+                        "field": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                        },
+                        "instanceId": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                        }
+                      }
+                    },
+                    "minItems": 0,
+                    "maxItems": 64
+                  }
+                }
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "main"
+                  }
+                },
+                "required": [
+                  "role"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "scope": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "required": [
+                    "kind"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "const": "workbench"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "kind",
+                    "planId",
+                    "shotId"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "const": "shot"
+                    },
+                    "planId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                    },
+                    "shotId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                    }
+                  }
+                }
+              ]
+            },
+            "policy": {
+              "enum": [
+                "locked",
+                "free",
+                "coordinated"
+              ]
+            },
+            "selected": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_/-]{1,303}$"
+              },
+              "minItems": 0,
+              "maxItems": 64
+            },
+            "resolutions": {
+              "type": "object",
+              "maxProperties": 64,
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_/-]{1,303}$"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,100}$"
+              }
+            },
+            "saveName": {
+              "type": "string",
+              "maxLength": 80
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "portraitStudio",
+        "op",
+        "planId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "portraitStudio": {
+          "const": 1
+        },
+        "op": {
+          "const": "agent.open"
+        },
+        "planId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "portraitStudio",
+        "op",
+        "sessionId",
+        "excluded"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "portraitStudio": {
+          "const": 1
+        },
+        "op": {
+          "const": "agent.preview"
+        },
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "excluded": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_/-]{1,303}$"
+          },
+          "minItems": 0,
+          "maxItems": 64
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "portraitStudio",
+        "op",
+        "sessionId",
+        "token",
+        "operationId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "portraitStudio": {
+          "const": 1
+        },
+        "op": {
+          "const": "agent.confirm"
+        },
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "token": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "portraitStudio",
+        "op",
+        "sessionId",
+        "operationId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "portraitStudio": {
+          "const": 1
+        },
+        "op": {
+          "const": "agent.check"
+        },
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "portraitStudio",
+        "op",
+        "sessionId",
+        "originalOperationId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "portraitStudio": {
+          "const": 1
+        },
+        "op": {
+          "const": "agent.undoPreview"
+        },
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "originalOperationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "portraitStudio",
+        "op",
+        "sessionId",
+        "originalOperationId",
+        "token",
+        "operationId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "portraitStudio": {
+          "const": 1
+        },
+        "op": {
+          "const": "agent.undoConfirm"
+        },
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "originalOperationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "token": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "portraitStudio",
+        "op",
+        "sessionId",
+        "operationId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "portraitStudio": {
+          "const": 1
+        },
+        "op": {
+          "const": "agent.undoCheck"
+        },
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "portraitStudio",
+        "op",
+        "identity",
+        "expectedDraft"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "portraitStudio": {
+          "const": 1
+        },
+        "op": {
+          "const": "template.adoptExact"
+        },
+        "identity": {
+          "type": "object",
+          "required": [
+            "id",
+            "kind",
+            "version"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "kind": {
+              "enum": [
+                "generation",
+                "body"
+              ]
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "expectedDraft": {
+          "type": "object"
+        }
+      }
+    }
+  ]
+}

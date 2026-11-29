@@ -1,0 +1,411 @@
+{
+  "format": 1,
+  "mode": "实施后独审输入及预言；本轮不执行事务",
+  "baseline": {
+    "workspaceId": "local-fixture",
+    "creationKey": "look-a",
+    "draftRevision": 7,
+    "camera": {
+      "version": 3,
+      "field": "aspect_ratio",
+      "value": "R01",
+      "next": "R02",
+      "derivedRatio": [
+        "1:1",
+        "3:4"
+      ]
+    },
+    "lighting": {
+      "version": 4,
+      "field": "CR",
+      "next": "CR02"
+    },
+    "sourceTemplate": {
+      "id": "main-a",
+      "kind": "generation",
+      "version": 3
+    },
+    "untouched": [
+      "manualPrompt",
+      "lockedParagraph",
+      "otherDraft",
+      "jobs",
+      "creationImages",
+      "preferencesOutsideEffects",
+      "siblingTemplates"
+    ]
+  },
+  "deltaRule": "所有计数是本操作造成的差量；竞争方已提交的值为比较基准。缺列为零。check 和 reopen 单独比较均零写。未知提交的对照 T08 仅计恢复时的额外写入。",
+  "cases": [
+    {
+      "id": "G01",
+      "title": "双 owner 确认成功",
+      "events": [
+        "review",
+        "confirm"
+      ],
+      "conditions": {},
+      "expect": "groupReceipt",
+      "writes": {
+        "camera": 1,
+        "lighting": 1,
+        "draft": 1,
+        "applyReceipt": 1
+      }
+    },
+    {
+      "id": "G02",
+      "title": "确认期间第二窗改光比",
+      "events": [
+        "review",
+        "other.commitLighting",
+        "confirm"
+      ],
+      "conditions": {
+        "lightingRevision": 5
+      },
+      "expect": "STALE",
+      "writes": {}
+    },
+    {
+      "id": "G03",
+      "title": "首次库写后事务中止",
+      "events": [
+        "review",
+        "confirm.abortAfterFirstOwnerPut"
+      ],
+      "conditions": {},
+      "expect": "ROLLED_BACK",
+      "writes": {}
+    },
+    {
+      "id": "G04",
+      "title": "收据已写但事务未完成即中止",
+      "events": [
+        "review",
+        "confirm.abortAfterReceiptAdd"
+      ],
+      "conditions": {},
+      "expect": "ROLLED_BACK",
+      "writes": {}
+    },
+    {
+      "id": "G05",
+      "title": "成功丢回包，重开核原号",
+      "events": [
+        "confirm.loseReply",
+        "reopen",
+        "check",
+        "check"
+      ],
+      "conditions": {
+        "currentAuthority": "same"
+      },
+      "expect": "sameGroupReceipt",
+      "writes": {
+        "camera": 1,
+        "lighting": 1,
+        "draft": 1,
+        "applyReceipt": 1
+      }
+    },
+    {
+      "id": "G06",
+      "title": "原号同域异摘要",
+      "events": [
+        "confirmSameNumberChangedDigest"
+      ],
+      "conditions": {
+        "priorOperation": "applied"
+      },
+      "expect": "CONFLICT",
+      "writes": {}
+    },
+    {
+      "id": "G07",
+      "title": "原号查询失权",
+      "events": [
+        "check"
+      ],
+      "conditions": {
+        "permission": "revoked"
+      },
+      "expect": "unknown",
+      "writes": {}
+    },
+    {
+      "id": "G08",
+      "title": "撤灯但保留画幅",
+      "events": [
+        "previewUndoLight",
+        "confirmUndoLight"
+      ],
+      "conditions": {
+        "priorOperation": "applied"
+      },
+      "expect": "undoReceipt",
+      "writes": {
+        "lighting": 1,
+        "draft": 1,
+        "undoReceipt": 1
+      }
+    },
+    {
+      "id": "G09",
+      "title": "后继同值重写或锁定",
+      "events": [
+        "previewUndoLight",
+        "other.rewriteSameValue",
+        "confirmUndoLight"
+      ],
+      "conditions": {
+        "lightingGeneration": 10
+      },
+      "expect": "STALE",
+      "writes": {}
+    },
+    {
+      "id": "G10",
+      "title": "只勾选有共享派生的一侧",
+      "events": [
+        "previewUndoLight"
+      ],
+      "conditions": {
+        "coupled": [
+          "ratio",
+          "light"
+        ]
+      },
+      "expect": "DEPENDENCY",
+      "writes": {}
+    },
+    {
+      "id": "G11",
+      "title": "事务域跨越独立数据源",
+      "events": [
+        "review",
+        "requestWritablePreview"
+      ],
+      "conditions": {
+        "otherStore": "external"
+      },
+      "expect": "NOT_ATOMIC",
+      "writes": {}
+    },
+    {
+      "id": "G12",
+      "title": "取消后旧令牌迟到",
+      "events": [
+        "review",
+        "cancel",
+        "confirmOld"
+      ],
+      "conditions": {},
+      "expect": "STALE",
+      "writes": {}
+    },
+    {
+      "id": "G13",
+      "title": "换域再切回原值后旧批准到达",
+      "events": [
+        "review",
+        "switchDomain",
+        "switchBack",
+        "confirmOld"
+      ],
+      "conditions": {},
+      "expect": "STALE",
+      "writes": {}
+    },
+    {
+      "id": "G14",
+      "title": "手写受保护或父层锁定",
+      "events": [
+        "review",
+        "requestWritablePreview"
+      ],
+      "conditions": {
+        "lock": "parent"
+      },
+      "expect": "LOCKED",
+      "writes": {}
+    },
+    {
+      "id": "G15",
+      "title": "同目标以两种效果号重报",
+      "events": [
+        "requestWritablePreview"
+      ],
+      "conditions": {
+        "duplicateTarget": true
+      },
+      "expect": "CONFLICT",
+      "writes": {}
+    },
+    {
+      "id": "G16",
+      "title": "回执前 blob 读取遇失权",
+      "events": [
+        "review",
+        "revokeSource",
+        "confirm"
+      ],
+      "conditions": {
+        "consumedMedia": "revoked"
+      },
+      "expect": "DENIED",
+      "writes": {}
+    },
+    {
+      "id": "T01",
+      "title": "新建成功但响应丢失",
+      "events": [
+        "planCreate",
+        "confirm.loseReply",
+        "reopen",
+        "check"
+      ],
+      "conditions": {},
+      "expect": "saveReceipt",
+      "writes": {
+        "templateInsert": 1,
+        "saveReceipt": 1
+      }
+    },
+    {
+      "id": "T02",
+      "title": "同号同意图重复到达",
+      "events": [
+        "confirm",
+        "confirm"
+      ],
+      "conditions": {
+        "action": "createTemplate"
+      },
+      "expect": "sameSaveReceipt",
+      "writes": {
+        "templateInsert": 1,
+        "saveReceipt": 1
+      }
+    },
+    {
+      "id": "T03",
+      "title": "同号改同名模板内容",
+      "events": [
+        "confirmSameNumberChangedDigest"
+      ],
+      "conditions": {
+        "priorOperation": "saved"
+      },
+      "expect": "CONFLICT",
+      "writes": {}
+    },
+    {
+      "id": "T04",
+      "title": "更新前已改版",
+      "events": [
+        "planUpdate",
+        "other.update",
+        "confirm"
+      ],
+      "conditions": {
+        "currentVersion": 4
+      },
+      "expect": "STALE",
+      "writes": {}
+    },
+    {
+      "id": "T05",
+      "title": "未选模板竞争不应阻断",
+      "events": [
+        "planUpdate",
+        "other.changeUnrelatedTemplate",
+        "confirm"
+      ],
+      "conditions": {
+        "baseVersion": 3
+      },
+      "expect": "saveReceipt",
+      "writes": {
+        "templateUpdate": 1,
+        "saveReceipt": 1
+      }
+    },
+    {
+      "id": "T06",
+      "title": "另存明确独立 ID",
+      "events": [
+        "planCopy",
+        "confirm"
+      ],
+      "conditions": {
+        "sourceVersion": 3
+      },
+      "expect": "saveReceipt",
+      "writes": {
+        "templateInsert": 1,
+        "saveReceipt": 1
+      }
+    },
+    {
+      "id": "T07",
+      "title": "已知回滚后没有新实体",
+      "events": [
+        "planCreate",
+        "confirm.abortAfterTemplatePut",
+        "check"
+      ],
+      "conditions": {},
+      "expect": "unknown",
+      "writes": {}
+    },
+    {
+      "id": "T08",
+      "title": "旧端缺原号与同名多条",
+      "events": [
+        "legacySave.loseReply",
+        "reopen"
+      ],
+      "conditions": {
+        "legacyJournal": false
+      },
+      "expect": "manualReconcile",
+      "writes": {}
+    },
+    {
+      "id": "T09",
+      "title": "旧档仅有模板 ID",
+      "events": [
+        "readFrozen"
+      ],
+      "conditions": {
+        "adoptedVersion": "missing"
+      },
+      "expect": "unknown",
+      "writes": {}
+    },
+    {
+      "id": "T10",
+      "title": "试拍只回跳",
+      "events": [
+        "goToWorkbench",
+        "cancel"
+      ],
+      "conditions": {},
+      "expect": "returned",
+      "writes": {}
+    },
+    {
+      "id": "T11",
+      "title": "已登记 P12 拓扑当库采用",
+      "events": [
+        "template.adoptExact"
+      ],
+      "conditions": {
+        "kind": "topology"
+      },
+      "expect": "refused",
+      "writes": {}
+    }
+  ]
+}
