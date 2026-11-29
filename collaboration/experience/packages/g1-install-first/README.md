@@ -1,0 +1,2 @@
+# G1 接入至本机安装统一执行包
+一次授权、直接开发、集中验收、安装交付。基线后端 8f7b3d1931df9566042eaaf3c173281f21314b4a，业务 5e0ed43d011a2fd2044aa1b0714c523d3fccd4e3；前端 #118 10bf366d8b6cd8df11a50e4bfa61ad4ee6f35ddf。读取本包全部文件、AGENTS.md、原 #118 README/ACCEPTANCE/PARAMETER_MAPPING/FEATURE_STATUS/FREEZE_REVIEW 及 P14 统一开发成果、75项矩阵。原规格优先；附录适配表为冻结时历史映射，必须以当前实际注册宿主更新，不是新增RPC授权。此包只协调，不改产品代码。
