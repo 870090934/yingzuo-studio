@@ -1,0 +1,124 @@
+[
+  {
+    "case": "原有画幅单 owner 正例",
+    "schemaValid": true,
+    "result": "ready-for-owner-review",
+    "expectedReady": true,
+    "actualReady": true,
+    "passed": true,
+    "fields": [
+      {
+        "owner": "camera_variation",
+        "leaf": "aspect_ratio",
+        "ownerRevision": 9,
+        "libraryId": "camera_variation",
+        "libraryRevision": 3,
+        "libraryDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "value": "R02"
+      }
+    ]
+  },
+  {
+    "case": "confirm-single 混入两个已映射 owner",
+    "schemaValid": true,
+    "result": "ready-for-owner-review",
+    "expectedReady": false,
+    "actualReady": true,
+    "passed": false,
+    "fields": [
+      {
+        "owner": "camera_variation",
+        "leaf": "aspect_ratio",
+        "ownerRevision": 9,
+        "libraryId": "camera_variation",
+        "libraryRevision": 3,
+        "libraryDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "value": "R02"
+      },
+      {
+        "owner": "lighting",
+        "leaf": "CR",
+        "ownerRevision": 9,
+        "libraryId": "lighting",
+        "libraryRevision": 3,
+        "libraryDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "value": "CR02"
+      }
+    ]
+  },
+  {
+    "case": "confirm-single 没有任何字段",
+    "schemaValid": false,
+    "result": "schema-denied",
+    "expectedReady": false,
+    "actualReady": false,
+    "passed": true,
+    "fields": []
+  },
+  {
+    "case": "同一目标叶键有两份不一致拟值",
+    "schemaValid": true,
+    "result": "ready-for-owner-review",
+    "expectedReady": false,
+    "actualReady": true,
+    "passed": false,
+    "fields": [
+      {
+        "owner": "camera_variation",
+        "leaf": "aspect_ratio",
+        "ownerRevision": 9,
+        "libraryId": "camera_variation",
+        "libraryRevision": 3,
+        "libraryDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "value": "R02"
+      },
+      {
+        "owner": "camera_variation",
+        "leaf": "aspect_ratio",
+        "ownerRevision": 9,
+        "libraryId": "camera_variation",
+        "libraryRevision": 3,
+        "libraryDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "value": "R03"
+      }
+    ]
+  },
+  {
+    "case": "镜头 owner 搭配另一库身份",
+    "schemaValid": true,
+    "result": "ready-for-owner-review",
+    "expectedReady": false,
+    "actualReady": true,
+    "passed": false,
+    "fields": [
+      {
+        "owner": "camera_variation",
+        "leaf": "aspect_ratio",
+        "ownerRevision": 9,
+        "libraryId": "lighting",
+        "libraryRevision": 3,
+        "libraryDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "value": "R02"
+      }
+    ]
+  },
+  {
+    "case": "原上下文代次失效",
+    "schemaValid": true,
+    "result": "stale-target",
+    "expectedReady": false,
+    "actualReady": false,
+    "passed": true,
+    "fields": [
+      {
+        "owner": "camera_variation",
+        "leaf": "aspect_ratio",
+        "ownerRevision": 9,
+        "libraryId": "camera_variation",
+        "libraryRevision": 3,
+        "libraryDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "value": "R02"
+      }
+    ]
+  }
+]

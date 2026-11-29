@@ -1,0 +1,244 @@
+TAP version 13
+# Subtest: 批准包里的工具请求保持封闭，人工预览与生成操作不进入注册表
+ok 1 - 批准包里的工具请求保持封闭，人工预览与生成操作不进入注册表
+  ---
+  duration_ms: 0.8061
+  type: 'test'
+  ...
+# Subtest: 双入口的纯读建议和预览不建账，明确确认和撤销只接受原稿/会话与原号
+ok 2 - 双入口的纯读建议和预览不建账，明确确认和撤销只接受原稿/会话与原号
+  ---
+  duration_ms: 24.4852
+  type: 'test'
+  ...
+# Subtest: 撤权和切稿使人工确认失效；再次读取同名稿及历史原号不会透露原稿
+ok 3 - 撤权和切稿使人工确认失效；再次读取同名稿及历史原号不会透露原稿
+  ---
+  duration_ms: 3.9407
+  type: 'test'
+  ...
+# Subtest: 同一角色会话收窄段授权后不能读或撤销上次授权的采用
+ok 4 - 同一角色会话收窄段授权后不能读或撤销上次授权的采用
+  ---
+  duration_ms: 2.8093
+  type: 'test'
+  ...
+# Subtest: 另一窗口修改同一段后，已授权旧会话即使猜到新修订也不能读取新正文或准备确认
+ok 5 - 另一窗口修改同一段后，已授权旧会话即使猜到新修订也不能读取新正文或准备确认
+  ---
+  duration_ms: 3.3458
+  type: 'test'
+  ...
+# Subtest: 原导演授权在其他窗口改稿后仅可查询同号结果摘要
+ok 6 - 原导演授权在其他窗口改稿后仅可查询同号结果摘要
+  ---
+  duration_ms: 2.4554
+  type: 'test'
+  ...
+# Subtest: 按段区分目录与正文授权，锁、手改、排除不可由建议替换
+ok 7 - 按段区分目录与正文授权，锁、手改、排除不可由建议替换
+  ---
+  duration_ms: 1.5574
+  type: 'test'
+  ...
+# Subtest: 原导演能力表、受限工具与本地对话只使用本次获准段，撤权即时失效
+ok 8 - 原导演能力表、受限工具与本地对话只使用本次获准段，撤权即时失效
+  ---
+  duration_ms: 6.8955
+  type: 'test'
+  ...
+# Subtest: 专业字段同源与异源合流，撤下一项、撤到零、同级冲突及保护优先
+ok 9 - 专业字段同源与异源合流，撤下一项、撤到零、同级冲突及保护优先
+  ---
+  duration_ms: 1.5244
+  type: 'test'
+  ...
+# Subtest: 同值不能跨镜、跨稿、跨灯或借未确认回执
+ok 10 - 同值不能跨镜、跨稿、跨灯或借未确认回执
+  ---
+  duration_ms: 0.4893
+  type: 'test'
+  ...
+# Subtest: CR02 长短稿从同一选项投影；改文、旧自由块及局改不反解
+ok 11 - CR02 长短稿从同一选项投影；改文、旧自由块及局改不反解
+  ---
+  duration_ms: 2.6038
+  type: 'test'
+  ...
+# Subtest: 原库画幅保留原生路由、单灯稳定实例和关闭层
+ok 12 - 原库画幅保留原生路由、单灯稳定实例和关闭层
+  ---
+  duration_ms: 1.4179
+  type: 'test'
+  ...
+# Subtest: 单叶手改保全完整/精简原包装；锁、多项、补充及破损包装分开拒绝
+ok 13 - 单叶手改保全完整/精简原包装；锁、多项、补充及破损包装分开拒绝
+  ---
+  duration_ms: 1.7809
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 skin_surface
+ok 14 - 配置器实际采用块 skin_surface
+  ---
+  duration_ms: 0.6006
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 image_quality
+ok 15 - 配置器实际采用块 image_quality
+  ---
+  duration_ms: 1.2161
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 female_body
+ok 16 - 配置器实际采用块 female_body
+  ---
+  duration_ms: 0.5423
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 photographic_color
+ok 17 - 配置器实际采用块 photographic_color
+  ---
+  duration_ms: 1.1399
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 makeup_styling
+ok 18 - 配置器实际采用块 makeup_styling
+  ---
+  duration_ms: 0.38
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 face_morphology
+ok 19 - 配置器实际采用块 face_morphology
+  ---
+  duration_ms: 0.6724
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 pose_expression
+ok 20 - 配置器实际采用块 pose_expression
+  ---
+  duration_ms: 1.0562
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 wardrobe_styling
+ok 21 - 配置器实际采用块 wardrobe_styling
+  ---
+  duration_ms: 1.1993
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 scene_styling
+ok 22 - 配置器实际采用块 scene_styling
+  ---
+  duration_ms: 0.6666
+  type: 'test'
+  ...
+# Subtest: 配置器实际采用块 visual_effects
+ok 23 - 配置器实际采用块 visual_effects
+  ---
+  duration_ms: 0.803
+  type: 'test'
+  ...
+# Subtest: 背景丝印只显示所选区；艺术整人物须走原授权
+ok 24 - 背景丝印只显示所选区；艺术整人物须走原授权
+  ---
+  duration_ms: 6.8688
+  type: 'test'
+  ...
+# Subtest: 图像处理数值与已采用色板保留各自用途
+ok 25 - 图像处理数值与已采用色板保留各自用途
+  ---
+  duration_ms: 2.0652
+  type: 'test'
+  ...
+# Subtest: G-01 catalogue filters denied rows before matching names and counting either page
+ok 26 - G-01 catalogue filters denied rows before matching names and counting either page
+  ---
+  duration_ms: 21.4678
+  type: 'test'
+  ...
+# Subtest: G-01 detail treats expired, missing, scope-only and reference-only assets like unknown IDs
+ok 27 - G-01 detail treats expired, missing, scope-only and reference-only assets like unknown IDs
+  ---
+  duration_ms: 8.6619
+  type: 'test'
+  ...
+# Subtest: G-01 repeats live checks when the same session loses a permission or its recorded source
+ok 28 - G-01 repeats live checks when the same session loses a permission or its recorded source
+  ---
+  duration_ms: 3.9585
+  type: 'test'
+  ...
+# Subtest: G-01 revalidates a look-ahead match and detail before returning them
+ok 29 - G-01 revalidates a look-ahead match and detail before returning them
+  ---
+  duration_ms: 8.0022
+  type: 'test'
+  ...
+# Subtest: G-01 compares exact source bytes when permission binds a content revision
+ok 30 - G-01 compares exact source bytes when permission binds a content revision
+  ---
+  duration_ms: 1.8557
+  type: 'test'
+  ...
+# Subtest: G-01 local synthetic frames fail as a whole when an earlier exact row becomes unusable
+ok 31 - G-01 local synthetic frames fail as a whole when an earlier exact row becomes unusable
+  ---
+  duration_ms: 2.3965
+  type: 'test'
+  ...
+# Subtest: G-01 first ordinary page stops scanning after one bounded batch and opens no image or rights transaction
+ok 32 - G-01 first ordinary page stops scanning after one bounded batch and opens no image or rights transaction
+  ---
+  duration_ms: 8.1026
+  type: 'test'
+  ...
+# Subtest: P04-01/02 B03-01/02/03 and B11-03 mix read uses only original read-only tables, groups provenance and reports unresolved fields
+ok 33 - P04-01/02 B03-01/02/03 and B11-03 mix read uses only original read-only tables, groups provenance and reports unresolved fields
+  ---
+  duration_ms: 23.5322
+  type: 'test'
+  ...
+# Subtest: P04-03 B04-01 B05-02 B06-01 scopes locks, stable light instances, saved recipe material and linked source
+ok 34 - P04-03 B04-01 B05-02 B06-01 scopes locks, stable light instances, saved recipe material and linked source
+  ---
+  duration_ms: 20.5103
+  type: 'test'
+  ...
+# Subtest: P04-04 / B11-04 the isolated mix hands exact selected fields to the existing trusted adoption, CAS, receipt and undo
+ok 35 - P04-04 / B11-04 the isolated mix hands exact selected fields to the existing trusted adoption, CAS, receipt and undo
+  ---
+  duration_ms: 12.2414
+  type: 'test'
+  ...
+# Subtest: single-file round trip preserves missing and stale palettes as read-only until explicitly adopted
+ok 36 - single-file round trip preserves missing and stale palettes as read-only until explicitly adopted
+  ---
+  duration_ms: 13.7857
+  type: 'test'
+  ...
+# Subtest: read-only fallback never bypasses size, file format, module selection or palette content validation
+ok 37 - read-only fallback never bypasses size, file format, module selection or palette content validation
+  ---
+  duration_ms: 5.974
+  type: 'test'
+  ...
+# Subtest: valid 33-cube photography plans round trip with bounded JSON and can still read previous indented exports
+ok 38 - valid 33-cube photography plans round trip with bounded JSON and can still read previous indented exports
+  ---
+  duration_ms: 313.8686
+  type: 'test'
+  ...
+# Subtest: historical single-template JSON retains exact frozen text and palette for read-only review
+ok 39 - historical single-template JSON retains exact frozen text and palette for read-only review
+  ---
+  duration_ms: 11.3224
+  type: 'test'
+  ...
+1..39
+# tests 39
+# suites 0
+# pass 39
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2832.3303
