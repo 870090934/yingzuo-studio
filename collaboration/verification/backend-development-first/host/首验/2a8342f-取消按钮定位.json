@@ -1,0 +1,47 @@
+{
+  "candidate": "2a8342f53697722e11beb3fc2009a964b4d26052",
+  "workerDigest": "879322b7a431d98514f33b06fbab023380ca65ecf90cbfd604e332c01f8c5e3f",
+  "uiDigest": "7617b992d96b4599ab3797da42c4da89a341eceae6ab275b46cde0d2be1a8de5",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "professionalGroup": {
+      "changes": [
+        [
+          "camera_variation",
+          "aspect_ratio",
+          [
+            "R02"
+          ]
+        ],
+        [
+          "lighting",
+          "CR",
+          [
+            "CR03"
+          ]
+        ]
+      ],
+      "conflict": {
+        "state": "rejected",
+        "reason": "STALE"
+      },
+      "ledgerOperations": [
+        "9e9374b4-1e4e-4181-b4e9-95996be22ba9",
+        "e699a58d-286c-4d05-96f1-002d3379b692"
+      ],
+      "reloadCheckOnly": true
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "failure": {
+    "message": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog').last().getByRole('button', { name: '取消', exact: true }).first()\u001b[22m\n",
+    "stack": [
+      "Call log:",
+      "\u001b[2m  - waiting for getByRole('dialog').last().getByRole('button', { name: '取消', exact: true }).first()\u001b[22m",
+      "",
+      "    at verify (D:\\YingzuoStudio\\worktrees\\yingzuo-backend-host-development\\collaboration\\verification\\backend-development-first\\host\\工作台复验.mjs:73:29)"
+    ]
+  }
+}

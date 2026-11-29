@@ -1,0 +1,77 @@
+{
+  "candidate": "495c3ad8cf50d626653e56828368a68df7ba3966",
+  "workerDigest": "879322b7a431d98514f33b06fbab023380ca65ecf90cbfd604e332c01f8c5e3f",
+  "uiDigest": "7617b992d96b4599ab3797da42c4da89a341eceae6ab275b46cde0d2be1a8de5",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "professionalGroup": {
+      "changes": [
+        [
+          "camera_variation",
+          "aspect_ratio",
+          [
+            "R02"
+          ]
+        ],
+        [
+          "lighting",
+          "CR",
+          [
+            "CR03"
+          ]
+        ]
+      ],
+      "conflict": {
+        "state": "rejected",
+        "reason": "STALE"
+      },
+      "ledgerOperations": [
+        "060102a6-53e8-4475-bcdd-aac2667acc7b",
+        "7018381c-c4bf-47c9-bfa2-b189bc427529"
+      ],
+      "reloadCheckOnly": true
+    },
+    "directorSuggestion": {
+      "selectedField": "lighting/CR",
+      "ownerPreview": true,
+      "selectedCount": 1,
+      "cancelled": true
+    },
+    "preparation": {
+      "receipt": {
+        "operationId": "native-disabled-test",
+        "previewDigest": "cad3d723368ad324983ec0ff8b7d8f1539a1bb21537f432386e8e7dd2e696bf2",
+        "jobIds": [
+          "7619f1b2-86b2-4479-9ffa-1314cad03f6a"
+        ]
+      },
+      "variables": [
+        {
+          "key": "n",
+          "type": "integer",
+          "required": true,
+          "value": 0,
+          "from": "explicit"
+        },
+        {
+          "key": "flag",
+          "type": "boolean",
+          "required": true,
+          "value": false,
+          "from": "explicit"
+        }
+      ],
+      "sourceCount": 1,
+      "outputs": [
+        {
+          "port": "result",
+          "type": "prompt"
+        }
+      ],
+      "nativePermission": false
+    }
+  },
+  "chromium": "148.0.7778.96"
+}

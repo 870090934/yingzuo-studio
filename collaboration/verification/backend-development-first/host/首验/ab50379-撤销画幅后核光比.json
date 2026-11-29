@@ -1,0 +1,47 @@
+{
+  "candidate": "ab5037954b99cff94a1f8b28e1fcc303bad484e2",
+  "workerDigest": "1f56a5801c12f1e3c87a526b267b0635fa29641e986be3e955fca626b1a5c51e",
+  "uiDigest": "482bcc5542f3540ba4246e4d485ca5efecd2629811eb207c9866a2f6b1064b86",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "professionalGroup": {
+      "changes": [
+        [
+          "camera_variation",
+          "aspect_ratio",
+          [
+            "R03"
+          ]
+        ],
+        [
+          "lighting",
+          "CR",
+          [
+            "CR03"
+          ]
+        ]
+      ],
+      "conflict": {
+        "state": "rejected",
+        "reason": "STALE"
+      },
+      "ledgerOperations": [
+        "175291c6-c5f2-47c5-b54a-bec1f605573f",
+        "71a7f12b-c8e3-4dfa-ab7a-2c7ab5be57d1"
+      ],
+      "reloadCheckOnly": true
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "failure": {
+    "message": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.workbench-creative-agent').locator('details').filter({ has: locator('summary').filter({ hasText: /^核对导演建议$/ }) }).last().getByRole('button', { name: '预检所选差异', exact: true }).first()\u001b[22m\n",
+    "stack": [
+      "Call log:",
+      "\u001b[2m  - waiting for locator('.workbench-creative-agent').locator('details').filter({ has: locator('summary').filter({ hasText: /^核对导演建议$/ }) }).last().getByRole('button', { name: '预检所选差异', exact: true }).first()\u001b[22m",
+      "",
+      "    at verify (D:\\YingzuoStudio\\worktrees\\yingzuo-backend-host-development\\collaboration\\verification\\backend-development-first\\host\\工作台复验.mjs:74:33)"
+    ]
+  }
+}

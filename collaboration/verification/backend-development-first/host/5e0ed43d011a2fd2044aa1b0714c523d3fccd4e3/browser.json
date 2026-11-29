@@ -1,0 +1,85 @@
+{
+  "candidate": "5e0ed43d011a2fd2044aa1b0714c523d3fccd4e3",
+  "workerDigest": "2418ef060d2cf2770a6315997da51101546f52bfe225f2f014ca5b51948bfcd8",
+  "uiDigest": "3c80a8aeee1434d99dcdf067479ddb1182e297c87b115fb2e64ab31fedea30a9",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "professionalGroup": {
+      "explicitResolution": "R02",
+      "unmappedDenied": true,
+      "outputRatio": {
+        "before": "1:1",
+        "after": "3:4"
+      },
+      "restoredField": [],
+      "restoredOutputRatio": "1:1",
+      "changes": [
+        [
+          "camera_variation",
+          "aspect_ratio",
+          [
+            "R02"
+          ]
+        ],
+        [
+          "lighting",
+          "CR",
+          [
+            "CR03"
+          ]
+        ]
+      ],
+      "conflict": {
+        "state": "rejected",
+        "reason": "STALE"
+      },
+      "ledgerOperations": [
+        "8e97545e-5bf8-4748-aa06-a1dd85705857",
+        "8fa1e097-e1e0-4bd4-83d2-3c074e7a7cda"
+      ],
+      "reloadCheckOnly": true
+    },
+    "directorSuggestion": {
+      "selectedField": "camera_variation/aspect_ratio",
+      "ownerPreview": true,
+      "selectedCount": 1,
+      "cancelled": true
+    },
+    "preparation": {
+      "receipt": {
+        "operationId": "native-disabled-test",
+        "previewDigest": "377dad09607b60a06b2a0ab223f10ac5bcfb0170d8da17a6d6b1a061025fab2c",
+        "jobIds": [
+          "0dd44cd7-b884-4e60-8487-2109ca9ce01f"
+        ]
+      },
+      "variables": [
+        {
+          "key": "n",
+          "type": "integer",
+          "required": true,
+          "value": 0,
+          "from": "explicit"
+        },
+        {
+          "key": "flag",
+          "type": "boolean",
+          "required": true,
+          "value": false,
+          "from": "explicit"
+        }
+      ],
+      "sourceCount": 1,
+      "outputs": [
+        {
+          "port": "result",
+          "type": "prompt"
+        }
+      ],
+      "nativePermission": false
+    }
+  },
+  "chromium": "148.0.7778.96"
+}
