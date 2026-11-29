@@ -1,3 +1,4 @@
+import {directorSuggestionAreas,directorSuggestionInstructions} from './suggestion-areas.ts';
 import type {ReadRequests} from '../global-agent';
 import {buildProfessionalSystemPrompt,type ProfessionalPromptSelection} from './index.ts';
 import rolePackage from './role-package.json' with {type:'json'};
@@ -68,7 +69,7 @@ const workflows = {
   },
   review:{
     facets:[],
-    instructions:'逐项说明来源、实际可见证据、另一种解释及核对办法。对应真实 owner、作用对象、原值和拟值。原值缺失保留未知；单个光比选项不能决定某盏灯的软硬。分面或路由缺失时返回文字建议与限制。',
+    instructions:'逐项说明来源、实际可见证据、另一种解释及核对办法。对应真实 owner、作用对象、原值和拟值。当前纯文字咨询无图像输入；用户描述标 user-stated，预期差异标 conditional，不填 visible。缺失图像列入 unknowns。若需评片，列出要看的同一局部、对照条件及能推翻判断的现象。原值缺失保留未知；单个光比选项不能决定某盏灯的软硬。分面或路由缺失时返回文字建议与限制。',
   },
 } as const;
 
@@ -96,7 +97,7 @@ export function getDirectorDraftGuidance(availableOps: readonly string[]) {
 
 export const directorProfessionalContract = {
   contractVersion:'1.0.0',roleId:director.id,roleVersion:director.version,
-  workflow:workflows,tools,
+  workflow:workflows,tools,suggestionAreas:directorSuggestionAreas,
   knowledge:facets.map(({domain,libraries,scope,guidance,path,anchor})=>({domain,libraries,scope,guidance,path,anchor})),
   specialOwners:[
     {domain:'摄影风格',owner:'portrait_look',read:'discovery-only',guidance:'从原 Look 界面核已选修订和可采用模块。目录名称不能证明已采用。'},
@@ -137,7 +138,7 @@ export function buildDirectorAdvisoryInstructions(workflow:DirectorWorkflow,sele
   if(!Object.hasOwn(workflows,workflow))throw new Error('未登记的导演工作流程');
   const task=workflows[workflow];
   const prompt=buildProfessionalSystemPrompt({facets:selection.facets??task.facets,reviewCaseIds:selection.reviewCaseIds});
-  return [prompt,task.instructions,
+  return [prompt,task.instructions,directorSuggestionInstructions(),
     '结构化建议按岗位 output.schema 写 status、advice、observations、suggestions、unknowns。区分可见、用户指定和条件假设。凭证、操作号和模型就绪以原宿主实证为准。',
   ].join('\n\n');
 }

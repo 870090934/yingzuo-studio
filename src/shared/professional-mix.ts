@@ -1,4 +1,5 @@
-import {blank,effective,preview,type Choice,type Fields,type Library} from './configurator';
+import {blank,effective,layerContributes,preview,type Choice,type Fields,type Library} from './configurator';
+import {describeProfessionalField} from './professional-directory';
 import {draftSignature} from './draft-comparison';
 import type {AgentPlan,Edit,MappedOwner,TransactionPreview} from './global-agent-g2';
 import type {ParameterBlock} from './parameter-blocks';
@@ -44,6 +45,7 @@ export interface ProfessionalMixRow {
  status:ProfessionalMixStatus;
  selectedOption?:string;
  ownerVersion?:number;
+ libraryVersion?:string;
  lockReason?:'owner'|'policy';
  derived?:'workbench-ratio';
 }
@@ -55,7 +57,7 @@ export interface ProfessionalMixReview {
 }
 export type ProfessionalMixHandoff={source:{id:string;version:number};edits:Edit[]};
 export type BoundProfessionalMixHandoff=ProfessionalMixHandoff&{expectedDraftRevision:number;creationKey:string;ownerVersions:Record<string,number>;
- observed:Record<string,{before:readonly string[];editorBefore:readonly string[]}>};
+ observed:Record<string,{before:readonly string[];editorBefore:readonly string[];libraryVersion:string}>};
 export const professionalMixReviewOperation='professionalMix.review' as const;
 export interface ProfessionalMixRequest {
  sources:ProfessionalMixSource[];
@@ -77,10 +79,10 @@ const supported:Record<MappedOwner,readonly string[]>={camera_variation:['aspect
 const compare=(a:string,b:string)=>a<b?-1:a>b?1:0;
 export const professionalMixKey=(target:ProfessionalMixTarget)=>[target.owner,target.instanceId,target.field].filter(Boolean).join('/');
 const same=(a:unknown,b:unknown)=>draftSignature(a)===draftSignature(b);
-function fieldAt(choice:Choice|undefined,target:ProfessionalMixTarget):Fields|undefined{
- if(!target.instanceId)return choice;
- const matches=choice?.layers?.filter(layer=>layer.instanceId===target.instanceId);
- return matches?.length===1&&matches[0].enabled&&matches[0].selections.LS?.length?matches[0]:undefined;
+function fieldAt(library:Library,choice:Choice|undefined,target:ProfessionalMixTarget):Fields|undefined{
+ if(!choice||!target.instanceId)return choice;
+ const matches=choice.layers?.filter(layer=>layer.instanceId===target.instanceId);
+ return matches?.length===1&&layerContributes(library,choice,matches[0])&&matches[0].selections.LS?.length?matches[0]:undefined;
 }
 function canMap(target:ProfessionalMixTarget){
  return Object.hasOwn(supported,target.owner)&&supported[target.owner as MappedOwner].includes(target.field)&&
@@ -126,7 +128,7 @@ export function reviewProfessionalMix(context:ProfessionalMixContext,resolutions
    add(module.choice);
    const repeated=new Set(layerIds).size!==layerIds.length;
    if(layers.some(layer=>layer.enabled)&&(!layers.every(layer=>layer.instanceId)||repeated))note(ref.id,'ambiguous-layer');
-   for(const layer of layers)if(layer.enabled&&layer.instanceId&&layerIds.filter(id=>id===layer.instanceId).length===1)
+   for(const layer of layers)if(layerContributes(photographyLibraries[module.id],module.choice,layer)&&layer.selections.LS?.length&&layer.instanceId&&layerIds.filter(id=>id===layer.instanceId).length===1)
     add(layer,layer.instanceId);
    if(module.choice.supplement||module.choice.adoptedPalette||module.choice.gradingRecipe)note(ref.id,'unmapped-target');
   }
@@ -136,24 +138,25 @@ export function reviewProfessionalMix(context:ProfessionalMixContext,resolutions
   const owner=context.owners.get(target.owner);
   const library=owner?.library??photographyLibraries[target.owner];
   const variable=library?.variables.find(item=>item.id===target.field);
-  const active=context.scope.kind==='workbench'?fieldAt(owner?.current,target):undefined;
-  const editor=context.scope.kind==='workbench'?fieldAt(owner?.editor,target):undefined;
+  const definition=library&&describeProfessionalField(library,target.field);
+  const active=context.scope.kind==='workbench'?owner&&fieldAt(owner.library,owner.current,target):undefined;
+  const editor=context.scope.kind==='workbench'?owner&&fieldAt(owner.library,owner.editor,target):undefined;
   const current=active&&owner?effective(owner.library,active)[target.field]??[]:undefined;
   const editorValue=editor&&owner?effective(owner.library,editor)[target.field]??[]:undefined;
   const options=[...choices].map(([id,sources])=>({id,label:variable?.options.find(option=>option.id===id)?.name??id,sources}));
   const selectedOption=options.length===1?options[0].id:options.find(option=>option.id===resolutions[key])?.id;
   let status:ProfessionalMixStatus='available';
   let lockReason:ProfessionalMixRow['lockReason'];
-  if(context.scope.kind!=='workbench'||owner&&!owner.compatible||!variable||variable.selection_type!=='single'||
-     options.some(option=>!variable.options.some(known=>known.id===option.id)))status='unmapped';
+  if(context.scope.kind!=='workbench'||owner&&!owner.compatible||!definition||definition.selection!=='single'||
+     options.some(option=>!definition.optionIds.includes(option.id)))status='unmapped';
   else if(!active||!editor||!owner)status='unknown';
-  else if(owner.locks.includes(target.field)||variable.parent_variable&&owner.locks.includes(variable.parent_variable)){status='locked';lockReason='owner';}
+  else if(owner.locks.includes(target.field)||definition.parent&&owner.locks.includes(definition.parent)){status='locked';lockReason='owner';}
   else if(active.custom_values[target.field]||editor.custom_values[target.field]||active.colors?.[target.field]||editor.colors?.[target.field])status='manual';
   else if(!selectedOption)status='conflict';
   else if(same(current,[selectedOption])&&same(editorValue,[selectedOption]))status='same';
   else if(context.policy==='locked'){status='locked';lockReason='policy';}
   return {key,target,label:variable?.name??target.field,current,editor:editorValue,options,status,selectedOption,
-   ownerVersion:owner?.version,lockReason,...(target.field==='aspect_ratio'?{derived:'workbench-ratio' as const}:{})};
+   ownerVersion:owner?.version,libraryVersion:definition?.libraryVersion,lockReason,...(target.field==='aspect_ratio'?{derived:'workbench-ratio' as const}:{})};
  });
  diagnostics.sort((a,b)=>compare(a.sourceId,b.sourceId)||compare(a.reason,b.reason));
  return {revision:context.revision,scope:context.scope,rows,diagnostics};
@@ -195,7 +198,7 @@ export function assertProfessionalMixPreview(handoff:BoundProfessionalMixHandoff
     !preview.creationKey||preview.creationKey!==handoff.creationKey||
     preview.draftRevision!==handoff.expectedDraftRevision||preview.rows.length!==handoff.edits.length||
     handoff.edits.some(edit=>!preview.rows.some(row=>row.id===edit.id&&row.owner===edit.owner&&row.ownerRevision===handoff.ownerVersions[edit.owner]&&
-     row.field===edit.field&&row.instanceId===edit.instanceId&&row.optionId===edit.optionId&&
+     row.libraryVersion===handoff.observed[edit.id]?.libraryVersion&&row.field===edit.field&&row.instanceId===edit.instanceId&&row.optionId===edit.optionId&&
      same(row.before,handoff.observed[edit.id]?.before)&&same(row.editorBefore,handoff.observed[edit.id]?.editorBefore))))
   throw Error('草稿或采用范围已变化，请重新预览');
 }
