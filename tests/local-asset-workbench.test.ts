@@ -11,6 +11,7 @@ import type {CharacterMediaMutation} from '../src/shared/character-media';
 import {DEFAULT_PREFS,DEFAULT_TEMPLATES} from '../src/shared/defaults';
 import type {TemplateCoverTarget} from '../src/shared/registered-media';
 import type {Asset,CharacterCard,Creation,Snapshot} from '../src/shared/types';
+import {historyIdentity} from '../src/shared/history-media';
 
 const template=DEFAULT_TEMPLATES.find(item=>item.kind==='body')!;
 const target:TemplateCoverTarget={id:template.id,kind:'body',version:template.version};
@@ -143,6 +144,11 @@ test('P11 transactional closure protects real new relations and preserves valid 
 
 test('P07 reopens exact historical relations and rechecks revoked classified preview without leaking other uses',async t=>{
  const {db,peer,call}=await makeStore(t);
+ assert.equal(historyIdentity({}).label,'人物选图未记录');
+ const frozen={cardId:'old',name:'旧人物',description:'',referenceIds:['one']};
+ assert.equal(historyIdentity({identity:frozen,inputs:{...DEFAULT_PREFS.quick.inputs!,identity:false}}).label,'本次明确排除人物');
+ assert.equal(historyIdentity({identity:{...frozen,referenceIds:[]}}).label,'归档人物选图为空');
+ assert.deepEqual(historyIdentity({identity:frozen}),{label:'旧人物',retained:true,versionId:undefined,count:1});
  const source=figure('source'),sameName=figure('same-name'),parent=figure('parent'),work=figure('work');
  for(const item of [source,sameName,{...parent,creationId:'p'},{...work,creationId:'w'}])await db.saveAsset(item);
  const material:CategoryMaterial={outputId:'out',outputRevision:1,outputSetId:'set',track:'image',categoryId:'makeup',
