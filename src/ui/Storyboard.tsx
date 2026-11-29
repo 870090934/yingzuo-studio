@@ -5,6 +5,7 @@ import {newStoryboard,storyboardPresets} from '../shared/storyboard-presets';
 import {Field,AssetImage} from './common';
 import {jobStatusNames} from './jobDetails';
 import {StoryboardSharedTools} from './StoryboardSharedTools';
+import {SeriesExportControl} from './SeriesExportControl';
 
 type Props={
  value?:StoryboardPlan;
@@ -127,6 +128,8 @@ export function StoryboardEditor({value:plan,onChange,onPreview,onShoot,onShootS
     {plan&&undo?.id===plan.id&&undo.revision+1===plan.revision&&
      <button type="button" className="button small" disabled={disabled} onClick={()=>{onChange({...undo,revision:plan.revision+1});setUndo(undefined);}}>撤销上一步</button>}
    {plan&&<button type="button" className="button small" onClick={saveFile}>导出分镜方案</button>}
+   {plan&&location.protocol==='chrome-extension:'&&new URLSearchParams(location.search).get('standalone')==='1'&&
+    <SeriesExportControl plan={plan} shotIds={runIds} disabled={disabled}/>}
     <button type="button" className="button small" disabled={disabled} onClick={()=>file.current?.click()}>打开分镜方案</button>
     <input ref={file} type="file" accept=".json,application/json" hidden onChange={e=>{const input=e.target.files?.[0];e.target.value='';if(input)void importFile(input);}}/>
    </div>
