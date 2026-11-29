@@ -20,6 +20,7 @@ import {artApprovalKey,artChoices,artContextIssue,artNeedsApproval,artTargetLabe
 import {ArtStyleEditor} from './ArtStyleEditor';
 import {WARDROBE_ID} from '../shared/wardrobe';
 import type {DragEvent} from 'react';
+import {ProfessionalTrialPreview,type ProfessionalTrialVisit} from './experience/ProfessionalTrialPreview';
 import {ExperienceSearch,ExperienceNotices,ExperienceEditor,ExperienceWorks,ExperienceLibraries,ExperienceShell,type ExperienceCommand,type ExperienceShellProps,type ExperienceTheme} from './experience';
 import {experienceLayoutPreferences,readGenerationShortcut,readDisplayTheme,saveDisplayPreference} from './experience-display';
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
@@ -97,6 +98,7 @@ function baseReferences(state:AppState,mode:Mode,quick=false):string[]{const inp
 export function App(){return <ImagePreviewProvider><Workbench/></ImagePreviewProvider>;}
 function Workbench(){
  const [directAdoption,setDirectAdoption]=useState<{target:Template;draft:WorkbenchDraft}>();
+ const [professionalTrial,setProfessionalTrial]=useState<(ProfessionalTrialVisit&{origin:HTMLElement})>();
  const [pageEntry,setPageEntry]=useState<ExperienceShellProps['pageEntry']>();
  const [experienceAsset,setExperienceAsset]=useState<string>();
  const [generationShortcut,setGenerationShortcut]=useState(readGenerationShortcut);
@@ -725,6 +727,11 @@ function Workbench(){
   currentCard?.activeVersionId,currentCard?.updatedAt,selectedRecipe?.version,controlsRef.current,
   state.lookGeneration,requirementsKey,state.prefs.evolink,state.prefs.generationExtraPrompt,state.prefs.paletteMode]);
 
+ function returnToProfessionalLibrary(){
+  if(!professionalTrial)return;
+  setPageEntry({page:'libraries',intent:'browse',focusOnEntry:professionalTrial.origin});
+  setProfessionalTrial(undefined);
+ }
  function openPickerPage(page:'characters'|'assets'){
   if(!experienceWindow){setDialog(page==='characters'?{kind:'characters'}:{kind:'assets',select:true});return;}
   if(page==='assets')setExperienceAsset(undefined);
@@ -941,7 +948,8 @@ function Workbench(){
     queue={<Queue key={queueFilter} initialFilter={queueFilter} state={state} notify={notify} onAsset={openAsset} onPrompt={loadPrompt} onJob={openJob}/>}/>}),
   }}
   pages={{
-   libraries:context=><ExperienceLibraries onOpen={openParameters} onPortraitLook={()=>setDialog({kind:'portrait-look'})}
+   libraries:context=><ExperienceLibraries onOpen={openParameters}
+     onTrial={(target,origin)=>{setProfessionalTrial({target,contextKey:agentContextKey,origin});context.returnToWorkbench();}} onPortraitLook={()=>setDialog({kind:'portrait-look'})}
      onTemplates={()=>setDialog({kind:'templates'})} onReturn={context.returnToWorkbench} unavailableReason={pending}/>,
    characters:context=><><button type="button" className="button" onClick={context.returnToWorkbench}>返回工作台</button>
     <Characters state={state} notify={notify} onClose={context.returnToWorkbench}
@@ -1013,6 +1021,9 @@ function Workbench(){
    <button className="primary" disabled={!!busy||!reverseSample||reverseSource!==source?.id}
     onClick={()=>void submitProfessionalReverse(reverseSource)}>{busy==='professional-reverse'?'正在提交…':'开始反推'}</button>
   </div>
+ </Modal>}
+ {professionalTrial&&<Modal title="专业库试拍" onClose={returnToProfessionalLibrary}>
+  <ProfessionalTrialPreview visit={professionalTrial} contextKey={agentContextKey} onReturn={returnToProfessionalLibrary}/>
  </Modal>}
  {dialog&&<Modal key={dialog.kind==='portrait-look'?'portrait-look':'workbench'} title={dialog.kind==='target-draft'?'创作草稿':dialog.kind==='load-prompt'?'核对反推正文':dialog.kind==='search'?'搜索本机资料':dialog.kind==='notices'?'任务通知':dialog.kind==='api-config'?'API 快速配置':dialog.kind==='category-reverse'?'分类反推':dialog.kind==='prompt-budget'?'提示词与参考预算':dialog.kind==='storyboard'||dialog.kind==='series-source'||dialog.kind==='continue'&&dialog.startSeries?'拍一套 · 静态摄影分镜':dialog.kind==='portrait-look'?'人像风格预览':dialog.kind==='parameters'?(dialog.id===ART_STYLE_ID?'艺术表现':'提示词参数配置器'):dialog.kind==='structure'?'画面结构分析':dialog.kind==='extra-prompt'?'固定附加提示词':dialog.kind==='reference'?`添加${referenceLabels[dialog.slot]}`:dialog.kind==='characters'?'人物卡':dialog.kind==='templates'?'方案库':dialog.kind==='assets'?(dialog.view?'作品与创作记录':'资产库'):dialog.kind==='settings'?'工作台设置':dialog.kind==='queue'?'任务中心':dialog.kind==='job'?'任务详情':dialog.kind==='continue'?dialog.modify?'修改这张':'继续创作':'作品与创作记录'} wide={dialog.kind!=='queue'&&dialog.kind!=='extra-prompt'} onClose={()=>{if(dialog.kind==='series-source'||dialog.kind==='continue'&&dialog.startSeries)setDialog(dialog.back);else if((dialog.kind==='structure'||dialog.kind==='parameters')&&dialog.fromJob)openJob(dialog.fromJob.id,dialog.fromJob.fromQueue);else if(dialog.kind==='assets'&&dialog.view)setDialog({...dialog,view:undefined});else if(dialog.kind!=='extra-prompt'||busyRef.current!=='save-extra-prompt')setDialog(undefined);}}>
   {dialog.kind==='search'?<ExperienceSearch assets={state.assets} templates={state.templates} onAsset={openAsset}

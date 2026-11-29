@@ -124,7 +124,7 @@ export function ExperienceShell(props:ExperienceShellProps){
     if(!entryPage){observedEntry.current=undefined;return;}
     if(previous?.page===entryPage&&previous.intent===entryIntent&&previous.origin===entryOrigin)return;
     observedEntry.current={page:entryPage,intent:entryIntent,origin:entryOrigin};
-    movePage(entryPage);
+    movePage(entryPage,props.pageEntry?.focusOnEntry);
   },[entryPage,entryIntent,entryOrigin,movePage]);
 
   function maximize(region:WorkbenchRegion,trigger:HTMLElement){

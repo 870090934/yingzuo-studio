@@ -26,6 +26,8 @@ import {executionAdapter} from './p06-execution-adapter';
 import {readExecutionEvidence} from './p06-history';
 import {DraftTargets} from './draft-targets';
 import {DraftAdvisory} from './p06-advisory';
+import {professionalNavigationOperation} from '../shared/professional-navigation';
+import {professionalNavigationRequest} from './professional-navigation';
 import {directorWorkspaceRequest} from './director-workspace';
 import {directorWorkspaceOperation} from '../shared/director-workspace';
 import {createInstalledAgent,isTrustedAgentPage} from './installed-agent';
@@ -371,6 +373,10 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
    return {...result,editedCopies:await categoryOverall.listVersions(req.outputId)};
   }
   return result;
+ }
+ if(m.op===professionalNavigationOperation){
+  if(!isTrustedAgentPage(sender))throw Error('请从独立工作台读取专业目录');
+  return professionalNavigationRequest(store,m.request);
  }
  if(m.op===directorWorkspaceOperation){
   if(!isTrustedAgentPage(sender))throw Error('请从独立工作台操作导演项目');
