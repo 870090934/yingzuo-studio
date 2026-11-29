@@ -3,6 +3,7 @@ import type {DraftBinding,DraftPreview,DraftView} from '../shared/draft-target';
 import type {AdviceChange,AdviceDelta,AdviceSource} from '../shared/p06-advisory';
 import type {Discussion,ReadResult} from '../shared/global-agent';
 import {rpc} from './api';
+import {DirectorSuggestionReview} from './global-creative-agent/DirectorSuggestionReview';
 
 type Row={paragraphId:string;paragraphRevision:number;source:AdviceSource;layer:string;included:boolean;syncLock:boolean};
 type Guidance={instructions:string;tools:{op:string;description:string}[]};
@@ -72,6 +73,7 @@ export function DraftAdvisoryPanel({view,review:setReview,director}:{view:DraftV
  <label><input type="checkbox" disabled={!body} checked={body&&suggest} onChange={e=>setSuggest(e.target.checked)}/>允许建议和差异预览</label>
  <button onClick={()=>void run(authorize)}>授权当前稿与范围</button></>:<>
  <button onClick={()=>{close();setSession('');setGuidance(undefined);setAnswer('');setRows([]);setDeltas([]);setChanges([]);setReadText('');setParagraph('');review(undefined);}}>撤回本稿授权</button>
+ {suggest&&body&&<DirectorSuggestionReview sessionId={session} onDraft={review}/>}
  <details><summary>本次导演工具与权限</summary><p>{guidance?.instructions}</p></details>
  <label>本稿咨询问题<input value={question} onChange={e=>setQuestion(e.target.value)} maxLength={4000}/></label>
  <button disabled={!question.trim()} onClick={()=>void run(async verify=>{

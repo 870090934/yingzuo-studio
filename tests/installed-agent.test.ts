@@ -2,6 +2,8 @@ import 'fake-indexeddb/auto';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {createInstalledAgent,isTrustedAgentPage} from '../src/background/installed-agent';
+import {DraftAdvisory} from '../src/background/p06-advisory';
+import {DraftTargets} from '../src/background/draft-targets';
 import {Store} from '../src/background/store';
 import {createG2Fixture} from '../collaboration/verification/global-agent-g2-host/fixture';
 import {DEFAULT_TEMPLATES} from '../src/shared/defaults';
@@ -112,7 +114,7 @@ test('AG-02 versioned director lanes, scoped suggestions, explicit probe and sin
   probeReasoning:async model=>{calls.push('probe '+model);return true;},
   probeExecution:async()=>{calls.push('account');return true;},
   advice:async(_model,text,workflow)=>text==='bad'?{status:'execute'}:{
-    status:'advice',advice:workflow,observations:[],suggestions:[{target:'profession',change:'核对摄影参数',criterion:'参考当前方案'}],unknowns:['无图']},
+    status:'advice',advice:workflow,observations:[],suggestions:[{target:'profession',change:'核对摄影参数',criterion:'参考当前方案'},{target:'editor',change:'窗光下的人像',criterion:'核对本稿正文'}],unknowns:['无图']},
 
   ask:async(model,text)=>{calls.push(model+' '+text);return '合成建议';}
  });
@@ -169,6 +171,25 @@ test('AG-02 versioned director lanes, scoped suggestions, explicit probe and sin
    const bound=await review({...id,fieldId:selected.id});
    assert.equal(bound.review.state,'owner-preview');
    assert.equal(bound.review.differences.length,1);
+   const targets=new DraftTargets(store,async()=>(await store.get('meta',lookDraftId))!.value as Ledger);
+   const tools=new DraftAdvisory(targets),document=sender().documentId!;
+   const {draftId,scope,draftRevision}=await targets.create(crypto.randomUUID(),'合成空稿',{kind:'single'});
+   const binding={draftId,scope,draftRevision};
+   await targets.read(binding,document);
+   const authority=host.draftAuthority(opened.sessionId,sender());
+   const prepare=()=>host.handle({op:'agent.suggestions',sessionId:opened.sessionId,request:{...id,op:'prepareDraft',suggestionIndex:1,
+    draftSelection:{binding,paragraphId:null}}},sender(),tools) as Promise<any>;
+   assert.equal((await prepare()).ok,false);
+   await tools.grant(document,authority,binding,[],true,true);
+   const proposal=await prepare();assert.equal(proposal.ok,true);
+   assert.equal((await targets.read(binding,document)).draftRevision,0);
+   tools.revoke(document,opened.sessionId);
+   await assert.rejects(targets.confirm(binding,proposal.prepared.previewId,proposal.prepared.previewDigest,'old',document));
+   await tools.grant(document,authority,binding,[],true,true);
+   const fresh=await prepare();
+   const receipt=await targets.confirm(binding,fresh.prepared.previewId,fresh.prepared.previewDigest,'approved',document);
+   assert.equal(receipt.draftRevision,1);
+   assert.equal((await targets.read(binding,document)).text,'窗光下的人像');
   }else assert.equal(result.reason,'INVALID_OUTPUT');
  }
  assert.equal((await store.all('jobs')).length,0);
