@@ -1,4 +1,4 @@
-import 'fake-indexeddb/auto';
+﻿import 'fake-indexeddb/auto';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {updateAssetMetadata} from '../src/background/asset-access';
@@ -112,8 +112,11 @@ test('P10 confirms four separate candidate types and composes same-card real fac
 test('P11 transactional closure protects real new relations and preserves valid legacy ZIP scopes',async t=>{
  const {db,peer,call}=await makeStore(t);
  await db.put('cards',card);await db.put('templates',template);
- const cover=figure('cover'),face=figure('face-for-archive'),free=figure('free');
- for(const item of [cover,face,free])await db.saveAsset(item);
+ const cover=figure('cover'),face=figure('face-for-archive'),free=figure('free'),ordinary=figure('other-card-source');
+ for(const item of [cover,face,free,ordinary])await db.saveAsset(item);
+ const otherCard={...card,id:'other-card',mainSourceId:ordinary.id,sourceIds:[ordinary.id]};
+ const otherTemplate=DEFAULT_TEMPLATES.find(item=>item.id!==template.id)!;
+ await db.put('cards',otherCard);await db.put('templates',otherTemplate);
  const original=await exportBackup(db,DEFAULT_PREFS,{type:'template',id:template.id});
  assert.equal((await readBackup(original)).manifest.schema,1);
  // The physical purge is planned first. The second connection creates a new relation before commit.
@@ -135,7 +138,14 @@ test('P11 transactional closure protects real new relations and preserves valid 
  await assert.rejects(exportBackup(db,DEFAULT_PREFS,{type:'card',id:card.id}),/无法保留人物部件/);
  await assert.rejects(exportBackup(db,DEFAULT_PREFS,{type:'template',id:template.id}),/无法保留方案封面/);
  await assert.rejects(exportBackup(db,DEFAULT_PREFS),/无法保留/);
- assert.equal((await readBackup(await exportBackup(db,DEFAULT_PREFS,{type:'card',id:'other'}))).manifest.schema,1);
+ const otherCardZip=await readBackup(await exportBackup(db,DEFAULT_PREFS,{type:'card',id:otherCard.id}));
+ assert.equal(otherCardZip.manifest.schema,1);
+ assert.deepEqual(otherCardZip.manifest.cards,[otherCard]);
+ assert.deepEqual(otherCardZip.manifest.images.map(image=>image.id),[ordinary.id]);
+ const otherTemplateZip=await readBackup(await exportBackup(db,DEFAULT_PREFS,{type:'template',id:otherTemplate.id}));
+ assert.equal(otherTemplateZip.manifest.schema,1);
+ assert.deepEqual(otherTemplateZip.manifest.templates,[otherTemplate]);
+ assert.deepEqual(otherTemplateZip.manifest.images,[]);
  const priorMeta=await db.all('meta');
  await importBackup(db,original,'keep');
  assert.deepEqual(await db.all('meta'),priorMeta);
