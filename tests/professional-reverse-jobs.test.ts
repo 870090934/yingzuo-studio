@@ -26,10 +26,10 @@ async function environment(provider:Provider='codex'){
  const channel={state:'done' as NativeJob['state'],raw,error:'',interruptSubmit:false};
  const bridge:JobBridge={
   async upload(blob){uploads.push(await blob.text());return 'main-hash';},
-  async submit(...args){submissions.push(args);if(channel.interruptSubmit)throw Error('port disconnected');return reply();},
-  async query(){return reply();},async cancel(){return reply();},async download(){throw Error('unexpected download');}
+  async submit(...args){submissions.push(args);if(channel.interruptSubmit)throw Error('port disconnected');return reply(args[0]);},
+  async query(id){return reply(id);},async cancel(id){return reply(id);},async download(){throw Error('unexpected download');}
  };
- function reply():NativeJob{return {id:'same',kind:'reverse',state:channel.state,stage:'模拟回执',createdAt:1,text:channel.raw,error:channel.error};}
+ function reply(id:string):NativeJob{return {id,kind:'reverse',state:channel.state,stage:'模拟回执',createdAt:1,text:channel.raw,error:channel.error};}
  const unused:JobBridge={...bridge,async submit(){throw Error('wrong channel');}};
  const manager=new JobManager(db,provider==='codex'?bridge:unused,async()=>p,provider==='chatgpt'?bridge:unused,provider==='evolink'?bridge:unused);
  return {db,manager,channel,submissions,uploads,p};

@@ -2,7 +2,7 @@ import {lookDraftId,type Ledger} from './look-draft';
 import {createProfessionalGroupHost,type GroupGrant,type GroupConfirmation,type Withdrawal} from './professional-group';
 import type {Store} from './store';
 import {groupOwners,type GroupRequest,type GroupTicket} from '../shared/professional-group';
-import type {ProfessionalMixSource} from '../shared/professional-mix';
+import {professionalMixKey,type ProfessionalMixRow,type ProfessionalMixSource} from '../shared/professional-mix';
 import {readProfessionalMix} from './professional-mix';
 
 interface Session {
@@ -11,6 +11,7 @@ interface Session {
  ticket?:GroupTicket;
  host:ReturnType<typeof createProfessionalGroupHost>;
  sources:ProfessionalMixSource[];
+ rows:ProfessionalMixRow[];
  previewSequence:number;
 }
 type Message =
@@ -32,7 +33,7 @@ export class WorkbenchGroup {
       sources.some((s,i)=>!s||typeof s.id!=='string'||!s.id||!Number.isSafeInteger(s.version)||s.version<1||
        s.role!==(i?'auxiliary':'main')||Object.keys(s).some(k=>!['id','version','role'].includes(k)))||
       new Set(sources.map(s=>s.id)).size!==sources.length)throw Error('请选择确切版本的主方案与辅助方案');
-   const session:Session={sources,previewSequence:0,host:createProfessionalGroupHost(this.db,
+   const session:Session={sources,rows:[],previewSequence:0,host:createProfessionalGroupHost(this.db,
      ()=>this.sessions.get(documentId)===session?session.grant:undefined,()=>session.confirmation)};
    for(const [id,s] of this.sessions)if(s.grant&&s.grant.expiresAt<=Date.now())this.sessions.delete(id);
    this.sessions.set(documentId,session);
@@ -45,6 +46,7 @@ export class WorkbenchGroup {
    const visitId=crypto.randomUUID();
    session.grant={workspaceId:'local-workbench',actorId:'local-user',visitId,creationKey:ledger.creationKey,
     scopeRevision:ledger.revision,expiresAt:Date.now()+15*60_000,owners:[...groupOwners],sourceIds:sources.map(s=>s.id),purposes:['read','apply','undo']};
+   session.rows=view.rows;
    return {visitId,creationKey:ledger.creationKey,draftRevision:ledger.revision,rows:view.rows};
   }
   const s=this.sessions.get(documentId);
@@ -57,6 +59,17 @@ export class WorkbenchGroup {
    if(s.ticket)s.host.cancel(s.ticket.token);
    s.ticket=undefined;
    if(message.op==='preview'&&message.request.sources.some(ref=>!s.sources.some(t=>t.id===ref.id&&t.version===ref.version&&t.role===ref.role)))throw Error('预览来源与当前选择不符');
+   if(message.op==='preview'){
+    const q=message.request;
+    for(const key of q.selected){
+     const row=s.rows.find(r=>r.key===key);
+     if(!row||!['available','conflict'].includes(row.status))throw Error('该字段当前不可采用');
+     if(row.status==='conflict'&&!row.options.some(o=>o.id===q.resolutions?.[key]))throw Error('请明确选择冲突字段的采用值');
+     const expected=new Set(row.options.flatMap(option=>option.sources.map(source=>source.id)));
+     const supplied=q.sources.filter(source=>source.targets?.some(t=>professionalMixKey(t)===key));
+     if(supplied.length!==expected.size||supplied.some(source=>!expected.has(source.id)))throw Error('字段来源已变化，请重新核对');
+    }
+   }
    const ticket=message.op==='preview'?await s.host.planGroup(message.request):await s.host.planUndo(message.operationId,message.intentDigest,message.selection);
    if(sequence!==s.previewSequence){s.host.cancel(ticket.token);throw Error('该差异已被替换');}
    s.ticket=ticket;return ticket;

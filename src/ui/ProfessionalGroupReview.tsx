@@ -14,6 +14,7 @@ function journal(key:string):Pointer[]{
 export function ProfessionalGroupReview({recipe,templates}:{recipe:Template;templates:readonly Template[]}){
  const [aux,setAux]=useState('');
  const [visit,setVisit]=useState<Visit>(),[choice,setChoice]=useState<Record<string,string>>({});
+ const [winners,setWinners]=useState<Record<string,string>>({});
  const [ticket,setTicket]=useState<GroupTicket>(),[receipt,setReceipt]=useState<GroupReceipt>();
  const [withdraw,setWithdraw]=useState<string[]>([]),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
  const active=useRef<Visit|undefined>(undefined),epoch=useRef(0);
@@ -25,7 +26,7 @@ export function ProfessionalGroupReview({recipe,templates}:{recipe:Template;temp
   ...(other?[{id:other.id,version:other.version,role:'auxiliary' as const}]:[])];
  const scopeKey=JSON.stringify(sources);
  useLayoutEffect(()=>{
-  ++epoch.current;setVisit(undefined);setChoice({});setTicket(undefined);setReceipt(undefined);setWithdraw([]);setBusy(false);
+  ++epoch.current;setVisit(undefined);setChoice({});setWinners({});setTicket(undefined);setReceipt(undefined);setWithdraw([]);setBusy(false);
   return ()=>{++epoch.current;const id=active.current?.visitId;active.current=undefined;if(id)void call({op:'close',visitId:id}).catch(()=>{});};
  },[scopeKey]);
  async function run(work:(live:()=>boolean)=>Promise<void>){
@@ -37,19 +38,22 @@ export function ProfessionalGroupReview({recipe,templates}:{recipe:Template;temp
  async function open(live:()=>boolean){
   const v=await call<Visit>({op:'open',sources});
   if(!live()){void call({op:'close',visitId:v.visitId}).catch(()=>{});throw Error('选择已变化');}
-  active.current=v;setVisit(v);setChoice({});setTicket(undefined);setReceipt(undefined);setWithdraw([]);return v;
+  active.current=v;setVisit(v);setChoice({});setWinners({});setTicket(undefined);setReceipt(undefined);setWithdraw([]);return v;
  }
  function remember(list:Pointer[]){sessionStorage.setItem(key,JSON.stringify(list));setHistory(list);}
- const selected=Object.values(choice);
+ const selected=Object.values(choice).filter(Boolean);
+ const selectedRows=visit?.rows.filter(row=>selected.includes(row.key))??[];
+ const conflicts=selectedRows.filter(row=>row.status==='conflict');
+ const ready=selectedRows.length===2&&conflicts.every(row=>row.options.some(option=>option.id===winners[row.key]));
  async function preview(live:()=>boolean){
-  if(!visit)return;
-  const rows=visit.rows.filter(r=>selected.includes(r.key));
+  if(!visit||!ready)return;
+  const resolutions=Object.fromEntries(conflicts.map(row=>[row.key,winners[row.key]]));
   const participating=sources.flatMap(s=>{
-   const targets=rows.filter(r=>r.options.some(o=>o.id===r.selectedOption&&o.sources.some(x=>x.id===s.id))).map(r=>r.target);
+   const targets=selectedRows.filter(r=>r.options.some(o=>o.sources.some(x=>x.id===s.id))).map(r=>r.target);
    return targets.length?[{...s,targets}]:[];
   });
   const t=await call<GroupTicket>({op:'preview',visitId:visit.visitId,request:{scope:'single',creationKey:visit.creationKey,
-   draftRevision:visit.draftRevision,sources:participating,selected}});
+   draftRevision:visit.draftRevision,sources:participating,selected,resolutions}});
   if(live())setTicket(t);
  }
  async function confirm(live:()=>boolean){
@@ -68,9 +72,14 @@ export function ProfessionalGroupReview({recipe,templates}:{recipe:Template;temp
    <option value="">仅使用当前方案</option>{options.map(t=><option key={t.id} value={t.id}>{t.name} · v{t.version}</option>)}</select></label>
   <button type="button" disabled={busy||!!ticket} onClick={()=>void run(openAndShow)}>读取可组合字段</button>
   {visit&&!receipt&&!ticket&&<>{(['camera_variation','lighting'] as const).map(owner=><label key={owner}>{owner==='lighting'?'光影字段':'镜头字段'}
-   <select value={choice[owner]??''} disabled={busy} onChange={e=>setChoice({...choice,[owner]:e.target.value})}><option value="">请选择</option>
-   {visit.rows.filter(r=>r.target.owner===owner).map(r=><option key={r.key} disabled={r.status!=='available'||!r.selectedOption} value={r.key}>{r.label} · {r.selectedOption??r.status}</option>)}</select></label>)}
-   <button type="button" disabled={busy||!choice.lighting||!choice.camera_variation} onClick={()=>void run(preview)}>核对两项差异</button></>}
+   <select value={choice[owner]??''} disabled={busy} onChange={e=>{setChoice({...choice,[owner]:e.target.value});setWinners(previous=>({...previous,[choice[owner]]:''}));}}><option value="">请选择</option>
+   {visit.rows.filter(r=>r.target.owner===owner).map(r=><option key={r.key} disabled={r.status!=='available'&&r.status!=='conflict'} value={r.key}>{r.label} · {r.status==='conflict'?'需选择来源':r.selectedOption??r.status}</option>)}</select></label>)}
+   {conflicts.map(row=><label key={row.key}>{row.label}采用值
+    <select value={winners[row.key]??''} disabled={busy} onChange={e=>setWinners({...winners,[row.key]:e.target.value})}>
+     <option value="">请选择本次采用的值</option>
+     {row.options.map(option=><option key={option.id} value={option.id}>{option.label} · {option.sources.map(s=>s.name+' v'+s.version).join('、')}</option>)}
+    </select></label>)}
+   <button type="button" disabled={busy||!ready} onClick={()=>void run(preview)}>核对两项差异</button></>}
   {ticket&&<><ul>{ticket.changes.map(c=><li key={c.effectId}>{c.owner} / {c.field} · {c.before.join('、')||'空'} → {c.after.join('、')||'空'} · {c.afterSources.map(s=>s.id+' v'+s.version).join('、')}</li>)}</ul>
    <button type="button" disabled={busy} onClick={()=>void run(confirm)}>{ticket.action==='apply'?'确认采用组合':'确认撤销所选来源'}</button>
    <button type="button" disabled={busy} onClick={()=>void run(async live=>{await call({op:'cancel',visitId:visit!.visitId});if(live())setTicket(undefined);})}>取消核对</button></>}
