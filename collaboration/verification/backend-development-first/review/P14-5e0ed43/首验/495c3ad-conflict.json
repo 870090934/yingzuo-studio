@@ -1,0 +1,54 @@
+{
+  "candidate": "495c3ad8cf50d626653e56828368a68df7ba3966",
+  "workerDigest": "879322b7a431d98514f33b06fbab023380ca65ecf90cbfd604e332c01f8c5e3f",
+  "uiDigest": "7617b992d96b4599ab3797da42c4da89a341eceae6ab275b46cde0d2be1a8de5",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "mainOnly": {
+      "main": "d85f8e79-bb4d-465c-bedf-6933bf3418ef",
+      "previewWorks": true,
+      "cancelNoWrites": true
+    },
+    "mainAuxConflict": {
+      "row": {
+        "key": "camera_variation/aspect_ratio",
+        "disabled": true,
+        "text": "画幅比例 · conflict"
+      },
+      "winnerChoices": 3,
+      "registeredOptions": [
+        {
+          "id": "R02",
+          "label": "3:4竖向画幅",
+          "sources": [
+            {
+              "id": "d85f8e79-bb4d-465c-bedf-6933bf3418ef",
+              "version": 1,
+              "name": "P14 主方案 A",
+              "role": "main"
+            }
+          ]
+        },
+        {
+          "id": "R03",
+          "label": "2:3竖向画幅",
+          "sources": [
+            {
+              "id": "270fbad6-0188-484b-9d58-47a6be301564",
+              "version": 1,
+              "name": "P14 辅助方案 B",
+              "role": "auxiliary"
+            }
+          ]
+        }
+      ],
+      "mapCount": 2,
+      "zeroWrites": true,
+      "winnerSelectorMissing": true
+    }
+  },
+  "chromium": "148.0.7778.96",
+  "groupSetup": "镜头与光影组合\n辅助方案\n仅使用当前方案\nP14 辅助方案 B · v1\n读取可组合字段镜头字段\n请选择\n画幅比例 · R02\n光影字段\n请选择\n人物光比 · CR03\n核对两项差异"
+}

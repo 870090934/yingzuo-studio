@@ -1,0 +1,988 @@
+{
+  "candidate": "5e0ed43d011a2fd2044aa1b0714c523d3fccd4e3",
+  "rows": [
+    {
+      "id": "P00-01",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "设置中心 → 本地参数校验，启动旧稿",
+      "positive": "本地校验七表不变，启动保留样片",
+      "negative": "未检查连接保持未知",
+      "remaining": "未覆盖所有任务投影",
+      "evidence": [
+        "证据/settings.json",
+        "证据/startup.json"
+      ]
+    },
+    {
+      "id": "P00-02",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "工作台段落冲突与 P06 执行票",
+      "positive": "两窗分离并保留败窗缓冲",
+      "negative": "过期提交拒绝",
+      "remaining": "全局设置版本并发未全覆",
+      "evidence": [
+        "证据/s2.json",
+        "证据/bridge-s6-catalog-guards.json"
+      ]
+    },
+    {
+      "id": "P00-03",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "隔离执行工作台：预检、确认及按原号核对",
+      "positive": "原号可查，不重派",
+      "negative": "缺桥拦截、撤权隐藏身份",
+      "remaining": "实际账户与供应商不可测",
+      "evidence": [
+        "证据/bridge-s5-execution-live.json",
+        "证据/bridge-s5-receipt-policy-revision.json"
+      ]
+    },
+    {
+      "id": "P00-04",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "候选构建、原样与替身指纹及四阶段旧档",
+      "positive": "固定源码与两个制品实载区分",
+      "negative": "旧端未接受 v3 且旧资料稳定",
+      "remaining": "当前已装程序未检查",
+      "evidence": [
+        "证据/stock.json",
+        "证据/legacy.json",
+        "证据/zip.json"
+      ]
+    },
+    {
+      "id": "P01-01",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "原工作台两主题、五个宽度及键盘",
+      "positive": "深浅主题真实渲染、Tab 可移动，窄窗栏目导航可用",
+      "negative": "五档均无页面横向溢出，没有新增 Job",
+      "remaining": "未测所有对比状态、拖拽及 iframe",
+      "evidence": [
+        "证据/shell.json"
+      ]
+    },
+    {
+      "id": "P01-02",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "专业库精确字段试拍并返回",
+      "positive": "取消回到原字段及按钮焦点",
+      "negative": "取消不写七表",
+      "remaining": "其他弹窗层级未覆盖",
+      "evidence": [
+        "证据/nav.json"
+      ]
+    },
+    {
+      "id": "P01-03",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "实际工作台快捷键设置与提示词输入",
+      "positive": "KeyJ 自定义，关闭后快捷键不转移焦点",
+      "negative": "编辑态按键不转移焦点，也未派发",
+      "remaining": "跨操作系统键位冲突未专项执行",
+      "evidence": [
+        "证据/shell.json"
+      ]
+    },
+    {
+      "id": "P01-04",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "工作台主样片面板文件按钮、DOM 拖入与粘贴",
+      "positive": "旧单稿和 Look 账本同版各 18 项通过，上传与拖入正确落入同一追加槽",
+      "negative": "拖入/上传晚到遇另一窗草稿变化均零错误绑定，缺件、回收和分类引用拒绝",
+      "remaining": "本地文件进样片的替代路径已验，其他拖放目标及删除交互未逐项",
+      "evidence": [
+        "证据/toolbar-legacy.json",
+        "证据/toolbar-ledger.json"
+      ]
+    },
+    {
+      "id": "P02-01",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "专业库、资产、人物卡和工作台",
+      "positive": "12 库与原作品/草稿可达",
+      "negative": "只读往返零写",
+      "remaining": "五栏、嵌入及旧色彩未逐项",
+      "evidence": [
+        "证据/library.json",
+        "证据/works.json",
+        "证据/card.json"
+      ]
+    },
+    {
+      "id": "P02-02",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "原工作台五档窗口宽度及窄栏实际导航",
+      "positive": "360、576、800、1160、1500 五档原工作台可达创作编辑",
+      "negative": "无横向溢出、窄窗导航可见",
+      "remaining": "专业空间独立尺寸、拖动和所有折叠回跳未逐项",
+      "evidence": [
+        "证据/shell.json"
+      ]
+    },
+    {
+      "id": "P02-03",
+      "status": "PASS",
+      "scope": "full",
+      "entry": "草稿启动三个偏好、实际双窗草稿及旧→新→旧→新",
+      "positive": "新空稿、先选择与自动恢复原稿均可用，四金样可回退",
+      "negative": "双窗旧修订拒绝，败窗和重开缓冲保留",
+      "remaining": "",
+      "evidence": [
+        "证据/startup.json",
+        "证据/legacy.json",
+        "证据/s2.json"
+      ]
+    },
+    {
+      "id": "P02-04",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "隔离执行和原稿恢复",
+      "positive": "原号与原 Job 在切换后仍关联原稿",
+      "negative": "同图另一稿拒绝使用反推",
+      "remaining": "未逐一覆盖布局及隐藏计数",
+      "evidence": [
+        "证据/bridge-s5-cross-draft-late-reverse.json",
+        "证据/reverse.json"
+      ]
+    },
+    {
+      "id": "P03-01",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "合成分类及源路由，工作台原反推跨稿投影",
+      "positive": "实际面板确认并可读取原批",
+      "negative": "跨稿反推不误展示",
+      "remaining": "原三种模式和分镜一次性阻断未全覆",
+      "evidence": [
+        "证据/classification.json",
+        "证据/reverse.json"
+      ]
+    },
+    {
+      "id": "P03-02",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "分类面板同一持久样片连续路径",
+      "positive": "真实分轨加独立整体在本地替身各有原号",
+      "negative": "类别引用不自动发送",
+      "remaining": "全部四来源及仅整体另由分项证据覆盖，远端计量留项",
+      "evidence": [
+        "证据/classification.json",
+        "证据/p03-a.json"
+      ]
+    },
+    {
+      "id": "P03-03",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "同轮分类服装图成功、文字故障",
+      "positive": "补跑仅文字，原图字节一致",
+      "negative": "图片未重跑",
+      "remaining": "未真实计量与远端状态",
+      "evidence": [
+        "证据/classification.json",
+        "证据/p03-b.json"
+      ]
+    },
+    {
+      "id": "P03-04",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "分类保存/引用/采用、整体 v2 原稿采用和撤销",
+      "positive": "独立回执和确切版本可查询",
+      "negative": "回收后拒读且拒清理, 无库写",
+      "remaining": "VIKO 私有历史及全部配置动作仍需对应证据",
+      "evidence": [
+        "证据/classification.json",
+        "证据/p03-c.json",
+        "证据/p03-d1.json"
+      ]
+    },
+    {
+      "id": "P04-01",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "专业库只读及原作品冻结正文",
+      "positive": "真实库修订和作品绑定分别可读",
+      "negative": "浏览和预览不写",
+      "remaining": "旧作品所有专业字段缺值未逐项",
+      "evidence": [
+        "证据/library.json",
+        "证据/works.json"
+      ]
+    },
+    {
+      "id": "P04-02",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "本地镜头/光影两库组合与真实宿主",
+      "positive": "R02 显式选胜，确认界面显示 1:1→3:4，实际只采用注册来源",
+      "negative": "R03 界面不可确认，宿主 BLOCKED_MAPPING，七表原样；少任意来源拒绝",
+      "remaining": "仅镜头和光影的约定映射完成。同值及锁的其他入口和跨存储范围待验",
+      "evidence": [
+        "证据/group-final.json",
+        "证据/targeted.tap"
+      ]
+    },
+    {
+      "id": "P04-03",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "正式组合预览、确认、撤销及两库 IndexedDB",
+      "positive": "R02 实际单次落库，准确撤销恢复 1:1，手写正文原样",
+      "negative": "取消和 R03 零写，原始冲突绕过被拒；定向事务中止回滚",
+      "remaining": "未映射跨 owner 继续拒绝，系列逐镜权威事务未验",
+      "evidence": [
+        "证据/group-final.json",
+        "证据/targeted.tap"
+      ]
+    },
+    {
+      "id": "P04-04",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "实际组合撤销与冻结配方另存",
+      "positive": "两个 owner、画幅和手写正文恢复，丢回包按原号查",
+      "negative": "取消无写，按实际回执撤销",
+      "remaining": "其他 owner 与未映射派生动作未验",
+      "evidence": [
+        "证据/group-final.json",
+        "证据/recipe.json"
+      ]
+    },
+    {
+      "id": "P05-01",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "导演两个入口及原草稿",
+      "positive": "真实本地建议和双入口采用/撤销",
+      "negative": "取消不写且无外联",
+      "remaining": "六类建议的真实模型及其他 owner 未验",
+      "evidence": [
+        "证据/director.json",
+        "证据/product-s4-director-live.json"
+      ]
+    },
+    {
+      "id": "P05-02",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "项目会话与受信草稿权限",
+      "positive": "同名跨项目隔离，@ 来源保持 ID/用途",
+      "negative": "撤权及旧草稿读拒绝",
+      "remaining": "图片向真实模型发送未验",
+      "evidence": [
+        "证据/director.json",
+        "证据/bridge-s5-receipt-policy-revision.json"
+      ]
+    },
+    {
+      "id": "P05-03",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "本地项目切换、双窗删除、原号",
+      "positive": "删除保持其他业务表，原号可查",
+      "negative": "取消或切错稿无写",
+      "remaining": "复原各种工单仍待验",
+      "evidence": [
+        "证据/director.json",
+        "证据/product-s4-director-live.json"
+      ]
+    },
+    {
+      "id": "P05-04",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "只读建议与预检｜执行原号",
+      "positive": "对话仅在本地，原执行回执可查",
+      "negative": "原样缺通道不能派发",
+      "remaining": "真实报价及生产费用未验",
+      "evidence": [
+        "证据/director.json",
+        "证据/bridge-s5-execution-live.json",
+        "证据/bridge-s5-receipt-policy-revision.json"
+      ]
+    },
+    {
+      "id": "P06-01",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "普通工作台、段编辑及专业库往返",
+      "positive": "同稿与段落修订连续，库内回焦",
+      "negative": "同图异稿与其他窗编辑隔离",
+      "remaining": "重点场景覆盖，未覆盖任意焦点与底图组合",
+      "evidence": [
+        "证据/s2.json",
+        "证据/nav.json"
+      ]
+    },
+    {
+      "id": "P06-02",
+      "status": "PASS",
+      "scope": "full",
+      "entry": "实际段落编辑、参与、锁、配方和专业来源",
+      "positive": "更新、移除、逐键恢复与全文手改保留",
+      "negative": "清空后迟到和同值再采用的旧确认均拒绝",
+      "remaining": "",
+      "evidence": [
+        "证据/s2.json",
+        "证据/product-s3-scope-live.json"
+      ]
+    },
+    {
+      "id": "P06-03",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "原反推历史、S5 完成以及同源另稿",
+      "positive": "原稿可查原号并显式采用",
+      "negative": "异稿同图拒绝，未覆盖旧手写",
+      "remaining": "多种真实模型未调用",
+      "evidence": [
+        "证据/reverse.json",
+        "证据/bridge-s5-cross-draft-late-reverse.json"
+      ]
+    },
+    {
+      "id": "P06-04",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "原编辑→隔离执行→实际 Job/attempt",
+      "positive": "局改唯一父作、替身冻结和同轮回执",
+      "negative": "错误父作和撤权阻断",
+      "remaining": "实际供应商发送及成片未验",
+      "evidence": [
+        "证据/bridge-s5-execution-live.json",
+        "证据/bridge-s6-catalog-guards.json"
+      ]
+    },
+    {
+      "id": "P07-01",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "冻结作品与工作台互返",
+      "positive": "在旧作品读取原任务",
+      "negative": "只读无新任务",
+      "remaining": "真实长期运行和隐藏计数在所有视图未实测",
+      "evidence": [
+        "证据/works.json"
+      ]
+    },
+    {
+      "id": "P07-02",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "换通道工程回归及本地桥原号",
+      "positive": "三项测试同步真实契约且全绿，合成任务可按原号核对",
+      "negative": "原通道不可确认与错误尝试号受守卫",
+      "remaining": "仅合成，无生产换通道",
+      "evidence": [
+        "证据/full.tap",
+        "证据/bridge-s5-execution-live.json",
+        "证据/bridge-s5-receipt-policy-revision.json"
+      ]
+    },
+    {
+      "id": "P07-03",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "我的资产作品冻结及 ZIP 归档",
+      "positive": "原作品、任务、图片摘要逐项核验",
+      "negative": "旧档未知保持，不新造",
+      "remaining": "原父作/改图/外源多比对入口未全覆",
+      "evidence": [
+        "证据/works.json",
+        "证据/zip.json"
+      ]
+    },
+    {
+      "id": "P07-04",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "原作品冻结正文恢复及另存",
+      "positive": "显示差异，确认/撤销及按保存原号可核",
+      "negative": "取消七表无写",
+      "remaining": "无真实评片视觉结果",
+      "evidence": [
+        "证据/works.json",
+        "证据/recipe.json"
+      ]
+    },
+    {
+      "id": "P08-01",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "系列工作台、非连续镜导出",
+      "positive": "按稳定镜号保留原任务、作品和字节",
+      "negative": "空镜中止整组导出",
+      "remaining": "父作与普通图的开案冻结未全覆",
+      "evidence": [
+        "证据/works.json"
+      ]
+    },
+    {
+      "id": "P08-02",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "隔离执行票与系列回归",
+      "positive": "批内任务来源与冻结回执可查",
+      "negative": "旧预检拒绝，不重派",
+      "remaining": "同镜各消费者及真实通道未覆盖",
+      "evidence": [
+        "证据/bridge-s5-execution-live.json",
+        "证据/full.tap"
+      ]
+    },
+    {
+      "id": "P08-03",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "分镜锁和旧系列段落",
+      "positive": "锁可显式解除，其他窗口不可改",
+      "negative": "锁与覆盖拒绝，继承真实 ID",
+      "remaining": "九梦核、六时装和造型图未在本轮跑完",
+      "evidence": [
+        "证据/works.json",
+        "证据/s2.json"
+      ]
+    },
+    {
+      "id": "P08-04",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "分镜锚点正常界面与实际脚本",
+      "positive": "绑定原 Job/attempt，另窗原号可读，独立镜未阻",
+      "negative": "依赖环拒绝且库不变；当前只本地可核验",
+      "remaining": "真实后继执行槽位未接",
+      "evidence": [
+        "证据/anchors.json",
+        "证据/full.tap"
+      ]
+    },
+    {
+      "id": "P08-05",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "分镜正式片导出 ZIP",
+      "positive": "实际文件按镜序、每张字节散列一致",
+      "negative": "空镜整组拒绝",
+      "remaining": "真实成片、费用和返工质量未验",
+      "evidence": [
+        "证据/works.json"
+      ]
+    },
+    {
+      "id": "P09-01",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "专业库与底栏同案精确返回",
+      "positive": "真实库修订、字段和焦点",
+      "negative": "取消零写",
+      "remaining": "任意方案类别与两入口只读版本未全覆",
+      "evidence": [
+        "证据/library.json",
+        "证据/nav.json"
+      ]
+    },
+    {
+      "id": "P09-02",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "资产查看权、撤权、恢复与目录",
+      "positive": "浏览无外联，恢复后授权读取",
+      "negative": "回收后脱离正文且清理拒绝",
+      "remaining": "逐图展示权、P09 图例闭包未实际验完整",
+      "evidence": [
+        "证据/p11s0.json",
+        "证据/classification.json",
+        "证据/cover.json"
+      ]
+    },
+    {
+      "id": "P09-03",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "冻结正文另存为配方",
+      "positive": "丢回包只查原号，保原作草稿",
+      "negative": "取消不写",
+      "remaining": "收藏和重开位置按各库未全覆",
+      "evidence": [
+        "证据/recipe.json",
+        "证据/library.json",
+        "证据/cover.json"
+      ]
+    },
+    {
+      "id": "P09-04",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "原专业库精确字段试拍和组合差异",
+      "positive": "同一字段与库修订，取消回焦",
+      "negative": "取消零派发，失配画幅组合不形成票",
+      "remaining": "任意库/逐镜试拍采用待验",
+      "evidence": [
+        "证据/nav.json",
+        "证据/group-final.json"
+      ]
+    },
+    {
+      "id": "P10-01",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "正常人物卡切主照",
+      "positive": "主照改变，显式空参创仍空",
+      "negative": "没有自动补图，未创建作业",
+      "remaining": "原照部分勾选和正式旧任务冻结未全覆",
+      "evidence": [
+        "证据/card.json"
+      ]
+    },
+    {
+      "id": "P10-02",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "原人物卡四类部件候选、确认及实际三图/其他图",
+      "positive": "四种正式候选由真实 UI 分别登记，待确认逐版核图",
+      "negative": "少一视角不能登记，未明确核对不能确认，不自动补入参创",
+      "remaining": "真实生图适配及撤权组合未全验",
+      "evidence": [
+        "证据/parts.json",
+        "证据/targeted.tap"
+      ]
+    },
+    {
+      "id": "P10-03",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "旧全身预审和新部件三面实际入口",
+      "positive": "全身三视角逐个读取；关门前原参创数组与任务不变",
+      "negative": "少一张以及未明确核图均不能确认",
+      "remaining": "B1 临时合成三图的撤权和关闭待独立复核",
+      "evidence": [
+        "证据/card.json",
+        "证据/parts.json"
+      ]
+    },
+    {
+      "id": "P10-04",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "人物卡实际面部/无头身体版本组合",
+      "positive": "两个明确部件版本来源可读，原参创保持空",
+      "negative": "未打勾或缺独立部件不可保存",
+      "remaining": "部件送入真实模型和视觉验收留待确认",
+      "evidence": [
+        "证据/parts.json",
+        "证据/targeted.tap"
+      ]
+    },
+    {
+      "id": "P11-01",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "原资产库、导演 @ 本地目录及人物卡",
+      "positive": "确切 ID 和真实类型可读",
+      "negative": "会话删除无级联",
+      "remaining": "三栏视图记忆和跨人物归属未全覆",
+      "evidence": [
+        "证据/director.json",
+        "证据/p11s0.json"
+      ]
+    },
+    {
+      "id": "P11-02",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "ZIP v1/v2/v3、混合归档与回收恢复",
+      "positive": "保持/副本各自原号、原字节、原尝试",
+      "negative": "历史归属冲突与旧端 v3 拒绝",
+      "remaining": "逐图外源许可及同字节异权未全覆",
+      "evidence": [
+        "证据/zip.json",
+        "证据/mixzip.json",
+        "证据/classification.json"
+      ]
+    },
+    {
+      "id": "P11-03",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "S0 两种真实存档与物理清理",
+      "positive": "实际持久引用闭包，孤立图可删",
+      "negative": "旧过期副本拒绝、原图留存",
+      "remaining": "本轮未独立完成全部批量整理 UI",
+      "evidence": [
+        "证据/p11s0.json",
+        "证据/p11-purge.json"
+      ]
+    },
+    {
+      "id": "P11-04",
+      "status": "BLOCKED",
+      "scope": "partial",
+      "entry": "外源图逐用途冻结",
+      "positive": "本地图片与历史资产已验",
+      "negative": "本轮不开外源通道",
+      "remaining": "真实外源授权与 B17 无送审许可",
+      "evidence": [
+        "证据/classification.json"
+      ]
+    },
+    {
+      "id": "P12-01",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "方案库类型变量与本地预检、四阶段旧档",
+      "positive": "0 和 false 渲染原字面；旧档可读",
+      "negative": "小数作整数拒绝且七表不变",
+      "remaining": "所有旧类型、默认及历史串联未全验",
+      "evidence": [
+        "证据/settings.json",
+        "证据/legacy.json"
+      ]
+    },
+    {
+      "id": "P12-02",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "注册 DAG 与确切请求绑定的定向工程",
+      "positive": "本地阶段图可校验",
+      "negative": "未知阶段、非法变量、过期拒绝",
+      "remaining": "批量重编译及真实回执待验",
+      "evidence": [
+        "证据/full.tap",
+        "证据/settings.json"
+      ]
+    },
+    {
+      "id": "P12-03",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "本地类型变量及分类→P06→P11 联动",
+      "positive": "定向阶段和工作台进入原路径",
+      "negative": "非法变量零写",
+      "remaining": "P10 正式参创映射及全模板跨模块并发待验",
+      "evidence": [
+        "证据/settings.json",
+        "证据/classification.json"
+      ]
+    },
+    {
+      "id": "P13-01",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "工作台与实际执行替身捕获",
+      "positive": "实际本地请求按选择冻结",
+      "negative": "未选参考和未授权不能偷带",
+      "remaining": "完整旧快捷设置与两个入口的全部矩阵待验",
+      "evidence": [
+        "证据/bridge-s5-execution-live.json",
+        "证据/legacy.json",
+        "证据/toolbar-legacy.json",
+        "证据/toolbar-ledger.json"
+      ]
+    },
+    {
+      "id": "P13-02",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "空/非空段落及异稿反推",
+      "positive": "明确编辑、排除和清空保持",
+      "negative": "迟到及异稿反推不会误填",
+      "remaining": "全原参数组合待验",
+      "evidence": [
+        "证据/s2.json",
+        "证据/reverse.json"
+      ]
+    },
+    {
+      "id": "P13-03",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "原作品冻结、局改确切父作和目录 CAS",
+      "positive": "原稿作用域可读",
+      "negative": "错误父作/目录变更阻断",
+      "remaining": "加工历史各类型渲染仍需补全",
+      "evidence": [
+        "证据/works.json",
+        "证据/bridge-s6-catalog-guards.json"
+      ]
+    },
+    {
+      "id": "P13-04",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "原样执行门与本地替身组合",
+      "positive": "预检和合成原路径能观测实际 Job",
+      "negative": "缺通道时不派发，旧票过期",
+      "remaining": "现装和供应商真实回执未验",
+      "evidence": [
+        "证据/legacy.json",
+        "证据/bridge-s5-execution-live.json"
+      ]
+    },
+    {
+      "id": "P14-01",
+      "status": "PASS",
+      "scope": "full",
+      "entry": "固定源码独立类型、构建、全量串行与实载指纹",
+      "positive": "959/959、零跳过，原样制品与固定源码一致",
+      "negative": "首验三条失败证据保留，当前版定向与全量均通过",
+      "remaining": "",
+      "evidence": [
+        "证据/full.tap",
+        "证据/stock.json",
+        "证据/startup.json"
+      ]
+    },
+    {
+      "id": "P14-02",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "隔离 Chromium 实际工作台入口",
+      "positive": "原样和本地替身均有实际路径及回执",
+      "negative": "R03 和错误来源拒绝，首验保留",
+      "remaining": "五档已实测，全量键盘与实际 iframe 未按原矩阵全覆",
+      "evidence": [
+        "证据/nav.json",
+        "证据/group-final.json",
+        "证据/summary.json",
+        "证据/shell.json"
+      ]
+    },
+    {
+      "id": "P14-03",
+      "status": "PASS",
+      "scope": "full",
+      "entry": "旧读端 ZIP 与四阶段独立回退",
+      "positive": "v1/v2/v3, 保持/复制，四金样原档保持",
+      "negative": "损坏或冲突拒绝、事务回滚，旧端拒 v3",
+      "remaining": "",
+      "evidence": [
+        "证据/legacy.json",
+        "证据/zip.json",
+        "证据/mixzip.json"
+      ]
+    },
+    {
+      "id": "P14-04",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "原号及真实制品分层",
+      "positive": "按原号记录且不重发，原样/本地替身各自指纹",
+      "negative": "未授权外部动作保持关闭",
+      "remaining": "真实安装、结算及供应商未验",
+      "evidence": [
+        "证据/recipe.json",
+        "证据/bridge-s5-receipt-policy-revision.json",
+        "证据/summary.json"
+      ]
+    },
+    {
+      "id": "API-01",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "设置中心正常界面",
+      "positive": "本地参数能校验",
+      "negative": "进入不自动请求、未检查保持明确",
+      "remaining": "冷启动混合旧设置原态待补",
+      "evidence": [
+        "证据/settings.json"
+      ]
+    },
+    {
+      "id": "API-02",
+      "status": "BLOCKED",
+      "scope": "partial",
+      "entry": "连通和费用读证",
+      "positive": "本地定向验证零与缺失",
+      "negative": "本轮未实际登录或探测真实账户",
+      "remaining": "缺授权的真实账号、模型与费用只能待验",
+      "evidence": [
+        "证据/settings.json",
+        "证据/full.tap"
+      ]
+    },
+    {
+      "id": "API-03",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "保存类型模板并在真实工作台预检",
+      "positive": "实例保留 0/false",
+      "negative": "非法整数拒绝且七表不变",
+      "remaining": "全部功能模型冻结及生产端点未验",
+      "evidence": [
+        "证据/settings.json",
+        "证据/full.tap"
+      ]
+    },
+    {
+      "id": "API-04",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "导演本地引用和工作台",
+      "positive": "返回允许的稳定资产 ID 和用途",
+      "negative": "组件不发送引用图或外联",
+      "remaining": "真实模型绑定权限全矩阵待验",
+      "evidence": [
+        "证据/director.json"
+      ]
+    },
+    {
+      "id": "API-05",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "原任务尝试号门禁与本地回执",
+      "positive": "按既有回执查同尝试",
+      "negative": "旧票被拒，原记录保留",
+      "remaining": "账户结算待验",
+      "evidence": [
+        "证据/bridge-s5-execution-live.json",
+        "证据/bridge-s5-receipt-policy-revision.json"
+      ]
+    },
+    {
+      "id": "AG-01",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "正常导演侧栏及本地注册执行",
+      "positive": "两正常入口使用现有工具",
+      "negative": "无外联、选择外范围拒绝",
+      "remaining": "未验证全部岗位外部执行",
+      "evidence": [
+        "证据/product-s4-director-live.json"
+      ]
+    },
+    {
+      "id": "AG-02",
+      "status": "BLOCKED",
+      "scope": "partial",
+      "entry": "岗位执行模型使用",
+      "positive": "本地规则可运行",
+      "negative": "无适配通道时不派发",
+      "remaining": "真实接口兼容和费用无授权",
+      "evidence": [
+        "证据/director.json",
+        "证据/bridge-s5-execution-live.json"
+      ]
+    },
+    {
+      "id": "AG-03",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "正常导演双入口及专业组合",
+      "positive": "本地只读差异、人审采用、原号撤销；R02 显式选胜",
+      "negative": "缺来源和不支持画幅拒绝且无业务写",
+      "remaining": "所有跨 owner、跨来源场景未全验",
+      "evidence": [
+        "证据/product-s4-director-live.json",
+        "证据/group-final.json"
+      ]
+    },
+    {
+      "id": "AG-04",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "导演逐镜继承，本地目录与系列锚点",
+      "positive": "稳定镜读及工件关联",
+      "negative": "超权限及依赖环拒绝",
+      "remaining": "真实跨镜图片传入未验",
+      "evidence": [
+        "证据/anchors.json",
+        "证据/product-s4-director-live.json"
+      ]
+    },
+    {
+      "id": "AG-05",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "导演按项目保存偏好和历史",
+      "positive": "已保存的同名对话独立",
+      "negative": "删除只及项目内对话",
+      "remaining": "岗位版本完整生命周期未跑",
+      "evidence": [
+        "证据/director.json"
+      ]
+    },
+    {
+      "id": "X-01",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "同源分类和 P06 执行替身",
+      "positive": "同轮失败文字补试，不重做图",
+      "negative": "旧票、挂起不重复派发",
+      "remaining": "真实费用和跨注册供应商未验",
+      "evidence": [
+        "证据/classification.json",
+        "证据/bridge-s5-execution-live.json"
+      ]
+    },
+    {
+      "id": "X-02",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "实际导演建议与镜头/光影组合",
+      "positive": "R02 实际保存、撤销，同源去重定向通过",
+      "negative": "R03、缺来源和过期值守卫通过",
+      "remaining": "分类来源及任意跨域组合单独待验",
+      "evidence": [
+        "证据/group-final.json",
+        "证据/product-s4-director-live.json",
+        "证据/targeted.tap"
+      ]
+    },
+    {
+      "id": "X-03",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "系列正式片、锚点与 P06 邻域",
+      "positive": "稳定 ID 和原锚点真实字节",
+      "negative": "锁定、空镜和错误父作拒绝",
+      "remaining": "原号恢复所有形态未覆盖",
+      "evidence": [
+        "证据/works.json",
+        "证据/anchors.json",
+        "证据/bridge-s6-catalog-guards.json"
+      ]
+    },
+    {
+      "id": "X-04",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "专业库试拍、人物、历史回收",
+      "positive": "原字段回焦，原人显式空选保留",
+      "negative": "图回收后拒绝查看源相关正文",
+      "remaining": "完整图例、撤权与焦点联动未全验",
+      "evidence": [
+        "证据/nav.json",
+        "证据/card.json",
+        "证据/classification.json",
+        "证据/cover.json"
+      ]
+    },
+    {
+      "id": "X-05",
+      "status": "PARTIAL",
+      "scope": "partial",
+      "entry": "旧稿四阶段和本地执行矩阵",
+      "positive": "旧 inputs 与绑定的实际请求保存",
+      "negative": "未知历史保留未知、迟到异稿拒绝",
+      "remaining": "现装真实三组合请求未验",
+      "evidence": [
+        "证据/legacy.json",
+        "证据/bridge-s5-execution-live.json",
+        "证据/reverse.json"
+      ]
+    }
+  ]
+}

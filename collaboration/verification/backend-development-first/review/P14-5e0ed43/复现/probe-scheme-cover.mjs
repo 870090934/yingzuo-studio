@@ -1,0 +1,46 @@
+import {pathToFileURL} from 'node:url';
+export async function verify({assert,page,okay,rpc,records,report,openWorkbench}) {
+  page.setDefaultTimeout(9500);
+  const source=process.argv[2].replace(/[\\/]dist[\\/]extension$/,'');
+  const {DEFAULT_TEMPLATES}=await import(pathToFileURL(source+'/src/shared/defaults.ts').href);
+  const dataUrl=await page.evaluate(()=>{const c=Object.assign(document.createElement('canvas'),{width:8,height:8});
+    c.getContext('2d').fillRect(0,0,8,8);return c.toDataURL('image/png');});
+  const asset=await okay('asset.add',{name:'P14 合成封面',dataUrl,setDraft:false});
+  const template=await okay('template.save',{template:{...DEFAULT_TEMPLATES[0],kind:'generation',id:'',name:'P14 封面方案',isDefault:false}});
+  const target={id:template.id,kind:'generation',version:template.version};
+  await page.reload();
+  await page.getByRole('button',{name:'专业库',exact:true}).click();
+  await page.getByRole('button',{name:'打开方案库',exact:true}).click();
+  await page.getByRole('button',{name:'生图配方',exact:true}).click();
+  const article=page.locator('article').filter({has:page.getByRole('heading',{name:/P14 封面方案/})});
+  await article.getByRole('button',{name:'只读预检',exact:true}).click();
+  await page.getByText('本地封面',{exact:true}).click();
+  const area=page.locator('details').filter({has:page.getByText('本地封面',{exact:true})});
+  await area.getByText('当前版本暂无封面',{exact:true}).waitFor();
+  await area.getByLabel(/封面素材/).selectOption(asset.id);
+  const tables=()=>records(['assets','images','cards','templates','jobs','creations','meta'].map(table=>({table})));
+  const prior=await tables();
+  const peek=area.getByRole('button',{name:'预览封面变更',exact:true});
+  await peek.click();
+  await area.getByRole('img',{name:'待确认封面'}).waitFor();
+  assert.deepEqual(await tables(),prior);
+  await area.getByRole('button',{name:'取消',exact:true}).click();
+  await area.getByRole('img',{name:'待确认封面'}).waitFor({state:'detached'});
+  assert.deepEqual(await tables(),prior);
+  await peek.click();
+  await area.getByRole('button',{name:'确认封面变更',exact:true}).click();
+  await area.getByRole('img',{name:'当前版本封面'}).waitFor();
+  const peeked=await okay('assetWorkbench.request',{request:{op:'cover.read',target}});
+  assert.equal(peeked.registered,true); assert.ok(peeked.url.startsWith('data:image/'));
+  const changed=await openWorkbench();
+  const next=await okay('template.save',{template:{...template,name:'P14 本地封面后继版'}},changed);
+  assert.equal(next.version,template.version+1);
+  const after=await tables();
+  const newer=await okay('assetWorkbench.request',{request:{op:'cover.read',target:{...target,version:next.version}}},changed);
+  assert.deepEqual(newer,{registered:false,url:null});
+  const stale=await rpc('assetWorkbench.request',{request:{op:'cover.preview',target,assetId:asset.id}},changed);
+  assert.equal(stale.ok,false);
+  assert.deepEqual(await tables(),after);
+  report.cases.cover={template:template.id,storedOriginalVersion:template.version,freshVersion:next.version,oldVersionCannotBeRewritten:stale.error,
+    previewCancelNoWrites:true,readByExactLocalVersion:true,nextVersionNoImplicitCover:true,jobs:0};
+}

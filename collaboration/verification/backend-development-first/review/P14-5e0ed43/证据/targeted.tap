@@ -1,0 +1,322 @@
+TAP version 13
+# Subtest: B08 restore only the selected frozen paragraph and undo under the original receipt
+ok 1 - B08 restore only the selected frozen paragraph and undo under the original receipt
+  ---
+  duration_ms: 35.434
+  type: 'test'
+  ...
+# Subtest: B08 stale selected source and stale target do not write, and missing legacy masks stay unknown
+ok 2 - B08 stale selected source and stale target do not write, and missing legacy masks stay unknown
+  ---
+  duration_ms: 4.6349
+  type: 'test'
+  ...
+# Subtest: B08 saves only the chosen, versioned frozen text as a new recipe and queries the original result
+ok 3 - B08 saves only the chosen, versioned frozen text as a new recipe and queries the original result
+  ---
+  duration_ms: 3.5244
+  type: 'test'
+  ...
+# Subtest: legacy empty workspace is uncategorized, and same-title conversations stay isolated
+ok 4 - legacy empty workspace is uncategorized, and same-title conversations stay isolated
+  ---
+  duration_ms: 19.5214
+  type: 'test'
+  ...
+# Subtest: concurrent append, original receipt, and deleting only local conversation data
+ok 5 - concurrent append, original receipt, and deleting only local conversation data
+  ---
+  duration_ms: 6.5633
+  type: 'test'
+  ...
+# Subtest: preferences have explicit consent, compare-and-swap and independent scope
+ok 6 - preferences have explicit consent, compare-and-swap and independent scope
+  ---
+  duration_ms: 4.1688
+  type: 'test'
+  ...
+# Subtest: P09 displays only a version-bound local thumbnail; preview/cancel are read-only and races preserve the original bytes
+ok 7 - P09 displays only a version-bound local thumbnail; preview/cancel are read-only and races preserve the original bytes
+  ---
+  duration_ms: 21.7269
+  type: 'test'
+  ...
+# Subtest: P10 confirms four separate candidate types and composes same-card real face/body sources without changing identity
+ok 8 - P10 confirms four separate candidate types and composes same-card real face/body sources without changing identity
+  ---
+  duration_ms: 12.9754
+  type: 'test'
+  ...
+# Subtest: P11 transactional closure protects real new relations and preserves valid legacy ZIP scopes
+ok 9 - P11 transactional closure protects real new relations and preserves valid legacy ZIP scopes
+  ---
+  duration_ms: 23.9162
+  type: 'test'
+  ...
+# Subtest: P07 reopens exact historical relations and rechecks revoked classified preview without leaking other uses
+ok 10 - P07 reopens exact historical relations and rechecks revoked classified preview without leaking other uses
+  ---
+  duration_ms: 4.7928
+  type: 'test'
+  ...
+# Subtest: connection evidence distinguishes unknown fields, explicit false, and zero balances
+ok 11 - connection evidence distinguishes unknown fields, explicit false, and zero balances
+  ---
+  duration_ms: 6.7696
+  type: 'test'
+  ...
+# Subtest: all final channels submit the selected whole recipe and fixed addition once after preparation, even when edited while queued
+ok 12 - all final channels submit the selected whole recipe and fixed addition once after preparation, even when edited while queued
+  ---
+  duration_ms: 75.2578
+  type: 'test'
+  ...
+# Subtest: optional character excludes its images and instructions from every provider submission and saved creation
+ok 13 - optional character excludes its images and instructions from every provider submission and saved creation
+  ---
+  duration_ms: 314.331
+  type: 'test'
+  ...
+# Subtest: optional character oneclick carries no card from reverse through the completed final
+ok 14 - optional character oneclick carries no card from reverse through the completed final
+  ---
+  duration_ms: 55.8339
+  type: 'test'
+  ...
+# Subtest: ordinary imported images can be white or decompose references with empty recipe through all providers
+ok 15 - ordinary imported images can be white or decompose references with empty recipe through all providers
+  ---
+  duration_ms: 95.4716
+  type: 'test'
+  ...
+# Subtest: oneclick without reverse waits for the chosen new image before submitting a promptless final
+ok 16 - oneclick without reverse waits for the chosen new image before submitting a promptless final
+  ---
+  duration_ms: 62.2915
+  type: 'test'
+  ...
+# Subtest: all seven pure preparation combinations make exactly selected independent tasks from raw source only
+ok 17 - all seven pure preparation combinations make exactly selected independent tasks from raw source only
+  ---
+  duration_ms: 107.292
+  type: 'test'
+  ...
+# Subtest: oneclick waits for all new results, replaces stale refs and freezes identity and defaults before any call
+ok 18 - oneclick waits for all new results, replaces stale refs and freezes identity and defaults before any call
+  ---
+  duration_ms: 62.0301
+  type: 'test'
+  ...
+# Subtest: a failed preparation stops downstream explicitly without consuming previous images
+ok 19 - a failed preparation stops downstream explicitly without consuming previous images
+  ---
+  duration_ms: 16.2713
+  type: 'test'
+  ...
+# Subtest: a cancelled preparation stops downstream explicitly without consuming previous images
+ok 20 - a cancelled preparation stops downstream explicitly without consuming previous images
+  ---
+  duration_ms: 16.1786
+  type: 'test'
+  ...
+# Subtest: a interrupted preparation stops downstream explicitly without consuming previous images
+ok 21 - a interrupted preparation stops downstream explicitly without consuming previous images
+  ---
+  duration_ms: 14.6003
+  type: 'test'
+  ...
+# Subtest: invalid final image budget and missing refs reject the complete pipeline before creating preparation jobs
+ok 22 - invalid final image budget and missing refs reject the complete pipeline before creating preparation jobs
+  ---
+  duration_ms: 8.9248
+  type: 'test'
+  ...
+# Subtest: cancelling an uploading preparation stops its waiting final immediately without waiting for upload
+ok 23 - cancelling an uploading preparation stops its waiting final immediately without waiting for upload
+  ---
+  duration_ms: 66.1632
+  type: 'test'
+  ...
+# Subtest: explicit retries reuse dependencies and concurrent final retries submit once after fresh result succeeds
+ok 24 - explicit retries reuse dependencies and concurrent final retries submit once after fresh result succeeds
+  ---
+  duration_ms: 106.0801
+  type: 'test'
+  ...
+# Subtest: restart marks a waiting final stopped while preserving the submitted prep ID for reconciliation
+ok 25 - restart marks a waiting final stopped while preserving the submitted prep ID for reconciliation
+  ---
+  duration_ms: 30.9888
+  type: 'test'
+  ...
+# Subtest: switching an unresolved final to another provider keeps dependency gating instead of sending missing refs
+ok 26 - switching an unresolved final to another provider keeps dependency gating instead of sending missing refs
+  ---
+  duration_ms: 30.1473
+  type: 'test'
+  ...
+# Subtest: switching a failed preparation retargets only unconsumed dependents and final retry uses its new saved image
+ok 27 - switching a failed preparation retargets only unconsumed dependents and final retry uses its new saved image
+  ---
+  duration_ms: 61.1934
+  type: 'test'
+  ...
+# Subtest: a cancellation begun before dependency binding cannot overwrite the newly bound snapshot
+ok 28 - a cancellation begun before dependency binding cannot overwrite the newly bound snapshot
+  ---
+  duration_ms: 75.6747
+  type: 'test'
+  ...
+# Subtest: reconciling invalid reverse output leaves a failed preparation and stops its final
+ok 29 - reconciling invalid reverse output leaves a failed preparation and stops its final
+  ---
+  duration_ms: 15.96
+  type: 'test'
+  ...
+# Subtest: reconciling invalid white output leaves a failed preparation and stops its final
+ok 30 - reconciling invalid white output leaves a failed preparation and stops its final
+  ---
+  duration_ms: 14.344
+  type: 'test'
+  ...
+# Subtest: repeated assets in different selected roles retain positional identity and source labels
+ok 31 - repeated assets in different selected roles retain positional identity and source labels
+  ---
+  duration_ms: 15.3221
+  type: 'test'
+  ...
+# Subtest: a confirmed invalid preparation output can explicitly retry without an orphaned active state
+ok 32 - a confirmed invalid preparation output can explicitly retry without an orphaned active state
+  ---
+  duration_ms: 29.9601
+  type: 'test'
+  ...
+# Subtest: a confirmed invalid preparation output can explicitly switch without an orphaned active state
+ok 33 - a confirmed invalid preparation output can explicitly switch without an orphaned active state
+  ---
+  duration_ms: 32.8103
+  type: 'test'
+  ...
+# Subtest: recipe-disabled final series sends distinct shot instructions without leaked recipe text
+ok 34 - recipe-disabled final series sends distinct shot instructions without leaked recipe text
+  ---
+  duration_ms: 28.9255
+  type: 'test'
+  ...
+# Subtest: structured reverse and silhouette use only the primary sample; all final channels receive ordered references for distinct people
+ok 35 - structured reverse and silhouette use only the primary sample; all final channels receive ordered references for distinct people
+  ---
+  duration_ms: 60.721
+  type: 'test'
+  ...
+# Subtest: declared preparation stages execute on the registered adapter and reject stale or unknown plans before dispatch
+ok 36 - declared preparation stages execute on the registered adapter and reject stale or unknown plans before dispatch
+  ---
+  duration_ms: 37.4769
+  type: 'test'
+  ...
+# Subtest: reviewed preparation freezes only the selected model overrides and consumes the exact saved revision
+ok 37 - reviewed preparation freezes only the selected model overrides and consumes the exact saved revision
+  ---
+  duration_ms: 90.2911
+  type: 'test'
+  ...
+# Subtest: registered preparation uses real dependency job IDs, frozen output types and a durable operation receipt
+ok 38 - registered preparation uses real dependency job IDs, frozen output types and a durable operation receipt
+  ---
+  duration_ms: 42.5909
+  type: 'test'
+  ...
+# Subtest: two-owner group uses original sources, one commit, exact durable receipt and scoped source withdrawal
+ok 39 - two-owner group uses original sources, one commit, exact durable receipt and scoped source withdrawal
+  ---
+  duration_ms: 36.8607
+  type: 'test'
+  ...
+# Subtest: photo source, grant, owner revision, group scope, explicit strength and P06 draft independently block writing
+ok 40 - photo source, grant, owner revision, group scope, explicit strength and P06 draft independently block writing
+  ---
+  duration_ms: 12.92
+  type: 'test'
+  ...
+# Subtest: second owner and receipt errors abort both writes; cancelled ticket cannot be consumed
+ok 41 - second owner and receipt errors abort both writes; cancelled ticket cannot be consumed
+  ---
+  duration_ms: 4.4902
+  type: 'test'
+  ...
+# Subtest: stable enabled lamp layer is independently mapped; LM10 in the current editor closes the path
+ok 42 - stable enabled lamp layer is independently mapped; LM10 in the current editor closes the path
+  ---
+  duration_ms: 17.1244
+  type: 'test'
+  ...
+# Subtest: original operation survives competing sessions and reply loss; subsequent card changes invalidate confirmation
+ok 43 - original operation survives competing sessions and reply loss; subsequent card changes invalidate confirmation
+  ---
+  duration_ms: 10.2611
+  type: 'test'
+  ...
+# Subtest: asynchronous duplicate receipt constraint rolls back staged ledger, provenance and owners
+ok 44 - asynchronous duplicate receipt constraint rolls back staged ledger, provenance and owners
+  ---
+  duration_ms: 4.9322
+  type: 'test'
+  ...
+# Subtest: a real P06 single draft for the same photo blocks the write; unrelated draft and card rows remain independent
+ok 45 - a real P06 single draft for the same photo blocks the write; unrelated draft and card rows remain independent
+  ---
+  duration_ms: 15.8833
+  type: 'test'
+  ...
+# Subtest: removing the last inherited owner restores absence and keeps a disjoint successor
+ok 46 - removing the last inherited owner restores absence and keeps a disjoint successor
+  ---
+  duration_ms: 8.069
+  type: 'test'
+  ...
+# Subtest: 2:3 stays a camera description, while the winning 3:4 changes and restores the actual output ratio
+ok 47 - 2:3 stays a camera description, while the winning 3:4 changes and restores the actual output ratio
+  ---
+  duration_ms: 10.2604
+  type: 'test'
+  ...
+# Subtest: P08 exact series candidates, explicit rebind and old formal replacement retain independent evidence
+ok 48 - P08 exact series candidates, explicit rebind and old formal replacement retain independent evidence
+  ---
+  duration_ms: 36.4075
+  type: 'test'
+  ...
+# Subtest: P08 waits for unbound predecessor, rejects cycles and stale, locked or changed source writes
+ok 49 - P08 waits for unbound predecessor, rejects cycles and stale, locked or changed source writes
+  ---
+  duration_ms: 8.8162
+  type: 'test'
+  ...
+# Subtest: a dependency inserted after P06 selection but before the actual queue write blocks only the dependent shot
+ok 50 - a dependency inserted after P06 selection but before the actual queue write blocks only the dependent shot
+  ---
+  duration_ms: 28.4657
+  type: 'test'
+  ...
+# Subtest: P12 all five variable types are validated, frozen as real values, and rendered by the original reverse adapter
+ok 51 - P12 all five variable types are validated, frozen as real values, and rendered by the original reverse adapter
+  ---
+  duration_ms: 3.9486
+  type: 'test'
+  ...
+# Subtest: typed invalid values and unregistered asset ports are rejected before creating a job; legacy text keeps its spelling
+ok 52 - typed invalid values and unregistered asset ports are rejected before creating a job; legacy text keeps its spelling
+  ---
+  duration_ms: 0.4589
+  type: 'test'
+  ...
+1..52
+# tests 52
+# suites 0
+# pass 52
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6683.3365

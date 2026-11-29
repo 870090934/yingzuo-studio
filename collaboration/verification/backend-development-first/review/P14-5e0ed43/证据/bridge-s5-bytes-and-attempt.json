@@ -1,0 +1,26 @@
+{
+  "candidate": "5e0ed43d011a2fd2044aa1b0714c523d3fccd4e3",
+  "workerDigest": "a374390a545eb5f83772c90d9143a05e8fc5e43ec3e4bc0511af2f37e11d1733",
+  "uiDigest": "3c80a8aeee1434d99dcdf067479ddb1182e297c87b115fb2e64ab31fedea30a9",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "ED-13-same-asset-id-replaced-bytes-do-not-pass-old-ticket": {
+      "passed": true,
+      "sameAssetId": true,
+      "newBytesDigest": true,
+      "refused": "STALE_PREFLIGHT",
+      "queuedZero": true
+    },
+    "ED-13-sent-attachments-unknown-when-channel-omits-evidence": {
+      "passed": true,
+      "actualCaptureHadBytes": true,
+      "frozenImagesKnown": true,
+      "historicalSentImagesUnrecorded": true,
+      "exactTextAttemptKnown": true,
+      "unknownOperationUnchanged": true
+    }
+  },
+  "chromium": "148.0.7778.96"
+}
