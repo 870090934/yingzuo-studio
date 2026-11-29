@@ -2,6 +2,8 @@ import {useState,type ReactNode} from 'react';
 import {ACTIVE_STATUSES} from '../../shared/domain';
 import type {AssetMeta,Creation,Job,WorkbenchDraft} from '../../shared/types';
 import {AssetImage} from '../common';
+import {HistoryMedia} from '../HistoryMedia';
+import type {HistoryMediaSlot} from '../../shared/history-media';
 import {FrozenPlanReview} from '../FrozenPlanReview';
 import {jobStatusNames} from '../jobDetails';
 import {RecentWorks,TaskSummary} from '../StudioRail';
@@ -10,7 +12,7 @@ import {SeriesFinalPanel} from './SeriesFinalPanel';
 
 type WorksTab='recent'|'tasks';
 type ViewMode='single'|'pair'|'grid';
-type Comparison={id:string;role:string;asset?:AssetMeta};
+type Comparison={id:string;role:string;slot:HistoryMediaSlot};
 
 export function ExperienceWorks({
   expanded,assets,gallery,creations,jobs,draft,favorites,onFavorites,onOpenAsset,onOpenAssets,onOpenJob,onOpenQueue,onAttention,onReviewOwner,queue,
@@ -88,14 +90,12 @@ function WorkInspector({selected,assets,creations,jobs,draft,onOpenAsset,onOpenJ
   const [target,setTarget]=useState('');
   const [zoom,setZoom]=useState(100);
   const creation=creations.find(item=>item.assetId===selected.id&&(!selected.creationId||item.id===selected.creationId));
-  const parent=creation?.parentId?creations.find(item=>item.id===creation.parentId):undefined;
   const job=creation?jobs.find(item=>item.id===creation.jobId):undefined;
-  const findAsset=(id:string)=>assets.find(asset=>asset.id===id&&!asset.deletedAt);
-  const references:Comparison[]=creation?.actualReferenceIds?.map((id,index)=>({
-    id:'reference-'+index,role:'归档参考 '+(index+1),asset:findAsset(id),
+  const references:Comparison[]=creation?.actualReferenceIds?.map((_,index)=>({
+    id:'reference-'+index,role:'归档参考 '+(index+1),slot:{kind:'archived',index},
   }))??[];
   const comparisons:Comparison[]=[
-    ...(creation?.parentId?[{id:'parent',role:'父作品',asset:parent?findAsset(parent.assetId):undefined}]:[]),
+    ...(creation?.parentId?[{id:'parent',role:'父作品',slot:{kind:'parent'} as const}]:[]),
     ...references,
   ];
   const pair=comparisons.find(item=>item.id===target)??comparisons[0];
@@ -124,9 +124,8 @@ function WorkInspector({selected,assets,creations,jobs,draft,onOpenAsset,onOpenJ
           <figcaption>当前作品</figcaption>
         </figure>
         {(mode==='grid'?comparisons:mode==='pair'&&pair?[pair]:[]).map(item=><figure key={item.id}>
-          {item.asset?<AssetImage id={item.asset.id} full={mode==='pair'} alt={item.role+' · '+item.asset.name}/>
-            :<p className="yz-x-missing-image">关联图片不可用</p>}
-          <figcaption>{item.role}{item.asset&&' · '+item.asset.name}</figcaption>
+          {creation&&<HistoryMedia creationId={creation.id} workAssetId={selected.id} slot={item.slot} role={item.role} thumbnail={mode==='grid'}/>}
+          <figcaption>{item.role}</figcaption>
         </figure>)}
       </div>
     </div>
