@@ -58,7 +58,8 @@
       },
       "contentSha256": "5b7a3eac82b21e4a4151e2df6b4988898456d5c3ecc5b538a0aa7f45e21cb61e",
       "assetId": "sample-cover",
-      "payload": "pixel-cover"
+      "payload": "pixel-cover",
+      "viewId": "front-view"
     },
     "same-bytes-other-source": {
       "kind": "ordinary-asset",
@@ -71,7 +72,8 @@
       },
       "contentSha256": "5b7a3eac82b21e4a4151e2df6b4988898456d5c3ecc5b538a0aa7f45e21cb61e",
       "assetId": "sample-other",
-      "payload": "pixel-cover"
+      "payload": "pixel-cover",
+      "viewId": "front-view"
     },
     "catalog-pointer": {
       "kind": "external-pointer",
@@ -115,7 +117,22 @@
         "callId": "call-a",
         "attemptId": "try-a"
       },
-      "payload": "pixel-classified"
+      "payload": "pixel-classified",
+      "viewId": "whole-image"
+    },
+    "local-cover-side": {
+      "kind": "ordinary-asset",
+      "id": "sample-side-cover",
+      "version": "bytes-v1",
+      "source": {
+        "kind": "local",
+        "id": "cover-origin",
+        "revision": "4"
+      },
+      "contentSha256": "5b7a3eac82b21e4a4151e2df6b4988898456d5c3ecc5b538a0aa7f45e21cb61e",
+      "assetId": "sample-side-cover",
+      "payload": "pixel-cover",
+      "viewId": "side-view"
     }
   },
   "targets": {
@@ -962,6 +979,28 @@
         "effects": [
           "明确另存只写新方案，现稿和采用锁不动",
           "旧快照不追写最新模板"
+        ]
+      }
+    },
+    {
+      "id": "P09-AS-34",
+      "operation": "attach",
+      "plan": "plan-a-v1",
+      "media": "local-cover-side",
+      "purpose": "localReference",
+      "target": "workbench-ref",
+      "grants": [
+        "ordinary-ref"
+      ],
+      "variant": "same-source-and-bytes-other-view",
+      "expected": {
+        "outcome": "denied",
+        "businessWrites": 0,
+        "networkRequests": 0,
+        "modelAttempts": 0,
+        "effects": [
+          "同源同字节仍按获准视角核对",
+          "正面许可不能挂入未授权侧面"
         ]
       }
     }

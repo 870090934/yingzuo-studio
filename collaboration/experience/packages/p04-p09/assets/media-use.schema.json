@@ -183,6 +183,10 @@
         "locator": {
           "type": "string",
           "pattern": "^https://[a-z.-]+[.]invalid/[^ ]+$"
+        },
+        "viewId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{1,79}$"
         }
       }
     },

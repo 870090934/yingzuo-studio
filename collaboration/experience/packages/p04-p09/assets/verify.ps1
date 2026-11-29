@@ -23,7 +23,7 @@ $root = (Resolve-Path (Join-Path $PSScriptRoot '../../../../..')).Path
 
 git -C $root diff --quiet $contract.base -- src native scripts tests
 Assert-Pack ($LASTEXITCODE -eq 0) '当前产品树与固定来源不一致'
-Assert-Pack ($fixture.cases.Count -eq $matrix.Count -and $fixture.cases.Count -eq 33) '矩阵与夹具计数不合'
+Assert-Pack ($fixture.cases.Count -eq $matrix.Count -and $fixture.cases.Count -eq 34) '矩阵与夹具计数不合'
 Assert-Pack (@($fixture.cases.id | Sort-Object -Unique).Count -eq $fixture.cases.Count) '夹具有重复用例 ID'
 Assert-Pack (@($matrix.'子合同状态' | Sort-Object -Unique).Count -eq $contract.statusCodes.Count) '状态没有全部覆盖'
 
@@ -46,12 +46,16 @@ foreach ($entry in $fixture.media.Values) {
 }
 Assert-Pack ($fixture.media['local-cover'].contentSha256 -eq $fixture.media['same-bytes-other-source'].contentSha256) '同像素夹具必须字节相等'
 Assert-Pack ($fixture.media['local-cover'].source.id -ne $fixture.media['same-bytes-other-source'].source.id) '同像素夹具必须保留不同来源'
+Assert-Pack ($fixture.media['local-cover'].source.id -eq $fixture.media['local-cover-side'].source.id -and
+    $fixture.media['local-cover'].contentSha256 -eq $fixture.media['local-cover-side'].contentSha256 -and
+    $fixture.media['local-cover'].viewId -ne $fixture.media['local-cover-side'].viewId) '逐视角反例缺独立视角'
 
 foreach ($grant in $fixture.grants.Values) {
     Assert-Pack ($fixture.plans.Contains($grant.plan) -and $fixture.media.Contains($grant.media)) '授权存在悬空对象'
     Assert-Pack ($contract.purposes.Contains($grant.purpose)) '用途未登记在候选合同'
     if ($grant.scope -eq 'exact-slot') {
-        Assert-Pack ($fixture.targets.Contains($grant.target) -and ($grant.purpose -in 'localReference', 'modelSend')) '槽许可身份不完整'
+        Assert-Pack ($fixture.targets.Contains($grant.target) -and ($grant.purpose -in 'localReference', 'modelSend') -and
+            !!$fixture.media[$grant.media].viewId) '槽许可身份不完整'
     } else {
         Assert-Pack (!$grant.target) '非槽领用不得隐含实际目标'
     }
@@ -82,14 +86,38 @@ for ($i = 0; $i -lt $matrix.Count; $i++) {
     }
 }
 
+$catalogues = @{}
+function Read-CataloguePointer([string]$pointer) {
+    $file, $location = $pointer -split '#/', 2
+    Assert-Pack ($file -in 'src/shared/portrait-look-content.json', 'src/shared/portrait-look-photography.json') '库存来源不在固定登记中'
+    if (!$catalogues.ContainsKey($file)) {
+        $catalogues[$file] = Get-Content -LiteralPath (Join-Path $root $file) -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable -NoEnumerate
+    }
+    $item = $catalogues[$file]
+    foreach ($key in $location.Split('/')) {
+        if ($item -is [array]) {
+            $item = $item[[int]$key]
+        } else {
+            $item = $item[$key]
+        }
+    }
+    return $item
+}
+
 foreach ($item in $inventory.bundledFiles) {
     $path = Join-Path $root $item.path
     Assert-Pack ((Get-Item -LiteralPath $path).Length -eq $item.bytes -and (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -eq $item.sha256) "随包图例已变化 $($item.path)"
     Assert-Pack (!$item.derivedP09Grant -and $item.records.Count -gt 0) '盘点不能派生新的用途许可'
+    foreach ($pointer in $item.records) {
+        Assert-Pack ((Read-CataloguePointer $pointer.record).src -eq $item.bundledAs) "图例来源指针不匹配 $($pointer.record)"
+    }
 }
 Assert-Pack ($inventory.bundledFiles.Count -eq 11 -and $inventory.externalOrInternalReviewRecords.Count -eq 11) '两个盘点组应分别为 11 条'
 foreach ($item in $inventory.externalOrInternalReviewRecords) {
     Assert-Pack (!$item.derivedP09Grant -and !$item.bundle -and !$item.modelInput -and !$item.defaultSelected) '原来源记录被扩大用途'
+    $original = Read-CataloguePointer $item.record
+    Assert-Pack ($original.id -eq $item.referenceId -and $original.kind -eq $item.kind -and $original.rights -eq $item.recordedRightsLabel -and
+        !$original.bundle -and !$original.modelInput -and !$original.defaultSelected) '旧来源与固定记录不匹配'
 }
 
 $negative = @{

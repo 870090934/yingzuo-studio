@@ -32,7 +32,7 @@
   "scopeIdentity": {
     "plan": ["kind", "id", "revision"],
     "libraryPresetExtra": ["libraryId", "exact saved revision or immutable builtin version", "library content digest"],
-    "media": ["kind", "id", "version", "source identity and revision", "contentSha256 when bytes are used"],
+    "media": ["kind", "id", "version", "source identity and revision", "exact recorded view when applicable", "contentSha256 when bytes are used"],
     "permission": ["purpose", "exact plan and media identity", "scope", "grant revision", "current validity"],
     "classified": ["outputId", "outputSetId", "sourceId", "outputRevision", "sourceRevision", "track", "callId", "attemptId"],
     "frozenOnly": ["Creation.id", "Job.id", "original attempt evidence when available"]
@@ -51,6 +51,7 @@
     "No media relation writes without exact target CAS, authority and bytes at commit, declared closure, and original operation receipt.",
     "Read-only paths have no business writes, approval, background fetch, or model transfer; no render can claim an actual model handoff.",
     "Known empty differs from missing, malformed or unavailable legacy relationships; never synthesize a historical grant or restore one from archive.",
-    "Unknown save and execution only query an existing original operation; absence of a query host blocks automatic retry."
+    "Unknown save and execution only query an existing original operation; absence of a query host blocks automatic retry.",
+    "A grant scoped to a verified view does not transfer to a different view of the same source even when the two byte digests happen to match."
   ]
 }
