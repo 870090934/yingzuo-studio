@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import type {Difference,LookSummary} from '../src/shared/portrait-look';
 import {confirmationRows} from '../src/ui/portrait-look/operation-display';
 import {groupDifferencesByOwner} from '../src/ui/portrait-look/read-only';
-import {catalogAvailability,catalogCategory,catalogFamilies,catalogIllustrationPath,filterCatalog,isReferenceLook,type CatalogLook} from '../src/ui/portrait-look/catalog-display';
+import {catalogAvailability,catalogCategory,catalogFamilies,catalogIllustrationSource,filterCatalog,isReferenceLook,type CatalogLook} from '../src/ui/portrait-look/catalog-display';
 import {belongsToRequest,forgetRecoveryKey,readRecoveryKeys,rememberRecoveryKey} from '../src/ui/portrait-look/operation-requests';
 
 const camera:Difference={
@@ -37,10 +37,11 @@ test('catalog distinguishes technique and layout from portrait and accepts only 
   assert(isReferenceLook(layout));
   assert(isReferenceLook({...layout,availability:undefined}));
   assert(!isReferenceLook(technique));
-  assert.equal(catalogIllustrationPath('portrait-look/figures/ps13.svg'),'portrait-look/figures/ps13.svg');
+  assert.equal(catalogIllustrationSource('portrait-look/figures/ps13.webp'),'项目示意图');
+  assert.equal(catalogIllustrationSource('portrait-look/figures/met-guan-glaze.webp'),'馆藏缩图');
   for(const path of ['https://example.test/ps13.svg','portrait-look/figures/../photo.svg','portrait-look/figures/ps13.svg?raw',
-    'portrait-look/figures/%70s13.svg','portrait-look/figures/script.js']){
-    assert.equal(catalogIllustrationPath(path),undefined);
+    'portrait-look/figures/%70s13.svg','portrait-look/figures/script.js','portrait-look/figures/ps13.svg','portrait-look/figures/unregistered.webp']){
+    assert.equal(catalogIllustrationSource(path),undefined);
   }
 });
 
