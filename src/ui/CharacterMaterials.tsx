@@ -56,7 +56,7 @@ export function CharacterMaterials({card,assets}:{card:CharacterCard;assets:read
   setOperation(undefined);setIds([]);
   await reload();
   setMessage(command?.kind==='stage'?'已登记候选。请核对图片并确认部件版本。':
-   command?.kind==='combine'?'已保存面身部件组合':'已读取原操作成功回执');
+   command?.kind==='combine'?'已保存面身部件组合':command?.kind==='confirm'?'已确认部件版本':'已读取原操作成功回执');
   if(command?.kind==='stage'){
    const fresh=await send<CharacterMediaView>({op:'person.read',cardId});
    const candidate=fresh.versions.find(item=>item.id===receipt.id);

@@ -60,12 +60,14 @@ test('P09 displays only a version-bound local thumbnail; preview/cancel are read
  const submitted={op:'cover.confirm',target,previewId:staged.id,operationId:operation()} as const;
  const receipt=await call(submitted);
  assert.deepEqual(await call(submitted),receipt);
+ await assert.rejects(async()=>call(submitted,'another-document'),/重新预览/);
  assert.deepEqual(await call({op:'cover.receipt',target,operationId:submitted.operationId}),receipt);
  assert.deepEqual(await call({op:'cover.read',target}),{registered:true,url:preview.url});
  assert.deepEqual(await db.get('templates',template.id),template);
  assert.equal((await db.all('jobs')).length,0);
  await peer.put('templates',{...template,version:template.version+1});
  await assert.rejects(async()=>call({op:'cover.read',target}),/重新预览/);
+ assert.deepEqual(await call({op:'cover.receipt',target,operationId:submitted.operationId}),receipt);
  assert.deepEqual(await call({op:'cover.read',target:{...target,version:target.version+1}}),{registered:false,url:null});
 });
 
