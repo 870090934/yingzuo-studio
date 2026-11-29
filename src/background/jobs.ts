@@ -1,9 +1,10 @@
 import {executionAdapter,type ExecutionAdapter} from './p06-execution-adapter';
-import {attestHandoff,measureExecution,validateFrozenDispatch,validateDependency,executionImageGuard} from './p06-dispatch';
+import {blobDigest,attestHandoff,measureExecution,validateFrozenDispatch,validateDependency,executionImageGuard} from './p06-dispatch';
 import {executionDigest} from '../shared/p06-execution';
 import {bindPreparation} from './preparation-routing';
 import {processingInstruction} from '../shared/preparation-snapshot';
 import {DEFAULT_PREPARATION_PROMPTS} from '../shared/preparation';
+import {registeredPreparation} from '../shared/registered-preparation';
 import {preparationRecipe} from '../shared/preparation-recipe';
 import {draftSignature} from '../shared/draft-comparison';
 import {freezeImageRoute} from '../shared/function-bindings';
@@ -33,7 +34,7 @@ export type JobBridge=Pick<NativeClient,'upload'|'download'|'cancel'>&{
  query(id:string,recover?:boolean):Promise<NativeJob>;
 };
 type QueueWrites = Parameters<Store['write']>[0];
-export interface PreparationReview {routing:unknown;previewDigest:string;operationId:string}
+export interface PreparationReview {registeredFlow?:unknown;routing:unknown;previewDigest:string;operationId:string}
 interface PreparationReceipt {operationId:string;signature:string;previewDigest:string;jobIds:string[]}
 function operationKey(id:unknown){
  if(typeof id!=='string'||!/^[-a-zA-Z0-9_]{1,100}$/.test(id))throw Error('请提供有效的加工操作号');
@@ -166,16 +167,30 @@ export class JobManager {
   await requireLocalAdoption(this.db,activeAdoption(plan.generation));
   return plan;
  }
- async previewPreparation(request:CreateRequest,outputs:PreparationKind[],generateAfter:boolean,routing:unknown){
+ async previewPreparation(request:CreateRequest,outputs:PreparationKind[],generateAfter:boolean,routing:unknown,registeredFlow?:unknown){
   const plan=await this.freezePreparation(request,outputs,generateAfter);
-  return this.reviewPreparationPlan(plan,request,routing);
+  return this.reviewPreparationPlan(plan,request,routing,registeredFlow);
  }
- private async reviewPreparationPlan(plan:PreparationPlan,request:CreateRequest,routing:unknown){
+ private async reviewPreparationPlan(plan:PreparationPlan,request:CreateRequest,routing:unknown,registeredFlow?:unknown){
+  const flow=registeredFlow===undefined?undefined:registeredPreparation(plan,registeredFlow);
+  if(flow){
+   for(const stage of plan.preparations)stage.snapshot.registeredPreparation=flow;
+   if(plan.generation)plan.generation.registeredPreparation=flow;
+  }
   const [templates,prefs]=await Promise.all([this.db.all('templates'),this.preferences()]);
   const checked=await bindPreparation(plan,request,routing,templates,prefs);
   const refs=new Set([...plan.preparations.map(p=>p.snapshot),...(plan.generation?[plan.generation]:[])].flatMap(s=>snapshotReferences(s)));
   await assertCategoryMaterialSend(this.db,[...refs]);
-  for(const id of refs)if(!await this.db.get('images',id))throw Error('参考图片已丢失，请重新选择或从备份恢复');
+  const sources:{id:string;digest:string}[]=[];
+  for(const id of refs){
+   const image=await this.db.get('images',id);
+   if(!image)throw Error('参考图片已丢失，请重新选择或从备份恢复');
+   if(flow){
+    const asset=await this.db.get('assets',id);
+    if(!asset||asset.deletedAt||!image.blob.size)throw Error('当前加工来源不可用');
+    sources.push({id,digest:await blobDigest(image.blob)});
+   }
+  }
   const imageBudgets=[];
   for(const {kind,snapshot} of plan.preparations){
    if(kind==='reverse')continue;
@@ -183,7 +198,7 @@ export class JobManager {
    requireLocalBudget(report);
    imageBudgets.push({stage:kind,report});
   }
-  return {...checked,imageBudgets,price:null,dependentGeneration:plan.generation?'awaiting-stage-outputs':null};
+  return {...checked,...(flow?{registeredFlow:flow,sources,previewDigest:await executionDigest('registered-preparation-v1',{digest:checked.previewDigest,sources})}:{}),imageBudgets,price:null,dependentGeneration:plan.generation?'awaiting-stage-outputs':null};
  }
  async preparationReceipt(operationId:string){
   return (await this.db.get('meta',operationKey(operationId)))?.value as PreparationReceipt|undefined;
@@ -223,7 +238,12 @@ export class JobManager {
    if(review){
     const {routing,previewDigest:expectedDigest}=review;
     if(held||routing===undefined||typeof expectedDigest!=='string')throw Error('请先核对本次阶段路由');
-    const checked=await this.reviewPreparationPlan(plan,req,routing);
+    const checked=await this.reviewPreparationPlan(plan,req,routing,review.registeredFlow);
+    for(const source of checked.sources??[]){
+     guards.push(executionImageGuard(source.id,source.digest),{table:'assets',id:source.id,update:row=>{
+      if(!row||row.deletedAt)throw Error('当前加工来源不可用');
+     }});
+    }
     if(checked.previewDigest!==expectedDigest)throw Error('加工预检已变化，请重新核对');
     if(declaration!==undefined&&draftSignature(declaration)!==draftSignature(checked.declaration))throw Error('加工配方声明与预检不一致');
     declaration=checked.declaration;
@@ -275,7 +295,12 @@ export class JobManager {
     }
    }
    const groupId=uid(),now=Date.now(),out:Job[]=plan.preparations.map(({kind,snapshot},index)=>({id:uid(),groupId,kind,preparationKey,status:'queued',stage:'等待'+preparationNames[kind],snapshot:clone(snapshot),index,createdAt:now,updatedAt:now,queuedAt:now,resultIds:[]}));
-   const dependencies=out.map(j=>({kind:j.kind as PreparationKind,jobId:j.id}));
+   const stages=plan.generation?.registeredPreparation?.flow.steps.find(stage=>stage.stepId==='generate')?.dependsOn;
+   const dependencies=stages?stages.map(kind=>{
+    const job=out.find(item=>item.kind===kind);
+    if(!job)throw Error('冻结流程缺少本轮上游任务');
+    return {kind,jobId:job.id};
+   }):out.map(j=>({kind:j.kind as PreparationKind,jobId:j.id}));
    if(plan.generation)for(let index=0;index<plan.generation.count;index++)out.push({id:uid(),groupId,kind:'generate',preparationKey,status:'queued',stage:'等待本轮加工结果',snapshot:clone(plan.generation),dependencies:clone(dependencies),dependenciesResolved:false,index,createdAt:now+1,updatedAt:now,queuedAt:now,resultIds:[]});
    if(bind)guards.push(...bind(out));
    const result=await record(out,[...guards,...(adoption?[adoptionGuard(adoption)]:[]),...out.map(value=>({table:'jobs' as const,value}))]);this.onChange();void this.pump();return result;
@@ -471,6 +496,14 @@ export class JobManager {
   }
   if(dependencies.some(({job})=>job!.status!=='done'))return undefined;
   for(const {dep,job} of dependencies){
+   if(snapshot.registeredPreparation){
+    const spec=snapshot.registeredPreparation.flow.steps.find(step=>step.stepId===dep.kind);
+    if(!spec||job!.groupId!==j.groupId||draftSignature(snapshot.registeredPreparation)!==draftSignature(job!.snapshot.registeredPreparation))
+     throw Error('加工任务与冻结的阶段流程不匹配');
+    if(spec.outputs[0].type==='prompt+sections'&&(!Array.isArray(job!.analysis?.sections)||!job!.analysis!.sections.length||
+       !job!.analysis!.sections.every(section=>typeof section?.label==='string'&&section.label.trim()&&typeof section.value==='string'&&section.value.trim())))
+     throw Error('原反推任务缺少登记的结构化栏目，后继生成已停止');
+   }
    if(dep.kind==='reverse'){if(!job!.reversePrompt?.trim())throw new Error('反推加工未返回有效配方，最终生成已停止');if(!snapshot.generationRecipe&&snapshot.inputs?.recipe!==false)snapshot.prompt=job!.reversePrompt;}
    else{if(job!.resultIds.length!==1||!await this.db.get('images',job!.resultIds[0]))throw new Error(`${preparationNames[dep.kind]}加工图片未成功保存，最终生成已停止`);if(!snapshot.inputs)throw new Error('最终生成缺少冻结的参考选择');snapshot.inputs[`${dep.kind}Id` as const]=job!.resultIds[0];}
   }

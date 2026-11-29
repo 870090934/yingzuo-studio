@@ -335,3 +335,37 @@ test('reviewed preparation freezes only the selected model overrides and consume
   assert.deepEqual(prefs,basis);
  }finally{await db.close();}
 });
+
+test('registered preparation uses real dependency job IDs, frozen output types and a durable operation receipt',async()=>{
+ const db=await fixture(),calls:any[]=[];
+ const bridge={upload:async()=> 'reference',submit:async(...args:any[])=>{calls.push(args);},query:async(id:string)=>calls.find(c=>c[0]===id)?.[1]==='reverse'?{state:'done',text:'合成输出'}:done,download:async()=>new Blob([PNG],{type:'image/png'})} as unknown as NativeClient;
+ const manager=new JobManager(db,bridge,async()=>structuredClone(DEFAULT_PREFS),bridge,bridge);
+ const request={kind:'generate' as const,sourceId:'source',provider:'codex' as const,inputs:{...mask,identity:false,recipe:true}};
+ try{
+  await db.put('images',{id:'source',blob:new Blob([PNG],{type:'image/png'}),thumb:new Blob([PNG],{type:'image/png'})});
+  const outputs=['reverse','white'] as const;
+  const preflight=await manager.previewPreparation(request,[...outputs],true,{},true);
+  const graph=preflight.registeredFlow!;
+  assert.deepEqual(graph.flow.steps.map(s=>s.stepId),['reverse','white','generate']);
+  const input={operationId:'registered-job',previewDigest:preflight.previewDigest,routing:{},registeredFlow:graph};
+  for(const mutation of [(g:typeof graph)=>{g.flow.steps[0].outputs[0].type='image';},(g:typeof graph)=>{g.flow.steps[2].dependsOn=[];},(g:typeof graph)=>{g.flow.steps[0].dependsOn=['reverse'];}]){
+   const changed=structuredClone(graph);mutation(changed);
+   await assert.rejects(manager.prepare(request,[...outputs],true,undefined,preflight.declaration,{...input,registeredFlow:changed}));
+   assert.equal(await manager.preparationReceipt(input.operationId),undefined);
+  }
+  const image=(await db.get('images','source'))!;
+  await db.put('images',{...image,blob:new Blob([PNG,'changed'],{type:'image/png'})});
+  await assert.rejects(manager.prepare(request,[...outputs],true,undefined,preflight.declaration,input),/变化/);
+  assert.deepEqual(await db.all('jobs'),[]);assert.deepEqual(calls,[]);
+  await db.put('images',image);
+  const jobs=await manager.prepare(request,[...outputs],true,undefined,preflight.declaration,input);
+  const final=jobs.find(j=>j.kind==='generate')!;
+  assert.deepEqual(final.dependencies?.map(d=>d.jobId),jobs.filter(j=>j.kind!=='generate').map(j=>j.id));
+  await until(async()=>(await db.get('jobs',final.id))?.status==='done');
+  assert.deepEqual((await db.get('jobs',final.id))?.snapshot.registeredPreparation,graph);
+  const reopened=new JobManager(db,bridge,async()=>structuredClone(DEFAULT_PREFS),bridge,bridge);
+  assert.deepEqual((await reopened.preparationReceipt(input.operationId))?.jobIds,jobs.map(j=>j.id));
+  assert.deepEqual((await reopened.prepare(request,[...outputs],true,undefined,preflight.declaration,input)).map(j=>j.id),jobs.map(j=>j.id));
+  assert.equal(calls.length,jobs.length);
+ }finally{await db.close();}
+});

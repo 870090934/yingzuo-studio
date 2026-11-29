@@ -105,6 +105,10 @@ function Workbench(){
  const [experienceTheme,setExperienceTheme]=useState<ExperienceTheme>(readDisplayTheme);
  const [reverseSource,setReverseSource]=useState<string>();
  const [artReview,setArtReview]=useState<{kind:WorkbenchAction;shotIds?:readonly string[];approval:string;targets:string[]}>();
+ const [reviewStages,setReviewStages]=useState(false);
+ const [stageReview,setStageReview]=useState<{kind:'prepare'|'pipeline';request:CreateRequest;outputs:PreparationKind[];context:string;
+  info:Awaited<ReturnType<import('../background/jobs').JobManager['previewPreparation']>>}>();
+ const [stageOperation,setStageOperation]=useState(()=>{try{return window.sessionStorage.getItem('yz:reviewed-preparation')??'';}catch{return '';}});
  const [lookReview,setLookReview]=useState<{request:CreateRequest;view:LookGenerationPreview}>();
  const [provider,setProvider]=useState<Provider>('codex');const [state,setState]=useState<AppState>();const [loadError,setLoadError]=useState('');const [dialog,setDialog]=useState<DialogState>();const [toasts,setToasts]=useState<Toast[]>([]);const [prompt,setPrompt]=useState('');const [mode,setMode]=useState<Mode>('reference');const [ratio,setRatio]=useState<Ratio>('3:4');const [count,setCount]=useState(1);const [batch,setBatch]=useState<Batch>('variants');const [variables,setVariables]=useState<Record<string,string>>({});const [preserveFrom,setPreserveFrom]=useState<PreserveSelection>(emptyPreserveSelection);const [preserveOptions,setPreserveOptions]=useState<PreserveSelection>(()=>preserveOptionsFor(emptyPreserveSelection()));const [modifications,setModifications]=useState('');const [modificationReferences,setModificationReferences]=useState<ModificationReference[]>([]);const [modificationUploading,setModificationUploading]=useState(false);const [savedRequirements,setSavedRequirements]=useState('');const [busy,setBusy]=useState('');const [dragging,setDragging]=useState(false);const [collapsed,setCollapsed]=useState(false);const [galleryFavorites,setGalleryFavorites]=useState(false);const [queueExpanded,setQueueExpanded]=useState(false);const [queueFilter,setQueueFilter]=useState<'all'|'attention'>('all');const [mobilePanel,setMobilePanel]=useState<'gallery'|'queue'>();
  const requirements={preserveFrom,preserveOptions,modifications:modifications.trim(),modificationReferences:modificationReferences.map(reference=>({...reference,instruction:reference.instruction.trim()}))};const requirementsKey=JSON.stringify(requirements);
@@ -629,10 +633,48 @@ function Workbench(){
     if(!view){await refresh(true);throw Error('人像风格草稿已变化，请重新点击生成');}
     setLookReview({request,view});return;
    }
+   if(experienceWindow&&reviewStages&&kind!=='generate'){
+    if(stageOperation)throw Error('请先核对此窗口的原加工操作号');
+    const outputs=currentOutputs(),context=agentContextKey;
+    const info=await rpc<NonNullable<typeof stageReview>['info']>('job.previewPreparation',{request,outputs,generateAfter:kind==='pipeline',routing:{},registeredFlow:true});
+    if(!info.registeredFlow)throw Error('宿主未返回已登记的阶段流程');
+    setStageReview({kind,request,outputs,context,info});return;
+   }
    const jobs=await rpc<Job[]>(kind==='generate'?'job.create':'job.prepare',kind==='generate'?{request}:{request,outputs:currentOutputs(),generateAfter:kind==='pipeline',...(experienceWindow?{declaration:await preparationRecipe(currentOutputs(),kind==='pipeline',request.reverseTemplateId,current.templates,current.prefs)}:{})});
    for(const job of jobs)if(job.kind==='reverse'||job.kind==='quick')reverseStarted.current.set(job.id,submittedRevision);
    if(kind!=='generate')await refresh(true);
    void flushDraft().catch(()=>{});notify(kind==='prepare'?'所选输出已加入队列，完成后放入配方与参考栏位':kind==='pipeline'?'一键生成已加入队列，将等待本次输出后自动生成成片':request.storyboard?'本次对应 '+jobs.length+' 镜任务，可查看各镜进度':`已加入 ${jobs.length} 张创作任务`);
+  });
+ }
+ async function confirmStages(){
+  if(!stageReview||stageOperation)return;
+  await perform('confirm-stages',async()=>{
+   const {kind,request,outputs,info,context}=stageReview;
+   const current=stateRef.current;
+   if(!current||context!==agentContextKey||draftSignature(workbenchRequest(kind,current))!==draftSignature(request)||
+      draftSignature(outputs)!==draftSignature(currentOutputs()))throw Error('工作台已变化，请重新核对阶段');
+   const operationId=crypto.randomUUID();
+   sessionStorage.setItem('yz:reviewed-preparation',operationId);setStageOperation(operationId);setStageReview(undefined);
+   let result:Job[];
+   try{
+    result=await rpc<Job[]>('job.prepare',{request,outputs,generateAfter:kind==='pipeline',routing:{},operationId,
+      registeredFlow:info.registeredFlow,declaration:info.declaration,previewDigest:info.previewDigest});
+   }catch(error){
+    if((error as {code?:string})?.code==='PREPARATION_REJECTED'){
+     sessionStorage.removeItem('yz:reviewed-preparation');setStageOperation('');
+    }
+    throw error;
+   }
+   sessionStorage.removeItem('yz:reviewed-preparation');setStageOperation('');
+   await refresh();notify('已确认 '+result.length+' 个阶段任务，原操作号 '+operationId);
+  });
+ }
+ async function checkStageOperation(){
+  await perform('check-stages',async()=>{
+   const receipt=await rpc<{operationId:string;jobIds:string[]}|null>('job.checkPreparation',{operationId:stageOperation});
+   if(!receipt){notify('尚未查到此原号的任务记录');return;}
+   sessionStorage.removeItem('yz:reviewed-preparation');setStageOperation('');
+   notify('原操作号 '+receipt.operationId+' · 任务 '+receipt.jobIds.join('、'));await refresh();
   });
  }
  async function confirmLookGeneration(){
@@ -901,6 +943,8 @@ function Workbench(){
  </div>
  </>;
  const outputControls=<>
+ {experienceWindow&&<label><input type="checkbox" checked={reviewStages} onChange={event=>setReviewStages(event.target.checked)}/>提交加工前核对阶段与依赖</label>}
+ {experienceWindow&&stageOperation&&<button className="button" onClick={()=>void checkStageOperation()}>核对原加工操作 {stageOperation}</button>}
  <PreparationControls apiReverse={reverseChannel==='evolink'} value={currentOutputs()} disabled={!!busy} onChange={outputs=>changeLocalDraft({...localDraft.current,outputs})}/>
  </>;
  const modelControls=<>
@@ -1002,6 +1046,12 @@ function Workbench(){
   <p>画材和技法可改变已选范围的外观。仍保留人物身份、五官结构、妆服形制和姿态。</p>
   <div className="actions"><button className="button" onClick={()=>setArtReview(undefined)}>返回</button>
    <button className="button primary" onClick={()=>{const review=artReview;setArtReview(undefined);void submit(review.kind,review.shotIds,review.approval);}}>确认转译并继续</button></div>
+ </Modal>}
+ {stageReview&&<Modal title="核对加工阶段" onClose={()=>setStageReview(undefined)}>
+  <ol>{stageReview.info.registeredFlow?.flow.steps.map(step=><li key={step.stepId}>{step.stepId} · {step.outputs[0].type} · {step.dependsOn.length?'等待 '+step.dependsOn.join('、'):'使用原样片'}</li>)}</ol>
+  <p>费用未核实。确认后按原工作台通道排队。</p>
+  <button className="button" onClick={()=>setStageReview(undefined)}>取消</button>
+  <button className="primary" disabled={!!busy||stageReview.context!==agentContextKey||!!stageOperation} onClick={()=>void confirmStages()}>确认本轮阶段</button>
  </Modal>}
  {lookReview&&<Modal title="确认人像风格生成" wide onClose={()=>{if(busyRef.current!=='look-generate')setLookReview(undefined);}}>
   <LookFreezeDetails frozen={lookReview.view.frozen} expanded/>

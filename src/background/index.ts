@@ -26,6 +26,8 @@ import {executionAdapter} from './p06-execution-adapter';
 import {readExecutionEvidence} from './p06-history';
 import {DraftTargets} from './draft-targets';
 import {DraftAdvisory} from './p06-advisory';
+import {LocalAssetWorkbench} from './local-asset-workbench';
+import {CreationRestore} from './creation-restore';
 import {professionalNavigationOperation} from '../shared/professional-navigation';
 import {professionalNavigationRequest} from './professional-navigation';
 import {directorWorkspaceRequest} from './director-workspace';
@@ -74,6 +76,7 @@ import {generationInputMasks,normalizeGenerationInputs,normalizeOutputs} from '.
 import type {PreparationPlan} from '../shared/preparation-snapshot';
 import type {OverlayPatch} from '../shared/overlay';
 import type {AppState,AssetMeta,CharacterCard,Preferences,Template,CreateRequest,WorkbenchDraft} from '../shared/types';
+class PreparationRejected extends Error {readonly code='PREPARATION_REJECTED';}
 const workbench=new LookDraft(store,chrome.storage.local);
 const consultCodex=createCodexConsult(native,async()=>{
  const catalog=await readDirectorCatalog(store),roleKey=directorDefinitionKey(catalog);
@@ -123,6 +126,8 @@ const tokens=new Map<number,string>();
 const overlays=new OverlayStateStore(chrome.storage.local,chrome.storage.session);
 const drafts=new DraftStore(workbench);
 const draftTargets=new DraftTargets(store,()=>workbench.initialLedger(),executionAdapter);
+const creationRestore=new CreationRestore(store,draftTargets);
+const localAssetWorkbench=new LocalAssetWorkbench(store);
 const draftAdvisory=new DraftAdvisory(draftTargets);
 const draftExecution=new DraftExecution(store,draftTargets,jobs,executionAdapter);
 const legacyDraftCopy=new LegacyDraftCopy(store,workbench,async()=>(await chrome.storage.local.get('draft')).draft as WorkbenchDraft|undefined);
@@ -247,6 +252,14 @@ function checkPicker(sender:chrome.runtime.MessageSender,id:unknown){
  if(!current||current.documentId!==sender.documentId||current.id!==id)throw Error('参考选择窗口已关闭或更换，请重新选择');
 }
 async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
+ if(m.op==='creation.restore'){
+  if(!isTrustedAgentPage(sender))throw Error('请从独立工作台核对作品恢复');
+  const document=sender.documentId!,visit=draftTargets.capture(document);
+  await ready;
+  const result=await creationRestore.handle(m.request,document,visit);
+  if(m.request.op==='confirm')await broadcast();
+  return result;
+ }
  const overallVisit=m.op==='categoryReverse.request'&&isTrustedAgentPage(sender)&&['preview-apply-overall','preview-undo-overall','apply-overall','undo-overall'].includes(m.request?.op)?draftTargets.capture(String(sender.documentId??sender.tab?.id)):undefined;
  if(m.op==='draft.advisory'||m.op==='agent.p06'){
   if(!isTrustedAgentPage(sender))throw Error('DENIED');
@@ -373,6 +386,10 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
    return {...result,editedCopies:await categoryOverall.listVersions(req.outputId)};
   }
   return result;
+ }
+ if(m.op==='assetWorkbench.request'){
+  if(!isTrustedAgentPage(sender))throw Error('请从独立工作台操作本地素材');
+  return localAssetWorkbench.handle(sender.documentId!,m.request);
  }
  if(m.op===professionalNavigationOperation){
   if(!isTrustedAgentPage(sender))throw Error('请从独立工作台读取专业目录');
@@ -729,7 +746,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  case 'job.continueMany':return enqueueCurrent(m.requests,()=>jobs.continueMany(m.requests));
  case 'job.previewPreparation':{
   if(!isTrustedAgentPage(sender))throw Error('请从独立工作台预检阶段路由');
-  return jobs.previewPreparation(m.request,normalizeOutputs(m.outputs),m.generateAfter===true,m.routing??{});
+  return jobs.previewPreparation(m.request,normalizeOutputs(m.outputs),m.generateAfter===true,m.routing??{},m.registeredFlow);
  }
  case 'job.checkPreparation':{
   if(!isTrustedAgentPage(sender))throw Error('请从独立工作台核对原操作');
@@ -739,10 +756,15 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  case 'job.prepare':{
   const outputs=normalizeOutputs(m.outputs),generate=m.generateAfter===true;
   const requests=generate?[m.request]:[];
-  if(m.routing!==undefined||m.previewDigest!==undefined||m.operationId!==undefined){
+  if(m.routing!==undefined||m.previewDigest!==undefined||m.operationId!==undefined||m.registeredFlow!==undefined){
    if(!isTrustedAgentPage(sender))throw Error('请从独立工作台确认阶段路由');
-   return enqueueCurrent(requests,()=>jobs.prepare(m.request,outputs,generate,undefined,m.declaration,
-    {routing:m.routing,previewDigest:m.previewDigest,operationId:m.operationId}),true);
+   try{
+    return await enqueueCurrent(requests,()=>jobs.prepare(m.request,outputs,generate,undefined,m.declaration,
+     {routing:m.routing,previewDigest:m.previewDigest,operationId:m.operationId,...(m.registeredFlow!==undefined?{registeredFlow:m.registeredFlow}:{})}),true);
+   }catch(error){
+    if(m.registeredFlow!==undefined&&!(await jobs.preparationReceipt(m.operationId)))throw new PreparationRejected(error instanceof Error?error.message:'加工预检已失效');
+    throw error;
+   }
   }
   const expected=(await workbench.get('draft')).draft??{};
   const prepared=await enqueueCurrent(requests,()=>jobs.prepare(m.request,outputs,generate,undefined,m.declaration),true);
@@ -789,7 +811,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
 chrome.runtime.onMessage.addListener((m,sender,reply)=>{
  if(m?.portraitStudio!==1||!m.op)return;
  void handler(m,sender).then(data=>reply({ok:true,data}),error=>{
-  if(error instanceof ArchivedReferencesError||error instanceof CategoryOperationRejected){
+  if(error instanceof ArchivedReferencesError||error instanceof CategoryOperationRejected||error instanceof PreparationRejected){
    reply({ok:false,error:error.message,errorCode:error.code});
   }else{
    reply({ok:false,error:String(error?.message??error)});
