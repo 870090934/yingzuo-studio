@@ -129,6 +129,7 @@ test('P04-04 / B11-04 the isolated mix hands exact selected fields to the existi
   const preview=unwrap(await call<TxResult<TransactionPreview>>('preview',{sessionId:first.sessionId,excluded}));
   const other=unwrap(await call<TxResult<TransactionPreview>>('preview',{sessionId:second.sessionId,excluded},2));
   assertProfessionalMixPreview(prepared,preview);
+  assert.throws(()=>assertProfessionalMixPreview(prepared,{...preview,rows:preview.rows.map(row=>({...row,libraryVersion:'old'}))}),/已变化/);
   assert.throws(()=>assertProfessionalMixPreview(prepared,{...preview,creationKey:undefined}),/已变化/);
   assert.throws(()=>assertProfessionalMixPreview(prepared,{...preview,creationKey:'another-workbench'}),/已变化/);
   assert.throws(()=>assertProfessionalMixPreview(prepared,{...preview,draftRevision:preview.draftRevision+1}),/已变化/);
@@ -152,5 +153,41 @@ test('P04-04 / B11-04 the isolated mix hands exact selected fields to the existi
   assert.equal(restored.prefs.quick.ratio,'1:1');
   assert.equal(restored.draft.prompt,'保留我的原文');
   assert.deepEqual(await f.store.all('jobs'),[]);
+ }finally{await f.store.close();}
+});
+
+test('P04 mix ignores lamp fields suppressed in the source, current draft or editor',async()=>{
+ const f=await setup();
+ try{
+  const lib=photographyLibraries[LIGHT];
+  const active=fromPreset(lib.presets[0]);
+  active.layers![0].instanceId='key-light';
+  const target={owner:LIGHT,instanceId:'key-light',field:'LH'};
+  const ref={id:'light-source',version:3,role:'main',targets:[target]};
+  const locked=structuredClone(active);
+  locked.selections.LM=['LM10'];
+  const params=(choice:Choice)=>f.store.mutate('meta','parameter-library:'+LIGHT,row=>{
+   (row!.value as SavedParameters).config.choice=choice;return row!;
+  });
+  const adopt=(choice:Choice)=>f.store.mutate('meta',lookDraftId,row=>{
+   const ledger=row!.value as Ledger;
+   ledger.draft.inputs={...ledger.prefs.quick.inputs!,parameters:[compileOwner({lib,locks:[]},choice,false).block]};return row!;
+  });
+  const read=()=>f.read({sources:[ref],selected:['lighting/key-light/LH']});
+  await params(active);await adopt(active);
+  await f.store.put('templates',source(ref.id,{[LIGHT]:locked}));
+  let result=await read();
+  assert.equal(result.view.rows.length,0);
+  assert.ok(result.view.diagnostics.some(item=>item.reason==='unmapped-target'));
+  const changed=structuredClone(active);
+  changed.layers![0].selections.LH=['LH01'];
+  await f.store.put('templates',source(ref.id,{[LIGHT]:changed}));
+  assert.ok((await read()).handoff);
+  for(const [saved,current] of [[locked,active],[active,locked]]){
+   await params(saved);await adopt(current);
+   result=await read();
+   assert.equal(result.view.rows[0].status,'unknown');
+   assert.equal(result.handoff,undefined);
+  }
  }finally{await f.store.close();}
 });

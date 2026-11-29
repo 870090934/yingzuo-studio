@@ -142,6 +142,13 @@ function flatPreview(l:Library,c:Fields,compact:boolean){
 function scoped(lib:Library,layer:boolean):Library{
  return {...lib,variables:lib.variables.filter(v=>(v.scope===lib.repeat!.scope)===layer),repeat:undefined,template:{prefix:'',suffix:''}};
 }
+// Shared with versioned scheme review so a saved, suppressed layer never becomes a suggestion.
+export function layerContributes(lib:Library, choice:Choice, layer:Layer) {
+ const repeat=lib.repeat;
+ if(!repeat || !layer.enabled)return false;
+ if(repeat.kind==='lighting'&&!choice.custom_values.LM?.trim()&&choice.selections.LM?.includes('LM10'))return false;
+ return !!(layer.selections[repeat.anchor]?.length || layer.custom_values[repeat.anchor]?.trim());
+}
 export function preview(lib:Library,c:Choice,compact=false,lockedVariables:readonly string[]=[]):ReturnType<typeof flatPreview>{
  if((lib.source_library_id??lib.library_id)==='photographic_color')return renderPhotographic(lib,c,effective(lib,c),compact,lockedVariables);
  const result=previewParameters(lib,c,compact);
@@ -153,12 +160,11 @@ export function preview(lib:Library,c:Choice,compact=false,lockedVariables:reado
 }
 function previewParameters(lib:Library,c:Choice,compact:boolean):ReturnType<typeof flatPreview>{
  if(!lib.repeat)return flatPreview(lib,c,compact);
- const {kind,label,anchor}=lib.repeat, globals=scoped(lib,false), locals=scoped(lib,true);
+ const {kind,label}=lib.repeat, globals=scoped(lib,false), locals=scoped(lib,true);
  const result=flatPreview(globals,c,compact), pieces=[result.text].filter(Boolean);
  const globalCodes=[...result.codes];
- const locked=kind==='lighting'&&!c.custom_values.LM?.trim()&&c.selections.LM?.includes('LM10');
  for(const [index,layer] of (c.layers??[]).entries()){
-  if(locked||!layer.enabled||(!layer.selections[anchor]?.length&&!layer.custom_values[anchor]?.trim()))continue;
+  if(!layerContributes(lib,c,layer))continue;
   const selected={...layer.selections},custom={...layer.custom_values};
   function omit(key:string){delete selected[key];delete custom[key];}
   const has=(key:string,ids:string[])=>selected[key]?.some(i=>ids.includes(i))&&!custom[key]?.trim();

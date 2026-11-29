@@ -55,3 +55,13 @@ test('P05-03/04 discovery and professional descriptions do not activate a model,
   assert.deepEqual(pack.specialOwners.filter(t=>t.read==='discovery-only').map(t=>t.owner),['portrait_look','preparation']);
   assert.equal(pack.adoption.undoConfirm,'agent.undoConfirm');
 });
+
+test('B13 six suggestion areas keep receipts and visual evidence outside text-only advice',()=>{
+  const prompt=build('review');
+  assert.deepEqual(Object.keys(pack.suggestionAreas),['reference','profession','editor','local_edit','generation_options','plan']);
+  for(const [key,spec] of Object.entries(pack.suggestionAreas))assert.ok(prompt.includes(key+'（'+spec.name+'）：'+spec.guidance));
+  assert.match(prompt,/不填 visible/);
+  assert.match(prompt,/未知前提放入 unknowns/);
+  assert.match(pack.suggestionAreas.plan.guidance,/缺少共同事务时仅分项建议/);
+  assert.match(pack.suggestionAreas.reference.guidance,/实际随请求发送分别核准/);
+});
