@@ -69,7 +69,7 @@ function target(lib:Library,c:Choice,e:Edit):Fields{
  if(!layer||!layer.selections.LS?.length||!layerContributes(lib,c,layer))reject('BLOCKED_MAPPING');
  return layer;
 }
-function stage(records:Records,edits:readonly Edit[],excluded:readonly string[],auth:AgentAuthority,token:string){
+export function stageProfessionalEdits(records:Records,edits:readonly Edit[],excluded:readonly string[],auth:Pick<AgentAuthority,'plan'|'creationKey'>,token:string){
  const old=records.draft,draft=structuredClone(old),blocks=[...effectiveBlocks(draft)],rows:DiffRow[]=[],warnings=new Set<string>();
  const updates:SavedParameters[]=[];
  for(const [owner,record] of records.owners){
@@ -157,7 +157,7 @@ export function createAgentTransactions(db:IDBDatabase,getAuthority:()=>AgentAut
    const token=crypto.randomUUID();
    const item=await transact(db,'readonly',async store=>{
     await checkSource(store);
-    const records=await readRecords(store,edits,a),{preview}=stage(records,edits,omitted,a,token);
+    const records=await readRecords(store,edits,a),{preview}=stageProfessionalEdits(records,edits,omitted,a,token);
     return {auth:a,edits,excluded:omitted,preview,basis:basis(records)};
    },tables);
    if(!equal(authority(),a))reject('STALE');
@@ -180,7 +180,7 @@ export function createAgentTransactions(db:IDBDatabase,getAuthority:()=>AgentAut
     await checkSource(store);
     const records=await readRecords(store,item.edits,a);
     if(basis(records)!==item.basis)reject('STALE');
-    const next=stage(records,item.edits,item.excluded,a,r.token);
+    const next=stageProfessionalEdits(records,item.edits,item.excluded,a,r.token);
     if(!equal(next.preview,item.preview))reject('STALE');
     checkApproval(r,a);
     const receipt:TransactionReceipt={...next.preview,operationId:r.operationId,creationKey,
