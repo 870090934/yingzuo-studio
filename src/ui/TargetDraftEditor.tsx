@@ -6,6 +6,7 @@ import {rpc} from './api';
 import {DraftExecutionPanel} from './DraftExecutionPanel';
 import {DraftAdvisoryPanel} from './DraftAdvisory';
 import {ParagraphControls,paragraphBufferKey,acknowledgeParagraph} from './ParagraphControls';
+import {draftStartupPreference,lastDraftSelection,rememberDraftSelection,storeDraftStartup,type DraftStartupPreference} from './draft-startup';
 
 type Choice=DraftTarget&{name:string};
 type Pending={operationId:string;target?:DraftTarget;textEdit?:boolean;paragraphEdit?:{key:string;id:string;text:string}};
@@ -26,7 +27,9 @@ const address=(v:DraftTarget):DraftTarget=>({draftId:v.draftId,scope:v.scope});
 const scopeNames={single:'单张',seriesGlobal:'系列全局',seriesShot:'系列单镜',localEdit:'局部修改'};
 const messages:Record<string,string>={STALE_PARAGRAPH:'段落已更新，请重新核对。',SOURCE_UNMAPPED:'当前范围尚无可核对的已采用来源。',EDITOR_CONFLICT:'请先核对自由全文或清空意图，再恢复结构编辑。',UNMAPPED_FULL_TEXT:'自由全文无法隔离受保护内容，请排除全文或核对恢复结构。',PARAGRAPH_REMOVED:'该段已删除，请先明确恢复。',DRAFT_TRANSACTION_ROLLED_BACK:'后台已确认事务回滚，修改未保存。手稿已保留，请重新核对。',STALE_DRAFT:'草稿已被其他窗口修改，请先刷新核对。',SCOPE_MISMATCH:'目标已切换或失效，请重新选择。',SOURCE_STALE:'来源或计划版本已变化，请重新核对。',DENIED:'当前资料或权限已失效。',LOCKED:'正文已锁定。',SUCCESSOR:'字段已有后续修改，无法撤销。',UNDO_UNAVAILABLE:'这次操作没有可撤销的修改。',STALE_PREVIEW:'预览已失效，请重新核对。'};
 export function TargetDraftEditor({state,advice}:{state:AppState;advice?:{sessionId:string;entry:string}}){
- const [choices,setChoices]=useState<Choice[]>([]),[view,setView]=useState<DraftView>(),[name,setName]=useState('');
+ const [startup,setStartup]=useState(draftStartupPreference);
+ const [emptySource,setEmptySource]=useState(()=>draftStartupPreference()==='blank');
+ const [choices,setChoices]=useState<Choice[]>([]),[view,setView]=useState<DraftView>(),[name,setName]=useState(()=>draftStartupPreference()==='blank'?'未命名草稿':'');
  const [kind,setKind]=useState<'single'|'seriesGlobal'|'localEdit'>('single'),[parent,setParent]=useState('');
  const [buffer,setBuffer]=useState<BufferEntry>();
  const [text,setText]=useState(''),[preview,setPreview]=useState<DraftPreview>(),[last,setLast]=useState<DraftReceipt>();
@@ -41,6 +44,7 @@ export function TargetDraftEditor({state,advice}:{state:AppState;advice?:{sessio
   const next=await request<DraftView>('read',{target:address(t)});
   if(sequence!==epoch.current)return;
   const retained=cached<BufferEntry>(bufferKey(next));setView(next);setLast(next.lastChange);setBuffer(retained);setText(retained?.text??next.text);sessionStorage.setItem(currentKey,JSON.stringify(address(next)));
+  rememberDraftSelection(address(next));
  }
  useEffect(()=>{
   let live=true;mounted.current=true;
@@ -53,8 +57,11 @@ export function TargetDraftEditor({state,advice}:{state:AppState;advice?:{sessio
   };
   window.addEventListener(rejectionEvent,rejected);setPending(cached<Pending>(pendingKey));
   void request<Choice[]>('list').then(async list=>{
-   if(!live)return;setChoices(list);const t=cached<DraftTarget>(currentKey);
-   if(t&&list.some(c=>c.draftId===t.draftId))await select(t);
+   if(!live)return;setChoices(list);
+   const mode=draftStartupPreference();
+   if(mode!=='restore')return;
+   const t=cached<DraftTarget>(currentKey)??lastDraftSelection() as DraftTarget|undefined;
+   if(t?.scope&&list.some(c=>c.draftId===t.draftId))await select(t);
   }).catch(e=>{if(live)setMessage(messages[e.message]??e.message);});
   return ()=>{window.removeEventListener(rejectionEvent,rejected);live=false;mounted.current=false;++epoch.current;void request('close').catch(()=>{});};
  },[]);
@@ -103,10 +110,14 @@ export function TargetDraftEditor({state,advice}:{state:AppState;advice?:{sessio
  const c=state.creations.find(c=>c.id===parent);
  const initial:DraftScope|undefined=kind==='single'?{kind}:kind==='seriesGlobal'&&plan?{kind,planId:plan.id,planRevision:plan.revision}:kind==='localEdit'&&c?{kind,creationId:c.id,baseAssetId:c.assetId}:undefined;
  return <section aria-label="草稿与作用域"><fieldset disabled={busy||!!pending}>
+  <label>打开工作台时的草稿<select value={startup} onChange={e=>{
+   const mode=e.target.value as DraftStartupPreference;setStartup(mode);storeDraftStartup(mode);
+  }}><option value="restore">恢复上次打开的草稿</option><option value="blank">准备空白草稿</option><option value="choose">先选择草稿</option></select></label>
   <label>草稿名称<input value={name} maxLength={80} onChange={e=>setName(e.target.value)}/></label>
   <label>新稿用途<select value={kind} onChange={e=>setKind(e.target.value as typeof kind)}><option value="single">单张</option><option value="seriesGlobal" disabled={!plan}>当前系列</option><option value="localEdit" disabled={!state.creations.length}>局部修改</option></select></label>
   {kind==='localEdit'&&<label>原作品<select value={parent} onChange={e=>setParent(e.target.value)}><option value="">选择作品</option>{state.creations.map(c=><option key={c.id} value={c.id}>{c.id}</option>)}</select></label>}
-  <button disabled={!initial||!name.trim()} onClick={()=>void run(()=>write(undefined,operationId=>request('create',{operationId,name,scope:initial,sourceId:initial?.kind==='localEdit'?initial.baseAssetId:state.draft.sourceId})))}>新建草稿</button>
+  {kind==='single'&&<label><input type="checkbox" checked={emptySource} onChange={event=>setEmptySource(event.target.checked)}/> 新稿从空白开始</label>}
+  <button disabled={!initial||!name.trim()} onClick={()=>void run(()=>write(undefined,operationId=>request('create',{operationId,name,scope:initial,sourceId:initial?.kind==='localEdit'?initial.baseAssetId:initial?.kind==='single'&&emptySource?undefined:state.draft.sourceId})))}>新建草稿</button>
   <label>打开草稿<select value={view?.draftId??''} onChange={e=>{const t=choices.find(c=>c.draftId===e.target.value);if(t)void run(()=>select(t));}}><option value="">选择草稿</option>{choices.map(c=><option key={c.draftId} value={c.draftId}>{c.name} · {scopeNames[c.scope.kind]}</option>)}</select></label>
   {view&&<><p>{view.name} · {scopeNames[view.scope.kind]} · 修订 {view.draftRevision}{view.locked?' · 已锁定自动覆盖':''}</p>
    {isSeries(view.scope)&&<label>编辑范围<select value={view.scope.kind==='seriesShot'?view.scope.shotId:''} onChange={e=>{if(!isSeries(view.scope))return;const {planId,planRevision}=view.scope,shotId=e.target.value;void run(()=>select({draftId:view.draftId,scope:shotId?{kind:'seriesShot',planId,planRevision,shotId}:{kind:'seriesGlobal',planId,planRevision}}));}}><option value="">全系列</option>{view.shots.map(id=><option key={id}>{id}</option>)}</select></label>}

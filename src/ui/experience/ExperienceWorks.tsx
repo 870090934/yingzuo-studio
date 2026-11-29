@@ -3,7 +3,7 @@ import {ACTIVE_STATUSES} from '../../shared/domain';
 import type {AssetMeta,Creation,Job,WorkbenchDraft} from '../../shared/types';
 import {AssetImage} from '../common';
 import {HistoryMedia} from '../HistoryMedia';
-import type {HistoryMediaSlot} from '../../shared/history-media';
+import {historyIdentity,type HistoryMediaSlot} from '../../shared/history-media';
 import {FrozenPlanReview} from '../FrozenPlanReview';
 import {jobStatusNames} from '../jobDetails';
 import {RecentWorks,TaskSummary} from '../StudioRail';
@@ -94,9 +94,13 @@ function WorkInspector({selected,assets,creations,jobs,draft,onOpenAsset,onOpenJ
   const references:Comparison[]=creation?.actualReferenceIds?.map((_,index)=>({
     id:'reference-'+index,role:'归档参考 '+(index+1),slot:{kind:'archived',index},
   }))??[];
+  const modifications:Comparison[]=Array.isArray(creation?.snapshot?.modificationReferences)
+    ?creation.snapshot.modificationReferences.map((_,index)=>({
+      id:'modification-'+index,role:'修改参考 '+(index+1),slot:{kind:'modification',index},
+    })):[];
   const comparisons:Comparison[]=[
     ...(creation?.parentId?[{id:'parent',role:'父作品',slot:{kind:'parent'} as const}]:[]),
-    ...references,
+    ...references,...modifications,
   ];
   const pair=comparisons.find(item=>item.id===target)??comparisons[0];
   return <div className="yz-x-work-inspection" data-record={showRecord}>
@@ -119,7 +123,8 @@ function WorkInspector({selected,assets,creations,jobs,draft,onOpenAsset,onOpenJ
       <div className="yz-x-work-images" data-view={mode}>
         <figure>
           <div className="yz-x-work-image-scroll"><div style={{inlineSize:mode==='single'?zoom+'%':undefined}}>
-            <AssetImage id={selected.id} full alt={selected.name}/>
+            {creation?<HistoryMedia creationId={creation.id} workAssetId={selected.id} slot={{kind:"work"}} role="当前作品"/>:
+              <AssetImage id={selected.id} full alt={selected.name}/>}
           </div></div>
           <figcaption>当前作品</figcaption>
         </figure>
@@ -136,6 +141,7 @@ function WorkInspector({selected,assets,creations,jobs,draft,onOpenAsset,onOpenJ
         <dt>生图配方</dt><dd>{creation.snapshot?.generationRecipe
           ?creation.snapshot.generationRecipe.name+' · v'+creation.snapshot.generationRecipe.version:'未记录所存配方'}</dd>
         <dt>作品归档参考</dt><dd>{creation.actualReferenceIds?references.length+' 张':'未知'}</dd>
+        <dt>人物</dt><dd>{historyIdentity(creation.snapshot).label}</dd>
         <dt>通道逐图送达</dt><dd>未知</dd>
       </dl>:<p>没有可用的创作记录。</p>}
       {!comparisons.length&&<p>该记录没有可对照的父作品或参考图。</p>}
