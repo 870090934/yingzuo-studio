@@ -1,5 +1,6 @@
 import {readFunctionDefaults} from '../shared/function-bindings';
 import {assertLegacyArchiveKeepsMedia} from './registered-media-relations';
+import {seriesDependencyPlanPrefix,seriesDependencyReceiptPrefix,type SeriesDependencyRecord} from './series-dependencies';
 import {parseProfessionalResult,readProfessionalProfile} from '../shared/professional-reverse';
 import {readFaceDesignSource,readFaceEdit} from '../shared/face-morphology';
 import {approvedLibraries,checkModule,checkPhotographyBatch,paletteReviewNote,photographyReviewNote,type ModuleSelection,type PhotographyRegistry} from '../shared/photography-registry';
@@ -179,9 +180,21 @@ export function cleanPrefs(v:Partial<Preferences>|undefined):Preferences {
  for(const kind of ['decompose','white','sketch'] as const)if(v.preparationPrompts?.[kind]!==undefined){const text=v.preparationPrompts[kind];if(typeof text!=='string'||!text.trim()||text.length>24000)throw new Error('加工提示词需填写正文且最多24000字');p.preparationPrompts[kind]=text;}
  p.maintenance=v.maintenance===true;p.disabledSites=(v.disabledSites??[]).filter(s=>typeof s==='string'&&/^[a-z0-9.-]+$/i.test(s)).slice(0,1000);p.panels={gallery:v.panels?.gallery!==false,queue:v.panels?.queue!==false};if(typeof v.defaultContinueId==='string')p.defaultContinueId=v.defaultContinueId;return p;
 }
+function assertArchiveScopeKeepsRelations(rows:{id:string;value:unknown}[],scope:BackupScope){
+ assertLegacyArchiveKeepsMedia(rows,scope);
+ if(scope.type!=='all')return;
+ const hasDependencies=rows.some(row=>{
+  if(row.id.startsWith(seriesDependencyReceiptPrefix))return true;
+  if(!row.id.startsWith(seriesDependencyPlanPrefix))return false;
+  const plan=row.value as SeriesDependencyRecord|undefined;
+  // Unrecognized records must also be kept out of an incomplete archive.
+  return !(plan?.revision===0&&Array.isArray(plan.edges)&&plan.edges.length===0);
+ });
+ if(hasDependencies)throw Error('当前 ZIP 版本无法保留系列依赖与历史锚点，已停止导出完整备份');
+}
 export async function exportBackup(db:Store,prefs:Preferences,scope:BackupScope={type:'all'}):Promise<Uint8Array>{
  const full=scope.type==='all';
- assertLegacyArchiveKeepsMedia(await db.all('meta'),scope);
+ assertArchiveScopeKeepsRelations(await db.all('meta'),scope);
  const [allAssets,allCards,allTemplates,jobs,creations]=await Promise.all([
   db.all('assets'),db.all('cards'),db.all('templates'),full?db.all('jobs'):[],full?db.all('creations'):[],
  ]);
@@ -242,7 +255,7 @@ export async function exportBackup(db:Store,prefs:Preferences,scope:BackupScope=
   throw Error('正式片或原回执在导出期间变化，请重新导出');
  if(full&&!sameData(archivedReferenceClosure(await db.all('creations')),archivedReferences))
   throw new Error('作品归档参考在导出期间变化，请重新导出');
- assertLegacyArchiveKeepsMedia(await db.all('meta'),scope);
+ assertArchiveScopeKeepsRelations(await db.all('meta'),scope);
  const bytes=zipSync(files,{level:0});
  checkBackupSize(bytes.length);
  return bytes;

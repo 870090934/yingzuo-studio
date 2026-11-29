@@ -1,4 +1,5 @@
 import {retainsSeriesFinalAsset} from './series-final';
+import {retainsSeriesDependencyAsset} from './series-dependencies';
 import {retainsRegisteredMedia} from './registered-media-relations';
 import {requireArchivedReferenceIds} from '../shared/archived-references';
 import type {CharacterCard,Creation,GenerationInputs,IdentitySnapshot,Job,Preferences,Snapshot,WorkbenchDraft} from '../shared/types';
@@ -80,7 +81,8 @@ export async function prepareAssetPurge(db:Store,id:string,legacy:DraftContext):
    if(drafts.some(draft=>draft.sourceId===id||inputsUse(draft.inputs,id))||
       inputsUse(context.prefs.quick.inputs,id)||context.prefs.quick.modificationReferences?.some(ref=>ref.assetId===id)||
       rows.some(row=>row.id.startsWith('p06:s1:draft:')&&(row.value as {sourceId?:string})?.sourceId===id)||
-      retainedByClassified(rows,id)||retainsRegisteredMedia(rows,id)||retainsSeriesFinalAsset(rows,id))throw retained();
+      retainedByClassified(rows,id)||retainsRegisteredMedia(rows,id)||retainsSeriesFinalAsset(rows,id)||
+      retainsSeriesDependencyAsset(rows,id))throw retained();
   }},
   {table:'cards',verifyAll:(cards:CharacterCard[])=>{
    if(cards.some(card=>card.mainSourceId===id||card.faceDesign?.assetId===id||card.sourceIds.includes(id)||
