@@ -1,0 +1,134 @@
+[
+  {
+    "caseId": "PRO-01",
+    "id": "P04-01",
+    "slice": "single-owner",
+    "status": "已实现同版验收",
+    "input": "generation 主方案@1 的 camera_variation/aspect_ratio=R02；编辑器和已采用块分别读",
+    "positive": "同一只读事务返回两侧实际值、来源版和当前代次",
+    "counterexample": "仅有编辑器配置或只有旧正文",
+    "negative": "保持未知，不能据编辑器现值回填冻结快照",
+    "anchor": "mix.json"
+  },
+  {
+    "caseId": "PRO-02",
+    "id": "P04-02",
+    "slice": "single-owner",
+    "status": "已实现同版验收",
+    "input": "主/辅两个方案均 R02，焦距分别 F02/F05",
+    "positive": "画幅一值两贡献；焦距待择一",
+    "counterexample": "附 strength=0.5 或用不同 owner 的同名叶键",
+    "negative": "记录 unmapped-strength 或过滤目标，零提交",
+    "anchor": "mix.json"
+  },
+  {
+    "caseId": "PRO-03",
+    "id": "P04-02",
+    "slice": "single-owner",
+    "status": "部分",
+    "input": "lighting/LH，启用光源的唯一稳定 instanceId；精确选择并检查父级锁",
+    "positive": "可预览该灯这一叶键；真正采用另验当前版本和权限",
+    "counterexample": "删除、重复、禁用灯实例或用数组下标替代",
+    "negative": "拒绝，不能改到另一盏灯",
+    "anchor": "tests/professional-mix.test.ts"
+  },
+  {
+    "caseId": "PRO-04",
+    "id": "P04-03",
+    "slice": "single-owner",
+    "status": "已实现同版验收",
+    "input": "只选工作台同源单 owner 画幅，合法预览/确认/原号",
+    "positive": "原事务 1:1→3:4，同号一份回执",
+    "counterexample": "另窗旧预览或待提交值与预览不一致",
+    "negative": "STALE，后写未被覆盖",
+    "anchor": "mix.json"
+  },
+  {
+    "caseId": "PRO-05",
+    "id": "P04-04",
+    "slice": "single-owner",
+    "status": "已实现同版验收",
+    "input": "按原操作号撤销，后值未变；手改段有独立段锁",
+    "positive": "恢复本次画幅；专业源撤销保留段 ID、手写和锁",
+    "counterexample": "无原号、撤权或段在确认后已有新手改",
+    "negative": "拒绝过时写；保全后值与用户文本",
+    "anchor": "adoption.json"
+  },
+  {
+    "caseId": "PRO-06",
+    "id": "P04-03",
+    "slice": "multi-owner",
+    "status": "缺事务",
+    "input": "主方明选画幅 R02 和光比 CR03，具同一计划和稳定目标",
+    "positive": "候选可列每键影响，实际只读且 handoff 缺失",
+    "counterexample": "对两个 owner 循环提交、或用原组号撤销更晚的独立编辑",
+    "negative": "整组不得交接；需共同事务、取消、单项回执和后值 CAS",
+    "anchor": "mix.json"
+  },
+  {
+    "caseId": "PRO-07",
+    "id": "P04-03",
+    "slice": "multi-owner",
+    "status": "缺宿主",
+    "input": "系列 planId/planRevision/shotId 均可证明，区分继承与镜头覆盖",
+    "positive": "仅登记逐镜候选和每个受影响草稿",
+    "counterexample": "两镜同标题，换镜、换计划版或任一镜已锁",
+    "negative": "阻断跨镜确认；不能按标题或数组位置选择",
+    "anchor": "src/shared/draft-target.ts"
+  },
+  {
+    "caseId": "PRO-08",
+    "id": "P09-01",
+    "slice": "catalog-read",
+    "status": "已实现同版验收",
+    "input": "同模板 id/kind/version=2，底栏与方案库两个既有入口",
+    "positive": "两入口采用同版并保留手写；镜头配置器两入口读回正文相同",
+    "counterexample": "另窗同 ID 改为新版后沿旧预览确认",
+    "negative": "拒绝；取消零派发，草稿原值保留",
+    "anchor": "workbench.json"
+  },
+  {
+    "caseId": "PRO-09",
+    "id": "P09-01",
+    "slice": "catalog-read",
+    "status": "部分",
+    "input": "目标是从库选定某个预设后在第三栏同对象、同修订回跳",
+    "positive": "未来须连同 presetId、owner 及聚焦项回读对照",
+    "counterexample": "仅同名预设或仅两面板正文相同",
+    "negative": "不能关闭完整选中态/焦点同步验收",
+    "anchor": "library.json"
+  },
+  {
+    "caseId": "PRO-10",
+    "id": "P09-03",
+    "slice": "save-receipt",
+    "status": "缺宿主",
+    "input": "派生模板另存并返回真实 ID，新方案与旧来源版本分开",
+    "positive": "既有 template.save 可显式保存，候选需支持同号查回",
+    "counterexample": "提交后丢回包并刷新，未见按新建操作号查询的宿主",
+    "negative": "维持未知，禁止再建或迁移原模板",
+    "anchor": "src/background/index.ts"
+  },
+  {
+    "caseId": "PRO-11",
+    "id": "P09-02",
+    "slice": "media-rights",
+    "status": "权限阻塞",
+    "input": "具有可核实显示用途的分发示意，验证实字节和来源",
+    "positive": "只作设计展示；复制/归档/发送分别独立核用途",
+    "counterexample": "内部审阅图、缓存封面、原图已撤权、第三方许可未知",
+    "negative": "当前用途阻断；缺图给文本，不能作为试拍附件",
+    "anchor": "artifacts.json"
+  },
+  {
+    "caseId": "PRO-12",
+    "id": "P09-04",
+    "slice": "catalog-read",
+    "status": "远端待验",
+    "input": "仅试拍跳转，参数与引用逐项显示",
+    "positive": "仅导航不出站，后续正式执行独立预检授权",
+    "counterexample": "只凭浏览展示权、缺通道报价或执行权直接试拍",
+    "negative": "禁止派发；真实效果和计量留给正式授权",
+    "anchor": "src/ui/experience/ExperienceLibraries.tsx"
+  }
+]

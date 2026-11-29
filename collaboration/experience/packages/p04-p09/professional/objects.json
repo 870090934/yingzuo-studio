@@ -1,0 +1,74 @@
+{
+  "lighting": {
+    "object": "当前镜头环境与启用的独立光源",
+    "instance": "全局 CR；LH 必须命中启用且有 LS 的唯一灯实例，保存 layers[].instanceId。两盏同名灯可并存。",
+    "source": "ParameterBlock.lookChoice、optionIds；本次若来自已存方案核 Template.photography.modules 与版本。",
+    "limit": "父锁、重复或缺失 instanceId、灯被删均须复核。百分比光强没有专业混合 strength 的通用换算。"
+  },
+  "skin_surface": {
+    "object": "已确认人物的皮肤表面和材质层",
+    "instance": "全局肤质与 repeat/material_layer 两类，启用的层按 instanceId 区分，材质/区域各在该层。",
+    "source": "ParameterBlock.lookChoice 或可唯一重建的已采用选项；面部卡/具体部位权限由原操作核对。",
+    "limit": "旧层无稳定实例仅可说明。名称相同或排在同一序号不能跨人、跨层提交。"
+  },
+  "female_body": {
+    "object": "已指定的女性身材对象",
+    "instance": "ParameterBlock.bodySubject.cardId、revision；投影按两者签名关联人物。",
+    "source": "已采用块与明确对象；保形 physics 也须原对象成立。",
+    "limit": "缺人物修订、换人、仅 Look 默认保形建议均不足以证明本次采用。"
+  },
+  "camera_variation": {
+    "object": "当前拍摄画面/选定镜头",
+    "instance": "字段为当前镜头范围，无灯实例；G2 仅 aspect_ratio/focal_length；系列另核稳定 shotId。",
+    "source": "已采用块、方案 Template.photography.modules；画幅有 block.ratio 与 quick.ratio 派生。",
+    "limit": "不能拿构图分类的五键当导演写入许可；aspect_ratio 派生不得重复发射到正文。"
+  },
+  "image_quality": {
+    "object": "当前输出画面及处理设置",
+    "instance": "按变量和激活父项分层。参数的数值范围使用当前库 number 约束。",
+    "source": "ParameterBlock.lookChoice / optionIds 和 gradingRecipe；确证调色值保持 processing。",
+    "limit": "图像处理器的曲线、LUT 与本次发送参数分别核对，不能从正文重建 LUT 或认定实际调用。"
+  },
+  "photographic_color": {
+    "object": "当前画面摄影色彩",
+    "instance": "全局色彩叶键；被采用的调色板或区域映射有其自身的来源修订和用途。",
+    "source": "ParameterBlock.lookChoice、optionIds、adoptedPalette 或实际色彩绑定；冻结选择与发送图分开。",
+    "limit": "颜色引用、角色与权重不等于灯、服装或肤色 owner 写权；缺素材权仅保留可证的色彩文字。"
+  },
+  "makeup_styling": {
+    "object": "当次人物的面妆或发型",
+    "instance": "眼线和头发各用独立叶键。类别 makeup/hair 只在对应的白名单内从实际输出采用。",
+    "source": "专业块与分类 outputId/outputRevision、来源修订、轨道及用途；局改或人物保护回原入口。",
+    "limit": "同主体的一个眼线白名单不能授权其他叶区、改身份或换头饰。"
+  },
+  "pose_expression": {
+    "object": "人物姿态、表情及接触目标",
+    "instance": "左右肢体按实际变量；场景接触需 poseSceneTargets 和原配置器的对象绑定。",
+    "source": "已采用姿态块及原选参考；可核的 pose/scene 关联单列。",
+    "limit": "手部的方向和被碰触的物件是不同身份。缺场景对象或碰撞保留未知，P03 pose 无专业采用适配。"
+  },
+  "face_morphology": {
+    "object": "明确人物的面部结构或有来源的候选脸",
+    "instance": "卡、资产、作品来源与面部草案分别持有；局改 subject+changes 仅在已选底图限定对象。",
+    "source": "原参数块以及有据的 FaceDesignSource.assetId/creationId/parameters；按真实卡版本选择。",
+    "limit": "一般形态词不会创建、确认人物卡；模糊或多张脸未唯一定位须保留原结构。"
+  },
+  "wardrobe_styling": {
+    "object": "角色已确认衣装与定点饰件",
+    "instance": "wa_dress、wa_top、wa_bottom 等区分穿着层；衣装层是服装变量语义，无通用衣物 instanceId。",
+    "source": "ParameterBlock.wardrobe.version/choice/locks/compact/preset；原衣装和角色锚点另核。",
+    "limit": "上下装/连衣裙、父项材质等依服饰规则；观察画面未获换装权，P03 wardrobe 只留原文。"
+  },
+  "scene_styling": {
+    "object": "场景与已采用的具体物件",
+    "instance": "scene.hostInstances[].instanceId + field + anchorId；同名场景物件不能交换。",
+    "source": "ParameterBlock.scene 的 version/choice/locks/preset/hostInstances，及姿态/特效引用。",
+    "limit": "对象重建或失配须回原场景配置器；自动替换为同名称对象会使锚点错误。"
+  },
+  "visual_effects": {
+    "object": "选定特效、区域、被作用对象及景深",
+    "instance": "特效自身可有离散 strength；绑定场景时按 effectSceneBinding.instanceId 复核原场景对象。",
+    "source": "ParameterBlock.lookChoice 与 effectSceneBinding，需用原特效和已采用场景核对。",
+    "limit": "无有效场景关系只作说明；局部特效强度不能当作跨库线性混合或自动写光影。"
+  }
+}
