@@ -10,7 +10,7 @@ import {ANALYSIS_FORMAT} from '../shared/visual-analysis';
 
 interface PreparationChoice {
  id:string;name:string;version:number;output:'image'|'prompt'|'prompt+sections';
- variables:{key:string;required:boolean}[];options:ReturnType<typeof evolinkOptions>|null;
+ variables:Template['variables'];options:ReturnType<typeof evolinkOptions>|null;
  available:boolean;reason?:string;
 }
 export function preparationChoices(templates:Template[],stage:unknown):PreparationChoice[]{
@@ -20,7 +20,7 @@ export function preparationChoices(templates:Template[],stage:unknown):Preparati
  return rows.flatMap<PreparationChoice>(t=>{
   const identity={id:t.id,name:t.name,version:t.version};
   if(stage==='reverse')return [{...identity,output:t.instruction.includes(ANALYSIS_FORMAT)?'prompt+sections':'prompt',
-    variables:t.variables.map(({key,required})=>({key,required})),options:null,available:true}];
+    variables:t.variables.map(v=>({...v})),options:null,available:true}];
   try{
    const routes=readPreparationRoutes(t.preparationRoutes);
    const options=routes.stages?.[stage as PreparationImageStage]??routes.default;
@@ -45,7 +45,8 @@ export async function bindPreparation(plan:PreparationPlan,request:CreateRequest
    const vars=request.variables;
    const keys=new Set(stages.flatMap(({snapshot})=>[snapshot.reverseTemplate,snapshot.template]
      .flatMap(template=>template?.variables.map(v=>v.key)??[])));
-   if(!vars||typeof vars!=='object'||Array.isArray(vars)||Object.entries(vars).some(([k,v])=>!keys.has(k)||typeof v!=='string'||v.length>16000))
+   for(const stage of stages)for(const v of stage.snapshot.typedVariables??[])keys.add(v.definition.key);
+   if(!vars||typeof vars!=='object'||Array.isArray(vars)||Object.entries(vars).some(([k,v])=>!keys.has(k)||(typeof v==='string'?v.length>16000:!stages.some(s=>s.snapshot.typedVariables?.some(x=>x.definition.key===k)))))
      throw Error('本次模板变量名称、类型或长度无效');
  }
  const declaration=await preparationRecipe(plan.outputs,!!plan.generation,request.reverseTemplateId,templates,prefs);
@@ -54,6 +55,12 @@ export async function bindPreparation(plan:PreparationPlan,request:CreateRequest
    if(id==='reverse'){
      const template=snapshot.reverseTemplate;
      const variables=(template?.variables??[]).map(def=>{
+       const typed=snapshot.typedVariables?.find(v=>v.templateId===template?.id&&v.templateVersion===template.version&&v.definition.key===def.key);
+       if(typed){
+        const from=Object.hasOwn(request.variables??{},def.key)?'explicit':
+          request.variables===undefined&&Object.hasOwn(prefs.quick.variables??{},def.key)?'professional-or-manual':'default';
+        return {key:def.key,type:def.type,required:def.required,value:typed.value,from};
+       }
        const supplied=snapshot.variables[def.key];
        const source:'professional-or-manual'|'explicit'=request.variables===undefined?'professional-or-manual':'explicit';
        const selected=resolveRecipeContent([...(supplied===undefined?[]:[{level:source,value:supplied}]),
