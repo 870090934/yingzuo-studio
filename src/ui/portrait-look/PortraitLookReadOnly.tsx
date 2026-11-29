@@ -1,6 +1,5 @@
 import {useId, useRef, useState, type RefObject} from 'react';
 import type {Context, Difference, Inspection, LookSummary, Mode, Origin, Owner, Reason, Receipt, Slot} from '../../shared/portrait-look';
-import {AssetImage} from '../common';
 import {groupDifferencesByOwner, type LookReadService} from './read-only';
 import {useReadOnlyLook} from './use-read-only-look';
 import {LookConfirmationDialog,LookOperationNotice,LookReceiptHistory} from './PortraitLookOperations';
@@ -10,7 +9,7 @@ import {useLookHistory} from './use-look-history';
 import {useLookOperations} from './use-look-operations';
 import type {LookWrites} from './write-client';
 import type {WriteDirectory} from '../../shared/portrait-look-b';
-import {catalogAvailability,catalogCategory,catalogFamilies,catalogIllustrationPath,filterCatalog,isReferenceLook,type CatalogLook} from './catalog-display';
+import {catalogAvailability,catalogCategory,catalogFamilies,catalogIllustrationSource,filterCatalog,isReferenceLook,type CatalogLook} from './catalog-display';
 
 const stateNames: Record<Difference['state'],string> = {
   available:'可预览', locked:'已锁定', conflict:'有冲突', permission:'需授权', unsupported:'不可用', adopted:'已在草稿中',
@@ -62,8 +61,11 @@ function StyleCatalog({catalog, chosen, onChoose, heading}: {
 }
 
 function StyleDetails({look}: {look: CatalogLook}) {
-  const illustrations=(look.illustrations??[]).filter(image=>catalogIllustrationPath(image.src));
-  const hasIllustrations=illustrations.length>0||look.referenceAssetIds.length>0;
+  const illustrations=(look.illustrations??[]).flatMap(image=>{
+    const source=catalogIllustrationSource(image.src);
+    return source?[{...image,source}]:[];
+  });
+  const hasIllustrations=illustrations.length>0;
   return <div className={hasIllustrations?'pl-feature':'pl-feature without-reference'}>
     <div className="pl-feature-description">
       <span className="pl-category">{[catalogCategory(look),look.family,catalogAvailability(look)].filter(Boolean).join(' · ')}</span>
@@ -80,10 +82,7 @@ function StyleDetails({look}: {look: CatalogLook}) {
         <a href={image.src} target="_blank" rel="noreferrer" aria-label={'查看大图：'+image.alt}>
           <img src={image.src} alt={image.alt} loading="lazy" decoding="async"/>
         </a>
-        {image.caption&&<figcaption>{image.caption}</figcaption>}
-      </figure>)}
-      {look.referenceAssetIds.map((id,index)=><figure className="pl-art" key={id}>
-        <AssetImage id={id} alt={look.title+'图例 '+(index+1)}/>
+        <figcaption>{image.source}{image.caption&&<> · {image.caption}</>}</figcaption>
       </figure>)}
     </div>}
   </div>;

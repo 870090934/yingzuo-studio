@@ -39,6 +39,12 @@ export function filterCatalog(catalog:readonly CatalogLook[], {query,category,fa
   });
 }
 
-export function catalogIllustrationPath(path:string){
-  return /^portrait-look\/figures\/[\w-]+\.(?:webp|avif|png|jpe?g|svg)$/i.test(path)?path:undefined;
+const figureRoot='portrait-look/figures/';
+const projectFigures=new Set(['ps01','ps07','ps13','ps19','ps25','ps31','ps37','ps43'].map(id=>figureRoot+id+'.webp'));
+const collectionFigures=new Set(['met-dragon-robe','met-guan-glaze','nga-rembrandt-1659'].map(id=>figureRoot+id+'.webp'));
+
+export function catalogIllustrationSource(path:string) {
+ if(projectFigures.has(path))return '项目示意图';
+ if(collectionFigures.has(path))return '馆藏缩图';
+ return undefined;
 }
