@@ -27,6 +27,8 @@ import {readExecutionEvidence} from './p06-history';
 import {DraftTargets} from './draft-targets';
 import {DraftAdvisory} from './p06-advisory';
 import {LocalAssetWorkbench} from './local-asset-workbench';
+import {SeriesExport} from './series-export';
+import {seriesExportOperation} from '../shared/series-export';
 import {CreationRestore} from './creation-restore';
 import {professionalNavigationOperation} from '../shared/professional-navigation';
 import {professionalNavigationRequest} from './professional-navigation';
@@ -78,6 +80,7 @@ import type {OverlayPatch} from '../shared/overlay';
 import type {AppState,AssetMeta,CharacterCard,Preferences,Template,CreateRequest,WorkbenchDraft} from '../shared/types';
 class PreparationRejected extends Error {readonly code='PREPARATION_REJECTED';}
 const workbench=new LookDraft(store,chrome.storage.local);
+const seriesExport=new SeriesExport(store,async()=> (await workbench.get(['draft'])).draft?.storyboard);
 const consultCodex=createCodexConsult(native,async()=>{
  const catalog=await readDirectorCatalog(store),roleKey=directorDefinitionKey(catalog);
  return {roleKey,revision:catalog.revision,model:roleKey?catalog.modelsByVersion?.[roleKey]?.reasoning??null:null};
@@ -386,6 +389,10 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
    return {...result,editedCopies:await categoryOverall.listVersions(req.outputId)};
   }
   return result;
+ }
+ if(m.op===seriesExportOperation){
+  if(!isTrustedAgentPage(sender))throw Error('请从独立工作台导出组照');
+  return seriesExport.handle(m.request,sender.documentId!);
  }
  if(m.op==='assetWorkbench.request'){
   if(!isTrustedAgentPage(sender))throw Error('请从独立工作台操作本地素材');
