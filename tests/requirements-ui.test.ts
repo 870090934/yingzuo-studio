@@ -205,7 +205,7 @@ test('EvoLink choice and model controls save validated options and generate dire
 test('EvoLink receipt appears in details and failed jobs can explicitly switch to the API',async()=>{
  const state=stateFixture();const job=detailJob(state,{status:'failed'});state.jobs=[job];
  const p=await page(`import {Queue} from './src/ui/Queue';createRoot(document.getElementById('root')).render(<Queue state={window.__state} notify={()=>{}} onAsset={()=>{}} onPrompt={()=>{}} onJob={()=>{}}/>);`,state);
- try{const button=Array.from(p.w.document.querySelectorAll('button')).find(b=>b.textContent==='换用EvoLink API重试')!;assert.ok(button);button.click();await p.settle();assert.deepEqual(p.calls.find(c=>c.op==='job.switchProvider'),{portraitStudio:1,op:'job.switchProvider',id:job.id,provider:'evolink'});}finally{await p.close();}
+ try{const button=Array.from(p.w.document.querySelectorAll('button')).find(b=>b.textContent==='换用EvoLink API重试')!;assert.ok(button);button.click();await p.settle();assert.deepEqual(p.calls.find(c=>c.op==='job.switchProvider'),{portraitStudio:1,op:'job.switchProvider',id:job.id,provider:'evolink',expectedAttempt:null});}finally{await p.close();}
  job.snapshot={...job.snapshot,provider:'evolink',evolink:{model:'gpt-image-2',resolution:'2K',quality:'high'}};job.evolinkReceipt={taskId:'task-test',chargedCredits:1.3};
  const detail=await page(`import {JobDetail} from './src/ui/JobDetail';createRoot(document.getElementById('root')).render(<JobDetail state={window.__state} jobId={window.__state.jobs[0].id} notify={()=>{}} onAsset={()=>{}}/>);`,state);
  try{assert.match(detail.w.document.body.textContent,/GPT Image 2.*2K.*精细/);assert.match(detail.w.document.body.textContent,/1.3 积分（已结算）/);}finally{await detail.close();}
@@ -473,7 +473,7 @@ test('Codex consultation is opt-in and sends only the current question once, lea
   findButton('展开创作助手').click();
   await p.settle();await p.settle();
   assert.match(p.query('.creative-agent-scope').textContent,/本地规则/);
-  await p.input('.creative-agent-panel textarea','仅在本地规则对话中的文字');
+  await p.input('.creative-agent-composer textarea','仅在本地规则对话中的文字');
   findButton('发送').click();
   await p.settle();
   assert.match(p.query('.creative-agent-history').textContent,/仅在本地规则对话中的文字/);
