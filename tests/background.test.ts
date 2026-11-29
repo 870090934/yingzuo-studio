@@ -249,3 +249,15 @@ test('P09 exact save binds the original request, returns its receipt after an un
  assert.equal((await send('template.checkSave',{key:stale.key},ctx)).data,null);
  assert.equal((await store.all('templates')).length,before+2);
 });
+
+test('director workspace exposes local project scope only to the standalone workbench',async()=>{
+ const sender={id:'testextension',url:'chrome-extension://testextension/index.html',frameId:0,documentId:'project-doc',tab:{id:7,windowId:1}};
+ const request={op:'create-project',operationId:crypto.randomUUID(),name:'合成本地项目'};
+ assert.equal((await send('director.workspace',{request},{...sender,frameId:1})).ok,false);
+ const before=await send('director.workspace',{request:{op:'list',projectId:null}},sender);
+ const saved=await send('director.workspace',{request},sender);
+ assert.equal(saved.ok,true,saved.error);
+ assert.deepEqual(await send('director.workspace',{request},sender),saved);
+ const after=await send('director.workspace',{request:{op:'list',projectId:null}},sender);
+ assert.equal(after.data.projects.length,before.data.projects.length+1);
+});

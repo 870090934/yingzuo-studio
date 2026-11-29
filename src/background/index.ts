@@ -26,6 +26,8 @@ import {executionAdapter} from './p06-execution-adapter';
 import {readExecutionEvidence} from './p06-history';
 import {DraftTargets} from './draft-targets';
 import {DraftAdvisory} from './p06-advisory';
+import {directorWorkspaceRequest} from './director-workspace';
+import {directorWorkspaceOperation} from '../shared/director-workspace';
 import {createInstalledAgent,isTrustedAgentPage} from './installed-agent';
 import {CategoryOperationRejected,CategoryReverseHost} from './category-reverse-runtime';
 import {categoryReverseAdapter} from './category-reverse-adapter';
@@ -369,6 +371,10 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
    return {...result,editedCopies:await categoryOverall.listVersions(req.outputId)};
   }
   return result;
+ }
+ if(m.op===directorWorkspaceOperation){
+  if(!isTrustedAgentPage(sender))throw Error('请从独立工作台操作导演项目');
+  return directorWorkspaceRequest(store,m.request);
  }
  if(m.op===professionalMixReviewOperation){
   if(!isTrustedAgentPage(sender)||Object.keys(m).some(k=>!['portraitStudio','op','request'].includes(k)))
