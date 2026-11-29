@@ -6,6 +6,7 @@ import {workspaceParameterLibraries} from '../shared/parameter-catalog';
 import {scenePoseIssue,sceneTargetNames,SCENE_ID} from '../shared/scene-styling';
 import type {AssetMeta,Creation,WorkbenchDraft} from '../shared/types';
 import {effectSceneIssue} from '../shared/visual-effects';
+import {FrozenTextRestore} from './FrozenTextRestore';
 
 function recordedFields(block:ParameterBlock|undefined){
  const fields=new Map<string,string>();
@@ -65,6 +66,8 @@ export function FrozenPlanReview({creation,draft,assets,onReviewOwner}:{
   <details><summary>{creation.effectivePrompt!==undefined?'本机记录的有效正文':'原归档正文'}</summary>
    <pre className="prompt-record">{prompt??'未知'}</pre>
   </details>
+  {location.protocol==='chrome-extension:'&&new URLSearchParams(location.search).get('standalone')==='1'&&
+    <FrozenTextRestore creationId={creation.id} shot={shot?{planId:shot.planId,shotId:shot.shot.id}:undefined}/>}
   <h4>与已保存工作台比较</h4>
   <label>专业配置范围 <select value={show} onChange={event=>setShow(event.target.value)}>
    <option value="all">全部记录</option><option value="configured">工作台已配置</option><option value="changes">有差异或待核对</option>
