@@ -738,7 +738,7 @@ test('bottom dock selects the website provider and failed task can switch withou
   assert.equal(p.query('#image-options .provider-switch button').getAttribute('aria-pressed'),'true');await p.click('#image-options .provider-switch button:nth-child(2)');assert.equal(p.query('#image-options .provider-switch button:nth-child(2)').getAttribute('aria-pressed'),'true');
   const saved=p.calls.find(c=>c.op==='prefs.save');assert.deepEqual(saved.prefs,{quick:{provider:'chatgpt'}});await p.click('[aria-label="生成"]');assert.equal(p.calls.find(c=>c.op==='job.create').request.provider,'chatgpt');
   await p.click('.studio-task-toggle');
-  await p.click('.queue-panel .switch-provider-retry');const retry=p.calls.find(c=>c.op==='job.switchProvider');assert.deepEqual(retry,{portraitStudio:1,op:'job.switchProvider',id:'detail-job',provider:'chatgpt'});
+  await p.click('.queue-panel .switch-provider-retry');const retry=p.calls.find(c=>c.op==='job.switchProvider');assert.deepEqual(retry,{portraitStudio:1,op:'job.switchProvider',id:'detail-job',expectedAttempt:null,provider:'chatgpt'});
  }finally{await p.close();}
 });
 

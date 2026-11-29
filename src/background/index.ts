@@ -793,8 +793,9 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  }
  case 'job.cancel':await jobs.cancel(m.id,m.expectedAttempt);return true;
  case 'job.retry':await jobs.retry(m.id);return true;
+ case 'job.checkSwitch':return jobs.checkSwitch(m.id,m.expectedAttempt,m.provider);
  case 'job.switchProvider':{
-  const expected:WorkbenchDraft=(await workbench.get('draft')).draft??{};const replacements=await jobs.switchProvider(m.id,m.provider);
+  const expected:WorkbenchDraft=(await workbench.get('draft')).draft??{};const replacements=await jobs.switchProvider(m.id,m.provider,m.expectedAttempt);
   const bound=replacements.filter(job=>(job.kind==='decompose'||job.kind==='white'||job.kind==='sketch')&&job.retryOf===m.id&&expected.preparationJobs?.[job.kind]===m.id);
   if(bound.length&&expected.sourceId&&await drafts.bindPreparationJobs(expected.sourceId,bound,expected))await broadcast();
   return replacements;

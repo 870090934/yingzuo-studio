@@ -8,9 +8,27 @@ import {JobProgress} from './JobProgress';
 import {providerName} from './ProviderSwitch';
 import {jobDisplayName,jobPictures,jobStatusNames as statusNames} from './jobDetails';
 
+type SwitchSelection={id:string;expectedAttempt:string|null;provider:Provider};
+const pendingKey='yingzuo.queue.pending-switch';
+function lastSwitch():SwitchSelection|undefined{
+ try{return JSON.parse(sessionStorage.getItem(pendingKey)??'null')??undefined;}catch{return;}
+}
 type Props={state:AppState;notify:(text:string,error?:boolean)=>void;onAsset:(id:string)=>void;onPrompt:(job:Job)=>void;onJob:(id:string)=>void;all?:boolean;initialFilter?:'all'|'attention'};
 export function Queue({state,notify,onAsset,onPrompt,onJob,all=false,initialFilter='all'}:Props){
  const [filter,setFilter]=useState<string>(initialFilter);const [pending,setPending]=useState<string[]>([]);const list=useRef<HTMLDivElement>(null);
+ const [switchSelection,setSwitchSelection]=useState<SwitchSelection|undefined>(lastSwitch);
+ function rememberSwitch(selection:SwitchSelection|undefined){
+  setSwitchSelection(selection);
+  try{if(selection)sessionStorage.setItem(pendingKey,JSON.stringify(selection));else sessionStorage.removeItem(pendingKey);}catch{/* This tab still holds the selection. */}
+ }
+ async function checkSwitch(){
+  if(!switchSelection)return;
+  try{
+   const receipt=await rpc<{state:string;jobId?:string}>('job.checkSwitch',switchSelection);
+   if(!receipt.jobId){notify('尚未查到这次换通道的回执');return;}
+   rememberSwitch(undefined);onJob(receipt.jobId);
+  }catch(e){notify((e as Error).message,true);}
+ }
  const activeTokens=state.jobs.filter(j=>ACTIVE_STATUSES.has(j.status)).map(j=>`${j.id}:${j.queuedAt??j.createdAt}`),previousActive=useRef(new Set<string>());
  useLayoutEffect(()=>{const next=new Set(activeTokens);if(activeTokens.some(token=>!previousActive.current.has(token))){const scroller=list.current?.closest<HTMLElement>('.queue-scroll, .modal-body');if(scroller)scroller.scrollTop=0;}previousActive.current=next;},[JSON.stringify(activeTokens)]);
  function showFilter(value:string){setFilter(value);const scroller=list.current?.closest<HTMLElement>('.queue-scroll, .modal-body');if(scroller)scroller.scrollTop=0;}
@@ -18,8 +36,8 @@ export function Queue({state,notify,onAsset,onPrompt,onJob,all=false,initialFilt
  const attention=state.jobs.filter(j=>j.status==='failed'||j.status==='interrupted');
  const recentFailure=attention.filter(j=>j.status==='failed'&&!j.hidden).sort((a,b)=>b.updatedAt-a.updatedAt)[0];
  const jobs=state.jobs.filter(j=>(all||!j.hidden||filter==='active'||filter==='attention')&&(filter==='all'||filter==='active'&&ACTIVE_STATUSES.has(j.status)||filter==='attention'&&['failed','interrupted'].includes(j.status)||filter==='done'&&j.status==='done')).sort(compareQueueJobs);
- async function action(op:string,job:Job,provider?:Provider){setPending(p=>[...p,job.id]);try{await rpc(op,{id:job.id,...op==='job.switchProvider'?{provider:provider??(job.snapshot.provider==='chatgpt'?'codex':'chatgpt')}:{}});if(op==='job.retry'||op==='job.switchProvider'){setFilter('all');const scroller=list.current?.closest<HTMLElement>('.queue-scroll, .modal-body');if(scroller)scroller.scrollTop=0;}if(op==='job.hide')notify(job.hidden?'已恢复到任务队列':'已从队列隐藏，可在任务中心查看');}catch(e){notify((e as Error).message,true);}finally{setPending(p=>p.filter(id=>id!==job.id));}}
- return <>{all&&<div className="toolbar"><div className="segmented"><button className={filter==='all'?'active':''} onClick={()=>setFilter('all')}>全部 {state.jobs.length}</button><button className={filter==='active'?'active':''} onClick={()=>setFilter('active')}>进行中</button><button className={filter==='attention'?'active':''} onClick={()=>setFilter('attention')}>需处理 {attention.length}</button><button className={filter==='done'?'active':''} onClick={()=>setFilter('done')}>已完成</button></div><span className="muted">包含已隐藏任务</span></div>}
+ async function action(op:string,job:Job,provider?:Provider){setPending(p=>[...p,job.id]);try{if(op==='job.switchProvider'&&provider)rememberSwitch({id:job.id,expectedAttempt:job.nativeId??job.nativeReverseId??null,provider});await rpc(op,{id:job.id,...(op==='job.switchProvider'?{expectedAttempt:job.nativeId??job.nativeReverseId??null}:{expectedAttempt:job.nativeId??job.nativeReverseId}),...op==='job.switchProvider'?{provider:provider??(job.snapshot.provider==='chatgpt'?'codex':'chatgpt')}:{}});if(op==='job.switchProvider')rememberSwitch(undefined);if(op==='job.retry'||op==='job.switchProvider'){setFilter('all');const scroller=list.current?.closest<HTMLElement>('.queue-scroll, .modal-body');if(scroller)scroller.scrollTop=0;}if(op==='job.hide')notify(job.hidden?'已恢复到任务队列':'已从队列隐藏，可在任务中心查看');}catch(e){notify((e as Error).message,true);}finally{setPending(p=>p.filter(id=>id!==job.id));}}
+ return <>{switchSelection&&<button type="button" onClick={()=>void checkSwitch()}>按原任务号核对换通道结果</button>}{all&&<div className="toolbar"><div className="segmented"><button className={filter==='all'?'active':''} onClick={()=>setFilter('all')}>全部 {state.jobs.length}</button><button className={filter==='active'?'active':''} onClick={()=>setFilter('active')}>进行中</button><button className={filter==='attention'?'active':''} onClick={()=>setFilter('attention')}>需处理 {attention.length}</button><button className={filter==='done'?'active':''} onClick={()=>setFilter('done')}>已完成</button></div><span className="muted">包含已隐藏任务</span></div>}
  {!all&&<div className="queue-filters segmented" aria-label="任务队列筛选"><button className={filter==='all'?'active':''} onClick={()=>showFilter('all')}>全部</button><button className={`queue-filter-active ${filter==='active'?'active':''}`} onClick={()=>showFilter('active')}>进行中 {activeTokens.length}</button><button className={filter==='attention'?'active':''} onClick={()=>showFilter('attention')}>需处理 {attention.length}</button></div>}
  {!all&&(hiddenActive>0||hiddenInterrupted>0)&&<div className="queue-hidden-notice" role="status"><span>已隐藏：{[hiddenActive?`${hiddenActive} 个进行中`:'',hiddenInterrupted?`${hiddenInterrupted} 个待核对`:''].filter(Boolean).join('、')}。隐藏不会停止任务。</span><div className="actions">{hiddenActive>0&&<button className="text-button" aria-label="查看已隐藏的进行中任务" onClick={()=>showFilter('active')}>查看进行中</button>}{hiddenInterrupted>0&&<button className="text-button" aria-label="查看已隐藏的待核对任务" onClick={()=>showFilter('attention')}>查看待核对</button>}</div></div>}
  {recentFailure&&filter!=='done'&&<div className="queue-hidden-notice" role="status"><span>历史失败 · {dateLabel(recentFailure.createdAt)} · {jobDisplayName(recentFailure)} · {recentFailure.error||recentFailure.stage}</span><button className="text-button" onClick={()=>onJob(recentFailure.id)}>查看失败详情</button></div>}

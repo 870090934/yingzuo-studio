@@ -465,19 +465,59 @@ export class JobManager {
   else{j.status=remote.state==='interrupted'?'interrupted':remote.state==='cancelled'?'cancelled':'failed';j.stage=remote.state==='interrupted'?(remote.stage||'原任务结果待核对'):'已核对，可手动重试';j.error=remote.error;j.serviceUrl=remote.serviceUrl??j.serviceUrl;await this.save(j);}
   void this.pump();
  }
- async switchProvider(id:string,provider:Provider):Promise<Job[]>{
+ private switchReceiptKey(id:string,attempt:string|null,provider:Provider){
+  if(typeof id!=='string'||!id||id.length>256||(attempt!==null&&(typeof attempt!=='string'||!attempt||attempt.length>256))||
+    !['codex','chatgpt','evolink'].includes(provider))throw Error('换通道任务坐标无效');
+  return 'job-switch:v1:'+JSON.stringify([id,attempt,provider]);
+ }
+ async checkSwitch(id:string,attempt:string|null,provider:Provider){
+  const row=await this.db.get('meta',this.switchReceiptKey(id,attempt,provider));
+  if(row)return {state:'recorded' as const,jobId:(row.value as {jobId:string}).jobId};
+  const original=await this.db.get('jobs',id);
+  if(original?.status==='done'&&(original.nativeId??original.nativeReverseId??null)===attempt)return {state:'original-completed' as const,jobId:id};
+  return {state:'unknown' as const};
+ }
+ async switchProvider(id:string,provider:Provider,expectedAttempt?:string|null):Promise<Job[]>{
   if(!['codex','chatgpt','evolink'].includes(provider))throw new Error('生成通道无效');
   const work=this.submission.then(async()=>{
-   await this.executions.get(id);const j=await this.db.get('jobs',id);if(!j||j.status!=='failed')throw new Error('仅已确认失败的任务可以换通道重试；中断任务请先核对');
+   await this.executions.get(id);
+   const j=await this.db.get('jobs',id);
+   const attempt=j?.nativeId??j?.nativeReverseId??null;
+   const receiptId=this.switchReceiptKey(id,expectedAttempt===undefined?attempt:expectedAttempt,provider);
+   const prior=await this.db.get('meta',receiptId);
+   if(prior){
+    const replacement=await this.db.get('jobs',(prior.value as {jobId:string}).jobId);
+    if(!replacement)throw Error('已有换通道回执，原任务记录不可用');
+    return [replacement];
+   }
+   if(expectedAttempt!==undefined&&expectedAttempt!==attempt)throw Error('原通道尝试号已变化，请核对原任务');
+   if(!j||j.status!=='failed')throw new Error('仅已确认失败的任务可以换通道重试；中断任务请先核对');
    if(j.importedArtStyle&&snapshotArtNeedsApproval(j.snapshot))throw Error('恢复的艺术转译任务只可核对原请求。要再次生成，请在工作台重新确认范围');
    if(j.snapshot.frozenLook)throw Error('人像风格任务已冻结生成通道，换通道请回工作台重新预览');
    if((j.snapshot.provider??'codex')===provider)throw new Error('请选择另一生成通道');
    if(j.draftTarget)throw Error('请在原草稿刷新后重新确认反推');
+   if(j.execution||j.snapshot.registeredPreparation)throw Error('此任务已冻结通道，请回到执行预检确认新的加工请求');
    const previous=(await this.db.all('jobs')).find(x=>x.retryOf===id&&x.snapshot.provider===provider&&ACTIVE_STATUSES.has(x.status));if(previous)return [previous];
    const oldId=j.nativeId??j.nativeReverseId;
-   if(oldId){const remote=await this.connection(j).query(oldId);if(remote.state==='done'){if(await this.settleProfessionalReply(j,remote))return [j];if(j.nativeId){if(await this.recoverCompletedImage(j,remote))return [];}else applyReverseResult(j,remote.text);}else if(!['failed','cancelled'].includes(remote.state)){j.status='interrupted';j.stage='原任务需先核对';await this.save(j);throw new Error('原任务结果尚未确认，请先核对');}}
+   if(oldId){let remote:NativeJob;
+    try{
+     remote=await this.connection(j).query(oldId);
+     if(remote.id&&remote.id!==oldId)throw Error('原通道返回了不同尝试号');
+    }catch(error){
+     j.status='interrupted';j.stage='原通道结果待核对';await this.save(j);throw error;
+    }
+    if(remote.state==='done'){if(await this.settleProfessionalReply(j,remote))return [j];if(j.nativeId){if(await this.recoverCompletedImage(j,remote))return [];}else{
+     if(!remote.text?.trim())throw Error('原尝试未返回可核对的反推结果');
+     applyReverseResult(j,remote.text);
+     if(j.kind==='reverse'){j.status='done';j.stage='已查回原反推结果';j.error=undefined;await this.save(j);return [j];}
+    }}else if(!['failed','cancelled'].includes(remote.state)){j.status='interrupted';j.stage='原任务需先核对';await this.save(j);throw new Error('原任务结果尚未确认，请先核对');}}
    const now=Date.now();const next:Job={id:uid(),groupId:j.snapshot.storyboard?j.groupId:uid(),retryOf:id,kind:j.kind,status:'queued',stage:'换用'+(provider==='chatgpt'?'ChatGPT 网页':provider==='evolink'?'EvoLink API':'Codex')+'，等待启动',snapshot:{...clone(j.snapshot),functionBinding:undefined,provider,reverseModel:provider==='evolink'&&(j.kind==='reverse'||j.kind==='quick')?'gemini-4-neon':undefined,evolink:provider==='evolink'?evolinkOptions((await this.preferences()).evolink):undefined},dependencies:clone(j.dependencies),dependenciesResolved:j.dependenciesResolved,index:j.index,createdAt:now,updatedAt:now,queuedAt:now,resultIds:[],reversePrompt:j.reversePrompt,analysis:j.analysis,characterTargetId:j.characterTargetId};
-   const ops:Parameters<Store['write']>[0]=[{table:'jobs',value:next}];
+   const ops:QueueWrites=[{table:'jobs',id,update:(row:Job|undefined)=>{
+    if(!row||row.status!=='failed'||(row.nativeId??row.nativeReverseId??null)!==attempt||draftSignature(row.snapshot)!==draftSignature(j.snapshot))throw Error('原任务已变化，请重新核对');
+   }},{table:'meta',id:receiptId,update:row=>{
+    if(row)throw Error('这次换通道已有回执，请核对原任务');
+    return {id:receiptId,value:{jobId:next.id}};
+   }},{table:'jobs',value:next}];
    if(j.snapshot.preparation)for(const dependent of await this.db.all('jobs'))if(dependent.dependencies?.some(d=>d.jobId===id)&&!dependent.dependenciesResolved&&!dependent.nativeId){
     ops.push({table:'jobs',id:dependent.id,update:(current:Job|undefined)=>current&&!current.dependenciesResolved&&!current.nativeId?{...current,preparationKey:undefined,dependencies:current.dependencies?.map(d=>d.jobId===id?{...d,jobId:next.id}:d),updatedAt:Date.now()}:current});
    }
