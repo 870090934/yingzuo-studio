@@ -1,3 +1,4 @@
+import {WorkbenchGroup} from './workbench-group';
 import {readProfessionalMix} from './professional-mix';
 import {ArchivedReferencesError,isArchivedReferenceList} from '../shared/archived-references';
 import {professionalMixReviewOperation} from '../shared/professional-mix';
@@ -80,6 +81,7 @@ import type {OverlayPatch} from '../shared/overlay';
 import type {AppState,AssetMeta,CharacterCard,Preferences,Template,CreateRequest,WorkbenchDraft} from '../shared/types';
 class PreparationRejected extends Error {readonly code='PREPARATION_REJECTED';}
 const workbench=new LookDraft(store,chrome.storage.local);
+const professionalGroups=new WorkbenchGroup(store);
 const seriesExport=new SeriesExport(store,async()=> (await workbench.get(['draft'])).draft?.storyboard);
 const consultCodex=createCodexConsult(native,async()=>{
  const catalog=await readDirectorCatalog(store),roleKey=directorDefinitionKey(catalog);
@@ -260,7 +262,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
   const document=sender.documentId!,visit=draftTargets.capture(document);
   await ready;
   const result=await creationRestore.handle(m.request,document,visit);
-  if(m.request.op==='confirm')await broadcast();
+  if(m.request.op==='confirm'||m.request.op==='recipe-save')await broadcast().catch(()=>undefined);
   return result;
  }
  const overallVisit=m.op==='categoryReverse.request'&&isTrustedAgentPage(sender)&&['preview-apply-overall','preview-undo-overall','apply-overall','undo-overall'].includes(m.request?.op)?draftTargets.capture(String(sender.documentId??sender.tab?.id)):undefined;
@@ -405,6 +407,12 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
  if(m.op===directorWorkspaceOperation){
   if(!isTrustedAgentPage(sender))throw Error('请从独立工作台操作导演项目');
   return directorWorkspaceRequest(store,m.request);
+ }
+ if(m.op==='professionalMix.group'){
+  if(!isTrustedAgentPage(sender)||!sender.documentId)throw Error('请在独立工作台核对组合差异');
+  const result=await professionalGroups.handle(sender.documentId,m.request);
+  if(m.request?.op==='confirm'&&result&&typeof result==='object'&&'state' in result&&result.state==='recorded')await broadcast().catch(()=>undefined);
+  return result;
  }
  if(m.op===professionalMixReviewOperation){
   if(!isTrustedAgentPage(sender)||Object.keys(m).some(k=>!['portraitStudio','op','request'].includes(k)))
