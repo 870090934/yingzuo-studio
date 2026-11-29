@@ -258,7 +258,8 @@
         "domain",
         "action",
         "token",
-        "intentDigest"
+        "intentDigest",
+        "preview"
       ],
       "properties": {
         "message": {
@@ -278,8 +279,111 @@
         "intentDigest": {
           "type": "string",
           "pattern": "^[0-9a-f]{64}$"
+        },
+        "preview": {
+          "type": "object"
         }
-      }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "action": {
+              "enum": [
+                "applyGroup",
+                "undoItems"
+              ]
+            },
+            "preview": {
+              "type": "object",
+              "properties": {
+                "rows": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "minItems": 1,
+                  "maxItems": 64,
+                  "items": {
+                    "$ref": "#/$defs/displayRow"
+                  }
+                },
+                "excluded": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "minItems": 0,
+                  "maxItems": 64,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  }
+                },
+                "draftRevision": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "rows",
+                "excluded",
+                "draftRevision"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "action": {
+              "enum": [
+                "createTemplate",
+                "updateTemplate",
+                "copyTemplate"
+              ]
+            },
+            "preview": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "generation",
+                    "body"
+                  ]
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "contentDigest": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "changeSummary": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "base": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/record"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "kind",
+                "name",
+                "contentDigest",
+                "changeSummary",
+                "base"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
     },
     {
       "type": "object",
@@ -442,8 +546,66 @@
         "contentDigest": {
           "type": "string",
           "pattern": "^[0-9a-f]{64}$"
+        },
+        "derivedFrom": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/source"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "kind": {
+                  "const": "body"
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "contentDigest": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "version",
+                "contentDigest"
+              ],
+              "additionalProperties": false
+            }
+          ]
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "copyTemplate"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "derivedFrom"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "derivedFrom"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "type": "object",
@@ -611,7 +773,8 @@
         "beforeDigest",
         "editorBeforeDigest",
         "optionId",
-        "dependsOn"
+        "dependsOn",
+        "contributors"
       ],
       "properties": {
         "effectId": {
@@ -657,6 +820,15 @@
             "minLength": 1,
             "maxLength": 128
           }
+        },
+        "contributors": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/origin"
+          }
         }
       }
     },
@@ -670,7 +842,8 @@
         "afterDigest",
         "priorGeneration",
         "generation",
-        "dependsOn"
+        "dependsOn",
+        "contributors"
       ],
       "properties": {
         "effectId": {
@@ -706,6 +879,15 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 128
+          }
+        },
+        "contributors": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/origin"
           }
         }
       }
@@ -744,6 +926,130 @@
         "updateTemplate",
         "copyTemplate"
       ]
+    },
+    "origin": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "role": {
+          "enum": [
+            "main",
+            "auxiliary"
+          ]
+        }
+      },
+      "required": [
+        "source",
+        "role"
+      ],
+      "additionalProperties": false
+    },
+    "displayRow": {
+      "type": "object",
+      "properties": {
+        "effectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "contributors": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/origin"
+          }
+        },
+        "current": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 0,
+          "maxItems": 64,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "editorCurrent": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 0,
+          "maxItems": 64,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "proposed": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "maxItems": 64,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "derived": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 0,
+          "maxItems": 64,
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "before": {
+                "type": "string"
+              },
+              "after": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path",
+              "before",
+              "after"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "dependsOn": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 0,
+          "maxItems": 64,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        }
+      },
+      "required": [
+        "effectId",
+        "target",
+        "contributors",
+        "current",
+        "editorCurrent",
+        "proposed",
+        "derived",
+        "dependsOn"
+      ],
+      "additionalProperties": false
     }
   }
 }
