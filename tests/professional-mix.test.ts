@@ -191,3 +191,30 @@ test('P04 mix ignores lamp fields suppressed in the source, current draft or edi
   }
  }finally{await f.store.close();}
 });
+
+test('the template workbench ratio session preserves the director session and limits adoption and undo to the selected camera field',async()=>{
+ const f=await setup();
+ try{
+  const installed=createInstalledAgent(f.store);
+  const request=(op:string,args:Record<string,unknown>)=>installed.handle({op,...args},sender(1));
+  const source=(await f.read({selected:[RATIO]})).handoff!;
+  const director=await request('agent.open',{planId:source.source.id}) as InstalledAgentOpen;
+  await assert.rejects(request('professionalMix.ratio.open',{planId:source.source.id,version:0}),/范围已变化/);
+  const opened=await request('professionalMix.ratio.open',{planId:source.source.id,version:source.source.version}) as InstalledAgentOpen;
+  assert.deepEqual(opened.plan?.edits.map(e=>e.id),[RATIO]);
+  const scope={sessionId:opened.sessionId};
+  const before=await f.store.all('meta');
+  const run=<T>(op:string,args={})=>request('professionalMix.ratio.'+op,{...scope,...args}) as Promise<TxResult<T>>;
+  const preview=unwrap(await run<TransactionPreview>('preview'));assertProfessionalMixPreview(source,preview);
+  assert.deepEqual(before,await f.store.all('meta'));
+  assert.equal((await request('agent.preview',{sessionId:director.sessionId,excluded:[FOCAL,CONTRAST]}) as TxResult<TransactionPreview>).ok,true);
+  const input={token:preview.token,operationId:'ratio-only'};
+  const applied=unwrap(await run<TransactionReceipt>('confirm',input));assert.deepEqual(applied.rows.map(r=>r.id),[RATIO]);
+  assert.deepEqual(unwrap(await run('check',{operationId:input.operationId})),applied);
+  const original={originalOperationId:input.operationId};
+  const undo=unwrap(await run<DirectorUndoPreview>('undoPreview',original));
+  unwrap(await run('undoConfirm',{...original,token:undo.token,operationId:'ratio-undo'}));
+  const ledger=(await f.store.get('meta',lookDraftId))!.value as Ledger;
+  assert.equal(ledger.prefs.quick.ratio,'1:1');assert.equal(ledger.draft.prompt,'保留我的原文');
+ }finally{await f.store.close();}
+});

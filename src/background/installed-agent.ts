@@ -16,12 +16,12 @@ import {lookDraftId,type Ledger} from './look-draft';
 import {identitySnapshot} from '../shared/domain';
 import {draftSignature} from '../shared/draft-comparison';
 import {normalizeGenerationInputs} from '../shared/preparation';
-import {workspaceParameterLibraries} from '../shared/parameter-catalog';
+import {photographyLibraries,workspaceParameterLibraries} from '../shared/parameter-catalog';
 import {validatePhotography} from '../shared/photography-registry';
 import type {CharacterCard,Preferences,Template,WorkbenchDraft} from '../shared/types';
 import type {AgentPlan,Edit,PlanApproval} from '../shared/global-agent-g2';
 import type {AgentSession} from '../shared/global-agent';
-import type {Fields} from '../shared/configurator';
+import {layerContributes,type Fields} from '../shared/configurator';
 import type {InstalledAgentOpen,ModelEvidence} from '../shared/installed-agent';
 
 const owners=['camera_variation','lighting'];
@@ -71,7 +71,7 @@ function mapPlan(template:Template){
   }
   add(module.choice,module.id==='camera_variation'?['aspect_ratio','focal_length']:module.id==='lighting'?['CR']:[]);
   for(const layer of module.choice.layers??[])if(layer.enabled){
-   if(module.id==='lighting'&&layer.instanceId)add(layer,['LH'],layer.instanceId);
+   if(module.id==='lighting'&&layer.instanceId&&layer.selections.LS?.length&&layerContributes(photographyLibraries.lighting,module.choice,layer))add(layer,['LH'],layer.instanceId);
    else unsupported.push(module.id+'/layer');
   }
   if(module.choice.supplement||module.choice.adoptedPalette||module.choice.gradingRecipe)unsupported.push(module.id+'/supplement');
@@ -107,7 +107,7 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({}),bridge
  const documents=new Map<string,Session>();
  const opening=new Map<string,string>();
  const active=(s:Session)=>s.valid&&s.expires>Date.now()&&documents.get(s.key)===s;
- async function open(key:string,message:any):Promise<InstalledAgentOpen>{
+ async function open(key:string,message:any,ratioOnly=false):Promise<InstalledAgentOpen>{
   const old=documents.get(key);if(old){old.valid=false;documents.delete(key);}
   for(const [k,s] of documents)if(!active(s))documents.delete(k);
   if(message.planId!==undefined&&(typeof message.planId!=='string'||message.planId.length>128))throw Error('方案编号无效');
@@ -119,6 +119,13 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({}),bridge
    if(!catalogState.active||!custom&&catalogState.active!==rolePackage.roles[0].id)throw Error('本地导演已停用，请在岗位管理中启用');
    if(opening.get(key)!==id)throw Error('工作台会话已更换');
    const board=state.draft.storyboard,ledger=state.ledger,expires=Date.now()+ttl;
+   if(ratioOnly){
+    const mapped=state.mapped;
+    if(board||!mapped||!state.template||state.template.id!==message.planId||state.template.version!==message.version)throw Error('当前方案或工作台范围已变化，请重新核对画幅');
+    const edits=mapped.plan.edits.filter(edit=>edit.owner==='camera_variation'&&edit.field==='aspect_ratio'&&!edit.instanceId);
+    if(edits.length!==1)throw Error('当前方案没有唯一可采用的画幅');
+    state.mapped={...mapped,plan:{...mapped.plan,edits}};
+   }
    const plan=state.mapped?.plan;
    const scope:AgentScope={workspaceId:connection.name,sessionId:id,revision:1,expiresAt:expires,owners:Object.keys(workspaceParameterLibraries),artVocabulary:true,
     assets:{selected:state.selected,catalogue:catalog,syntheticExport:[]},cardIds:state.cardVersions.map(c=>c.id),jobIds:[],history:[],
@@ -161,14 +168,18 @@ export function createInstalledAgent(db:Store,legacy:Reader=async()=>({}),bridge
    guards:[{table:'meta' as const,id:'directorProfiles:v1',update:(row:{value:DirectorCatalog}|undefined)=>validate(row?.value??initialDirectorCatalog())}]};
  }
  return {draftAuthority,async handle(message:any,sender:chrome.runtime.MessageSender,draftTools?:DraftAdvisory){
-  const key=documentKey(sender),op=message.op;
+  const document=documentKey(sender);
+  const ratioOnly=typeof message.op==='string'&&message.op.startsWith('professionalMix.ratio.');
+  const key=ratioOnly?document+'/professionalMix.ratio':document;
+  const op=ratioOnly?'agent.'+message.op.slice('professionalMix.ratio.'.length):message.op;
+  if(ratioOnly&&!['agent.open','agent.close','agent.preview','agent.confirm','agent.check','agent.undoPreview','agent.undoConfirm','agent.undoCheck'].includes(op))throw Error('当前画幅操作未登记');
   if(op==='agent.roles.list')return readDirectorCatalog(db);
   if(op==='agent.roles.change'){
    const result=await changeDirectorCatalog(db,message.command??{});
    for(const previous of documents.values())previous.valid=false;
    documents.clear();opening.clear();return result;
   }
-  if(op==='agent.open')return open(key,message);
+  if(op==='agent.open')return open(key,message,ratioOnly);
   const s=documents.get(key);
   const denied=(reason:'DENIED'|'STALE'|'BLOCKED_MAPPING')=>op==='agent.read'||op==='agent.discuss'
    ?{ok:false,code:reason,sessionId:message.sessionId,scopeRevision:s?.scope.revision??0}:{ok:false,reason};

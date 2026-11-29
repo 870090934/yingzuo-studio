@@ -381,6 +381,12 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
    throw Error('请从独立工作台核对专业混合');
   return readProfessionalMix(store,m.request,new Set(Object.keys(workspaceParameterLibraries)));
  }
+ if(String(m.op).startsWith('professionalMix.ratio.')){
+  if(!isTrustedAgentPage(sender))throw Error('请从独立工作台核对画幅');
+  const result=await installedAgent.handle(m,sender);
+  if(['professionalMix.ratio.confirm','professionalMix.ratio.undoConfirm'].includes(m.op)&&result&&typeof result==='object'&&'ok' in result&&result.ok)await broadcast();
+  return result;
+ }
  if(String(m.op).startsWith('agent.')){
   if(!isTrustedAgentPage(sender))throw Error('创作助手需要在独立工作台中打开');
   if(m.op==='agent.codexConsult')return consultCodex(m);
