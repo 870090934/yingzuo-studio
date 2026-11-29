@@ -4,6 +4,7 @@ import {executionDigest} from '../shared/p06-execution';
 import {bindPreparation} from './preparation-routing';
 import {processingInstruction} from '../shared/preparation-snapshot';
 import {DEFAULT_PREPARATION_PROMPTS} from '../shared/preparation';
+import {seriesDependencyPlanPrefix,type SeriesDependencyRecord} from './series-dependencies';
 import {registeredPreparation} from '../shared/registered-preparation';
 import {preparationRecipe} from '../shared/preparation-recipe';
 import {draftSignature} from '../shared/draft-comparison';
@@ -43,6 +44,22 @@ function operationKey(id:unknown){
 function checkAttempt(job:Job|undefined,expected:string|undefined){
  if(expected!==undefined&&(typeof expected!=='string'||!expected||(job?.nativeId??job?.nativeReverseId)!==expected))
   throw Error('原通道尝试号已变化，请核对原任务');
+}
+// An anchor can be committed after preflight, including from another IndexedDB connection.
+function seriesDispatchGuards(jobs:readonly Job[]):QueueWrites{
+ const shots=new Map<string,Set<string>>();
+ for(const {snapshot,kind} of jobs){
+  const s=snapshot.storyboard;
+  if(kind!=='generate'||!s)continue;
+  const targets=shots.get(s.planId)??new Set<string>();
+  targets.add(s.shot.id);shots.set(s.planId,targets);
+ }
+ return [...shots].map(([planId,targets])=>({table:'meta',id:seriesDependencyPlanPrefix+planId,update:row=>{
+  if(!row)return;
+  const record=row.value as SeriesDependencyRecord;
+  if(!Array.isArray(record?.edges)||record.edges.some(edge=>!edge||typeof edge.targetShotId!=='string'||targets.has(edge.targetShotId)))
+   throw Error('后继镜依赖需要收据化的参考图槽位，请重新选择独立镜');
+ }}));
 }
 type QueueBinding = (jobs: readonly Job[]) => QueueWrites;
 type QueueEntry = {request: CreateRequest; frozen?: Snapshot; guards?: QueueWrites};
@@ -224,7 +241,7 @@ export class JobManager {
      const value:PreparationReceipt={operationId:review.operationId,signature,previewDigest:review.previewDigest,jobIds:jobs.map(j=>j.id)};
      ops.push({table:'meta',id,update:current=>{if(current)throw Error('加工操作号已记录');return {id,value};}});
     }
-    try{await this.db.write(ops,!!bind);}catch(error){
+    try{await this.db.write([...seriesDispatchGuards(jobs),...ops],!!bind);}catch(error){
      const receipt=review&&await this.preparationReceipt(review.operationId);
      if(receipt)return this.replayPreparation(receipt,signature);
      throw error;
@@ -374,7 +391,7 @@ export class JobManager {
    if(!added.length||added.length!==result.length||added.length!==entries.reduce((n,e)=>n+(e.frozen&&!e.frozen.storyboard&&e.request.kind==='generate'?e.frozen.count:1),0))throw Error('冻结镜头与新增任务不一致');
    guards.push(...bind(added));
   }
-  if(added.length){await this.db.write([...guards,...added.map(value=>({table:'jobs' as const,value}))],added.some(job=>!!job.draftTarget));this.onChange();void this.pump();}
+  if(added.length){await this.db.write([...seriesDispatchGuards(added),...guards,...added.map(value=>({table:'jobs' as const,value}))],added.some(job=>!!job.draftTarget));this.onChange();void this.pump();}
   return result;
  }
  async recover():Promise<void>{for(const job of await this.db.all('jobs'))if(ACTIVE_STATUSES.has(job.status)){if(job.dependencies?.length&&!job.nativeId){job.status='failed';job.stage='加工等待已中断';job.error='请先核对本轮加工任务，再手动重试最终生成';}else{job.status='interrupted';job.stage='上次执行已中断，请核对结果';}await this.save(job);}}

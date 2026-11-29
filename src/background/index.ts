@@ -29,6 +29,8 @@ import {DraftTargets} from './draft-targets';
 import {DraftAdvisory} from './p06-advisory';
 import {LocalAssetWorkbench} from './local-asset-workbench';
 import {SeriesExport} from './series-export';
+import {SeriesDependencies} from './series-dependencies';
+import {seriesDependencyOperation} from '../shared/series-dependencies';
 import {seriesExportOperation} from '../shared/series-export';
 import {CreationRestore} from './creation-restore';
 import {professionalNavigationOperation} from '../shared/professional-navigation';
@@ -83,6 +85,7 @@ class SwitchNotCommitted extends Error {readonly code='SWITCH_NOT_COMMITTED';}
 class PreparationRejected extends Error {readonly code='PREPARATION_REJECTED';}
 const workbench=new LookDraft(store,chrome.storage.local);
 const professionalGroups=new WorkbenchGroup(store);
+const seriesDependencies=new SeriesDependencies(store,async()=> (await workbench.get('draft')).draft?.storyboard);
 const seriesExport=new SeriesExport(store,async()=> (await workbench.get(['draft'])).draft?.storyboard);
 const consultCodex=createCodexConsult(native,async()=>{
  const catalog=await readDirectorCatalog(store),roleKey=directorDefinitionKey(catalog);
@@ -141,7 +144,10 @@ const professionalReverse=new ProfessionalReverseAdoption(workbench);
 function enqueueCurrent<T>(requests:CreateRequest[],run:()=>Promise<T>,preparation=false){
   if(!requests.length)return run(); // A preparation-only job never consumes a Look or locks the editor.
   return drafts.serialize(async()=>{
-   for(const request of requests)await workbench.guardGeneration(request,preparation);
+   for(const request of requests){
+    await workbench.guardGeneration(request,preparation);
+    if(request.storyboard)await seriesDependencies.assertDispatch(request.storyboard,request.storyboardShotIds);
+   }
    return run();
   });
 }
@@ -392,6 +398,10 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
    return {...result,editedCopies:await categoryOverall.listVersions(req.outputId)};
   }
   return result;
+ }
+ if(m.op===seriesDependencyOperation){
+  if(!isTrustedAgentPage(sender)||!sender.documentId)throw Error('请从独立工作台管理镜头依赖');
+  return drafts.serialize(()=>seriesDependencies.handle(m.request,sender.documentId!));
  }
  if(m.op===seriesExportOperation){
   if(!isTrustedAgentPage(sender))throw Error('请从独立工作台导出组照');
