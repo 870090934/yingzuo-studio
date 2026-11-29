@@ -7,7 +7,7 @@ import {DraftTargets} from '../src/background/draft-targets';
 import {defaultGenerationInputs} from '../src/shared/preparation';
 import type {Creation, Job, Snapshot} from '../src/shared/types';
 import type {DraftBinding} from '../src/shared/draft-target';
-import type {FrozenTextPreview, FrozenTextReceipt, FrozenTextSource} from '../src/shared/creation-restore';
+import type {FrozenRecipePreview, FrozenRecipeReceipt, FrozenTextPreview, FrozenTextReceipt, FrozenTextSource} from '../src/shared/creation-restore';
 
 const document = 'workbench';
 const shot = {kind: 'single'} as const;
@@ -90,4 +90,35 @@ test('B08 stale selected source and stale target do not write, and missing legac
     await f.db.put('creations', {...f.creation, snapshot: {...f.creation.snapshot, inputs: undefined}});
     assert.deepEqual((await f.request<FrozenTextSource>({op: 'read', creationId: f.creation.id})).sections, []);
   } finally { await f.db.close(); }
+});
+
+test('B08 saves only the chosen, versioned frozen text as a new recipe and queries the original result', async () => {
+  const f = await fixture();
+  try {
+    const scope = {source:f.requestSource,section:'panel'} as const;
+    const before = await f.db.all('meta');
+    const selected = await f.request<FrozenRecipePreview>({op:'recipe-preview',...scope,name:'取自作品'});
+    assert.equal(selected.instruction,'已冻结的正文');
+    assert.equal(selected.ratio,'3:4');
+    assert.deepEqual(await f.db.all('meta'),before);
+    assert.deepEqual(await f.db.all('templates'),[]);
+    const request = {op:'recipe-save',...scope,name:selected.name,digest:selected.digest,operationId:'original-recipe'};
+    await assert.rejects(f.request(request,'second-tab'), {code:'CREATION_RECIPE_CONFLICT'});
+    await assert.rejects(f.request({...request,name:'编辑后的名称'}), {code:'CREATION_RECIPE_CONFLICT'});
+    assert.deepEqual(await f.db.all('templates'),[]);
+    const [saved,repeated] = await Promise.all([f.request<FrozenRecipeReceipt>(request),f.request<FrozenRecipeReceipt>(request)]);
+    assert.deepEqual(saved,repeated);
+    assert.deepEqual(await f.request({...scope,op:'recipe-check',operationId:request.operationId},'second-tab'),saved);
+    assert.equal(await f.request({op:'recipe-check',source:f.requestSource,section:'prompt',operationId:request.operationId}),null);
+    const [recipe] = await f.db.all('templates');
+    assert.equal(recipe.id,saved.recipeId);
+    assert.equal(recipe.instruction,selected.instruction);
+    assert.equal(recipe.isDefault,false);
+    assert.equal((await f.db.all('templates')).length,1);
+    const asset = (await f.db.get('assets',f.creation.assetId))!;
+    await f.db.put('assets',{...asset,deletedAt:20});
+    await assert.rejects(f.request({...request,operationId:'recycled'}), {code:'CREATION_SOURCE_UNAVAILABLE'});
+    assert.equal((await f.db.all('templates')).length,1);
+    assert.deepEqual(await f.db.all('creations'),[f.creation]);
+  } finally {await f.db.close();}
 });
