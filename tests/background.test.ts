@@ -222,7 +222,7 @@ test('P09 exact save binds the original request, returns its receipt after an un
  const {templateSaveDigest}=await import('../src/shared/template-save');
  const {templateContentHash}=await import('../src/background/p06-recipe-source');
  const ctx={id:'testextension',url:'chrome-extension://testextension/index.html',frameId:0,documentId:'journal-doc',tab:{id:3,windowId:1}};
- const form={...structuredClone(DEFAULT_TEMPLATES[0]),kind:'generation' as const,variables:[],instruction:'合成光影',id:'',version:0,name:'合成原号方案'};
+ const form={...structuredClone(DEFAULT_TEMPLATES[0]),kind:'generation' as const,variables:[{key:'soft',type:'boolean' as const,defaultValue:'false',required:true}],instruction:'合成光影 {{soft}}',id:'',version:0,name:'合成原号方案'};
  const key={operationId:crypto.randomUUID(),digest:await templateSaveDigest(form)};
  await send('state',{},ctx);
  const before=(await store.all('templates')).length;
@@ -236,6 +236,7 @@ test('P09 exact save binds the original request, returns its receipt after an un
  assert.equal((await send('template.saveExact',{template:other,key:{...key,digest:await templateSaveDigest(other)}},ctx)).data.state,'rejected');
  assert.equal((await send('template.checkSave',{key},{...ctx,frameId:1})).ok,false);
  const parent=(await store.get('templates',receipt.stored.id))!;
+ assert.deepEqual(parent.variables,form.variables);
  const derivedFrom={...receipt.stored,digest:await templateContentHash(parent)};
  const copy={template:form,derivedFrom,key:{operationId:crypto.randomUUID(),digest:await templateSaveDigest(form,derivedFrom)}};
  const copied=await send('template.saveExact',copy,ctx);

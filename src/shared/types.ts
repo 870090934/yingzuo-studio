@@ -38,7 +38,14 @@ export interface CharacterCard {
   faceDesign?: import('./face-morphology').FaceDesignSource;
   createdAt: number; updatedAt: number; deletedAt?: number;
 }
-export interface TemplateVariable { key: string; required: boolean; defaultValue: string }
+export type VariableType='text'|'integer'|'number'|'boolean'|'enum';
+export interface TemplateVariable {
+ key:string; required:boolean; defaultValue:string; type?:VariableType;
+ minimum?:number; maximum?:number; maxLength?:number; values?:string[];
+}
+export interface FrozenVariable {
+ templateId:string; templateVersion:number; definition:TemplateVariable; value:string|number|boolean|null;
+}
 export interface PreserveSelection { identity: string[]; reference: string[] }
 export interface ModificationReference { assetId: string; instruction: string }
 export interface Template {
@@ -77,7 +84,7 @@ export interface Snapshot {
   generationRecipe?: Pick<Template,'id'|'name'|'version'>&{photography?:true;photographicColor?:import('./photography-registry').ModuleSelection};
   mode: Mode; ratio: Ratio; count: number; batch: Batch; prompt: string;
   sourceId?: string; initialSourceId?: string; identity?: IdentitySnapshot;
-  template?: Template; reverseTemplate?: Template; variables: Record<string,string>;
+  template?: Template; reverseTemplate?: Template; variables: Record<string,string>; typedVariables?:FrozenVariable[];
   parentCreationId?: string; preserve: string[];
   operation?: 'create' | 'edit'; preserveFrom?: PreserveSelection;
   modifications?: string; modificationReferences?: ModificationReference[];
@@ -172,7 +179,7 @@ export interface CreateRequest {
   kind: Job['kind']; sourceId?: string; prompt?: string; characterId?: string;
   mode?: Mode; ratio?: Ratio; count?: number; batch?: Batch;
   templateId?: string; templateOverride?: Template; reverseTemplateId?: string;
-  variables?: Record<string,string>; parentCreationId?: string; referenceChoice?: 'current' | 'initial';
+  variables?: Record<string,string|number|boolean>; parentCreationId?: string; referenceChoice?: 'current' | 'initial';
   preserve?: string[]; forceNew?: boolean;
   operation?: 'create' | 'edit'; preserveFrom?: PreserveSelection;
   modifications?: string; modificationReferences?: ModificationReference[];
