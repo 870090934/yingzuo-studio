@@ -16,6 +16,9 @@ export const seriesDependencyPlanPrefix='seriesDependencies:v1:plan:';
 export const seriesDependencyReceiptPrefix='seriesDependencies:v1:receipt:';
 export interface SeriesDependencyRecord {revision:number;edges:SeriesDependency[]}
 export interface SeriesDependencyEvent {token:string;receipt:SeriesDependencyReceipt}
+export class SeriesDependencyError extends Error {
+ constructor(readonly code:string,message:string){super(message);}
+}
 type Meta={id:string;value:unknown};
 type Writes=Parameters<Store['write']>[0];
 type CandidateProof={anchor:SeriesAnchor;guards:Writes};
@@ -24,7 +27,7 @@ const same=(a:unknown,b:unknown)=>draftSignature(a)===draftSignature(b);
 const id=(value:unknown):value is string=>typeof value==='string'&&/^[A-Za-z0-9_-]{1,100}$/.test(value);
 const hash=(value:unknown):value is string=>typeof value==='string'&&/^[a-f0-9]{64}$/.test(value);
 const revision=(value:unknown):value is number=>Number.isSafeInteger(value)&&(value as number)>=0;
-const error=(code:string,message:string)=>Object.assign(new Error(message),{code});
+const error=(code:string,message:string)=>new SeriesDependencyError(code,message);
 const invalid=()=>error('SERIES_DEPENDENCY_INVALID','分镜依赖请求无效');
 const stale=()=>error('SERIES_DEPENDENCY_STALE','分镜或依赖版本已变化，请重新核对');
 const lost=()=>error('SERIES_DEPENDENCY_CANDIDATE','选定候选或原图片已变化，请重新选择');

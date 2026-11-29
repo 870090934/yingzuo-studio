@@ -14,9 +14,12 @@ import type {Store} from './store';
 const receiptKey = (id: string) => 'creationRestore:v1:' + id;
 const recipeReceiptKey = (id: string) => 'creationFrozenRecipe:v1:' + id;
 type Writes = Parameters<Store['write']>[0];
+export class CreationRestoreError extends Error {
+  constructor(readonly code:string, message:string) {super(message);}
+}
 
 function denied(): never {
-  throw Object.assign(new Error('作品已不可读取或冻结版本已变化'), {code: 'CREATION_SOURCE_UNAVAILABLE'});
+  throw new CreationRestoreError('CREATION_SOURCE_UNAVAILABLE','作品已不可读取或冻结版本已变化');
 }
 const id = (value: unknown): value is string => typeof value === 'string' && /^[A-Za-z0-9_-]{1,100}$/.test(value);
 const validHash = (value: unknown): value is string => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
@@ -32,7 +35,7 @@ interface SavedRecipe {
 type RecipeRequest = Extract<CreationRestoreRequest, {op: 'recipe-preview'|'recipe-save'|'recipe-check'}>;
 
 function recipeConflict(): never {
-  throw Object.assign(new Error('作品方案预览或原操作号已变化，请重新核对'), {code:'CREATION_RECIPE_CONFLICT'});
+  throw new CreationRestoreError('CREATION_RECIPE_CONFLICT','作品方案预览或原操作号已变化，请重新核对');
 }
 
 async function recipeRequest(db: Store, request: RecipeRequest, document: string) {
@@ -61,7 +64,7 @@ async function recipeRequest(db: Store, request: RecipeRequest, document: string
   try {
     if (renderTemplate(recipe,{}) !== selected.text) throw new Error('变更了原文');
   } catch {
-    throw Object.assign(new Error('冻结正文中有未解释的方案变量，请保留原作品正文'), {code:'CREATION_RECIPE_UNMAPPED'});
+    throw new CreationRestoreError('CREATION_RECIPE_UNMAPPED','冻结正文中有未解释的方案变量，请保留原作品正文');
   }
   const digest = await sha256(new TextEncoder().encode(draftSignature([document,identity,selected.id,name,ratio,selected.text])!));
   if (request.op === 'recipe-preview')
@@ -127,7 +130,7 @@ function validateTarget(target: DraftTarget, source: Creation) {
   const frozen = source.snapshot.storyboard;
   if (target.scope.kind === 'seriesShot' && frozen?.planId === target.scope.planId &&
       frozen.shot.id === target.scope.shotId) return;
-  throw Object.assign(new Error('该作品的正文只能还原到单张或原计划的同一单镜'), {code: 'CREATION_TARGET_UNMAPPED'});
+  throw new CreationRestoreError('CREATION_TARGET_UNMAPPED','该作品的正文只能还原到单张或原计划的同一单镜');
 }
 
 function boundReceipt(receipt: FrozenTextReceipt | undefined,
@@ -173,12 +176,12 @@ export class CreationRestore {
       const prior = await lookup(request.operationId);
       if (prior) {
         if (prior.requestSignature !== draftSignature(request))
-          throw Object.assign(new Error('原操作号已用于不同确认'), {code: 'OPERATION_USED'});
+          throw new CreationRestoreError('OPERATION_USED','原操作号已用于不同确认');
         return prior.receipt;
       }
     }
     if (target.draftRevision !== view.draftRevision)
-      throw Object.assign(new Error('目标草稿已变化，请重新预览'), {code: 'STALE_DRAFT'});
+      throw new CreationRestoreError('STALE_DRAFT','目标草稿已变化，请重新预览');
     if (request.op === 'preview' || request.op === 'preview-undo') {
       let change: DraftChange;
       if (request.op === 'preview-undo') {
@@ -187,7 +190,7 @@ export class CreationRestore {
         change = {kind: 'undo', originalOperationId: old.draft.operationId};
       } else {
         if (view.locked || view.editor?.clearIntent || view.editor?.mode === 'fullText' || view.editor?.participates === false)
-          throw Object.assign(new Error('目标正文已锁定、清空、排除或处于全文模式，请先在原草稿核对'), {code: 'CREATION_TARGET_PROTECTED'});
+          throw new CreationRestoreError('CREATION_TARGET_PROTECTED','目标正文已锁定、清空、排除或处于全文模式，请先在原草稿核对');
         change = {kind: 'paragraph', intent: {action: 'insert', text: selected.text}};
       }
       const preview = await this.drafts.preview(target, change, document, visit, undefined, owner);
@@ -202,7 +205,7 @@ export class CreationRestore {
       document, visit, {owner, writes: receipt => [
         ...guards,
         {table: 'meta', id: receiptKey(request.operationId), update: row => {
-          if (row) throw Object.assign(new Error('原操作号已使用'), {code: 'OPERATION_USED'});
+          if (row) throw new CreationRestoreError('OPERATION_USED','原操作号已使用');
           return {id: receiptKey(request.operationId), value: {requestSignature, receipt: receiptFor(receipt)} satisfies SavedRestore};
         }},
       ]});
