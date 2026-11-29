@@ -29,10 +29,10 @@ import {DraftTargets} from './draft-targets';
 import {DraftAdvisory} from './p06-advisory';
 import {LocalAssetWorkbench} from './local-asset-workbench';
 import {SeriesExport} from './series-export';
-import {SeriesDependencies} from './series-dependencies';
+import {SeriesDependencies,SeriesDependencyError} from './series-dependencies';
 import {seriesDependencyOperation} from '../shared/series-dependencies';
 import {seriesExportOperation} from '../shared/series-export';
-import {CreationRestore} from './creation-restore';
+import {CreationRestore,CreationRestoreError} from './creation-restore';
 import {professionalNavigationOperation} from '../shared/professional-navigation';
 import {professionalNavigationRequest} from './professional-navigation';
 import {directorWorkspaceRequest} from './director-workspace';
@@ -845,7 +845,7 @@ async function handler(m:any,sender:chrome.runtime.MessageSender):Promise<any>{
 chrome.runtime.onMessage.addListener((m,sender,reply)=>{
  if(m?.portraitStudio!==1||!m.op)return;
  void handler(m,sender).then(data=>reply({ok:true,data}),error=>{
-  if(error instanceof ArchivedReferencesError||error instanceof CategoryOperationRejected||error instanceof PreparationRejected||error instanceof SwitchNotCommitted){
+  if(error instanceof SeriesDependencyError||error instanceof CreationRestoreError||error instanceof ArchivedReferencesError||error instanceof CategoryOperationRejected||error instanceof PreparationRejected||error instanceof SwitchNotCommitted){
    reply({ok:false,error:error.message,errorCode:error.code});
   }else{
    reply({ok:false,error:String(error?.message??error)});

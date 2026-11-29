@@ -4,7 +4,7 @@ import {executionDigest} from '../shared/p06-execution';
 import {bindPreparation} from './preparation-routing';
 import {processingInstruction} from '../shared/preparation-snapshot';
 import {DEFAULT_PREPARATION_PROMPTS} from '../shared/preparation';
-import {seriesDependencyPlanPrefix,type SeriesDependencyRecord} from './series-dependencies';
+import {SeriesDependencyError,seriesDependencyPlanPrefix,type SeriesDependencyRecord} from './series-dependencies';
 import {registeredPreparation} from '../shared/registered-preparation';
 import {preparationRecipe} from '../shared/preparation-recipe';
 import {draftSignature} from '../shared/draft-comparison';
@@ -58,7 +58,7 @@ function seriesDispatchGuards(jobs:readonly Job[]):QueueWrites{
   if(!row)return;
   const record=row.value as SeriesDependencyRecord;
   if(!Array.isArray(record?.edges)||record.edges.some(edge=>!edge||typeof edge.targetShotId!=='string'||targets.has(edge.targetShotId)))
-   throw Error('后继镜依赖需要收据化的参考图槽位，请重新选择独立镜');
+   throw new SeriesDependencyError('SERIES_DEPENDENCY_ADAPTER','后继镜依赖需要收据化的参考图槽位，请重新选择独立镜');
  }}));
 }
 type QueueBinding = (jobs: readonly Job[]) => QueueWrites;
