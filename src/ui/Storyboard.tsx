@@ -6,6 +6,7 @@ import {Field,AssetImage} from './common';
 import {jobStatusNames} from './jobDetails';
 import {StoryboardSharedTools} from './StoryboardSharedTools';
 import {SeriesExportControl} from './SeriesExportControl';
+import {SeriesDependenciesPanel} from './SeriesDependenciesPanel';
 
 type Props={
  value?:StoryboardPlan;
@@ -21,6 +22,7 @@ type Props={
  identityName?:string;
  disabled?:boolean;
  contextKey:string;
+ authoritativePlan?:boolean;
 };
 const factKeys=Object.keys(storyboardFacts) as (keyof typeof storyboardFacts)[];
 const refs=Object.keys(storyboardRefs) as (keyof typeof storyboardRefs)[];
@@ -39,7 +41,7 @@ function Format({value,onChange,disabled,inherit}:{value?:Ratio;onChange:(ratio?
  </select>;
 }
 
-export function StoryboardEditor({value:plan,onChange,onPreview,onShoot,onShootSelected,onJob,assets,jobs,activeRefs,hasAdoptedEffect,identityName,disabled,contextKey}:Props){
+export function StoryboardEditor({value:plan,onChange,onPreview,onShoot,onShootSelected,onJob,assets,jobs,activeRefs,hasAdoptedEffect,identityName,disabled,contextKey,authoritativePlan}:Props){
  const [selected,setSelected]=useState('');
  const [selectedForRun,setSelectedForRun]=useState<{planId:string;ids:string[]}>();
  const runIds=plan&&selectedForRun?.planId===plan.id
@@ -149,6 +151,7 @@ export function StoryboardEditor({value:plan,onChange,onPreview,onShoot,onShootS
    </div>
   </details>
   {plan&&shot&&<>
+   {authoritativePlan&&<SeriesDependenciesPanel key={plan.id+':'+plan.revision} plan={plan} disabled={disabled}/>}
    <details className="storyboard-brief" open>
     <summary>全组设定</summary>
     <p className="storyboard-identity muted">人物卡　{identityName||'未采用'}</p>
