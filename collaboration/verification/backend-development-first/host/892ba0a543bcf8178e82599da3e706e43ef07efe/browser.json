@@ -1,0 +1,79 @@
+{
+  "candidate": "892ba0a543bcf8178e82599da3e706e43ef07efe",
+  "workerDigest": "1f56a5801c12f1e3c87a526b267b0635fa29641e986be3e955fca626b1a5c51e",
+  "uiDigest": "cdbb910ae3fea386b1c2150fe6b7fbfbed7e3f1a121a482be2a47540ea506de7",
+  "extensionId": "njiggaadepdfngcneidcciogcaiacpnc",
+  "externalRequests": [],
+  "pageErrors": [],
+  "cases": {
+    "professionalGroup": {
+      "explicitResolution": "R03",
+      "restoredRatio": [],
+      "changes": [
+        [
+          "camera_variation",
+          "aspect_ratio",
+          [
+            "R03"
+          ]
+        ],
+        [
+          "lighting",
+          "CR",
+          [
+            "CR03"
+          ]
+        ]
+      ],
+      "conflict": {
+        "state": "rejected",
+        "reason": "STALE"
+      },
+      "ledgerOperations": [
+        "565b86a1-9376-43ad-a227-23f491b6fb5c",
+        "e79f57fc-1031-42bb-a8c9-2d6c185e5984"
+      ],
+      "reloadCheckOnly": true
+    },
+    "directorSuggestion": {
+      "selectedField": "camera_variation/aspect_ratio",
+      "ownerPreview": true,
+      "selectedCount": 1,
+      "cancelled": true
+    },
+    "preparation": {
+      "receipt": {
+        "operationId": "native-disabled-test",
+        "previewDigest": "5e7aaea590bb87ca5235832fc2d434e43958be660d2d968a303b9218e125f7c1",
+        "jobIds": [
+          "9b502d9c-f498-46e4-8a67-ca8622d0deab"
+        ]
+      },
+      "variables": [
+        {
+          "key": "n",
+          "type": "integer",
+          "required": true,
+          "value": 0,
+          "from": "explicit"
+        },
+        {
+          "key": "flag",
+          "type": "boolean",
+          "required": true,
+          "value": false,
+          "from": "explicit"
+        }
+      ],
+      "sourceCount": 1,
+      "outputs": [
+        {
+          "port": "result",
+          "type": "prompt"
+        }
+      ],
+      "nativePermission": false
+    }
+  },
+  "chromium": "148.0.7778.96"
+}
