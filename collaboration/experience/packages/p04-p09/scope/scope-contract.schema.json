@@ -1,0 +1,559 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "P04/P09 DEV-B 准入合同样本",
+  "description": "用于文档和离线夹具。字段 owner 仅标注专业归属，公共业务写入和提交由主开发唯一负责。夹具字段不注册 RPC，宿主仍需重查身份、权限、原子域和用途。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "sources"
+  ],
+  "properties": {
+    "kind": {
+      "enum": [
+        "inspect-frozen",
+        "preview-mix",
+        "confirm-single",
+        "preview-series",
+        "confirm-group",
+        "catalog-read",
+        "save-scheme",
+        "trial-return",
+        "execute-trial"
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      },
+      "minItems": 1,
+      "maxItems": 8,
+      "uniqueItems": true
+    },
+    "target": {
+      "$ref": "#/$defs/target"
+    },
+    "fields": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/field"
+      },
+      "minItems": 1,
+      "maxItems": 64,
+      "uniqueItems": true
+    },
+    "mapping": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/mapping"
+      },
+      "minItems": 1,
+      "maxItems": 64,
+      "uniqueItems": true
+    },
+    "scheme": {
+      "$ref": "#/$defs/scheme"
+    },
+    "asset": {
+      "$ref": "#/$defs/assetGrant"
+    },
+    "operationId": {
+      "$ref": "#/$defs/id"
+    },
+    "previewDigest": {
+      "$ref": "#/$defs/digest"
+    },
+    "executionTicket": {
+      "$ref": "#/$defs/id"
+    },
+    "intentId": {
+      "$ref": "#/$defs/id"
+    },
+    "cancelled": {
+      "type": "boolean"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "preview-mix",
+              "preview-series",
+              "confirm-single",
+              "confirm-group",
+              "trial-return",
+              "execute-trial"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "target"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "confirm-single",
+              "confirm-group"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "fields",
+          "operationId",
+          "previewDigest"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "save-scheme"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "scheme",
+          "operationId"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "enum": ["preview-mix", "confirm-single", "confirm-group"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sources": {
+            "contains": {
+              "required": ["role"],
+              "properties": {"role": {"const": "main"}}
+            },
+            "minContains": 1,
+            "maxContains": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "trial-return"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "intentId"
+        ],
+        "not": {
+          "anyOf": [
+            {"required": ["operationId"]},
+            {"required": ["executionTicket"]}
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "execute-trial"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "intentId",
+          "executionTicket",
+          "operationId"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,100}$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "revision",
+        "digest"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "generationTemplate",
+            "bodyTemplate",
+            "sharedScheme",
+            "sequenceScheme",
+            "frozenCreation",
+            "builtinLibrary"
+          ]
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "$ref": "#/$defs/revision"
+        },
+        "digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "role": {
+          "enum": [
+            "main",
+            "auxiliary"
+          ]
+        }
+      }
+    },
+    "scope": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "single"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "planId",
+            "planRevision"
+          ],
+          "properties": {
+            "kind": {
+              "const": "seriesGlobal"
+            },
+            "planId": {
+              "$ref": "#/$defs/id"
+            },
+            "planRevision": {
+              "$ref": "#/$defs/revision"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "planId",
+            "planRevision",
+            "shotId"
+          ],
+          "properties": {
+            "kind": {
+              "const": "seriesShot"
+            },
+            "planId": {
+              "$ref": "#/$defs/id"
+            },
+            "planRevision": {
+              "$ref": "#/$defs/revision"
+            },
+            "shotId": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "creationId",
+            "baseAssetId"
+          ],
+          "properties": {
+            "kind": {
+              "const": "localEdit"
+            },
+            "creationId": {
+              "$ref": "#/$defs/id"
+            },
+            "baseAssetId": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        }
+      ]
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "draftId",
+        "scope",
+        "draftRevision"
+      ],
+      "properties": {
+        "draftId": {
+          "$ref": "#/$defs/id"
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "draftRevision": {
+          "$ref": "#/$defs/revision"
+        },
+        "creationKey": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "owner",
+        "leaf",
+        "ownerRevision",
+        "libraryId",
+        "libraryRevision",
+        "libraryDigest",
+        "value"
+      ],
+      "properties": {
+        "owner": {
+          "$ref": "#/$defs/id"
+        },
+        "leaf": {
+          "$ref": "#/$defs/id"
+        },
+        "ownerRevision": {
+          "$ref": "#/$defs/revision"
+        },
+        "libraryId": {
+          "$ref": "#/$defs/id"
+        },
+        "libraryRevision": {
+          "$ref": "#/$defs/revision"
+        },
+        "libraryDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "instanceId": {
+          "$ref": "#/$defs/id"
+        },
+        "value": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "mapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceShotId",
+        "targetShotId"
+      ],
+      "properties": {
+        "sourceShotId": {
+          "$ref": "#/$defs/id"
+        },
+        "targetShotId": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "scheme": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shape",
+        "saveMode",
+        "schemeId",
+        "expectedRevision"
+      ],
+      "properties": {
+        "shape": {
+          "enum": [
+            "shared",
+            "sequence"
+          ]
+        },
+        "saveMode": {
+          "enum": [
+            "revise",
+            "saveCopy",
+            "derive"
+          ]
+        },
+        "schemeId": {
+          "$ref": "#/$defs/id"
+        },
+        "expectedRevision": {
+          "$ref": "#/$defs/revision"
+        },
+        "parent": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "revision",
+            "digest"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "revision": {
+              "$ref": "#/$defs/revision"
+            },
+            "digest": {
+              "$ref": "#/$defs/digest"
+            }
+          }
+        },
+        "sourcePlanId": {
+          "$ref": "#/$defs/id"
+        },
+        "sourcePlanRevision": {
+          "$ref": "#/$defs/revision"
+        },
+        "sourceShotIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "maxItems": 64,
+          "uniqueItems": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "shape": {
+                "const": "sequence"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "sourcePlanId",
+              "sourcePlanRevision",
+              "sourceShotIds"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "sourcePlanId"
+                  ]
+                },
+                {
+                  "required": [
+                    "sourcePlanRevision"
+                  ]
+                },
+                {
+                  "required": [
+                    "sourceShotIds"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "saveMode": {
+                "const": "derive"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "parent"
+            ]
+          }
+        }
+      ]
+    },
+    "assetGrant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assetId",
+        "assetDigest",
+        "grantRevision",
+        "purpose",
+        "evidenceId"
+      ],
+      "properties": {
+        "assetId": {
+          "$ref": "#/$defs/id"
+        },
+        "assetDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "grantRevision": {
+          "$ref": "#/$defs/revision"
+        },
+        "purpose": {
+          "enum": [
+            "display",
+            "copy",
+            "export",
+            "modelSend"
+          ]
+        },
+        "evidenceId": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    }
+  }
+}
