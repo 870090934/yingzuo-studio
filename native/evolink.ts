@@ -8,7 +8,7 @@ import {atomicJson,LocalStore} from './storage.ts';
 import {validateRequest} from './protocol.ts';
 import {PublicError,safeProviderText,isJobId} from './types.ts';
 import type {JobInput,NativeJob} from './types.ts';
-import {EVOLINK_DASHBOARD,EVOLINK_MODELS,evolinkInput,evolinkOptions,evolinkPrompt} from '../src/shared/evolink.ts';
+import {EVOLINK_DASHBOARD,EVOLINK_MODELS,evolinkInput,evolinkOptions,evolinkPrompt,providerPromptTooLong} from '../src/shared/evolink.ts';
 import type {EvolinkOptions,EvolinkReceipt,EvolinkStatus} from '../src/shared/evolink.ts';
 
 export type EvolinkJobInput=JobInput&{options:EvolinkOptions};
@@ -66,7 +66,8 @@ const identifier=(v:unknown):v is string=>typeof v==='string'&&/^[A-Za-z0-9][\w.
 const amount=(v:unknown):number|undefined=>typeof v==='number'&&Number.isFinite(v)&&v>=0?v:undefined;
 function errorText(result:any):string {
  const code=identifier(result?.error?.code)?result.error.code:'';
- return `EvoLink${code?`（${code}）`:''}：${safeProviderText(String(result?.error?.message??'响应无效')).replace(/https?:\/\/\S+/g,'[链接]')}`;
+ const message=safeProviderText(String(result?.error?.message??'响应无效')).replace(/https?:\/\/\S+/g,'[链接]');
+ return `EvoLink${code?`（${code}）`:''}：${providerPromptTooLong(code+' '+message)?'提示词长度超限。':''}${message}`;
 }
 function receipt(result:any,previous:EvolinkReceipt={}):EvolinkReceipt {
  const data=result?.error?.details??result??{},out={...previous};
@@ -209,7 +210,12 @@ export class EvolinkService {
   const key=process.env.EVOLINK_API_KEY?.trim();
   if(!key)throw new PublicError('请检查本机连接器的 EVOLINK_API_KEY。');
   const response=await this.request('https://api.evolink.ai'+endpoint,{...init,headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},redirect:'error',signal:AbortSignal.timeout(120000)});
-  if(init.method==='POST'&&[400,401,403,404,413,422,429].includes(response.status))throw new SubmissionRejected('EvoLink 拒绝提交（HTTP '+response.status+'），请检查模型参数、密钥或当前额度。');
+  if(init.method==='POST'&&[400,401,403,404,413,422,429].includes(response.status)){
+   const problem=await response.json().catch(()=>undefined);
+   const detail=errorText(problem);
+   throw new SubmissionRejected(providerPromptTooLong(detail)?detail:
+    'EvoLink 拒绝提交（HTTP '+response.status+'），请检查模型参数、密钥或当前额度。');
+  }
   if(!response.ok)throw new PublicError('EvoLink 直连返回 HTTP '+response.status+'。请核对请求和账户状态。');
   return response.json();
  }

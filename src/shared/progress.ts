@@ -1,8 +1,12 @@
 import type {Job,ProgressPhase} from './types';
 
+export type JobStageUpdate=Pick<Job,'id'|'status'|'stage'|'updatedAt'>;
+type ProgressJob=Pick<Job,'status'|'stage'|'createdAt'|'updatedAt'|'startedAt'|'finishedAt'|'phaseStartedAt'|'progressPhase'|
+ 'nativeId'|'nativeReverseId'|'kind'|'waitingForService'>;
+
 const phaseNames:Record<ProgressPhase,string>={loading:'读取图片',reversing:'反推',generating:'生成',saving:'保存图片'};
 /** UI estimate, not a provider-reported percentage. Completion is based only on persisted job state. */
-export function jobProgress(job:Job,now=Date.now()):{value:number;estimated:boolean;label:string;phase:string;elapsedMs:number}{
+export function jobProgress<T extends ProgressJob>(job:T,now=Date.now()):{value:number;estimated:boolean;label:string;phase:string;elapsedMs:number}{
  const stopped=['done','failed','cancelled','interrupted'].includes(job.status);
  const end=stopped?(job.finishedAt??job.updatedAt):now;
  const elapsedMs=Math.max(0,end-(job.startedAt??job.createdAt));
@@ -15,3 +19,5 @@ export function jobProgress(job:Job,now=Date.now()):{value:number;estimated:bool
  const value=Math.min(ceiling,Math.floor(start+(ceiling-start)*(1-Math.exp(-phaseElapsed/(seconds*1000)))));
  return {value,estimated:true,label:`约 ${value}%（估算）`,phase:job.waitingForService?'服务端等待':phaseNames[phase],elapsedMs};
 }
+
+export const jobStatusNames:Record<Job['status'],string>={queued:'排队',loading:'读取图片',reversing:'反推中',generating:'生成中',done:'已完成',failed:'失败',cancelled:'已取消',interrupted:'待核对'};

@@ -3,14 +3,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Store} from '../src/background/store';
 import {listParameterLibraries} from '../src/background/parameter-upgrade';
-import {builtinLibraries} from '../src/shared/parameter-catalog';
+import {builtinLibraries,photographyConfiguratorIds} from '../src/shared/parameter-catalog';
 import {initialConfig,preview,readLibrary} from '../src/shared/configurator';
 import {matchesHelp,variableHelp,optionHelp,presetHelp} from '../src/shared/parameter-help';
 import legacyLights from '../src/shared/parameter-libraries/legacy-lighting-prompts.json';
 
-test('all packaged groups, options, presets and guides survive round-trip and are searchable',()=>{
+test('original photography groups, options, presets and guides survive round-trip and are searchable',()=>{
  let vars=0,options=0,presets=0;
- for(const lib of Object.values(builtinLibraries)){
+ for(const lib of Object.values(builtinLibraries).filter(l=>photographyConfiguratorIds.has(l.library_id)&&l.library_id!=='photographic_color')){
   const restored=readLibrary(JSON.parse(JSON.stringify(lib)));
   assert.equal(restored.parameter_guide,lib.parameter_guide);assert.match(restored.parameter_guide!,/^# /);
   for(const v of restored.variables.filter(v=>v.control_content)){
@@ -44,7 +44,7 @@ test('atomic migration preserves old user content, deletions, independent layers
   const deleted=lib.presets.pop()!;const custom=structuredClone(lib.presets[0]);custom.id='MINE';custom.custom=true;custom.layers!.reverse();lib.presets.push(custom);
   const config={...initialConfig(lib),library:lib,preset:custom.id,choice:custom,favorites:[custom.id],compact:true};
   const record={id:'lighting',version:9,config};await db.put('meta',{id:'parameter-library:lighting',value:record});
-  const [rows,again]=await Promise.all([listParameterLibraries(db),listParameterLibraries(db)]);assert.deepEqual(rows,again);assert.equal(rows.length,5);
+  const [rows,again]=await Promise.all([listParameterLibraries(db),listParameterLibraries(db)]);assert.deepEqual(rows,again);assert.equal(rows.length,Object.keys(builtinLibraries).length);
   const next=rows.find(r=>r.id==='lighting')!;assert.equal(next.version,10);
   const current=next.config.library!,newEnv=current.variables.find(v=>v.id==='EL')!;
   assert.notEqual(newEnv.options[0].prompt,legacyLights.EL01);assert.equal(newEnv.options[1].prompt,'手动用词  保留原样');

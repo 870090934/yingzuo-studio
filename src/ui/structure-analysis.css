@@ -1,0 +1,33 @@
+.structure-workbench {
+ display: grid;
+ gap: 12px;
+ min-width: 0;
+}
+.structure-source {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ gap: 12px;
+ padding: 12px;
+ border: 1px solid var(--line, #414047);
+ border-radius: 8px;
+}
+.structure-source-image {
+ width: 88px;
+ height: 72px;
+ object-fit: contain;
+}
+.structure-source p {
+ margin: 4px 0 8px;
+}
+.structure-output-actions {
+ align-items: center;
+ flex-wrap: wrap;
+}
+.asset-structure-relation {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ gap: 8px;
+ margin-block: 6px;
+}

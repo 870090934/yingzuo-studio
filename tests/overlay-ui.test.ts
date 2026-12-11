@@ -13,7 +13,7 @@ function fixture():AppState{
 const appBody=`import {App} from './src/ui/App';createRoot(document.getElementById('root')!).render(<App/>);`;
 async function page(options:{embedded?:boolean;state?:AppState;failure?:string;manifestFailure?:boolean;body?:string}={}){
  // Only repository React code executes in this in-memory DOM; no browser, user image or model is used.
- const code=(await build({stdin:{contents:`import React from 'react';import {createRoot} from 'react-dom/client';${options.body??appBody}`,resolveDir:process.cwd(),loader:'tsx'},bundle:true,write:false,format:'iife',platform:'browser',jsx:'automatic',define:{'process.env.NODE_ENV':'"test"'}})).outputFiles[0].text;
+ const code=(await build({stdin:{contents:`import React from 'react';import {createRoot} from 'react-dom/client';${options.body??appBody}`,resolveDir:process.cwd(),loader:'tsx'},bundle:true,write:false,format:'iife',platform:'browser',jsx:'automatic',loader:{'.css':'empty'},define:{'process.env.NODE_ENV':'"test"'}})).outputFiles[0].text;
  const w=new Window({url:`https://extension.test/${options.embedded?'?embedded=1':''}`,width:440,height:768,settings:{enableJavaScriptEvaluation:true,suppressInsecureJavaScriptEnvironmentWarning:true,disableJavaScriptFileLoading:true,disableCSSFileLoading:true,disableIframePageLoading:true}});
  let state=structuredClone(options.state??fixture());const calls:any[]=[];const order:string[]=[];const messages:{data:any;target:string}[]=[];const listeners=new Set<(message:any)=>void>();const failures=new Map<string,string>();let manifestFailure=!!options.manifestFailure;let jobGate:Promise<void>|undefined,releaseJob:(()=>void)|undefined,draftGate:Promise<void>|undefined,releaseDraft:(()=>void)|undefined;
  const parent={postMessage:(data:any,target:string)=>{order.push('parent:'+data.action);messages.push({data:JSON.parse(JSON.stringify(data)),target});}};Object.defineProperty(w,'parent',{configurable:true,value:parent});
@@ -22,7 +22,10 @@ async function page(options:{embedded?:boolean;state?:AppState;failure?:string;m
   await draftGate;const result=await drafts.save(message,message.expectedDraft);
   if(result.saved)for(const listener of listeners)listener({portraitStudio:1,event:'changed'});return {ok:true,data:structuredClone(result)};
  }return {ok:true,data:{}};}}}});
- w.document.body.innerHTML='<div id="root"></div>';w.eval(code);const settle=async(ms=25)=>{await new Promise(resolve=>setTimeout(resolve,ms));};await settle();await settle();
+ w.document.body.innerHTML='<div id="root"></div>';w.eval(code);const settle=async(ms=25)=>{await new Promise(resolve=>setTimeout(resolve,ms));};
+ const readySelector=options.body?'#root > *':options.failure?'[aria-label="最小化为悬浮按钮（任务继续运行）"]':'[aria-label="创作提示词"]';
+ for(let attempt=0;attempt<80&&!w.document.querySelector(readySelector);attempt++)await settle(25);
+ await settle();
  const query=(selector:string)=>{const element=w.document.querySelector(selector);assert.ok(element,`Missing element: ${selector}`);return element as any;};
  const input=async(selector:string,value:string)=>{const element=query(selector);const proto=element.tagName==='TEXTAREA'?w.HTMLTextAreaElement.prototype:w.HTMLInputElement.prototype;Object.getOwnPropertyDescriptor(proto,'value')!.set!.call(element,value);element.dispatchEvent(new w.Event('input',{bubbles:true}));await settle();};
  const click=async(selector:string)=>{query(selector).click();await settle();};
@@ -56,7 +59,22 @@ test('runtime errors are normalized selectively and cached version survives cont
 
 test('prompt autosaves after 300 ms with a baseline and clean blur or minimize never writes stale text',async()=>{
  const p=await page({embedded:true});try{
-  await p.input('[aria-label="创作提示词"]','新的本地配方');await p.settle(100);assert.equal(p.calls.filter(call=>call.op==='draft.save').length,0);await p.settle(250);
+  const originalTimer=p.w.setTimeout.bind(p.w);
+  let scheduledSave:(()=>void)|undefined;
+  let heldTimer:ReturnType<typeof p.w.setTimeout>|undefined;
+  p.w.setTimeout=((callback:(...args:any[])=>void,delay?:number,...args:any[])=>{
+   if(delay!==300)return originalTimer(callback,delay,...args);
+   scheduledSave=()=>callback(...args);
+   heldTimer=originalTimer(()=>{},3600000);
+   return heldTimer;
+  }) as typeof p.w.setTimeout;
+  await p.input('[aria-label="创作提示词"]','新的本地配方');
+  assert.ok(scheduledSave,'Edited draft did not schedule its 300ms auto-save');
+  assert.equal(p.calls.filter(call=>call.op==='draft.save').length,0);
+  p.w.setTimeout=originalTimer;
+  if(heldTimer!==undefined)p.w.clearTimeout(heldTimer);
+  scheduledSave();
+  await p.settle();
   const saved=p.calls.filter(call=>call.op==='draft.save');assert.equal(saved.length,1);assert.deepEqual(saved[0].expectedDraft,{sourceId:'source',prompt:'原有配方'});assert.equal(p.read().draft.prompt,'新的本地配方');
   const next=p.read();next.draft={sourceId:'other-source',prompt:'另一个网页的新配方'};p.replace(next);await p.hostMessage('suspend');p.query('[aria-label="创作提示词"]').dispatchEvent(new p.w.FocusEvent('focusout',{bubbles:true}));await p.click('[aria-label="最小化为悬浮按钮（任务继续运行）"]');assert.equal(p.calls.filter(call=>call.op==='draft.save').length,1);assert.equal(p.read().draft.prompt,'另一个网页的新配方');
   await p.hostMessage('resume');assert.equal(p.query('[aria-label="创作提示词"]').value,'另一个网页的新配方');
@@ -65,7 +83,8 @@ test('prompt autosaves after 300 ms with a baseline and clean blur or minimize n
 
 test('CAS conflict preserves unsaved local recipe and requirements while resume reads newer backend data',async()=>{
  const p=await page({embedded:true});try{
-  await p.input('[aria-label="创作提示词"]','本地未保存配方');await p.input('[aria-label="希望修改"]','本地未保存要求');const next=p.read();next.draft.prompt='其他网页已保存配方';next.prefs.quick.modifications='其他网页已保存要求';p.replace(next);
+  // Keep the local write in flight until the competing window has actually saved.
+  p.holdDraft();await p.input('[aria-label="创作提示词"]','本地未保存配方');await p.input('[aria-label="希望修改"]','本地未保存要求');const next=p.read();next.draft.prompt='其他网页已保存配方';next.prefs.quick.modifications='其他网页已保存要求';p.replace(next);p.releaseDraft();
   await p.hostMessage('suspend');assert.equal(p.read().draft.prompt,'其他网页已保存配方');assert.equal(p.query('[aria-label="创作提示词"]').value,'本地未保存配方');await p.hostMessage('resume');assert.equal(p.query('[aria-label="创作提示词"]').value,'本地未保存配方');assert.equal(p.query('[aria-label="希望修改"]').value,'本地未保存要求');assert.match(p.query('.draft-sync-notice').textContent,/其他网页|其他窗口/);
   await p.click('[aria-label="载入最新草稿"]');assert.equal(p.query('[aria-label="创作提示词"]').value,'其他网页已保存配方');assert.equal(p.query('[aria-label="希望修改"]').value,'本地未保存要求');
  }finally{await p.close();}
@@ -86,7 +105,7 @@ test('pagehide flushes a dirty prompt and a subsequent focus loads the latest cl
 test('typing while a draft save is in flight keeps the latest text and advances the next CAS baseline',async()=>{
  const p=await page({embedded:true});try{
   p.holdDraft();await p.input('[aria-label="创作提示词"]','第一段');await p.settle(320);assert.equal(p.calls.filter(call=>call.op==='draft.save').length,1);await p.input('[aria-label="创作提示词"]','第二段仍在编辑');p.releaseDraft();await p.settle(400);await p.settle();
-  const saves=p.calls.filter(call=>call.op==='draft.save');assert.equal(saves.length,2);assert.deepEqual(saves[1].expectedDraft,{sourceId:'source',prompt:'第一段',inputs:saves[0].inputs});assert.equal(saves[0].inputs.recipe,true);assert.equal(p.read().draft.prompt,'第二段仍在编辑');assert.equal(p.query('[aria-label="创作提示词"]').value,'第二段仍在编辑');
+  const saves=p.calls.filter(call=>call.op==='draft.save');assert.equal(saves.length,2);assert.deepEqual(saves[1].expectedDraft,{sourceId:'source',prompt:'第一段',promptEdited:true,inputs:saves[0].inputs});assert.equal(saves[0].inputs.recipe,true);assert.equal(p.read().draft.prompt,'第二段仍在编辑');assert.equal(p.query('[aria-label="创作提示词"]').value,'第二段仍在编辑');
  }finally{p.releaseDraft();await p.close();}
 });
 

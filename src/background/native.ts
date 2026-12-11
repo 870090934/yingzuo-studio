@@ -1,23 +1,32 @@
+import type {DirectorContextCall,DirectorToolCall} from '../shared/director-chat';
 import type {Connection,NativeImage,NativeJob} from '../shared/types';
 import {base64ToBytes,bytesToBase64,sha256} from './images';
 import {normalizeImage} from './image-format';
 const HOST='com.portrait_studio.codex';
 export class NativeClient {
  private port?:chrome.runtime.Port;
- private pending=new Map<string,{resolve:(value:any)=>void;reject:(e:Error)=>void;timer:ReturnType<typeof setTimeout>}>();
+ private pending=new Map<string,{resolve:(value:any)=>void;reject:(e:Error)=>void;timer:ReturnType<typeof setTimeout>;onDelta?:(text:string)=>void;onContext?:(call:DirectorContextCall)=>void;onTool?:(call:DirectorToolCall)=>void}>();
  private uploaded=new Set<string>();
  private uploading=new Map<string,Promise<string>>();
  connection:Connection={connected:false};
  onChange:()=>void=()=>{};
  private connect(){
   if(this.port)return;this.port=chrome.runtime.connectNative(HOST);
-  this.port.onMessage.addListener((m:any)=>{if(typeof m?.id!=='string')return;const p=this.pending.get(m.id);if(!p)return;clearTimeout(p.timer);this.pending.delete(m.id);m.ok?p.resolve(m.data):p.reject(new Error(m.error||'连接器请求失败'));});
+  this.port.onMessage.addListener((m:any)=>{
+   if(typeof m?.id!=='string')return;
+   const p=this.pending.get(m.id);if(!p)return;
+   if(m.event==='text-delta'){if(typeof m.delta==='string')p.onDelta?.(m.delta);return;}
+   if(m.event==='director-tool'){if(m.call&&typeof m.call.callId==='string'&&typeof m.call.tool==='string')p.onTool?.(m.call);return;}
+   if(m.event==='director-context'){if(typeof m.call?.callId==='string')p.onContext?.(m.call);return;}
+   clearTimeout(p.timer);this.pending.delete(m.id);m.ok?p.resolve(m.data):p.reject(new Error(m.error||'连接器请求失败'));
+  });
   this.port.onDisconnect.addListener(()=>{const error=chrome.runtime.lastError?.message||'本机连接已断开';this.port=undefined;this.uploaded.clear();this.connection={connected:false,error:error.includes('not found')?'尚未安装本机连接器，请运行安装脚本':error};for(const p of this.pending.values()){clearTimeout(p.timer);p.reject(new Error(error));}this.pending.clear();this.onChange();});
  }
- request<T=any>(op:string,args:Record<string,unknown>={},timeout=30000):Promise<T>{
-  return new Promise((resolve,reject)=>{try{this.connect();const id=crypto.randomUUID();const timer=setTimeout(()=>{this.pending.delete(id);reject(new Error('连接器响应超时，任务状态需核对'));},timeout);this.pending.set(id,{resolve,reject,timer});this.port!.postMessage({id,op,...args});}catch(e){reject(e);}});
+ request<T=any>(op:string,args:Record<string,unknown>={},timeout=30000,onDelta?:(text:string)=>void,onTool?:(call:DirectorToolCall)=>void,onContext?:(call:DirectorContextCall)=>void):Promise<T>{
+  return new Promise((resolve,reject)=>{try{this.connect();const id=crypto.randomUUID();const timer=setTimeout(()=>{this.pending.delete(id);reject(new Error('连接器响应超时，任务状态需核对'));},timeout);this.pending.set(id,{resolve,reject,timer,onDelta,onContext,onTool});this.port!.postMessage({id,op,...args});}catch(e){reject(e);}});
  }
  async status():Promise<Connection>{try{const data=await this.request<any>('status',{},20000);this.connection={connected:true,...data};}catch(e){this.connection={connected:false,error:(e as Error).message};}this.onChange();return this.connection;}
+ readonly prepareUpload=normalizeImage;
  async upload(blob:Blob):Promise<string>{
   blob=await normalizeImage(blob);
   const bytes=new Uint8Array(await blob.arrayBuffer()),key=await sha256(bytes);if(this.uploaded.has(key))return key;

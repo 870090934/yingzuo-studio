@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {selectReferences,renderTemplate,identitySnapshot,makeSnapshot,generationPrompt,reversePrompt,seriesPrompt,jobFingerprint} from '../src/shared/domain';
+import {selectReferences,renderTemplate,identitySnapshot,makeSnapshot,generationPrompt,reversePrompt,seriesPrompt,jobFingerprint,snapshotReferences} from '../src/shared/domain';
 import {DEFAULT_PREFS,DEFAULT_TEMPLATES} from '../src/shared/defaults';
 import type {CharacterCard,Creation} from '../src/shared/types';
 const card:CharacterCard={id:'c1',name:'人物一',tags:[],description:'原人物',sourceIds:['face','extra'],mainSourceId:'face',versions:[{id:'v1',assetId:'triptych',createdAt:1,confirmed:true}],activeVersionId:'v1',referenceAssetIds:['face','triptych'],createdAt:1,updatedAt:1};
@@ -68,6 +68,18 @@ test('continuation keeps prior appearance as context without replaying its old e
  const next:any=makeSnapshot({kind:'generate',parentCreationId:'parent',templateId:'continue-camera'},[],DEFAULT_TEMPLATES,prefs,[parent]);assert.equal(next.modifications,'');assert.deepEqual(next.modificationReferences,[]);assert.match(next.prompt,/添加眼镜/);assert(next.preserveFrom.identity.includes('发型'));
 });
 test('reference budget is checked before enqueueing without silently dropping images',()=>{assert.throws(()=>makeSnapshot({kind:'generate',sourceId:'sample',characterId:'c1',prompt:'photo',modificationReferences:Array.from({length:97},(_,i)=>({assetId:'edit'+i,instruction:'服装细节'+i}))} as any,[card],DEFAULT_TEMPLATES,DEFAULT_PREFS,[]),/最多.*99.*参考/);});
+test('enabled other-reference groups freeze in order independently from modification attachments',()=>{
+ const request={kind:'generate' as const,mode:'reference' as const,sourceId:'sample',prompt:'人像',
+  inputs:{source:true,recipe:true,identity:false,decompose:false,white:false,otherReferences:[
+   {name:'妆造',assetIds:['makeup','hair'],enabled:true},{name:'光影',assetIds:['hidden'],enabled:false},{name:'服装',assetIds:[],enabled:true}]},
+  modificationReferences:[{assetId:'glasses',instruction:'更换镜框'}]};
+ const snapshot=makeSnapshot(request,[],DEFAULT_TEMPLATES,DEFAULT_PREFS,[]);
+ assert.deepEqual(snapshotReferences(snapshot),['sample','makeup','hair','glasses']);
+ assert.match(generationPrompt(snapshot),/第2张图仅用于参考「妆造」/);
+ assert.match(generationPrompt(snapshot),/第4张图是修改参考，用途：更换镜框/);
+ const reverse=makeSnapshot({...request,kind:'reverse'},[],DEFAULT_TEMPLATES,DEFAULT_PREFS,[]);
+ assert.equal(reverse.inputs?.otherReferences,undefined);
+});
 test('different modification requests and sources get different deduplication fingerprints',()=>{const s=makeSnapshot({kind:'generate',mode:'prompt',prompt:'photo'},[],DEFAULT_TEMPLATES,DEFAULT_PREFS,[]);assert.notEqual(jobFingerprint('generate',s),jobFingerprint('generate',{...s,modifications:'粉红头发'} as any));assert.notEqual(jobFingerprint('generate',{...s,preserveFrom:{identity:['发型'],reference:[]}} as any),jobFingerprint('generate',{...s,preserveFrom:{identity:[],reference:['发型']}} as any));});
 test('modify-this edits the current image without replaying the full recipe or old edits',()=>{
  const parent:Creation={id:'parent',assetId:'current-result',jobId:'old',createdAt:1,snapshot:{mode:'reference',ratio:'3:4',count:1,batch:'variants',prompt:'旧配方：金色头发，左手举起',identity:identitySnapshot(card),sourceId:'sample',initialSourceId:'sample',variables:{},preserve:['人物'],modifications:'之前加的红色帽子',modificationReferences:[{assetId:'old-hat',instruction:'红色帽子'}]} as any,prompt:'旧配方：金色头发，左手举起',actualReferenceIds:[]};

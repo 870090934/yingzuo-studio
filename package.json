@@ -1,6 +1,6 @@
 {
   "name": "portrait-studio-chrome",
-  "version": "0.1.57",
+  "version": "0.1.67.133",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,12 +10,19 @@
     "verify": "npm run check && npm test && npm run build"
   },
   "dependencies": {
+    "@astryxdesign/core": "^0.7.22",
+    "@astryxdesign/theme-neutral": "^0.7.22",
+    "@stylexjs/stylex": "^0.19.2",
     "fflate": "^0.8.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1",
     "sharp": "^0.35.5"
   },
   "devDependencies": {
+    "@astryxdesign/cli": "^0.7.22",
+    "@tailwindcss/cli": "^4.3.5",
     "@types/chrome": "^0.3.7",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
@@ -23,6 +30,7 @@
     "esbuild": "^0.28.2",
     "fake-indexeddb": "^6.2.7",
     "happy-dom": "^21.0.4",
+    "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }

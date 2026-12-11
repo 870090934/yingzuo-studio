@@ -4,31 +4,82 @@ import {build} from 'esbuild';
 import {Window} from 'happy-dom';
 import type {AppState,Creation,Job,Template} from '../src/shared/types';
 import {DEFAULT_PREFS,DEFAULT_TEMPLATES} from '../src/shared/defaults';
+import {builtinLibraries} from '../src/shared/parameter-catalog';
+import {blank} from '../src/shared/configurator';
+import {palette,swatch} from '../src/shared/color/color';
+
+async function waitForUiState(predicate:()=>boolean,description:string){
+ const deadline=Date.now()+3000;
+ while(!predicate()){
+  if(Date.now()>=deadline)assert.fail(description);
+  await new Promise(resolve=>setTimeout(resolve,10));
+ }
+}
 
 async function page(body:string,initialState:unknown={},url='https://extension.test/'){
  // Evaluate only this repository's React components in an in-memory DOM. No browser, website or model is used.
- const code=(await build({stdin:{contents:`import React,{useState} from 'react';import {createRoot} from 'react-dom/client';${body}`,resolveDir:process.cwd(),loader:'tsx'},bundle:true,write:false,format:'iife',platform:'browser',jsx:'automatic',define:{'process.env.NODE_ENV':'"test"'}})).outputFiles[0].text;
+ const code=(await build({stdin:{contents:`import React,{useState} from 'react';import {createRoot} from 'react-dom/client';${body}`,resolveDir:process.cwd(),loader:'tsx'},bundle:true,write:false,format:'iife',platform:'browser',jsx:'automatic',loader:{'.css':'empty'},define:{'process.env.NODE_ENV':'"test"'}})).outputFiles[0].text;
  const w=new Window({url,settings:{enableJavaScriptEvaluation:true,suppressInsecureJavaScriptEnvironmentWarning:true,disableJavaScriptFileLoading:true,disableCSSFileLoading:true,disableIframePageLoading:true}});
  const intervals=new Map<ReturnType<typeof w.setInterval>,number>();const nativeInterval=w.setInterval.bind(w),nativeClearInterval=w.clearInterval.bind(w);Object.assign(w,{setInterval:(callback:()=>void,delay:number)=>{const id=nativeInterval(callback,delay);intervals.set(id,delay);return id;},clearInterval:(id:ReturnType<typeof w.setInterval>)=>{intervals.delete(id);nativeClearInterval(id);}});
  const calls:any[]=[];const listeners=new Set<(m:any,s?:any,r?:(v:any)=>void)=>void>();let state=initialState;let uploadGate:Promise<void>|undefined;let releaseUpload:undefined|(()=>void);let jobGate:Promise<void>|undefined;let releaseJob:undefined|(()=>void);let jobResponse:unknown[]=[];
- Object.assign(w,{console,structuredClone,__state:initialState,chrome:{runtime:{id:'unit-test',getManifest:()=>({version:'test'}),onMessage:{addListener:(fn:any)=>listeners.add(fn),removeListener:(fn:any)=>listeners.delete(fn)},sendMessage:async(message:any)=>{calls.push(JSON.parse(JSON.stringify(message)));if(message.op==='state')return {ok:true,data:state};if(message.op==='parameters.list')return {ok:true,data:[]};if(message.op==='asset.add'){await uploadGate;const id='uploaded-'+calls.filter(c=>c.op==='asset.add').length;const current=state as AppState;if(current.assets)state={...current,assets:[...current.assets,{id,name:message.name,kind:'source',mime:'image/png',width:1,height:1,size:1,createdAt:1,favorite:false,tags:[],collection:''}]};return {ok:true,data:{id}};}if(message.op==='asset.palette')return {ok:true,data:[{hex:'#773344',role:'主色',percent:100}]};if(message.op==='asset.get')return {ok:true,data:{url:'data:image/png;base64,AA=='}};if(message.op==='prefs.save'&&(state as AppState).prefs){
+ Object.assign(w,{console,structuredClone,__state:initialState,chrome:{runtime:{id:'unit-test',getManifest:()=>({version:'test'}),onMessage:{addListener:(fn:any)=>listeners.add(fn),removeListener:(fn:any)=>listeners.delete(fn)},sendMessage:async(message:any)=>{calls.push(JSON.parse(JSON.stringify(message)));if(message.op==='state')return {ok:true,data:state};if(message.op==='parameters.list')return {ok:true,data:[]};if(message.op==='studio.colors.matchesAdoption')return {ok:true,data:false};if(message.op==='asset.add'){await uploadGate;const id='uploaded-'+calls.filter(c=>c.op==='asset.add').length;const current=state as AppState;if(current.assets)state={...current,assets:[...current.assets,{id,name:message.name,kind:'source',mime:'image/png',width:1,height:1,size:1,createdAt:1,favorite:false,tags:[],collection:''}]};return {ok:true,data:{id}};}if(message.op==='asset.palette')return {ok:true,data:[{hex:'#773344',role:'主色',percent:100}]};if(message.op==='asset.get')return {ok:true,data:{url:'data:image/png;base64,AA=='}};if(message.op==='prefs.save'&&(state as AppState).prefs){
  const current=state as AppState,patch=message.prefs??{};
  const saved={...current.prefs,...patch,quick:{...current.prefs.quick,...patch.quick},panels:{...current.prefs.panels,...patch.panels}};
  state={...current,prefs:saved};
  for(const listener of listeners)listener({portraitStudio:1,event:'changed'});
  return {ok:true,data:saved};
+}if(message.op==='card.applySelection'){
+ const current=state as AppState;
+ const [characterId='',...additionalCardIds]=message.ids as string[];
+ const identity=!!characterId;
+ const inputs={source:true,recipe:true,decompose:false,white:false,...current.draft.inputs,identity,additionalCardIds};
+ state={...current,draft:{...current.draft,inputs},prefs:{...current.prefs,quick:{...current.prefs.quick,characterId}}};
+ return {ok:true,data:true};
 }if(message.op==='template.save'&&['generation','body'].includes(message.template?.kind)){const current=state as AppState;const template={...message.template,id:message.template.id||'saved-scene',version:message.template.version+1};state={...current,templates:[...current.templates.filter(t=>t.id!==template.id),template]};return {ok:true,data:template};}if(message.op==='draft.save'){const current=state as AppState;if(current.draft){state={...current,draft:{sourceId:message.sourceId,prompt:message.prompt,...(message.promptSourceId?{promptSourceId:message.promptSourceId}:{}),...(message.inputs?{inputs:message.inputs}:{}),...(message.outputs?{outputs:message.outputs}:{}),...(message.preparationJobs?{preparationJobs:message.preparationJobs}:{})}};for(const listener of listeners)listener({portraitStudio:1,event:'changed'});}return {ok:true,data:{}};}if(message.op==='job.create'||message.op==='job.prepare'){await jobGate;return {ok:true,data:jobResponse};}if(message.op==='card.save')return {ok:true,data:message.card};if(message.op==='card.confirm'){const card=(state as AppState).cards.find(item=>item.id===message.id)!;const version=card.versions.find(item=>item.id===message.versionId)!;return {ok:true,data:{...card,versions:card.versions.map(item=>item.id===version.id?{...item,confirmed:true}:item),activeVersionId:version.id,referenceAssetIds:[version.assetId]}};}if(message.op==='template.save')return {ok:true,data:{...message.template,id:message.template.id||'saved',version:2}};return {ok:true,data:{}};}}}});
  w.document.body.innerHTML='<div id="root"></div>';w.eval(code);
  const settle=async()=>{await new Promise(r=>setTimeout(r,20));};await settle();await settle();
  const query=(selector:string)=>{const element=w.document.querySelector(selector);assert.ok(element,`Missing element: ${selector}`);return element as any;};
  const input=async(selector:string,value:string)=>{const el=query(selector);const proto=el.tagName==='TEXTAREA'?w.HTMLTextAreaElement.prototype:w.HTMLInputElement.prototype;Object.getOwnPropertyDescriptor(proto,'value')!.set!.call(el,value);el.dispatchEvent(new w.Event('input',{bubbles:true}));await settle();};
- const click=async(selector:string)=>{query(selector).click();await settle();};
+ const click=async(selector:string)=>{
+  await waitForUiState(()=>!!w.document.querySelector(selector),'Missing element: '+selector);
+  query(selector).click();await settle();
+ };
  const select=async(selector:string,value:string)=>{const el=query(selector);el.value=value;el.dispatchEvent(new w.Event('change',{bubbles:true}));await settle();};
  const attach=async(selector:string='input[type="file"]')=>{const picker=query(selector);Object.defineProperty(picker,'files',{configurable:true,value:[new w.File(['unit-test-image'],'附件.png',{type:'image/png'})]});picker.dispatchEvent(new w.Event('change',{bubbles:true}));await settle();await settle();};
  return {w,calls,query,input,click,select,attach,settle,intervalDelays:()=>[...intervals.values()],requestCapture:(kind='quick',sender={id:'unit-test'},target='this-page')=>{let response:any;for(const listener of listeners)listener({portraitStudio:1,event:'quick-capture-settings',kind,target},sender,value=>{response=value;});return response;},holdUpload:()=>{uploadGate=new Promise<void>(resolve=>{releaseUpload=resolve;});},releaseUpload:()=>releaseUpload?.(),holdJob:()=>{jobGate=new Promise<void>(resolve=>{releaseJob=resolve;});},releaseJob:()=>releaseJob?.(),setJobResponse:(value:unknown[])=>{jobResponse=value;},value:()=>JSON.parse(query('output').textContent),changed:async(next:unknown)=>{state=next;for(const listener of listeners)listener({portraitStudio:1,event:'changed'});await settle();},close:()=>w.happyDOM.close()};
 }
 const preserveHarness=`import {PreserveEditor} from './src/ui/PreserveEditor';function Fixture(){const [value,setValue]=useState({identity:['人物'],reference:[]});const [options,setOptions]=useState({identity:['人物','发型'],reference:['服装']});return <><PreserveEditor value={value} options={options} onChange={setValue} onOptionsChange={setOptions}/><output>{JSON.stringify({value,options})}</output></>;}createRoot(document.getElementById('root')!).render(<Fixture/>);`;
 const modificationHarness=(base:string[]=[])=>`import {ModificationEditor} from './src/ui/ModificationEditor';function Fixture(){const [text,setText]=useState('');const [refs,setRefs]=useState([]);const [uploading,setUploading]=useState(false);return <><ModificationEditor modifications={text} references={refs} onChange={setText} onReferencesChange={setRefs} baseReferenceIds={${JSON.stringify(base)}} mode="reference" onUploadingChange={setUploading}/><output>{JSON.stringify({text,refs,uploading})}</output></>;}createRoot(document.getElementById('root')!).render(<Fixture/>);`;
+
+test('imported historical JSON stays read-only until the user adopts its palette and saves a new recipe',async()=>{
+ const {palette,swatch}=await import('../src/shared/color/color');
+ const {blank}=await import('../src/shared/configurator');
+ const {builtinLibraries}=await import('../src/shared/parameter-catalog');
+ const lib=builtinLibraries.photographic_color,colors=palette([swatch('#884422')]);
+ const row={id:lib.library_id,libraryVersion:lib.version,preset:'',choice:{...blank(),adoptedPalette:{assetId:'gone',revision:7,palette:colors}},text:'旧模块文字  保留空格'};
+ const template:Template={...DEFAULT_TEMPLATES[0],kind:'generation',name:'历史方案',instruction:'原文\n  第二行',photography:{schema:1,modules:[row]}};
+ const p=await page(`import {Templates} from './src/ui/Templates';createRoot(document.getElementById('root')).render(<Templates state={window.__state} notify={s=>window.__notice=s} onUseRecipe={async()=>{window.__used=true;}}/>);`,{templates:[]});
+ try{
+  const rt=(p.w as any).chrome.runtime,send=rt.sendMessage,writes:any[]=[];
+  rt.sendMessage=async(m:any)=>{
+   if(m.op==='studio.colors.matchesAdoption')return {ok:true,data:m.adoptedPalette.assetId!=='gone'};
+   if(m.op==='studio.colors.save'){writes.push(m);return {ok:true,data:{...m.asset,revision:1}};}
+   return send(m);
+  };
+  const file=new p.w.File([JSON.stringify({format:'portrait-studio-template',schema:1,template})],'历史.json',{type:'application/json'});
+  const picker=p.query('input[type="file"]');Object.defineProperty(picker,'files',{value:[file]});picker.dispatchEvent(new p.w.Event('change',{bubbles:true}));await p.settle();
+  const view=p.query('[aria-label="历史方案只读预览"]');
+  assert.match(view.textContent,/待复核/);assert.match(view.textContent,/#884422.*权重 1/);
+  assert.deepEqual([...view.querySelectorAll('textarea')].map((el:any)=>[el.value,el.readOnly]),[[template.instruction,true],[row.text,true]]);
+  assert.doesNotMatch(view.textContent,/保存并使用|保存配方/);assert.equal(writes.length,0);assert.equal(p.calls.some(c=>c.op==='template.save'),false);
+  view.querySelector('fieldset button').click();await p.settle();
+  assert.equal(writes.length,1);assert.equal(p.query('[aria-label="生图配方正文"]').value,template.instruction);
+  assert.equal(p.calls.some(c=>c.op==='template.save'),false);
+  const button=[...p.w.document.querySelectorAll('button')].find(b=>b.textContent==='保存配方')!;
+  button.click();await p.settle();const saved=p.calls.find(c=>c.op==='template.save')!.template;
+  assert.equal(saved.id,'');assert.equal(saved.instruction,template.instruction);assert.equal(saved.photography.modules[0].choice.adoptedPalette.assetId,writes[0].asset.id);assert.equal((p.w as any).__used,undefined);
+ }finally{await p.close();}
+});
 
 function addPreparationAsset(state:AppState,kind:'decompose'|'white',id:string,sourceId='previous-source'){
  const creation:Creation={...structuredClone(state.creations[0]),id:`creation-${id}`,assetId:id,jobId:`job-${id}`,createdAt:10};
@@ -40,6 +91,7 @@ test('optional character does not block prompt sample white or decompose generat
  for(const kind of ['prompt','source','decompose','white'] as const){
   const state=stateFixture();state.draft.inputs={source:kind==='source',recipe:kind==='prompt',identity:true,decompose:kind==='decompose',white:kind==='white',decomposeId:'coat',whiteId:'coat'};
   const p=await page(appHarness,state);try{
+   await waitForUiState(()=>!!p.w.document.querySelector('[aria-label="使用人物卡"]'),'人物卡选择控件未挂载');
    await p.click('[aria-label="使用人物卡"]');assert.equal(p.query('[aria-label="生成"]').disabled,false);
    const column=p.query('[aria-label="人物卡保留：发型"]').closest('fieldset');assert.equal(column.disabled,true);assert.match(column.textContent,/暂不参与/);
    await p.click('[aria-label="生成"]');const req=p.calls.filter(c=>c.op==='job.create').at(-1)?.request;assert.ok(req);assert.equal(req.inputs.identity,false);assert.deepEqual(req.preserveFrom.identity,[]);assert.deepEqual(req.preserveFrom.reference,['构图']);
@@ -105,7 +157,11 @@ test('reference picker can paste from its button or choose an ordinary asset as 
   await p.click('[aria-label="添加白模参考"]');Object.defineProperty(p.w.navigator,'clipboard',{configurable:true,value:{read:async()=>[{types:['image/png'],getType:async()=>new p.w.Blob(['clipboard'],{type:'image/png'})}]}});
   await p.click('[aria-label="粘贴白模参考"]');await p.settle();await p.settle();
   assert.equal(p.query('[aria-label="使用白模参考"]').checked,true);assert.equal(p.query('[aria-label="选择白模参考"]').value,'uploaded-1');
-  await p.click('[aria-label="添加拆解参考"]');await p.click('[aria-label="选作拆解参考：coat"]');await p.settle();
+  await p.click('[aria-label="添加拆解参考"]');
+  assert.equal(p.query('[aria-label="只看拆解参考库"]').checked,true);
+  assert.equal(p.w.document.querySelector('[aria-label="选作拆解参考：coat"]'),null);
+  await p.click('[aria-label="只看拆解参考库"]');
+  await p.click('[aria-label="选作拆解参考：coat"]');await p.settle();
   const saved=p.calls.filter(c=>c.op==='draft.save').at(-1);assert.equal(saved.inputs.decomposeId,'coat');assert.equal(saved.inputs.decompose,true);assert.equal(saved.inputs.whiteId,'uploaded-1');assert.equal(saved.inputs.white,true);assert.equal(saved.sourceId,'source');
  }finally{await p.close();}
 });
@@ -129,8 +185,11 @@ test('reference picker rejects multiple images, preserves text paste and ignores
   assert.equal(p.calls.some(c=>c.op==='asset.add'||c.op==='draft.save'),false);
   Object.defineProperty(p.w.navigator,'clipboard',{configurable:true,value:{read:async()=>{throw new Error('denied');}}});
   await p.click('[aria-label="粘贴线稿参考"]');assert.match(p.query('.reference-picker [role="alert"]').textContent,/Ctrl\+V/);
-  p.holdUpload();paste([file]);paste([file]);await p.settle();assert.equal(p.calls.filter(c=>c.op==='asset.add').length,1);
-  p.releaseUpload();await p.settle();await p.settle();assert.equal(p.query('[aria-label="使用线稿参考"]').checked,true);
+  p.holdUpload();paste([file]);paste([file]);
+  await waitForUiState(()=>p.calls.some(c=>c.op==='asset.add'),'Paste upload did not reach the asset store');
+  assert.equal(p.calls.filter(c=>c.op==='asset.add').length,1);
+  p.releaseUpload();
+  await waitForUiState(()=>!!p.query('[aria-label="使用线稿参考"]').checked,'Pasted sketch did not become active');
   assert.equal(p.calls.some(c=>c.op==='job.create'||c.op==='job.prepare'),false);
  }finally{p.releaseUpload();await p.close();}
 });
@@ -157,7 +216,7 @@ test('EvoLink choice and model controls save validated options and generate dire
 test('EvoLink receipt appears in details and failed jobs can explicitly switch to the API',async()=>{
  const state=stateFixture();const job=detailJob(state,{status:'failed'});state.jobs=[job];
  const p=await page(`import {Queue} from './src/ui/Queue';createRoot(document.getElementById('root')).render(<Queue state={window.__state} notify={()=>{}} onAsset={()=>{}} onPrompt={()=>{}} onJob={()=>{}}/>);`,state);
- try{const button=Array.from(p.w.document.querySelectorAll('button')).find(b=>b.textContent==='换用EvoLink API重试')!;assert.ok(button);button.click();await p.settle();assert.deepEqual(p.calls.find(c=>c.op==='job.switchProvider'),{portraitStudio:1,op:'job.switchProvider',id:job.id,provider:'evolink'});}finally{await p.close();}
+ try{const button=Array.from(p.w.document.querySelectorAll('button')).find(b=>b.textContent==='换用EvoLink API重试')!;assert.ok(button);button.click();await p.settle();assert.deepEqual(p.calls.find(c=>c.op==='job.switchProvider'),{portraitStudio:1,op:'job.switchProvider',id:job.id,provider:'evolink',expectedAttempt:null});}finally{await p.close();}
  job.snapshot={...job.snapshot,provider:'evolink',evolink:{model:'gpt-image-2',resolution:'2K',quality:'high'}};job.evolinkReceipt={taskId:'task-test',chargedCredits:1.3};
  const detail=await page(`import {JobDetail} from './src/ui/JobDetail';createRoot(document.getElementById('root')).render(<JobDetail state={window.__state} jobId={window.__state.jobs[0].id} notify={()=>{}} onAsset={()=>{}}/>);`,state);
  try{assert.match(detail.w.document.body.textContent,/GPT Image 2.*2K.*精细/);assert.match(detail.w.document.body.textContent,/1.3 积分（已结算）/);}finally{await detail.close();}
@@ -211,6 +270,7 @@ test('oneclick can prepare only a white or decompose image and generate without 
  for(const [kind,label] of [['white','白模'],['decompose','拆解']] as const){
   const state=stateFixture();state.draft.prompt='';state.draft.outputs=[kind];state.draft.inputs={source:false,recipe:true,identity:true,decompose:false,white:false};
   const p=await page(appHarness,state);try{
+   await waitForUiState(()=>!!p.w.document.querySelector('[aria-label="生成"]'),'The workbench did not finish mounting');
    assert.equal(p.query('[aria-label="生成"]').disabled,true);assert.equal(p.query('[aria-label="一键生成"]').disabled,false);
    assert.equal(p.query(`[aria-label="输出${label}"]`).checked,true);await p.click('[aria-label="一键生成"]');
    const call=p.calls.find(c=>c.op==='job.prepare');assert.ok(call);assert.deepEqual(call.outputs,[kind]);assert.equal(call.generateAfter,true);assert.equal(call.request.prompt,'');assert.equal(call.request.inputs.recipe,true);
@@ -234,8 +294,9 @@ test('reference selectors offer saved preparation images across samples without 
 test('preparation detail actions use saved output metadata and exclude ordinary or deleted images',async()=>{
  for(const scenario of ['ordinary','legacy-white','deleted-white'] as const){
   const state=stateFixture();if(scenario!=='ordinary'){state.jobs=[detailJob(state,{kind:'white',status:'done',resultIds:['result']})];if(scenario==='deleted-white')state.assets.find(asset=>asset.id==='result')!.deletedAt=20;}
-  const p=await page(`import {AssetDetail} from './src/ui/Assets';function Fixture(){const [chosen,setChosen]=useState(null);return <><AssetDetail state={window.__state} assetId="result" notify={()=>{}} onContinue={()=>{}} onUseSource={()=>{}} onUseReference={async(id,kind)=>setChosen({id,kind})} onSelect={()=>{}}/><output>{JSON.stringify(chosen)}</output></>;}createRoot(document.getElementById('root')!).render(<Fixture/>);`,state);try{
+  const p=await page(`import {AssetDetail} from './src/ui/Assets';function Fixture(){const [chosen,setChosen]=useState(null);return <><AssetDetail state={window.__state} assetId="result" notify={()=>{}} onContinue={()=>{}} onStartSeries={()=>{}} onUseSource={()=>{}} onUseReference={async(id,kind)=>setChosen({id,kind})} onSelect={()=>{}}/><output>{JSON.stringify(chosen)}</output></>;}createRoot(document.getElementById('root')!).render(<Fixture/>);`,state);try{
    if(scenario==='legacy-white'){await p.click('[aria-label="用作白模参考"]');assert.deepEqual(p.value(),{id:'result',kind:'white'});}else assert.equal(p.w.document.querySelector('[aria-label="用作白模参考"], [aria-label="用作拆解参考"]'),null);
+   assert.equal([...p.w.document.querySelectorAll('button')].some(button=>button.textContent==='用这张图拍一套'),scenario==='ordinary');
   }finally{await p.close();}
  }
 });
@@ -278,7 +339,7 @@ test('manual recipe survives a new sample and clears its old automatic provenanc
 test('reopening fills only the exact bound output and a failed binding never falls back to old success',async()=>{
  const state=stateFixture();state.draft.preparationJobs={white:'finished-while-closed'};const ready=detailJob(state,{id:'finished-while-closed',kind:'white',status:'done',createdAt:10,resultIds:['new-white']});ready.snapshot.sourceId='source';state.jobs=[ready];state.assets.push({...state.assets[0],id:'new-white',name:'已完成白模'});
  let p=await page(appHarness,state);try{await p.settle();assert.equal(p.query('[aria-label="选择白模参考"]').value,'new-white',JSON.stringify(p.calls.filter(c=>c.op==='draft.save')));assert.equal(p.query('[aria-label="使用白模参考"]').checked,false);}finally{await p.close();}
- state.draft.preparationJobs={white:'newer-failed'};state.jobs.push({...ready,id:'newer-failed',createdAt:20,status:'failed',resultIds:[]});p=await page(appHarness,state);try{assert.equal(p.query('[aria-label="选择白模参考"]').value,'');assert.equal(p.query('[aria-label="使用白模参考"]').disabled,true);}finally{await p.close();}
+ state.draft.preparationJobs={white:'newer-failed'};state.jobs.push({...ready,id:'newer-failed',createdAt:20,status:'failed',resultIds:[]});p=await page(appHarness,state);try{await waitForUiState(()=>!!p.w.document.querySelector('[aria-label="选择白模参考"]'),'重新打开工作台后应挂载白模选择器');assert.equal(p.query('[aria-label="选择白模参考"]').value,'');assert.equal(p.query('[aria-label="使用白模参考"]').disabled,true);}finally{await p.close();}
  delete state.draft.preparationJobs;p=await page(appHarness,state);try{await p.settle();assert.equal(p.query('[aria-label="选择白模参考"]').value,'');}finally{await p.close();}
 });
 
@@ -400,6 +461,124 @@ function stateFixture():AppState{
 }
 const appHarness=`import {App} from './src/ui/App';createRoot(document.getElementById('root')!).render(<App/>);`;
 
+test('Codex consultation is opt-in and sends only the current question once, leaving local rules intact',async()=>{
+ const p=await page(appHarness,stateFixture());
+ const calls:Record<string,unknown>[]=[];
+ let resolveReply:(value:unknown)=>void=()=>{};
+ try{
+  const rt=(p.w as any).chrome.runtime,send=rt.sendMessage;
+  rt.sendMessage=async(m:Record<string,unknown>)=>{
+   if(m.op==='agent.open')return {ok:true,data:{sessionId:'local-only-session',scopeRevision:1,capability:'local-rules',unsupported:[],canApply:false}};
+   if(m.op==='agent.discuss')return {ok:true,data:{ok:true,sessionId:'local-only-session',scopeRevision:1,
+    data:{intent:'advice',state:'DISCUSSING'}}};
+   if(m.op==='agent.codexConsult'){
+    calls.push({...m});
+    return new Promise(resolve=>{resolveReply=resolve;});
+   }
+   return send(m);
+  };
+  const findButton=(text:string)=>{
+   const button=Array.from(p.w.document.querySelectorAll('button')).find(item=>item.textContent===text);
+   assert.ok(button,text);
+   return button;
+  };
+  findButton('展开创作助手').click();
+  await p.settle();await p.settle();
+  assert.match(p.query('.creative-agent-scope').textContent,/本地规则/);
+  await p.input('.creative-agent-composer textarea','仅在本地规则对话中的文字');
+  findButton('发送').click();
+  await p.settle();
+  assert.match(p.query('.creative-agent-history').textContent,/仅在本地规则对话中的文字/);
+  assert.equal(calls.length,0);
+  const opener=findButton('Codex 文字咨询');
+  opener.focus();opener.click();await p.settle();
+  assert.equal(p.query('dialog h2').textContent,'Codex 文字咨询');
+  assert.equal(p.query('dialog textarea').maxLength,4000);
+  assert.equal(p.query('dialog textarea').value,'');
+  const form=p.query('dialog form');
+  const submit=()=>form.dispatchEvent(new p.w.Event('submit',{bubbles:true,cancelable:true}));
+  await p.input('dialog textarea',' \n ');
+  submit();await p.settle();assert.equal(calls.length,0);
+  await p.input('dialog textarea','😀'.repeat(2000)+'字');
+  submit();await p.settle();assert.equal(calls.length,0);
+  const question='  使用侧光时，如何保留暗部层次？\n只回答一个建议。  ';
+  await p.input('dialog textarea',question);
+  const paste=new p.w.Event('paste',{bubbles:true,cancelable:true});
+  Object.defineProperty(paste,'clipboardData',{value:{files:[new p.w.File(['data'],'合成图.png',{type:'image/png'})]}});
+  p.query('dialog textarea').dispatchEvent(paste);
+  submit();submit();await p.settle();
+  assert.deepEqual(calls,[{portraitStudio:1,op:'agent.codexConsult',text:question}]);
+  assert.equal(p.calls.some(call=>call.op==='asset.add'),false);
+  assert.match(p.query('dialog [role="status"]').textContent,/正在等待 Codex/);
+  await p.click('dialog .modal-head button');
+  assert.equal(p.w.document.activeElement,opener);
+  opener.click();await p.settle();
+  assert.equal(findButton('发送给 Codex').getAttribute('aria-disabled'),'true');
+  resolveReply({ok:true,data:{text:'先控制主光和补光的光比。\n保留暗部纹理。'}});
+  await p.settle();
+  assert.equal(p.query('dialog section h3').textContent,'Codex 回复');
+  assert.match(p.query('dialog section').textContent,/先控制主光和补光的光比/);
+  assert.equal(p.query('dialog textarea').value,'');
+  const failure='  手动核对失败场景  ';
+  await p.input('dialog textarea',failure);
+  for(const [error,publicReason] of [
+   ['文字咨询需要 Codex 已登录 ChatGPT 帐户。',/登录映作文字咨询/],
+   ['Codex 会附带个人指令文件，问题尚未发送。请在映作专用 Codex 目录登录 ChatGPT 后再咨询。',/问题尚未发送.*登录映作文字咨询/],
+   ['不支持此本机操作。',/连接器尚不支持/],
+   ['Codex 连接中断，未自动重发。',/连接已断开.*未自动重发/],
+   ['已有一次 Codex 咨询正在等待回答。',/已有一次.*在途/],
+   ['隔离候选未接模型通道，任务未发送。',/隔离候选.*尚未提交/],
+   ['连接器响应超时，任务状态需核对',/已超时.*未自动重发/],
+   ['Codex 连接中断，未自动重发。 [上游诊断原文]',/未收到可核实.*未自动重发/],
+  ] as const){
+   const previous:number=calls.length;
+   p.query('dialog form').dispatchEvent(new p.w.Event('submit',{bubbles:true,cancelable:true}));
+   await p.settle();
+   resolveReply({ok:false,error});
+   await p.settle();await p.settle();
+   assert.equal(calls.length,previous+1);
+   const message=p.query('dialog [role="alert"]').textContent;
+   assert.match(message,publicReason);
+   assert.doesNotMatch(message,/上游诊断原文/);
+   assert.equal(p.query('dialog textarea').value,failure);
+   assert.equal(p.w.document.querySelector('dialog section h3'),null);
+  }
+  await p.click('dialog .modal-head button');
+  assert.match(p.query('.creative-agent-history').textContent,/仅在本地规则对话中的文字/);
+ }finally{resolveReply({ok:false});await p.close();}
+});
+
+test('selecting a saved photography recipe checks the effective palette from the workbench and the library',async()=>{
+ const {palette,swatch}=await import('../src/shared/color/color');
+ const {builtinLibraries}=await import('../src/shared/parameter-catalog');
+ const {blank}=await import('../src/shared/configurator');
+ const lib=builtinLibraries.photographic_color,adoptedPalette={assetId:'archived',revision:1,palette:palette([swatch('#332211')])};
+ const row={id:lib.library_id,libraryVersion:lib.version,preset:'',choice:{...blank(),adoptedPalette},text:'历史色彩'};
+ const recipe:Template={...DEFAULT_TEMPLATES[0],id:'archived-recipe',kind:'generation',instruction:row.text,photography:{schema:1,modules:[row]}};
+ for(const explicit of [false,true]){
+  const state=stateFixture();state.templates.push(recipe);
+  state.draft.inputs={identity:false,source:false,recipe:true,decompose:false,white:false,...(explicit?{parameters:[{id:'photographic_color',name:'当前摄影色彩',text:'当前冷色',adoptedPalette:{...adoptedPalette,assetId:'current'}}]}:{})};
+  const p=await page(appHarness,state);
+  try{
+   const rt=(p.w as any).chrome.runtime,send=rt.sendMessage,checked:string[]=[];
+   rt.sendMessage=async(m:any)=>{
+    if(m.op==='studio.colors.checkAdoption'||m.op==='studio.colors.matchesAdoption'){
+     checked.push(m.adoptedPalette.assetId);return {ok:true,data:m.adoptedPalette.assetId==='current'};
+    }
+    return send(m);
+   };
+   const selector='[aria-label="本次生图配方"]';
+   await waitForUiState(()=>!!p.w.document.querySelector(selector),'工作台未完成载入本次生图配方');
+   await p.select(selector,recipe.id);assert.equal(p.query(selector).value,explicit?recipe.id:'');
+   if(explicit)await p.select(selector,'');
+   [...p.w.document.querySelectorAll('button')].find(b=>b.textContent==='配方库')!.click();await p.settle();
+   [...p.w.document.querySelectorAll('button')].find(b=>b.textContent==='使用这套')!.click();await p.settle();
+   assert.equal(p.query(selector).value,explicit?recipe.id:'');
+   assert.deepEqual(checked,explicit?['current','current']:['archived','archived']);
+  }finally{await p.close();}
+ }
+});
+
 test('body template can be selected alone, switched, and removed without changing the panel text',async()=>{
  const state=stateFixture();state.prefs.quick.modifications='';state.prefs.quick.preserveFrom={identity:[],reference:[]};
  state.draft.inputs={source:false,identity:false,recipe:false,decompose:false,white:false};
@@ -443,6 +622,10 @@ test('workbench saves one additional prompt, switches whole recipes and returns 
   for(const selected of [a,b]){
    await p.select('[aria-label="本次生图配方"]',selected.id);
    await p.click('[aria-label="生成"]');
+   // The workbench remains busy until the post-submit refresh completes.
+   const readySelector='[aria-label="使用生图附加提示词"]';
+   for(let tick=0;p.query(readySelector).disabled&&tick<200;tick++)await new Promise(resolve=>setTimeout(resolve,10));
+   assert.equal(p.query(readySelector).disabled,false);
    const req=p.calls.filter(c=>c.op==='job.create').at(-1).request;
    assert.equal(req.inputs.generationRecipeId,selected.id);assert.equal(req.inputs.useExtraPrompt,true);assert.equal(req.prompt,'');
    assert.equal(p.query('[aria-label="创作提示词"]').value,'本次画面要求');
@@ -450,7 +633,10 @@ test('workbench saves one additional prompt, switches whole recipes and returns 
   await p.click('[aria-label="使用生图附加提示词"]');
   await p.select('[aria-label="本次生图配方"]','');await p.click('[aria-label="生成"]');
   const manual=p.calls.filter(c=>c.op==='job.create').at(-1).request;assert.equal(manual.prompt,'本次画面要求');assert.equal(manual.inputs.generationRecipeId,undefined);assert.equal(manual.inputs.useExtraPrompt,undefined);
-  await p.click('[aria-label="编辑生图附加提示词"]');assert.equal(p.query('[aria-label="生图附加提示词正文"]').value,'单独保存的附加词');
+  const editExtra='[aria-label="编辑生图附加提示词"]';
+  for(let tick=0;p.query(editExtra).disabled&&tick<200;tick++)await new Promise(resolve=>setTimeout(resolve,10));
+  assert.equal(p.query(editExtra).disabled,false);
+  await p.click(editExtra);assert.equal(p.query('[aria-label="生图附加提示词正文"]').value,'单独保存的附加词');
  }finally{await p.close();}
 });
 test('checkbox attaches the latest panel text for generation and one-click without replacing the selected recipe',async()=>{
@@ -466,8 +652,17 @@ test('checkbox attaches the latest panel text for generation and one-click witho
    await p.click('[aria-label="'+label+'"]');const req=p.calls.filter(c=>c.op===op).at(-1).request;
    assert.equal(req.inputs.generationRecipeId,'b');assert.equal(req.inputs.includePanelPrompt,true);assert.equal(req.prompt,'彩色，手持相机');
   }
-  await p.click('[aria-label="附带主面板提示词"]');await p.click('[aria-label="生成"]');
-  assert.equal(p.calls.filter(c=>c.op==='job.create').at(-1).request.prompt,'');
+  const sendButton=()=>p.query('[aria-label="生成"]');
+  const checkbox=()=>p.query('[aria-label="附带主面板提示词"]');
+  const sent=()=>p.calls.filter(c=>c.op==='job.create');
+  const previousCount=sent().length;
+  await waitForUiState(()=>!checkbox().disabled&&!sendButton().disabled,'上次加工应释放工作台');
+  await p.click('[aria-label="附带主面板提示词"]');
+  await waitForUiState(()=>!checkbox().checked&&!sendButton().disabled,'取消附带后可再次生成');
+  await p.click('[aria-label="生成"]');
+  await waitForUiState(()=>sent().length>previousCount,'应收到此次生成请求');
+  assert.equal(sent().length,previousCount+1);
+  assert.equal(sent().at(-1).request.prompt,'');
   assert.equal(p.query('[aria-label="创作提示词"]').value,'彩色，手持相机');
  }finally{await p.close();}
 });
@@ -564,7 +759,7 @@ test('bottom dock selects the website provider and failed task can switch withou
   assert.equal(p.query('#image-options .provider-switch button').getAttribute('aria-pressed'),'true');await p.click('#image-options .provider-switch button:nth-child(2)');assert.equal(p.query('#image-options .provider-switch button:nth-child(2)').getAttribute('aria-pressed'),'true');
   const saved=p.calls.find(c=>c.op==='prefs.save');assert.deepEqual(saved.prefs,{quick:{provider:'chatgpt'}});await p.click('[aria-label="生成"]');assert.equal(p.calls.find(c=>c.op==='job.create').request.provider,'chatgpt');
   await p.click('.studio-task-toggle');
-  await p.click('.queue-panel .switch-provider-retry');const retry=p.calls.find(c=>c.op==='job.switchProvider');assert.deepEqual(retry,{portraitStudio:1,op:'job.switchProvider',id:'detail-job',provider:'chatgpt'});
+  await p.click('.queue-panel .switch-provider-retry');const retry=p.calls.find(c=>c.op==='job.switchProvider');assert.deepEqual(retry,{portraitStudio:1,op:'job.switchProvider',id:'detail-job',expectedAttempt:null,provider:'chatgpt'});
  }finally{await p.close();}
 });
 
@@ -617,6 +812,7 @@ test('task details remain available for text-only jobs and missing source images
 for(const kind of ['prompt','reverse','edit'] as const)test(`task ${kind} details distinguish reference roles without replaying unrelated settings`,async()=>{
  const state=stateFixture();const job=detailJob(state);job.snapshot.mode=kind==='prompt'?'prompt':'reference';if(kind==='reverse')job.kind='reverse';if(kind==='edit')job.snapshot.operation='edit';state.jobs=[job];
  const p=await page(appHarness,state);try{
+  await waitForUiState(()=>!!p.w.document.querySelector('.studio-task-toggle'),'等待工作台挂载原任务入口');
   await p.click('.studio-task-toggle');
   await p.click('.queue-panel .job-detail-link');const detail=p.query('.job-detail');const refs=Array.from(detail.querySelectorAll('.job-reference-list [data-preview-asset]')).map((el:any)=>el.getAttribute('data-preview-asset'));
   if(kind==='prompt'){assert.match(detail.textContent,/样片（不传入生图）/);assert.deepEqual(refs,['source','old-identity','old-portrait','coat']);}
@@ -710,6 +906,7 @@ test('template editor preserves source groups when renaming and removing saved p
 
 test('unconfirmed portraits require separate preview and confirmation selects only that portrait',async()=>{
  const state=stateFixture();state.cards[0].referenceAssetIds=['current-source','current-portrait'];state.cards[0].versions.push({id:'pending',assetId:'pending-portrait',confirmed:false,createdAt:2});
+ state.assets.push({...state.assets.find(asset=>asset.id==='current-portrait')!,id:'pending-portrait',kind:'portrait'});
  const p=await page(`import {Characters} from './src/ui/Characters';createRoot(document.getElementById('root')!).render(<Characters state={window.__state} notify={()=>{}} onClose={()=>{}}/>);`,state);try{
   await p.click('.character-tile .image-button');assert.equal(p.query('[aria-label="参与创作：三视图 2"]').disabled,true);assert.equal(p.query('[aria-label="预览三视图 2"]').disabled,false);
   await p.click('[aria-label="预览三视图 2"]');assert.ok(p.w.document.querySelector('.version-preview'));await p.click('.version-preview .primary');
@@ -732,10 +929,14 @@ test('legacy creation details retain readable source groups and fall back to the
 
 test('confirm, generate and oneclick have distinct semantics and pending reverse never reuses old recipe',async()=>{
  const p=await page(appHarness,stateFixture());try{
+  await waitForUiState(()=>p.w.document.querySelectorAll('.workbench-bar button.creation-action').length===3,'三条原执行入口应完成挂载');
   assert.equal(p.w.document.querySelectorAll('.workbench-bar button.creation-action').length,3);
   await p.click('[aria-label="确认输出"]');let call=p.calls.filter(c=>c.op==='job.prepare').at(-1);assert.equal(call.generateAfter,false);assert.deepEqual(call.outputs,['reverse']);assert.equal(call.request.prompt,'');assert.equal(call.request.modificationReferences,undefined);
   await p.input('[aria-label="创作提示词"]','用户手动编辑的画面配方');await p.click('[aria-label="生成"]');const request=p.calls.filter(call=>call.op==='job.create').at(-1).request;assert.equal(request.kind,'generate');assert.equal(request.prompt,'用户手动编辑的画面配方');
-  await p.click('[aria-label="一键生成"]');call=p.calls.filter(c=>c.op==='job.prepare').at(-1);assert.equal(call.generateAfter,true);assert.equal(call.request.prompt,'');
+  await waitForUiState(()=>!p.query('[aria-label="一键生成"]').disabled,'上一项提交应已完成');
+  await p.click('[aria-label="一键生成"]');
+  await waitForUiState(()=>p.calls.filter(c=>c.op==='job.prepare').length===2,'一键生成应发出本次准备请求');
+  call=p.calls.filter(c=>c.op==='job.prepare').at(-1);assert.equal(call.generateAfter,true);assert.equal(call.request.prompt,'');
   await p.input('[aria-label="创作提示词"]','');assert.equal(p.query('[aria-label="生成"]').disabled,true);assert.equal(p.query('[aria-label="一键生成"]').disabled,false);
  }finally{await p.close();}
 });
@@ -772,7 +973,13 @@ test('double clicking an action submits once and queued quick results cannot ove
 
 test('a reverse result automatically loads when its source and local prompt revision are unchanged',async()=>{
  const state=stateFixture();state.draft.prompt='';const pending={id:'queued-reverse',groupId:'g',kind:'reverse',status:'queued',stage:'排队中',snapshot:{...state.creations[0].snapshot,sourceId:'source'},index:0,createdAt:1,updatedAt:1,resultIds:[]};const p=await page(appHarness,state);try{
-  p.setJobResponse([pending]);await p.click('[aria-label="确认输出"]');await p.changed({...state,jobs:[{...pending,status:'done',reversePrompt:'新的反推配方',updatedAt:2}]});await p.settle();assert.equal(p.query('[aria-label="创作提示词"]').value,'新的反推配方');assert.equal(p.query('[aria-label="生成"]').disabled,false);assert.ok(p.calls.some(call=>call.op==='draft.save'&&call.prompt==='新的反推配方'));
+  await waitForUiState(()=>!!p.w.document.querySelector('[aria-label="确认输出"]'),'等待工作台就绪');
+  p.setJobResponse([pending]);await p.click('[aria-label="确认输出"]');
+  await waitForUiState(()=>p.calls.some(call=>call.op==='job.prepare')&&!p.query('[aria-label="确认输出"]').disabled,'等待原加工请求返回');
+  await p.changed({...state,jobs:[{...pending,status:'done',reversePrompt:'新的反推配方',updatedAt:2}]});
+  await waitForUiState(()=>p.query('[aria-label="创作提示词"]').value==='新的反推配方'&&
+   p.calls.some(call=>call.op==='draft.save'&&call.prompt==='新的反推配方'),'等待当前反推结果回显并完成草稿保存');
+  assert.equal(p.query('[aria-label="创作提示词"]').value,'新的反推配方');assert.equal(p.query('[aria-label="生成"]').disabled,false);assert.ok(p.calls.some(call=>call.op==='draft.save'&&call.prompt==='新的反推配方'));
  }finally{await p.close();}
 });
 
@@ -794,9 +1001,13 @@ test('a result for a replaced source never replaces the current recipe',async()=
 test('per-picture progress is explicitly estimated and its one-second timer stops at terminal states',async()=>{
  const state=stateFixture();const now=Date.now();const job={id:'in-progress',groupId:'g',kind:'generate',status:'generating',stage:'图像工具正在生成',snapshot:state.creations[0].snapshot,index:0,createdAt:now-65000,updatedAt:now-30000,startedAt:now-60000,phaseStartedAt:now-30000,progressPhase:'generating',resultIds:[]} as Job;state.jobs=[job];
  const p=await page(`import {JobProgress} from './src/ui/JobProgress';function Fixture(){const [job,setJob]=useState(window.__state.jobs[0]);window.__setJob=setJob;return <JobProgress job={job}/>;}createRoot(document.getElementById('root')!).render(<Fixture/>);`,state);try{
+  await waitForUiState(()=>p.intervalDelays().includes(1000),'活跃任务的计时器未启动');
   const bar=p.query('[role="progressbar"]');assert.match(p.query('.job-progress').textContent,/约\s*\d+%（估算）/);assert.ok(Number(bar.getAttribute('aria-valuenow'))>0&&Number(bar.getAttribute('aria-valuenow'))<100);assert.deepEqual(p.intervalDelays(),[1000]);
-  for(const status of ['failed','cancelled','interrupted'] as const){(p.w as any).__setJob({...job,status,updatedAt:now});await p.settle();assert.equal(p.intervalDelays().length,0);assert.ok(Number(p.query('[role="progressbar"]').getAttribute('aria-valuenow'))<100);}
-  (p.w as any).__setJob({...job,status:'done',resultIds:['result'],updatedAt:now});await p.settle();assert.equal(p.query('[role="progressbar"]').getAttribute('aria-valuenow'),'100');assert.match(p.query('.job-progress').textContent,/100%/);assert.doesNotMatch(p.query('.job-progress').textContent,/估算/);
+  for(const status of ['failed','cancelled','interrupted'] as const){(p.w as any).__setJob({...job,status,updatedAt:now});
+   await waitForUiState(()=>!!p.w.document.querySelector('.job-progress.'+status)&&p.intervalDelays().length===0,'终态未渲染或计时器未清理：'+status);
+   assert.equal(p.intervalDelays().length,0);assert.ok(Number(p.query('[role="progressbar"]').getAttribute('aria-valuenow'))<100);}
+  (p.w as any).__setJob({...job,status:'done',resultIds:['result'],updatedAt:now});
+  await waitForUiState(()=>!!p.w.document.querySelector('.job-progress.done'),'已完成任务未渲染');assert.equal(p.query('[role="progressbar"]').getAttribute('aria-valuenow'),'100');assert.match(p.query('.job-progress').textContent,/100%/);assert.doesNotMatch(p.query('.job-progress').textContent,/估算/);
  }finally{await p.close();}
 });
 
@@ -889,8 +1100,9 @@ test('workbench combines checked library images per role and independent charact
  try{
   for(const label of ['样片','拆解','白模']){
    await p.click('[aria-label="添加'+label+'参考"]');
+   if(label!=='样片')await p.click('[aria-label="只看'+label+'参考库"]');
    await p.click('[aria-label="同时选用 coat"]');await p.click('[aria-label="同时选用 result"]');
-   await p.click('.reference-picker>button');await p.settle();
+   await p.click(label==='样片'?'.modal [aria-label="关闭"]':'.reference-picker>button');await p.settle();
   }
   await p.click('[aria-label="同框人物：第二位"]');await p.click('[aria-label="生成"]');
   const req=p.calls.filter(c=>c.op==='job.create').at(-1)?.request;assert.ok(req);
@@ -898,6 +1110,35 @@ test('workbench combines checked library images per role and independent charact
   for(const kind of ['white','decompose'])assert.equal(req.inputs[kind+'Id'],'coat');
   assert.deepEqual(req.inputs.extraWhiteIds,['result']);assert.deepEqual(req.inputs.extraDecomposeIds,['result']);
   assert.deepEqual(req.inputs.additionalCardIds,['second-card']);
+ }finally{await p.close();}
+});
+
+test('character picker stages multiple cards across search and applies them in one workbench update',async()=>{
+ const state=stateFixture();
+ state.cards.push({...structuredClone(state.cards[0]),id:'second-card',name:'同框测试'});
+ const p=await page(appHarness,state);
+ try{
+  const open=()=>Array.from(p.w.document.querySelectorAll('button')).find(el=>el.closest('.main-nav')&&el.textContent==='人物卡')!.click();
+  const current='[aria-label="选用人物卡：全局当前人物"]';
+  const second='[aria-label="选用人物卡：同框测试"]';
+  open();await p.settle();
+  assert.equal(p.query(current).checked,true);
+  await p.input('[aria-label="搜索人物卡"]','同框');
+  await p.click(second);
+  await p.input('[aria-label="搜索人物卡"]','');
+  assert.equal(p.query(current).checked,true);
+  assert.equal(p.calls.some(call=>call.op==='card.applySelection'),false);
+  p.query('.character-selection-bar button').click();
+  await waitForUiState(()=>!p.w.document.querySelector('dialog'),'应用后应关闭人物卡选取');
+  const writes=p.calls.filter(call=>call.op==='card.applySelection');
+  assert.equal(writes.length,1);
+  assert.deepEqual(writes[0].ids,['current-card','second-card']);
+  assert.deepEqual(writes[0].expectedIds,['current-card']);
+  assert.equal(p.query('[aria-label="创作提示词"]').value,state.draft.prompt);
+  await p.click('[aria-label="生成"]');
+  const request=p.calls.find(call=>call.op==='job.create')?.request;
+  assert.equal(request?.characterId,'current-card');
+  assert.deepEqual(request?.inputs.additionalCardIds,['second-card']);
  }finally{await p.close();}
 });
 
@@ -936,6 +1177,7 @@ test('a reverse task that fails immediately remains accessible from the top of t
   await p.click('.studio-task-toggle');
   await p.click('.queue-filter-active');
   await p.changed({...state,jobs:[{...job,status:'failed',stage:'API 提交准备失败',error:'连接器未读取 EVOLINK_API_KEY'}]});
+  await waitForUiState(()=>!!p.w.document.querySelector('.queue-hidden-notice'),'当前筛选应提示已移出的任务');
   assert.match(p.query('.queue-hidden-notice').textContent,/EVOLINK_API_KEY/);
   await p.click('.queue-hidden-notice button');assert.match(p.query('.job-detail').textContent,/EVOLINK_API_KEY/);
  }finally{await p.close();}
@@ -948,14 +1190,14 @@ test('sample picker reopens checked, removes and renumbers samples in click orde
  try{
   await p.click('[aria-label="添加样片参考"]');
   assert.equal(p.query(check('source')).checked,true);assert.match(p.query(check('coat')).parentElement.textContent,/参考图片3/);
-  await p.click(check('source'));await p.click(check('old-identity'));await p.click('.source-selection-confirm');
+  await p.click(check('source'));await p.click(check('old-identity'));assert.equal(p.w.document.querySelector('.source-selection-confirm'),null);await p.click('.modal [aria-label="关闭"]');await new Promise(resolve=>setTimeout(resolve,400));
   let saved=p.calls.filter(call=>call.op==='draft.save').at(-1);
   assert.equal(saved.sourceId,'result');assert.deepEqual(saved.inputs.extraSourceIds,['coat','old-identity']);assert.equal(saved.prompt,'本次画面要求');
   await p.click('[aria-label="添加样片参考"]');
   assert.equal(p.query(check('source')).checked,false);
   for(const [i,id] of ['result','coat','old-identity'].entries())assert.ok(p.query(check(id)).parentElement.textContent.includes('参考图片'+(i+1)));
   for(const id of ['result','coat','old-identity'])await p.click(check(id));
-  await p.click('.source-selection-confirm');saved=p.calls.filter(call=>call.op==='draft.save').at(-1);
+  assert.equal(p.w.document.querySelector('.source-selection-confirm'),null);await p.click('.modal [aria-label="关闭"]');await new Promise(resolve=>setTimeout(resolve,400));saved=p.calls.filter(call=>call.op==='draft.save').at(-1);
   assert.equal(saved.sourceId,undefined);assert.equal(saved.inputs.source,false);assert.equal(saved.prompt,'本次画面要求');
  }finally{await p.close();}
 });
@@ -967,6 +1209,7 @@ test('right rail keeps the latest hero, extends the thumbnail grid on scroll and
  const p=await page(appHarness,state);
  try{
   const photos=()=>Array.from(p.w.document.querySelectorAll('.rail-photo')).map(el=>el.getAttribute('aria-label'));
+  await waitForUiState(()=>photos().length>0,'最近作品应完成首次挂载');
   assert.deepEqual(photos(),Array.from({length:19},(_,i)=>'查看作品：作品'+(43-i)));
   const scroll=p.query('.studio-recent-photos');
   assert.equal(scroll.firstElementChild.getAttribute('aria-label'),'查看作品：作品43');
@@ -1048,5 +1291,77 @@ test('parameter help toggles a single panel independently of the toolbar explana
   }
   await p.click(notes);
   assert.equal(p.w.document.querySelectorAll('.vc-notes').length,0);
+ }finally{await p.close();}
+});
+
+test('historical JSON import exposes only read-only text when its local adoption is absent',async()=>{
+ const state=stateFixture(),lib=builtinLibraries.photographic_color;
+ const template={...state.templates[1],kind:'generation',name:'历史色彩方案',instruction:'冻结正文，照原样保留。',photography:{schema:1,modules:[{id:lib.library_id,libraryVersion:lib.version,preset:'',text:'冻结的色彩模块',choice:{...blank(),adoptedPalette:{assetId:'missing-synthetic',revision:1,palette:palette([swatch('#1F425A')])}}}]}};
+ const p=await page(`import {Templates} from './src/ui/Templates';createRoot(document.getElementById('root')!).render(<Templates state={window.__state} initialKind="generation" notify={()=>{}} onUseRecipe={()=>{throw Error('只读方案不得应用')}}/>);`,state);
+ try{
+  const input=p.query('input[type="file"]');
+  const file=new p.w.File([JSON.stringify({format:'portrait-studio-template',schema:1,template})],'历史方案.json',{type:'application/json'});
+  Object.defineProperty(input,'files',{configurable:true,value:[file]});
+  input.dispatchEvent(new p.w.Event('change',{bubbles:true}));await p.settle();await p.settle();
+  assert.match(p.query('[role="status"]').textContent,/待复核/);
+  const fields=[...p.w.document.querySelectorAll('textarea')];
+  assert.deepEqual(fields.map(x=>x.value),[template.instruction,'冻结的色彩模块']);
+  assert.ok(fields.every(x=>x.readOnly));
+  assert.deepEqual([...p.w.document.querySelectorAll('button')].map(x=>x.textContent?.trim()),['返回方案库','确认按历史快照新建并采用色板']);
+  assert.equal(p.calls.filter(c=>c.op==='studio.colors.matchesAdoption').length,1);
+  assert.equal(p.calls.some(c=>c.op==='template.save'||c.op.startsWith('job.')),false);
+ }finally{await p.close();}
+});
+test('reference picker unifies short and suffixed names for clothing and registered custom groups',async()=>{
+ for(const group of ['服装','发光材质']){
+  const library=group+'参考',state=stateFixture();
+  state.prefs.referenceLibraries=group==='服装'?[]:[group];
+  const source=state.assets[0];
+  state.assets=[{...source,id:'old-reference',name:'旧图',collection:group},
+   {...source,id:'new-reference',name:'新图',collection:library},
+   {...source,id:'unrelated',name:'别的图片',collection:'另一库'}];
+  const p=await page(
+   "import {ReferencePicker} from './src/ui/ReferencePicker';createRoot(document.getElementById('root')!).render("+
+   "<ReferencePicker state={window.__state} slot='other' immediate onToggle={async()=>{}} onSelect={async()=>{}} "+
+   "other={{name:"+JSON.stringify(group)+",names:["+JSON.stringify(group)+"],hasLibrary:true,onChoose:()=>{},onCreate:async()=>{},onLibrary:async()=>{}}}/>);",state);
+  try{
+   assert.equal(p.query('[aria-label="当前参考分组"]').value,group);
+   const scope='[aria-label="只看'+library+'库"]';
+   assert.equal(p.query(scope).checked,true);
+   assert.ok(p.query('[aria-label="选作'+group+'：旧图"]'));
+   assert.ok(p.query('[aria-label="选作'+group+'：新图"]'));
+   assert.equal(p.w.document.querySelector('[aria-label="选作'+group+'：别的图片"]'),null);
+   assert.match(p.query('.reference-group-editor').textContent,new RegExp('「'+library+'」资产库'));
+   await p.click(scope);
+   assert.ok(p.query('[aria-label="选作'+group+'：别的图片"]'));
+   await p.attach('.reference-picker input[type="file"]');
+   assert.equal(p.calls.find(call=>call.op==='asset.add')?.referenceLibrary,library);
+  }finally{await p.close();}
+ }
+});
+
+test('reference picker shows all three clothing library images and reserves selection for eligible assets',async()=>{
+ const state=stateFixture();
+ const sample=state.assets[0];
+ state.assets=[
+  {...sample,id:'ordinary',name:'手工收录',collection:'服装'},
+  {...sample,id:'classified-one',name:'完整穿搭三视图',collection:'服装参考',categoryReverseMaterial:{key:'classified-one',referenceOnly:false}},
+  {...sample,id:'classified-two',name:'单品拆解板',collection:'',directorReferenceCollections:['服装参考'],categoryReverseMaterial:{key:'classified-two',referenceOnly:false}},
+ ] as typeof state.assets;
+ const p=await page(
+  "import {ReferencePicker} from './src/ui/ReferencePicker';createRoot(document.getElementById('root')!).render("+
+  "<ReferencePicker state={window.__state} slot='other' immediate onToggle={async id=>{window.__picked=id;}} onSelect={async()=>{}} "+
+  "other={{name:'服装',names:['服装'],hasLibrary:true,onChoose:()=>{},onCreate:async()=>{},onLibrary:async()=>{}}}/>);",state);
+ try{
+  assert.equal(p.w.document.querySelectorAll('.reference-library-item').length,3);
+  assert.equal(p.w.document.querySelectorAll('.reference-library-grid input[type=checkbox]').length,1);
+  assert.equal(p.w.document.querySelectorAll('[data-reference-preview-only]').length,2);
+  for(const title of ['完整穿搭三视图','单品拆解板']){
+   const card=p.query('[aria-label="仅预览：'+title+'"] .reference-library-item');
+   assert.match(card.textContent,/仅预览/);
+   assert.equal(p.w.document.querySelector('[aria-label="选作服装：'+title+'"]'),null);
+  }
+  await p.click('[aria-label="选作服装：手工收录"]');
+  assert.equal((p.w as unknown as {__picked?:string}).__picked,'ordinary');
  }finally{await p.close();}
 });

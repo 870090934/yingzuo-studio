@@ -1,0 +1,102 @@
+.yz-experience .yz-editor-source-toggle input[type="checkbox"],
+.yz-experience .yz-editor-meta .recipe-reference-toggle input[type="checkbox"],
+.yz-experience .yz-editor-recipe .recipe-reference-toggle input[type="checkbox"],
+section.yz-shooting-sheet input[role="switch"] {
+  appearance:none;
+  position:relative;
+  inline-size:30px;
+  block-size:16px;
+  flex:none;
+  margin:0;
+  border:1px solid var(--yz-edge);
+  border-radius:999px;
+  background:var(--yz-well);
+  cursor:pointer;
+  vertical-align:middle;
+}
+.yz-experience .yz-x-editor :is(.yz-editor-source-toggle,.recipe-reference-toggle) input::before,
+section.yz-shooting-sheet input[role="switch"]::before {
+  content:"";
+  position:absolute;
+  inset-block-start:1px;
+  inset-inline-start:1px;
+  inline-size:12px;
+  block-size:12px;
+  border-radius:50%;
+  background:var(--yz-muted);
+}
+.yz-experience .yz-x-editor :is(.yz-editor-source-toggle,.recipe-reference-toggle) input:checked,
+section.yz-shooting-sheet input[role="switch"]:checked {
+  background:var(--yz-accent);
+  border-color:var(--yz-accent);
+}
+.yz-experience .yz-x-editor :is(.yz-editor-source-toggle,.recipe-reference-toggle) input:checked::before,
+section.yz-shooting-sheet input[role="switch"]:checked::before {
+  inset-inline-start:auto;
+  inset-inline-end:1px;
+  background:var(--yz-on-accent);
+}
+section.yz-shooting-sheet input[role="switch"]:disabled { opacity:.55;cursor:default; }
+.yz-experience .yz-x-dock details.yz-x-shooting[open]:has(> .yz-shooting-sheet)::details-content {
+  inset-block-end:calc(100% + 7px);
+  inline-size:min(546px,calc(100% - 2 * var(--yz-edge-space)));
+  max-block-size:calc(100dvh - var(--yz-dock-size) - 18px);
+}
+section.yz-shooting-sheet {
+  color:var(--yz-ink,inherit);
+  font-size:12px;
+  line-height:1.5;
+}
+section.yz-shooting-sheet .shooting-head { padding-block:0 4px; }
+section.yz-shooting-sheet .shooting-head p { margin:3px 0 4px;color:var(--yz-muted,inherit); }
+section.yz-shooting-sheet .shooting-row,
+section.yz-shooting-sheet .shooting-settings > div {
+  display:grid;
+  grid-template-columns:max(67px,6em) minmax(0,1fr) auto 30px;
+  gap:5px 7px;
+  align-items:center;
+  min-block-size:34px;
+  padding-block:3px;
+  border-block-start:1px solid var(--yz-line,var(--line));
+}
+section.yz-shooting-sheet .shooting-row > small { color:var(--yz-muted,inherit);font-size:inherit;text-align:end; }
+section.yz-shooting-sheet .shooting-processed summary { cursor:pointer;list-style:none; }
+section.yz-shooting-sheet .shooting-processed summary::-webkit-details-marker { display:none; }
+section.yz-shooting-sheet .shooting-processed summary > span:first-child::after { content:" ›"; }
+section.yz-shooting-sheet .shooting-processed[open] summary > span:first-child::after { content:" ⌄"; }
+section.yz-shooting-sheet .shooting-choices { margin-inline-start:8px; }
+section.yz-shooting-sheet .shooting-settings { margin-block:0; }
+section.yz-shooting-sheet .shooting-settings > div { grid-template-columns:max(67px,6em) minmax(0,1fr); }
+section.yz-shooting-sheet .shooting-settings dt,section.yz-shooting-sheet .shooting-footer > span { color:var(--yz-muted,inherit); }
+section.yz-shooting-sheet .shooting-footer {
+  border-block-start:1px solid var(--yz-line,var(--line));
+  padding-block:7px 0;
+  justify-content:space-between;
+  align-items:center;
+}
+section.yz-shooting-sheet .shooting-footer > div { display:flex;flex-wrap:wrap;gap:6px; }
+section.yz-shooting-sheet .shooting-footer button {
+  min-block-size:27px;
+  padding:3px 8px;
+  border:1px solid var(--yz-line,var(--line));
+  border-radius:var(--yz-radius-control,5px);
+  background:var(--yz-raised,transparent);
+  color:inherit;
+  font:inherit;
+}
+section.yz-shooting-sheet :is(button,summary,input):focus-visible,
+.yz-experience .yz-editor-source-toggle input:focus-visible {
+  outline:2px solid var(--yz-focus,Highlight);
+  outline-offset:2px;
+}
+section.yz-shooting-sheet .creative-budget { margin-block-start:8px; }
+.yz-experience[data-experience-width="narrow"] section.yz-shooting-sheet .shooting-row {
+  grid-template-columns:minmax(5em,auto) minmax(0,1fr) auto 30px;
+}
+.yz-experience[data-experience-width="narrow"] section.yz-shooting-sheet .shooting-row small { grid-column:3;grid-row:auto; }
+@media (forced-colors:active) {
+  .yz-experience .yz-x-editor :is(.yz-editor-source-toggle,.recipe-reference-toggle) input,
+  section.yz-shooting-sheet input[role="switch"] { appearance:auto; }
+  .yz-experience .yz-x-editor :is(.yz-editor-source-toggle,.recipe-reference-toggle) input::before,
+  section.yz-shooting-sheet input[role="switch"]::before { display:none; }
+}

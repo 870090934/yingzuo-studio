@@ -1,0 +1,210 @@
+.yz-professional-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.yz-professional-results {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 8px;
+  min-inline-size: 0;
+  inline-size: 100%;
+}
+
+.yz-professional-results[data-display] {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+}
+
+.yz-professional-results[data-display="list"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.yz-professional-results[data-display="list"] > button {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+}
+
+.yz-professional-catalogue[data-surface="library"] .yz-professional-results > button {
+  align-content: start;
+  min-block-size: calc(var(--yz-control) + 12px);
+}
+
+.yz-professional-display {
+  display: flex;
+  gap: 4px;
+  margin-inline-start: auto;
+}
+
+.yz-professional-pane-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  inline-size: 100%;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.yz-professional-pane-heading > span {
+  color: var(--yz-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.yz-professional-catalogue[data-surface="library"] :is(.yz-x-library-categories,.yz-x-library-directory) {
+  min-inline-size: 0;
+  padding: var(--yz-gap);
+  border: 1px solid var(--yz-line);
+  border-radius: var(--yz-radius-panel);
+}
+
+.yz-professional-catalogue[data-surface="library"] .yz-x-library-categories button[aria-pressed="false"] {
+  border-color: transparent;
+  background: transparent;
+}
+
+.yz-professional-catalogue[data-surface="library"] .yz-x-library-categories button:hover {
+  background: var(--yz-selected);
+}
+
+@media (min-width: 1101px) {
+  [data-experience-width="wide"] .yz-professional-catalogue[data-surface="library"] {
+    display: flex;
+    flex-direction: column;
+    block-size: 100%;
+    min-block-size: 0;
+  }
+
+  [data-experience-width="wide"] .yz-professional-catalogue[data-surface="library"] .yz-x-library-grid {
+    grid-template-columns: minmax(0, 15fr) minmax(0, 57fr) minmax(0, 28fr);
+  }
+
+  [data-experience-width="wide"] .yz-professional-catalogue[data-surface="library"] .yz-professional-plans {
+    grid-template-columns: minmax(0, 72fr) minmax(0, 28fr);
+  }
+
+  [data-experience-width="wide"] .yz-professional-catalogue[data-surface="library"] > :is(.yz-x-library-grid,.yz-professional-plans) {
+    flex: 1;
+    min-block-size: 0;
+    align-items: stretch;
+  }
+
+  [data-experience-width="wide"] .yz-professional-catalogue[data-surface="library"] :is(.yz-x-library-categories,.yz-x-library-directory,.yz-x-inspector) {
+    align-self: stretch;
+    overflow: auto;
+    scrollbar-width: thin;
+  }
+}
+
+.yz-professional-plans {
+  display: grid;
+  gap: var(--yz-gap);
+  align-items: start;
+}
+
+.yz-professional-catalogue .yz-x-library-directory button {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.yz-professional-catalogue .yz-x-inspector select {
+  max-inline-size: 100%;
+}
+
+.yz-professional-catalogue .yz-x-inspector p {
+  color: var(--yz-muted);
+  overflow-wrap: anywhere;
+}
+
+.yz-professional-catalogue .yz-professional-picker {
+  display: grid;
+  gap: 4px;
+  min-inline-size: 0;
+}
+
+.yz-professional-catalogue .yz-professional-picker select {
+  inline-size: 100%;
+}
+
+.yz-professional-catalogue .yz-professional-selection {
+  border-block: 1px solid var(--yz-line);
+  padding-block: 8px;
+  overflow-wrap: anywhere;
+}
+
+.yz-professional-catalogue .yz-professional-knowledge {
+  display: grid;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+
+.yz-professional-catalogue .yz-professional-knowledge dd {
+  margin: 2px 0 0;
+  color: var(--yz-muted);
+}
+
+[data-experience-width="wide"] .yz-professional-plans {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+
+[data-experience-width="wide"] .yz-professional-catalogue[data-surface="config"] .yz-x-library-grid {
+  grid-template-columns: minmax(135px, 1fr) minmax(200px, 2fr) minmax(240px, 2fr);
+}
+
+@media (max-width: 1100px) {
+  [data-experience-width="wide"] .yz-professional-catalogue[data-surface="config"] .yz-x-library-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+.recipe-registered-fields {
+  min-inline-size: 0;
+  margin-block: 14px;
+  padding: 10px;
+  border: 1px solid var(--yz-edge, currentColor);
+  border-radius: var(--yz-radius-control, 5px);
+}
+
+.recipe-registered-fields details + details {
+  margin-block-start: 9px;
+}
+
+.recipe-registered-fields details fieldset {
+  min-inline-size: 0;
+  margin-block: 8px;
+  border: 1px solid var(--yz-edge, currentColor);
+  border-radius: var(--yz-radius-control, 5px);
+}
+
+.recipe-registered-fields label {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin: 3px 9px 3px 0;
+  max-inline-size: 100%;
+}
+
+.recipe-registered-fields :is(select, input, textarea) {
+  max-inline-size: 100%;
+}
+
+.recipe-category-nav {
+  flex-wrap: wrap;
+  margin-block-end: 8px;
+}
+
+.recipe-name-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  font: inherit;
+  cursor: pointer;
+}
+.recipe-name-button:hover {text-decoration:underline}

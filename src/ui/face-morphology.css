@@ -1,0 +1,14 @@
+.face-design-groups{display:flex;flex-wrap:wrap;gap:.55rem;margin:.75rem 0}
+.face-design-group{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;padding:.5rem .6rem;border:1px solid var(--line);border-radius:.7rem}
+.face-design-group .muted{font-size:.82rem}
+.face-designer section[hidden]{display:none}
+.face-preview{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;max-height:18rem;overflow:auto;margin:.45rem 0}
+.face-edit-editor{padding:.7rem .85rem;margin:.65rem 0;border:1px solid var(--line);border-radius:.7rem}
+.face-edit-editor summary,.face-designer summary{cursor:pointer}
+.face-edit-editor fieldset{margin:0;padding:0;border:0;min-width:0}
+.face-edit-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:.5rem;align-items:end}
+.face-config-fields{display:contents;border:0;padding:0;margin:0}
+.face-suggestion{padding:.65rem .8rem;margin:.7rem 0;border:1px solid var(--line);border-radius:.7rem}
+.face-suggestion li{margin:.3rem 0}
+.face-edit-list{list-style:none;padding:0;margin:.5rem 0}
+.face-edit-list li{display:flex;align-items:center;gap:.75rem;margin:.3rem 0}

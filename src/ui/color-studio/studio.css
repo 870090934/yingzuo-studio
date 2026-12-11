@@ -84,6 +84,48 @@ dialog.cs-dialog:not(.cs-mini-dialog) {
  max-width:calc(100vw - 12px); max-height:calc(100dvh - 12px); box-sizing:border-box;
 }
 .cs-hero-palette { position:relative; }
+
+/* A studio opened from the workbench uses its chrome. Color tools and raster previews keep their own rendering. */
+.experience-host:has(> .yz-experience) dialog.cs-dialog {
+  border:1px solid var(--yz-line);
+  border-radius:var(--yz-radius-panel);
+  background:var(--yz-panel);
+  color:var(--yz-ink);
+}
+
+.experience-host:has(> .yz-experience) .cs-studio {
+  --cs-border:var(--yz-line);
+  --cs-ink:var(--yz-ink);
+  --cs-muted:var(--yz-muted);
+  background:var(--yz-canvas);
+  font:400 13px/20px "Segoe UI","Microsoft YaHei UI",system-ui,sans-serif;
+  scrollbar-color:var(--yz-edge) transparent;
+}
+
+.experience-host:has(> .yz-experience) .cs-studio :is(.cs-top,nav,footer,.cs-source-strip,.cs-creation-bar) {
+  background:var(--yz-raised);
+  color:var(--yz-muted);
+  border-color:var(--yz-line);
+}
+
+.experience-host:has(> .yz-experience) .cs-studio :is(.cs-cols > section,.cs-link) { background:var(--yz-panel); }
+.experience-host:has(> .yz-experience) .cs-studio :is(.cs-frame,.cs-review) { background:var(--yz-well); }
+.experience-host:has(> .yz-experience) .cs-top strong { font-size:15px;color:var(--yz-accent); }
+.experience-host:has(> .yz-experience) .cs-top span { font-size:14px;color:var(--yz-ink); }
+.experience-host:has(> .yz-experience) .cs-studio :focus-visible { outline-color:var(--yz-focus); }
+
+.experience-host:has(> .yz-experience) .cs-studio :is(button:not(.cs-band button,.cs-boundaries button,.cs-mini button),select,input:not([type=checkbox],[type=range]),textarea) {
+  background:var(--yz-well);
+  color:var(--yz-ink);
+  border-color:var(--yz-edge);
+  border-radius:var(--yz-radius-control);
+}
+
+.experience-host:has(> .yz-experience) .cs-studio :is(.cs-primary,[aria-pressed="true"]):not(.cs-band button,.cs-boundaries button,.cs-mini button) {
+  background:var(--yz-selected);
+  color:var(--yz-accent);
+  border-color:var(--yz-accent);
+}
 .cs-boundaries { position:relative; height:15px; margin-inline:0; }
 .cs-boundaries button { position:absolute; top:-9px; transform:translateX(-50%); height:23px; width:22px;
  display:grid; place-items:center; background:transparent; border:0; padding:0; touch-action:none; cursor:ew-resize; z-index:1; }

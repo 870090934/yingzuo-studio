@@ -1,8 +1,12 @@
 import {createContext,useCallback,useContext,useEffect,useRef,useState,type ButtonHTMLAttributes,type PointerEvent,type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
 import {rpc} from './api';
+import {professionalReferenceUrl} from './professional-reference-images';
 
-type Preview={id:string;alt:string;opener?:HTMLElement};
+type Preview={id:string;alt:string;opener?:HTMLElement}&
+ ({kind?:undefined;owner?:undefined;sourceAssetId?:undefined;outputRevision?:undefined}|
+  {kind:'professional-reference';owner:string;sourceAssetId?:undefined;outputRevision?:undefined}|
+  {kind:'category-result';owner?:undefined;sourceAssetId:string;outputRevision:number});
 const PreviewContext=createContext<((image:Preview)=>void)|null>(null);
 export const ImageButtonContext=createContext(false);
 export const useImagePreview=()=>useContext(PreviewContext);
@@ -33,6 +37,7 @@ type View={scale:number;x:number;y:number};
 export function ImagePreview({image,onClose}:{image:Preview;onClose:()=>void}){
  const dialog=useRef<HTMLDialogElement>(null),stage=useRef<HTMLDivElement>(null),size=useRef({width:0,height:0}),viewRef=useRef<View>({scale:1,x:0,y:0});
  const [view,setView]=useState<View>(viewRef.current),[url,setUrl]=useState(''),[error,setError]=useState(''),[loaded,setLoaded]=useState(false),[retry,setRetry]=useState(0);
+ const [thumbnailOnly,setThumbnailOnly]=useState(false);
  const drag=useRef<{pointerId:number;x:number;y:number;start:View}|undefined>(undefined);
  const bounds=()=>({width:stage.current?.clientWidth||window.innerWidth,height:stage.current?.clientHeight||Math.max(1,window.innerHeight-110)});
  const fit=()=>{const b=bounds();return Math.min(1,Math.max(1,b.width-32)/size.current.width,Math.max(1,b.height-32)/size.current.height);};
@@ -47,7 +52,25 @@ export function ImagePreview({image,onClose}:{image:Preview;onClose:()=>void}){
   if(embedded)window.parent.postMessage({portraitStudioOverlay:1,action:'preview-open'},'*');
   return()=>{element.removeEventListener('cancel',cancel);element.close();if(embedded)window.parent.postMessage({portraitStudioOverlay:1,action:'preview-close'},'*');if(image.opener?.isConnected)image.opener.focus();};
  },[onClose,image.opener]);
- useEffect(()=>{let alive=true;size.current={width:0,height:0};setUrl('');setError('');setLoaded(false);void rpc<{url:string}>('asset.get',{id:image.id,thumbnail:false}).then(result=>{if(alive)setUrl(result.url);}).catch(reason=>{if(alive)setError(reason instanceof Error?reason.message:'原图加载失败');});return()=>{alive=false;};},[image.id,retry]);
+ useEffect(()=>{
+  size.current={width:0,height:0};setUrl('');setError('');setLoaded(false);setThumbnailOnly(false);
+  if(image.kind==='professional-reference'){
+   const bundled=professionalReferenceUrl(image.owner,image.id);
+   if(bundled)setUrl(bundled);else setError('当前专业图例不可用');
+   return;
+  }
+  let alive=true;
+  const request=image.kind==='category-result'?rpc<{imageUrl?:string}>('categoryReverse.request',{request:{
+   op:'output-read',outputId:image.id,outputRevision:image.outputRevision,sourceAssetId:image.sourceAssetId,
+  }}).then(result=>{
+   if(!result.imageUrl)throw Error('原图暂不可读取');
+   return {url:result.imageUrl,thumbnailOnly:false};
+  }):rpc<{url:string;thumbnailOnly?:true}>('asset.get',{id:image.id,thumbnail:false});
+  void request.then(result=>{
+   if(alive){setUrl(result.url);setThumbnailOnly(result.thumbnailOnly===true);}
+  }).catch(reason=>{if(alive)setError(reason instanceof Error?reason.message:'原图加载失败');});
+  return()=>{alive=false;};
+ },[image.id,image.kind,image.owner,image.sourceAssetId,image.outputRevision,retry]);
  useEffect(()=>{
   const element=stage.current!;
   const wheel=(event:WheelEvent)=>{event.preventDefault();const rect=element.getBoundingClientRect(),b=bounds();controls.current.zoom(viewRef.current.scale*Math.exp(-event.deltaY*.0015),{x:event.clientX-rect.left-b.width/2,y:event.clientY-rect.top-b.height/2});};
@@ -64,6 +87,6 @@ export function ImagePreview({image,onClose}:{image:Preview;onClose:()=>void}){
    onPointerUp={stopDrag} onPointerCancel={stopDrag} onLostPointerCapture={()=>{drag.current=undefined;}}>
    {url&&!error&&<img src={url} alt={image.alt} draggable={false} onLoad={event=>{const img=event.currentTarget;if(!img.naturalWidth||!img.naturalHeight){setError('原图无法读取，请重试');return;}size.current={width:img.naturalWidth,height:img.naturalHeight};setLoaded(true);reset();}} onError={()=>{setLoaded(false);setError('原图加载失败，请重试');}} style={{width:size.current.width?`${size.current.width*view.scale}px`:undefined,height:size.current.height?`${size.current.height*view.scale}px`:undefined,transform:`translate(-50%, -50%) translate(${view.x}px, ${view.y}px)`,visibility:loaded?'visible':'hidden'}}/>}
    {error?<div className="image-preview-status" role="alert"><p>{error}</p><button type="button" onClick={()=>setRetry(n=>n+1)}>重新加载原图</button></div>:!loaded&&<div className="image-preview-status" role="status">正在加载原图…</div>}
-  </div><footer className="image-preview-hint">滚轮缩放 · 拖动查看 · Esc 返回</footer>
+  </div><footer className="image-preview-hint">{thumbnailOnly?'当前授权仅预览缩略图 · ':''}滚轮缩放 · 拖动查看 · Esc 返回</footer>
  </dialog>;
 }

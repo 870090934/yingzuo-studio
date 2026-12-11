@@ -1,0 +1,753 @@
+{
+  "library_id": "wardrobe_styling",
+  "name": "服装与配饰",
+  "version": "1.0.0",
+  "template": {
+    "prefix": "",
+    "suffix": ""
+  },
+  "parameter_guide": "先确定连体衣装或分体衣装，再按需选择外搭、内衬和定点配件。对已有造型，选沿用原设定可只改某一件衣物的材质、固有色或结构细节。",
+  "validation_rules": [],
+  "variables": [
+    {
+      "id": "wa_dress",
+      "name": "连体衣装款式",
+      "group": "连体衣装",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "可选沿用原设定，再改这件衣物的局部属性。",
+      "options": [
+        {"id": "WA_DRESS_NIPPED", "name": "方领收腰长裙", "prompt": "方领、自然腰接缝和上身省道，裙摆自腰部展开至脚踝", "short_prompt": "方领、省道、自然腰接缝，A 字及踝裙"},
+        {"id": "WA_DRESS_BIAS", "name": "斜裁吊带礼服", "prompt": "细肩带、浅弧领，斜裁沿体表柔垂至脚踝", "short_prompt": "细肩带、浅弧领，斜裁贴垂至踝"},
+        {"id": "WA_DRESS_COLUMN", "name": "雕塑直身礼服", "prompt": "无袖直身及踝，肩颈有折褶体积，衣身与胸腹留出结构空量", "short_prompt": "无袖直身及踝，离身折肩"},
+        {"id": "WA_DRESS_ROMANCE", "name": "复古长袖礼服", "prompt": "方领、收窄袖口和纵向公主线，裙摆从腰部向外展开至脚踝", "short_prompt": "方领、收袖、公主线，腰下展开及踝"},
+        {"id": "WA_DRESS_BOW", "name": "圆领多层裙", "prompt": "浅圆领、自然腰接缝和及膝伞摆，外层裙边和内层裹边可区分", "short_prompt": "浅圆领、自然腰缝，双层及膝伞摆"},
+        {"id": "WA_DRESS_MANDARIN", "name": "立领侧衩长裙", "prompt": "贴颈矮立领、斜襟及单侧下摆开衩，裙长近踝", "short_prompt": "贴颈矮立领、斜襟，及踝单侧衩"}
+      ]
+    },
+    {
+      "id": "wa_dress_fabric",
+      "name": "连体衣装面料",
+      "group": "连体衣装",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "parent_variable": "wa_dress",
+      "options": [
+        {"id": "WA_DRESS_FABRIC_POPLIN", "name": "微挺哑光府绸", "prompt": "细密平滑的哑光织面，轻度挺括，活动折线利落", "short_prompt": "微挺哑光府绸"},
+        {"id": "WA_DRESS_FABRIC_LINEN", "name": "水洗亚麻与软折", "prompt": "轻薄哑光，可见纱节和洗后软折，顺重力下垂", "short_prompt": "水洗亚麻与软折"},
+        {"id": "WA_DRESS_FABRIC_KNIT", "name": "有弹性的细罗纹针织", "prompt": "细密平行的纵向针路，接触皮肤的部位有柔和的形变与回弹", "short_prompt": "有弹性的细罗纹针织"},
+        {"id": "WA_DRESS_FABRIC_WOOL", "name": "哑光精纺西装呢", "prompt": "细密哑光织面，中等挺度，折线与肩缝清楚", "short_prompt": "哑光精纺西装呢"},
+        {"id": "WA_DRESS_FABRIC_SATIN", "name": "柔垂缎面与连续亮带", "prompt": "表面光滑柔垂，布料折面形成连续亮带", "short_prompt": "柔垂缎面与连续亮带"},
+        {"id": "WA_DRESS_FABRIC_VELVET", "name": "短绒天鹅绒", "prompt": "短绒随绒向变亮变暗，暗部仍有纤维感", "short_prompt": "短绒天鹅绒"},
+        {"id": "WA_DRESS_FABRIC_LEATHER", "name": "低亮粒纹皮革", "prompt": "中厚粒纹皮革外观，折弯有短压纹，低而宽的高光", "short_prompt": "低亮粒纹皮革"},
+        {"id": "WA_DRESS_FABRIC_PATENT", "name": "光滑漆面皮革", "prompt": "漆面弧边产生边缘清晰的亮带，沿用现有照明关系", "short_prompt": "光滑漆面皮革"},
+        {"id": "WA_DRESS_FABRIC_CHIFFON", "name": "半透柔垂雪纺", "prompt": "轻薄半透，叠层颜色较深，保留已有内衬和遮挡", "short_prompt": "半透柔垂雪纺，保留内衬"},
+        {"id": "WA_DRESS_FABRIC_LACE", "name": "镂空花纹蕾丝", "prompt": "连续花纹镂空，保留已有内衬和遮挡", "short_prompt": "镂空花纹蕾丝，保留内衬"},
+        {"id": "WA_DRESS_FABRIC_GAZAR", "name": "轻挺纱质与离身折面", "prompt": "织物轻而硬挺，可支持离身折面，衣缘稳定", "short_prompt": "轻挺纱质与离身折面"},
+        {"id": "WA_DRESS_FABRIC_PILE", "name": "长毛仿皮草", "prompt": "长绒束下垂，接触区压绒，外缘自然散开", "short_prompt": "长毛仿皮草，自然垂绒及接触压绒"},
+        {"id": "WA_DRESS_FABRIC_DENIM", "name": "厚实斜纹牛仔布", "prompt": "厚实斜纹可辨，缝线略凸，屈折处留一定折量", "short_prompt": "厚实斜纹牛仔布"},
+        {"id": "WA_DRESS_FABRIC_TWILL", "name": "哑光工装斜纹", "prompt": "中厚不透、细斜纹清楚，折角有支撑", "short_prompt": "哑光工装斜纹"}
+      ]
+    },
+    {
+      "id": "wa_dress_color",
+      "name": "连体衣装固有色",
+      "group": "连体衣装",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "parent_variable": "wa_dress",
+      "options": [
+        {"id": "WA_DRESS_COLOR_IVORY", "name": "象牙白", "prompt": "该衣件的固有色为象牙白", "short_prompt": "象牙白"},
+        {"id": "WA_DRESS_COLOR_BLACK", "name": "炭黑", "prompt": "该衣件的固有色为炭黑", "short_prompt": "炭黑"},
+        {"id": "WA_DRESS_COLOR_SLATE", "name": "灰蓝", "prompt": "该衣件的固有色为灰蓝", "short_prompt": "灰蓝"},
+        {"id": "WA_DRESS_COLOR_SAND", "name": "浅沙色", "prompt": "该衣件的固有色为浅沙色", "short_prompt": "浅沙色"},
+        {"id": "WA_DRESS_COLOR_EMERALD", "name": "墨绿色", "prompt": "该衣件的固有色为墨绿色", "short_prompt": "墨绿色"},
+        {"id": "WA_DRESS_COLOR_WINE", "name": "深酒红", "prompt": "该衣件的固有色为深酒红", "short_prompt": "深酒红"},
+        {"id": "WA_DRESS_COLOR_LILAC", "name": "灰薰衣草紫", "prompt": "该衣件的固有色为灰薰衣草紫", "short_prompt": "灰薰衣草紫"},
+        {"id": "WA_DRESS_COLOR_INDIGO", "name": "靛蓝", "prompt": "该衣件的固有色为靛蓝", "short_prompt": "靛蓝"},
+        {"id": "WA_DRESS_COLOR_WHITE", "name": "中性白", "prompt": "该衣件的固有色为中性白", "short_prompt": "中性白"},
+        {"id": "WA_DRESS_COLOR_ROSE", "name": "低饱和玫红", "prompt": "该衣件的固有色为低饱和玫红", "short_prompt": "低饱和玫红"},
+        {"id": "WA_DRESS_COLOR_BROWN", "name": "可可棕", "prompt": "该衣件的固有色为可可棕", "short_prompt": "可可棕"},
+        {"id": "WA_DRESS_COLOR_SILVER", "name": "银灰", "prompt": "该衣件的固有色为银灰", "short_prompt": "银灰"}
+      ]
+    },
+    {
+      "id": "wa_dress_trim",
+      "name": "连体衣装纹样与细节",
+      "group": "连体衣装",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "自定义可说明扣合、开衩、接缝或色区位置。",
+      "parent_variable": "wa_dress",
+      "options": [
+        {"id": "WA_DRESS_TRIM_PLAIN", "name": "素面", "prompt": "该衣件使用无图案素面，不额外添加标记", "short_prompt": "素面"},
+        {"id": "WA_DRESS_TRIM_STRIPE", "name": "等距细条纹", "prompt": "条纹只出现在此衣件，顺裁片和接缝自然转折", "short_prompt": "等距细条纹"},
+        {"id": "WA_DRESS_TRIM_CHECK", "name": "低对比小格纹", "prompt": "格纹顺经纬排列，接缝有对应的对位或转折", "short_prompt": "低对比小格纹"},
+        {"id": "WA_DRESS_TRIM_PIPING", "name": "现有衣缘窄包边", "prompt": "沿此衣件的现有边缘作窄包边，在裁片末端收止", "short_prompt": "现有衣缘窄包边"},
+        {"id": "WA_DRESS_TRIM_CUFF", "name": "双层袖口", "prompt": "保留两圈袖口及各自接缝，沿腕部明确收止", "short_prompt": "双层袖口"},
+        {"id": "WA_DRESS_TRIM_EMBROIDER", "name": "衣缘局部线绣", "prompt": "短针纹样局限于此衣件的边缘，随折面转向", "short_prompt": "衣缘局部线绣"},
+        {"id": "WA_DRESS_TRIM_TONE", "name": "领边与袖口双色拼接", "prompt": "辅色仅落到领边与袖口，衣身沿用主固有色", "short_prompt": "领边与袖口双色拼接"}
+      ]
+    },
+    {
+      "id": "wa_top",
+      "name": "上装款式",
+      "group": "上装",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "可选沿用原设定，再改这件衣物的局部属性。",
+      "options": [
+        {"id": "WA_TOP_SHIRT", "name": "尖领衬衫", "prompt": "尖领与前中门襟，合肩长袖以单扣袖口收束", "short_prompt": "尖领、前中门襟，合肩长袖与单扣袖口"},
+        {"id": "WA_TOP_KNIT", "name": "圆领针织衫", "prompt": "合肩圆领，略宽松衣身，袖口和腰边有收束罗纹", "short_prompt": "合肩圆领、略宽松，罗纹袖口与腰边"},
+        {"id": "WA_TOP_TEE", "name": "落肩箱形短袖", "prompt": "圆领、平直短袖与宽松衣身，下摆落到裤腰附近", "short_prompt": "圆领落肩平袖，箱形衣身至裤腰"},
+        {"id": "WA_TOP_SHELL", "name": "方领短背心", "prompt": "宽肩带和方领，衣摆止于下装腰头附近", "short_prompt": "宽肩带方领，摆到下装腰头"},
+        {"id": "WA_TOP_WRAP", "name": "V 领交叠上衣", "prompt": "两片前襟交叠成 V 领，固定点在腰侧，长袖收口", "short_prompt": "V 领交襟、侧腰固定，长袖收口"}
+      ]
+    },
+    {
+      "id": "wa_top_fabric",
+      "name": "上装面料",
+      "group": "上装",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "parent_variable": "wa_top",
+      "options": [
+        {"id": "WA_TOP_FABRIC_POPLIN", "name": "微挺哑光府绸", "prompt": "细密平滑的哑光织面，轻度挺括，活动折线利落", "short_prompt": "微挺哑光府绸"},
+        {"id": "WA_TOP_FABRIC_LINEN", "name": "水洗亚麻与软折", "prompt": "轻薄哑光，可见纱节和洗后软折，顺重力下垂", "short_prompt": "水洗亚麻与软折"},
+        {"id": "WA_TOP_FABRIC_KNIT", "name": "有弹性的细罗纹针织", "prompt": "细密平行的纵向针路，接触皮肤的部位有柔和的形变与回弹", "short_prompt": "有弹性的细罗纹针织"},
+        {"id": "WA_TOP_FABRIC_WOOL", "name": "哑光精纺西装呢", "prompt": "细密哑光织面，中等挺度，折线与肩缝清楚", "short_prompt": "哑光精纺西装呢"},
+        {"id": "WA_TOP_FABRIC_SATIN", "name": "柔垂缎面与连续亮带", "prompt": "表面光滑柔垂，布料折面形成连续亮带", "short_prompt": "柔垂缎面与连续亮带"},
+        {"id": "WA_TOP_FABRIC_VELVET", "name": "短绒天鹅绒", "prompt": "短绒随绒向变亮变暗，暗部仍有纤维感", "short_prompt": "短绒天鹅绒"},
+        {"id": "WA_TOP_FABRIC_LEATHER", "name": "低亮粒纹皮革", "prompt": "中厚粒纹皮革外观，折弯有短压纹，低而宽的高光", "short_prompt": "低亮粒纹皮革"},
+        {"id": "WA_TOP_FABRIC_PATENT", "name": "光滑漆面皮革", "prompt": "漆面弧边产生边缘清晰的亮带，沿用现有照明关系", "short_prompt": "光滑漆面皮革"},
+        {"id": "WA_TOP_FABRIC_CHIFFON", "name": "半透柔垂雪纺", "prompt": "轻薄半透，叠层颜色较深，保留已有内衬和遮挡", "short_prompt": "半透柔垂雪纺，保留内衬"},
+        {"id": "WA_TOP_FABRIC_LACE", "name": "镂空花纹蕾丝", "prompt": "连续花纹镂空，保留已有内衬和遮挡", "short_prompt": "镂空花纹蕾丝，保留内衬"},
+        {"id": "WA_TOP_FABRIC_GAZAR", "name": "轻挺纱质与离身折面", "prompt": "织物轻而硬挺，可支持离身折面，衣缘稳定", "short_prompt": "轻挺纱质与离身折面"},
+        {"id": "WA_TOP_FABRIC_PILE", "name": "长毛仿皮草", "prompt": "长绒束下垂，接触区压绒，外缘自然散开", "short_prompt": "长毛仿皮草，自然垂绒及接触压绒"},
+        {"id": "WA_TOP_FABRIC_DENIM", "name": "厚实斜纹牛仔布", "prompt": "厚实斜纹可辨，缝线略凸，屈折处留一定折量", "short_prompt": "厚实斜纹牛仔布"},
+        {"id": "WA_TOP_FABRIC_TWILL", "name": "哑光工装斜纹", "prompt": "中厚不透、细斜纹清楚，折角有支撑", "short_prompt": "哑光工装斜纹"}
+      ]
+    },
+    {
+      "id": "wa_top_color",
+      "name": "上装固有色",
+      "group": "上装",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "parent_variable": "wa_top",
+      "options": [
+        {"id": "WA_TOP_COLOR_IVORY", "name": "象牙白", "prompt": "该衣件的固有色为象牙白", "short_prompt": "象牙白"},
+        {"id": "WA_TOP_COLOR_BLACK", "name": "炭黑", "prompt": "该衣件的固有色为炭黑", "short_prompt": "炭黑"},
+        {"id": "WA_TOP_COLOR_SLATE", "name": "灰蓝", "prompt": "该衣件的固有色为灰蓝", "short_prompt": "灰蓝"},
+        {"id": "WA_TOP_COLOR_SAND", "name": "浅沙色", "prompt": "该衣件的固有色为浅沙色", "short_prompt": "浅沙色"},
+        {"id": "WA_TOP_COLOR_EMERALD", "name": "墨绿色", "prompt": "该衣件的固有色为墨绿色", "short_prompt": "墨绿色"},
+        {"id": "WA_TOP_COLOR_WINE", "name": "深酒红", "prompt": "该衣件的固有色为深酒红", "short_prompt": "深酒红"},
+        {"id": "WA_TOP_COLOR_LILAC", "name": "灰薰衣草紫", "prompt": "该衣件的固有色为灰薰衣草紫", "short_prompt": "灰薰衣草紫"},
+        {"id": "WA_TOP_COLOR_INDIGO", "name": "靛蓝", "prompt": "该衣件的固有色为靛蓝", "short_prompt": "靛蓝"},
+        {"id": "WA_TOP_COLOR_WHITE", "name": "中性白", "prompt": "该衣件的固有色为中性白", "short_prompt": "中性白"},
+        {"id": "WA_TOP_COLOR_ROSE", "name": "低饱和玫红", "prompt": "该衣件的固有色为低饱和玫红", "short_prompt": "低饱和玫红"},
+        {"id": "WA_TOP_COLOR_BROWN", "name": "可可棕", "prompt": "该衣件的固有色为可可棕", "short_prompt": "可可棕"},
+        {"id": "WA_TOP_COLOR_SILVER", "name": "银灰", "prompt": "该衣件的固有色为银灰", "short_prompt": "银灰"}
+      ]
+    },
+    {
+      "id": "wa_top_trim",
+      "name": "上装纹样与细节",
+      "group": "上装",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "自定义可说明扣合、开衩、接缝或色区位置。",
+      "parent_variable": "wa_top",
+      "options": [
+        {"id": "WA_TOP_TRIM_PLAIN", "name": "素面", "prompt": "该衣件使用无图案素面，不额外添加标记", "short_prompt": "素面"},
+        {"id": "WA_TOP_TRIM_STRIPE", "name": "等距细条纹", "prompt": "条纹只出现在此衣件，顺裁片和接缝自然转折", "short_prompt": "等距细条纹"},
+        {"id": "WA_TOP_TRIM_CHECK", "name": "低对比小格纹", "prompt": "格纹顺经纬排列，接缝有对应的对位或转折", "short_prompt": "低对比小格纹"},
+        {"id": "WA_TOP_TRIM_PIPING", "name": "现有衣缘窄包边", "prompt": "沿此衣件的现有边缘作窄包边，在裁片末端收止", "short_prompt": "现有衣缘窄包边"},
+        {"id": "WA_TOP_TRIM_CUFF", "name": "双层袖口", "prompt": "保留两圈袖口及各自接缝，沿腕部明确收止", "short_prompt": "双层袖口"},
+        {"id": "WA_TOP_TRIM_EMBROIDER", "name": "衣缘局部线绣", "prompt": "短针纹样局限于此衣件的边缘，随折面转向", "short_prompt": "衣缘局部线绣"},
+        {"id": "WA_TOP_TRIM_TONE", "name": "领边与袖口双色拼接", "prompt": "辅色仅落到领边与袖口，衣身沿用主固有色", "short_prompt": "领边与袖口双色拼接"}
+      ]
+    },
+    {
+      "id": "wa_bottom",
+      "name": "下装款式",
+      "group": "下装",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "可选沿用原设定，再改这件衣物的局部属性。",
+      "options": [
+        {"id": "WA_BOTTOM_TAILORED", "name": "前褶直筒西裤", "prompt": "高腰腰头、前中裤褶和直线裤腿，前折线延至膝下", "short_prompt": "高腰腰头、前褶，直筒裤线过膝"},
+        {"id": "WA_BOTTOM_DENIM", "name": "高腰五袋直筒裤", "prompt": "五袋式结构，高腰直筒，裤脚在鞋面形成轻微折量", "short_prompt": "高腰五袋直筒，鞋面轻微堆折"},
+        {"id": "WA_BOTTOM_PLEATS", "name": "及膝箱褶裙", "prompt": "固定宽腰头，箱褶在髋下展开，裙摆落在膝线", "short_prompt": "宽腰头、髋下开箱褶，及膝"},
+        {"id": "WA_BOTTOM_WIDE", "name": "及踝阔腿裤", "prompt": "平整腰头，裤腿从髋下垂形成两条宽直线，留足脚踝空量", "short_prompt": "平腰头、髋下宽直，及踝留空量"},
+        {"id": "WA_BOTTOM_COLUMN", "name": "后衩中长直裙", "prompt": "腰头与侧缝连续，衣摆到小腿中段，后中留短开衩", "short_prompt": "连贯侧缝、中长直身、后中短衩"},
+        {"id": "WA_BOTTOM_LAYERS", "name": "高腰双层长裙", "prompt": "内裙及踝，外层略短，两个摆缘可分辨，腰部叠合贴服", "short_prompt": "高腰叠合、内长外短，双层摆缘"}
+      ]
+    },
+    {
+      "id": "wa_bottom_fabric",
+      "name": "下装面料",
+      "group": "下装",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "parent_variable": "wa_bottom",
+      "options": [
+        {"id": "WA_BOTTOM_FABRIC_POPLIN", "name": "微挺哑光府绸", "prompt": "细密平滑的哑光织面，轻度挺括，活动折线利落", "short_prompt": "微挺哑光府绸"},
+        {"id": "WA_BOTTOM_FABRIC_LINEN", "name": "水洗亚麻与软折", "prompt": "轻薄哑光，可见纱节和洗后软折，顺重力下垂", "short_prompt": "水洗亚麻与软折"},
+        {"id": "WA_BOTTOM_FABRIC_KNIT", "name": "有弹性的细罗纹针织", "prompt": "细密平行的纵向针路，接触皮肤的部位有柔和的形变与回弹", "short_prompt": "有弹性的细罗纹针织"},
+        {"id": "WA_BOTTOM_FABRIC_WOOL", "name": "哑光精纺西装呢", "prompt": "细密哑光织面，中等挺度，折线与肩缝清楚", "short_prompt": "哑光精纺西装呢"},
+        {"id": "WA_BOTTOM_FABRIC_SATIN", "name": "柔垂缎面与连续亮带", "prompt": "表面光滑柔垂，布料折面形成连续亮带", "short_prompt": "柔垂缎面与连续亮带"},
+        {"id": "WA_BOTTOM_FABRIC_VELVET", "name": "短绒天鹅绒", "prompt": "短绒随绒向变亮变暗，暗部仍有纤维感", "short_prompt": "短绒天鹅绒"},
+        {"id": "WA_BOTTOM_FABRIC_LEATHER", "name": "低亮粒纹皮革", "prompt": "中厚粒纹皮革外观，折弯有短压纹，低而宽的高光", "short_prompt": "低亮粒纹皮革"},
+        {"id": "WA_BOTTOM_FABRIC_PATENT", "name": "光滑漆面皮革", "prompt": "漆面弧边产生边缘清晰的亮带，沿用现有照明关系", "short_prompt": "光滑漆面皮革"},
+        {"id": "WA_BOTTOM_FABRIC_CHIFFON", "name": "半透柔垂雪纺", "prompt": "轻薄半透，叠层颜色较深，保留已有内衬和遮挡", "short_prompt": "半透柔垂雪纺，保留内衬"},
+        {"id": "WA_BOTTOM_FABRIC_LACE", "name": "镂空花纹蕾丝", "prompt": "连续花纹镂空，保留已有内衬和遮挡", "short_prompt": "镂空花纹蕾丝，保留内衬"},
+        {"id": "WA_BOTTOM_FABRIC_GAZAR", "name": "轻挺纱质与离身折面", "prompt": "织物轻而硬挺，可支持离身折面，衣缘稳定", "short_prompt": "轻挺纱质与离身折面"},
+        {"id": "WA_BOTTOM_FABRIC_PILE", "name": "长毛仿皮草", "prompt": "长绒束下垂，接触区压绒，外缘自然散开", "short_prompt": "长毛仿皮草，自然垂绒及接触压绒"},
+        {"id": "WA_BOTTOM_FABRIC_DENIM", "name": "厚实斜纹牛仔布", "prompt": "厚实斜纹可辨，缝线略凸，屈折处留一定折量", "short_prompt": "厚实斜纹牛仔布"},
+        {"id": "WA_BOTTOM_FABRIC_TWILL", "name": "哑光工装斜纹", "prompt": "中厚不透、细斜纹清楚，折角有支撑", "short_prompt": "哑光工装斜纹"}
+      ]
+    },
+    {
+      "id": "wa_bottom_color",
+      "name": "下装固有色",
+      "group": "下装",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "parent_variable": "wa_bottom",
+      "options": [
+        {"id": "WA_BOTTOM_COLOR_IVORY", "name": "象牙白", "prompt": "该衣件的固有色为象牙白", "short_prompt": "象牙白"},
+        {"id": "WA_BOTTOM_COLOR_BLACK", "name": "炭黑", "prompt": "该衣件的固有色为炭黑", "short_prompt": "炭黑"},
+        {"id": "WA_BOTTOM_COLOR_SLATE", "name": "灰蓝", "prompt": "该衣件的固有色为灰蓝", "short_prompt": "灰蓝"},
+        {"id": "WA_BOTTOM_COLOR_SAND", "name": "浅沙色", "prompt": "该衣件的固有色为浅沙色", "short_prompt": "浅沙色"},
+        {"id": "WA_BOTTOM_COLOR_EMERALD", "name": "墨绿色", "prompt": "该衣件的固有色为墨绿色", "short_prompt": "墨绿色"},
+        {"id": "WA_BOTTOM_COLOR_WINE", "name": "深酒红", "prompt": "该衣件的固有色为深酒红", "short_prompt": "深酒红"},
+        {"id": "WA_BOTTOM_COLOR_LILAC", "name": "灰薰衣草紫", "prompt": "该衣件的固有色为灰薰衣草紫", "short_prompt": "灰薰衣草紫"},
+        {"id": "WA_BOTTOM_COLOR_INDIGO", "name": "靛蓝", "prompt": "该衣件的固有色为靛蓝", "short_prompt": "靛蓝"},
+        {"id": "WA_BOTTOM_COLOR_WHITE", "name": "中性白", "prompt": "该衣件的固有色为中性白", "short_prompt": "中性白"},
+        {"id": "WA_BOTTOM_COLOR_ROSE", "name": "低饱和玫红", "prompt": "该衣件的固有色为低饱和玫红", "short_prompt": "低饱和玫红"},
+        {"id": "WA_BOTTOM_COLOR_BROWN", "name": "可可棕", "prompt": "该衣件的固有色为可可棕", "short_prompt": "可可棕"},
+        {"id": "WA_BOTTOM_COLOR_SILVER", "name": "银灰", "prompt": "该衣件的固有色为银灰", "short_prompt": "银灰"}
+      ]
+    },
+    {
+      "id": "wa_bottom_trim",
+      "name": "下装纹样与细节",
+      "group": "下装",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "自定义可说明扣合、开衩、接缝或色区位置。",
+      "parent_variable": "wa_bottom",
+      "options": [
+        {"id": "WA_BOTTOM_TRIM_PLAIN", "name": "素面", "prompt": "该衣件使用无图案素面，不额外添加标记", "short_prompt": "素面"},
+        {"id": "WA_BOTTOM_TRIM_STRIPE", "name": "等距细条纹", "prompt": "条纹只出现在此衣件，顺裁片和接缝自然转折", "short_prompt": "等距细条纹"},
+        {"id": "WA_BOTTOM_TRIM_CHECK", "name": "低对比小格纹", "prompt": "格纹顺经纬排列，接缝有对应的对位或转折", "short_prompt": "低对比小格纹"},
+        {"id": "WA_BOTTOM_TRIM_PIPING", "name": "现有衣缘窄包边", "prompt": "沿此衣件的现有边缘作窄包边，在裁片末端收止", "short_prompt": "现有衣缘窄包边"},
+        {"id": "WA_BOTTOM_TRIM_CUFF", "name": "双层袖口", "prompt": "保留两圈袖口及各自接缝，沿腕部明确收止", "short_prompt": "双层袖口"},
+        {"id": "WA_BOTTOM_TRIM_EMBROIDER", "name": "衣缘局部线绣", "prompt": "短针纹样局限于此衣件的边缘，随折面转向", "short_prompt": "衣缘局部线绣"},
+        {"id": "WA_BOTTOM_TRIM_TONE", "name": "领边与袖口双色拼接", "prompt": "辅色仅落到领边与袖口，衣身沿用主固有色", "short_prompt": "领边与袖口双色拼接"}
+      ]
+    },
+    {
+      "id": "wa_outer",
+      "name": "外搭款式",
+      "group": "外搭",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "外搭在已选衣装之外，可单独去除。",
+      "options": [
+        {"id": "WA_OUTER_NONE", "name": "明确不穿外搭", "prompt": "省去外搭衣层，保留已指定的内层", "short_prompt": "无外搭，保留内层"},
+        {"id": "WA_OUTER_BLAZER", "name": "单排扣西装", "prompt": "外穿平驳领单排扣西装，肩线清楚，腕部袖口盖住内层侧边", "short_prompt": "外穿平驳领单排扣，腕袖覆内层边缘"},
+        {"id": "WA_OUTER_CARDI", "name": "开襟针织外套", "prompt": "外穿开襟针织，前襟自然分开，露出上装正面", "short_prompt": "开襟针织外套，露出上装正面"},
+        {"id": "WA_OUTER_UTILITY", "name": "工装短夹克", "prompt": "外穿方肩短夹克，前中拉链打开，成对贴袋止于腰臀之间", "short_prompt": "外穿方肩短夹克，开拉链、成对贴袋"},
+        {"id": "WA_OUTER_BIKER", "name": "斜襟机车夹克", "prompt": "外穿斜襟拉链机车夹克，领尖外翻，衣长止于髋上", "short_prompt": "外穿翻领斜拉链夹克，髋上长度"},
+        {"id": "WA_OUTER_SHAWL", "name": "双肩半披肩", "prompt": "半披肩自背部覆双肩外侧，前中开敞，露出内层领口和腰线", "short_prompt": "双肩开敞半披，露内层领口与腰线"},
+        {"id": "WA_OUTER_TAILCOAT", "name": "燕尾外套", "prompt": "外穿前短后长外套，背部双衣尾分开，前襟遮挡内层边缘", "short_prompt": "外穿前短后长燕尾，双尾分开"},
+        {"id": "WA_OUTER_CAPE", "name": "颈前扣合短斗篷", "prompt": "颈前扣合，披布覆肩至上臂，开口露出内层衣身", "short_prompt": "颈前扣合短斗篷，覆肩至上臂，露内层"}
+      ]
+    },
+    {
+      "id": "wa_outer_fabric",
+      "name": "外搭面料",
+      "group": "外搭",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "parent_variable": "wa_outer",
+      "options": [
+        {"id": "WA_OUTER_FABRIC_POPLIN", "name": "微挺哑光府绸", "prompt": "细密平滑的哑光织面，轻度挺括，活动折线利落", "short_prompt": "微挺哑光府绸"},
+        {"id": "WA_OUTER_FABRIC_LINEN", "name": "水洗亚麻与软折", "prompt": "轻薄哑光，可见纱节和洗后软折，顺重力下垂", "short_prompt": "水洗亚麻与软折"},
+        {"id": "WA_OUTER_FABRIC_KNIT", "name": "有弹性的细罗纹针织", "prompt": "细密平行的纵向针路，接触皮肤的部位有柔和的形变与回弹", "short_prompt": "有弹性的细罗纹针织"},
+        {"id": "WA_OUTER_FABRIC_WOOL", "name": "哑光精纺西装呢", "prompt": "细密哑光织面，中等挺度，折线与肩缝清楚", "short_prompt": "哑光精纺西装呢"},
+        {"id": "WA_OUTER_FABRIC_SATIN", "name": "柔垂缎面与连续亮带", "prompt": "表面光滑柔垂，布料折面形成连续亮带", "short_prompt": "柔垂缎面与连续亮带"},
+        {"id": "WA_OUTER_FABRIC_VELVET", "name": "短绒天鹅绒", "prompt": "短绒随绒向变亮变暗，暗部仍有纤维感", "short_prompt": "短绒天鹅绒"},
+        {"id": "WA_OUTER_FABRIC_LEATHER", "name": "低亮粒纹皮革", "prompt": "中厚粒纹皮革外观，折弯有短压纹，低而宽的高光", "short_prompt": "低亮粒纹皮革"},
+        {"id": "WA_OUTER_FABRIC_PATENT", "name": "光滑漆面皮革", "prompt": "漆面弧边产生边缘清晰的亮带，沿用现有照明关系", "short_prompt": "光滑漆面皮革"},
+        {"id": "WA_OUTER_FABRIC_CHIFFON", "name": "半透柔垂雪纺", "prompt": "轻薄半透，叠层颜色较深，保留已有内衬和遮挡", "short_prompt": "半透柔垂雪纺，保留内衬"},
+        {"id": "WA_OUTER_FABRIC_LACE", "name": "镂空花纹蕾丝", "prompt": "连续花纹镂空，保留已有内衬和遮挡", "short_prompt": "镂空花纹蕾丝，保留内衬"},
+        {"id": "WA_OUTER_FABRIC_GAZAR", "name": "轻挺纱质与离身折面", "prompt": "织物轻而硬挺，可支持离身折面，衣缘稳定", "short_prompt": "轻挺纱质与离身折面"},
+        {"id": "WA_OUTER_FABRIC_PILE", "name": "长毛仿皮草", "prompt": "长绒束下垂，接触区压绒，外缘自然散开", "short_prompt": "长毛仿皮草，自然垂绒及接触压绒"},
+        {"id": "WA_OUTER_FABRIC_DENIM", "name": "厚实斜纹牛仔布", "prompt": "厚实斜纹可辨，缝线略凸，屈折处留一定折量", "short_prompt": "厚实斜纹牛仔布"},
+        {"id": "WA_OUTER_FABRIC_TWILL", "name": "哑光工装斜纹", "prompt": "中厚不透、细斜纹清楚，折角有支撑", "short_prompt": "哑光工装斜纹"}
+      ]
+    },
+    {
+      "id": "wa_outer_color",
+      "name": "外搭固有色",
+      "group": "外搭",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "parent_variable": "wa_outer",
+      "options": [
+        {"id": "WA_OUTER_COLOR_IVORY", "name": "象牙白", "prompt": "该衣件的固有色为象牙白", "short_prompt": "象牙白"},
+        {"id": "WA_OUTER_COLOR_BLACK", "name": "炭黑", "prompt": "该衣件的固有色为炭黑", "short_prompt": "炭黑"},
+        {"id": "WA_OUTER_COLOR_SLATE", "name": "灰蓝", "prompt": "该衣件的固有色为灰蓝", "short_prompt": "灰蓝"},
+        {"id": "WA_OUTER_COLOR_SAND", "name": "浅沙色", "prompt": "该衣件的固有色为浅沙色", "short_prompt": "浅沙色"},
+        {"id": "WA_OUTER_COLOR_EMERALD", "name": "墨绿色", "prompt": "该衣件的固有色为墨绿色", "short_prompt": "墨绿色"},
+        {"id": "WA_OUTER_COLOR_WINE", "name": "深酒红", "prompt": "该衣件的固有色为深酒红", "short_prompt": "深酒红"},
+        {"id": "WA_OUTER_COLOR_LILAC", "name": "灰薰衣草紫", "prompt": "该衣件的固有色为灰薰衣草紫", "short_prompt": "灰薰衣草紫"},
+        {"id": "WA_OUTER_COLOR_INDIGO", "name": "靛蓝", "prompt": "该衣件的固有色为靛蓝", "short_prompt": "靛蓝"},
+        {"id": "WA_OUTER_COLOR_WHITE", "name": "中性白", "prompt": "该衣件的固有色为中性白", "short_prompt": "中性白"},
+        {"id": "WA_OUTER_COLOR_ROSE", "name": "低饱和玫红", "prompt": "该衣件的固有色为低饱和玫红", "short_prompt": "低饱和玫红"},
+        {"id": "WA_OUTER_COLOR_BROWN", "name": "可可棕", "prompt": "该衣件的固有色为可可棕", "short_prompt": "可可棕"},
+        {"id": "WA_OUTER_COLOR_SILVER", "name": "银灰", "prompt": "该衣件的固有色为银灰", "short_prompt": "银灰"}
+      ]
+    },
+    {
+      "id": "wa_outer_trim",
+      "name": "外搭纹样与细节",
+      "group": "外搭",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "自定义可说明扣合、开衩、接缝或色区位置。",
+      "parent_variable": "wa_outer",
+      "options": [
+        {"id": "WA_OUTER_TRIM_PLAIN", "name": "素面", "prompt": "该衣件使用无图案素面，不额外添加标记", "short_prompt": "素面"},
+        {"id": "WA_OUTER_TRIM_STRIPE", "name": "等距细条纹", "prompt": "条纹只出现在此衣件，顺裁片和接缝自然转折", "short_prompt": "等距细条纹"},
+        {"id": "WA_OUTER_TRIM_CHECK", "name": "低对比小格纹", "prompt": "格纹顺经纬排列，接缝有对应的对位或转折", "short_prompt": "低对比小格纹"},
+        {"id": "WA_OUTER_TRIM_PIPING", "name": "现有衣缘窄包边", "prompt": "沿此衣件的现有边缘作窄包边，在裁片末端收止", "short_prompt": "现有衣缘窄包边"},
+        {"id": "WA_OUTER_TRIM_CUFF", "name": "双层袖口", "prompt": "保留两圈袖口及各自接缝，沿腕部明确收止", "short_prompt": "双层袖口"},
+        {"id": "WA_OUTER_TRIM_EMBROIDER", "name": "衣缘局部线绣", "prompt": "短针纹样局限于此衣件的边缘，随折面转向", "short_prompt": "衣缘局部线绣"},
+        {"id": "WA_OUTER_TRIM_TONE", "name": "领边与袖口双色拼接", "prompt": "辅色仅落到领边与袖口，衣身沿用主固有色", "short_prompt": "领边与袖口双色拼接"}
+      ]
+    },
+    {
+      "id": "wa_inner",
+      "name": "可见打底",
+      "group": "内层、鞋袜与配件",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "options": [
+        {"id": "WA_INNER_NONE", "name": "明确去除", "prompt": "去除可见打底这一项，其他已确认的衣装细节照常呈现", "short_prompt": "去除可见打底"},
+        {"id": "WA_INNER_LINING", "name": "遮挡内衬", "prompt": "内衬在主衣内侧，沿原边缘收止", "short_prompt": "按原边缘收止的遮挡内衬"},
+        {"id": "WA_INNER_TEE", "name": "白色薄打底", "prompt": "只在领口与开襟内露出少量中性白打底", "short_prompt": "领口与开襟少量露出白打底"}
+      ]
+    },
+    {
+      "id": "wa_shoes",
+      "name": "鞋履",
+      "group": "内层、鞋袜与配件",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "options": [
+        {"id": "WA_SHOES_NONE", "name": "明确去除", "prompt": "去除鞋履这一项，其他已确认的衣装细节照常呈现", "short_prompt": "去除鞋履"},
+        {"id": "WA_SHOES_LOAFERS", "name": "一双黑色便士乐福鞋", "prompt": "双足各一只黑色便士乐福鞋，横带贴近脚背", "short_prompt": "一双黑色便士乐福鞋"},
+        {"id": "WA_SHOES_SNEAKERS", "name": "一双米白低帮鞋", "prompt": "双足各一只米白低帮鞋，鞋口位于踝下", "short_prompt": "一双米白低帮鞋"},
+        {"id": "WA_SHOES_PUMPS", "name": "一双细跟尖头鞋", "prompt": "双足各一只低亮度细跟尖头鞋，脚背可见", "short_prompt": "一双细跟尖头鞋"},
+        {"id": "WA_SHOES_BOOTS", "name": "一双黑色短踝靴", "prompt": "双足各一只黑色踝靴，靴筒止于踝上", "short_prompt": "一双黑色短踝靴"},
+        {"id": "WA_SHOES_MARY", "name": "一双单搭带玛丽珍鞋", "prompt": "双足各一只低跟圆头鞋，每只脚背有一根搭带", "short_prompt": "一双单搭带玛丽珍鞋"}
+      ]
+    },
+    {
+      "id": "wa_socks",
+      "name": "袜类",
+      "group": "内层、鞋袜与配件",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "options": [
+        {"id": "WA_SOCKS_NONE", "name": "明确去除", "prompt": "去除袜类这一项，其他已确认的衣装细节照常呈现", "short_prompt": "去除袜类"},
+        {"id": "WA_SOCKS_CREW", "name": "一双罗纹中筒袜", "prompt": "左右各一只罗纹中筒袜，在小腿下段同高收口", "short_prompt": "一双罗纹中筒袜"},
+        {"id": "WA_SOCKS_SHEER", "name": "薄透连裤袜", "prompt": "连裤袜沿腿面贴合，透过袜层保留原肤色", "short_prompt": "薄透连裤袜，保留原肤色"}
+      ]
+    },
+    {
+      "id": "wa_ear",
+      "name": "耳饰",
+      "group": "内层、鞋袜与配件",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "options": [
+        {"id": "WA_EAR_NONE", "name": "明确去除", "prompt": "去除耳饰这一项，其他已确认的衣装细节照常呈现", "short_prompt": "去除耳饰"},
+        {"id": "WA_EAR_STUDS", "name": "左右耳垂各一枚银圆耳钉", "prompt": "左右耳垂各一枚银色小圆耳钉，贴住耳垂", "short_prompt": "左右耳垂各一枚银圆耳钉"},
+        {"id": "WA_EAR_HOOPS", "name": "左右耳垂各一只小圈耳环", "prompt": "左右耳垂各一只小圈耳环，圈面有局部金属反光", "short_prompt": "左右耳垂各一只小圈耳环"}
+      ]
+    },
+    {
+      "id": "wa_neck",
+      "name": "颈饰",
+      "group": "内层、鞋袜与配件",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "options": [
+        {"id": "WA_NECK_NONE", "name": "明确去除", "prompt": "去除颈饰这一项，其他已确认的衣装细节照常呈现", "short_prompt": "去除颈饰"},
+        {"id": "WA_NECK_PEARL", "name": "颈根与锁骨各一圈的双层白珍珠项链", "prompt": "一条双层白珍珠项链，两圈分别落在颈根和锁骨线上，前侧可见，后侧贴颈", "short_prompt": "颈根与锁骨各一圈的双层白珍珠项链"},
+        {"id": "WA_NECK_CHAIN", "name": "颈根一根细银链", "prompt": "一根细银链贴住颈根下缘，随锁骨弧度落位", "short_prompt": "颈根一根细银链"},
+        {"id": "WA_NECK_RIBBON", "name": "颈前单结缎带", "prompt": "缎带贴颈，颈前是一个单扁结", "short_prompt": "颈前单结缎带"}
+      ]
+    },
+    {
+      "id": "wa_chest",
+      "name": "胸针",
+      "group": "内层、鞋袜与配件",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "options": [
+        {"id": "WA_CHEST_NONE", "name": "明确去除", "prompt": "去除胸针这一项，其他已确认的衣装细节照常呈现", "short_prompt": "去除胸针"},
+        {"id": "WA_CHEST_ROUND", "name": "主体左胸一枚圆胸针", "prompt": "主体左胸襟固定一枚金属圆胸针，针座与布面贴合", "short_prompt": "主体左胸一枚圆胸针"},
+        {"id": "WA_CHEST_GLAZE", "name": "主体左胸一枚浅色瓷釉饰件", "prompt": "主体左胸固定一枚浅色瓷釉饰件，亮斑局限于釉表", "short_prompt": "主体左胸一枚浅色瓷釉饰件"}
+      ]
+    },
+    {
+      "id": "wa_waist",
+      "name": "腰饰",
+      "group": "内层、鞋袜与配件",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "options": [
+        {"id": "WA_WAIST_NONE", "name": "明确去除", "prompt": "去除腰饰这一项，其他已确认的衣装细节照常呈现", "short_prompt": "去除腰饰"},
+        {"id": "WA_WAIST_BELT", "name": "下装腰头一根正前单扣窄皮带", "prompt": "窄皮带绕外侧下装腰头，正前一枚带扣", "short_prompt": "下装腰头一根正前单扣窄皮带"},
+        {"id": "WA_WAIST_SASH", "name": "外侧腰线单条束带，左腰一结", "prompt": "织物束带绕外侧腰线，单结落在主体左腰", "short_prompt": "外侧腰线单条束带，左腰一结"}
+      ]
+    },
+    {
+      "id": "wa_hand",
+      "name": "手部饰件",
+      "group": "内层、鞋袜与配件",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "options": [
+        {"id": "WA_HAND_NONE", "name": "明确去除", "prompt": "去除手部饰件这一项，其他已确认的衣装细节照常呈现", "short_prompt": "去除手部饰件"},
+        {"id": "WA_HAND_GLOVES", "name": "一对齐腕哑光手套", "prompt": "左右手各一只哑光短手套，止于腕部", "short_prompt": "一对齐腕哑光手套"},
+        {"id": "WA_HAND_RING", "name": "主体右手食指一枚素圈银戒", "prompt": "主体右手食指根部一枚素圈银戒，按当前手势遮挡", "short_prompt": "主体右手食指一枚素圈银戒"}
+      ]
+    },
+    {
+      "id": "wa_prop",
+      "name": "随身道具",
+      "group": "内层、鞋袜与配件",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "options": [
+        {"id": "WA_PROP_NONE", "name": "明确去除", "prompt": "去除随身道具这一项，其他已确认的衣装细节照常呈现", "short_prompt": "去除随身道具"},
+        {"id": "WA_PROP_FOLDING_FAN", "name": "一把有扇骨及弧边的折叠扇，沿用开合与持握", "prompt": "一把可见扇骨和弧边的折叠扇，开合程度和持握依当前安排", "short_prompt": "一把有扇骨及弧边的折叠扇，沿用开合与持握"},
+        {"id": "WA_PROP_BAG", "name": "一只单短带翻盖包，沿用携带方式", "prompt": "一只小型翻盖包，有一根短带，按既定方式携带", "short_prompt": "一只单短带翻盖包，沿用携带方式"}
+      ]
+    },
+    {
+      "id": "wa_headpiece",
+      "name": "发饰实体",
+      "group": "内层、鞋袜与配件",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "options": [
+        {"id": "WA_HEADPIECE_NONE", "name": "明确去除", "prompt": "去除发饰实体这一项，其他已确认的衣装细节照常呈现", "short_prompt": "去除发饰实体"},
+        {"id": "WA_HEADPIECE_CLIP", "name": "一枚叶形金属发饰，固定点沿用妆发", "prompt": "一枚细叶形金属发饰，其固定点依当前已确认的妆发设定", "short_prompt": "一枚叶形金属发饰，固定点沿用妆发"},
+        {"id": "WA_HEADPIECE_BOW", "name": "一枚哑光织物蝴蝶结，固定点沿用妆发", "prompt": "一枚哑光织物蝴蝶结，其固定点依当前已确认的妆发设定", "short_prompt": "一枚哑光织物蝴蝶结，固定点沿用妆发"}
+      ]
+    },
+    {
+      "id": "wa_reference",
+      "name": "角色衣装保真",
+      "group": "参考与保留",
+      "selection_type": "single",
+      "required": false,
+      "allow_custom": true,
+      "control_content": "在工作台勾选服装拆解参考，或用画面配方写明当前角色的衣装事实。",
+      "options": [
+        {"id": "WA_REFERENCE_MATCH", "name": "还原已确认衣装", "prompt": "以本次明确指定的服装参考或配方为准，保留裁片轮廓、层次、扣合、饰件数量与原位及随身道具形制，只改已选字段", "short_prompt": "保留已确认的衣装形制、饰件数量原位和道具形制，仅改已选字段"},
+        {"id": "WA_REFERENCE_REAL", "name": "衣装写实材质转译", "prompt": "以本次确认的衣装为准，保留轮廓、层次、接缝、饰件数量和原位。写实材质转译仅作用于选中的面料，其他明确选中的字段分别作用于所指部位", "short_prompt": "保留指定轮廓、层次、接缝、饰件数量及原位，按所选面料写实化"}
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "id": "WA_P_CITY",
+      "name": "极简通勤",
+      "category": "日常与街头",
+      "core_combination": "象牙白尖领衬衫、炭黑直筒西裤、单排扣西装",
+      "recommended_usage": "中全身职业写真",
+      "technical_notes": "肩线与裤线同框。外搭可单换开襟针织。",
+      "selections": {
+        "wa_top": "WA_TOP_SHIRT",
+        "wa_top_fabric": "WA_TOP_FABRIC_POPLIN",
+        "wa_top_color": "WA_TOP_COLOR_IVORY",
+        "wa_bottom": "WA_BOTTOM_TAILORED",
+        "wa_bottom_fabric": "WA_BOTTOM_FABRIC_WOOL",
+        "wa_bottom_color": "WA_BOTTOM_COLOR_BLACK",
+        "wa_outer": "WA_OUTER_BLAZER",
+        "wa_outer_fabric": "WA_OUTER_FABRIC_WOOL",
+        "wa_outer_color": "WA_OUTER_COLOR_SLATE",
+        "wa_ear": "WA_EAR_STUDS",
+        "wa_shoes": "WA_SHOES_LOAFERS"
+      },
+      "custom_values": {}
+    },
+    {
+      "id": "WA_P_KNIT",
+      "name": "柔软针织便装",
+      "category": "日常与街头",
+      "core_combination": "灰蓝罗纹针织衫、靛蓝直筒牛仔和米白低帮鞋",
+      "recommended_usage": "窗边、住宅或街边生活照",
+      "technical_notes": "保留针路与裤脚折量。可只换针织固有色。",
+      "selections": {
+        "wa_top": "WA_TOP_KNIT",
+        "wa_top_fabric": "WA_TOP_FABRIC_KNIT",
+        "wa_top_color": "WA_TOP_COLOR_SLATE",
+        "wa_bottom": "WA_BOTTOM_DENIM",
+        "wa_bottom_fabric": "WA_BOTTOM_FABRIC_DENIM",
+        "wa_bottom_color": "WA_BOTTOM_COLOR_INDIGO",
+        "wa_shoes": "WA_SHOES_SNEAKERS",
+        "wa_ear": "WA_EAR_STUDS"
+      },
+      "custom_values": {}
+    },
+    {
+      "id": "WA_P_STREET",
+      "name": "街头工装叠穿",
+      "category": "日常与街头",
+      "core_combination": "箱形 T 恤、短工装夹克、阔腿裤与翻盖包",
+      "recommended_usage": "建筑边缘和城市纪实",
+      "technical_notes": "夹克开襟露出内层。包可单独去除。",
+      "selections": {
+        "wa_top": "WA_TOP_TEE",
+        "wa_top_fabric": "WA_TOP_FABRIC_POPLIN",
+        "wa_top_color": "WA_TOP_COLOR_IVORY",
+        "wa_bottom": "WA_BOTTOM_WIDE",
+        "wa_bottom_fabric": "WA_BOTTOM_FABRIC_TWILL",
+        "wa_bottom_color": "WA_BOTTOM_COLOR_BLACK",
+        "wa_outer": "WA_OUTER_UTILITY",
+        "wa_outer_fabric": "WA_OUTER_FABRIC_TWILL",
+        "wa_outer_color": "WA_OUTER_COLOR_SLATE",
+        "wa_prop": "WA_PROP_BAG",
+        "wa_shoes": "WA_SHOES_SNEAKERS"
+      },
+      "custom_values": {}
+    },
+    {
+      "id": "WA_P_COAST",
+      "name": "水洗麻海岸便装",
+      "category": "日常与街头",
+      "core_combination": "浅沙阔裤配中性白方领背心",
+      "recommended_usage": "海岸、公园等成人户外写真",
+      "technical_notes": "观察裤脚的空量和织物软折。背心可换成同色衬衫。",
+      "selections": {
+        "wa_top": "WA_TOP_SHELL",
+        "wa_top_fabric": "WA_TOP_FABRIC_POPLIN",
+        "wa_top_color": "WA_TOP_COLOR_WHITE",
+        "wa_bottom": "WA_BOTTOM_WIDE",
+        "wa_bottom_fabric": "WA_BOTTOM_FABRIC_LINEN",
+        "wa_bottom_color": "WA_BOTTOM_COLOR_SAND",
+        "wa_shoes": "WA_SHOES_SNEAKERS"
+      },
+      "custom_values": {}
+    },
+    {
+      "id": "WA_P_SATIN",
+      "name": "墨绿缎面与双层珍珠",
+      "category": "棚拍与礼服",
+      "core_combination": "墨绿方领收腰长裙配颈根和锁骨双层珍珠",
+      "recommended_usage": "成人礼服棚拍或宴会人像",
+      "technical_notes": "保留领口和腰缝。裙料可换短绒，也可加浅色半披肩。",
+      "selections": {
+        "wa_dress": "WA_DRESS_NIPPED",
+        "wa_dress_fabric": "WA_DRESS_FABRIC_SATIN",
+        "wa_dress_color": "WA_DRESS_COLOR_EMERALD",
+        "wa_neck": "WA_NECK_PEARL",
+        "wa_shoes": "WA_SHOES_PUMPS"
+      },
+      "custom_values": {}
+    },
+    {
+      "id": "WA_P_BIAS",
+      "name": "斜裁缎面晚装",
+      "category": "棚拍与礼服",
+      "core_combination": "酒红斜裁长裙垂线配颈根一根细银链",
+      "recommended_usage": "极简棚拍和现代宴会写真",
+      "technical_notes": "裙肩带和垂线清楚。颈饰可换成双层珍珠。",
+      "selections": {
+        "wa_dress": "WA_DRESS_BIAS",
+        "wa_dress_fabric": "WA_DRESS_FABRIC_SATIN",
+        "wa_dress_color": "WA_DRESS_COLOR_WINE",
+        "wa_neck": "WA_NECK_CHAIN",
+        "wa_shoes": "WA_SHOES_PUMPS"
+      },
+      "custom_values": {}
+    },
+    {
+      "id": "WA_P_VOLUME",
+      "name": "雕塑折肩",
+      "category": "棚拍与礼服",
+      "core_combination": "象牙白直身礼服，折肩形成离肩体积",
+      "recommended_usage": "全身时装与肩部近景",
+      "technical_notes": "可换硬挺斜纹，观察衣料边缘和原肩宽。",
+      "selections": {
+        "wa_dress": "WA_DRESS_COLUMN",
+        "wa_dress_fabric": "WA_DRESS_FABRIC_GAZAR",
+        "wa_dress_color": "WA_DRESS_COLOR_IVORY",
+        "wa_dress_trim": "WA_DRESS_TRIM_PLAIN",
+        "wa_ear": "WA_EAR_STUDS",
+        "wa_shoes": "WA_SHOES_PUMPS"
+      },
+      "custom_values": {}
+    },
+    {
+      "id": "WA_P_METAL",
+      "name": "粒纹皮革与金属",
+      "category": "棚拍与礼服",
+      "core_combination": "斜襟机车外套、直筒中长裙和细银链",
+      "recommended_usage": "城市夜景或复古闪光写真",
+      "technical_notes": "区别衣襟、拉链和高光。可单换外套为漆面。",
+      "selections": {
+        "wa_top": "WA_TOP_SHELL",
+        "wa_top_color": "WA_TOP_COLOR_SLATE",
+        "wa_bottom": "WA_BOTTOM_COLUMN",
+        "wa_bottom_fabric": "WA_BOTTOM_FABRIC_WOOL",
+        "wa_bottom_color": "WA_BOTTOM_COLOR_BLACK",
+        "wa_outer": "WA_OUTER_BIKER",
+        "wa_outer_fabric": "WA_OUTER_FABRIC_LEATHER",
+        "wa_outer_color": "WA_OUTER_COLOR_BLACK",
+        "wa_neck": "WA_NECK_CHAIN",
+        "wa_shoes": "WA_SHOES_BOOTS"
+      },
+      "custom_values": {}
+    },
+    {
+      "id": "WA_P_RETRO",
+      "name": "复古立领与侧衩",
+      "category": "复古与幻想",
+      "core_combination": "深酒红斜襟立领裙、单侧下摆开衩、银耳钉",
+      "recommended_usage": "都市与室内复古写真",
+      "technical_notes": "检查立领贴合和斜襟止点。可独换缎面材质。",
+      "selections": {
+        "wa_dress": "WA_DRESS_MANDARIN",
+        "wa_dress_fabric": "WA_DRESS_FABRIC_VELVET",
+        "wa_dress_color": "WA_DRESS_COLOR_WINE",
+        "wa_dress_trim": "WA_DRESS_TRIM_PIPING",
+        "wa_ear": "WA_EAR_STUDS",
+        "wa_shoes": "WA_SHOES_PUMPS"
+      },
+      "custom_values": {}
+    },
+    {
+      "id": "WA_P_DARK",
+      "name": "暗黑浪漫",
+      "category": "复古与幻想",
+      "core_combination": "酒红短绒复古长袖礼服、黑色蕾丝披肩和颈前缎带",
+      "recommended_usage": "暗调棚拍与成年幻想造型",
+      "technical_notes": "让双层袖口和薄披边缘可读。颈饰可替换或去除。",
+      "selections": {
+        "wa_dress": "WA_DRESS_ROMANCE",
+        "wa_dress_fabric": "WA_DRESS_FABRIC_VELVET",
+        "wa_dress_color": "WA_DRESS_COLOR_WINE",
+        "wa_dress_trim": "WA_DRESS_TRIM_CUFF",
+        "wa_outer": "WA_OUTER_SHAWL",
+        "wa_outer_fabric": "WA_OUTER_FABRIC_LACE",
+        "wa_outer_color": "WA_OUTER_COLOR_BLACK",
+        "wa_neck": "WA_NECK_RIBBON",
+        "wa_shoes": "WA_SHOES_BOOTS"
+      },
+      "custom_values": {}
+    },
+    {
+      "id": "WA_P_PASTEL",
+      "name": "粉彩哥特",
+      "category": "复古与幻想",
+      "core_combination": "灰紫多层裙、黑色短斗篷和一枚瓷釉胸针",
+      "recommended_usage": "带道具的成年人物主题写真",
+      "technical_notes": "保留裙摆分层，釉面局限在胸针。可换圆形金属胸针。",
+      "selections": {
+        "wa_dress": "WA_DRESS_BOW",
+        "wa_dress_fabric": "WA_DRESS_FABRIC_POPLIN",
+        "wa_dress_color": "WA_DRESS_COLOR_LILAC",
+        "wa_outer": "WA_OUTER_CAPE",
+        "wa_outer_fabric": "WA_OUTER_FABRIC_VELVET",
+        "wa_outer_color": "WA_OUTER_COLOR_BLACK",
+        "wa_chest": "WA_CHEST_GLAZE",
+        "wa_shoes": "WA_SHOES_MARY"
+      },
+      "custom_values": {}
+    },
+    {
+      "id": "WA_P_FANTASY",
+      "name": "古典幻想层搭",
+      "category": "复古与幻想",
+      "core_combination": "V 领交叠上衣、叠摆长裙、腰侧单结和短斗篷",
+      "recommended_usage": "古典幻想原创角色和摄影式概念肖像",
+      "technical_notes": "先区分外披、交襟和腰带。斗篷可换半披肩。",
+      "selections": {
+        "wa_top": "WA_TOP_WRAP",
+        "wa_top_fabric": "WA_TOP_FABRIC_LINEN",
+        "wa_top_color": "WA_TOP_COLOR_IVORY",
+        "wa_bottom": "WA_BOTTOM_LAYERS",
+        "wa_bottom_fabric": "WA_BOTTOM_FABRIC_SATIN",
+        "wa_bottom_color": "WA_BOTTOM_COLOR_EMERALD",
+        "wa_bottom_trim": "WA_BOTTOM_TRIM_EMBROIDER",
+        "wa_outer": "WA_OUTER_CAPE",
+        "wa_outer_fabric": "WA_OUTER_FABRIC_VELVET",
+        "wa_outer_color": "WA_OUTER_COLOR_BROWN",
+        "wa_waist": "WA_WAIST_SASH",
+        "wa_shoes": "WA_SHOES_BOOTS"
+      },
+      "custom_values": {}
+    },
+    {
+      "id": "WA_P_COS",
+      "name": "指定角色忠实还原",
+      "category": "角色还原",
+      "core_combination": "沿用本次确认的衣装形制、饰件落点和道具形状",
+      "recommended_usage": "已指定服装拆解图或服装事实的角色正片",
+      "technical_notes": "全身检查轮廓，近景检查扣合和饰件数量。可只调整指定衣件。",
+      "selections": {
+        "wa_reference": "WA_REFERENCE_MATCH"
+      },
+      "custom_values": {}
+    },
+    {
+      "id": "WA_P_COS_REAL",
+      "name": "角色服装写实转译",
+      "category": "角色还原",
+      "core_combination": "原角色衣装结构优先，可按件改为实物材质",
+      "recommended_usage": "依据插画制作真人 Cosplay 正片",
+      "technical_notes": "选目标衣件的沿用原设定，再选面料。角色细节来自本次已确认的输入。",
+      "selections": {
+        "wa_reference": "WA_REFERENCE_REAL"
+      },
+      "custom_values": {}
+    }
+  ]
+}

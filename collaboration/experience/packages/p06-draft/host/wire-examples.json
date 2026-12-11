@@ -1,0 +1,6582 @@
+[
+  {
+    "id": "legacy",
+    "schema": "data",
+    "valid": true,
+    "value": {
+      "schemaVersion": 1,
+      "draftId": "draft-A",
+      "scope": {
+        "kind": "single"
+      },
+      "draftRevision": 0,
+      "paragraphs": [
+        {
+          "paragraphId": "p-legacy",
+          "paragraphRevision": 0,
+          "source": {
+            "kind": "unknown"
+          },
+          "originalText": "  原稿\r\n第二行💡  ",
+          "currentText": "  原稿\r\n第二行💡  ",
+          "manuallyEdited": false,
+          "locked": false,
+          "participates": true,
+          "state": "active"
+        }
+      ],
+      "editor": {
+        "mode": "structured"
+      },
+      "clearIntent": false
+    }
+  },
+  {
+    "id": "other",
+    "schema": "data",
+    "valid": true,
+    "value": {
+      "schemaVersion": 1,
+      "draftId": "draft-B",
+      "scope": {
+        "kind": "single"
+      },
+      "draftRevision": 0,
+      "paragraphs": [
+        {
+          "paragraphId": "p-legacy",
+          "paragraphRevision": 0,
+          "source": {
+            "kind": "unknown"
+          },
+          "originalText": "  原稿\r\n第二行💡  ",
+          "currentText": "  原稿\r\n第二行💡  ",
+          "manuallyEdited": false,
+          "locked": false,
+          "participates": true,
+          "state": "active"
+        }
+      ],
+      "editor": {
+        "mode": "structured"
+      },
+      "clearIntent": false
+    }
+  },
+  {
+    "id": "global",
+    "schema": "data",
+    "valid": true,
+    "value": {
+      "schemaVersion": 1,
+      "draftId": "draft-A",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "S",
+        "planRevision": 1
+      },
+      "draftRevision": 0,
+      "paragraphs": [
+        {
+          "paragraphId": "p-legacy",
+          "paragraphRevision": 0,
+          "source": {
+            "kind": "unknown"
+          },
+          "originalText": "  原稿\r\n第二行💡  ",
+          "currentText": "  原稿\r\n第二行💡  ",
+          "manuallyEdited": false,
+          "locked": false,
+          "participates": true,
+          "state": "active"
+        }
+      ],
+      "editor": {
+        "mode": "structured"
+      },
+      "clearIntent": false
+    }
+  },
+  {
+    "id": "shot",
+    "schema": "data",
+    "valid": true,
+    "value": {
+      "schemaVersion": 1,
+      "draftId": "draft-A",
+      "scope": {
+        "kind": "seriesShot",
+        "planId": "S",
+        "planRevision": 1,
+        "shotId": "s2"
+      },
+      "draftRevision": 0,
+      "paragraphs": [
+        {
+          "paragraphId": "p-legacy",
+          "paragraphRevision": 0,
+          "source": {
+            "kind": "unknown"
+          },
+          "originalText": "  原稿\r\n第二行💡  ",
+          "currentText": "  原稿\r\n第二行💡  ",
+          "manuallyEdited": false,
+          "locked": false,
+          "participates": true,
+          "state": "active"
+        }
+      ],
+      "editor": {
+        "mode": "structured"
+      },
+      "clearIntent": false
+    }
+  },
+  {
+    "id": "local",
+    "schema": "data",
+    "valid": true,
+    "value": {
+      "schemaVersion": 1,
+      "draftId": "draft-A",
+      "scope": {
+        "kind": "localEdit",
+        "creationId": "C",
+        "baseAssetId": "B"
+      },
+      "draftRevision": 0,
+      "paragraphs": [
+        {
+          "paragraphId": "p-legacy",
+          "paragraphRevision": 0,
+          "source": {
+            "kind": "unknown"
+          },
+          "originalText": "  原稿\r\n第二行💡  ",
+          "currentText": "  原稿\r\n第二行💡  ",
+          "manuallyEdited": false,
+          "locked": false,
+          "participates": true,
+          "state": "active"
+        }
+      ],
+      "editor": {
+        "mode": "structured"
+      },
+      "clearIntent": false
+    }
+  },
+  {
+    "id": "clear",
+    "schema": "data",
+    "valid": true,
+    "value": {
+      "schemaVersion": 1,
+      "draftId": "draft-A",
+      "scope": {
+        "kind": "single"
+      },
+      "draftRevision": 0,
+      "paragraphs": [],
+      "editor": {
+        "mode": "fullText",
+        "text": "",
+        "baseRevision": 0,
+        "alignment": "unmapped",
+        "participates": false
+      },
+      "clearIntent": true
+    }
+  },
+  {
+    "id": "evidence",
+    "schema": "data",
+    "valid": true,
+    "value": {
+      "draftId": "draft-A",
+      "scope": {
+        "kind": "single"
+      },
+      "draftRevision": 0,
+      "original": {
+        "paragraphs": [
+          {
+            "paragraphId": "p-legacy",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "unknown"
+            },
+            "originalText": "  原稿\r\n第二行💡  ",
+            "currentText": "  原稿\r\n第二行💡  ",
+            "manuallyEdited": false,
+            "locked": false,
+            "participates": false,
+            "state": "active"
+          },
+          {
+            "paragraphId": "p-light",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "professional",
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4,
+              "contributionKey": "layer-A/LH"
+            },
+            "originalText": "柔光",
+            "currentText": "柔光",
+            "manuallyEdited": false,
+            "locked": false,
+            "participates": true,
+            "state": "active"
+          }
+        ],
+        "editor": {
+          "mode": "structured"
+        }
+      },
+      "composed": {
+        "text": "柔光",
+        "lineage": [
+          {
+            "paragraphId": "p-light",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "professional",
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4,
+              "contributionKey": "layer-A/LH"
+            }
+          }
+        ]
+      },
+      "preflight": {
+        "text": "柔光",
+        "images": [
+          {
+            "assetId": "synthetic-asset",
+            "role": "source",
+            "ordinal": 1
+          }
+        ],
+        "previewId": "preview-A",
+        "inputDigest": "abababababababababababababababababababababababababababababababab",
+        "route": "fixture",
+        "inputs": {
+          "panelPrompt": false,
+          "recipe": false,
+          "extraPrompt": false,
+          "sourceImages": true,
+          "identityImages": false,
+          "sourceVersions": [
+            {
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4
+            }
+          ],
+          "orderedAssets": [
+            {
+              "ordinal": 1,
+              "assetId": "synthetic-asset",
+              "role": "source",
+              "bytesSha256": "afafafafafafafafafafafafafafafafafafafafafafafafafafafafafafafaf"
+            }
+          ],
+          "evidenceDigest": "acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac"
+        }
+      },
+      "frozen": {
+        "text": "柔光",
+        "images": [
+          {
+            "assetId": "synthetic-asset",
+            "role": "source",
+            "ordinal": 1
+          }
+        ],
+        "origin": {
+          "draftId": "draft-A",
+          "scope": {
+            "kind": "single"
+          },
+          "draftRevision": 0
+        },
+        "jobId": "job-A",
+        "route": "fixture",
+        "inputDigest": "abababababababababababababababababababababababababababababababab",
+        "lineage": [
+          {
+            "paragraphId": "p-light",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "professional",
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4,
+              "contributionKey": "layer-A/LH"
+            }
+          }
+        ],
+        "inputs": {
+          "panelPrompt": false,
+          "recipe": false,
+          "extraPrompt": false,
+          "sourceImages": true,
+          "identityImages": false,
+          "sourceVersions": [
+            {
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4
+            }
+          ],
+          "orderedAssets": [
+            {
+              "ordinal": 1,
+              "assetId": "synthetic-asset",
+              "role": "source",
+              "bytesSha256": "afafafafafafafafafafafafafafafafafafafafafafafafafafafafafafafaf"
+            }
+          ],
+          "evidenceDigest": "acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac"
+        }
+      },
+      "sent": {
+        "state": "unknown",
+        "reason": "no-receipt"
+      }
+    }
+  },
+  {
+    "id": "partial",
+    "schema": "data",
+    "valid": true,
+    "value": {
+      "draftId": "draft-A",
+      "scope": {
+        "kind": "single"
+      },
+      "draftRevision": 0,
+      "original": {
+        "paragraphs": [
+          {
+            "paragraphId": "p-legacy",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "unknown"
+            },
+            "originalText": "  原稿\r\n第二行💡  ",
+            "currentText": "  原稿\r\n第二行💡  ",
+            "manuallyEdited": false,
+            "locked": false,
+            "participates": false,
+            "state": "active"
+          },
+          {
+            "paragraphId": "p-light",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "professional",
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4,
+              "contributionKey": "layer-A/LH"
+            },
+            "originalText": "柔光",
+            "currentText": "柔光",
+            "manuallyEdited": false,
+            "locked": false,
+            "participates": true,
+            "state": "active"
+          }
+        ],
+        "editor": {
+          "mode": "structured"
+        }
+      },
+      "composed": {
+        "text": "柔光",
+        "lineage": [
+          {
+            "paragraphId": "p-light",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "professional",
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4,
+              "contributionKey": "layer-A/LH"
+            }
+          }
+        ]
+      },
+      "preflight": {
+        "text": "柔光",
+        "images": [
+          {
+            "assetId": "synthetic-asset",
+            "role": "source",
+            "ordinal": 1
+          }
+        ],
+        "previewId": "preview-A",
+        "inputDigest": "abababababababababababababababababababababababababababababababab",
+        "route": "fixture",
+        "inputs": {
+          "panelPrompt": false,
+          "recipe": false,
+          "extraPrompt": false,
+          "sourceImages": true,
+          "identityImages": false,
+          "sourceVersions": [
+            {
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4
+            }
+          ],
+          "orderedAssets": [
+            {
+              "ordinal": 1,
+              "assetId": "synthetic-asset",
+              "role": "source",
+              "bytesSha256": "afafafafafafafafafafafafafafafafafafafafafafafafafafafafafafafaf"
+            }
+          ],
+          "evidenceDigest": "acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac"
+        }
+      },
+      "frozen": {
+        "text": "柔光",
+        "images": [
+          {
+            "assetId": "synthetic-asset",
+            "role": "source",
+            "ordinal": 1
+          }
+        ],
+        "origin": {
+          "draftId": "draft-A",
+          "scope": {
+            "kind": "single"
+          },
+          "draftRevision": 0
+        },
+        "jobId": "job-A",
+        "route": "fixture",
+        "inputDigest": "abababababababababababababababababababababababababababababababab",
+        "lineage": [
+          {
+            "paragraphId": "p-light",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "professional",
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4,
+              "contributionKey": "layer-A/LH"
+            }
+          }
+        ],
+        "inputs": {
+          "panelPrompt": false,
+          "recipe": false,
+          "extraPrompt": false,
+          "sourceImages": true,
+          "identityImages": false,
+          "sourceVersions": [
+            {
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4
+            }
+          ],
+          "orderedAssets": [
+            {
+              "ordinal": 1,
+              "assetId": "synthetic-asset",
+              "role": "source",
+              "bytesSha256": "afafafafafafafafafafafafafafafafafafafafafafafafafafafafafafafaf"
+            }
+          ],
+          "evidenceDigest": "acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac"
+        }
+      },
+      "sent": {
+        "state": "partial",
+        "proof": {
+          "jobId": "job-A",
+          "channel": "fixture",
+          "attemptId": "t",
+          "receiptId": "r"
+        },
+        "text": null,
+        "images": [
+          {
+            "assetId": "synthetic-asset",
+            "role": "source",
+            "ordinal": 1
+          }
+        ],
+        "imagesComplete": false
+      }
+    }
+  },
+  {
+    "id": "history",
+    "schema": "data",
+    "valid": true,
+    "value": {
+      "draftId": "draft-A",
+      "scope": {
+        "kind": "single"
+      },
+      "draftRevision": 1,
+      "original": {
+        "editor": {
+          "mode": "structured"
+        },
+        "paragraphs": [
+          {
+            "paragraphId": "p-light",
+            "paragraphRevision": 1,
+            "source": {
+              "kind": "professional",
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4,
+              "contributionKey": "layer-A/LH"
+            },
+            "originalText": "柔光",
+            "currentText": "后来手改",
+            "manuallyEdited": true,
+            "locked": false,
+            "participates": true,
+            "state": "active"
+          }
+        ]
+      },
+      "composed": {
+        "text": "后来手改",
+        "lineage": [
+          {
+            "paragraphId": "p-light",
+            "paragraphRevision": 1,
+            "source": {
+              "kind": "professional",
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4,
+              "contributionKey": "layer-A/LH"
+            }
+          }
+        ]
+      },
+      "preflight": {
+        "text": "柔光",
+        "images": [
+          {
+            "assetId": "synthetic-asset",
+            "role": "source",
+            "ordinal": 1
+          }
+        ],
+        "previewId": "preview-A",
+        "inputDigest": "abababababababababababababababababababababababababababababababab",
+        "route": "fixture",
+        "inputs": {
+          "panelPrompt": false,
+          "recipe": false,
+          "extraPrompt": false,
+          "sourceImages": true,
+          "identityImages": false,
+          "sourceVersions": [
+            {
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4
+            }
+          ],
+          "orderedAssets": [
+            {
+              "ordinal": 1,
+              "assetId": "synthetic-asset",
+              "role": "source",
+              "bytesSha256": "afafafafafafafafafafafafafafafafafafafafafafafafafafafafafafafaf"
+            }
+          ],
+          "evidenceDigest": "acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac"
+        }
+      },
+      "frozen": {
+        "text": "柔光",
+        "images": [
+          {
+            "assetId": "synthetic-asset",
+            "role": "source",
+            "ordinal": 1
+          }
+        ],
+        "origin": {
+          "draftId": "draft-A",
+          "scope": {
+            "kind": "single"
+          },
+          "draftRevision": 0
+        },
+        "jobId": "job-A",
+        "route": "fixture",
+        "inputDigest": "abababababababababababababababababababababababababababababababab",
+        "lineage": [
+          {
+            "paragraphId": "p-light",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "professional",
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4,
+              "contributionKey": "layer-A/LH"
+            }
+          }
+        ],
+        "inputs": {
+          "panelPrompt": false,
+          "recipe": false,
+          "extraPrompt": false,
+          "sourceImages": true,
+          "identityImages": false,
+          "sourceVersions": [
+            {
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4
+            }
+          ],
+          "orderedAssets": [
+            {
+              "ordinal": 1,
+              "assetId": "synthetic-asset",
+              "role": "source",
+              "bytesSha256": "afafafafafafafafafafafafafafafafafafafafafafafafafafafafafafafaf"
+            }
+          ],
+          "evidenceDigest": "acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac"
+        }
+      },
+      "sent": {
+        "state": "unknown",
+        "reason": "no-receipt"
+      }
+    }
+  },
+  {
+    "id": "read",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "read",
+      "draftId": "draft-A",
+      "scope": {
+        "kind": "single"
+      }
+    }
+  },
+  {
+    "id": "preview",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "preview",
+      "draftId": "draft-A",
+      "scope": {
+        "kind": "single"
+      },
+      "expectedRevision": 0,
+      "changes": [
+        {
+          "action": "editText",
+          "paragraphId": "p-legacy",
+          "expectedParagraphRevision": 0,
+          "text": "手改"
+        }
+      ]
+    }
+  },
+  {
+    "id": "confirm",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "confirm",
+      "draftId": "draft-A",
+      "scope": {
+        "kind": "single"
+      },
+      "expectedRevision": 0,
+      "operationId": "op-A",
+      "previewId": "pv-A",
+      "previewDigest": "abababababababababababababababababababababababababababababababab"
+    }
+  },
+  {
+    "id": "check",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "check",
+      "draftId": "draft-A",
+      "scope": {
+        "kind": "single"
+      },
+      "operationId": "op-A"
+    }
+  },
+  {
+    "id": "previewUndo",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "previewUndo",
+      "draftId": "draft-A",
+      "scope": {
+        "kind": "single"
+      },
+      "expectedRevision": 1,
+      "originalOperationId": "op-A"
+    }
+  },
+  {
+    "id": "undo",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "undo",
+      "draftId": "draft-A",
+      "scope": {
+        "kind": "single"
+      },
+      "expectedRevision": 1,
+      "originalOperationId": "op-A",
+      "operationId": "op-B",
+      "previewId": "pv-B",
+      "previewDigest": "bcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbc"
+    }
+  },
+  {
+    "id": "readEvidence",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "readEvidence",
+      "jobId": "job-A",
+      "attemptId": "attempt-A",
+      "fields": [
+        "jobIdentity",
+        "attemptIdentity",
+        "frozenText",
+        "sentText",
+        "sentImages"
+      ]
+    }
+  },
+  {
+    "id": "readCurrentEvidence",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "readCurrentEvidence",
+      "draftId": "draft-A",
+      "scope": {
+        "kind": "single"
+      },
+      "expectedRevision": 0
+    }
+  },
+  {
+    "id": "read-reply",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "read",
+      "ok": true,
+      "result": {
+        "schemaVersion": 1,
+        "draftId": "draft-A",
+        "scope": {
+          "kind": "single"
+        },
+        "draftRevision": 0,
+        "paragraphs": [
+          {
+            "paragraphId": "p-legacy",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "unknown"
+            },
+            "originalText": "  原稿\r\n第二行💡  ",
+            "currentText": "  原稿\r\n第二行💡  ",
+            "manuallyEdited": false,
+            "locked": false,
+            "participates": true,
+            "state": "active"
+          }
+        ],
+        "editor": {
+          "mode": "structured"
+        },
+        "clearIntent": false
+      }
+    }
+  },
+  {
+    "id": "confirm-reply",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "confirm",
+      "ok": true,
+      "result": {
+        "draftId": "draft-A",
+        "scope": {
+          "kind": "single"
+        },
+        "kind": "confirm",
+        "baseRevision": 0,
+        "resultRevision": 1,
+        "operationId": "op-A",
+        "effects": [
+          {
+            "target": "paragraph",
+            "paragraphId": "p-legacy",
+            "before": {
+              "paragraphId": "p-legacy",
+              "paragraphRevision": 0,
+              "source": {
+                "kind": "unknown"
+              },
+              "originalText": "  原稿\r\n第二行💡  ",
+              "currentText": "  原稿\r\n第二行💡  ",
+              "manuallyEdited": false,
+              "locked": false,
+              "participates": true,
+              "state": "active"
+            },
+            "after": {
+              "paragraphId": "p-legacy",
+              "paragraphRevision": 1,
+              "source": {
+                "kind": "unknown"
+              },
+              "originalText": "  原稿\r\n第二行💡  ",
+              "currentText": "手改",
+              "manuallyEdited": true,
+              "locked": false,
+              "participates": true,
+              "state": "active"
+            },
+            "status": "ready",
+            "mutationGroupId": "change-group-A",
+            "writeGeneration": 1
+          }
+        ],
+        "requestDigest": "aeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeae"
+      }
+    }
+  },
+  {
+    "id": "undo-reply",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "undo",
+      "ok": true,
+      "result": {
+        "draftId": "draft-A",
+        "scope": {
+          "kind": "single"
+        },
+        "kind": "undo",
+        "baseRevision": 1,
+        "resultRevision": 2,
+        "operationId": "op-B",
+        "effects": [
+          {
+            "target": "paragraph",
+            "paragraphId": "p-legacy",
+            "before": {
+              "paragraphId": "p-legacy",
+              "paragraphRevision": 1,
+              "source": {
+                "kind": "unknown"
+              },
+              "originalText": "  原稿\r\n第二行💡  ",
+              "currentText": "手改",
+              "manuallyEdited": true,
+              "locked": false,
+              "participates": true,
+              "state": "active"
+            },
+            "after": {
+              "paragraphId": "p-legacy",
+              "paragraphRevision": 2,
+              "source": {
+                "kind": "unknown"
+              },
+              "originalText": "  原稿\r\n第二行💡  ",
+              "currentText": "  原稿\r\n第二行💡  ",
+              "manuallyEdited": false,
+              "locked": false,
+              "participates": true,
+              "state": "active"
+            },
+            "status": "ready",
+            "mutationGroupId": "change-group-A",
+            "writeGeneration": 2
+          }
+        ],
+        "originalOperationId": "op-A",
+        "requestDigest": "bebebebebebebebebebebebebebebebebebebebebebebebebebebebebebebebe"
+      }
+    }
+  },
+  {
+    "id": "check-reply",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "check",
+      "ok": true,
+      "result": {
+        "state": "recorded",
+        "receipt": {
+          "draftId": "draft-A",
+          "scope": {
+            "kind": "single"
+          },
+          "kind": "confirm",
+          "baseRevision": 0,
+          "resultRevision": 1,
+          "operationId": "op-A",
+          "effects": [
+            {
+              "target": "paragraph",
+              "paragraphId": "p-legacy",
+              "before": {
+                "paragraphId": "p-legacy",
+                "paragraphRevision": 0,
+                "source": {
+                  "kind": "unknown"
+                },
+                "originalText": "  原稿\r\n第二行💡  ",
+                "currentText": "  原稿\r\n第二行💡  ",
+                "manuallyEdited": false,
+                "locked": false,
+                "participates": true,
+                "state": "active"
+              },
+              "after": {
+                "paragraphId": "p-legacy",
+                "paragraphRevision": 1,
+                "source": {
+                  "kind": "unknown"
+                },
+                "originalText": "  原稿\r\n第二行💡  ",
+                "currentText": "手改",
+                "manuallyEdited": true,
+                "locked": false,
+                "participates": true,
+                "state": "active"
+              },
+              "status": "ready",
+              "mutationGroupId": "change-group-A",
+              "writeGeneration": 1
+            }
+          ],
+          "requestDigest": "aeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeae"
+        }
+      }
+    }
+  },
+  {
+    "id": "preview-reply",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "preview",
+      "ok": true,
+      "result": {
+        "draftId": "draft-A",
+        "scope": {
+          "kind": "single"
+        },
+        "draftRevision": 0,
+        "confirmable": true,
+        "previewId": "pv-A",
+        "previewDigest": "abababababababababababababababababababababababababababababababab",
+        "effects": [
+          {
+            "target": "paragraph",
+            "paragraphId": "p-legacy",
+            "before": {
+              "paragraphId": "p-legacy",
+              "paragraphRevision": 0,
+              "source": {
+                "kind": "unknown"
+              },
+              "originalText": "  原稿\r\n第二行💡  ",
+              "currentText": "  原稿\r\n第二行💡  ",
+              "manuallyEdited": false,
+              "locked": false,
+              "participates": true,
+              "state": "active"
+            },
+            "after": {
+              "paragraphId": "p-legacy",
+              "paragraphRevision": 1,
+              "source": {
+                "kind": "unknown"
+              },
+              "originalText": "  原稿\r\n第二行💡  ",
+              "currentText": "手改",
+              "manuallyEdited": true,
+              "locked": false,
+              "participates": true,
+              "state": "active"
+            },
+            "status": "ready"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "previewUndo-reply",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "previewUndo",
+      "ok": true,
+      "result": {
+        "draftId": "draft-A",
+        "scope": {
+          "kind": "single"
+        },
+        "draftRevision": 1,
+        "confirmable": true,
+        "previewId": "pv-B",
+        "previewDigest": "bcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbc",
+        "effects": [
+          {
+            "target": "paragraph",
+            "paragraphId": "p-legacy",
+            "before": {
+              "paragraphId": "p-legacy",
+              "paragraphRevision": 1,
+              "source": {
+                "kind": "unknown"
+              },
+              "originalText": "  原稿\r\n第二行💡  ",
+              "currentText": "手改",
+              "manuallyEdited": true,
+              "locked": false,
+              "participates": true,
+              "state": "active"
+            },
+            "after": {
+              "paragraphId": "p-legacy",
+              "paragraphRevision": 2,
+              "source": {
+                "kind": "unknown"
+              },
+              "originalText": "  原稿\r\n第二行💡  ",
+              "currentText": "  原稿\r\n第二行💡  ",
+              "manuallyEdited": false,
+              "locked": false,
+              "participates": true,
+              "state": "active"
+            },
+            "status": "ready"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "readEvidence-reply",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "readEvidence",
+      "ok": true,
+      "result": {
+        "projection": "historyOnly",
+        "fields": {
+          "jobIdentity": {
+            "state": "known",
+            "value": "job-A"
+          },
+          "attemptIdentity": {
+            "state": "known",
+            "value": {
+              "attemptId": "attempt-A",
+              "channel": "mock"
+            }
+          },
+          "frozenText": {
+            "state": "known",
+            "value": "合成测试正文"
+          },
+          "sentText": {
+            "state": "known",
+            "value": "合成发送正文",
+            "evidenceRef": "ev-local-1"
+          },
+          "sentImages": {
+            "state": "partial",
+            "value": [
+              {
+                "assetId": "asset-X",
+                "role": "source",
+                "ordinal": 1
+              }
+            ],
+            "evidenceRef": "ev-local-1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "readCurrentEvidence-reply",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "readCurrentEvidence",
+      "ok": true,
+      "result": {
+        "draftId": "draft-A",
+        "scope": {
+          "kind": "single"
+        },
+        "draftRevision": 0,
+        "original": {
+          "paragraphs": [
+            {
+              "paragraphId": "p-legacy",
+              "paragraphRevision": 0,
+              "source": {
+                "kind": "unknown"
+              },
+              "originalText": "  原稿\r\n第二行💡  ",
+              "currentText": "  原稿\r\n第二行💡  ",
+              "manuallyEdited": false,
+              "locked": false,
+              "participates": false,
+              "state": "active"
+            },
+            {
+              "paragraphId": "p-light",
+              "paragraphRevision": 0,
+              "source": {
+                "kind": "professional",
+                "owner": "lighting",
+                "objectId": "synth-light",
+                "version": 4,
+                "contributionKey": "layer-A/LH"
+              },
+              "originalText": "柔光",
+              "currentText": "柔光",
+              "manuallyEdited": false,
+              "locked": false,
+              "participates": true,
+              "state": "active"
+            }
+          ],
+          "editor": {
+            "mode": "structured"
+          }
+        },
+        "composed": {
+          "text": "柔光",
+          "lineage": [
+            {
+              "paragraphId": "p-light",
+              "paragraphRevision": 0,
+              "source": {
+                "kind": "professional",
+                "owner": "lighting",
+                "objectId": "synth-light",
+                "version": 4,
+                "contributionKey": "layer-A/LH"
+              }
+            }
+          ]
+        },
+        "preflight": {
+          "text": "柔光",
+          "images": [
+            {
+              "assetId": "synthetic-asset",
+              "role": "source",
+              "ordinal": 1
+            }
+          ],
+          "previewId": "preview-A",
+          "inputDigest": "abababababababababababababababababababababababababababababababab",
+          "route": "fixture",
+          "inputs": {
+            "panelPrompt": false,
+            "recipe": false,
+            "extraPrompt": false,
+            "sourceImages": true,
+            "identityImages": false,
+            "sourceVersions": [
+              {
+                "owner": "lighting",
+                "objectId": "synth-light",
+                "version": 4
+              }
+            ],
+            "orderedAssets": [
+              {
+                "ordinal": 1,
+                "assetId": "synthetic-asset",
+                "role": "source",
+                "bytesSha256": "afafafafafafafafafafafafafafafafafafafafafafafafafafafafafafafaf"
+              }
+            ],
+            "evidenceDigest": "acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac"
+          }
+        },
+        "frozen": null,
+        "sent": {
+          "state": "unknown",
+          "reason": "no-attempt"
+        }
+      }
+    }
+  },
+  {
+    "id": "unknown",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "check",
+      "ok": true,
+      "result": {
+        "state": "unknown",
+        "operationId": "lost"
+      }
+    }
+  },
+  {
+    "id": "stale",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "confirm",
+      "ok": false,
+      "code": "STALE_DRAFT",
+      "message": "草稿已更新",
+      "currentRevision": 2
+    }
+  },
+  {
+    "id": "position",
+    "schema": "data",
+    "valid": false,
+    "value": {
+      "schemaVersion": 1,
+      "draftId": "draft-A",
+      "scope": {
+        "kind": "seriesShot",
+        "planId": "S",
+        "planRevision": 2,
+        "position": 1
+      },
+      "draftRevision": 0,
+      "paragraphs": [
+        {
+          "paragraphId": "p-legacy",
+          "paragraphRevision": 0,
+          "source": {
+            "kind": "unknown"
+          },
+          "originalText": "  原稿\r\n第二行💡  ",
+          "currentText": "  原稿\r\n第二行💡  ",
+          "manuallyEdited": false,
+          "locked": false,
+          "participates": true,
+          "state": "active"
+        }
+      ],
+      "editor": {
+        "mode": "structured"
+      },
+      "clearIntent": false
+    }
+  },
+  {
+    "id": "noBase",
+    "schema": "data",
+    "valid": false,
+    "value": {
+      "schemaVersion": 1,
+      "draftId": "draft-A",
+      "scope": {
+        "kind": "localEdit",
+        "creationId": "C"
+      },
+      "draftRevision": 0,
+      "paragraphs": [
+        {
+          "paragraphId": "p-legacy",
+          "paragraphRevision": 0,
+          "source": {
+            "kind": "unknown"
+          },
+          "originalText": "  原稿\r\n第二行💡  ",
+          "currentText": "  原稿\r\n第二行💡  ",
+          "manuallyEdited": false,
+          "locked": false,
+          "participates": true,
+          "state": "active"
+        }
+      ],
+      "editor": {
+        "mode": "structured"
+      },
+      "clearIntent": false
+    }
+  },
+  {
+    "id": "falseAttribution",
+    "schema": "data",
+    "valid": false,
+    "value": {
+      "schemaVersion": 1,
+      "draftId": "draft-A",
+      "scope": {
+        "kind": "single"
+      },
+      "draftRevision": 0,
+      "paragraphs": [
+        {
+          "paragraphId": "p-legacy",
+          "paragraphRevision": 0,
+          "source": {
+            "kind": "unknown",
+            "owner": "lighting"
+          },
+          "originalText": "  原稿\r\n第二行💡  ",
+          "currentText": "  原稿\r\n第二行💡  ",
+          "manuallyEdited": false,
+          "locked": false,
+          "participates": true,
+          "state": "active"
+        }
+      ],
+      "editor": {
+        "mode": "structured"
+      },
+      "clearIntent": false
+    }
+  },
+  {
+    "id": "unadopted",
+    "schema": "data",
+    "valid": false,
+    "value": {
+      "schemaVersion": 1,
+      "draftId": "draft-A",
+      "scope": {
+        "kind": "single"
+      },
+      "draftRevision": 0,
+      "paragraphs": [
+        {
+          "paragraphId": "p-legacy",
+          "paragraphRevision": 0,
+          "source": {
+            "kind": "adoptedAdvice",
+            "owner": "lighting",
+            "objectId": "synth-light",
+            "version": 4,
+            "contributionKey": "layer-A/LH"
+          },
+          "originalText": "  原稿\r\n第二行💡  ",
+          "currentText": "  原稿\r\n第二行💡  ",
+          "manuallyEdited": false,
+          "locked": false,
+          "participates": true,
+          "state": "active"
+        }
+      ],
+      "editor": {
+        "mode": "structured"
+      },
+      "clearIntent": false
+    }
+  },
+  {
+    "id": "noProof",
+    "schema": "data",
+    "valid": false,
+    "value": {
+      "draftId": "draft-A",
+      "scope": {
+        "kind": "single"
+      },
+      "draftRevision": 0,
+      "original": {
+        "paragraphs": [
+          {
+            "paragraphId": "p-legacy",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "unknown"
+            },
+            "originalText": "  原稿\r\n第二行💡  ",
+            "currentText": "  原稿\r\n第二行💡  ",
+            "manuallyEdited": false,
+            "locked": false,
+            "participates": false,
+            "state": "active"
+          },
+          {
+            "paragraphId": "p-light",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "professional",
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4,
+              "contributionKey": "layer-A/LH"
+            },
+            "originalText": "柔光",
+            "currentText": "柔光",
+            "manuallyEdited": false,
+            "locked": false,
+            "participates": true,
+            "state": "active"
+          }
+        ],
+        "editor": {
+          "mode": "structured"
+        }
+      },
+      "composed": {
+        "text": "柔光",
+        "lineage": [
+          {
+            "paragraphId": "p-light",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "professional",
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4,
+              "contributionKey": "layer-A/LH"
+            }
+          }
+        ]
+      },
+      "preflight": {
+        "text": "柔光",
+        "images": [
+          {
+            "assetId": "synthetic-asset",
+            "role": "source",
+            "ordinal": 1
+          }
+        ],
+        "previewId": "preview-A",
+        "inputDigest": "abababababababababababababababababababababababababababababababab",
+        "route": "fixture",
+        "inputs": {
+          "panelPrompt": false,
+          "recipe": false,
+          "extraPrompt": false,
+          "sourceImages": true,
+          "identityImages": false,
+          "sourceVersions": [
+            {
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4
+            }
+          ],
+          "orderedAssets": [
+            {
+              "ordinal": 1,
+              "assetId": "synthetic-asset",
+              "role": "source",
+              "bytesSha256": "afafafafafafafafafafafafafafafafafafafafafafafafafafafafafafafaf"
+            }
+          ],
+          "evidenceDigest": "acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac"
+        }
+      },
+      "frozen": {
+        "text": "柔光",
+        "images": [
+          {
+            "assetId": "synthetic-asset",
+            "role": "source",
+            "ordinal": 1
+          }
+        ],
+        "origin": {
+          "draftId": "draft-A",
+          "scope": {
+            "kind": "single"
+          },
+          "draftRevision": 0
+        },
+        "jobId": "job-A",
+        "route": "fixture",
+        "inputDigest": "abababababababababababababababababababababababababababababababab",
+        "lineage": [
+          {
+            "paragraphId": "p-light",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "professional",
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4,
+              "contributionKey": "layer-A/LH"
+            }
+          }
+        ],
+        "inputs": {
+          "panelPrompt": false,
+          "recipe": false,
+          "extraPrompt": false,
+          "sourceImages": true,
+          "identityImages": false,
+          "sourceVersions": [
+            {
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4
+            }
+          ],
+          "orderedAssets": [
+            {
+              "ordinal": 1,
+              "assetId": "synthetic-asset",
+              "role": "source",
+              "bytesSha256": "afafafafafafafafafafafafafafafafafafafafafafafafafafafafafafafaf"
+            }
+          ],
+          "evidenceDigest": "acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac"
+        }
+      },
+      "sent": {
+        "state": "verified",
+        "text": "x",
+        "images": [
+          {
+            "assetId": "synthetic-asset",
+            "role": "source",
+            "ordinal": 1
+          }
+        ],
+        "imagesComplete": true
+      }
+    }
+  },
+  {
+    "id": "missingBytes",
+    "schema": "data",
+    "valid": false,
+    "value": {
+      "draftId": "draft-A",
+      "scope": {
+        "kind": "single"
+      },
+      "draftRevision": 0,
+      "original": {
+        "paragraphs": [
+          {
+            "paragraphId": "p-legacy",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "unknown"
+            },
+            "originalText": "  原稿\r\n第二行💡  ",
+            "currentText": "  原稿\r\n第二行💡  ",
+            "manuallyEdited": false,
+            "locked": false,
+            "participates": false,
+            "state": "active"
+          },
+          {
+            "paragraphId": "p-light",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "professional",
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4,
+              "contributionKey": "layer-A/LH"
+            },
+            "originalText": "柔光",
+            "currentText": "柔光",
+            "manuallyEdited": false,
+            "locked": false,
+            "participates": true,
+            "state": "active"
+          }
+        ],
+        "editor": {
+          "mode": "structured"
+        }
+      },
+      "composed": {
+        "text": "柔光",
+        "lineage": [
+          {
+            "paragraphId": "p-light",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "professional",
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4,
+              "contributionKey": "layer-A/LH"
+            }
+          }
+        ]
+      },
+      "preflight": {
+        "text": "柔光",
+        "images": [
+          {
+            "assetId": "synthetic-asset",
+            "role": "source",
+            "ordinal": 1
+          }
+        ],
+        "previewId": "preview-A",
+        "inputDigest": "abababababababababababababababababababababababababababababababab",
+        "route": "fixture",
+        "inputs": {
+          "panelPrompt": false,
+          "recipe": false,
+          "extraPrompt": false,
+          "sourceImages": true,
+          "identityImages": false,
+          "sourceVersions": [
+            {
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4
+            }
+          ],
+          "orderedAssets": [
+            {
+              "ordinal": 1,
+              "assetId": "synthetic-asset",
+              "role": "source",
+              "bytesSha256": "afafafafafafafafafafafafafafafafafafafafafafafafafafafafafafafaf"
+            }
+          ],
+          "evidenceDigest": "acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac"
+        }
+      },
+      "frozen": {
+        "text": "柔光",
+        "images": [
+          {
+            "assetId": "synthetic-asset",
+            "role": "source",
+            "ordinal": 1
+          }
+        ],
+        "origin": {
+          "draftId": "draft-A",
+          "scope": {
+            "kind": "single"
+          },
+          "draftRevision": 0
+        },
+        "jobId": "job-A",
+        "route": "fixture",
+        "inputDigest": "abababababababababababababababababababababababababababababababab",
+        "lineage": [
+          {
+            "paragraphId": "p-light",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "professional",
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4,
+              "contributionKey": "layer-A/LH"
+            }
+          }
+        ],
+        "inputs": {
+          "panelPrompt": false,
+          "recipe": false,
+          "extraPrompt": false,
+          "sourceImages": true,
+          "identityImages": false,
+          "sourceVersions": [
+            {
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4
+            }
+          ],
+          "orderedAssets": [
+            {
+              "ordinal": 1,
+              "assetId": "synthetic-asset",
+              "role": "source",
+              "bytesSha256": "afafafafafafafafafafafafafafafafafafafafafafafafafafafafafafafaf"
+            }
+          ],
+          "evidenceDigest": "acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac"
+        }
+      },
+      "sent": {
+        "state": "verified",
+        "text": null,
+        "images": [],
+        "imagesComplete": false,
+        "proof": {
+          "jobId": "J",
+          "attemptId": "t",
+          "channel": "mock",
+          "receiptId": "r"
+        }
+      }
+    }
+  },
+  {
+    "id": "selfApproval",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "confirm",
+      "draftId": "draft-A",
+      "scope": {
+        "kind": "single"
+      },
+      "expectedRevision": 0,
+      "operationId": "op-A",
+      "previewId": "pv-A",
+      "previewDigest": "abababababababababababababababababababababababababababababababab",
+      "approved": true
+    }
+  },
+  {
+    "id": "noCas",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "preview",
+      "draftId": "draft-A",
+      "scope": {
+        "kind": "single"
+      },
+      "changes": [
+        {
+          "action": "clearText"
+        }
+      ]
+    }
+  },
+  {
+    "id": "noOrigin",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "undo",
+      "draftId": "draft-A",
+      "scope": {
+        "kind": "single"
+      },
+      "expectedRevision": 0,
+      "operationId": "op-A",
+      "previewId": "pv-A",
+      "previewDigest": "abababababababababababababababababababababababababababababababab"
+    }
+  },
+  {
+    "id": "retryRead",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "check",
+      "draftId": "draft-A",
+      "scope": {
+        "kind": "single"
+      },
+      "operationId": "x",
+      "retry": true
+    }
+  },
+  {
+    "id": "fakeGrant",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "read",
+      "draftId": "draft-A",
+      "scope": {
+        "kind": "single"
+      },
+      "approve": true
+    }
+  },
+  {
+    "id": "autoUnknown",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "preview",
+      "draftId": "draft-A",
+      "scope": {
+        "kind": "single"
+      },
+      "expectedRevision": 0,
+      "changes": [
+        {
+          "action": "syncSource",
+          "source": {
+            "kind": "unknown"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "undoAsConfirm",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "undo",
+      "ok": true,
+      "result": {
+        "draftId": "draft-A",
+        "scope": {
+          "kind": "single"
+        },
+        "kind": "confirm",
+        "baseRevision": 0,
+        "resultRevision": 1,
+        "operationId": "op-A",
+        "effects": [
+          {
+            "target": "paragraph",
+            "paragraphId": "p-legacy",
+            "before": {
+              "paragraphId": "p-legacy",
+              "paragraphRevision": 0,
+              "source": {
+                "kind": "unknown"
+              },
+              "originalText": "  原稿\r\n第二行💡  ",
+              "currentText": "  原稿\r\n第二行💡  ",
+              "manuallyEdited": false,
+              "locked": false,
+              "participates": true,
+              "state": "active"
+            },
+            "after": {
+              "paragraphId": "p-legacy",
+              "paragraphRevision": 1,
+              "source": {
+                "kind": "unknown"
+              },
+              "originalText": "  原稿\r\n第二行💡  ",
+              "currentText": "手改",
+              "manuallyEdited": true,
+              "locked": false,
+              "participates": true,
+              "state": "active"
+            },
+            "status": "ready",
+            "mutationGroupId": "change-group-A",
+            "writeGeneration": 1
+          }
+        ],
+        "requestDigest": "aeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeae"
+      }
+    }
+  },
+  {
+    "id": "listDrafts",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "listDrafts"
+    }
+  },
+  {
+    "id": "listDrafts-reply",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "listDrafts",
+      "ok": true,
+      "result": [
+        {
+          "draftId": "draft-A",
+          "draftRevision": 0,
+          "scope": {
+            "kind": "single"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "readLegacy",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "readLegacy"
+    }
+  },
+  {
+    "id": "readLegacy-reply",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "readLegacy",
+      "ok": true,
+      "result": {
+        "schemaVersion": 1,
+        "draftId": "draft-A",
+        "scope": {
+          "kind": "single"
+        },
+        "draftRevision": 0,
+        "paragraphs": [
+          {
+            "paragraphId": "p-legacy",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "unknown"
+            },
+            "originalText": "  原稿\r\n第二行💡  ",
+            "currentText": "  原稿\r\n第二行💡  ",
+            "manuallyEdited": false,
+            "locked": false,
+            "participates": true,
+            "state": "active"
+          }
+        ],
+        "editor": {
+          "mode": "structured"
+        },
+        "clearIntent": false
+      }
+    }
+  },
+  {
+    "id": "create",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "create",
+      "operationId": "create-A",
+      "scope": {
+        "kind": "single"
+      }
+    }
+  },
+  {
+    "id": "create-reply",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "create",
+      "ok": true,
+      "result": {
+        "operationId": "create-A",
+        "draft": {
+          "schemaVersion": 1,
+          "draftId": "draft-A",
+          "scope": {
+            "kind": "single"
+          },
+          "draftRevision": 0,
+          "paragraphs": [
+            {
+              "paragraphId": "p-legacy",
+              "paragraphRevision": 0,
+              "source": {
+                "kind": "unknown"
+              },
+              "originalText": "  原稿\r\n第二行💡  ",
+              "currentText": "  原稿\r\n第二行💡  ",
+              "manuallyEdited": false,
+              "locked": false,
+              "participates": true,
+              "state": "active"
+            }
+          ],
+          "editor": {
+            "mode": "structured"
+          },
+          "clearIntent": false
+        }
+      }
+    }
+  },
+  {
+    "id": "checkCreate",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "checkCreate",
+      "operationId": "create-A"
+    }
+  },
+  {
+    "id": "checkCreate-reply",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "checkCreate",
+      "ok": true,
+      "result": {
+        "state": "unknown",
+        "operationId": "create-A"
+      }
+    }
+  },
+  {
+    "id": "legacy-absent",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "readLegacy",
+      "ok": true,
+      "result": null
+    }
+  },
+  {
+    "id": "current-as-sent-or-frozen",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "readCurrentEvidence",
+      "ok": true,
+      "result": {
+        "draftId": "draft-A",
+        "scope": {
+          "kind": "single"
+        },
+        "draftRevision": 0,
+        "original": {
+          "paragraphs": [
+            {
+              "paragraphId": "p-legacy",
+              "paragraphRevision": 0,
+              "source": {
+                "kind": "unknown"
+              },
+              "originalText": "  原稿\r\n第二行💡  ",
+              "currentText": "  原稿\r\n第二行💡  ",
+              "manuallyEdited": false,
+              "locked": false,
+              "participates": false,
+              "state": "active"
+            },
+            {
+              "paragraphId": "p-light",
+              "paragraphRevision": 0,
+              "source": {
+                "kind": "professional",
+                "owner": "lighting",
+                "objectId": "synth-light",
+                "version": 4,
+                "contributionKey": "layer-A/LH"
+              },
+              "originalText": "柔光",
+              "currentText": "柔光",
+              "manuallyEdited": false,
+              "locked": false,
+              "participates": true,
+              "state": "active"
+            }
+          ],
+          "editor": {
+            "mode": "structured"
+          }
+        },
+        "composed": {
+          "text": "柔光",
+          "lineage": [
+            {
+              "paragraphId": "p-light",
+              "paragraphRevision": 0,
+              "source": {
+                "kind": "professional",
+                "owner": "lighting",
+                "objectId": "synth-light",
+                "version": 4,
+                "contributionKey": "layer-A/LH"
+              }
+            }
+          ]
+        },
+        "preflight": {
+          "text": "柔光",
+          "images": [
+            {
+              "assetId": "synthetic-asset",
+              "role": "source",
+              "ordinal": 1
+            }
+          ],
+          "previewId": "preview-A",
+          "inputDigest": "abababababababababababababababababababababababababababababababab",
+          "route": "fixture",
+          "inputs": {
+            "panelPrompt": false,
+            "recipe": false,
+            "extraPrompt": false,
+            "sourceImages": true,
+            "identityImages": false,
+            "sourceVersions": [
+              {
+                "owner": "lighting",
+                "objectId": "synth-light",
+                "version": 4
+              }
+            ],
+            "orderedAssets": [
+              {
+                "ordinal": 1,
+                "assetId": "synthetic-asset",
+                "role": "source",
+                "bytesSha256": "afafafafafafafafafafafafafafafafafafafafafafafafafafafafafafafaf"
+              }
+            ],
+            "evidenceDigest": "acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac"
+          }
+        },
+        "frozen": {
+          "text": "柔光",
+          "images": [
+            {
+              "assetId": "synthetic-asset",
+              "role": "source",
+              "ordinal": 1
+            }
+          ],
+          "origin": {
+            "draftId": "draft-A",
+            "scope": {
+              "kind": "single"
+            },
+            "draftRevision": 0
+          },
+          "jobId": "job-A",
+          "route": "fixture",
+          "inputDigest": "abababababababababababababababababababababababababababababababab",
+          "lineage": [
+            {
+              "paragraphId": "p-light",
+              "paragraphRevision": 0,
+              "source": {
+                "kind": "professional",
+                "owner": "lighting",
+                "objectId": "synth-light",
+                "version": 4,
+                "contributionKey": "layer-A/LH"
+              }
+            }
+          ],
+          "inputs": {
+            "panelPrompt": false,
+            "recipe": false,
+            "extraPrompt": false,
+            "sourceImages": true,
+            "identityImages": false,
+            "sourceVersions": [
+              {
+                "owner": "lighting",
+                "objectId": "synth-light",
+                "version": 4
+              }
+            ],
+            "orderedAssets": [
+              {
+                "ordinal": 1,
+                "assetId": "synthetic-asset",
+                "role": "source",
+                "bytesSha256": "afafafafafafafafafafafafafafafafafafafafafafafafafafafafafafafaf"
+              }
+            ],
+            "evidenceDigest": "acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac"
+          }
+        },
+        "sent": {
+          "state": "unknown",
+          "reason": "no-receipt"
+        }
+      }
+    }
+  },
+  {
+    "id": "two-sources-one-emission",
+    "schema": "data",
+    "valid": true,
+    "value": {
+      "draftId": "draft-A",
+      "scope": {
+        "kind": "single"
+      },
+      "draftRevision": 0,
+      "original": {
+        "paragraphs": [
+          {
+            "paragraphId": "p-legacy",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "unknown"
+            },
+            "originalText": "  原稿\r\n第二行💡  ",
+            "currentText": "  原稿\r\n第二行💡  ",
+            "manuallyEdited": false,
+            "locked": false,
+            "participates": false,
+            "state": "active"
+          },
+          {
+            "paragraphId": "p-light",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "professional",
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4,
+              "contributionKey": "layer-A/LH"
+            },
+            "originalText": "柔光",
+            "currentText": "柔光",
+            "manuallyEdited": false,
+            "locked": false,
+            "participates": true,
+            "state": "active",
+            "contributors": [
+              {
+                "kind": "professional",
+                "owner": "lighting",
+                "objectId": "synth-light",
+                "version": 4,
+                "contributionKey": "layer-A/LH"
+              },
+              {
+                "kind": "adoptedAdvice",
+                "owner": "lighting",
+                "objectId": "director-proposal-A",
+                "version": 4,
+                "contributionKey": "layer-A/LH",
+                "receiptId": "receipt-real-in-fixture"
+              }
+            ]
+          }
+        ],
+        "editor": {
+          "mode": "structured"
+        }
+      },
+      "composed": {
+        "text": "柔光",
+        "lineage": [
+          {
+            "paragraphId": "p-light",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "professional",
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4,
+              "contributionKey": "layer-A/LH"
+            },
+            "contributors": [
+              {
+                "kind": "professional",
+                "owner": "lighting",
+                "objectId": "synth-light",
+                "version": 4,
+                "contributionKey": "layer-A/LH"
+              },
+              {
+                "kind": "adoptedAdvice",
+                "owner": "lighting",
+                "objectId": "director-proposal-A",
+                "version": 4,
+                "contributionKey": "layer-A/LH",
+                "receiptId": "receipt-real-in-fixture"
+              }
+            ]
+          }
+        ]
+      },
+      "preflight": {
+        "text": "柔光",
+        "images": [
+          {
+            "assetId": "synthetic-asset",
+            "role": "source",
+            "ordinal": 1
+          }
+        ],
+        "previewId": "preview-A",
+        "inputDigest": "abababababababababababababababababababababababababababababababab",
+        "route": "fixture",
+        "inputs": {
+          "panelPrompt": false,
+          "recipe": false,
+          "extraPrompt": false,
+          "sourceImages": true,
+          "identityImages": false,
+          "sourceVersions": [
+            {
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4
+            }
+          ],
+          "orderedAssets": [
+            {
+              "ordinal": 1,
+              "assetId": "synthetic-asset",
+              "role": "source",
+              "bytesSha256": "afafafafafafafafafafafafafafafafafafafafafafafafafafafafafafafaf"
+            }
+          ],
+          "evidenceDigest": "acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac"
+        }
+      },
+      "frozen": {
+        "text": "柔光",
+        "images": [
+          {
+            "assetId": "synthetic-asset",
+            "role": "source",
+            "ordinal": 1
+          }
+        ],
+        "origin": {
+          "draftId": "draft-A",
+          "scope": {
+            "kind": "single"
+          },
+          "draftRevision": 0
+        },
+        "jobId": "job-A",
+        "route": "fixture",
+        "inputDigest": "abababababababababababababababababababababababababababababababab",
+        "lineage": [
+          {
+            "paragraphId": "p-light",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "professional",
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4,
+              "contributionKey": "layer-A/LH"
+            },
+            "contributors": [
+              {
+                "kind": "professional",
+                "owner": "lighting",
+                "objectId": "synth-light",
+                "version": 4,
+                "contributionKey": "layer-A/LH"
+              },
+              {
+                "kind": "adoptedAdvice",
+                "owner": "lighting",
+                "objectId": "director-proposal-A",
+                "version": 4,
+                "contributionKey": "layer-A/LH",
+                "receiptId": "receipt-real-in-fixture"
+              }
+            ]
+          }
+        ],
+        "inputs": {
+          "panelPrompt": false,
+          "recipe": false,
+          "extraPrompt": false,
+          "sourceImages": true,
+          "identityImages": false,
+          "sourceVersions": [
+            {
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4
+            }
+          ],
+          "orderedAssets": [
+            {
+              "ordinal": 1,
+              "assetId": "synthetic-asset",
+              "role": "source",
+              "bytesSha256": "afafafafafafafafafafafafafafafafafafafafafafafafafafafafafafafaf"
+            }
+          ],
+          "evidenceDigest": "acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac"
+        }
+      },
+      "sent": {
+        "state": "unknown",
+        "reason": "no-receipt"
+      }
+    }
+  },
+  {
+    "id": "history-only-minimum",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "readEvidence",
+      "ok": true,
+      "result": {
+        "projection": "historyOnly",
+        "fields": {
+          "frozenText": {
+            "state": "known",
+            "value": ""
+          },
+          "sentText": {
+            "state": "denied"
+          },
+          "sentImages": {
+            "state": "unrecorded"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "only-current-history-denied",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "readEvidence",
+      "ok": false,
+      "code": "DENIED",
+      "message": "无法读取或操作此对象。"
+    }
+  },
+  {
+    "id": "revoked-current-denied",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "readCurrentEvidence",
+      "ok": false,
+      "code": "DENIED",
+      "message": "无法读取或操作此对象。"
+    }
+  },
+  {
+    "id": "identities-only",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "readEvidence",
+      "ok": true,
+      "result": {
+        "projection": "historyOnly",
+        "fields": {
+          "jobIdentity": {
+            "state": "known",
+            "value": "job-A"
+          },
+          "attemptIdentity": {
+            "state": "denied"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "history-current-leak",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "readEvidence",
+      "ok": true,
+      "result": {
+        "projection": "historyOnly",
+        "fields": {
+          "jobIdentity": {
+            "state": "known",
+            "value": "job-A"
+          },
+          "attemptIdentity": {
+            "state": "known",
+            "value": {
+              "attemptId": "attempt-A",
+              "channel": "mock"
+            }
+          },
+          "frozenText": {
+            "state": "known",
+            "value": "合成测试正文"
+          },
+          "sentText": {
+            "state": "known",
+            "value": "合成发送正文",
+            "evidenceRef": "ev-local-1"
+          },
+          "sentImages": {
+            "state": "partial",
+            "value": [
+              {
+                "assetId": "asset-X",
+                "role": "source",
+                "ordinal": 1
+              }
+            ],
+            "evidenceRef": "ev-local-1"
+          }
+        },
+        "original": {
+          "schemaVersion": 1,
+          "draftId": "draft-A",
+          "scope": {
+            "kind": "single"
+          },
+          "draftRevision": 0,
+          "paragraphs": [
+            {
+              "paragraphId": "p-legacy",
+              "paragraphRevision": 0,
+              "source": {
+                "kind": "unknown"
+              },
+              "originalText": "  原稿\r\n第二行💡  ",
+              "currentText": "  原稿\r\n第二行💡  ",
+              "manuallyEdited": false,
+              "locked": false,
+              "participates": true,
+              "state": "active"
+            }
+          ],
+          "editor": {
+            "mode": "structured"
+          },
+          "clearIntent": false
+        }
+      }
+    }
+  },
+  {
+    "id": "current-reply-history-leak",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "readCurrentEvidence",
+      "ok": true,
+      "result": {
+        "projection": "historyOnly",
+        "fields": {
+          "jobIdentity": {
+            "state": "known",
+            "value": "job-A"
+          },
+          "attemptIdentity": {
+            "state": "known",
+            "value": {
+              "attemptId": "attempt-A",
+              "channel": "mock"
+            }
+          },
+          "frozenText": {
+            "state": "known",
+            "value": "合成测试正文"
+          },
+          "sentText": {
+            "state": "known",
+            "value": "合成发送正文",
+            "evidenceRef": "ev-local-1"
+          },
+          "sentImages": {
+            "state": "partial",
+            "value": [
+              {
+                "assetId": "asset-X",
+                "role": "source",
+                "ordinal": 1
+              }
+            ],
+            "evidenceRef": "ev-local-1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "history-requires-proof",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "readEvidence",
+      "ok": true,
+      "result": {
+        "projection": "historyOnly",
+        "fields": {
+          "sentText": {
+            "state": "known",
+            "value": "无同次证据"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "denied-value-leak",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "readEvidence",
+      "ok": true,
+      "result": {
+        "projection": "historyOnly",
+        "fields": {
+          "frozenText": {
+            "state": "denied",
+            "value": "私稿"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "no-revision-DENIED",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "read",
+      "ok": false,
+      "code": "DENIED",
+      "message": "无法读取或操作此对象。",
+      "currentRevision": 97
+    }
+  },
+  {
+    "id": "no-revision-SCOPE_MISMATCH",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "read",
+      "ok": false,
+      "code": "SCOPE_MISMATCH",
+      "message": "无法读取或操作此对象。",
+      "currentRevision": 97
+    }
+  },
+  {
+    "id": "denied-identity-via-message",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "read",
+      "ok": false,
+      "code": "DENIED",
+      "message": "某稿存在，版本 97"
+    }
+  },
+  {
+    "id": "history-cannot-request-current",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "readEvidence",
+      "jobId": "job-A",
+      "attemptId": "attempt-A",
+      "fields": [
+        "original"
+      ]
+    }
+  },
+  {
+    "id": "unproved-contributor-unknown",
+    "schema": "data",
+    "valid": false,
+    "value": {
+      "draftId": "draft-A",
+      "scope": {
+        "kind": "single"
+      },
+      "draftRevision": 0,
+      "original": {
+        "paragraphs": [
+          {
+            "paragraphId": "p-legacy",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "unknown"
+            },
+            "originalText": "  原稿\r\n第二行💡  ",
+            "currentText": "  原稿\r\n第二行💡  ",
+            "manuallyEdited": false,
+            "locked": false,
+            "participates": false,
+            "state": "active"
+          },
+          {
+            "paragraphId": "p-light",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "professional",
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4,
+              "contributionKey": "layer-A/LH"
+            },
+            "originalText": "柔光",
+            "currentText": "柔光",
+            "manuallyEdited": false,
+            "locked": false,
+            "participates": true,
+            "state": "active",
+            "contributors": [
+              {
+                "kind": "unknown"
+              }
+            ]
+          }
+        ],
+        "editor": {
+          "mode": "structured"
+        }
+      },
+      "composed": {
+        "text": "柔光",
+        "lineage": [
+          {
+            "paragraphId": "p-light",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "professional",
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4,
+              "contributionKey": "layer-A/LH"
+            },
+            "contributors": [
+              {
+                "kind": "professional",
+                "owner": "lighting",
+                "objectId": "synth-light",
+                "version": 4,
+                "contributionKey": "layer-A/LH"
+              },
+              {
+                "kind": "adoptedAdvice",
+                "owner": "lighting",
+                "objectId": "director-proposal-A",
+                "version": 4,
+                "contributionKey": "layer-A/LH",
+                "receiptId": "receipt-real-in-fixture"
+              }
+            ]
+          }
+        ]
+      },
+      "preflight": {
+        "text": "柔光",
+        "images": [
+          {
+            "assetId": "synthetic-asset",
+            "role": "source",
+            "ordinal": 1
+          }
+        ],
+        "previewId": "preview-A",
+        "inputDigest": "abababababababababababababababababababababababababababababababab",
+        "route": "fixture",
+        "inputs": {
+          "panelPrompt": false,
+          "recipe": false,
+          "extraPrompt": false,
+          "sourceImages": true,
+          "identityImages": false,
+          "sourceVersions": [
+            {
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4
+            }
+          ],
+          "orderedAssets": [
+            {
+              "ordinal": 1,
+              "assetId": "synthetic-asset",
+              "role": "source",
+              "bytesSha256": "afafafafafafafafafafafafafafafafafafafafafafafafafafafafafafafaf"
+            }
+          ],
+          "evidenceDigest": "acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac"
+        }
+      },
+      "frozen": {
+        "text": "柔光",
+        "images": [
+          {
+            "assetId": "synthetic-asset",
+            "role": "source",
+            "ordinal": 1
+          }
+        ],
+        "origin": {
+          "draftId": "draft-A",
+          "scope": {
+            "kind": "single"
+          },
+          "draftRevision": 0
+        },
+        "jobId": "job-A",
+        "route": "fixture",
+        "inputDigest": "abababababababababababababababababababababababababababababababab",
+        "lineage": [
+          {
+            "paragraphId": "p-light",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "professional",
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4,
+              "contributionKey": "layer-A/LH"
+            },
+            "contributors": [
+              {
+                "kind": "professional",
+                "owner": "lighting",
+                "objectId": "synth-light",
+                "version": 4,
+                "contributionKey": "layer-A/LH"
+              },
+              {
+                "kind": "adoptedAdvice",
+                "owner": "lighting",
+                "objectId": "director-proposal-A",
+                "version": 4,
+                "contributionKey": "layer-A/LH",
+                "receiptId": "receipt-real-in-fixture"
+              }
+            ]
+          }
+        ],
+        "inputs": {
+          "panelPrompt": false,
+          "recipe": false,
+          "extraPrompt": false,
+          "sourceImages": true,
+          "identityImages": false,
+          "sourceVersions": [
+            {
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4
+            }
+          ],
+          "orderedAssets": [
+            {
+              "ordinal": 1,
+              "assetId": "synthetic-asset",
+              "role": "source",
+              "bytesSha256": "afafafafafafafafafafafafafafafafafafafafafafafafafafafafafafafaf"
+            }
+          ],
+          "evidenceDigest": "acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac"
+        }
+      },
+      "sent": {
+        "state": "unknown",
+        "reason": "no-receipt"
+      }
+    }
+  },
+  {
+    "id": "unproved-contributor-manual",
+    "schema": "data",
+    "valid": false,
+    "value": {
+      "draftId": "draft-A",
+      "scope": {
+        "kind": "single"
+      },
+      "draftRevision": 0,
+      "original": {
+        "paragraphs": [
+          {
+            "paragraphId": "p-legacy",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "unknown"
+            },
+            "originalText": "  原稿\r\n第二行💡  ",
+            "currentText": "  原稿\r\n第二行💡  ",
+            "manuallyEdited": false,
+            "locked": false,
+            "participates": false,
+            "state": "active"
+          },
+          {
+            "paragraphId": "p-light",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "professional",
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4,
+              "contributionKey": "layer-A/LH"
+            },
+            "originalText": "柔光",
+            "currentText": "柔光",
+            "manuallyEdited": false,
+            "locked": false,
+            "participates": true,
+            "state": "active",
+            "contributors": [
+              {
+                "kind": "manual"
+              }
+            ]
+          }
+        ],
+        "editor": {
+          "mode": "structured"
+        }
+      },
+      "composed": {
+        "text": "柔光",
+        "lineage": [
+          {
+            "paragraphId": "p-light",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "professional",
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4,
+              "contributionKey": "layer-A/LH"
+            },
+            "contributors": [
+              {
+                "kind": "professional",
+                "owner": "lighting",
+                "objectId": "synth-light",
+                "version": 4,
+                "contributionKey": "layer-A/LH"
+              },
+              {
+                "kind": "adoptedAdvice",
+                "owner": "lighting",
+                "objectId": "director-proposal-A",
+                "version": 4,
+                "contributionKey": "layer-A/LH",
+                "receiptId": "receipt-real-in-fixture"
+              }
+            ]
+          }
+        ]
+      },
+      "preflight": {
+        "text": "柔光",
+        "images": [
+          {
+            "assetId": "synthetic-asset",
+            "role": "source",
+            "ordinal": 1
+          }
+        ],
+        "previewId": "preview-A",
+        "inputDigest": "abababababababababababababababababababababababababababababababab",
+        "route": "fixture",
+        "inputs": {
+          "panelPrompt": false,
+          "recipe": false,
+          "extraPrompt": false,
+          "sourceImages": true,
+          "identityImages": false,
+          "sourceVersions": [
+            {
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4
+            }
+          ],
+          "orderedAssets": [
+            {
+              "ordinal": 1,
+              "assetId": "synthetic-asset",
+              "role": "source",
+              "bytesSha256": "afafafafafafafafafafafafafafafafafafafafafafafafafafafafafafafaf"
+            }
+          ],
+          "evidenceDigest": "acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac"
+        }
+      },
+      "frozen": {
+        "text": "柔光",
+        "images": [
+          {
+            "assetId": "synthetic-asset",
+            "role": "source",
+            "ordinal": 1
+          }
+        ],
+        "origin": {
+          "draftId": "draft-A",
+          "scope": {
+            "kind": "single"
+          },
+          "draftRevision": 0
+        },
+        "jobId": "job-A",
+        "route": "fixture",
+        "inputDigest": "abababababababababababababababababababababababababababababababab",
+        "lineage": [
+          {
+            "paragraphId": "p-light",
+            "paragraphRevision": 0,
+            "source": {
+              "kind": "professional",
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4,
+              "contributionKey": "layer-A/LH"
+            },
+            "contributors": [
+              {
+                "kind": "professional",
+                "owner": "lighting",
+                "objectId": "synth-light",
+                "version": 4,
+                "contributionKey": "layer-A/LH"
+              },
+              {
+                "kind": "adoptedAdvice",
+                "owner": "lighting",
+                "objectId": "director-proposal-A",
+                "version": 4,
+                "contributionKey": "layer-A/LH",
+                "receiptId": "receipt-real-in-fixture"
+              }
+            ]
+          }
+        ],
+        "inputs": {
+          "panelPrompt": false,
+          "recipe": false,
+          "extraPrompt": false,
+          "sourceImages": true,
+          "identityImages": false,
+          "sourceVersions": [
+            {
+              "owner": "lighting",
+              "objectId": "synth-light",
+              "version": 4
+            }
+          ],
+          "orderedAssets": [
+            {
+              "ordinal": 1,
+              "assetId": "synthetic-asset",
+              "role": "source",
+              "bytesSha256": "afafafafafafafafafafafafafafafafafafafafafafafafafafafafafafafaf"
+            }
+          ],
+          "evidenceDigest": "acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac"
+        }
+      },
+      "sent": {
+        "state": "unknown",
+        "reason": "no-receipt"
+      }
+    }
+  },
+  {
+    "id": "prepare-preview",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "previewExecution",
+      "draftId": "draft-1",
+      "scope": {
+        "kind": "single"
+      },
+      "expectedRevision": 8,
+      "operationId": "op-prepare",
+      "action": "prepare",
+      "selection": {
+        "shotIds": [],
+        "outputs": [
+          "white"
+        ],
+        "routes": [
+          {
+            "stageId": "white",
+            "provider": "mock",
+            "model": "model-white"
+          }
+        ],
+        "count": 1,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 1,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "prepare-ticket",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "previewExecution",
+      "ok": true,
+      "result": {
+        "dispatchable": true,
+        "basis": {
+          "operationId": "op-prepare",
+          "draftId": "draft-1",
+          "draftRevision": 8,
+          "scope": {
+            "kind": "single"
+          },
+          "action": "prepare",
+          "selection": {
+            "shotIds": [],
+            "outputs": [
+              "white"
+            ],
+            "routes": [
+              {
+                "stageId": "white",
+                "provider": "mock",
+                "model": "model-white"
+              }
+            ],
+            "count": 1,
+            "masks": {
+              "source": true,
+              "identity": false,
+              "recipe": true,
+              "includePanelPrompt": true,
+              "useExtraPrompt": false,
+              "decompose": false,
+              "white": false,
+              "sketch": false
+            },
+            "orderedAssets": [
+              {
+                "assetId": "asset-X",
+                "role": "source",
+                "ordinal": 1,
+                "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+              }
+            ],
+            "request": {
+              "kind": "generate",
+              "sourceId": "asset-X",
+              "mode": "reference",
+              "count": 1,
+              "inputs": {
+                "source": true,
+                "identity": false,
+                "recipe": true,
+                "includePanelPrompt": true,
+                "useExtraPrompt": false,
+                "decompose": false,
+                "white": false,
+                "sketch": false
+              }
+            }
+          },
+          "authorityDomain": "fixture-workbench",
+          "authorityRevision": 1,
+          "sourceDigest": "06048f8eb412a8e39adc9dbc0a2d85c3716d1fcc60ad8b5383f2c28eaa6b7c6f",
+          "requestDigest": "d4488dbc5a1e196d3eb4007e755476c6c1b76e17f766eb4f9224246cf2c3bbcb",
+          "perShot": [
+            {
+              "shotId": null,
+              "inputDigest": "c082e55fc60a9aafe84e4ca3ec36e12d02d31f9158c19cc01893b591251ab236",
+              "snapshotDigest": "6082da20567cfbf96d28fb038c15e235ad454cfd94420955f292f2144119d2be"
+            }
+          ],
+          "expiresAtMs": 2000,
+          "stages": [
+            {
+              "stageId": "white",
+              "route": "mock",
+              "model": "model-white",
+              "permissionPurpose": "execute-white",
+              "fee": {
+                "kind": "free",
+                "basisId": "mock-offline",
+                "policyRevision": 1
+              }
+            }
+          ],
+          "key": {
+            "bindingId": "ticket-prepare",
+            "bindingDigest": "c7420aa19d9a53e6ee9fc0121bf8a5e19affd66767e8e703a2a8957fe19b569c"
+          },
+          "requestFormat": "create-request-v1",
+          "effectiveRequestDigest": "7afc092d1190c3ab0ebebe429b8004ddcb3fac75aabb4209d19d869c9489f3b5"
+        }
+      }
+    }
+  },
+  {
+    "id": "prepare-submit",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "job.prepare",
+      "draftId": "draft-1",
+      "scope": {
+        "kind": "single"
+      },
+      "expectedRevision": 8,
+      "operationId": "op-prepare",
+      "executionBinding": {
+        "bindingId": "ticket-prepare",
+        "bindingDigest": "c7420aa19d9a53e6ee9fc0121bf8a5e19affd66767e8e703a2a8957fe19b569c"
+      },
+      "action": "prepare",
+      "selection": {
+        "shotIds": [],
+        "outputs": [
+          "white"
+        ],
+        "routes": [
+          {
+            "stageId": "white",
+            "provider": "mock",
+            "model": "model-white"
+          }
+        ],
+        "count": 1,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 1,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          }
+        }
+      },
+      "generateAfter": false
+    }
+  },
+  {
+    "id": "prepare-receipt",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "job.prepare",
+      "ok": true,
+      "result": {
+        "operationId": "op-prepare",
+        "executionBinding": {
+          "bindingId": "ticket-prepare",
+          "bindingDigest": "c7420aa19d9a53e6ee9fc0121bf8a5e19affd66767e8e703a2a8957fe19b569c"
+        },
+        "action": "prepare",
+        "draftId": "draft-1",
+        "frozenDraftRevision": 8,
+        "scope": {
+          "kind": "single"
+        },
+        "jobIds": [
+          "job-prepare-0"
+        ]
+      }
+    }
+  },
+  {
+    "id": "prepare-lookup",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "checkExecution",
+      "ok": true,
+      "result": {
+        "state": "recorded",
+        "receipt": {
+          "operationId": "op-prepare",
+          "executionBinding": {
+            "bindingId": "ticket-prepare",
+            "bindingDigest": "c7420aa19d9a53e6ee9fc0121bf8a5e19affd66767e8e703a2a8957fe19b569c"
+          },
+          "action": "prepare",
+          "draftId": "draft-1",
+          "frozenDraftRevision": 8,
+          "scope": {
+            "kind": "single"
+          },
+          "jobIds": [
+            "job-prepare-0"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "pipeline-preview",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "previewExecution",
+      "draftId": "draft-1",
+      "scope": {
+        "kind": "single"
+      },
+      "expectedRevision": 8,
+      "operationId": "op-pipeline",
+      "action": "pipeline",
+      "selection": {
+        "shotIds": [],
+        "outputs": [
+          "reverse",
+          "sketch"
+        ],
+        "routes": [
+          {
+            "stageId": "reverse",
+            "provider": "mock",
+            "model": "model-reverse"
+          },
+          {
+            "stageId": "sketch",
+            "provider": "mock",
+            "model": "model-sketch"
+          },
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 1,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 1,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "pipeline-ticket",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "previewExecution",
+      "ok": true,
+      "result": {
+        "dispatchable": true,
+        "basis": {
+          "operationId": "op-pipeline",
+          "draftId": "draft-1",
+          "draftRevision": 8,
+          "scope": {
+            "kind": "single"
+          },
+          "action": "pipeline",
+          "selection": {
+            "shotIds": [],
+            "outputs": [
+              "reverse",
+              "sketch"
+            ],
+            "routes": [
+              {
+                "stageId": "reverse",
+                "provider": "mock",
+                "model": "model-reverse"
+              },
+              {
+                "stageId": "sketch",
+                "provider": "mock",
+                "model": "model-sketch"
+              },
+              {
+                "stageId": "generate",
+                "provider": "mock",
+                "model": "model-generate"
+              }
+            ],
+            "count": 1,
+            "masks": {
+              "source": true,
+              "identity": false,
+              "recipe": true,
+              "includePanelPrompt": true,
+              "useExtraPrompt": false,
+              "decompose": false,
+              "white": false,
+              "sketch": false
+            },
+            "orderedAssets": [
+              {
+                "assetId": "asset-X",
+                "role": "source",
+                "ordinal": 1,
+                "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+              }
+            ],
+            "request": {
+              "kind": "generate",
+              "sourceId": "asset-X",
+              "mode": "reference",
+              "count": 1,
+              "inputs": {
+                "source": true,
+                "identity": false,
+                "recipe": true,
+                "includePanelPrompt": true,
+                "useExtraPrompt": false,
+                "decompose": false,
+                "white": false,
+                "sketch": false
+              }
+            }
+          },
+          "authorityDomain": "fixture-workbench",
+          "authorityRevision": 1,
+          "sourceDigest": "06048f8eb412a8e39adc9dbc0a2d85c3716d1fcc60ad8b5383f2c28eaa6b7c6f",
+          "requestDigest": "d4488dbc5a1e196d3eb4007e755476c6c1b76e17f766eb4f9224246cf2c3bbcb",
+          "perShot": [
+            {
+              "shotId": null,
+              "inputDigest": "6194d49caf0762dab9ff253282bbc086f3f871448ebdec9b3e8dfbc9f2bc3ad9",
+              "snapshotDigest": "87d77fc0a93749ace6423987b1e5785dd3759583c50ec09abc72d47bfa93a321"
+            }
+          ],
+          "expiresAtMs": 2000,
+          "stages": [
+            {
+              "stageId": "reverse",
+              "route": "mock",
+              "model": "model-reverse",
+              "permissionPurpose": "execute-reverse",
+              "fee": {
+                "kind": "free",
+                "basisId": "mock-offline",
+                "policyRevision": 1
+              }
+            },
+            {
+              "stageId": "sketch",
+              "route": "mock",
+              "model": "model-sketch",
+              "permissionPurpose": "execute-sketch",
+              "fee": {
+                "kind": "free",
+                "basisId": "mock-offline",
+                "policyRevision": 1
+              }
+            },
+            {
+              "stageId": "generate",
+              "route": "mock",
+              "model": "model-generate",
+              "permissionPurpose": "execute-generate",
+              "fee": {
+                "kind": "free",
+                "basisId": "mock-offline",
+                "policyRevision": 1
+              }
+            }
+          ],
+          "key": {
+            "bindingId": "ticket-pipeline",
+            "bindingDigest": "54118e15fc376f0ccf8da36e229f66d1c05206db2e1c756bbf7bc932fb2708ee"
+          },
+          "requestFormat": "create-request-v1",
+          "effectiveRequestDigest": "13f4e99434dd5f8b48f7f95d15c2e438ea3693a4ae55d7cf3563652a3031648c"
+        }
+      }
+    }
+  },
+  {
+    "id": "pipeline-submit",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "job.prepare",
+      "draftId": "draft-1",
+      "scope": {
+        "kind": "single"
+      },
+      "expectedRevision": 8,
+      "operationId": "op-pipeline",
+      "executionBinding": {
+        "bindingId": "ticket-pipeline",
+        "bindingDigest": "54118e15fc376f0ccf8da36e229f66d1c05206db2e1c756bbf7bc932fb2708ee"
+      },
+      "action": "pipeline",
+      "selection": {
+        "shotIds": [],
+        "outputs": [
+          "reverse",
+          "sketch"
+        ],
+        "routes": [
+          {
+            "stageId": "reverse",
+            "provider": "mock",
+            "model": "model-reverse"
+          },
+          {
+            "stageId": "sketch",
+            "provider": "mock",
+            "model": "model-sketch"
+          },
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 1,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 1,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          }
+        }
+      },
+      "generateAfter": true
+    }
+  },
+  {
+    "id": "pipeline-receipt",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "job.prepare",
+      "ok": true,
+      "result": {
+        "operationId": "op-pipeline",
+        "executionBinding": {
+          "bindingId": "ticket-pipeline",
+          "bindingDigest": "54118e15fc376f0ccf8da36e229f66d1c05206db2e1c756bbf7bc932fb2708ee"
+        },
+        "action": "pipeline",
+        "draftId": "draft-1",
+        "frozenDraftRevision": 8,
+        "scope": {
+          "kind": "single"
+        },
+        "jobIds": [
+          "job-pipeline-0",
+          "job-pipeline-1",
+          "job-pipeline-2"
+        ]
+      }
+    }
+  },
+  {
+    "id": "pipeline-lookup",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "checkExecution",
+      "ok": true,
+      "result": {
+        "state": "recorded",
+        "receipt": {
+          "operationId": "op-pipeline",
+          "executionBinding": {
+            "bindingId": "ticket-pipeline",
+            "bindingDigest": "54118e15fc376f0ccf8da36e229f66d1c05206db2e1c756bbf7bc932fb2708ee"
+          },
+          "action": "pipeline",
+          "draftId": "draft-1",
+          "frozenDraftRevision": 8,
+          "scope": {
+            "kind": "single"
+          },
+          "jobIds": [
+            "job-pipeline-0",
+            "job-pipeline-1",
+            "job-pipeline-2"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "generate-preview",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "previewExecution",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-generate",
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-B",
+          "shot-C"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "1:1",
+          "batch": "series",
+          "storyboardShotIds": [
+            "shot-B",
+            "shot-C"
+          ],
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "generate-ticket",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "previewExecution",
+      "ok": true,
+      "result": {
+        "dispatchable": true,
+        "basis": {
+          "operationId": "op-generate",
+          "draftId": "draft-S",
+          "draftRevision": 8,
+          "scope": {
+            "kind": "seriesGlobal",
+            "planId": "plan-S",
+            "planRevision": 3
+          },
+          "action": "generate",
+          "selection": {
+            "shotIds": [
+              "shot-B",
+              "shot-C"
+            ],
+            "outputs": [],
+            "routes": [
+              {
+                "stageId": "generate",
+                "provider": "mock",
+                "model": "model-generate"
+              }
+            ],
+            "count": 2,
+            "masks": {
+              "source": true,
+              "identity": false,
+              "recipe": true,
+              "includePanelPrompt": true,
+              "useExtraPrompt": false,
+              "decompose": false,
+              "white": false,
+              "sketch": false
+            },
+            "orderedAssets": [
+              {
+                "assetId": "asset-X",
+                "role": "source",
+                "ordinal": 1,
+                "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+              }
+            ],
+            "request": {
+              "kind": "generate",
+              "sourceId": "asset-X",
+              "mode": "reference",
+              "count": 2,
+              "inputs": {
+                "source": true,
+                "identity": false,
+                "recipe": true,
+                "includePanelPrompt": true,
+                "useExtraPrompt": false,
+                "decompose": false,
+                "white": false,
+                "sketch": false
+              },
+              "ratio": "1:1",
+              "batch": "series",
+              "storyboardShotIds": [
+                "shot-B",
+                "shot-C"
+              ],
+              "storyboard": {
+                "schema": 1,
+                "id": "plan-S",
+                "revision": 3,
+                "brief": {
+                  "name": "合成测试",
+                  "theme": "静物",
+                  "ratioLocked": false,
+                  "facts": {}
+                },
+                "shots": [
+                  {
+                    "id": "shot-B",
+                    "purpose": "静物",
+                    "camera": "固定",
+                    "performance": "静止",
+                    "focus": "主体",
+                    "continuity": "同场",
+                    "exceptions": {},
+                    "omit": []
+                  },
+                  {
+                    "id": "shot-C",
+                    "purpose": "静物",
+                    "camera": "固定",
+                    "performance": "静止",
+                    "focus": "主体",
+                    "continuity": "同场",
+                    "exceptions": {},
+                    "omit": []
+                  }
+                ]
+              }
+            }
+          },
+          "authorityDomain": "fixture-workbench",
+          "authorityRevision": 1,
+          "sourceDigest": "06048f8eb412a8e39adc9dbc0a2d85c3716d1fcc60ad8b5383f2c28eaa6b7c6f",
+          "requestDigest": "4f69f3da3ffe1038263647e542ba71eb131729677478af319d2f2c4cf2088748",
+          "perShot": [
+            {
+              "shotId": "shot-B",
+              "inputDigest": "ece2abac467ffac90016106c1a98961b8b60a22ab20bf6d85196e84e8e53f2cc",
+              "snapshotDigest": "47b77eada47a46c3e170fdda976f5eae3d0a4c4fd9877268e32e52c7fcc8feaf"
+            },
+            {
+              "shotId": "shot-C",
+              "inputDigest": "1d8c0ac34740eca26e692254fbe91715965c7a3360756cd22f86957677ff17c0",
+              "snapshotDigest": "45534bf6a1c7592fd3d43200f6399f926bc5689e14e907baf95c759c07c76d3e"
+            }
+          ],
+          "expiresAtMs": 2000,
+          "stages": [
+            {
+              "stageId": "generate",
+              "route": "mock",
+              "model": "model-generate",
+              "permissionPurpose": "execute-generate",
+              "fee": {
+                "kind": "free",
+                "basisId": "mock-offline",
+                "policyRevision": 1
+              }
+            }
+          ],
+          "key": {
+            "bindingId": "ticket-generate",
+            "bindingDigest": "ffa6bedacc67eb28a7e0144aa780933efef4b6eed19d6687c52ba67c2a523378"
+          },
+          "requestFormat": "create-request-v1",
+          "effectiveRequestDigest": "846f4929609ee3bbdcdd685a9ffed3d193814543910298da35a439ae2ec90d4b"
+        }
+      }
+    }
+  },
+  {
+    "id": "generate-submit",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "job.create",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-generate",
+      "executionBinding": {
+        "bindingId": "ticket-generate",
+        "bindingDigest": "ffa6bedacc67eb28a7e0144aa780933efef4b6eed19d6687c52ba67c2a523378"
+      },
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-B",
+          "shot-C"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "1:1",
+          "batch": "series",
+          "storyboardShotIds": [
+            "shot-B",
+            "shot-C"
+          ],
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "generate-receipt",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "job.create",
+      "ok": true,
+      "result": {
+        "operationId": "op-generate",
+        "executionBinding": {
+          "bindingId": "ticket-generate",
+          "bindingDigest": "ffa6bedacc67eb28a7e0144aa780933efef4b6eed19d6687c52ba67c2a523378"
+        },
+        "action": "generate",
+        "draftId": "draft-S",
+        "frozenDraftRevision": 8,
+        "scope": {
+          "kind": "seriesGlobal",
+          "planId": "plan-S",
+          "planRevision": 3
+        },
+        "jobIds": [
+          "job-generate-0",
+          "job-generate-1"
+        ]
+      }
+    }
+  },
+  {
+    "id": "generate-lookup",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "checkExecution",
+      "ok": true,
+      "result": {
+        "state": "recorded",
+        "receipt": {
+          "operationId": "op-generate",
+          "executionBinding": {
+            "bindingId": "ticket-generate",
+            "bindingDigest": "ffa6bedacc67eb28a7e0144aa780933efef4b6eed19d6687c52ba67c2a523378"
+          },
+          "action": "generate",
+          "draftId": "draft-S",
+          "frozenDraftRevision": 8,
+          "scope": {
+            "kind": "seriesGlobal",
+            "planId": "plan-S",
+            "planRevision": 3
+          },
+          "jobIds": [
+            "job-generate-0",
+            "job-generate-1"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "check-run",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "checkExecution",
+      "operationId": "op-generate"
+    }
+  },
+  {
+    "id": "check-lost",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "checkExecution",
+      "ok": true,
+      "result": {
+        "state": "unknown",
+        "operationId": "op-generate"
+      }
+    }
+  },
+  {
+    "id": "expired-quote",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "previewExecution",
+      "ok": true,
+      "result": {
+        "dispatchable": false,
+        "reason": "QUOTE_EXPIRED"
+      }
+    }
+  },
+  {
+    "id": "blocked-no-ticket",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "previewExecution",
+      "ok": true,
+      "result": {
+        "dispatchable": false,
+        "reason": "QUOTE_UNKNOWN",
+        "basis": {
+          "operationId": "op-generate",
+          "draftId": "draft-S",
+          "draftRevision": 8,
+          "scope": {
+            "kind": "seriesGlobal",
+            "planId": "plan-S",
+            "planRevision": 3
+          },
+          "action": "generate",
+          "selection": {
+            "shotIds": [
+              "shot-B",
+              "shot-C"
+            ],
+            "outputs": [],
+            "routes": [
+              {
+                "stageId": "generate",
+                "provider": "mock",
+                "model": "model-generate"
+              }
+            ],
+            "count": 2,
+            "masks": {
+              "source": true,
+              "identity": false,
+              "recipe": true,
+              "includePanelPrompt": true,
+              "useExtraPrompt": false,
+              "decompose": false,
+              "white": false,
+              "sketch": false
+            },
+            "orderedAssets": [
+              {
+                "assetId": "asset-X",
+                "role": "source",
+                "ordinal": 1,
+                "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+              }
+            ],
+            "request": {
+              "kind": "generate",
+              "sourceId": "asset-X",
+              "mode": "reference",
+              "count": 2,
+              "inputs": {
+                "source": true,
+                "identity": false,
+                "recipe": true,
+                "includePanelPrompt": true,
+                "useExtraPrompt": false,
+                "decompose": false,
+                "white": false,
+                "sketch": false
+              },
+              "ratio": "1:1",
+              "batch": "series",
+              "storyboardShotIds": [
+                "shot-B",
+                "shot-C"
+              ],
+              "storyboard": {
+                "schema": 1,
+                "id": "plan-S",
+                "revision": 3,
+                "brief": {
+                  "name": "合成测试",
+                  "theme": "静物",
+                  "ratioLocked": false,
+                  "facts": {}
+                },
+                "shots": [
+                  {
+                    "id": "shot-B",
+                    "purpose": "静物",
+                    "camera": "固定",
+                    "performance": "静止",
+                    "focus": "主体",
+                    "continuity": "同场",
+                    "exceptions": {},
+                    "omit": []
+                  },
+                  {
+                    "id": "shot-C",
+                    "purpose": "静物",
+                    "camera": "固定",
+                    "performance": "静止",
+                    "focus": "主体",
+                    "continuity": "同场",
+                    "exceptions": {},
+                    "omit": []
+                  }
+                ]
+              }
+            }
+          },
+          "authorityDomain": "fixture-workbench",
+          "authorityRevision": 1,
+          "sourceDigest": "06048f8eb412a8e39adc9dbc0a2d85c3716d1fcc60ad8b5383f2c28eaa6b7c6f",
+          "requestDigest": "c6f425da9d960d535acdb70997a12ea60e48fe5d79519c40e0f916a2a7f91f11",
+          "perShot": [
+            {
+              "shotId": "shot-B",
+              "inputDigest": "ece2abac467ffac90016106c1a98961b8b60a22ab20bf6d85196e84e8e53f2cc",
+              "snapshotDigest": "47b77eada47a46c3e170fdda976f5eae3d0a4c4fd9877268e32e52c7fcc8feaf"
+            },
+            {
+              "shotId": "shot-C",
+              "inputDigest": "1d8c0ac34740eca26e692254fbe91715965c7a3360756cd22f86957677ff17c0",
+              "snapshotDigest": "45534bf6a1c7592fd3d43200f6399f926bc5689e14e907baf95c759c07c76d3e"
+            }
+          ],
+          "expiresAtMs": 2000,
+          "stages": [
+            {
+              "stageId": "generate",
+              "route": "mock",
+              "model": "model-generate",
+              "permissionPurpose": "execute-generate",
+              "fee": {
+                "kind": "free",
+                "basisId": "mock-offline",
+                "policyRevision": 1
+              }
+            }
+          ],
+          "key": {
+            "bindingId": "ticket-generate",
+            "bindingDigest": "ffa6bedacc67eb28a7e0144aa780933efef4b6eed19d6687c52ba67c2a523378"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "wrong-pipeline-flag",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "job.prepare",
+      "draftId": "draft-1",
+      "scope": {
+        "kind": "single"
+      },
+      "expectedRevision": 8,
+      "operationId": "op-pipeline",
+      "executionBinding": {
+        "bindingId": "ticket-pipeline",
+        "bindingDigest": "54118e15fc376f0ccf8da36e229f66d1c05206db2e1c756bbf7bc932fb2708ee"
+      },
+      "action": "pipeline",
+      "selection": {
+        "shotIds": [],
+        "outputs": [
+          "reverse",
+          "sketch"
+        ],
+        "routes": [
+          {
+            "stageId": "reverse",
+            "provider": "mock",
+            "model": "model-reverse"
+          },
+          {
+            "stageId": "sketch",
+            "provider": "mock",
+            "model": "model-sketch"
+          },
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 1,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 1,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          }
+        }
+      },
+      "generateAfter": false
+    }
+  },
+  {
+    "id": "generate-with-prepare-outputs",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "job.create",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-generate",
+      "executionBinding": {
+        "bindingId": "ticket-generate",
+        "bindingDigest": "ffa6bedacc67eb28a7e0144aa780933efef4b6eed19d6687c52ba67c2a523378"
+      },
+      "action": "generate",
+      "selection": {
+        "shotIds": [],
+        "outputs": [
+          "white"
+        ],
+        "routes": [
+          {
+            "stageId": "white",
+            "provider": "mock",
+            "model": "model-white"
+          }
+        ],
+        "count": 1,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 1,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "no-execution-key",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "job.create",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-generate",
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-B",
+          "shot-C"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "1:1",
+          "batch": "series",
+          "storyboardShotIds": [
+            "shot-B",
+            "shot-C"
+          ],
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "execution-self-cert",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "job.create",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-generate",
+      "executionBinding": {
+        "bindingId": "ticket-generate",
+        "bindingDigest": "ffa6bedacc67eb28a7e0144aa780933efef4b6eed19d6687c52ba67c2a523378"
+      },
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-B",
+          "shot-C"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "1:1",
+          "batch": "series",
+          "storyboardShotIds": [
+            "shot-B",
+            "shot-C"
+          ],
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
+      },
+      "paidAuthorized": true
+    }
+  },
+  {
+    "id": "different-shots",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "job.create",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-generate",
+      "executionBinding": {
+        "bindingId": "ticket-generate",
+        "bindingDigest": "ffa6bedacc67eb28a7e0144aa780933efef4b6eed19d6687c52ba67c2a523378"
+      },
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-C",
+          "shot-B"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "1:1",
+          "batch": "series",
+          "storyboardShotIds": [
+            "shot-C",
+            "shot-B"
+          ],
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "different-mode",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "job.create",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-generate",
+      "executionBinding": {
+        "bindingId": "ticket-generate",
+        "bindingDigest": "ffa6bedacc67eb28a7e0144aa780933efef4b6eed19d6687c52ba67c2a523378"
+      },
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-B",
+          "shot-C"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "other",
+            "model": "alt"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "1:1",
+          "batch": "series",
+          "storyboardShotIds": [
+            "shot-B",
+            "shot-C"
+          ],
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "panel-excluded",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "job.create",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-generate",
+      "executionBinding": {
+        "bindingId": "ticket-generate",
+        "bindingDigest": "ffa6bedacc67eb28a7e0144aa780933efef4b6eed19d6687c52ba67c2a523378"
+      },
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-B",
+          "shot-C"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": false,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": false,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "1:1",
+          "batch": "series",
+          "storyboardShotIds": [
+            "shot-B",
+            "shot-C"
+          ],
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "synthetic-quoted-basis",
+    "schema": "data",
+    "valid": true,
+    "value": {
+      "operationId": "op-generate",
+      "draftId": "draft-S",
+      "draftRevision": 8,
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-B",
+          "shot-C"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "1:1",
+          "batch": "series",
+          "storyboardShotIds": [
+            "shot-B",
+            "shot-C"
+          ],
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
+      },
+      "authorityDomain": "fixture-workbench",
+      "authorityRevision": 1,
+      "sourceDigest": "06048f8eb412a8e39adc9dbc0a2d85c3716d1fcc60ad8b5383f2c28eaa6b7c6f",
+      "requestDigest": "4f69f3da3ffe1038263647e542ba71eb131729677478af319d2f2c4cf2088748",
+      "perShot": [
+        {
+          "shotId": "shot-B",
+          "inputDigest": "ece2abac467ffac90016106c1a98961b8b60a22ab20bf6d85196e84e8e53f2cc",
+          "snapshotDigest": "47b77eada47a46c3e170fdda976f5eae3d0a4c4fd9877268e32e52c7fcc8feaf"
+        },
+        {
+          "shotId": "shot-C",
+          "inputDigest": "1d8c0ac34740eca26e692254fbe91715965c7a3360756cd22f86957677ff17c0",
+          "snapshotDigest": "45534bf6a1c7592fd3d43200f6399f926bc5689e14e907baf95c759c07c76d3e"
+        }
+      ],
+      "expiresAtMs": 2000,
+      "stages": [
+        {
+          "stageId": "generate",
+          "route": "mock",
+          "model": "model-generate",
+          "permissionPurpose": "execute-generate",
+          "fee": {
+            "kind": "bounded",
+            "billingDomain": "synthetic-account",
+            "unit": "fixture-credit",
+            "unitScale": 0,
+            "maxMinorUnits": 8,
+            "quoteId": "quote-free-test",
+            "quoteRevision": 1,
+            "validUntilMs": 1900,
+            "budgetGrantId": "fixture-grant",
+            "budgetRevision": 2
+          }
+        }
+      ],
+      "key": {
+        "bindingId": "alt-bounded",
+        "bindingDigest": "c8335fd7b1596cd073381b4f627b0e009412063e0673fdb302d89e0297200f15"
+      },
+      "requestFormat": "create-request-v1",
+      "effectiveRequestDigest": "846f4929609ee3bbdcdd685a9ffed3d193814543910298da35a439ae2ec90d4b"
+    }
+  },
+  {
+    "id": "another-valid-preview",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "previewExecution",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-other",
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-A",
+          "shot-C"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "1:1",
+          "batch": "series",
+          "storyboardShotIds": [
+            "shot-A",
+            "shot-C"
+          ],
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "generate-preview-ratio-34",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "previewExecution",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-generate",
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-B",
+          "shot-C"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "3:4",
+          "batch": "series",
+          "storyboardShotIds": [
+            "shot-B",
+            "shot-C"
+          ],
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "generate-submit-ratio-34",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "job.create",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-generate",
+      "executionBinding": {
+        "bindingId": "ticket-generate",
+        "bindingDigest": "ffa6bedacc67eb28a7e0144aa780933efef4b6eed19d6687c52ba67c2a523378"
+      },
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-B",
+          "shot-C"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "3:4",
+          "batch": "series",
+          "storyboardShotIds": [
+            "shot-B",
+            "shot-C"
+          ],
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "changed-batch",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "job.create",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-generate",
+      "executionBinding": {
+        "bindingId": "ticket-generate",
+        "bindingDigest": "ffa6bedacc67eb28a7e0144aa780933efef4b6eed19d6687c52ba67c2a523378"
+      },
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-B",
+          "shot-C"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "1:1",
+          "batch": "variants",
+          "storyboardShotIds": [
+            "shot-B",
+            "shot-C"
+          ],
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "changed-variables",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "job.create",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-generate",
+      "executionBinding": {
+        "bindingId": "ticket-generate",
+        "bindingDigest": "ffa6bedacc67eb28a7e0144aa780933efef4b6eed19d6687c52ba67c2a523378"
+      },
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-B",
+          "shot-C"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "1:1",
+          "batch": "series",
+          "storyboardShotIds": [
+            "shot-B",
+            "shot-C"
+          ],
+          "variables": {
+            "season": "秋"
+          },
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "changed-evolink",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "job.create",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-generate",
+      "executionBinding": {
+        "bindingId": "ticket-generate",
+        "bindingDigest": "ffa6bedacc67eb28a7e0144aa780933efef4b6eed19d6687c52ba67c2a523378"
+      },
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-B",
+          "shot-C"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "1:1",
+          "batch": "series",
+          "storyboardShotIds": [
+            "shot-B",
+            "shot-C"
+          ],
+          "evolink": {
+            "model": "gpt-image-2",
+            "resolution": "4K",
+            "quality": "high"
+          },
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "changed-forceNew",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "job.create",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-generate",
+      "executionBinding": {
+        "bindingId": "ticket-generate",
+        "bindingDigest": "ffa6bedacc67eb28a7e0144aa780933efef4b6eed19d6687c52ba67c2a523378"
+      },
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-B",
+          "shot-C"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "1:1",
+          "batch": "series",
+          "storyboardShotIds": [
+            "shot-B",
+            "shot-C"
+          ],
+          "forceNew": false,
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "invalid-raw-ratio",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "previewExecution",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-generate",
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-B",
+          "shot-C"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "2:1",
+          "batch": "series",
+          "storyboardShotIds": [
+            "shot-B",
+            "shot-C"
+          ],
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "invalid-raw-forceNew",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "previewExecution",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-generate",
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-B",
+          "shot-C"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "1:1",
+          "batch": "series",
+          "storyboardShotIds": [
+            "shot-B",
+            "shot-C"
+          ],
+          "forceNew": null,
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "invalid-raw-unmappedOverride",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "previewExecution",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-generate",
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-B",
+          "shot-C"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "1:1",
+          "batch": "series",
+          "storyboardShotIds": [
+            "shot-B",
+            "shot-C"
+          ],
+          "unmappedOverride": "x",
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "invalid-raw-batch",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "previewExecution",
+      "draftId": "draft-S",
+      "scope": {
+        "kind": "seriesGlobal",
+        "planId": "plan-S",
+        "planRevision": 3
+      },
+      "expectedRevision": 8,
+      "operationId": "op-generate",
+      "action": "generate",
+      "selection": {
+        "shotIds": [
+          "shot-B",
+          "shot-C"
+        ],
+        "outputs": [],
+        "routes": [
+          {
+            "stageId": "generate",
+            "provider": "mock",
+            "model": "model-generate"
+          }
+        ],
+        "count": 2,
+        "masks": {
+          "source": true,
+          "identity": false,
+          "recipe": true,
+          "includePanelPrompt": true,
+          "useExtraPrompt": false,
+          "decompose": false,
+          "white": false,
+          "sketch": false
+        },
+        "orderedAssets": [
+          {
+            "assetId": "asset-X",
+            "role": "source",
+            "ordinal": 1,
+            "bytesSha256": "2f81a5e2495ced7c4e12f3d2a5b21004ef7a69b09ba531897799035459ae7856"
+          }
+        ],
+        "request": {
+          "kind": "generate",
+          "sourceId": "asset-X",
+          "mode": "reference",
+          "count": 2,
+          "inputs": {
+            "source": true,
+            "identity": false,
+            "recipe": true,
+            "includePanelPrompt": true,
+            "useExtraPrompt": false,
+            "decompose": false,
+            "white": false,
+            "sketch": false
+          },
+          "ratio": "1:1",
+          "batch": "unknown",
+          "storyboardShotIds": [
+            "shot-B",
+            "shot-C"
+          ],
+          "storyboard": {
+            "schema": 1,
+            "id": "plan-S",
+            "revision": 3,
+            "brief": {
+              "name": "合成测试",
+              "theme": "静物",
+              "ratioLocked": false,
+              "facts": {}
+            },
+            "shots": [
+              {
+                "id": "shot-B",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              },
+              {
+                "id": "shot-C",
+                "purpose": "静物",
+                "camera": "固定",
+                "performance": "静止",
+                "focus": "主体",
+                "continuity": "同场",
+                "exceptions": {},
+                "omit": []
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "frozenImages-metadata-granted",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "readEvidence",
+      "ok": true,
+      "result": {
+        "projection": "historyOnly",
+        "fields": {
+          "frozenImages": {
+            "state": "partial",
+            "value": [
+              {
+                "assetId": "identity-X",
+                "role": "identity",
+                "ordinal": 2
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "frozenImages-private-position",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "readEvidence",
+      "ok": true,
+      "result": {
+        "projection": "historyOnly",
+        "fields": {
+          "frozenImages": {
+            "state": "denied"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "frozenImages-denied-rows",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "readEvidence",
+      "ok": true,
+      "result": {
+        "projection": "historyOnly",
+        "fields": {
+          "frozenImages": {
+            "state": "denied",
+            "value": [
+              {
+                "assetId": "identity-X",
+                "role": "identity",
+                "ordinal": 2
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "frozenImages-denied-count",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "readEvidence",
+      "ok": true,
+      "result": {
+        "projection": "historyOnly",
+        "fields": {
+          "frozenImages": {
+            "state": "denied",
+            "total": 2
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "frozenImages-leaking-hash",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "readEvidence",
+      "ok": true,
+      "result": {
+        "projection": "historyOnly",
+        "fields": {
+          "frozenImages": {
+            "state": "known",
+            "value": [
+              {
+                "assetId": "identity-X",
+                "role": "identity",
+                "ordinal": 2,
+                "bytesSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "sentImages-metadata-granted",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "readEvidence",
+      "ok": true,
+      "result": {
+        "projection": "historyOnly",
+        "fields": {
+          "sentImages": {
+            "state": "partial",
+            "value": [
+              {
+                "assetId": "identity-X",
+                "role": "identity",
+                "ordinal": 2
+              }
+            ],
+            "evidenceRef": "ev-visible"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "sentImages-private-position",
+    "schema": "operations",
+    "valid": true,
+    "value": {
+      "op": "readEvidence",
+      "ok": true,
+      "result": {
+        "projection": "historyOnly",
+        "fields": {
+          "sentImages": {
+            "state": "denied"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "sentImages-denied-rows",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "readEvidence",
+      "ok": true,
+      "result": {
+        "projection": "historyOnly",
+        "fields": {
+          "sentImages": {
+            "state": "denied",
+            "value": [
+              {
+                "assetId": "identity-X",
+                "role": "identity",
+                "ordinal": 2
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "sentImages-denied-count",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "readEvidence",
+      "ok": true,
+      "result": {
+        "projection": "historyOnly",
+        "fields": {
+          "sentImages": {
+            "state": "denied",
+            "total": 2
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "sentImages-leaking-hash",
+    "schema": "operations",
+    "valid": false,
+    "value": {
+      "op": "readEvidence",
+      "ok": true,
+      "result": {
+        "projection": "historyOnly",
+        "fields": {
+          "sentImages": {
+            "state": "partial",
+            "value": [
+              {
+                "assetId": "identity-X",
+                "role": "identity",
+                "ordinal": 2,
+                "bytesSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+              }
+            ],
+            "evidenceRef": "ev-visible"
+          }
+        }
+      }
+    }
+  }
+]

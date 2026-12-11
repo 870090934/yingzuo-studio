@@ -47,3 +47,25 @@ test('toolbar buttons remain visible outside the image after the event path expi
 test('leaving the toolbar itself hides it without another document event',async()=>{const p=await page();try{await p.point(p.img,[p.img]);const hover=p.root.querySelector('.hover');await p.point(hover,[],'pointerleave',{bubbles:false,composed:false,relatedTarget:p.d.body,clientX:700,clientY:700});assert.equal(hover.style.display,'none');}finally{await p.close();}});
 test('an image move queued before leaving the window cannot reopen the toolbar',async()=>{const p=await page();try{await p.point(p.img,[p.img]);p.dispatch(p.img,[p.img],'pointermove');p.dispatch(p.img,[],'pointerout',{relatedTarget:null});await p.settle();assert.equal(p.root.querySelector('.hover').style.display,'none');}finally{await p.close();}});
 test('scroll cancels a pending hover update',async()=>{const p=await page();try{await p.point(p.img,[p.img]);p.dispatch(p.img,[p.img],'pointermove');p.w.dispatchEvent(new p.w.Event('scroll'));await p.settle();assert.equal(p.root.querySelector('.hover').style.display,'none');}finally{await p.close();}});
+test('hover adds the selected picture to a reference collection without opening generation',async()=>{
+ const p=await page();
+ try{
+  await p.point(p.img,[p.img]);
+  const click=async(b:any)=>{const e=new p.w.MouseEvent('click',{bubbles:true});Object.defineProperty(e,'isTrusted',{value:true});b.dispatchEvent(e);await p.settle();};
+  const add=[...p.root.querySelectorAll('.hover button')].find(b=>b.textContent==='添加');
+  await click(add);
+  assert.equal(add.getAttribute('aria-expanded'),'true');
+  const menu=p.root.querySelector('.capture-libraries');
+  assert.equal(menu.hidden,false);
+  const refs=[...menu.querySelectorAll('button')];
+  for(const name of ['样片参考','白模参考','线稿参考','拆解参考','服装参考','光影参考','构图参考'])
+   assert.ok(refs.some(b=>b.textContent===name),name);
+  assert.equal(p.calls.some(c=>c.op==='content.capture'),false);
+  await click(refs.find(b=>b.textContent==='服装参考'));
+  const added=p.calls.filter(c=>c.op==='content.capture');
+  assert.equal(added.length,1);
+  assert.deepEqual([added[0].action,added[0].collection,added[0].url],['add-reference','服装参考',p.img.src]);
+  assert.equal(p.calls.some(c=>c.op==='content.showStudio'),false);
+  assert.equal(menu.hidden,true);
+ }finally{await p.close();}
+});

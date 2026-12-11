@@ -1,0 +1,468 @@
+{
+  "schemaVersion": "category-reverse/1.1-draft",
+  "baseline": "82ec1f7c88c88d96b453fc0f1deac2726a323784",
+  "processors": [
+    {
+      "categoryId": "white",
+      "group": "结构参考",
+      "revision": 1,
+      "sourceCount": 1,
+      "outputCount": "one per requested track",
+      "result": {
+        "image": "validated-image",
+        "text": "validated-category-description"
+      },
+      "capability": {
+        "image": "existing-image-path/new-classification-required",
+        "text": "category-specific-visual-extraction/adapter-not-registered",
+        "both": "requires explicit single-call or two-call route evidence"
+      },
+      "templateRef": "professional/templates.json#white",
+      "mayAutoApply": false,
+      "imageJobKind": "white",
+      "textJobKind": null,
+      "provenanceSegments": [
+        "originalInstruction",
+        "submittedPrompt",
+        "returnedDescription"
+      ]
+    },
+    {
+      "categoryId": "sketch",
+      "group": "结构参考",
+      "revision": 1,
+      "sourceCount": 1,
+      "outputCount": "one per requested track",
+      "result": {
+        "image": "validated-image",
+        "text": "validated-category-description"
+      },
+      "capability": {
+        "image": "existing-image-path/new-classification-required",
+        "text": "category-specific-visual-extraction/adapter-not-registered",
+        "both": "requires explicit single-call or two-call route evidence"
+      },
+      "templateRef": "professional/templates.json#sketch",
+      "mayAutoApply": false,
+      "imageJobKind": "sketch",
+      "textJobKind": null,
+      "provenanceSegments": [
+        "originalInstruction",
+        "submittedPrompt",
+        "returnedDescription"
+      ]
+    },
+    {
+      "categoryId": "wardrobe",
+      "group": "人物造型",
+      "revision": 1,
+      "sourceCount": 1,
+      "outputCount": "one per requested track",
+      "result": {
+        "image": "validated-image",
+        "text": "validated-category-description"
+      },
+      "capability": {
+        "image": "blocked-until-independent-image-adapter-verified",
+        "text": "category-specific-visual-extraction/adapter-not-registered",
+        "both": "requires explicit single-call or two-call route evidence"
+      },
+      "templateRef": "professional/templates.json#wardrobe",
+      "mayAutoApply": false,
+      "imageJobKind": null,
+      "textJobKind": null,
+      "provenanceSegments": [
+        "originalInstruction",
+        "submittedPrompt",
+        "returnedDescription"
+      ]
+    },
+    {
+      "categoryId": "hair",
+      "group": "人物造型",
+      "revision": 1,
+      "sourceCount": 1,
+      "outputCount": "one per requested track",
+      "result": {
+        "image": "validated-image",
+        "text": "validated-category-description"
+      },
+      "capability": {
+        "image": "blocked-until-independent-image-adapter-verified",
+        "text": "category-specific-visual-extraction/adapter-not-registered",
+        "both": "requires explicit single-call or two-call route evidence"
+      },
+      "templateRef": "professional/templates.json#hair",
+      "mayAutoApply": false,
+      "imageJobKind": null,
+      "textJobKind": null,
+      "provenanceSegments": [
+        "originalInstruction",
+        "submittedPrompt",
+        "returnedDescription"
+      ]
+    },
+    {
+      "categoryId": "makeup",
+      "group": "人物造型",
+      "revision": 1,
+      "sourceCount": 1,
+      "outputCount": "one per requested track",
+      "result": {
+        "image": "validated-image",
+        "text": "validated-category-description"
+      },
+      "capability": {
+        "image": "blocked-until-independent-image-adapter-verified",
+        "text": "category-specific-visual-extraction/adapter-not-registered",
+        "both": "requires explicit single-call or two-call route evidence"
+      },
+      "templateRef": "professional/templates.json#makeup",
+      "mayAutoApply": false,
+      "imageJobKind": null,
+      "textJobKind": null,
+      "provenanceSegments": [
+        "originalInstruction",
+        "submittedPrompt",
+        "returnedDescription"
+      ]
+    },
+    {
+      "categoryId": "pose",
+      "group": "人物演绎",
+      "revision": 1,
+      "sourceCount": 1,
+      "outputCount": "one per requested track",
+      "result": {
+        "image": "validated-image",
+        "text": "validated-category-description"
+      },
+      "capability": {
+        "image": "blocked-until-independent-image-adapter-verified",
+        "text": "category-specific-visual-extraction/adapter-not-registered",
+        "both": "requires explicit single-call or two-call route evidence"
+      },
+      "templateRef": "professional/templates.json#pose",
+      "mayAutoApply": false,
+      "imageJobKind": null,
+      "textJobKind": null,
+      "provenanceSegments": [
+        "originalInstruction",
+        "submittedPrompt",
+        "returnedDescription"
+      ]
+    },
+    {
+      "categoryId": "scene",
+      "group": "画面元素",
+      "revision": 1,
+      "sourceCount": 1,
+      "outputCount": "one per requested track",
+      "result": {
+        "image": "validated-image",
+        "text": "validated-category-description"
+      },
+      "capability": {
+        "image": "blocked-until-independent-image-adapter-verified",
+        "text": "category-specific-visual-extraction/adapter-not-registered",
+        "both": "requires explicit single-call or two-call route evidence"
+      },
+      "templateRef": "professional/templates.json#scene",
+      "mayAutoApply": false,
+      "imageJobKind": null,
+      "textJobKind": null,
+      "provenanceSegments": [
+        "originalInstruction",
+        "submittedPrompt",
+        "returnedDescription"
+      ]
+    },
+    {
+      "categoryId": "prop",
+      "group": "画面元素",
+      "revision": 1,
+      "sourceCount": 1,
+      "outputCount": "one per requested track",
+      "result": {
+        "image": "validated-image",
+        "text": "validated-category-description"
+      },
+      "capability": {
+        "image": "blocked-until-independent-image-adapter-verified",
+        "text": "category-specific-visual-extraction/adapter-not-registered",
+        "both": "requires explicit single-call or two-call route evidence"
+      },
+      "templateRef": "professional/templates.json#prop",
+      "mayAutoApply": false,
+      "imageJobKind": null,
+      "textJobKind": null,
+      "provenanceSegments": [
+        "originalInstruction",
+        "submittedPrompt",
+        "returnedDescription"
+      ]
+    },
+    {
+      "categoryId": "lighting",
+      "group": "画面元素",
+      "revision": 1,
+      "sourceCount": 1,
+      "outputCount": "one per requested track",
+      "result": {
+        "image": "validated-image",
+        "text": "validated-category-description"
+      },
+      "capability": {
+        "image": "blocked-until-independent-image-adapter-verified",
+        "text": "category-specific-visual-extraction/adapter-not-registered",
+        "both": "requires explicit single-call or two-call route evidence"
+      },
+      "templateRef": "professional/templates.json#lighting",
+      "mayAutoApply": false,
+      "imageJobKind": null,
+      "textJobKind": null,
+      "provenanceSegments": [
+        "originalInstruction",
+        "submittedPrompt",
+        "returnedDescription"
+      ]
+    },
+    {
+      "categoryId": "composition",
+      "group": "画面元素",
+      "revision": 1,
+      "sourceCount": 1,
+      "outputCount": "one per requested track",
+      "result": {
+        "image": "validated-image",
+        "text": "validated-category-description"
+      },
+      "capability": {
+        "image": "blocked-until-independent-image-adapter-verified",
+        "text": "category-specific-visual-extraction/adapter-not-registered",
+        "both": "requires explicit single-call or two-call route evidence"
+      },
+      "templateRef": "professional/templates.json#composition",
+      "mayAutoApply": false,
+      "imageJobKind": null,
+      "textJobKind": null,
+      "provenanceSegments": [
+        "originalInstruction",
+        "submittedPrompt",
+        "returnedDescription"
+      ]
+    }
+  ],
+  "overall": {
+    "selection": "includeOverallPrompt",
+    "independent": true,
+    "result": "whole-picture-prompt",
+    "hostJobKind": "reverse",
+    "freeze": [
+      "sourceAssetId",
+      "sourceDigest",
+      "recipeId",
+      "recipeRevision",
+      "expandedVariables",
+      "effectiveInstruction",
+      "provider",
+      "requestedModel",
+      "attemptId"
+    ],
+    "recipeSource": "existing-selected-template",
+    "catalogWrite": false,
+    "editOriginal": false,
+    "applyRequires": "explicit-draft-diff-and-undo"
+  },
+  "requiredSnapshot": [
+    "batchId",
+    "childId",
+    "attemptId",
+    "sourceAssetId",
+    "sourceSha256",
+    "sourceSendGrant",
+    "categoryId-or-overall",
+    "processorRevision-or-recipeRevision",
+    "expandedPrompt",
+    "instructionDigest",
+    "capability",
+    "outputContract",
+    "provider",
+    "requestedModel",
+    "budgetDecision",
+    "createdAt",
+    "requestedTracks",
+    "effectiveMode",
+    "modeOrigin",
+    "callPlan",
+    "outputSetId",
+    "sourceRevision",
+    "resolvedRecipeVariables-if-overall"
+  ],
+  "operations": {
+    "preview": {
+      "mutates": false
+    },
+    "start": {
+      "key": "operationId+canonicalDigest",
+      "externalCallsBeforeCommit": 0,
+      "singleUse": "Consume the same trusted preview approval once in the transaction creating the batch, even for different operationIds."
+    },
+    "check": {
+      "maySubmit": false
+    },
+    "queryOperation": {
+      "required": [
+        "operationId"
+      ],
+      "maySubmit": false
+    },
+    "cancel": {
+      "beforeHandoff": "no dispatch",
+      "afterOrUnknown": "record intent and query original attempt"
+    },
+    "retryOne": {
+      "requires": [
+        "previousAttemptId",
+        "terminal-or-proven-never-sent",
+        "new-approval"
+      ],
+      "siblingSubmissions": 0,
+      "checkTrack": true,
+      "singleUse": "Consume the retry approval for the original callId/attemptId/failed track only once in the transaction."
+    },
+    "preflightAfterResult": {
+      "preview-apply-overall": "compare selected result with current same-source draft",
+      "preview-undo-overall": "compare current field generation with original receipt",
+      "preview-retry-one": "bind previous call and failed track; check terminal status, route, quote and approval"
+    },
+    "previewActions": {
+      "selections": [
+        "saveAsset",
+        "referenceImage",
+        "adoptParameters"
+      ],
+      "defaultSelected": [
+        "saveAsset"
+      ],
+      "allowOptionsTogether": true,
+      "emptySelection": "inspect-only; no confirm token",
+      "authority": "resolve output coordinates, track, rights, owner and target key/revisions in host",
+      "mixedStorage": "disable batch until all selected effects are atomic"
+    },
+    "confirmActions": {
+      "key": "operationId+digest",
+      "consumeTrustedPreviewOnce": true,
+      "failedPreflightWrites": 0,
+      "receipt": "one row per output, target and action; before/after, effective keys/versions, effect, sources and actionId"
+    },
+    "undoActions": {
+      "requires": [
+        "originalReceipt",
+        "selectedActionIds",
+        "matchingPostWriteRevision",
+        "newUndoPreview"
+      ],
+      "protect": [
+        "concurrentEdits",
+        "otherSources",
+        "frozenTasks",
+        "sharedAssets"
+      ],
+      "sharedEffect": "indivisible target mutation group; reject any incomplete selection, including a single contributor; already-present cannot revert the target"
+    },
+    "accept": {
+      "availability": "removed; retained below for historical spec comparison only, not present in request schema",
+      "dispositions": [
+        "save",
+        "reference",
+        "save-and-reference"
+      ]
+    },
+    "discoverActions": {
+      "required": [
+        "outputId",
+        "outputRevision"
+      ],
+      "writes": 0,
+      "modelCalls": 0,
+      "issuesApproval": false,
+      "scope": "authenticated current workspace and current draft",
+      "returns": "only currently disclosable capabilities, resolved targetId/targetRevision, keys and permitted uses, availability and reasons",
+      "refresh": "read again on target, scope, permission or output changes; discovery is not a grant"
+    }
+  },
+  "attemptStates": {
+    "planned": [
+      "queued",
+      "cancelled"
+    ],
+    "queued": [
+      "dispatching",
+      "cancelled",
+      "failed"
+    ],
+    "dispatching": [
+      "running",
+      "cancelling",
+      "cancelled",
+      "pendingCheck",
+      "failed"
+    ],
+    "running": [
+      "awaitingReview",
+      "failed",
+      "pendingCheck",
+      "cancelling"
+    ],
+    "cancelling": [
+      "cancelled",
+      "awaitingReview",
+      "pendingCheck",
+      "failed"
+    ],
+    "pendingCheck": [
+      "running",
+      "awaitingReview",
+      "failed",
+      "cancelled"
+    ],
+    "awaitingReview": [
+      "accepted",
+      "dismissed"
+    ],
+    "accepted": [],
+    "dismissed": [],
+    "failed": [],
+    "cancelled": []
+  },
+  "modePolicy": {
+    "globalMode": [
+      "text",
+      "image",
+      "both"
+    ],
+    "initialGlobalMode": "image",
+    "initialPolicy": "use saved panel preference if supported; otherwise image is a provisional UI fallback, never an approval",
+    "overrideAddress": "categoryId",
+    "resolved": "overrides[categoryId] ?? globalMode",
+    "reset": "delete override",
+    "onGlobalChange": "retain explicit overrides even if equal to old default",
+    "onPanelToggle": "retain",
+    "onDeselection": "dormant in local session, excluded from requests",
+    "overallIndependent": true
+  },
+  "outputIdentity": [
+    "batchId",
+    "childId",
+    "outputSetId",
+    "track",
+    "outputId",
+    "outputRevision",
+    "callId",
+    "attemptId"
+  ],
+  "legacyCompatibility": {
+    "historicalActions": "Only decode previous labels into exactly the information they represent. No old label proves acceptance of professional parameters."
+  }
+}

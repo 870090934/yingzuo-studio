@@ -19,5 +19,5 @@ export const DEFAULT_TEMPLATES: Template[] = [
   {...base,id:'continue-camera',kind:'continue',name:'镜头变化',category:'摄影',description:'改变拍摄景别与视角',instruction:'保持人物、服装及环境，改为{{镜头}}拍摄，遵守自然的人体透视。',preserve:['人物','服装','场景'],change:['机位','构图'],variables:[{key:'镜头',required:true,defaultValue:'近景人像，眼平机位'}],sortOrder:3},
   NATURAL_BODY_TEMPLATE,VISUAL_TEMPLATE,
 ];
-export const DEFAULT_PREFS: Preferences = {schema:1, quick:{characterId:'',reverseTemplateId:'reverse-photo',mode:'reference',ratio:'3:4',count:1,batch:'variants',variables:{},inputs:defaultGenerationInputs(),outputs:['reverse']},preparationPrompts:{...DEFAULT_PREPARATION_PROMPTS}, maintenance:false,disabledSites:[],panels:{gallery:true,queue:true},defaultContinueId:'continue-series'};
+export const DEFAULT_PREFS: Preferences = {schema:1, quick:{characterId:'',reverseTemplateId:'reverse-photo',mode:'reference',ratio:'auto',count:1,batch:'variants',variables:{},inputs:defaultGenerationInputs(),outputs:['reverse']},preparationPrompts:{...DEFAULT_PREPARATION_PROMPTS}, maintenance:false,disabledSites:[],panels:{gallery:true,queue:true},defaultContinueId:'continue-series'};
 export const CHARACTER_RECIPE = '生成同一人物的白底彩色三视图：正面、45度侧脸、90度侧脸，统一纯白衬衫，不要配饰、边框或文字。横向三联图，上半身构图，从左到右是正面、45度侧脸、90度侧脸；保持同一个人的五官、脸型、发型、肤色和年龄表现。统一人物比例、纯白背景与柔和光线。不要分隔线、标签、水印。使用所给源照作为视觉身份依据。目标画幅16:9，使用工具支持的接近横向尺寸，禁止通过拉伸人物凑比例。';

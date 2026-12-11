@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 2,
+  "imageType": "真人摄影",
+  "prompt": "中近景真人写真，主体居中，背景呈明显虚化，黑色齐颌短发与短上扬眼线。保持所选人物身份；样片只提供摄影与造型信息。",
+  "observations": [
+    {
+      "id": "o1",
+      "group": "composition_camera",
+      "target": "全图",
+      "evidence": "主体从头至上半身，占画面中央",
+      "interpretation": "中近景",
+      "certainty": "observed",
+      "candidate": {
+        "libraryId": "camera_variation",
+        "variableId": "shot_size",
+        "value": "中近景"
+      }
+    },
+    {
+      "id": "o2",
+      "group": "composition_camera",
+      "target": "全图",
+      "evidence": "背景细节模糊而主体边缘清楚",
+      "interpretation": "浅景深外观",
+      "certainty": "observed",
+      "candidate": {
+        "libraryId": "camera_variation",
+        "variableId": "depth_of_field",
+        "value": "浅景深"
+      }
+    },
+    {
+      "id": "o3",
+      "group": "composition_camera",
+      "target": "全图",
+      "evidence": "没有拍摄元数据，透视不足以识别镜头",
+      "interpretation": "实际焦距无法判断",
+      "certainty": "unknown",
+      "candidate": null
+    },
+    {
+      "id": "o4",
+      "group": "makeup",
+      "target": "主体眼尾",
+      "evidence": "眼线在外眼角短距离向上延伸",
+      "interpretation": "短上扬眼线",
+      "certainty": "observed",
+      "candidate": {
+        "libraryId": "makeup_styling",
+        "variableId": "eyeliner",
+        "value": "短上扬眼线"
+      }
+    },
+    {
+      "id": "o5",
+      "group": "hair",
+      "target": "主体",
+      "evidence": "发尾位于下颌附近，短发外轮廓连续",
+      "interpretation": "齐颌短波波",
+      "certainty": "observed",
+      "candidate": {
+        "libraryId": "makeup_styling",
+        "variableId": "hair_form",
+        "value": "齐颌短Bob"
+      }
+    },
+    {
+      "id": "o6",
+      "group": "face_shape",
+      "target": "主体",
+      "evidence": "下颌过渡相对柔和，单角度不足以确定侧面结构",
+      "interpretation": "仅描述样片面部轮廓",
+      "certainty": "inferred",
+      "candidate": null
+    }
+  ]
+}

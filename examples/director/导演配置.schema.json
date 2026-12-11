@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "映作导演配置与独立专业模块包",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["format", "schema", "name", "settings", "deniedTools", "maxTaskImages", "modules", "memories"],
+      "properties": {
+        "format": {"const": "yingzuo.director"},
+        "schema": {"const": 1},
+        "name": {"type": "string", "minLength": 1, "maxLength": 80},
+        "settings": {"$ref": "#/$defs/settings"},
+        "deniedTools": {"type": "array", "maxItems": 200, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+        "maxTaskImages": {"type": "integer", "minimum": 1, "maximum": 99},
+        "modules": {"$ref": "#/$defs/modules"},
+        "memories": {"type": "array", "maxItems": 300, "items": {"$ref": "#/$defs/memory"}}
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["format", "schema", "modules"],
+      "properties": {
+        "format": {"const": "yingzuo.director.modules"},
+        "schema": {"const": 1},
+        "modules": {"$ref": "#/$defs/modules"}
+      }
+    }
+  ],
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[A-Za-z0-9_-]+$"},
+    "settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "effort", "budget", "instructions", "includeWorkbench"],
+      "properties": {
+        "model": {"enum": ["gpt-6.2-sol", "gpt-6.2-astra", null]},
+        "effort": {"enum": ["low", "medium", "high"]},
+        "budget": {"enum": [4000, 8000, 16000, 24000]},
+        "systemPrompt": {"type": "string", "maxLength": 12000},
+        "instructions": {"type": "string", "maxLength": 4000},
+        "includeWorkbench": {"type": "boolean"},
+        "autoImages": {"type": "boolean"},
+        "autoSavePlans": {"type": "boolean"}
+      }
+    },
+    "modules": {
+      "type": "array",
+      "maxItems": 160,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "version", "kind", "scope", "title", "tags", "enabled", "body"],
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "version": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+          "kind": {"enum": ["knowledge", "skill"]},
+          "scope": {"enum": ["public", "specialized", "custom"]},
+          "title": {"type": "string", "minLength": 1, "maxLength": 100},
+          "tags": {"type": "array", "uniqueItems": true, "maxItems": 20, "items": {"type": "string", "minLength": 1, "maxLength": 48}},
+          "enabled": {"type": "boolean"},
+          "body": {"type": "string", "minLength": 1, "maxLength": 24000}
+        }
+      }
+    },
+    "memory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "projectId", "kind", "title", "body"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "projectId": {"oneOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]},
+        "kind": {"enum": ["aesthetic", "habit", "character", "effect", "work", "feedback", "recipe"]},
+        "title": {"type": "string", "minLength": 1, "maxLength": 100},
+        "body": {"type": "string", "minLength": 1, "maxLength": 6000},
+        "reference": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "id", "revision"],
+          "properties": {
+            "kind": {"$ref": "#/$defs/id"},
+            "id": {"$ref": "#/$defs/id"},
+            "revision": {"type": "string", "minLength": 1, "maxLength": 160}
+          }
+        }
+      }
+    }
+  }
+}

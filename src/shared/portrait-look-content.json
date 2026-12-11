@@ -1,0 +1,1169 @@
+[
+  {
+    "id": "PS01",
+    "revision": "1",
+    "name": "高级时尚单主视觉",
+    "description": "人物与衣装形成单一阅读焦点，连续留白衬出肩线和服装轮廓。柔光与清晰明度分离保持服装质地。",
+    "category": "portrait",
+    "availability": "available",
+    "limitation": "可采用单镜摄影参数。留白与背景结构需在当前构图中确认，刊头和文字由后续版式负责。",
+    "scene": "单人时装主图、型录封面底图、妆发造型照。使用已确认服装和能提供连续留白的背景。",
+    "modules": {
+      "camera_variation": [
+        {
+          "variableId": "focal_length",
+          "optionIds": [
+            "F13"
+          ]
+        },
+        {
+          "variableId": "shot_size",
+          "optionIds": [
+            "S09"
+          ]
+        },
+        {
+          "variableId": "height",
+          "optionIds": [
+            "H07"
+          ]
+        },
+        {
+          "variableId": "depth_of_field",
+          "optionIds": [
+            "P04"
+          ]
+        }
+      ],
+      "photographic_color": [
+        {
+          "variableId": "PC_C03_VALUE_SEP",
+          "optionIds": [
+            "PC_C03_VALUE_SEP_CLEAR"
+          ]
+        },
+        {
+          "variableId": "PC_H01_SKIN_POLICY",
+          "optionIds": [
+            "PC_H01_SKIN_POLICY_BASE"
+          ]
+        }
+      ],
+      "lighting": [
+        {
+          "variableId": "CR",
+          "optionIds": [
+            "CR02"
+          ]
+        },
+        {
+          "variableId": "SR",
+          "optionIds": [
+            "SR02"
+          ]
+        }
+      ],
+      "image_quality": [
+        {
+          "variableId": "sharpness",
+          "optionIds": [
+            "SH03"
+          ]
+        },
+        {
+          "variableId": "microcontrast",
+          "optionIds": [
+            "MC03"
+          ]
+        }
+      ],
+      "skin_surface": [
+        {
+          "variableId": "texture",
+          "optionIds": [
+            "TX03"
+          ]
+        },
+        {
+          "variableId": "pores",
+          "optionIds": [
+            "PO02",
+            "PO05"
+          ]
+        }
+      ]
+    },
+    "protections": [
+      "保留当前人物身份、脸部比例、基础肤色和身材",
+      "保留已确认的妆发、服装、饰品和姿态",
+      "锁定服装固有色、品牌标识和当前文字许可",
+      "已确认光位、光向、锁定色彩优先，冲突项须取消或重选"
+    ],
+    "expression": {
+      "full": "用已确认服装做单人半身时装主图。眼平机位，85mm 视角与自然人像景深，焦点落在脸与上衣轮廓。让连续留白贴着肩线延伸，背景明度退让，衣料高光只在结构转折处出现。保留已定妆发、服装固有色和真实肤质，刊头等文字留给版式。",
+      "short": "85mm 眼平半身，柔光提脸与肩线，背景有连贯留白和明度差。保留原妆服、肤色和衣料细节。",
+      "use": "manual-brief",
+      "automatic": false
+    },
+    "illustrations": [
+      {
+        "src": "portrait-look/figures/ps01.webp",
+        "alt": "半身时装构图，主体偏右，左侧连续留白",
+        "caption": "视觉原理示意 · 利用肩线外的连续留白和明度差，形成单一时装焦点"
+      }
+    ],
+    "visualReferences": [
+      {
+        "id": "P01",
+        "title": "Irving Penn · Vogue 时装肖像",
+        "kind": "external-link",
+        "url": "https://www.metmuseum.org/art/collection/search/714816",
+        "purpose": "看眼睛、肩线和衣装轮廓如何集中视线。馆方仅提供受限浏览。",
+        "rights": "publisher-page-only",
+        "bundle": false,
+        "modelInput": false,
+        "defaultSelected": false
+      }
+    ],
+    "researchSourceCommit": "3f8535401c8d29a5f4bc64cc6a45514f9aae8c30",
+    "moduleTargets": {
+      "camera_variation": "当前镜头画面",
+      "photographic_color": "当镜人物与背景的明度分离及保留人物基础肤色",
+      "lighting": "当前镜头的全局光比、阴影或高光表现。沿用已确认的光源、光位和光向",
+      "image_quality": "当前镜头成像",
+      "skin_surface": "当前已确认人物的皮肤表面"
+    },
+    "manualChoices": [
+      {
+        "owner": "photographic_color",
+        "variableId": "PC_C04_CHROMA",
+        "optionIds": [
+          "PC_C04_CHROMA_LOW"
+        ],
+        "scene": "在不改变已确认衣装、品牌标识及锁定固有色时，可到摄影色彩模块单独选低彩度。"
+      }
+    ]
+  },
+  {
+    "id": "PS07",
+    "revision": "1",
+    "name": "孤立人物剧照",
+    "description": "低密度空域包围单人，门洞、光池或视线提供一个叙事落点。接触阴影维持人物与空间的距离。",
+    "category": "portrait",
+    "availability": "available",
+    "limitation": "可采用单镜摄影参数。已有门洞、光池或视线由当前场景和姿态提供。冷暖关系随已确认环境保留。",
+    "scene": "单人剧情剧照、短片人物海报底图、站在门口或空间转角的环境肖像。",
+    "modules": {
+      "camera_variation": [
+        {
+          "variableId": "focal_length",
+          "optionIds": [
+            "F08"
+          ]
+        },
+        {
+          "variableId": "shot_size",
+          "optionIds": [
+            "S04"
+          ]
+        },
+        {
+          "variableId": "height",
+          "optionIds": [
+            "H07"
+          ]
+        },
+        {
+          "variableId": "depth_of_field",
+          "optionIds": [
+            "P06"
+          ]
+        }
+      ],
+      "photographic_color": [
+        {
+          "variableId": "PC_H01_SKIN_POLICY",
+          "optionIds": [
+            "PC_H01_SKIN_POLICY_BASE"
+          ]
+        }
+      ],
+      "lighting": [
+        {
+          "variableId": "CR",
+          "optionIds": [
+            "CR03"
+          ]
+        },
+        {
+          "variableId": "SD",
+          "optionIds": [
+            "SD02",
+            "SD07"
+          ]
+        }
+      ],
+      "image_quality": [
+        {
+          "variableId": "sharpness",
+          "optionIds": [
+            "SH03"
+          ]
+        },
+        {
+          "variableId": "microcontrast",
+          "optionIds": [
+            "MC02"
+          ]
+        },
+        {
+          "variableId": "noise",
+          "optionIds": [
+            "DN02"
+          ]
+        }
+      ],
+      "skin_surface": [
+        {
+          "variableId": "texture",
+          "optionIds": [
+            "TX03"
+          ]
+        },
+        {
+          "variableId": "pores",
+          "optionIds": [
+            "PO05"
+          ]
+        },
+        {
+          "variableId": "retouch",
+          "optionIds": [
+            "RT01"
+          ]
+        }
+      ]
+    },
+    "protections": [
+      "保留当前人物身份、脸部比例、基础肤色和身材",
+      "保留已确认的妆发、服装、饰品和姿态",
+      "保留已确认的视线、遮挡、场景透视和故事线索",
+      "已确认光位、光向、锁定色彩优先，冲突项须取消或重选"
+    ],
+    "expression": {
+      "full": "用 35mm 眼平环境全景和较深景深，保留人物在场景中的真实尺度。让已有门洞、光池或人物视线只指向一个叙事落点，沿既有空间留出一段低信息空域。保留地面接触阴影与原有环境冷暖、人物身份及既定妆服。",
+      "short": "35mm 眼平环境全景，人物较小，留空并保留一个现有叙事落点。保原妆服、空间遮挡与接触阴影。",
+      "use": "manual-brief",
+      "automatic": false
+    },
+    "illustrations": [
+      {
+        "src": "portrait-look/figures/ps07.webp",
+        "alt": "人物在近处侧望幽暗门口，远处只有一道暖光",
+        "caption": "视觉原理示意 · 让一处暖光成为明确的叙事终点，人物与它之间留出空域"
+      }
+    ],
+    "visualReferences": [
+      {
+        "id": "P03",
+        "title": "Criterion · In the Mood for Love",
+        "kind": "external-link",
+        "url": "https://www.criterion.com/films/198-in-the-mood-for-love",
+        "purpose": "比较人物视线、门框或走廊如何提示画外叙事。片页和剧照只供观察空间关系。",
+        "rights": "publisher-page-only",
+        "bundle": false,
+        "modelInput": false,
+        "defaultSelected": false
+      }
+    ],
+    "researchSourceCommit": "3f8535401c8d29a5f4bc64cc6a45514f9aae8c30",
+    "moduleTargets": {
+      "camera_variation": "当前镜头画面",
+      "photographic_color": "当前已确认人物的基础肤色保护",
+      "lighting": "当前镜头的全局光比、阴影或高光表现。沿用已确认的光源、光位和光向",
+      "image_quality": "当前镜头成像",
+      "skin_surface": "当前已确认人物的皮肤表面"
+    },
+    "manualChoices": [
+      {
+        "owner": "photographic_color",
+        "variableId": "PC_C02_THERMAL",
+        "optionIds": [
+          "PC_C02_THERMAL_WARM_SUBJECT_COOL_ENV"
+        ],
+        "scene": "已有暖主体、冷环境时在摄影色彩模块单独评估。冲突时保留确认色彩。"
+      }
+    ]
+  },
+  {
+    "id": "PS13",
+    "revision": "1",
+    "name": "千禧相册贴纸肖像",
+    "description": "用完整照片、相纸边和可见套叠的贴片组织相册页。贴片集中在照片周边，人物仍是一张连续照片。",
+    "category": "layout",
+    "availability": "reference",
+    "limitation": "只提供版式参考与手工编排说明。当前目录不执行贴片、文字、相册排版或另行重拍。",
+    "scene": "使用一张已确认照片制作复古相册页、照片贴纸页或纪念页。",
+    "modules": {},
+    "protections": [
+      "锁定源照片与内部人物像素",
+      "贴片留在照片外页或照片安全边之外",
+      "文字由版式入口另行确认，不从贴片推导许可"
+    ],
+    "expression": {
+      "full": "把一张已确认的人像照片用作完整图片层。外页放置相纸框与数枚可明确分离的贴片，保留片口、轻微叠压和间距节奏；所有贴片避开脸、手和识别性衣装。使用现有源照片的光色和肤质，字样仅在另有文字许可时放置。",
+      "short": "用原照片配相纸外页和错层贴片，露出接缝，避开人物。字样另行确认。",
+      "use": "manual-brief",
+      "automatic": false
+    },
+    "illustrations": [
+      {
+        "src": "portrait-look/figures/ps13.webp",
+        "alt": "奶油色相册的三块照片和星形贴饰",
+        "caption": "视觉原理示意 · 跨页编排照片、留白与贴饰，延续已有成片的内容"
+      }
+    ],
+    "visualReferences": [
+      {
+        "id": "P05",
+        "title": "SEGA · 贴纸照片三十年",
+        "kind": "external-link",
+        "url": "https://www.sega.jp/topics/detail/250725_3/",
+        "purpose": "参考实体贴纸照片的相纸、装饰边和层次；馆网页图样不作为项目贴片。",
+        "rights": "publisher-page-only",
+        "bundle": false,
+        "modelInput": false,
+        "defaultSelected": false
+      }
+    ],
+    "researchSourceCommit": "3f8535401c8d29a5f4bc64cc6a45514f9aae8c30"
+  },
+  {
+    "id": "PS19",
+    "revision": "1",
+    "name": "阈限空房间肖像",
+    "description": "空置房间和重复的墙缝或门槛占据大部分画面，单人提供尺度。深景深和弱接触影让空间保持可读。",
+    "category": "portrait",
+    "availability": "available",
+    "limitation": "可采用单镜摄影参数。门槛、墙面或重复结构由当前场景提供，既有色彩锁继续有效。",
+    "scene": "空候车厅、空房间、光线均匀的室内过渡空间。适合用人物尺度表现停顿。",
+    "modules": {
+      "camera_variation": [
+        {
+          "variableId": "focal_length",
+          "optionIds": [
+            "F07"
+          ]
+        },
+        {
+          "variableId": "shot_size",
+          "optionIds": [
+            "S04"
+          ]
+        },
+        {
+          "variableId": "height",
+          "optionIds": [
+            "H07"
+          ]
+        },
+        {
+          "variableId": "depth_of_field",
+          "optionIds": [
+            "P07"
+          ]
+        },
+        {
+          "variableId": "composition",
+          "optionIds": [
+            "C14"
+          ]
+        }
+      ],
+      "photographic_color": [
+        {
+          "variableId": "PC_H01_SKIN_POLICY",
+          "optionIds": [
+            "PC_H01_SKIN_POLICY_BASE"
+          ]
+        }
+      ],
+      "lighting": [
+        {
+          "variableId": "CR",
+          "optionIds": [
+            "CR02"
+          ]
+        },
+        {
+          "variableId": "SD",
+          "optionIds": [
+            "SD07"
+          ]
+        }
+      ],
+      "image_quality": [
+        {
+          "variableId": "sharpness",
+          "optionIds": [
+            "SH03"
+          ]
+        },
+        {
+          "variableId": "microcontrast",
+          "optionIds": [
+            "MC02"
+          ]
+        },
+        {
+          "variableId": "diffusion",
+          "optionIds": [
+            "DF01"
+          ]
+        }
+      ],
+      "skin_surface": [
+        {
+          "variableId": "texture",
+          "optionIds": [
+            "TX03"
+          ]
+        },
+        {
+          "variableId": "pores",
+          "optionIds": [
+            "PO05"
+          ]
+        },
+        {
+          "variableId": "retouch",
+          "optionIds": [
+            "RT01"
+          ]
+        }
+      ]
+    },
+    "protections": [
+      "保留当前人物身份、脸部比例、基础肤色和身材",
+      "保留已确认的妆发、服装、饰品和姿态",
+      "保持现有房间透视、墙面分段与可辨的实体边界",
+      "已确认光位、光向、锁定色彩优先，冲突项须取消或重选"
+    ],
+    "expression": {
+      "full": "在已确认的空置室内使用 28mm 眼平环境全景、环境主导构图和深景深。把人物留作尺度锚，让墙缝、门槛或地面线延续至低信息空域。用均匀漫射光和弱接触影保留真实几何。保留原身份、妆服、肤色与场景颜色。",
+      "short": "28mm 眼平环境全景，空房占主画面；保留结构线和接触影，人物只作尺度锚。",
+      "use": "manual-brief",
+      "automatic": false
+    },
+    "illustrations": [
+      {
+        "src": "portrait-look/figures/ps19.webp",
+        "alt": "空房占主体面积，门洞边缘有小比例人物",
+        "caption": "视觉原理示意 · 人物缩小为空间尺度参照，主要阅读落在空房间和阈口"
+      }
+    ],
+    "visualReferences": [
+      {
+        "id": "P08",
+        "title": "CCA · Space Half Empty",
+        "kind": "external-link",
+        "url": "https://www.cca.qc.ca/en/articles/issues/33/acts-of-looking/94349/space-half-empty",
+        "purpose": "看空置空间的低信息区、结构线和人物尺度。这是空间参考。",
+        "rights": "publisher-page-only",
+        "bundle": false,
+        "modelInput": false,
+        "defaultSelected": false
+      }
+    ],
+    "researchSourceCommit": "3f8535401c8d29a5f4bc64cc6a45514f9aae8c30",
+    "moduleTargets": {
+      "camera_variation": "当前镜头画面",
+      "photographic_color": "当前已确认人物的基础肤色保护",
+      "lighting": "当前镜头的全局光比、阴影或高光表现。沿用已确认的光源、光位和光向",
+      "image_quality": "当前镜头成像",
+      "skin_surface": "当前已确认人物的皮肤表面"
+    },
+    "manualChoices": [
+      {
+        "owner": "photographic_color",
+        "variableId": "PC_C02_THERMAL",
+        "optionIds": [
+          "PC_C02_THERMAL_COOL_UNIFIED"
+        ],
+        "scene": "仅在确认为该镜头统一冷调且无既定色彩冲突时，在摄影色彩模块单独评估。严格保护基础肤色。"
+      }
+    ]
+  },
+  {
+    "id": "PS25",
+    "revision": "2",
+    "name": "瓷糖恋人",
+    "description": "先拍保留原妆服的柔光人像。饰件目标效果是在非皮肤曲面上做连续薄釉亮带，微裂和半透明糖霜只集中在边缘。",
+    "category": "technique",
+    "availability": "partial",
+    "limitation": "当前可采用摄影底图的参数。薄釉、细裂和糖霜只供非皮肤饰件参考，人体、妆发、衣装与道具由各自来源确认。",
+    "scene": "原有胸针、发夹或手持物可作为饰件示意。人像用全身交代造型及场景，独立近景观察饰件曲面。",
+    "modules": {
+      "camera_variation": [
+        {
+          "variableId": "focal_length",
+          "optionIds": [
+            "F10"
+          ]
+        },
+        {
+          "variableId": "shot_size",
+          "optionIds": [
+            "S05"
+          ]
+        },
+        {
+          "variableId": "depth_of_field",
+          "optionIds": [
+            "P04"
+          ]
+        }
+      ],
+      "photographic_color": [
+        {
+          "variableId": "PC_H01_SKIN_POLICY",
+          "optionIds": [
+            "PC_H01_SKIN_POLICY_BASE"
+          ]
+        }
+      ],
+      "lighting": [
+        {
+          "variableId": "CR",
+          "optionIds": [
+            "CR02"
+          ]
+        },
+        {
+          "variableId": "SR",
+          "optionIds": [
+            "SR08"
+          ]
+        }
+      ],
+      "image_quality": [
+        {
+          "variableId": "sharpness",
+          "optionIds": [
+            "SH03"
+          ]
+        },
+        {
+          "variableId": "microcontrast",
+          "optionIds": [
+            "MC03"
+          ]
+        },
+        {
+          "variableId": "noise",
+          "optionIds": [
+            "DN01"
+          ]
+        }
+      ],
+      "skin_surface": [
+        {
+          "variableId": "texture",
+          "optionIds": [
+            "TX02"
+          ]
+        }
+      ]
+    },
+    "protections": [
+      "保留当前人物身份、脸部比例、基础肤色和身材",
+      "保留已确认的妆发、服装、饰品和姿态",
+      "糖釉、裂纹与颗粒禁止触及皮肤、妆容或口鼻",
+      "饰件编辑须绑定当前非皮肤对象与具体 XS 叶区",
+      "已确认光位、光向、锁定色彩优先，冲突项须取消或重选"
+    ],
+    "expression": {
+      "full": "以 50mm 柔光全身记录当前人物的原妆服、肤色和已确认饰件的佩戴位置，保留皮肤纹理与饰面高光。需要核对曲面时另拍 85mm 单镜。薄釉亮带、沿缘细裂与糖霜仅作工艺参考，仅限另行获准的非皮肤饰件外表。",
+      "short": "50mm 柔光全身保原妆服、肤色及饰件原位，细节可另拍 85mm。薄釉、细裂与糖霜仅参考获准的非皮肤饰件外表。",
+      "use": "manual-brief",
+      "automatic": false
+    },
+    "illustrations": [
+      {
+        "src": "portrait-look/figures/ps25.webp",
+        "alt": "摄影人像的胸针与局部放大的釉面开片纹理",
+        "caption": "视觉原理示意 · 开片和雾霜集中在独立胸针，保持脸与衣身的原有质感"
+      }
+    ],
+    "visualReferences": [
+      {
+        "id": "P09",
+        "title": "The Met · 南宋官窑青釉瓶",
+        "kind": "external-link",
+        "url": "https://www.metmuseum.org/art/collection/search/52611",
+        "purpose": "观察曲面连续釉光和稀密有别的冰裂纹。仅参考饰件材质与尺度。",
+        "rights": "public-domain-marked",
+        "bundle": false,
+        "modelInput": false,
+        "defaultSelected": false
+      }
+    ],
+    "manualChoices": [
+      {
+        "owner": "camera_variation",
+        "variableId": "focal_length",
+        "optionIds": [
+          "F13"
+        ],
+        "scene": "独立中近景或工艺检查。通过镜头模块手动改选，不与全身的 50mm 同时采用。"
+      }
+    ],
+    "localTechnique": {
+      "target": "XS · 已确认的非皮肤饰件外表",
+      "full": "只在已批准的非皮肤饰件叶区保留顺曲面的薄釉亮带，细裂沿材质交界止住，半透明霜粒集中于边缘。",
+      "short": "只在获准饰件外表保留薄釉亮带和边缘细霜，人物仍为摄影。",
+      "status": "reference-only",
+      "automatic": false,
+      "gate": "具体对象与叶区、修订、操作和媒介选项均须获准，现阶段仅展示创作参考。"
+    },
+    "researchSourceCommit": "3f8535401c8d29a5f4bc64cc6a45514f9aae8c30",
+    "moduleTargets": {
+      "camera_variation": "当前镜头画面",
+      "photographic_color": "当前已确认人物的基础肤色保护",
+      "lighting": "当前镜头的全局光比、阴影或高光表现。沿用已确认的光源、光位和光向",
+      "image_quality": "当前镜头成像",
+      "skin_surface": "当前已确认人物的皮肤表面"
+    }
+  },
+  {
+    "id": "PS31",
+    "revision": "1",
+    "name": "写实人物与丝印背景",
+    "description": "摄影人物和背景印版各自成立。等径圆点以疏密表现背景层次，发丝、衣服和道具边沿干净停印。",
+    "category": "technique",
+    "availability": "partial",
+    "limitation": "当前可采用摄影底图的参数。丝印适用范围为指定背景叶区，现行目录不自动采用 D1 或写人物区域。",
+    "scene": "有清楚墙面及人物边界的半身肖像。适合平整单色背景和可辨的肩缘。",
+    "modules": {
+      "camera_variation": [
+        {
+          "variableId": "focal_length",
+          "optionIds": [
+            "F10"
+          ]
+        },
+        {
+          "variableId": "shot_size",
+          "optionIds": [
+            "S09"
+          ]
+        },
+        {
+          "variableId": "height",
+          "optionIds": [
+            "H07"
+          ]
+        },
+        {
+          "variableId": "depth_of_field",
+          "optionIds": [
+            "P05"
+          ]
+        }
+      ],
+      "photographic_color": [
+        {
+          "variableId": "PC_H01_SKIN_POLICY",
+          "optionIds": [
+            "PC_H01_SKIN_POLICY_BASE"
+          ]
+        }
+      ],
+      "lighting": [
+        {
+          "variableId": "CR",
+          "optionIds": [
+            "CR02"
+          ]
+        },
+        {
+          "variableId": "SD",
+          "optionIds": [
+            "SD02"
+          ]
+        }
+      ],
+      "image_quality": [
+        {
+          "variableId": "sharpness",
+          "optionIds": [
+            "SH03"
+          ]
+        },
+        {
+          "variableId": "noise",
+          "optionIds": [
+            "DN01"
+          ]
+        },
+        {
+          "variableId": "diffusion",
+          "optionIds": [
+            "DF01"
+          ]
+        }
+      ],
+      "skin_surface": [
+        {
+          "variableId": "texture",
+          "optionIds": [
+            "TX03"
+          ]
+        },
+        {
+          "variableId": "pores",
+          "optionIds": [
+            "PO05"
+          ]
+        },
+        {
+          "variableId": "retouch",
+          "optionIds": [
+            "RT01"
+          ]
+        }
+      ]
+    },
+    "protections": [
+      "保留当前人物身份、脸部比例、基础肤色和身材",
+      "保留已确认的妆发、服装、饰品和姿态",
+      "发丝、脸、衣装、前景物和道具保持连续摄影细节",
+      "仅指定背景叶区可作为丝印范围",
+      "已确认光位、光向、锁定色彩优先，冲突项须取消或重选"
+    ],
+    "expression": {
+      "full": "先以 50mm 眼平半身和中等景深拍摄，保留人物原脸、发丝、衣料和前景道具的连续细节。背景选现有平墙，保留原光影与人物边界；让肩缘和发际清晰，便于后续处理。",
+      "short": "50mm 眼平半身，保原脸发丝、衣料、道具及背景边界，先获得清晰摄影底。",
+      "use": "manual-brief",
+      "automatic": false
+    },
+    "illustrations": [
+      {
+        "src": "portrait-look/figures/ps31.webp",
+        "alt": "写实人像轮廓前景与蓝灰网点背景",
+        "caption": "视觉原理示意 · 只在背景使用网点和分色，图案避让人物轮廓"
+      }
+    ],
+    "visualReferences": [
+      {
+        "id": "P12",
+        "title": "The Met · Screenprint",
+        "kind": "external-link",
+        "url": "https://www.metmuseum.org/perspectives/materials-and-techniques-printmaking-screenprint",
+        "purpose": "辨认网版透墨和印面层次。这里是工艺过程参考。",
+        "rights": "publisher-page-only",
+        "bundle": false,
+        "modelInput": false,
+        "defaultSelected": false
+      },
+      {
+        "id": "AS07-W",
+        "title": "整体正例：摄影人物与丝印背景",
+        "purpose": "查看等径圆点变点距分布，背景网点在发丝和肩缘收停。",
+        "file": "figures/AS07-W-r1.png",
+        "sha256": "17f6a6acb8150745985be2f1f4d47cbdead3c6da6f216ad9ca5b5dd022da2d77",
+        "kind": "local-review",
+        "assetSet": "AS07-E11-r1",
+        "revision": "r1",
+        "rights": "internal-review-only",
+        "bundle": false,
+        "modelInput": false,
+        "defaultSelected": false,
+        "provenance": "AS07-r1/asset-manifest.json"
+      },
+      {
+        "id": "AS07-D",
+        "title": "原生像素局部：肩缘丝印",
+        "purpose": "查看圆网点疏密、肩缘停印和摄影衣料的纹理。",
+        "file": "figures/AS07-D-r1.png",
+        "kind": "local-review",
+        "assetSet": "AS07-E11-r1",
+        "revision": "r1",
+        "rights": "internal-review-only",
+        "bundle": false,
+        "modelInput": false,
+        "defaultSelected": false,
+        "sha256": "9cd5868a1136638318888ee89d06f1621886664ea6ffd48768b85921214e2a18",
+        "provenance": "AS07-r1/asset-manifest.json"
+      },
+      {
+        "id": "AS07-N",
+        "title": "AS28 近邻反例：同底图色面处理",
+        "purpose": "控制人物、构图、光向和色系，比较连续拼接色面与圆网点。",
+        "file": "figures/AS07-N-r1.png",
+        "kind": "local-review",
+        "assetSet": "AS07-E11-r1",
+        "revision": "r1",
+        "rights": "internal-review-only",
+        "bundle": false,
+        "modelInput": false,
+        "defaultSelected": false,
+        "sha256": "3b7bab60c3ba56cb4bb914c41a2aaba097504985c1dff907c9f1dd1deaa093e9",
+        "provenance": "AS07-r1/asset-manifest.json"
+      }
+    ],
+    "localTechnique": {
+      "target": "BG · 指定背景叶区",
+      "full": "仅在已确认背景墙面使用规则等径圆网点，以中心距变化区分明暗。网点在发丝、肩线和器物边缘收停。",
+      "short": "只给指定墙面加等径变点距圆网点，人物和道具保持摄影。",
+      "status": "reference-only",
+      "automatic": false,
+      "gate": "复用固定 D1 AS07 并通过背景目标验证，独立于摄影参数。"
+    },
+    "sourceTechnique": {
+      "libraryId": "yingzuo-art-style",
+      "presetId": "AS07",
+      "presetRevision": "d1-r2",
+      "libraryVersion": "d1-647074d-r3",
+      "sourceCommit": "c2b2d5a6208a90cf69677a815eef9eeb4389a8a8",
+      "automatic": false,
+      "bindings": [
+        {
+          "targetSelector": "existing-person",
+          "optionId": "V04.photography",
+          "purpose": "固定摄影保护"
+        },
+        {
+          "targetSelector": "background-surface",
+          "optionId": "V05.screen-ink",
+          "purpose": "网印墨层"
+        },
+        {
+          "targetSelector": "background-surface",
+          "optionId": "V25.screen-spacing-gradient",
+          "purpose": "等径圆点间距渐变"
+        }
+      ]
+    },
+    "researchSourceCommit": "3f8535401c8d29a5f4bc64cc6a45514f9aae8c30",
+    "moduleTargets": {
+      "camera_variation": "当前镜头画面",
+      "photographic_color": "当前已确认人物的基础肤色保护",
+      "lighting": "当前镜头的全局光比、阴影或高光表现。沿用已确认的光源、光位和光向",
+      "image_quality": "当前镜头成像",
+      "skin_surface": "当前已确认人物的皮肤表面"
+    }
+  },
+  {
+    "id": "PS37",
+    "revision": "2",
+    "name": "韩漫半写实肖像",
+    "description": "原人物五官比例和妆服保持可辨。局部技法以选段细线、面颊软转边和薄层色面描述形体。",
+    "category": "technique",
+    "availability": "partial",
+    "limitation": "当前可采用全身摄影底图的参数。HA、CH、G 分叶区验证前只供预览说明，整人转绘尚未验证。",
+    "scene": "先拍可辨姿态、面部和服装的人像。局部技法参考发块、外颊或衣身选区。",
+    "modules": {
+      "camera_variation": [
+        {
+          "variableId": "focal_length",
+          "optionIds": [
+            "F10"
+          ]
+        },
+        {
+          "variableId": "shot_size",
+          "optionIds": [
+            "S05"
+          ]
+        },
+        {
+          "variableId": "height",
+          "optionIds": [
+            "H07"
+          ]
+        },
+        {
+          "variableId": "depth_of_field",
+          "optionIds": [
+            "P04"
+          ]
+        }
+      ],
+      "photographic_color": [
+        {
+          "variableId": "PC_H01_SKIN_POLICY",
+          "optionIds": [
+            "PC_H01_SKIN_POLICY_BASE"
+          ]
+        }
+      ],
+      "lighting": [
+        {
+          "variableId": "CR",
+          "optionIds": [
+            "CR02"
+          ]
+        },
+        {
+          "variableId": "SD",
+          "optionIds": [
+            "SD02"
+          ]
+        }
+      ],
+      "image_quality": [
+        {
+          "variableId": "sharpness",
+          "optionIds": [
+            "SH03"
+          ]
+        },
+        {
+          "variableId": "noise",
+          "optionIds": [
+            "DN01"
+          ]
+        },
+        {
+          "variableId": "diffusion",
+          "optionIds": [
+            "DF01"
+          ]
+        }
+      ],
+      "skin_surface": [
+        {
+          "variableId": "texture",
+          "optionIds": [
+            "TX03"
+          ]
+        },
+        {
+          "variableId": "pores",
+          "optionIds": [
+            "PO05"
+          ]
+        },
+        {
+          "variableId": "retouch",
+          "optionIds": [
+            "RT01"
+          ]
+        }
+      ]
+    },
+    "protections": [
+      "保留当前人物身份、脸部比例、基础肤色和身材",
+      "保留已确认的妆发、服装、饰品和姿态",
+      "保护眼鼻口、发际线、服装形制和未获准叶区",
+      "逐人物、逐镜、逐叶修订、逐操作/属性/选项/通道核验授权",
+      "已确认光位、光向、锁定色彩优先，冲突项须取消或重选"
+    ],
+    "expression": {
+      "full": "先以 50mm 眼平全身拍摄，保留原脸结构、肤色、妆服和体态，柔光下仍看得到发束和衣纹。需要检查细部时另拍 85mm 单镜。细线沿发块轮廓选段，薄色顺外颊转面，衣身只在获准表现区描绘；这些技法仅供参考，须逐叶区、逐效果授权。",
+      "short": "50mm 全身保原脸、肤色、妆服与体态，细部可另拍 85mm。发块细线、外颊薄色和衣身描绘仅作参考，须逐叶区、逐效果授权。",
+      "use": "manual-brief",
+      "automatic": false
+    },
+    "illustrations": [
+      {
+        "src": "portrait-look/figures/ps37.webp",
+        "alt": "人物摄影底图与放大的衣料描边和块面阴影",
+        "caption": "视觉原理示意 · 用衣料描边和色块表现技法边界，人物脸部保持原有结构"
+      }
+    ],
+    "visualReferences": [
+      {
+        "id": "P15",
+        "title": "Korea.net · 韩国网漫创作者采访与作品图",
+        "kind": "external-link",
+        "url": "https://www.korea.net/NewsFocus/People/view?articleId=239797",
+        "purpose": "用作网漫角色叙事与描线的邻近媒介参照。半写实的外颊转面以本卡说明为准。",
+        "rights": "publisher-page-only",
+        "bundle": false,
+        "modelInput": false,
+        "defaultSelected": false
+      }
+    ],
+    "manualChoices": [
+      {
+        "owner": "camera_variation",
+        "variableId": "focal_length",
+        "optionIds": [
+          "F13"
+        ],
+        "scene": "独立中近景或工艺检查。通过镜头模块手动改选，不与全身的 50mm 同时采用。"
+      }
+    ],
+    "localTechnique": {
+      "target": "HA · 发块、CH · 外颊、G · 衣身表现区",
+      "full": "在通过确认的发块轮廓采用选段细线，在通过确认的外颊用窄至中宽柔转和薄层色面保持原形体。服装表现只落具体获准衣身叶区，形制与质地分开。",
+      "short": "获准叶区才加细线或半写实薄铺，眼鼻口、原妆服与其余区域保持原状。",
+      "status": "reference-only",
+      "automatic": false,
+      "gate": "F05/F08 的全坐标须由真实授权核实。每种选项单独批准。"
+    },
+    "researchSourceCommit": "3f8535401c8d29a5f4bc64cc6a45514f9aae8c30",
+    "moduleTargets": {
+      "camera_variation": "当前镜头画面",
+      "photographic_color": "当前已确认人物的基础肤色保护",
+      "lighting": "当前镜头的全局光比、阴影或高光表现。沿用已确认的光源、光位和光向",
+      "image_quality": "当前镜头成像",
+      "skin_surface": "当前已确认人物的皮肤表面"
+    }
+  },
+  {
+    "id": "PS43",
+    "revision": "2",
+    "name": "古典油画肖像",
+    "description": "拍摄底图先以明暗分层塑造人物。局部参考透明罩染和方向性笔势，使脸颊、衣领或衣料仍保持原形。",
+    "category": "technique",
+    "availability": "partial",
+    "limitation": "当前可采用摄影底图的参数。人物局部罩染需要独立授权，背景画布走独立范围，整人转绘尚未验证。",
+    "scene": "人物全身或半身原貌底图，适合既有侧光、可辨衣领和有方向的衣褶。需要时单独制作局部近景。",
+    "modules": {
+      "camera_variation": [
+        {
+          "variableId": "focal_length",
+          "optionIds": [
+            "F10"
+          ]
+        },
+        {
+          "variableId": "shot_size",
+          "optionIds": [
+            "S05"
+          ]
+        },
+        {
+          "variableId": "height",
+          "optionIds": [
+            "H07"
+          ]
+        },
+        {
+          "variableId": "depth_of_field",
+          "optionIds": [
+            "P04"
+          ]
+        }
+      ],
+      "photographic_color": [
+        {
+          "variableId": "PC_H01_SKIN_POLICY",
+          "optionIds": [
+            "PC_H01_SKIN_POLICY_BASE"
+          ]
+        }
+      ],
+      "lighting": [
+        {
+          "variableId": "CR",
+          "optionIds": [
+            "CR03"
+          ]
+        },
+        {
+          "variableId": "SD",
+          "optionIds": [
+            "SD02"
+          ]
+        }
+      ],
+      "image_quality": [
+        {
+          "variableId": "sharpness",
+          "optionIds": [
+            "SH03"
+          ]
+        },
+        {
+          "variableId": "noise",
+          "optionIds": [
+            "DN01"
+          ]
+        },
+        {
+          "variableId": "diffusion",
+          "optionIds": [
+            "DF01"
+          ]
+        }
+      ],
+      "skin_surface": [
+        {
+          "variableId": "texture",
+          "optionIds": [
+            "TX03"
+          ]
+        },
+        {
+          "variableId": "retouch",
+          "optionIds": [
+            "RT01"
+          ]
+        }
+      ]
+    },
+    "protections": [
+      "保留当前人物身份、脸部比例、基础肤色和身材",
+      "保留已确认的妆发、服装、饰品和姿态",
+      "保护五官、原妆、服装结构与未获准叶区",
+      "CH/J/G 各自逐键授权，CANVAS 是独立非人物底",
+      "已确认光位、光向、锁定色彩优先，冲突项须取消或重选"
+    ],
+    "expression": {
+      "full": "用 50mm 眼平全身沿既定柔光方向拍摄，保留原脸、肤色、妆服与衣褶明暗。需要检视颊面、衣领或衣身转折时另拍 85mm 单镜。透明罩染与顺形笔势只作局部参考，须逐叶区、逐效果授权；画布纹理仅参考独立确认的背景。",
+      "short": "50mm 全身保原脸、肤色、妆服与衣褶，细节可另拍 85mm。局部罩染和笔势仅作参考，须逐叶区、逐效果授权；画布限独立确认的背景。",
+      "use": "manual-brief",
+      "automatic": false
+    },
+    "illustrations": [
+      {
+        "src": "portrait-look/figures/ps43.webp",
+        "alt": "暖暗光色中的肖像，以及衣身局部的笔触放大",
+        "caption": "视觉原理示意 · 用暖暗明度组织摄影底图，示意笔触局限在指定衣身区域"
+      }
+    ],
+    "visualReferences": [
+      {
+        "id": "PS43-OIL-01",
+        "title": "National Gallery of Art · 伦勃朗《自画像》",
+        "kind": "external-link",
+        "url": "https://www.nga.gov/artworks/79-self-portrait",
+        "purpose": "观察脸部转面和服装触笔如何随形体变化。只参考光影组织及媒介，原画人物和服饰不用作身份参考。",
+        "rights": "public-domain-marked",
+        "bundle": false,
+        "modelInput": false,
+        "defaultSelected": false
+      }
+    ],
+    "manualChoices": [
+      {
+        "owner": "camera_variation",
+        "variableId": "focal_length",
+        "optionIds": [
+          "F13"
+        ],
+        "scene": "独立中近景或工艺检查。通过镜头模块手动改选，不与全身的 50mm 同时采用。"
+      }
+    ],
+    "localTechnique": {
+      "target": "CH · 脸颊外区、J · 衣领、G · 衣身表现区",
+      "full": "依已确认权限在具体叶区保留原明暗，以透明薄罩染调和脸颊转面，在衣领或衣身获准局部按材质方向落笔。CANVAS 只作独立非人物底。",
+      "short": "只在获准外颊或服装叶区作顺形薄罩染与笔势；画布纹理只在独立背景。",
+      "status": "reference-only",
+      "automatic": false,
+      "gate": "人物每一效果要验当前逐键授权；背景与人物分别验证。"
+    },
+    "researchSourceCommit": "3f8535401c8d29a5f4bc64cc6a45514f9aae8c30",
+    "moduleTargets": {
+      "camera_variation": "当前镜头画面",
+      "photographic_color": "当前已确认人物的基础肤色保护",
+      "lighting": "当前镜头的全局光比、阴影或高光表现。沿用已确认的光源、光位和光向",
+      "image_quality": "当前镜头成像",
+      "skin_surface": "当前已确认人物的皮肤表面"
+    }
+  }
+]

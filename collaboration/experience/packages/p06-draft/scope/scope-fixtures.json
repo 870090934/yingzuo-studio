@@ -1,0 +1,1819 @@
+{
+  "evidenceClass": "offline specification fixtures only",
+  "basis": "2a818128fce998df59d28e7345040f9e88cf5593",
+  "wire": [
+    {
+      "id": "read-authorized-original-job-evidence",
+      "valid": true,
+      "message": {
+        "op": "p06.readDraft",
+        "draftId": "draft-edit",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "localEdit",
+          "creationId": "creation-17",
+          "baseAssetId": "asset-17r2"
+        },
+        "view": "executionEvidence",
+        "jobId": "job-21"
+      }
+    },
+    {
+      "id": "paragraph-proposal-needs-paragraph-revision",
+      "valid": false,
+      "message": {
+        "op": "p06.propose",
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "changes": [
+          {
+            "kind": "paragraphText",
+            "paragraphId": "paragraph-light",
+            "source": {
+              "kind": "unknown"
+            },
+            "text": "保持色温"
+          }
+        ]
+      }
+    },
+    {
+      "id": "outline-does-not-accept-job-id",
+      "valid": false,
+      "message": {
+        "op": "p06.readDraft",
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "view": "outline",
+        "jobId": "job-21"
+      }
+    },
+    {
+      "id": "trusted-preview-digest-is-not-agent-visible",
+      "valid": false,
+      "direction": "result",
+      "message": {
+        "op": "p06.preview",
+        "status": "preview",
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "expectedRevision": 7,
+        "capability": "trustedConfirm",
+        "deltas": [],
+        "previewId": "preview-a",
+        "previewDigest": "private"
+      }
+    },
+    {
+      "id": "trusted-confirm-availability-can-be-shown",
+      "valid": true,
+      "direction": "result",
+      "message": {
+        "op": "p06.preview",
+        "status": "preview",
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "expectedRevision": 7,
+        "capability": "trustedConfirm",
+        "deltas": [
+          {
+            "changeId": "delta-a",
+            "change": {
+              "kind": "paragraphText",
+              "paragraphId": "paragraph-light",
+              "source": {
+                "kind": "unknown"
+              },
+              "text": "保持色温",
+              "expectedParagraphRevision": 3
+            },
+            "selectable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "read-single-outline",
+      "valid": true,
+      "message": {
+        "op": "p06.readDraft",
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "view": "outline"
+      }
+    },
+    {
+      "id": "read-series-global",
+      "valid": true,
+      "message": {
+        "op": "p06.readDraft",
+        "draftId": "draft-series",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "seriesGlobal",
+          "planId": "plan-spring",
+          "planRevision": 4
+        },
+        "view": "outline"
+      }
+    },
+    {
+      "id": "read-shot-paragraph",
+      "valid": true,
+      "message": {
+        "op": "p06.readDraft",
+        "draftId": "draft-series",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "seriesShot",
+          "planId": "plan-spring",
+          "planRevision": 4,
+          "shotId": "shot-c"
+        },
+        "view": "paragraph",
+        "paragraphId": "paragraph-light"
+      }
+    },
+    {
+      "id": "read-local-evidence",
+      "valid": true,
+      "message": {
+        "op": "p06.readDraft",
+        "draftId": "draft-edit",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "localEdit",
+          "creationId": "creation-17",
+          "baseAssetId": "asset-17r2"
+        },
+        "view": "executionEvidence"
+      }
+    },
+    {
+      "id": "propose-explicit-empty",
+      "valid": true,
+      "message": {
+        "op": "p06.propose",
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "changes": [
+          {
+            "kind": "paragraphText",
+            "paragraphId": "paragraph-light",
+            "expectedParagraphRevision": 3,
+            "source": {
+              "kind": "reverse",
+              "owner": "reverse",
+              "objectId": "job-21",
+              "version": 1,
+              "contributionKey": "job-21:prompt"
+            },
+            "text": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "preview-exact-leaf",
+      "valid": true,
+      "message": {
+        "op": "p06.preview",
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "expectedRevision": 7,
+        "changes": [
+          {
+            "kind": "ownerValue",
+            "target": {
+              "owner": "lighting",
+              "instanceId": "light-layer-a",
+              "fieldKey": "CR"
+            },
+            "source": {
+              "kind": "professional",
+              "owner": "lighting",
+              "objectId": "light-layer-a",
+              "version": 3,
+              "contributionKey": "light-layer-a:ratio"
+            },
+            "value": "4:1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "advice-when-unmapped",
+      "valid": true,
+      "message": {
+        "op": "p06.propose",
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "changes": [
+          {
+            "kind": "advisory",
+            "source": {
+              "kind": "unknown"
+            },
+            "summary": "建议加强轮廓光，仅供比较"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recovery-read-original-operation",
+      "valid": true,
+      "message": {
+        "op": "p06.checkOperation",
+        "draftId": "draft-series",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "seriesShot",
+          "planId": "plan-spring",
+          "planRevision": 4,
+          "shotId": "shot-c"
+        },
+        "operationId": "operation-17"
+      }
+    },
+    {
+      "id": "missing-draft-identity",
+      "valid": false,
+      "message": {
+        "op": "p06.checkOperation",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "seriesShot",
+          "planId": "plan-spring",
+          "planRevision": 4,
+          "shotId": "shot-c"
+        },
+        "operationId": "operation-17"
+      }
+    },
+    {
+      "id": "display-order-is-not-a-shot-id",
+      "valid": false,
+      "message": {
+        "op": "p06.readDraft",
+        "draftId": "draft-series",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "seriesShot",
+          "planId": "plan-spring",
+          "planRevision": 4,
+          "position": 2
+        },
+        "view": "outline"
+      }
+    },
+    {
+      "id": "shot-carries-plan-revision",
+      "valid": false,
+      "message": {
+        "op": "p06.readDraft",
+        "draftId": "draft-series",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "seriesShot",
+          "planId": "plan-spring",
+          "shotId": "shot-c"
+        },
+        "view": "outline"
+      }
+    },
+    {
+      "id": "edit-uses-current-creation-wire",
+      "valid": false,
+      "message": {
+        "op": "p06.readDraft",
+        "draftId": "draft-edit",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "localEdit",
+          "parentCreationId": "creation-17",
+          "baseAssetId": "asset-17r2"
+        },
+        "view": "outline"
+      }
+    },
+    {
+      "id": "paragraph-read-cannot-be-unbounded",
+      "valid": false,
+      "message": {
+        "op": "p06.readDraft",
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "view": "paragraph"
+      }
+    },
+    {
+      "id": "outline-cannot-request-hidden-payload",
+      "valid": false,
+      "message": {
+        "op": "p06.readDraft",
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "view": "outline",
+        "paragraphId": "paragraph-light"
+      }
+    },
+    {
+      "id": "inline-image-or-authority-forbidden",
+      "valid": false,
+      "message": {
+        "op": "p06.readDraft",
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "view": "outline",
+        "imageBytes": "base64:fixture",
+        "approved": true
+      }
+    },
+    {
+      "id": "unknown-unfit-for-owner-write",
+      "valid": false,
+      "message": {
+        "op": "p06.propose",
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "changes": [
+          {
+            "kind": "ownerValue",
+            "target": {
+              "owner": "lighting",
+              "instanceId": "light-layer-a",
+              "fieldKey": "CR"
+            },
+            "source": {
+              "kind": "unknown"
+            },
+            "value": "4:1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "adopted-advice-source-needs-receipt",
+      "valid": false,
+      "message": {
+        "op": "p06.propose",
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "changes": [
+          {
+            "kind": "ownerValue",
+            "target": {
+              "owner": "lighting",
+              "instanceId": "light-layer-a",
+              "fieldKey": "CR"
+            },
+            "source": {
+              "kind": "adoptedAdvice",
+              "owner": "lighting",
+              "objectId": "light-layer-a",
+              "version": 3,
+              "contributionKey": "light-layer-a:ratio"
+            },
+            "value": "4:1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "missing-expected-revision",
+      "valid": false,
+      "message": {
+        "op": "p06.preview",
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "changes": [
+          {
+            "kind": "ownerValue",
+            "target": {
+              "owner": "lighting",
+              "instanceId": "light-layer-a",
+              "fieldKey": "CR"
+            },
+            "source": {
+              "kind": "professional",
+              "owner": "lighting",
+              "objectId": "light-layer-a",
+              "version": 3,
+              "contributionKey": "light-layer-a:ratio"
+            },
+            "value": "4:1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "agent-cannot-confirm",
+      "valid": false,
+      "message": {
+        "op": "p06.confirm",
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "expectedRevision": 7,
+        "previewId": "preview-a",
+        "operationId": "operation-17"
+      }
+    },
+    {
+      "id": "agent-cannot-undo",
+      "valid": false,
+      "message": {
+        "op": "p06.undo",
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "operationId": "operation-17"
+      }
+    },
+    {
+      "id": "agent-cannot-generate",
+      "valid": false,
+      "message": {
+        "op": "job.create",
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        }
+      }
+    },
+    {
+      "id": "check-is-read-only",
+      "valid": false,
+      "message": {
+        "op": "p06.checkOperation",
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "operationId": "operation-17",
+        "request": {
+          "changes": [
+            {
+              "kind": "ownerValue",
+              "target": {
+                "owner": "lighting",
+                "instanceId": "light-layer-a",
+                "fieldKey": "CR"
+              },
+              "source": {
+                "kind": "professional",
+                "owner": "lighting",
+                "objectId": "light-layer-a",
+                "version": 3,
+                "contributionKey": "light-layer-a:ratio"
+              },
+              "value": "4:1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "unknown-actual-evidence",
+      "valid": true,
+      "direction": "result",
+      "message": {
+        "op": "p06.readDraft",
+        "status": "ready",
+        "draftId": "draft-edit",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "localEdit",
+          "creationId": "creation-17",
+          "baseAssetId": "asset-17r2"
+        },
+        "projection": {
+          "view": "executionEvidence",
+          "records": [
+            {
+              "stage": "frozen",
+              "state": "known",
+              "summary": "冻结选图中有底图"
+            },
+            {
+              "stage": "actualSent",
+              "state": "unknown",
+              "summary": "原尝试缺少逐附件证据"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "preview-only-group",
+      "valid": true,
+      "direction": "result",
+      "message": {
+        "op": "p06.preview",
+        "status": "preview",
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "expectedRevision": 7,
+        "capability": "previewOnly",
+        "deltas": [
+          {
+            "changeId": "delta-a",
+            "change": {
+              "kind": "ownerValue",
+              "target": {
+                "owner": "lighting",
+                "instanceId": "light-layer-a",
+                "fieldKey": "CR"
+              },
+              "source": {
+                "kind": "professional",
+                "owner": "lighting",
+                "objectId": "light-layer-a",
+                "version": 3,
+                "contributionKey": "light-layer-a:ratio"
+              },
+              "value": "4:1"
+            },
+            "selectable": false,
+            "reason": "PREVIEW_ONLY"
+          }
+        ]
+      }
+    },
+    {
+      "id": "original-receipt-current-revision-separate",
+      "valid": true,
+      "direction": "result",
+      "message": {
+        "op": "p06.checkOperation",
+        "status": "recorded",
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "operationId": "operation-17",
+        "currentRevision": 9,
+        "outcome": "applied"
+      }
+    },
+    {
+      "id": "unavailable-cannot-leak-private-id",
+      "valid": false,
+      "direction": "result",
+      "message": {
+        "op": "p06.checkOperation",
+        "status": "unavailable",
+        "reason": "UNAVAILABLE",
+        "operationId": "hidden-17"
+      }
+    },
+    {
+      "id": "projection-cannot-leak-hidden-fields",
+      "valid": false,
+      "direction": "result",
+      "message": {
+        "op": "p06.readDraft",
+        "status": "ready",
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "projection": {
+          "view": "outline",
+          "paragraphs": [],
+          "imageBytes": "base64:fixture"
+        }
+      }
+    }
+  ],
+  "semantic": [
+    {
+      "id": "switch-keeps-one-work-copy",
+      "covers": [
+        "P06-01"
+      ],
+      "action": "switchView",
+      "current": {
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "text": "未保存的手写",
+        "paragraphId": "p-1",
+        "assetId": "asset-main",
+        "focused": "p-1"
+      },
+      "input": {
+        "view": "freeText"
+      },
+      "expected": {
+        "outcome": "sameWorkCopy",
+        "writes": 0
+      }
+    },
+    {
+      "id": "manual-and-lock-kept-on-sync",
+      "covers": [
+        "ED-04",
+        "ED-06"
+      ],
+      "action": "sync",
+      "current": {
+        "paragraphs": [
+          {
+            "id": "p-1",
+            "text": "旧自动"
+          },
+          {
+            "id": "p-2",
+            "text": "本人修过",
+            "manual": true
+          },
+          {
+            "id": "p-3",
+            "text": "锁定原文",
+            "locked": true
+          }
+        ]
+      },
+      "input": {
+        "text": "新自动"
+      },
+      "expected": {
+        "outcome": "synchronized",
+        "texts": [
+          "新自动",
+          "本人修过",
+          "锁定原文"
+        ],
+        "reviewIds": [
+          "p-2",
+          "p-3"
+        ]
+      }
+    },
+    {
+      "id": "manual-can-edit-sync-locked-paragraph",
+      "covers": [
+        "ED-06"
+      ],
+      "action": "humanEdit",
+      "current": {
+        "paragraph": {
+          "id": "p-3",
+          "text": "已锁",
+          "locked": true
+        }
+      },
+      "input": {
+        "trusted": true,
+        "text": "本人改"
+      },
+      "expected": {
+        "outcome": "saved",
+        "text": "本人改",
+        "locked": true,
+        "manual": true
+      }
+    },
+    {
+      "id": "remove-only-matching-auto",
+      "covers": [
+        "ED-05"
+      ],
+      "action": "removeContribution",
+      "current": {
+        "paragraphs": [
+          {
+            "id": "p-1",
+            "contributionKey": "a",
+            "text": "甲自动"
+          },
+          {
+            "id": "p-2",
+            "contributionKey": "a",
+            "text": "甲手写",
+            "manual": true
+          },
+          {
+            "id": "p-3",
+            "contributionKey": "b",
+            "text": "甲自动"
+          }
+        ]
+      },
+      "input": {
+        "contributionKey": "a"
+      },
+      "expected": {
+        "outcome": "removed",
+        "remainingIds": [
+          "p-2",
+          "p-3"
+        ],
+        "detachedIds": [
+          "p-2"
+        ]
+      }
+    },
+    {
+      "id": "remove-lock-needs-visible-resolution",
+      "covers": [
+        "ED-05",
+        "ED-06"
+      ],
+      "action": "removeContribution",
+      "current": {
+        "paragraphs": [
+          {
+            "id": "p-1",
+            "contributionKey": "a",
+            "text": "已锁",
+            "locked": true
+          }
+        ]
+      },
+      "input": {
+        "contributionKey": "a"
+      },
+      "expected": {
+        "outcome": "locked",
+        "remainingIds": [
+          "p-1"
+        ],
+        "detachedIds": []
+      }
+    },
+    {
+      "id": "dedup-source-and-target-not-text",
+      "covers": [
+        "ED-07"
+      ],
+      "action": "compile",
+      "current": {
+        "items": [
+          {
+            "contributionKey": "a",
+            "target": "p-1",
+            "text": "轮廓光",
+            "included": true
+          },
+          {
+            "contributionKey": "a",
+            "target": "p-1",
+            "text": "轮廓光",
+            "included": true
+          },
+          {
+            "contributionKey": "b",
+            "target": "p-1",
+            "text": "轮廓光",
+            "included": true
+          },
+          {
+            "contributionKey": "c",
+            "target": "p-1",
+            "text": "面板正文",
+            "included": false
+          }
+        ]
+      },
+      "input": {},
+      "expected": {
+        "outcome": "composed",
+        "keys": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "id": "free-text-holds-without-owner-inference",
+      "covers": [
+        "ED-08",
+        "ED-15"
+      ],
+      "action": "freeText",
+      "current": {
+        "structuredText": "自动-A\n自动-B",
+        "panelIncluded": false
+      },
+      "input": {
+        "text": "B 也可以是 A\r\n"
+      },
+      "expected": {
+        "outcome": "freeTextSaved",
+        "persisted": "B 也可以是 A\r\n",
+        "ownerWrites": 0,
+        "structuredText": "自动-A\n自动-B",
+        "participates": false
+      }
+    },
+    {
+      "id": "stale-window-keeps-buffer",
+      "covers": [
+        "ED-01",
+        "P06-03"
+      ],
+      "action": "save",
+      "current": {
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "text": "甲窗口"
+      },
+      "input": {
+        "draftId": "draft-a",
+        "draftRevision": 6,
+        "scope": {
+          "kind": "single"
+        },
+        "expectedRevision": 6,
+        "text": "乙窗口"
+      },
+      "expected": {
+        "outcome": "staleDraft",
+        "writes": 0,
+        "retainedBuffer": "乙窗口"
+      }
+    },
+    {
+      "id": "same-revision-different-draft",
+      "covers": [
+        "ED-01",
+        "ED-20"
+      ],
+      "action": "save",
+      "current": {
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "text": "稿 A"
+      },
+      "input": {
+        "draftId": "draft-b",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "expectedRevision": 7,
+        "text": "稿 B"
+      },
+      "expected": {
+        "outcome": "staleDraft",
+        "writes": 0,
+        "retainedBuffer": "稿 B"
+      }
+    },
+    {
+      "id": "same-shot-after-plan-reorder-must-repreview",
+      "covers": [
+        "ED-10"
+      ],
+      "action": "save",
+      "current": {
+        "draftId": "draft-series",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "seriesShot",
+          "planId": "plan-spring",
+          "planRevision": 5,
+          "shotId": "shot-c"
+        },
+        "text": "镜 C"
+      },
+      "input": {
+        "draftId": "draft-series",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "seriesShot",
+          "planId": "plan-spring",
+          "planRevision": 4,
+          "shotId": "shot-c"
+        },
+        "expectedRevision": 7,
+        "text": "镜 C 新文"
+      },
+      "expected": {
+        "outcome": "staleScope",
+        "writes": 0,
+        "retainedBuffer": "镜 C 新文"
+      }
+    },
+    {
+      "id": "different-shot-same-plan-must-not-write",
+      "covers": [
+        "ED-10"
+      ],
+      "action": "save",
+      "current": {
+        "draftId": "draft-series",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "seriesShot",
+          "planId": "plan-spring",
+          "planRevision": 4,
+          "shotId": "shot-c"
+        },
+        "text": "镜 C"
+      },
+      "input": {
+        "draftId": "draft-series",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "seriesShot",
+          "planId": "plan-spring",
+          "planRevision": 4,
+          "shotId": "shot-d"
+        },
+        "expectedRevision": 7,
+        "text": "镜 D 新文"
+      },
+      "expected": {
+        "outcome": "staleScope",
+        "writes": 0,
+        "retainedBuffer": "镜 D 新文"
+      }
+    },
+    {
+      "id": "shot-edit-stays-in-its-scope",
+      "covers": [
+        "ED-10"
+      ],
+      "action": "save",
+      "current": {
+        "draftId": "draft-series",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "seriesShot",
+          "planId": "plan-spring",
+          "planRevision": 4,
+          "shotId": "shot-c"
+        },
+        "text": "镜 C"
+      },
+      "input": {
+        "draftId": "draft-series",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "seriesShot",
+          "planId": "plan-spring",
+          "planRevision": 4,
+          "shotId": "shot-c"
+        },
+        "expectedRevision": 7,
+        "text": "镜 C 新文"
+      },
+      "expected": {
+        "outcome": "saved",
+        "writes": 1,
+        "newRevision": 8,
+        "changedScope": "seriesShot",
+        "changedShotId": "shot-c"
+      }
+    },
+    {
+      "id": "matching-result-only-becomes-candidate",
+      "covers": [
+        "ED-02",
+        "ED-09"
+      ],
+      "action": "receive",
+      "current": {
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "source": {
+          "kind": "reverse",
+          "owner": "reverse",
+          "objectId": "job-21",
+          "version": 1,
+          "contributionKey": "job-21:prompt"
+        },
+        "jobId": "job-21",
+        "attemptId": "try-1"
+      },
+      "input": {
+        "action": "lateResult",
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "source": {
+          "kind": "reverse",
+          "owner": "reverse",
+          "objectId": "job-21",
+          "version": 1,
+          "contributionKey": "job-21:prompt"
+        },
+        "jobId": "job-21",
+        "attemptId": "try-1"
+      },
+      "expected": {
+        "outcome": "candidate",
+        "draftWrites": 0
+      }
+    },
+    {
+      "id": "late-result-on-same-image-after-draft-switch",
+      "covers": [
+        "ED-02"
+      ],
+      "action": "receive",
+      "current": {
+        "draftId": "draft-b",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "source": {
+          "kind": "reverse",
+          "owner": "reverse",
+          "objectId": "job-21",
+          "version": 1,
+          "contributionKey": "job-21:prompt"
+        },
+        "jobId": "job-21",
+        "attemptId": "try-1",
+        "assetId": "asset-main"
+      },
+      "input": {
+        "action": "lateResult",
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "source": {
+          "kind": "reverse",
+          "owner": "reverse",
+          "objectId": "job-21",
+          "version": 1,
+          "contributionKey": "job-21:prompt"
+        },
+        "jobId": "job-21",
+        "attemptId": "try-1",
+        "assetId": "asset-main"
+      },
+      "expected": {
+        "outcome": "historyOnly",
+        "draftWrites": 0
+      }
+    },
+    {
+      "id": "late-result-cannot-refill-explicit-clear",
+      "covers": [
+        "ED-03"
+      ],
+      "action": "receive",
+      "current": {
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "source": {
+          "kind": "reverse",
+          "owner": "reverse",
+          "objectId": "job-21",
+          "version": 1,
+          "contributionKey": "job-21:prompt"
+        },
+        "jobId": "job-21",
+        "attemptId": "try-1",
+        "cleared": true
+      },
+      "input": {
+        "action": "lateResult",
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "source": {
+          "kind": "reverse",
+          "owner": "reverse",
+          "objectId": "job-21",
+          "version": 1,
+          "contributionKey": "job-21:prompt"
+        },
+        "jobId": "job-21",
+        "attemptId": "try-1"
+      },
+      "expected": {
+        "outcome": "historyOnly",
+        "draftWrites": 0
+      }
+    },
+    {
+      "id": "past-attempt-stays-as-original-history",
+      "covers": [
+        "ED-02",
+        "ED-13"
+      ],
+      "action": "receive",
+      "current": {
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "source": {
+          "kind": "reverse",
+          "owner": "reverse",
+          "objectId": "job-21",
+          "version": 1,
+          "contributionKey": "job-21:prompt"
+        },
+        "jobId": "job-21",
+        "attemptId": "try-2"
+      },
+      "input": {
+        "action": "lateResult",
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "source": {
+          "kind": "reverse",
+          "owner": "reverse",
+          "objectId": "job-21",
+          "version": 1,
+          "contributionKey": "job-21:prompt"
+        },
+        "jobId": "job-21",
+        "attemptId": "try-1"
+      },
+      "expected": {
+        "outcome": "historyOnly",
+        "draftWrites": 0
+      }
+    },
+    {
+      "id": "legacy-result-without-draft-id",
+      "covers": [
+        "ED-02",
+        "ED-12"
+      ],
+      "action": "receive",
+      "current": {
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "source": {
+          "kind": "reverse",
+          "owner": "reverse",
+          "objectId": "job-21",
+          "version": 1,
+          "contributionKey": "job-21:prompt"
+        },
+        "jobId": "job-21",
+        "attemptId": "try-1"
+      },
+      "input": {
+        "source": {
+          "kind": "reverse",
+          "owner": "reverse",
+          "objectId": "job-21",
+          "version": 1,
+          "contributionKey": "job-21:prompt"
+        },
+        "jobId": "job-21",
+        "attemptId": "try-1"
+      },
+      "expected": {
+        "outcome": "historyOnly",
+        "draftWrites": 0
+      }
+    },
+    {
+      "id": "agent-cannot-approve",
+      "covers": [
+        "ED-09",
+        "ED-19"
+      ],
+      "action": "adopt",
+      "current": {
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "transaction": true,
+        "mapped": true
+      },
+      "input": {
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "expectedRevision": 7,
+        "operationId": "op-1",
+        "trusted": false,
+        "payloadKey": "light-a:4"
+      },
+      "expected": {
+        "outcome": "forbidden",
+        "writes": 0
+      }
+    },
+    {
+      "id": "approved-one-owner",
+      "covers": [
+        "ED-09",
+        "ED-14"
+      ],
+      "action": "adopt",
+      "current": {
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "transaction": true,
+        "mapped": true
+      },
+      "input": {
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "expectedRevision": 7,
+        "operationId": "op-1",
+        "trusted": true,
+        "payloadKey": "light-a:4"
+      },
+      "expected": {
+        "outcome": "applied",
+        "writes": 1
+      }
+    },
+    {
+      "id": "cross-owner-preview-only",
+      "covers": [
+        "ED-14",
+        "ED-20"
+      ],
+      "action": "adopt",
+      "current": {
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "transaction": false,
+        "mapped": true
+      },
+      "input": {
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "expectedRevision": 7,
+        "operationId": "op-1",
+        "trusted": true,
+        "payloadKey": "owner-a+owner-b"
+      },
+      "expected": {
+        "outcome": "previewOnly",
+        "writes": 0
+      }
+    },
+    {
+      "id": "identical-replay-returns-original",
+      "covers": [
+        "ED-14",
+        "ED-20"
+      ],
+      "action": "adopt",
+      "current": {
+        "draftId": "draft-a",
+        "draftRevision": 8,
+        "scope": {
+          "kind": "single"
+        },
+        "recorded": {
+          "draftId": "draft-a",
+          "draftRevision": 7,
+          "scope": {
+            "kind": "single"
+          },
+          "operationId": "op-1",
+          "payloadKey": "light-a:4"
+        }
+      },
+      "input": {
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "expectedRevision": 7,
+        "operationId": "op-1",
+        "trusted": true,
+        "payloadKey": "light-a:4"
+      },
+      "expected": {
+        "outcome": "recorded",
+        "writes": 0
+      }
+    },
+    {
+      "id": "operation-id-collision",
+      "covers": [
+        "ED-14"
+      ],
+      "action": "adopt",
+      "current": {
+        "draftId": "draft-a",
+        "draftRevision": 8,
+        "scope": {
+          "kind": "single"
+        },
+        "recorded": {
+          "draftId": "draft-a",
+          "draftRevision": 7,
+          "scope": {
+            "kind": "single"
+          },
+          "operationId": "op-1",
+          "payloadKey": "light-a:4"
+        }
+      },
+      "input": {
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "expectedRevision": 7,
+        "operationId": "op-1",
+        "trusted": true,
+        "payloadKey": "lighting:8"
+      },
+      "expected": {
+        "outcome": "idempotencyConflict",
+        "writes": 0
+      }
+    },
+    {
+      "id": "undo-after-disjoint-write",
+      "covers": [
+        "ED-14"
+      ],
+      "action": "undo",
+      "current": {
+        "draftId": "draft-a",
+        "draftRevision": 9,
+        "scope": {
+          "kind": "single"
+        },
+        "transaction": true,
+        "originalOperationId": "op-1",
+        "writesSince": [
+          {
+            "field": "crop",
+            "revision": 9
+          }
+        ],
+        "appliedFields": [
+          "lighting.cr"
+        ]
+      },
+      "input": {
+        "draftId": "draft-a",
+        "draftRevision": 9,
+        "scope": {
+          "kind": "single"
+        },
+        "expectedRevision": 9,
+        "operationId": "undo-1",
+        "originalOperationId": "op-1",
+        "trusted": true
+      },
+      "expected": {
+        "outcome": "undone",
+        "writes": 1,
+        "preservedFields": [
+          "crop"
+        ]
+      }
+    },
+    {
+      "id": "undo-rejects-later-overlap-atomically",
+      "covers": [
+        "ED-14",
+        "ED-20"
+      ],
+      "action": "undo",
+      "current": {
+        "draftId": "draft-a",
+        "draftRevision": 9,
+        "scope": {
+          "kind": "single"
+        },
+        "transaction": true,
+        "originalOperationId": "op-1",
+        "writesSince": [
+          {
+            "field": "lighting.cr",
+            "revision": 9
+          }
+        ],
+        "appliedFields": [
+          "camera.ratio",
+          "lighting.cr"
+        ]
+      },
+      "input": {
+        "draftId": "draft-a",
+        "draftRevision": 9,
+        "scope": {
+          "kind": "single"
+        },
+        "expectedRevision": 9,
+        "operationId": "undo-1",
+        "originalOperationId": "op-1",
+        "trusted": true
+      },
+      "expected": {
+        "outcome": "laterWrite",
+        "writes": 0,
+        "preservedFields": [
+          "lighting.cr"
+        ]
+      }
+    },
+    {
+      "id": "local-edit-has-only-its-base-and-explicit-attachments",
+      "covers": [
+        "ED-11",
+        "P06-04"
+      ],
+      "action": "localReferences",
+      "current": {
+        "draftId": "draft-edit",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "localEdit",
+          "creationId": "creation-17",
+          "baseAssetId": "asset-17r2"
+        },
+        "baseReady": true,
+        "parentReferenceIds": [
+          "parent-face",
+          "parent-style"
+        ],
+        "selectedModificationIds": [
+          "asset-brush"
+        ]
+      },
+      "input": {},
+      "expected": {
+        "outcome": "resolved",
+        "actualSelection": [
+          "asset-17r2",
+          "asset-brush"
+        ]
+      }
+    },
+    {
+      "id": "local-edit-missing-image-blocks",
+      "covers": [
+        "ED-11",
+        "P06-04"
+      ],
+      "action": "localReferences",
+      "current": {
+        "draftId": "draft-edit",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "localEdit",
+          "creationId": "creation-17",
+          "baseAssetId": "asset-17r2"
+        },
+        "baseReady": false,
+        "parentReferenceIds": [
+          "parent-face"
+        ],
+        "selectedModificationIds": [
+          "asset-brush"
+        ]
+      },
+      "input": {},
+      "expected": {
+        "outcome": "blocked",
+        "actualSelection": []
+      }
+    },
+    {
+      "id": "global-change-preserves-empty-overrides-and-locks",
+      "covers": [
+        "ED-06",
+        "ED-10"
+      ],
+      "action": "inheritance",
+      "current": {
+        "shots": [
+          {
+            "id": "shot-z",
+            "text": "",
+            "hasOverride": true
+          },
+          {
+            "id": "shot-c",
+            "text": "固定原文",
+            "locked": true
+          },
+          {
+            "id": "shot-a",
+            "text": "旧全局"
+          }
+        ]
+      },
+      "input": {
+        "globalText": "新全局"
+      },
+      "expected": {
+        "outcome": "resolved",
+        "texts": [
+          "",
+          "固定原文",
+          "新全局"
+        ],
+        "shotIds": [
+          "shot-z",
+          "shot-c",
+          "shot-a"
+        ]
+      }
+    },
+    {
+      "id": "late-result-from-old-source-version",
+      "covers": [
+        "ED-02",
+        "P06-03"
+      ],
+      "action": "receive",
+      "current": {
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "source": {
+          "kind": "reverse",
+          "owner": "reverse",
+          "objectId": "job-21",
+          "version": 2,
+          "contributionKey": "job-21:prompt"
+        },
+        "jobId": "job-21",
+        "attemptId": "try-1"
+      },
+      "input": {
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "source": {
+          "kind": "reverse",
+          "owner": "reverse",
+          "objectId": "job-21",
+          "version": 1,
+          "contributionKey": "job-21:prompt"
+        },
+        "jobId": "job-21",
+        "attemptId": "try-1"
+      },
+      "expected": {
+        "outcome": "historyOnly",
+        "draftWrites": 0
+      }
+    },
+    {
+      "id": "revoked-actor-cannot-read-replay-receipt",
+      "covers": [
+        "ED-14",
+        "ED-19"
+      ],
+      "action": "adopt",
+      "current": {
+        "draftId": "draft-a",
+        "draftRevision": 8,
+        "scope": {
+          "kind": "single"
+        },
+        "recorded": {
+          "draftId": "draft-a",
+          "draftRevision": 7,
+          "scope": {
+            "kind": "single"
+          },
+          "operationId": "op-1",
+          "payloadKey": "light-a:4"
+        },
+        "revoked": true
+      },
+      "input": {
+        "draftId": "draft-a",
+        "draftRevision": 7,
+        "scope": {
+          "kind": "single"
+        },
+        "expectedRevision": 7,
+        "operationId": "op-1",
+        "trusted": true,
+        "payloadKey": "light-a:4"
+      },
+      "expected": {
+        "outcome": "forbidden",
+        "writes": 0
+      }
+    },
+    {
+      "id": "original-attempt-is-the-only-send-proof",
+      "covers": [
+        "ED-13",
+        "P06-04"
+      ],
+      "action": "evidence",
+      "current": {
+        "jobId": "job-21",
+        "attemptId": "try-1",
+        "frozenAssetId": "asset-1",
+        "frozenRole": "base",
+        "frozenPosition": 1
+      },
+      "input": {
+        "jobId": "job-21",
+        "attemptId": "try-2",
+        "sentAssetId": "asset-1",
+        "sentRole": "base",
+        "sentPosition": 1,
+        "proofId": "proof-try-1",
+        "verified": true
+      },
+      "expected": {
+        "outcome": "frozenKnown",
+        "actualSent": "unknown",
+        "matchesFrozen": null
+      }
+    },
+    {
+      "id": "same-original-attempt-matching-selection",
+      "covers": [
+        "ED-13",
+        "P06-04"
+      ],
+      "action": "evidence",
+      "current": {
+        "jobId": "job-21",
+        "attemptId": "try-1",
+        "frozenAssetId": "asset-1",
+        "frozenRole": "base",
+        "frozenPosition": 1
+      },
+      "input": {
+        "jobId": "job-21",
+        "attemptId": "try-1",
+        "sentAssetId": "asset-1",
+        "sentRole": "base",
+        "sentPosition": 1,
+        "proofId": "proof-try-1",
+        "verified": true
+      },
+      "expected": {
+        "outcome": "frozenKnown",
+        "actualSent": "known",
+        "matchesFrozen": true
+      }
+    },
+    {
+      "id": "actual-role-mismatch-stays-visible",
+      "covers": [
+        "ED-13",
+        "P06-04"
+      ],
+      "action": "evidence",
+      "current": {
+        "jobId": "job-21",
+        "attemptId": "try-1",
+        "frozenAssetId": "asset-1",
+        "frozenRole": "base",
+        "frozenPosition": 1
+      },
+      "input": {
+        "jobId": "job-21",
+        "attemptId": "try-1",
+        "sentAssetId": "asset-1",
+        "sentRole": "style",
+        "sentPosition": 2,
+        "proofId": "proof-try-1",
+        "verified": true
+      },
+      "expected": {
+        "outcome": "frozenKnown",
+        "actualSent": "known",
+        "matchesFrozen": false
+      }
+    },
+    {
+      "id": "unverified-receipt-remains-unknown",
+      "covers": [
+        "ED-13",
+        "P06-04"
+      ],
+      "action": "evidence",
+      "current": {
+        "jobId": "job-21",
+        "attemptId": "try-1",
+        "frozenAssetId": "asset-1",
+        "frozenRole": "base",
+        "frozenPosition": 1
+      },
+      "input": {
+        "jobId": "job-21",
+        "attemptId": "try-1",
+        "sentAssetId": "asset-1",
+        "sentRole": "base",
+        "sentPosition": 1,
+        "proofId": "proof-try-1",
+        "verified": false
+      },
+      "expected": {
+        "outcome": "frozenKnown",
+        "actualSent": "unknown",
+        "matchesFrozen": null
+      }
+    }
+  ]
+}

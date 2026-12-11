@@ -1,0 +1,26 @@
+{
+  "format": "yingzuo.director.modules",
+  "schema": 1,
+  "modules": [
+    {
+      "id": "example-reference-check",
+      "version": 1,
+      "kind": "knowledge",
+      "scope": "public",
+      "title": "参考图用途记录示例",
+      "tags": ["参考图", "测试"],
+      "enabled": true,
+      "body": "本条用于验证检索。核对参考图的稳定编号、版本和实际用途后再讨论其对创作的影响。"
+    },
+    {
+      "id": "example-review-steps",
+      "version": 1,
+      "kind": "skill",
+      "scope": "custom",
+      "title": "成片检查步骤示例",
+      "tags": ["成片", "测试"],
+      "enabled": false,
+      "body": "核对作品执行快照，确认获准比较的参考图。记录能从图像直接观察到的现象以及尚待核实的问题。"
+    }
+  ]
+}

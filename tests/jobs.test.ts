@@ -13,11 +13,37 @@ test('rapid duplicate submissions reuse one group and snapshots stay stable',asy
  const p=structuredClone(DEFAULT_PREFS);p.quick.mode='prompt';const manager=new JobManager(db,bridge,async()=>p);
  const [a,b]=await Promise.all([manager.create({kind:'reverse',sourceId:'s'}),manager.create({kind:'reverse',sourceId:'s'})]);assert.equal(a[0].id,b[0].id);p.quick.mode='reference';assert.equal((await db.get('jobs',a[0].id))!.snapshot.mode,'prompt');release();await tick();await db.close();
 });
-test('disconnect does not submit the generation again and startup marks uncertainty',async()=>{
- const db=await make();let submitted=0;
- const bridge={upload:async()=>'',submit:async()=>{submitted++;throw new Error('port disconnected')},query:async()=>{throw new Error('disconnected')}} as unknown as NativeClient;
- const manager=new JobManager(db,bridge,async()=>DEFAULT_PREFS);const [j]=await manager.create({kind:'generate',sourceId:'s',prompt:'photo'});await tick();assert.equal(submitted,1);assert.equal((await db.get('jobs',j.id))!.status,'interrupted');await assert.rejects(()=>manager.retry(j.id),/核对/);assert.equal(submitted,1);
- await db.put('jobs',{...j,id:'stale',status:'generating'});await manager.recover();assert.equal((await db.get('jobs','stale'))!.status,'interrupted');await db.close();
+test('disconnect does not submit the generation again and startup marks uncertainty',{timeout:10000},async t=>{
+ const db=await make();
+ t.after(()=>db.close());
+ let submitted=0;
+ let releaseDisconnect!:()=>void;
+ // Hold the simulated disconnect until the observer knows the original job ID.
+ const disconnect=new Promise<void>(resolve=>releaseDisconnect=resolve);
+ const bridge={
+  upload:async()=>'',
+  submit:async()=>{submitted++;await disconnect;throw new Error('port disconnected');},
+  query:async()=>{throw new Error('disconnected');},
+ } as unknown as NativeClient;
+ const manager=new JobManager(db,bridge,async()=>DEFAULT_PREFS);
+ const [j]=await manager.create({kind:'generate',sourceId:'s',prompt:'photo'});
+ await new Promise<void>((resolve,reject)=>{
+  manager.onChange=()=>{
+   void db.get('jobs',j.id).then(current=>{
+    if(current?.status==='interrupted')resolve();
+   },reject);
+  };
+  releaseDisconnect();
+ });
+ manager.onChange=()=>{};
+ assert.equal(submitted,1);
+ assert.equal((await db.get('jobs',j.id))!.status,'interrupted');
+ await assert.rejects(()=>manager.retry(j.id),/核对/);
+ assert.equal(submitted,1);
+ await db.put('jobs',{...j,id:'stale',status:'generating'});
+ await manager.recover();
+ assert.equal((await db.get('jobs','stale'))!.status,'interrupted');
+ assert.equal(submitted,1);
 });
 test('cancel one preparing child preserves its parallel siblings and never submits the cancelled child',async()=>{
  const db=await make();let release!:()=>void,submitted=0;const wait=new Promise<void>(r=>release=r);

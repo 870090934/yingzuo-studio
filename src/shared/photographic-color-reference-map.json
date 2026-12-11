@@ -1,0 +1,2084 @@
+{
+  "libraryId": "photographic_color",
+  "libraryVersion": "1.0.0-s02",
+  "specificationCommit": "df87d65dfc4bb40346b48b5f1b5fb26771104aba",
+  "assetRevision": "R01",
+  "presetCount": 48,
+  "counts": {
+    "photography": 24,
+    "art_color": 24
+  },
+  "source": "指定人像的中性基准图，由 Codex 内置 IMAGE 逐张调色",
+  "policy": {
+    "modelInput": false,
+    "defaultSelected": false,
+    "autoAttachToModel": false,
+    "paletteRole": "registered-candidate"
+  },
+  "items": [
+    {
+      "presetId": "PC_PRE_PHOTO_001",
+      "name": "韩系自然清透",
+      "category": "photography",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_PHOTO_001.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_PHOTO_001.webp",
+          "notes": "自然暖中性、浅米灰、低中彩度、中高明度，保留肤色"
+        }
+      ],
+      "alt": "韩系自然清透色彩参考人像",
+      "caption": "浅米灰是柔和的主轴，低中彩度衔接自然肤色，灰色在明部仍保留细微变化。",
+      "colorIntent": "自然暖中性、浅米灰、低中彩度、中高明度，保留肤色",
+      "candidate_palette": [
+        {
+          "hex": "#EEE3DE",
+          "role": "dominant"
+        },
+        {
+          "hex": "#DCC9BE",
+          "role": "secondary"
+        },
+        {
+          "hex": "#B9ADA5",
+          "role": "accent"
+        },
+        {
+          "hex": "#807B79",
+          "role": "balance"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "b9a3d1d8f5aca89a3b9e6c132a30944079c2aebdb0485d8a79c4fcf6295be330",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_PHOTO_002",
+      "name": "自然日光纪实",
+      "category": "photography",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_PHOTO_002.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_PHOTO_002.webp",
+          "notes": "自然日光米黄与草木绿，真实固有色、适度冷暖"
+        }
+      ],
+      "alt": "自然日光纪实色彩参考人像",
+      "caption": "草木绿承担环境基调，米黄提亮已有暖色，最深灰绿收住暗部。",
+      "colorIntent": "自然日光米黄与草木绿，真实固有色、适度冷暖",
+      "candidate_palette": [
+        {
+          "hex": "#E9DFC9",
+          "role": "balance"
+        },
+        {
+          "hex": "#B3B49C",
+          "role": "secondary"
+        },
+        {
+          "hex": "#7D8979",
+          "role": "dominant"
+        },
+        {
+          "hex": "#575C55",
+          "role": "deep"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "d4964fd2e2494521480d53eda28e5146ced626c3565fe9101ff002857f3bda82",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_PHOTO_003",
+      "name": "中性商业棚拍",
+      "category": "photography",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_PHOTO_003.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_PHOTO_003.webp",
+          "notes": "中性灰白商业布景，清晰明度层级、克制色彩"
+        }
+      ],
+      "alt": "中性商业棚拍色彩参考人像",
+      "caption": "中性中灰作基准，较亮灰白平衡深灰轮廓。",
+      "colorIntent": "中性灰白商业布景，清晰明度层级、克制色彩",
+      "candidate_palette": [
+        {
+          "hex": "#EEEAE5",
+          "role": "balance"
+        },
+        {
+          "hex": "#C9C6C2",
+          "role": "dominant"
+        },
+        {
+          "hex": "#999A9B",
+          "role": "secondary"
+        },
+        {
+          "hex": "#55575B",
+          "role": "deep"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "b98cda43d5903b8e01d8f561e463f2a0f0378941430c9bb78ba451dd35bb7bdc",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_PHOTO_004",
+      "name": "柔和侧窗人像",
+      "category": "photography",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_PHOTO_004.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_PHOTO_004.webp",
+          "notes": "柔暖主体与冷灰背景，细腻冷暖/明度分离"
+        }
+      ],
+      "alt": "柔和侧窗人像色彩参考人像",
+      "caption": "暖米色作主体色域的视觉重心，冷灰蓝辅助背景。",
+      "colorIntent": "柔暖主体与冷灰背景，细腻冷暖/明度分离",
+      "candidate_palette": [
+        {
+          "hex": "#DCC5B4",
+          "role": "dominant"
+        },
+        {
+          "hex": "#ACAAAB",
+          "role": "balance"
+        },
+        {
+          "hex": "#7A858E",
+          "role": "secondary"
+        },
+        {
+          "hex": "#424B55",
+          "role": "deep"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "cc3fc456355eb4cdd4525505a4f5496d68bca9a11974c15c1a695087afbaeb25",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_PHOTO_005",
+      "name": "暖白高调人像",
+      "category": "photography",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_PHOTO_005.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_PHOTO_005.webp",
+          "notes": "高明度暖白与柔和奶油肤色关系，保留微对比"
+        }
+      ],
+      "alt": "暖白高调人像色彩参考人像",
+      "caption": "暖白打底，浅杏过渡，灰褐提供最轻的边缘支撑。",
+      "colorIntent": "高明度暖白与柔和奶油肤色关系，保留微对比",
+      "candidate_palette": [
+        {
+          "hex": "#F9F4E9",
+          "role": "dominant"
+        },
+        {
+          "hex": "#EBDDD1",
+          "role": "secondary"
+        },
+        {
+          "hex": "#D8C4B4",
+          "role": "balance"
+        },
+        {
+          "hex": "#B5A79C",
+          "role": "deep"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "099542b9520e0cd58c1ad599124c6ddebb7da8f9783dac8c198065deb94708c6",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_PHOTO_006",
+      "name": "冷白高调人像",
+      "category": "photography",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_PHOTO_006.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_PHOTO_006.webp",
+          "notes": "高明度冰白与冷蓝灰，人物基础肤色受保护"
+        }
+      ],
+      "alt": "冷白高调人像色彩参考人像",
+      "caption": "冰白和冷灰蓝组成亮调，深灰蓝只托住轮廓。",
+      "colorIntent": "高明度冰白与冷蓝灰，人物基础肤色受保护",
+      "candidate_palette": [
+        {
+          "hex": "#F4F6F8",
+          "role": "dominant"
+        },
+        {
+          "hex": "#DFE7EC",
+          "role": "secondary"
+        },
+        {
+          "hex": "#BBC9D3",
+          "role": "balance"
+        },
+        {
+          "hex": "#929EAA",
+          "role": "deep"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "543be5f0324526b3078bab9443d4e3370ed74edf8dd3320cb1390b0ae85bafb3",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_PHOTO_007",
+      "name": "冷青电影",
+      "category": "photography",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_PHOTO_007.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_PHOTO_007.webp",
+          "notes": "冷青环境、暖主体分离，中低明度、克制彩度"
+        }
+      ],
+      "alt": "冷青电影色彩参考人像",
+      "caption": "冷青环境与主体已有暖色相映，中低明度保留青色暗部的层次。",
+      "colorIntent": "冷青环境、暖主体分离，中低明度、克制彩度",
+      "candidate_palette": [
+        {
+          "hex": "#1E3B48",
+          "role": "dominant"
+        },
+        {
+          "hex": "#537C85",
+          "role": "secondary"
+        },
+        {
+          "hex": "#BD9B83",
+          "role": "accent"
+        },
+        {
+          "hex": "#E3C7A9",
+          "role": "balance"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "fa00b2f943e954534841620421e33b4f1ee89eaf3408a3d52abe4ac8fb56d885",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_PHOTO_008",
+      "name": "低饱和电影",
+      "category": "photography",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_PHOTO_008.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_PHOTO_008.webp",
+          "notes": "低彩度蓝灰、灰绿与暖米色，柔和电影层次"
+        }
+      ],
+      "alt": "低饱和电影色彩参考人像",
+      "caption": "蓝灰与灰绿共同铺底，暖米色只作较亮的呼应。",
+      "colorIntent": "低彩度蓝灰、灰绿与暖米色，柔和电影层次",
+      "candidate_palette": [
+        {
+          "hex": "#454F55",
+          "role": "deep"
+        },
+        {
+          "hex": "#778581",
+          "role": "dominant"
+        },
+        {
+          "hex": "#A6A59A",
+          "role": "balance"
+        },
+        {
+          "hex": "#C8B8A7",
+          "role": "secondary"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "0ae72a51a143efb80cb927b44fe032ad4515817aa93f6dc96619998993a45f21",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_PHOTO_009",
+      "name": "青橙商业电影",
+      "category": "photography",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_PHOTO_009.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_PHOTO_009.webp",
+          "notes": "冷青环境与暖橙局部对照，控制面积避免全局染色"
+        }
+      ],
+      "alt": "青橙商业电影色彩参考人像",
+      "caption": "青色建立环境主调，橙色聚焦已有局部，浅金维持明部平衡。",
+      "colorIntent": "冷青环境与暖橙局部对照，控制面积避免全局染色",
+      "candidate_palette": [
+        {
+          "hex": "#174D5A",
+          "role": "dominant"
+        },
+        {
+          "hex": "#327F87",
+          "role": "secondary"
+        },
+        {
+          "hex": "#E3A46E",
+          "role": "accent"
+        },
+        {
+          "hex": "#F0CC9E",
+          "role": "balance"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "157dc56fdb9072edfa15a052679dd1f2436745352771b3e4d1c39613344f8489",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_PHOTO_010",
+      "name": "黑红时尚",
+      "category": "photography",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_PHOTO_010.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_PHOTO_010.webp",
+          "notes": "黑灰/深酒红低调，局部鲜红强调、自然肤色保护"
+        }
+      ],
+      "alt": "黑红时尚色彩参考人像",
+      "caption": "黑灰与深酒红作为底色，小面积鲜红集中注意力。",
+      "colorIntent": "黑灰/深酒红低调，局部鲜红强调、自然肤色保护",
+      "candidate_palette": [
+        {
+          "hex": "#17161C",
+          "role": "dominant"
+        },
+        {
+          "hex": "#45222E",
+          "role": "secondary"
+        },
+        {
+          "hex": "#8D3048",
+          "role": "accent"
+        },
+        {
+          "hex": "#C86A79",
+          "role": "balance"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "788ee4efd16fedc6b1115cc0328cd606cacd2669c53918e9230684b45383f4f8",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_PHOTO_011",
+      "name": "银灰极简",
+      "category": "photography",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_PHOTO_011.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_PHOTO_011.webp",
+          "notes": "银白与蓝灰近无彩配色，依靠明度建立极简层级"
+        }
+      ],
+      "alt": "银灰极简色彩参考人像",
+      "caption": "银白和中蓝灰之间主要靠灰阶分层，深灰固定暗端。",
+      "colorIntent": "银白与蓝灰近无彩配色，依靠明度建立极简层级",
+      "candidate_palette": [
+        {
+          "hex": "#ECEEF0",
+          "role": "balance"
+        },
+        {
+          "hex": "#BEC4CB",
+          "role": "secondary"
+        },
+        {
+          "hex": "#8E97A2",
+          "role": "dominant"
+        },
+        {
+          "hex": "#3B424C",
+          "role": "deep"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "4436c5b99395a9f190ec88b57e80016bf38f1e7328f981546b1f4575c270002d",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_PHOTO_012",
+      "name": "冷调时尚编辑",
+      "category": "photography",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_PHOTO_012.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_PHOTO_012.webp",
+          "notes": "冷蓝灰与浅灰紫粉，克制而有层次的编辑色调"
+        }
+      ],
+      "alt": "冷调时尚编辑色彩参考人像",
+      "caption": "蓝灰构成主色，淡灰紫在中间调衔接，灰粉作轻微亮点。",
+      "colorIntent": "冷蓝灰与浅灰紫粉，克制而有层次的编辑色调",
+      "candidate_palette": [
+        {
+          "hex": "#253A50",
+          "role": "deep"
+        },
+        {
+          "hex": "#6A829C",
+          "role": "dominant"
+        },
+        {
+          "hex": "#B9BDCC",
+          "role": "secondary"
+        },
+        {
+          "hex": "#E1D5DA",
+          "role": "accent"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "bae18c61a63cea0dd575a0f4b13823ea1a552ab4ff8a7d66d371ba0626e2d3d6",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_PHOTO_013",
+      "name": "暖金胶片",
+      "category": "photography",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_PHOTO_013.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_PHOTO_013.webp",
+          "notes": "暖金、棕橙与灰绿平衡，柔和模拟胶片综合色"
+        }
+      ],
+      "alt": "暖金胶片色彩参考人像",
+      "caption": "暖金与棕橙贯穿中间调，灰绿打破大面积的同色感。",
+      "colorIntent": "暖金、棕橙与灰绿平衡，柔和模拟胶片综合色",
+      "candidate_palette": [
+        {
+          "hex": "#E8C799",
+          "role": "dominant"
+        },
+        {
+          "hex": "#C69A70",
+          "role": "secondary"
+        },
+        {
+          "hex": "#85836D",
+          "role": "accent"
+        },
+        {
+          "hex": "#514F48",
+          "role": "balance"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "c7a07cbbf479e7801850f23517e42a46f3a32029601dd944960de4d7c9e9d913",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_PHOTO_014",
+      "name": "柔和模拟胶片",
+      "category": "photography",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_PHOTO_014.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_PHOTO_014.webp",
+          "notes": "柔米、灰绿及棕灰低彩度模拟胶片呈色"
+        }
+      ],
+      "alt": "柔和模拟胶片色彩参考人像",
+      "caption": "柔米与灰绿相邻，中灰把棕灰暗端接回画面。",
+      "colorIntent": "柔米、灰绿及棕灰低彩度模拟胶片呈色",
+      "candidate_palette": [
+        {
+          "hex": "#D6C4AD",
+          "role": "dominant"
+        },
+        {
+          "hex": "#AEB49D",
+          "role": "secondary"
+        },
+        {
+          "hex": "#8A8C81",
+          "role": "balance"
+        },
+        {
+          "hex": "#776E69",
+          "role": "deep"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "dc1707c30ecc34dfee2df52304521c502a4420b26801b966efa954f11fe35fd3",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_PHOTO_015",
+      "name": "复古港风",
+      "category": "photography",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_PHOTO_015.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_PHOTO_015.webp",
+          "notes": "砖红、暖棕、旧金与深青平衡，复古综合色彩"
+        }
+      ],
+      "alt": "复古港风色彩参考人像",
+      "caption": "砖红与暖棕打底，旧金点亮中调，深青收住暗部。",
+      "colorIntent": "砖红、暖棕、旧金与深青平衡，复古综合色彩",
+      "candidate_palette": [
+        {
+          "hex": "#7C433A",
+          "role": "dominant"
+        },
+        {
+          "hex": "#B48258",
+          "role": "secondary"
+        },
+        {
+          "hex": "#B6A178",
+          "role": "accent"
+        },
+        {
+          "hex": "#384C53",
+          "role": "deep"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "1c2b3514db5f5ade136a4fdc52273dc646086a3ff458da638298023f2db5ea7f",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_PHOTO_016",
+      "name": "复古棕金",
+      "category": "photography",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_PHOTO_016.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_PHOTO_016.webp",
+          "notes": "棕黑、铜棕、暖金渐层，低调暖色复古色阶"
+        }
+      ],
+      "alt": "复古棕金色彩参考人像",
+      "caption": "铜棕作主色，浅金在最亮处收尾，棕黑守住最暗端。",
+      "colorIntent": "棕黑、铜棕、暖金渐层，低调暖色复古色阶",
+      "candidate_palette": [
+        {
+          "hex": "#3B3029",
+          "role": "deep"
+        },
+        {
+          "hex": "#82624A",
+          "role": "dominant"
+        },
+        {
+          "hex": "#BC9270",
+          "role": "secondary"
+        },
+        {
+          "hex": "#D8BD92",
+          "role": "accent"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "74541cb53a44a52313229d48b5dd27748d2105917fae98aa3b8026051dc2be45",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_PHOTO_017",
+      "name": "灰绿纪实",
+      "category": "photography",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_PHOTO_017.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_PHOTO_017.webp",
+          "notes": "灰绿、苔色与米灰，低彩度现实纪实关系"
+        }
+      ],
+      "alt": "灰绿纪实色彩参考人像",
+      "caption": "灰绿和苔色组织中段，米灰作为暖中性平衡。",
+      "colorIntent": "灰绿、苔色与米灰，低彩度现实纪实关系",
+      "candidate_palette": [
+        {
+          "hex": "#333E3A",
+          "role": "deep"
+        },
+        {
+          "hex": "#67786C",
+          "role": "dominant"
+        },
+        {
+          "hex": "#A4A594",
+          "role": "secondary"
+        },
+        {
+          "hex": "#CEC7AF",
+          "role": "balance"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "6b261f8d4a3ca1dd01762d7de64341600c094d4979c6f9e2401d891631997094",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_PHOTO_018",
+      "name": "奶油暖调",
+      "category": "photography",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_PHOTO_018.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_PHOTO_018.webp",
+          "notes": "奶油暖白、浅杏与棕灰，暖而不橙化人物肤色"
+        }
+      ],
+      "alt": "奶油暖调色彩参考人像",
+      "caption": "奶油白主导浅部，浅杏辅助，少量棕灰托住暗端。",
+      "colorIntent": "奶油暖白、浅杏与棕灰，暖而不橙化人物肤色",
+      "candidate_palette": [
+        {
+          "hex": "#F4E9D6",
+          "role": "dominant"
+        },
+        {
+          "hex": "#E6CFB5",
+          "role": "secondary"
+        },
+        {
+          "hex": "#C9AA90",
+          "role": "balance"
+        },
+        {
+          "hex": "#998678",
+          "role": "deep"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "59547405ee8da46ad1ef2ca66f319bb0ecd2f01031d837ddbfd57c7ab00177bc",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_PHOTO_019",
+      "name": "Y2K夜间CCD",
+      "category": "photography",
+      "visualRevision": "r2",
+      "preview_image": "photographic_color/PC_PRE_PHOTO_019.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_PHOTO_019.webp",
+          "notes": "夜间蓝灰、紫与粉色；这里只定义色彩，不自动加颗粒/闪光"
+        }
+      ],
+      "alt": "Y2K夜间CCD色彩参考人像",
+      "caption": "夜蓝建立底色，紫与粉构成较亮的跳色。",
+      "colorIntent": "夜间蓝灰、紫与粉色；这里只定义色彩，不自动加颗粒/闪光",
+      "candidate_palette": [
+        {
+          "hex": "#263A55",
+          "role": "deep"
+        },
+        {
+          "hex": "#637B9A",
+          "role": "dominant"
+        },
+        {
+          "hex": "#9580B0",
+          "role": "secondary"
+        },
+        {
+          "hex": "#DAB5BE",
+          "role": "accent"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "acb494c180a0ab00d6921abdbfe7147e9935bfd97f3e1185f6f3c44ee9bf8804",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_PHOTO_020",
+      "name": "城市霓虹",
+      "category": "photography",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_PHOTO_020.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_PHOTO_020.webp",
+          "notes": "深蓝暗部、青蓝与紫粉高彩强调，冷暖空间分离"
+        }
+      ],
+      "alt": "城市霓虹色彩参考人像",
+      "caption": "深蓝维持暗底，青蓝承担次色域，紫粉在亮区集中。",
+      "colorIntent": "深蓝暗部、青蓝与紫粉高彩强调，冷暖空间分离",
+      "candidate_palette": [
+        {
+          "hex": "#152638",
+          "role": "deep"
+        },
+        {
+          "hex": "#216E83",
+          "role": "dominant"
+        },
+        {
+          "hex": "#A149A1",
+          "role": "secondary"
+        },
+        {
+          "hex": "#E56C9B",
+          "role": "accent"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "8ed716b0cf6c43c9eba0b079bed89875f50d89b986c1b76121079a1701be03e0",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_PHOTO_021",
+      "name": "午夜蓝调",
+      "category": "photography",
+      "visualRevision": "r2",
+      "preview_image": "photographic_color/PC_PRE_PHOTO_021.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_PHOTO_021.webp",
+          "notes": "深夜蓝黑与冷蓝灰，低调明度和局部高光"
+        }
+      ],
+      "alt": "午夜蓝调色彩参考人像",
+      "caption": "蓝黑是暗端，冷蓝灰分开中段与高光，最浅色只作点睛。",
+      "colorIntent": "深夜蓝黑与冷蓝灰，低调明度和局部高光",
+      "candidate_palette": [
+        {
+          "hex": "#101B30",
+          "role": "deep"
+        },
+        {
+          "hex": "#293F61",
+          "role": "dominant"
+        },
+        {
+          "hex": "#60789B",
+          "role": "secondary"
+        },
+        {
+          "hex": "#AFBED2",
+          "role": "accent"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "e90be11076db90edad5d7231df707ddad52457e94100c1a7215caabaf7fa39b3",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_PHOTO_022",
+      "name": "玫瑰粉调",
+      "category": "photography",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_PHOTO_022.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_PHOTO_022.webp",
+          "notes": "浅玫瑰粉至灰粉深紫，柔和单系层次"
+        }
+      ],
+      "alt": "玫瑰粉调色彩参考人像",
+      "caption": "主色取灰玫瑰，浅粉拉开亮端，灰紫承接最深段。",
+      "colorIntent": "浅玫瑰粉至灰粉深紫，柔和单系层次",
+      "candidate_palette": [
+        {
+          "hex": "#F0D7DD",
+          "role": "balance"
+        },
+        {
+          "hex": "#DBAFBE",
+          "role": "secondary"
+        },
+        {
+          "hex": "#A77F92",
+          "role": "dominant"
+        },
+        {
+          "hex": "#635565",
+          "role": "deep"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "9201fc932298fcc014598e0bccf89b579427e9ff825b7593e3367efeb1f01523",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_PHOTO_023",
+      "name": "淡紫摄影",
+      "category": "photography",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_PHOTO_023.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_PHOTO_023.webp",
+          "notes": "淡紫、灰蓝渐层，高明度与柔和冷色对比"
+        }
+      ],
+      "alt": "淡紫摄影色彩参考人像",
+      "caption": "淡紫主色与灰蓝过渡，最亮浅紫平衡暗灰紫轮廓。",
+      "colorIntent": "淡紫、灰蓝渐层，高明度与柔和冷色对比",
+      "candidate_palette": [
+        {
+          "hex": "#EDE4F1",
+          "role": "balance"
+        },
+        {
+          "hex": "#CBBBE1",
+          "role": "dominant"
+        },
+        {
+          "hex": "#A49FBD",
+          "role": "secondary"
+        },
+        {
+          "hex": "#6F718B",
+          "role": "deep"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "304ddafc8b816bcf1ff935db42d676ad52229085a8b0ca665b168022c443726e",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_PHOTO_024",
+      "name": "清冷月光",
+      "category": "photography",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_PHOTO_024.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_PHOTO_024.webp",
+          "notes": "夜蓝、冷青与浅冰白，月光感颜色关系而非光源指令"
+        }
+      ],
+      "alt": "清冷月光色彩参考人像",
+      "caption": "夜蓝和蓝青建立暗底，浅冰白用于已有亮区的稀疏强调。",
+      "colorIntent": "夜蓝、冷青与浅冰白，月光感颜色关系而非光源指令",
+      "candidate_palette": [
+        {
+          "hex": "#14293C",
+          "role": "deep"
+        },
+        {
+          "hex": "#4C738D",
+          "role": "dominant"
+        },
+        {
+          "hex": "#9CB7CA",
+          "role": "secondary"
+        },
+        {
+          "hex": "#DBE5E8",
+          "role": "accent"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "19b3d74a11b128e99eadea8a24860edd51d5fdc10e484d200e885cc1d52836ed",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_ART_001",
+      "name": "Soft Liminal Dream",
+      "category": "art_color",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_ART_001.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_ART_001.webp",
+          "notes": "粉紫灰青，低中彩度、中高明度、轻微异常空间过渡"
+        }
+      ],
+      "alt": "Soft Liminal Dream色彩参考人像",
+      "caption": "粉色和薰衣草紫作主要色域，灰青平衡暖粉，较暗紫灰只维持空间边界。",
+      "colorIntent": "粉紫灰青，低中彩度、中高明度、轻微异常空间过渡",
+      "candidate_palette": [
+        {
+          "hex": "#EDD4E4",
+          "role": "dominant"
+        },
+        {
+          "hex": "#C7B9E5",
+          "role": "secondary"
+        },
+        {
+          "hex": "#CADFE2",
+          "role": "balance"
+        },
+        {
+          "hex": "#A6A5BB",
+          "role": "accent"
+        },
+        {
+          "hex": "#77758F",
+          "role": "deep"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "853bfb809ad5672c15b424b7bbda0ac2c3411fa7553cc761759a5b6e65790e92",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_ART_002",
+      "name": "Sugar Rot",
+      "category": "art_color",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_ART_002.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_ART_002.webp",
+          "notes": "粉彩紫绿与腐暗紫黑反差，甜美异常、局部鲜粉"
+        }
+      ],
+      "alt": "Sugar Rot色彩参考人像",
+      "caption": "粉彩构成明部，灰绿平衡粉紫，局部鲜粉与深紫黑形成甜美而不安的反差。",
+      "colorIntent": "粉彩紫绿与腐暗紫黑反差，甜美异常、局部鲜粉",
+      "candidate_palette": [
+        {
+          "hex": "#F2BED9",
+          "role": "dominant"
+        },
+        {
+          "hex": "#D4BDE6",
+          "role": "secondary"
+        },
+        {
+          "hex": "#B8D9D1",
+          "role": "balance"
+        },
+        {
+          "hex": "#A55B87",
+          "role": "accent"
+        },
+        {
+          "hex": "#35283E",
+          "role": "deep"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "244c73f9f10755209c467d58c165f3fec3a86d6a6afcba5085d04b10f7b59340",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_ART_003",
+      "name": "Pastel Goth",
+      "category": "art_color",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_ART_003.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_ART_003.webp",
+          "notes": "柔软粉彩与近黑色对照，主色浅淡，深色支撑"
+        }
+      ],
+      "alt": "Pastel Goth色彩参考人像",
+      "caption": "粉紫作浅色主体，灰青平衡，两级深紫黑支撑明暗关系。",
+      "colorIntent": "柔软粉彩与近黑色对照，主色浅淡，深色支撑",
+      "candidate_palette": [
+        {
+          "hex": "#E9B8D6",
+          "role": "dominant"
+        },
+        {
+          "hex": "#C6B6E8",
+          "role": "secondary"
+        },
+        {
+          "hex": "#AFC9C7",
+          "role": "balance"
+        },
+        {
+          "hex": "#725675",
+          "role": "accent"
+        },
+        {
+          "hex": "#25222F",
+          "role": "deep"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "750d0e75f5a7d2d2bf4390026e19505debf652662c4029f3afd15051de121a80",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_ART_004",
+      "name": "Candy Gore",
+      "category": "art_color",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_ART_004.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_ART_004.webp",
+          "notes": "糖果粉与鲜红强彩度张力，局部深红作焦点"
+        }
+      ],
+      "alt": "Candy Gore色彩参考人像",
+      "caption": "糖果粉建立鲜明基调，局部红区用深红收束，暗紫灰作中性缓冲。",
+      "colorIntent": "糖果粉与鲜红强彩度张力，局部深红作焦点",
+      "candidate_palette": [
+        {
+          "hex": "#F6C0D5",
+          "role": "balance"
+        },
+        {
+          "hex": "#EE87AE",
+          "role": "dominant"
+        },
+        {
+          "hex": "#D64869",
+          "role": "secondary"
+        },
+        {
+          "hex": "#812D53",
+          "role": "accent"
+        },
+        {
+          "hex": "#382436",
+          "role": "deep"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "31922ed124de34caf47e5acb13ca90520523877d44c5e6ed54039ec39f0fa70a",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_ART_005",
+      "name": "Creepy Cute",
+      "category": "art_color",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_ART_005.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_ART_005.webp",
+          "notes": "淡粉灰绿与浅紫，冷灰暗部的轻微异常感"
+        }
+      ],
+      "alt": "Creepy Cute色彩参考人像",
+      "caption": "暖粉主导，灰绿与浅紫形成细小色相偏差，冷暗灰支撑边缘。",
+      "colorIntent": "淡粉灰绿与浅紫，冷灰暗部的轻微异常感",
+      "candidate_palette": [
+        {
+          "hex": "#F1C9DB",
+          "role": "dominant"
+        },
+        {
+          "hex": "#B9D8CE",
+          "role": "balance"
+        },
+        {
+          "hex": "#D6C3E8",
+          "role": "secondary"
+        },
+        {
+          "hex": "#967C9B",
+          "role": "accent"
+        },
+        {
+          "hex": "#4B4558",
+          "role": "deep"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "b2e68bd0feab97215aec5dda52c61df36654abf21c89d8f46dba8946d884c790",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_ART_006",
+      "name": "Peach Reverie",
+      "category": "art_color",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_ART_006.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_ART_006.webp",
+          "notes": "桃粉暖杏淡紫，高明度低中彩度连续过渡"
+        }
+      ],
+      "alt": "Peach Reverie色彩参考人像",
+      "caption": "桃粉作主调，浅杏调节亮端，淡紫灰在低明度区平衡粉色。",
+      "colorIntent": "桃粉暖杏淡紫，高明度低中彩度连续过渡",
+      "candidate_palette": [
+        {
+          "hex": "#F7DFD5",
+          "role": "balance"
+        },
+        {
+          "hex": "#F3BFB7",
+          "role": "dominant"
+        },
+        {
+          "hex": "#DCA6CB",
+          "role": "secondary"
+        },
+        {
+          "hex": "#B9A5CB",
+          "role": "accent"
+        },
+        {
+          "hex": "#7E718E",
+          "role": "deep"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "7e0b5e29751f117244fb264a3d0fd70a20a368905e7922cdbbaffe051aad7ed8",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_ART_007",
+      "name": "Vamp Romantic",
+      "category": "art_color",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_ART_007.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_ART_007.webp",
+          "notes": "黑莓紫、深酒红、暗玫瑰与苍白粉灰，低调浪漫"
+        }
+      ],
+      "alt": "Vamp Romantic色彩参考人像",
+      "caption": "酒红是主轴，黑莓紫固定暗端，苍粉灰在亮区产生呼吸感。",
+      "colorIntent": "黑莓紫、深酒红、暗玫瑰与苍白粉灰，低调浪漫",
+      "candidate_palette": [
+        {
+          "hex": "#1B1720",
+          "role": "deep"
+        },
+        {
+          "hex": "#4B2435",
+          "role": "dominant"
+        },
+        {
+          "hex": "#8E3D55",
+          "role": "secondary"
+        },
+        {
+          "hex": "#C18E98",
+          "role": "accent"
+        },
+        {
+          "hex": "#DFCCD0",
+          "role": "balance"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "2b334ad8630e33532d6bdac62dc7c2f53247721b17dee25294fc477561e9b593",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_ART_008",
+      "name": "Crimson Reverie",
+      "category": "art_color",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_ART_008.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_ART_008.webp",
+          "notes": "深黑绯红与暗粉，明确的红色局部视觉中心"
+        }
+      ],
+      "alt": "Crimson Reverie色彩参考人像",
+      "caption": "深红底与粉红过渡衬托局部绯红。",
+      "colorIntent": "深黑绯红与暗粉，明确的红色局部视觉中心",
+      "candidate_palette": [
+        {
+          "hex": "#21191F",
+          "role": "deep"
+        },
+        {
+          "hex": "#5A2030",
+          "role": "dominant"
+        },
+        {
+          "hex": "#A13D54",
+          "role": "accent"
+        },
+        {
+          "hex": "#D2828E",
+          "role": "secondary"
+        },
+        {
+          "hex": "#E5BAB6",
+          "role": "balance"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "582a35a13bc12d56f2c8f5965ddcf0c572b3a5d93f8c0491a794d42dc8698fcd",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_ART_009",
+      "name": "Fallen Saint",
+      "category": "art_color",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_ART_009.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_ART_009.webp",
+          "notes": "暖白旧粉灰紫与炭黑，明度矛盾感、克制彩度"
+        }
+      ],
+      "alt": "Fallen Saint色彩参考人像",
+      "caption": "暖白作主调，旧粉和灰紫连接炭黑暗端。",
+      "colorIntent": "暖白旧粉灰紫与炭黑，明度矛盾感、克制彩度",
+      "candidate_palette": [
+        {
+          "hex": "#ECE4DB",
+          "role": "dominant"
+        },
+        {
+          "hex": "#C8BAB6",
+          "role": "secondary"
+        },
+        {
+          "hex": "#987E89",
+          "role": "balance"
+        },
+        {
+          "hex": "#5E4858",
+          "role": "accent"
+        },
+        {
+          "hex": "#29232D",
+          "role": "deep"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "6ea2da6f15782965ced5cf52416f72ece4466221d2274f71119439e307689b1a",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_ART_010",
+      "name": "Tradcath Coquette",
+      "category": "art_color",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_ART_010.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_ART_010.webp",
+          "notes": "奶白旧玫瑰灰紫与深棕，古典克制的色彩组织"
+        }
+      ],
+      "alt": "Tradcath Coquette色彩参考人像",
+      "caption": "奶白主导，旧玫瑰是次色，深棕灰维持古典色阶的分量。",
+      "colorIntent": "奶白旧玫瑰灰紫与深棕，古典克制的色彩组织",
+      "candidate_palette": [
+        {
+          "hex": "#F4EBE5",
+          "role": "dominant"
+        },
+        {
+          "hex": "#E0C8CF",
+          "role": "secondary"
+        },
+        {
+          "hex": "#BDAEBB",
+          "role": "balance"
+        },
+        {
+          "hex": "#8C7180",
+          "role": "accent"
+        },
+        {
+          "hex": "#4E4148",
+          "role": "deep"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "51f1a91bb2cbd66dfe6823bebdd873803b70177a8f892a8361f14baa5ebd986a",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_ART_011",
+      "name": "Velvet Night",
+      "category": "art_color",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_ART_011.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_ART_011.webp",
+          "notes": "深蓝紫、黑莓紫、玫瑰灰，低明度层次"
+        }
+      ],
+      "alt": "Velvet Night色彩参考人像",
+      "caption": "黑莓紫铺开中暗色域，蓝黑托底，灰玫瑰形成克制亮端。",
+      "colorIntent": "深蓝紫、黑莓紫、玫瑰灰，低明度层次",
+      "candidate_palette": [
+        {
+          "hex": "#161C2E",
+          "role": "deep"
+        },
+        {
+          "hex": "#3A3150",
+          "role": "dominant"
+        },
+        {
+          "hex": "#62506E",
+          "role": "secondary"
+        },
+        {
+          "hex": "#947A92",
+          "role": "accent"
+        },
+        {
+          "hex": "#CCADB7",
+          "role": "balance"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "69c7527834ed079f3322df9470cb80f501eae36478e2e7098018e8ba1eeaad2e",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_ART_012",
+      "name": "Monochrome Rose",
+      "category": "art_color",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_ART_012.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_ART_012.webp",
+          "notes": "玫瑰色单色系，通过明度/彩度阶差建层级"
+        }
+      ],
+      "alt": "Monochrome Rose色彩参考人像",
+      "caption": "玫瑰中间调作主色，深灰紫支撑暗端，浅玫瑰灰开放亮端。",
+      "colorIntent": "玫瑰色单色系，通过明度/彩度阶差建层级",
+      "candidate_palette": [
+        {
+          "hex": "#271D26",
+          "role": "deep"
+        },
+        {
+          "hex": "#684653",
+          "role": "secondary"
+        },
+        {
+          "hex": "#A7788E",
+          "role": "dominant"
+        },
+        {
+          "hex": "#D7B1BE",
+          "role": "accent"
+        },
+        {
+          "hex": "#F1DFE4",
+          "role": "balance"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "04e76338e247f710460da72a95b43810f9ef6bebf41d230bee6be90237fe82ac",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_ART_013",
+      "name": "Extra Celestial",
+      "category": "art_color",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_ART_013.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_ART_013.webp",
+          "notes": "冷银白星蓝与薰衣草紫，高明度轻盈冷色"
+        }
+      ],
+      "alt": "Extra Celestial色彩参考人像",
+      "caption": "银白和冷星蓝建立轻亮色域，薰衣草紫在中间调引入变化。",
+      "colorIntent": "冷银白星蓝与薰衣草紫，高明度轻盈冷色",
+      "candidate_palette": [
+        {
+          "hex": "#F0EEF5",
+          "role": "dominant"
+        },
+        {
+          "hex": "#D3D9ED",
+          "role": "secondary"
+        },
+        {
+          "hex": "#B5C7E8",
+          "role": "balance"
+        },
+        {
+          "hex": "#BBA9D9",
+          "role": "accent"
+        },
+        {
+          "hex": "#807EAD",
+          "role": "deep"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "45d8f3e3103e147a576bcd46f7e6251f6a30ac65adabbb53385559b6d254a6ba",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_ART_014",
+      "name": "Celestial Bloom",
+      "category": "art_color",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_ART_014.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_ART_014.webp",
+          "notes": "银白淡蓝粉紫柔和层级，珠光联想不等于材质改变"
+        }
+      ],
+      "alt": "Celestial Bloom色彩参考人像",
+      "caption": "银白、浅蓝为底，粉紫在中间调形成强调，蓝灰支撑较暗边缘。",
+      "colorIntent": "银白淡蓝粉紫柔和层级，珠光联想不等于材质改变",
+      "candidate_palette": [
+        {
+          "hex": "#E9EEF3",
+          "role": "dominant"
+        },
+        {
+          "hex": "#C5D7E5",
+          "role": "secondary"
+        },
+        {
+          "hex": "#D5C8ED",
+          "role": "accent"
+        },
+        {
+          "hex": "#B4A6CC",
+          "role": "balance"
+        },
+        {
+          "hex": "#859CB6",
+          "role": "deep"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "075b95c843046d4a6ca47589979146ad05b9ee871d8d167588cdd302bd0335e6",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_ART_015",
+      "name": "Wilderkind",
+      "category": "art_color",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_ART_015.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_ART_015.webp",
+          "notes": "苔绿泥棕浅土金，克制的自然低彩度"
+        }
+      ],
+      "alt": "Wilderkind色彩参考人像",
+      "caption": "苔绿作为主轴，浅土金平衡暖端，深土褐稳定暗部。",
+      "colorIntent": "苔绿泥棕浅土金，克制的自然低彩度",
+      "candidate_palette": [
+        {
+          "hex": "#D5C6A4",
+          "role": "balance"
+        },
+        {
+          "hex": "#A3B08B",
+          "role": "secondary"
+        },
+        {
+          "hex": "#688B74",
+          "role": "dominant"
+        },
+        {
+          "hex": "#506650",
+          "role": "accent"
+        },
+        {
+          "hex": "#473F3A",
+          "role": "deep"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "11b3cbe69a47407d2bce40a9447b82105255629977dc2ed70a697afd44c934e2",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_ART_016",
+      "name": "Wild Genesis",
+      "category": "art_color",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_ART_016.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_ART_016.webp",
+          "notes": "野地金黄草绿森林绿，真实自然冷暖关系"
+        }
+      ],
+      "alt": "Wild Genesis色彩参考人像",
+      "caption": "草木绿为主，暖金在明部提气，森林深绿承托暗端。",
+      "colorIntent": "野地金黄草绿森林绿，真实自然冷暖关系",
+      "candidate_palette": [
+        {
+          "hex": "#E1CC9D",
+          "role": "accent"
+        },
+        {
+          "hex": "#B5AB70",
+          "role": "secondary"
+        },
+        {
+          "hex": "#798B5C",
+          "role": "dominant"
+        },
+        {
+          "hex": "#466A57",
+          "role": "balance"
+        },
+        {
+          "hex": "#384741",
+          "role": "deep"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "4e1ce051ee365e67b7634edf23b2a717682b4127786ac747d0251006a1bff4c0",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_ART_017",
+      "name": "Surf Crush",
+      "category": "art_color",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_ART_017.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_ART_017.webp",
+          "notes": "清亮海青与暖珊瑚粉，明快中高明度"
+        }
+      ],
+      "alt": "Surf Crush色彩参考人像",
+      "caption": "海青为主，水蓝递进，暖珊瑚在局部平衡冷色，浅沙色承接暖区。",
+      "colorIntent": "清亮海青与暖珊瑚粉，明快中高明度",
+      "candidate_palette": [
+        {
+          "hex": "#D9EDE9",
+          "role": "balance"
+        },
+        {
+          "hex": "#8BCDD2",
+          "role": "dominant"
+        },
+        {
+          "hex": "#4C9FB6",
+          "role": "secondary"
+        },
+        {
+          "hex": "#F3B8A2",
+          "role": "accent"
+        },
+        {
+          "hex": "#E8D6AF",
+          "role": "balance"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "b0f902172ecfc3f71ea5b5373588c43b7ce1b0914848026eba01971df5c721b8",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_ART_018",
+      "name": "Mermaid Haze",
+      "category": "art_color",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_ART_018.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_ART_018.webp",
+          "notes": "灰青雾蓝淡紫，低彩度半透明色彩联想"
+        }
+      ],
+      "alt": "Mermaid Haze色彩参考人像",
+      "caption": "灰青与雾蓝在中段融合，淡紫少量穿插，深蓝灰压住暗端。",
+      "colorIntent": "灰青雾蓝淡紫，低彩度半透明色彩联想",
+      "candidate_palette": [
+        {
+          "hex": "#D8ECEC",
+          "role": "balance"
+        },
+        {
+          "hex": "#9BC8D1",
+          "role": "dominant"
+        },
+        {
+          "hex": "#75A5C1",
+          "role": "secondary"
+        },
+        {
+          "hex": "#B7A9D0",
+          "role": "accent"
+        },
+        {
+          "hex": "#637B9A",
+          "role": "deep"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "02f5d18e4af8820a7f282f6c06a19a72f7cad0f1b1acf495d7500cfa7d92f5c3",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_ART_019",
+      "name": "Cyber Noir",
+      "category": "art_color",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_ART_019.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_ART_019.webp",
+          "notes": "深蓝黑、冷青与紫粉局部高彩、暗色科技感"
+        }
+      ],
+      "alt": "Cyber Noir色彩参考人像",
+      "caption": "蓝黑承担暗端，青蓝维持环境线索，紫粉落在少数亮色焦点。",
+      "colorIntent": "深蓝黑、冷青与紫粉局部高彩、暗色科技感",
+      "candidate_palette": [
+        {
+          "hex": "#131A28",
+          "role": "deep"
+        },
+        {
+          "hex": "#25415E",
+          "role": "dominant"
+        },
+        {
+          "hex": "#427D93",
+          "role": "secondary"
+        },
+        {
+          "hex": "#9C4E9A",
+          "role": "balance"
+        },
+        {
+          "hex": "#DA6DAA",
+          "role": "accent"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "f97b46da54b0fbc0716819aa2d56656676fc96e14a29196092aa7fbcf3b0051f",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_ART_020",
+      "name": "Liquid Chrome",
+      "category": "art_color",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_ART_020.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_ART_020.webp",
+          "notes": "银灰蓝灰与枪灰，近无彩层级与高光色差"
+        }
+      ],
+      "alt": "Liquid Chrome色彩参考人像",
+      "caption": "中蓝灰为主，枪灰立住暗端，银白亮端拉开局部灰阶。",
+      "colorIntent": "银灰蓝灰与枪灰，近无彩层级与高光色差",
+      "candidate_palette": [
+        {
+          "hex": "#E4E8ED",
+          "role": "balance"
+        },
+        {
+          "hex": "#B7C2D0",
+          "role": "secondary"
+        },
+        {
+          "hex": "#8494AA",
+          "role": "dominant"
+        },
+        {
+          "hex": "#5C6A83",
+          "role": "accent"
+        },
+        {
+          "hex": "#343B4B",
+          "role": "deep"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "ed629594a6dde665d94779b335baa608d914ca239f69f2302eaf8d39d35b0a56",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_ART_021",
+      "name": "Acid Dream",
+      "category": "art_color",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_ART_021.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_ART_021.webp",
+          "notes": "酸绿荧粉与紫形成强烈非自然色相张力"
+        }
+      ],
+      "alt": "Acid Dream色彩参考人像",
+      "caption": "黄绿色群作主色，紫色平衡，荧粉在局部强化冷暖张力，灰紫压住暗端。",
+      "colorIntent": "酸绿荧粉与紫形成强烈非自然色相张力",
+      "candidate_palette": [
+        {
+          "hex": "#CDEB87",
+          "role": "dominant"
+        },
+        {
+          "hex": "#8EC77B",
+          "role": "secondary"
+        },
+        {
+          "hex": "#D7A4DB",
+          "role": "balance"
+        },
+        {
+          "hex": "#E58AB0",
+          "role": "accent"
+        },
+        {
+          "hex": "#51436D",
+          "role": "deep"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "e8573352e1373ffe543acfd67c613e2930bd0791cd06f539fb2828b92c0dc6fb",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_ART_022",
+      "name": "Neon Rain",
+      "category": "art_color",
+      "visualRevision": "r2",
+      "preview_image": "photographic_color/PC_PRE_ART_022.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_ART_022.webp",
+          "notes": "深蓝青暗部与洋红亮区，夜间冷暖彩度分离"
+        }
+      ],
+      "alt": "Neon Rain色彩参考人像",
+      "caption": "蓝青形成冷色底，洋红亮区承担暖向强调。",
+      "colorIntent": "深蓝青暗部与洋红亮区，夜间冷暖彩度分离",
+      "candidate_palette": [
+        {
+          "hex": "#15283F",
+          "role": "deep"
+        },
+        {
+          "hex": "#2B7798",
+          "role": "secondary"
+        },
+        {
+          "hex": "#33B3AD",
+          "role": "dominant"
+        },
+        {
+          "hex": "#C157AB",
+          "role": "balance"
+        },
+        {
+          "hex": "#F47BBD",
+          "role": "accent"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "e3e15ccc79befc464cdeb8a905a435d392a726b5c6b74a1a5116d8429732c295",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_ART_023",
+      "name": "Analog Fever",
+      "category": "art_color",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_ART_023.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_ART_023.webp",
+          "notes": "暖褐柔橙与灰绿，复古克制综合色"
+        }
+      ],
+      "alt": "Analog Fever色彩参考人像",
+      "caption": "暖褐和柔橙串起中间调，少量灰绿保留冷端，暖灰粉连接两侧。",
+      "colorIntent": "暖褐柔橙与灰绿，复古克制综合色",
+      "candidate_palette": [
+        {
+          "hex": "#6F5347",
+          "role": "deep"
+        },
+        {
+          "hex": "#AD7962",
+          "role": "dominant"
+        },
+        {
+          "hex": "#D8A780",
+          "role": "secondary"
+        },
+        {
+          "hex": "#B79E91",
+          "role": "accent"
+        },
+        {
+          "hex": "#646A66",
+          "role": "balance"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "fb90e3150431256d7166d487b1c7ad55683681d03c3450d7dd1732ffd4c79d06",
+      "modelInput": false,
+      "defaultSelected": false
+    },
+    {
+      "presetId": "PC_PRE_ART_024",
+      "name": "Ice Porcelain",
+      "category": "art_color",
+      "visualRevision": "r1",
+      "preview_image": "photographic_color/PC_PRE_ART_024.webp",
+      "reference_images": [
+        {
+          "src": "photographic_color/PC_PRE_ART_024.webp",
+          "notes": "冰白浅蓝灰冷紫，低彩度高明度清冷层级"
+        }
+      ],
+      "alt": "Ice Porcelain色彩参考人像",
+      "caption": "冰白与浅蓝灰组织亮调，冷紫灰提示转折，深蓝灰仅作轮廓支撑。",
+      "colorIntent": "冰白浅蓝灰冷紫，低彩度高明度清冷层级",
+      "candidate_palette": [
+        {
+          "hex": "#F4F5F7",
+          "role": "dominant"
+        },
+        {
+          "hex": "#D9E4EB",
+          "role": "secondary"
+        },
+        {
+          "hex": "#B9D0DF",
+          "role": "balance"
+        },
+        {
+          "hex": "#9CAAC3",
+          "role": "accent"
+        },
+        {
+          "hex": "#687C9B",
+          "role": "deep"
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "aspectRatio": "3:4",
+      "encoding": "lossless-webp",
+      "sha256": "e08802e509bb97830b0cfe918cb42270ab9aefd20ce6252bb578a970940ec531",
+      "modelInput": false,
+      "defaultSelected": false
+    }
+  ]
+}

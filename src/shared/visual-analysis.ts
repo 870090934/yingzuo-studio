@@ -30,16 +30,22 @@ export function parseVisualResult(text:string):{prompt:string;analysis:VisualAna
   const type=data.imageType;
   if(!Array.isArray(data.sections)&&typeof type?.label==='string'&&type.label.trim()){
     const reason=typeof type.reason==='string'?type.reason.trim():'';
-    sections.unshift({label:'图像类型',value:[type.label.trim(),reason].filter(Boolean).join('\n')});
+    const typeValue=[type.label.trim(),reason].filter(Boolean).join('\n');
+    const first=sections[0];
+    if(!first||first.label!=='图像类型'||first.value!==typeValue){
+      sections.unshift({label:'图像类型',value:typeValue});
+    }
   }
-  const variant=typeof data.variant==='string'?data.variant.trim():'';
+  const variant=(typeof data.variant==='string'&&data.variant.trim())
+    ?data.variant.trim()
+    :(typeof data.variantPrompt==='string'?data.variantPrompt.trim():'');
   return {prompt:data.prompt.trim(),analysis:{sections,...(variant?{variant}:{})}};
 }
 export function applyReverseResult(job:Job,text:string|undefined){
   if(!text?.trim())return;
   const result=parseVisualResult(text);
   if(result){job.reversePrompt=result.prompt;job.analysis=result.analysis;return;}
-  if(job.snapshot.reverseTemplate?.instruction.includes(ANALYSIS_FORMAT))
+  if(job.snapshot.structureAnalysis||job.snapshot.reverseTemplate?.instruction.includes(ANALYSIS_FORMAT))
     throw new Error('结构化反推缺少有效配方或画面结构，请检查返回的 JSON');
   delete job.analysis;
   job.reversePrompt=text;

@@ -1,3 +1,4 @@
+import {matchesAdoption,type AdoptedPalette} from '../shared/color/photographic';
 import {type Store} from './store';
 import {migrateAsset,prefix,legacyPrefix,validateAsset,encodeAsset,decodeAsset,type StudioAsset} from '../shared/color/assets';
 import type {PaletteColor} from '../shared/palette';
@@ -22,4 +23,22 @@ export async function saveColor(db:Store,asset:StudioAsset){
   if((old?.revision??0)!==asset.revision)throw Error('资产已被其他窗口更新，请重新载入或另存副本');
   return {id,value:encodeAsset({...asset,createdAt:old?.createdAt??Date.now(),updatedAt:Date.now(),revision:asset.revision+1})};
  })).value);
+}
+
+function matchesRow(row:{value:unknown}|undefined,a:AdoptedPalette){
+ return matchesAdoption(row?decodeAsset(row.value):undefined,a);
+}
+export async function hasLocalAdoption(db:Store,a:AdoptedPalette){
+ return matchesRow(await db.get('meta',prefix+a.assetId),a);
+}
+function assertLocalAdoption(row:{value:unknown}|undefined,a:AdoptedPalette){
+ if(!matchesRow(row,a))throw Error('本机色库没有匹配的采用版本，请从摄影色彩配置器重新确认色板');
+}
+
+// Store.write runs this read check in the same transaction as the dependent writes.
+export function adoptionGuard(a:AdoptedPalette){
+ return {table:'meta' as const,id:prefix+a.assetId,update:(row:{value:unknown}|undefined)=>{assertLocalAdoption(row,a);}};
+}
+export async function requireLocalAdoption(db:Store,a?:AdoptedPalette){
+ if(a)assertLocalAdoption(await db.get('meta',prefix+a.assetId),a);
 }

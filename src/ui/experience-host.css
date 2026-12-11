@@ -1,0 +1,39 @@
+.studio.experience-host {
+  display: flex;
+  height: 100dvh;
+  min-height: 0;
+  max-width: none;
+  padding: 0;
+  overflow: hidden;
+}
+.experience-host > .yz-experience { flex: 1; min-height: 0; }
+.experience-host .yz-x-scroll :is(textarea, select, input:not([type="checkbox"]):not([type="radio"])) {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.experience-host .yz-x-scroll :is(.source-toolbar, .parameter-launch) {
+  display: flex;
+  flex-wrap: wrap;
+}
+.experience-host .generation-references {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 80px), 1fr));
+}
+.experience-host .generation-reference.slot-identity {
+  grid-column: 1 / -1;
+}
+.experience-host .generation-reference {
+  color: var(--yz-ink);
+  background: var(--yz-well);
+  border-color: var(--yz-edge);
+}
+.experience-host .generation-reference.selected {
+  background: var(--yz-selected);
+  border-color: var(--yz-accent);
+}
+.experience-host .generation-reference label {
+  color: var(--yz-ink);
+}
+.experience-host .generation-reference-preview {
+  background: var(--yz-raised);
+  color: var(--yz-muted);
+}

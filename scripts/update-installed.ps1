@@ -3,8 +3,8 @@ param([switch]$ExtensionOnly)
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $built = Join-Path $projectRoot 'dist'
-$destination = 'C:\Users\Administrator\Desktop\映作人物卡插件'
-$base = 'C:\Users\Administrator\.portrait-studio'
+$destination = Join-Path ([Environment]::GetFolderPath('Desktop')) '映作人物卡插件'
+$base = Join-Path $env:USERPROFILE '.portrait-studio'
 $extensionTarget = Join-Path $destination 'extension'
 $bridgeTarget = Join-Path $base 'bridge'
 $dataRoot = Join-Path $base 'data'
@@ -32,9 +32,9 @@ Copy-Item -LiteralPath $bridgeTarget -Destination (Join-Path $backup 'bridge') -
 if ($LASTEXITCODE -ne 0) { throw '注册项备份失败，未开始更新。' }
 $rollback = @'
 $ErrorActionPreference = 'Stop'
-$extensionTarget = 'C:\Users\Administrator\Desktop\映作人物卡插件\extension'
-$bridgeTarget = 'C:\Users\Administrator\.portrait-studio\bridge'
-if (Test-Path -LiteralPath 'C:\Users\Administrator\.portrait-studio\data\host.lock') { throw '请等待任务结束并关闭连接器后回滚。' }
+$extensionTarget = Join-Path ([Environment]::GetFolderPath('Desktop')) '映作人物卡插件\extension'
+$bridgeTarget = Join-Path $env:USERPROFILE '.portrait-studio\bridge'
+if (Test-Path -LiteralPath (Join-Path $env:USERPROFILE '.portrait-studio\data\host.lock')) { throw '请等待任务结束并关闭连接器后回滚。' }
 foreach ($item in Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'extension')) { Copy-Item -LiteralPath $item.FullName -Destination $extensionTarget -Recurse -Force }
 foreach ($item in Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'bridge')) { Copy-Item -LiteralPath $item.FullName -Destination $bridgeTarget -Recurse -Force }
 & reg.exe import (Join-Path $PSScriptRoot 'native-host.reg')

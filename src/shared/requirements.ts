@@ -1,4 +1,4 @@
-import type {ModificationReference,PreserveSelection} from './types';
+import type {ModificationReference,Preferences,PreserveSelection} from './types';
 import {MAX_PROMPT_LENGTH,MAX_VISUAL_INPUTS} from './types';
 
 export const DEFAULT_PRESERVE_OPTIONS:PreserveSelection={identity:['人物','五官','发型','发色'],reference:['服装','姿势','构图','背景','画风']};
@@ -25,6 +25,12 @@ export function generationExtraPromptText(value:unknown):string {
  const text=value.trim();
  if(text.length>MAX_PROMPT_LENGTH)throw new Error(`生图附加提示词最多${MAX_PROMPT_LENGTH}字`);
  return text;
+}
+export function selectedExtraPrompt(prefs:Pick<Preferences,'generationExtraPrompt'|'generationExtraPromptAutomatic'>,selected?:boolean){
+ return prefs.generationExtraPromptAutomatic||selected?generationExtraPromptText(prefs.generationExtraPrompt):'';
+}
+export function generationExtraPromptSection(text:string|undefined){
+ return text?'\n\n生图附加提示词：\n'+text:'';
 }
 export function normalizeModificationReferences(value:unknown):ModificationReference[] {
  if(value===undefined)return [];if(!Array.isArray(value)||value.length>MAX_VISUAL_INPUTS)throw new Error(`修改参考图最多${MAX_VISUAL_INPUTS}张，并受生图总参考图额度限制`);

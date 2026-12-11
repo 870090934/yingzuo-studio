@@ -1,9 +1,9 @@
-import {MAX_VISUAL_INPUTS} from '../src/shared/types.ts';
-export const VERSION = '0.1.9';
+import {MAX_VISUAL_INPUTS,LOCAL_IMAGE_BYTES} from '../src/shared/types.ts';
+export const VERSION = '0.1.15';
 export const PROTOCOL_VERSION = 1;
 export const MAX_FRAME = 1024 * 1024;
 export const CHUNK_BYTES = 192 * 1024;
-export const MAX_IMAGE_BYTES = 20 * 1024 * 1024;
+export const MAX_IMAGE_BYTES = LOCAL_IMAGE_BYTES;
 export const MAX_IMAGES = MAX_VISUAL_INPUTS;
 export type ImageMime = 'image/png' | 'image/jpeg' | 'image/webp';
 export type ImageRef = {key: string; role: 'source' | 'identity'};
@@ -23,7 +23,18 @@ export type CapabilityCheck = {at: number; status: 'passed' | 'failed'; error?: 
 export type CapabilityChecks = {reverse?: CapabilityCheck; generate?: CapabilityCheck; reference?: CapabilityCheck};
 export type NativeStatus = {protocol: 1; version: string; codexVersion: string | null; loggedIn: boolean; checks: CapabilityChecks};
 export type UploadRequest = {key: string; offset: number; total: number; mime: ImageMime; data: string};
-export type NativeRequest = {id: string; op: 'status' | 'diagnostics' | 'evolink.status'}
+export type NativeRequest = {id: string; op: 'status' | 'diagnostics' | 'evolink.status' | 'gemini.status'}
+ | {id:string;op:'gemini.visionName';key:string;model?:string}
+ | {id:string;op:'codex.consult';text:string}
+ | {id:string;op:'director.config.next';profile:string}
+ | {id:string;op:'director.config.ack';profile:string;ticket:string;result:import('../src/shared/director-import.ts').DirectorImportResult}
+ | {id:string;op:'director.probe';model:import('../src/shared/director-models.ts').DirectorReasoningModel}
+ | {id:string;op:'director.advice';model:import('../src/shared/director-models.ts').DirectorReasoningModel;text:string;workflow:import('../src/shared/global-agent-professional/professional-contract.ts').DirectorWorkflow}
+ | {id:string;op:'director.ask';model:import('../src/shared/director-models.ts').DirectorReasoningModel;text:string}
+ | {id:string;op:'director.chat';turnId:string;text:string;settings:import('../src/shared/director-chat.ts').DirectorChatSettings;images:string[];memories?:string;context?:boolean;businessTools?:boolean;promptTransfer?:boolean}
+ | {id:string;op:'director.chat.contextResult';turnId:string;callId:string;text:string;images:string[]}
+ | {id:string;op:'director.chat.stop';turnId:string}
+ | {id:string;op:'director.chat.toolResult';turnId:string;callId:string;text:string}
  | ({id:string;op:'evolink.submit'} & import('./evolink.ts').EvolinkJobInput)
  | {id:string;op:'evolink.query';jobId:string;recover?:boolean}
  | {id:string;op:'evolink.cancel';jobId:string}

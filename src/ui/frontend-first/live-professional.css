@@ -1,0 +1,105 @@
+body[data-live-professional] #root [data-zone="professional"] > :not(.column-head,.yz-live-professional),
+body[data-live-professional] #root .surface-professional > :not(.yz-live-professional) {
+  display:none !important;
+}
+
+.yz-live-professional {
+  flex:1;
+  min-width:0;
+  min-height:0;
+  overflow:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  color:var(--text);
+}
+
+.yz-live-professional[data-layout="expanded"] {
+  padding:var(--gap) var(--gutter);
+}
+
+.yz-professional-directory-head {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:3px 8px;
+  padding-block:var(--gap);
+}
+
+.yz-professional-directory-head h2 {
+  font-size:var(--size-column);
+  font-weight:var(--weight-important);
+}
+
+.yz-professional-directory-status,
+.yz-professional-directory-entry small {
+  color:var(--muted);
+  font-size:var(--size-meta);
+  line-height:var(--line-meta);
+  overflow-wrap:anywhere;
+}
+
+.yz-professional-directory-list {
+  display:grid;
+  gap:6px;
+  margin:0;
+  padding:0 0 var(--gap);
+  list-style:none;
+}
+
+[data-layout="expanded"] > .yz-professional-directory-list {
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));
+}
+
+.yz-professional-directory-list li {
+  min-width:0;
+}
+
+.yz-professional-directory-entry {
+  display:grid;
+  align-content:start;
+  gap:3px;
+  width:100%;
+  height:100%;
+  min-width:0;
+  min-height:var(--h-field);
+  padding:5px 8px;
+  border:1px solid var(--border);
+  border-radius:var(--radius-control);
+  background:var(--plate);
+  color:inherit;
+  font:inherit;
+  text-align:start;
+}
+
+.yz-professional-directory-entry:hover {
+  border-color:var(--accent);
+}
+
+.yz-professional-directory-entry:focus-visible {
+  outline:2px solid var(--focus);
+  outline-offset:-2px;
+}
+
+.yz-professional-directory-title {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:1px 8px;
+  overflow-wrap:anywhere;
+}
+
+.yz-professional-directory-title strong {
+  font-weight:var(--weight-medium);
+}
+
+.yz-professional-adoption {
+  color:var(--muted);
+  font-size:var(--size-meta);
+  white-space:nowrap;
+}
+
+.yz-professional-adoption[data-applied] {
+  color:var(--accent);
+}

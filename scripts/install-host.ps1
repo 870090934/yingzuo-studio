@@ -1,4 +1,4 @@
-﻿[CmdletBinding()]
+[CmdletBinding()]
 param([string]$PackageRoot = '')
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
@@ -71,6 +71,10 @@ $movedOld = $false
 $installedNew = $false
 try {
   Copy-Item -LiteralPath (Join-Path $native 'host.cjs') -Destination (Join-Path $staging 'host.cjs')
+  $directorConfigCli = Join-Path $native 'director-config.cjs'
+  if (Test-Path -LiteralPath $directorConfigCli -PathType Leaf) {
+    Copy-Item -LiteralPath $directorConfigCli -Destination (Join-Path $staging 'director-config.cjs')
+  }
   if (-not (Test-Path -LiteralPath (Join-Path $native 'node_modules\sharp\package.json'))) { throw '发布包缺少图片解码运行库，请重新构建。' }
   Copy-Item -LiteralPath (Join-Path $native 'node_modules') -Destination (Join-Path $staging 'node_modules') -Recurse
   $launcher = Join-Path $native 'PortraitStudioHost.exe'

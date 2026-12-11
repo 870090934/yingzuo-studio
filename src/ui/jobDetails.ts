@@ -1,7 +1,9 @@
 import type {Job} from '../shared/types';
+import {professionalJob} from './professional-reverse/client';
 
-export const jobStatusNames:Record<Job['status'],string>={queued:'排队',loading:'读取图片',reversing:'反推中',generating:'生成中',done:'已完成',failed:'失败',cancelled:'已取消',interrupted:'待核对'};
+export {jobStatusNames} from '../shared/progress';
 export const jobKindNames:Record<Job['kind'],string>={reverse:'图片反推',decompose:'造型拆解',white:'白模参考',sketch:'线稿参考',generate:'图片创作',quick:'反推并生成',character:'人物三视图'};
+export const jobDisplayName=(job:Job)=>professionalJob(job)?'专业参数反推':jobKindNames[job.kind];
 export type JobPicture={id:string;label:string;result?:boolean;instruction?:string};
 
 /** These are the frozen request's pictures, not a claim that every input reached the provider. */
@@ -12,6 +14,7 @@ export function jobPictures(job:Job):JobPicture[]{
  if(s.inputs?.decompose&&s.inputs.decomposeId)pictures.push({id:s.inputs.decomposeId,label:'拆解参考'});
  if(s.inputs?.white&&s.inputs.whiteId)pictures.push({id:s.inputs.whiteId,label:'白模参考'});
  if(s.inputs?.sketch&&s.inputs.sketchId)pictures.push({id:s.inputs.sketchId,label:'线稿参考'});
+ if(s.inputs?.depth&&s.inputs.depthId)pictures.push({id:s.inputs.depthId,label:'深度图参考'});
  if(!s.preparation&&job.kind!=='reverse'){
   if(s.inputs?.white)s.inputs.extraWhiteIds?.forEach(id=>pictures.push({id,label:'附加白模参考'}));
   if(s.inputs?.decompose)s.inputs.extraDecomposeIds?.forEach(id=>pictures.push({id,label:'附加拆解参考'}));

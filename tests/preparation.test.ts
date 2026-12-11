@@ -6,6 +6,12 @@ import {makeSnapshot,snapshotReferences,generationPrompt,jobFingerprint} from '.
 import {DraftStore} from '../src/background/draft';
 import {cleanPrefs} from '../src/background/backup';
 import {preparationPlan} from '../src/shared/preparation-snapshot';
+import {compileQuickCombination,mergeQuickCombination} from '../src/background/professional-combo';
+import {workspaceParameterLibraries} from '../src/shared/parameter-catalog';
+import {appliedConfigurationPrompt} from '../src/shared/generation-configuration-prompt';
+import {bodyConfigurationReadback,bodyPresetOrigin} from '../src/shared/body-configuration';
+import {fromPreset,preview} from '../src/shared/configurator';
+import {parameterBlocks} from '../src/shared/parameter-blocks';
 
 const inputs={source:false,recipe:false,identity:false,decompose:true,white:true,decomposeId:'board',whiteId:'white'};
 test('one named recipe replaces the previous entire prompt and leaves the reverse scheme and manual draft independent',()=>{
@@ -56,6 +62,97 @@ test('the fixed generation prompt is opt-in, independent of the reverse recipe a
  assert.equal(off.generationExtraPrompt,undefined);
  assert.doesNotMatch(generationPrompt(off),/另一种布光/);
  assert.throws(()=>makeSnapshot(request,[],DEFAULT_TEMPLATES,{...prefs,generationExtraPrompt:'  '},[]),/生图附加提示词/);
+});
+test('the editor combination counts the same professional sections as the real generation compiler',async()=>{
+ const picks=[['lighting','LIGHT01'],['photographic_color','PC_PRE_PHOTO_001']].map(([owner,presetId])=>({
+  library:{owner,ownerRevision:0,libraryVersion:workspaceParameterLibraries[owner].version},presetId,
+ }));
+ const {blocks}=await compileQuickCombination({get:async()=>undefined},picks);
+ assert.deepEqual(blocks.map(block=>block.presetOrigin?.id),['LIGHT01','PC_PRE_PHOTO_001']);
+ const inputs={source:false,recipe:true,identity:false,decompose:false,white:false};
+ const request={kind:'generate' as const,mode:'prompt' as const,prompt:'雨夜玻璃窗旁，暖色点缀。',inputs};
+ const baseline=makeSnapshot(request,[],DEFAULT_TEMPLATES,DEFAULT_PREFS,[]);
+ const snapshot=makeSnapshot({...request,inputs:{...inputs,parameters:blocks}},[],DEFAULT_TEMPLATES,DEFAULT_PREFS,[]);
+ const prompt=generationPrompt(snapshot),section=appliedConfigurationPrompt(blocks);
+ assert.ok(section.length>0);
+ assert.ok(prompt.includes(section));
+ assert.equal(prompt.length-generationPrompt(baseline).length,section.length);
+ assert.equal(snapshot.prompt,request.prompt);
+ await assert.rejects(()=>compileQuickCombination({get:async()=>undefined},[picks[0],picks[0]]),/每个专业库/);
+ await assert.rejects(()=>compileQuickCombination({get:async()=>undefined},[{...picks[0],library:{...picks[0].library,ownerRevision:1}}]),/版本已变化/);
+});
+
+test('successive single quick applications keep unrelated settings and replace only a preset from the same library',async()=>{
+ const store={get:async()=>undefined};
+ async function compile(owner:string,presetId:string){
+  const library={owner,ownerRevision:0,libraryVersion:workspaceParameterLibraries[owner].version};
+  return (await compileQuickCombination(store,[{library,presetId}])).blocks;
+ }
+ const initial=[{id:'color_grading',name:'调色',text:'保留调色要求'}];
+ const skin=await compile('skin_surface','SKIN18');
+ const face=await compile('face_morphology','FACE_DEFINED');
+ const refreshedSkin=await compile('skin_surface','SKIN01');
+ const combined=mergeQuickCombination(mergeQuickCombination(initial,skin),face);
+ assert.deepEqual(combined,[...initial,...skin,...face]);
+ assert.ok(face[0].faceAdjustment);
+ assert.deepEqual(mergeQuickCombination(combined,refreshedSkin),[...initial,...face,...refreshedSkin]);
+});
+
+test('applied body presets retain their true branch and exact prompt, including older draft blocks',()=>{
+ const library=workspaceParameterLibraries.female_body;
+ const preset=library.presets.find(item=>item.id==='BODY01')!;
+ const choice=fromPreset(preset);
+ const text=preview(library,choice).text;
+ const old={id:library.library_id,name:library.name,text,lookChoice:choice};
+ const withOrigin={...old,presetOrigin:bodyPresetOrigin(library,choice,preset)};
+ const blocks=parameterBlocks([withOrigin])!;
+ assert.equal(blocks[0].presetOrigin?.id,'BODY01');
+ assert.equal(bodyConfigurationReadback(old)?.matched?.id,'BODY01');
+ const adjusted={...choice,supplement:'手写局部补充'};
+ assert.equal(bodyPresetOrigin(library,adjusted,preset),undefined);
+ assert.equal(bodyConfigurationReadback({...old,lookChoice:adjusted})?.matched,undefined);
+ const request={kind:'generate' as const,mode:'prompt' as const,prompt:'蓝色衣服人物肖像',
+  inputs:{source:false,recipe:true,identity:false,decompose:false,white:false}};
+ const baseline=makeSnapshot(request,[],DEFAULT_TEMPLATES,DEFAULT_PREFS,[]);
+ const result=makeSnapshot({...request,inputs:{...request.inputs,parameters:blocks}},[],DEFAULT_TEMPLATES,DEFAULT_PREFS,[]);
+ const shown=appliedConfigurationPrompt([old]);
+ assert.ok(shown.includes(text)&&generationPrompt(result).includes(shown));
+ assert.equal(generationPrompt(result).length-generationPrompt(baseline).length,shown.length);
+});
+test('the summary includes manually applied image quality alongside a body preset',()=>{
+ const bodyLibrary=workspaceParameterLibraries.female_body;
+ const bodyPreset=bodyLibrary.presets.find(item=>item.id==='BODY01')!;
+ const bodyChoice=fromPreset(bodyPreset);
+ const blocks=[{id:bodyLibrary.library_id,name:bodyLibrary.name,text:preview(bodyLibrary,bodyChoice).text,
+  presetOrigin:bodyPresetOrigin(bodyLibrary,bodyChoice,bodyPreset)},
+ {id:'image_quality',name:'相机成像与画质参数库',text:'感光度设为 ISO 400，暗部保留自然层次。'}];
+ const request={kind:'generate' as const,prompt:'窗边的静物',inputs:{source:false,recipe:true,identity:false,decompose:false,white:false,parameters:blocks}};
+ const compiled=generationPrompt(makeSnapshot(request,[],DEFAULT_TEMPLATES,DEFAULT_PREFS,[]));
+ const shown=appliedConfigurationPrompt(blocks);
+ assert.ok(compiled.includes(blocks[1].text));
+ assert.ok(shown.includes(blocks[1].text));
+ assert.ok(compiled.includes(shown));
+ assert.ok(shown.length>appliedConfigurationPrompt(blocks.slice(0,1)).length);
+});
+test('automatic fixed instructions persist for new generations and can be cleared without rewriting any draft',()=>{
+ const fixed='保持冷色背景和细小纹理';
+ const prefs=cleanPrefs({...DEFAULT_PREFS,generationExtraPrompt:fixed,generationExtraPromptAutomatic:true});
+ const request={kind:'generate' as const,mode:'prompt' as const,prompt:'画一只蓝色茶杯'};
+ const legacy=makeSnapshot(request,[],DEFAULT_TEMPLATES,prefs,[]);
+ assert.equal(legacy.inputs,undefined);
+ assert.equal(generationPrompt(legacy).split(fixed).length,2);
+ const manual={...request,inputs:{source:false,recipe:true,identity:false,decompose:false,white:false,useExtraPrompt:false}};
+ const enabled=makeSnapshot(manual,[],DEFAULT_TEMPLATES,prefs,[]);
+ assert.equal(enabled.inputs?.useExtraPrompt,true);
+ assert.equal(generationPrompt(enabled).split(fixed).length,2);
+ const pipeline=preparationPlan({...manual,sourceId:'a'},['reverse','white'],true,[],DEFAULT_TEMPLATES,prefs,[]);
+ assert.equal(pipeline.generation?.generationExtraPrompt,fixed);
+ assert.ok(pipeline.preparations.every(preparation=>!preparation.snapshot.generationExtraPrompt&&!preparation.snapshot.preparation?.instruction.includes(fixed)));
+ const disabled=makeSnapshot({...manual,inputs:{...manual.inputs,useExtraPrompt:true}},[],DEFAULT_TEMPLATES,
+  cleanPrefs({...prefs,generationExtraPrompt:''}),[]);
+ assert.equal(disabled.inputs?.useExtraPrompt,undefined);
+ assert.doesNotMatch(generationPrompt(disabled),/保持冷色背景和细小纹理/);
+ assert.equal(generationPrompt(enabled).split(fixed).length,2);
 });
 test('the fixed prompt and the current selection survive preference normalization without enabling it for old data',()=>{
  const saved=cleanPrefs({...DEFAULT_PREFS,generationExtraPrompt:'  柔和侧光  ',quick:{...DEFAULT_PREFS.quick,inputs:{...inputs,useExtraPrompt:true}}});
